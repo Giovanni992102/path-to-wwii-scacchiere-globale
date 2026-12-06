@@ -504,11 +504,11 @@ export const DENMARK_PROVINCES_META: Record<string, NordicProvinceMeta> = {
     s13_15_note: 'Base di supporto per i convogli marittimi tedeschi di rifornimento e per le unità antisommergibile nel Baltico orientale.',
     s16_name: 'Bornholm (Isola Roccaforte del Baltico sotto Blocco Aereo)',
     s16_note: 'Oltre 12.000 fanti e marinai tedeschi presidiano Bornholm, punto di transito per decine di migliaia di profughi tedeschi evacuati dalla Prussia Orientale.',
-    s17_name: 'Bornholm (Bombardamento Sovietico, Resa Wehrmacht & Occupazione dell\'Armata Rossa)',
+    s17_name: 'Bornholm (Festung Bornholm Accerchiata nel Baltico — Aprile 1945)',
     s17_note:
-      'All\'inizio di maggio 1945, il comandante tedesco Gerhard von Kamptz rifiuta di arrendersi ai sovietici volendo cedere le armi solo agli inglesi. Il 7 e l\'8 maggio 1945 l\'aviazione sovietica bombarda Rønne e Neksø distruggendo centinaia di case; il 9 maggio 1945 le truppe d\'assalto della Flotta del Baltico sbarcano e catturano l\'intera guarnigione tedesca, mantenendo l\'occupazione sovietica di Bornholm fino all\'aprile 1946.',
+      'Aprile 1945: la guarnigione tedesca del generale Gerhard von Kamptz trasforma Bornholm in piazzaforte assediata sul Baltico orientale e nodo d\'evacuazione marittima dei profughi e dei reparti in ritirata dalla Prussia Orientale e dalla Curlandia.',
     adminTitleGerman: 'Besetztes Dänemark — Festungskommandantur Bornholm (Rønne)',
-    adminTitleNorwayExile: 'Kongeriket Danmark — Bornholms Amt (Soviet Occupation 1945-1946)',
+    adminTitleNorwayExile: 'Kongeriket Danmark — Bornholms Amt (Rønne)',
   },
 
   DK021: {

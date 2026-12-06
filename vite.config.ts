@@ -11,6 +11,9 @@ export default defineConfig(() => {
   return {
     root: projectRoot,
     base: './',
+    define: {
+      __APP_BUILD_ID__: JSON.stringify(Date.now().toString(36)),
+    },
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {

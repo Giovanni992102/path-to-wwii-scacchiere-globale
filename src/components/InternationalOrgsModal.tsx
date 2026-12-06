@@ -20,6 +20,7 @@ import { STEPS } from '../data/historySteps';
 import { getOwnerMeta } from '../data/owners';
 import { CountryFlag } from '../data/historicalFlags';
 import { tacticalAudio } from '../data/audioSynthesizer';
+import { renderRichHistoricalText, stripHistoricalMarkdown } from '../utils/formatHistoricalText';
 import {
   INTERNATIONAL_ORGANIZATIONS,
   InternationalOrganization,
@@ -343,7 +344,7 @@ export const InternationalOrgsModal: React.FC<InternationalOrgsModalProps> = ({
                         className={`inline-flex items-center gap-1 px-1.5 py-0.5 text-[9.5px] font-semibold border rounded-sm flex-none ${badge.bg} ${badge.text} ${badge.border}`}
                       >
                         <BIcon className="h-2.5 w-2.5" />
-                        {state.statusLabel}
+                        {stripHistoricalMarkdown(state.statusLabel)}
                       </span>
                     </div>
 
@@ -394,7 +395,7 @@ export const InternationalOrgsModal: React.FC<InternationalOrgsModalProps> = ({
                   className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold border rounded-sm ${statusStyle.bg} ${statusStyle.text} ${statusStyle.border}`}
                 >
                   <StatusIcon className="h-3.5 w-3.5" />
-                  <span>{activeState.statusLabel}</span>
+                  <span>{renderRichHistoricalText(activeState.statusLabel)}</span>
                 </div>
               </div>
 
@@ -432,10 +433,10 @@ export const InternationalOrgsModal: React.FC<InternationalOrgsModalProps> = ({
             <div className="border-l-2 border-[#e8c979] bg-[#c9a557]/10 px-3 py-2.5 space-y-1">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-oswald text-[12px] font-bold uppercase tracking-wider text-[#e8c979]">
-                  Quadro Storico al {stepInfo.d} — {activeState.phaseTitle}
+                  Quadro Storico al {stepInfo.d} — {renderRichHistoricalText(activeState.phaseTitle)}
                 </span>
               </div>
-              <p className="text-[11.5px] text-[#e2e5e9] leading-relaxed">{activeState.summary}</p>
+              <p className="text-[11.5px] text-[#e2e5e9] leading-relaxed">{renderRichHistoricalText(activeState.summary)}</p>
             </div>
 
             {/* Live Geopolitical Weight Strip */}
@@ -485,7 +486,7 @@ export const InternationalOrgsModal: React.FC<InternationalOrgsModalProps> = ({
                 },
                 {
                   id: 'timeline' as InspectorTab,
-                  label: `Cronologia 1936–1951 (${activeSelection.milestones.length})`,
+                  label: `Cronologia ${STEPS[0]?.d.trim().split(/\s+/).pop() || '1936'}–${STEPS[STEPS.length - 1]?.d.trim().split(/\s+/).pop() || '1966'} (${activeSelection.milestones.length})`,
                   Icon: Clock,
                 },
               ].map(({ id, label, Icon }) => (
@@ -691,10 +692,10 @@ export const InternationalOrgsModal: React.FC<InternationalOrgsModalProps> = ({
                                 {ms.dateLabel}
                               </span>
                               <span className="font-oswald text-[12px] font-bold text-[#f0e6c8]">
-                                {ms.title}
+                                {renderRichHistoricalText(ms.title)}
                               </span>
                             </div>
-                            <p className="text-[11px] text-[#9ca3af] leading-snug">{ms.detail}</p>
+                            <p className="text-[11px] text-[#9ca3af] leading-snug">{renderRichHistoricalText(ms.detail)}</p>
                           </div>
 
                           {targetStep && (
@@ -717,7 +718,7 @@ export const InternationalOrgsModal: React.FC<InternationalOrgsModalProps> = ({
 
                 <div>
                   <div className="text-[10px] uppercase tracking-[1.5px] text-[#c9a557] font-semibold mb-1.5">
-                    Ciclo Storico Completo (1936–1951)
+                    Ciclo Storico Completo ({STEPS[0]?.d.trim().split(/\s+/).pop() || '1936'}–{STEPS[STEPS.length - 1]?.d.trim().split(/\s+/).pop() || '1966'})
                   </div>
                   <div className="space-y-1">
                     {activeSelection.phases.map((ph, i) => {
@@ -732,7 +733,7 @@ export const InternationalOrgsModal: React.FC<InternationalOrgsModalProps> = ({
                           }`}
                         >
                           <span className="truncate">
-                            <b>{ph.statusLabel}:</b> {ph.phaseTitle}
+                            <b>{renderRichHistoricalText(ph.statusLabel)}:</b> {renderRichHistoricalText(ph.phaseTitle)}
                           </span>
                           <span className="font-mono-tech text-[10px] flex-none">
                             {STEPS[ph.fromStep]?.d} → {STEPS[ph.toStep]?.d}

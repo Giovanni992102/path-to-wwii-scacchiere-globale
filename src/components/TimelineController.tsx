@@ -1,8 +1,18 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Play, Pause, BookOpen, ChevronDown, ChevronUp, ChevronLeft, ChevronRight, Swords } from 'lucide-react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Play,
+  Pause,
+  BookOpen,
+  ChevronDown,
+  ChevronUp,
+  ChevronLeft,
+  ChevronRight,
+  Swords,
+} from 'lucide-react';
 import { STEPS } from '../data/historySteps';
 import { HISTORICAL_BATTLES } from '../data/historicalBattles';
 import { tacticalAudio } from '../data/audioSynthesizer';
+import { renderRichHistoricalText, stripHistoricalMarkdown } from '../utils/formatHistoricalText';
 
 interface TimelineControllerProps {
   currentStep: number;
@@ -14,8 +24,40 @@ interface TimelineControllerProps {
 interface ParsedStepMeta {
   month: string;
   year: string;
+  yearNum: number;
   isYearStart: boolean;
   battleCount: number;
+  eraId: string;
+}
+
+interface EraGroup {
+  id: string;
+  label: string;
+  shortLabel: string;
+  startStep: number;
+  endStep: number;
+}
+
+const STEP_SLOT_PX = 54;
+const TRACK_PAD_PX = 28;
+
+function classifyEra(month: string, yearNum: number): { id: string; label: string; shortLabel: string } {
+  if (yearNum < 1939 || (yearNum === 1939 && month !== 'SET')) {
+    return { id: 'prewar', label: 'Prebellico ’36–’39', shortLabel: '’36–’39' };
+  }
+  if ((yearNum === 1939 && month === 'SET') || (yearNum >= 1940 && yearNum <= 1945)) {
+    return { id: 'wwii', label: 'WWII ’39–’45', shortLabel: 'WWII' };
+  }
+  if (yearNum >= 1946 && yearNum <= 1951) {
+    return { id: 'postwar', label: 'Dopoguerra ’47–’51', shortLabel: '’47–’51' };
+  }
+  const decadeStart = Math.floor(yearNum / 10) * 10;
+  const shortDec = String(decadeStart).slice(2);
+  return {
+    id: `dec_${decadeStart}`,
+    label: `Anni ’${shortDec}`,
+    shortLabel: `’${shortDec}s`,
+  };
 }
 
 export const TimelineController: React.FC<TimelineControllerProps> = ({
@@ -25,54 +67,122 @@ export const TimelineController: React.FC<TimelineControllerProps> = ({
   onSelectStep,
 }) => {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
+  const trackWrapperRef = useRef<HTMLDivElement>(null);
   const step = STEPS[currentStep] || STEPS[0];
   const [activeTheater, setActiveTheater] = useState<'all' | 'europe' | 'asia' | 'africa' | 'americas'>('all');
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
   const [hoveredStep, setHoveredStep] = useState<number | null>(null);
+  const [scrollState, setScrollState] = useState<{ left: number; maxScroll: number }>({
+    left: 0,
+    maxScroll: 0,
+  });
 
-  const stepMetaList = useMemo<ParsedStepMeta[]>(() => {
+  const { stepMetaList, eraGroups } = useMemo(() => {
     const counts = new Array<number>(STEPS.length).fill(0);
     for (const b of HISTORICAL_BATTLES) {
       if (b.step >= 0 && b.step < counts.length) counts[b.step] += 1;
     }
 
     let prevYear = '';
-    return STEPS.map((st, idx) => {
+    const eras: EraGroup[] = [];
+    const eraIndexMap = new Map<string, number>();
+
+    const metas: ParsedStepMeta[] = STEPS.map((st, idx) => {
       const parts = st.d.trim().split(/\s+/);
       const month = parts[0] || st.d;
       const year = parts[1] || '';
+      const yearNum = Number.parseInt(year, 10) || 1936;
       const isYearStart = year !== '' && year !== prevYear;
       if (year) prevYear = year;
+
+      const era = classifyEra(month, yearNum);
+      if (!eraIndexMap.has(era.id)) {
+        eraIndexMap.set(era.id, eras.length);
+        eras.push({
+          id: era.id,
+          label: era.label,
+          shortLabel: era.shortLabel,
+          startStep: idx,
+          endStep: idx,
+        });
+      } else {
+        const gIdx = eraIndexMap.get(era.id)!;
+        eras[gIdx].endStep = idx;
+      }
+
       return {
         month,
         year,
+        yearNum,
         isYearStart,
         battleCount: counts[idx],
+        eraId: era.id,
       };
+    });
+
+    return { stepMetaList: metas, eraGroups: eras };
+  }, []);
+
+  const trackWidthPx = Math.max(680, (STEPS.length - 1) * STEP_SLOT_PX + TRACK_PAD_PX * 2);
+
+  const getStepCenterX = useCallback((idx: number) => TRACK_PAD_PX + idx * STEP_SLOT_PX, []);
+
+  const syncScrollMetrics = useCallback(() => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    setScrollState({
+      left: el.scrollLeft,
+      maxScroll: Math.max(0, el.scrollWidth - el.clientWidth),
     });
   }, []);
 
-  // Auto-center active step inside scrollable container on narrow viewports
+  // Auto-center the active step whenever it changes or viewport resizes
   useEffect(() => {
     const container = scrollContainerRef.current;
-    const track = trackRef.current;
-    if (!container || !track) return;
-    if (container.scrollWidth <= container.clientWidth + 4) return;
-    const ratio = STEPS.length > 1 ? currentStep / (STEPS.length - 1) : 0;
-    const targetX = ratio * track.clientWidth - container.clientWidth / 2;
-    container.scrollTo({ left: Math.max(0, targetX), behavior: 'smooth' });
-  }, [currentStep]);
+    if (!container) return;
+    const centerX = getStepCenterX(currentStep);
+    const targetScrollLeft = Math.max(0, Math.min(container.scrollWidth - container.clientWidth, centerX - container.clientWidth / 2));
+    container.scrollTo({ left: targetScrollLeft, behavior: 'smooth' });
+    const timer = window.setTimeout(syncScrollMetrics, 280);
+    return () => window.clearTimeout(timer);
+  }, [currentStep, getStepCenterX, syncScrollMetrics]);
+
+  useEffect(() => {
+    syncScrollMetrics();
+    window.addEventListener('resize', syncScrollMetrics);
+    return () => window.removeEventListener('resize', syncScrollMetrics);
+  }, [syncScrollMetrics]);
 
   const handleTrackPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!trackRef.current) return;
-    const rect = trackRef.current.getBoundingClientRect();
-    const pad = 16;
-    const usableWidth = Math.max(1, rect.width - pad * 2);
-    const t = Math.max(0, Math.min(1, (e.clientX - rect.left - pad) / usableWidth));
+    const container = scrollContainerRef.current;
+    if (!container) return;
+    const rect = container.getBoundingClientRect();
+    const localX = e.clientX - rect.left + container.scrollLeft;
+    const usable = Math.max(1, (STEPS.length - 1) * STEP_SLOT_PX);
+    const t = Math.max(0, Math.min(1, (localX - TRACK_PAD_PX) / usable));
     const s = Math.round(t * (STEPS.length - 1));
     tacticalAudio.playClick();
     onSelectStep(s);
+  };
+
+  const handleTrackWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+    if (container.scrollWidth <= container.clientWidth + 2) return;
+    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (delta !== 0) {
+      e.preventDefault();
+      container.scrollLeft += delta;
+      syncScrollMetrics();
+    }
+  };
+
+  const nudgeScroll = (dir: -1 | 1) => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+    tacticalAudio.playClick();
+    const stepAmount = Math.max(220, Math.round(container.clientWidth * 0.55));
+    container.scrollBy({ left: dir * stepAmount, behavior: 'smooth' });
   };
 
   const getTheaterSummary = () => {
@@ -84,10 +194,26 @@ export const TimelineController: React.FC<TimelineControllerProps> = ({
     return step.desc;
   };
 
-  const progressPct = STEPS.length > 1 ? (currentStep / (STEPS.length - 1)) * 100 : 0;
-  const activeBattles = stepMetaList[currentStep]?.battleCount || 0;
+  const activeMeta = stepMetaList[currentStep];
+  const activeEraId = activeMeta?.eraId;
+  const activeBattles = activeMeta?.battleCount || 0;
+  const activeCenterX = getStepCenterX(currentStep);
+  const trackSpanPx = Math.max(1, (STEPS.length - 1) * STEP_SLOT_PX);
+  const progressPx = Math.max(0, Math.min(trackSpanPx, activeCenterX - TRACK_PAD_PX));
+
   const hoveredStepData = hoveredStep !== null ? STEPS[hoveredStep] : null;
   const hoveredBattles = hoveredStep !== null ? stepMetaList[hoveredStep]?.battleCount || 0 : 0;
+
+  // Compute viewport-accurate X for hover preview card even when rail is scrolled
+  const hoveredLeftPx = useMemo(() => {
+    if (hoveredStep === null) return 0;
+    const wrapperW = trackWrapperRef.current?.clientWidth || 720;
+    const rawX = getStepCenterX(hoveredStep) - scrollState.left;
+    return Math.max(125, Math.min(wrapperW - 125, rawX));
+  }, [hoveredStep, getStepCenterX, scrollState.left]);
+
+  const canScrollLeft = scrollState.left > 6;
+  const canScrollRight = scrollState.maxScroll - scrollState.left > 6;
 
   const renderTheaterChips = () => {
     if (!step.theaterEvents) return null;
@@ -108,10 +234,10 @@ export const TimelineController: React.FC<TimelineControllerProps> = ({
               tacticalAudio.playClick();
               setActiveTheater(key);
             }}
-            className={`px-1.5 py-0.5 border transition-colors ${
+            className={`px-2 py-0.5 border transition-colors ${
               activeTheater === key
                 ? 'bg-[#c9a557] text-black border-[#e8c979] font-bold'
-                : 'border-[#3a3420] text-[#8b9298] hover:text-white bg-black/40'
+                : 'border-[#3a3420] text-[#98a0a8] hover:text-white bg-black/45'
             }`}
           >
             {label}
@@ -122,11 +248,59 @@ export const TimelineController: React.FC<TimelineControllerProps> = ({
   };
 
   return (
-    <div className="absolute left-1/2 bottom-3 -translate-x-1/2 w-[min(1160px,calc(100vw-28px))] z-30 pointer-events-none">
+    <div className="absolute left-1/2 bottom-3 -translate-x-1/2 w-[min(1200px,calc(100vw-28px))] z-30 pointer-events-none">
       <div className="tactical-panel pointer-events-auto px-3 py-2 sm:px-4 sm:py-2.5 shadow-2xl backdrop-blur-md transition-all duration-300">
-        {/* Row 1: Transport Controls & Hierarchical Scrubber */}
-        <div className="flex items-center gap-2.5 sm:gap-3">
-          {/* Play/Pause + Prev/Next */}
+        {/* Top Micro-Row: Quick Era Jump Pills & Step Counter */}
+        <div className="flex items-center justify-between gap-2 pb-1.5 mb-1 border-b border-[#3a3420]/55">
+          <div className="flex items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <span className="hidden md:inline font-mono-tech text-[9.5px] uppercase tracking-[1.4px] text-[#7c848b] mr-1 flex-none">
+              EPOCA
+            </span>
+            {eraGroups.map((era) => {
+              const isEraActive = era.id === activeEraId;
+              const eraStepRange = `${STEPS[era.startStep]?.d} → ${STEPS[era.endStep]?.d}`;
+              return (
+                <button
+                  key={era.id}
+                  type="button"
+                  onClick={() => {
+                    tacticalAudio.playClick();
+                    const target = isEraActive ? currentStep : era.startStep;
+                    if (target !== currentStep) {
+                      onSelectStep(target);
+                    } else if (scrollContainerRef.current) {
+                      const cx = getStepCenterX(currentStep);
+                      scrollContainerRef.current.scrollTo({
+                        left: Math.max(0, cx - scrollContainerRef.current.clientWidth / 2),
+                        behavior: 'smooth',
+                      });
+                    }
+                  }}
+                  title={`${era.label} (${eraStepRange})`}
+                  className={`flex-none px-2 py-[2px] border text-[10px] font-mono-tech tracking-[0.5px] transition-all cursor-pointer ${
+                    isEraActive
+                      ? 'bg-[#c9a557]/20 border-[#e8c979]/85 text-[#f3dc9b] font-semibold shadow-[0_0_8px_rgba(201,165,87,0.22)]'
+                      : 'bg-black/35 border-[#322d1d] text-[#868e95] hover:text-[#e6dcc0] hover:border-[#6a5a2f]'
+                  }`}
+                >
+                  <span className="hidden sm:inline">{era.label}</span>
+                  <span className="sm:hidden">{era.shortLabel}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center gap-2 flex-none font-mono-tech text-[10px] text-[#8b9298]">
+            <span className="hidden lg:inline text-[#6e767d]">SCORRI RUOTA / ERE PER NAVIGARE</span>
+            <span className="px-1.5 py-[1px] bg-black/45 border border-[#3a3420] text-[#c9a557] tracking-wider">
+              FASE {currentStep + 1}/{STEPS.length}
+            </span>
+          </div>
+        </div>
+
+        {/* Row 1: Transport Controls & Zero-Collision Scrollable Chronological Scrubber */}
+        <div className="flex items-center gap-2 sm:gap-2.5">
+          {/* Prev / Play / Next */}
           <div className="flex items-center gap-1 flex-none">
             <button
               onClick={() => {
@@ -136,11 +310,11 @@ export const TimelineController: React.FC<TimelineControllerProps> = ({
                 }
               }}
               disabled={currentStep === 0}
-              title="Fase precedente"
+              title="Fase precedente (Freccia Sinistra)"
               aria-label="Fase precedente"
-              className="w-6 h-9 flex items-center justify-center border border-[#4a3f22] bg-black/50 text-[#c9a557] hover:border-[#e8c979] hover:text-[#e8c979] hover:bg-[#c9a557]/10 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+              className="w-7 h-9 flex items-center justify-center border border-[#4a3f22] bg-black/55 text-[#c9a557] hover:border-[#e8c979] hover:text-[#e8c979] hover:bg-[#c9a557]/12 disabled:opacity-30 disabled:pointer-events-none transition-colors"
             >
-              <ChevronLeft className="w-3.5 h-3.5" />
+              <ChevronLeft className="w-4 h-4" />
             </button>
 
             <button
@@ -150,7 +324,7 @@ export const TimelineController: React.FC<TimelineControllerProps> = ({
               }}
               title={isPlaying ? 'Pausa sequenza storica (Spazio)' : 'Riproduci sequenza storica (Spazio)'}
               aria-label={isPlaying ? 'Pausa' : 'Play'}
-              className="w-9 h-9 flex-none flex items-center justify-center font-oswald text-black bg-gradient-to-b from-[#d8b96d] to-[#9a7c3c] border border-[#efd99a] shadow-md hover:brightness-110 active:scale-95 transition-all"
+              className="w-9 h-9 flex-none flex items-center justify-center font-oswald text-black bg-gradient-to-b from-[#e0c175] to-[#9b7c3a] border border-[#f2dc9f] shadow-md hover:brightness-110 active:scale-95 transition-all"
               style={{
                 clipPath:
                   'polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px)',
@@ -167,22 +341,22 @@ export const TimelineController: React.FC<TimelineControllerProps> = ({
                 }
               }}
               disabled={currentStep === STEPS.length - 1}
-              title="Fase successiva"
+              title="Fase successiva (Freccia Destra)"
               aria-label="Fase successiva"
-              className="w-6 h-9 flex items-center justify-center border border-[#4a3f22] bg-black/50 text-[#c9a557] hover:border-[#e8c979] hover:text-[#e8c979] hover:bg-[#c9a557]/10 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+              className="w-7 h-9 flex items-center justify-center border border-[#4a3f22] bg-black/55 text-[#c9a557] hover:border-[#e8c979] hover:text-[#e8c979] hover:bg-[#c9a557]/12 disabled:opacity-30 disabled:pointer-events-none transition-colors"
             >
-              <ChevronRight className="w-3.5 h-3.5" />
+              <ChevronRight className="w-4 h-4" />
             </button>
           </div>
 
-          {/* Scrollable on compact viewports, spacious single-view on desktop */}
-          <div className="relative flex-1 min-w-0">
-            {/* Floating Hover Preview Pill (above track) */}
+          {/* Spacious Scrollable Scrubber with Viewport Fade & Edge Nudges */}
+          <div ref={trackWrapperRef} className="relative flex-1 min-w-0 flex items-center">
+            {/* Floating Hover Preview Pill accurately aligned over viewport X */}
             {hoveredStep !== null && hoveredStepData && (
               <div
-                className="hidden sm:flex items-center gap-2 absolute -top-9 z-40 pointer-events-none px-2.5 py-1 bg-[#111417]/95 border border-[#c9a557]/70 shadow-lg text-[10.5px] whitespace-nowrap transition-all duration-75"
+                className="hidden sm:flex items-center gap-2 absolute -top-9 z-40 pointer-events-none px-2.5 py-1 bg-[#111417]/95 border border-[#c9a557]/80 shadow-xl text-[10.5px] whitespace-nowrap transition-all duration-75"
                 style={{
-                  left: `${Math.max(8, Math.min(92, (hoveredStep / Math.max(1, STEPS.length - 1)) * 100))}%`,
+                  left: `${hoveredLeftPx}px`,
                   transform: 'translateX(-50%)',
                 }}
               >
@@ -190,44 +364,79 @@ export const TimelineController: React.FC<TimelineControllerProps> = ({
                   {hoveredStepData.d}
                 </span>
                 {hoveredBattles > 0 && (
-                  <span className="font-mono-tech text-[#e06c68] text-[9.5px]">
-                    ⚔{hoveredBattles}
+                  <span className="font-mono-tech text-[#eb7b78] text-[9.5px]">
+                    ⚔ {hoveredBattles}
                   </span>
                 )}
-                <span className="text-[#cfd3d6] truncate max-w-[340px]">
-                  {hoveredStepData.t}
+                <span className="text-[#cfd3d6] truncate max-w-[320px]">
+                  {stripHistoricalMarkdown(hoveredStepData.t)}
                 </span>
               </div>
             )}
 
+            {canScrollLeft && (
+              <button
+                type="button"
+                onClick={() => nudgeScroll(-1)}
+                title="Scorri cronologia a sinistra"
+                aria-label="Scorri cronologia a sinistra"
+                className="hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 z-20 w-5 h-10 items-center justify-center bg-gradient-to-r from-[#14171a] via-[#14171a]/90 to-transparent text-[#c9a557] hover:text-[#fff] transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-3.5 h-3.5" />
+              </button>
+            )}
+
             <div
               ref={scrollContainerRef}
+              onScroll={syncScrollMetrics}
+              onWheel={handleTrackWheel}
               className="w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              style={{
+                maskImage:
+                  canScrollLeft && canScrollRight
+                    ? 'linear-gradient(90deg, transparent 0%, black 3%, black 97%, transparent 100%)'
+                    : canScrollLeft
+                    ? 'linear-gradient(90deg, transparent 0%, black 3%, black 100%)'
+                    : canScrollRight
+                    ? 'linear-gradient(90deg, black 0%, black 97%, transparent 100%)'
+                    : undefined,
+                WebkitMaskImage:
+                  canScrollLeft && canScrollRight
+                    ? 'linear-gradient(90deg, transparent 0%, black 3%, black 97%, transparent 100%)'
+                    : canScrollLeft
+                    ? 'linear-gradient(90deg, transparent 0%, black 3%, black 100%)'
+                    : canScrollRight
+                    ? 'linear-gradient(90deg, black 0%, black 97%, transparent 100%)'
+                    : undefined,
+              }}
             >
               <div
-                ref={trackRef}
                 onPointerDown={handleTrackPointerDown}
                 onPointerLeave={() => setHoveredStep(null)}
-                className="relative w-full min-w-[780px] h-[54px] cursor-pointer touch-none select-none"
+                className="relative h-[58px] cursor-pointer touch-none select-none"
+                style={{ width: `${trackWidthPx}px` }}
               >
                 {/* Background track line */}
-                <div className="absolute left-[16px] right-[16px] top-[24px] h-[2.5px] bg-[#2e2c22]" />
+                <div
+                  className="absolute top-[27px] h-[2.5px] bg-[#2e2c22]"
+                  style={{ left: `${TRACK_PAD_PX}px`, right: `${TRACK_PAD_PX}px` }}
+                />
 
                 {/* Filled gold progress bar */}
                 <div
-                  className="absolute left-[16px] top-[24px] h-[2.5px] bg-gradient-to-r from-[#8a6f33] to-[#e8c979] shadow-[0_0_8px_rgba(201,165,87,0.45)] transition-all duration-300"
+                  className="absolute top-[27px] h-[2.5px] bg-gradient-to-r from-[#8a6f33] to-[#e8c979] shadow-[0_0_8px_rgba(201,165,87,0.45)] transition-all duration-300"
                   style={{
-                    width: `calc(${progressPct}% - ${(progressPct / 100) * 32}px)`,
+                    left: `${TRACK_PAD_PX}px`,
+                    width: `${progressPx}px`,
                   }}
                 />
 
-                {/* Step Ticks */}
+                {/* Step Ticks with Fixed 54px Slots (Zero Collision Guaranteed) */}
                 {STEPS.map((st, i) => {
                   const meta = stepMetaList[i];
                   const isActive = i === currentStep;
                   const isPast = i < currentStep;
-                  const pct = STEPS.length > 1 ? i / (STEPS.length - 1) : 0;
-                  const leftPos = `calc(16px + ${pct * 100}% - ${pct * 32}px)`;
+                  const centerX = getStepCenterX(i);
 
                   return (
                     <button
@@ -240,31 +449,31 @@ export const TimelineController: React.FC<TimelineControllerProps> = ({
                         tacticalAudio.playClick();
                         onSelectStep(i);
                       }}
-                      title={`${st.d} — ${st.t}`}
-                      className="absolute top-[2px] -translate-x-1/2 w-7 h-[50px] bg-transparent border-0 p-0 cursor-pointer group focus:outline-none"
-                      style={{ left: leftPos }}
+                      title={stripHistoricalMarkdown(`${st.d} — ${st.t}`)}
+                      className="absolute top-[2px] -translate-x-1/2 w-[50px] h-[54px] bg-transparent border-0 p-0 cursor-pointer group focus:outline-none"
+                      style={{ left: `${centerX}px` }}
                     >
-                      {/* Year Anchor above the diamond ONLY on first step of each year */}
+                      {/* Year Anchor above track on first step of each year */}
                       {meta.isYearStart && (
                         <>
                           <span
-                            className={`absolute top-0 left-1/2 -translate-x-1/2 text-[9px] font-mono-tech tracking-[0.6px] whitespace-nowrap transition-colors ${
-                              meta.year === stepMetaList[currentStep]?.year
-                                ? 'text-[#e8c979] font-bold'
-                                : 'text-[#8c815c] group-hover:text-[#d8c48c]'
+                            className={`absolute top-[1px] left-1/2 -translate-x-1/2 px-1 py-[0.5px] rounded-[2px] text-[9.5px] font-mono-tech tracking-[0.6px] whitespace-nowrap transition-colors ${
+                              meta.year === activeMeta?.year
+                                ? 'bg-[#c9a557]/20 text-[#f3dc9b] font-bold border border-[#c9a557]/55'
+                                : 'text-[#9d9066] group-hover:text-[#e8d5a1]'
                             }`}
                           >
                             {meta.year}
                           </span>
-                          <span className="absolute top-[13px] left-1/2 -translate-x-1/2 w-px h-[5px] bg-[#6a5a2f]/80" />
+                          <span className="absolute top-[17px] left-1/2 -translate-x-1/2 w-px h-[5px] bg-[#6a5a2f]/80" />
                         </>
                       )}
 
-                      {/* Diamond Node centered on track y=25px */}
+                      {/* Diamond Node centered on track y=28px */}
                       <i
-                        className={`block mx-auto mt-[18px] rotate-45 transition-all duration-200 border ${
+                        className={`block mx-auto mt-[21px] rotate-45 transition-all duration-200 border ${
                           isActive
-                            ? 'w-3 h-3 border-[#e8c979] bg-[#e8c979] shadow-[0_0_10px_#e8c979] scale-110'
+                            ? 'w-3 h-3 border-[#f5dfa1] bg-[#e8c979] shadow-[0_0_10px_#e8c979] scale-115'
                             : meta.isYearStart
                             ? `w-2.5 h-2.5 border-[#8a7440] ${
                                 isPast ? 'bg-[#9a7c3c]' : 'bg-[#2a271c] group-hover:bg-[#7d6837]'
@@ -275,14 +484,14 @@ export const TimelineController: React.FC<TimelineControllerProps> = ({
                         }`}
                       />
 
-                      {/* Compact Month Label below the diamond (never collides horizontally) */}
+                      {/* Month Label cleanly spaced below */}
                       <span
-                        className={`absolute top-[36px] left-1/2 -translate-x-1/2 text-[9.5px] font-mono-tech tracking-[0.4px] whitespace-nowrap transition-colors ${
+                        className={`absolute top-[39px] left-1/2 -translate-x-1/2 text-[9.5px] font-mono-tech tracking-[0.5px] whitespace-nowrap transition-colors ${
                           isActive
-                            ? 'text-[#e8c979] font-bold'
+                            ? 'text-[#f3dc9b] font-bold'
                             : meta.isYearStart
-                            ? 'text-[#aeb5bb] group-hover:text-white'
-                            : 'text-[#737b82] group-hover:text-[#cfd3d6]'
+                            ? 'text-[#b5bcc2] group-hover:text-white'
+                            : 'text-[#7b838a] group-hover:text-[#cfd3d6]'
                         }`}
                       >
                         {meta.month}
@@ -293,19 +502,29 @@ export const TimelineController: React.FC<TimelineControllerProps> = ({
 
                 {/* Outer Active Diamond Halo */}
                 <div
-                  className="absolute top-[13px] w-6 h-6 pointer-events-none -translate-x-1/2 transition-all duration-300"
-                  style={{
-                    left: `calc(16px + ${progressPct}% - ${(progressPct / 100) * 32}px)`,
-                  }}
+                  className="absolute top-[16px] w-6 h-6 pointer-events-none -translate-x-1/2 transition-all duration-300"
+                  style={{ left: `${activeCenterX}px` }}
                 >
                   <i className="block w-4 h-4 mx-auto mt-1 border border-[#e8c979]/90 rotate-45 shadow-[0_0_12px_rgba(201,165,87,0.55)]" />
                 </div>
               </div>
             </div>
+
+            {canScrollRight && (
+              <button
+                type="button"
+                onClick={() => nudgeScroll(1)}
+                title="Scorri cronologia a destra"
+                aria-label="Scorri cronologia a destra"
+                className="hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 z-20 w-5 h-10 items-center justify-center bg-gradient-to-l from-[#14171a] via-[#14171a]/90 to-transparent text-[#c9a557] hover:text-[#fff] transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            )}
           </div>
         </div>
 
-        {/* Row 2: Clean Event Briefing Header & Unified Dossier Toggle */}
+        {/* Row 2: Event Briefing Header & Unified Dossier Toggle */}
         <div className="mt-1.5 pt-1.5 border-t border-[#3a3420]/60 flex flex-col gap-1">
           <div className="flex items-center justify-between gap-2.5">
             <div
@@ -316,39 +535,37 @@ export const TimelineController: React.FC<TimelineControllerProps> = ({
               title="Clicca per espandere/comprimere il dossier storico completo"
               className="flex items-center gap-2 min-w-0 flex-1 cursor-pointer group"
             >
-              <span className="flex-none px-1.5 py-0.5 bg-[#c9a557]/15 border border-[#c9a557]/45 font-oswald font-bold text-[11px] sm:text-xs text-[#e8c979] tracking-[1.3px]">
+              <span className="flex-none px-2 py-0.5 bg-[#c9a557]/18 border border-[#c9a557]/55 font-oswald font-bold text-[11.5px] sm:text-xs text-[#f2da96] tracking-[1.4px]">
                 {step.d}
               </span>
 
               {activeBattles > 0 && (
                 <span
                   title={`${activeBattles} focolai/operazioni attive in questa fase`}
-                  className="hidden sm:inline-flex flex-none items-center gap-1 px-1.5 py-0.5 bg-[#8f2424]/20 border border-[#d9534f]/40 text-[#eb7b78] font-mono-tech text-[10px]"
+                  className="hidden sm:inline-flex flex-none items-center gap-1 px-1.5 py-0.5 bg-[#8f2424]/25 border border-[#d9534f]/45 text-[#ef8582] font-mono-tech text-[10px]"
                 >
                   <Swords className="w-2.5 h-2.5" />
                   <span>{activeBattles}</span>
                 </span>
               )}
 
-              <span className="font-oswald font-medium text-[12px] sm:text-[13px] text-[#e8dcc0] group-hover:text-white tracking-[0.6px] uppercase truncate transition-colors">
-                {step.t}
+              <span className="font-oswald font-medium text-[12.5px] sm:text-[13.5px] text-[#eee3c8] group-hover:text-white tracking-[0.65px] uppercase truncate transition-colors">
+                {renderRichHistoricalText(step.t)}
               </span>
             </div>
 
             <div className="flex items-center gap-1.5 flex-none">
-              {/* Theater Filter Chips (Only in Expanded Mode) */}
               {step.theaterEvents && isExpanded && (
                 <div className="hidden md:flex">{renderTheaterChips()}</div>
               )}
 
-              {/* Unified Dossier Toggle Button */}
               <button
                 onClick={() => {
                   tacticalAudio.playClick();
                   setIsExpanded((prev) => !prev);
                 }}
                 title={isExpanded ? 'Riduci dossier per massimizzare la mappa' : 'Espandi dossier storico completo'}
-                className="flex items-center gap-1.5 px-2.5 py-0.5 border border-[#6a5a2f]/80 hover:border-[#e8c979] bg-black/55 hover:bg-[#c9a557]/15 text-[#e8c979] font-mono-tech text-[10px] transition-all"
+                className="flex items-center gap-1.5 px-2.5 py-0.5 border border-[#6a5a2f]/85 hover:border-[#e8c979] bg-black/55 hover:bg-[#c9a557]/15 text-[#e8c979] font-mono-tech text-[10px] transition-all cursor-pointer"
               >
                 <BookOpen className="w-3 h-3 text-[#e8c979]" />
                 <span className="font-semibold tracking-wider">{isExpanded ? 'COMPRIMI' : 'DOSSIER'}</span>
@@ -357,7 +574,7 @@ export const TimelineController: React.FC<TimelineControllerProps> = ({
             </div>
           </div>
 
-          {/* Collapsed Headline Summary (clean single clickable line, zero duplicate button) */}
+          {/* Collapsed Headline Summary with styled inline tags */}
           {!isExpanded && step.headline && (
             <div
               onClick={() => {
@@ -365,25 +582,26 @@ export const TimelineController: React.FC<TimelineControllerProps> = ({
                 setIsExpanded(true);
               }}
               title="Clicca per aprire il briefing storico completo"
-              className="text-[11px] text-[#8d969d] hover:text-[#cfd3d6] truncate italic font-sans cursor-pointer transition-colors pl-0.5"
+              className="text-[11px] text-[#a5aeb5] hover:text-[#d8dde1] truncate font-sans cursor-pointer transition-colors pl-0.5 leading-snug"
             >
-              ▸ {step.headline}
+              <span className="text-[#c9a557] mr-1">▸</span>
+              {renderRichHistoricalText(step.headline)}
             </div>
           )}
 
           {/* Expanded State: Scrollable Tactical Briefing */}
           {isExpanded && (
-            <div className="mt-0.5 flex flex-col gap-1.5 transition-all">
+            <div className="mt-1 flex flex-col gap-1.5 transition-all">
               {step.theaterEvents && (
                 <div className="flex md:hidden">{renderTheaterChips()}</div>
               )}
               {step.headline && activeTheater === 'all' && (
-                <div className="text-[10.5px] sm:text-[11px] font-mono-tech text-[#e8c979] font-medium tracking-wide">
-                  ▸ {step.headline}
+                <div className="text-[10.5px] sm:text-[11px] font-mono-tech text-[#e8c979] font-medium tracking-wide leading-snug">
+                  ▸ {renderRichHistoricalText(step.headline)}
                 </div>
               )}
-              <div className="max-h-[95px] sm:max-h-[115px] overflow-y-auto pr-2 text-[11px] sm:text-[11.5px] text-[#cfd3d6] leading-relaxed border-l-2 border-[#c9a557]/55 pl-2.5 py-1 bg-black/40 select-text shadow-inner">
-                {getTheaterSummary()}
+              <div className="max-h-[115px] sm:max-h-[130px] overflow-y-auto pr-2 text-[11.5px] sm:text-[12px] text-[#d5d9dc] leading-relaxed border-l-2 border-[#c9a557]/60 pl-2.5 py-1.5 bg-black/45 select-text shadow-inner">
+                {renderRichHistoricalText(getTheaterSummary())}
               </div>
             </div>
           )}

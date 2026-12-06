@@ -1,9 +1,9 @@
 @echo off
-title Push su GitHub - PATH TO WWII
+title Push su GitHub - SCACCHIERE GLOBALE
 cd /d "%~dp0"
 
 echo ========================================================
-echo   PUSH SU GITHUB - SCACCHIERE GLOBALE
+echo   PUSH SU GITHUB - SCACCHIERE GLOBALE (1936-1973)
 echo   Repository: https://github.com/Giovanni992102/path-to-wwii-scacchiere-globale.git
 echo   Branch: main
 echo ========================================================

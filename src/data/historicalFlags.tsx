@@ -138,6 +138,7 @@ import { FLAGS_1936 } from './flags/flags1936';
 import { canonicalizeOwnerCode } from './owners';
 import { PNG_PROVINCES_META } from './papuaNewGuineaProvinces';
 import { FRENCH_INDOCHINA_PROVINCES_META } from './frenchIndochinaProvinces';
+import { UK_PROVINCES_META } from './ukProvinces';
 
 import {
 
@@ -488,71 +489,33 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
 
 
-  // STATI UNITI D'AMERICA — Bandiera a 48 Stelle (1912-1959)
+  // STATI UNITI D'AMERICA — Bandiera a 48 Stelle (1912–3 Lug 1959) · 49 Stelle (4 Lug 1959–3 Lug 1960) · 50 Stelle (dal 4 Lug 1960)
 
-  USA: () =>
-
-    svgWrap(`
-
-      <rect width="600" height="400" fill="#ffffff"/>
-
-      <g fill="#b22234">
-
-        <rect y="0" width="600" height="30.7"/>
-
-        <rect y="61.5" width="600" height="30.7"/>
-
-        <rect y="123" width="600" height="30.7"/>
-
-        <rect y="184.6" width="600" height="30.7"/>
-
-        <rect y="246" width="600" height="30.7"/>
-
-        <rect y="307.6" width="600" height="30.7"/>
-
-        <rect y="369.2" width="600" height="30.7"/>
-
-      </g>
-
-      <!-- Cantone Blu -->
-
-      <rect width="250" height="215" fill="#3c3b6e"/>
-
-      <!-- Griglia micro-stelle -->
-
-      <g fill="#ffffff" transform="scale(0.85) translate(8, 6)">
-
-        ${Array.from({ length: 6 })
-
-          .map((_, row) =>
-
-            Array.from({ length: 8 })
-
-              .map(
-
-                (__, col) =>
-
-                  `<circle cx="${18 + col * 34}" cy="${18 + row * 38}" r="4.5"/>`
-
-              )
-
-              .join('')
-
-          )
-
-          .join('')}
-
-      </g>
-
-    `),
+  USA: (step?: number) => {
+    const s = step ?? 0;
+    if (s >= 37) {
+      return officialSvgFlag('USA_50_1960', "Stati Uniti d'America — Bandiera a 50 Stelle (4 Luglio 1960+)");
+    }
+    if (s >= 36) {
+      return officialSvgFlag(
+        'USA_49_1959',
+        "Stati Uniti d'America — Bandiera a 49 Stelle (4 Lug 1959 – 3 Lug 1960 · EO 10834 50 Stelle promulgato 21 Ago 1959)"
+      );
+    }
+    return officialSvgFlag('USA_48', "Stati Uniti d'America — Bandiera a 48 Stelle (4 Luglio 1912 – 3 Luglio 1959)");
+  },
 
 
 
-  // REPUBBLICA FRANCESE — Terza Repubblica (Tricolore)
-
-  FRA: () => officialSvgFlag('FRA_1870', 'Repubblica Francese (Tricolore 1870–1940 / 1944–1976)'),
-
-
+  // REPUBBLICA FRANCESE — Terza Repubblica (1870–Giu 1940), Francia Combattente / CFLN (Nov 1942–Ago 1944), GPRF & Quarta/Quinta Repubblica (dal 26 Ago 1944)
+  FRA: (step?: number) => {
+    const s = typeof step === 'number' ? step : 0;
+    if (s >= 11 && s <= 15) {
+      return officialSvgFlag('FFL_1940', 'Francia Combattente / CFLN — Algeri (8 Nov 1942 – 25 Ago 1944 · Croix de Lorraine)');
+    }
+    return officialSvgFlag('FRA_1870', 'Repubblica Francese (Tricolore 1870–1940 / 1944–1976)');
+  },
+  FRA_FIGHTING_CFLN: () => officialSvgFlag('FFL_1940', 'Francia Combattente / CFLN (Croix de Lorraine, Nov 1942 – Ago 1944)'),
 
   // STATO FRANCESE / VICHY (1940-1944) — Bandiera ufficiale fornita dall'utente (1024x682)
 
@@ -568,36 +531,14 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
 
 
-  // FRANCIA LIBERA (AFRICA / DE GAULLE, 1940-1944) — Tricolore con Croce di Lorena (dal 26 ago 1944 GPRF Tricolore repubblicano)
+  // FRANCIA LIBERA (AFRICA / DE GAULLE, 1940-1944) — File ufficiale Wikimedia Commons con Croce di Lorena (dal 26 ago 1944 GPRF Tricolore repubblicano)
 
   FFL_AEF: (step?: number) => {
-
     const s = typeof step === 'number' ? step : 7;
-
     if (s >= 16) {
-
       return officialSvgFlag('FRA_1870', 'GPRF / Repubblica Francese');
-
     }
-
-    return svgWrap(`
-
-      <rect width="200" height="400" fill="#002395"/>
-
-      <rect x="200" width="200" height="400" fill="#ffffff"/>
-
-      <rect x="400" width="200" height="400" fill="#ed2939"/>
-
-      <!-- Croce di Lorena Rossa -->
-
-      <rect x="292" y="100" width="16" height="200" fill="#ce2b37"/>
-
-      <rect x="260" y="140" width="80" height="16" fill="#ce2b37"/>
-
-      <rect x="250" y="195" width="100" height="16" fill="#ce2b37"/>
-
-    `);
-
+    return officialSvgFlag('FFL_1940', 'Francia Libera — Forces Françaises Libres (Croix de Lorraine · 1940–1944)');
   },
 
 
@@ -865,9 +806,13 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
     );
   },
 
-  // REGNO DI ROMANIA (fino al 29 dic 1947) & REPUBBLICA POPOLARE ROMENA (RPR dal 30 dic 1947 — Step >= 20; Costituzione 13 apr 1948 — Step >= 21; Costituzione 24 set 1952 — Step >= 29)
+  // REGNO DI ROMANIA (fino al 29 dic 1947) -> RPR (30 dic 1947 / 13 apr 1948 / 24 set 1952) -> RSR (Costituzione 21 ago 1965 — Step >= 42)
   ROM: (step?: number) => {
     const s = typeof step === 'number' ? step : 0;
+    if (s >= 42) {
+      // Costituzione RSR del 21 Agosto 1965: Repubblica Socialista di Romania (Wikimedia Commons Flag_of_Romania_(1965–1989).svg)
+      return officialSvgFlag('ROM_1965', 'Repubblica Socialista di Romania — RSR (Costituzione 21 Agosto 1965)');
+    }
     if (s >= 29) {
       // Costituzione RPR del 24 Settembre 1952: Tricolore romeno con stemma socialista del 1948 sormontato dalla stella rossa a cinque punte bordata d'oro (Wikimedia Commons Flag_of_Romania_(1952–1965).svg)
       return officialSvgFlag('ROM_1952');
@@ -885,10 +830,18 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
       '0 0 1024 682'
     );
   },
+  ROM_1965: () => officialSvgFlag('ROM_1965', 'Repubblica Socialista di Romania — RSR (Costituzione 21 Agosto 1965)'),
 
-  // ZARATO DI BULGARIA & REPUBBLICA POPOLARE DI BULGARIA (Costituzione Dimitrov 4 dic 1947)
+  // ZARATO DI BULGARIA & REPUBBLICA POPOLARE DI BULGARIA (Costituzione Dimitrov 4 dic 1947; Revisione 1967–1971; Costituzione 18 mag 1971 — Step >= 48)
   BUL: (step?: number) => {
     const s = typeof step === 'number' ? step : 0;
+    if (s >= 48) {
+      return officialSvgFlag('BUL_1971', 'Repubblica Popolare di Bulgaria (Costituzione 18 Maggio 1971 · Nastro 681–1944)');
+    }
+    if (s >= 44) {
+      // Revisione dello stemma NRB del 1967–1971 (Wikimedia Commons Flag_of_Bulgaria_(1967–1971).svg)
+      return officialSvgFlag('BUL_1967', 'Repubblica Popolare di Bulgaria (Revisione Araldica 1967–1971)');
+    }
     if (s >= 20) {
       // Costituzione Dimitrov del 4 Dicembre 1947 (Art. 96): File ufficiale Wikimedia Commons NRB
       return officialSvgFlag('BUL_1947');
@@ -898,16 +851,26 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
       '0 0 1024 614'
     );
   },
+  BUL_1967: () => officialSvgFlag('BUL_1967', 'Repubblica Popolare di Bulgaria (Revisione Araldica 1967–1971)'),
+  BUL_1971: () => officialSvgFlag('BUL_1971', 'Repubblica Popolare di Bulgaria (Costituzione 18 Maggio 1971 · Nastro 681–1944)'),
 
   // FINLANDIA — Bandiera di Stato ufficiale con stemma del leone (Wikimedia Commons)
   FIN: () => officialSvgFlag('FIN_STATE'),
 
-  // REGNO DI GRECIA — Croce bianca su campo blu con corona reale ellenica dorata
-  GRE: () =>
-    svgWrap(
+  // REGNO DI GRECIA — Croce bianca su campo blu con corona reale ellenica dorata (1935–1970) & Bandiera Giunta dei Colonnelli (dal 18 Ago 1970)
+  GRE: (step?: number) => {
+    if (step !== undefined && step >= 50) {
+      return officialSvgFlag('GRE_1970', 'Repubblica Ellenica — Giunta Militare (Decreto 48/1970 · 1° Giu 1973 – 7 Giu 1975)');
+    }
+    if (step !== undefined && step >= 47) {
+      return officialSvgFlag('GRE_1970', 'Regno di Grecia — Giunta dei Colonnelli (18 Ago 1970 – 1975)');
+    }
+    return svgWrap(
       `<image href="${GRE_FLAG_DATA_URL}" xlink:href="${GRE_FLAG_DATA_URL}" width="1024" height="682" preserveAspectRatio="none" />`,
       '0 0 1024 682'
-    ),
+    );
+  },
+  GRE_1970: () => officialSvgFlag('GRE_1970', 'Grecia — Giunta Militare (Decreto 48/1970 · 18 Ago 1970 – 7 Giu 1975)'),
   // ESERCITO DEMOCRATICO DI GRECIA (DSE 1946–49) & EAM-ELAS (1942–45)
   DSE: (step?: number) => {
     const s = typeof step === 'number' ? step : 19;
@@ -934,6 +897,39 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   EAST_SUMATRA: () => HISTORICAL_FLAGS['NST'](),
 
+  // MOVIMIENTO 26 DE JULIO / ESERCITO RIBELLE CUBANO (2 Dic 1956 – 1° Gen 1959: Wikimedia Commons File:M-26-7.svg)
+  M26_7: () => officialSvgFlag('M26_7_1956', 'Movimiento 26 de Julio — Ejército Rebelde (Cuba 1956–1958)'),
+  M_26_7: () => HISTORICAL_FLAGS['M26_7'](),
+  M267: () => HISTORICAL_FLAGS['M26_7'](),
+  EJERCITO_REBELDE: () => HISTORICAL_FLAGS['M26_7'](),
+  MOVIMIENTO_26_DE_JULIO: () => HISTORICAL_FLAGS['M26_7'](),
+
+  // NAZIONI COSTITUTIVE REGNO UNITO & DIPENDENZE DELLA CORONA (Wikimedia Commons verbatim)
+  UK_SCOTLAND: () => officialSvgFlag('UK_SCOTLAND', 'Scozia — Saltire di Sant\'Andrea'),
+  UK_ENGLAND: () => officialSvgFlag('UK_ENGLAND', 'Inghilterra — Croce di San Giorgio'),
+  UK_WALES_1807: () => officialSvgFlag('UK_WALES_1807', 'Galles — Y Ddraig Goch (1807–1953)'),
+  UK_WALES_1953: () => officialSvgFlag('UK_WALES_1953', 'Galles — Stendardo Reale Aumentato (1953–1959)'),
+  UK_WALES_1959: () => officialSvgFlag('UK_WALES_1959', 'Galles — Y Ddraig Goch Moderno (dal 23 Feb 1959)'),
+  UK_NI_1924: () => officialSvgFlag('UK_NI_1924', 'Irlanda del Nord — Ulster Banner con Corona Tudor (1924–1953)'),
+  UK_NI_1953: () => officialSvgFlag('UK_NI_1953', 'Irlanda del Nord — Ulster Banner con Corona di Sant\'Edoardo (1953–1972)'),
+  UK_IOM: () => officialSvgFlag('UK_IOM', 'Isola di Man — Triskelion (Dipendenza della Corona)'),
+  UK_GG_1936: () => officialSvgFlag('UK_GG_1936', 'Baliato di Guernsey — Croce di San Giorgio (1936–1985)'),
+  UK_JE_PRE81: () => officialSvgFlag('UK_JE_PRE81', 'Baliato di Jersey — Croce di Sant\'Andrea pre-1981'),
+
+  // TERRITORI ESTERNI & NON INCORPORATI USA (Wikimedia Commons verbatim)
+  US_ALASKA_1927: () => officialSvgFlag('US_ALASKA_1927', 'Territory of Alaska (Bandiera Ufficiale 1927–1959)'),
+  US_HAWAII: () => officialSvgFlag('US_HAWAII', 'Territory of Hawaii — Ka Hae Hawaiʻi (1898–1959)'),
+  US_GUAM_1948: () => officialSvgFlag('US_GUAM_1948', 'Guam — Bandiera Ufficiale Territoriale (dal 9 Feb 1948)'),
+  US_PCZ_1915: () => officialSvgFlag('US_PCZ_1915', 'Panama Canal Zone (1915–1979)'),
+  US_VI_1921: () => officialSvgFlag('US_VI_1921', 'Isole Vergini Statunitensi (dal 1921)'),
+
+  // REPUBBLICHE COSTITUTIVE DELLA JUGOSLAVIA FNRJ (1946/47–1990/92, Wikimedia Commons verbatim)
+  YUG_SLO_1947: () => officialSvgFlag('YUG_SLO_1947', 'NR Slovenija — Repubblica Popolare di Slovenia (dal 16 Gen 1947)'),
+  YUG_CRO_1947: () => officialSvgFlag('YUG_CRO_1947', 'NR Hrvatska — Repubblica Popolare di Croazia (dal 18 Gen 1947)'),
+  YUG_BIH_1946: () => officialSvgFlag('YUG_BIH_1946', 'NR Bosna i Hercegovina — Repubblica Popolare di Bosnia ed Erzegovina (dal 31 Dic 1946)'),
+  YUG_MNE_SRB_1947: () => officialSvgFlag('YUG_MNE_SRB_1947', 'NR Crna Gora / NR Srbija — Repubblica Popolare (1946/47)'),
+  YUG_MKD_1946: () => officialSvgFlag('YUG_MKD_1946', 'NR Makedonija — Repubblica Popolare di Macedonia (dal 31 Dic 1946)'),
+
   // UNIONE DELLA BIRMANIA (4 gennaio 1948 – 1974: file ufficiale Wikimedia Commons Flag_of_Burma_(1948–1974).svg)
   BUR: () => officialSvgFlag('BUR_1948'),
   BURMA: () => HISTORICAL_FLAGS['BUR'](),
@@ -942,8 +938,14 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   UNION_OF_BURMA: () => HISTORICAL_FLAGS['BUR'](),
   MYANMAR: () => HISTORICAL_FLAGS['BUR'](),
 
-  // DOMINION DI CEYLON (4 feb 1948 – 1 mar 1951: CEY_1948; dal 2 mar 1951: CEY_1951 con bande verde #00534E e zafferano #EB7400 — Wikimedia Commons)
-  CEY: (s) => (s !== undefined && s >= 27 ? officialSvgFlag('CEY_1951') : officialSvgFlag('CEY_1948')),
+  // DOMINION DI CEYLON -> REPUBBLICA DELLO SRI LANKA (4 feb 1948 – 1 mar 1951: CEY_1948; 2 mar 1951 – 21 mag 1972: CEY_1951; dal 22 mag 1972: LKA_1972 con 4 foglie Bo)
+  CEY: (s) =>
+    s !== undefined && s >= 49
+      ? officialSvgFlag('LKA_1972', 'Repubblica dello Sri Lanka — Bandiera Repubblicana con Quattro Foglie Bo (22 Maggio 1972)')
+      : s !== undefined && s >= 27
+      ? officialSvgFlag('CEY_1951')
+      : officialSvgFlag('CEY_1948'),
+  LKA_1972: () => officialSvgFlag('LKA_1972', 'Repubblica dello Sri Lanka (22 Maggio 1972)'),
   CEYLON: (s) => HISTORICAL_FLAGS['CEY'](s),
   DOMINION_OF_CEYLON: (s) => HISTORICAL_FLAGS['CEY'](s),
   DOMINION_DI_CEYLON: (s) => HISTORICAL_FLAGS['CEY'](s),
@@ -973,12 +975,30 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   STATE_OF_MADURA: () => HISTORICAL_FLAGS['MAD'](),
   STATO_DI_MADURA: () => HISTORICAL_FLAGS['MAD'](),
 
-  // FEDERAZIONE DELLA MALESIA (1° feb 1948 – mag 1950: 4 bande con tigre; dal 26 mag 1950: 11 strisce e stella a 11 punte)
+  // FEDERATED MALAY STATES (1895–1946) -> FEDERAZIONE DELLA MALESIA (1948–15 set 1963) -> FEDERAZIONE DELLA MALAYSIA (16 set 1963+: 14 strisce & stella 14 punte)
   MAL: (step?: number) => {
     const s = typeof step === 'number' ? step : 21;
+    if (s < 19) {
+      return officialSvgFlag('FMS_1895', 'Federated Malay States — Bandiera Federale (1895–1946)');
+    }
+    if (s >= 40) {
+      return officialSvgFlag(
+        'MYS_1963',
+        'Federazione della Malaysia — Jalur Gemilang (14 Strisce & Stella a 14 Punte · 16 Settembre 1963)'
+      );
+    }
     return officialSvgFlag(s >= 25 ? 'MAL_FED_1950' : 'MAL_FED_1948');
   },
+  MYS_1963: () =>
+    officialSvgFlag(
+      'MYS_1963',
+      'Federazione della Malaysia — Jalur Gemilang (14 Strisce & Stella a 14 Punte · 16 Settembre 1963)'
+    ),
+  MYS: (s?: number) => HISTORICAL_FLAGS['MAL'](s),
   FOM: (s?: number) => HISTORICAL_FLAGS['MAL'](s),
+  MALAYSIA: (s?: number) => HISTORICAL_FLAGS['MAL'](s),
+  FEDERATION_OF_MALAYSIA: (s?: number) => HISTORICAL_FLAGS['MAL'](s),
+  FEDERAZIONE_DELLA_MALAYSIA: (s?: number) => HISTORICAL_FLAGS['MAL'](s),
   FEDERATION_OF_MALAYA: (s?: number) => HISTORICAL_FLAGS['MAL'](s),
   FEDERAZIONE_DELLA_MALESIA: (s?: number) => HISTORICAL_FLAGS['MAL'](s),
   PERSEKUTUAN_TANAH_MELAYU: (s?: number) => HISTORICAL_FLAGS['MAL'](s),
@@ -1043,13 +1063,29 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   VIE_1955: () => officialSvgFlag('VIE_1955', 'Repubblica Democratica del Vietnam (Riforma Stella 30 Novembre 1955)'),
   DRV_1955: () => HISTORICAL_FLAGS['VIE_1955'](),
 
-  // REPUBBLICA DEMOCRATICA TEDESCA — GERMANIA EST (7 ottobre 1949: Costituzione RDT — file ufficiale Wikimedia Commons Flag_of_Germany.svg, tricolore nero-rosso-oro senza emblema 1949–1959)
-  DDR: () => officialSvgFlag('DDR_1949'),
-  RDT: () => HISTORICAL_FLAGS['DDR'](),
-  GDR: () => HISTORICAL_FLAGS['DDR'](),
-  EAST_GERMANY: () => HISTORICAL_FLAGS['DDR'](),
-  GERMANIA_EST: () => HISTORICAL_FLAGS['DDR'](),
-  DEUTSCHE_DEMOKRATISCHE_REPUBLIK: () => HISTORICAL_FLAGS['DDR'](),
+  // REPUBBLICA DEMOCRATICA TEDESCA — GERMANIA EST:
+  // • 7 ottobre 1949 – 30 settembre 1959: Flag_of_Germany.svg (tricolore nero-rosso-oro senza emblema)
+  // • 1° ottobre 1959 – 2 ottobre 1990 (Step >= 36): Flag_of_East_Germany.svg (tricolore con stemma Martello, Compasso e Corona di Spighe)
+  DDR: (step?: number) =>
+    typeof step === 'number' && step >= 36
+      ? officialSvgFlag(
+          'DDR_1959',
+          'Repubblica Democratica Tedesca — RDT / DDR (1° Ottobre 1959 – 2 Ottobre 1990 · Stemma Hammer, Zirkel und Ährenkranz)'
+        )
+      : officialSvgFlag(
+          'DDR_1949',
+          'Repubblica Democratica Tedesca — RDT / DDR (7 Ottobre 1949 – 30 Settembre 1959 · Tricolore senza emblema)'
+        ),
+  DDR_1959: () =>
+    officialSvgFlag(
+      'DDR_1959',
+      'Repubblica Democratica Tedesca — RDT / DDR (1° Ottobre 1959 – 2 Ottobre 1990 · Stemma Hammer, Zirkel und Ährenkranz)'
+    ),
+  RDT: (step?: number) => HISTORICAL_FLAGS['DDR'](step),
+  GDR: (step?: number) => HISTORICAL_FLAGS['DDR'](step),
+  EAST_GERMANY: (step?: number) => HISTORICAL_FLAGS['DDR'](step),
+  GERMANIA_EST: (step?: number) => HISTORICAL_FLAGS['DDR'](step),
+  DEUTSCHE_DEMOKRATISCHE_REPUBLIK: (step?: number) => HISTORICAL_FLAGS['DDR'](step),
 
   // REGNO DEL LAOS — STATO ASSOCIATO NELL'UNIONE FRANCESE (19 luglio 1949: file ufficiale Wikimedia Commons Flag_of_Laos_(1952–1975).svg)
   LAO: () => officialSvgFlag('LAO_1949'),
@@ -1057,12 +1093,21 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   KINGDOM_OF_LAOS: () => HISTORICAL_FLAGS['LAO'](),
   REGNO_DEL_LAOS: () => HISTORICAL_FLAGS['LAO'](),
 
-  // REGNO DI CAMBOGIA — STATO ASSOCIATO NELL'UNIONE FRANCESE (8 novembre 1949: file ufficiale Wikimedia Commons Flag_of_Cambodia.svg)
-  CAM: () => officialSvgFlag('CAM_1949'),
-  KHM: () => HISTORICAL_FLAGS['CAM'](),
-  CAMBODIA: () => HISTORICAL_FLAGS['CAM'](),
-  CAMBOGIA: () => HISTORICAL_FLAGS['CAM'](),
-  KINGDOM_OF_CAMBODIA: () => HISTORICAL_FLAGS['CAM'](),
+  // REGNO DI CAMBOGIA (1949–1970) -> REPUBBLICA KHMER (dal 9 Ottobre 1970: Flag_of_the_Khmer_Republic.svg)
+  CAM_1970: () =>
+    officialSvgFlag('CAM_1970', 'Repubblica Khmer — Cambogia (9 Ottobre 1970 – 1975 · Cantone Rosso & Tre Stelle)'),
+  CAM: (step?: number) =>
+    step !== undefined && step >= 47
+      ? officialSvgFlag('CAM_1970', 'Repubblica Khmer — Cambogia (9 Ottobre 1970 – 1975)')
+      : officialSvgFlag('CAM_1949'),
+  KHM: (step?: number) => HISTORICAL_FLAGS['CAM'](step),
+  CAMBODIA: (step?: number) => HISTORICAL_FLAGS['CAM'](step),
+  CAMBOGIA: (step?: number) => HISTORICAL_FLAGS['CAM'](step),
+  KINGDOM_OF_CAMBODIA: (step?: number) => HISTORICAL_FLAGS['CAM'](step),
+  KHMER_REPUBLIC: () => HISTORICAL_FLAGS['CAM_1970'](),
+  GRUNK_1970: () =>
+    officialSvgFlag('CAM_1949', "GRUNK / Khmer Rossi — Governo Reale d'Unione Nazionale della Kampuchea (1970)"),
+  GRUNK: () => HISTORICAL_FLAGS['GRUNK_1970'](),
 
   // STATI UNITI D'INDONESIA (27 dicembre 1949: Republik Indonesia Serikat - RIS)
   RIS: () => officialSvgFlag('RIS_1949'),
@@ -1081,14 +1126,28 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   NIT: () => officialSvgFlag('NIT_1946'),
   NEGARA_INDONESIA_TIMUR: () => HISTORICAL_FLAGS['NIT'](),
 
-  // REGNO UNITO DI LIBIA (Indipendenza 24 dicembre 1951 – 1969: file ufficiale Wikimedia Commons Flag_of_Libya_(1951–1969).svg)
-  LBY: () => officialSvgFlag('LBY_1951', 'Regno Unito di Libia (24 Dicembre 1951)'),
-  LIBYA: () => HISTORICAL_FLAGS['LBY'](),
-  LIBIA: () => HISTORICAL_FLAGS['LBY'](),
-  UNITED_KINGDOM_OF_LIBYA: () => HISTORICAL_FLAGS['LBY'](),
-  REGNO_UNITO_DI_LIBIA: () => HISTORICAL_FLAGS['LBY'](),
-  KINGDOM_OF_LIBYA: () => HISTORICAL_FLAGS['LBY'](),
-  REGNO_DI_LIBIA: () => HISTORICAL_FLAGS['LBY'](),
+  // REGNO UNITO DI LIBIA (24 dic 1951 – 6 nov 1969) -> REPUBBLICA ARABA LIBICA (7 nov 1969 – 1971) -> FAR FALCO DI QURAYSH (1° gen 1972+)
+  LBY_1951: () => officialSvgFlag('LBY_1951', 'Regno Unito di Libia (24 Dicembre 1951 – 6 Novembre 1969)'),
+  LBY_1969: () => officialSvgFlag('LBY_1969', 'Repubblica Araba Libica — Tricolore Panarabo Senza Stemmi (7 Novembre 1969 – 1971)'),
+  LBY_1972: () => officialSvgFlag('LBY_1972', 'Repubblica Araba Libica — Bandiera Federazione delle Repubbliche Arabe con Falco di Quraysh (1° Gennaio 1972)'),
+  LBY: (step?: number) => {
+    const s = typeof step === 'number' ? step : 28;
+    if (s >= 49) {
+      return officialSvgFlag('LBY_1972', 'Repubblica Araba Libica — Bandiera FAR con Falco di Quraysh (1° Gennaio 1972 – 1977)');
+    }
+    if (s >= 46) {
+      return officialSvgFlag('LBY_1969', 'Repubblica Araba Libica — Tricolore Panarabo (7 Novembre 1969 – 1971)');
+    }
+    return officialSvgFlag('LBY_1951', 'Regno Unito di Libia (24 Dicembre 1951 – 6 Novembre 1969)');
+  },
+  LIBYA: (s?: number) => HISTORICAL_FLAGS['LBY'](s),
+  LIBIA: (s?: number) => HISTORICAL_FLAGS['LBY'](s),
+  UNITED_KINGDOM_OF_LIBYA: () => HISTORICAL_FLAGS['LBY_1951'](),
+  REGNO_UNITO_DI_LIBIA: () => HISTORICAL_FLAGS['LBY_1951'](),
+  KINGDOM_OF_LIBYA: () => HISTORICAL_FLAGS['LBY_1951'](),
+  REGNO_DI_LIBIA: () => HISTORICAL_FLAGS['LBY_1951'](),
+  LIBYAN_ARAB_REPUBLIC: () => HISTORICAL_FLAGS['LBY_1969'](),
+  REPUBBLICA_ARABA_LIBICA: () => HISTORICAL_FLAGS['LBY_1969'](),
   LY: (s) => (s !== undefined && s >= 28 ? HISTORICAL_FLAGS['LBY'](s) : HISTORICAL_FLAGS['ITA'](s)),
 
   // TERRITORIO LIBERO DI TRIESTE (TLT / FTT — Alabarda bianca di San Sergio in campo rosso)
@@ -1279,11 +1338,13 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
 
 
-  // CANADA — Red Ensign Canadese (1921-1957 foglie d'acero verdi; dall'8 ottobre 1957 foglie d'acero rosse Flag_of_Canada_(1957–1965).svg)
+  // CANADA — Red Ensign Canadese (1921–1957 foglie d'acero verdi; ott 1957 – 14 feb 1965 foglie d'acero rosse; dal 15 feb 1965 Foglia d'Acero / Maple Leaf)
 
   CAN: (s = 0) =>
-    s >= 34
-      ? officialSvgFlag('CAN_1957', "Canadian Red Ensign (8 Ottobre 1957 – 1965 · Foglie d'Acero Rosse)")
+    s >= 42
+      ? officialSvgFlag('CAN_1965', "National Flag of Canada — Foglia d'Acero (Maple Leaf, dal 15 Febbraio 1965)")
+      : s >= 34
+      ? officialSvgFlag('CAN_1957', "Canadian Red Ensign (8 Ottobre 1957 – 14 Febbraio 1965 · Foglie d'Acero Rosse)")
       : svgWrap(
           `<image href="${CAN_FLAG_DATA_URL}" xlink:href="${CAN_FLAG_DATA_URL}" width="1200" height="600" preserveAspectRatio="none" />`,
           '0 0 1200 600'
@@ -1362,69 +1423,27 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
 
 
-  // SUD AFRICA (1928-1994) — Prinsenvlag con 3 mini-bandiere
+  // SUD AFRICA (1928-1994) — Prinsenvlag ufficiale con 3 mini-bandiere (Wikimedia Commons verbatim)
 
-  SAF: () =>
-
-    svgWrap(`
-
-      <rect width="600" height="133.3" fill="#f26f21"/>
-
-      <rect y="133.3" width="600" height="133.4" fill="#ffffff"/>
-
-      <rect y="266.7" width="600" height="133.3" fill="#003882"/>
-
-      <!-- Tre bandierine centrali (Union Jack, Orange Free State, Transvaal Vierkleur) -->
-
-      <rect x="240" y="165" width="40" height="28" fill="#012169" stroke="#000000" stroke-width="1"/>
-
-      <rect x="285" y="165" width="40" height="28" fill="#f26f21" stroke="#000000" stroke-width="1"/>
-
-      <rect x="330" y="165" width="40" height="28" fill="#009246" stroke="#000000" stroke-width="1"/>
-
-    `),
+  SAF: () => officialSvgFlag('SAF_1928', 'Unione Sudafricana — Prinsenvlag (1928–1994)'),
 
 
 
-  // INDIA BRITANNICA (BRITISH RAJ) — Red Ensign con Stella d'India
+  // INDIA BRITANNICA (BRITISH RAJ) — Star of India Red Ensign ufficiale (Wikimedia Commons verbatim, 1885–14 Ago 1947)
 
   RAJ: () =>
+    officialSvgFlag(
+      'RAJ_BRITISH',
+      "Impero Anglo-Indiano (British Raj) — Star of India Red Ensign (1885–14 Agosto 1947)"
+    ),
 
-    svgWrap(`
+  // INSEGNA DEL VICERÉ E GOVERNATORE GENERALE DELL'INDIA (Union Flag + Star of India Coronata, 1885–14 Ago 1947)
 
-      <rect width="600" height="400" fill="#cc0000"/>
-
-      <g transform="scale(0.5)">
-
-        <rect width="600" height="400" fill="#012169"/>
-
-        <line x1="0" y1="0" x2="600" y2="400" stroke="#ffffff" stroke-width="80"/>
-
-        <line x1="600" y1="0" x2="0" y2="400" stroke="#ffffff" stroke-width="80"/>
-
-        <line x1="0" y1="0" x2="600" y2="400" stroke="#c8102e" stroke-width="26"/>
-
-        <line x1="600" y1="0" x2="0" y2="400" stroke="#c8102e" stroke-width="26"/>
-
-        <rect x="250" width="100" height="400" fill="#ffffff"/>
-
-        <rect y="150" width="600" height="100" fill="#ffffff"/>
-
-        <rect x="270" width="60" height="400" fill="#c8102e"/>
-
-        <rect y="170" width="600" height="60" fill="#c8102e"/>
-
-      </g>
-
-      <!-- Stella d'India -->
-
-      <circle cx="450" cy="200" r="55" fill="#ffffff" stroke="#ffd700" stroke-width="3"/>
-
-      <circle cx="450" cy="200" r="28" fill="#002b7f"/>
-
-      <circle cx="450" cy="200" r="14" fill="#ffffff"/>
-
-    `),
+  RAJ_VICEROY: () =>
+    officialSvgFlag(
+      'RAJ_VICEROY',
+      "Insegna Imperiale del Viceré e Governatore Generale dell'India (Union Flag con Stella dell'India Coronata, 1885–14 Agosto 1947)"
+    ),
 
 
 
@@ -1467,8 +1486,22 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   JOR: () => officialSvgFlag('JOR_1928'),
 
-  // REPUBBLICA SIRIANA (1932-1958) — file ufficiale Wikimedia Commons
-  SYR: () => officialSvgFlag('SYR_1932'),
+  // REPUBBLICA SIRIANA (1932-1958) -> REPUBBLICA ARABA UNITA / RAU (22 Febbraio 1958+) — file ufficiale Wikimedia Commons
+
+  SYR: (step?: number) =>
+    typeof step === 'number' && step >= 49
+      ? officialSvgFlag('SYR_1972', 'Repubblica Araba Siriana — Bandiera FAR con Falco di Quraysh (1° Gennaio 1972 – 1980)')
+      : typeof step === 'number' && step >= 40
+      ? officialSvgFlag('SYR_1963', 'Repubblica Araba Siriana (Rivoluzione Baath 8 Marzo 1963 — Bandiera a Tre Stelle Verdi)')
+      : typeof step === 'number' && step >= 38
+      ? officialSvgFlag('SYR_1932', 'Repubblica Araba Siriana (Secessione dalla RAU 28 Set 1961 — Bandiera a Tre Stelle Rosse)')
+      : typeof step === 'number' && step >= 35
+      ? officialSvgFlag('UAR_1958', 'Repubblica Araba Unita — RAU (22 Febbraio 1958)')
+      : officialSvgFlag('SYR_1932'),
+  SYR_1963: () =>
+    officialSvgFlag('SYR_1963', 'Repubblica Araba Siriana (Rivoluzione Baath 8 Marzo 1963 — Bandiera a Tre Stelle Verdi)'),
+  SYR_1972: () =>
+    officialSvgFlag('SYR_1972', 'Repubblica Araba Siriana — Bandiera FAR con Falco di Quraysh (1° Gennaio 1972)'),
 
   // REPUBBLICA LIBANESE (1943) — file ufficiale Wikimedia Commons
   LEB: () => officialSvgFlag('LEB_1943'),
@@ -1477,15 +1510,18 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   // STATO IMPERIALE DELL'IRAN (PERSIA) — Dinastia Pahlavi (Bandiera ufficiale fornita dall'utente, 1024x585)
 
-  IRN: () =>
-
-    svgWrap(
-
+  // STATO IMPERIALE DELL'IRAN (PERSIA) — 1933–1964 (1:3) & Standardizzazione Pahlavi 1964–1979 (4:7 · Step >= 41)
+  IRN: (step?: number) => {
+    const s = typeof step === 'number' ? step : 0;
+    if (s >= 41) {
+      return officialSvgFlag('IRN_1964', "Stato Imperiale dell'Iran — Standardizzazione Pahlavi 4:7 (1964–1979)");
+    }
+    return svgWrap(
       `<image href="${IRN_FLAG_DATA_URL}" xlink:href="${IRN_FLAG_DATA_URL}" width="1024" height="585" preserveAspectRatio="none" />`,
-
       '0 0 1024 585'
-
-    ),
+    );
+  },
+  IRN_1964: () => officialSvgFlag('IRN_1964', "Stato Imperiale dell'Iran — Standardizzazione Pahlavi 4:7 (1964–1979)"),
 
 
 
@@ -1511,9 +1547,26 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
 
 
-  // REGNO D'EGITTO (1922-1958) — file ufficiale Wikimedia Commons
+  // REGNO / REPUBBLICA D'EGITTO (1922-1958) -> REPUBBLICA ARABA UNITA / RAU (22 Febbraio 1958+) — file ufficiale Wikimedia Commons
 
-  EGY: () => officialSvgFlag('EGY_1922'),
+  EGY: (step?: number) =>
+    typeof step === 'number' && step >= 49
+      ? officialSvgFlag(
+          'EGY_1972',
+          "Repubblica Araba d'Egitto — Bandiera FAR con Falco di Quraysh (1° Gennaio 1972 – 1984)"
+        )
+      : typeof step === 'number' && step >= 48
+      ? officialSvgFlag(
+          'UAR_1958',
+          "Repubblica Araba d'Egitto — Bandiera a Due Stelle Verdi (in vigore fino al 31 Dic 1971 · Falco FAR dal 1° Gen 1972)"
+        )
+      : typeof step === 'number' && step >= 35
+      ? officialSvgFlag('UAR_1958', 'Repubblica Araba Unita — RAU (22 Febbraio 1958)')
+      : officialSvgFlag('EGY_1922'),
+  EGY_1972: () =>
+    officialSvgFlag('EGY_1972', "Repubblica Araba d'Egitto — Bandiera FAR con Falco di Quraysh (1° Gennaio 1972)"),
+  FAR_1972: () =>
+    officialSvgFlag('EGY_1972', 'Federazione delle Repubbliche Arabe — Falco di Quraysh (1° Gennaio 1972)'),
 
 
 
@@ -1531,17 +1584,18 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
 
 
-  // REPUBBLICA SOCIALE ITALIANA (RSI, 1943-1945) — Bandiera ufficiale fornita dall'utente (1024x682)
+  // REPUBBLICA SOCIALE ITALIANA (RSI, 1943-1945) — Fase Costitutiva Set 1943–Gen 1944 (Tricolore senza stemma sabaudo) & Aquila Repubblicana (D.Lgs. 28 Gen 1944, Step >= 14)
 
-  RSI: () =>
-
-    svgWrap(
-
+  RSI: (step?: number) => {
+    const s = typeof step === 'number' ? step : 14;
+    if (s === 13) {
+      return officialSvgFlag('RSI_CIVIL', 'Repubblica Sociale Italiana — Fase Costitutiva (Set 1943 – Gen 1944 · Tricolore senza stemma sabaudo)');
+    }
+    return svgWrap(
       `<image href="${RSI_FLAG_DATA_URL}" xlink:href="${RSI_FLAG_DATA_URL}" width="1024" height="682" preserveAspectRatio="none" />`,
-
       '0 0 1024 682'
-
-    ),
+    );
+  },
 
 
 
@@ -1573,37 +1627,53 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
 
 
-  // REGNO HASHEMITA DELL'IRAQ (1924-1959) — file ufficiale Wikimedia Commons
+  // REGNO HASHEMITA DELL'IRAQ (1924–13 Lug 1959) vs REPUBBLICA D'IRAQ DI QASIM (dal 14 Lug 1959)
 
-  IRQ: () => officialSvgFlag('IRQ_1924'),
+  IRQ: (step?: number) =>
+    (step ?? 0) >= 40
+      ? officialSvgFlag('IRQ_1963', "Repubblica dell'Iraq — Tricolore a Tre Stelle Verdi (31 Luglio 1963 – 1991)")
+      : (step ?? 0) >= 36
+      ? officialSvgFlag('IRQ_1959', "Repubblica d'Iraq — Bandiera Repubblicana di Qasim (14 Lug 1959 – 1963)")
+      : officialSvgFlag('IRQ_1924'),
+  IRQ_1963: () =>
+    officialSvgFlag('IRQ_1963', "Repubblica dell'Iraq — Tricolore a Tre Stelle Verdi (31 Luglio 1963 – 1991)"),
 
 
 
-  // REGNO DELL'AFGHANISTAN — Bandiera ufficiale fornita dall'utente (1024x682)
-
-  AFG: () =>
-
+  // AFGHANISTAN — Regno (1931–16 Lug 1973) & Repubblica Transitoria senza corona (17 Lug 1973 – 8 Mag 1974)
+  AFG_KINGDOM: () =>
     svgWrap(
-
       `<image href="${AFG_FLAG_DATA_URL}" xlink:href="${AFG_FLAG_DATA_URL}" width="1024" height="682" preserveAspectRatio="none" />`,
-
       '0 0 1024 682'
-
     ),
+  AFG_1973: () =>
+    officialSvgFlag('AFG_1973', 'Repubblica dell’Afghanistan — Bandiera Repubblicana Transitoria Senza Corona (17 Lug 1973 – 8 Mag 1974)'),
+  AFG: (step?: number) => {
+    if (step !== undefined && step >= 50) {
+      return officialSvgFlag('AFG_1973', 'Repubblica dell’Afghanistan — Bandiera Repubblicana Transitoria Senza Corona (17 Lug 1973 – 8 Mag 1974)');
+    }
+    return svgWrap(
+      `<image href="${AFG_FLAG_DATA_URL}" xlink:href="${AFG_FLAG_DATA_URL}" width="1024" height="682" preserveAspectRatio="none" />`,
+      '0 0 1024 682'
+    );
+  },
 
 
 
   // TIBET — Bandiera dei Leoni delle Nevi (insegna regionale Kashag) fino al 22 mag 1951; dal 23 mag 1951 (Accordo 17 Punti) bandiera sovrana nazionale RPC
+
+  TIB_SNOW_LION: () =>
+    svgWrap(
+      `<image href="${TIB_FLAG_DATA_URL}" xlink:href="${TIB_FLAG_DATA_URL}" width="1024" height="640" preserveAspectRatio="none" />`,
+      '0 0 1024 640'
+    ),
 
   TIB: (step?: number) => {
     const s = typeof step === 'number' ? step : 0;
     if (s >= 27) {
       return officialSvgFlag('PRC_1949');
     }
-    return svgWrap(
-      `<image href="${TIB_FLAG_DATA_URL}" xlink:href="${TIB_FLAG_DATA_URL}" width="1024" height="640" preserveAspectRatio="none" />`,
-      '0 0 1024 640'
-    );
+    return HISTORICAL_FLAGS['TIB_SNOW_LION'](step);
   },
 
 
@@ -1634,15 +1704,22 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   // REPUBBLICA POPOLARE DI TANNU TUVA (1935-1941) — Bandiera ufficiale fornita dall'utente
 
-  TUV: () =>
-
-    svgWrap(
-
+  // REPUBBLICA POPOLARE DI TANNU TUVA — 1935–1941 · 1941–1943 (Lettere Latine TAR) · 1943–1944 (Cirillico ТАР)
+  TUV: (step?: number) => {
+    const s = typeof step === 'number' ? step : 0;
+    if (s >= 13) {
+      return officialSvgFlag('TUV_1943', 'Repubblica Popolare di Tannu Tuva (8 Set 1943 – 11 Ott 1944 · Cirillico ТАР)');
+    }
+    if (s >= 9) {
+      return officialSvgFlag('TUV_1941', 'Repubblica Popolare di Tannu Tuva (25 Giu 1941 – 7 Set 1943 · Alfabeto Latino TAR)');
+    }
+    return svgWrap(
       `<image href="${TUV_FLAG_DATA_URL}" xlink:href="${TUV_FLAG_DATA_URL}" width="1024" height="512" preserveAspectRatio="none" />`,
-
       '0 0 1024 512'
-
-    ),
+    );
+  },
+  TUV_1941: () => officialSvgFlag('TUV_1941', 'Repubblica Popolare di Tannu Tuva (1941–1943 · Alfabeto Latino TAR)'),
+  TUV_1943: () => officialSvgFlag('TUV_1943', 'Repubblica Popolare di Tannu Tuva (1943–1944 · Cirillico ТАР)'),
 
 
 
@@ -1680,17 +1757,27 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
 
 
-  // STATI UNITI DEL BRASILE (ESTADO NOVO 1937-1945) — Bandiera ufficiale fornita dall'utente (1024x716)
-
-  BRA: () =>
-
+  // STATI UNITI / REPUBBLICA FEDERATIVA DEL BRASILE — 21 stelle (1889–1960) · 22 stelle (Apr 1960 Guanabara) · 23 stelle (Mag 1968 Acre)
+  BRA_1889: () =>
     svgWrap(
-
       `<image href="${BRA_FLAG_DATA_URL}" xlink:href="${BRA_FLAG_DATA_URL}" width="1024" height="716" preserveAspectRatio="none" />`,
-
       '0 0 1024 716'
-
     ),
+  BRA_1960: () => officialSvgFlag('BRA_1960', 'Brasile — Bandiera a 22 Stelle (21 Aprile 1960 – 27 Maggio 1968 · Stato di Guanabara & Brasília)'),
+  BRA_1968: () => officialSvgFlag('BRA_1968', 'Repubblica Federativa del Brasile — Bandiera a 23 Stelle (Legge Nº 5.443 del 28 Maggio 1968 · Acre)'),
+  BRA: (step?: number) => {
+    const s = step ?? 0;
+    if (s >= 45) {
+      return officialSvgFlag('BRA_1968', 'Repubblica Federativa del Brasile — Bandiera a 23 Stelle (Legge Nº 5.443 del 28 Maggio 1968 · Acre)');
+    }
+    if (s >= 37) {
+      return officialSvgFlag('BRA_1960', 'Stati Uniti / Repubblica del Brasile — Bandiera a 22 Stelle (21 Aprile 1960 · Stato di Guanabara & Brasília)');
+    }
+    return svgWrap(
+      `<image href="${BRA_FLAG_DATA_URL}" xlink:href="${BRA_FLAG_DATA_URL}" width="1024" height="716" preserveAspectRatio="none" />`,
+      '0 0 1024 716'
+    );
+  },
 
 
 
@@ -1700,17 +1787,18 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
 
 
-  // MESSICO — Bandiera ufficiale con stemma storico dell'Aquila e Serpente
-
-  MEX: () =>
-
-    svgWrap(
-
+  // MESSICO — Stemma 1934–1968 & Riforma Díaz Ordaz / Francisco Eppens Helguera (16 Settembre 1968 — Step >= 45)
+  MEX_1968: () => officialSvgFlag('MEX_1968', 'Stati Uniti Messicani — Riforma del 16 Settembre 1968 (Francisco Eppens Helguera)'),
+  MEX: (step?: number) => {
+    const s = typeof step === 'number' ? step : 0;
+    if (s >= 45) {
+      return officialSvgFlag('MEX_1968', 'Stati Uniti Messicani — Riforma del 16 Settembre 1968 (Francisco Eppens Helguera)');
+    }
+    return svgWrap(
       `<image href="${MEX_FLAG_DATA_URL}" xlink:href="${MEX_FLAG_DATA_URL}" width="1024" height="584" preserveAspectRatio="none" />`,
-
       '0 0 1024 584'
-
-    ),
+    );
+  },
 
 
 
@@ -1768,25 +1856,9 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
 
 
-  // REPUBBLICA DI HATAY (1938-1939)
-
-  HAT: () =>
-
-    svgWrap(`
-
-      <rect width="600" height="400" fill="#e30a17"/>
-
-      <circle cx="240" cy="200" r="85" fill="#ffffff"/>
-
-      <circle cx="262" cy="200" r="68" fill="#e30a17"/>
-
-      <!-- Stella bordata di bianco con cuore rosso di Hatay -->
-
-      <polygon points="330,200 348,212 342,192 358,180 338,180 330,162 322,180 302,180 318,192 312,212" fill="#ffffff"/>
-
-      <polygon points="330,200 344,209 339,194 352,184 336,184 330,170 324,184 308,184 321,194 316,209" fill="#e30a17"/>
-
-    `),
+  // REPUBBLICA DI HATAY (1938-1939) — File ufficiale Wikimedia Commons
+  HAT_1938: () => officialSvgFlag('HAT_1938', 'Stato di Hatay (2 Set 1938 – 29 Giu 1939)'),
+  HAT: () => officialSvgFlag('HAT_1938', 'Stato di Hatay (2 Set 1938 – 29 Giu 1939)'),
 
 
 
@@ -2144,15 +2216,20 @@ HISTORICAL_FLAGS['HND'] = () =>
 
 HISTORICAL_FLAGS['HON'] = HISTORICAL_FLAGS['HND'];
 
-HISTORICAL_FLAGS['NIC'] = () =>
-
-  svgWrap(
+HISTORICAL_FLAGS['NIC'] = (step?: number) => {
+  const s = typeof step === 'number' ? step : 0;
+  if (s >= 48) {
+    return officialSvgFlag('NIC_1971', 'Repubblica del Nicaragua (Standardizzazione Vessillologica 27 Agosto 1971)');
+  }
+  return svgWrap(
 
     `<image href="${NIC_FLAG_DATA_URL}" xlink:href="${NIC_FLAG_DATA_URL}" width="1024" height="614" preserveAspectRatio="none" />`,
 
     '0 0 1024 614'
 
   );
+};
+HISTORICAL_FLAGS['NIC_1971'] = () => officialSvgFlag('NIC_1971', 'Repubblica del Nicaragua (Standardizzazione Vessillologica 27 Agosto 1971)');
 
 HISTORICAL_FLAGS['CRI'] = () =>
 
@@ -2176,15 +2253,18 @@ HISTORICAL_FLAGS['DOM'] = () =>
 
   );
 
-HISTORICAL_FLAGS['HAI'] = () =>
-
-  svgWrap(
-
+HISTORICAL_FLAGS['HAI_1964'] = () =>
+  officialSvgFlag('HAI_1964', 'Repubblica di Haiti — Bicolore Verticale Nero-Rosso Duvalier (21 Giu 1964 – Feb 1986)');
+HISTORICAL_FLAGS['HAI'] = (step?: number) => {
+  const s = typeof step === 'number' ? step : 0;
+  if (s >= 41) {
+    return officialSvgFlag('HAI_1964', 'Repubblica di Haiti — Costituzione Duvalier del 21 Giugno 1964 (Nero-Rosso Verticale)');
+  }
+  return svgWrap(
     `<image href="${HAI_FLAG_DATA_URL}" xlink:href="${HAI_FLAG_DATA_URL}" width="1024" height="614" preserveAspectRatio="none" />`,
-
     '0 0 1024 614'
-
   );
+};
 
 HISTORICAL_FLAGS['LUX'] = () =>
 
@@ -2210,27 +2290,36 @@ HISTORICAL_FLAGS['ICE'] = (step?: number) => {
 
 };
 
-HISTORICAL_FLAGS['NEP'] = () =>
-
-  svgWrap(
-
+HISTORICAL_FLAGS['NEP_1962'] = () =>
+  officialSvgFlag('NEP_1962', 'Regno del Nepal — Costituzione del 16 Dicembre 1962 (Sole & Luna geometrici senza volti)', 'xMidYMid meet');
+HISTORICAL_FLAGS['NEP'] = (step?: number) => {
+  const s = typeof step === 'number' ? step : 0;
+  if (s >= 39) {
+    return officialSvgFlag('NEP_1962', 'Regno del Nepal — Costituzione del 16 Dicembre 1962', 'xMidYMid meet');
+  }
+  return svgWrap(
     `<image href="${NEP_FLAG_DATA_URL}" xlink:href="${NEP_FLAG_DATA_URL}" width="294" height="435" preserveAspectRatio="xMidYMid meet" />`,
-
     '0 0 294 435',
-
     'xMidYMid meet'
-
   );
-
-HISTORICAL_FLAGS['BHU'] = () =>
-
-  svgWrap(
-
+};
+HISTORICAL_FLAGS['BHU_1956'] = () =>
+  officialSvgFlag('BHU_1956', 'Regno del Bhutan — Versione 1956–1968 (Drago Bianco ingrandito)');
+HISTORICAL_FLAGS['BHU_1969'] = () =>
+  officialSvgFlag('BHU_1969', 'Regno del Bhutan — Riforma Arancio-Zafferano del 1969 (2:3)');
+HISTORICAL_FLAGS['BHU'] = (step?: number) => {
+  const s = typeof step === 'number' ? step : 0;
+  if (s >= 46) {
+    return officialSvgFlag('BHU_1969', 'Regno del Bhutan — Riforma Arancio-Zafferano del 1969 (2:3)');
+  }
+  if (s >= 34) {
+    return officialSvgFlag('BHU_1956', 'Regno del Bhutan — Riforma del 1956–1968 (Drago Bianco)');
+  }
+  return svgWrap(
     `<image href="${BHU_FLAG_DATA_URL}" xlink:href="${BHU_FLAG_DATA_URL}" width="250" height="200" preserveAspectRatio="none" />`,
-
     '0 0 250 200'
-
   );
+};
 
 HISTORICAL_FLAGS['BHUTAN'] = HISTORICAL_FLAGS['BHU'];
 
@@ -2249,6 +2338,18 @@ HISTORICAL_FLAGS['ALB'] = (step?: number) => {
   if (s >= 16) {
 
     return officialSvgFlag('ALB_1944');
+
+  }
+
+  if (s >= 13) {
+
+    return officialSvgFlag('ALB_1943', "Regno d'Albania (Alto Consiglio di Reggenza sotto Occupazione Tedesca, 1943–1944)");
+
+  }
+
+  if (s >= 4) {
+
+    return officialSvgFlag('ALB_1939', "Regno d'Albania — Unione Personale con il Regno d'Italia (1939–1943)");
 
   }
 
@@ -2588,6 +2689,10 @@ HISTORICAL_FLAGS['REGNO DELL\'IRAQ'] = HISTORICAL_FLAGS['IRQ'];
 
 HISTORICAL_FLAGS['BRITISH_RAJ'] = HISTORICAL_FLAGS['RAJ'];
 
+HISTORICAL_FLAGS['RAJ_BRITISH'] = HISTORICAL_FLAGS['RAJ'];
+
+HISTORICAL_FLAGS['VICEROY_OF_INDIA'] = HISTORICAL_FLAGS['RAJ_VICEROY'];
+
 HISTORICAL_FLAGS['INDIA BRITANNICA'] = HISTORICAL_FLAGS['RAJ'];
 
 HISTORICAL_FLAGS['IMPERO ANGLO-INDIANO'] = HISTORICAL_FLAGS['RAJ'];
@@ -2692,10 +2797,14 @@ HISTORICAL_FLAGS['PAK_1956'] = () =>
   officialSvgFlag('PAK_1947', 'Repubblica Islamica del Pakistan (Costituzione del 23 Marzo 1956)');
 HISTORICAL_FLAGS['SUD_1956'] = () =>
   officialSvgFlag('SUD_1956', 'Repubblica del Sudan (1° Gennaio 1956 – 19 Maggio 1970)');
+HISTORICAL_FLAGS['SUD_1970'] = () =>
+  officialSvgFlag('SUD_1970', 'Repubblica Democratica del Sudan — Tricolore Panarabo (dal 20 Maggio 1970)');
 HISTORICAL_FLAGS['SUD'] = (step?: number) =>
-  typeof step === 'number' && step >= 33
-    ? officialSvgFlag('SUD_1956', 'Repubblica del Sudan (1° Gennaio 1956 – 19 Maggio 1970)')
-    : HISTORICAL_FLAGS['UK'](step);
+  typeof step === 'number' && step >= 47
+    ? officialSvgFlag('SUD_1970', 'Repubblica Democratica del Sudan — Tricolore Panarabo (dal 20 Maggio 1970)')
+    : typeof step === 'number' && step >= 33
+      ? officialSvgFlag('SUD_1956', 'Repubblica del Sudan (1° Gennaio 1956 – 19 Maggio 1970)')
+      : HISTORICAL_FLAGS['UK'](step);
 HISTORICAL_FLAGS['SDN'] = HISTORICAL_FLAGS['SUD'];
 HISTORICAL_FLAGS['MAR_1956'] = () =>
   officialSvgFlag('MAR_1956', 'Impero Sceriffiano del Marocco (Sovranità Ripristinata 1956)');
@@ -2716,15 +2825,51 @@ HISTORICAL_FLAGS['TUN'] = (step?: number) =>
       )
     : HISTORICAL_FLAGS['FRA'](step);
 HISTORICAL_FLAGS['GHA_1957'] = () =>
-  officialSvgFlag('GHA_1957', 'Dominion del Ghana (Indipendenza 6 Marzo 1957 — Bandiera di Theodosia Okoh)');
+  officialSvgFlag('GHA_1957', 'Dominion / Repubblica del Ghana (1957–1963 · Bandiera di Theodosia Okoh rosso-oro-verde)');
+HISTORICAL_FLAGS['GHA_1964'] = () =>
+  officialSvgFlag('GHA_1964', 'Repubblica del Ghana — Partito Unico CPP di Nkrumah (1° Gennaio 1964 – 27 Febbraio 1966 · fascia bianca)');
+HISTORICAL_FLAGS['GHA_1966'] = () =>
+  officialSvgFlag('GHA_1957', 'Repubblica del Ghana — Ripristino NLC della fascia oro del 1957 (dal 28 Febbraio 1966)');
 HISTORICAL_FLAGS['GHA'] = (step?: number) =>
   typeof step === 'number' && step >= 34
-    ? officialSvgFlag('GHA_1957', 'Dominion del Ghana (Indipendenza 6 Marzo 1957)')
+    ? step >= 43
+      ? officialSvgFlag('GHA_1957', 'Repubblica del Ghana — Giunta NLC (ripristino tricolore rosso-oro-verde dal 28 Febbraio 1966)')
+      : step >= 41
+        ? officialSvgFlag('GHA_1964', 'Repubblica del Ghana — Regime CPP di Kwame Nkrumah (1964–27 Febbraio 1966 · fascia centrale bianca)')
+        : officialSvgFlag('GHA_1957', 'Dominion del Ghana (Indipendenza 6 Marzo 1957)')
     : HISTORICAL_FLAGS['UK'](step);
 HISTORICAL_FLAGS['GHANA'] = HISTORICAL_FLAGS['GHA'];
 HISTORICAL_FLAGS['DOMINION_OF_GHANA'] = HISTORICAL_FLAGS['GHA'];
+HISTORICAL_FLAGS['UAR_1958'] = () =>
+  officialSvgFlag('UAR_1958', 'Repubblica Araba Unita — RAU (Unione Egitto-Siria, 22 Febbraio 1958)');
+HISTORICAL_FLAGS['UAR'] = HISTORICAL_FLAGS['UAR_1958'];
+HISTORICAL_FLAGS['RAU'] = HISTORICAL_FLAGS['UAR_1958'];
+HISTORICAL_FLAGS['UNITED_ARAB_REPUBLIC'] = HISTORICAL_FLAGS['UAR_1958'];
+HISTORICAL_FLAGS['REPUBBLICA_ARABA_UNITA'] = HISTORICAL_FLAGS['UAR_1958'];
+HISTORICAL_FLAGS['GUI_1958'] = () =>
+  officialSvgFlag('GUI_1958', 'Repubblica di Guinea (Indipendenza 2 Ottobre · Bandiera 10 Novembre 1958)');
+HISTORICAL_FLAGS['GUI'] = (step?: number) =>
+  typeof step === 'number' && step >= 35
+    ? officialSvgFlag('GUI_1958', 'Repubblica di Guinea (10 Novembre 1958)')
+    : HISTORICAL_FLAGS['FRA'](step);
+HISTORICAL_FLAGS['GIN'] = HISTORICAL_FLAGS['GUI'];
+HISTORICAL_FLAGS['GUINEA'] = HISTORICAL_FLAGS['GUI'];
+HISTORICAL_FLAGS['REPUBBLICA_DI_GUINEA'] = HISTORICAL_FLAGS['GUI'];
+HISTORICAL_FLAGS['WIF_1958'] = () =>
+  officialSvgFlag('WIF_1958', 'Federazione delle Indie Occidentali (West Indies Federation, 3 Gennaio 1958)');
+HISTORICAL_FLAGS['WIF'] = HISTORICAL_FLAGS['WIF_1958'];
+HISTORICAL_FLAGS['WEST_INDIES_FEDERATION'] = HISTORICAL_FLAGS['WIF_1958'];
+HISTORICAL_FLAGS['FEDERAZIONE_DELLE_INDIE_OCCIDENTALI'] = HISTORICAL_FLAGS['WIF_1958'];
+HISTORICAL_FLAGS['MAD_1958'] = () =>
+  officialSvgFlag('MAD_1958', 'Repubblica Malgascia — Stato Autonomo della Comunità Francese (14/21 Ottobre 1958)');
+HISTORICAL_FLAGS['COG_1958'] = () =>
+  officialSvgFlag('COG_1958', 'Repubblica del Congo — Stato Autonomo della Comunità Francese (18 Agosto / 28 Novembre 1958)');
+HISTORICAL_FLAGS['CAF_1958'] = () =>
+  officialSvgFlag('CAF_1958', 'Repubblica Centrafricana — Stato Autonomo della Comunità Francese (1° Dicembre 1958)');
 HISTORICAL_FLAGS['CAN_1957'] = () =>
-  officialSvgFlag('CAN_1957', "Dominion del Canada — Canadian Red Ensign con Foglie d'Acero Rosse (8 Ott 1957)");
+  officialSvgFlag('CAN_1957', "Dominion del Canada — Canadian Red Ensign con Foglie d'Acero Rosse (8 Ott 1957 – 14 Feb 1965)");
+HISTORICAL_FLAGS['CAN_1965'] = () =>
+  officialSvgFlag('CAN_1965', "Canada — Bandiera Nazionale della Foglia d'Acero (Maple Leaf, dal 15 Feb 1965)");
 HISTORICAL_FLAGS['LIE_1921'] = () =>
   officialSvgFlag('LIE_1921', 'Principato del Liechtenstein (Bicolore 1921–24 Giu 1937, senza corona)');
 HISTORICAL_FLAGS['SPA_1936'] = () =>
@@ -2752,6 +2897,50 @@ HISTORICAL_FLAGS['PAL_MANDATE_1927'] = () =>
   officialSvgFlag('PAL_MANDATE_1927', 'Palestina sotto Mandato Britannico — Red Ensign (1927–1948)');
 HISTORICAL_FLAGS['CYP_1922'] = () =>
   officialSvgFlag('CYP_1922', 'Colonia della Corona di Cipro — Blue Ensign (1922–1960)');
+HISTORICAL_FLAGS['ADEN_1937'] = () =>
+  officialSvgFlag('ADEN_1937', 'Colonia della Corona di Aden — Colonial Blue Ensign (1937–1963)');
+HISTORICAL_FLAGS['ADEN_QUAITI_1880'] = () =>
+  officialSvgFlag('ADEN_QUAITI_1880', "Stato Qu'aiti nell'Hadhramaut — Protettorato di Aden (1880–1939)");
+HISTORICAL_FLAGS['ADEN_QUAITI_1939'] = () =>
+  officialSvgFlag('ADEN_QUAITI_1939', "Sultanato Qu'aiti di Shihr e Mukalla — Tricolore con Tre Torri (dal 2 Ott 1939)");
+HISTORICAL_FLAGS['ADEN_LAHEJ'] = () =>
+  officialSvgFlag('ADEN_LAHEJ', 'Sultanato Abdali di Lahej — Protettorato Occidentale di Aden');
+HISTORICAL_FLAGS['ADEN_FADHLI'] = () =>
+  officialSvgFlag('ADEN_FADHLI', 'Sultanato di Fadhli — Protettorato Occidentale di Aden');
+HISTORICAL_FLAGS['ADEN_MAHRA'] = () =>
+  officialSvgFlag('ADEN_MAHRA', 'Sultanato Mahra di Qishn e Socotra — Protettorato Orientale di Aden');
+HISTORICAL_FLAGS['ADEN_WAHIDI'] = () =>
+  officialSvgFlag('ADEN_WAHIDI', 'Sultanato Wahidi di Balhaf — Protettorato Orientale di Aden');
+HISTORICAL_FLAGS['ADEN_DHALA'] = () =>
+  officialSvgFlag('ADEN_DHALA', 'Emirato di Dhala — Protettorato Occidentale di Aden');
+HISTORICAL_FLAGS['KUW_1921'] = () =>
+  officialSvgFlag('KUW_1921', 'Sceiccato del Kuwait — Protettorato Britannico (1921–1940)');
+HISTORICAL_FLAGS['KUW_1940'] = () =>
+  officialSvgFlag('KUW_1940', 'Sceiccato del Kuwait — Protettorato Britannico (1940–1961)');
+HISTORICAL_FLAGS['QAT_1936'] = () =>
+  officialSvgFlag('QAT_1936', 'Sceiccato del Qatar — Protettorato Britannico (1936–1949)');
+HISTORICAL_FLAGS['QAT_1949'] = () =>
+  officialSvgFlag('QAT_1949', 'Sceiccato del Qatar — Protettorato Britannico (1949–1971)');
+HISTORICAL_FLAGS['BHR_1932'] = () =>
+  officialSvgFlag('BHR_1932', 'Sceiccato del Bahrein — British Persian Gulf Residency (1932–1972)');
+HISTORICAL_FLAGS['TRUC_1820'] = () =>
+  officialSvgFlag('TRUC_1820', 'Stati della Tregua / Trucial Oman — Trucial Flag No. 1 (1820–1968)');
+HISTORICAL_FLAGS['TRUC_1968'] = () =>
+  officialSvgFlag('TRUC_1968', 'Consiglio degli Stati della Tregua — Trucial States Council (1968–1971)');
+HISTORICAL_FLAGS['ADEN_1963'] = () =>
+  officialSvgFlag('ADEN_1963', 'Stato di Aden — Federazione dell\'Arabia Meridionale (1963–1967)');
+HISTORICAL_FLAGS['FSA_1963'] = () =>
+  officialSvgFlag('FSA_1963', 'Federazione dell\'Arabia Meridionale (1963–1967)');
+HISTORICAL_FLAGS['BHS_1964'] = () =>
+  officialSvgFlag('BHS_1964', 'Colonia Autonoma delle Bahamas — Blue Ensign Riformata (1964–1973)');
+HISTORICAL_FLAGS['RUS_SFSR_1925'] = () =>
+  officialSvgFlag('RUS_SFSR_1925', 'RSFS Russa — Bandiera Storica (1918/1925–1937)');
+HISTORICAL_FLAGS['UKR_SSR_1929'] = () =>
+  officialSvgFlag('UKR_SSR_1929', 'RSS Ucraina — Bandiera Costituzione 1929 (1929–1937)');
+HISTORICAL_FLAGS['BLR_SSR_1927'] = () =>
+  officialSvgFlag('BLR_SSR_1927', 'RSS Bielorussa — Bandiera Costituzione 1927 (1927–1937)');
+HISTORICAL_FLAGS['OMN_1856'] = () =>
+  officialSvgFlag('OMN_1856', 'Sultanato di Mascate e Oman — Stendardo del Sultanato (1856–1970)');
 HISTORICAL_FLAGS['MLT_1923'] = () =>
   officialSvgFlag('MLT_1923', 'Colonia della Corona di Malta (1923–1943)');
 HISTORICAL_FLAGS['HKG_1876'] = () =>
@@ -2766,6 +2955,665 @@ HISTORICAL_FLAGS['SRHOD_1924'] = () =>
   officialSvgFlag('SRHOD_1924', 'Colonia Autonoma della Rhodesia Meridionale (1924–1953)');
 HISTORICAL_FLAGS['NFLD_1904'] = () =>
   officialSvgFlag('NFLD_1904', 'Dominion di Terranova — Red Ensign (1904–1949)');
+HISTORICAL_FLAGS['BUR_1939'] = () =>
+  officialSvgFlag('BUR_1939', 'Birmania Britannica — British Burma Blue Ensign (1939–1948)');
+HISTORICAL_FLAGS['CEY_1875'] = () =>
+  officialSvgFlag('CEY_1875', 'Ceylon Britannica — Colonial Blue Ensign (1875–1948)');
+HISTORICAL_FLAGS['GHA_COLONIAL'] = () =>
+  officialSvgFlag('GHA_COLONIAL', "Colonia della Costa d'Oro — Gold Coast Blue Ensign (1877–1957)");
+HISTORICAL_FLAGS['NGA_1914'] = () =>
+  officialSvgFlag('NGA_1914', 'Colonia e Protettorato della Nigeria (1914–1952)');
+HISTORICAL_FLAGS['NGA_1952'] = () =>
+  officialSvgFlag('NGA_1952', 'Colonia e Protettorato / Federazione della Nigeria (1952–1960)');
+HISTORICAL_FLAGS['CAMEROONS_UK_1922'] = () =>
+  officialSvgFlag('CAMEROONS_UK_1922', 'Camerun Britannico — British Cameroons Blue Ensign (Mandato SdN / Tutela ONU, 1922–1961)');
+HISTORICAL_FLAGS['KEN_1921'] = () =>
+  officialSvgFlag('KEN_1921', 'Colonia e Protettorato del Kenya — Blue Ensign (1921–1963)');
+HISTORICAL_FLAGS['SOM_1903'] = () =>
+  officialSvgFlag('SOM_1903', 'Protettorato del Somaliland Britannico (1903–1950)');
+HISTORICAL_FLAGS['SOM_1952'] = () =>
+  officialSvgFlag('SOM_1952', 'Protettorato del Somaliland Britannico (1952–1960)');
+HISTORICAL_FLAGS['SLE_1916'] = () =>
+  officialSvgFlag('SLE_1916', 'Colonia e Protettorato della Sierra Leone (1916–1961)');
+HISTORICAL_FLAGS['JAM_1906'] = () =>
+  officialSvgFlag('JAM_1906', 'Colonia della Giamaica — Blue Ensign (1906–1957)');
+HISTORICAL_FLAGS['BGU_1919'] = () =>
+  officialSvgFlag('BGU_1919', 'Guiana Britannica — Blue Ensign (1919–1955)');
+HISTORICAL_FLAGS['BGU_1955'] = () =>
+  officialSvgFlag('BGU_1955', 'Guiana Britannica — Blue Ensign con Stemma Riformato (1955–1966)');
+HISTORICAL_FLAGS['BHO_1919'] = () =>
+  officialSvgFlag('BHO_1919', 'Honduras Britannico / Belize — Blue Ensign (1919–1981)');
+HISTORICAL_FLAGS['BHS_1923'] = () =>
+  officialSvgFlag('BHS_1923', 'Colonia delle Bahamas — Blue Ensign (1923–1953)');
+HISTORICAL_FLAGS['BHS_1953'] = () =>
+  officialSvgFlag('BHS_1953', 'Colonia delle Bahamas — Blue Ensign (1953–1964)');
+HISTORICAL_FLAGS['MLT_1943'] = () =>
+  officialSvgFlag('MLT_1943', 'Colonia della Corona di Malta — Blue Ensign con George Cross (1943–1964)');
+HISTORICAL_FLAGS['CONGO_BEL'] = () =>
+  officialSvgFlag('CONGO_BEL', 'Congo Belga — Insegna Territoriale alla Stella d\'Oro (1908–1960)');
+HISTORICAL_FLAGS['TOG_1957'] = () =>
+  officialSvgFlag('TOG_1957', 'Repubblica Autonoma del Togo sotto Tutela Francese (1957–1958)');
+HISTORICAL_FLAGS['CSR_1931'] = () =>
+  officialSvgFlag('CSR_1931', 'Repubblica Sovietica Cinese — Bandiera Statale (1931–1937)');
+HISTORICAL_FLAGS['PLA_1949'] = () =>
+  officialSvgFlag('PLA_1949', "Esercito Popolare di Liberazione Cinese — Insegna Militare (15 Giu 1949+)");
+HISTORICAL_FLAGS['RSI_CIVIL'] = () =>
+  officialSvgFlag('RSI_CIVIL', 'Repubblica Sociale Italiana — Tricolore Nazionale Civile (Senza Stemma Sabaudo, 1943–1945)');
+HISTORICAL_FLAGS['JAP_NAVY'] = () =>
+  officialSvgFlag('JAP_NAVY', 'Marina Imperiale Giapponese (Kaigun) — Insegna Navale da Guerra Kyokujitsu-ki (1889–1945)');
+HISTORICAL_FLAGS['GER_WAR'] = () =>
+  officialSvgFlag('GER_WAR', 'Wehrmacht / Kriegsmarine — Reichskriegsflagge (1938–1945)');
+HISTORICAL_FLAGS['UKR_SSR_1937'] = () =>
+  officialSvgFlag('UKR_SSR_1937', 'RSS Ucraina (URSS — 1937–1949)');
+HISTORICAL_FLAGS['UKR_SSR_1949'] = () =>
+  officialSvgFlag('UKR_SSR_1949', 'RSS Ucraina (URSS — Decreto del 21 Nov 1949)');
+HISTORICAL_FLAGS['BLR_SSR_1937'] = () =>
+  officialSvgFlag('BLR_SSR_1937', 'RSS Bielorussa (URSS — 1937–1951)');
+HISTORICAL_FLAGS['BLR_SSR_1951'] = () =>
+  officialSvgFlag('BLR_SSR_1951', 'RSS Bielorussa (URSS — Decreto del 25 Dic 1951)');
+HISTORICAL_FLAGS['RUS_SFSR_1937'] = () =>
+  officialSvgFlag('RUS_SFSR_1937', 'RSFS Russa (URSS — 1937–1954)');
+HISTORICAL_FLAGS['RUS_SFSR_1954'] = () =>
+  officialSvgFlag('RUS_SFSR_1954', 'RSFS Russa (URSS — Decreto del 9 Gen 1954)');
+HISTORICAL_FLAGS['KFSSR_1940'] = () =>
+  officialSvgFlag('KFSSR_1940', 'RSS Carelo-Finlandese (URSS — 1940–1953)');
+HISTORICAL_FLAGS['KFSSR_1953'] = () =>
+  officialSvgFlag('KFSSR_1953', 'RSS Carelo-Finlandese (URSS — 1953–1956)');
+HISTORICAL_FLAGS['GEO_SSR_1937'] = () =>
+  officialSvgFlag('GEO_SSR_1937', 'RSS Georgiana (URSS — 1937–1951)');
+HISTORICAL_FLAGS['GEO_SSR_1951'] = () =>
+  officialSvgFlag('GEO_SSR_1951', 'RSS Georgiana (URSS — 1951–1990)');
+HISTORICAL_FLAGS['KAZ_SSR_1940'] = () =>
+  officialSvgFlag('KAZ_SSR_1940', 'RSS Kazaka (URSS — 1940–1953)');
+HISTORICAL_FLAGS['KAZ_SSR_1953'] = () =>
+  officialSvgFlag('KAZ_SSR_1953', 'RSS Kazaka (URSS — 1953–1991)');
+HISTORICAL_FLAGS['MDA_SSR_1941'] = () =>
+  officialSvgFlag('MDA_SSR_1941', 'RSS Moldava (URSS — 1941–1952)');
+HISTORICAL_FLAGS['MDA_SSR_1952'] = () =>
+  officialSvgFlag('MDA_SSR_1952', 'RSS Moldava (URSS — 1952–1990)');
+HISTORICAL_FLAGS['EST_SSR_1940'] = () =>
+  officialSvgFlag('EST_SSR_1940', 'RSS Estone (URSS — 1940–1953)');
+HISTORICAL_FLAGS['EST_SSR_1953'] = () =>
+  officialSvgFlag('EST_SSR_1953', 'RSS Estone (URSS — 1953–1990)');
+HISTORICAL_FLAGS['LVA_SSR_1940'] = () =>
+  officialSvgFlag('LVA_SSR_1940', 'RSS Lettone (URSS — 1940–1953)');
+HISTORICAL_FLAGS['LVA_SSR_1953'] = () =>
+  officialSvgFlag('LVA_SSR_1953', 'RSS Lettone (URSS — 1953–1990)');
+HISTORICAL_FLAGS['LTU_SSR_1940'] = () =>
+  officialSvgFlag('LTU_SSR_1940', 'RSS Lituana (URSS — 1940–1953)');
+HISTORICAL_FLAGS['LTU_SSR_1953'] = () =>
+  officialSvgFlag('LTU_SSR_1953', 'RSS Lituana (URSS — 1953–1988)');
+HISTORICAL_FLAGS['TSFSR_1922'] = () =>
+  officialSvgFlag('TSFSR_1922', 'RSFS Transcaucasica / ZSFSR (URSS — 1922 – 5 Dic 1936)');
+HISTORICAL_FLAGS['ARM_SSR_1937'] = () =>
+  officialSvgFlag('ARM_SSR_1937', 'RSS Armena (URSS — 1937 – Set 1940)');
+HISTORICAL_FLAGS['ARM_SSR_1940'] = () =>
+  officialSvgFlag('ARM_SSR_1940', 'RSS Armena (URSS — 6 Set 1940 – Dic 1952)');
+HISTORICAL_FLAGS['ARM_SSR_1952'] = () =>
+  officialSvgFlag('ARM_SSR_1952', 'RSS Armena (URSS — Decreto del 17 Dic 1952)');
+HISTORICAL_FLAGS['AZE_SSR_1937'] = () =>
+  officialSvgFlag('AZE_SSR_1937', 'RSS Azera (URSS — 1937 – Mar 1940)');
+HISTORICAL_FLAGS['AZE_SSR_1940'] = () =>
+  officialSvgFlag('AZE_SSR_1940', 'RSS Azera (URSS — 20 Mar 1940 – Ott 1952)');
+HISTORICAL_FLAGS['AZE_SSR_1952'] = () =>
+  officialSvgFlag('AZE_SSR_1952', 'RSS Azera (URSS — Decreto del 7 Ott 1952)');
+HISTORICAL_FLAGS['UZB_SSR_1935'] = () =>
+  officialSvgFlag('UZB_SSR_1935', 'RSS Uzbeka (URSS — 1935 – Feb 1937)');
+HISTORICAL_FLAGS['UZB_SSR_1937'] = () =>
+  officialSvgFlag('UZB_SSR_1937', 'RSS Uzbeka (URSS — Feb 1937 – Gen 1941)');
+HISTORICAL_FLAGS['UZB_SSR_1941'] = () =>
+  officialSvgFlag('UZB_SSR_1941', 'RSS Uzbeka (URSS — 16 Gen 1941 – Ago 1952)');
+HISTORICAL_FLAGS['UZB_SSR_1952'] = () =>
+  officialSvgFlag('UZB_SSR_1952', 'RSS Uzbeka (URSS — Decreto del 29 Ago 1952)');
+HISTORICAL_FLAGS['TKM_SSR_1926'] = () =>
+  officialSvgFlag('TKM_SSR_1926', 'RSS Turkmena (URSS — 1926 – Mar 1937)');
+HISTORICAL_FLAGS['TKM_SSR_1937'] = () =>
+  officialSvgFlag('TKM_SSR_1937', 'RSS Turkmena (URSS — Mar 1937 – Lug 1940)');
+HISTORICAL_FLAGS['TKM_SSR_1940'] = () =>
+  officialSvgFlag('TKM_SSR_1940', 'RSS Turkmena (URSS — 19 Lug 1940 – Lug 1953)');
+HISTORICAL_FLAGS['TKM_SSR_1953'] = () =>
+  officialSvgFlag('TKM_SSR_1953', 'RSS Turkmena (URSS — Decreto del 1 Ago 1953)');
+HISTORICAL_FLAGS['TJK_SSR_1935'] = () =>
+  officialSvgFlag('TJK_SSR_1935', 'RSS Tagika (URSS — 1935 – Mag 1936)');
+HISTORICAL_FLAGS['TJK_SSR_1938'] = () =>
+  officialSvgFlag('TJK_SSR_1938', 'RSS Tagika (URSS — 1938 – Set 1940)');
+HISTORICAL_FLAGS['TJK_SSR_1940'] = () =>
+  officialSvgFlag('TJK_SSR_1940', 'RSS Tagika (URSS — 28 Set 1940 – Mar 1953)');
+HISTORICAL_FLAGS['TJK_SSR_1953'] = () =>
+  officialSvgFlag('TJK_SSR_1953', 'RSS Tagika (URSS — Decreto del 20 Mar 1953)');
+HISTORICAL_FLAGS['KGZ_SSR_1937'] = () =>
+  officialSvgFlag('KGZ_SSR_1937', 'RSS Kirghisa (URSS — 1937 – Ago 1940)');
+HISTORICAL_FLAGS['KGZ_SSR_1940'] = () =>
+  officialSvgFlag('KGZ_SSR_1940', 'RSS Kirghisa (URSS — Set 1940 – Dic 1952)');
+HISTORICAL_FLAGS['KGZ_SSR_1952'] = () =>
+  officialSvgFlag('KGZ_SSR_1952', 'RSS Kirghisa (URSS — Decreto del 22 Dic 1952)');
+HISTORICAL_FLAGS['KAZ_SSR_1937'] = () =>
+  officialSvgFlag('KAZ_SSR_1937', 'RSS Kazaka (URSS — 1937 – Nov 1940)');
+HISTORICAL_FLAGS['ALB_1934'] = () =>
+  officialSvgFlag('ALB_1934', "Regno d'Albania — Re Zog I (1934–1939)");
+HISTORICAL_FLAGS['ALB_1939'] = () =>
+  officialSvgFlag('ALB_1939', "Regno d'Albania in Unione Personale con l'Italia — Bandiera di Stato con Fasci Littori ed Elmo di Skanderbeg (1939–1943)");
+HISTORICAL_FLAGS['ALB_1939_CIVIL'] = () =>
+  officialSvgFlag('ALB_1939_CIVIL', "Regno d'Albania in Unione Personale con l'Italia — Bandiera Nazionale con Fasci Littori (1939–1943)");
+HISTORICAL_FLAGS['ALB_1943'] = () =>
+  officialSvgFlag('ALB_1943', "Regno d'Albania sotto Occupazione Militare Tedesca & Reggenza (Set 1943 – Nov 1944)");
+HISTORICAL_FLAGS['CRO_BANOVINA_1939'] = () =>
+  officialSvgFlag('CRO_BANOVINA_1939', 'Banovina di Croazia (Regno di Jugoslavia — Accordo Cvetković-Maček, 1939–1941)');
+HISTORICAL_FLAGS['CRO_STATE_2_3'] = () =>
+  officialSvgFlag('CRO_STATE_2_3', 'Stato Indipendente di Croazia (NDH) — Državna zastava 2:3 (1941–1945)');
+HISTORICAL_FLAGS['CRO_WAR_1941'] = () =>
+  officialSvgFlag('CRO_WAR_1941', 'Stato Indipendente di Croazia (NDH) — Ratna i Pomorska Zastava / Bandiera di Guerra e Marina (1941–1945)');
+HISTORICAL_FLAGS['CRO_CIVIL_1941'] = () =>
+  officialSvgFlag('CRO_CIVIL_1941', 'Stato Indipendente di Croazia (NDH) — Bandiera Civile / Mercantile (1941–1945)');
+HISTORICAL_FLAGS['SER_1941'] = () =>
+  officialSvgFlag('SER_1941', 'Governo di Salvezza Nazionale della Serbia (Milan Nedić sotto Occupazione Tedesca, Ago 1941–Ott 1944)');
+HISTORICAL_FLAGS['MNE_1941'] = () =>
+  officialSvgFlag('MNE_1941', 'Montenegro — Tricolore Nazionale sotto Governatorato Italiano & Occupazione Tedesca (1941–1944)');
+HISTORICAL_FLAGS['SLO_LAIBACH_1943'] = () =>
+  officialSvgFlag('SLO_LAIBACH_1943', 'Provincia di Lubiana (OZAK — Provinz Laibach / Domobranci, Set 1943–Mag 1945)');
+HISTORICAL_FLAGS['FMS_1895'] = () =>
+  officialSvgFlag('FMS_1895', 'Federated Malay States — Protettorato Britannico (1895–1946)');
+HISTORICAL_FLAGS['JOH_1871'] = () =>
+  officialSvgFlag('JOH_1871', 'Sultanato di Johor — Unfederated Malay States (Protettorato Britannico, 1871–1948)');
+HISTORICAL_FLAGS['KED_1912'] = () =>
+  officialSvgFlag('KED_1912', 'Sultanato di Kedah — Unfederated Malay States (Protettorato Britannico, 1912–1948)');
+HISTORICAL_FLAGS['KEL_1924'] = () =>
+  officialSvgFlag('KEL_1924', 'Sultanato di Kelantan — Unfederated Malay States (Protettorato Britannico, 1924–1948)');
+HISTORICAL_FLAGS['PER_1870'] = () =>
+  officialSvgFlag('PER_1870', 'Regno di Perlis — Unfederated Malay States (Protettorato Britannico, 1870–1948)');
+HISTORICAL_FLAGS['TRG_1933'] = () =>
+  officialSvgFlag('TRG_1933', 'Sultanato di Terengganu — Unfederated Malay States (1933–1947)');
+HISTORICAL_FLAGS['BRU_1906'] = () =>
+  officialSvgFlag('BRU_1906', 'Sultanato del Brunei — Protettorato Britannico (1906–1959)');
+HISTORICAL_FLAGS['MAL_FED_1948'] = () =>
+  officialSvgFlag('MAL_FED_1948', 'Federazione della Malesia (Protettorato Britannico, 1948–1950)');
+HISTORICAL_FLAGS['MAL_FED_1950'] = () =>
+  officialSvgFlag('MAL_FED_1950', 'Federazione della Malesia (Protettorato Britannico, 1950–1957)');
+HISTORICAL_FLAGS['USA_48'] = () =>
+  officialSvgFlag('USA_48', "Stati Uniti d'America — Bandiera a 48 Stelle (4 Lug 1912 – 3 Lug 1959)");
+HISTORICAL_FLAGS['USA_49_1959'] = () =>
+  officialSvgFlag('USA_49_1959', "Stati Uniti d'America — Bandiera a 49 Stelle (4 Lug 1959 – 3 Lug 1960)");
+HISTORICAL_FLAGS['USA_50_1960'] = () =>
+  officialSvgFlag('USA_50_1960', "Stati Uniti d'America — Bandiera a 50 Stelle (EO 10834 21 Ago 1959, effettiva 4 Lug 1960+)");
+HISTORICAL_FLAGS['US_AS_1960'] = () =>
+  officialSvgFlag('US_AS_1960', 'Samoa Americane — Bandiera Ufficiale (dal 27 Aprile 1960)');
+HISTORICAL_FLAGS['IRQ_1959'] = () =>
+  officialSvgFlag('IRQ_1959', "Repubblica d'Iraq — Bandiera Repubblicana di Qasim (14 Lug 1959 – 1963)");
+HISTORICAL_FLAGS['SGP_1946'] = () =>
+  officialSvgFlag('SGP_1946', 'Colonia della Corona di Singapore — Blue Ensign (1946–1959)');
+HISTORICAL_FLAGS['SGP_1959'] = () =>
+  officialSvgFlag('SGP_1959', 'Stato di Singapore — Majulah Singapura (dal 3 Dic 1959)');
+HISTORICAL_FLAGS['MLI_FED_1959'] = () =>
+  officialSvgFlag('MLI_FED_1959', 'Federazione del Mali — Tricolore con Maschera Dogon kanaga (dal 4 Apr 1959)');
+HISTORICAL_FLAGS['MRT_1959'] = () =>
+  officialSvgFlag('MRT_1959', 'Repubblica Islamica di Mauritania — Comunità Francese (dal 1° Apr 1959)');
+HISTORICAL_FLAGS['GAB_1959'] = () =>
+  officialSvgFlag('GAB_1959', 'Repubblica Gabonese — Versione con Cantone Tricolore Francese (29 Giu 1959 – 9 Ago 1960)');
+HISTORICAL_FLAGS['TCD_1959'] = () =>
+  officialSvgFlag('TCD_1959', 'Repubblica del Ciad — Comunità Francese (dal 6 Nov 1959)');
+HISTORICAL_FLAGS['BEN_1959'] = () =>
+  officialSvgFlag('BEN_1959', 'Repubblica del Dahomey — Comunità Francese (dal 16 Nov 1959)');
+HISTORICAL_FLAGS['NER_1959'] = () =>
+  officialSvgFlag('NER_1959', 'Repubblica del Niger — Comunità Francese (dal 23 Nov 1959)');
+HISTORICAL_FLAGS['CIV_1959'] = () =>
+  officialSvgFlag('CIV_1959', "Repubblica della Costa d'Avorio — Comunità Francese (dal 3 Dic 1959)");
+HISTORICAL_FLAGS['HVO_1959'] = () =>
+  officialSvgFlag('HVO_1959', "Repubblica dell'Alto Volta — Comunità Francese (dal 9 Dic 1959)");
+HISTORICAL_FLAGS['BRU_1959'] = () =>
+  officialSvgFlag('BRU_1959', 'Sultanato del Brunei — Costituzione del 29 Settembre 1959');
+HISTORICAL_FLAGS['CYP_1960'] = () =>
+  officialSvgFlag('CYP_1960', 'Repubblica di Cipro — Bandiera Originale di Indipendenza (16 Ago 1960–2006)');
+HISTORICAL_FLAGS['CYP'] = () => HISTORICAL_FLAGS['CYP_1960']();
+HISTORICAL_FLAGS['SOM_1960'] = () =>
+  officialSvgFlag('SOM_1960', 'Repubblica Somala — Unificazione del 1° Luglio 1960');
+HISTORICAL_FLAGS['SOM'] = () => HISTORICAL_FLAGS['SOM_1960']();
+HISTORICAL_FLAGS['COD_1960'] = () =>
+  officialSvgFlag('COD_1960', 'Repubblica del Congo (Congo-Léopoldville · 30 Giu 1960–Giu 1964)');
+HISTORICAL_FLAGS['COD_1964'] = () =>
+  officialSvgFlag('COD_1964', 'Repubblica Democratica del Congo — Costituzione di Luluabourg (Lug 1964–Nov 1966)');
+HISTORICAL_FLAGS['COD_1966'] = () =>
+  officialSvgFlag('COD_1966', 'Repubblica Democratica del Congo — Standard Mobutu (Nov 1966–1971)');
+HISTORICAL_FLAGS['COD'] = (step?: number) => {
+  if (step !== undefined && step >= 48) return HISTORICAL_FLAGS['ZAI_1971']();
+  if (step !== undefined && step >= 43) return HISTORICAL_FLAGS['COD_1966']();
+  if (step !== undefined && step >= 41) return HISTORICAL_FLAGS['COD_1964']();
+  return HISTORICAL_FLAGS['COD_1960']();
+};
+HISTORICAL_FLAGS['CON_STA'] = () =>
+  officialSvgFlag('COD_1960', 'Repubblica Libera del Congo (Governo Rivale di Stanleyville · 12 Dic 1960)');
+HISTORICAL_FLAGS['KAT_1960'] = () =>
+  officialSvgFlag('KAT_1960', 'Stato del Katanga — Bandiera Secessionista (11 Lug 1960–1963)');
+HISTORICAL_FLAGS['KAT'] = () => HISTORICAL_FLAGS['KAT_1960']();
+HISTORICAL_FLAGS['SKAS_1960'] = () =>
+  officialSvgFlag('SKAS_1960', 'Stato Minerario del Sud Kasai — Bandiera Secessionista (8 Ago 1960–1961)');
+HISTORICAL_FLAGS['SKAS'] = () => HISTORICAL_FLAGS['SKAS_1960']();
+HISTORICAL_FLAGS['NGA_1960'] = () =>
+  officialSvgFlag('NGA_1960', 'Federazione della Nigeria — Indipendenza 1° Ottobre 1960');
+HISTORICAL_FLAGS['NGA'] = () => HISTORICAL_FLAGS['NGA_1960']();
+HISTORICAL_FLAGS['TOG_1960'] = () =>
+  officialSvgFlag('TOG_1960', 'Repubblica Togolese — Indipendenza 27 Aprile 1960');
+HISTORICAL_FLAGS['TOG'] = () => HISTORICAL_FLAGS['TOG_1960']();
+HISTORICAL_FLAGS['CMR_1957'] = () =>
+  officialSvgFlag('CMR_1957', 'Repubblica del Camerun — Tricolore senza stelle (1957–30 Set 1961)');
+HISTORICAL_FLAGS['CMR_1961'] = () =>
+  officialSvgFlag('CMR_1961', 'Repubblica Federale del Camerun — Bandiera a 2 Stelle Gialle (1° Ott 1961–1975)');
+HISTORICAL_FLAGS['CMR'] = (step?: number) =>
+  (step ?? 38) >= 38 ? HISTORICAL_FLAGS['CMR_1961']() : HISTORICAL_FLAGS['CMR_1957']();
+HISTORICAL_FLAGS['GAB_1960'] = () =>
+  officialSvgFlag('GAB_1960', 'Repubblica Gabonese — Tricolore senza cantone francese (dal 9 Ago 1960)');
+HISTORICAL_FLAGS['GAB'] = (step?: number) =>
+  (step ?? 37) >= 37 ? HISTORICAL_FLAGS['GAB_1960']() : HISTORICAL_FLAGS['GAB_1959']();
+HISTORICAL_FLAGS['SEN_1960'] = () =>
+  officialSvgFlag('SEN_1960', 'Repubblica del Senegal — Stella Verde (dal 20 Ago 1960)');
+HISTORICAL_FLAGS['SEN'] = () => HISTORICAL_FLAGS['SEN_1960']();
+HISTORICAL_FLAGS['MDG'] = () => HISTORICAL_FLAGS['MAD_1958']();
+HISTORICAL_FLAGS['MLI_1961'] = () =>
+  officialSvgFlag('MLI_1961', 'Repubblica del Mali — Tricolore senza figura Kanaga (dal 1° Mar 1961)');
+HISTORICAL_FLAGS['MLI'] = (step?: number) =>
+  (step ?? 38) >= 38 ? HISTORICAL_FLAGS['MLI_1961']() : HISTORICAL_FLAGS['MLI_FED_1959']();
+HISTORICAL_FLAGS['SLE_1961'] = () =>
+  officialSvgFlag('SLE_1961', 'Sierra Leone — Indipendenza 27 Aprile 1961');
+HISTORICAL_FLAGS['SLE'] = (step?: number) =>
+  step !== undefined && step < 38 ? HISTORICAL_FLAGS['SLE_1916']() : HISTORICAL_FLAGS['SLE_1961']();
+HISTORICAL_FLAGS['SL'] = HISTORICAL_FLAGS['SLE'];
+HISTORICAL_FLAGS['SIERRA_LEONE'] = HISTORICAL_FLAGS['SLE'];
+HISTORICAL_FLAGS['SIERRA LEONE'] = HISTORICAL_FLAGS['SLE'];
+HISTORICAL_FLAGS['KWT_1961'] = () =>
+  officialSvgFlag('KWT_1961', 'Stato del Kuwait — Bandiera Sovrana Panaraba (adottata 7 Set / 24 Nov 1961)');
+HISTORICAL_FLAGS['KWT'] = (step?: number) =>
+  step !== undefined && step < 38
+    ? step >= 6
+      ? HISTORICAL_FLAGS['KUW_1940']()
+      : HISTORICAL_FLAGS['KUW_1921']()
+    : HISTORICAL_FLAGS['KWT_1961']();
+HISTORICAL_FLAGS['KW'] = HISTORICAL_FLAGS['KWT'];
+HISTORICAL_FLAGS['KUW'] = HISTORICAL_FLAGS['KWT'];
+HISTORICAL_FLAGS['KUWAIT'] = HISTORICAL_FLAGS['KWT'];
+HISTORICAL_FLAGS['TGN_1961'] = () =>
+  officialSvgFlag('TGN_1961', 'Tanganica — Indipendenza 9 Dicembre 1961 (Bandiera 1961–1964)');
+HISTORICAL_FLAGS['TGN'] = () => HISTORICAL_FLAGS['TGN_1961']();
+HISTORICAL_FLAGS['TANGANYIKA'] = HISTORICAL_FLAGS['TGN'];
+HISTORICAL_FLAGS['TANGANICA'] = HISTORICAL_FLAGS['TGN'];
+HISTORICAL_FLAGS['MRT'] = () => HISTORICAL_FLAGS['MRT_1959']();
+HISTORICAL_FLAGS['TCD'] = () => HISTORICAL_FLAGS['TCD_1959']();
+HISTORICAL_FLAGS['BEN'] = () => HISTORICAL_FLAGS['BEN_1959']();
+HISTORICAL_FLAGS['NER'] = () => HISTORICAL_FLAGS['NER_1959']();
+HISTORICAL_FLAGS['CIV'] = () => HISTORICAL_FLAGS['CIV_1959']();
+HISTORICAL_FLAGS['HVO'] = () => HISTORICAL_FLAGS['HVO_1959']();
+HISTORICAL_FLAGS['COG_1970'] = () =>
+  officialSvgFlag('COG_1970', 'Repubblica Popolare del Congo — Bandiera Rossa Socialista (2 Gennaio 1970 – 1991)');
+HISTORICAL_FLAGS['COG'] = (step?: number) =>
+  typeof step === 'number' && step >= 47 ? HISTORICAL_FLAGS['COG_1970']() : HISTORICAL_FLAGS['COG_1958']();
+HISTORICAL_FLAGS['CAF'] = () => HISTORICAL_FLAGS['CAF_1958']();
+
+// BANDIERE 1962 (Indipendenze WSM, RWA, BDI, DZA, JAM, TTO, UGA · Golpe YAR · UNTEA Nuova Guinea Occ.)
+HISTORICAL_FLAGS['WSM_1962'] = () =>
+  officialSvgFlag('WSM_1962', 'Samoa Occidentali — Bandiera Sovrana (1° Gennaio 1962)');
+HISTORICAL_FLAGS['WSM'] = (step?: number) =>
+  step !== undefined && step < 39 ? HISTORICAL_FLAGS['NZL'](step) : HISTORICAL_FLAGS['WSM_1962']();
+HISTORICAL_FLAGS['WS'] = HISTORICAL_FLAGS['WSM'];
+HISTORICAL_FLAGS['WESTERN_SAMOA'] = HISTORICAL_FLAGS['WSM'];
+HISTORICAL_FLAGS['SAMOA_OCCIDENTALI'] = HISTORICAL_FLAGS['WSM'];
+
+HISTORICAL_FLAGS['RWA_1962'] = () =>
+  officialSvgFlag('RWA_1962', 'Repubblica del Ruanda — Tricolore con "R" Nera (1° Luglio 1962–2001)');
+HISTORICAL_FLAGS['RWA'] = (step?: number) =>
+  step !== undefined && step < 39 ? HISTORICAL_FLAGS['BEL'](step) : HISTORICAL_FLAGS['RWA_1962']();
+HISTORICAL_FLAGS['RW'] = HISTORICAL_FLAGS['RWA'];
+HISTORICAL_FLAGS['RWANDA'] = HISTORICAL_FLAGS['RWA'];
+HISTORICAL_FLAGS['RUANDA'] = HISTORICAL_FLAGS['RWA'];
+
+HISTORICAL_FLAGS['BDI_1962'] = () =>
+  officialSvgFlag('BDI_1962', 'Regno del Burundi — Tamburo Karyenda & Sorgo (1° Luglio 1962 – 27 Novembre 1966)');
+HISTORICAL_FLAGS['BDI_1966'] = () =>
+  officialSvgFlag('BDI_1966', 'Repubblica del Burundi — Senza Tamburo Karyenda (29 Novembre 1966 – 28 Marzo 1967)');
+HISTORICAL_FLAGS['BDI_1967'] = () =>
+  officialSvgFlag('BDI_1967', 'Repubblica del Burundi — Bandiera Ufficiale a Tre Stelle Rosse (dal 28 Giugno 1967 · Prop. 2:3)');
+HISTORICAL_FLAGS['BDI'] = (step?: number) =>
+  step !== undefined && step < 39
+    ? HISTORICAL_FLAGS['BEL'](step)
+    : step !== undefined && step >= 44
+      ? HISTORICAL_FLAGS['BDI_1967']()
+      : step !== undefined && step >= 43
+        ? HISTORICAL_FLAGS['BDI_1966']()
+        : HISTORICAL_FLAGS['BDI_1962']();
+HISTORICAL_FLAGS['BI'] = HISTORICAL_FLAGS['BDI'];
+HISTORICAL_FLAGS['BURUNDI'] = HISTORICAL_FLAGS['BDI'];
+
+HISTORICAL_FLAGS['DZA_1962'] = () =>
+  officialSvgFlag('DZA_1962', 'Repubblica Democratica Popolare di Algeria — Indipendenza (3/5 Luglio 1962)');
+HISTORICAL_FLAGS['DZA'] = (step?: number) =>
+  step !== undefined && step < 39 ? HISTORICAL_FLAGS['FRA'](step) : HISTORICAL_FLAGS['DZA_1962']();
+HISTORICAL_FLAGS['DZ'] = HISTORICAL_FLAGS['DZA'];
+HISTORICAL_FLAGS['ALGERIA'] = HISTORICAL_FLAGS['DZA'];
+
+HISTORICAL_FLAGS['JAM_1962'] = () =>
+  officialSvgFlag('JAM_1962', 'Giamaica — Indipendenza (6 Agosto 1962)');
+HISTORICAL_FLAGS['JAM'] = (step?: number) =>
+  step !== undefined && step < 39 ? HISTORICAL_FLAGS['WIF'](step) : HISTORICAL_FLAGS['JAM_1962']();
+HISTORICAL_FLAGS['JM'] = HISTORICAL_FLAGS['JAM'];
+HISTORICAL_FLAGS['JAMAICA'] = HISTORICAL_FLAGS['JAM'];
+HISTORICAL_FLAGS['GIAMAICA'] = HISTORICAL_FLAGS['JAM'];
+
+HISTORICAL_FLAGS['TTO_1962'] = () =>
+  officialSvgFlag('TTO_1962', 'Trinidad e Tobago — Indipendenza (31 Agosto 1962)');
+HISTORICAL_FLAGS['TTO'] = (step?: number) =>
+  step !== undefined && step < 39 ? HISTORICAL_FLAGS['WIF'](step) : HISTORICAL_FLAGS['TTO_1962']();
+HISTORICAL_FLAGS['TT'] = HISTORICAL_FLAGS['TTO'];
+HISTORICAL_FLAGS['TRINIDAD'] = HISTORICAL_FLAGS['TTO'];
+HISTORICAL_FLAGS['TRINIDAD_AND_TOBAGO'] = HISTORICAL_FLAGS['TTO'];
+HISTORICAL_FLAGS['TRINIDAD_E_TOBAGO'] = HISTORICAL_FLAGS['TTO'];
+
+HISTORICAL_FLAGS['UGA_1962'] = () =>
+  officialSvgFlag('UGA_1962', 'Uganda — Indipendenza (9 Ottobre 1962)');
+HISTORICAL_FLAGS['UGA'] = (step?: number) =>
+  step !== undefined && step < 39 ? HISTORICAL_FLAGS['UK'](step) : HISTORICAL_FLAGS['UGA_1962']();
+HISTORICAL_FLAGS['UG'] = HISTORICAL_FLAGS['UGA'];
+HISTORICAL_FLAGS['UGANDA'] = HISTORICAL_FLAGS['UGA'];
+
+HISTORICAL_FLAGS['YAR_1962'] = () =>
+  officialSvgFlag('YAR_1962', 'Repubblica Araba dello Yemen — Yemen del Nord (27 Settembre 1962–1990)');
+HISTORICAL_FLAGS['YAR'] = (step?: number) =>
+  step !== undefined && step < 39 ? HISTORICAL_FLAGS['YEM'](step) : HISTORICAL_FLAGS['YAR_1962']();
+HISTORICAL_FLAGS['NORTH_YEMEN'] = HISTORICAL_FLAGS['YAR'];
+HISTORICAL_FLAGS['YEMEN_ARAB_REPUBLIC'] = HISTORICAL_FLAGS['YAR'];
+HISTORICAL_FLAGS['REPUBBLICA_ARABA_DELLO_YEMEN'] = HISTORICAL_FLAGS['YAR'];
+
+HISTORICAL_FLAGS['UNTEA_1962'] = () =>
+  officialSvgFlag('UN_1947', 'UNTEA — Amministrazione Transitoria ONU Nuova Guinea Occidentale (1° Ott 1962 – 1° Mag 1963)');
+HISTORICAL_FLAGS['UNTEA'] = () => HISTORICAL_FLAGS['UNTEA_1962']();
+
+// BANDIERE 1963 (Indipendenze Kenya & Zanzibar, Scioglimento FRN)
+HISTORICAL_FLAGS['KEN_1963'] = () =>
+  officialSvgFlag('KEN_1963', 'Kenya — Scudo Maasai & Lance Incrociate (12 Dicembre 1963)');
+HISTORICAL_FLAGS['KEN'] = (step?: number) =>
+  step !== undefined && step < 40
+    ? officialSvgFlag('KEN_1921', 'Colonia e Protettorato del Kenya — Blue Ensign (1921–1963)')
+    : HISTORICAL_FLAGS['KEN_1963']();
+HISTORICAL_FLAGS['KE'] = HISTORICAL_FLAGS['KEN'];
+HISTORICAL_FLAGS['KENYA'] = HISTORICAL_FLAGS['KEN'];
+
+HISTORICAL_FLAGS['ZAN_PROT'] = () =>
+  officialSvgFlag('ZAN_PROT', 'Sultanato di Zanzibar — Protettorato Britannico (1890 – 9 Dicembre 1963)');
+HISTORICAL_FLAGS['ZAN_1963'] = () =>
+  officialSvgFlag('ZAN_1963', 'Sultanato di Zanzibar — Bandiera con Disco Verde e Due Chiodi di Garofano (10 Dic 1963 – 11 Gen 1964)');
+HISTORICAL_FLAGS['ZAN'] = (step?: number) =>
+  step !== undefined && step < 40 ? HISTORICAL_FLAGS['ZAN_PROT']() : HISTORICAL_FLAGS['ZAN_1963']();
+HISTORICAL_FLAGS['ZANZIBAR'] = HISTORICAL_FLAGS['ZAN'];
+HISTORICAL_FLAGS['SULTANATE_OF_ZANZIBAR'] = HISTORICAL_FLAGS['ZAN'];
+
+HISTORICAL_FLAGS['NRHOD_1939'] = () =>
+  officialSvgFlag('NRHOD_1939', 'Protettorato della Rhodesia Settentrionale — Blue Ensign (1939–1964)');
+HISTORICAL_FLAGS['NYAS_1925'] = () =>
+  officialSvgFlag('NYAS_1925', 'Protettorato del Nyasaland — Blue Ensign (1925–1964)');
+HISTORICAL_FLAGS['SRHOD_1963'] = () =>
+  officialSvgFlag('SRHOD_1924', 'Rhodesia Meridionale — Blue Ensign Ripristinata (31 Dic 1963 – 7 Apr 1964)');
+
+// BANDIERE 1964 (Tanzania, Malawi, Malta, Zambia, Congo RDC 1964 & Rhodesia Azzurra)
+HISTORICAL_FLAGS['RHO_1964'] = () =>
+  officialSvgFlag('RHO_1964', 'Rhodesia — Insegna Azzurro Cielo (8 Apr 1964 – Nov 1968)');
+HISTORICAL_FLAGS['TZA_1964'] = () =>
+  officialSvgFlag('TZA_1964', 'Repubblica Unita di Tanzania — Unione Tanganica & Zanzibar (dal 30 Giu 1964)');
+HISTORICAL_FLAGS['TZA'] = () => HISTORICAL_FLAGS['TZA_1964']();
+HISTORICAL_FLAGS['TZ'] = HISTORICAL_FLAGS['TZA'];
+HISTORICAL_FLAGS['TANZANIA'] = HISTORICAL_FLAGS['TZA'];
+HISTORICAL_FLAGS['MWI_1964'] = () =>
+  officialSvgFlag('MWI_1964', 'Malawi — Tricolore con Sole Nascente Rosso a 31 Raggi (6 Lug 1964 – 2010)');
+HISTORICAL_FLAGS['MWI'] = (step?: number) =>
+  step !== undefined && step < 41 ? HISTORICAL_FLAGS['NYAS_1925']() : HISTORICAL_FLAGS['MWI_1964']();
+HISTORICAL_FLAGS['MW'] = HISTORICAL_FLAGS['MWI'];
+HISTORICAL_FLAGS['MALAWI'] = HISTORICAL_FLAGS['MWI'];
+HISTORICAL_FLAGS['MLT_1964'] = () =>
+  officialSvgFlag('MLT_1964', 'Stato di Malta — Bicolore Bianco-Rosso con George Cross (dal 21 Set 1964)');
+HISTORICAL_FLAGS['MLT'] = (step?: number) =>
+  step !== undefined && step < 41 ? HISTORICAL_FLAGS['MLT_1943']() : HISTORICAL_FLAGS['MLT_1964']();
+HISTORICAL_FLAGS['MT'] = HISTORICAL_FLAGS['MLT'];
+HISTORICAL_FLAGS['MALTA'] = HISTORICAL_FLAGS['MLT'];
+HISTORICAL_FLAGS['ZMB_1964'] = () =>
+  officialSvgFlag('ZMB_1964', 'Repubblica dello Zambia — Verde Smeraldo Scuro (24 Ott 1964 – 1996)');
+HISTORICAL_FLAGS['ZMB'] = (step?: number) =>
+  step !== undefined && step < 41 ? HISTORICAL_FLAGS['NRHOD_1939']() : HISTORICAL_FLAGS['ZMB_1964']();
+HISTORICAL_FLAGS['ZM'] = HISTORICAL_FLAGS['ZMB'];
+HISTORICAL_FLAGS['ZAMBIA'] = HISTORICAL_FLAGS['ZMB'];
+
+// BANDIERE 1965 (Gambia, Maldive senza banda a strisce, Singapore sovrana & Rhodesia UDI Sky Blue)
+HISTORICAL_FLAGS['GMB_1965'] = () =>
+  officialSvgFlag('GMB_1965', 'The Gambia — Tricolore Indipendenza (18 Febbraio 1965)');
+HISTORICAL_FLAGS['GMB'] = () => HISTORICAL_FLAGS['GMB_1965']();
+HISTORICAL_FLAGS['GM'] = HISTORICAL_FLAGS['GMB'];
+HISTORICAL_FLAGS['GAMBIA'] = HISTORICAL_FLAGS['GMB'];
+HISTORICAL_FLAGS['THE_GAMBIA'] = HISTORICAL_FLAGS['GMB'];
+HISTORICAL_FLAGS['MDV_1965'] = () =>
+  officialSvgFlag('MDV_1965', "Sultanato delle Maldive — Bandiera Nazionale senza banda a strisce all'asta (dal 26 Lug 1965)");
+HISTORICAL_FLAGS['MDV'] = () => HISTORICAL_FLAGS['MDV_1965']();
+HISTORICAL_FLAGS['MV'] = HISTORICAL_FLAGS['MDV'];
+HISTORICAL_FLAGS['MALDIVES'] = HISTORICAL_FLAGS['MDV'];
+HISTORICAL_FLAGS['MALDIVE'] = HISTORICAL_FLAGS['MDV'];
+HISTORICAL_FLAGS['SGP_1965'] = () =>
+  officialSvgFlag('SGP_1959', 'Repubblica di Singapore — Sovranità Nazionale (dal 9 Agosto 1965)');
+HISTORICAL_FLAGS['SGP'] = (step?: number) =>
+  step !== undefined && step < 42
+    ? step < 36
+      ? HISTORICAL_FLAGS['SGP_1946']()
+      : HISTORICAL_FLAGS['SGP_1959']()
+    : HISTORICAL_FLAGS['SGP_1965']();
+HISTORICAL_FLAGS['SG'] = HISTORICAL_FLAGS['SGP'];
+HISTORICAL_FLAGS['SINGAPORE'] = HISTORICAL_FLAGS['SGP'];
+HISTORICAL_FLAGS['RHO_1968'] = () =>
+  officialSvgFlag('RHO_1968', 'Rhodesia — Tribanda Verde-Bianco-Verde con Stemma (11 Novembre 1968 – 1979)');
+HISTORICAL_FLAGS['RHO'] = (step?: number) =>
+  step !== undefined && step >= 45 ? HISTORICAL_FLAGS['RHO_1968']() : HISTORICAL_FLAGS['RHO_1964']();
+HISTORICAL_FLAGS['RHODESIA'] = HISTORICAL_FLAGS['RHO'];
+
+// BANDIERE 1966 (Guyana, Botswana, Lesotho 1966-1987, Barbados)
+HISTORICAL_FLAGS['GUY_1966'] = () =>
+  officialSvgFlag('GUY_1966', 'Guyana — Golden Arrowhead (Indipendenza 26 Maggio 1966)');
+HISTORICAL_FLAGS['GUY'] = (step?: number) =>
+  step !== undefined && step < 43 ? HISTORICAL_FLAGS['UK'](step) : HISTORICAL_FLAGS['GUY_1966']();
+HISTORICAL_FLAGS['GY'] = HISTORICAL_FLAGS['GUY'];
+HISTORICAL_FLAGS['GUYANA'] = HISTORICAL_FLAGS['GUY'];
+
+HISTORICAL_FLAGS['BWA_1966'] = () =>
+  officialSvgFlag('BWA_1966', 'Repubblica del Botswana — Indipendenza (30 Settembre 1966)');
+HISTORICAL_FLAGS['BWA'] = (step?: number) =>
+  step !== undefined && step < 43 ? HISTORICAL_FLAGS['UK'](step) : HISTORICAL_FLAGS['BWA_1966']();
+HISTORICAL_FLAGS['BW'] = HISTORICAL_FLAGS['BWA'];
+HISTORICAL_FLAGS['BOTSWANA'] = HISTORICAL_FLAGS['BWA'];
+
+HISTORICAL_FLAGS['LSO_1966'] = () =>
+  officialSvgFlag('LSO_1966', 'Regno del Lesotho — Bandiera con Mokorotlo (4 Ottobre 1966 – 1987)');
+HISTORICAL_FLAGS['LSO'] = (step?: number) =>
+  step !== undefined && step < 43 ? HISTORICAL_FLAGS['UK'](step) : HISTORICAL_FLAGS['LSO_1966']();
+HISTORICAL_FLAGS['LS'] = HISTORICAL_FLAGS['LSO'];
+HISTORICAL_FLAGS['LESOTHO'] = HISTORICAL_FLAGS['LSO'];
+
+HISTORICAL_FLAGS['BRB_1966'] = () =>
+  officialSvgFlag('BRB_1966', 'Barbados — Tridente Spezzato (Indipendenza 30 Novembre 1966)');
+HISTORICAL_FLAGS['BRB'] = (step?: number) =>
+  step !== undefined && step < 43
+    ? step >= 35 && step <= 38
+      ? HISTORICAL_FLAGS['WIF'](step)
+      : HISTORICAL_FLAGS['UK'](step)
+    : HISTORICAL_FLAGS['BRB_1966']();
+HISTORICAL_FLAGS['BB'] = HISTORICAL_FLAGS['BRB'];
+HISTORICAL_FLAGS['BARBADOS'] = HISTORICAL_FLAGS['BRB'];
+
+// BANDIERE 1967 (Yemen del Sud YMD, Biafra BIA, Stati Associati Caraibici UK)
+HISTORICAL_FLAGS['YMD_1967'] = () =>
+  officialSvgFlag('YMD_1967', 'Repubblica Popolare dello Yemen Meridionale — NLF (Indipendenza 30 Novembre 1967)');
+HISTORICAL_FLAGS['YMD'] = (step?: number) =>
+  step !== undefined && step < 44 ? HISTORICAL_FLAGS['UK'](step) : HISTORICAL_FLAGS['YMD_1967']();
+HISTORICAL_FLAGS['YD'] = HISTORICAL_FLAGS['YMD'];
+HISTORICAL_FLAGS['SOUTH_YEMEN'] = HISTORICAL_FLAGS['YMD'];
+HISTORICAL_FLAGS['SOUTHERN_YEMEN'] = HISTORICAL_FLAGS['YMD'];
+HISTORICAL_FLAGS['YEMEN_DEL_SUD'] = HISTORICAL_FLAGS['YMD'];
+
+HISTORICAL_FLAGS['BIA_1967'] = () =>
+  officialSvgFlag('BIA_1967', 'Repubblica del Biafra — Sole Nascente (Secessione 30 Maggio 1967)');
+HISTORICAL_FLAGS['BIA'] = (step?: number) =>
+  step !== undefined && step < 44 ? HISTORICAL_FLAGS['NGA'](step) : HISTORICAL_FLAGS['BIA_1967']();
+HISTORICAL_FLAGS['BIAFRA'] = HISTORICAL_FLAGS['BIA'];
+
+HISTORICAL_FLAGS['ATG_1967'] = () =>
+  officialSvgFlag('ATG_1967', 'Stato Associato di Antigua e Barbuda (West Indies Act · 27 Febbraio 1967)');
+HISTORICAL_FLAGS['LCA_1967'] = () =>
+  officialSvgFlag('LCA_1967', 'Stato Associato di Saint Lucia — Pitons 1967–1979 (1° Marzo 1967)');
+HISTORICAL_FLAGS['GRD_1967'] = () =>
+  officialSvgFlag('GRD_1967', 'Stato Associato di Grenada — Noce Moscata 1967–1974 (3 Marzo 1967)');
+
+// BANDIERE 1968 (Nauru NRU, Mauritius MUS, Swaziland SWZ, Guinea Equatoriale GNQ, Rhodesia 1968)
+HISTORICAL_FLAGS['NRU_1968'] = () =>
+  officialSvgFlag('NRU_1968', 'Repubblica di Nauru — Stella a 12 Punte (Indipendenza 31 Gennaio 1968)');
+HISTORICAL_FLAGS['NRU'] = (step?: number) =>
+  step !== undefined && step < 45 ? HISTORICAL_FLAGS['AST'](step) : HISTORICAL_FLAGS['NRU_1968']();
+HISTORICAL_FLAGS['NR'] = HISTORICAL_FLAGS['NRU'];
+HISTORICAL_FLAGS['NAURU'] = HISTORICAL_FLAGS['NRU'];
+
+HISTORICAL_FLAGS['MUS_1968'] = () =>
+  officialSvgFlag('MUS_1968', 'Mauritius — Bandiera Nazionale (Indipendenza 12 Marzo 1968)');
+HISTORICAL_FLAGS['MUS'] = (step?: number) =>
+  step !== undefined && step < 45 ? HISTORICAL_FLAGS['UK'](step) : HISTORICAL_FLAGS['MUS_1968']();
+HISTORICAL_FLAGS['MU'] = HISTORICAL_FLAGS['MUS'];
+HISTORICAL_FLAGS['MAURITIUS'] = HISTORICAL_FLAGS['MUS'];
+
+HISTORICAL_FLAGS['SWZ_1968'] = () =>
+  officialSvgFlag('SWZ_1968', 'Regno dello Swaziland — Bandiera Sovrana (6 Settembre 1968 – 2011)');
+HISTORICAL_FLAGS['SWZ'] = (step?: number) =>
+  step !== undefined && step < 45 ? HISTORICAL_FLAGS['UK'](step) : HISTORICAL_FLAGS['SWZ_1968']();
+HISTORICAL_FLAGS['SZ'] = HISTORICAL_FLAGS['SWZ'];
+HISTORICAL_FLAGS['SWAZILAND'] = HISTORICAL_FLAGS['SWZ'];
+HISTORICAL_FLAGS['ESWATINI'] = HISTORICAL_FLAGS['SWZ'];
+
+HISTORICAL_FLAGS['GNQ_1968'] = () =>
+  officialSvgFlag('GNQ_1968', 'Repubblica della Guinea Equatoriale (Indipendenza 12 Ottobre 1968 – 11 Luglio 1973)');
+HISTORICAL_FLAGS['GNQ_1973'] = () =>
+  officialSvgFlag('GNQ_1973', 'Repubblica della Guinea Equatoriale — Stemma Regime Macías Nguema (12 Luglio 1973 – 20 Agosto 1979)');
+HISTORICAL_FLAGS['GNQ'] = (step?: number) =>
+  step !== undefined && step < 45
+    ? HISTORICAL_FLAGS['SPA'](step)
+    : step !== undefined && step >= 50
+    ? HISTORICAL_FLAGS['GNQ_1973']()
+    : HISTORICAL_FLAGS['GNQ_1968']();
+HISTORICAL_FLAGS['GQ'] = HISTORICAL_FLAGS['GNQ'];
+HISTORICAL_FLAGS['EQUATORIAL_GUINEA'] = HISTORICAL_FLAGS['GNQ'];
+HISTORICAL_FLAGS['GUINEA_EQUATORIALE'] = HISTORICAL_FLAGS['GNQ'];
+
+// BANDIERE 1970 (Tonga TON, Figi FJI, Sultanato dell'Oman OMN_1970)
+HISTORICAL_FLAGS['TON_1970'] = () =>
+  officialSvgFlag('TON_1970', 'Regno di Tonga — Bandiera Sovrana (Indipendenza 4 Giugno 1970)');
+HISTORICAL_FLAGS['TON'] = (step?: number) =>
+  step !== undefined && step < 47 ? HISTORICAL_FLAGS['UK'](step) : HISTORICAL_FLAGS['TON_1970']();
+HISTORICAL_FLAGS['TO'] = HISTORICAL_FLAGS['TON'];
+HISTORICAL_FLAGS['TONGA'] = HISTORICAL_FLAGS['TON'];
+HISTORICAL_FLAGS['KINGDOM_OF_TONGA'] = HISTORICAL_FLAGS['TON'];
+
+HISTORICAL_FLAGS['FJI_1970'] = () =>
+  officialSvgFlag('FJI_1970', 'Figi — Dominion of Fiji (Indipendenza 10 Ottobre 1970)');
+HISTORICAL_FLAGS['FJI'] = (step?: number) =>
+  step !== undefined && step < 47 ? HISTORICAL_FLAGS['UK'](step) : HISTORICAL_FLAGS['FJI_1970']();
+HISTORICAL_FLAGS['FJ'] = HISTORICAL_FLAGS['FJI'];
+HISTORICAL_FLAGS['FIJI'] = HISTORICAL_FLAGS['FJI'];
+HISTORICAL_FLAGS['FIGI'] = HISTORICAL_FLAGS['FJI'];
+
+HISTORICAL_FLAGS['OMN_1970'] = () =>
+  officialSvgFlag('OMN_1970', "Sultanato dell'Oman — Bandiera Qaboos (17 Dicembre 1970 – 1995)");
+HISTORICAL_FLAGS['OMN'] = (step?: number) =>
+  step !== undefined && step >= 47 ? HISTORICAL_FLAGS['OMN_1970']() : HISTORICAL_FLAGS['OMN_1856']();
+HISTORICAL_FLAGS['OM'] = HISTORICAL_FLAGS['OMN'];
+HISTORICAL_FLAGS['OMAN'] = HISTORICAL_FLAGS['OMN'];
+HISTORICAL_FLAGS['SULTANATE_OF_OMAN'] = HISTORICAL_FLAGS['OMN'];
+
+// BANDIERE 1971–1972 (Bangladesh BGD_1971 -> BGD_1972, Bahrein BHR_1971 -> BHR_1972, Qatar QAT_1971, Emirati Arabi Uniti ARE_1971, Ras al-Khaimah RAK_1820, Zaire ZAI_1971)
+HISTORICAL_FLAGS['BGD_1971'] = () =>
+  officialSvgFlag('BGD_1971', 'Repubblica Popolare del Bangladesh — Bandiera con Mappa Dorata (Mar 1971 – 12 Gen 1972)');
+HISTORICAL_FLAGS['BGD_1972'] = () =>
+  officialSvgFlag('BGD_1972', 'Repubblica Popolare del Bangladesh — Bandiera Senza Mappa 3:5 (dal 13 / 17 Gennaio 1972)');
+HISTORICAL_FLAGS['BGD'] = (step?: number) =>
+  step !== undefined && step < 48
+    ? HISTORICAL_FLAGS['PAK'](step)
+    : step !== undefined && step >= 49
+    ? HISTORICAL_FLAGS['BGD_1972']()
+    : HISTORICAL_FLAGS['BGD_1971']();
+HISTORICAL_FLAGS['BD'] = HISTORICAL_FLAGS['BGD'];
+HISTORICAL_FLAGS['BANGLADESH'] = HISTORICAL_FLAGS['BGD'];
+
+HISTORICAL_FLAGS['BHR_1971'] = () =>
+  officialSvgFlag('BHR_1971', 'Stato del Bahrein — Bandiera Sovrana a 8 Punte Bianche (Indipendenza 15 Ago 1971)');
+HISTORICAL_FLAGS['BHR_1972'] = () =>
+  officialSvgFlag('BHR_1972', 'Stato del Bahrein — Standard a Otto Punte Bianche (17 Febbraio 1972 – 2002)');
+HISTORICAL_FLAGS['BHR'] = (step?: number) =>
+  step !== undefined && step >= 49
+    ? HISTORICAL_FLAGS['BHR_1972']()
+    : step !== undefined && step >= 48
+    ? HISTORICAL_FLAGS['BHR_1971']()
+    : HISTORICAL_FLAGS['BHR_1932']();
+HISTORICAL_FLAGS['BH'] = HISTORICAL_FLAGS['BHR'];
+HISTORICAL_FLAGS['BAHRAIN'] = HISTORICAL_FLAGS['BHR'];
+HISTORICAL_FLAGS['BAHREIN'] = HISTORICAL_FLAGS['BHR'];
+
+HISTORICAL_FLAGS['QAT_1971'] = () =>
+  officialSvgFlag('QAT_1971', 'Stato del Qatar — Bandiera Sovrana 11:28 (9 Lug / Indipendenza 3 Set 1971)');
+HISTORICAL_FLAGS['QAT'] = (step?: number) =>
+  step !== undefined && step >= 48
+    ? HISTORICAL_FLAGS['QAT_1971']()
+    : step !== undefined && step >= 24
+    ? HISTORICAL_FLAGS['QAT_1949']()
+    : HISTORICAL_FLAGS['QAT_1936']();
+HISTORICAL_FLAGS['QA'] = HISTORICAL_FLAGS['QAT'];
+HISTORICAL_FLAGS['QATAR'] = HISTORICAL_FLAGS['QAT'];
+
+HISTORICAL_FLAGS['ARE_1971'] = () =>
+  officialSvgFlag('ARE_1971', 'Emirati Arabi Uniti — Bandiera Federale 1:2 (2 Dicembre 1971)');
+HISTORICAL_FLAGS['ARE'] = (step?: number) => {
+  const s = typeof step === 'number' ? step : 48;
+  if (s >= 48) return HISTORICAL_FLAGS['ARE_1971']();
+  if (s >= 45) return HISTORICAL_FLAGS['TRUC_1968']();
+  return HISTORICAL_FLAGS['TRUC_1820']();
+};
+HISTORICAL_FLAGS['UAE_1971'] = HISTORICAL_FLAGS['ARE_1971'];
+HISTORICAL_FLAGS['UAE'] = HISTORICAL_FLAGS['ARE'];
+HISTORICAL_FLAGS['AE'] = HISTORICAL_FLAGS['ARE'];
+HISTORICAL_FLAGS['EAU'] = HISTORICAL_FLAGS['ARE'];
+HISTORICAL_FLAGS['UNITED_ARAB_EMIRATES'] = HISTORICAL_FLAGS['ARE'];
+HISTORICAL_FLAGS['EMIRATI_ARABI_UNITI'] = HISTORICAL_FLAGS['ARE'];
+
+HISTORICAL_FLAGS['RAK_1820'] = () =>
+  officialSvgFlag('RAK_1820', 'Emirato di Ras al-Khaimah — Bandiera Qasimi Rossa con Bordo Bianco (Indipendente fino al 10 Feb 1972)');
+HISTORICAL_FLAGS['RAK'] = () => HISTORICAL_FLAGS['RAK_1820']();
+HISTORICAL_FLAGS['RAS_AL_KHAIMAH'] = HISTORICAL_FLAGS['RAK'];
+
+HISTORICAL_FLAGS['ZAI_1971'] = () =>
+  officialSvgFlag('ZAI_1971', 'Repubblica dello Zaire — Bandiera Verde con Disco Giallo e Torcia Accesa (21 Nov 1971 – 1997)');
+HISTORICAL_FLAGS['ZAI'] = (step?: number) =>
+  step !== undefined && step < 48 ? HISTORICAL_FLAGS['COD'](step) : HISTORICAL_FLAGS['ZAI_1971']();
+HISTORICAL_FLAGS['ZAR_1971'] = HISTORICAL_FLAGS['ZAI_1971'];
+HISTORICAL_FLAGS['ZAR'] = HISTORICAL_FLAGS['ZAI'];
+HISTORICAL_FLAGS['ZR'] = HISTORICAL_FLAGS['ZAI'];
+HISTORICAL_FLAGS['ZAIRE'] = HISTORICAL_FLAGS['ZAI'];
+HISTORICAL_FLAGS['REPUBLIC_OF_ZAIRE'] = HISTORICAL_FLAGS['ZAI'];
+HISTORICAL_FLAGS['REPUBBLICA_DELLO_ZAIRE'] = HISTORICAL_FLAGS['ZAI'];
+
+// BANDIERE 1973 (Bahamas BHS_1973, Guinea-Bissau UDI GNB_1973, Afghanistan AFG_1973 & Guinea Equatoriale GNQ_1973 sopra)
+HISTORICAL_FLAGS['BHS_1973'] = () =>
+  officialSvgFlag('BHS_1973', 'Commonwealth delle Bahamas — Bandiera Sovrana 1:2 (Indipendenza 10 Luglio 1973)');
+HISTORICAL_FLAGS['BHS'] = (step?: number) => {
+  const s = typeof step === 'number' ? step : 50;
+  if (s >= 50) return HISTORICAL_FLAGS['BHS_1973']();
+  if (s >= 41) return HISTORICAL_FLAGS['BHS_1964']();
+  if (s >= 30) return HISTORICAL_FLAGS['BHS_1953']();
+  return HISTORICAL_FLAGS['BHS_1923']();
+};
+HISTORICAL_FLAGS['BS'] = HISTORICAL_FLAGS['BHS'];
+HISTORICAL_FLAGS['BAHAMAS'] = HISTORICAL_FLAGS['BHS'];
+HISTORICAL_FLAGS['COMMONWEALTH_OF_THE_BAHAMAS'] = HISTORICAL_FLAGS['BHS'];
+
+HISTORICAL_FLAGS['GNB_1973'] = () =>
+  officialSvgFlag('GNB_1973', 'Repubblica di Guinea-Bissau — Bandiera Sovrana PAIGC 1:2 (UDI 24 Settembre 1973)');
+HISTORICAL_FLAGS['GNB'] = (step?: number) =>
+  step !== undefined && step < 50 ? HISTORICAL_FLAGS['POR'](step) : HISTORICAL_FLAGS['GNB_1973']();
+HISTORICAL_FLAGS['GW'] = HISTORICAL_FLAGS['GNB'];
+HISTORICAL_FLAGS['GUINEA_BISSAU'] = HISTORICAL_FLAGS['GNB'];
+HISTORICAL_FLAGS['GUINEA-BISSAU'] = HISTORICAL_FLAGS['GNB'];
 
 
 
@@ -2818,6 +3666,13 @@ export function getSecondaryCoFlag(
   const resNameLower = String(context?.resNameLower || '').trim().toLowerCase();
 
   // Insegne autonome aperte in Country Viz -> mostra la bandiera dello Stato sovrano nel 2° riquadro
+  if (display === 'RAJ_VICEROY') {
+    return {
+      code: 'RAJ',
+      title: 'Impero Anglo-Indiano (British Raj) — Star of India Red Ensign (SdN / ONU, 1885–1947)',
+      openTarget: 'RAJ',
+    };
+  }
   if (display === 'ERI_1952') {
     return {
       code: 'ETH',
@@ -2825,11 +3680,38 @@ export function getSecondaryCoFlag(
       openTarget: 'ETH',
     };
   }
-  if (display === 'PRI_1952') {
+  if (
+    display === 'PRI_1952' ||
+    display === 'US_ALASKA_1927' ||
+    display === 'US_HAWAII' ||
+    display === 'US_GUAM_1948' ||
+    display === 'US_PCZ_1915' ||
+    display === 'US_VI_1921'
+  ) {
     return {
       code: 'USA',
       title: "Bandiera degli Stati Uniti d'America (Sovranità Federale)",
       openTarget: 'USA',
+    };
+  }
+  if (
+    display === 'YUG_SLO_1947' ||
+    display === 'YUG_CRO_1947' ||
+    display === 'YUG_BIH_1946' ||
+    display === 'YUG_MNE_SRB_1947' ||
+    display === 'YUG_MKD_1946'
+  ) {
+    return {
+      code: 'DFJ',
+      title: 'Repubblica Popolare Federativa di Jugoslavia (FNRJ — Costituzione 1946)',
+      openTarget: 'DFJ',
+    };
+  }
+  if (display === 'TIB_SNOW_LION' && step >= 27 && step < 36) {
+    return {
+      code: 'CCP_CHI',
+      title: 'Repubblica Popolare Cinese (Sovranità su Tibet/Xizang — Accordo dei 17 Punti, Mag 1951 – Mar 1959)',
+      openTarget: 'CCP_CHI',
     };
   }
   if (display === 'AX_1954') {
@@ -2840,13 +3722,13 @@ export function getSecondaryCoFlag(
     };
   }
   if (display === 'FO_1940') {
+    const isBritishOcc = step >= 6 && step < 18;
     return {
-      code: step >= 6 ? 'UK' : 'DEN',
-      title:
-        step >= 6
-          ? 'Union Jack (Occupazione / Protettorato Britannico sulle Fær Øer — Operazione Valentine)'
-          : 'Dannebrog — Regno di Danimarca',
-      openTarget: step >= 6 ? 'UK' : 'DEN',
+      code: isBritishOcc ? 'UK' : 'DEN',
+      title: isBritishOcc
+        ? 'Union Jack (Occupazione / Protettorato Britannico sulle Fær Øer — Operazione Valentine)'
+        : 'Dannebrog — Regno di Danimarca (Sovranità sulle Isole Fær Øer)',
+      openTarget: isBritishOcc ? 'UK' : 'DEN',
     };
   }
   if (display === 'SYR_MANDATE_1932' || display === 'LEB_MANDATE_1920') {
@@ -2889,10 +3771,76 @@ export function getSecondaryCoFlag(
     display === 'MLT_1923' ||
     display === 'HKG_1876' ||
     display === 'STRAITS_1925' ||
+    display === 'FMS_1895' ||
+    display === 'JOH_1871' ||
+    display === 'KED_1912' ||
+    display === 'KEL_1924' ||
+    display === 'PER_1870' ||
+    display === 'TRG_1933' ||
+    display === 'BRU_1906' ||
+    display === 'BRU_1959' ||
+    display === 'SGP_1946' ||
+    display === 'SGP_1959' ||
+    display === 'MAL_FED_1948' ||
+    display === 'MAL_FED_1950' ||
     display === 'SARAWAK_1870' ||
     display === 'NORTH_BORNEO_1902' ||
     display === 'SRHOD_1924' ||
-    display === 'NFLD_1904'
+    display === 'SRHOD_1963' ||
+    display === 'RHO_1964' ||
+    display === 'NRHOD_1939' ||
+    display === 'NYAS_1925' ||
+    display === 'ZAN_PROT' ||
+    display === 'NFLD_1904' ||
+    display === 'BUR_1939' ||
+    display === 'CEY_1875' ||
+    display === 'GHA_COLONIAL' ||
+    display === 'NGA_1914' ||
+    display === 'NGA_1952' ||
+    display === 'CAMEROONS_UK_1922' ||
+    display === 'KEN_1921' ||
+    display === 'SOM_1903' ||
+    display === 'SOM_1952' ||
+    display === 'SLE_1916' ||
+    display === 'JAM_1906' ||
+    display === 'BGU_1919' ||
+    display === 'BGU_1955' ||
+    display === 'BHO_1919' ||
+    display === 'BHS_1923' ||
+    display === 'BHS_1953' ||
+    display === 'MLT_1943' ||
+    display === 'UK_SCOTLAND' ||
+    display === 'UK_ENGLAND' ||
+    display === 'UK_WALES_1807' ||
+    display === 'UK_WALES_1953' ||
+    display === 'UK_WALES_1959' ||
+    display === 'UK_NI_1924' ||
+    display === 'UK_NI_1953' ||
+    display === 'UK_IOM' ||
+    display === 'UK_GG_1936' ||
+    display === 'UK_JE_PRE81' ||
+    display === 'ADEN_1937' ||
+    display === 'ADEN_1963' ||
+    display === 'FSA_1963' ||
+    display === 'ADEN_QUAITI_1880' ||
+    display === 'ADEN_QUAITI_1939' ||
+    display === 'ADEN_LAHEJ' ||
+    display === 'ADEN_FADHLI' ||
+    display === 'ADEN_MAHRA' ||
+    display === 'ADEN_WAHIDI' ||
+    display === 'ADEN_DHALA' ||
+    display === 'KUW_1921' ||
+    display === 'KUW_1940' ||
+    display === 'QAT_1936' ||
+    display === 'QAT_1949' ||
+    display === 'BHR_1932' ||
+    display === 'TRUC_1820' ||
+    display === 'TRUC_1968' ||
+    display === 'BHS_1964' ||
+    display === 'OMN_1856' ||
+    display === 'ATG_1967' ||
+    display === 'LCA_1967' ||
+    display === 'GRD_1967'
   ) {
     return {
       code: 'UK',
@@ -2900,8 +3848,166 @@ export function getSecondaryCoFlag(
       openTarget: 'UK',
     };
   }
+  if (display === 'CONGO_BEL') {
+    return {
+      code: 'BEL',
+      title: 'Regno del Belgio (Sovranità Metropolitana sul Congo Belga)',
+      openTarget: 'BEL',
+    };
+  }
+  if (display === 'TOG_1957') {
+    return {
+      code: 'FRA',
+      title: 'Repubblica Francese (Potenza Tutrice ONU sul Togo)',
+      openTarget: 'FRA',
+    };
+  }
+  if (display === 'PLA_1949') {
+    return {
+      code: 'CCP_CHI',
+      title: 'Partito Comunista Cinese — Esercito Popolare di Liberazione',
+      openTarget: 'CCP_CHI',
+    };
+  }
+  if (display === 'RSI_CIVIL') {
+    return {
+      code: 'RSI',
+      title: 'Repubblica Sociale Italiana — Bandiera di Guerra con Fascio Littorio (1944–1945)',
+      openTarget: 'RSI',
+    };
+  }
+  if (display === 'JAP_NAVY') {
+    return {
+      code: 'JAP',
+      title: 'Impero del Giappone — Hinomaru Nazionale (1870–1947)',
+      openTarget: 'JAP',
+    };
+  }
+  if (display === 'GER_WAR') {
+    return {
+      code: 'GER',
+      title: 'Reich Tedesco — Reichsflagge Nazionale (1935–1945)',
+      openTarget: 'GER',
+    };
+  }
+  if (display === 'ALB_1939' || display === 'ALB_1939_CIVIL') {
+    return {
+      code: 'ITA',
+      title: "Regno d'Italia — Unione Personale sulla Corona d'Albania (1939–1943)",
+      openTarget: 'ITA',
+    };
+  }
+  if (display === 'ALB_1943') {
+    return {
+      code: 'GER',
+      title: "Wehrmacht — Occupazione Militare dell'Albania & Alto Consiglio di Reggenza (1943–1944)",
+      openTarget: 'GER',
+    };
+  }
+  if (display === 'CRO_BANOVINA_1939') {
+    return {
+      code: 'YUG',
+      title: 'Regno di Jugoslavia — Banovina Autonoma di Croazia (1939–1941)',
+      openTarget: 'YUG',
+    };
+  }
+  if (display === 'CRO_WAR_1941' || display === 'CRO_CIVIL_1941' || display === 'CRO_STATE_2_3') {
+    return {
+      code: 'CRO',
+      title: 'Stato Indipendente di Croazia (NDH — Bandiera di Stato 1941–1945)',
+      openTarget: 'CRO',
+    };
+  }
+  if (display === 'SER_1941') {
+    return {
+      code: 'GER',
+      title: 'Wehrmacht — Militärbefehlshaber in Serbien (1941–1944)',
+      openTarget: 'GER',
+    };
+  }
+  if (display === 'MNE_1941') {
+    return step >= 13
+      ? {
+          code: 'GER',
+          title: 'Wehrmacht — Militärverwaltung Montenegro (1943–1944)',
+          openTarget: 'GER',
+        }
+      : {
+          code: 'ITA',
+          title: "Regno d'Italia — Governatorato del Montenegro (1941–1943)",
+          openTarget: 'ITA',
+        };
+  }
+  if (display === 'SLO_LAIBACH_1943') {
+    return {
+      code: 'OZAK',
+      title: 'Operationszone Adriatisches Küstenland — Provinz Laibach (1943–1945)',
+      openTarget: 'OZAK',
+    };
+  }
+  if (
+    display === 'UKR_SSR_1929' ||
+    display === 'UKR_SSR_1937' ||
+    display === 'UKR_SSR_1949' ||
+    display === 'BLR_SSR_1927' ||
+    display === 'BLR_SSR_1937' ||
+    display === 'BLR_SSR_1951' ||
+    display === 'RUS_SFSR_1925' ||
+    display === 'RUS_SFSR_1937' ||
+    display === 'RUS_SFSR_1954' ||
+    display === 'KFSSR_1940' ||
+    display === 'KFSSR_1953' ||
+    display === 'GEO_SSR_1937' ||
+    display === 'GEO_SSR_1951' ||
+    display === 'KAZ_SSR_1940' ||
+    display === 'KAZ_SSR_1953' ||
+    display === 'MDA_SSR_1941' ||
+    display === 'MDA_SSR_1952' ||
+    display === 'EST_SSR_1940' ||
+    display === 'EST_SSR_1953' ||
+    display === 'LVA_SSR_1940' ||
+    display === 'LVA_SSR_1953' ||
+    display === 'LTU_SSR_1940' ||
+    display === 'LTU_SSR_1953' ||
+    display === 'TSFSR_1922' ||
+    display === 'ARM_SSR_1937' ||
+    display === 'ARM_SSR_1940' ||
+    display === 'ARM_SSR_1952' ||
+    display === 'AZE_SSR_1937' ||
+    display === 'AZE_SSR_1940' ||
+    display === 'AZE_SSR_1952' ||
+    display === 'UZB_SSR_1935' ||
+    display === 'UZB_SSR_1937' ||
+    display === 'UZB_SSR_1941' ||
+    display === 'UZB_SSR_1952' ||
+    display === 'TKM_SSR_1926' ||
+    display === 'TKM_SSR_1937' ||
+    display === 'TKM_SSR_1940' ||
+    display === 'TKM_SSR_1953' ||
+    display === 'TJK_SSR_1935' ||
+    display === 'TJK_SSR_1938' ||
+    display === 'TJK_SSR_1940' ||
+    display === 'TJK_SSR_1953' ||
+    display === 'KGZ_SSR_1937' ||
+    display === 'KGZ_SSR_1940' ||
+    display === 'KGZ_SSR_1952' ||
+    display === 'KAZ_SSR_1937'
+  ) {
+    return {
+      code: 'SOV',
+      title: 'Unione delle Repubbliche Socialiste Sovietiche (URSS)',
+      openTarget: 'SOV',
+    };
+  }
 
   // Co-esposizioni ufficiali a livello di entità (2 riquadri separati, 1 bandiera per riquadro)
+  if (code === 'RAJ' && step < 19) {
+    return {
+      code: 'RAJ_VICEROY',
+      title: "Insegna Imperiale del Viceré e Governatore Generale dell'India — Union Flag con Star of India Coronata (1885–14 Ago 1947)",
+      openTarget: 'RAJ_VICEROY',
+    };
+  }
   if ((code === 'AFIS' || code === 'SOM_AFIS') && step >= 25) {
     return {
       code: 'IT_1947',
@@ -2914,6 +4020,71 @@ export function getSecondaryCoFlag(
       code: 'UNC',
       title: 'Bandiera delle Nazioni Unite — Comando Unificato ONU in Corea (UNC, dal 7 Lug 1950)',
       openTarget: 'ROK',
+    };
+  }
+  if (code === 'PHL' && step < 19) {
+    return {
+      code: 'USA',
+      title: 'Stati Uniti d\'America (Sovranità su Commonwealth delle Filippine fino al 4 Lug 1946)',
+      openTarget: 'USA',
+    };
+  }
+  if (code === 'CCP_CHI' && step === 23) {
+    return {
+      code: 'PLA_1949',
+      title: 'Esercito Popolare di Liberazione (PLA) — Insegna adottata il 15 Giu 1949',
+      openTarget: 'PLA_1949',
+    };
+  }
+  if (code === 'XIN' && step >= 10 && step <= 13) {
+    return {
+      code: 'CHI',
+      title: 'Repubblica di Cina (Riallineamento al Kuomintang & Sovranità Nazionale di Chongqing nello Xinjiang, 1942–1944)',
+      openTarget: 'CHI',
+    };
+  }
+  if (code === 'RSI' && step >= 13 && step <= 16) {
+    return {
+      code: 'RSI_CIVIL',
+      title: 'Repubblica Sociale Italiana — Tricolore Civile di Stato senza stemma sabaudo (1943–1945)',
+      openTarget: 'RSI_CIVIL',
+    };
+  }
+  if (code === 'JAP' && step >= 1 && step <= 17) {
+    return {
+      code: 'JAP_NAVY',
+      title: 'Marina Imperiale Giapponese — Kyokujitsu-ki (Bandiera di Guerra del Sol Levante, 1889–1945)',
+      openTarget: 'JAP_NAVY',
+    };
+  }
+  if (code === 'ALB') {
+    if (step >= 4 && step <= 12) {
+      return {
+        code: 'ITA',
+        title: "Regno d'Italia — Unione Personale sulla Corona d'Albania (1939–1943)",
+        openTarget: 'ITA',
+      };
+    }
+    if (step >= 13 && step <= 15) {
+      return {
+        code: 'GER',
+        title: "Wehrmacht — Occupazione Militare dell'Albania & Alto Consiglio di Reggenza (1943–1944)",
+        openTarget: 'GER',
+      };
+    }
+  }
+  if (code === 'CRO' && step >= 8 && step <= 17) {
+    return {
+      code: 'CRO_WAR_1941',
+      title: 'Stato Indipendente di Croazia (NDH) — Ratna i Pomorska Zastava / Bandiera di Guerra e Marina (1941–1945)',
+      openTarget: 'CRO_WAR_1941',
+    };
+  }
+  if (code === 'M26_7') {
+    return {
+      code: 'CUB',
+      title: 'República de Cuba — Bandiera Nazionale della Stella Solitaria (Innalzata dai Ribelli accanto al Vessillo M-26-7)',
+      openTarget: 'CUB',
     };
   }
 
@@ -2968,6 +4139,7 @@ export function getSecondaryCoFlag(
   }
   if (
     step >= 6 &&
+    (step < 18 ? code === 'UK' : code === 'DEN') &&
     (fidUpper === 'FO_FAROE_HIST' || resNameLower.includes('fær øer') || resNameLower.includes('faroe'))
   ) {
     return {
@@ -2986,24 +4158,41 @@ export function getSecondaryCoFlag(
     step >= 25 &&
     ((code === 'FRA' &&
       (fidUpper === 'AEF_CM' ||
+        fidUpper === 'AOF_TG' ||
         fidUpper === 'HIST_XX_TOGO' ||
         resNameLower.includes('cameroun') ||
         resNameLower.includes('cameroon') ||
         resNameLower.includes('togo'))) ||
       (code === 'BEL' &&
+        step < 39 &&
         (fidUpper === 'HIST_XX_RWANDA_BELGIUM' ||
           fidUpper === 'HIST_XX_BURUNDI' ||
           resNameLower.includes('ruanda') ||
           resNameLower.includes('rwanda') ||
           resNameLower.includes('burundi') ||
           resNameLower.includes('urundi'))) ||
-      (code === 'UK' && (fidUpper === 'HIST_XX_TANZANIA_UNITED_REPUBLIC_OF' || resNameLower.includes('tanganyika'))) ||
-      (code === 'NZL' && (fidUpper === 'HIST_XX_SAMOA' || resNameLower.includes('samoa'))) ||
-      (code === 'AST' && (fidUpper === 'NR_NAURU' || resNameLower.includes('nauru') || isPngTrustProvince)) ||
+      (code === 'UK' &&
+        step < 38 &&
+        (fidUpper === 'HIST_XX_TANZANIA_UNITED_REPUBLIC_OF' ||
+          resNameLower.includes('tanganyika') ||
+          fidUpper === 'UK_NORTHERN_CAMEROONS' ||
+          fidUpper === 'UK_SOUTHERN_CAMEROONS' ||
+          resNameLower.includes('british northern cameroons') ||
+          resNameLower.includes('british southern cameroons') ||
+          resNameLower.includes('british cameroons'))) ||
+      (code === 'NZL' && step < 39 && (fidUpper === 'HIST_XX_SAMOA' || resNameLower.includes('samoa'))) ||
+      (code === 'AST' && ((step < 45 && (fidUpper === 'NR_NAURU' || resNameLower.includes('nauru'))) || isPngTrustProvince)) ||
       (code === 'USA' &&
         (fidUpper.startsWith('HIST_XX_SOUTH_SEAS_MANDATE_JAPAN') ||
           resNameLower.includes('south seas') ||
           resNameLower.includes('trust territory of the pacific'))));
+  if (step >= 34 && code === 'FRA' && fidUpper === 'AOF_TG') {
+    return {
+      code: 'TOG_1957',
+      title: 'Repubblica Autonoma del Togo — Bandiera ufficiale adottata il 27 Apr 1957 (Tutela ONU)',
+      openTarget: 'TOG_1957',
+    };
+  }
   if (isUnTrustTerritory) {
     return {
       code: 'UN',
@@ -3011,16 +4200,24 @@ export function getSecondaryCoFlag(
       openTarget: code,
     };
   }
+  if (step === 39 && code === 'UNTEA') {
+    return {
+      code: 'HOL',
+      title: 'Regno dei Paesi Bassi — Bandiera olandese esposta accanto al vessillo ONU durante la prima fase UNTEA (1° Ott – 31 Dic 1962, Accordo di New York)',
+      openTarget: 'HOL',
+    };
+  }
 
   // Entità autonome/repubblicane contestuali al territorio selezionato
   if (
     step >= 29 &&
+    step <= 38 &&
     code === 'ETH' &&
     (fidUpper === 'HIST_XX_ERITREA_ITALY' || fidUpper.startsWith('ER') || resNameLower.includes('eritrea'))
   ) {
     return {
       code: 'ERI_1952',
-      title: "Bandiera della Regione Autonoma Federata dell'Eritrea (15 Set 1952)",
+      title: "Bandiera della Regione Autonoma Federata dell'Eritrea (15 Set 1952 – 14 Nov 1962)",
       openTarget: 'ERI_1952',
     };
   }
@@ -3039,17 +4236,174 @@ export function getSecondaryCoFlag(
       openTarget: 'PRI_1952',
     };
   }
-  if (step >= 30 && code === 'EGY') {
+  if (step >= 30 && step <= 34 && code === 'EGY') {
     return {
       code: 'EGY_LIB_1953',
       title: "Bandiera della Liberazione (Alam al-Tahrir — Insegna Rivoluzionaria della Repubblica d'Egitto, 18 Giu 1953)",
       openTarget: 'EGY_LIB_1953',
     };
   }
+  if (step >= 35 && step < 39 && code === 'WIF') {
+    return {
+      code: 'UK',
+      title: 'Union Jack — Regno Unito (Federazione Coloniale delle Indie Occidentali, 3 Gen 1958)',
+      openTarget: 'UK',
+    };
+  }
+  if (
+    step < 37 &&
+    (display === 'MAD_1958' ||
+      display === 'COG_1958' ||
+      display === 'CAF_1958' ||
+      display === 'MLI_FED_1959' ||
+      display === 'MRT_1959' ||
+      display === 'GAB_1959' ||
+      display === 'TCD_1959' ||
+      display === 'BEN_1959' ||
+      display === 'NER_1959' ||
+      display === 'CIV_1959' ||
+      display === 'HVO_1959')
+  ) {
+    return {
+      code: 'FRA',
+      title: 'Tricolore Francese — Quinta Repubblica & Comunità Francese (Communauté française)',
+      openTarget: 'FRA',
+    };
+  }
+  if (step === 36 && code === 'FRA' && !fidUpper.startsWith('DZ')) {
+    if (
+      fidUpper === 'AOF_SN' ||
+      fidUpper === 'AOF_ML' ||
+      resNameLower.includes('senegal') ||
+      resNameLower.includes('sénég') ||
+      resNameLower.includes('soudan') ||
+      resNameLower.includes('french sudan') ||
+      resNameLower.includes('repubblica sudanese') ||
+      resNameLower.includes('federazione del mali') ||
+      /\bmali\b/.test(resNameLower)
+    ) {
+      return {
+        code: 'MLI_FED_1959',
+        title: 'Federazione del Mali (Senegal & Repubblica Sudanese — Comunità Francese, adottata il 4 Apr 1959)',
+        openTarget: 'MLI_FED_1959',
+      };
+    }
+    if (fidUpper === 'AOF_MR' || resNameLower.includes('mauritani')) {
+      return {
+        code: 'MRT_1959',
+        title: 'Repubblica Islamica di Mauritania — Comunità Francese (adottata il 1° Apr 1959)',
+        openTarget: 'MRT_1959',
+      };
+    }
+    if (fidUpper === 'AEF_GA' || resNameLower.includes('gabon')) {
+      return {
+        code: 'GAB_1959',
+        title: 'Repubblica Gabonese — Versione con Cantone Francese (29 Giu 1959 – 9 Ago 1960)',
+        openTarget: 'GAB_1959',
+      };
+    }
+    if (
+      fidUpper === 'AEF_TD' ||
+      resNameLower.includes('tchad') ||
+      resNameLower.includes('chad') ||
+      resNameLower.includes('ciad')
+    ) {
+      return {
+        code: 'TCD_1959',
+        title: 'Repubblica del Ciad — Comunità Francese (adottata il 6 Nov 1959)',
+        openTarget: 'TCD_1959',
+      };
+    }
+    if (fidUpper === 'AOF_BJ' || resNameLower.includes('dahomey') || resNameLower.includes('benin')) {
+      return {
+        code: 'BEN_1959',
+        title: 'Repubblica del Dahomey — Comunità Francese (adottata il 16 Nov 1959)',
+        openTarget: 'BEN_1959',
+      };
+    }
+    if (fidUpper === 'AOF_NER' || (resNameLower.includes('niger') && !resNameLower.includes('nigeria'))) {
+      return {
+        code: 'NER_1959',
+        title: 'Repubblica del Niger — Comunità Francese (adottata il 23 Nov 1959)',
+        openTarget: 'NER_1959',
+      };
+    }
+    if (
+      fidUpper === 'AOF_CI' ||
+      resNameLower.includes('ivoire') ||
+      resNameLower.includes('ivory coast') ||
+      resNameLower.includes("costa d'avorio")
+    ) {
+      return {
+        code: 'CIV_1959',
+        title: "Repubblica della Costa d'Avorio — Comunità Francese (adottata il 3 Dic 1959)",
+        openTarget: 'CIV_1959',
+      };
+    }
+    if (
+      fidUpper === 'AOF_BF' ||
+      resNameLower.includes('haute-volta') ||
+      resNameLower.includes('upper volta') ||
+      resNameLower.includes('alto volta') ||
+      resNameLower.includes('burkina')
+    ) {
+      return {
+        code: 'HVO_1959',
+        title: "Repubblica dell'Alto Volta — Comunità Francese (adottata il 9 Dic 1959)",
+        openTarget: 'HVO_1959',
+      };
+    }
+  }
+  if (step >= 35 && code === 'FRA') {
+    if (
+      fidUpper === 'HIST_XX_MADAGASCAR_FRANCE' ||
+      fidUpper === 'MG' ||
+      resNameLower.includes('malgasc') ||
+      resNameLower.includes('malgache') ||
+      resNameLower.includes('madagascar')
+    ) {
+      return {
+        code: 'MAD_1958',
+        title: 'Bandiera della Repubblica Malgascia (Stato Autonomo della Comunità Francese — 14/21 Ott 1958)',
+        openTarget: 'MAD_1958',
+      };
+    }
+    if (
+      fidUpper === 'AEF_CG' ||
+      resNameLower.includes('république du congo') ||
+      resNameLower.includes('repubblica del congo') ||
+      resNameLower.includes('moyen-congo')
+    ) {
+      return {
+        code: 'COG_1958',
+        title: 'Bandiera della Repubblica del Congo (Stato Autonomo della Comunità Francese — 18 Ago / 28 Nov 1958)',
+        openTarget: 'COG_1958',
+      };
+    }
+    if (
+      fidUpper === 'AEF_CF' ||
+      resNameLower.includes('centrafric') ||
+      resNameLower.includes('oubangui-chari') ||
+      resNameLower.includes('ubangi-shari')
+    ) {
+      return {
+        code: 'CAF_1958',
+        title: 'Bandiera della Repubblica Centrafricana (Stato Autonomo della Comunità Francese — 1° Dic 1958)',
+        openTarget: 'CAF_1958',
+      };
+    }
+  }
 
   // Mandati e Protettorati Francesi (1936+) — 2 riquadri separati: Tricolore/Vichy + Bandiera locale ufficiale
   if ((code === 'F_SYR' || code === 'VIC_SYR') && step < 18) {
     if (fidUpper.startsWith('LB')) {
+      if (step >= 14) {
+        return {
+          code: 'LEB',
+          title: 'Repubblica Libanese — Bandiera Nazionale al Cedro del Libano (Adottata il 7 Dicembre 1943)',
+          openTarget: 'LEB',
+        };
+      }
       return {
         code: 'LEB_MANDATE_1920',
         title: 'Stato del Grande Libano — Tricolore Francese con Cedro del Libano (Mandato SdN, 1920–1943)',
@@ -3118,11 +4472,161 @@ export function getSecondaryCoFlag(
         openTarget: 'JOR_1928',
       };
     }
-    if (step < 35 && fidUpper.startsWith('CY_')) {
+    if (step < 37 && fidUpper.startsWith('CY_')) {
       return {
         code: 'CYP_1922',
         title: 'Colonia della Corona di Cipro — Cyprus Blue Ensign (1922–1960)',
         openTarget: 'CYP_1922',
+      };
+    }
+    if (
+      step <= 18 &&
+      (fidUpper.startsWith('IQ') ||
+        resNameLower.includes("regno dell'iraq") ||
+        resNameLower.includes('mesopotamia'))
+    ) {
+      return {
+        code: 'IRQ',
+        title:
+          step >= 9
+            ? "Regno Hashemita dell'Iraq — Controllo Militare Alleato PAIFORCE (1941–1945)"
+            : "Regno Hashemita dell'Iraq — Trattato Anglo-Iracheno del 1930 (Sfera Britannica)",
+        openTarget: 'IRQ',
+      };
+    }
+    if (step >= 40 && step < 44 && (fidUpper === 'YEAD' || fidUpper === 'HB_ADEN')) {
+      return {
+        code: 'ADEN_1963',
+        title: "Stato di Aden (Federazione dell'Arabia Meridionale — Protettorato Britannico, 18 Gen 1963 – Nov 1967)",
+        openTarget: 'ADEN_1963',
+      };
+    }
+    if (step < 40 && step >= 1 && (fidUpper === 'YEAD' || fidUpper === 'HB_ADEN')) {
+      return {
+        code: 'ADEN_1937',
+        title: 'Colonia della Corona di Aden — British Blue Ensign con Sambuco Arabo (1 Apr 1937 – 1963)',
+        openTarget: 'ADEN_1937',
+      };
+    }
+    if (step < 44 && (fidUpper === 'YEHD' || resNameLower.includes("qu'aiti") || resNameLower.includes('hadramawt'))) {
+      return {
+        code: step >= 6 ? 'ADEN_QUAITI_1939' : 'ADEN_QUAITI_1880',
+        title:
+          step >= 6
+            ? "Sultanato Qu'aiti di Shihr e Mukalla (Protettorato Orientale di Aden) — Adottata il 2 Ott 1939"
+            : "Stato Qu'aiti nell'Hadhramaut (Protettorato Orientale di Aden — Insegna 1880–1939)",
+        openTarget: step >= 6 ? 'ADEN_QUAITI_1939' : 'ADEN_QUAITI_1880',
+      };
+    }
+    if (step < 44 && (fidUpper === 'YELA' || resNameLower.includes('lahej') || resNameLower.includes('abdali'))) {
+      return {
+        code: 'ADEN_LAHEJ',
+        title: 'Sultanato Abdali di Lahej — Protettorato Occidentale di Aden',
+        openTarget: 'ADEN_LAHEJ',
+      };
+    }
+    if (step < 44 && (fidUpper === 'YEAB' || resNameLower.includes('fadhli'))) {
+      return {
+        code: 'ADEN_FADHLI',
+        title: 'Sultanato di Fadhli (Abyan) — Protettorato Occidentale di Aden',
+        openTarget: 'ADEN_FADHLI',
+      };
+    }
+    if (step < 44 && (fidUpper === 'YEMR' || fidUpper === 'YESU' || resNameLower.includes('mahra') || resNameLower.includes('socotra'))) {
+      return {
+        code: 'ADEN_MAHRA',
+        title: 'Sultanato Mahra di Qishn e Socotra — Protettorato Orientale di Aden',
+        openTarget: 'ADEN_MAHRA',
+      };
+    }
+    if (step < 44 && (fidUpper === 'YESH' || resNameLower.includes('wahidi') || resNameLower.includes('shabwah'))) {
+      return {
+        code: 'ADEN_WAHIDI',
+        title: 'Sultanati Wahidi di Balhaf & Shabwah — Protettorato Orientale di Aden',
+        openTarget: 'ADEN_WAHIDI',
+      };
+    }
+    if (step < 44 && (fidUpper === 'YEDA' || resNameLower.includes('dhala'))) {
+      return {
+        code: 'ADEN_DHALA',
+        title: 'Emirato Amiri di Dhala — Protettorato Occidentale di Aden',
+        openTarget: 'ADEN_DHALA',
+      };
+    }
+    if (step < 38 && (fidUpper === 'HB_KUWAIT' || fidUpper === 'KW' || resNameLower.includes('kuwait'))) {
+      return {
+        code: step >= 6 ? 'KUW_1940' : 'KUW_1921',
+        title:
+          step >= 6
+            ? 'Sceiccato del Kuwait (Protettorato Britannico 1899–1961) — Bandiera con Shahada e "Kuwait" (1940–1961)'
+            : 'Sceiccato del Kuwait (Protettorato Britannico 1899–1961) — Bandiera Rossa (1921–1940)',
+        openTarget: step >= 6 ? 'KUW_1940' : 'KUW_1921',
+      };
+    }
+    if (fidUpper.includes('QATAR') || fidUpper === 'QA' || resNameLower.includes('qatar')) {
+      return {
+        code: step >= 24 ? 'QAT_1949' : 'QAT_1936',
+        title:
+          step >= 24
+            ? 'Sceiccato del Qatar (Protettorato Britannico 1916–1971) — Bandiera Amaranto (Ago 1949–1971)'
+            : 'Sceiccato del Qatar (Protettorato Britannico 1916–1971) — Bandiera con Iscrizione (1936–1949)',
+        openTarget: step >= 24 ? 'QAT_1949' : 'QAT_1936',
+      };
+    }
+    if (
+      fidUpper.includes('BAHRAIN') ||
+      fidUpper === 'BH' ||
+      resNameLower.includes('bahrain') ||
+      resNameLower.includes('bahrein') ||
+      resNameLower.includes('manama')
+    ) {
+      return {
+        code: 'BHR_1932',
+        title: 'Sceiccato del Bahrein (Sede British Persian Gulf Residency dal 1946) — Bandiera 1932–1972',
+        openTarget: 'BHR_1932',
+      };
+    }
+    if (
+      fidUpper.includes('TRUCIAL') ||
+      fidUpper.includes('RAS_AL_KHAIMAH') ||
+      fidUpper === 'AE' ||
+      resNameLower.includes('trucial') ||
+      resNameLower.includes('tregua') ||
+      resNameLower.includes('ras al-khaimah')
+    ) {
+      if (step >= 45) {
+        return {
+          code: 'TRUC_1968',
+          title: 'Consiglio degli Stati della Tregua (Trucial States Council) — Bandiera Federale a 7 Punte (1968–1971)',
+          openTarget: 'TRUC_1968',
+        };
+      }
+      return {
+        code: 'TRUC_1820',
+        title: 'Stati della Tregua / Trucial Oman (Trattato Generale Marittimo 1820) — Trucial Flag No. 1 (1820–1968)',
+        openTarget: 'TRUC_1820',
+      };
+    }
+    if (
+      fidUpper.includes('MUSCAT') ||
+      fidUpper.includes('OMAN_BRITISH') ||
+      fidUpper.includes('OMAN') ||
+      fidUpper === 'OM' ||
+      resNameLower.includes('muscat') ||
+      resNameLower.includes('mascate') ||
+      resNameLower.includes('musandam')
+    ) {
+      if (step >= 47) {
+        return {
+          code: 'OMN_1970',
+          title: "Sultanato dell'Oman (Riforma Qaboos bin Said · 17 Dicembre 1970)",
+          openTarget: 'OMN_1970',
+        };
+      }
+      return {
+        code: 'OMN_1856',
+        title: 'Sultanato di Mascate e Oman (Trattati di Protezione con la Corona Britannica) — Bandiera Rossa (1856–1970)',
+        openTarget: 'OMN_1856',
       };
     }
     if (step < 14 && fidUpper.startsWith('MT')) {
@@ -3146,11 +4650,67 @@ export function getSecondaryCoFlag(
         openTarget: 'STRAITS_1925',
       };
     }
+    if (step >= 36 && step < 40 && (fidUpper === 'SG01' || resNameLower.includes('singapore'))) {
+      return {
+        code: 'SGP_1959',
+        title: 'Stato di Singapore (Autogoverno Interno 3 Giu 1959) — Majulah Singapura (adottata il 3 Dic 1959)',
+        openTarget: 'SGP_1959',
+      };
+    }
+    if (step >= 19 && step < 36 && (fidUpper === 'SG01' || resNameLower.includes('singapore'))) {
+      return {
+        code: 'SGP_1946',
+        title: 'Colonia della Corona di Singapore — Blue Ensign Coloniale (1946–1959)',
+        openTarget: 'SGP_1946',
+      };
+    }
     if (step < 19 && ['MY05', 'MY06', 'MY08', 'MY10', 'MY14', 'MY16'].includes(fidUpper)) {
       return {
-        code: 'MAL_FED_1948',
-        title: 'Federated Malay States — Bandiera Federale (Perak, Selangor, Negeri Sembilan, Pahang)',
-        openTarget: 'UK',
+        code: 'FMS_1895',
+        title: 'Federated Malay States (Perak, Selangor, Negeri Sembilan, Pahang) — Bandiera Federale (1895–1946)',
+        openTarget: 'FMS_1895',
+      };
+    }
+    if (step < 19) {
+      const umsMap: Record<string, { code: string; title: string }> = {
+        MY01: { code: 'JOH_1871', title: 'Sultanato di Johor — Unfederated Malay States (Protettorato Britannico, 1871–1948)' },
+        MY02: { code: 'KED_1912', title: 'Sultanato di Kedah — Unfederated Malay States (Protettorato Britannico, 1912–1948)' },
+        MY03: { code: 'KEL_1924', title: 'Sultanato di Kelantan — Unfederated Malay States (Protettorato Britannico, 1924–1948)' },
+        MY09: { code: 'PER_1870', title: 'Regno di Perlis — Unfederated Malay States (Protettorato Britannico, 1870–1948)' },
+        MY11: { code: 'TRG_1933', title: 'Sultanato di Terengganu — Unfederated Malay States (Protettorato Britannico, 1933–1947)' },
+      };
+      const ums = umsMap[fidUpper];
+      if (ums) {
+        return {
+          code: ums.code,
+          title: ums.title,
+          openTarget: ums.code,
+        };
+      }
+    }
+    if (
+      step >= 21 &&
+      step < 34 &&
+      ['MY01', 'MY02', 'MY03', 'MY04', 'MY05', 'MY06', 'MY07', 'MY08', 'MY09', 'MY10', 'MY11', 'MY14', 'MY16'].includes(fidUpper)
+    ) {
+      const malCode = step >= 25 ? 'MAL_FED_1950' : 'MAL_FED_1948';
+      return {
+        code: malCode,
+        title:
+          step >= 25
+            ? 'Federazione della Malesia — Bandiera Federale (1950–1957, Protettorato Britannico)'
+            : 'Federazione della Malesia — Bandiera Federale (1948–1950, Protettorato Britannico)',
+        openTarget: malCode,
+      };
+    }
+    if (fidUpper === 'BN01' || fidUpper === 'HIST_XX_BRUNEI' || resNameLower.includes('brunei')) {
+      return {
+        code: step >= 36 ? 'BRU_1959' : 'BRU_1906',
+        title:
+          step >= 36
+            ? 'Sultanato del Brunei — Costituzione del 29 Settembre 1959 & Nuovo Emblema Rosso'
+            : 'Sultanato del Brunei — Protettorato Britannico (1906–1959)',
+        openTarget: step >= 36 ? 'BRU_1959' : 'BRU_1906',
       };
     }
     if (step < 19 && fidUpper === 'MY13') {
@@ -3167,11 +4727,37 @@ export function getSecondaryCoFlag(
         openTarget: 'NORTH_BORNEO_1902',
       };
     }
-    if (step < 30 && fidUpper === 'HIST_XX_SOUTHERN_RHODESIA') {
+    if ((step < 30 || step === 40 || step === 41) && (fidUpper === 'HIST_XX_SOUTHERN_RHODESIA' || resNameLower.includes('rhodesia meridionale') || resNameLower.includes('southern rhodesia') || resNameLower === 'rhodesia')) {
+      return step >= 41
+        ? {
+            code: 'RHO_1964',
+            title: 'Colonia Autonoma della Rhodesia — Bandiera Azzurro Cielo (8 Apr 1964 – Nov 1968)',
+            openTarget: 'RHO_1964',
+          }
+        : step === 40
+        ? {
+            code: 'SRHOD_1963',
+            title: 'Colonia Autonoma della Rhodesia Meridionale — Blue Ensign Ripristinata (31 Dic 1963 – 7 Apr 1964)',
+            openTarget: 'SRHOD_1963',
+          }
+        : {
+            code: 'SRHOD_1924',
+            title: 'Colonia Autonoma della Rhodesia Meridionale — Blue Ensign (1924–1953)',
+            openTarget: 'SRHOD_1924',
+          };
+    }
+    if (((step >= 5 && step < 30) || step === 40) && (fidUpper === 'HIST_XX_NORTHERN_RHODESIA' || resNameLower.includes('rhodesia settentrionale') || resNameLower.includes('northern rhodesia'))) {
       return {
-        code: 'SRHOD_1924',
-        title: 'Colonia Autonoma della Rhodesia Meridionale — Blue Ensign (1924–1953)',
-        openTarget: 'SRHOD_1924',
+        code: 'NRHOD_1939',
+        title: 'Protettorato della Rhodesia Settentrionale — Blue Ensign (1939–1953 & 31 Dic 1963 – 23 Ott 1964)',
+        openTarget: 'NRHOD_1939',
+      };
+    }
+    if ((step < 30 || step === 40) && (fidUpper === 'HIST_XX_MALAWI' || resNameLower.includes('nyasaland'))) {
+      return {
+        code: 'NYAS_1925',
+        title: 'Protettorato del Nyasaland — Blue Ensign (1925–1953 & 31 Dic 1963 – 5 Lug 1964)',
+        openTarget: 'NYAS_1925',
       };
     }
     if (step < 23 && fidUpper === 'CA_NL') {
@@ -3181,6 +4767,1001 @@ export function getSecondaryCoFlag(
         openTarget: 'NFLD_1904',
       };
     }
+    if (step >= 14 && step < 41 && (fidUpper.startsWith('MT') || resNameLower.includes('malta') || resNameLower.includes('valletta'))) {
+      return {
+        code: 'MLT_1943',
+        title: 'Colonia di Malta — Blue Ensign con George Cross (28 Dic 1943 – 20 Set 1964)',
+        openTarget: 'MLT_1943',
+      };
+    }
+    if (
+      step >= 4 &&
+      step < 21 &&
+      (fidUpper.startsWith('MM_') ||
+        resNameLower.includes('burma') ||
+        resNameLower.includes('birmania') ||
+        resNameLower.includes('rangoon') ||
+        resNameLower.includes('yangon') ||
+        resNameLower.includes('mandalay'))
+    ) {
+      return {
+        code: 'BUR_1939',
+        title: 'Birmania Britannica (Crown Colony separata dal Raj) — Blue Ensign con Pavone (1939–1948)',
+        openTarget: 'BUR_1939',
+      };
+    }
+    if (
+      step < 21 &&
+      (fidUpper === 'HIST_XX_CEYLON' ||
+        resNameLower.includes('ceylon') ||
+        resNameLower.includes('sri lanka') ||
+        resNameLower.includes('colombo'))
+    ) {
+      return {
+        code: 'CEY_1875',
+        title: 'Ceylon Britannica — Blue Ensign Coloniale (1875–1948)',
+        openTarget: 'CEY_1875',
+      };
+    }
+    if (
+      step < 34 &&
+      (fidUpper === 'HIST_XX_GOLD_COAST' ||
+        resNameLower.includes('gold coast') ||
+        resNameLower.includes("costa d'oro") ||
+        resNameLower.includes('accra'))
+    ) {
+      return {
+        code: 'GHA_COLONIAL',
+        title: "Costa d'Oro Britannica — Blue Ensign Coloniale (1877–1957)",
+        openTarget: 'GHA_COLONIAL',
+      };
+    }
+    if (
+      step < 38 &&
+      (fidUpper === 'UK_NORTHERN_CAMEROONS' ||
+        fidUpper === 'UK_SOUTHERN_CAMEROONS' ||
+        resNameLower.includes('british cameroons') ||
+        resNameLower.includes('northern cameroons') ||
+        resNameLower.includes('southern cameroons'))
+    ) {
+      return {
+        code: 'CAMEROONS_UK_1922',
+        title:
+          step >= 19
+            ? 'Camerun Britannico (British Cameroons — Amm. Fiduciaria ONU / Distretto di Buea, 1946–1949 pre-vessillo ONU)'
+            : 'Camerun Britannico (British Cameroons — Mandato di Classe B SdN, Blue Ensign 1922–1946)',
+        openTarget: 'CAMEROONS_UK_1922',
+      };
+    }
+    if (
+      step < 37 &&
+      (fidUpper === 'HIST_XX_NIGERIA' ||
+        fidUpper === 'HIST_XX_BIAFRA_CORE' ||
+        fidUpper === 'HIST_XX_BIAFRA_RIVERS_COAST' ||
+        fidUpper.startsWith('NG_') ||
+        ((resNameLower.includes('nigeria') || resNameLower.includes('lagos')) && !resNameLower.includes('cameroons')))
+    ) {
+      return {
+        code: step >= 29 ? 'NGA_1952' : 'NGA_1914',
+        title:
+          step >= 29
+            ? 'Colonia e Protettorato della Nigeria — Blue Ensign con Corona Tudor/St. Edward (1952–1960)'
+            : 'Colonia e Protettorato della Nigeria — Blue Ensign Coloniale (1914–1952)',
+        openTarget: step >= 29 ? 'NGA_1952' : 'NGA_1914',
+      };
+    }
+    if (step < 40 && (fidUpper === 'HIST_XX_KENYA' || resNameLower.includes('kenya') || resNameLower.includes('nairobi'))) {
+      return {
+        code: 'KEN_1921',
+        title: 'Colonia e Protettorato del Kenya — Blue Ensign Coloniale (1921–1963)',
+        openTarget: 'KEN_1921',
+      };
+    }
+    if (step < 40 && (fidUpper === 'HIST_XX_ZANZIBAR' || resNameLower.includes('zanzibar'))) {
+      return {
+        code: 'ZAN_PROT',
+        title: 'Sultanato di Zanzibar — Bandiera Rossa del Protettorato Britannico (1890 – 9 Dic 1963)',
+        openTarget: 'ZAN_PROT',
+      };
+    }
+    if (
+      step < 37 &&
+      (fidUpper === 'HIST_XX_BRITISH_SOMALILAND' ||
+        resNameLower.includes('british somaliland') ||
+        resNameLower.includes('somaliland britannico') ||
+        resNameLower.includes('hargeisa'))
+    ) {
+      return {
+        code: step >= 28 ? 'SOM_1952' : 'SOM_1903',
+        title:
+          step >= 28
+            ? 'Protettorato del Somaliland Britannico — Blue Ensign (1950/1952–1960)'
+            : 'Protettorato del Somaliland Britannico — Blue Ensign (1903–1950)',
+        openTarget: step >= 28 ? 'SOM_1952' : 'SOM_1903',
+      };
+    }
+    if (
+      step < 38 &&
+      (fidUpper === 'HIST_XX_SIERRA_LEONE' ||
+        resNameLower.includes('sierra leone') ||
+        resNameLower.includes('freetown'))
+    ) {
+      return {
+        code: 'SLE_1916',
+        title: 'Colonia e Protettorato della Sierra Leone — Blue Ensign Coloniale (1916–1961)',
+        openTarget: 'SLE_1916',
+      };
+    }
+    if (
+      step < 35 &&
+      (fidUpper === 'HIST_XX_JAMAICA' ||
+        resNameLower.includes('jamaica') ||
+        resNameLower.includes('giamaica') ||
+        resNameLower.includes('kingston'))
+    ) {
+      return {
+        code: 'JAM_1906',
+        title: 'Colonia della Giamaica — Blue Ensign Coloniale (1906–1957)',
+        openTarget: 'JAM_1906',
+      };
+    }
+    if (
+      step < 43 &&
+      (fidUpper === 'HIST_XX_GUYANA' ||
+        resNameLower.includes('british guiana') ||
+        resNameLower.includes('guyana') ||
+        resNameLower.includes('georgetown'))
+    ) {
+      return {
+        code: step >= 32 ? 'BGU_1955' : 'BGU_1919',
+        title:
+          step >= 32
+            ? 'Guiana Britannica — Blue Ensign con stemma aggiornato (1955–1966)'
+            : 'Guiana Britannica — Blue Ensign Coloniale (1919–1954)',
+        openTarget: step >= 32 ? 'BGU_1955' : 'BGU_1919',
+      };
+    }
+    if (step >= 44 && (fidUpper === 'HIST_XX_ANTIGUA_AND_BARBUDA' || resNameLower.includes('antigua'))) {
+      return {
+        code: 'ATG_1967',
+        title: 'Stato Associato di Antigua e Barbuda (West Indies Act · 27 Febbraio 1967 — Autogoverno Interno UK)',
+        openTarget: 'ATG_1967',
+      };
+    }
+    if (step >= 44 && (fidUpper === 'HIST_XX_SAINT_LUCIA' || resNameLower.includes('saint lucia') || resNameLower.includes('st. lucia'))) {
+      return {
+        code: 'LCA_1967',
+        title: 'Stato Associato di Saint Lucia — Pitons 1967–1979 (1° Marzo 1967 — Autogoverno Interno UK)',
+        openTarget: 'LCA_1967',
+      };
+    }
+    if (step >= 44 && (fidUpper === 'HIST_XX_GRENADA' || resNameLower.includes('grenada'))) {
+      return {
+        code: 'GRD_1967',
+        title: 'Stato Associato di Grenada — Noce Moscata 1967–1974 (3 Marzo 1967 — Autogoverno Interno UK)',
+        openTarget: 'GRD_1967',
+      };
+    }
+    if (fidUpper === 'HIST_XX_BELIZE' || resNameLower.includes('british honduras') || resNameLower.includes('belize')) {
+      return {
+        code: 'BHO_1919',
+        title: 'Honduras Britannico — Blue Ensign Coloniale (1919–1981)',
+        openTarget: 'BHO_1919',
+      };
+    }
+    if (fidUpper === 'HIST_XX_BAHAMAS' || resNameLower.includes('bahamas') || resNameLower.includes('nassau')) {
+      if (step >= 41) {
+        return {
+          code: 'BHS_1964',
+          title: 'Colonia Autonoma delle Bahamas — Blue Ensign con Stemma Riformato (1964–1973)',
+          openTarget: 'BHS_1964',
+        };
+      }
+      return {
+        code: step >= 30 ? 'BHS_1953' : 'BHS_1923',
+        title:
+          step >= 30
+            ? 'Colonia delle Bahamas — Blue Ensign con Corona St. Edward (1953–1964)'
+            : 'Colonia delle Bahamas — Blue Ensign Coloniale (1923–1953)',
+        openTarget: step >= 30 ? 'BHS_1953' : 'BHS_1923',
+      };
+    }
+
+    // Dipendenze della Corona & 4 Nazioni Costitutive del Regno Unito
+    if (fidUpper === 'GG' || resNameLower.includes('guernsey')) {
+      return {
+        code: 'UK_GG_1936',
+        title: 'Baliato di Guernsey (Crown Dependency) — Croce di San Giorgio (1936–1985)',
+        openTarget: 'UK_GG_1936',
+      };
+    }
+    if (fidUpper === 'JE' || resNameLower.includes('jersey')) {
+      return {
+        code: 'UK_JE_PRE81',
+        title: 'Baliato di Jersey (Crown Dependency) — Croce di Sant\'Andrea (pre-1981)',
+        openTarget: 'UK_JE_PRE81',
+      };
+    }
+    if (fidUpper === 'HIST_XX_ISLE_OF_MAN_UK' || resNameLower.includes('isle of man') || resNameLower.includes('isola di man')) {
+      return {
+        code: 'UK_IOM',
+        title: 'Isola di Man (Crown Dependency — Tynwald) — Triskelion (dal 1929)',
+        openTarget: 'UK_IOM',
+      };
+    }
+    const ukProvMeta = UK_PROVINCES_META[fidUpper];
+    const ukCountry = ukProvMeta?.country
+      || (/^UKM/.test(fidUpper) ? 'Scotland'
+        : /^UKL/.test(fidUpper) ? 'Wales'
+        : /^UKN/.test(fidUpper) ? 'Northern Ireland'
+        : /^UK[C-K]/.test(fidUpper) ? 'England'
+        : undefined);
+    if (ukCountry === 'Scotland') {
+      return {
+        code: 'UK_SCOTLAND',
+        title: 'Scozia (Nazione Costitutiva del Regno Unito — Saltire di Sant\'Andrea)',
+        openTarget: 'UK_SCOTLAND',
+      };
+    }
+    if (ukCountry === 'Wales') {
+      const walesCode = step >= 36 ? 'UK_WALES_1959' : step >= 30 ? 'UK_WALES_1953' : 'UK_WALES_1807';
+      return {
+        code: walesCode,
+        title:
+          step >= 36
+            ? 'Galles (Nazione Costitutiva) — Y Ddraig Goch Moderno (dal 23 Febbraio 1959)'
+            : step >= 30
+            ? 'Galles (Nazione Costitutiva) — Stendardo Reale Aumentato con Motto (11 Mar 1953 – 23 Feb 1959)'
+            : 'Galles (Nazione Costitutiva) — Y Ddraig Goch Storico (1807–1953)',
+        openTarget: walesCode,
+      };
+    }
+    if (ukCountry === 'Northern Ireland') {
+      if (step >= 49) {
+        return null; // Governo Diretto britannico (Direct Rule, 24–30 Mar 1972): Parlamento di Stormont sospeso
+      }
+      return {
+        code: step >= 30 ? 'UK_NI_1953' : 'UK_NI_1924',
+        title:
+          step >= 30
+            ? 'Irlanda del Nord (Governo di Stormont) — Ulster Banner con Corona di Sant\'Edoardo (1953–1972)'
+            : 'Irlanda del Nord (Governo di Stormont) — Ulster Banner con Corona Tudor (1924–1953)',
+        openTarget: step >= 30 ? 'UK_NI_1953' : 'UK_NI_1924',
+      };
+    }
+    if (ukCountry === 'England') {
+      return {
+        code: 'UK_ENGLAND',
+        title: 'Inghilterra (Nazione Costitutiva del Regno Unito — Croce di San Giorgio)',
+        openTarget: 'UK_ENGLAND',
+      };
+    }
+  }
+
+  if (
+    step < 37 &&
+    code === 'BEL' &&
+    (fidUpper === 'HIST_XX_BELGIAN_CONGO' ||
+      fidUpper.startsWith('CD_') ||
+      (resNameLower.includes('congo') && !resNameLower.includes('médio') && !resNameLower.includes('medio')))
+  ) {
+    return {
+      code: 'CONGO_BEL',
+      title: 'Congo Belga — Bandiera Coloniale Ufficiale (Stella d’Oro su fondo blu, 1885–1960)',
+      openTarget: 'CONGO_BEL',
+    };
+  }
+
+  if (
+    code === 'USA' &&
+    step < 19 &&
+    (fidUpper.startsWith('PH') ||
+      resNameLower.includes('philipp') ||
+      resNameLower.includes('filippin') ||
+      resNameLower.includes('luzon') ||
+      resNameLower.includes('mindanao'))
+  ) {
+    return {
+      code: 'PHL',
+      title: 'Commonwealth delle Filippine — Bandiera Ufficiale sotto Sovranità USA (1935–1946)',
+      openTarget: 'PHL',
+    };
+  }
+
+  // Territori Esterni & Non Incorporati USA (esclusi i 48-50 Stati ordinari dell'Unione: Alaska & Hawaii escono dal 1959)
+  if (code === 'USA') {
+    if (
+      step < 36 &&
+      (fidUpper === 'US_AK' ||
+        fidUpper === 'US_AK_ALEUTIANS_WEST' ||
+        resNameLower.includes('territory of alaska') ||
+        resNameLower === 'alaska' ||
+        resNameLower.includes('aleutian'))
+    ) {
+      return {
+        code: 'US_ALASKA_1927',
+        title: 'Territory of Alaska (Territorio Incorporato USA fino al 3 Gen 1959) — Eight Stars of Gold (1927)',
+        openTarget: 'US_ALASKA_1927',
+      };
+    }
+    if (
+      step < 36 &&
+      (fidUpper === 'US_HAWAII' || fidUpper === 'US_HI' || resNameLower.includes('territory of hawaii') || resNameLower.includes('hawai'))
+    ) {
+      return {
+        code: 'US_HAWAII',
+        title: 'Territory of Hawaii (Territorio Incorporato USA fino al 21 Ago 1959) — Ka Hae Hawaiʻi',
+        openTarget: 'US_HAWAII',
+      };
+    }
+    if (step >= 21 && (fidUpper === 'HIST_XX_GUAM' || fidUpper === 'US_GU' || fidUpper === 'GU' || resNameLower.includes('guam'))) {
+      return {
+        code: 'US_GUAM_1948',
+        title: 'Territorio di Guam — Bandiera Ufficiale adottata il 9 Febbraio 1948',
+        openTarget: 'US_GUAM_1948',
+      };
+    }
+    if (
+      step >= 37 &&
+      (fidUpper === 'HIST_XX_AMERICAN_SAMOA' || fidUpper === 'US_AS' || fidUpper === 'AS' || resNameLower.includes('american samoa') || resNameLower.includes('samoa americane'))
+    ) {
+      return {
+        code: 'US_AS_1960',
+        title: 'Samoa Americane (Territorio Non Incorporato USA) — Bandiera Ufficiale adottata il 27 Aprile 1960',
+        openTarget: 'US_AS_1960',
+      };
+    }
+    if (
+      fidUpper === 'HIST_US_PCZ_PANAMA_CANAL_ZONE' ||
+      fidUpper === 'US_PCZ' ||
+      resNameLower.includes('canal zone') ||
+      resNameLower.includes('canale di panama')
+    ) {
+      return {
+        code: 'US_PCZ_1915',
+        title: 'Panama Canal Zone — Bandiera Ufficiale del Governatorato USA (1915–1979)',
+        openTarget: 'US_PCZ_1915',
+      };
+    }
+    if (
+      fidUpper === 'HIST_XX_UNITED_STATES_VIRGIN_ISLANDS' ||
+      fidUpper === 'US_VI' ||
+      fidUpper === 'VI' ||
+      resNameLower.includes('virgin islands') ||
+      resNameLower.includes('isole vergini')
+    ) {
+      return {
+        code: 'US_VI_1921',
+        title: 'United States Virgin Islands — Bandiera Territoriale Ufficiale (dal 1921)',
+        openTarget: 'US_VI_1921',
+      };
+    }
+  }
+
+  // Tibet dopo Accordo dei 17 Punti (23 Maggio 1951 -> Steps 27–35, abolizione Kashag il 28 Mar 1959 -> Step 36 sola bandiera RPC)
+  if (
+    code === 'CCP_CHI' &&
+    step >= 27 &&
+    step < 36 &&
+    (fidUpper === 'CHN_TIBET' || resNameLower.includes('tibet') || resNameLower.includes('xizang'))
+  ) {
+    return {
+      code: 'TIB_SNOW_LION',
+      title: 'Governo Locale del Tibet (Kashag) — Leone delle Nevi sotto Accordo dei 17 Punti (Mag 1951 – Mar 1959)',
+      openTarget: 'TIB',
+    };
+  }
+
+  if (code === 'SOV') {
+    if (fidUpper === 'FIN_HIST_274_K_KISALMI_DISTRICT') {
+      if (step >= 6 && step <= 15) {
+        return {
+          code: 'KFSSR_1940',
+          title: 'RSS Carelo-Finlandese — Distretto di Käkisalmi/Keksholm (1940 – Nov 1944)',
+          openTarget: 'KFSSR_1940',
+        };
+      }
+      return {
+        code: step >= 31 ? 'RUS_SFSR_1954' : 'RUS_SFSR_1937',
+        title:
+          step >= 31
+            ? 'RSFS Russa — Oblast di Leningrado (Priozersk/Käkisalmi) (1954–1991)'
+            : 'RSFS Russa — Oblast di Leningrado (trasferita dalla KFSSR il 24 Nov 1944)',
+        openTarget: step >= 31 ? 'RUS_SFSR_1954' : 'RUS_SFSR_1937',
+      };
+    }
+    const isKarelia =
+      fidUpper.startsWith('FIN_HIST_259_') ||
+      fidUpper.startsWith('FIN_HIST_270_') ||
+      fidUpper.startsWith('FIN_HIST_282_') ||
+      fidUpper.startsWith('FIN_HIST_283_') ||
+      fidUpper.startsWith('FIN_HIST_289_') ||
+      fidUpper.startsWith('FIN_HIST_290_') ||
+      fidUpper.startsWith('SOV_NW_RUS_257_') ||
+      fidUpper.startsWith('SOV_NW_RUS_261_') ||
+      fidUpper.startsWith('SOV_NW_RUS_265_') ||
+      resNameLower.includes('careli') ||
+      resNameLower.includes('karelia') ||
+      resNameLower.includes('petroskoi');
+    if (isKarelia) {
+      if (step >= 6 && step <= 32) {
+        return {
+          code: step >= 30 ? 'KFSSR_1953' : 'KFSSR_1940',
+          title:
+            step >= 30
+              ? 'RSS Carelo-Finlandese — Bandiera repubblicana bicolore (1953–1956)'
+              : 'RSS Carelo-Finlandese — Bandiera statale (1940–1953)',
+          openTarget: step >= 30 ? 'KFSSR_1953' : 'KFSSR_1940',
+        };
+      }
+      return {
+        code: step >= 31 ? 'RUS_SFSR_1954' : 'RUS_SFSR_1937',
+        title:
+          step >= 31
+            ? 'RSFS Russa (incl. ASSR Careliana reintegrata dal Lug 1956) — Bandiera (1954–1991)'
+            : 'RSFS Russa — Bandiera statale (1937–1954)',
+        openTarget: step >= 31 ? 'RUS_SFSR_1954' : 'RUS_SFSR_1937',
+      };
+    }
+    const isCrimea =
+      fidUpper.includes('CRIMEA') ||
+      fidUpper.includes('SEVASTOPOL') ||
+      fidUpper === 'SU_CRIMEA' ||
+      resNameLower.includes('crimea') ||
+      resNameLower.includes('simferop') ||
+      resNameLower.includes('sinferop') ||
+      resNameLower.includes('sevastop') ||
+      resNameLower.includes('sebastop');
+    if (isCrimea) {
+      if (step <= 30) {
+        return {
+          code: 'RUS_SFSR_1937',
+          title:
+            step >= 14
+              ? 'RSFS Russa — Oblast di Crimea (fino al 19 feb 1954; RASS di Crimea 1921–1945)'
+              : 'RSFS Russa — RASS di Crimea (1921–1945)',
+          openTarget: 'RUS_SFSR_1937',
+        };
+      }
+      return {
+        code: 'UKR_SSR_1949',
+        title: 'RSS Ucraina — Oblast di Crimea (trasferita dalla RSFSR il 19 feb 1954)',
+        openTarget: 'UKR_SSR_1949',
+      };
+    }
+    if (
+      fidUpper.startsWith('SOV_ADM1_UKR_') ||
+      fidUpper.startsWith('PL_KRESY_UKR_') ||
+      fidUpper === 'CZE_RUTHENIA' ||
+      fidUpper === 'CARPATHIAN_RUTHENIA_FEATURE' ||
+      fidUpper === 'CZE_RUTHENIA_SOUTH' ||
+      fidUpper === 'CZE_RUTHENIA_NORTH' ||
+      fidUpper === 'ROM_BES_JUD_CETATEA_ALBA' ||
+      fidUpper === 'ROM_BES_JUD_ISMAIL' ||
+      fidUpper === 'ROM_BES_JUD_HOTIN' ||
+      (fidUpper === 'SOV_MASSR_310_TRANSNISTRIA' && step < 6) ||
+      resNameLower.includes('ukrainskaya') ||
+      resNameLower.includes('rss ucraina') ||
+      resNameLower.includes('bugeac') ||
+      resNameLower.includes('izmailskaya') ||
+      resNameLower.includes('chernovits')
+    ) {
+      return {
+        code: step >= 24 ? 'UKR_SSR_1949' : 'UKR_SSR_1937',
+        title:
+          step >= 24
+            ? 'RSS Ucraina — Bandiera repubblicana con banda azzurra (1949–1991)'
+            : 'RSS Ucraina — Bandiera statale (1937–1949)',
+        openTarget: step >= 24 ? 'UKR_SSR_1949' : 'UKR_SSR_1937',
+      };
+    }
+    if (
+      fidUpper.startsWith('SOV_ADM1_BLR_') ||
+      fidUpper === 'SOV_BYAHOML_BSSR' ||
+      fidUpper.startsWith('PL_KRESY_BLR_')
+    ) {
+      return {
+        code: step >= 28 ? 'BLR_SSR_1951' : 'BLR_SSR_1937',
+        title:
+          step >= 28
+            ? 'RSS Bielorussa — Bandiera repubblicana con ornamento nazionale (1951–1991)'
+            : 'RSS Bielorussa — Bandiera statale (1937–1951)',
+        openTarget: step >= 28 ? 'BLR_SSR_1951' : 'BLR_SSR_1937',
+      };
+    }
+    // RSFS Transcaucasica (ZSFSR) fino al 5 Dic 1936 (Step 0): Georgia, Armenia e Azerbaigian
+    if (
+      step === 0 &&
+      (fidUpper.startsWith('SOV_ADM1_GEO_') ||
+        fidUpper.startsWith('SOV_ADM1_ARM_') ||
+        fidUpper.startsWith('SOV_ADM1_AZE_'))
+    ) {
+      return {
+        code: 'TSFSR_1922',
+        title: 'RSFS Transcaucasica (ZSFSR — Georgia, Armenia e Azerbaigian fino al 5 Dic 1936)',
+        openTarget: 'TSFSR_1922',
+      };
+    }
+    if (fidUpper.startsWith('SOV_ADM1_GEO_')) {
+      return {
+        code: step >= 27 ? 'GEO_SSR_1951' : 'GEO_SSR_1937',
+        title:
+          step >= 27
+            ? 'RSS Georgiana — Bandiera repubblicana con sole raggiante azzurro (1951–1990)'
+            : 'RSS Georgiana — Bandiera statale (1937–1951)',
+        openTarget: step >= 27 ? 'GEO_SSR_1951' : 'GEO_SSR_1937',
+      };
+    }
+    if (fidUpper.startsWith('SOV_ADM1_ARM_')) {
+      if (step >= 29) {
+        return {
+          code: 'ARM_SSR_1952',
+          title: 'RSS Armena — Bandiera repubblicana con fascia blu reale (1952–1990)',
+          openTarget: 'ARM_SSR_1952',
+        };
+      }
+      if (step >= 7) {
+        return {
+          code: 'ARM_SSR_1940',
+          title: 'RSS Armena — Bandiera statale con sigla ՀՍՍՌ (6 Set 1940 – Dic 1952)',
+          openTarget: 'ARM_SSR_1940',
+        };
+      }
+      return {
+        code: 'ARM_SSR_1937',
+        title: 'RSS Armena — Prima bandiera statale post-ZSFSR (1937 – Set 1940)',
+        openTarget: 'ARM_SSR_1937',
+      };
+    }
+    if (fidUpper.startsWith('SOV_ADM1_AZE_')) {
+      if (step >= 29) {
+        return {
+          code: 'AZE_SSR_1952',
+          title: 'RSS Azera — Bandiera repubblicana con banda blu inferiore (1952–1991)',
+          openTarget: 'AZE_SSR_1952',
+        };
+      }
+      if (step >= 6) {
+        return {
+          code: 'AZE_SSR_1940',
+          title: 'RSS Azera — Bandiera statale con sigla cirillica АзССР (20 Mar 1940 – Ott 1952)',
+          openTarget: 'AZE_SSR_1940',
+        };
+      }
+      return {
+        code: 'AZE_SSR_1937',
+        title: 'RSS Azera — Bandiera statale con sigla latina AzSSR (1937 – Mar 1940)',
+        openTarget: 'AZE_SSR_1937',
+      };
+    }
+    if (fidUpper.startsWith('SOV_ADM1_KAZ_')) {
+      if (step === 0) {
+        return {
+          code: 'RUS_SFSR_1937',
+          title: 'RSFS Russa — RASS Kazaka (elevata a RSS dell’Unione il 5 Dic 1936)',
+          openTarget: 'RUS_SFSR_1937',
+        };
+      }
+      if (step >= 30) {
+        return {
+          code: 'KAZ_SSR_1953',
+          title: 'RSS Kazaka — Bandiera repubblicana con banda azzurra (1953–1991)',
+          openTarget: 'KAZ_SSR_1953',
+        };
+      }
+      if (step >= 8) {
+        return {
+          code: 'KAZ_SSR_1940',
+          title: 'RSS Kazaka — Bandiera statale cirillica (10 Nov 1940 – Gen 1953)',
+          openTarget: 'KAZ_SSR_1940',
+        };
+      }
+      return {
+        code: 'KAZ_SSR_1937',
+        title: 'RSS Kazaka — Prima bandiera statale bilingue (1937 – Nov 1940)',
+        openTarget: 'KAZ_SSR_1937',
+      };
+    }
+    if (fidUpper.startsWith('SOV_ADM1_UZB_')) {
+      if (step === 0) {
+        return {
+          code: 'UZB_SSR_1935',
+          title: 'RSS Uzbeka — Bandiera statale con sigla OzSSR (1935 – Feb 1937)',
+          openTarget: 'UZB_SSR_1935',
+        };
+      }
+      if (step >= 29) {
+        return {
+          code: 'UZB_SSR_1952',
+          title: 'RSS Uzbeka — Bandiera repubblicana con fascia azzurra bordata di bianco (1952–1991)',
+          openTarget: 'UZB_SSR_1952',
+        };
+      }
+      if (step >= 8) {
+        return {
+          code: 'UZB_SSR_1941',
+          title: 'RSS Uzbeka — Bandiera statale cirillica ЎзССР / УзССР (16 Gen 1941 – Ago 1952)',
+          openTarget: 'UZB_SSR_1941',
+        };
+      }
+      return {
+        code: 'UZB_SSR_1937',
+        title: 'RSS Uzbeka — Bandiera costituzionale latino-cirillica (Feb 1937 – Gen 1941)',
+        openTarget: 'UZB_SSR_1937',
+      };
+    }
+    if (fidUpper.startsWith('SOV_ADM1_TKM_')) {
+      if (step === 0) {
+        return {
+          code: 'TKM_SSR_1926',
+          title: 'RSS Turkmena — Bandiera statale (1926 – Mar 1937)',
+          openTarget: 'TKM_SSR_1926',
+        };
+      }
+      if (step >= 30) {
+        return {
+          code: 'TKM_SSR_1953',
+          title: 'RSS Turkmena — Bandiera repubblicana con doppia fascia azzurra (1953–1974)',
+          openTarget: 'TKM_SSR_1953',
+        };
+      }
+      if (step >= 7) {
+        return {
+          code: 'TKM_SSR_1940',
+          title: 'RSS Turkmena — Bandiera statale con sigla cirillica ТССР (19 Lug 1940 – Lug 1953)',
+          openTarget: 'TKM_SSR_1940',
+        };
+      }
+      return {
+        code: 'TKM_SSR_1937',
+        title: 'RSS Turkmena — Bandiera statale con sigla latina T.S.S.R. (1937 – Lug 1940)',
+        openTarget: 'TKM_SSR_1937',
+      };
+    }
+    if (fidUpper.startsWith('SOV_ADM1_TJK_')) {
+      if (step === 0) {
+        return {
+          code: 'TJK_SSR_1935',
+          title: 'RSS Tagika — Bandiera statale ÇSS Tocikiston (1935 – Mag 1936)',
+          openTarget: 'TJK_SSR_1935',
+        };
+      }
+      if (step >= 30) {
+        return {
+          code: 'TJK_SSR_1953',
+          title: 'RSS Tagika — Bandiera repubblicana con bande bianca e verde (1953–1991)',
+          openTarget: 'TJK_SSR_1953',
+        };
+      }
+      if (step >= 7) {
+        return {
+          code: 'TJK_SSR_1940',
+          title: 'RSS Tagika — Bandiera statale cirillica РСС Тоҷикистон (28 Set 1940 – Mar 1953)',
+          openTarget: 'TJK_SSR_1940',
+        };
+      }
+      return {
+        code: 'TJK_SSR_1938',
+        title: 'RSS Tagika — Bandiera statale bilingue latino-cirillica (1938 – Set 1940)',
+        openTarget: 'TJK_SSR_1938',
+      };
+    }
+    if (fidUpper.startsWith('SOV_ADM1_KGZ_')) {
+      if (step === 0) {
+        return {
+          code: 'RUS_SFSR_1937',
+          title: 'RSFS Russa — RASS Kirghisa (elevata a RSS dell’Unione il 5 Dic 1936)',
+          openTarget: 'RUS_SFSR_1937',
+        };
+      }
+      if (step >= 29) {
+        return {
+          code: 'KGZ_SSR_1952',
+          title: 'RSS Kirghisa — Bandiera repubblicana con banda blu e riga bianca (1952–1991)',
+          openTarget: 'KGZ_SSR_1952',
+        };
+      }
+      if (step >= 7) {
+        return {
+          code: 'KGZ_SSR_1940',
+          title: 'RSS Kirghisa — Bandiera statale cirillica КЫРГЫЗ ССР (Set 1940 – Dic 1952)',
+          openTarget: 'KGZ_SSR_1940',
+        };
+      }
+      return {
+        code: 'KGZ_SSR_1937',
+        title: 'RSS Kirghisa — Prima bandiera statale con sigla latina Qьrƣьz SSR (1937 – Ago 1940)',
+        openTarget: 'KGZ_SSR_1937',
+      };
+    }
+    if (
+      (fidUpper === 'SOV_MASSR_310_TRANSNISTRIA' && step >= 6) ||
+      fidUpper === 'ROM_BES_JUD_SOROCA' ||
+      fidUpper === 'ROM_BES_JUD_BALTI' ||
+      fidUpper === 'ROM_BES_JUD_ORHEI' ||
+      fidUpper === 'ROM_BES_JUD_LAPUSNA' ||
+      fidUpper === 'ROM_BES_JUD_TIGHINA' ||
+      fidUpper === 'ROM_BES_JUD_CAHUL' ||
+      fidUpper === 'MD' ||
+      resNameLower.includes('moldavskaya ssr') ||
+      resNameLower.includes('rss moldava') ||
+      resNameLower.includes('chisinau')
+    ) {
+      return {
+        code: step >= 29 ? 'MDA_SSR_1952' : 'MDA_SSR_1941',
+        title:
+          step >= 29
+            ? 'RSS Moldava — Bandiera repubblicana con banda verde (1952–1990)'
+            : 'RSS Moldava — Bandiera statale (1941–1952)',
+        openTarget: step >= 29 ? 'MDA_SSR_1952' : 'MDA_SSR_1941',
+      };
+    }
+    if (fidUpper.startsWith('EE')) {
+      return {
+        code: step >= 30 ? 'EST_SSR_1953' : 'EST_SSR_1940',
+        title:
+          step >= 30
+            ? 'RSS Estone — Bandiera repubblicana con onde marine (1953–1990)'
+            : 'RSS Estone — Bandiera statale (1940–1953)',
+        openTarget: step >= 30 ? 'EST_SSR_1953' : 'EST_SSR_1940',
+      };
+    }
+    if (fidUpper.startsWith('LV')) {
+      return {
+        code: step >= 30 ? 'LVA_SSR_1953' : 'LVA_SSR_1940',
+        title:
+          step >= 30
+            ? 'RSS Lettone — Bandiera repubblicana con onde del Daugava (1953–1990)'
+            : 'RSS Lettone — Bandiera statale (1940–1953)',
+        openTarget: step >= 30 ? 'LVA_SSR_1953' : 'LVA_SSR_1940',
+      };
+    }
+    if (
+      fidUpper.startsWith('LT') ||
+      fidUpper === 'MEMEL_HIST_TERRITORY' ||
+      fidUpper === 'MEMEL_TERRITORY_FEATURE'
+    ) {
+      return {
+        code: step >= 30 ? 'LTU_SSR_1953' : 'LTU_SSR_1940',
+        title:
+          step >= 30
+            ? 'RSS Lituana — Bandiera repubblicana con banda verde (1953–1988)'
+            : 'RSS Lituana — Bandiera statale (1940–1953)',
+        openTarget: step >= 30 ? 'LTU_SSR_1953' : 'LTU_SSR_1940',
+      };
+    }
+    if (
+      fidUpper.startsWith('SOV_ADM1_RUS_') ||
+      fidUpper.startsWith('SOV_NW_RUS_') ||
+      fidUpper === 'SOV_STALINGRAD_KESSEL' ||
+      fidUpper === 'DE_HIST_KONIGSBERG' ||
+      fidUpper === 'DE_HIST_GUMBINNEN' ||
+      fidUpper === 'GER_KONIGSBERG' ||
+      fidUpper === 'JP_KARAFUTO' ||
+      fidUpper === 'JP_CHISHIMA' ||
+      fidUpper === 'FIN_HIST_SUURSAARI' ||
+      fidUpper.startsWith('FIN_HIST_262_')
+    ) {
+      return {
+        code: step >= 31 ? 'RUS_SFSR_1954' : 'RUS_SFSR_1937',
+        title:
+          step >= 31
+            ? 'RSFS Russa — Bandiera repubblicana con palo azzurro (1954–1991)'
+            : 'RSFS Russa — Bandiera statale (1937–1954)',
+        openTarget: step >= 31 ? 'RUS_SFSR_1954' : 'RUS_SFSR_1937',
+      };
+    }
+  }
+
+  // Balcani — Banovina di Croazia (YUG 26 Ago 1939–Apr 1941 -> Steps 5–7), 6 Repubbliche Costitutive FNRJ (Steps 19–35, 1947–1958) e Occupazioni Asse
+  if (
+    code === 'YUG' &&
+    step >= 5 &&
+    step <= 7 &&
+    (fidUpper.startsWith('HR') || resNameLower.includes('banovina hrvatska'))
+  ) {
+    return {
+      code: 'CRO_BANOVINA_1939',
+      title: 'Banovina Autonoma di Croazia — Bandiera di Stato (Accordo Cvetković-Maček, 26 Ago 1939 – Apr 1941)',
+      openTarget: 'CRO_BANOVINA_1939',
+    };
+  }
+  if ((code === 'YUG' || code === 'DFJ') && step >= 19) {
+    if (fidUpper.startsWith('SI') || resNameLower.includes('slovenia') || resNameLower.includes('slovenija')) {
+      return {
+        code: 'YUG_SLO_1947',
+        title: 'Repubblica Popolare di Slovenia (NR Slovenija — FNRJ, adottata il 16 Gen 1947)',
+        openTarget: 'YUG_SLO_1947',
+      };
+    }
+    if (fidUpper.startsWith('HR') || resNameLower.includes('croazia') || resNameLower.includes('hrvatska')) {
+      return {
+        code: 'YUG_CRO_1947',
+        title: 'Repubblica Popolare di Croazia (NR Hrvatska — FNRJ, adottata il 18 Gen 1947)',
+        openTarget: 'YUG_CRO_1947',
+      };
+    }
+    if (
+      fidUpper.startsWith('BA') ||
+      fidUpper === 'YUG_HIST_BOSNIA' ||
+      resNameLower.includes('bosnia') ||
+      resNameLower.includes('erzegovina')
+    ) {
+      return {
+        code: 'YUG_BIH_1946',
+        title: 'Repubblica Popolare di Bosnia ed Erzegovina (NR BiH — FNRJ, adottata il 31 Dic 1946)',
+        openTarget: 'YUG_BIH_1946',
+      };
+    }
+    if (fidUpper.startsWith('MK') || resNameLower.includes('macedonia') || resNameLower.includes('makedonija')) {
+      return {
+        code: 'YUG_MKD_1946',
+        title: 'Repubblica Popolare di Macedonia (NR Makedonija — FNRJ, adottata il 31 Dic 1946)',
+        openTarget: 'YUG_MKD_1946',
+      };
+    }
+    if (
+      fidUpper.startsWith('ME') ||
+      resNameLower.includes('montenegro') ||
+      resNameLower.includes('crna gora')
+    ) {
+      return {
+        code: 'YUG_MNE_SRB_1947',
+        title: 'Repubblica Popolare del Montenegro (NR Crna Gora — FNRJ, adottata il 31 Dic 1946)',
+        openTarget: 'YUG_MNE_SRB_1947',
+      };
+    }
+    if (
+      fidUpper.startsWith('RS') ||
+      fidUpper.startsWith('XK') ||
+      fidUpper === 'YUG_HIST_KOSOVO' ||
+      resNameLower.includes('serbia') ||
+      resNameLower.includes('srbija') ||
+      resNameLower.includes('kosovo') ||
+      resNameLower.includes('vojvodin') ||
+      resNameLower.includes('beograd')
+    ) {
+      return {
+        code: 'YUG_MNE_SRB_1947',
+        title: 'Repubblica Popolare di Serbia (NR Srbija incl. Vojvodina & Kosovo-Metochia — FNRJ, adottata il 17 Gen 1947)',
+        openTarget: 'YUG_MNE_SRB_1947',
+      };
+    }
+  }
+
+  if (code === 'ITA') {
+    const isAlbGreaterArea =
+      fidUpper.startsWith('AL') ||
+      fidUpper === 'HIST_XX_ALBANIA' ||
+      resNameLower.includes('albani') ||
+      resNameLower.includes('tiran') ||
+      resNameLower.includes('durr') ||
+      resNameLower.includes('vlor') ||
+      resNameLower.includes('shkod') ||
+      (step >= 8 &&
+        (fidUpper.startsWith('XK') ||
+          fidUpper === 'MK003' ||
+          fidUpper === 'MK006' ||
+          resNameLower.includes('kosov') ||
+          resNameLower.includes('pristin') ||
+          resNameLower.includes('prizren') ||
+          resNameLower.includes('tetov') ||
+          resNameLower.includes('gostivar') ||
+          resNameLower.includes('debar') ||
+          resNameLower.includes('dibra') ||
+          resNameLower.includes('struga')));
+    if (step >= 4 && step <= 12 && isAlbGreaterArea) {
+      return {
+        code: 'ALB_1939',
+        title: "Regno d'Albania in Unione Personale con l'Italia — Aquila Bicipite con Fasci Littori (1939–1943)",
+        openTarget: 'ALB_1939',
+      };
+    }
+
+    const isMontenegro =
+      fidUpper === 'ME' ||
+      fidUpper.startsWith('ME') ||
+      fidUpper === 'MNE' ||
+      fidUpper === 'HIST_XX_MONTENEGRO' ||
+      resNameLower.includes('montenegro') ||
+      resNameLower.includes('crna gora') ||
+      resNameLower.includes('cettigne') ||
+      resNameLower.includes('podgorica');
+    if (step >= 8 && step <= 12 && isMontenegro) {
+      return {
+        code: 'MNE_1941',
+        title: 'Governatorato del Montenegro — Tricolore Nazionale Montenegrino sotto Protettorato Italiano (1941–1943)',
+        openTarget: 'MNE_1941',
+      };
+    }
+  }
+
+  if (code === 'GER') {
+    const isAlbGermanArea =
+      fidUpper.startsWith('AL') ||
+      fidUpper === 'HIST_XX_ALBANIA' ||
+      fidUpper.startsWith('XK') ||
+      fidUpper === 'MK003' ||
+      fidUpper === 'MK006' ||
+      resNameLower.includes('albani') ||
+      resNameLower.includes('tiran') ||
+      resNameLower.includes('kosov') ||
+      resNameLower.includes('pristin') ||
+      resNameLower.includes('prizren') ||
+      resNameLower.includes('tetov') ||
+      resNameLower.includes('dibra');
+    if (step >= 13 && step <= 15 && isAlbGermanArea) {
+      return {
+        code: 'ALB_1943',
+        title: "Regno d'Albania sotto Occupazione Tedesca & Alto Consiglio di Reggenza (Set 1943–Nov 1944)",
+        openTarget: 'ALB_1943',
+      };
+    }
+
+    const isMontenegro =
+      fidUpper === 'ME' ||
+      fidUpper.startsWith('ME') ||
+      fidUpper === 'MNE' ||
+      fidUpper === 'HIST_XX_MONTENEGRO' ||
+      resNameLower.includes('montenegro') ||
+      resNameLower.includes('crna gora') ||
+      resNameLower.includes('cettigne');
+    if (step >= 13 && step <= 15 && isMontenegro) {
+      return {
+        code: 'MNE_1941',
+        title: 'Montenegro sotto Occupazione Militare Tedesca — Tricolore Montenegrino (1943–1944)',
+        openTarget: 'MNE_1941',
+      };
+    }
+
+    const isBanat =
+      fidUpper === 'RS122' ||
+      fidUpper === 'RS124' ||
+      fidUpper === 'RS126' ||
+      resNameLower.includes('banat') ||
+      resNameLower.includes('pancevo') ||
+      resNameLower.includes('zrenjanin') ||
+      resNameLower.includes('kikinda');
+    const isSerbiaNedic =
+      !isBanat &&
+      (fidUpper.startsWith('RS') ||
+        fidUpper === 'HIST_XX_SERBIA' ||
+        resNameLower.includes('serbien') ||
+        resNameLower.includes('beograd') ||
+        resNameLower.includes('belgrad') ||
+        resNameLower.includes('serbia'));
+    if (step >= 9 && step <= 15 && isSerbiaNedic) {
+      return {
+        code: 'SER_1941',
+        title: 'Governo di Salvezza Nazionale della Serbia (Milan Nedić, 29 Ago 1941 – Ott 1944)',
+        openTarget: 'SER_1941',
+      };
+    }
+    if (step >= 2 && step <= 17) {
+      return {
+        code: 'GER_WAR',
+        title: 'Wehrmacht & Kriegsmarine — Reichskriegsflagge (Bandiera di Guerra del Reich, 1938–1945)',
+        openTarget: 'GER_WAR',
+      };
+    }
+  }
+
+  if (
+    code === 'OZAK' &&
+    step >= 13 &&
+    step <= 17 &&
+    (fidUpper === 'SI041' ||
+      fidUpper === 'SI037' ||
+      fidUpper === 'SI038' ||
+      resNameLower.includes('lubiana') ||
+      resNameLower.includes('laibach') ||
+      resNameLower.includes('ljubljan'))
+  ) {
+    return {
+      code: 'SLO_LAIBACH_1943',
+      title: 'Provincia di Lubiana — Provinz Laibach / Slovensko Domobranstvo (OZAK, 1943–1945)',
+      openTarget: 'SLO_LAIBACH_1943',
+    };
   }
 
   return null;

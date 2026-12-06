@@ -133,11 +133,11 @@ const SPECIFIC_POSTWAR: Record<string, CustomPostwarDef> = {
   },
   SOV_ADM1_RUS_60_Magadan_Oblast: {
     adm18: 'Chabarovskij Krajispolkom & Dal\'stroj MVD — Estremo Nord-Est (RSFSR)',
-    adm19: 'Chabarovskij Krajispolkom & Dal\'stroj MVD — Kolyma (RSFSR, pre-Oblast\' 1953)',
+    adm19: 'Chabarovskij Krajispolkom & Dal\'stroj MVD — Kolyma (RSFSR)',
     name18: 'Magadan (Dal\'stroj & Bacino Aurifero della Kolyma — Chabarovsk Krai, 1945)',
     name19: 'Magadan (Dal\'stroj MVD — Oro e Uranio della Kolyma, 1947)',
     name20: 'Magadan (Sistema Dal\'stroj & Porto di Nagaevo sul Mare di Ochotsk, Dic. 1947)',
-    note18: 'Settembre 1945: fino al 1953 il territorio non è ancora Oblast\' autonoma: Magadan è il porto-base del complesso estrattivo Dal\'stroj (Krai di Chabarovsk) sull\'alta Kolyma.',
+    note18: 'Settembre 1945: Magadan opera come porto-base e centro direzionale del complesso minerario Dal\'stroj all\'interno del Krai di Chabarovsk sull\'alta Kolyma.',
     note19: 'Settembre 1947: intensificazione dell\'estrazione di oro, stagno e giacimenti uraniferi di Butugyčag gestiti dal Dal\'stroj MVD con manodopera coatta.',
     note20: 'Dicembre 1947: massima espansione del sistema minerario-penitenziario di Kolyma sotto il controllo diretto di Mosca e Chabarovsk.',
   },
@@ -205,9 +205,9 @@ const SPECIFIC_POSTWAR: Record<string, CustomPostwarDef> = {
     adm18: 'Voronežskij & Orlovskij Oblispolkom — Polo di Lipeck — RSFSR (URSS)',
     adm19: 'Voronežskij & Orlovskij Oblispolkom — Polo di Lipeck — RSFSR (URSS)',
     name18: 'Lipeck (Settore Siderurgico Novolipeck — Voronež/Orël RSFSR, 1945)',
-    name19: 'Lipeck (Siderurgia & Trattori LTZ — Pre-Oblast\' 1954, 1947)',
+    name19: 'Lipeck (Siderurgia & Trattori LTZ — Voronež/Orël RSFSR, 1947)',
     name20: 'Lipeck (Quarto Piano Quinquennale nelle Terre Nere, Dic. 1947)',
-    note18: 'Settembre 1945: fino all\'istituzione dell\'Oblast\' di Lipeck nel 1954 il territorio è diviso tra Voronež, Orël, Rjazan\' e Tambov; riavvio del polo metallurgico Novolipeck.',
+    note18: 'Settembre 1945: il polo metallurgico di Lipeck e le terre circostanti restano amministrati tra le Oblast\' di Voronež, Orël, Rjazan\' e Tambov durante la ripresa del complesso Novolipeck.',
     note19: 'Settembre 1947: produzione di trattori cingolati presso la nuova fabbrica LTZ e ripristino delle acciaierie nell\'area di Lipeck e Elec.',
     note20: 'Dicembre 1947: consolidamento industriale della fascia dell\'alto Don dopo le difficoltà agricole del 1946-47.',
   },
@@ -406,10 +406,10 @@ const SPECIFIC_POSTWAR: Record<string, CustomPostwarDef> = {
   SOV_ADM1_UKR_94_Cherkasy_Oblast: {
     adm18: 'Kievskij & Poltavskij Oblispolkom — Circondario di Čerkasy (RSS Ucraina)',
     adm19: 'Kievskij & Poltavskij Oblispolkom — Circondario di Čerkasy (RSS Ucraina)',
-    name18: 'Čerkasy (Medio Dnepr — Amm. Kiev/Poltava pre-Oblast\' 1954, 1945)',
+    name18: 'Čerkasy (Medio Dnepr — Amm. Kiev & Poltava RSS Ucraina, 1945)',
     name19: 'Čerkasy (Bacino Zuccheriero del Medio Dnepr — Carestia 1947)',
     name20: 'Čerkasy (Ripresa Agricola sulla Riva Destra del Dnepr, Dic. 1947)',
-    note18: 'Settembre 1945: fino al gennaio 1954 il territorio di Čerkasy e Uman\' appartiene alle Oblast\' di Kiev, Poltava e Kirovohrad; ricostruzione di ponti e zuccherifici.',
+    note18: 'Settembre 1945: il territorio di Čerkasy e Uman\' è amministrato dalle Oblast\' di Kiev, Poltava e Kirovohrad; ricostruzione postbellica di ponti sul Dnepr e zuccherifici.',
     note19: 'Settembre 1947: le campagne cerealicole e bieticole tra Korsun\' e Smila fronteggiano la grave crisi alimentare del 1946-47.',
     note20: 'Dicembre 1947: superamento della fase acuta della carestia rurale e consolidamento delle stazioni di trattori sul Medio Dnepr.',
   },
@@ -874,6 +874,81 @@ export function getSovietPostwarData(
 ): SovietPostwarResolved {
   const custom = SPECIFIC_POSTWAR[pid];
   const repLabel = getRepublicLabel(pid, step);
+  if (step >= 38) {
+    if (pid === 'SOV_ADM1_RUS_13_Volgograd_Oblast') {
+      return {
+        adminTitle: "Volgogradskij Oblispolkom — RSFSR (URSS · Decreto 10 Nov 1961)",
+        historicalName: "Oblast di Volgograd (ex Stalingrado — Ridenominazione 10 Nov 1961 · Fiume Volga)",
+        note: "10 Novembre – 31 Dicembre 1961 (Destalinizzazione / Ridenominazione di Volgograd): a seguito delle risoluzioni del XXII Congresso del PCUS (ottobre 1961), con decreto del Presidium del Soviet Supremo della RSFSR del 10 novembre 1961 la città e l'oblast di Stalingrado assumono ufficialmente la nuova denominazione di Volgograd (Oblast di Volgograd).",
+      };
+    }
+    if (pid === 'SOV_STALINGRAD_KESSEL') {
+      return {
+        adminTitle: "Volgogradskij Gorsovet — Settore Urbano Centrale (RSFSR / URSS)",
+        historicalName: "Volgograd (ex Stalingrado — Settore Centrale, Ridenominazione 10 Nov 1961)",
+        note: "10 Novembre – 31 Dicembre 1961 (Volgograd — Centro Urbano): in attuazione del XXII Congresso del PCUS, il 10 novembre 1961 Stalingrad viene ufficialmente ribattezzata Volgograd.",
+      };
+    }
+    if (pid === 'SOV_ADM1_RUS_42_Moscow') {
+      return {
+        adminTitle: "Moskovskij Gorsovet & Sovet Ministrov SSSR — Capitale dell'URSS (XXII Congresso PCUS · 1961)",
+        historicalName: "Moskva (Capitale dell'URSS — XXII Congresso PCUS Ott 1961 · Vostok 1 & Destalinizzazione)",
+        note: "1961 (Mosca — XXII Congresso del PCUS): dopo lo storico volo orbitale di Jurij Gagarin (Vostok 1, 12 aprile 1961) e il test della Bomba Zar (30 ottobre), al XXII Congresso del PCUS (17–31 ottobre 1961) Nikita Chruščëv lancia la seconda ondata di destalinizzazione: nella notte tra il 31 ottobre e il 1° novembre 1961 la salma di Iosif Stalin viene rimossa dal Mausoleo di Lenin e Stalingrado è ribattezzata Volgograd (10 novembre).",
+      };
+    }
+  }
+  if (step >= 49) {
+    if (pid === 'SOV_ADM1_RUS_42_Moscow') {
+      return {
+        adminTitle: "Moskovskij Gorsovet & Sovet Ministrov SSSR — Capitale URSS (SALT I & ABM 26 Mag 1972)",
+        historicalName: "Moskva (Capitale dell'URSS — Vertice di Mosca & Trattati SALT I / ABM, 26 Mag 1972)",
+        note: "22–30 Maggio – 31 Dicembre 1972 (Mosca — Cremlino): il Segretario Generale Leonid Brežnev e il Presidente USA Richard Nixon firmano il 26 maggio 1972 al Cremlino lo storico Trattato SALT I di limitazione degli armamenti strategici offensivi e il Trattato ABM sui sistemi anti-missile balistico, coronando la prima grande distensione nucleare bipolare.",
+      };
+    }
+    if (pid === 'SOV_ADM1_RUS_78_Primorsky_Krai') {
+      return {
+        adminTitle: "Primorskij Kraiispolkom — RSFSR (URSS · Decreto De-Sinicizzazione Toponimi 26 Dic 1972)",
+        historicalName: "Vladivostok / Primorskij Kraj (Ridenominazione Toponimi Estremo Oriente, 26 Dic 1972)",
+        note: "26 Dicembre 1972 (Primorskij Kraj — De-Sinicizzazione Toponomastica): con decreto del Presidium del Soviet Supremo della RSFSR del 26 dicembre 1972, l'Unione Sovietica cancella sistematicamente i toponimi di origine cinese e mancese nell'Estremo Oriente (Iman diventa Dal'nerečensk, Tetjuche diventa Dal'negorsk, Sučan diventa Partizansk, Sudzuché diventa Kievka) in risposta alle tensioni con Pechino.",
+      };
+    }
+    if (pid === 'SOV_ADM1_RUS_74_Khabarovsk_Krai' || pid === 'SOV_ADM1_RUS_37_Amur_Oblast') {
+      return {
+        adminTitle: pid === 'SOV_ADM1_RUS_74_Khabarovsk_Krai'
+          ? "Chabarovskij Kraiispolkom — RSFSR (URSS · Decreto 26 Dic 1972)"
+          : "Amurskij Oblispolkom — RSFSR (URSS · Frontiera Amur Dic 1972)",
+        historicalName: pid === 'SOV_ADM1_RUS_74_Khabarovsk_Krai'
+          ? "Chabarovsk (Kraj di Chabarovsk — De-Sinicizzazione Toponimi Fluviali 26 Dic 1972)"
+          : "Blagoveščensk / Oblast' dell'Amur (Frontiera Sino-Sovietica & Decreto 26 Dic 1972)",
+        note: "26 Dicembre 1972 (Estremo Oriente Sovietico — Decreto RSFSR sui Toponimi): nell'ambito del vasto decreto di ridenominazione geografica del 26 dicembre 1972 lungo i bacini dell'Amur e dell'Ussuri, decine di corsi d'acqua e insediamenti con radice cinese vengono ribattezzati in russo per riaffermare la sovranità sovietica sui territori dell'Estremo Oriente dopo le crisi confinarie con la RPC.",
+      };
+    }
+  }
+  if (step >= 47) {
+    if (pid === 'SOV_ADM1_RUS_42_Moscow') {
+      return {
+        adminTitle: "Moskovskij Gorsovet & Sovet Ministrov SSSR — Capitale URSS (Trattato di Mosca 12 Ago 1970)",
+        historicalName: "Moskva (Capitale dell'URSS — Trattato di Mosca Ostpolitik 12 Ago 1970 · Brežnev / Brandt)",
+        note: "12 Agosto – 31 Dicembre 1970 (Mosca — Ostpolitik & Distensione): il 12 agosto 1970 il Premier sovietico Aleksej Kosygin e il Cancelliere della RFT Willy Brandt firmano al Cremlino lo storico Trattato di Mosca, con cui Bonn riconosce l'inviolabilità dei confini post-bellici in Europa (inclusa la Linea Oder–Neisse e il confine intertedesco con la RDT).",
+      };
+    }
+  }
+  if (step >= 46) {
+    if (pid === 'SOV_ADM1_RUS_78_Primorsky_Krai') {
+      return {
+        adminTitle: "Primorskij Kraiispolkom & Flotta del Pacifico — RSFSR (URSS · Ussuri 1969)",
+        historicalName: "Vladivostok / Primorskij Kraj (Crisi Sino-Sovietica Isola Damanskij / Zhenbao, Mar 1969)",
+        note: "2 & 15 Marzo – 31 Dicembre 1969 (Primor'e — Isola Damanskij / Zhenbao sull'Ussuri): il 2 e il 15 marzo 1969 le guardie di frontiera sovietiche del Distretto Militare dell'Estremo Oriente e l'Esercito Popolare cinese si affrontano con carri armati e lanciarazzi BM-21 Grad sull'isola fluviale di Damanskij (Zhenbao) lungo il fiume Ussuri, portando URSS e RPC sull'orlo del conflitto prima dell'apertura dei negoziati confinari d'ottobre.",
+      };
+    }
+    if (pid === 'SOV_ADM1_KAZ_136_East_Kazakhstan_Region') {
+      return {
+        adminTitle: "Vostočno-Kazachstanskij Oblispolkom — RSS Kazaka (URSS · Žalanaškol 13 Ago 1969)",
+        historicalName: "Ust-Kamenogorsk / Kazakistan Orientale (Scontro Sino-Sovietico di Žalanaškol / Tielieketi, 13 Ago 1969)",
+        note: "13 Agosto – 31 Dicembre 1969 (Oblast del Kazakistan Orientale — Passo di Žalanaškol / Tielieketi): il 13 agosto 1969 pattuglie di frontiera del KGB e reparti cinesi dell'EPL si scontrano con blindati al confine tra RSS Kazaka e Xinjiang, estendendo la crisi sino-sovietica dall'Ussuri all'Asia Centrale fino al colloquio Kossygin–Zhou Enlai dell'11 settembre.",
+      };
+    }
+  }
   if (step >= 34) {
     if (pid === 'SOV_ADM1_KAZ_135_Kyzylorda_Region') {
       return {
@@ -927,6 +1002,10 @@ export function getSovietPostwarData(
   const adminTitle =
     isKarelianAssr33
       ? shortTitle
+      : step >= 38
+      ? shortTitle
+          .replace(/Sovet Narodnykh Komissarov|SNK/g, 'Sovet Ministrov')
+          .replace(/Canale Stalin/g, 'Grande Canale di Fergana')
       : step >= 19
       ? `${shortTitle.replace(/Sovet Narodnykh Komissarov|SNK/g, 'Sovet Ministrov')}`
       : shortTitle;
@@ -935,6 +1014,12 @@ export function getSovietPostwarData(
   const historicalName =
     isKarelianAssr33
       ? `${baseName} (${spec.modernName} — RSSA Careliana / RSFSR · 16 Luglio 1956)`
+      : step >= 41
+      ? `${baseName} (${spec.modernName} — Piano Quinquennale · Era Brežnev)`
+      : step >= 33
+      ? `${baseName} (${spec.modernName} — Era Chruščëv · Sviluppo URSS)`
+      : step >= 25
+      ? `${baseName} (${spec.modernName} — Quinto Piano Quinquennale URSS)`
       : step >= 20
       ? `${baseName} (${spec.modernName} — Piano Quinquennale & Riforma Dic. 1947)`
       : step >= 19
@@ -945,6 +1030,12 @@ export function getSovietPostwarData(
     const note =
       isKarelianAssr33
         ? `16 Luglio – 31 Dicembre 1956 (${spec.modernName} — RSSA Careliana nella RSFSR): declassamento della ex RSS Carelo-Finlandese a Repubblica Autonoma nella RSFS Russa (URSS da 16 a 15 Repubbliche federate) nel clima post-XX Congresso del PCUS (25 febbraio 1956); attività centrata su ${prof.theme}.`
+        : step >= 41
+        ? `${spec.modernName} (${repLabel}): sviluppo pianificato sovietico nell'era Brežnev–Kosygin (Ottavo/Nono Piano Quinquennale); attività centrata su ${prof.theme}.`
+        : step >= 33
+        ? `${spec.modernName} (${repLabel}): amministrazione sovietica del periodo Chruščëv (post-XX Congresso PCUS); sviluppo economico su ${prof.theme}.`
+        : step >= 25
+        ? `${spec.modernName} (${repLabel}): pianificazione sovietica degli anni '50; attività centrata su ${prof.theme}.`
         : step >= 20
         ? `Dicembre 1947 (${spec.modernName}): entra in vigore la riforma monetaria (cambio 10:1) con fine del razionamento bellico; prosegue il consolidamento su ${prof.theme}.`
         : step >= 19

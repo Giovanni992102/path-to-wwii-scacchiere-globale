@@ -1,5 +1,6 @@
 import React from 'react';
 import { RefreshCw } from 'lucide-react';
+import { STEPS } from '../data/historySteps';
 
 interface RadarLoaderProps {
   progress: number;
@@ -18,15 +19,18 @@ export const RadarLoader: React.FC<RadarLoaderProps> = ({
 }) => {
   if (!isVisible) return null;
 
+  const firstYear = STEPS[0]?.d.trim().split(/\s+/).pop() || '1936';
+  const lastYear = STEPS[STEPS.length - 1]?.d.trim().split(/\s+/).pop() || '1973';
+
   return (
     <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-4 bg-[radial-gradient(900px_600px_at_50%_45%,#0b100d_0%,#05070a_75%)] text-[#cfd3d6] transition-opacity duration-700">
       {/* Title Header */}
       <div className="text-center">
         <h1 className="font-oswald text-3xl font-bold tracking-[8px] text-[#dfe6d8]">
-          PATH TO WWII
+          SCACCHIERE GLOBALE
         </h1>
         <p className="mt-1 text-xs tracking-[3px] text-[#7a8a76] uppercase">
-          SALA OPERATIVA — SCANSIONE RADAR GLOBALE (1936–1940)
+          ATLANTE GEOPOLITICO — SCANSIONE RADAR ({firstYear}–{lastYear})
         </p>
       </div>
 

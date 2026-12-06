@@ -1269,6 +1269,7 @@ export const SOVIET_PROVINCES_META: Record<string, SovietProvinceInfo> = {
     getHistoricalName: (_step: number) => "Oblast del Kazakistan Orientale (Altaj Minerario)",
     getAdminTitle: (_step: number) => "Ispolkom Oblastnogo Soveta — Piombo e Metalli Rari di Leninogorsk e Ust-Kamenogorsk",
     getNote: function(step: number) {
+      if (step >= 46) return "13 Agosto – 31 Dicembre 1969 (Scontro di Frontiera Sino-Sovietico di Tielieketi / Žalanaškol): il 13 agosto 1969 pattuglie di guardia di frontiera del KGB dell'Oblast del Kazakistan Orientale e reparti dell'Esercito Popolare di Liberazione cinese si affrontano con mezzi corazzati presso il passo di Žalanaškol (Tielieketi) tra RSS Kazaka e Xinjiang, estendendo la crisi sino-sovietica dall'Ussuri all'Asia Centrale fino al colloquio Kossygin–Zhou Enlai dell'11 settembre a Pechino.";
       if (step <= 0) return this.notes.s0;
       if (step === 1) return this.notes.s1;
       if (step === 2) return this.notes.s2;
@@ -1946,9 +1947,18 @@ export const SOVIET_PROVINCES_META: Record<string, SovietProvinceInfo> = {
     },
     getOwner: (_step: number) => 'SOV',
     getFaction: (_step: number) => 'Comintern',
-    getHistoricalName: (_step: number) => "Oblast di Stalingrado (Caricyn — Fiume Volga)",
-    getAdminTitle: (_step: number) => "Stalingradskij Oblispolkom — RSFSR (URSS)",
+    getHistoricalName: (step: number) =>
+      step >= 38
+        ? 'Oblast di Volgograd (ex Stalingrado — Ridenominazione 10 Nov 1961 · Fiume Volga)'
+        : 'Oblast di Stalingrado (Caricyn — Fiume Volga)',
+    getAdminTitle: (step: number) =>
+      step >= 38
+        ? 'Volgogradskij Oblispolkom — RSFSR (URSS · Destalinizzazione XXII Congresso)'
+        : 'Stalingradskij Oblispolkom — RSFSR (URSS)',
     getNote: function(step: number) {
+      if (step >= 38) {
+        return "Nel quadro della seconda ondata di destalinizzazione lanciata dal XXII Congresso del PCUS (ottobre 1961), il 10 novembre 1961 il Presidium del Soviet Supremo della RSFSR ridenomina ufficialmente la città e l'oblast di Stalingrado in Volgograd ('Città sul Volga').";
+      }
       if (step <= 0) return this.notes.s0;
       if (step === 1) return this.notes.s1;
       if (step === 2) return this.notes.s2;
@@ -3037,6 +3047,9 @@ export const SOVIET_PROVINCES_META: Record<string, SovietProvinceInfo> = {
     getHistoricalName: (_step: number) => "Mosca (Moskva — Cremlino e Capitale dell'URSS)",
     getAdminTitle: (_step: number) => "Moskovskij Gorsovet — Capitale dell'URSS e della RSFSR",
     getNote: function(step: number) {
+      if (step >= 38) {
+        return "Mosca al 31 dicembre 1961: dopo il volo inaugurale di Jurij Gagarin (Vostok 1, 12 aprile), il XXII Congresso del PCUS (17–31 ottobre 1961) rilancia la destalinizzazione disponendo nella notte tra il 31 ottobre e il 1° novembre la rimozione della salma di Iosif Stalin dal Mausoleo di Lenin sulla Piazza Rossa (e la successiva ridenominazione di Stalingrado in Volgograd il 10 novembre).";
+      }
       if (step <= 0) return this.notes.s0;
       if (step === 1) return this.notes.s1;
       if (step === 2) return this.notes.s2;
@@ -4365,6 +4378,7 @@ export const SOVIET_PROVINCES_META: Record<string, SovietProvinceInfo> = {
     getHistoricalName: (_step: number) => "Territorio del Litorale (Vladivostok — Flotta del Pacifico e Battaglia del Lago Chasan)",
     getAdminTitle: (_step: number) => "Primorskij Kraiispolkom & Comando Flotta del Pacifico — RSFSR (URSS)",
     getNote: function(step: number) {
+      if (step >= 46) return "Marzo – 31 Dicembre 1969 (Crisi di Frontiera Sino-Sovietica sull'Ussuri — Isola Damanskij / Zhenbao): il 2 e il 15 marzo 1969 reparti di guardia di frontiera del Distretto Militare dell'Estremo Oriente (Primor'e) e truppe dell'Esercito Popolare cinese si scontrano in combattimenti con artiglieria pesante e lanciarazzi BM-21 Grad sull'isola contesa di Damanskij (Zhenbao) nel fiume Ussuri, portando URSS e Cina sull'orlo di una guerra aperta prima dei negoziati di confine avviati nell'ottobre 1969.";
       if (step <= 0) return this.notes.s0;
       if (step === 1) return this.notes.s1;
       if (step === 2) return this.notes.s2;
@@ -6217,7 +6231,7 @@ export const SOVIET_PROVINCES_META: Record<string, SovietProvinceInfo> = {
     modernName: "Regione di Fergana",
     historicalName: "Oblast di Fergana",
     russianName: "Ferganskaja Oblast",
-    adminTitle: "Ispolkom Oblastnogo Soveta \u2014 Industria Tessile, Canale Stalin e \u0160orsu",
+    adminTitle: "Ispolkom Oblastnogo Soveta \u2014 Industria Tessile, Grande Canale di Fergana e \u0160orsu",
     capital: "Fergana",
     keys: ["adm1_uzb_148_fergana_region", "fergana", "fergana region", "fergana_region", "ferganskaja", "oblast", "sov_adm1_uzb_148_fergana_region"],
     notes: {
@@ -6233,7 +6247,10 @@ export const SOVIET_PROVINCES_META: Record<string, SovietProvinceInfo> = {
     getOwner: (_step: number) => 'SOV',
     getFaction: (_step: number) => 'Comintern',
     getHistoricalName: (_step: number) => "Oblast di Fergana",
-    getAdminTitle: (_step: number) => "Ispolkom Oblastnogo Soveta — Industria Tessile, Canale Stalin e Šorsu",
+    getAdminTitle: (step: number) =>
+      step >= 38
+        ? "Ispolkom Oblastnogo Soveta — Industria Tessile, Grande Canale di Fergana e Šorsu"
+        : "Ispolkom Oblastnogo Soveta — Industria Tessile, Canale Stalin e Šorsu",
     getNote: function(step: number) {
       if (step <= 0) return this.notes.s0;
       if (step === 1) return this.notes.s1;

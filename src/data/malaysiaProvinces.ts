@@ -686,6 +686,42 @@ export function resolveMalaysiaProvince(ft: any, s: number): ResolvedTerritory {
     const isBorneo = meta?.id === 'MY12' || meta?.id === 'MY13' || meta?.id === 'MY15' || fidClean === 'MY12' || fidClean === 'MY13' || fidClean === 'MY15';
 
     if (isSingapore) {
+      if (s >= 42) {
+        return makeResult(
+          'SGP',
+          'Repubblica di Singapore — Stato Sovrano Indipendente (Separazione dalla Malaysia · 9 Agosto 1965)',
+          "9 Agosto – 31 Dicembre 1965 (Repubblica di Singapore): il 9 agosto 1965 il Parlamento federale di Kuala Lumpur vota all'unanimità l'espulsione/separazione di Singapore dalla Malaysia (*Proclamation of Singapore*). Sotto la guida del Presidente Yusof bin Ishak e del Primo Ministro Lee Kuan Yew, Singapore diviene Stato sovrano e indipendente (117° membro ONU dal 21 settembre 1965 e membro del Commonwealth, mantenendo il dispositivo difensivo britannico a Sembawang e la bandiera nazionale bicolore SGP_1965/1959).",
+          'Alleati',
+          'Republic of Singapore (Pres. Yusof bin Ishak · PM Lee Kuan Yew · Sovrana dal 9 Ago 1965 · ONU & Commonwealth)'
+        );
+      }
+      if (s >= 41) {
+        return makeResult(
+          'MAL',
+          'Stato di Singapore — Malaysia (Scontri Comunali Lug/Set 1964 & Embargo Konfrontasi · Pre-Indipendenza Ago 1965)',
+          "31 Dicembre 1964 (Singapore nella Federazione della Malaysia): Singapore resta parte integrante della Malaysia (`MAL`) per tutto il 1964 (la separazione e l'indipendenza di Singapore avverranno solo il 9 agosto 1965); durante l'anno la città affronta il blocco commerciale indonesiano (*Konfrontasi*) e gravi disordini razziali a luglio e settembre 1964 sotto il governo statale di Lee Kuan Yew.",
+          'Alleati',
+          'Malaysia — Stato di Singapore (PM Lee Kuan Yew · Membro della Federazione fino ad Ago 1965)'
+        );
+      }
+      if (s >= 40) {
+        return makeResult(
+          'MAL',
+          'Stato di Singapore — Federazione della Malaysia (16 Settembre 1963 · PM Lee Kuan Yew)',
+          "16 Settembre – 31 Dicembre 1963 (Singapore nella Federazione della Malaysia): con l'Accordo di Londra (9 luglio) ed entrato in vigore il 16 settembre 1963, lo Stato di Singapore cessa la dipendenza dalla Corona britannica e aderisce come Stato federato alla nuova Federazione della Malaysia (capitale federale Kuala Lumpur, PM Tunku Abdul Rahman; capo del governo di Singapore PM Lee Kuan Yew; boicottaggio commerciale indonesiano *Konfrontasi*).",
+          'Alleati',
+          'Federazione della Malaysia — Stato di Singapore (16 Set 1963 · Capitale Federale Kuala Lumpur · PM Lee Kuan Yew)'
+        );
+      }
+      if (s >= 36) {
+        return makeResult(
+          'UK',
+          'Stato di Singapore (State of Singapore — Pieno Autogoverno Interno dal 3 Giugno 1959 · PM Lee Kuan Yew)',
+          "3 Giugno – 31 Dicembre 1959 (Stato di Singapore — Autogoverno Interno nell'Impero Britannico): dopo la netta vittoria elettorale del People's Action Party (30 maggio 1959), il 3 giugno 1959 entra in vigore la nuova Costituzione che trasforma la Colonia della Corona nello Stato di Singapore (State of Singapore) con pieno autogoverno interno sotto il primo Primo Ministro Lee Kuan Yew e lo Yang di-Pertuan Negara Yusof Ishak (da dic), mentre difesa ed esteri restano sotto la Corona britannica. Il 3 dicembre 1959 adotta la nuova bandiera rosso-bianca con mezzaluna e cinque stelle (*Majulah Singapura*).",
+          'Alleati',
+          'State of Singapore (Pieno Autogoverno Interno 3 Giu 1959 · PM Lee Kuan Yew · Difesa & Esteri UK · Bandiera SGP_1959)'
+        );
+      }
       if (s >= 34) {
         return makeResult(
           'UK',
@@ -705,6 +741,76 @@ export function resolveMalaysiaProvince(ft: any, s: number): ResolvedTerritory {
     }
 
     if (isBorneo) {
+      if (s >= 43) {
+        const isLabuan = meta?.id === 'MY15' || fidClean === 'MY15';
+        const isSabah = meta?.id === 'MY12' || fidClean === 'MY12';
+        return makeResult(
+          'MAL',
+          isLabuan
+            ? 'Isola di Labuan (Stato di Sabah — Malaysia · Fine Konfrontasi 11 Ago 1966)'
+            : isSabah
+            ? 'Stato di Sabah (Malaysia — Accordo di Pace di Giacarta 11 Ago 1966 · Fine Konfrontasi)'
+            : 'Stato di Sarawak (Malaysia — Accordo di Pace di Giacarta 11 Ago 1966 · Fine Konfrontasi)',
+          "11 Agosto – 31 Dicembre 1966 (Sabah & Sarawak nella Malaysia — Fine della Konfrontasi): l'11 agosto 1966 a Giacarta la Malaysia (Tun Abdul Razak) e l'Indonesia post-Supersemar (Adam Malik) firmano il trattato di normalizzazione che pone ufficialmente fine al conflitto del Borneo (*Konfrontasi*), restaurando la sicurezza lungo i confini di Sarawak e Sabah.",
+          'Alleati',
+          isLabuan || isSabah
+            ? 'Malaysia — Stato di Sabah (Fine Konfrontasi 11 Ago 1966)'
+            : 'Malaysia — Stato di Sarawak (Kuching · Fine Konfrontasi 11 Ago 1966)'
+        );
+      }
+      if (s >= 42) {
+        const isLabuan = meta?.id === 'MY15' || fidClean === 'MY15';
+        const isSabah = meta?.id === 'MY12' || fidClean === 'MY12';
+        return makeResult(
+          'MAL',
+          isLabuan
+            ? 'Isola di Labuan (Stato di Sabah — Malaysia · Fronte Konfrontasi 1965)'
+            : isSabah
+            ? 'Stato di Sabah (Malaysia — Presidio Commonwealth & Fronte Konfrontasi, Dic 1965)'
+            : 'Stato di Sarawak (Malaysia — Operazioni Konfrontasi sul Confine del Kalimantan, Dic 1965)',
+          "31 Dicembre 1965 (Sabah & Sarawak nella Malaysia — Post-Separazione di Singapore): dopo l'uscita di Singapore dalla Federazione (9 agosto 1965), Sabah e Sarawak restano saldamente gli Stati del Borneo orientale della Malaysia sotto protezione delle forze malaysiane e britanniche/Commonwealth lungo la frontiera del Kalimantan, mentre la pressione militare della *Konfrontasi* indonesiana cala d'intensità negli ultimi mesi del 1965 dopo la crisi G30S a Giacarta.",
+          'Alleati',
+          isLabuan || isSabah
+            ? 'Malaysia — Stato di Sabah (Konfrontasi 1965 · Difesa Commonwealth)'
+            : 'Malaysia — Stato di Sarawak (Kuching · Konfrontasi 1965 · Difesa Commonwealth)'
+        );
+      }
+      if (s >= 41) {
+        const isLabuan = meta?.id === 'MY15' || fidClean === 'MY15';
+        const isSabah = meta?.id === 'MY12' || fidClean === 'MY12';
+        return makeResult(
+          'MAL',
+          isLabuan
+            ? 'Isola di Labuan (Stato di Sabah — Malaysia · Fronte Konfrontasi 1964)'
+            : isSabah
+            ? 'Stato di Sabah (Malaysia — Incursioni Konfrontasi sul Confine del Kalimantan, 1964)'
+            : 'Stato di Sarawak (Malaysia — Incursioni Konfrontasi sul Confine del Kalimantan, 1964)',
+          "31 Dicembre 1964 (Sabah & Sarawak nella Malaysia — Konfrontasi): lungo gli oltre 1.600 km di confine giungla con il Kalimantan indonesiano proseguono gli scontri e le incursioni di guerriglia della campagna *Konfrontasi* dell'Indonesia di Sukarno, fronteggiati dall'esercito malaysiano e dalle truppe del Commonwealth britannico/australiano/neozelandese.",
+          'Alleati',
+          isLabuan || isSabah
+            ? 'Malaysia — Stato di Sabah (Konfrontasi 1964 · Difesa Commonwealth)'
+            : 'Malaysia — Stato di Sarawak (Kuching · Konfrontasi 1964 · Difesa Commonwealth)'
+        );
+      }
+      if (s >= 40) {
+        const isLabuan = meta?.id === 'MY15' || fidClean === 'MY15';
+        const isSabah = meta?.id === 'MY12' || fidClean === 'MY12';
+        const stateTitle = isLabuan
+          ? 'Isola di Labuan (Stato di Sabah — Federazione della Malaysia)'
+          : isSabah
+          ? 'Stato di Sabah (ex Borneo Settentrionale — Federazione della Malaysia · Fronte Konfrontasi)'
+          : 'Stato di Sarawak (Federazione della Malaysia · Fronte Konfrontasi)';
+        const stateAdmin = isLabuan || isSabah
+          ? 'Federazione della Malaysia — Stato di Sabah (16 Set 1963 · Fronte Konfrontasi vs Indonesia)'
+          : 'Federazione della Malaysia — Stato di Sarawak (Kuching · 16 Set 1963 · Fronte Konfrontasi vs Indonesia)';
+        return makeResult(
+          'MAL',
+          stateTitle,
+          "16 Settembre – 31 Dicembre 1963 (Sabah & Sarawak nella Malaysia — Konfrontasi): il 16 settembre 1963 Sarawak e Borneo Settentrionale (Sabah) si uniscono con la Malesia peninsulare e Singapore nella sovrana Federazione della Malaysia (escluso il Brunei che resta protettorato britannico). L'Indonesia di Sukarno disconosce la federazione avviando incursioni armate transfrontaliere dal Kalimantan (*Konfrontasi*), fronteggiate da truppe malaysiane, britanniche, australiane e neozelandesi.",
+          'Alleati',
+          stateAdmin
+        );
+      }
       if (s >= 34) {
         const isLabuan = meta?.id === 'MY15' || fidClean === 'MY15';
         const isSabah = meta?.id === 'MY12' || fidClean === 'MY12';
@@ -735,6 +841,74 @@ export function resolveMalaysiaProvince(ft: any, s: number): ResolvedTerritory {
     if (s >= 21) {
       const mId = meta?.id || fidClean;
       const isEmergencyHotspot = mId === 'MY08' || mId === 'MY06' || mId === 'MY10' || mId === 'MY01';
+      if (s >= 46) {
+        const isKL = mId === 'MY14' || mId === 'MY10';
+        return makeResult(
+          'MAL',
+          isKL
+            ? `${hist} (Malaysia — Scontri del 13 Maggio 1969 · Stato d'Emergenza & MAGERAN)`
+            : `${hist} (Malaysia — Stato d'Emergenza 1969 · Consiglio Operativo Nazionale MAGERAN)`,
+          isKL
+            ? "13 Maggio – 31 Dicembre 1969 (Kuala Lumpur / Selangor — Incidente del 13 Maggio & MAGERAN): dopo i disordini etnici scoppiati il 13 maggio 1969 in seguito alle elezioni generali, il Re proclama lo stato d'emergenza nazionale, sospende il Parlamento e affida i poteri al Consiglio Operativo Nazionale (MAGERAN / NOC) guidato dal Vice Premier Tun Abdul Razak."
+            : "13 Maggio – 31 Dicembre 1969 (Malaysia — Emergenza Nazionale & MAGERAN): in seguito ai disordini interetnici del 13 maggio 1969 a Kuala Lumpur, il Parlamento resta sospeso sotto lo stato d'emergenza amministrato dal Consiglio Operativo Nazionale (MAGERAN) guidato da Tun Abdul Razak (Governo Tunku Abdul Rahman).",
+          'Alleati',
+          'Malaysia — Stato d\'Emergenza & MAGERAN (Tun Abdul Razak / Tunku Abdul Rahman · Dic 1969)'
+        );
+      }
+      if (s >= 43) {
+        return makeResult(
+          'MAL',
+          `${hist} (Malaysia — Accordo di Pace di Giacarta 11 Ago 1966 · Fine Konfrontasi)`,
+          "11 Agosto – 31 Dicembre 1966 (Malaysia): firmato a Giacarta l'11 agosto 1966 l'accordo di pace tra il governo di Kuala Lumpur (Tunku Abdul Rahman / Tun Abdul Razak) e l'Indonesia di Suharto-Malik, chiudendo formalmente la *Konfrontasi* dopo la separazione di Singapore del 1965.",
+          'Alleati',
+          'Malaysia — PM Tunku Abdul Rahman (Kuala Lumpur · Accordo di Giacarta 11 Ago 1966 · Fine Konfrontasi)'
+        );
+      }
+      if (s >= 42) {
+        return makeResult(
+          'MAL',
+          `${hist} (Malaysia — Post-Espulsione di Singapore 9 Ago 1965 · Governo Tunku Abdul Rahman)`,
+          "31 Dicembre 1965 (Malaysia): in seguito alla separazione consensuale/espulsione di Singapore del 9 agosto 1965, la Federazione della Malaysia sotto il Primo Ministro Tunku Abdul Rahman si assesta sugli 11 Stati della Malesia peninsulare insieme a Sabah e Sarawak nel Borneo, affrontando gli strascichi della *Konfrontasi* con l'Indonesia prima della distensione del 1966.",
+          'Alleati',
+          'Malaysia — PM Tunku Abdul Rahman (Kuala Lumpur · 13 Stati senza Singapore · Dic 1965)'
+        );
+      }
+      if (s >= 41) {
+        const isJohor = mId === 'MY01';
+        return makeResult(
+          'MAL',
+          isJohor
+            ? 'Johor — Malaysia (Sbarchi & Paracadutisti Indonesiani a Pontian e Labis Ago–Set 1964 · Konfrontasi)'
+            : `${hist} (Malaysia — Crisi Konfrontasi 1964 · Governo Tunku Abdul Rahman)`,
+          isJohor
+            ? "Agosto–Settembre – 31 Dicembre 1964 (Johor — Konfrontasi Peninsulare): il 17 agosto 1964 commandos indonesiani sbarcano a Pontian e il 2 settembre paracadutisti C-130 si lanciano su Labis nel Johor per aprire un secondo fronte peninsulare; tutte le colonne sono intercettate ed eliminate dalle forze malaysiane e del Commonwealth, confermando la schiacciante vittoria elettorale dell'Alleanza di Tunku Abdul Rahman (apr 1964)."
+            : "31 Dicembre 1964 (Malaysia): confermato nelle elezioni federali dell'aprile 1964, il governo di Tunku Abdul Rahman difende l'integrità della Federazione (che include ancora Singapore fino ad ago 1965) contro le incursioni indonesiane nel Borneo e nel Johor.",
+          'Alleati',
+          isJohor
+            ? 'Malaysia — Johor (Contro-Operazioni Konfrontasi Pontian/Labis Ago–Set 1964)'
+            : 'Malaysia — PM Tunku Abdul Rahman (Kuala Lumpur · Singapore nella Federazione)'
+        );
+      }
+      if (s >= 40) {
+        return makeResult(
+          'MAL',
+          `${hist} (Federazione della Malaysia — 16 Settembre 1963 · Capitale Kuala Lumpur)`,
+          "16 Settembre – 31 Dicembre 1963 (Federazione della Malaysia): gli 11 Stati della Malesia peninsulare si uniscono a Singapore, Sarawak e Sabah (ex Borneo Settentrionale) formando la sovrana Federazione della Malaysia nel Commonwealth (capitale Kuala Lumpur, PM Tunku Abdul Rahman; nuova bandiera *Jalur Gemilang* a 14 strisce e stella a 14 punte).",
+          'Alleati',
+          'Persekutuan Malaysia — Federazione della Malaysia (16 Set 1963 · PM Tunku Abdul Rahman · Kuala Lumpur)'
+        );
+      }
+      if (s >= 37) {
+        return makeResult(
+          'MAL',
+          isEmergencyHotspot
+            ? `${hist} (Federazione della Malesia Sovrana — Fine dell'Emergenza Malese 31 Luglio 1960)`
+            : `${hist} (Federazione della Malesia Sovrana — PM Tunku Abdul Rahman · Fine Emergenza 1960)`,
+          "31 Luglio – 31 Dicembre 1960 (Federazione della Malesia Sovrana): il 31 luglio 1960 il governo di Tunku Abdul Rahman dichiara ufficialmente conclusa dopo dodici anni l'Emergenza Malese (vittoria della Federazione e delle forze del Commonwealth sull'insurrezione comunista dell'MNLA, i cui resti ripiegano alla frontiera siamese). Singapore, Sarawak, Borneo Settentrionale/Sabah e Labuan restano sotto sovranità britannica.",
+          'Alleati',
+          'Persekutuan Tanah Melayu — Federazione della Malesia (PM Tunku Abdul Rahman · Fine Emergenza 31 Lug 1960)'
+        );
+      }
       if (s >= 34) {
         return makeResult(
           'MAL',

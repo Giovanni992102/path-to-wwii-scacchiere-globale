@@ -137,25 +137,43 @@ export const ISO_COUNTRY_FALLBACKS: Record<string, { o: string; n: string }> = {
  * Assicura che l'orientamento dei vertici (winding order) sia conforme e che
  * nessun poligono superi l'emisfero terrestre invertendo accidentalmente la terraferma col mare.
  */
+function polyNeedsReverseWinding(polyCoords: any[][]): boolean {
+  const ext = polyCoords?.[0];
+  if (!ext || ext.length < 3) return false;
+  if (polyCoords.length === 1) {
+    let area2 = 0;
+    let minLon = 180;
+    let maxLon = -180;
+    const n = ext.length;
+    for (let i = 0; i < n; i++) {
+      const p1 = ext[i];
+      const p2 = ext[(i + 1) % n];
+      const x1 = p1[0];
+      const x2 = p2[0];
+      if (x1 < minLon) minLon = x1;
+      if (x1 > maxLon) maxLon = x1;
+      area2 += x1 * p2[1] - x2 * p1[1];
+    }
+    if (maxLon - minLon < 140 && Math.abs(area2) >= 1e-10) {
+      return area2 > 0;
+    }
+  }
+  return d3.geoArea({ type: 'Polygon', coordinates: polyCoords } as any) > 2 * Math.PI;
+}
+
 export function sanitizeTopology(feature: any): void {
   if (!feature || !feature.geometry) return;
   const geom = feature.geometry;
 
   try {
     if (geom.type === 'Polygon') {
-      const area = d3.geoArea(feature);
-      if (area > 2 * Math.PI) {
+      if (polyNeedsReverseWinding(geom.coordinates)) {
         geom.coordinates = geom.coordinates.map((ring: any[]) => [...ring].reverse());
       }
     } else if (geom.type === 'MultiPolygon') {
-      geom.coordinates = geom.coordinates.map((poly: any[]) => {
-        const singlePoly = { type: 'Polygon', coordinates: poly };
-        const area = d3.geoArea(singlePoly as any);
-        if (area > 2 * Math.PI) {
-          return poly.map((ring: any[]) => [...ring].reverse());
-        }
-        return poly;
-      });
+      geom.coordinates = geom.coordinates.map((poly: any[]) =>
+        polyNeedsReverseWinding(poly) ? poly.map((ring: any[]) => [...ring].reverse()) : poly
+      );
     }
   } catch (err) {
     // ignore
@@ -369,6 +387,9 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     p.REGION_KIND === 'US_MILITARY_BASE' ||
     p.REGION_KIND === 'GERMANY_PROVINCE' ||
     p.REGION_KIND === 'SPAIN_TERRITORY' ||
+    p.REGION_KIND === 'CUBA_PROVINCE' ||
+    cleanId === 'US_NJ' ||
+    (step >= 9 && cleanId === 'US_AK_ALEUTIANS_WEST') ||
     cleanId === 'ES_IFNI' ||
     p.CNTR_CODE === 'ES_IFNI' ||
     cleanId === 'ES_RIF' ||
@@ -382,6 +403,24 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     p.REGION_KIND === 'ETHIOPIA_PROVINCE' ||
     cleanId === 'HIST_XX_ERITREA_ITALY' ||
     cleanId === 'HIST_XX_LIBYA_ITALY' ||
+    cleanId === 'UK_NORTHERN_CAMEROONS' ||
+    cleanId === 'UK_SOUTHERN_CAMEROONS' ||
+    cleanId === 'HIST_XX_BIAFRA_CORE' ||
+    cleanId === 'HIST_XX_BIAFRA_RIVERS_COAST' ||
+    p.REGION_KIND === 'BRITISH_CAMEROONS' ||
+    p.CNTR_CODE === 'CM_UK' ||
+    cleanId.startsWith('CD_') ||
+    p.REGION_KIND === 'CONGO_PROVINCE' ||
+    cleanId.startsWith('NG_') ||
+    p.REGION_KIND === 'NIGERIA_PROVINCE' ||
+    p.CNTR_CODE === 'NG' ||
+    cleanId === 'HIST_XX_BELGIAN_CONGO' ||
+    cleanId === 'FO_FAROE_HIST' ||
+    p.CNTR_CODE === 'FO' ||
+    cleanId.startsWith('HIST_XX_TRUCIAL_') ||
+    cleanId === 'HIST_XX_RAS_AL_KHAIMAH' ||
+    cleanId === 'HIST_XX_MUSCAT_AND_OMAN' ||
+    cleanId.startsWith('HIST_XX_OMAN_') ||
     (step >= 12 && (nid.startsWith('LY') || cleanId.startsWith('LY') || p.CNTR_CODE === 'LY' || p.CNTR_CODE === 'LBY')) ||
     (step >= 26 && (nid.startsWith('BE') || cleanId.startsWith('BE') || p.CNTR_CODE === 'BE')) ||
     (step >= 29 &&
@@ -460,11 +499,585 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         cleanId === 'HIST_XX_SUDAN' ||
         cleanId.startsWith('HB_') ||
         cleanId.startsWith('SOV_NW_RUS_'))) ||
+    (step >= 23 &&
+      (cleanId.startsWith('US_') ||
+        cleanId === 'HIST_XX_PUERTO_RICO' ||
+        cleanId === 'HIST_XX_UNITED_STATES_VIRGIN_ISLANDS' ||
+        cleanId === 'HIST_XX_GUAM' ||
+        cleanId === 'HIST_XX_AMERICAN_SAMOA' ||
+        cleanId === 'HIST_US_PCZ_PANAMA_CANAL_ZONE' ||
+        cleanId === 'JP47' ||
+        p.CNTR_CODE === 'US' ||
+        p.CNTR_CODE === 'USA' ||
+        p.CNTR_CODE === 'US_PCZ')) ||
     (step >= 34 &&
       (cleanId === 'HIST_XX_CANADA' ||
         cleanId.startsWith('CA') ||
         cleanId === 'HIST_XX_BRUNEI' ||
         cleanId.startsWith('BN'))) ||
+    (step >= 35 &&
+      (cleanId.startsWith('AOF_') ||
+        cleanId.startsWith('AEF_') ||
+        cleanId === 'KM_COMOROS' ||
+        cleanId === 'RE_REUNION' ||
+        cleanId === 'FRY10' ||
+        cleanId === 'FRY20' ||
+        cleanId === 'FRY30' ||
+        cleanId === 'FRY40' ||
+        cleanId === 'FRY50' ||
+        cleanId === 'HIST_XX_MADAGASCAR_FRANCE' ||
+        cleanId === 'HIST_XX_JAMAICA' ||
+        cleanId === 'HIST_XX_TRINIDAD' ||
+        cleanId === 'HIST_XX_BARBADOS' ||
+        cleanId === 'HIST_XX_ANTIGUA_AND_BARBUDA' ||
+        cleanId === 'HIST_XX_DOMINICA' ||
+        cleanId === 'HIST_XX_GRENADA' ||
+        cleanId === 'HIST_XX_MONTSERRAT' ||
+        cleanId === 'HIST_XX_SAINT_KITTS_AND_NEVIS' ||
+        cleanId === 'HIST_XX_SAINT_LUCIA' ||
+        cleanId === 'HIST_XX_SAINT_VINCENT_AND_THE_GRENADINES' ||
+        cleanId === 'HIST_XX_IRAQ' ||
+        cleanId === 'HIST_XX_THAILAND' ||
+        cleanId === 'ES_SAHARA_NORTE')) ||
+    (step >= 36 &&
+      (cleanId === 'US_AK' ||
+        cleanId === 'US_AK_ALEUTIANS_WEST' ||
+        cleanId === 'US_HAWAII' ||
+        cleanId === 'US_GUANTANAMO' ||
+        cleanId === 'SG01' ||
+        p.CNTR_CODE === 'SG' ||
+        cleanId.startsWith('IQ') ||
+        p.CNTR_CODE === 'IQ' ||
+        cleanId === 'HIST_XX_RUANDA_URUNDI' ||
+        cleanId === 'HIST_XX_BELGIAN_CONGO' ||
+        cleanId.startsWith('HB_RUANDA') ||
+        cleanId.startsWith('HB_CONGO') ||
+        p.CNTR_CODE === 'RW' ||
+        p.CNTR_CODE === 'BI' ||
+        p.CNTR_CODE === 'CD')) ||
+    (step >= 37 &&
+      (cleanId.startsWith('CD_') ||
+        cleanId === 'UK_NORTHERN_CAMEROONS' ||
+        cleanId === 'UK_SOUTHERN_CAMEROONS' ||
+        cleanId === 'UK_AKROTIRI' ||
+        cleanId === 'UK_DHEKELIA' ||
+        cleanId.startsWith('AEF_') ||
+        cleanId.startsWith('AOF_') ||
+        cleanId.startsWith('CY') ||
+        cleanId === 'HIST_XX_ITALIAN_SOMALILAND' ||
+        cleanId === 'HIST_XX_BRITISH_SOMALILAND' ||
+        cleanId === 'HIST_XX_NIGERIA' ||
+        cleanId === 'HIST_XX_TOGO' ||
+        cleanId === 'HIST_XX_GOLD_COAST' ||
+        cleanId === 'HIST_XX_MADAGASCAR_FRANCE' ||
+        cleanId === 'HIST_XX_KUWAIT' ||
+        cleanId === 'SAF' ||
+        cleanId.startsWith('TR') ||
+        cleanId.startsWith('KR') ||
+        cleanId.startsWith('MY') ||
+        cleanId.startsWith('LA') ||
+        cleanId.startsWith('VN') ||
+        p.CNTR_CODE === 'ZA' ||
+        p.CNTR_CODE === 'KW' ||
+        p.CNTR_CODE === 'CM_UK' ||
+        p.CNTR_CODE === 'SO' ||
+        p.CNTR_CODE === 'NG' ||
+        p.CNTR_CODE === 'TG' ||
+        p.CNTR_CODE === 'GH' ||
+        p.CNTR_CODE === 'MG' ||
+        p.CNTR_CODE === 'CY' ||
+        p.CNTR_CODE === 'TR' ||
+        p.CNTR_CODE === 'KR' ||
+        p.CNTR_CODE === 'MY' ||
+        p.CNTR_CODE === 'LA' ||
+        p.CNTR_CODE === 'VN' ||
+        p.CNTR_CODE === 'ML' ||
+        p.CNTR_CODE === 'SN' ||
+        p.CNTR_CODE === 'NE' ||
+        p.CNTR_CODE === 'BF' ||
+        p.CNTR_CODE === 'CI' ||
+        p.CNTR_CODE === 'BJ' ||
+        p.CNTR_CODE === 'MR' ||
+        p.CNTR_CODE === 'TD' ||
+        p.CNTR_CODE === 'CF' ||
+        p.CNTR_CODE === 'CG' ||
+        p.CNTR_CODE === 'GA' ||
+        p.CNTR_CODE === 'CM')) ||
+    (step >= 38 &&
+      (cleanId === 'HIST_XX_SIERRA_LEONE' ||
+        cleanId === 'HIST_XX_TANZANIA_UNITED_REPUBLIC_OF' ||
+        cleanId === 'HB_KUWAIT' ||
+        cleanId === 'HIST_XX_ANGOLA_PORTUGAL' ||
+        cleanId === 'HIST_XX_DOMINICAN_REPUBLIC' ||
+        cleanId === 'HB_YEMEN' ||
+        cleanId === 'IN_GOA' ||
+        cleanId === 'IN_DNH_DAM' ||
+        cleanId === 'IN_DNH' ||
+        cleanId === 'DE300_WEST' ||
+        cleanId === 'DE300_EAST' ||
+        cleanId === 'DE300' ||
+        cleanId === 'SAF' ||
+        cleanId === 'TN23' ||
+        cleanId === 'DZ16' ||
+        cleanId === 'CU04' ||
+        cleanId === 'PAL_GAZ' ||
+        cleanId.startsWith('SYR_') ||
+        cleanId.startsWith('EG') ||
+        p.CNTR_CODE === 'ZA' ||
+        p.CNTR_CODE === 'SL' ||
+        p.CNTR_CODE === 'TZ' ||
+        p.CNTR_CODE === 'AO' ||
+        p.CNTR_CODE === 'TN' ||
+        p.CNTR_CODE === 'DZ' ||
+        p.CNTR_CODE === 'DO' ||
+        p.CNTR_CODE === 'SY' ||
+        p.CNTR_CODE === 'EG' ||
+        p.CNTR_CODE === 'YE' ||
+        p.CNTR_CODE === 'CU')) ||
+    (step >= 39 &&
+      (cleanId === 'IDPA' ||
+        cleanId === 'IDPB' ||
+        cleanId === 'CD_KATANGA' ||
+        cleanId === 'IN_LAD' ||
+        cleanId === 'IN_ARU' ||
+        cleanId === 'IN_PON' ||
+        cleanId === 'HIST_XX_SAMOA' ||
+        cleanId === 'HIST_XX_RWANDA_BELGIUM' ||
+        cleanId === 'HIST_XX_BURUNDI' ||
+        cleanId === 'HIST_XX_UGANDA' ||
+        cleanId === 'HIST_XX_ERITREA_ITALY' ||
+        cleanId === 'HIST_XX_BRUNEI' ||
+        cleanId === 'HIST_XX_ALGERIA' ||
+        cleanId === 'HB_ALGERIA' ||
+        cleanId === 'HIST_XX_JAMAICA' ||
+        cleanId === 'HIST_XX_TRINIDAD' ||
+        cleanId === 'HIST_XX_BARBADOS' ||
+        cleanId === 'HIST_XX_ANTIGUA_AND_BARBUDA' ||
+        cleanId === 'HIST_XX_DOMINICA' ||
+        cleanId === 'HIST_XX_GRENADA' ||
+        cleanId === 'HIST_XX_MONTSERRAT' ||
+        cleanId === 'HIST_XX_SAINT_KITTS_AND_NEVIS' ||
+        cleanId === 'HIST_XX_SAINT_LUCIA' ||
+        cleanId === 'HIST_XX_SAINT_VINCENT_AND_THE_GRENADINES' ||
+        cleanId.startsWith('MM_'))) ||
+    (step >= 40 &&
+      (cleanId === 'IDPA' ||
+        cleanId === 'IDPB' ||
+        cleanId === 'IDKB' ||
+        cleanId === 'IDKI' ||
+        cleanId === 'IDKU' ||
+        cleanId === 'SG01' ||
+        cleanId.startsWith('MY') ||
+        cleanId === 'HIST_XX_BRUNEI' ||
+        cleanId === 'CD_KATANGA' ||
+        cleanId === 'CD_LEOPOLDVILLE' ||
+        cleanId === 'HIST_XX_KENYA' ||
+        cleanId === 'HIST_XX_ZANZIBAR' ||
+        cleanId === 'HIST_XX_SOUTHERN_RHODESIA' ||
+        cleanId === 'HIST_XX_NORTHERN_RHODESIA' ||
+        cleanId === 'HIST_XX_MALAWI' ||
+        cleanId === 'HIST_XX_GUINEA_BISSAU' ||
+        cleanId === 'TN23' ||
+        cleanId === 'HIST_XX_NIGERIA' ||
+        cleanId === 'IN_NAG' ||
+        cleanId === 'HIST_XX_IRAQ' ||
+        cleanId === 'HIST_XX_SYRIA' ||
+        cleanId.startsWith('SYR_') ||
+        cleanId.startsWith('VN') ||
+        cleanId.startsWith('KR') ||
+        cleanId === 'AOF_TG' ||
+        cleanId === 'AEF_CG' ||
+        cleanId === 'HIST_XX_GUATEMALA' ||
+        cleanId === 'HIST_XX_ECUADOR' ||
+        cleanId === 'HIST_XX_DOMINICAN_REPUBLIC' ||
+        cleanId === 'HIST_XX_HONDURAS' ||
+        p.CNTR_CODE === 'VN' ||
+        p.CNTR_CODE === 'NG' ||
+        p.CNTR_CODE === 'SY' ||
+        p.CNTR_CODE === 'IQ' ||
+        p.CNTR_CODE === 'TN' ||
+        p.CNTR_CODE === 'GW' ||
+        p.CNTR_CODE === 'KE' ||
+        p.CNTR_CODE === 'ZW' ||
+        p.CNTR_CODE === 'ZM' ||
+        p.CNTR_CODE === 'MW')) ||
+    (step >= 41 &&
+      (cleanId === 'HIST_XX_TANZANIA_UNITED_REPUBLIC_OF' ||
+        cleanId === 'HIST_XX_ZANZIBAR' ||
+        cleanId === 'HIST_XX_MALAWI' ||
+        cleanId === 'HIST_XX_NORTHERN_RHODESIA' ||
+        cleanId === 'HIST_XX_SOUTHERN_RHODESIA' ||
+        cleanId === 'MT001' ||
+        cleanId === 'MT002' ||
+        cleanId === 'HIST_XX_KENYA' ||
+        cleanId === 'HIST_XX_MOZAMBIQUE_PORTUGAL' ||
+        cleanId === 'HIST_XX_BRAZIL' ||
+        cleanId === 'HIST_XX_BOLIVIA' ||
+        cleanId === 'HIST_XX_SAUDI_ARABIA' ||
+        cleanId === 'HIST_XX_SAUDI_ARABIA_NORTHERN_BORDERS_AL_JAWF' ||
+        cleanId === 'HIST_XX_GUYANA' ||
+        cleanId === 'HIST_US_PCZ_PANAMA_CANAL_ZONE' ||
+        cleanId === 'CHN_XINJIANG' ||
+        cleanId === 'MY01' ||
+        cleanId === 'MY12' ||
+        cleanId === 'MY13' ||
+        cleanId === 'SG01' ||
+        cleanId.startsWith('CD_') ||
+        cleanId.startsWith('CY_') ||
+        cleanId.startsWith('VN') ||
+        cleanId.startsWith('LA') ||
+        p.CNTR_CODE === 'MT' ||
+        p.CNTR_CODE === 'TZ' ||
+        p.CNTR_CODE === 'MW' ||
+        p.CNTR_CODE === 'ZM' ||
+        p.CNTR_CODE === 'ZW' ||
+        p.CNTR_CODE === 'MZ' ||
+        p.CNTR_CODE === 'CY' ||
+        p.CNTR_CODE === 'VN' ||
+        p.CNTR_CODE === 'LA' ||
+        p.CNTR_CODE === 'MY' ||
+        p.CNTR_CODE === 'SG' ||
+        p.CNTR_CODE === 'BR' ||
+        p.CNTR_CODE === 'BO' ||
+        p.CNTR_CODE === 'SA' ||
+        p.CNTR_CODE === 'GY' ||
+        p.CNTR_CODE === 'KE')) ||
+    (step >= 42 &&
+      (cleanId === 'HIST_XX_GAMBIA_THE' ||
+        cleanId === 'MV_MALDIVE' ||
+        cleanId === 'SG01' ||
+        cleanId === 'HIST_XX_SOUTHERN_RHODESIA' ||
+        cleanId === 'CK_COOK' ||
+        cleanId === 'HIST_XX_DOMINICAN_REPUBLIC' ||
+        cleanId === 'HIST_XX_BURUNDI' ||
+        cleanId === 'AOF_BJ' ||
+        cleanId === 'AEF_CF' ||
+        cleanId === 'CHN_TIBET' ||
+        cleanId === 'IN_JK' ||
+        cleanId === 'PK_AJK' ||
+        cleanId === 'PK_PUN' ||
+        cleanId === 'IN_PUN' ||
+        cleanId === 'IN_HAR' ||
+        cleanId === 'IN_RAJ' ||
+        cleanId.startsWith('VN') ||
+        cleanId.startsWith('CD_') ||
+        cleanId.startsWith('ID_') ||
+        cleanId.startsWith('DZ_') ||
+        cleanId.startsWith('CA_') ||
+        cleanId.startsWith('MY') ||
+        p.CNTR_CODE === 'GM' ||
+        p.CNTR_CODE === 'MV' ||
+        p.CNTR_CODE === 'SG' ||
+        p.CNTR_CODE === 'ZW' ||
+        p.CNTR_CODE === 'CK' ||
+        p.CNTR_CODE === 'DO' ||
+        p.CNTR_CODE === 'BI' ||
+        p.CNTR_CODE === 'BJ' ||
+        p.CNTR_CODE === 'CF' ||
+        p.CNTR_CODE === 'DZ' ||
+        p.CNTR_CODE === 'ID' ||
+        p.CNTR_CODE === 'IN' ||
+        p.CNTR_CODE === 'PK' ||
+        p.CNTR_CODE === 'VN' ||
+        p.CNTR_CODE === 'CN' ||
+        p.CNTR_CODE === 'CD' ||
+        p.CNTR_CODE === 'MY' ||
+        p.CNTR_CODE === 'CA')) ||
+    (step >= 43 &&
+      (cleanId === 'HIST_XX_GUYANA' ||
+        cleanId === 'HIST_XX_BOTSWANA' ||
+        cleanId === 'HIST_XX_LESOTHO' ||
+        cleanId === 'HIST_XX_BARBADOS' ||
+        cleanId === 'HIST_XX_MALAWI' ||
+        cleanId === 'HIST_XX_BURUNDI' ||
+        cleanId === 'HIST_XX_UGANDA' ||
+        cleanId === 'HIST_XX_NIGERIA' ||
+        cleanId === 'HIST_XX_GHANA' ||
+        cleanId === 'HIST_XX_SOUTHERN_RHODESIA' ||
+        cleanId === 'HIST_XX_DOMINICAN_REPUBLIC' ||
+        cleanId === 'HIST_XX_ARGENTINA' ||
+        cleanId === 'HIST_XX_SYRIA' ||
+        cleanId === 'SAF_SWA' ||
+        cleanId === 'AOF_BF' ||
+        cleanId === 'AEF_CF' ||
+        cleanId === 'HB_ADEN' ||
+        cleanId === 'IN_PUN' ||
+        cleanId === 'IN_HAR' ||
+        cleanId === 'IN_CHA' ||
+        cleanId === 'IN_HP' ||
+        cleanId === 'IN_JK' ||
+        cleanId === 'IN_RAJ' ||
+        cleanId === 'PK_PUN' ||
+        cleanId === 'PK_AJK' ||
+        cleanId.startsWith('YE') ||
+        cleanId.startsWith('CD_') ||
+        cleanId.startsWith('ID') ||
+        cleanId.startsWith('MY') ||
+        cleanId.startsWith('VN') ||
+        cleanId.startsWith('FR') ||
+        p.CNTR_CODE === 'GY' ||
+        p.CNTR_CODE === 'BW' ||
+        p.CNTR_CODE === 'LS' ||
+        p.CNTR_CODE === 'BB' ||
+        p.CNTR_CODE === 'MW' ||
+        p.CNTR_CODE === 'BI' ||
+        p.CNTR_CODE === 'UG' ||
+        p.CNTR_CODE === 'NG' ||
+        p.CNTR_CODE === 'GH' ||
+        p.CNTR_CODE === 'ZW' ||
+        p.CNTR_CODE === 'DO' ||
+        p.CNTR_CODE === 'AR' ||
+        p.CNTR_CODE === 'NA' ||
+        p.CNTR_CODE === 'BF' ||
+        p.CNTR_CODE === 'CF' ||
+        p.CNTR_CODE === 'CD' ||
+        p.CNTR_CODE === 'SY' ||
+        p.CNTR_CODE === 'FR' ||
+        p.CNTR_CODE === 'CN' ||
+        p.CNTR_CODE === 'MY' ||
+        p.CNTR_CODE === 'ID' ||
+        p.CNTR_CODE === 'VN' ||
+        p.CNTR_CODE === 'YE' ||
+        p.CNTR_CODE === 'IN' ||
+        p.CNTR_CODE === 'PK')) ||
+    (step >= 44 &&
+      (cleanId === 'HIST_XX_NIGERIA' ||
+        cleanId === 'HIST_XX_BIAFRA_CORE' ||
+        cleanId === 'HIST_XX_BURUNDI' ||
+        cleanId === 'HIST_XX_ANTIGUA_AND_BARBUDA' ||
+        cleanId === 'HIST_XX_DOMINICA' ||
+        cleanId === 'HIST_XX_GRENADA' ||
+        cleanId === 'HIST_XX_SAINT_KITTS_AND_NEVIS' ||
+        cleanId === 'HIST_XX_SAINT_LUCIA' ||
+        cleanId === 'HIST_XX_BOLIVIA' ||
+        cleanId === 'HIST_XX_OMAN' ||
+        cleanId === 'HB_ADEN' ||
+        cleanId === 'SYR_GOL' ||
+        cleanId.startsWith('PAL_') ||
+        cleanId.startsWith('EG') ||
+        cleanId.startsWith('YE') ||
+        cleanId.startsWith('CY_') ||
+        cleanId.startsWith('CD_') ||
+        cleanId.startsWith('GR') ||
+        cleanId.startsWith('EL') ||
+        cleanId.startsWith('FR') ||
+        cleanId.startsWith('BE') ||
+        cleanId.startsWith('ID') ||
+        cleanId.startsWith('VN') ||
+        cleanId.startsWith('CHN_') ||
+        p.CNTR_CODE === 'EG' ||
+        p.CNTR_CODE === 'PS' ||
+        p.CNTR_CODE === 'IL' ||
+        p.CNTR_CODE === 'SY' ||
+        p.CNTR_CODE === 'YE' ||
+        p.CNTR_CODE === 'OM' ||
+        p.CNTR_CODE === 'NG' ||
+        p.CNTR_CODE === 'BI' ||
+        p.CNTR_CODE === 'GR' ||
+        p.CNTR_CODE === 'EL' ||
+        p.CNTR_CODE === 'CY' ||
+        p.CNTR_CODE === 'FR' ||
+        p.CNTR_CODE === 'BE' ||
+        p.CNTR_CODE === 'CD' ||
+        p.CNTR_CODE === 'ID' ||
+        p.CNTR_CODE === 'VN' ||
+        p.CNTR_CODE === 'BO' ||
+        p.CNTR_CODE === 'CN')) ||
+    (step >= 45 &&
+      (cleanId === 'NR_NAURU' ||
+        cleanId === 'MU_MAURITIUS' ||
+        cleanId === 'MV_MALDIVE' ||
+        cleanId === 'HIST_XX_SWAZILAND' ||
+        cleanId === 'HIST_XX_EQUATORIAL_GUINEA' ||
+        cleanId === 'HIST_XX_SOUTHERN_RHODESIA' ||
+        cleanId === 'HIST_XX_NIGERIA' ||
+        cleanId === 'HIST_XX_BIAFRA_CORE' ||
+        cleanId === 'HIST_XX_BIAFRA_RIVERS_COAST' ||
+        cleanId === 'HIST_XX_PERU' ||
+        cleanId === 'HIST_XX_PANAMA' ||
+        cleanId === 'HIST_XX_BRAZIL' ||
+        cleanId === 'HIST_XX_IRAQ' ||
+        cleanId === 'AOF_ML' ||
+        cleanId === 'AEF_CG' ||
+        cleanId === 'DZ31' ||
+        cleanId === 'JP13' ||
+        cleanId === 'JP47' ||
+        cleanId === 'HB_YEMEN' ||
+        cleanId === 'ES_IFNI' ||
+        cleanId.startsWith('CZ') ||
+        cleanId.startsWith('SK') ||
+        cleanId.startsWith('FR') ||
+        cleanId.startsWith('VN') ||
+        cleanId.startsWith('CHN_') ||
+        cleanId.startsWith('JO') ||
+        cleanId.startsWith('IQ') ||
+        cleanId.startsWith('YE') ||
+        cleanId.startsWith('US_') ||
+        cleanId.startsWith('AL') ||
+        p.CNTR_CODE === 'NR' ||
+        p.CNTR_CODE === 'MU' ||
+        p.CNTR_CODE === 'SZ' ||
+        p.CNTR_CODE === 'GQ' ||
+        p.CNTR_CODE === 'MV' ||
+        p.CNTR_CODE === 'ZW' ||
+        p.CNTR_CODE === 'NG' ||
+        p.CNTR_CODE === 'PE' ||
+        p.CNTR_CODE === 'PA' ||
+        p.CNTR_CODE === 'BR' ||
+        p.CNTR_CODE === 'IQ' ||
+        p.CNTR_CODE === 'ML' ||
+        p.CNTR_CODE === 'CG' ||
+        p.CNTR_CODE === 'DZ' ||
+        p.CNTR_CODE === 'JP' ||
+        p.CNTR_CODE === 'CZ' ||
+        p.CNTR_CODE === 'SK' ||
+        p.CNTR_CODE === 'FR' ||
+        p.CNTR_CODE === 'VN' ||
+        p.CNTR_CODE === 'CN' ||
+        p.CNTR_CODE === 'JO' ||
+        p.CNTR_CODE === 'YE' ||
+        p.CNTR_CODE === 'US' ||
+        p.CNTR_CODE === 'AL')) ||
+    (step >= 46 &&
+      (cleanId.startsWith('NG_') ||
+        cleanId.startsWith('UKN') ||
+        cleanId.startsWith('SUD') ||
+        cleanId.startsWith('MY') ||
+        cleanId.startsWith('LA') ||
+        cleanId.startsWith('KH') ||
+        cleanId.startsWith('LB') ||
+        cleanId.startsWith('SV') ||
+        cleanId.startsWith('HN') ||
+        cleanId === 'GIB_HIST' ||
+        cleanId === 'GIB' ||
+        cleanId === 'SOV_ADM1_RUS_78_Primorsky_Krai' ||
+        cleanId === 'SOV_ADM1_KAZ_136_East_Kazakhstan_Region' ||
+        p.CNTR_CODE === 'LY' ||
+        p.CNTR_CODE === 'SD' ||
+        p.CNTR_CODE === 'SO' ||
+        p.CNTR_CODE === 'GH' ||
+        p.CNTR_CODE === 'LB' ||
+        p.CNTR_CODE === 'SV' ||
+        p.CNTR_CODE === 'HN' ||
+        p.CNTR_CODE === 'GI' ||
+        p.CNTR_CODE === 'KH' ||
+        p.CNTR_CODE === 'MY' ||
+        p.CNTR_CODE === 'BT')) ||
+    (step >= 47 &&
+      (cleanId === 'HIST_XX_TONGA' ||
+        cleanId === 'HIST_XX_FIJI' ||
+        cleanId === 'HIST_XX_MUSCAT_AND_OMAN' ||
+        cleanId === 'HIST_XX_OMAN_BRITISH_RAJ' ||
+        cleanId.startsWith('HIST_XX_OMAN_') ||
+        cleanId === 'HIST_XX_GUYANA' ||
+        cleanId === 'HIST_XX_GAMBIA_THE' ||
+        cleanId === 'HIST_XX_SOUTHERN_RHODESIA' ||
+        cleanId === 'HIST_XX_BIAFRA_CORE' ||
+        cleanId === 'HIST_XX_BIAFRA_RIVERS_COAST' ||
+        cleanId === 'HB_YEMEN' ||
+        cleanId === 'HB_ADEN' ||
+        cleanId === 'HB_TRANSJORDAN' ||
+        cleanId === 'AEF_CG' ||
+        cleanId === 'SOV_ADM1_RUS_42_Moscow' ||
+        cleanId === 'CA_QC' ||
+        cleanId.startsWith('EG') ||
+        cleanId.startsWith('SYR') ||
+        cleanId.startsWith('YE') ||
+        cleanId.startsWith('JO') ||
+        cleanId.startsWith('PL') ||
+        cleanId.startsWith('PK_') ||
+        cleanId.startsWith('BD_') ||
+        cleanId.startsWith('KH') ||
+        cleanId.startsWith('VN') ||
+        cleanId.startsWith('NG_') ||
+        p.CNTR_CODE === 'TO' ||
+        p.CNTR_CODE === 'TON' ||
+        p.CNTR_CODE === 'FJ' ||
+        p.CNTR_CODE === 'FJI' ||
+        p.CNTR_CODE === 'OM' ||
+        p.CNTR_CODE === 'OMN' ||
+        p.CNTR_CODE === 'GY' ||
+        p.CNTR_CODE === 'GM' ||
+        p.CNTR_CODE === 'ZW' ||
+        p.CNTR_CODE === 'CL' ||
+        p.CNTR_CODE === 'EG' ||
+        p.CNTR_CODE === 'SY' ||
+        p.CNTR_CODE === 'SYR' ||
+        p.CNTR_CODE === 'JO' ||
+        p.CNTR_CODE === 'YE' ||
+        p.CNTR_CODE === 'PL' ||
+        p.CNTR_CODE === 'PK' ||
+        p.CNTR_CODE === 'BD' ||
+        p.CNTR_CODE === 'CA' ||
+        p.CNTR_CODE === 'KH' ||
+        p.CNTR_CODE === 'VN')) ||
+    (step >= 48 &&
+      (cleanId === 'HIST_XX_BAHRAIN' ||
+        cleanId === 'HIST_XX_RAS_AL_KHAIMAH' ||
+        cleanId === 'HIST_XX_QATAR' ||
+        cleanId === 'HIST_XX_QATAR_2' ||
+        cleanId === 'HIST_XX_TRUCIAL_OMAN' ||
+        cleanId === 'HIST_XX_TRUCIAL_OMAN_2' ||
+        cleanId.startsWith('HIST_XX_TRUCIAL_') ||
+        cleanId.startsWith('BD_') ||
+        cleanId.startsWith('PK_') ||
+        cleanId.startsWith('IN_') ||
+        cleanId === 'IRN_HRZ' ||
+        cleanId === 'IRN_HOR' ||
+        cleanId.startsWith('CD_') ||
+        cleanId.startsWith('EG') ||
+        cleanId.startsWith('SY') ||
+        cleanId.startsWith('JO') ||
+        cleanId.startsWith('SUD_') ||
+        cleanId.startsWith('TH') ||
+        cleanId.startsWith('LA') ||
+        cleanId.startsWith('VN') ||
+        cleanId.startsWith('BO') ||
+        cleanId.startsWith('TR') ||
+        cleanId.startsWith('UG') ||
+        cleanId === 'CHN_TAIWAN' ||
+        p.CNTR_CODE === 'BH' ||
+        p.CNTR_CODE === 'QA' ||
+        p.CNTR_CODE === 'AE' ||
+        p.CNTR_CODE === 'TR' ||
+        p.CNTR_CODE === 'BO' ||
+        p.CNTR_CODE === 'UG' ||
+        p.CNTR_CODE === 'TH' ||
+        p.CNTR_CODE === 'EG' ||
+        p.CNTR_CODE === 'SY' ||
+        p.CNTR_CODE === 'JO' ||
+        p.CNTR_CODE === 'SD' ||
+        p.CNTR_CODE === 'SS' ||
+        p.CNTR_CODE === 'LA' ||
+        p.CNTR_CODE === 'VN' ||
+        p.CNTR_CODE === 'TW' ||
+        p.CNTR_CODE === 'CN')) ||
+    (step >= 49 &&
+      (cleanId === 'JP47' ||
+        cleanId === 'VN25_S' ||
+        cleanId === 'VN25S' ||
+        cleanId === 'HIST_XX_CEYLON' ||
+        cleanId === 'SSD' ||
+        cleanId === 'SUD' ||
+        cleanId === 'AEF_CM' ||
+        cleanId === 'AOF_BJ' ||
+        cleanId.startsWith('UKN0') ||
+        cleanId.startsWith('PH') ||
+        cleanId.startsWith('KR') ||
+        cleanId.startsWith('KP') ||
+        cleanId.startsWith('DE') ||
+        cleanId.startsWith('SOV_ADM1_RUS_') ||
+        p.CNTR_CODE === 'PH' ||
+        p.CNTR_CODE === 'KR' ||
+        p.CNTR_CODE === 'KP' ||
+        p.CNTR_CODE === 'DE' ||
+        p.CNTR_CODE === 'LK' ||
+        p.CNTR_CODE === 'GH' ||
+        p.CNTR_CODE === 'EC' ||
+        p.CNTR_CODE === 'MG' ||
+        p.CNTR_CODE === 'HN' ||
+        p.CNTR_CODE === 'BI' ||
+        p.CNTR_CODE === 'NI')) ||
     nid.startsWith('SUD_') ||
     cleanId.startsWith('SUD_') ||
     p.REGION_KIND === 'SUDAN_PROVINCE' ||
@@ -474,6 +1087,12 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     nid.startsWith('CHN_') ||
     cleanId.startsWith('CHN_') ||
     p.CNTR_CODE === 'CN_PROV' ||
+    nid.startsWith('ROM_BES_') ||
+    cleanId.startsWith('ROM_BES_') ||
+    p.CNTR_CODE === 'RO_BUD' ||
+    p.CNTR_CODE === 'RO_BES' ||
+    p.REGION_KIND === 'BUDJAK_TERRITORY' ||
+    p.REGION_KIND === 'BESSARABIA_TERRITORY' ||
     (feature.__layer === 'hb' && step >= 18 && cleanId.includes('SOUTH_SEAS_MANDATE')) ||
     p.REGION_KIND === 'INDOCHINA_PROVINCE' ||
     p.REGION_KIND === 'FRENCH_PACIFIC_TERRITORY' ||
@@ -498,6 +1117,29 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     cleanId.startsWith('FI') ||
     nid === 'DE_HIST_KONIGSBERG' ||
     nid === 'GER_KONIGSBERG' ||
+    cleanId === 'FO_FAROE_HIST' ||
+    p.CNTR_CODE === 'FO' ||
+    cleanId.startsWith('HIST_XX_TRUCIAL_') ||
+    cleanId === 'HIST_XX_RAS_AL_KHAIMAH' ||
+    cleanId === 'HIST_XX_MUSCAT_AND_OMAN' ||
+    cleanId.startsWith('HIST_XX_OMAN_') ||
+    cleanId === 'HIST_XX_GUINEA_BISSAU' ||
+    cleanId === 'HIST_XX_GUINEA_BISSAU_PAIGC' ||
+    cleanId === 'HIST_XX_BAHAMAS' ||
+    cleanId === 'KM_COMOROS' ||
+    cleanId === 'RE_REUNION' ||
+    cleanId === 'FRY10' ||
+    cleanId === 'FRY20' ||
+    cleanId === 'FRY30' ||
+    cleanId === 'FRY40' ||
+    cleanId === 'FRY50' ||
+    cleanId === 'HIST_XX_MARTINIQUE' ||
+    cleanId === 'HIST_XX_GUADELOUPE' ||
+    cleanId === 'HIST_XX_SAINT_MARTIN' ||
+    cleanId === 'HIST_XX_SAINT_BARTHELEMY' ||
+    cleanId === 'HIST_XX_SPANISH_SAHARA' ||
+    cleanId === 'HIST_XX_RIO_DE_ORO' ||
+    cleanId.startsWith('FR_HIST_POCHE_') ||
     Boolean(p.HISTORICAL_NOTE);
 
   if (rawBaseName && !isAlreadyGranular) {
@@ -535,7 +1177,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
 
   // F. Assegnazione fazione coerente
   if (!resolved.fac) {
-    resolved.fac = getOwnerMeta(resolved.o).f;
+    resolved.fac = getOwnerMeta(resolved.o, step).f;
   }
 
   return resolved;
@@ -805,6 +1447,137 @@ export function processHistoricalCartographyPipeline(
       }
     }
   });
+
+  return {
+    allFeatures: all,
+    provFeatures: provs,
+    hbFeatures: hbs,
+    cntrFeatures: cntrs,
+    stats: newStats,
+    diagnostics: {
+      totalFeatures: all.length,
+      blackHolesFixed,
+      topologiesSanitized,
+      stepsAnalyzed: STEPS.length,
+    },
+  };
+}
+
+/**
+ * Versione asincrona time-sliced della pipeline cartografica per evitare qualsiasi freeze della UI/radar
+ * durante il caricamento iniziale, cedendo il controllo al browser ogni ~12ms.
+ */
+export async function processHistoricalCartographyPipelineAsync(
+  provs: any[],
+  hbs: any[],
+  cntrs: any[],
+  isHB: boolean,
+  onProgress?: (percent: number) => void
+): Promise<PipelineResult> {
+  let blackHolesFixed = 0;
+  let topologiesSanitized = 0;
+
+  const all = provs.concat(isHB ? hbs : cntrs);
+  const newStats: StatsStep[] = [];
+  for (let s = 0; s < STEPS.length; s++) {
+    newStats.push({
+      own: {},
+      fac: {},
+      ownArea: {},
+      facArea: {},
+      ownPop: {},
+      facPop: {},
+      ownCities: {},
+      facCities: {},
+    });
+  }
+
+  const yieldToMain = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+  let sliceStart = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  const total = all.length || 1;
+
+  for (let i = 0; i < all.length; i++) {
+    const f = all[i];
+    const p = f.properties || (f.properties = {});
+
+    sanitizeTopology(f);
+    topologiesSanitized++;
+
+    if (p.centroid && Array.isArray(p.centroid)) {
+      f.__cent = p.centroid;
+    } else {
+      try {
+        f.__cent = d3.geoCentroid(f);
+        if (isNaN(f.__cent[0]) || isNaN(f.__cent[1])) {
+          f.__cent = [0, 0];
+        }
+      } catch {
+        f.__cent = [0, 0];
+      }
+    }
+
+    const area = calculateGeodesicAreaKm2(f.geometry);
+    f.__areaKm2 = area;
+    f.__res = [];
+    for (let s = 0; s < STEPS.length; s++) {
+      const r = resolveHistoricalTruth(f, s);
+      f.__res.push(r);
+
+      if (r) {
+        newStats[s].own[r.o] = (newStats[s].own[r.o] || 0) + 1;
+        const fac = r.fac || getOwnerMeta(r.o).f;
+        newStats[s].fac[fac] = (newStats[s].fac[fac] || 0) + 1;
+
+        newStats[s].ownArea[r.o] = (newStats[s].ownArea[r.o] || 0) + area;
+        newStats[s].facArea[fac] = (newStats[s].facArea[fac] || 0) + area;
+      } else {
+        blackHolesFixed++;
+      }
+    }
+
+    const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    if (now - sliceStart >= 60) {
+      if (onProgress) onProgress(Math.round(((i + 1) / total) * 85));
+      await yieldToMain();
+      sliceStart = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    }
+  }
+
+  if (onProgress) onProgress(88);
+  await yieldToMain();
+
+  const popCtx = buildFeaturePopulationContext(all);
+  sliceStart = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  for (let i = 0; i < all.length; i++) {
+    const f = all[i];
+    for (let s = 0; s < STEPS.length; s++) {
+      const r = f.__res[s];
+      if (!r) continue;
+      const pop = popCtx.getPopAtStep(f, s);
+      newStats[s].ownPop[r.o] = (newStats[s].ownPop[r.o] || 0) + pop;
+      const fac = r.fac || getOwnerMeta(r.o, s).f;
+      newStats[s].facPop[fac] = (newStats[s].facPop[fac] || 0) + pop;
+    }
+    const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    if (now - sliceStart >= 60) {
+      if (onProgress) onProgress(88 + Math.round(((i + 1) / total) * 10));
+      await yieldToMain();
+      sliceStart = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    }
+  }
+
+  HISTORICAL_CITIES.forEach((city) => {
+    for (let s = 0; s < STEPS.length; s++) {
+      const owner = getCityOwner(city, s);
+      if (owner) {
+        newStats[s].ownCities![owner] = (newStats[s].ownCities![owner] || 0) + 1;
+        const fac = getOwnerMeta(owner, s).f;
+        newStats[s].facCities![fac] = (newStats[s].facCities![fac] || 0) + 1;
+      }
+    }
+  });
+
+  if (onProgress) onProgress(100);
 
   return {
     allFeatures: all,

@@ -489,7 +489,9 @@ export function resolveEthiopiaProvince(ft: any, s: number): ResolvedTerritory |
       `Impero d'Etiopia — ${meta.labelIt}`,
       meta.step14_18Note,
       'Alleati',
-      `Impero d'Etiopia (Membro Fondatore ONU — Hailé Selassié I) — ${meta.labelIt}`
+      s >= 18
+        ? `Impero d'Etiopia (Membro Fondatore ONU — Hailé Selassié I) — ${meta.labelIt}`
+        : `Impero d'Etiopia (Alleati — Imperatore Hailé Selassié I) — ${meta.labelIt}`
     );
   }
 

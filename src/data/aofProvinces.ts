@@ -389,6 +389,10 @@ export const AOF_PROVINCES_META: Record<string, AOFProvinceInfo> = {
     s7: "Territorio del Togo (autunno 1940 - marzo 1941). Conseguenze della battaglia di Dakar: irrigidimento dell'amministrazione pétainista a Lomé, giuramento di fedeltà al Maresciallo Pétain e rigida sorveglianza poliziesca sui simpatizzanti gollisti e sui commercianti locali. La Royal Navy britannica sigilla il litorale impedendo l'approdo delle navi da carico; penuria di manufatti importati e sviluppo del contrabbando lungo il confine del fiume Volta.",
     s8: "Territorio del Togo (aprile 1941 - 1942). Fase di massima pressione di Vichy sotto la direzione del governatore Jean-François Saliceti: applicazione della 'Révolution Nationale', requisizioni obbligatorie di mais, olio di palma e cotone per rifornire la piazzaforte di Dakar soggetta al blocco alleato; lavoro forzato coatto e divieto di espatrio. Centinaia di giovani togolesi fuggono nella Gold Coast per arruolarsi nelle Forze della Francia Libera (FFL).",
     getNote: (s: number) => {
+      if (s >= 37)
+        return "27 Aprile – 31 Dicembre 1960 (Repubblica Togolese Sovrana): cessa l'Amministrazione Fiduciaria ONU affidata alla Francia e nasce lo Stato indipendente del Togo con capitale Lomé sotto la guida del primo Presidente Sylvanus Olympio (CUT), ammesso all'ONU il 20 settembre 1960.";
+      if (s >= 35)
+        return "27 Aprile – 31 Dicembre 1958 (Repubblica Autonoma del Togo · Tutelle ONU · Vittoria CUT): alle elezioni legislative supervisionate dall'ONU del 27 aprile 1958 trionfa il Comitato dell'Unità Togolese (CUT) di Sylvanus Olympio, che diviene Primo Ministro avviando il Togo fiduciario verso la piena indipendenza dal 1960 nell'ambito dell'Amministrazione Fiduciaria ONU (Quinta Repubblica Francese).";
       if (s >= 33)
         return "30 Agosto – 31 Dicembre 1956 (Repubblica Autonoma del Togo · Union Française): in attuazione della Loi-Cadre Defferre e con decreto del 24/30 agosto 1956, nasce la République autonome du Togo sotto amministrazione associata della Francia (confermata dal referendum del 28 ottobre 1956 a favore dell'autonomia nell'Unione Francese, pur contestato dal CUT e dall'ONU); Primo Ministro è Nicolas Grunitzky (PTP) a Lomé.";
       if (s >= 19)
@@ -409,6 +413,8 @@ export const AOF_PROVINCES_META: Record<string, AOFProvinceInfo> = {
       return AOF_PROVINCES_META['AOF_TG'].s0_1;
     },
     getHistoricalName: (s: number) => {
+      if (s >= 37) return 'Repubblica Togolese (Indipendenza 27 Aprile 1960 · Pres. Sylvanus Olympio — Lomé)';
+      if (s >= 35) return 'République Autonome du Togo (Tutelle ONU · PM Sylvanus Olympio, 27 Apr 1958)';
       if (s >= 33) return 'République Autonome du Togo (Tutelle ONU · Associato all\'Union Française, 30 Ago 1956)';
       if (s >= 19) return "Togo Français (Territoire sous Tutelle de l'ONU — Union Française, Lomé)";
       if (s >= 17) return 'Togo Français (GPRF — Mandat SDN & Verso la Tutela ONU)';
@@ -421,6 +427,8 @@ export const AOF_PROVINCES_META: Record<string, AOFProvinceInfo> = {
       return 'Togo Français (Mandat de la Société des Nations — Lomé)';
     },
     getAdminTitle: (s: number) => {
+      if (s >= 37) return 'République Togolaise — Presidente Sylvanus Olympio (Lomé · Indipendenza 27 Apr 1960)';
+      if (s >= 35) return 'République Autonome du Togo (Tutelle ONU · PM Sylvanus Olympio — Lomé)';
       if (s >= 33) return 'République Autonome du Togo (PM Nicolas Grunitzky · Alto Commissariato Francese — Union Française, Lomé)';
       if (s >= 19) return 'Quatrième République (Union Française) — Commissariat de la République au Togo (Lomé)';
       if (s >= 15) return 'Gouvernement Provisoire de la République Française (GPRF) — Commissariat de la République au Togo';
@@ -429,8 +437,8 @@ export const AOF_PROVINCES_META: Record<string, AOFProvinceInfo> = {
       if (s >= 6) return "Haut-Commissariat de l'Afrique Française — Territoire sous Mandat du Togo (Vichy)";
       return 'Commissariat de la République Française au Togo (Mandat de la Société des Nations — Lomé)';
     },
-    getSovereign: (s: number) => (s >= 19 ? 'FRA' : s >= 6 && s < 11 ? 'VIC_AOF' : 'F_AOF'),
-    getFaction: (s: number) => (s >= 6 && s < 11 ? ('Fantoccio' as FactionType) : ('Alleati' as FactionType)),
+    getSovereign: (s: number) => (s >= 37 ? 'TOG' : s >= 19 ? 'FRA' : s >= 6 && s < 11 ? 'VIC_AOF' : 'F_AOF'),
+    getFaction: (s: number) => (s >= 37 ? ('Neutrale' as FactionType) : s >= 6 && s < 11 ? ('Fantoccio' as FactionType) : ('Alleati' as FactionType)),
   },
 
 };
@@ -498,44 +506,262 @@ AOF_PROVINCES_META['TOGO_FRANCAIS'] = AOF_PROVINCES_META['AOF_TG'];
  * Risolutore timeline-sensitive per le Colonie e i Territori dell'AOF (1936-1941).
  */
 // Wrapper dinamico per l'adesione dell'AOF agli Alleati (23 novembre 1942, accordo Boisson-Darlan)
+const FRENCH_COMMUNITY_1959_META: Record<string, { title: string; admin: string; note: string }> = {
+  AOF_SN: {
+    title: 'Federazione del Mali — Repubblica del Senegal (Fédération du Mali · Comunità Francese, 17 Gen / 4 Apr 1959 · Capitale Dakar)',
+    admin: 'Communauté française — Fédération du Mali (Capitale Dakar · PM Modibo Keïta · Pres. Ass. Léopold Sédar Senghor · Bandiera MLI_FED_1959)',
+    note: '17 Gennaio / 4 Aprile – 31 Dicembre 1959 (Federazione del Mali — Comunità Francese): le repubbliche autonome del Senegal e della Repubblica Sudanese (Mali) si uniscono nella Fédération du Mali con capitale federale Dakar e bandiera tricolore verde-giallo-rosso con maschera Dogon kanaga adottata il 4 aprile 1959 (Alto Volta e Dahomey si ritirano prima della ratifica d\'aprile). Al 31 dic 1959 la Federazione resta unita nella Comunità Francese negoziando l\'indipendenza del 1960 (scissione solo il 20 ago 1960).',
+  },
+  AOF_ML: {
+    title: 'Federazione del Mali — Repubblica Sudanese / Mali (Fédération du Mali · Comunità Francese, 17 Gen / 4 Apr 1959 · Bamako)',
+    admin: 'Communauté française — Fédération du Mali (PM Federale Modibo Keïta · Capitale Dakar · Bandiera con maschera kanaga MLI_FED_1959)',
+    note: '17 Gennaio / 4 Aprile – 31 Dicembre 1959 (Federazione del Mali — Comunità Francese): la Repubblica Sudanese (ex Sudan Francese) si federa con il Senegal nella Fédération du Mali (Modibo Keïta Primo Ministro federale, capitale Dakar; bandiera kanaga del 4 aprile 1959), negoziando l\'indipendenza nell\'ambito della Comunità Francese (resterà unita al Senegal fino al 20 agosto 1960).',
+  },
+  AOF_MR: {
+    title: 'Repubblica Islamica di Mauritania (Comunità Francese · Bandiera Verde-Oro del 1° Aprile 1959 · Nouakchott)',
+    admin: 'Communauté française — République Islamique de Mauritanie (PM Moktar Ould Daddah · Bandiera MRT_1959 · Indipendenza solo 28 Nov 1960)',
+    note: '1° Aprile – 31 Dicembre 1959 (Comunità Francese): la Repubblica autonoma di Mauritania guidata da Moktar Ould Daddah adotta il 1° aprile 1959 la bandiera verde con mezzaluna e stella giallo oro (`MRT_1959`), restando nella Comunità Francese fino al 28 novembre 1960.',
+  },
+  AOF_BJ: {
+    title: 'Repubblica del Dahomey (Comunità Francese · Ritiro dalla Fed. Mali & Bandiera del 16 Novembre 1959 · Porto-Novo)',
+    admin: 'Communauté française — République du Dahomey (PM Hubert Maga · Bandiera BEN_1959 · Indipendenza solo 1° Ago 1960)',
+    note: '16 Novembre – 31 Dicembre 1959 (Comunità Francese): dopo essersi ritirato a marzo–aprile dalla progettata Federazione del Mali prima della ratifica, il Dahomey (PM Hubert Maga) adotta il 16 novembre 1959 la propria bandiera verde-giallo-rosso (`BEN_1959`), restando nella Comunità Francese fino al 1° agosto 1960.',
+  },
+  AOF_CI: {
+    title: 'Repubblica della Costa d\'Avorio (Comunità Francese · Bandiera del 3 Dicembre 1959 · Abidjan)',
+    admin: 'Communauté française — République de Côte d\'Ivoire (PM Félix Houphouët-Boigny · Bandiera CIV_1959 · Indipendenza solo 7 Ago 1960)',
+    note: '3 – 31 Dicembre 1959 (Comunità Francese): la Repubblica autonoma guidata da Félix Houphouët-Boigny (promotore del Conseil de l\'Entente a maggio 1959) adotta il 3 dicembre 1959 il tricolore verticale arancione-bianco-verde (`CIV_1959`), restando nella Comunità Francese fino al 7 agosto 1960.',
+  },
+  AOF_BF: {
+    title: 'Repubblica dell\'Alto Volta (Comunità Francese · Ritiro dalla Fed. Mali & Bandiera del 9 Dicembre 1959 · Ouagadougou)',
+    admin: 'Communauté française — République de Haute-Volta (PM Maurice Yaméogo · Bandiera HVO_1959 · Indipendenza solo 5 Ago 1960)',
+    note: '9 – 31 Dicembre 1959 (Comunità Francese): ritiratosi prima della ratifica d\'aprile dalla Federazione del Mali per aderire al Conseil de l\'Entente con Abidjan, l\'Alto Volta (Maurice Yaméogo) adotta il 9 dicembre 1959 il tricolore orizzontale nero-bianco-rosso (`HVO_1959`), restando nella Comunità Francese fino al 5 agosto 1960.',
+  },
+  AOF_NER: {
+    title: 'Repubblica del Niger (Comunità Francese · Bandiera del 23 Novembre 1959 · Niamey)',
+    admin: 'Communauté française — République du Niger (PM Hamani Diori · Bandiera NER_1959 · Indipendenza solo 3 Ago 1960)',
+    note: '23 Novembre – 31 Dicembre 1959 (Comunità Francese): la Repubblica autonoma del Niger guidata da Hamani Diori adotta il 23 novembre 1959 il tricolore arancione-bianco-verde con disco solare (`NER_1959`), restando nella Comunità Francese fino al 3 agosto 1960.',
+  },
+};
+
+const FRENCH_COMMUNITY_1958_META: Record<string, { title: string; admin: string; note: string }> = {
+  AOF_ML: {
+    title: 'Repubblica Sudanese / Mali (République Soudanaise — Stato Autonomo della Comunità Francese, 24 Novembre 1958 · Bamako)',
+    admin: 'Communauté française — République Soudanaise (Modibo Keïta · 24 Nov 1958)',
+    note: '24 Novembre – 31 Dicembre 1958: approvato il referendum della Quinta Repubblica del 28 settembre, l\'ex Sudan Francese proclama il 24 novembre 1958 la République Soudanaise quale Repubblica autonoma membro della Comunità Francese sotto Modibo Keïta (bandiera autonoma adottata solo nel 1959).',
+  },
+  AOF_SN: {
+    title: 'Repubblica del Senegal (République du Sénégal — Stato Autonomo della Comunità Francese, 25 Novembre 1958 · Dakar)',
+    admin: 'Communauté française — République du Sénégal (Léopold Sédar Senghor & Mamadou Dia · 25 Nov 1958)',
+    note: '25 Novembre – 31 Dicembre 1958: votato il "Sì" al referendum del 28 settembre, il Senegal proclama il 25 novembre 1958 la République du Sénégal quale Repubblica autonoma nella Comunità Francese sotto Léopold Sédar Senghor e Mamadou Dia.',
+  },
+  AOF_MR: {
+    title: 'Repubblica Islamica di Mauritania (Stato Autonomo della Comunità Francese, 28 Novembre 1958 · Nouakchott)',
+    admin: 'Communauté française — République Islamique de Mauritanie (Moktar Ould Daddah · 28 Nov 1958)',
+    note: '28 Novembre – 31 Dicembre 1958: l\'Assemblea di Nouakchott proclama il 28 novembre 1958 la République Islamique de Mauritanie quale Repubblica autonoma nella Comunità Francese sotto Moktar Ould Daddah (la bandiera verde con mezzaluna sarà adottata solo nel 1959).',
+  },
+  AOF_BJ: {
+    title: 'Repubblica del Dahomey (République du Dahomey — Stato Autonomo della Comunità Francese, 4 Dicembre 1958 · Porto-Novo)',
+    admin: 'Communauté française — République du Dahomey (Sourou-Migan Apithy · 4 Dic 1958)',
+    note: '4 – 31 Dicembre 1958: proclamata il 4 dicembre 1958 la République du Dahomey quale Stato autonomo della Comunità Francese guidato da Sourou-Migan Apithy.',
+  },
+  AOF_CI: {
+    title: 'Repubblica della Costa d\'Avorio (République de Côte d\'Ivoire — Stato Autonomo della Comunità Francese, 4 Dicembre 1958 · Abidjan)',
+    admin: 'Communauté française — République de Côte d\'Ivoire (Félix Houphouët-Boigny · 4 Dic 1958)',
+    note: '4 – 31 Dicembre 1958: su impulso di Félix Houphouët-Boigny, sostenitore dell\'associazione franco-africana, il 4 dicembre 1958 viene proclamata la République de Côte d\'Ivoire nella Comunità Francese.',
+  },
+  AOF_BF: {
+    title: 'Repubblica dell\'Alto Volta (République de Haute-Volta — Stato Autonomo della Comunità Francese, 11 Dicembre 1958 · Ouagadougou)',
+    admin: 'Communauté française — République de Haute-Volta (Maurice Yaméogo · 11 Dic 1958)',
+    note: '11 – 31 Dicembre 1958: proclamata l\'11 dicembre 1958 la République de Haute-Volta quale Stato autonomo membro della Comunità Francese sotto Maurice Yaméogo.',
+  },
+  AOF_NER: {
+    title: 'Repubblica del Niger (République du Niger — Stato Autonomo della Comunità Francese, 18 Dicembre 1958 · Niamey)',
+    admin: 'Communauté française — République du Niger (Hamani Diori · 18 Dic 1958)',
+    note: '18 – 31 Dicembre 1958: dopo la campagna referendaria di settembre e le elezioni di dicembre vinte da Hamani Diori, il 18 dicembre 1958 viene proclamata la République du Niger nella Comunità Francese.',
+  },
+};
+
+const AOF_1960_META: Record<string, { owner: string; title: string; admin: string; note: string }> = {
+  AOF_SN: {
+    owner: 'SEN',
+    title: 'Repubblica del Senegal (Indipendenza 20 Agosto 1960 · Scissione Federazione del Mali · Pres. Léopold Sédar Senghor)',
+    admin: 'République du Sénégal — Presidente Léopold Sédar Senghor (Dakar · Scissione Federazione del Mali, 20 Ago 1960)',
+    note: "20 Agosto – 31 Dicembre 1960 (Repubblica del Senegal Sovrana): il 20 giugno 1960 la Federazione del Mali (Senegal + Sudan Francese) ottiene l'indipendenza dalla Francia, ma il 20 agosto 1960 il Senegal si ritira proclamando la propria repubblica sovrana sotto Léopold Sédar Senghor (PM Mamadou Dia) e adottando la bandiera verde-giallo-rossa con stella verde (SEN_1960; ONU 28 settembre 1960).",
+  },
+  AOF_ML: {
+    owner: 'MLI',
+    title: 'Repubblica del Mali (Indipendenza Federazione 20 Giu · Repubblica del Mali 22 Set 1960 · Pres. Modibo Keïta)',
+    admin: 'République du Mali — Presidente Modibo Keïta (Bamako · Ex Sudan Francese · Bandiera Kanaga MLI_FED_1959 fino al Mar 1961)',
+    note: "20 Giugno / 22 Settembre – 31 Dicembre 1960 (Repubblica del Mali Sovrana): ottenuta l'indipendenza con il Senegal nella Federazione del Mali (20 giugno), dopo la secessione senegalese del 20 agosto l'ex Sudan Francese proclama il 22 settembre 1960 la Repubblica del Mali sotto Modibo Keïta (capitale Bamako; ONU 28 settembre). Continua a sventolare la bandiera verde-oro-rossa con il kanaga nero (MLI_FED_1959, rimosso solo il 1° marzo 1961).",
+  },
+  AOF_BJ: {
+    owner: 'BEN',
+    title: 'Repubblica del Dahomey (Indipendenza 1° Agosto 1960 · Pres. Hubert Maga — Porto-Novo)',
+    admin: 'République du Dahomey — Presidente Hubert Maga (Porto-Novo / Cotonou · Indipendenza 1° Ago 1960)',
+    note: "1° Agosto – 31 Dicembre 1960 (Repubblica del Dahomey Sovrana): il Dahomey (odierno Benin) conquista la piena indipendenza dalla Francia il 1° agosto 1960 sotto il Presidente Hubert Maga ed entra all'ONU il 20 settembre 1960 (bandiera panafricana BEN_1959).",
+  },
+  AOF_NER: {
+    owner: 'NER',
+    title: 'Repubblica del Niger (Indipendenza 3 Agosto 1960 · Pres. Hamani Diori — Niamey)',
+    admin: 'République du Niger — Presidente Hamani Diori (Niamey · Indipendenza 3 Ago 1960)',
+    note: "3 Agosto – 31 Dicembre 1960 (Repubblica del Niger Sovrana): il Niger conquista la piena indipendenza dalla Francia il 3 agosto 1960 sotto la presidenza di Hamani Diori ed è ammesso all'ONU il 20 settembre 1960 (bandiera NER_1959 con disco solare arancio).",
+  },
+  AOF_BF: {
+    owner: 'HVO',
+    title: "Repubblica dell'Alto Volta (Indipendenza 5 Agosto 1960 · Pres. Maurice Yaméogo — Ouagadougou)",
+    admin: 'République de Haute-Volta — Presidente Maurice Yaméogo (Ouagadougou · Indipendenza 5 Ago 1960)',
+    note: "5 Agosto – 31 Dicembre 1960 (Repubblica dell'Alto Volta Sovrana): l'Alto Volta ottiene la piena indipendenza dalla Francia il 5 agosto 1960 sotto il Presidente Maurice Yaméogo, entrando all'ONU il 20 settembre 1960 (tricolore nero-bianco-rosso HVO_1959).",
+  },
+  AOF_CI: {
+    owner: 'CIV',
+    title: "Repubblica della Costa d'Avorio (Indipendenza 7 Agosto 1960 · Pres. Félix Houphouët-Boigny — Abidjan)",
+    admin: "République de Côte d'Ivoire — Presidente Félix Houphouët-Boigny (Abidjan · Indipendenza 7 Ago 1960)",
+    note: "7 Agosto – 31 Dicembre 1960 (Repubblica della Costa d'Avorio Sovrana): Félix Houphouët-Boigny proclama l'indipendenza piena il 7 agosto 1960 (capitale Abidjan, leader del Conseil de l'Entente; ONU 20 settembre 1960; tricolore arancio-bianco-verde CIV_1959).",
+  },
+  AOF_MR: {
+    owner: 'MRT',
+    title: 'Repubblica Islamica di Mauritania (Indipendenza 28 Novembre 1960 · PM Moktar Ould Daddah — Nouakchott)',
+    admin: 'République Islamique de Mauritanie — Primo Ministro Moktar Ould Daddah (Nouakchott · Indipendenza 28 Nov 1960)',
+    note: "28 Novembre – 31 Dicembre 1960 (Repubblica Islamica di Mauritania Sovrana): il 28 novembre 1960 la Mauritania ottiene la piena indipendenza dalla Francia sotto Moktar Ould Daddah (capitale Nouakchott; rivendicazioni irredentiste del Marocco e veto sovietico ritardano l'ingresso all'ONU fino all'ottobre 1961; bandiera verde con mezzaluna e stella oro MRT_1959).",
+  },
+};
+
 for (const item of new Set(Object.values(AOF_PROVINCES_META))) {
+  if (item.id === 'AOF_TG') {
+    // Togo dispone di dettagli toponomastici, storici e amministrativi dedicati passo per passo (Step 0-37)
+    continue;
+  }
   const origSov = item.getSovereign.bind(item);
   const origFac = item.getFaction.bind(item);
   const origHist = item.getHistoricalName.bind(item);
   const origAdmin = item.getAdminTitle.bind(item);
   const origNote = item.getNote.bind(item);
 
-  item.getSovereign = (s: number) => (s >= 19 ? 'FRA' : s >= 11 ? 'F_AOF' : origSov(s));
-  item.getFaction = (s: number) => (s >= 11 ? ('Alleati' as FactionType) : origFac(s));
-  if (item.id === 'AOF_TG') {
-    // Togo dispone di dettagli toponomastici, storici e amministrativi dedicati passo per passo (Step 0-19)
-    continue;
-  }
+  item.getSovereign = (s: number) =>
+    s >= 37 && AOF_1960_META[item.id]
+      ? AOF_1960_META[item.id].owner
+      : s >= 35 && item.id === 'AOF_GN'
+      ? 'GUI'
+      : s >= 19
+      ? 'FRA'
+      : s >= 11
+      ? 'F_AOF'
+      : origSov(s);
+  item.getFaction = (s: number) =>
+    s >= 37 && AOF_1960_META[item.id]
+      ? ('Neutrale' as FactionType)
+      : s >= 35 && item.id === 'AOF_GN'
+      ? ('Neutrale' as FactionType)
+      : s >= 11
+      ? ('Alleati' as FactionType)
+      : origFac(s);
   const histBase = item.historicalName || item.historicalToponym || item.name;
-  item.getHistoricalName = (s: number) =>
-    s >= 19
+  item.getHistoricalName = (s: number) => {
+    if (s >= 49 && item.id === 'AOF_BJ') {
+      return 'Repubblica del Dahomey (Colpo di Stato Militare Magg. Mathieu Kérékou · 26 Ottobre 1972)';
+    }
+    if (s >= 45 && item.id === 'AOF_ML') {
+      return 'Repubblica del Mali (Golpe Militare Ten. Moussa Traoré — CMLN, 19 Novembre 1968)';
+    }
+    if (s >= 43 && item.id === 'AOF_BF') {
+      return "Repubblica dell'Alto Volta (Colpo di Stato Militare Ten. Col. Sangoulé Lamizana · 3 Gennaio 1966)";
+    }
+    if (s >= 42 && item.id === 'AOF_BJ') {
+      return 'Repubblica del Dahomey (Colpi di Stato Militari del Gen. Christophe Soglo · 29 Nov & 22 Dic 1965)';
+    }
+    if (s >= 37 && AOF_1960_META[item.id]) {
+      return AOF_1960_META[item.id].title;
+    }
+    if (s >= 36 && FRENCH_COMMUNITY_1959_META[item.id]) {
+      return FRENCH_COMMUNITY_1959_META[item.id].title;
+    }
+    if (s >= 35) {
+      if (item.id === 'AOF_GN') {
+        return 'Repubblica di Guinea (Indipendenza Sovrana 2 Ottobre 1958 · Pres. Ahmed Sékou Touré — Conakry)';
+      }
+      if (FRENCH_COMMUNITY_1958_META[item.id]) {
+        return FRENCH_COMMUNITY_1958_META[item.id].title;
+      }
+    }
+    return s >= 19
       ? item.id === 'AOF_BF'
         ? 'Territoire de la Haute-Volta (Ricostituito il 4 Settembre 1947 — Union Française, AOF)'
         : `${histBase} (AOF — Territoire d'Outre-Mer, Union Française)`
       : s >= 11
       ? `${histBase} (AOF — Rallié aux Alliés / Accord Boisson, 23 Novembre 1942)`
       : origHist(s);
-  item.getAdminTitle = (s: number) =>
-    s >= 19
+  };
+  item.getAdminTitle = (s: number) => {
+    if (s >= 49 && item.id === 'AOF_BJ') {
+      return 'République du Dahomey — Presidente Magg. Mathieu Kérékou (Governo Militare Rivoluzionario · 26 Ott 1972)';
+    }
+    if (s >= 45 && item.id === 'AOF_ML') {
+      return 'République du Mali — Comité Militaire de Libération Nationale (CMLN · Ten. Moussa Traoré · Golpe 19 Nov 1968)';
+    }
+    if (s >= 43 && item.id === 'AOF_BF') {
+      return 'République de Haute-Volta — Presidente Ten. Col. Sangoulé Lamizana (Ouagadougou · Golpe 3 Gen 1966)';
+    }
+    if (s >= 42 && item.id === 'AOF_BJ') {
+      return 'République du Dahomey — Presidente Gen. Christophe Soglo (Cotonou / Porto-Novo · Golpe 22 Dic 1965)';
+    }
+    if (s >= 37 && AOF_1960_META[item.id]) {
+      return AOF_1960_META[item.id].admin;
+    }
+    if (s >= 36 && FRENCH_COMMUNITY_1959_META[item.id]) {
+      return FRENCH_COMMUNITY_1959_META[item.id].admin;
+    }
+    if (s >= 35) {
+      if (item.id === 'AOF_GN') {
+        return 'République de Guinée — Presidente Ahmed Sékou Touré (Conakry · 82° Membro ONU 12 Dic 1958)';
+      }
+      if (FRENCH_COMMUNITY_1958_META[item.id]) {
+        return FRENCH_COMMUNITY_1958_META[item.id].admin;
+      }
+    }
+    return s >= 19
       ? item.id === 'AOF_BF'
         ? "Quatrième République (Union Française) — Territoire de la Haute-Volta (AOF — Ouagadougou)"
         : "Quatrième République (Union Française) — Haut-Commissariat de l'AOF (Dakar — René Barthes)"
       : s >= 11
       ? 'Haut-Commissariat de France en Afrique (Dakar — Pierre Boisson rallié aux Alliés)'
       : origAdmin(s);
-  item.getNote = (s: number) =>
-    s >= 19
+  };
+  item.getNote = (s: number) => {
+    if (s >= 49 && item.id === 'AOF_BJ') {
+      return "26 Ottobre – 31 Dicembre 1972 (Repubblica del Dahomey — Golpe di Mathieu Kérékou): il 26 ottobre 1972 il Maggiore Mathieu Kérékou guida un colpo di Stato militare a Cotonou rovesciando il Consiglio Presidenziale civile di Justin Ahomadégbé e instaurando un governo militare nazionalista (il Paese assumerà il nome Benin solo nel 1975).";
+    }
+    if (s >= 45 && item.id === 'AOF_ML') {
+      return "19 Novembre – 31 Dicembre 1968 (Repubblica del Mali — Golpe di Moussa Traoré): il 19 novembre 1968 ufficiali dell'esercito guidati dal Ten. Moussa Traoré rovesciano il Presidente socialista Modibo Keïta a Bamako, sciolgono il governo e instaurano il Comité Militaire de Libération Nationale (CMLN).";
+    }
+    if (s >= 43 && item.id === 'AOF_BF') {
+      return "3 Gennaio – 31 Dicembre 1966 (Repubblica dell'Alto Volta — Golpe di Sangoulé Lamizana): a seguito dello sciopero generale e delle proteste sindacali contro l'austerità di Maurice Yaméogo a Ouagadougou, il 3 gennaio 1966 il Capo di Stato Maggiore Ten. Col. Sangoulé Lamizana depone Yaméogo, sospende la Costituzione e scioglie l'Assemblea Nazionale assumendo la guida del governo militare.";
+    }
+    if (s >= 42 && item.id === 'AOF_BJ') {
+      return "29 Novembre – 22 Dicembre 1965 (Repubblica del Dahomey — Colpi di Stato di Christophe Soglo): il 29 novembre 1965 il Gen. Christophe Soglo costringe alle dimissioni il Presidente Sourou-Migan Apithy e il PM Justin Ahomadégbé, e il 22 dicembre 1965 assume direttamente la Presidenza con una giunta militare sospendendo la Costituzione e i partiti politici a Porto-Novo/Cotonou.";
+    }
+    if (s >= 37 && AOF_1960_META[item.id]) {
+      return AOF_1960_META[item.id].note;
+    }
+    if (s >= 36 && FRENCH_COMMUNITY_1959_META[item.id]) {
+      return FRENCH_COMMUNITY_1959_META[item.id].note;
+    }
+    if (s >= 35) {
+      if (item.id === 'AOF_GN') {
+        return "2 Ottobre – 31 Dicembre 1958 (Repubblica di Guinea Sovrana): al referendum costituzionale francese del 28 settembre 1958 la Guinea di Ahmed Sékou Touré vota in massa 'No' (95,2%), unica in AOF/AEF, conquistando l'indipendenza immediata il 2 ottobre 1958. Adotta il tricolore verticale rosso-giallo-verde il 10 novembre 1958 ed è ammessa all'ONU il 12 dicembre 1958.";
+      }
+      if (FRENCH_COMMUNITY_1958_META[item.id]) {
+        return FRENCH_COMMUNITY_1958_META[item.id].note;
+      }
+    }
+    return s >= 19
       ? item.id === 'AOF_BF'
         ? "Con la Legge n. 47-1707 del 4 settembre 1947 il Parlamento francese ricostituisce il Territorio dell'Alta Volta (Territoire de la Haute-Volta) nei confini del 1932, staccandolo da Costa d'Avorio, Sudan Francese e Niger all'interno dell'AOF e dell'Union Française."
         : `Territoire d'Outre-Mer dell'Africa Occidentale Francese (AOF — ${item.capital}) integrato nell'Union Française ai sensi della Costituzione della Quarta Repubblica (27 ottobre 1946), dopo l'abolizione del lavoro forzato (Legge Houphouët-Boigny, aprile 1946) e dello statuto dell'indigénat sotto l'Alto Commissario René Barthes a Dakar.`
       : s >= 11
       ? `Il 23 novembre 1942, a seguito degli sbarchi alleati dell'Operazione Torch in Nordafrica e dell'accordo Darlan-Clark ad Algeri, il Governatore Generale dell'AOF Pierre Boisson a Dakar annuncia l'adesione ufficiale dell'intera Africa Occidentale Francese allo schieramento alleato, aprendo il porto strategico e le basi aeree di Dakar alla marina e all'aviazione alleata per la caccia antisommergibile nell'Atlantico.`
       : origNote(s);
+  };
 }
 
 export function resolveAOFProvince(

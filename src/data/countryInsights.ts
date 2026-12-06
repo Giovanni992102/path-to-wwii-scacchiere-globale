@@ -210,6 +210,293 @@ const AUTONOMOUS_DISPLAY_ALIASES: Record<string, { sovereign: string; title: str
     sovereign: 'UK',
     title: 'Dominion di Terranova — Red Ensign (1904–1949)',
   },
+  RAJ_VICEROY: {
+    sovereign: 'RAJ',
+    title: "Insegna Imperiale del Viceré e Governatore Generale dell'India (1885–1947)",
+  },
+  BUR_1939: {
+    sovereign: 'UK',
+    title: 'Birmania Britannica — Colony of Burma Blue Ensign (1939–1948)',
+  },
+  CEY_1875: {
+    sovereign: 'UK',
+    title: 'Ceylon Britannica — Colonial Blue Ensign (1875–1948)',
+  },
+  GHA_COLONIAL: {
+    sovereign: 'UK',
+    title: "Colonia della Costa d'Oro — Blue Ensign (1877–1957)",
+  },
+  NGA_1914: {
+    sovereign: 'UK',
+    title: 'Colonia e Protettorato della Nigeria (1914–1952)',
+  },
+  NGA_1952: {
+    sovereign: 'UK',
+    title: 'Nigeria Britannica — Corona di Sant’Edoardo (1952–1960)',
+  },
+  CAMEROONS_UK_1922: {
+    sovereign: 'UK',
+    title: 'Camerun Britannico — Mandato SdN & Amministrazione Fiduciaria ONU (1922–1961)',
+  },
+  KEN_1921: {
+    sovereign: 'UK',
+    title: 'Colonia e Protettorato del Kenya — Blue Ensign (1921–1963)',
+  },
+  SOM_1903: {
+    sovereign: 'UK',
+    title: 'Protettorato del Somaliland Britannico (1903–1950)',
+  },
+  SOM_1952: {
+    sovereign: 'UK',
+    title: 'Protettorato del Somaliland Britannico (1950/1952–1960)',
+  },
+  SLE_1916: {
+    sovereign: 'UK',
+    title: 'Colonia e Protettorato della Sierra Leone (1916–1961)',
+  },
+  JAM_1906: {
+    sovereign: 'UK',
+    title: 'Colonia della Giamaica — Blue Ensign (1906–1957)',
+  },
+  BGU_1919: {
+    sovereign: 'UK',
+    title: 'Guiana Britannica — Blue Ensign (1919–1955)',
+  },
+  BGU_1955: {
+    sovereign: 'UK',
+    title: 'Guiana Britannica — Blue Ensign (1955–1966)',
+  },
+  BHO_1919: {
+    sovereign: 'UK',
+    title: 'Honduras Britannico / Belize — Blue Ensign (1919–1981)',
+  },
+  BHS_1923: {
+    sovereign: 'UK',
+    title: 'Colonia delle Bahamas — Blue Ensign (1923–1953)',
+  },
+  BHS_1953: {
+    sovereign: 'UK',
+    title: 'Colonia delle Bahamas — Blue Ensign (1953–1964)',
+  },
+  BHS_1964: {
+    sovereign: 'UK',
+    title: 'Bahamas — Autogoverno Interno & Blue Ensign Riformata (1964–1973)',
+  },
+  BHS_1973: {
+    sovereign: 'BHS',
+    title: 'Commonwealth delle Bahamas — Bandiera Nazionale Sovrana (Indipendenza 10 Luglio 1973+)',
+  },
+  GNB_1973: {
+    sovereign: 'GNB',
+    title: 'Repubblica di Guinea-Bissau — Bandiera PAIGC di Madina do Boé (UDI 24 Settembre 1973+)',
+  },
+  AFG_1973: {
+    sovereign: 'AFG',
+    title: 'Repubblica dell’Afghanistan — Tricolore Repubblicano Transitorio Senza Corona (17 Lug 1973 – 8 Mag 1974)',
+  },
+  GNQ_1973: {
+    sovereign: 'GNQ',
+    title: 'Repubblica della Guinea Equatoriale — Stemma PUNT di Francisco Macías Nguema (12 Lug 1973 – 1979)',
+  },
+  TRUC_1968: {
+    sovereign: 'UK',
+    title: 'Consiglio degli Stati della Tregua — Trucial States Council (1968–1971)',
+  },
+  RAK_1820: {
+    sovereign: 'RAK',
+    title: 'Emirato Indipendente di Ras al-Khaimah (Fino al 10 Febbraio 1972)',
+  },
+  EGY_1972: {
+    sovereign: 'EGY',
+    title: 'Repubblica Araba d’Egitto — Bandiera della Federazione delle Repubbliche Arabe con Falco dei Quraish (1° Gen 1972–1984)',
+  },
+  SYR_1972: {
+    sovereign: 'SYR',
+    title: 'Repubblica Araba Siriana — Bandiera della Federazione delle Repubbliche Arabe con Falco dei Quraish (1° Gen 1972–1980)',
+  },
+  LBY_1972: {
+    sovereign: 'LBY',
+    title: 'Repubblica Araba Libica — Bandiera della Federazione delle Repubbliche Arabe con Falco dei Quraish (1° Gen 1972–1977)',
+  },
+  BGD_1972: {
+    sovereign: 'BGD',
+    title: 'Repubblica Popolare del Bangladesh — Bandiera Nazionale Definitiva Senza Mappa Dorata (13 Gen 1972+)',
+  },
+  LKA_1972: {
+    sovereign: 'CEY',
+    title: 'Repubblica dello Sri Lanka — Bandiera Repubblicana del Leone con Quattro Foglie dell’Albero Bo (22 Mag 1972+)',
+  },
+  BHR_1972: {
+    sovereign: 'BHR',
+    title: 'Stato del Bahrein — Bandiera Standardizzata a Otto Punte Bianche all’Asta (17 Feb 1972–2002)',
+  },
+  ADEN_1963: {
+    sovereign: 'UK',
+    title: 'Stato di Aden — Federazione dell\'Arabia Meridionale (1963–1967)',
+  },
+  FSA_1963: {
+    sovereign: 'UK',
+    title: 'Federazione dell\'Arabia Meridionale — Protettorato Britannico (1963–1967)',
+  },
+  MLT_1943: {
+    sovereign: 'UK',
+    title: 'Colonia della Corona di Malta — George Cross (1943–1964)',
+  },
+  CONGO_BEL: {
+    sovereign: 'BEL',
+    title: "Congo Belga — Insegna Territoriale alla Stella d'Oro (1908–1960)",
+  },
+  TOG_1957: {
+    sovereign: 'FRA',
+    title: 'Repubblica Autonoma del Togo sotto Tutela Francese (1957–1958)',
+  },
+  CSR_1931: {
+    sovereign: 'CCP_CHI',
+    title: 'Repubblica Sovietica Cinese — Bandiera Statale (1931–1937)',
+  },
+  PLA_1949: {
+    sovereign: 'CCP_CHI',
+    title: 'Esercito Popolare di Liberazione Cinese — Insegna Militare (15 Giu 1949)',
+  },
+  RSI_CIVIL: {
+    sovereign: 'RSI',
+    title: 'Repubblica Sociale Italiana — Tricolore Nazionale Civile (1943–1945)',
+  },
+  JAP_NAVY: {
+    sovereign: 'JAP',
+    title: 'Marina Imperiale Giapponese (Kaigun) — Insegna da Guerra (1889–1945)',
+  },
+  GER_WAR: {
+    sovereign: 'GER',
+    title: 'Wehrmacht / Kriegsmarine — Reichskriegsflagge (1938–1945)',
+  },
+  UKR_SSR_1929: { sovereign: 'SOV', title: 'RSS Ucraina (URSS — Costituzione 1929–1937)' },
+  UKR_SSR_1937: { sovereign: 'SOV', title: 'RSS Ucraina (URSS — 1937–1949)' },
+  UKR_SSR_1949: { sovereign: 'SOV', title: 'RSS Ucraina (URSS — 1949–1991)' },
+  BLR_SSR_1927: { sovereign: 'SOV', title: 'RSS Bielorussa (URSS — Costituzione 1927–1937)' },
+  BLR_SSR_1937: { sovereign: 'SOV', title: 'RSS Bielorussa (URSS — 1937–1951)' },
+  BLR_SSR_1951: { sovereign: 'SOV', title: 'RSS Bielorussa (URSS — 1951–1991)' },
+  RUS_SFSR_1925: { sovereign: 'SOV', title: 'RSFS Russa (URSS — Costituzione 1925–1937)' },
+  RUS_SFSR_1937: { sovereign: 'SOV', title: 'RSFS Russa (URSS — 1937–1954)' },
+  RUS_SFSR_1954: { sovereign: 'SOV', title: 'RSFS Russa (URSS — 1954–1991)' },
+  KFSSR_1940: { sovereign: 'SOV', title: 'RSS Carelo-Finlandese (URSS — 1940–1953)' },
+  KFSSR_1953: { sovereign: 'SOV', title: 'RSS Carelo-Finlandese (URSS — 1953–1956)' },
+  GEO_SSR_1937: { sovereign: 'SOV', title: 'RSS Georgiana (URSS — 1937–1951)' },
+  GEO_SSR_1951: { sovereign: 'SOV', title: 'RSS Georgiana (URSS — 1951–1990)' },
+  KAZ_SSR_1940: { sovereign: 'SOV', title: 'RSS Kazaka (URSS — 1940–1953)' },
+  KAZ_SSR_1953: { sovereign: 'SOV', title: 'RSS Kazaka (URSS — 1953–1991)' },
+  MDA_SSR_1941: { sovereign: 'SOV', title: 'RSS Moldava (URSS — 1941–1952)' },
+  MDA_SSR_1952: { sovereign: 'SOV', title: 'RSS Moldava (URSS — 1952–1990)' },
+  EST_SSR_1940: { sovereign: 'SOV', title: 'RSS Estone (URSS — 1940–1953)' },
+  EST_SSR_1953: { sovereign: 'SOV', title: 'RSS Estone (URSS — 1953–1990)' },
+  LVA_SSR_1940: { sovereign: 'SOV', title: 'RSS Lettone (URSS — 1940–1953)' },
+  LVA_SSR_1953: { sovereign: 'SOV', title: 'RSS Lettone (URSS — 1953–1990)' },
+  LTU_SSR_1940: { sovereign: 'SOV', title: 'RSS Lituana (URSS — 1940–1953)' },
+  LTU_SSR_1953: { sovereign: 'SOV', title: 'RSS Lituana (URSS — 1953–1988)' },
+  UAR_1958: {
+    sovereign: 'UAR',
+    title: 'Repubblica Araba Unita — RAU (Unione Egitto-Siria, 22 Febbraio 1958)',
+  },
+  GUI_1958: {
+    sovereign: 'GUI',
+    title: 'Repubblica di Guinea (Indipendenza 2 Ottobre · Bandiera 10 Novembre 1958)',
+  },
+  WIF_1958: {
+    sovereign: 'WIF',
+    title: 'Federazione delle Indie Occidentali (West Indies Federation, 3 Gennaio 1958)',
+  },
+  MAD_1958: {
+    sovereign: 'FRA',
+    title: 'Repubblica Malgascia (Stato Autonomo della Comunità Francese, 14/21 Ottobre 1958)',
+  },
+  COG_1958: {
+    sovereign: 'FRA',
+    title: 'Repubblica del Congo (Stato Autonomo della Comunità Francese, 18 Agosto / 28 Novembre 1958)',
+  },
+  CAF_1958: {
+    sovereign: 'FRA',
+    title: 'Repubblica Centrafricana (Stato Autonomo della Comunità Francese, 1° Dicembre 1958)',
+  },
+  ALB_1934: {
+    sovereign: 'ALB',
+    title: "Regno d'Albania — Re Zog I (1934–1939)",
+  },
+  ALB_1939: {
+    sovereign: 'ITA',
+    title: "Regno d'Albania in Unione Personale con l'Italia — Bandiera di Stato con Fasci Littori (1939–1943)",
+  },
+  ALB_1939_CIVIL: {
+    sovereign: 'ITA',
+    title: "Regno d'Albania in Unione Personale con l'Italia — Bandiera Nazionale (1939–1943)",
+  },
+  ALB_1943: {
+    sovereign: 'GER',
+    title: "Regno d'Albania sotto Occupazione Tedesca & Reggenza (Set 1943–Nov 1944)",
+  },
+  CRO_BANOVINA_1939: {
+    sovereign: 'YUG',
+    title: 'Banovina di Croazia — Entità Autonoma nel Regno di Jugoslavia (1939–1941)',
+  },
+  CRO_STATE_2_3: {
+    sovereign: 'CRO',
+    title: 'Stato Indipendente di Croazia (NDH) — Državna zastava 2:3 (1941–1945)',
+  },
+  CRO_WAR_1941: {
+    sovereign: 'CRO',
+    title: 'Stato Indipendente di Croazia (NDH) — Bandiera di Guerra e Marina (1941–1945)',
+  },
+  CRO_CIVIL_1941: {
+    sovereign: 'CRO',
+    title: 'Stato Indipendente di Croazia (NDH) — Bandiera Civile / Mercantile (1941–1945)',
+  },
+  SER_1941: {
+    sovereign: 'GER',
+    title: 'Serbia — Governo di Salvezza Nazionale di Milan Nedić (Wehrmacht, 1941–1944)',
+  },
+  MNE_1941: {
+    sovereign: 'ITA',
+    title: 'Montenegro — Tricolore Ufficiale (Governatorato Italiano 1941–43 · Occupazione Tedesca 1943–44)',
+  },
+  SLO_LAIBACH_1943: {
+    sovereign: 'OZAK',
+    title: 'Provincia di Lubiana — OZAK Provinz Laibach / Domobranci (Set 1943–Mag 1945)',
+  },
+  FMS_1895: {
+    sovereign: 'UK',
+    title: 'Federated Malay States — Protettorato Britannico (1895–1946)',
+  },
+  JOH_1871: {
+    sovereign: 'UK',
+    title: 'Sultanato di Johor — Unfederated Malay States (Protettorato Britannico, 1871–1948)',
+  },
+  KED_1912: {
+    sovereign: 'UK',
+    title: 'Sultanato di Kedah — Unfederated Malay States (Protettorato Britannico, 1912–1948)',
+  },
+  KEL_1924: {
+    sovereign: 'UK',
+    title: 'Sultanato di Kelantan — Unfederated Malay States (Protettorato Britannico, 1924–1948)',
+  },
+  PER_1870: {
+    sovereign: 'UK',
+    title: 'Regno di Perlis — Unfederated Malay States (Protettorato Britannico, 1870–1948)',
+  },
+  TRG_1933: {
+    sovereign: 'UK',
+    title: 'Sultanato di Terengganu — Unfederated Malay States (1933–1947)',
+  },
+  BRU_1906: {
+    sovereign: 'UK',
+    title: 'Sultanato del Brunei — Protettorato Britannico (1906–1959)',
+  },
+  MAL_FED_1948: {
+    sovereign: 'UK',
+    title: 'Federazione della Malesia — Protettorato Britannico (1948–1950)',
+  },
+  MAL_FED_1950: {
+    sovereign: 'UK',
+    title: 'Federazione della Malesia — Protettorato Britannico (1950–1957)',
+  },
 };
 
 function resolveCityHistoricalTitle(city: HistoricalCity, step: number): string {
@@ -292,6 +579,8 @@ export function deriveStateFormSummary(
     regimeType = 'Repubblica Federale';
   } else if (official.includes('federazione')) {
     regimeType = 'Federazione Statuale';
+  } else if (official.includes('secessione') || official.includes('biafra')) {
+    regimeType = 'Repubblica Secessionista / Regime di Guerra Civile';
   } else if (official.includes('repubblica')) {
     regimeType = official.includes('militare') || official.includes('colpo di stato') || official.includes('golpe')
       ? 'Repubblica sotto Regime Militare'

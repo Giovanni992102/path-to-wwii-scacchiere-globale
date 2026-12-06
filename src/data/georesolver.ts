@@ -1,4 +1,8 @@
 import { toCanonicalCountryCode } from './countryCodes';
+import { resolveBritishCameroonsProvince } from './britishCameroonsProvinces';
+import { resolveNigeriaProvince } from './nigeriaProvinces';
+import { resolveCongoProvince } from './congoProvinces';
+import { resolveFaroeIslands } from './faroeIslands';
 import { resolveLibyaColonyToponym } from './libyaTimeline';
 import { resolveEritreaItalianPhase, resolveSomaliaItalianAndAfisPhase } from './italianEastAfricaTimeline';
 import { resolveFinlandProvince } from './finlandProvinces';
@@ -11,6 +15,7 @@ import {
 import { getGreeceFirstPhaseContextNote } from './greeceCivilWarTimeline';
 import { resolveIranProvince } from './iranProvinces';
 import { resolveEthiopiaProvince, ETHIOPIA_ADM1_IDS } from './ethiopiaProvinces';
+import { resolveGulfProvince } from './gulfProvinces';
 import { resolveThailandProvince, THAILAND_ADM1_IDS } from './thailandProvinces';
 import { resolveBritishRajProvince } from './britishRajProvinces';
 import { resolveKoreaProvince, KOREA_PROVINCES_META } from './koreaProvinces';
@@ -102,6 +107,7 @@ import {
   resolveSovietProvince,
   SOVIET_PROVINCES_META,
 } from './sovietProvinces';
+import { resolveCubaProvince } from './cubaProvinces';
 import { ResolvedTerritory, FactionType } from '../types';
 import {
   getExtendedToponym,
@@ -684,6 +690,17 @@ export function makeResult(
 }
 
 function resolveTangierZone(s: number): ResolvedTerritory {
+  if (s >= 38) {
+    return makeResult(
+      'MAR',
+      `Tangeri — Provincia Integrata del Regno del Marocco (Re Hassan II${s >= 46 ? ' · Dic 1969–1970' : ''})`,
+      s >= 46
+        ? "1969–1970 (Regno del Marocco — Re Hassan II): la provincia di Tangeri, pienamente integrata nello Stato marocchino dal 1957, costituisce il principale scalo settentrionale del Regno sotto Re Hassan II (dopo la retrocessione spagnola di Ifni il 30 giugno 1969)."
+        : "1961–1968 (Regno del Marocco — Re Hassan II): la provincia di Tangeri è pienamente integrata nel Regno del Marocco sotto Re Hassan II (salito al trono il 26 febbraio 1961).",
+      'Neutrale',
+      `Regno del Marocco — Provincia di Tangeri (Re Hassan II${s >= 46 ? ' · 1969–1970' : ''})`
+    );
+  }
   if (s >= 34) {
     return makeResult(
       'MAR',
@@ -792,18 +809,55 @@ function resolveTangierZone(s: number): ResolvedTerritory {
   );
 }
 
+const SOVIET_BESSARABIA_LABELS: Record<string, string> = {
+  ROM_BES_JUD_ISMAIL: 'Izmaïl / Ismail (Bugeac)',
+  ROM_BES_JUD_CETATEA_ALBA: 'Belgorod-Dnestrovskij / Cetatea Albă (Bugeac)',
+  ROM_BES_JUD_HOTIN: 'Chotyn / Hotin',
+  ROM_BES_JUD_LAPUSNA: 'Chișinău / Lăpușna',
+  ROM_BES_JUD_SOROCA: 'Soroca',
+  ROM_BES_JUD_BALTI: 'Bălți',
+  ROM_BES_JUD_ORHEI: 'Orhei',
+  ROM_BES_JUD_TIGHINA: 'Tighina / Bender',
+  ROM_BES_JUD_CAHUL: 'Cahul',
+};
+
+/** Restituisce la denominazione provinciale sovietica priva del prefisso "Regno di Romania" */
+function resolveSovietBessarabiaBaseName(cleanId: string, nid: string, fallback: string): string {
+  const id = String(cleanId || nid || '').toUpperCase();
+  if (SOVIET_BESSARABIA_LABELS[id]) return SOVIET_BESSARABIA_LABELS[id];
+  return String(fallback)
+    .replace(/^Regno di Romania\s*[—–-]\s*/i, '')
+    .replace(/^Provincia di Bessarabia\s*[—–-]\s*Județul\s+/i, '')
+    .replace(/^Provincia di Bessarabia\s*\((?:Județul\s+)?([^)]+)\)/i, '$1');
+}
+
+const NORM_STR_CACHE = new Map<string, string>();
+const ASCII_PRINTABLE_RE = /^[\x20-\x7e]*$/;
+
 export function normStr(s: string): string {
-  return (s || '')
-    .replace(/[łŁ]/g, 'l')
-    .replace(/[øØ]/g, 'o')
-    .replace(/[æÆ]/g, 'ae')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase();
+  const raw = s || '';
+  const hit = NORM_STR_CACHE.get(raw);
+  if (hit !== undefined) return hit;
+  let res: string;
+  if (ASCII_PRINTABLE_RE.test(raw)) {
+    res = raw.toLowerCase();
+  } else {
+    res = raw
+      .replace(/[łŁ]/g, 'l')
+      .replace(/[øØ]/g, 'o')
+      .replace(/[æÆ]/g, 'ae')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
+  }
+  if (NORM_STR_CACHE.size > 16000) NORM_STR_CACHE.clear();
+  NORM_STR_CACHE.set(raw, res);
+  return res;
 }
 
 export function bboxOf(f: any): { minx: number; maxx: number; miny: number; maxy: number } | null {
-  const g = f.geometry;
+  if (f && f.__bbox !== undefined) return f.__bbox;
+  const g = f?.geometry;
   if (!g) return null;
   const polys = g.type === 'MultiPolygon' ? g.coordinates : [g.coordinates];
   let minx = 1e9,
@@ -819,7 +873,9 @@ export function bboxOf(f: any): { minx: number; maxx: number; miny: number; maxy
       }
     }
   }
-  return { minx, maxx, miny, maxy };
+  const box = { minx, maxx, miny, maxy };
+  if (f) f.__bbox = box;
+  return box;
 }
 
 export const HB_NAME: Record<string, { o: string; label: string }> = {
@@ -1574,13 +1630,29 @@ export function resolveHatay(step: number, rawName?: string): ResolvedTerritory 
  * s0..5: FRA (Colonie) -> s6..10: VIC (Vichy) -> s11+: FRA (Ralliement France Libre 28 Nov 1942)
  */
 export function resolveReunion(s: number): ResolvedTerritory {
+  if (s >= 35) {
+    return makeResult(
+      'FRA',
+      "La Réunion (Département d'outre-mer — Cinquième République · Saint-Denis)",
+      "Dipartimento d'Oltremare (DOM 974) della Quinta Repubblica Francese nell'Oceano Indiano (dal 19 marzo 1946 DOM; aderente alla Costituzione del 1958).",
+      'Alleati',
+      "Cinquième République Française — Département d'outre-mer de La Réunion (Saint-Denis)"
+    );
+  }
+  if (s >= 19) {
+    return makeResult(
+      'FRA',
+      "La Réunion (Département d'outre-mer — Quatrième République · Saint-Denis)",
+      "Con la legge francese del 19 marzo 1946, l'antica colonia della Riunione è elevata a Dipartimento d'Oltremare (DOM) della Quarta Repubblica Francese nell'Union Française (Prefetto a Saint-Denis).",
+      'Alleati',
+      "Quatrième République Française — Département d'outre-mer de La Réunion (Saint-Denis)"
+    );
+  }
   if (s >= 11) {
     return makeResult(
       'FRA',
-      s >= 19
-        ? 'La Réunion (Département d\'outre-mer — Saint-Denis)'
-        : 'La Réunion (Ralliement alla France Libre — 28 Novembre 1942)',
-      'Il 28 novembre 1942 il cacciatorpediniere Léopard delle Forze Navali Francesi Libere (FNFL) sbarca a Saint-Denis; la guarnigione di Vichy si arrende e l\'isola si unisce alla Francia combattente sotto il Governatore André Capagorry.',
+      'La Réunion (Ralliement alla France Libre — 28 Novembre 1942)',
+      'Il 28 novembre 1942 il cacciatorpediniere Léopard delle Forze Navali Francesi Libres (FNFL) sbarca a Saint-Denis; la guarnigione di Vichy si arrende e l\'isola si unisce alla Francia combattente sotto il Governatore André Capagorry.',
       'Alleati',
       'France Libre / CFLN (Gouverneur André Capagorry, Saint-Denis)'
     );
@@ -1604,6 +1676,15 @@ export function resolveReunion(s: number): ResolvedTerritory {
 }
 
 export function resolveKoperZoneB(s: number): ResolvedTerritory {
+  if (s >= 40) {
+    return makeResult(
+      'DFJ',
+      'Capodistria / Obalno-kraška — RS di Slovenia, RSFJ / SFRJ (Costituzione 7 Aprile 1963)',
+      "Repubblica Socialista di Slovenia nella Repubblica Socialista Federativa di Jugoslavia (SFRJ — ex FNRJ fino all'aprile 1963): comprensorio costiero di Capodistria (Koper), Isola (Izola) e Pirano (Piran).",
+      'Neutrale',
+      'Repubblica Socialista Federativa di Jugoslavia (SFRJ) — Socijalistička Republika Slovenija (Koper)'
+    );
+  }
   if (s >= 31) {
     return makeResult(
       'DFJ',
@@ -1660,6 +1741,15 @@ export function resolveKoperZoneB(s: number): ResolvedTerritory {
 }
 
 export function resolveBuieZoneB(s: number): ResolvedTerritory {
+  if (s >= 40) {
+    return makeResult(
+      'DFJ',
+      'Buie e Umago / Istarska županija — RS di Croazia, RSFJ / SFRJ (Costituzione 7 Aprile 1963)',
+      "Repubblica Socialista di Croazia nella Repubblica Socialista Federativa di Jugoslavia (SFRJ — ex FNRJ fino all'aprile 1963): Buie (Buje), Umago (Umag) e Cittanova d'Istria (Novigrad).",
+      'Neutrale',
+      'Repubblica Socialista Federativa di Jugoslavia (SFRJ) — Socijalistička Republika Hrvatska (Buie/Umago)'
+    );
+  }
   if (s >= 31) {
     return makeResult(
       'DFJ',
@@ -2078,6 +2168,24 @@ export function resolveEcuador(s: number, _rawName?: string): ResolvedTerritory 
       'República del Ecuador — Pres. Carlos Arroyo del Río (Stato d\'Emergenza Nazionale)'
     );
   }
+  if (s >= 50) {
+    return makeResult(
+      'ECU',
+      'República del Ecuador (Giunta Rodríguez Lara · 12° Membro OPEC da Novembre 1973)',
+      'Novembre – 31 Dicembre 1973 (Ecuador — 12° Membro OPEC): sotto il governo militare nazionalista del Gen. Guillermo Rodríguez Lara, nel novembre 1973 l’Ecuador (forte dei giacimenti petroliferi dell’Oriente amazzonico avviati tramite l’oleodotto SOTE) aderisce ufficialmente all’OPEC divenendone il 12° Stato membro nel pieno dello shock petrolifero del 1973.',
+      'Neutrale',
+      'República del Ecuador — Gen. Guillermo Rodríguez Lara (Quito · 12° Membro OPEC · Nov 1973)'
+    );
+  }
+  if (s >= 49) {
+    return makeResult(
+      'ECU',
+      'República del Ecuador (Golpe Militare Nazionalista Gen. Guillermo Rodríguez Lara · 15 Feb 1972)',
+      '15 Febbraio – 31 Dicembre 1972 (Ecuador — Governo Rivoluzionario delle Forze Armate): il 15 febbraio 1972 il Gen. Guillermo Rodríguez Lara rovescia il presidente José María Velasco Ibarra alla vigilia dell\'avvio delle esportazioni petrolifere amazzoniche dall\'Oriente (oleodotto SOTE · Lago Agrio–Esmeraldas), instaurando un regime militare riformista-nazionalista (l\'Ecuador entrerà nell\'OPEC nel 1973).',
+      'Neutrale',
+      'República del Ecuador — Gen. Guillermo Rodríguez Lara (Quito · Golpe 15 Feb 1972)'
+    );
+  }
   return makeResult(
     'ECU',
     'República del Ecuador (Protocollo di Rio — Basi USA a Baltra & Salinas)',
@@ -2105,6 +2213,15 @@ function resolveArgentinaStep32(baseName?: string): ResolvedTerritory {
 }
 
 export function resolvePeru(s: number, _rawName?: string): ResolvedTerritory {
+  if (s >= 45) {
+    return makeResult(
+      'PRU',
+      'República del Perú (Governo Rivoluzionario delle Forze Armate — Gen. Juan Velasco Alvarado, 3 Ott 1968)',
+      "3 Ottobre – 31 Dicembre 1968 (Perù — Golpe di Velasco Alvarado & Nazionalizzazione di Talara): il 3 ottobre 1968 il Gen. Juan Velasco Alvarado rovescia il Presidente Fernando Belaúnde Terry instaurando la giunta nazionalista di sinistra del Governo Rivoluzionario delle Forze Armate; il 9 ottobre (Giorno della Dignità Nazionale) l'esercito espropria e nazionalizza gli impianti petroliferi statunitensi della IPC a La Brea y Pariñas (Talara).",
+      'Neutrale',
+      'Gobierno Revolucionario de la Fuerza Armada del Perú — Gen. Juan Velasco Alvarado (Lima · 3 Ott 1968)'
+    );
+  }
   if (s >= 22) {
     return makeResult(
       'PRU',
@@ -2185,6 +2302,259 @@ export function resolveChinaProvince(
     const isDec1954 = s >= 31;
     const isDec1955 = s >= 32;
     const isDec1956 = s >= 33;
+    if (s >= 35) {
+      switch (chnId) {
+        case 'CHN_FUJIAN':
+          return makeResult(
+            'CCP_CHI',
+            'Fujian (99% RPC Terraferma · 1% ROC Kinmen / Quemoy, Matsu & Wuqiu — Seconda Crisi Stretto di Taiwan, Ago–Dic 1958)',
+            "23 Agosto – 31 Dicembre 1958 (Seconda Crisi dello Stretto di Taiwan — 99% RPC / 1% ROC): dal 23 agosto 1958 l'EPL sottopone a intenso bombardamento d'artiglieria le isole costiere nazionaliste di Kinmen (Quemoy) e Matsu (oltre 470.000 granate), passando a fine ottobre al tiro a giorni alterni; tuttavia, grazie alla scorta aeronavale della Settima Flotta USA, la ROC difende con successo l'intero arcipelago con 0 perdite territoriali.",
+            'Comintern',
+            'Repubblica Popolare Cinese — Fujian (99% RPC · 1% ROC Kinmen / Matsu — 2ª Crisi Stretto 1958)'
+          );
+        case 'CHN_TAIWAN':
+          if (s >= 48) {
+            return makeResult(
+              'CHI',
+              'Taiwan & Penghu (100% ROC — Sostituzione all\'ONU Ris. 2758 25 Ott 1971 · Controllo Taiwan, Penghu, Kinmen & Matsu)',
+              '25 Ottobre – 31 Dicembre 1971 (Repubblica di Cina / Taiwan — Taipei): in seguito alla Risoluzione 2758 dell\'Assemblea Generale ONU (25 ottobre 1971), la RPC subentra al seggio cinese alle Nazioni Unite e al Consiglio di Sicurezza; la Repubblica di Cina (Pres. Chiang Kai-shek) conserva tuttavia la piena sovranità territoriale effettiva su Taiwan, Penghu, Kinmen e Matsu.',
+              'Alleati',
+              'Zhōnghuá Mínguó (ROC — Taipei · Pres. Chiang Kai-shek · Taiwan, Penghu, Kinmen & Matsu · Post-Ris. 2758)'
+            );
+          }
+          return makeResult(
+            'CHI',
+            'Taiwan & Penghu (100% ROC — Seconda Crisi dello Stretto di Taiwan Ago–Dic 1958 · 0 Perdite Territoriali)',
+            '23 Agosto – 31 Dicembre 1958 (100% Repubblica di Cina — Seconda Crisi dello Stretto): la ROC resiste vittoriosamente al bombardamento di Kinmen e Matsu grazie alla superiorità aerea ROCAF (primi abbattimenti storici con missili aria-aria AIM-9 Sidewinder) e ai convogli della Settima Flotta USA; nessuna isola viene perduta.',
+            'Alleati',
+            'Zhōnghuá Mínguó (ROC — Taipei · Pres. Chiang Kai-shek · Kinmen & Matsu Inviolate Dic 1958)'
+          );
+        case 'CHN_TIBET':
+          if (s >= 45) {
+            return makeResult(
+              'CCP_CHI',
+              'Regione Autonoma del Tibet / Xizang (100% RPC — Comitato Rivoluzionario 5 Set 1968 · Completamento 29/29 Unità)',
+              "5 Settembre – 31 Dicembre 1968 (Tibet / Xizang — 29° Comitato Rivoluzionario): il 5 settembre 1968 la creazione simultanea del Comitato Rivoluzionario del Tibet (Zeng Yongya) e dello Xinjiang completa la riorganizzazione di tutte le 29 province, regioni autonome e municipalità della RPC sotto controllo misto EPL-quadri, avviando lo smantellamento delle Guardie Rosse.",
+              'Comintern',
+              'Repubblica Popolare Cinese — Comitato Rivoluzionario del Tibet (5 Set 1968)'
+            );
+          }
+          if (s >= 43) {
+            return makeResult(
+              'CCP_CHI',
+              'Regione Autonoma del Tibet / Xizang (100% RPC — Rivoluzione Culturale · Guardie Rosse a Lhasa, 1966)',
+              "Maggio – 31 Dicembre 1966 (Regione Autonoma del Tibet — Grande Rivoluzione Culturale Proletaria): sulla scia della Direttiva del 16 Maggio e del Pleno dell'agosto 1966 di Mao Zedong, la mobilitazione delle Guardie Rosse e la campagna dei «Quattro Vecchi» investono anche Lhasa e la neoistituita TAR sotto il controllo dell'Esercito Popolare di Liberazione.",
+              'Comintern',
+              'Repubblica Popolare Cinese — Regione Autonoma del Tibet / TAR (Rivoluzione Culturale · Lhasa · Dic 1966)'
+            );
+          }
+          if (s >= 42) {
+            return makeResult(
+              'CCP_CHI',
+              'Regione Autonoma del Tibet / Xizang (100% RPC — Istituzione Formale TAR 1° Settembre 1965)',
+              "1° Settembre – 31 Dicembre 1965 (Regione Autonoma del Tibet — Xizang): il 1° settembre 1965 la Repubblica Popolare Cinese scioglie il Comitato Preparatorio e istituisce formalmente la Regione Autonoma del Tibet (*Xizang Autonomous Region*, capoluogo Lhasa) come quinta e ultima grande regione autonoma di minoranza etnica della RPC (segretario di partito Zhang Guohua, presidente regionale Ngapoi Ngawang Jigme; vigilia della Rivoluzione Culturale del maggio 1966).",
+              'Comintern',
+              'Repubblica Popolare Cinese — Regione Autonoma del Tibet / TAR (Istituita 1° Set 1965 · Lhasa · Pre-Rivoluzione Culturale 1966)'
+            );
+          }
+          if (s >= 36) {
+            return makeResult(
+              'CCP_CHI',
+              'Xizang / Tibet (100% RPC — Rivolta di Lhasa 10–21 Mar · Fuga Dalai Lama · Scioglimento del Kashag 28 Mar 1959)',
+              "10–28 Marzo – 31 Dicembre 1959 (Xizang — 100% Repubblica Popolare Cinese): a seguito della Rivolta di Lhasa (10–21 marzo 1959) e della fuga in esilio del XIV Dalai Lama verso l'India (17–31 marzo 1959), con ordinanza del Consiglio di Stato della RPC del 28 marzo 1959 viene formalmente abolito il governo tradizionale tibetano del Kashag. L'intero territorio di Xizang (Lhasa, Shigatse, Nagqu, Ngari e Chamdo) passa sotto l'amministrazione diretta del Comitato Preparatorio per la Regione Autonoma del Tibet (presieduto dal X Panchen Lama) e il pieno controllo militare dell'Esercito Popolare di Liberazione, con rimozione dell'uso ufficiale della Bandiera del Leone delle Nevi.",
+              'Comintern',
+              'Repubblica Popolare Cinese — Comitato Preparatorio TAR (X Panchen Lama · EPL · Abolizione Kashag 28 Mar 1959)'
+            );
+          }
+          return makeResult(
+            'CCP_CHI',
+            'Tibet / Xizang (100% RPC — Accordo dei 17 Punti & Comitato Preparatorio TAR · Pre-Rivolta di Lhasa Mar 1959)',
+            '31 Dicembre 1958 (100% Repubblica Popolare Cinese): Lhasa rimane sotto il quadro formale dell\'Accordo dei 17 Punti (Comitato Preparatorio TAR) mentre nelle regioni orientali di confine imperversa la guerriglia Khampa/Chushi Gangdruk (la grande rivolta di Lhasa e la fuga del Dalai Lama in India avverranno solo nel marzo 1959).',
+            'Comintern',
+            'Repubblica Popolare Cinese — Comitato Preparatorio TAR (Lhasa · Accordo 17 Punti Pre-1959)'
+          );
+        case 'CHN_SICHUAN':
+          return makeResult(
+            'CCP_CHI',
+            `${histName} (100% RPC — Grande Balzo in Avanti & Guerriglia Khampa nell'Ovest, 1958)`,
+            '31 Dicembre 1958 (100% Repubblica Popolare Cinese): varo delle Comuni Popolari rurali mentre nelle prefetture tibetane montuose (Kham/Amdo) prosegue la resistenza armata Chushi Gangdruk.',
+            'Comintern',
+            'Repubblica Popolare Cinese (RPC — 100% · Dic 1958)'
+          );
+        case 'CHN_QINGHAI':
+          if (s >= 45) {
+            return makeResult(
+              'CCP_CHI',
+              'Qinghai (100% RPC — Rete Nazionale 29/29 Comitati Rivoluzionari 5 Set · Smobilitazione Guardie Rosse 1968)',
+              "31 Dicembre 1968 (Qinghai — RPC): inserito tra le prime unità provinciali dotate di Comitato Rivoluzionario (1967), nel 1968 il Qinghai partecipa al completamento nazionale di tutte le 29 amministrazioni provinciali (5 set) e alla campagna di invio nelle campagne delle Guardie Rosse (Shangshan Xiaxiang).",
+              'Comintern',
+              'Repubblica Popolare Cinese — Comitato Rivoluzionario del Qinghai (Dic 1968 · 29/29 Unità)'
+            );
+          }
+          if (s >= 44) {
+            return makeResult(
+              'CCP_CHI',
+              'Qinghai (100% RPC — Comitato Rivoluzionario Provinciale, 12 Ago 1967 · Rivoluzione Culturale)',
+              "12 Agosto – 31 Dicembre 1967 (Qinghai — Comitato Rivoluzionario): dopo i sanguinosi scontri del «23 Febbraio» a Xining, il Qinghai istituisce il 12 agosto 1967 uno dei nove Comitati Rivoluzionari provinciali/municipali del 1967 nella Grande Rivoluzione Culturale Proletaria.",
+              'Comintern',
+              'Repubblica Popolare Cinese — Comitato Rivoluzionario del Qinghai (12 Ago 1967)'
+            );
+          }
+          return makeResult(
+            'CCP_CHI',
+            `${histName} (100% RPC — Grande Balzo in Avanti & Guerriglia Khampa nell'Ovest, 1958)`,
+            '31 Dicembre 1958 (100% Repubblica Popolare Cinese): varo delle Comuni Popolari rurali mentre nelle prefetture tibetane montuose (Kham/Amdo) prosegue la resistenza armata Chushi Gangdruk.',
+            'Comintern',
+            'Repubblica Popolare Cinese (RPC — 100% · Dic 1958)'
+          );
+        case 'CHN_XINJIANG':
+          if (s >= 46) {
+            return makeResult(
+              'CCP_CHI',
+              'Xinjiang (100% RPC — Scontro Sino-Sovietico di Tielieketi 13 Ago 1969 · Lop Nur & IX Congresso PCC)',
+              "13 Agosto – 31 Dicembre 1969 (Xinjiang — Tielieketi & IX Congresso PCC): il 13 agosto 1969 reparti cinesi ed élite di frontiera sovietiche del KGB si scontrano con mezzi corazzati presso Tielieketi/Žalanaškol al confine tra Xinjiang e Kazakistan sovietico, culminando negli incontri diplomatici di Pechino dell'11 settembre tra Zhou Enlai e Kossygin; il poligono di Lop Nur prosegue i test termonucleari.",
+              'Comintern',
+              'Repubblica Popolare Cinese — Xinjiang (Crisi Sino-Sovietica Tielieketi 13 Ago 1969 · Lop Nur)'
+            );
+          }
+          if (s >= 45) {
+            return makeResult(
+              'CCP_CHI',
+              'Xinjiang (100% RPC — Comitato Rivoluzionario 5 Set 1968 · Completamento 29/29 Unità · Lop Nur & Aksai Chin)',
+              "5 Settembre – 31 Dicembre 1968 (Xinjiang — 29° Comitato Rivoluzionario): insieme al Tibet, il 5 settembre 1968 lo Xinjiang istituisce il proprio Comitato Rivoluzionario (Long Shujin) completando tutte le 29 province/regioni autonome/municipalità della RPC; Pechino mantiene il poligono nucleare di Lop Nur (8° test, prima bomba termonucleare al plutonio, 27 dic 1968) e il controllo dell'Aksai Chin.",
+              'Comintern',
+              'Repubblica Popolare Cinese — Comitato Rivoluzionario dello Xinjiang (5 Set 1968 · Lop Nur)'
+            );
+          }
+          if (s >= 44) {
+            return makeResult(
+              'CCP_CHI',
+              'Xinjiang (100% RPC — Prima Bomba Termonucleare H a Lop Nur, 17 Giu 1967 · Aksai Chin)',
+              "17 Giugno – 31 Dicembre 1967 (Xinjiang — Poligono di Lop Nur): mentre la Rivoluzione Culturale provoca forti tensioni militari regionali, il 17 giugno 1967 la RPC fa esplodere con successo a Lop Nur (Test n. 6) la sua prima bomba termonucleare H, consolidando l'Aksai Chin himalayano.",
+              'Comintern',
+              'Repubblica Popolare Cinese — Xinjiang (Bomba H Lop Nur 17 Giu 1967 · Aksai Chin)'
+            );
+          }
+          if (s >= 43) {
+            return makeResult(
+              'CCP_CHI',
+              'Xinjiang (100% RPC — Rivoluzione Culturale · Test Termonucleari Lop Nur & Aksai Chin, 1966)',
+              "Maggio – 31 Dicembre 1966 (Regione Autonoma Uyghura dello Xinjiang): nel pieno della Grande Rivoluzione Culturale Proletaria, Pechino prosegue i test atomici al poligono di Lop Nur consolidando il controllo dell'Aksai Chin lungo la frontiera himalayana.",
+              'Comintern',
+              'Repubblica Popolare Cinese — Xinjiang (Rivoluzione Culturale · Lop Nur · Aksai Chin · Dic 1966)'
+            );
+          }
+          if (s >= 41) {
+            return makeResult(
+              'CCP_CHI',
+              'Xinjiang (100% RPC — Primo Test Nucleare «Progetto 596» a Lop Nur, 16 Ott 1964 · Aksai Chin)',
+              "16 Ottobre – 31 Dicembre 1964 (Regione Autonoma Uyghura dello Xinjiang · Poligono di Lop Nur): il 16 ottobre 1964 alle 15:00 ora di Pechino la Repubblica Popolare Cinese fa detonare con successo a Lop Nur (base 21 nello Xinjiang) il proprio primo ordigno nucleare a implosione d'uranio-235 («Progetto 596» / «596»), divenendo la quinta potenza nucleare mondiale sullo sfondo della rottura sino-sovietica; consolidato anche l'Aksai Chin himalayano.",
+              'Comintern',
+              'Repubblica Popolare Cinese — Xinjiang (Poligono Nucleare Lop Nur 16 Ott 1964 · Aksai Chin)'
+            );
+          }
+          if (s >= 39) {
+            return makeResult(
+              'CCP_CHI',
+              "Xinjiang (100% RPC — Consolidamento Aksai Chin nella Guerra Sino-Indiana, 21 Nov 1962)",
+              "20 Ottobre – 21 Novembre – 31 Dicembre 1962 (Regione Autonoma Uyghura dello Xinjiang · Guerra Sino-Indiana): in seguito alla vittoriosa offensiva dell'Esercito Popolare di Liberazione sull'altopiano himalayano occidentale e al cessate il fuoco unilaterale del 21 novembre 1962, la Repubblica Popolare Cinese consolida definitivamente il controllo effettivo sull'intero Aksai Chin (~38.000 km², integrato tra Xinjiang e Xizang lungo l'asse G219).",
+              'Comintern',
+              'Repubblica Popolare Cinese — Regione Autonoma Uyghura dello Xinjiang · Aksai Chin Consolidato (Dic 1962)'
+            );
+          }
+          return makeResult(
+            'CCP_CHI',
+            'Xinjiang (100% RPC — Regione Autonoma Uyghura dello Xinjiang, Dic 1958)',
+            '31 Dicembre 1958 (100% Repubblica Popolare Cinese): consolidamento della Regione Autonoma Uyghura dello Xinjiang (Ürümqi) e costruzione dell\'asse stradale strategico Xinjiang–Tibet (G219).',
+            'Comintern',
+            'Repubblica Popolare Cinese — Regione Autonoma Uyghura dello Xinjiang (Dic 1958)'
+          );
+        case 'CHN_HONGKONG':
+          return makeResult('UK', 'Crown Colony of Hong Kong', '31 Dicembre 1958: Colonia della Corona Britannica (Governatore Sir Robert Black dal gen 1958).', 'Alleati', 'British Empire — Hong Kong');
+        case 'CHN_MACAU':
+          return makeResult('POR', 'Macau Português (Província Ultramarina)', "31 Dicembre 1958: Provincia d'oltremare portoghese sulla costa del Guangdong.", 'Neutrale', 'República Portuguesa — Macau');
+        default:
+          if (s >= 48) {
+            return makeResult(
+              'CCP_CHI',
+              `${histName} (100% RPC — Ingresso ONU Ris. 2758 25 Ott 1971 & Morte Lin Biao 13 Set)`,
+              `${histName} · 13 Settembre / 25 Ottobre – 31 Dicembre 1971 (Repubblica Popolare Cinese): il 13 settembre 1971 il vicepresidente ed erede designato Lin Biao muore nello schianto aereo in Mongolia dopo un fallito complotto contro Mao Zedong; il 25 ottobre 1971 la Risoluzione AG ONU 2758 riconosce Pechino come unico rappresentante legittimo della Cina all'ONU e al Consiglio di Sicurezza P5 (nessuna visita di Nixon ancora: avverrà nel febbraio 1972).`,
+              'Comintern',
+              `Repubblica Popolare Cinese — ${histName} (Seggio ONU Ris. 2758 · 25 Ott 1971)`
+            );
+          }
+          if (s >= 46) {
+            if (chnId === 'CHN_HEILONGJIANG') {
+              return makeResult(
+                'CCP_CHI',
+                'Heilongjiang (100% RPC — Scontri Sino-Sovietici Isola Zhenbao / Damanskij 2 & 15 Mar 1969)',
+                "2–15 Marzo – 31 Dicembre 1969 (Heilongjiang — Isola Zhenbao/Damanskij sull'Ussuri): il 2 e il 15 marzo 1969 l'Esercito Popolare di Liberazione cinese e le truppe di frontiera sovietiche si scontrano sull'isola fluviale di Zhenbao (Damanskij) lungo l'Ussuri con artiglieria pesante e carri armati, innescando il picco militare dello scisma sino-sovietico prima dei colloqui Kossygin–Zhou dell'11 settembre.",
+                'Comintern',
+                'Repubblica Popolare Cinese — Comitato Rivoluzionario Heilongjiang (Zhenbao/Ussuri Mar 1969)'
+              );
+            }
+            return makeResult(
+              'CCP_CHI',
+              `${histName} (100% RPC — IX Congresso PCC Apr 1969 · Successione Lin Biao & Scontri Ussuri/Xinjiang)`,
+              `${histName} · Aprile – 31 Dicembre 1969 (Repubblica Popolare Cinese — IX Congresso PCC): il IX Congresso Nazionale del Partito Comunista Cinese (1–24 aprile 1969) dichiara la chiusura della fase caotica della Rivoluzione Culturale designando Lin Biao come successore costituzionale di Mao Zedong, mentre il Paese si mobilita contro la minaccia sovietica dopo gli scontri di Zhenbao sull'Ussuri (mar) e Tielieketi (ago).`,
+              'Comintern',
+              `Repubblica Popolare Cinese — Comitato Rivoluzionario ${histName} (IX Congresso PCC · Dic 1969)`
+            );
+          }
+          if (s >= 45) {
+            return makeResult(
+              'CCP_CHI',
+              `${histName} (100% RPC — Completamento 29/29 Comitati Rivoluzionari 5 Set 1968 · Stabilizzazione EPL)`,
+              `${histName} · 31 Dicembre 1968 (Repubblica Popolare Cinese): entro il 5 settembre 1968 (con Tibet e Xinjiang) tutte le 29 province, regioni autonome e municipalità cinesi risultano governate da Comitati Rivoluzionari a guida militare EPL; dal luglio 1968 le squadre operaie e militari disarmano le fazioni delle Guardie Rosse avviando la campagna «Salire sui monti e scendere nei villaggi», mentre al XII Plenum d'ottobre Liu Shaoqi viene espulso dal PCC.`,
+              'Comintern',
+              `Repubblica Popolare Cinese — Comitato Rivoluzionario ${histName} (29/29 Unità · Dic 1968)`
+            );
+          }
+          if (s >= 44) {
+            const REV_COMMITTEES_1967: Record<string, string> = {
+              CHN_HEILONGJIANG: '31 Gennaio 1967 (1° Comitato Rivoluzionario Provinciale · Harbin)',
+              CHN_SHANGHAI: '5 Febbraio / 24 Febbraio 1967 (Tempesta di Gennaio · Comune / Comitato Rivoluzionario di Shanghai)',
+              CHN_GUIZHOU: '13 Febbraio 1967 (Comitato Rivoluzionario del Guizhou)',
+              CHN_SHANDONG: '23 Febbraio 1967 (Comitato Rivoluzionario dello Shandong)',
+              CHN_SHANXI: '18 Marzo 1967 (Comitato Rivoluzionario dello Shanxi)',
+              CHN_BEIJING: '20 Aprile 1967 (Comitato Rivoluzionario Municipale di Pechino · Xie Fuzhi)',
+              CHN_QINGHAI: '12 Agosto 1967 (Comitato Rivoluzionario del Qinghai)',
+              CHN_INNER_MONGOLIA: '1° Novembre 1967 (Comitato Rivoluzionario della Mongolia Interna · Teng Haiqing)',
+              CHN_TIANJIN: '6 Dicembre 1967 (Comitato Rivoluzionario Municipale di Tianjin · Xie Xuegong)',
+            };
+            const revLabel = REV_COMMITTEES_1967[chnId];
+            return makeResult(
+              'CCP_CHI',
+              revLabel
+                ? `${histName} (100% RPC — Comitato Rivoluzionario 1967 · ${revLabel})`
+                : `${histName} (100% RPC — Controllo Militare EPL · Rivoluzione Culturale Dic 1967)`,
+              revLabel
+                ? `${histName} · ${revLabel}: una delle 9 entità provinciali/municipali cinesi in cui nel corso del 1967 le fazioni ribelli, i quadri rivoluzionari e l'EPL istituiscono il Comitato Rivoluzionario della Grande Rivoluzione Culturale Proletaria.`
+                : `${histName} · 31 Dicembre 1967 (Repubblica Popolare Cinese): provincia ancora sottoposta a controllo militare dell'Esercito Popolare di Liberazione (EPL) tra gli scontri faziosi della Rivoluzione Culturale (Incidente di Wuhan 20 lug; i restanti Comitati Rivoluzionari sorgeranno solo nel 1968).`,
+              'Comintern',
+              revLabel
+                ? `Repubblica Popolare Cinese — Comitato Rivoluzionario ${histName} (1967)`
+                : `Repubblica Popolare Cinese — Controllo Militare EPL (${histName} · Dic 1967)`
+            );
+          }
+          if (s >= 43) {
+            return makeResult(
+              'CCP_CHI',
+              `${histName} (100% RPC — Grande Rivoluzione Culturale Proletaria, Mag–Dic 1966)`,
+              "Maggio – 31 Dicembre 1966 (Repubblica Popolare Cinese — Rivoluzione Culturale): con la Direttiva del 16 Maggio e l'XI Pleno del Comitato Centrale (agosto 1966, Sedici Punti), Mao Zedong lancia la Grande Rivoluzione Culturale Proletaria, mobilitando le Guardie Rosse contro «i Quattro Vecchi» e i quadri «revisionisti» (epurazione di Liu Shaoqi e Deng Xiaoping sullo sfondo dello scisma sino-sovietico).",
+              'Comintern',
+              'Repubblica Popolare Cinese — Grande Rivoluzione Culturale Proletaria (Mao Zedong · Guardie Rosse · 1966)'
+            );
+          }
+          return makeResult(
+            'CCP_CHI',
+            `${histName} (100% RPC — Grande Balzo in Avanti & Comuni Popolari, Dic 1958)`,
+            '31 Dicembre 1958 (100% Repubblica Popolare Cinese): il Paese avvia il Secondo Piano Quinquennale e la mobilitazione di massa del Grande Balzo in Avanti (Comuni Popolari e piccoli altiforni rurali).',
+            'Comintern',
+            'Repubblica Popolare Cinese (RPC — Pres. Mao Zedong · PM Zhou Enlai · Dic 1958)'
+          );
+      }
+    }
     if (isDec1956) {
       switch (chnId) {
         case 'CHN_SICHUAN':
@@ -2252,6 +2622,24 @@ export function resolveChinaProvince(
             'Zhōnghuá Mínguó (ROC — Taipei · Pres. Chiang Kai-shek · Dic 1956)'
           );
         case 'CHN_XINJIANG':
+          if (s >= 41) {
+            return makeResult(
+              'CCP_CHI',
+              'Xinjiang (100% RPC — Primo Test Nucleare «Progetto 596» a Lop Nur, 16 Ott 1964 · Aksai Chin)',
+              "16 Ottobre – 31 Dicembre 1964 (Regione Autonoma Uyghura dello Xinjiang · Poligono di Lop Nur): il 16 ottobre 1964 alle 15:00 ora di Pechino la Repubblica Popolare Cinese fa detonare con successo a Lop Nur (base 21 nello Xinjiang) il proprio primo ordigno nucleare a implosione d'uranio-235 («Progetto 596» / «596»), divenendo la quinta potenza nucleare mondiale sullo sfondo della rottura sino-sovietica; consolidato anche l'Aksai Chin himalayano.",
+              'Comintern',
+              'Repubblica Popolare Cinese — Xinjiang (Poligono Nucleare Lop Nur 16 Ott 1964 · Aksai Chin)'
+            );
+          }
+          if (s >= 39) {
+            return makeResult(
+              'CCP_CHI',
+              "Xinjiang (100% RPC — Consolidamento Aksai Chin nella Guerra Sino-Indiana, 21 Nov 1962)",
+              "20 Ottobre – 21 Novembre – 31 Dicembre 1962 (Regione Autonoma Uyghura dello Xinjiang · Guerra Sino-Indiana): in seguito alla vittoriosa offensiva dell'Esercito Popolare di Liberazione sull'altopiano himalayano occidentale e al cessate il fuoco unilaterale del 21 novembre 1962, la Repubblica Popolare Cinese consolida definitivamente il controllo effettivo sull'intero Aksai Chin (~38.000 km², integrato tra Xinjiang e Xizang lungo l'asse G219).",
+              'Comintern',
+              'Repubblica Popolare Cinese — Regione Autonoma Uyghura dello Xinjiang · Aksai Chin Consolidato (Dic 1962)'
+            );
+          }
           return makeResult(
             'CCP_CHI',
             'Xinjiang (100% RPC — Regione Autonoma Uyghura dello Xinjiang, Dic 1956)',
@@ -4479,6 +4867,401 @@ export function assignUnnamedHB(f: any): string | null {
   return null;
 }
 
+let _hbNameNormMap: Map<string, { o: string; label: string }> | null = null;
+let _hbNameLen = -1;
+function getHbNameNormMap() {
+  const keys = Object.keys(HB_NAME);
+  if (!_hbNameNormMap || _hbNameLen !== keys.length) {
+    const m = new Map<string, { o: string; label: string }>();
+    for (const k of keys) {
+      const nk = normStr(k);
+      if (!m.has(nk)) m.set(nk, HB_NAME[k]);
+    }
+    _hbNameNormMap = m;
+    _hbNameLen = keys.length;
+  }
+  return _hbNameNormMap;
+}
+
+let _hbSubjNormMap: Map<string, { o: string; origKey: string }> | null = null;
+let _hbSubjLen = -1;
+function getHbSubjNormMap() {
+  const keys = Object.keys(HB_SUBJ);
+  if (!_hbSubjNormMap || _hbSubjLen !== keys.length) {
+    const m = new Map<string, { o: string; origKey: string }>();
+    for (const k of keys) {
+      const nk = normStr(k);
+      if (!m.has(nk)) m.set(nk, { o: HB_SUBJ[k].o, origKey: k });
+    }
+    _hbSubjNormMap = m;
+    _hbSubjLen = keys.length;
+  }
+  return _hbSubjNormMap;
+}
+
+/**
+ * Ricostruzione cronologica integrale della provincia del nucleo Igbo / Regione Orientale / Biafra
+ * (`HIST_XX_BIAFRA_CORE`, Umuahia · Uli · Orlu · Nnewi) e della fascia costiera/fuviale persa nel 1968
+ * (`HIST_XX_BIAFRA_RIVERS_COAST`, Port Harcourt · Aba · Owerri · Onitsha).
+ */
+function resolveBiafraCoreHistory(s: number, isRiversCoast = false): ResolvedTerritory {
+  if (s >= 47) {
+    return makeResult(
+      'NGA',
+      `Repubblica Federale della Nigeria — ${isRiversCoast ? 'Rivers, Port Harcourt, Aba & Umuahia' : 'Ex East-Central / Owerri, Orlu & Uli'} (Resa del Biafra 15 Gen 1970 · 100% Unificata)`,
+      "7–15 Gennaio – 31 Dicembre 1970 (Fine Guerra Civile Nigeriana — Riunificazione 100% `NGA`): lanciata il 7 gennaio 1970 l'offensiva federale *Operation Tail-Wind*, cadono Owerri (9 gen) e la pista di Uli (11 gen). Tra il 12 e il 15 gennaio 1970 il Magg. Gen. Philip Effiong firma la resa incondizionata del Biafra davanti al Gen. Yakubu Gowon (*«No victor, no vanquished»*), reintegrando integralmente il territorio sotto la bandiera verde-bianco-verde della Nigeria (`NGA_1960`).",
+      'Neutrale',
+      'Federal Military Government of Nigeria — Gen. Yakubu Gowon (100% Riunificata · 15 Gen 1970)'
+    );
+  }
+  if (s >= 46) {
+    if (isRiversCoast) {
+      return makeResult(
+        'NGA',
+        'Repubblica Federale della Nigeria — Rivers, Port Harcourt, Aba & Umuahia (Assedio Federale Finale Dic 1969)',
+        "Aprile – 31 Dicembre 1969 (Guerra Civile Nigeriana — Caduta di Umuahia & Stretta Finale): il 22 aprile 1969 le truppe federali nigeriane del Gen. Yakubu Gowon espugnano Umuahia (capitale provvisoria del Biafra dal 1967), stringendo le difese biafrane nella minuscola sacca finale intorno a Owerri e alla pista aerea di Uli alla vigilia di *Operation Tail-Wind* (gen 1970).",
+        'Neutrale',
+        'Federal Military Government of Nigeria — Gen. Yakubu Gowon (Port Harcourt · Umuahia Riconquistata 22 Apr 1969)'
+      );
+    }
+    return makeResult(
+      'BIA',
+      'Repubblica del Biafra (Sacca Finale Owerri–Orlu–Uli dopo Perdita di Umuahia 22 Apr 1969 · Vigilia Resa)',
+      "22 Aprile – 31 Dicembre 1969 (Guerra Civile Nigeriana — Sacca Finale del Biafra): persa la capitale provvisoria Umuahia il 22 aprile 1969 (nonostante la momentanea riconquista biafrana di Owerri ad aprile), la Repubblica del Biafra guidata da Odumegwu Ojukwu resiste al 31 dicembre 1969 in un perimetro asfissiato centrato su Owerri, Orlu e sul ponte aereo notturno di Uli, a due settimane dalla capitolazione finale del gennaio 1970.",
+      'Neutrale',
+      'Republic of Biafra — Gen. Odumegwu Ojukwu (Sacca Finale Owerri–Uli · Dic 1969)'
+    );
+  }
+  if (s >= 45) {
+    if (isRiversCoast) {
+      return makeResult(
+        'NGA',
+        'Repubblica Federale della Nigeria — Rivers, Port Harcourt, Aba, Owerri & Onitsha (Riconquista Federale 1968)',
+        "Marzo – 31 Dicembre 1968 (Guerra Civile Nigeriana — Caduta della Costa e Accerchiamento del Biafra): l'offensiva federale di Yakubu Gowon riconquista Onitsha (21 mar), Port Harcourt (19 mag, tagliando lo sbocco al mare e i giacimenti petroliferi del Biafra), Aba (4 set) e Owerri (16 set), lasciando al Biafra la sola enclave interna priva di sbocco al mare attorno a Umuahia e alla pista aerea di Uli.",
+        'Neutrale',
+        'Federal Military Government of Nigeria — Gen. Yakubu Gowon (Port Harcourt · Rivers State 1968)'
+      );
+    }
+    return makeResult(
+      'BIA',
+      'Repubblica del Biafra (Enclave Interna Accerchiata · Capitale Umuahia & Ponte Aereo Uli, Dic 1968)',
+      "19 Maggio – 31 Dicembre 1968 (Guerra Civile Nigeriana — Contrazione del Biafra): dopo la caduta di Onitsha, Port Harcourt (19 mag), Aba (4 set) e Owerri (16 set), la Repubblica del Biafra guidata da Odumegwu Ojukwu è ridotta a un'enclave interna priva di sbocco al mare attorno alla capitale Umuahia, Orlu, Nnewi, Awka e alla vitale pista di atterraggio notturna di Uli.",
+      'Neutrale',
+      'Republic of Biafra — Ten. Col. Odumegwu Ojukwu (Enclave Umuahia · Uli Airstrip · Dic 1968)'
+    );
+  }
+  if (s >= 44) {
+    return makeResult(
+      'BIA',
+      'Repubblica del Biafra (Secessione 30 Mag 1967 · Capitale Umuahia dal 4 Ott · Port Harcourt & Owerri Tenute)',
+      "30 Maggio – 31 Dicembre 1967 (Guerra Civile Nigeriana — Repubblica del Biafra): dopo il fallimento degli Accordi di Aburi e la riorganizzazione federale in 12 Stati (27 mag), il 30 maggio 1967 il Ten. Col. Odumegwu Ojukwu proclama l'indipendenza della Regione Orientale come Repubblica del Biafra (`BIA_1967`). Scoppiata la guerra il 6 luglio, l'esercito federale di Gowon prende Nsukka, Enugu (4 ottobre, spostando la capitale biafrana a Umuahia), Bonny e Calabar (18 ottobre); al 31 dicembre 1967 il Biafra presidia il cuore igbo (Umuahia, Owerri, Aba, Onitsha) e lo scalo di Port Harcourt (che cadrà solo nel maggio 1968).",
+      'Neutrale',
+      'Republic of Biafra — Ten. Col. Odumegwu Ojukwu (Umuahia · Port Harcourt Tenuta · Dic 1967)'
+    );
+  }
+  if (s >= 43) {
+    return makeResult(
+      'NGA',
+      'Repubblica Federale della Nigeria — Regione Orientale (Crisi 1966 · Gov. Militare Ojukwu · Pre-Biafra)',
+      "15 Gennaio & 29 Luglio – 31 Dicembre 1966 (Regione Orientale della Nigeria — Pre-Secessione Biafra): dopo il golpe militare del 15 gennaio e il controgolpe del 29 luglio che porta al potere Yakubu Gowon, il Governatore Militare della Regione Orientale Ten. Col. Chukwuemeka Odumegwu Ojukwu accoglie oltre un milione di profughi Igbo in fuga dai pogrom del nord. Al 31 dicembre 1966 il territorio resta ancora parte della Nigeria (`NGA`) alla vigilia dei colloqui di Aburi (gen 1967).",
+      'Neutrale',
+      'Federal Military Government of Nigeria — Eastern Region (Gov. Odumegwu Ojukwu · Enugu · Dic 1966)'
+    );
+  }
+  if (s >= 40) {
+    return makeResult(
+      'NGA',
+      'Repubblica Federale della Nigeria — Regione Orientale (1° Ott 1963 · Premier M. Okpara · Polo Petrolifero Port Harcourt)',
+      "1° Ottobre 1963 – Dicembre 1965 (Repubblica Federale della Nigeria — Regione Orientale): nella neonata Repubblica Federale (Pres. Nnamdi Azikiwe · PM Abubakar Tafawa Balewa), la Regione Orientale guidata dal Premier Dr. Michael Okpara (NCNC) vive il boom dell'estrazione petrolifera nel Delta orientale e l'avvio della raffineria di Port Harcourt/Alesa-Eleme (1965), attraversando le crisi politiche e il boicottaggio elettorale federale del 1964–65.",
+      'Neutrale',
+      'Federal Republic of Nigeria — Eastern Region (Premier Dr. Michael Okpara · Enugu / Port Harcourt · 1963–1965)'
+    );
+  }
+  if (s >= 37) {
+    return makeResult(
+      'NGA',
+      'Federazione della Nigeria — Regione Orientale (Indipendenza 1° Ott 1960 · Premier M. Okpara · Port Harcourt & Onitsha)',
+      "1° Ottobre 1960 – Dicembre 1962 (Federazione Sovrana della Nigeria — Regione Orientale): regione costitutiva dello Stato indipendente guidata dal Premier Michael Okpara mentre il leader nazionalista orientale Nnamdi Azikiwe diviene Governatore Generale a Lagos (nov 1960); ad ottobre 1960 apre l'Università della Nigeria a Nsukka e si accentua la crescita demografica di Onitsha, Aba e Port Harcourt.",
+      'Neutrale',
+      'Federation of Nigeria — Eastern Region (Premier Dr. Michael Okpara · Indipendenza 1° Ott 1960)'
+    );
+  }
+  if (s >= 34) {
+    return makeResult(
+      'UK',
+      'Regione Orientale Autonoma della Nigeria Britannica (Self-Government 8 Ago 1957 · Greggio Shell-BP Port Harcourt 1958)',
+      "8 Agosto 1957 – Dicembre 1959 (Eastern Region — Autogoverno Interno sotto Sovranità UK): l'8 agosto 1957 la Regione Orientale ottiene il pieno autogoverno interno sotto il Premier Nnamdi Azikiwe (NCNC). Nel febbraio 1958 parte da Port Harcourt la prima petroliera commerciale nigeriana (MV Hemifusus) con greggio di Oloibiri e Afam; al dic 1959 si tengono le elezioni federali pre-indipendenza.",
+      'Alleati',
+      'Self-Governing Eastern Region of Nigeria (Premier Dr. Nnamdi Azikiwe · British Crown Sovereignty)'
+    );
+  }
+  if (s >= 31) {
+    return makeResult(
+      'UK',
+      'Federazione della Nigeria Britannica — Eastern Region (Costituzione Lyttelton 1° Ott 1954 · Petrolio Oloibiri Gen 1956)',
+      "1° Ottobre 1954 – Dicembre 1956 (Eastern Region Federata — Costituzione Lyttelton): con la trasformazione federale della Nigeria (1° ott 1954) e lo scorporo autonomo del Camerun Meridionale, Nnamdi Azikiwe diviene Primo Ministro (Premier) della Regione Orientale ad Enugu; nel gennaio 1956 Shell-BP scopre il primo giacimento petrolifero commerciale a Oloibiri nel corridoio di Port Harcourt.",
+      'Alleati',
+      'Federation of Nigeria (UK) — Eastern Region (Premier Nnamdi Azikiwe · Enugu · 1954–1956)'
+    );
+  }
+  if (s >= 27) {
+    return makeResult(
+      'UK',
+      'Nigeria Britannica — Eastern Region (Costituzione Macpherson 1951 · Crisi Assemblea di Enugu 1953)',
+      "Giugno 1951 – Dicembre 1953 (Eastern Region — Costituzione Macpherson): l'area igbo e il Delta orientale formano la nuova Eastern Region con Camera d'Assemblea ad Enugu (governo Eyo Ita, poi crisi costituzionale NCNC del 1953 che spinge i delegati del Camerun Meridionale alla separazione amministrativa).",
+      'Alleati',
+      'Colony and Protectorate of Nigeria — Eastern Region (Enugu · Costituzione Macpherson 1951–1953)'
+    );
+  }
+  if (s >= 18) {
+    return makeResult(
+      'UK',
+      'Nigeria Britannica — Eastern Provinces (Costituzione Richards 1946 · Sciopero Minatori Iva Valley Enugu Nov 1949)',
+      "Settembre 1945 – Dicembre 1950 (Eastern Provinces Postbelliche): smobilitazione dei veterani Igbo delle divisioni 81st/82nd West Africa, istituzione dell'Eastern House of Assembly ad Enugu sotto la Costituzione Richards (1946–47) ed espansione del movimento nazionalista NCNC/Zikista dopo la sparatoria contro i minatori di carbone ad Iva Valley presso Enugu (18 nov 1949).",
+      'Alleati',
+      'Colony and Protectorate of Nigeria — Eastern Provinces (Chief Commissioner Enugu · 1945–1950)'
+    );
+  }
+  if (s >= 4) {
+    return makeResult(
+      'UK',
+      'Nigeria Britannica — Eastern Provinces (Istituite 1° Apr 1939 · Carbone Enugu & Porto Bellico di Port Harcourt)',
+      "1° Aprile 1939 – Settembre 1945 (Eastern Provinces nella Seconda Guerra Mondiale): nata il 1° aprile 1939 dalla scissione delle Province Meridionali (capoluogo Enugu), l'area fornisce carbone strategico alle ferrovie dell'Africa Occidentale Britannica e funge via Port Harcourt e Calabar da retrovia logistica per l'AEF gollista del Camerun e Ciad dal 1940, arruolando migliaia di soldati nelle 81ª e 82ª Divisioni West Africa (Africa Orientale e Birmania).",
+      'Alleati',
+      'Colony and Protectorate of Nigeria — Eastern Provinces HQ Enugu (War Effort Alleato 1939–1945)'
+    );
+  }
+  return makeResult(
+    'UK',
+    'Colonia e Protettorato della Nigeria — Province Meridionali (Igboland & Delta Orientale · Enugu / Onitsha / Port Harcourt)',
+    "Gennaio 1936 – Marzo 1939 (Southern Provinces — Settore Orientale Pre-Scissione): sotto l'amministrazione coloniale britannica di Lagos e delle Southern Provinces (Onitsha, Owerri, Rivers/Port Harcourt), le comunità Igbo e del Delta sperimentano la riforma delle Native Administrations dopo la Guerra delle Donne del 1929 e l'espansione commerciale lungo la ferrovia orientale Enugu–Umuahia–Aba–Port Harcourt.",
+    'Neutrale',
+    'Colony and Protectorate of Nigeria — Southern Provinces (British Colonial Office · 1936–1939)'
+  );
+}
+
+/**
+ * Risoluzione storica completa (Steps 0..50, 1936–1973) della Guinea-Bissau,
+ * distinguendo l'enclave costiera portoghese (`HIST_XX_GUINEA_BISSAU`: Bissau, Cacheu, Biombo)
+ * dall'entroterra e sud-est (`HIST_XX_GUINEA_BISSAU_PAIGC`: Bafatá, Gabú, Boé, Quínara, Tombali, Oio).
+ */
+function resolveGuineaBissauTerritory(s: number, isPaigcInterior: boolean): ResolvedTerritory {
+  const porFac: FactionType = s >= 24 ? 'Alleati' : 'Neutrale';
+
+  if (s >= 50) {
+    if (isPaigcInterior) {
+      return makeResult(
+        'GNB',
+        'Repubblica di Guinea-Bissau — Zone Liberate PAIGC / Madina do Boé (UDI 24 Set 1973 · Pres. Luís Cabral)',
+        "24 Settembre – 31 Dicembre 1973 (Repubblica di Guinea-Bissau — UDI PAIGC): dopo l'assassinio di Amílcar Cabral a Conakry (20 gennaio 1973), l'impiego dei missili SAM-7 Strela (marzo) che abbattono l'aviazione portoghese e la caduta di Guiledje (25 maggio), il 24 settembre 1973 a Madina do Boé l'Assemblea Nazionale Popolare del PAIGC proclama unilateralmente l'indipendenza della Repubblica di Guinea-Bissau con Luís Cabral Presidente (bandiera GNB_1973), riconosciuta subito da oltre 70 Stati e ammessa all'OUA il 19 novembre 1973.",
+        'Neutrale',
+        'República da Guiné-Bissau — PAIGC (Pres. Luís Cabral · UDI Madina do Boé 24 Set 1973 · GNB_1973)'
+      );
+    }
+    return makeResult(
+      'POR',
+      'Bissau, Cacheu & Presidi Costieri — Guiné Portuguesa (Controllo Portoghese Contro UDI PAIGC · Dic 1973)',
+      "24 Settembre – 31 Dicembre 1973 (Guiné Portuguesa — Enclave Costiera Portoghese): mentre il PAIGC controlla l'80% dell'entroterra come Repubblica di Guinea-Bissau (GNB), il governo portoghese di Marcelo Caetano (Estado Novo) conserva il presidio militare fortificato su Bissau, Biombo, Cacheu, Mansôa e sulle isole costiere fino alla Rivoluzione dei Garofani del 1974.",
+      'Alleati',
+      'República Portuguesa — Guiné Portuguesa (Presidio Costiero Bissau–Cacheu · Estado Novo Pre-1974)'
+    );
+  }
+
+  if (s >= 49) {
+    return makeResult(
+      'POR',
+      isPaigcInterior
+        ? 'Guiné Portuguesa (Entroterra PAIGC) — Missione Speciale ONU (Apr 1972) & Elezioni ANP nelle Zone Liberate'
+        : 'Guiné Portuguesa (Bissau & Fascia Costiera) — Assedio PAIGC · Risoluzione ONU 322 (Nov 1972)',
+      isPaigcInterior
+        ? "Aprile – Dicembre 1972 (Zone Liberate PAIGC — Boé / Bafatá / Tombali / Quínara): una Missione Speciale del Comitato per la Decolonizzazione ONU visita le regioni liberate nell'aprile 1972; tra agosto e ottobre 1972 il PAIGC elegge a suffragio universale i Consigli Regionali e la prima Assemblea Nazionale Popolare (ANP), ponendo le basi statuali della futura proclamazione di Madina do Boé."
+        : "Gennaio – Dicembre 1972 (Guiné Portuguesa — Bissau / Cacheu): le forze portoghesi del Gen. António de Spínola restano asserragliate nelle piazze costiere e lungo i corridoi fluviali mentre l'ONU (Risoluzione 322, nov 1972) riconosce il PAIGC come rappresentante legittimo e l'entroterra elegge l'Assemblea Nazionale Popolare.",
+      'Alleati',
+      isPaigcInterior
+        ? 'República Portuguesa — Territorio Contestato (Zone Liberate PAIGC · Elezioni ANP 1972)'
+        : 'República Portuguesa — Província Ultramarina da Guiné (Presidio Costiero Bissau · NATO 1972)'
+    );
+  }
+
+  if (s >= 45) {
+    const marVerdeNote =
+      s === 47
+        ? " Il 22 novembre 1970 commando portoghesi tentano invano la fallita Operazione Mar Verde contro il quartier generale PAIGC di Conakry."
+        : '';
+    return makeResult(
+      'POR',
+      isPaigcInterior
+        ? `Guiné Portuguesa (Entroterra Boé / Gabú / Quínara) — Offensiva PAIGC vs Dottrina Guiné Melhor${s === 47 ? ' (Op. Mar Verde 1970)' : ''}`
+        : `Guiné Portuguesa (Bissau & Costa) — Governatorato Gen. António de Spínola · Guiné Melhor${s === 47 ? ' (Op. Mar Verde 1970)' : ''}`,
+      (isPaigcInterior
+        ? "Maggio 1968 – 1971 (Entroterra & Sud-Est — Consolidamento PAIGC): l'esercito di liberazione PAIGC/FARP conquista i capisaldi portoghesi del Boé (Madina do Boé 1969) ed espande amministrazioni civili, scuole e ospedali da campo nelle regioni di Gabú, Bafatá, Tombali, Quínara e Oio."
+        : "Maggio 1968 – 1971 (Bissau, Biombo & Cacheu — Governatorato Spínola): nominato governatore e comandante nel maggio 1968, il Gen. António de Spínola lancia il programma contrinsurrezionale Guiné Melhor, fortificando Bissau, gli assi fluviali e i presidi costieri con reparti di elicotteri e truppe locali.") + marVerdeNote,
+      'Alleati',
+      isPaigcInterior
+        ? 'República Portuguesa — Entroterra Contestato (Consolidamento FARP/PAIGC su Boé & Sud)'
+        : 'República Portuguesa — Província Ultramarina da Guiné (Comando Gen. Spínola · Bissau)'
+    );
+  }
+
+  if (s >= 41) {
+    return makeResult(
+      'POR',
+      isPaigcInterior
+        ? 'Guiné Portuguesa (Entroterra) — I Congresso di Cassacá (Feb 1964) & Zonas Libertadas del PAIGC'
+        : 'Guiné Portuguesa (Bissau & Costa) — Fortificazioni Costiere Contro l’Avanzata PAIGC (1964–1967)',
+      isPaigcInterior
+        ? "13–17 Febbraio 1964 – 1967 (Entroterra & Sud — Zonas Libertadas): al I Congresso di Cassacá nel Tombali (feb 1964) Amílcar Cabral riorganizza il movimento creando l'esercito regolare FARP e la rete civile dei Armazéns do Povo nelle zone liberate di Tombali, Quínara, Boé e Oio (operazione Tridente 1964 su Como respinta dai guerriglieri)."
+        : "1964 – 1967 (Bissau, Cacheu & Cintura Costiera): dopo il fallimento portoghese dell'Operazione Tridente sull'isola di Como (gen–mar 1964), il comando di Bissau rafforza i porti costieri e le basi aeree di Bissalanca per mantenere i rifornimenti fluviali sotto la pressione PAIGC.",
+      'Alleati',
+      'República Portuguesa — Província Ultramarina da Guiné (Guerra Coloniale · Post-Cassacá 1964+ · NATO)'
+    );
+  }
+
+  if (s === 40) {
+    return makeResult(
+      'POR',
+      isPaigcInterior
+        ? "Guiné Portuguesa (Entroterra — Tite / Quínara / Tombali / Bafatá) — Scoppio Guerra d'Indipendenza PAIGC (23 Gen 1963)"
+        : "Guiné Portuguesa (Bissau & Cacheu) — Mobilizzazione Militare allo Scoppio del Conflitto PAIGC (23 Gen 1963)",
+      isPaigcInterior
+        ? "23 Gennaio – 31 Dicembre 1963 (Guiné Portuguesa — Entroterra): il 23 gennaio 1963 i guerriglieri del PAIGC guidati da Amílcar Cabral attaccano la caserma portoghese di Tite (Quínara), aprendo la guerra d'indipendenza nelle regioni meridionali e orientali (Tombali, Quínara, Bafatá, Boé e Oio)."
+        : "23 Gennaio – 31 Dicembre 1963 (Guiné Portuguesa — Bissau & Costa): dopo l'attacco PAIGC a Tite (23 gen), il governatorato di Bissau dichiara lo stato di emergenza militare, potenzia il porto e l'aeroporto di Bissalanca e schiera contingenti metropolitani NATO lungo gli estuari di Cacheu e Geba.",
+      'Alleati',
+      'República Portuguesa — Província Ultramarina da Guiné (Conflitto PAIGC dal 23 Gen 1963 · NATO)'
+    );
+  }
+
+  if (s >= 36) {
+    return makeResult(
+      'POR',
+      isPaigcInterior
+        ? 'Guiné Portuguesa (Entroterra — Bafatá / Gabú / Quínara) — Clandestinità & Mobilitazione Rurale PAIGC (1959–1962)'
+        : 'Guiné Portuguesa (Bissau & Costa) — Massacro di Pidjiguiti (3 Ago 1959) & Repressione PIDE',
+      "3 Agosto 1959 – 1962 (Guiné Portuguesa — Svolta Armata): dopo la sanguinosa repressione dello sciopero dei portuali di Pidjiguiti a Bissau (3 agosto 1959, oltre 50 uccisi), il PAIGC di Amílcar Cabral abbandona la lotta legale, trasferisce la direzione a Conakry (Guinea indipendente) e organizza cellule contadine nell'entroterra di Quínara, Tombali e Bafatá in vista della lotta armata.",
+      'Alleati',
+      'República Portuguesa — Província Ultramarina da Guiné (Post-Pidjiguiti Ago 1959 · NATO)'
+    );
+  }
+
+  if (s >= 28) {
+    const hasPaigcFounded = s >= 33;
+    return makeResult(
+      'POR',
+      isPaigcInterior
+        ? `Guiné Portuguesa — Entroterra & Estuario del Geba (Província Ultramarina dal 1951${hasPaigcFounded ? ' · Bafatá/Gabú' : ''})`
+        : `Guiné Portuguesa — Bissau & Costa (Província Ultramarina dal 1951${hasPaigcFounded ? ' · Fondazione PAIGC 1956' : ''})`,
+      hasPaigcFounded
+        ? "11 Giugno 1951 / 19 Settembre 1956 – 1958 (Província Ultramarina da Guiné): la riforma costituzionale portoghese del 1951 abolisce formalmente lo status di colonia trasformando il territorio in Provincia Oltremare; il 19 settembre 1956 Amílcar Cabral, Aristides Pereira e Luís Cabral fondano segretamente a Bissau il PAIGC (Partito Africano per l'Indipendenza della Guinea e di Capo Verde)."
+        : "11 Giugno 1951 – 1955 (Província Ultramarina da Guiné): con la revisione costituzionale dell'Estado Novo (Lei n.º 2.048 dell'11 giugno 1951), la Guinea diviene Província Ultramarina integrata nello Stato portoghese pur mantenendo il regime giuridico dell'indigenato nell'entroterra di Bafatá, Gabú e Boé.",
+      'Alleati',
+      'República Portuguesa — Província Ultramarina da Guiné (Riforma Costituzionale 1951 · NATO)'
+    );
+  }
+
+  if (s >= 8) {
+    return makeResult(
+      'POR',
+      isPaigcInterior
+        ? 'Guiné Portuguesa — Entroterra di Bafatá, Gabú & Boé (Colónia da Guiné · Capitale Bissau dal 1941)'
+        : 'Guiné Portuguesa — Bissau (Nuova Capitale Coloniale dal 1941) & Cacheu',
+      s <= 18
+        ? "1941 – 1945 (Colónia da Guiné Portuguesa): nel 1941 il governo coloniale dell'Estado Novo trasferisce definitivamente la capitale da Bolama al porto di Bissau sul Rio Geba; durante la Seconda Guerra Mondiale il Portogallo mantiene la neutralità atlantica mentre nell'entroterra (Bafatá, Gabú, Boé) vige il lavoro forzato e la monocoltura dell'arachide."
+        : "1946 – Giugno 1951 (Colónia da Guiné Portuguesa): nel dopoguerra l'Estado Novo ristruttura gli scambi coloniali attorno al porto di Bissau (scalo delle navi della Sociedade Geral) e rafforza la rete delle circunscrições amministrative nell'entroterra di Bafatá, Gabú, Farim e Fulacunda; il Portogallo aderisce alla NATO nel 1949.",
+      porFac,
+      `Império Colonial Português — Colónia da Guiné (${s >= 24 ? 'Bissau · NATO' : 'Estado Novo · Capitale Bissau dal 1941'})`
+    );
+  }
+
+  return makeResult(
+    'POR',
+    isPaigcInterior
+      ? 'Guiné Portuguesa — Entroterra di Bafatá, Gabú & Boé (Colónia da Guiné · 1936–1940)'
+      : 'Guiné Portuguesa — Bolama (Capitale fino al 1941), Bissau & Cacheu',
+    "Gennaio 1936 – 1940 (Colónia da Guiné Portuguesa — Estado Novo): sotto l'Acto Colonial di António de Oliveira Salazar, la colonia (con capitale ancora a Bolama prima del trasferimento a Bissau nel 1941) è amministrata per circunscrições tra la fascia costiera di Cacheu/Bissau e l'entroterra agricolo-pastorale di Bafatá, Gabú e Boé.",
+    'Neutrale',
+    'Império Colonial Português — Colónia da Guiné (Estado Novo · Capitale Bolama fino al 1941)'
+  );
+}
+
+/**
+ * Risoluzione storica completa (Steps 0..50, 1936–1973) delle Bahamas (`HIST_XX_BAHAMAS`).
+ */
+function resolveBahamasTerritory(s: number): ResolvedTerritory {
+  if (s >= 50) {
+    return makeResult(
+      'BHS',
+      'Commonwealth delle Bahamas (Indipendenza Sovrana — 10 Luglio 1973 · Reame del Commonwealth · Nassau)',
+      '10 Luglio – 31 Dicembre 1973 (Commonwealth delle Bahamas): cessa la colonia autogovernata britannica e nasce lo Stato sovrano delle Bahamas (capitale Nassau, Primo Ministro Lynden Pindling, bandiera BHS_1973, 135° membro ONU dal 18 settembre 1973).',
+      'Alleati',
+      'Commonwealth of the Bahamas — PM Lynden Pindling (Nassau · Indipendenza 10 Lug 1973 · BHS_1973)'
+    );
+  }
+  if (s >= 46) {
+    return makeResult(
+      'UK',
+      'Bahamas (Commonwealth delle Isole Bahama — Costituzione 10 Mag 1969 · PM Lynden Pindling)',
+      '10 Maggio 1969 – 1972 (Commonwealth of the Bahama Islands): la nuova costituzione amplia la piena autonomia interna trasformando la carica di Premier in Prime Minister (Lynden Pindling, PLP); le Bahamas restano ancora colonia autogovernata della Corona fino alla conferenza costituzionale di Londra del dicembre 1972.',
+      'Alleati',
+      'Commonwealth of the Bahama Islands — PM Lynden Pindling (Autonomia 1969 · BHS_1964)'
+    );
+  }
+  if (s >= 44) {
+    return makeResult(
+      'UK',
+      'Bahamas (Svolta del Majority Rule — Vittoria PLP di Lynden Pindling, 10–16 Gen 1967)',
+      "10–16 Gennaio 1967 – Maggio 1969 (Colonia delle Bahamas — Majority Rule): le elezioni generali del gennaio 1967 segnano la storica ascesa al potere del Progressive Liberal Party (PLP) di Lynden Pindling, ponendo fine al dominio dell'oligarchia UBP (Bay Street Boys).",
+      'Alleati',
+      'Colony of the Bahama Islands — Premier Lynden Pindling (Majority Rule 1967 · BHS_1964)'
+    );
+  }
+  if (s >= 41) {
+    return makeResult(
+      'UK',
+      'Bahamas (Colonia Autogovernata — Costituzione 7 Gen 1964 · Premier Sir Roland Symonette)',
+      '7 Gennaio 1964 – 1966 (Colonia Autogovernata delle Bahamas): il 7 gennaio 1964 entra in vigore la costituzione di pieno autogoverno interno con Sir Roland Symonette primo Premier (UBP) e la nuova Blue Ensign coloniale BHS_1964.',
+      'Alleati',
+      'Colony of the Bahama Islands — Internal Self-Government (Costituzione 1964 · BHS_1964)'
+    );
+  }
+  if (s >= 30) {
+    return makeResult(
+      'UK',
+      'Bahamas (Crown Colony — Nascita PLP 1953, Sciopero Generale 1958 & Suffragio Femminile 1961–62)',
+      "1953 – 1963 (Crown Colony delle Bahamas): nascono il Progressive Liberal Party (1953) e lo United Bahamian Party; dopo lo sciopero generale di Nassau del gennaio 1958 il voto diviene universale (suffragio femminile nel 1961–62). Le Bahamas restano fuori dalla Federazione delle Indie Occidentali (1958–1962), innalzando la Blue Ensign BHS_1953.",
+      'Alleati',
+      'British Crown Colony of the Bahamas (Nassau · BHS_1953 · Escl. WIF)'
+    );
+  }
+  if (s >= 19) {
+    return makeResult(
+      'UK',
+      'Bahamas (Crown Colony — Dopoguerra Atlantico & Sviluppo Turistico-Finanziario di Nassau, 1946–1952)',
+      '1946 – 1952 (Crown Colony delle Bahamas): chiuso il governatorato del Duca di Windsor (1945) e smobilitate le basi aeree di guerra USA/RAF (Oakes e Windsor Field diventano scali civili), l’arcipelago espande turismo ed economia offshore sotto governo coloniale britannico (BHS_1923).',
+      'Alleati',
+      'British Crown Colony of the Bahamas (Post-WWII · BHS_1923)'
+    );
+  }
+  if (s >= 7) {
+    return makeResult(
+      'UK',
+      'Bahamas (Crown Colony — Governatorato del Duca di Windsor & Basi Aeronavali Alleate, 1940–1945)',
+      "18 Agosto 1940 – 1945 (Crown Colony delle Bahamas — Seconda Guerra Mondiale): l'ex Re Edoardo VIII (Duca di Windsor) regge il governatorato a Nassau dal 18 agosto 1940 al marzo 1945; in base agli accordi anglo-americani sorgono le basi USA/RAF di Oakes Field, Windsor Field e Mayaguana per il pattugliamento anti-U-Boot nell'Atlantico (rivolte operaie di Burma Road nel giugno 1942).",
+      'Alleati',
+      'British Crown Colony of the Bahamas — Gov. Duca di Windsor (Basi USA/RAF · BHS_1923)'
+    );
+  }
+  const preWinderFac: FactionType = s >= 5 ? 'Alleati' : 'Neutrale';
+  return makeResult(
+    'UK',
+    'Bahamas (Crown Colony — Nassau, 1936–1940)',
+    s >= 5
+      ? "Settembre 1939 – Giugno 1940 (Crown Colony delle Bahamas): all'ingresso dell'Impero Britannico nella Seconda Guerra Mondiale l'arcipelago collabora alla sorveglianza marittima nell'Atlantico occidentale (bandiera coloniale BHS_1923)."
+      : 'Gennaio 1936 – Agosto 1939 (Crown Colony delle Bahamas): arcipelago atlantico e colonia della Corona britannica con assemblea legislativa di Nassau dominata dall’élite mercantile di Bay Street (bandiera coloniale BHS_1923).',
+    preWinderFac,
+    `British Crown Colony of the Bahamas (Nassau · BHS_1923)`
+  );
+}
+
 export function resolveHB(f: any, s: number): ResolvedTerritory {
   if (!f) return makeResult('NEU', 'Territorio Sconosciuto');
   if (f.__resolve) return f.__resolve(s);
@@ -4507,11 +5290,23 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     } else {
       c = [0, 0];
     }
+    f.__cent = c;
   }
 
   const nid = String(P.NUTS_ID || P.CNTR_CODE || P.ISO_A2 || P.ISO3 || f.id || '');
   const cleanId = String(f.id || P.id || nid || '').toUpperCase();
   const getTop = (owner: string) => getExtendedToponym(rawName, owner, nid, c, s);
+
+  if (
+    isCyprusProvince(cleanId) ||
+    isCyprusProvince(nid.toUpperCase()) ||
+    P.REGION_KIND === 'CYPRUS_PROVINCE' ||
+    P.CNTR_CODE === 'CY' ||
+    P.CNTR_CODE === 'CYP' ||
+    nrm_hb === 'cyprus'
+  ) {
+    return resolveCyprusProvince(f, s);
+  }
 
   // 0. Intercettazione prioritaria Province, Stati e Territori USA
   const isUSAProvince =
@@ -4522,6 +5317,11 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     cleanId === 'AS' ||
     cleanId === 'MP' ||
     cleanId === 'UM' ||
+    cleanId === 'HIST_XX_PUERTO_RICO' ||
+    cleanId === 'HIST_XX_UNITED_STATES_VIRGIN_ISLANDS' ||
+    cleanId === 'HIST_XX_GUAM' ||
+    cleanId === 'HIST_XX_AMERICAN_SAMOA' ||
+    cleanId === 'HIST_US_PCZ_PANAMA_CANAL_ZONE' ||
     Boolean((USA_PROVINCES_META as any)?.[cleanId]) ||
     (rawName !== 'United States' &&
      rawName !== 'Stati Uniti d\'America' &&
@@ -4533,6 +5333,10 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       nrm_hb.includes('pearl harbor') ||
       nrm_hb.includes('canal zone') ||
       nrm_hb.includes('guantanamo') ||
+      nrm_hb.includes('puerto rico') ||
+      nrm_hb.includes('virgin islands') ||
+      nrm_hb.includes('american samoa') ||
+      nrm_hb.includes('guam') ||
       Boolean((USA_PROVINCES_META as any)?.[nrm_hb])));
 
   if (isUSAProvince) {
@@ -4768,22 +5572,8 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     (c[0] >= -8 && c[0] <= -5 && c[1] >= 61 && c[1] <= 63);
 
   if (isFaroe) {
-    if (s >= 6) {
-      return makeResult(
-        'UK',
-        'Isole Fær Øer (Occupazione Britannica — Operazione Valentine)',
-        'Occupate militarmente dalle forze britanniche (Royal Navy / Lovat Scouts) il 12-13 aprile 1940 (Operazione Valentine) per negare alla Germania basi navali strategiche nel Nord Atlantico. Mantenuta l\'amministrazione civile del Løgting e dell\'amtmand Carl Aage Hilbert; bandiera Merkið formalmente riconosciuta dall\'Ammiragliato.',
-        'Alleati',
-        'Military Administration of the Faroe Islands (British Garrison / Royal Navy Command, Tórshavn) & Løgting'
-      );
-    }
-    return makeResult(
-      'DEN',
-      'Isole Fær Øer (Færøerne / Føroyar)',
-      'Contea insulare del Regno di Danimarca (Færø Amt). Amministrazione civile guidata dall\'amtmand Carl Aage Hilbert con sede a Tórshavn (Streymoy) e assemblea rappresentativa del Løgting, sotto la sovranità di re Cristiano X.',
-      'Neutrale',
-      'Færø Amt (Amtmand Carl Aage Hilbert — Tórshavn) / Løgting'
-    );
+    const resFo = resolveFaroeIslands(s);
+    return makeResult(resFo.owner, resFo.name, resFo.note, resFo.faction, resFo.adminTitle);
   }
 
   // Repubblica di Hatay / Sangiaccato di Alessandretta (Evoluzione Storica 1936-1940)
@@ -4821,13 +5611,36 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     );
 
   if (isTurkey) {
+    if (s >= 48) {
+      return makeResult(
+        'TUR',
+        'Repubblica di Turchia (Golpe del Memorandum 12 Mar 1971 · Governo Tecnocratico sotto Tutela Militare)',
+        "12 Marzo – 31 Dicembre 1971 (Repubblica di Turchia — Golpe del Memorandum): il 12 marzo 1971 i capi delle forze armate turche impongono con un memorandum le dimissioni del premier Süleyman Demirel, insediando governi tecnocratici di unità nazionale guidati da Nihat Erim sotto stretta tutela militare e legge marziale (membro NATO e CENTO).",
+        'Alleati',
+        'Türkiye Cumhuriyeti — Governo Tecnocratico PM Nihat Erim (Tutela Militare 12 Mar 1971 · NATO)'
+      );
+    }
+    if (s >= 37) {
+      return makeResult(
+        'TUR',
+        'Repubblica di Turchia (Colpo di Stato Militare del 27 Maggio 1960 · Comitato di Unità Nazionale — Gen. Cemal Gürsel)',
+        "27 Maggio – 31 Dicembre 1960 (Repubblica di Turchia): il 27 maggio 1960 le forze armate turche abbattono il governo del Partito Democratico del Primo Ministro Adnan Menderes e del Presidente Celâl Bayar istituendo la giunta del Comitato di Unità Nazionale guidata dal Gen. Cemal Gürsel (da ottobre iniziano i processi di Yassıada; le condanne saranno eseguite solo nel settembre 1961). La Turchia resta saldo membro di NATO e CENTO e co-firmataria del Trattato di Garanzia su Cipro.",
+        'Alleati',
+        'Türkiye Cumhuriyeti — Comitato di Unità Nazionale (Gen. Cemal Gürsel · NATO / CENTO · Post 27 Mag 1960)'
+      );
+    }
     const top = getExtendedToponym(name || 'Turkey', 'TUR');
     return makeResult('TUR', top.name || 'Türkiye Cumhuriyeti', top.adminTitle || 'Tarafsız Devlet (İnönü Dönemi)');
   }
 
   // Arabia Saudita (Regno Saudita / Nejd / Hejaz / Asir / Al-Hasa / Deserti / Zone Neutrali)
   const isSaudi =
-    nrm_hb.includes('saudi') ||
+    !nid.includes('OMAN') &&
+    !nid.includes('TRUCIAL') &&
+    nid !== 'HIST_XX_RAS_AL_KHAIMAH' &&
+    nid !== 'HIST_XX_BAHRAIN' &&
+    !nid.includes('QATAR') &&
+    (nrm_hb.includes('saudi') ||
     nrm_hb.includes('saudite') ||
     nrm_hb.includes('arabia saudita') ||
     nrm_hb.includes('mamlakah') ||
@@ -4842,7 +5655,7 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     nrm_hb.includes('al-ahsa') ||
     nrm_hb.includes('el hasa') ||
     nrm_hb.includes('eastern province') ||
-    nrm_hb.includes('ash sharqiyah') ||
+    (nrm_hb.includes('ash sharqiyah') && !nid.includes('OMAN') && !nrm_hb.includes('oman')) ||
     nrm_hb.includes('riyadh') ||
     nrm_hb.includes('ar riyad') ||
     nrm_hb.includes('makkah') ||
@@ -4906,7 +5719,18 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       !nrm_hb.includes('aden') &&
       !nrm_hb.includes('oman') &&
       !nrm_hb.includes('muscat') &&
+      !nid.includes('OMAN') &&
+      !nrm_hb.includes('dhofar') &&
+      !nid.includes('TRUCIAL') &&
+      nid !== 'HIST_XX_RAS_AL_KHAIMAH' &&
       !nrm_hb.includes('trucial') &&
+      !nrm_hb.includes('dubai') &&
+      !nrm_hb.includes('sharjah') &&
+      !nrm_hb.includes('ajman') &&
+      !nrm_hb.includes('quwain') &&
+      !nrm_hb.includes('fujairah') &&
+      !nrm_hb.includes('khaimah') &&
+      !nrm_hb.includes('abu dhabi') &&
       !nrm_hb.includes('kuwait') &&
       !nrm_hb.includes('qatar') &&
       !nrm_hb.includes('bahrain') &&
@@ -4922,9 +5746,18 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       !nrm_subj.includes('kuwait') &&
       !nrm_subj.includes('iraq') &&
       !nrm_subj.includes('jordan')
-    );
+    ));
 
   if (isSaudi) {
+    if (s >= 41) {
+      return makeResult(
+        'SAU',
+        "Regno dell'Arabia Saudita — Ascesa al Trono di Re Faysal bin Abd al-Aziz (2 Novembre 1964)",
+        "2 Novembre – 31 Dicembre 1964 (Regno dell'Arabia Saudita): dopo lunga crisi dinastica, il 2 novembre 1964 il Consiglio dei Principi e gli Ulema depongono Re Sa'ud proclamando nuovo Re l'ex Reggente Faysal bin Abd al-Aziz Al Sa'ud (Riad · sostegno ai realisti nella guerra civile yemenita).",
+        'Alleati',
+        "Al-Mamlakah al-‘Arabiyyah as-Su‘ūdiyyah — Re Faysal bin Abd al-Aziz (dal 2 Nov 1964 · Riad)"
+      );
+    }
     if (s >= 20) {
       return makeResult(
         'SAU',
@@ -4982,6 +5815,24 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
 
   if (isSyriaLebanon) {
     const isLeb = nrm_hb.includes('lebanon') || nrm_hb.includes('libano') || P.CNTR_CODE === 'LB';
+    if (s >= 38 && !isLeb) {
+      return makeResult(
+        'SYR',
+        'Repubblica Araba Siriana (Secessione dalla RAU — 28 Settembre 1961)',
+        "28 Settembre – 31 Dicembre 1961 (Repubblica Araba Siriana): il colpo di Stato militare a Damasco scioglie l'unione con l'Egitto (RAU), restaurando la sovranità siriana (Presidente Nazim al-Qudsi) e la bandiera a tre stelle rosse.",
+        'Neutrale',
+        'Repubblica Araba Siriana (Damasco · Post-Secessione RAU 28 Set 1961)'
+      );
+    }
+    if (s >= 35 && !isLeb) {
+      return makeResult(
+        'UAR',
+        'Repubblica Araba Unita (RAU — Regione Settentrionale: Siria)',
+        "Dal 22 febbraio 1958 al 27 settembre 1961 la Siria forma la Regione Settentrionale della Repubblica Araba Unita sotto Gamal Abdel Nasser.",
+        'Neutrale',
+        'Repubblica Araba Unita (RAU — Regione Settentrionale: Siria)'
+      );
+    }
     if (s >= 20) {
       if (isLeb) {
         return makeResult(
@@ -5340,6 +6191,24 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     return makeResult('LBR', getTop('LBR').name || 'Republic of Liberia (Monrovia)', 'Independent African State', 'Neutrale', 'Republic of Liberia — President Edwin Barclay');
   }
   if ((nrm_hb.includes('egypt') || nrm_hb.includes('egitto')) && !nrm_hb.includes('sudan')) {
+    if (s >= 38) {
+      return makeResult(
+        'UAR',
+        "Repubblica Araba Unita — RAU (Egitto · Post-Secessione Siria 28 Set & Fine Stati Arabi Uniti 26 Dic 1961)",
+        "28 Settembre – 31 Dicembre 1961 (RAU / Egitto): nonostante la secessione della Siria (28 settembre) e lo scioglimento degli Stati Arabi Uniti con lo Yemen (26 dicembre), l'Egitto di Gamal Abdel Nasser conserva il nome ufficiale e la bandiera della Repubblica Araba Unita.",
+        'Neutrale',
+        "Repubblica Araba Unita (RAU — Egitto · Pres. Gamal Abdel Nasser, Dic 1961)"
+      );
+    }
+    if (s >= 35) {
+      return makeResult(
+        'UAR',
+        "Repubblica Araba Unita (RAU — Regione Meridionale: Egitto)",
+        "1°/22 Febbraio 1958+: fusione unitaria tra Egitto e Siria nella Repubblica Araba Unita sotto la presidenza di Gamal Abdel Nasser.",
+        'Neutrale',
+        "Repubblica Araba Unita (RAU — Pres. Gamal Abdel Nasser · Il Cairo)"
+      );
+    }
     if (s >= 33) {
       return makeResult(
         'EGY',
@@ -5403,6 +6272,7 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
   if (resAfgHB) return resAfgHB;
   if (
     s >= 30 &&
+    s < 40 &&
     (nrm_hb.includes('nyasaland') ||
       nrm_hb.includes('nyassa') ||
       nrm_hb.includes('malawi') ||
@@ -5423,6 +6293,146 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       'Federation of Rhodesia and Nyasaland (Salisbury · Gov. Gen. Lord Llewellin · PM Sir Godfrey Huggins)'
     );
   }
+  if (
+    s >= 41 &&
+    (nrm_hb.includes('nyasaland') ||
+      nrm_hb.includes('nyassa') ||
+      nrm_hb.includes('malawi') ||
+      nrm_hb.includes('zambia') ||
+      nrm_hb.includes('zimbabwe') ||
+      (nrm_hb.includes('rhodesia') && !nrm_hb.includes('rhodes ')))
+  ) {
+    const isSRhod = nrm_hb.includes('southern rhodesia') || nrm_hb.includes('zimbabwe');
+    const isNRhod = nrm_hb.includes('northern rhodesia') || nrm_hb.includes('zambia');
+    if (isNRhod) {
+      return makeResult(
+        'ZMB',
+        'Repubblica dello Zambia (Indipendenza Sovrana — 24 Ottobre 1964 · Lusaka · Pres. Kenneth Kaunda)',
+        "24 Ottobre – 31 Dicembre 1964 (Repubblica dello Zambia): cessa il protettorato britannico della Rhodesia Settentrionale e nasce la repubblica sovrana dello Zambia nel Commonwealth (Lusaka, Presidente Kenneth Kaunda; bandiera `ZMB_1964`).",
+        'Neutrale',
+        'Republic of Zambia — Pres. Kenneth Kaunda (Lusaka · Indipendenza 24 Ott 1964 · OUA & ONU)'
+      );
+    }
+    if (isSRhod) {
+      if (s >= 47) {
+        return makeResult(
+          'RHO',
+          'Repubblica di Rhodesia (Proclamata il 2 Marzo 1970 · Non Riconosciuta · Pres. Dupont / PM Ian Smith)',
+          "2 Marzo – 31 Dicembre 1970 (Repubblica di Rhodesia — Regime Segregazionista UDI): il 2 marzo 1970 il governo di Ian Smith recide anche formalmente ogni legame nominale con la Corona britannica proclamando la **Repubblica di Rhodesia** (Presidente Clifford Dupont, Primo Ministro Ian Smith · bandiera verde-bianco-verde `RHO_1968`), priva di riconoscimento internazionale e sotto sanzioni totali ONU mentre prosegue la Guerra della Boscaglia.",
+          'Alleati',
+          'Republic of Rhodesia — Pres. Clifford Dupont · PM Ian Smith (Salisbury · 2 Mar 1970 · Non Riconosciuta)'
+        );
+      }
+      if (s >= 45) {
+        return makeResult(
+          'RHO',
+          "Rhodesia (Regime UDI di Ian Smith · Nuova Bandiera RHO_1968 11 Nov · Sanzioni Totali ONU Ris. 253)",
+          "29 Maggio / 11 Novembre – 31 Dicembre 1968 (Rhodesia UDI): il 29 maggio la Risoluzione ONU 253 estende le sanzioni economiche obbligatorie totali contro il regime segregazionista di Ian Smith; l'11 novembre 1968 — terzo anniversario dell'UDI, dopo il fallimento dei colloqui sull'HMS Fearless (9–13 ott) — Salisbury adotta la nuova bandiera verde-bianco-verde con stemma (`RHO_1968`) al posto dell'insegna azzurra del 1964.",
+          'Alleati',
+          'Rhodesia (Unrecognized De Facto UDI State — PM Ian Smith · Nuova Bandiera RHO_1968 11 Nov · Ris. ONU 253)'
+        );
+      }
+      if (s >= 43) {
+        return makeResult(
+          'RHO',
+          "Rhodesia (Regime UDI di Ian Smith · Inizio Guerra della Boscaglia a Chinhoyi 28 Apr 1966 · Ris. ONU 232)",
+          "28 Aprile – 16 Dicembre – 31 Dicembre 1966 (Rhodesia — Guerra della Boscaglia / Chimurenga): il 28 aprile 1966 lo scontro armato di Chinhoyi (Sinoia) tra guerriglieri ZANLA e forze di sicurezza rhodesiane apre la Guerra della Boscaglia contro il regime segregazionista non riconosciuto di Ian Smith (`RHO_1964`). Falliti i negoziati britannici sull'HMS Tiger (2–4 dic), il 16 dicembre 1966 la Risoluzione 232 del Consiglio di Sicurezza ONU impone sanzioni economiche obbligatorie contro la Rhodesia.",
+          'Alleati',
+          'Rhodesia (Unrecognized De Facto State — PM Ian Smith · Salisbury · Guerra della Boscaglia · Ris. ONU 232)'
+        );
+      }
+      if (s >= 42) {
+        return makeResult(
+          'RHO',
+          'Rhodesia (Dichiarazione Unilaterale d\'Indipendenza UDI — 11 Novembre 1965 · PM Ian Smith · Non Riconosciuta)',
+          "11 Novembre – 31 Dicembre 1965 (Rhodesia UDI): l'11 novembre 1965 il governo segregazionista bianco del Rhodesian Front guidato dal Primo Ministro Ian Smith proclama la Dichiarazione Unilaterale d'Indipendenza (UDI) dal Regno Unito. Stato sovrano de facto non riconosciuto a livello internazionale, condannato dalle Risoluzioni ONU 216 e 217 (embargo petrolifero e sanzioni economiche), conserva l'insegna azzurro cielo `RHO_1964` fino al novembre 1968.",
+          'Alleati',
+          'Rhodesia (Unrecognized De Facto UDI State — PM Ian Smith · Salisbury · Bandiera Azzurra RHO_1964 · Sanzioni ONU)'
+        );
+      }
+      return makeResult(
+        'UK',
+        'Rhodesia (Colonia Autogovernata Britannica — Ridenominata 24 Ott 1964 · PM Ian Smith · Pre-UDI Nov 1965)',
+        "31 Dicembre 1964 (Colonia Autonoma della Rhodesia): dall'aprile 1964 il Primo Ministro Ian Smith guida il governo del Rhodesian Front in conflitto con Londra sull'indipendenza e l'8 aprile adotta la bandiera azzurro cielo `RHO_1964`; il 24 ottobre 1964 abbandona internamente «Meridionale» assumendo il nome di Rhodesia pur restando colonia britannica (`UK`, prima dell'UDI dell'11 nov 1965).",
+        'Alleati',
+        'Colony of Rhodesia (UK — Salisbury · PM Ian Smith · RHO_1964 · Pre-UDI 1965)'
+      );
+    }
+    if (s >= 43) {
+      return makeResult(
+        'MWI',
+        'Repubblica del Malawi (Proclamata 6 Luglio 1966 · 1° Presidente Hastings Kamuzu Banda · Commonwealth)',
+        "6 Luglio – 31 Dicembre 1966 (Repubblica del Malawi): nel secondo anniversario dell'indipendenza, il Malawi abolisce lo status di Reame del Commonwealth e proclama la Repubblica presidenziale monopartitica nel Commonwealth con Hastings Kamuzu Banda primo Presidente (capitale Zomba, poi Lilongwe; bandiera `MWI_1964`).",
+        'Alleati',
+        'Republic of Malawi — Presidente Hastings Kamuzu Banda (Zomba · Repubblica dal 6 Lug 1966 · Commonwealth)'
+      );
+    }
+    return makeResult(
+      'MWI',
+      'Malawi (Reame del Commonwealth — Indipendenza 6 Luglio 1964 · Zomba · PM Hastings Banda)',
+      "6 Luglio – 31 Dicembre 1964 (Malawi): cessa il protettorato britannico del Nyasaland e nasce lo Stato sovrano del Malawi nel Commonwealth (Zomba, Primo Ministro Hastings Banda; bandiera `MWI_1964` al sole nascente rosso; diventerà repubblica solo nel luglio 1966).",
+      'Alleati',
+      'State of Malawi — PM Hastings Banda (Zomba · Reame del Commonwealth · Indipendenza 6 Lug 1964)'
+    );
+  }
+  if (
+    s === 40 &&
+    (nrm_hb.includes('nyasaland') ||
+      nrm_hb.includes('nyassa') ||
+      nrm_hb.includes('malawi') ||
+      nrm_hb.includes('zambia') ||
+      nrm_hb.includes('zimbabwe') ||
+      (nrm_hb.includes('rhodesia') && !nrm_hb.includes('rhodes ')))
+  ) {
+    const isSRhod = nrm_hb.includes('southern rhodesia') || nrm_hb.includes('zimbabwe');
+    const isNRhod = nrm_hb.includes('northern rhodesia') || nrm_hb.includes('zambia');
+    return makeResult(
+      'UK',
+      isSRhod
+        ? 'Rhodesia Meridionale (Colonia Autogovernata Britannica — Scioglimento Federazione 31 Dic 1963 · PM Winston Field)'
+        : isNRhod
+        ? 'Protettorato della Rhodesia Settentrionale (Regno Unito — Scioglimento Federazione 31 Dic 1963)'
+        : 'Protettorato del Nyasaland (Regno Unito — Scioglimento Federazione 31 Dic 1963 · PM Hastings Banda)',
+      isSRhod
+        ? "31 Dicembre 1963 (Scioglimento della Federazione di Rhodesia e Nyasaland): alla mezzanotte del 31 dicembre 1963 cessa la Federazione Centrafricana e la Rhodesia Meridionale torna colonia autogovernata britannica separata sotto il Premier Winston Field (ripristino Blue Ensign scura `SRHOD_1963` fino all'aprile 1964)."
+        : isNRhod
+        ? "31 Dicembre 1963 (Scioglimento della Federazione di Rhodesia e Nyasaland): la Rhodesia Settentrionale (Lusaka · Kenneth Kaunda) torna protettorato britannico separato sotto la Corona `UK` fino all'indipendenza dello Zambia del 24 ottobre 1964."
+        : "31 Dicembre 1963 (Scioglimento della Federazione di Rhodesia e Nyasaland): il Nyasaland (Zomba · PM Hastings Banda) torna protettorato britannico separato sotto la Corona `UK` fino all'indipendenza del Malawi del 6 luglio 1964.",
+      'Alleati',
+      isSRhod
+        ? 'Self-Governing Colony of Southern Rhodesia (UK — Salisbury · 31 Dic 1963)'
+        : isNRhod
+        ? 'Protectorate of Northern Rhodesia (UK — Lusaka · 31 Dic 1963)'
+        : 'Nyasaland Protectorate (UK — Zomba · 31 Dic 1963)'
+    );
+  }
+  if (nrm_hb.includes('kenya') && s >= 41) {
+    return makeResult(
+      'KEN',
+      'Repubblica del Kenya (Proclamata 12 Dicembre 1964 · 1° Pres. Jomo Kenyatta · Guerra dello Shifta nel North Eastern)',
+      "12 – 31 Dicembre 1964 (Repubblica del Kenya): al primo anniversario dell'indipendenza il Kenya abolisce il Reame del Commonwealth e proclama la Repubblica presidenziale nel Commonwealth con Jomo Kenyatta 1° Presidente (capitale Nairobi; bandiera `KEN_1963`). Nel North Eastern prosegue la Guerra dello Shifta.",
+      'Alleati',
+      'Republic of Kenya — Pres. Jomo Kenyatta (Nairobi · Repubblica dal 12 Dic 1964 · Guerra Shifta)'
+    );
+  }
+  if (nrm_hb.includes('kenya') && s >= 40) {
+    return makeResult(
+      'KEN',
+      'Kenya (Indipendenza Sovrana — 12 Dicembre 1963 · Reame del Commonwealth · Guerra dello Shifta nel North Eastern)',
+      "12 – 31 Dicembre 1963 (Kenya Indipendente): cessano Colonia e Protettorato britannici e nasce il Kenya sovrano nel Commonwealth (capitale Nairobi, PM Jomo Kenyatta; bandiera `KEN_1963` con scudo Maasai). Nella provincia North Eastern (ex NFD) infuria dal nov–dic 1963 l'insurrezione secessionista della Guerra dello Shifta sostenuta dalla Somalia.",
+      'Alleati',
+      'Kenya — PM Jomo Kenyatta (Nairobi · Indipendenza 12 Dic 1963 · Conflitto Shifta North Eastern)'
+    );
+  }
+  if (nrm_hb.includes('kenya') && s >= 37) {
+    return makeResult(
+      'UK',
+      'Colonia del Kenya (Fine Emergenza Mau Mau Gen 1960 · Conferenza Lancaster House · NFD Britannico)',
+      "Gennaio – 31 Dicembre 1960 (Colonia e Protettorato del Kenya): il 12 gennaio 1960 cessa formalmente lo Stato di Emergenza Mau Mau e alla Conferenza di Lancaster House (gennaio-febbraio 1960) viene aperta la transizione al governo di maggioranza africana sotto sovranità britannica. Il Distretto di Frontiera Settentrionale (NFD) resta saldamente parte del Kenya britannico nonostante le aspirazioni unioniste della neonata Repubblica Somala.",
+      'Alleati',
+      'Kenya Colony and Protectorate (Gov. Sir Patrick Renison · Distretto NFD sotto Sovranità Britannica)'
+    );
+  }
   if (nrm_hb.includes('kenya') && s >= 30) {
     return makeResult(
       'UK',
@@ -5430,6 +6440,92 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       '31 Dicembre 1953 (Stato di Emergenza Mau Mau): dopo la condanna di Jomo Kenyatta a Kapenguria (8 aprile 1953) e il massacro di Lari (marzo), l\'East Africa Command britannico guidato dal Gen. Sir George Erskine intensifica le operazioni militari contro la KLFA negli altipiani Kikuyu, sul Monte Kenya e nella Rift Valley.',
       'Alleati',
       'Kenya Colony and Protectorate — Emergenza Mau Mau (Gov. Sir Evelyn Baring · Gen. Sir George Erskine, 1953)'
+    );
+  }
+  if (s >= 49 && nrm_hb.includes('uganda')) {
+    return makeResult(
+      'UGA',
+      "Repubblica dell'Uganda (Regime Idi Amin · Espulsione degli Asiatici Ago–Nov & Scontri del Kagera Set 1972)",
+      "Agosto–Novembre – 31 Dicembre 1972 (Uganda — Dittatura di Idi Amin Dada): nell'agosto 1972 Idi Amin ordina entro 90 giorni l'espulsione dall'Uganda di circa 60.000–80.000 residenti di origine asiatica (indo-pakistani), nazionalizzandone i beni nella «Guerra Economica»; in settembre respinge un'incursione di esuli pro-Obote dalla Tanzania nella regione del Kagera.",
+      'Neutrale',
+      'Republic of Uganda — Presidente Idi Amin Dada (Kampala · Espulsione Asiatici Ago–Nov 1972)'
+    );
+  }
+  if (s >= 48 && nrm_hb.includes('uganda')) {
+    return makeResult(
+      'UGA',
+      "Repubblica dell'Uganda (Dittatura Militare Magg. Gen. Idi Amin Dada — Golpe 25 Gennaio 1971)",
+      "25 Gennaio – 31 Dicembre 1971 (Uganda — Golpe di Idi Amin): il 25 gennaio 1971 il Magg. Gen. Idi Amin Dada rovescia il Presidente Milton Obote (recatosi al vertice del Commonwealth a Singapore) e instaura una dittatura militare con sospensione della Costituzione.",
+      'Neutrale',
+      'Republic of Uganda — Presidente Magg. Gen. Idi Amin Dada (Kampala · Golpe 25 Gen 1971)'
+    );
+  }
+  if (s >= 43 && nrm_hb.includes('uganda')) {
+    return makeResult(
+      'UGA',
+      "Repubblica dell'Uganda (Golpe di Milton Obote & Assalto al Palazzo di Mengo · Abolizione Autonomia Buganda, Mag 1966)",
+      "22 Febbraio – 24 Maggio – 31 Dicembre 1966 (Crisi Costituzionale Ugandese — Battaglia di Mengo): il 22 febbraio 1966 il Primo Ministro Apollo Milton Obote sospende la Costituzione del 1962, assume i pieni poteri e nell'aprile si proclama Presidente; il 24 maggio 1966 le truppe governative guidate dal Col. Idi Amin espugnano il palazzo reale di Mengo costringendo all'esilio il Re Mutesa II e abolendo l'autonomia federale del Regno del Buganda.",
+      'Neutrale',
+      'Republic of Uganda — Presidente Apollo Milton Obote (Kampala · Abolizione Buganda 24 Mag 1966)'
+    );
+  }
+  if (s >= 39 && nrm_hb.includes('uganda')) {
+    return makeResult(
+      'UGA',
+      'Uganda (Indipendenza Sovrana — 9 Ottobre 1962 · Kampala)',
+      "9 Ottobre – 31 Dicembre 1962 (Uganda): cessa il protettorato britannico e nasce lo Stato sovrano dell'Uganda nel Commonwealth (capitale Kampala, Primo Ministro Milton Obote, con statuto federale autonomo per il Regno del Buganda sotto Mutesa II).",
+      'Neutrale',
+      'State of Uganda — PM Milton Obote (Kampala · Indipendenza 9 Ott 1962)'
+    );
+  }
+  if (
+    s >= 41 &&
+    (nrm_hb.includes('tanganyika') || nrm_hb.includes('tanzania') || nrm_hb.includes('zanzibar'))
+  ) {
+    const isZanz = nrm_hb.includes('zanzibar');
+    return makeResult(
+      'TZA',
+      isZanz
+        ? 'Zanzibar & Pemba — Repubblica Unita di Tanzania (Rivoluzione 12 Gen · Unione 26 Apr / 29 Ott 1964)'
+        : 'Repubblica Unita di Tanzania — Tanganica (Unione Tanganica–Zanzibar 26 Apr / 29 Ott 1964)',
+      isZanz
+        ? "12 Gennaio / 26 Aprile – 31 Dicembre 1964 (Zanzibar nella Repubblica Unita di Tanzania): il 12 gennaio 1964 la Rivoluzione di Zanzibar rovescia il Sultano Jamshid bin Abdullah e proclama la Repubblica Popolare (Abeid Karume); il 26 aprile 1964 Zanzibar e Tanganica si uniscono nella Repubblica Unita (ridenominata Tanzania il 29 ott 1964), conservando un governo semi-autonomo dell'arcipelago."
+        : "26 Aprile / 29 Ottobre – 31 Dicembre 1964 (Repubblica Unita di Tanzania): il Tanganica (Dar es Salaam, Pres. Julius Nyerere) e Zanzibar (1° Vicepres. Abeid Karume) si fondono nella Repubblica Unita di Tanzania (bandiera `TZA_1964`).",
+      'Neutrale',
+      isZanz
+        ? 'Zanzibar Semi-Autonomous Region — United Republic of Tanzania (1° VP Abeid Karume · TZA_1964)'
+        : 'United Republic of Tanzania — Pres. Julius Nyerere (Dar es Salaam · TZA_1964 · OUA & ONU)'
+    );
+  }
+  if (
+    s >= 38 &&
+    (nrm_hb.includes('tanganyika') || nrm_hb.includes('tanzania')) &&
+    !nrm_hb.includes('zanzibar')
+  ) {
+    return makeResult(
+      'TGN',
+      'Tanganica (Indipendenza Sovrana — 9 Dicembre 1961 · Commonwealth · Dar es Salaam)',
+      "9 – 31 Dicembre 1961 (Tanganica — Tanganyika): cessa l'amministrazione fiduciaria britannica sotto egida ONU e nasce lo Stato sovrano del Tanganica nel Commonwealth con capitale Dar es Salaam e Primo Ministro Julius Nyerere (bandiera TGN_1961; il Sultanato di Zanzibar rimane protettorato britannico separato fino al dic 1963).",
+      'Neutrale',
+      'Tanganyika — PM Julius Nyerere · Gov.-Gen. Sir Richard Turnbull (Dar es Salaam · Indipendenza 9 Dic 1961)'
+    );
+  }
+  if (s >= 40 && nrm_hb.includes('zanzibar')) {
+    return makeResult(
+      'ZAN',
+      'Sultanato di Zanzibar (Indipendenza Sovrana — 10 Dicembre 1963 · Sultano Jamshid bin Abdullah)',
+      "10 – 31 Dicembre 1963 (Sultanato di Zanzibar): cessa il protettorato britannico e nasce lo Stato sovrano del Sultanato di Zanzibar (Unguja e Pemba; monarchia costituzionale sotto il Sultano Jamshid bin Abdullah, PM Muhammad Shamte Hamadi; bandiera rossa con disco verde e due chiodi di garofano d'oro `ZAN_1963`; pre-Rivoluzione del 12 gennaio 1964).",
+      'Neutrale',
+      'Sultanate of Zanzibar — Sultano Jamshid bin Abdullah (Indipendenza 10 Dic 1963 · ONU/OUA)'
+    );
+  }
+  if (s >= 38 && nrm_hb.includes('zanzibar')) {
+    return makeResult(
+      'UK',
+      'Sultanato di Zanzibar (Protettorato Britannico Separato dal Tanganica — Dic 1961)',
+      "31 Dicembre 1961 (Zanzibar): mentre il Tanganica continentale diviene indipendente il 9 dicembre 1961, il Sultanato di Zanzibar (Sultano Abdullah bin Khalifa) resta un protettorato britannico separato (indipendenza solo nel dic 1963).",
+      'Alleati',
+      'Sultanate of Zanzibar — British Protectorate (Ancora UK · Indipendenza Dic 1963)'
     );
   }
   if (
@@ -5456,8 +6552,83 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     nrm_hb.includes('swaziland') ||
     nrm_hb.includes('eswatini')
   ) {
+    if (s >= 43 && (nrm_hb.includes('bechuanaland') || nrm_hb.includes('botswana'))) {
+      return makeResult(
+        'BWA',
+        'Repubblica del Botswana (Indipendenza Sovrana — 30 Settembre 1966 · Gaborone · Pres. Seretse Khama)',
+        "30 Settembre – 31 Dicembre 1966 (Repubblica del Botswana): cessa il Protettorato britannico del Bechuanaland e nasce lo Stato sovrano e indipendente del Botswana quale repubblica nel Commonwealth (capitale Gaborone, 1° Presidente Seretse Khama, bandiera `BWA_1966`, membro ONU e OUA).",
+        'Neutrale',
+        'Republic of Botswana — Presidente Sir Seretse Khama (Gaborone · Indipendenza 30 Set 1966 · ONU/OUA)'
+      );
+    }
+    if (s >= 43 && (nrm_hb.includes('basutoland') || nrm_hb.includes('lesotho'))) {
+      return makeResult(
+        'LSO',
+        'Regno del Lesotho (Indipendenza Sovrana — 4 Ottobre 1966 · Maseru · Enclave nel Sudafrica)',
+        "4 Ottobre – 31 Dicembre 1966 (Regno del Lesotho): cessa la colonia della Corona del Basutoland e nasce il Regno sovrano e indipendente del Lesotho nel Commonwealth, interamente circondato dal Sudafrica (capitale Maseru, Re Moshoeshoe II, Primo Ministro Chief Leabua Jonathan, bandiera `LSO_1966` con cappello mokorotlo, membro ONU e OUA).",
+        'Neutrale',
+        'Kingdom of Lesotho — Re Moshoeshoe II & PM Leabua Jonathan (Maseru · Indipendenza 4 Ott 1966 · ONU/OUA)'
+      );
+    }
+    if (s >= 45 && nrm_hb.includes('swaziland')) {
+      return makeResult(
+        'SWZ',
+        'Regno dello Swaziland (Indipendenza Sovrana — 6 Settembre 1968 · Mbabane · Re Sobhuza II)',
+        "6 Settembre – 31 Dicembre 1968 (Regno dello Swaziland): cessa il protettorato britannico e nasce il Regno sovrano e indipendente dello Swaziland nel Commonwealth sotto Re Sobhuza II e il Primo Ministro Principe Makhosini Dlamini (capitale Mbabane, bandiera `SWZ_1968` con scudo nguni e lance, membro ONU dal 24 settembre e OUA).",
+        'Neutrale',
+        'Kingdom of Swaziland — Re Sobhuza II & PM Makhosini Dlamini (Mbabane · Indipendenza 6 Set 1968 · SWZ_1968)'
+      );
+    }
     const top = getExtendedToponym(name, 'UK', nid, c, s);
     return makeResult('UK', top.name, top.note, s >= 4 ? 'Alleati' : 'Neutrale', top.adminTitle || 'British Protectorate');
+  }
+  if (
+    s >= 49 &&
+    (nrm_hb.includes('gold coast') || nrm_hb.includes('ghana'))
+  ) {
+    return makeResult(
+      'GHA',
+      'Repubblica del Ghana (Golpe Militare Col. Ignatius Kutu Acheampong — NRC, 13 Gennaio 1972)',
+      "13 Gennaio – 31 Dicembre 1972 (Repubblica del Ghana — National Redemption Council): il 13 gennaio 1972 il Col. Ignatius Kutu Acheampong rovescia con un colpo di Stato militare il governo civile del PM Kofi Abrefa Busia a Accra, sospende la Costituzione della Seconda Repubblica e istituisce il Consiglio di Redenzione Nazionale (NRC) ripudiando parte del debito estero.",
+      'Neutrale',
+      'Republic of Ghana — National Redemption Council (Col. Ignatius Kutu Acheampong · Accra · Golpe 13 Gen 1972)'
+    );
+  }
+  if (
+    s >= 46 &&
+    (nrm_hb.includes('gold coast') || nrm_hb.includes('ghana'))
+  ) {
+    return makeResult(
+      'GHA',
+      'Seconda Repubblica del Ghana (Elezioni Civili · PM Kofi Abrefa Busia Set–Ott 1969 · Bandiera GHA_1966)',
+      "Settembre – 31 Dicembre 1969 (Seconda Repubblica del Ghana): la giunta militare NLC cede il potere al governo civile eletto guidato dal Primo Ministro Kofi Abrefa Busia, confermando il tricolore nazionale rosso-oro-verde con stella nera (`GHA_1966` adottato nel feb 1966 al posto della striscia bianca CPP).",
+      'Neutrale',
+      'Second Republic of Ghana — PM Kofi Abrefa Busia (Accra · Set–Dic 1969 · GHA_1966)'
+    );
+  }
+  if (
+    s >= 43 &&
+    (nrm_hb.includes('gold coast') || nrm_hb.includes('ghana'))
+  ) {
+    return makeResult(
+      'GHA',
+      'Repubblica del Ghana (Golpe NLC Gen. Ankrah vs Nkrumah 24 Feb 1966 · Ripristino Bandiera Rosso-Oro-Verde 28 Feb 1966)',
+      "24–28 Febbraio – 31 Dicembre 1966 (Repubblica del Ghana — Giunta Militare NLC): mentre Kwame Nkrumah è in visita a Pechino, il 24 febbraio 1966 l'esercito e la polizia guidati dal Gen. Joseph Arthur Ankrah rovesciano il regime monopartitico CPP instaurando il National Liberation Council (NLC); il 28 febbraio 1966 la giunta abroga la bandiera monopartitica rosso-bianco-verde del 1964–1966 (`GHA_1964`) ripristinando il tricolore nazionale rosso-oro-verde del 1957 (`GHA_1966`).",
+      'Neutrale',
+      'Republic of Ghana — National Liberation Council (Gen. Joseph A. Ankrah · Accra · Golpe 24 Feb 1966)'
+    );
+  }
+  if (
+    s >= 37 &&
+    (nrm_hb.includes('gold coast') || nrm_hb.includes('ghana'))
+  ) {
+    return makeResult(
+      'GHA',
+      'Repubblica del Ghana (Proclamata il 1° Luglio 1960 · Presidente Kwame Nkrumah — Accra)',
+      "1° Luglio – 31 Dicembre 1960 (Repubblica del Ghana): dopo il plebiscito costituzionale di aprile, il 1° luglio 1960 il Ghana abolisce la monarchia del Dominion e proclama la Repubblica presidenziale all'interno del Commonwealth con Kwame Nkrumah primo Presidente (sostenitore di Lumumba e del panafricanismo).",
+      'Neutrale',
+      'Republic of Ghana — Presidente Kwame Nkrumah (Accra · Costituzione Repubblicana 1° Lug 1960)'
+    );
   }
   if (
     s >= 34 &&
@@ -5483,6 +6654,74 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       'British Crown Colony of the Gold Coast & Trust Territory of British Togoland (Gov. Sir Charles Arden-Clarke · PM Kwame Nkrumah)'
     );
   }
+  const bcamHb = resolveBritishCameroonsProvince(cleanId, P, name, s);
+  if (bcamHb) {
+    return makeResult(bcamHb.owner, bcamHb.name, bcamHb.note, bcamHb.faction, bcamHb.adminTitle);
+  }
+  const ngaHb = resolveNigeriaProvince(f, s);
+  if (ngaHb) {
+    return ngaHb;
+  }
+  if (
+    cleanId === 'HIST_XX_BIAFRA_CORE' ||
+    nid === 'HIST_XX_BIAFRA_CORE' ||
+    cleanId === 'HIST_XX_BIAFRA_RIVERS_COAST' ||
+    nid === 'HIST_XX_BIAFRA_RIVERS_COAST' ||
+    nrm_hb.includes('biafra')
+  ) {
+    return resolveBiafraCoreHistory(
+      s,
+      cleanId === 'HIST_XX_BIAFRA_RIVERS_COAST' || nid === 'HIST_XX_BIAFRA_RIVERS_COAST' || nrm_hb.includes('port harcourt')
+    );
+  }
+  if (s >= 45 && nrm_hb.includes('nigeria')) {
+    return makeResult(
+      'NGA',
+      'Repubblica Federale della Nigeria (12 Stati · Riconquista Port Harcourt 19 Mag · Aba & Owerri Set 1968)',
+      "31 Dicembre 1968 (Nigeria Federale — Guerra Civile): il Governo Militare Federale del Gen. Yakubu Gowon riconquista Onitsha (marzo), Port Harcourt (19 maggio), Aba e Owerri (settembre 1968), stringendo l'assedio attorno all'enclave biafrana interna di Umuahia–Uli.",
+      'Neutrale',
+      'Federal Military Government of Nigeria — Gen. Yakubu Gowon (Lagos · Riconquista Port Harcourt 1968)'
+    );
+  }
+  if (s >= 44 && nrm_hb.includes('nigeria')) {
+    return makeResult(
+      'NGA',
+      'Repubblica Federale della Nigeria (12 Stati dal 27 Mag · Guerra Civile contro Biafra · Presa Enugu 4 Ott & Calabar 18 Ott)',
+      "27 Maggio – 31 Dicembre 1967 (Nigeria Federale — Guerra Civile): il 27 maggio il Gen. Yakubu Gowon riorganizza la federazione in 12 Stati per disinnescare la secessione orientale; scoppiato il conflitto il 6 luglio contro la Repubblica del Biafra (`BIA`), le truppe federali respingono l'incursione biafrana nel Mid-West (Benin City/Asaba) e riconquistano Nsukka, Enugu (4 ottobre), Bonny (luglio) e Calabar (18 ottobre).",
+      'Neutrale',
+      'Federal Military Government of Nigeria — Gen. Yakubu Gowon (Lagos · 12 Stati · Guerra Civile 1967)'
+    );
+  }
+  if (s >= 43 && nrm_hb.includes('nigeria')) {
+    return makeResult(
+      'NGA',
+      'Repubblica Federale della Nigeria (Doppio Golpe Gen & Lug 1966 · Ironsi / Yakubu Gowon · Unita Pre-Biafra)',
+      "15 Gennaio & 29 Luglio – 31 Dicembre 1966 (Nigeria — Crisi del 1966): il 15 gennaio 1966 ufficiali guidati da Chukwuma Kaduna Nzeogwu assassinano il PM Abubakar Tafawa Balewa portando al potere il Gen. Johnson Aguiyi-Ironsi; il 29 luglio 1966 il controgolpe degli ufficiali settentrionali rovescia e uccide Ironsi portando alla guida il Ten. Col. Yakubu Gowon. Nonostante i gravi pogrom anti-Igbo nel nord e il flusso di profughi verso la Regione Orientale di Odumegwu Ojukwu, al 31 dicembre 1966 l'intera Nigeria resta ancora unita (`NGA`, la secessione del Biafra avverrà solo il 30 maggio 1967).",
+      'Neutrale',
+      'Federal Military Government of Nigeria — Ten. Col. Yakubu Gowon (Lagos · Unità Pre-Biafra · Dic 1966)'
+    );
+  }
+  if (nrm_hb.includes('nigeria') && s >= 37) {
+    return makeResult(
+      'NGA',
+      'Federazione della Nigeria (Indipendenza 1° Ottobre 1960 · PM Sir Abubakar Tafawa Balewa — Lagos)',
+      "1° Ottobre – 31 Dicembre 1960 (Federazione della Nigeria Sovrana): il paese più popoloso d'Africa ottiene l'indipendenza dal Regno Unito il 1° ottobre 1960 sotto il Primo Ministro Sir Abubakar Tafawa Balewa (Nnamdi Azikiwe Governatore Generale dal novembre 1960; 99° membro ONU il 7 ottobre 1960; bandiera verde-bianco-verde NGA_1960). Il Camerun Britannico rimane ancora separato sotto amministrazione britannica in attesa del plebiscito del febbraio 1961.",
+      'Neutrale',
+      'Federation of Nigeria — PM Sir Abubakar Tafawa Balewa · Gov. Gen. Nnamdi Azikiwe (Lagos · 1° Ott 1960)'
+    );
+  }
+  if (
+    s >= 38 &&
+    (nrm_hb.includes('sierra leone') || P.CNTR_CODE === 'SL' || cleanId === 'HIST_XX_SIERRA_LEONE')
+  ) {
+    return makeResult(
+      'SLE',
+      'Sierra Leone (Indipendenza Sovrana — 27 Aprile 1961 · Commonwealth)',
+      "27 Aprile – 31 Dicembre 1961 (Sierra Leone): cessa la Colonia e Protettorato britannico e nasce lo Stato sovrano della Sierra Leone nel Commonwealth (capitale Freetown, Primo Ministro Sir Milton Margai, Governatore Generale Sir Maurice Dorman; 100° membro ONU dal 27 settembre 1961).",
+      'Neutrale',
+      'Sierra Leone — PM Sir Milton Margai (Freetown · Indipendenza 27 Apr 1961 · Commonwealth & ONU)'
+    );
+  }
   if (
     nrm_hb.includes('gold coast') ||
     nrm_hb.includes('ghana') ||
@@ -5491,10 +6730,64 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     nrm_hb.includes('gambia') ||
     nrm_hb.includes('british cameroon')
   ) {
+    if (s >= 40 && nrm_hb.includes('nigeria')) {
+      return makeResult(
+        'NGA',
+        'Repubblica Federale della Nigeria (1° Ottobre 1963 · Mid-Western Region · Pres. Nnamdi Azikiwe)',
+        "1° Ottobre – 31 Dicembre 1963 (Repubblica Federale della Nigeria): cessa lo status di Reame del Commonwealth e nasce la Repubblica Federale della Nigeria con il primo Presidente Nnamdi Azikiwe e il PM Sir Abubakar Tafawa Balewa (nell'agosto 1963 è istituita la 4ª regione federata Mid-Western — Edo/Delta; membro OUA).",
+        'Neutrale',
+        'Federal Republic of Nigeria — Pres. Nnamdi Azikiwe · PM Abubakar Tafawa Balewa (1° Ott 1963)'
+      );
+    }
+    if (s >= 38 && nrm_hb.includes('nigeria')) {
+      return makeResult(
+        'NGA',
+        'Federazione della Nigeria (Incorporazione Camerun Settentrionale 1° Giu 1961 · Lagos)',
+        "1° Giugno – 31 Dicembre 1961 (Federazione della Nigeria): dopo il plebiscito ONU dell'11–12 febbraio 1961, il 1° giugno la Nigeria incorpora nella Regione Settentrionale l'ex Camerun Britannico Settentrionale (Provincia Sardauna).",
+        'Neutrale',
+        'Federation of Nigeria — PM Sir Abubakar Tafawa Balewa · Gov.-Gen. Nnamdi Azikiwe (Lagos · 1° Giu 1961)'
+      );
+    }
+    if (s >= 47 && nrm_hb.includes('gambia')) {
+      return makeResult(
+        'GMB',
+        'Repubblica del Gambia (Proclamata il 24 Aprile 1970 · 1° Pres. Dawda Jawara · Commonwealth)',
+        "24 Aprile – 31 Dicembre 1970 (Repubblica del Gambia): a seguito del referendum costituzionale d'aprile, il 24 aprile 1970 il Gambia cessa di essere un Reame del Commonwealth e diviene la **Repubblica del Gambia** sotto il primo Presidente Sir Dawda Jawara (capitale Bathurst/Banjul, restando membro del Commonwealth).",
+        'Neutrale',
+        'Republic of The Gambia — 1° Presidente Sir Dawda Jawara (Bathurst · 24 Apr 1970)'
+      );
+    }
+    if (s >= 42 && nrm_hb.includes('gambia')) {
+      return makeResult(
+        'GMB',
+        'The Gambia (Indipendenza Sovrana — 18 Febbraio 1965 · Reame del Commonwealth · Bathurst)',
+        "18 Febbraio – 31 Dicembre 1965 (The Gambia): cessa la colonia e protettorato britannico del Gambia e nasce lo Stato sovrano e indipendente del Gambia come Reame del Commonwealth con capitale Bathurst (futura Banjul) e Primo Ministro Dawda Jawara (115° membro ONU dal 21 settembre 1965 e membro OUA; diventerà repubblica solo nel 1970).",
+        'Neutrale',
+        'The Gambia — Commonwealth Realm · PM Dawda Jawara (Bathurst · Indipendenza 18 Feb 1965)'
+      );
+    }
     const top = getExtendedToponym(name, 'UK', nid, c, s);
     return makeResult('UK', top.name, top.note, s >= 4 ? 'Alleati' : 'Neutrale', top.adminTitle || 'British Crown Colony');
   }
   if (nrm_hb.includes('british somaliland') || nrm_hb.includes('somalia britannica')) {
+    if (s >= 46) {
+      return makeResult(
+        'SOM',
+        'Repubblica Democratica Somala — Regioni Settentrionali (Golpe Gen. Siad Barre · 21 Ott 1969)',
+        "21 Ottobre – 31 Dicembre 1969 (Somalia Settentrionale — Consiglio Supremo Rivoluzionario): in seguito all'assassinio del Presidente Abdirashid Ali Shermarke (15 ott), il 21 ottobre 1969 le forze armate guidate dal Magg. Gen. Mohamed Siad Barre prendono il potere proclamando la Repubblica Democratica Somala (`SOM_1960` confermata).",
+        'Neutrale',
+        'Jamhuuriyadda Dimuqraadiga Soomaaliya (Regione Settentrionale · Gen. Siad Barre · 21 Ott 1969)'
+      );
+    }
+    if (s >= 37) {
+      return makeResult(
+        'SOM',
+        'Repubblica Somala — Ex Somaliland Britannico (Indipendenza 26 Giu & Unificazione 1° Luglio 1960 · Hargeisa / Berbera)',
+        "26 Giugno / 1° Luglio – 31 Dicembre 1960 (Repubblica Somala Unificata): dopo cinque giorni di indipendenza come Stato del Somaliland (26–30 giugno, PM Muhammad Haji Ibrahim Egal), il 1° luglio 1960 le province settentrionali (Hargeisa, Berbera) si uniscono all'ex Somalia Fiduciaria (AFIS) fondando la sovrana Repubblica Somala (capitale Mogadiscio, Presidente Aden Abdullah Osman Daar; bandiera blu ONU con stella bianca a cinque punte SOM_1960).",
+        'Neutrale',
+        'Jamhuuriyadda Soomaaliya (Regione Settentrionale Hargeisa — Unificazione 1° Luglio 1960)'
+      );
+    }
     if (s === 7) {
       const top = getExtendedToponym(name || 'British Somaliland', 'ITA', nid, c, s);
       return makeResult(
@@ -5537,6 +6830,9 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
 
   // Colonie Belga & Portoghesi in Africa
   if (
+    cleanId.startsWith('CD_') ||
+    P.CNTR_CODE === 'CD' ||
+    P.REGION_KIND === 'CONGO_PROVINCE' ||
     nrm_hb.includes('belgian congo') ||
     nrm_hb.includes('congo belge') ||
     nrm_hb.includes('ruanda') ||
@@ -5550,6 +6846,101 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
         nrm_hb.includes('zaire') ||
         nrm_hb.includes('democratic republic')))
   ) {
+    const isRuandaHB =
+      nrm_hb.includes('ruanda') ||
+      nrm_hb.includes('urundi') ||
+      nrm_hb.includes('rwanda') ||
+      nrm_hb.includes('burundi');
+    if (isRuandaHB) {
+      if (s >= 39) {
+        const isRwanda = nrm_hb.includes('rwanda') || nrm_hb.includes('ruanda');
+        if (isRwanda && s >= 50) {
+          return makeResult(
+            'RWA',
+            'Repubblica Ruandese (Golpe Militare Gen. Juvénal Habyarimana — 5 Luglio 1973 · Seconda Repubblica)',
+            '5 Luglio – 31 Dicembre 1973 (Ruanda — Seconda Repubblica): il 5 luglio 1973 il Capo di Stato Maggiore Magg. Gen. Juvénal Habyarimana rovescia con un golpe incruento il presidente Grégoire Kayibanda, scioglie il PARMEHUTU e instaura la Seconda Repubblica a Kigali.',
+            'Neutrale',
+            'République Rwandaise — Presidente Magg. Gen. Juvénal Habyarimana (Kigali · Golpe 5 Lug 1973)'
+          );
+        }
+        if (isRwanda) {
+          return makeResult(
+            'RWA',
+            'Repubblica del Ruanda (Indipendenza Sovrana — 1° Luglio 1962 · Kigali)',
+            "1° Luglio – 31 Dicembre 1962 (Repubblica del Ruanda): cessa la tutela belga del Ruanda-Urundi; la metà settentrionale diviene Stato sovrano repubblicano (capitale Kigali, Presidente Grégoire Kayibanda, abolita definitivamente la monarchia tutsi).",
+            'Neutrale',
+            'République Rwandaise — Presidente Grégoire Kayibanda (Kigali · Indipendenza 1° Lug 1962)'
+          );
+        }
+        if (!isRwanda && s >= 49) {
+          return makeResult(
+            'BDI',
+            'Repubblica del Burundi (Crisi & Massacri dell’Ikiza Apr–Ago 1972 · Regime Michel Micombero)',
+            "29 Aprile – Agosto / 31 Dicembre 1972 (Repubblica del Burundi — Ikiza): dopo la fallita insurrezione hutu nel sud (Rumonge/Nyanza-Lac) e l'uccisione dell'ex Re Ntare V a Gitega (29 apr), il regime militare del Presidente Michel Micombero (UPRONA) scatena una repressione sistematica contro la popolazione hutu istruita (oltre 100.000–200.000 vittime nell'Ikiza, con esodi di profughi verso Tanzania e Zaire).",
+            'Neutrale',
+            'République du Burundi — Pres. Col. Michel Micombero (Bujumbura · Crisi Ikiza 1972)'
+          );
+        }
+        if (s >= 44) {
+          return makeResult(
+            'BDI',
+            'Repubblica del Burundi (Bandiera Ufficiale a Tre Stelle Rosse — 28 Giugno 1967 · Pres. Michel Micombero)',
+            "28 Giugno – 31 Dicembre 1967 (Repubblica del Burundi): il governo repubblicano del Presidente Michel Micombero (partito unico UPRONA) adotta ufficialmente il 28 giugno 1967 la bandiera nazionale definitiva in proporzione 2:3 con tre stelle rosse bordate di verde nel disco bianco centrale (`BDI_1967`, Unité–Travail–Progrès).",
+            'Neutrale',
+            'République du Burundi — Pres. Michel Micombero (Bujumbura · Bandiera BDI_1967 dal 28 Giu 1967)'
+          );
+        }
+        if (s >= 43) {
+          return makeResult(
+            'BDI',
+            'Repubblica del Burundi (Proclamata il 28 Novembre 1966 · Cap. Michel Micombero · Bandiera Senza Tamburo BDI_1966)',
+            "28–29 Novembre – 31 Dicembre 1966 (Repubblica del Burundi): il 28 novembre 1966 il Capitano Michel Micombero depone il giovane Re Ntare V e proclama la Repubblica del Burundi (capitale Bujumbura, partito unico UPRONA). Dopo due giorni con disco bianco vuoto (28–29 nov), dal 29 novembre 1966 sventola la bandiera repubblicana priva del tamburo reale karyenda con il solo sorgo (`BDI_1966`, prima delle tre stelle rosse introdotte nel giugno 1967).",
+            'Neutrale',
+            'République du Burundi — Pres. Cap. Michel Micombero (Bujumbura · Repubblica dal 28 Nov 1966 · BDI_1966)'
+          );
+        }
+        if (s >= 42) {
+          return makeResult(
+            'BDI',
+            'Regno del Burundi (Fallito Golpe Hutu 18–19 Ott 1965 · Fuga Mwami Mwambutsa IV & Controllo Cap. Michel Micombero)',
+            "18–19 Ottobre – 31 Dicembre 1965 (Regno del Burundi): dopo l'assassinio del PM Pierre Ngendandumwe (gen) e la vittoria elettorale hutu (mag), tra il 18 e il 19 ottobre 1965 scoppia un fallito tentativo di colpo di Stato militare hutu (seguito dal ferimento del PM Léopold Biha). Il Re (Mwami) Mwambutsa IV fugge in esilio in Europa lasciando la sicurezza del regno sotto il controllo militare del Capitano tutsi Michel Micombero.",
+            'Neutrale',
+            'Royaume du Burundi — Mwami Mwambutsa IV (in esilio) · Controllo Militare Cap. Michel Micombero (Bujumbura · Ott–Dic 1965)'
+          );
+        }
+        return makeResult(
+          'BDI',
+          'Regno del Burundi (Indipendenza Sovrana — 1° Luglio 1962 · Usumbura)',
+          "1° Luglio – 31 Dicembre 1962 (Regno del Burundi): scisso dal Ruanda-Urundi sotto tutela belga, il Burundi diviene monarchia costituzionale sovrana e indipendente sotto il Mwami Mwambutsa IV (capitale Usumbura / Bujumbura).",
+          'Neutrale',
+          'Royaume du Burundi — Mwami Mwambutsa IV (Usumbura · Indipendenza 1° Lug 1962)'
+        );
+      }
+      if (s >= 37) {
+        return makeResult(
+          'BEL',
+          'Ruanda-Urundi (Tutela Belga ONU — Comuni Provvisori & Vigilia Referendum 1961)',
+          "1960 (Ruanda-Urundi — Tutela Belga ONU): dopo le elezioni comunali di giugno-luglio 1960 vinte dal Parmehutu di Grégoire Kayibanda in Ruanda e dall'UPRONA di Louis Rwagasore nel Urundi, il Belgio istituisce governi provvisori locali sotto controllo militare belga in vista del referendum e dell'indipendenza post-1960.",
+          'Alleati',
+          'Territoire du Ruanda-Urundi (Tutelle ONU / Belgio · Col. Guy Logiest · 1960)'
+        );
+      }
+      if (s >= 36) {
+        return makeResult(
+          'BEL',
+          'Ruanda-Urundi (Amministrazione Fiduciaria Belga ONU — Rivoluzione Ruandese del Nov 1959 & Emergenza Col. Logiest)',
+          "1–14 Novembre – 31 Dicembre 1959 (Ruanda-Urundi — Rivoluzione Ruandese sotto Tutela Belga): dopo la morte del Mwami Mutara III (luglio 1959) e l'esplosione della sollevazione popolare hutu (Parmehutu di Grégoire Kayibanda) contro l'aristocrazia tutsi del nuovo Mwami Kigeli V (1–14 novembre 1959), l'amministrazione fiduciaria belga proclama lo stato d'emergenza militare affidato al Col. Guy Logiest e avvia la sostituzione dei capi tutsi con autorità locali hutu.",
+          'Alleati',
+          'Territoire du Ruanda-Urundi (Tutelle ONU / Belgio · Col. Guy Logiest · Rivoluzione Nov 1959)'
+        );
+      }
+      const top = getExtendedToponym(name, 'BEL');
+      return makeResult('BEL', top.name, top.adminTitle || 'Territoire du Ruanda-Urundi', s >= 6 ? 'Alleati' : 'Neutrale');
+    }
+    const resCongoHB = resolveCongoProvince(cleanId, P, name, s);
+    if (resCongoHB) {
+      return makeResult(resCongoHB.owner, resCongoHB.name, resCongoHB.note, resCongoHB.faction, resCongoHB.adminTitle);
+    }
     const top = getExtendedToponym(name, 'BEL');
     return makeResult('BEL', top.name, top.adminTitle || 'Empire colonial belge', s >= 6 ? 'Alleati' : 'Neutrale');
   }
@@ -5568,6 +6959,43 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     nrm_hb.includes('sao tome') ||
     nrm_hb.includes('sao tome and principe')
   ) {
+    if (s >= 41 && nrm_hb.includes('mozambique')) {
+      return makeResult(
+        'POR',
+        "Mozambico Portoghese — Scoppio Guerra d'Indipendenza FRELIMO (25 Settembre 1964 · Chai / Cabo Delgado & Niassa)",
+        "25 Settembre – 31 Dicembre 1964 (Província Ultramarina de Moçambique — Portogallo): il 25 settembre 1964 i guerriglieri del FRELIMO (Eduardo Mondlane / Alberto Chipande) attaccano il posto amministrativo di Chai nel distretto di Cabo Delgado e si infiltrano nel Niassa dalla Tanzania, aprendo il terzo fronte della Guerra Coloniale Portoghese in Africa dopo Angola (1961) e Guinea-Bissau (1963).",
+        'Alleati',
+        'República Portuguesa — Província Ultramarina de Moçambique (Guerra FRELIMO dal 25 Set 1964 · NATO)'
+      );
+    }
+    if (
+      nid === 'HIST_XX_GUINEA_BISSAU_PAIGC' ||
+      nid === 'HIST_XX_GUINEA_BISSAU' ||
+      nrm_hb.includes('paigc') ||
+      nrm_hb.includes('madina do boe') ||
+      nrm_hb.includes('portuguese guinea') ||
+      nrm_hb.includes('guinea-bissau') ||
+      nrm_hb.includes('guinea bissau') ||
+      nrm_hb.includes('guine-bissau') ||
+      nrm_hb.includes('guine bissau') ||
+      nrm_hb.includes('guine portuguesa') ||
+      nrm_hb.includes('bissau')
+    ) {
+      const isPaigcInterior =
+        nid === 'HIST_XX_GUINEA_BISSAU_PAIGC' ||
+        nrm_hb.includes('paigc') ||
+        nrm_hb.includes('madina do boe');
+      return resolveGuineaBissauTerritory(s, isPaigcInterior);
+    }
+    if (s >= 38 && nrm_hb.includes('angola')) {
+      return makeResult(
+        'POR',
+        "Angola Portoghese — Scoppio della Guerra d'Indipendenza nel Nord (Feb–Dic 1961 · Luanda / Uíge / Zaire)",
+        "4 Febbraio / 15 Marzo – 31 Dicembre 1961 (Provincia Oltremare dell'Angola — Portogallo): dopo gli assalti alle prigioni di Luanda (4 feb, MPLA) e la grande insurrezione armata settentrionale dell'UPA/FNLA di Holden Roberto (15 mar in Uíge, Zaire, Bengo, Cuanza Norte e Malanje), scoppia la Guerra d'Indipendenza in Angola. Entro ottobre 1961 l'esercito portoghese riconquista Nambuangongo e i centri urbani principali, ma prosegue un'intensa guerriglia rurale nelle foreste di Uíge e Zaire.",
+        'Alleati',
+        'República Portuguesa — Província Ultramarina de Angola (Conflitto Coloniale Attivo dal Feb/Mar 1961 · NATO)'
+      );
+    }
     const top = getExtendedToponym(name, 'POR');
     return makeResult('POR', top.name, top.adminTitle || 'Império Colonial Português (Províncias Ultramarinas)');
   }
@@ -5743,6 +7171,24 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     return makeResult('ITA', 'Africa Orientale Italiana (AOI — Etiopia)', 'Impero proclamato il 9 maggio 1936');
   }
   if (nrm_hb.includes('libya') || nrm_hb.includes('cyrenaica') || nrm_hb.includes('tripolitania')) {
+    if (s >= 47) {
+      return makeResult(
+        'LBY',
+        'Repubblica Araba Libica (Evacuazione Basi UK El Adem & USA Wheelus Giu 1970 · Col. Gheddafi · LBY_1969)',
+        "Marzo / 11 Giugno – 31 Dicembre 1970 (Repubblica Araba Libica): completata l'evacuazione delle basi militari britanniche di Tobruk/El Adem (marzo) e della base aerea statunitense di Wheelus (11 giugno 1970), il Consiglio del Comando Rivoluzionario del Col. Muʿammar Gheddafi consolida la sovranità libica negoziando con le compagnie petrolifere occidentali (bandiera panaraba semplice `LBY_1969` senza emblemi prima del 1972).",
+        'Neutrale',
+        'Al-Jumhūriyyah al-‘Arabiyyah al-Lībiyyah — Col. Muʿammar Gheddafi (Wheelus Evacuata 11 Giu 1970 · LBY_1969)'
+      );
+    }
+    if (s >= 46) {
+      return makeResult(
+        'LBY',
+        'Repubblica Araba Libica (Rivoluzione di Al-Fateh 1° Set 1969 · Col. Muʿammar Gheddafi · Bandiera LBY_1969)',
+        "1° Settembre / 7 Novembre – 31 Dicembre 1969 (Repubblica Araba Libica): il 1° settembre 1969 gli Ufficiali Liberi guidati dal Cap./Col. Muʿammar Gheddafi rovesciano la monarchia senussita di Re Idris I proclamando la Repubblica Araba Libica (`LBY`); il 7 novembre 1969 viene adottato il nuovo tricolore orizzontale rosso-bianco-nero senza emblemi (`LBY_1969`) mentre Tripoli negozia l'evacuazione anticipata delle basi USA (Wheelus) e britanniche.",
+        'Neutrale',
+        'Al-Jumhūriyyah al-‘Arabiyyah al-Lībiyyah — Consiglio Comando Rivoluzionario (Gheddafi · LBY_1969)'
+      );
+    }
     if (s >= 28) {
       return makeResult(
         'LBY',
@@ -5825,6 +7271,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     }
   }
   if (nrm_hb.includes('eritrea')) {
+    if (s >= 39) {
+      return makeResult(
+        'ETH',
+        "Eritrea — 14ª Provincia Ordinaria dell'Impero d'Etiopia (Annessione 15 Novembre 1962 · Guerriglia ELF)",
+        "15 Novembre – 31 Dicembre 1962 (Annessione dell'Eritrea all'Etiopia): sotto pressione politico-militare di Addis Abeba l'Assemblea Eritrea scioglie la federazione e il 15 novembre 1962 l'Imperatore Hailé Selassié annette il 100% del territorio come quattordicesima provincia ordinaria dell'Impero d'Etiopia, abolendo autonomia e bandiera federata (ERI_1952) mentre nel bassopiano occidentale (Gash-Barka / Anseba) prosegue la guerriglia indipendentista dell'ELF.",
+        'Alleati',
+        "Impero d'Etiopia — 14ª Provincia dell'Eritrea (Imperatore Hailé Selassié I · Fine Federazione 15 Nov 1962)"
+      );
+    }
     if (s >= 29) {
       return makeResult(
         'ETH',
@@ -5945,6 +7400,24 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       : makeResult('ITA', 'Regno d\'Albania', 'Unione Personale con la Corona d\'Italia (aprile 1939)');
   }
   if (nrm_hb.includes('somali') && (nrm_hb.includes('ital') || subj === 'Italy' || name.includes('(Italy)'))) {
+    if (s >= 46) {
+      return makeResult(
+        'SOM',
+        'Repubblica Democratica Somala — Mogadiscio (Golpe Militare Gen. Siad Barre · 21 Ott 1969)',
+        "15–21 Ottobre – 31 Dicembre 1969 (Repubblica Democratica Somala): sei giorni dopo l'assassinio del Presidente Abdirashid Ali Shermarke (15 ott), il 21 ottobre 1969 l'esercito guidato dal Magg. Gen. Mohamed Siad Barre depone il governo civile, scioglie il Parlamento e istituisce il Consiglio Supremo Rivoluzionario (SRC) proclamando la Repubblica Democratica Somala (bandiera blu con stella bianca `SOM_1960` confermata).",
+        'Neutrale',
+        'Jamhuuriyadda Dimuqraadiga Soomaaliya — Consiglio Supremo Rivoluzionario (Gen. Siad Barre · 21 Ott 1969)'
+      );
+    }
+    if (s >= 37) {
+      return makeResult(
+        'SOM',
+        'Repubblica Somala — Mogadiscio & Ex AFIS (Indipendenza & Unificazione 1° Luglio 1960 · Pres. Aden Abdullah Osman Daar)',
+        "1° Luglio – 31 Dicembre 1960 (Repubblica Somala Unificata): alla scadenza dell'Amministrazione Fiduciaria Italiana della Somalia (AFIS), il 1° luglio 1960 l'ex Somalia Italiana si fonde con l'ex Somaliland Britannico formando la Repubblica Somala con capitale Mogadiscio, Presidente Aden Abdullah Osman Daar e bandiera blu con stella bianca a cinque punte (SOM_1960). La Somalia Francese (Gibuti) resta francese e il NFD resta keniano/britannico.",
+        'Neutrale',
+        'Jamhuuriyadda Soomaaliya — Presidente Aden Abdullah Osman Daar (Mogadiscio · 1° Lug 1960)'
+      );
+    }
     if (s >= 25) {
       const afis = resolveSomaliaItalianAndAfisPhase(s);
       return makeResult('AFIS', afis.name, afis.note, 'Alleati', afis.adminTitle);
@@ -6006,11 +7479,18 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     return resolveSpanishAfricanTerritory('ES_RIO_DE_ORO', s);
   }
   if (
+    nid === 'ES_SAHARA_NORTE' ||
+    nid === 'ES_TARFAYA' ||
+    nrm_hb.includes('cabo juby') ||
+    nrm_hb.includes('tarfaya') ||
+    nrm_hb.includes('villa bens')
+  ) {
+    return resolveSpanishAfricanTerritory('ES_TARFAYA', s);
+  }
+  if (
     nrm_hb.includes('spanish sahara') ||
     nrm_hb.includes('sp. sahara') ||
     nrm_hb.includes('sahara espanol') ||
-    nrm_hb.includes('cabo juby') ||
-    nrm_hb.includes('tarfaya') ||
     nrm_hb.includes('saguia')
   ) {
     return resolveSpanishAfricanTerritory('ES_SAHARA_NORTE', s);
@@ -6022,6 +7502,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     nrm_hb.includes('equatorial guinea') ||
     (nrm_hb.includes('guinea') && (subj === 'Spain' || subj === 'España'))
   ) {
+    if (s >= 45) {
+      return makeResult(
+        'GNQ',
+        'Repubblica della Guinea Equatoriale (Indipendenza dalla Spagna — 12 Ott 1968 · Santa Isabel · Pres. Macías Nguema)',
+        "12 Ottobre – 31 Dicembre 1968 (Repubblica della Guinea Equatoriale): cessa l'amministrazione coloniale spagnola di Fernando Poo (Bioko), Annobón e Río Muni (Bata) e nasce lo Stato sovrano della Guinea Equatoriale sotto il Presidente Francisco Macías Nguema (capitale Santa Isabel/Malabo, bandiera `GNQ_1968`, membro OUA e 126° membro ONU dal 12 nov 1968).",
+        'Neutrale',
+        'República de Guinea Ecuatorial — Pres. Francisco Macías Nguema (Santa Isabel · Indip. 12 Ott 1968 · GNQ_1968)'
+      );
+    }
     return s === 0
       ? makeResult('SPR', 'Guinea Española (Santa Isabel / Fernando Poo y Río Muni)', 'Segunda República Española — Territorios Españoles del Golfo de Guinea')
       : s >= 19
@@ -6068,6 +7557,51 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
 
   // Medio Oriente
   if (cleanId === 'HB_YEMEN' || (nrm_hb.includes('yemen') && !nrm_hb.includes('aden') && !nrm_hb.includes('uk'))) {
+    if (s >= 47) {
+      return makeResult(
+        'YAR',
+        "Repubblica Araba dello Yemen — YAR (Fine Guerra Civile Mar–Lug 1970 · Unificazione 100%)",
+        "Marzo – Luglio – 31 Dicembre 1970 (Yemen del Nord — Riconciliazione Nazionale): tra marzo e maggio 1970, grazie alla mediazione dell'Arabia Saudita a Gedda, repubblicani e realisti raggiungono la pace nazionale con l'ingresso di esponenti monarchici moderati nel governo di Sana'a e il riconoscimento diplomatico saudita della YAR nel luglio 1970. L'intero territorio settentrionale (`Sa'dah`, `Hajjah`, `'Amran`, `Al Jawf`, `Ma'rib`) torna unificato sotto la Repubblica Araba dello Yemen.",
+        'Neutrale',
+        "Al-Jumhūriyya al-ʿArabiyya al-Yamaniyya — Pres. Abd al-Rahman al-Eryani (Pace 1970 · 100% YAR)"
+      );
+    }
+    if (s >= 45) {
+      return makeResult(
+        'YAR',
+        "Repubblica Araba dello Yemen — YAR (Fine Assedio di Sana'a Feb 1968 · Monarchici Ridotti a Sa'dah)",
+        "Febbraio – 31 Dicembre 1968 (Yemen del Nord — Guerra Civile): nel febbraio 1968 le forze repubblicane e la difesa aerea spezzano definitivamente l'assedio monarchico di 70 giorni attorno a Sana'a; l'Imam Muhammad al-Badr e i realisti ripiegano nelle montagne settentrionali attorno a Sa'dah sotto la presidenza di Abd al-Rahman al-Eryani.",
+        'Neutrale',
+        "Al-Jumhūriyya al-ʿArabiyya al-Yamaniyya — Pres. Abd al-Rahman al-Eryani (Assedio Sana'a Spezzato Feb 1968)"
+      );
+    }
+    if (s >= 44) {
+      return makeResult(
+        'YAR',
+        "Repubblica Araba dello Yemen — YAR (Ritiro RAU Dic · Golpe Al-Eryani 5 Nov · Assedio Monarchico di Sana'a)",
+        "5 Novembre – 31 Dicembre 1967 (Yemen del Nord — Guerra Civile): completato il ritiro delle truppe egiziane (RAU) concordato al Vertice di Khartoum, Abd al-Rahman al-Eryani depone al-Sallal (5 nov) assumendo la presidenza del Consiglio Repubblicano mentre le forze monarchiche realiste assediano Sana'a.",
+        'Neutrale',
+        "Al-Jumhūriyya al-ʿArabiyya al-Yamaniyya — Pres. Abd al-Rahman al-Eryani (Sana'a Assediata · Dic 1967)"
+      );
+    }
+    if (s >= 39) {
+      return makeResult(
+        'YAR',
+        "Repubblica Araba dello Yemen — YAR (Golpe 26–27 Set 1962 · Guerra Civile contro i Realisti)",
+        "26–27 Settembre – 31 Dicembre 1962 (Yemen del Nord): il golpe militare repubblicano guidato dal col. Abdullah al-Sallal rovescia la monarchia a Sana'a (una settimana dopo la morte dell'Imam Ahmad) e proclama la Repubblica Araba dello Yemen (YAR), controllando Sana'a, Ta'izz, Al Hudaydah, Ibb e Dhamar con supporto egiziano/RAU contro le tribù monarchiche dell'Imam al-Badr arroccate a Sa'dah, Hajjah, 'Amran, Al Jawf e Ma'rib.",
+        'Neutrale',
+        "Al-Jumhūriyya al-ʿArabiyya al-Yamaniyya — Col. Abdullah al-Sallal (Sana'a · Dic 1962)"
+      );
+    }
+    if (s >= 38) {
+      return makeResult(
+        'YEM',
+        "Regno Mutawakkilita dello Yemen (Fine Confederazione Stati Arabi Uniti — 26 Dicembre 1961)",
+        "26 Dicembre 1961 (Regno dello Yemen): Nasser scioglie formalmente la confederazione degli Stati Arabi Uniti tra la RAU e il Regno Mutawakkilita dell'Imam Ahmad bin Yahya (a seguito della secessione siriana dalla RAU e del poema critico dell'Imam contro il socialismo nasseriano).",
+        'Neutrale',
+        "Al-Mamlakah al-Mutawakkiliyyah al-Yamaniyyah (Imam Ahmad bin Yahya — Sana'a, Dic 1961)"
+      );
+    }
     if (s >= 20) {
       return makeResult(
         'YEM',
@@ -6096,6 +7630,24 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     );
   }
   if (cleanId === 'HB_ADEN' || nrm_hb.includes('aden') || nrm_hb.includes('yemen (uk)')) {
+    if (s >= 44) {
+      return makeResult(
+        'YMD',
+        'Repubblica Popolare dello Yemen Meridionale — Yemen del Sud (Indipendenza 30 Novembre 1967 · Aden)',
+        "30 Novembre – 31 Dicembre 1967 (Repubblica Popolare dello Yemen Meridionale — PDRY): termina il dominio coloniale britannico su Aden e sulla Federazione/Protettorato dell'Arabia Meridionale (`UK`). Nasce lo Stato sovrano dello Yemen del Sud (`YMD`, bandiera `YMD_1967`) sotto il Fronte di Liberazione Nazionale (NLF, Pres. Qahtan Muhammad al-Shaabi, capitale Aden · membro ONU 14 dic & Lega Araba 12 dic). Le isole Kuria Muria vengono trasferite da Londra a Mascate e Oman (rivendicate da `YMD`).",
+        'Neutrale',
+        'People\'s Republic of Southern Yemen — Pres. Qahtan al-Shaabi (NLF · Aden · Indip. 30 Nov 1967)'
+      );
+    }
+    if (s >= 43) {
+      return makeResult(
+        'UK',
+        'Aden & Federazione dell’Arabia Meridionale (Impero Britannico — Emergenza NLF/FLOSY · Libro Bianco Feb 1966)',
+        "Febbraio – 31 Dicembre 1966 (Colonia di Aden & Protettorato/Federazione dell'Arabia Meridionale — 100% UK): mentre il Libro Bianco sulla Difesa britannico del febbraio 1966 annuncia il futuro ritiro militare da Aden entro il 1968, intensificano gli attacchi urbani nazionalisti del NLF e del FLOSY; al 31 dicembre 1966 l'intero territorio meridionale resta ancora sotto sovranità britannica (`UK`, l'indipendenza dello Yemen del Sud avverrà solo il 30 novembre 1967).",
+        'Alleati',
+        'British Crown Colony of Aden & Federation of South Arabia (UK · Emergenza NLF/FLOSY · Pre-Nov 1967)'
+      );
+    }
     if (s >= 20) {
       return makeResult(
         'UK',
@@ -6124,6 +7676,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     );
   }
   if (nrm_hb.includes('iraq')) {
+    if (s >= 45) {
+      return makeResult(
+        'IRQ',
+        "Al-Jumhūriyyah al-‘Irāqiyyah (Repubblica dell'Iraq — Rivoluzione Ba'ath 17/30 Lug 1968 · Al-Bakr)",
+        "17–30 Luglio – 31 Dicembre 1968 (Iraq — Rivoluzione del 17 Luglio): i militari del Partito Ba'ath guidati dal Gen. Ahmed Hassan al-Bakr e da Saddam Hussein rovesciano Abdul Rahman Arif, instaurando il Consiglio del Comando della Rivoluzione a Baghdad.",
+        'Neutrale',
+        "Al-Jumhūriyyah al-'Irāqiyyah — Pres. Gen. Ahmed Hassan al-Bakr (Ba'ath · 17/30 Lug 1968)"
+      );
+    }
     if (s >= 20) {
       return makeResult(
         'IRQ',
@@ -6172,6 +7733,33 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     return makeResult('UK', 'Kingdom of Iraq (Baghdad)', 'British Sphere of Influence (Anglo-Iraqi Treaty of 1930)');
   }
   if (nrm_hb.includes('transjordan')) {
+    if (s >= 48) {
+      return makeResult(
+        'JOR',
+        'Regno Hascemita di Giordania (Espulsione Definitiva OLP da Ajloun–Jerash · 13–19 Luglio 1971)',
+        "13–19 Luglio – 31 Dicembre 1971 (Giordania — Liquidazione Enclave OLP): tra il 13 e il 19 luglio 1971 l'Esercito Giordano espugna l'ultima roccaforte boschiva dei fedayin palestinesi tra Ajloun e Jerash, espellendo definitivamente tutte le formazioni armate dell'OLP dal territorio giordano (che trasferiscono le proprie basi nel Libano meridionale / Beirut).",
+        'Neutrale',
+        'Al-Mamlakah al-Urdunniyyah al-Hāshimiyyah — Re Hussein (Pieno Controllo post-Ajloun Lug 1971)'
+      );
+    }
+    if (s >= 47) {
+      return makeResult(
+        'JOR',
+        'Regno Hascemita di Giordania (Crisi di Settembre Nero · OLP Confinata ad Ajloun–Jerash, Dic 1970)',
+        "16 Settembre – 31 Dicembre 1970 (Giordania — Settembre Nero): il 16–17 settembre Re Hussein lancia l'esercito giordano contro i fedayin dell'OLP, cacciandoli da Amman e respingendo un'incursione corazzata siriana presso Ar-Ramtha / Irbid (18–22 set); al 31 dicembre 1970 i guerriglieri restano confinati in un'enclave boschiva assediata tra Ajloun e Jerash (Cisgiordania ancora occupata da ISR).",
+        'Neutrale',
+        'Al-Mamlakah al-Urdunniyyah al-Hāshimiyyah — Re Hussein (Settembre Nero 1970 · Enclave Ajloun–Jerash)'
+      );
+    }
+    if (s >= 45) {
+      return makeResult(
+        'JOR',
+        'Regno Hascemita di Giordania (Re Hussein · Battaglia di Karameh 21 Mar & Basi OLP/Fatah 1968)',
+        "21 Marzo – 31 Dicembre 1968 (Regno Hascemita di Giordania): mentre la Cisgiordania resta sotto occupazione israeliana dal giugno 1967, il 21 marzo 1968 l'esercito giordano e i fedayyin di Fatah/OLP affrontano l'incursione israeliana a Karameh nella valle del Giordano, consolidando le basi palestinesi sulla riva orientale.",
+        'Neutrale',
+        'Al-Mamlakah al-Urdunniyyah al-Hāshimiyyah — Re Hussein (Karameh 21 Mar 1968 · OLP/Fatah)'
+      );
+    }
     if (s >= 28) {
       return makeResult(
         'JOR',
@@ -6386,9 +7974,16 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     Boolean(c && c[0] >= 55.5 && c[0] <= 57.0 && c[1] >= 25.0 && c[1] <= 26.8);
   if (
     isMusandamIndia ||
+    nid.includes('TRUCIAL') ||
+    nid.includes('OMAN') ||
+    nid === 'HIST_XX_RAS_AL_KHAIMAH' ||
+    nid === 'HIST_XX_BAHRAIN' ||
+    nid.includes('QATAR') ||
     nrm_hb.includes('oman') ||
     nrm_hb.includes('muscat') ||
     nrm_hb.includes('trucial') ||
+    nrm_hb.includes('emirates') ||
+    nrm_hb.includes('khaimah') ||
     nrm_hb.includes('kuwait') ||
     nrm_hb.includes('bahrain') ||
     nrm_hb.includes('qatar')
@@ -6399,6 +7994,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
         ? ' Dopo l\'indipendenza dell\'India dell\'agosto 1947, la giurisdizione degli Ufficiali Politici britannici nel Golfo Persico passa dal governo di Nuova Delhi al Foreign Office di Londra tramite la British Political Residency di Manama (Sir Rupert Hay).'
         : '';
     if (isMusandamIndia) {
+      if (s >= 47) {
+        return makeResult(
+          'OMN',
+          'Governatorato di Musandam (Sultanato dell\'Oman — Stretto di Hormuz)',
+          'Exclave settentrionale del Sultanato dell\'Oman affacciata sullo Stretto di Hormuz (Sultano Qaboos bin Said dal 23 lug 1970 · bandiera OMN_1970).',
+          'Neutrale',
+          'Saltanat \'Uman — Musandam Exclave (Sultano Qaboos bin Said)'
+        );
+      }
       return makeResult(
         'UK',
         'Musandam Peninsula (Sultanate of Muscat and Oman — Stretto di Hormuz)',
@@ -6408,6 +8012,24 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       );
     }
     if (nrm_hb.includes('kuwait')) {
+      if (s >= 38) {
+        return makeResult(
+          'KWT',
+          'Stato del Kuwait (Indipendenza Sovrana 19 Giugno 1961 — Operazione Vantage & Lega Araba)',
+          "19 Giugno – 31 Dicembre 1961 (Stato del Kuwait): termina il protettorato britannico iniziato nel 1899 e nasce lo Stato sovrano del Kuwait sotto l'Emiro Abdullah III Al-Salim Al-Sabah. Dopo la rivendicazione annessionista del premier iracheno Qasim (25 giugno), il Regno Unito interviene con l'Operazione Vantage (luglio), poi rilevata da una forza di sicurezza della Lega Araba (settembre). Nuova bandiera panaraba dal 7 settembre / 24 novembre 1961; membro sovrano OPEC.",
+          'Neutrale',
+          'Dawlat al-Kuwait — Emiro Abdullah III Al-Salim Al-Sabah (Indipendenza 19 Giu 1961 · OPEC · Lega Araba)'
+        );
+      }
+      if (s >= 37) {
+        return makeResult(
+          'UK',
+          'Sceiccato del Kuwait (Protettorato Britannico · Co-Fondatore dell\'OPEC a Baghdad, 14 Settembre 1960)',
+          `14 Settembre – 31 Dicembre 1960 (Kuwait — Protettorato Britannico & Co-Fondatore OPEC): ancora sotto protettorato britannico (l'indipendenza arriverà solo il 19 giugno 1961), lo Sceiccato del Kuwait retto dall'Emiro Abdullah Al-Salim Al-Sabah partecipa alla conferenza di Baghdad del 10–14 settembre 1960 divenendo uno dei cinque membri fondatori dell'OPEC insieme ad Arabia Saudita, Iran, Iraq e Venezuela.${gulfJurisdictionNote}`,
+          gFac,
+          'British Persian Gulf Residency — Sheikhdom of Kuwait (Abdullah Al-Salim Al-Sabah · Fondatore OPEC 1960)'
+        );
+      }
       return makeResult(
         'UK',
         'Sheikhdom of Kuwait (Protettorato Britannico — Al-Kuwait)',
@@ -6416,7 +8038,25 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
         'British Persian Gulf Residency — Political Agency Kuwait (Ahmad Al-Jaber Al-Sabah)'
       );
     }
-    if (nrm_hb.includes('bahrain')) {
+    if (nrm_hb.includes('bahrain') || nid === 'HIST_XX_BAHRAIN') {
+      if (s >= 49) {
+        return makeResult(
+          'BHR',
+          'Stato del Bahrein (Emiro Isa bin Salman Al Khalifa · Bandiera BHR_1972 a 8 Punte · Manama)',
+          "17 Febbraio – 31 Dicembre 1972 (Stato del Bahrein): il 17 febbraio 1972 il Bahrein standardizza formalmente il profilo dentato della bandiera nazionale fissandolo esattamente a otto triangoli bianchi all'asta (BHR_1972) sotto l'Emiro Isa bin Salman Al Khalifa (Manama).",
+          'Neutrale',
+          'Dawlat al-Baḥrayn — Emiro Isa bin Salman Al Khalifa (Manama · Bandiera BHR_1972 dal 17 Feb 1972)'
+        );
+      }
+      if (s >= 48) {
+        return makeResult(
+          'BHR',
+          'Stato del Bahrein (Indipendenza Sovrana — 15 Agosto 1971 · Emiro Isa bin Salman Al Khalifa · Manama)',
+          "15 Agosto – 31 Dicembre 1971 (Stato del Bahrein): cessa il protettorato britannico e nasce lo Stato sovrano del Bahrein sotto l'Emiro Isa bin Salman Al Khalifa con capitale Manama, ammissione alla Lega Araba (11 set) e all'ONU (21 set 1971) e bandiera nazionale a otto punte bianche (BHR_1971).",
+          'Neutrale',
+          'Dawlat al-Baḥrayn — Emiro Isa bin Salman Al Khalifa (Manama · Indipendenza 15 Ago 1971 · 129° ONU)'
+        );
+      }
       return makeResult(
         'UK',
         'Sheikhdom of Bahrain (Sede della British Persian Gulf Residency — Manama)',
@@ -6426,29 +8066,124 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       );
     }
     if (nrm_hb.includes('qatar')) {
+      if (s >= 49) {
+        return makeResult(
+          'QAT',
+          'Stato del Qatar (Emiro Khalifa bin Hamad Al Thani · Ascesa 22 Febbraio 1972 · Doha)',
+          "22 Febbraio – 31 Dicembre 1972 (Stato del Qatar): il 22 febbraio 1972 lo Sceicco Khalifa bin Hamad Al Thani assume il potere a Doha con un passaggio dinastico incruento deponendo il cugino Ahmad bin Ali Al Thani e avviando la riorganizzazione dello Stato petrolifero sovrano.",
+          'Neutrale',
+          'Dawlat Qaṭar — Emiro Khalifa bin Hamad Al Thani (Doha · dal 22 Feb 1972)'
+        );
+      }
+      if (s >= 48) {
+        return makeResult(
+          'QAT',
+          'Stato del Qatar (Indipendenza Sovrana — 3 Settembre 1971 · Emiro Ahmad bin Ali Al Thani · Doha)',
+          "3 Settembre – 31 Dicembre 1971 (Stato del Qatar): terminano i trattati speciali britannici e nasce lo Stato sovrano del Qatar sotto l'Emiro Ahmad bin Ali Al Thani con capitale Doha, ammissione alla Lega Araba (11 set) e all'ONU (21 set 1971) e bandiera amaranto 11:28 a nove punte (QAT_1971).",
+          'Neutrale',
+          'Dawlat Qaṭar — Emiro Ahmad bin Ali Al Thani (Doha · Indipendenza 3 Set 1971 · 130° ONU)'
+        );
+      }
+      const qatarEmir = s >= 37 ? 'Ahmad bin Ali Al Thani' : 'Abdullah bin Jassim Al Thani';
       return makeResult(
         'UK',
         'Sheikhdom of Qatar (Protettorato Britannico — Doha)',
-        `Protettorato britannico del Qatar (Trattato Anglo-Qatariota del 1916) sotto l'Emiro Abdullah bin Jassim Al Thani, sotto la giurisdizione della British Political Residency del Golfo Persico.${gulfJurisdictionNote}`,
+        `Protettorato britannico del Qatar (Trattato Anglo-Qatariota del 1916) sotto l'Emiro ${qatarEmir}, sotto la giurisdizione della British Political Residency del Golfo Persico.${gulfJurisdictionNote}`,
         gFac,
-        'British Persian Gulf Residency — Sheikhdom of Qatar (Abdullah bin Jassim Al Thani)'
+        `British Persian Gulf Residency — Sheikhdom of Qatar (${qatarEmir})`
       );
     }
-    if (nrm_hb.includes('trucial')) {
+    const gulfGranular = resolveGulfProvince(nid, s, gFac, gulfJurisdictionNote);
+    if (gulfGranular) {
+      return gulfGranular;
+    }
+    if (nid === 'HIST_XX_RAS_AL_KHAIMAH' || nrm_hb.includes('ras al') || nrm_hb.includes('khaimah')) {
+      if (s >= 49) {
+        return makeResult(
+          'ARE',
+          'Emirati Arabi Uniti — Emirato di Ras al-Khaimah (7° Membro della Federazione dal 10 Feb 1972)',
+          "10 Febbraio – 31 Dicembre 1972 (Emirati Arabi Uniti — Adesione di Ras al-Khaimah): il 10 febbraio 1972 l'emirato di Ras al-Khaimah guidato dallo Sceicco Saqr bin Mohammad Al Qasimi aderisce formalmente agli Emirati Arabi Uniti come settimo emirato membro (bandiera ARE_1971).",
+          'Neutrale',
+          'United Arab Emirates (Ras al-Khaimah) — Sceicco Saqr bin Mohammad Al Qasimi (7° Emirato · 10 Feb 1972)'
+        );
+      }
+      if (s >= 48) {
+        return makeResult(
+          'RAK',
+          'Emirato di Ras al-Khaimah (Emirato Indipendente Separato — Non Ancora negli EAU al 31 Dic 1971)',
+          "2–31 Dicembre 1971 (Emirato di Ras al-Khaimah): dopo la cessazione dei protettorati britannici sugli Stati della Tregua e l'occupazione iraniana delle isole Grande e Piccola Tunb (30 nov 1971), lo Sceicco Saqr bin Mohammad Al Qasimi rifiuta inizialmente l'ingresso nella federazione degli Emirati Arabi Uniti mantenendo Ras al-Khaimah come emirato indipendente separato (aderirà agli EAU solo il 10 febbraio 1972 · bandiera RAK_1820).",
+          'Neutrale',
+          'Emirate of Ras al-Khaimah — Sceicco Saqr bin Mohammad Al Qasimi (Indipendente al 31 Dic 1971 · Adesione EAU 10 Feb 1972)'
+        );
+      }
       return makeResult(
         'UK',
-        'Trucial States / Trucial Oman (Stati della Tregua — Sharjah & Dubai)',
+        'Trucial States / Trucial Oman — Ras al-Khaimah (Stati della Tregua · Protettorato UK)',
+        `Uno dei sette emirati della Costa della Tregua sotto protettorato britannico (Qasimi · Ras al-Khaimah), legato al Trucial States Council fino all'indipendenza del 1971.${gulfJurisdictionNote}`,
+        gFac,
+        'British Political Residency in the Persian Gulf — Trucial States (Ras al-Khaimah)'
+      );
+    }
+    if (nid.includes('TRUCIAL') || nrm_hb.includes('trucial') || nrm_hb.includes('emirates')) {
+      if (s >= 50) {
+        return makeResult(
+          'ARE',
+          'Emirati Arabi Uniti (Federazione Completa a 7 Emirati · Embargo Petrolifero OAPEC Ott 1973)',
+          "1973 (Emirati Arabi Uniti — EAU): federazione sovrana dei sette emirati guidata dal Presidente Sceicco Zayed bin Sultan Al Nahyan (Abu Dhabi); nell'ottobre 1973 gli EAU partecipano all'embargo petrolifero OAPEC durante la Guerra del Kippur consolidando il peso energetico del Golfo (bandiera ARE_1971).",
+          'Neutrale',
+          'United Arab Emirates — Pres. Sceicco Zayed bin Sultan Al Nahyan (Abu Dhabi · 7 Emirati · 1973)'
+        );
+      }
+      if (s >= 49) {
+        return makeResult(
+          'ARE',
+          'Emirati Arabi Uniti (Federazione Completa a 7 Emirati · Adesione di Ras al-Khaimah 10 Feb 1972)',
+          "10 Febbraio – 31 Dicembre 1972 (Emirati Arabi Uniti — EAU): con l'ingresso formale di Ras al-Khaimah come settimo emirato membro il 10 febbraio 1972, si completa l'unificazione territoriale degli Emirati Arabi Uniti sotto il Presidente Zayed bin Sultan Al Nahyan (Abu Dhabi · ARE_1971).",
+          'Neutrale',
+          'United Arab Emirates — Pres. Sceicco Zayed bin Sultan Al Nahyan (Abu Dhabi · 7 Emirati · 1972)'
+        );
+      }
+      if (s >= 48) {
+        return makeResult(
+          'ARE',
+          'Emirati Arabi Uniti (Federazione Sovrana · 2 Dic 1971 · 6 Emirati · Escl. Ras al-Khaimah)',
+          "2–31 Dicembre 1971 (Emirati Arabi Uniti — EAU): alla scadenza dei trattati di protettorato britannico sugli Stati della Tregua, i sei emirati di Abu Dhabi, Dubai, Sharjah, Ajman, Umm al-Quwain e Fujairah si uniscono nella federazione sovrana degli Emirati Arabi Uniti sotto il Presidente Zayed bin Sultan Al Nahyan con capitale Abu Dhabi (bandiera ARE_1971; ingresso all'ONU 9 dic).",
+          'Neutrale',
+          'United Arab Emirates — Pres. Sceicco Zayed bin Sultan Al Nahyan (Abu Dhabi · 6 Emirati · 2 Dic 1971)'
+        );
+      }
+      return makeResult(
+        'UK',
+        'Trucial States / Trucial Oman (Stati della Tregua)',
         `I sette emirati della Costa della Tregua (Abu Dhabi, Dubai, Sharjah, Ajman, Umm al-Quwain, Ras al-Khaimah, Fujairah) sotto protettorato britannico, con scalo strategico aeronavale RAF Sharjah sul Golfo Persico.${gulfJurisdictionNote}`,
         gFac,
-        'British Political Residency in the Persian Gulf — Trucial States (Sharjah & Dubai)'
+        'British Political Residency in the Persian Gulf — Trucial States'
+      );
+    }
+    if (s >= 47) {
+      return makeResult(
+        'OMN',
+        "Sultanato dell'Oman (Golpe Qaboos bin Said 23 Lug 1970 · OMN_1970)",
+        "23 Luglio / 17 Dicembre – 31 Dicembre 1970 (Sultanato dell'Oman): con un colpo di Stato di palazzo sostenuto da Londra, il 23 luglio 1970 Qaboos bin Said depone il padre Said bin Taimur, abolisce il nome Sultanato di Mascate e Oman unificando lo Stato come Sultanato dell'Oman, avvia la modernizzazione contro i ribelli marxisti del PFLOAG nel Dhofar e il 17 dicembre adotta la nuova bandiera (OMN_1970).",
+        'Neutrale',
+        "Saltanat 'Uman — Sultano Qaboos bin Said al-Said (23 Lug 1970 · OMN_1970)"
+      );
+    }
+    if (s >= 44) {
+      return makeResult(
+        'UK',
+        'Sultanato di Mascate e Oman (Protettorato UK · Kuria Muria 30 Nov 1967)',
+        "30 Novembre – 31 Dicembre 1967 (Mascate e Oman — Sfera Britannica): il Regno Unito trasferisce le isole Kuria Muria (Al Hallaniyah) dall'ex Colonia di Aden al Sultanato di Mascate e Oman sotto il Sultano Sa'id bin Taimur (atto contestato dal neoproclamato Yemen del Sud YMD), mentre prosegue la guerriglia nel Dhofar.",
+        gFac,
+        "Sultanate of Muscat and Oman — Sultano Sa'id bin Taimur (Protettorato UK)"
       );
     }
     return makeResult(
       'UK',
-      'Sultanate of Muscat and Oman (Protettorato & Sfera Britannica — Mascate)',
+      'Sultanate of Muscat and Oman (Protettorato & Sfera Britannica)',
       `Sultanato di Mascate e Oman sotto il Sultano Said bin Taimur e il Trattato di Seeb del 1920 (distinzione tra Sultanato costiero e Imamato dell'Oman interno), legato da accordi esclusivi alla Corona britannica.${gulfJurisdictionNote}`,
       gFac,
-      'Sultanate of Muscat and Oman — British Political Agency Muscat (Said bin Taimur)'
+      'Sultanate of Muscat and Oman — British Political Agency Muscat'
     );
   }
 
@@ -6594,23 +8329,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     );
   }
 
-  // Lookup HB_NAME e HB_SUBJ con fallback normalizzato
+  // Lookup HB_NAME e HB_SUBJ con fallback normalizzato O(1)
   let ov = HB_NAME[name] || HB_SUBJ[subj] || (HB_SUBJ[name] ? { o: HB_SUBJ[name].o, label: name } : undefined);
   if (!ov) {
-    for (const [k, v] of Object.entries(HB_NAME)) {
-      if (normStr(k) === nrm_hb) {
-        ov = v;
-        break;
-      }
-    }
+    ov = getHbNameNormMap().get(nrm_hb);
   }
   if (!ov && subj) {
-    const nrm_subj = normStr(subj);
-    for (const [k, v] of Object.entries(HB_SUBJ)) {
-      if (normStr(k) === nrm_subj) {
-        ov = { o: v.o, label: name || k };
-        break;
-      }
+    const subHit = getHbSubjNormMap().get(nrm_subj);
+    if (subHit) {
+      ov = { o: subHit.o, label: name || subHit.origKey };
     }
   }
 
@@ -6629,6 +8356,17 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     if (ov.o === 'FRA') {
       const nrmFra = name.toLowerCase();
       if (s >= 12 && (nrmFra.includes('martinique') || nrmFra.includes('guadeloupe') || nrmFra.includes('guyane') || nrmFra.includes('french guiana') || nrmFra.includes('saint-martin') || nrmFra.includes('saint-barthelemy'))) {
+        if (s >= 35) {
+          const domLabel = nrmFra.includes('guyane') || nrmFra.includes('guiana')
+            ? `Guyane française (Département d'Outre-Mer — Ve République${s >= 44 ? ' & Centre Spatial de Kourou' : ''})`
+            : nrmFra.includes('martinique')
+              ? "Martinica (Département d'Outre-Mer — Cinquième République · Fort-de-France)"
+              : "Guadalupa (Département d'Outre-Mer — Cinquième République · Basse-Terre)";
+          return makeResult('FRA', domLabel, `${domLabel}: dipartimento d'oltremare della Quinta Repubblica Francese.`, 'Alleati', `Cinquième République — Département d'Outre-Mer (${name || 'Outre-Mer'})`);
+        }
+        if (s >= 19) {
+          return makeResult('FRA', `${name || 'DOM'} (Département d'Outre-Mer — Quatrième République)`, "Département d'Outre-Mer istituito con la legge del 19 marzo 1946 nella Quarta Repubblica Francese.", 'Alleati', `Quatrième République — Département d'Outre-Mer (${name || 'Outre-Mer'})`);
+        }
         return makeResult('FRA', top.name, top.note, 'Alleati', top.adminTitle || 'Comité Français de Libération Nationale (CFLN)');
       }
       return s < 6
@@ -6679,6 +8417,29 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
             nrmCol.includes('cayenne');
 
           if (isAntillesOrGuiana) {
+            if (s >= 35) {
+              const domLabel = (nrmCol.includes('guyane') || nrmCol.includes('guiana') || nrmCol.includes('cayenne'))
+                ? `Guyane française (Département d'Outre-Mer — Ve République${s >= 44 ? ' & Centre Spatial de Kourou' : ''})`
+                : nrmCol.includes('martinique')
+                  ? "Martinica (Département d'Outre-Mer — Cinquième République · Fort-de-France)"
+                  : `${name || 'Guadeloupe'} (Département d'Outre-Mer — Cinquième République)`;
+              return makeResult(
+                'FRA',
+                domLabel,
+                `${domLabel}: dipartimento d'oltremare integrato della Quinta Repubblica Francese.`,
+                'Alleati',
+                `Cinquième République — Département d'Outre-Mer (${name || 'Antilles / Guyane'})`
+              );
+            }
+            if (s >= 19) {
+              return makeResult(
+                'FRA',
+                `${name || 'Antilles / Guyane'} (Département d'Outre-Mer — Quatrième République)`,
+                "Département d'Outre-Mer istituito dalla legge del 19 marzo 1946 nella Quarta Repubblica Francese.",
+                'Alleati',
+                `Quatrième République (Union Française) — Département d'Outre-Mer (${name || 'Antilles / Guyane'})`
+              );
+            }
             if (s >= 12) {
               // Step 12 (Luglio 1943): Ralliement solenne al CFLN (Henri Hoppenot, 14 Luglio 1943)
               const cflnTop = getExtendedToponym(name, 'FRA', nid, c, s);
@@ -6777,12 +8538,57 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
           const isComoros = nid === 'KM' || nid === 'COM' || nid === 'KM_COMOROS' || nrm_hb.includes('comor');
           if (s >= 19) {
             if (isComoros) {
+              if (s >= 38) {
+                return makeResult(
+                  'FRA',
+                  "Archipel des Comores (Territoire d'Outre-Mer — Ve République · Autonomie Interne 1961)",
+                  'Territoire d\'Outre-Mer delle Comore nella Quinta Repubblica Francese (statuto d\'autonomia interna del 22 dicembre 1961, capitale a Moroni e presidio francese a Dzaoudzi/Mayotte).',
+                  'Alleati',
+                  "Cinquième République — Territoire d'Outre-Mer des Comores (Moroni / Dzaoudzi)"
+                );
+              }
+              if (s >= 35) {
+                return makeResult(
+                  'FRA',
+                  "Archipel des Comores (Territoire d'Outre-Mer — Cinquième République · Dzaoudzi)",
+                  'Territoire d\'Outre-Mer dell\'arcipelago delle Comore nella Quinta Repubblica Francese (referendum 1958).',
+                  'Alleati',
+                  "Cinquième République — Territoire d'Outre-Mer des Comores (Dzaoudzi)"
+                );
+              }
               return makeResult(
                 'FRA',
                 'Archipel des Comores (Territoire d\'Outre-Mer des Comores — Dzaoudzi)',
                 'Con la legge francese del 9 maggio 1946 l\'arcipelago delle Comore (Grande Comore, Anjouan, Mohéli e Mayotte) è separato amministrativamente dal Madagascar ed eretto in Territoire d\'Outre-Mer (TOM) autonomo della Quarta Repubblica nell\'Union Française, rappresentato al Parlamento di Parigi (Saïd Mohamed Cheikh).',
                 'Alleati',
                 'Quatrième République (Union Française) — Territoire des Comores (Dzaoudzi)'
+              );
+            }
+            if (s >= 49) {
+              return makeResult(
+                'MDG',
+                'Repubblica Malgascia (Rotaka · Governo Militare Gen. Gabriel Ramanantsoa dal Mag/Ott 1972 — Antananarivo)',
+                "Maggio / 8 Ottobre – 31 Dicembre 1972 (Madagascar — Transizione Militare Ramanantsoa): dopo le grandi proteste studentesche e operaie del maggio 1972 (Rotaka) e il referendum dell'8 ottobre, il Presidente Philibert Tsiranana rassegna le dimissioni lasciando i pieni poteri al Gen. Gabriel Ramanantsoa che chiude le basi militari francesi.",
+                'Neutrale',
+                'République Malgache — Gen. Gabriel Ramanantsoa (Antananarivo · Rotaka Mag–Ott 1972)'
+              );
+            }
+            if (s >= 37) {
+              return makeResult(
+                'MDG',
+                'Repubblica Malgascia (Indipendenza 26 Giugno 1960 · Presidente Philibert Tsiranana — Antananarivo)',
+                "26 Giugno – 31 Dicembre 1960 (Repubblica Malgascia Sovrana): il 26 giugno 1960 il Madagascar conquista la piena indipendenza dalla Francia sotto il Presidente Philibert Tsiranana (capitale Tananarive/Antananarivo; ONU 20 settembre 1960), mantenendo il tricolore bianco-rosso-verde (MAD_1958). Le Comore restano Territoire d'Outre-Mer francese.",
+                'Neutrale',
+                'République Malgache — Presidente Philibert Tsiranana (Antananarivo · Indipendenza 26 Giu 1960)'
+              );
+            }
+            if (s >= 35) {
+              return makeResult(
+                'FRA',
+                'Repubblica Malgascia (République Malgache — Stato Autonomo della Comunità Francese, 14 Ottobre 1958 · Antananarivo)',
+                "14 Ottobre – 31 Dicembre 1958 (Comunità Francese): dopo il voto favorevole al referendum costituzionale francese del 28 settembre, il 14 ottobre 1958 viene proclamata la Repubblica Malgascia (République Malgache) quale Stato autonomo della Comunità Francese guidato da Philibert Tsiranana, adottando il 14/21 ottobre 1958 la propria bandiera nazionale bianco-rosso-verde.",
+                'Alleati',
+                'Communauté française — République Malgache (Pres. Philibert Tsiranana · 14 Ott 1958)'
               );
             }
             return makeResult(
@@ -6811,6 +8617,24 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
           );
         }
         if ((vicKey === 'VIC_SOM' || nrm_hb.includes('french somaliland') || nrm_hb.includes('somalia francese') || nrm_hb.includes('djibouti')) && s >= 6) {
+          if (s >= 44) {
+            return makeResult(
+              'FRA',
+              "Territoire français des Afars et des Issas / TFAI (Gibuti — Cinquième République · Lug 1967+)",
+              'Dopo il referendum del 19 marzo 1967, la legge del 3 luglio 1967 ridenomina l\'ex Somalia Francese in Territoire français des Afars et des Issas (TFAI), TOM della Quinta Repubblica guidato da Ali Aref Bourhan con base aeronavale strategica francese a Gibuti.',
+              'Alleati',
+              "Cinquième République — Territoire français des Afars et des Issas (Djibouti · Ali Aref Bourhan)"
+            );
+          }
+          if (s >= 35) {
+            return makeResult(
+              'FRA',
+              "Côte Française des Somalis (Territoire d'Outre-Mer — Cinquième République · Djibouti)",
+              'Territoire d\'Outre-Mer della Quinta Repubblica Francese (referendum 1958) sullo Stretto di Bab el-Mandeb.',
+              'Alleati',
+              "Cinquième République — Territoire de la Côte Française des Somalis (Djibouti)"
+            );
+          }
           if (s >= 19) {
             return makeResult(
               'FRA',
@@ -6856,7 +8680,75 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
           );
         }
         if (vicKey === 'VIC_NAF' && s >= 11) {
-          if (s >= 34) {
+          if (s >= 42 && (nid === 'HB_ALGERIA' || nrm_hb.includes('alger'))) {
+            return makeResult(
+              'DZA',
+              'Repubblica Democratica Popolare di Algeria (Colpo di Stato di Houari Boumédiène 19 Giu 1965 · Consiglio della Rivoluzione)',
+              "19 Giugno – 31 Dicembre 1965 (Algeria — Colpo di Stato di Houari Boumédiène): il 19 giugno 1965 il vicepresidente e ministro della Difesa Col. Houari Boumédiène depone incruentemente il Presidente Ahmed Ben Bella alla vigilia della conferenza afro-asiatica di Algeri, instaurando il Consiglio della Rivoluzione alla guida della Repubblica Democratica Popolare di Algeria.",
+              'Neutrale',
+              'République Algérienne Démocratique et Populaire — Pres. Consiglio Rivoluzione Col. Houari Boumédiène (Algeri · 19 Giu 1965)'
+            );
+          }
+          if (s >= 39 && (nid === 'HB_ALGERIA' || nrm_hb.includes('alger'))) {
+            return makeResult(
+              'DZA',
+              "Repubblica Democratica Popolare di Algeria (Indipendenza 3/5 Luglio 1962 · Accordi di Évian)",
+              "3/5 Luglio – 31 Dicembre 1962 (Algeria Sovrana): dopo gli Accordi di Évian (18 mar) e il referendum del 1° luglio, la Francia riconosce l'indipendenza dell'Algeria (proclamata il 5 luglio; Repubblica Democratica Popolare dal 25 set con Ahmed Ben Bella e Ferhat Abbas). Concessioni militari francesi transitorie a Mers el-Kébir (fino al 1968), Reggane e In Ekker (fino al 1966–67).",
+              'Neutrale',
+              "République Algérienne Démocratique et Populaire — PM Ahmed Ben Bella (Algeri · 1962)"
+            );
+          }
+          if (s >= 38 && (nid === 'HB_ALGERIA' || nrm_hb.includes('alger'))) {
+            return makeResult(
+              'FRA',
+              "Algérie française — Putsch dei Generali d'Algeri (21–26 Apr) & Negoziati d'Évian (Dic 1961)",
+              "31 Dicembre 1961 (Quinta Repubblica Francese · Guerra d'Algeria): dopo il fallito Putsch dei Generali d'Algeri (21–26 aprile), gli attentati OAS e l'avvio dei negoziati di Évian con il GPRA, l'Algeria resta sotto sovranità francese al 31 dicembre 1961 (indipendenza solo nel luglio 1962).",
+              'Alleati',
+              "Cinquième République Française — Délégation Générale en Algérie (Dic 1961)"
+            );
+          }
+          if (s >= 36) {
+            const isAlg = nid === 'HB_ALGERIA' || nrm_hb.includes('alger');
+            if (isAlg) {
+              return makeResult(
+                'FRA',
+                "Algérie française — Piano Challe & Discorso di De Gaulle sull'Autodeterminazione (16 Set 1959)",
+                "31 Dicembre 1959 (Quinta Repubblica Francese · Guerra d'Algeria): nel 1959 le grandi offensive del Piano Challe (Oranie, Hodna, Cabilia *Op. Jumelles*) combinate con le barriere elettrificate confinarie Morice/Challe riducono le forze ALN interne, mentre il 16 settembre 1959 il Presidente Charles de Gaulle proclama il principio di autodeterminazione dell'Algeria.",
+                'Alleati',
+                "Cinquième République Française — Délégation Générale en Algérie (Piano Challe · 16 Set 1959)"
+              );
+            }
+          }
+          if (s >= 35) {
+            const isAlg = nid === 'HB_ALGERIA' || nrm_hb.includes('alger');
+            const isTun = nrm_hb.includes('tunis');
+            if (isAlg) {
+              return makeResult(
+                'FRA',
+                "Algérie française — Quinta Repubblica di De Gaulle, GPRA del FLN al Cairo (19 Set) & Linee Morice/Challe (Dic 1958)",
+                "31 Dicembre 1958 (Quinta Repubblica Francese · Guerra d'Algeria): dopo la crisi di Algeri del 13 maggio 1958 che riporta al potere Charles de Gaulle ('Je vous ai compris', Costituzione della Quinta Repubblica il 4 ottobre), il 19 settembre 1958 l'FLN proclama al Cairo il Governo Provvisorio della Repubblica Algerina (GPRA, Ferhat Abbas) mentre i reparti francesi presidiano le grandi città costiere e blindano i confini con le Linee Morice e Challe.",
+                'Alleati',
+                "Cinquième République Française — Délégation Générale en Algérie (Piano di Costantina · GPRA Set 1958)"
+              );
+            }
+            if (isTun) {
+              return makeResult(
+                'TUN',
+                'Repubblica di Tunisia (Pres. Habib Bourguiba · Crisi di Sakiet Sidi Youssef & Ingresso Lega Araba 1° Ott 1958)',
+                "31 Dicembre 1958: sotto la presidenza di Habib Bourguiba, dopo il bombardamento francese di Sakiet Sidi Youssef (8 febbraio) e lo sgombero delle guarnigioni francesi fuori da Biserta (giugno 1958), la Tunisia entra nella Lega Araba il 1° ottobre 1958.",
+                'Neutrale',
+                'Repubblica di Tunisia — Presidente Habib Bourguiba (Ingresso Lega Araba 1° Ott 1958)'
+              );
+            }
+            return makeResult(
+              'MAR',
+              "Regno del Marocco (Re Mohammed V · Riacquisizione di Tarfaya 1°–10 Apr 1958 & Lega Araba 1° Ott)",
+              "31 Dicembre 1958 (Regno del Marocco): con il Trattato ispano-marocchino di Angra de Cintra (1°–10 aprile 1958) il Marocco riacquista la striscia sahariana settentrionale di Tarfaya (ex Capo Juby), entrando nella Lega Araba il 1° ottobre 1958 sotto Re Mohammed V.",
+              'Neutrale',
+              'Regno del Marocco — Re (Malik) Mohammed V · Capitale Rabat (Tarfaya Apr · Lega Araba Ott 1958)'
+            );
+          }
+      if (s >= 34) {
             const isAlg = nid === 'HB_ALGERIA' || nrm_hb.includes('alger');
             const isTun = nrm_hb.includes('tunis');
             if (isAlg) {
@@ -6914,7 +8806,7 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
               'Stato Sovrano del Marocco — Sultano Mohammed V (Rabat · PM Mbarek Bekkay)'
             );
           }
-          if (s >= 32) {
+      if (s >= 32) {
             const isAlg = nid === 'HB_ALGERIA' || nrm_hb.includes('alger');
             const isTun = nrm_hb.includes('tunis');
             if (isAlg) {
@@ -7279,6 +9171,28 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
         top.adminTitle || 'Xinjiang Sheng Zhengfu'
       );
     }
+    if (ov.o === 'SAF') {
+      const isSwAfrica = nrm_hb.includes('south west') || nrm_hb.includes('namibia');
+      if (s >= 38 && !isSwAfrica) {
+        return makeResult(
+          'SAF',
+          'Repubblica del Sudafrica (Proclamazione 31 Maggio 1961 · Uscita dal Commonwealth)',
+          "31 Maggio – 31 Dicembre 1961 (Repubblica del Sudafrica): in seguito al referendum del 1960, il 31 maggio 1961 l'Unione Sudafricana abolisce il legame con la Corona britannica, esce dal Commonwealth e diventa la Repubblica del Sudafrica (1° Presidente dello Stato Charles Robberts Swart, Primo Ministro Hendrik Verwoerd; avvio della lotta armata uMkhonto we Sizwe il 16 dicembre).",
+          'Neutrale',
+          'Republic of South Africa / Republiek van Suid-Afrika — Pres. Charles Robberts Swart · PM Hendrik Verwoerd'
+        );
+      }
+      if (s >= 37 && !isSwAfrica) {
+        return makeResult(
+          'SAF',
+          "Unione Sudafricana (Massacro di Sharpeville 21 Mar · Stato d'Emergenza, Bando ANC/PAC & Referendum Repubblicano 5 Ott 1960)",
+          "21 Marzo – 31 Dicembre 1960 (Unione Sudafricana): massacro di Sharpeville (69 morti), bando di ANC e PAC e referendum bianco del 5 ottobre (52,3%) per la futura Repubblica (proclamata solo il 31 maggio 1961).",
+          'Alleati',
+          'Union of South Africa — PM Hendrik Verwoerd · Ancora Reame del Commonwealth fino al 31 Mag 1961'
+        );
+      }
+      return makeResult('SAF', top.name, top.note || top.adminTitle || 'Unione Sudafricana', 'Alleati', top.adminTitle);
+    }
     if (ov.o === 'TIB') {
       return makeResult(
         'TIB',
@@ -7289,6 +9203,187 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       );
     }
     if (ov.o === 'UK') {
+      const wifIds = new Set([
+        'HIST_XX_JAMAICA',
+        'HIST_XX_TRINIDAD',
+        'HIST_XX_BARBADOS',
+        'HIST_XX_ANTIGUA_AND_BARBUDA',
+        'HIST_XX_DOMINICA',
+        'HIST_XX_GRENADA',
+        'HIST_XX_MONTSERRAT',
+        'HIST_XX_SAINT_KITTS_AND_NEVIS',
+        'HIST_XX_SAINT_LUCIA',
+        'HIST_XX_SAINT_VINCENT_AND_THE_GRENADINES',
+      ]);
+      const isWifTerritory =
+        wifIds.has(nid) ||
+        (nrm_hb.includes('jamaica') ||
+          nrm_hb.includes('trinidad') ||
+          nrm_hb.includes('barbados') ||
+          nrm_hb.includes('antigua') ||
+          (nrm_hb.includes('dominica') && !nrm_hb.includes('dominican')) ||
+          nrm_hb.includes('grenada') ||
+          nrm_hb.includes('montserrat') ||
+          nrm_hb.includes('saint kitts') ||
+          nrm_hb.includes('st. kitts') ||
+          nrm_hb.includes('saint lucia') ||
+          nrm_hb.includes('st. lucia') ||
+          nrm_hb.includes('saint vincent') ||
+          nrm_hb.includes('st. vincent'));
+      if (nid === 'HIST_XX_BAHAMAS' || nrm_hb.includes('bahamas')) {
+        return resolveBahamasTerritory(s);
+      }
+      if (
+        s >= 47 &&
+        (nid === 'HIST_XX_GUYANA' || nrm_hb.includes('british guiana') || nrm_hb.includes('guiana britannica') || nrm_hb.includes('guyana'))
+      ) {
+        return makeResult(
+          'GUY',
+          'Repubblica Cooperativa di Guyana (Proclamata il 23 Febbraio 1970 · Pres. Arthur Chung / PM Burnham)',
+          "23 Febbraio – 31 Dicembre 1970 (Repubblica Cooperativa di Guyana): il 23 febbraio 1970 la Guyana cessa di essere un Reame del Commonwealth e diviene la **Repubblica Cooperativa di Guyana** (1° Presidente Arthur Chung, Primo Ministro Forbes Burnham · bandiera `GUY_1966` · nel Commonwealth).",
+          'Alleati',
+          'Co-operative Republic of Guyana — Pres. Arthur Chung · PM Forbes Burnham (Georgetown · 23 Feb 1970)'
+        );
+      }
+      if (
+        s >= 43 &&
+        (nid === 'HIST_XX_GUYANA' || nrm_hb.includes('british guiana') || nrm_hb.includes('guiana britannica') || nrm_hb.includes('guyana'))
+      ) {
+        return makeResult(
+          'GUY',
+          'Guyana (Indipendenza Sovrana — 26 Maggio 1966 · Reame del Commonwealth · Georgetown)',
+          "26 Maggio – 31 Dicembre 1966 (Guyana Sovrana): cessa la colonia della Guiana Britannica e nasce lo Stato sovrano e indipendente della Guyana come Reame del Commonwealth (capitale Georgetown, Primo Ministro Forbes Burnham, Governatore Generale Sir Richard Luyt; bandiera 'Golden Arrowhead' `GUY_1966`; rivendicazione venezuelana sull'Essequibo aperta dopo l'Accordo di Ginevra del 17 febbraio 1966; repubblica dal 1970).",
+          'Alleati',
+          'Guyana — Commonwealth Realm · PM Forbes Burnham (Georgetown · Indipendenza 26 Mag 1966 · GUY_1966)'
+        );
+      }
+      if (
+        s >= 41 &&
+        (nid === 'HIST_XX_GUYANA' || nrm_hb.includes('british guiana') || nrm_hb.includes('guiana britannica') || nrm_hb.includes('guyana'))
+      ) {
+        return makeResult(
+          'UK',
+          'Guiana Britannica (Colonia Britannica — Emergenza Mag 1964 · Premier Forbes Burnham Dic 1964 · Pre-1966)',
+          "Maggio – 31 Dicembre 1964 (Guiana Britannica — Regno Unito): gravi disordini intercomunitari portano alla proclamazione dello Stato d'Emergenza a maggio e all'invio di rinforzi britannici; dopo le elezioni del 7 dicembre 1964 Forbes Burnham guida il nuovo governo autonomo mentre il territorio rimane colonia britannica (`UK`) fino all'indipendenza del maggio 1966.",
+          'Alleati',
+          'British Guiana (UK — Premier Forbes Burnham dal Dic 1964 · Pre-Indipendenza 1966)'
+        );
+      }
+      if (
+        s >= 41 &&
+        (nrm_hb.includes('malta') || nid === 'MT001' || nid === 'MT002' || nid === 'HIST_XX_MALTA')
+      ) {
+        return makeResult(
+          'MLT',
+          'Stato di Malta (Indipendenza Sovrana — 21 Settembre 1964 · Reame del Commonwealth · Basi Difesa UK)',
+          "21 Settembre – 31 Dicembre 1964 (Stato di Malta): cessa la Colonia della Corona britannica e nasce lo Stato sovrano di Malta nel Commonwealth (capitale La Valletta, Primo Ministro George Borg Olivier, nuova bandiera `MLT_1964` con la George Cross); il Regno Unito mantiene basi militari sull'isola in base all'accordo decennale di difesa.",
+          'Alleati',
+          'State of Malta — PM George Borg Olivier (La Valletta · Basi UK · Indipendenza 21 Set 1964)'
+        );
+      }
+      if (
+        s >= 45 &&
+        (nid === 'MV_MALDIVE' || nrm_hb.includes('maldive'))
+      ) {
+        return makeResult(
+          'MDV',
+          'Repubblica delle Maldive (Proclamata l\'11 Novembre 1968 · 1° Pres. Ibrahim Nasir · RAF Gan UK fino al 1976)',
+          "11 Novembre – 31 Dicembre 1968 (Repubblica delle Maldive): a seguito del referendum costituzionale del marzo 1968, l'11 novembre 1968 il Sultanato viene abolito e nasce la Repubblica presidenziale delle Maldive sotto il 1° Presidente Ibrahim Nasir (capitale Malé, bandiera `MDV_1965` confermata, membro ONU); il Regno Unito mantiene la base aerea RAF Gan ad Addu fino al 1976.",
+          'Neutrale',
+          'Republic of Maldives — Presidente Ibrahim Nasir (Malé · Repubblica 11 Nov 1968 · RAF Gan UK)'
+        );
+      }
+      if (
+        s >= 42 &&
+        (nid === 'MV_MALDIVE' || nrm_hb.includes('maldive'))
+      ) {
+        return makeResult(
+          'MDV',
+          'Sultanato delle Maldive (Indipendenza Sovrana — 26 Luglio 1965 · Base Aerea Britannica RAF Gan fino al 1976)',
+          "26 Luglio – 31 Dicembre 1965 (Sultanato delle Maldive): con l'accordo firmato a Colombo il 26 luglio 1965 termina il protettorato britannico instaurato nel 1887 e nasce lo Stato sovrano del Sultanato delle Maldive sotto il Sultano Muhammad Fareed Didi e il Primo Ministro Ibrahim Nasir (nuova bandiera senza banda a strisce all'asta `MDV_1965`; 116° membro ONU dal 21 settembre 1965; repubblica solo nel nov 1968). Il Regno Unito conserva in affitto fino al 1976 la base strategica della RAF sull'atollo di Gan (Addu Atoll).",
+          'Neutrale',
+          'Sultanate of the Maldives — Sultano Muhammad Fareed Didi & PM Ibrahim Nasir (Malé · RAF Gan UK · Indip. 26 Lug 1965)'
+        );
+      }
+      if (s >= 39 && isWifTerritory) {
+        const isJamaica =
+          nid === 'HIST_XX_JAMAICA' || nrm_hb.includes('jamaica') || nrm_hb.includes('giamaica');
+        const isTrinidad =
+          nid === 'HIST_XX_TRINIDAD' || nrm_hb.includes('trinidad');
+        if (isJamaica) {
+          return makeResult(
+            'JAM',
+            'Giamaica (Indipendenza Sovrana — 6 Agosto 1962 · Reame del Commonwealth · Kingston)',
+            '6 Agosto – 31 Dicembre 1962 (Giamaica): sciolta la Federazione delle Indie Occidentali il 31 maggio 1962, la Giamaica diviene Stato sovrano e indipendente nel Commonwealth con capitale Kingston e Primo Ministro Sir Alexander Bustamante.',
+            'Alleati',
+            'Jamaica — Commonwealth Realm · PM Sir Alexander Bustamante (Kingston · 6 Ago 1962)'
+          );
+        }
+        if (isTrinidad) {
+          return makeResult(
+            'TTO',
+            'Trinidad e Tobago (Indipendenza Sovrana — 31 Agosto 1962 · Reame del Commonwealth · Port of Spain)',
+            '31 Agosto – 31 Dicembre 1962 (Trinidad e Tobago): sciolta la Federazione delle Indie Occidentali il 31 maggio 1962, Trinidad e Tobago ottiene l’indipendenza dal Regno Unito nel Commonwealth con capitale Port of Spain e Primo Ministro Eric Williams.',
+            'Alleati',
+            'Trinidad and Tobago — Commonwealth Realm · PM Eric Williams (Port of Spain · 31 Ago 1962)'
+          );
+        }
+        if (s >= 43 && (nid === 'HIST_XX_BARBADOS' || nrm_hb.includes('barbados'))) {
+          return makeResult(
+            'BRB',
+            'Barbados (Indipendenza Sovrana — 30 Novembre 1966 · Reame del Commonwealth · Bridgetown)',
+            "30 Novembre – 31 Dicembre 1966 (Barbados Sovrana): cessa la Colonia della Corona britannica (dopo lo scioglimento della WIF nel 1962) e nasce lo Stato sovrano e indipendente di Barbados come Reame del Commonwealth (capitale Bridgetown, Primo Ministro Errol Barrow, Governatore Generale Sir John Stow; bandiera al Tridente Spezzato `BRB_1966`; 122° membro ONU dal 9 dicembre 1966).",
+            'Alleati',
+            'Barbados — Commonwealth Realm · PM Errol Barrow (Bridgetown · Indipendenza 30 Nov 1966 · BRB_1966)'
+          );
+        }
+        if (s >= 44) {
+          const isAntigua = nid === 'HIST_XX_ANTIGUA_AND_BARBUDA' || nrm_hb.includes('antigua');
+          const isStKitts = nid === 'HIST_XX_SAINT_KITTS_AND_NEVIS' || nrm_hb.includes('kitts');
+          const isDominica = nid === 'HIST_XX_DOMINICA' || (nrm_hb.includes('dominica') && !nrm_hb.includes('dominican'));
+          const isStLucia = nid === 'HIST_XX_SAINT_LUCIA' || nrm_hb.includes('lucia');
+          const isGrenada = nid === 'HIST_XX_GRENADA' || nrm_hb.includes('grenada');
+          const isStVincent = nid === 'HIST_XX_SAINT_VINCENT_AND_THE_GRENADINES' || nrm_hb.includes('vincent');
+          if (isAntigua || isStKitts || isDominica || isStLucia || isGrenada || (s >= 46 && isStVincent)) {
+            const assocDetail = isAntigua
+              ? '27 Febbraio 1967 (Stato Associato di Antigua e Barbuda · Bandiera ATG_1967)'
+              : isStKitts
+              ? s >= 46
+                ? 'Stato Associato di Saint Kitts-Nevis-Anguilla · Intervento Militare Britannico ad Anguilla (Operation Sheepskin, 19 Mar 1969)'
+                : '27 Febbraio 1967 (Stato Associato di Saint Kitts-Nevis-Anguilla · Crisi Secessionista di Anguilla Mag–Lug 1967)'
+              : isDominica
+              ? '1° Marzo 1967 (Stato Associato di Dominica)'
+              : isStLucia
+              ? '1° Marzo 1967 (Stato Associato di Saint Lucia · Bandiera Pitons LCA_1967)'
+              : isGrenada
+              ? '3 Marzo 1967 (Stato Associato di Grenada · Bandiera Noce Moscata GRD_1967)'
+              : '27 Ottobre 1969 (Stato Associato di Saint Vincent e Grenadine)';
+            return makeResult(
+              'UK',
+              `${name || rawName} — Stato Associato delle Indie Occidentali (${assocDetail} · Sovranità UK)`,
+              `${name || rawName} · West Indies Act 1967: territorio promosso da dipendenza britannica a Stato Associato del Regno Unito con pieno autogoverno interno, restando difesa e affari esteri alla Corona britannica (UK).`,
+              'Alleati',
+              `West Indies Associated State (${assocDetail} · Sovranità Estera UK)`
+            );
+          }
+        }
+        return makeResult(
+          'UK',
+          `${name || rawName} (Colonia della Corona Britannica — Scioglimento WIF 31 Mag 1962)`,
+          `31 Maggio – 31 Dicembre 1962 (${name || rawName}): con la dissoluzione ufficiale della Federazione delle Indie Occidentali il 31 maggio 1962 (e l'indipendenza separata di Giamaica e Trinidad e Tobago in agosto), gli otto territori caraibici residui (Barbados, Antigua, Dominica, Grenada, Montserrat, Saint Kitts-Nevis-Anguilla, Saint Lucia, Saint Vincent) tornano a essere Colonie della Corona britannica separate.`,
+          'Alleati',
+          `British Crown Colony (${name || rawName} · Post-WIF Dissolution 31 Mag 1962)`
+        );
+      }
+      if (s >= 35 && isWifTerritory) {
+        return makeResult(
+          'WIF',
+          `${name || rawName} — Federazione delle Indie Occidentali (West Indies Federation, 3 Gennaio 1958)`,
+          `3 Gennaio – 31 Dicembre 1958 (Federazione delle Indie Occidentali): il Regno Unito unisce 10 colonie caraibiche britanniche (Giamaica, Trinidad e Tobago, Barbados, Antigua e Barbuda, Dominica, Grenada, Montserrat, Saint Kitts e Nevis, Saint Lucia, Saint Vincent e Grenadine) in una federazione coloniale autogovernata con capitale federale Port of Spain (Trinidad), Gov.-Gen. Lord Hailes e Primo Ministro Sir Grantley Adams (restano invece colonie separate Bahamas, Bermuda, Belize e Guiana Britannica).`,
+          'Alleati',
+          'British Caribbean Federation — West Indies Federation (Port of Spain · PM Sir Grantley Adams · Dal 3 Gen 1958)'
+        );
+      }
       if (s >= 18 && (nrm_hb.includes('hong kong') || name === 'Hong Kong')) {
         return makeResult(
           'UK',
@@ -7326,6 +9421,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
           s === 13
             ? 'U.S. Pacific Ocean Areas — Tarawa & Makin Garrison'
             : 'British Western Pacific High Commission — Gilbert & Ellice Islands Colony'
+        );
+      }
+      if (s >= 39 && nrm_hb.includes('brunei')) {
+        return makeResult(
+          'UK',
+          'State of Brunei (Protettorato Britannico — Soppressione Rivolta del Brunei, 8–17 Dic 1962)',
+          "8–17 Dicembre – 31 Dicembre 1962 (Sultanato del Brunei — Protettorato Britannico): le forze armate britanniche aviotrasportate da Singapore reprimono l'insurrezione armata anti-Malesia del TNKU guidata da A.M. Azahari; il Brunei rimane protettorato britannico separato sotto il Sultano Omar Ali Saifuddien III.",
+          'Alleati',
+          'British Protected State of Brunei (Sultano Omar Ali Saifuddien III · UK · Post-Brunei Revolt Dic 1962)'
         );
       }
       if (s >= 34 && (nrm_hb.includes('sarawak') || nrm_hb.includes('brunei'))) {
@@ -7412,6 +9516,33 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
           'South Pacific Area (SOPAC — Admiral William F. Halsey Jr.) & 1st Marine Division'
         );
       }
+      if (s >= 47 && (nid === 'HIST_XX_TONGA' || nrm_hb.includes('tonga'))) {
+        return makeResult(
+          'TON',
+          'Regno di Tonga (Indipendenza Sovrana — 4 Giugno 1970 · Re Tāufaʻāhau Tupou IV · Nukuʻalofa)',
+          "4 Giugno – 31 Dicembre 1970 (Regno di Tonga): il **4 giugno 1970** cessa lo status di protettorato britannico instaurato nel 1900 e il **Regno di Tonga** riacquista la piena sovranità internazionale nel Commonwealth come monarchia sovrana retta da **Re Tāufaʻāhau Tupou IV** con capitale **Nukuʻalofa** e bandiera nazionale elevata a sovrana (`TON_1970`).",
+          'Alleati',
+          'Kingdom of Tonga / Puleʻanga Fakatuʻi ʻo Tonga — Re Tāufaʻāhau Tupou IV (Nukuʻalofa · 4 Giu 1970 · TON_1970)'
+        );
+      }
+      if (s >= 47 && (nid === 'HIST_XX_FIJI' || nrm_hb.includes('fiji') || nrm_hb.includes('figi'))) {
+        return makeResult(
+          'FJI',
+          'Figi — Dominion of Fiji (Indipendenza 10 Ottobre 1970 · Reame del Commonwealth · PM Mara · Suva)',
+          "10 Ottobre – 31 Dicembre 1970 (Dominion of Fiji): il **10 ottobre 1970** cessa la Colonia della Corona britannica e nasce lo Stato sovrano delle **Figi** come Reame del Commonwealth con capitale **Suva**, Primo Ministro **Ratu Sir Kamisese Mara**, bandiera azzurro cielo con scudo delle Figi (`FJI_1970`) e ammissione come 127° membro ONU il 13 ottobre (diventerà repubblica solo nel 1987).",
+          'Alleati',
+          'Dominion of Fiji — Regina Elisabetta II · PM Ratu Sir Kamisese Mara (Suva · 10 Ott 1970 · 127° ONU · FJI_1970)'
+        );
+      }
+      if (s >= 45 && nrm_hb.includes('nauru')) {
+        return makeResult(
+          'NRU',
+          'Repubblica di Nauru (Indipendenza Sovrana — 31 Gennaio 1968 · Yaren · Pres. Hammer DeRoburt)',
+          "31 Gennaio – 31 Dicembre 1968 (Repubblica di Nauru): cessa l'amministrazione fiduciaria ONU esercitata dall'Australia (con Regno Unito e Nuova Zelanda) e nasce la Repubblica sovrana e indipendente di Nauru sotto il Presidente Hammer DeRoburt (capitale Yaren, bandiera `NRU_1968` con stella a 12 punte, membro speciale del Commonwealth; non membro ONU nel 1968).",
+          'Neutrale',
+          'Republic of Nauru — Pres. Hammer DeRoburt (Yaren · Indipendenza 31 Gen 1968 · NRU_1968)'
+        );
+      }
       if (s >= 18 && nrm_hb.includes('nauru')) {
         return makeResult(
           'AST',
@@ -7468,6 +9599,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
           'Union of Burma · Pyidaungzu Myanma Naingngandaw (Pres. Sao Shwe Thaik · PM U Nu)'
         );
       }
+      if (s >= 49 && (nrm_hb.includes('ceylon') || nrm_hb.includes('sri lanka'))) {
+        return makeResult(
+          'CEY',
+          'Repubblica dello Sri Lanka (Costituzione Repubblicana 22 Mag 1972 · Bandiera LKA_1972)',
+          '22 Maggio – 31 Dicembre 1972 (Repubblica dello Sri Lanka): entra in vigore la nuova Costituzione repubblicana che abolisce lo status di Dominion britannico dell\'ex Ceylon, istituisce la Repubblica dello Sri Lanka nel Commonwealth (Presidente William Gopallawa, Primo Ministro Sirimavo Bandaranaike, capitale Colombo) e adotta la bandiera con le quattro foglie dell\'albero Bo agli angoli del campo cremisi (LKA_1972).',
+          'Neutrale',
+          'Repubblica dello Sri Lanka — Pres. William Gopallawa · PM Sirimavo Bandaranaike (Colombo · 22 Mag 1972)'
+        );
+      }
       if (s >= 21 && (nrm_hb.includes('ceylon') || nrm_hb.includes('sri lanka'))) {
         return makeResult(
           'CEY',
@@ -7475,6 +9615,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
           'Il 4 febbraio 1948 l\'isola di Ceylon diviene il Dominion di Ceylon, reame indipendente all\'interno del Commonwealth delle Nazioni sotto il Primo Ministro D.S. Senanayake.',
           'Alleati',
           'Dominion of Ceylon (PM D.S. Senanayake · Gov.-Gen. Sir Henry Monck-Mason Moore)'
+        );
+      }
+      if (s >= 45 && (nid === 'MU_MAURITIUS' || nrm_hb.includes('mauritius'))) {
+        return makeResult(
+          'MUS',
+          'Mauritius (Indipendenza Sovrana — 12 Marzo 1968 · Reame del Commonwealth · Port Louis · PM S. Ramgoolam)',
+          "12 Marzo – 31 Dicembre 1968 (Mauritius): cessa la colonia della Corona britannica e nasce lo Stato sovrano e indipendente di Mauritius come Reame del Commonwealth sotto il Primo Ministro Sir Seewoosagur Ramgoolam (capitale Port Louis, bandiera quadricolore `MUS_1968`, 124° membro ONU dal 24 apr e membro OUA).",
+          'Alleati',
+          'Mauritius — Commonwealth Realm · PM Sir Seewoosagur Ramgoolam (Port Louis · Indipendenza 12 Mar 1968 · MUS_1968)'
         );
       }
       return makeResult(
@@ -7486,6 +9635,32 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       );
     }
     if (ov.o === 'AST' || ov.o === 'CAN' || ov.o === 'NZL' || ov.o === 'SAF' || ov.o === 'RAJ') {
+      if (
+        ov.o === 'NZL' &&
+        s >= 39 &&
+        (nid === 'HIST_XX_SAMOA' || (nrm_hb.includes('samoa') && !nrm_hb.includes('american')))
+      ) {
+        return makeResult(
+          'WSM',
+          'Samoa Occidentali (Stato Sovrano Indipendente — 1° Gennaio 1962 · Apia)',
+          "1° Gennaio – 31 Dicembre 1962 (Samoa Occidentali): cessa l'amministrazione fiduciaria della Nuova Zelanda sotto egida ONU e nasce lo Stato sovrano e indipendente delle Samoa Occidentali (primo Stato insulare polinesiano indipendente nel XX secolo, capitale Apia; non ancora membro ONU nel 1962).",
+          'Neutrale',
+          'Independent State of Western Samoa — Apia (Indipendenza 1° Gen 1962)'
+        );
+      }
+      if (
+        ov.o === 'NZL' &&
+        s >= 42 &&
+        (nid === 'CK_COOK' || nrm_hb.includes('cook island') || nrm_hb.includes('isole cook'))
+      ) {
+        return makeResult(
+          'NZL',
+          'Isole Cook — Autogoverno Interno in Libera Associazione con la Nuova Zelanda (4 Agosto 1965 · Premier Albert Henry)',
+          "4 Agosto – 31 Dicembre 1965 (Isole Cook — Nuova Zelanda): il 4 agosto 1965 entra in vigore la Costituzione che concede alle Isole Cook (capitale Avarua / Rarotonga, Premier Albert Henry del Cook Islands Party) il pieno autogoverno interno in libera associazione con la Nuova Zelanda (`NZL`), la quale mantiene la responsabilità di difesa ed esteri e la cittadinanza comune.",
+          'Alleati',
+          'Cook Islands — Self-Government in Free Association with New Zealand (4 Ago 1965 · Premier Albert Henry · NZL)'
+        );
+      }
       if (
         ov.o === 'AST' &&
         s >= 18 &&
@@ -7552,26 +9727,34 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
         );
       }
       if (s >= 15 && (name === 'Guam' || nrm_hb.includes('guam'))) {
+        if (s >= 23) {
+          const resGuam = resolveUSAProvince({ ...f, id: 'GU', properties: { ...P, id: 'GU', NAME: 'Guam' } }, s);
+          if (resGuam) return resGuam;
+        }
         return makeResult(
           'USA',
           s >= 19
             ? 'Territory of Guam (Amministrazione Navale USA — Ricostruzione Postbellica)'
             : 'Guam (Liberata — Base Aeronavale Strategica USA per B-29)',
           s >= 19
-            ? 'Al 30 settembre 1947 l\'isola di Guam è un territorio non incorporato degli Stati Uniti amministrato dalla U.S. Navy (Gov. Charles A. Pownall), perno logistico e aeronavale americano nelle Marianne.'
+            ? '1947–1948: l\'isola di Guam è un territorio non incorporato degli Stati Uniti amministrato dalla U.S. Navy, perno logistico e aeronavale americano nelle Marianne in attesa dell\'Organic Act.'
             : 'Luglio-Agosto 1944: le forze anfibie statunitensi liberano Guam (21 luglio - 10 agosto 1944) trasformando l\'isola in grande base avanzata dei bombardieri B-29 e quartier generale del Pacifico.',
           'Alleati',
           'United States Navy — Naval Government of Guam'
         );
       }
       if (s >= 18 && (name === 'Wake Island' || nrm_hb.includes('wake'))) {
+        if (s >= 23) {
+          const resWake = resolveUSAProvince({ ...f, id: 'UM_WAKE', properties: { ...P, id: 'UM_WAKE', NAME: 'Wake Island' } }, s);
+          if (resWake) return resWake;
+        }
         return makeResult(
           'USA',
           s >= 19
             ? 'Wake Island (Territorio Non Incorporato USA — Civil Aeronautics Administration)'
             : 'Wake Island (Resa Giapponese del 4 Settembre 1945 — Ritorno agli USA)',
           s >= 19
-            ? 'Al 30 settembre 1947 l\'atollo di Wake torna a fungere da fondamentale scalo aereo transpacifico sotto amministrazione statunitense (CAA/U.S. Navy).'
+            ? '1947–1948: l\'atollo di Wake funge da fondamentale scalo aereo transpacifico sotto amministrazione statunitense (CAA/U.S. Navy).'
             : 'Il 4 settembre 1945 il contrammiraglio Shigematsu Sakaibara firma la resa incondizionata della guarnigione giapponese di Wake Island dinanzi al generale dei Marines Lawson H. M. Sanderson.',
           'Alleati',
           'United States Navy / Civil Aeronautics Administration — Wake Island'
@@ -7595,6 +9778,24 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
         top.note || (s >= 9 ? 'Stati Uniti d\'America — Potenza Belligerante Alleata (Dichiarazione di guerra a Giappone, Germania e Italia, 8-11 dicembre 1941)' : 'Stati Uniti d\'America'),
         'Alleati',
         top.adminTitle || 'United States of America'
+      );
+    }
+    if (ov.o === 'BRA' && s >= 45) {
+      return makeResult(
+        'BRA',
+        'República Federativa do Brasil (Regime Militare Costa e Silva · Atto Istituzionale Nº 5 / AI-5, 13 Dic 1968)',
+        "13–31 Dicembre 1968 (Brasile — AI-5): al culmine delle proteste studentesche e parlamentari contro il regime militare del Maresciallo Artur da Costa e Silva, il 13 dicembre 1968 il governo emana l'Atto Istituzionale Nº 5 (AI-5), chiudendo il Congresso Nazionale, sospendendo l'habeas corpus e instaurando la fase più dura della censura e repressione militare.",
+        'Alleati',
+        'República Federativa do Brasil — Pres. Mar. Artur da Costa e Silva (AI-5 · 13 Dic 1968)'
+      );
+    }
+    if (ov.o === 'BRA' && s >= 41) {
+      return makeResult(
+        'BRA',
+        `${top.name || 'Estados Unidos do Brasil'} (Colpo di Stato Militare 31 Mar–1° Apr 1964 · Regime Mar. Castelo Branco)`,
+        "31 Marzo / 1° Aprile – 31 Dicembre 1964 (Brasile — Golpe Militare del 1964): le Forze Armate depongono il Presidente João Goulart (esiliato in Uruguay) e il Congresso elegge l'11/15 aprile il Maresciallo Humberto de Alencar Castelo Branco, avviando il regime militare filo-occidentale (Atto Istituzionale n. 1).",
+        'Alleati',
+        'Estados Unidos do Brasil — Regime Militare Mar. Humberto Castelo Branco (dal 15 Apr 1964)'
       );
     }
     if (ov.o === 'BRA' && s >= 31) {
@@ -7624,6 +9825,24 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
         'Estados Unidos Mexicanos — Presidente Gen. Manuel Ávila Camacho (Alleato)'
       );
     }
+    if (ov.o === 'CUB' && s >= 36) {
+      return makeResult(
+        'CUB',
+        `${getTop('CUB').name || 'República de Cuba'} (Governo Rivoluzionario di Cuba — Trionfo della Rivoluzione, 1°–8 Gennaio 1959)`,
+        "1°–8 Gennaio – 31 Dicembre 1959 (Governo Rivoluzionario di Cuba): all'alba del 1° gennaio 1959 Fulgencio Batista fugge da L'Avana; le colonne ribelli del Movimento del 26 di Luglio (Fidel Castro, Che Guevara e Camilo Cienfuegos) occupano Santiago de Cuba, Santa Clara e L'Avana (2–8 gennaio). Il 100% del territorio cubano è unificato sotto il Governo Rivoluzionario di Cuba (Fidel Castro Primo Ministro dal 16 febbraio 1959; Presidente Manuel Urrutia fino a luglio e poi Osvaldo Dorticós), ad eccezione della sola base navale della Baia di Guantánamo che resta sotto controllo militare degli Stati Uniti.",
+        'Neutrale',
+        'Governo Rivoluzionario di Cuba — Primo Ministro Fidel Castro (dal 16 Feb 1959 · L\'Avana · 100% Isola tranne Baia di Guantánamo USA)'
+      );
+    }
+    if (ov.o === 'CUB' && s >= 35) {
+      return makeResult(
+        'CUB',
+        `${getTop('CUB').name || 'República de Cuba'} (Vigilia del Trionfo Rivoluzionario — Battaglia di Santa Clara & Assedio di Santiago, 31 Dicembre 1958)`,
+        "31 Dicembre 1958 (Ultimi giorni del Regime Batista — 24 ore prima della fuga del 1° Gennaio 1959): la Rivoluzione Cubana è al culmine finale. Provincia per provincia al 31 dicembre 1958: Oriente al 90% sotto l'M-26-7 di Fidel e Raúl Castro (con assedio di Santiago de Cuba e 10% guarnigioni di Batista); Las Villas al 75% in mano a Che Guevara e Camilo Cienfuegos (caduta di Yaguajay il 30 dicembre e presa del treno blindato a Santa Clara tra il 29 e il 31 dicembre / 25% residuo di Batista); Camagüey, Matanzas, La Habana e Pinar del Río restano ancora formalmente sotto il governo di Fulgencio Batista all'Avana fino alla fuga nella notte del 1° gennaio 1959.",
+        'Alleati',
+        "República de Cuba — Gen. Fulgencio Batista all'Avana (Las Villas 75% & Oriente 90% M-26-7 al 31 Dic 1958)"
+      );
+    }
     if (ov.o === 'CUB' && s >= 34) {
       return makeResult(
         'CUB',
@@ -7651,6 +9870,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
         'República de Cuba — Governo Militare del Gen. Fulgencio Batista (dal 10 Marzo 1952)'
       );
     }
+    if (ov.o === 'ARG' && s >= 43) {
+      return makeResult(
+        'ARG',
+        `${top.name || 'República Argentina'} (Revolución Argentina · Giunta Militare Gen. Juan Carlos Onganía, 28 Giu 1966)`,
+        "28 Giugno – 31 Dicembre 1966 (Repubblica Argentina — Golpe della Revolución Argentina): il 28 giugno 1966 i comandanti delle forze armate depongono il Presidente costituzionale Arturo Umberto Illia instaurando la dittatura militare della «Revolución Argentina» guidata dal Gen. Juan Carlos Onganía (scioglimento del Congresso e dei partiti politici).",
+        'Neutrale',
+        'República Argentina — Revolución Argentina (Pres. de facto Gen. Juan Carlos Onganía · dal 28 Giu 1966)'
+      );
+    }
     if (ov.o === 'ARG' && s >= 32) {
       return resolveArgentinaStep32(top.name);
     }
@@ -7661,6 +9889,51 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
         "31 Dicembre 1954 (Guatemala): nel giugno 1954 il golpe anticomunista sostenuto dalla CIA (Operazione PBSuccess) costringe alle dimissioni il Presidente riformista Jacobo Árbenz Guzmán (27 giugno); a Città del Guatemala si insedia la giunta e quindi la presidenza autoritaria del Col. Carlos Castillo Armas, abrogando la riforma agraria del Decreto 900.",
         'Alleati',
         'República de Guatemala — Presidente Col. Carlos Castillo Armas (Post-PBSuccess, Giugno 1954)'
+      );
+    }
+    if (ov.o === 'DOM' && s >= 43) {
+      return makeResult(
+        'DOM',
+        'Repubblica Dominicana (Insediamento Pres. Joaquín Balaguer 1° Lug 1966 · Ritiro Completo USA/IAPF 21 Set 1966)',
+        "1° Luglio – 21 Settembre – 31 Dicembre 1966 (Repubblica Dominicana — Ritiro Forza Interamericana): dopo la vittoria alle elezioni del 1° giugno contro Juan Bosch, il 1° luglio 1966 Joaquín Balaguer assume la Presidenza della Repubblica; tra giugno e il 21 settembre 1966 completano l'evacuazione tutte le truppe statunitensi (*Operation Power Pack*) e la Forza Interamericana di Pace dell'OSA (IAPF).",
+        'Alleati',
+        'República Dominicana — Presidente Joaquín Balaguer (Santo Domingo · Ritiro USA/IAPF 21 Set 1966)'
+      );
+    }
+    if (ov.o === 'DOM' && s >= 42) {
+      return makeResult(
+        'DOM',
+        'Repubblica Dominicana (Guerra Civile d\'Aprile · Intervento USA Op. Power Pack & IAPF · Pres. Provv. García-Godoy)',
+        "24 Aprile – 31 Dicembre 1965 (Repubblica Dominicana — Guerra Civile & Operazione Power Pack): il 24 aprile 1965 militari costituzionalisti (Col. Francisco Caamaño) insorgono a Santo Domingo per restaurare il presidente deposto Juan Bosch; dal 28 aprile gli Stati Uniti inviano oltre 22.000 soldati (*Operation Power Pack*) affiancati poi dalla Forza Interamericana di Pace dell'OSA (IAPF, con contingenti brasiliani e latinoamericani). Il 3 settembre 1965 si insedia il Presidente provvisorio Héctor García-Godoy con le truppe USA/IAPF ancora schierate sul terreno.",
+        'Alleati',
+        'República Dominicana — Pres. Provvisorio Héctor García-Godoy · Presidio USA Op. Power Pack & OSA IAPF (Santo Domingo · Dic 1965)'
+      );
+    }
+    if (ov.o === 'PAN' && s >= 45) {
+      return makeResult(
+        'PAN',
+        'República de Panamá (Golpe Guardia Nazionale 11 Ott 1968 — Col. B. Martínez & Gen. Omar Torrijos)',
+        "11 Ottobre – 31 Dicembre 1968 (Panamá — Golpe della Guardia Nazionale): undici giorni dopo il suo insediamento, il Presidente Arnulfo Arias viene rovesciato l'11 ottobre 1968 dalla Guardia Nazionale guidata dal Col. Boris Martínez e dal Ten. Col. Omar Torrijos, aprendo il ventennio militare nazionalista (mentre la Zona del Canale resta `'USA'`).",
+        'Alleati',
+        'República de Panamá — Giunta Militare della Guardia Nazionale (Torrijos / Martínez · 11 Ott 1968)'
+      );
+    }
+    if (ov.o === 'HAI' && s >= 41) {
+      return makeResult(
+        'HAI',
+        'Repubblica di Haiti (Regime di François Duvalier · Bandiera HAI_1964)',
+        '1964–1970: Repubblica di Haiti sotto il Presidente a vita François "Papa Doc" Duvalier (nuova bandiera bicolore verticale nero-rosso adottata il 25 maggio 1964).',
+        'Neutrale',
+        'République d\'Haïti — Président à vie François Duvalier (Port-au-Prince · HAI_1964)'
+      );
+    }
+    if (ov.o === 'HAI' && s >= 34) {
+      return makeResult(
+        'HAI',
+        'Repubblica di Haiti (Presidenza François Duvalier · Port-au-Prince)',
+        '1957–1963: Repubblica di Haiti sotto la presidenza di François Duvalier (eletto nel settembre 1957).',
+        'Neutrale',
+        'République d\'Haïti — Président François Duvalier (Port-au-Prince)'
       );
     }
     if (['GTM', 'SLV', 'HND', 'NIC', 'CRI', 'PAN', 'CUB', 'DOM', 'HAI'].includes(ov.o) && s >= 9) {
@@ -7768,6 +10041,33 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
         'República de Colombia — Governo Militare Gen. Gustavo Rojas Pinilla (dal 13 Giu 1953)'
       );
     }
+    if (ov.o === 'BOL' && s >= 48) {
+      return makeResult(
+        'BOL',
+        `${getTop('BOL').name || 'República de Bolivia'} (Golpe Militare Col. Hugo Banzer Suárez — 21 Agosto 1971)`,
+        "21 Agosto – 31 Dicembre 1971 (Bolivia — Golpe di Hugo Banzer): il 21 agosto 1971 il Col. Hugo Banzer Suárez guida un colpo di Stato militare con appoggio di esercito, Falange e MNR destituendo il presidente progressista Juan José Torres e instaurando una dittatura militare a La Paz.",
+        'Alleati',
+        'República de Bolivia — Presidente Col. Hugo Banzer Suárez (La Paz · Golpe 21 Ago 1971)'
+      );
+    }
+    if (ov.o === 'BOL' && s >= 44) {
+      return makeResult(
+        'BOL',
+        `${getTop('BOL').name || 'República de Bolivia'} (Cattura ed Esecuzione di Che Guevara a La Higuera 8–9 Ott 1967 · Santa Cruz)`,
+        "8–9 Ottobre – 31 Dicembre 1967 (Bolivia — Gen. René Barrientos): l'esercito boliviano (Rangers addestrati dagli USA) cattura ed esegue Ernesto «Che» Guevara a La Higuera / Vallegrande (dipartimento di Santa Cruz), ponendo fine alla guerriglia dell'ELN nel Ñancahuazú.",
+        'Alleati',
+        'República de Bolivia — Presidente Gen. René Barrientos Ortuño (Post-La Higuera Ott 1967 · La Paz)'
+      );
+    }
+    if (ov.o === 'BOL' && s >= 41) {
+      return makeResult(
+        'BOL',
+        `${getTop('BOL').name || 'República de Bolivia'} (Colpo di Stato Militare 4 Nov 1964 · Giunta Gen. René Barrientos)`,
+        "4 Novembre – 31 Dicembre 1964 (Bolivia — Golpe del 1964): il 4 novembre 1964 le Forze Armate guidate dal Vicepresidente Gen. René Barrientos Ortuño e dal Gen. Alfredo Ovando Candía rovesciano il Presidente Víctor Paz Estenssoro (fine del ciclo riformista dell'MNR, instaurazione della Giunta Militare).",
+        'Alleati',
+        'República de Bolivia — Giunta Militare Gen. René Barrientos Ortuño (dal 4–5 Nov 1964 · La Paz)'
+      );
+    }
     if (ov.o === 'BOL' && s >= 29) {
       return makeResult(
         'BOL',
@@ -7775,6 +10075,33 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
         '9–11 Aprile – 31 Dicembre 1952: trionfa in Bolivia la Rivoluzione Nazionale guidata dal Movimiento Nacionalista Revolucionario (MNR) di Víctor Paz Estenssoro, Hernán Siles Zuazo e Juan Lechín (COB), che introduce il suffragio universale (21 luglio 1952) e il 31 ottobre 1952 nazionalizza le grandi compagnie minerarie dello stagno (Patiño, Hochschild, Aramayo) creando la COMIBOL.',
         'Neutrale',
         'República de Bolivia — Gobierno de la Revolución Nacional (Presidente Víctor Paz Estenssoro · MNR / COMIBOL, 1952)'
+      );
+    }
+    if (ov.o === 'CHL' && s >= 50) {
+      return makeResult(
+        'CHL',
+        `${getTop('CHL').name || rawName || 'República de Chile'} (Golpe Militare Gen. Augusto Pinochet — 11 Settembre 1973)`,
+        "11 Settembre – 31 Dicembre 1973 (Repubblica del Cile — Giunta Militare): l'11 settembre 1973 le Forze Armate cilene guidate dal Gen. Augusto Pinochet bombardano il palazzo della Moneda rovesciando il Presidente Salvador Allende (morto durante l'assalto) e instaurando la Giunta Militare di Governo a Santiago.",
+        'Alleati',
+        'República de Chile — Junta Militar de Gobierno (Gen. Augusto Pinochet · Golpe 11 Set 1973)'
+      );
+    }
+    if (ov.o === 'CHL' && s >= 47) {
+      return makeResult(
+        'CHL',
+        `${getTop('CHL').name || rawName || 'Repubblica del Cile'} (Presidenza Salvador Allende · Unidad Popular, 3 Nov 1970)`,
+        "4 Settembre / 3 Novembre – 31 Dicembre 1970 (Repubblica del Cile — Governo di Unidad Popular): il candidato socialista Salvador Allende vince le elezioni presidenziali del 4 settembre e presta giuramento il 3 novembre 1970 come primo presidente marxista democraticamente eletto in America Latina, avviando la via cilena al socialismo.",
+        'Neutrale',
+        'República de Chile — Presidente Salvador Allende (Unidad Popular · dal 3 Nov 1970)'
+      );
+    }
+    if (ov.o === 'URU' && s >= 50) {
+      return makeResult(
+        'URU',
+        `${getTop('URU').name || rawName || 'República Oriental del Uruguay'} (Auto-Golpe Civico-Militare Bordaberry — 27 Giugno 1973)`,
+        "27 Giugno – 31 Dicembre 1973 (Repubblica Orientale dell'Uruguay — Dittatura Civico-Militare): il 27 giugno 1973 il Presidente Juan María Bordaberry, sostenuto dalle Forze Armate e dal COSENA, scioglie l'Assemblea Generale instaurando la dittatura civico-militare (1973–1985).",
+        'Alleati',
+        'República Oriental del Uruguay — Pres. Juan María Bordaberry / Forze Armate (Montevideo · 27 Giu 1973)'
       );
     }
     return makeResult(ov.o, top.name, top.note || top.adminTitle, undefined, top.adminTitle);
@@ -8617,6 +10944,135 @@ export function resolveLevantMandateProvince(ft: any, s: number): ResolvedTerrit
     pName.includes('lebanon') ||
     pName.includes('libano');
 
+  // Step 35 (DIC 1958): Repubblica Araba Unita (Siria — Regione Settentrionale RAU) e Libano (Fine Crisi Blue Bat & Pres. Fuad Chehab)
+  if (s >= 35) {
+    const rawTitle = props.HISTORICAL_NAME || props.NAME || props.name || (isLeb ? 'Beirut' : 'Damasco');
+    if (isLeb) {
+      if (s >= 46) {
+        return makeResult(
+          'LEB',
+          `Repubblica Libanese (Accordo del Cairo 3 Nov 1969 · OLP / Fatahland nel Sud del Libano) — ${rawTitle}`,
+          `${rawTitle} · 3 Novembre – 31 Dicembre 1969 (Repubblica Libanese — Accordo del Cairo): dopo mesi di scontri tra l'esercito libanese e i fedayyin palestinesi al confine meridionale, il 3 novembre 1969 viene firmato l'Accordo del Cairo tra il comandante libanese Émile Bustani e Yasser Arafat (OLP), formalizzando la presenza armata palestinese nell'Arkub / Monte Hermon (*Fatahland*).`,
+          'Neutrale',
+          'Repubblica Libanese (Pres. Charles Helou · Accordo del Cairo 3 Nov 1969 · Fatahland)'
+        );
+      }
+      return makeResult(
+        'LEB',
+        `Repubblica Libanese (Risoluzione Crisi del 1958 · Pres. Fuad Chehab & Ritiro Marines Blue Bat) — ${rawTitle}`,
+        `${rawTitle} · 31 Dicembre 1958 (Repubblica Libanese): dopo la guerra civile di maggio–settembre e lo sbarco dei Marines statunitensi dell'Operazione Blue Bat (15 luglio – 25 ottobre 1958, interamente evacuati entro fine ottobre), il Generale Fuad Chehab assume la Presidenza della Repubblica (23 settembre 1958) garantendo l'equilibrio politico del Patto Nazionale con il Primo Ministro di unità Rashid Karami.`,
+        'Neutrale',
+        'Repubblica Libanese (Presidente Gen. Fuad Chehab · PM Rashid Karami — Beirut, Dic 1958)'
+      );
+    }
+    if (s >= 50) {
+      if (pNid === 'SYR_GOL' || pName.includes('quneitra') || pName.includes('golan')) {
+        return makeResult(
+          'ISR',
+          `Alture del Golan / Quneitra (100% Occupazione Militare IDF Post-Guerra del Kippur · Dic 1973)`,
+          `${rawTitle} · 31 Dicembre 1973 (Alture del Golan & Quneitra — 100% Occupazione Israeliana): dopo la Guerra del Kippur (6–25 ott 1973), l'IDF occupa integralmente le Alture del Golan e Quneitra proiettandosi inoltre nel saliente orientale del Bashan prima dell'Accordo di Disimpegno siriano-israeliano del 31 maggio 1974.`,
+          'Alleati',
+          `Golan Heights / Quneitra — 100% Occupazione Militare IDF (Pre-Disimpegno Mag 1974 · Dic 1973)`
+        );
+      }
+      if (pNid === 'SYR_GHT' || pName.includes('ghouta') || pName.includes('rif dimashq')) {
+        return makeResult(
+          'SYR',
+          `Repubblica Araba Siriana — ${rawTitle} (Con Saliente IDF del Bashan ~400–500 km² · Dic 1973)`,
+          `${rawTitle} · 31 Dicembre 1973 (Siria Meridionale & Saliente del Bashan): pur mantenendo Damasco e la fascia centrale, la Siria di Hafez al-Assad affronta la presenza del saliente israeliano del Bashan (~400–500 km², settore Monte Hermon–Sa'sa' a circa 40 km dalla capitale) congelato dal cessate il fuoco ONU Ris. 338 al 31 dicembre 1973 prima dell'Accordo di Disimpegno del 31 maggio 1974 (bandiera FAR SYR_1972).`,
+          'Neutrale',
+          `Repubblica Araba Siriana (Saliente IDF del Bashan Congelato al 31 Dic 1973 · Bandiera FAR) — ${rawTitle}`
+        );
+      }
+      return makeResult(
+        'SYR',
+        `Repubblica Araba Siriana (Post-Guerra del Kippur Ott 1973 · Bandiera FAR SYR_1972) — ${rawTitle}`,
+        `${rawTitle} · 31 Dicembre 1973 (Siria — Pres. Hafez al-Assad): dopo la Guerra del Kippur (6–25 ott 1973) la Siria espone la bandiera della Federazione delle Repubbliche Arabe (Falco di Quraysh SYR_1972) con l'intero Golan e il saliente del Bashan congelati sotto occupazione israeliana (nessun disimpegno fino al maggio 1974).`,
+        'Neutrale',
+        `Repubblica Araba Siriana (Damasco · Pres. Hafez al-Assad · Post-Kippur Dic 1973 · SYR_1972) — ${rawTitle}`
+      );
+    }
+    if (s >= 44) {
+      if (pNid === 'SYR_GOL' || pName.includes('quneitra') || pName.includes('golan')) {
+        return makeResult(
+          'ISR',
+          `Alture del Golan / Quneitra (Occupazione Militare Israeliana — Guerra dei Sei Giorni · Linea Viola 10 Giu 1967)`,
+          `${rawTitle} · 10 Giugno – 31 Dicembre 1967 (Alture del Golan — Occupazione Israeliana ~70%): occupate da Israele negli ultimi due giorni della Guerra dei Sei Giorni lungo la Linea Viola (\`Purple Line\`, esclusa l'enclave orientale siriana intorno a Quneitra/fascia DMZ pre-1974). Territorio siriano sotto amministrazione militare israeliana (Ris. ONU 242; nessuna annessione prima della legge del 1981).`,
+          'Alleati',
+          `Golan Heights / Quneitra (Occupazione Militare Israeliana · Linea Viola 10 Giu 1967)`
+        );
+      }
+      if (s >= 49) {
+        return makeResult(
+          'SYR',
+          `Repubblica Araba Siriana (Pres. Gen. Hafez al-Assad · Bandiera FAR SYR_1972) — ${rawTitle}`,
+          `${rawTitle} · 1° Gennaio – 31 Dicembre 1972 (Siria — Bandiera Federazione delle Repubbliche Arabe): la Siria di Hafez al-Assad adotta dal 1° gennaio 1972 la bandiera comune con il Falco di Quraysh (SYR_1972), mentre le Alture del Golan restano sotto occupazione israeliana.`,
+          'Neutrale',
+          `Repubblica Araba Siriana (Damasco · Pres. Hafez al-Assad · SYR_1972) — ${rawTitle}`
+        );
+      }
+      if (s >= 48) {
+        return makeResult(
+          'SYR',
+          `Repubblica Araba Siriana (Pres. Gen. Hafez al-Assad Eletto 12–14 Mar 1971 · Bandiera SYR_1963) — ${rawTitle}`,
+          `${rawTitle} · 14 Marzo – 31 Dicembre 1971 (Siria — Presidenza Hafez al-Assad): con il plebiscito del 12–14 marzo 1971 Hafez al-Assad è eletto Presidente della Repubblica Araba Siriana e aderisce il 1° settembre al referendum confederale della Federazione delle Repubbliche Arabe (mantenendo fino al 31 dicembre 1971 la bandiera a tre stelle verdi SYR_1963 prima del Falco FAR del 1° gen 1972; Golan ancora occupato da ISR).`,
+          'Neutrale',
+          `Repubblica Araba Siriana (Damasco · Pres. Hafez al-Assad dal Mar 1971 · SYR_1963) — ${rawTitle}`
+        );
+      }
+      if (s >= 47) {
+        return makeResult(
+          'SYR',
+          `Repubblica Araba Siriana (Movimento Correttivo Gen. Hafez al-Assad 13 Nov 1970 · SYR_1963) — ${rawTitle}`,
+          `${rawTitle} · 13 Novembre – 31 Dicembre 1970 (Siria — Movimento Correttivo): dopo la fallita incursione corazzata in Giordania (Settembre Nero, 18–22 set), il 13 novembre 1970 il Ministro della Difesa Gen. Hafez al-Assad rovescia l'ala radicale di Salah Jadid con un colpo di Stato incruento, assumendo la guida della Repubblica Araba Siriana come Primo Ministro (Presidente dal marzo 1971 · bandiera a tre stelle verdi SYR_1963 · Golan ancora occupato da ISR).`,
+          'Neutrale',
+          `Repubblica Araba Siriana (Damasco · Gen. Hafez al-Assad PM · Movimento Correttivo 13 Nov 1970) — ${rawTitle}`
+        );
+      }
+      return makeResult(
+        'SYR',
+        `Repubblica Araba Siriana (Post-Guerra dei Sei Giorni · Perdita Alture del Golan 10 Giu 1967 · Regime Salah Jadid) — ${rawTitle}`,
+        `${rawTitle} · 10 Giugno – 31 Dicembre 1967 (Siria — Post-Guerra dei Sei Giorni): il regime neo-baathista di Salah Jadid, Nureddin al-Atassi e Hafez al-Assad perde circa il 70% delle Alture del Golan lungo la Linea Viola (\`SYR_1963\`) e sottoscrive la risoluzione dei "Tre No" al Vertice arabo di Khartoum (1° set).`,
+        'Neutrale',
+        `Repubblica Araba Siriana (Damasco · Post-Guerra dei Sei Giorni · Golan Occupato ISR) — ${rawTitle}`
+      );
+    }
+    if (s >= 43) {
+      return makeResult(
+        'SYR',
+        `Repubblica Araba Siriana (Golpe Neo-Ba'ath del 23 Feb 1966 · Salah Jadid & Al-Atassi · Golan 100% Siriano Pre-1967) — ${rawTitle}`,
+        `${rawTitle} · 23 Febbraio – 31 Dicembre 1966 (Siria — Regime Neo-Ba'ath): il colpo di Stato militare del 23 febbraio 1966 guidato dalla fazione radicale del Partito Ba'ath (Gen. Salah Jadid e Ministro della Difesa Hafez al-Assad) rovescia Amin al-Hafiz e il gruppo storico di Aflaq/Bitar, insediando alla Presidenza Nureddin al-Atassi (\`SYR_1963\`). L'intero territorio siriano — incluse le Alture del Golan / Quneitra — resta sotto sovranità siriana al 31 dicembre 1966 (pre-Guerra dei Sei Giorni del giugno 1967).`,
+        'Neutrale',
+        `Repubblica Araba Siriana (Damasco · Neo-Ba'ath Salah Jadid · Golan 100% SYR · 23 Feb 1966) — ${rawTitle}`
+      );
+    }
+    if (s >= 40) {
+      return makeResult(
+        'SYR',
+        `Repubblica Araba Siriana (Rivoluzione Ba'ath dell'8 Marzo 1963 · Amin al-Hafiz) — ${rawTitle}`,
+        `${rawTitle} · 8 Marzo – 31 Dicembre 1963 (Siria Ba'athista): il Comitato Militare del Partito Ba'ath prende il potere a Damasco instaurando il Consiglio Nazionale del Comando Rivoluzionario (Amin al-Hafiz) e adottando il nuovo tricolore rosso-bianco-nero a tre stelle verdi (\`SYR_1963\`).`,
+        'Neutrale',
+        `Repubblica Araba Siriana (Damasco · Rivoluzione Ba'ath 8 Mar 1963 · Bandiera SYR_1963) — ${rawTitle}`
+      );
+    }
+    if (s >= 38) {
+      return makeResult(
+        'SYR',
+        `Repubblica Araba Siriana (Secessione RAU 28 Set 1961) — ${rawTitle}`,
+        `${rawTitle} · 28 Settembre – 31 Dicembre 1961 (Secessione della Siria dalla RAU): il colpo di Stato militare a Damasco scioglie l'unione con l'Egitto e ricostituisce lo Stato sovrano della Repubblica Araba Siriana (Presidente Nazim al-Qudsi, ripristino della bandiera a tre stelle rosse).`,
+        'Neutrale',
+        `Repubblica Araba Siriana (Damasco · Post-Secessione RAU 28 Set 1961) — ${rawTitle}`
+      );
+    }
+    return makeResult(
+      'UAR',
+      `Repubblica Araba Unita (RAU) — Regione Settentrionale: Siria (Fusione con l'Egitto, 1°/22 Febbraio 1958) — ${rawTitle}`,
+      `${rawTitle} · 1°/22 Febbraio – 31 Dicembre 1958 (Repubblica Araba Unita — al-Iqlīm al-Shamālī): la Repubblica Siriana si fonde organicamente con l'Egitto nello Stato unitario della Repubblica Araba Unita (capitale Il Cairo, Presidente Gamal Abdel Nasser), con riforma agraria nasseriana e scioglimento di tutti i partiti politici siriani (incluso il Ba'th).`,
+      'Neutrale',
+      "Repubblica Araba Unita (RAU) — Regione Settentrionale / Siria (Pres. Gamal Abdel Nasser · Damasco, Dic 1958)"
+    );
+  }
+
   // Step 24 (DIC 1949): Siria (Armistizio del 20 Luglio 1949 & Golpe Hinnawi/Shishakli) e Libano Sovrano
   if (s >= 24) {
     const rawTitle = props.HISTORICAL_NAME || props.NAME || props.name || (isLeb ? 'Beirut' : 'Damasco');
@@ -9108,6 +11564,148 @@ export function resolvePalestineMandateProvince(ft: any, s: number): ResolvedTer
   const pNid = String(props.NUTS_ID || props.id || ft?.id || '').trim().toUpperCase();
   const pOrig = String(props.ORIG_ID || '').trim().toUpperCase();
   const pName = String(props.NAME || props.HISTORICAL_NAME || props.name || '').toLowerCase();
+
+  // STEP >= 44 (31 Dicembre 1967): Guerra dei Sei Giorni (5–10 Giu 1967) — Gaza, Cisgiordania, Gerusalemme Est & Golan sotto Israele
+  if (s >= 44) {
+    if (pNid === 'PAL_GAZ' || pOrig === 'PSGZA' || pOrig === 'PSGZZ' || pName.includes('gaza') || pName.includes('rafah') || pName.includes('khan')) {
+      return makeResult(
+        'ISR',
+        'Striscia di Gaza (Occupazione Militare Israeliana — Guerra dei Sei Giorni · 6–7 Giu 1967)',
+        "6 Giugno – 31 Dicembre 1967 (Striscia di Gaza — Occupazione Israeliana): durante la Guerra dei Sei Giorni le forze israeliane conquistano la Striscia di Gaza sottraendola all'amministrazione militare egiziana (RAU) e sciolgono la presenza UNEF; territorio sotto amministrazione militare israeliana (`ISR`, Ris. ONU 242).",
+        'Alleati',
+        'Striscia di Gaza — Occupazione Militare Israeliana (Ex-RAU · 6 Giu 1967)'
+      );
+    }
+    if (pNid === 'PAL_JRS' || pOrig === 'ILJM' || pName.includes('jerusalem') || pName.includes('gerusalemme') || pName.includes('al-quds')) {
+      return makeResult(
+        'ISR',
+        "Gerusalemme Unificata (Gerusalemme Ovest `ISR` · Gerusalemme Est Annessa Amministrativamente 27–28 Giu 1967)",
+        "27–28 Giugno – 31 Dicembre 1967 (Gerusalemme Est & Ovest): conquistata da Israele il 7 giugno 1967 nella Guerra dei Sei Giorni contro la Giordania (`JOR`); il 27–28 giugno la Knesset e il governo Levi Eshkol estendono la legge, la giurisdizione e i confini municipali israeliani su Gerusalemme Est (atto di annessione amministrativa unilaterale non riconosciuto dall'ONU, distinto dallo status di occupazione militare della Cisgiordania e del Sinai).",
+        'Alleati',
+        'Medinat Yisrael — Gerusalemme Unificata (Estensione Legge Municipale 27–28 Giu 1967 · Non Riconosciuta ONU)'
+      );
+    }
+    if (pNid === 'PAL_SAM' || pOrig === 'PSWBK' || pName.includes('samaria') || pName.includes('judea') || pName.includes('giudea') || pName.includes('nablus') || pName.includes('hebron') || pName.includes('west bank')) {
+      return makeResult(
+        'ISR',
+        'Cisgiordania / West Bank (Occupazione Militare Israeliana — Guerra dei Sei Giorni · 7–8 Giu 1967)',
+        "7 Giugno – 31 Dicembre 1967 (Cisgiordania — Occupazione Militare Israeliana): l'IDF sconfigge le truppe giordane conquistando Nablus, Jenin, Ramallah, Betlemme e Hebron fino al fiume Giordano. Territorio già annesso dalla Giordania (JOR) sottoposto ad amministrazione militare israeliana (ISR, Ris. ONU 242).",
+        'Alleati',
+        'Cisgiordania / West Bank — Governatorato Militare Israeliano (Ex-JOR · Dal 7 Giu 1967)'
+      );
+    }
+    const cleanIsraelDist = String(props.NAME || props.HISTORICAL_NAME || props.name || 'Distretto Israeliano')
+      .replace(/^Mandato di Palestina\s*—\s*/i, '');
+    const isrPm = s >= 46 ? 'PM Golda Meir' : 'PM Levi Eshkol';
+    const isrTag = s >= 47
+      ? 'Guerra d\'Attrito & Cessate il Fuoco Piano Rogers Ago 1970'
+      : s >= 46
+        ? 'Guerra d\'Attrito lungo Suez · 1969'
+        : 'Post-Guerra dei Sei Giorni · 1967–1968';
+    if (pNid === 'PAL_BEER' || pOrig === 'ILD' || pName.includes('beersheba') || pName.includes('negev') || pName.includes('ashkelon') || pName.includes('eilat') || pName.includes('aqaba')) {
+      return makeResult(
+        'ISR',
+        `Stato di Israele — Distretto Meridionale / Negev & Eilat (${isrPm} · ${isrTag})`,
+        `${isrTag}: pieno controllo israeliano sul Negev e sul porto di Eilat sul Mar Rosso con apertura degli Stretti di Tiran dopo il 1967.`,
+        'Alleati',
+        `Medinat Yisrael — Distretto Meridionale (${isrPm})`
+      );
+    }
+    return makeResult(
+      'ISR',
+      `Stato di Israele — ${cleanIsraelDist} (${isrPm} · ${isrTag})`,
+      `${cleanIsraelDist} (${isrTag}): territorio sovrano dello Stato di Israele sotto il governo di ${s >= 46 ? 'Golda Meir (in carica dal marzo 1969)' : 'Levi Eshkol'}.`,
+      'Alleati',
+      `Medinat Yisrael — ${isrPm} (${s >= 47 ? 'Dic 1970' : s >= 46 ? 'Dic 1969' : '1967–1968'})`
+    );
+  }
+
+  // STEP >= 41 (31 Dicembre 1964): Fondazione OLP a Gerusalemme Est (28 Mag–2 Giu 1964) senza sovranità territoriale
+  if (s >= 41) {
+    if (pNid === 'PAL_GAZ' || pOrig === 'PSGZA' || pOrig === 'PSGZZ' || pName.includes('gaza') || pName.includes('rafah') || pName.includes('khan')) {
+      return makeResult(
+        'UAR',
+        'Striscia di Gaza (Amministrazione Militare RAU / Egitto · Caschi Blu UNEF · Formazione OLP Mag–Dic 1964)',
+        "31 Dicembre 1964 (Striscia di Gaza — RAU/Egitto): Gaza resta sotto amministrazione militare egiziana (UAR) e presidio ONU UNEF; dopo la fondazione dell'OLP a Gerusalemme Est (28 mag–2 giu 1964) vi si avvia l'organizzazione delle prime unità dell'Esercito di Liberazione della Palestina (ELP) senza mutamento di sovranità territoriale.",
+        'Neutrale',
+        'Repubblica Araba Unita (RAU / Egitto) — Amministrazione Militare di Gaza & UNEF (1964)'
+      );
+    }
+    if (pNid === 'PAL_JRS' || pOrig === 'ILJM' || pName.includes('jerusalem') || pName.includes('gerusalemme') || pName.includes('al-quds')) {
+      return makeResult(
+        'ISR',
+        "Distretto di Gerusalemme — Gerusalemme Ovest Capitale d'Israele · Gerusalemme Est Giordana (Congresso OLP 28 Mag 1964)",
+        "31 Dicembre 1964: Gerusalemme Ovest è capitale di Israele (governo Levi Eshkol), mentre Gerusalemme Est rimane sotto sovranità del Regno Hascemita di Giordania (`JOR`), dove dal 28 maggio al 2 giugno 1964 si tiene il 1° Congresso Nazionale Palestinese che fonda l'OLP (Ahmad al-Shukeiri) senza alcuna sovranità territoriale autonoma.",
+        'Neutrale',
+        'Medinat Yisrael (Gerusalemme Ovest) / Regno Hascemita di Giordania — OLP fondata a Gerusalemme Est 28 Mag 1964'
+      );
+    }
+    if (pNid === 'PAL_SAM' || pOrig === 'PSWBK' || pName.includes('samaria') || pName.includes('judea') || pName.includes('giudea') || pName.includes('nablus') || pName.includes('hebron') || pName.includes('west bank')) {
+      return makeResult(
+        'JOR',
+        'Regno Hascemita di Giordania — Cisgiordania & Gerusalemme Est (Congresso Costitutivo OLP 28 Mag–2 Giu 1964)',
+        "31 Dicembre 1964 (Cisgiordania — Giordania): l'intera Cisgiordania e Gerusalemme Est restano integralmente sotto sovranità del Regno Hascemita di Giordania (Re Husayn); a Gerusalemme Est dal 28 maggio al 2 giugno 1964 nasce l'Organizzazione per la Liberazione della Palestina (OLP) di Ahmad al-Shukeiri senza controllo sovrano sul territorio.",
+        'Alleati',
+        'Regno Hascemita di Giordania — Re Husayn · Cisgiordania & Gerusalemme Est (OLP 28 Mag 1964)'
+      );
+    }
+  }
+
+  // STEP >= 35 (31 Dicembre 1958): Gaza sotto Amministrazione Militare RAU (UAR) & Giordania dopo Scioglimento Federazione Araba
+  if (s >= 35) {
+    if (pNid === 'PAL_GAZ' || pOrig === 'PSGZA' || pOrig === 'PSGZZ' || pName.includes('gaza') || pName.includes('rafah') || pName.includes('khan')) {
+      if (s >= 38) {
+        return makeResult(
+          'UAR',
+          'Striscia di Gaza (Amministrazione Militare RAU / Egitto · Caschi Blu UNEF — Dic 1961)',
+          "31 Dicembre 1961 (Striscia di Gaza — RAU): anche dopo la secessione della Siria dalla RAU (28 settembre 1961), l'Egitto (Repubblica Araba Unita) mantiene il controllo amministrativo e militare diretto sulla Striscia di Gaza con il presidio UNEF lungo la Linea d'Armistizio.",
+          'Neutrale',
+          'Repubblica Araba Unita (RAU / Egitto) — Amministrazione Militare di Gaza & Presidio ONU UNEF (Dic 1961)'
+        );
+      }
+      return makeResult(
+        'UAR',
+        'Striscia di Gaza (Amministrazione Militare della Repubblica Araba Unita · Caschi Blu UNEF — 1958)',
+        "Febbraio – 31 Dicembre 1958 (Repubblica Araba Unita — RAU): con l'unione di Egitto e Siria nella RAU (22 febbraio 1958), la Striscia di Gaza passa sotto l'amministrazione militare diretta della Repubblica Araba Unita (con progressivo esautoramento del Governo di Tutto-Palestina al Cairo) mentre i Caschi Blu dell'UNEF presidiano la Linea d'Armistizio.",
+        'Neutrale',
+        "Repubblica Araba Unita (RAU) — Amministrazione Militare di Gaza & Presidio ONU UNEF (1958)"
+      );
+    }
+    if (pNid === 'PAL_JRS' || pOrig === 'ILJM' || pName.includes('jerusalem') || pName.includes('gerusalemme') || pName.includes('al-quds')) {
+      return makeResult(
+        'ISR',
+        "Distretto di Gerusalemme — Gerusalemme Ovest Capitale d'Israele · Gerusalemme Est Giordana (Dic 1958)",
+        "31 Dicembre 1958: Gerusalemme Ovest è capitale di Israele (governo Ben-Gurion nel decimo anniversario dell'indipendenza), mentre Gerusalemme Est fa parte del Regno Hascemita di Giordania di Re Hussein dopo lo scioglimento della Federazione Araba con l'Iraq.",
+        'Neutrale',
+        'Medinat Yisrael (Gerusalemme Ovest) / Regno Hascemita di Giordania — Re Hussein (Gerusalemme Est)'
+      );
+    }
+    if (pNid === 'PAL_SAM' || pOrig === 'PSWBK' || pName.includes('samaria') || pName.includes('judea') || pName.includes('giudea') || pName.includes('nablus') || pName.includes('hebron') || pName.includes('west bank')) {
+      return makeResult(
+        'JOR',
+        'Regno Hascemita di Giordania — Cisgiordania / West Bank (Re Hussein · Scioglimento Federazione Araba 2 Ago 1958)',
+        "31 Dicembre 1958: dopo la breve Federazione Araba con l'Iraq hascemita (14 febbraio – 14 luglio 1958), travolta dal colpo di Stato di Qasim a Baghdad e sciolta formalmente da Re Hussein il 2 agosto 1958, la Giordania supera la crisi con l'invio di paracadutisti britannici (luglio–novembre 1958) consolidando il controllo sulla Cisgiordania.",
+        'Neutrale',
+        'Regno Hascemita di Giordania — Re Hussein · Cisgiordania (Post-Scioglimento Federazione Araba 1958)'
+      );
+    }
+    if (pNid === 'PAL_BEER' || pOrig === 'ILD' || pName.includes('beersheba') || pName.includes('negev') || pName.includes('ashkelon') || pName.includes('eilat') || pName.includes('aqaba')) {
+      return makeResult(
+        'ISR',
+        'Stato di Israele — Distretto Meridionale / Negev & Eilat (Garanzia Stretti di Tiran UNEF · 1958)',
+        "31 Dicembre 1958: piena libertà di navigazione attraverso gli Stretti di Tiran verso Eilat sotto sorveglianza ONU (UNEF) al confine con la Regione Meridionale della RAU (Sinai).",
+        'Neutrale',
+        'Medinat Yisrael — Distretto Meridionale (Porto di Eilat · UNEF 1958)'
+      );
+    }
+    return makeResult(
+      'ISR',
+      `Stato di Israele — ${String(props.NAME || props.HISTORICAL_NAME || props.name || 'Distretto Israeliano')} (Decennale dello Stato d'Israele · 1958)`,
+      "31 Dicembre 1958 (Stato d'Israele — Governo David Ben-Gurion): consolidamento interno nel decennale dello Stato (1948–1958) e vigilanza lungo i confini della RAU (Egitto e Siria unificate dal febbraio 1958) e della Giordania.",
+      'Neutrale',
+      'Medinat Yisrael — Governo David Ben-Gurion (Dic 1958)'
+    );
+  }
 
   // STEP >= 34 (31 Dicembre 1957): Evacuazione Israeliana da Gaza & Sinai (6–8 Mar 1957) con Dispiegamento UNEF
   if (s >= 34) {
@@ -9813,6 +12411,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
   const cleanId = String(ft.id || p.id || p.NUTS_ID || nid || '').toUpperCase().trim();
   const c = ft.__cent || [0, 0];
 
+  if (
+    isCyprusProvince(cleanId) ||
+    isCyprusProvince(nid.toUpperCase()) ||
+    p.REGION_KIND === 'CYPRUS_PROVINCE' ||
+    cntr === 'CY' ||
+    cntr === 'CYP'
+  ) {
+    return resolveCyprusProvince(ft, s);
+  }
   if (cleanId === 'RE_REUNION' || cleanId === 'FRY40' || nid === 'RE_REUNION' || nid === 'FRY40' || (p.NAME && p.NAME.includes('Réunion')) || (p.NAME && p.NAME.includes('Reunion'))) {
     return resolveReunion(s);
   }
@@ -9889,11 +12496,13 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
   const fidClean = String(ft.id || p.id || p.NUTS_ID || '').trim();
 
   // U.S. Naval Operating Base Guantanamo Bay (Treaty of 1903 / 1934)
+  // Exclude Cuban ADM1 Province CU14 ("Guantánamo") surrounding the U.S. naval enclave
+  const isNotCubanProvince = p.REGION_KIND !== 'CUBA_PROVINCE' && fidClean !== 'CU14' && nid !== 'CU14';
   const isGuantanamo =
     fidClean === 'US_GUANTANAMO' ||
     nid === 'US_GUANTANAMO' ||
     p.REGION_KIND === 'US_MILITARY_BASE' ||
-    nrm.includes('guantanamo');
+    (isNotCubanProvince && nrm.includes('guantanamo'));
 
   if (isGuantanamo) {
     const topG = getExtendedToponym('guantanamo', 'USA', nid, c, s);
@@ -10036,6 +12645,125 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
   if (isAlgeriaProv) {
     const cleanId = String(ft.id || nid || '').replace(/^DZ_/, 'DZ').toUpperCase();
     const dzMeta = (ALGERIA_PROVINCES_META as any)?.[cleanId];
+    if (s >= 45) {
+      const isMers = cleanId === 'DZ31';
+      return makeResult(
+        'DZA',
+        `${dzMeta?.historicalName || p.HISTORICAL_NAME || rawName} (Algeria — ${isMers ? 'Evacuazione Francese di Mers el-Kébir 31 Gen–1° Feb 1968' : 'Regime Boumédiène, Dic 1968'})`,
+        isMers
+          ? `${dzMeta?.name || rawName} (${dzMeta?.capital || 'Oran'}) · 31 Gennaio – 1° Febbraio 1968 (Mers el-Kébir): con cinque anni di anticipo rispetto alla scadenza quindicennale degli Accordi di Évian (1962), la Marine Nationale francese completa tra il 31 gennaio e il 1° febbraio 1968 l'evacuazione totale della piazzaforte e base navale strategica di Mers el-Kébir (tranne il sito chimico B2-Namous nel Sahara), restituendone il pieno controllo all'Algeria di Houari Boumédiène.`
+          : `${dzMeta?.name || rawName} (${dzMeta?.capital || 'Alger'}) · 31 Dicembre 1968 (Algeria): consolidamento del Consiglio della Rivoluzione guidato da Houari Boumédiène, che ottiene inoltre la restituzione anticipata dalla Francia della base navale di Mers el-Kébir nell'Oranese (31 gen–1° feb 1968).`,
+        'Neutrale',
+        isMers
+          ? "République Algérienne Démocratique et Populaire — Wilaya d'Oran · Mers el-Kébir Evacuata (1° Feb 1968)"
+          : 'République Algérienne Démocratique et Populaire — Pres. Houari Boumédiène (Dic 1968)'
+      );
+    }
+    if (s >= 42) {
+      const isMers = cleanId === 'DZ31';
+      const isRegganeInEkker = cleanId === 'DZ01' || cleanId === 'DZ11';
+      const baseNote = isMers
+        ? ' Base navale di Mers el-Kébir in concessione transitoria francese (fino al 1968).'
+        : isRegganeInEkker
+        ? ' Poligoni nucleari sahariani francesi di Reggane / In Ekker (fino al 1966–1967).'
+        : '';
+      return makeResult(
+        'DZA',
+        `${dzMeta?.historicalName || p.HISTORICAL_NAME || rawName} (Algeria — Golpe di Houari Boumédiène 19 Giu 1965${isMers ? ' · Base FR Mers el-Kébir' : isRegganeInEkker ? ' · Poligoni FR Reggane/In Ekker' : ''})`,
+        `${dzMeta?.name || rawName} (${dzMeta?.capital || 'Alger'}) · 19 Giugno – 31 Dicembre 1965 (Algeria — Golpe di Houari Boumédiène): il 19 giugno 1965 il Col. Houari Boumédiène depone incruentemente il Presidente Ahmed Ben Bella instaurando il Consiglio della Rivoluzione alla guida della Repubblica Democratica Popolare di Algeria.${baseNote}`,
+        'Neutrale',
+        `République Algérienne Démocratique et Populaire — Col. Houari Boumédiène (Algeri · Golpe 19 Giu 1965)`
+      );
+    }
+    if (s >= 39) {
+      const isMers = cleanId === 'DZ31';
+      const isRegganeInEkker = cleanId === 'DZ01' || cleanId === 'DZ11';
+      const baseNote = isMers
+        ? ' Base navale strategica di Mers el-Kébir in concessione transitoria alla Francia per gli Accordi di Évian (mantenuta fino al 1968).'
+        : isRegganeInEkker
+        ? ' Poligoni nucleari sahariani francesi di Reggane / In Ekker in concessione transitoria secondo gli Accordi di Évian (mantenuti fino al 1966–1967).'
+        : '';
+      return makeResult(
+        'DZA',
+        `${dzMeta?.historicalName || p.HISTORICAL_NAME || rawName} (Algeria Indipendente — 3/5 Lug 1962${isMers ? ' · Base FR Mers el-Kébir' : isRegganeInEkker ? ' · Poligoni FR Reggane/In Ekker' : ''})`,
+        `${dzMeta?.name || rawName} (${dzMeta?.capital || 'Alger'}) · 31 Dicembre 1962 (Repubblica Democratica Popolare di Algeria): dopo gli Accordi di Évian (18 mar), il cessate il fuoco (19 mar) e il referendum del 1° luglio, la Francia riconosce l'indipendenza algerina il 3 luglio (proclamata il 5 luglio; Repubblica Democratica Popolare dal 25 set con Ahmed Ben Bella Primo Ministro e Ferhat Abbas presidente dell'Assemblea).${baseNote}`,
+        'Neutrale',
+        `République Algérienne Démocratique et Populaire — Wilaya ${dzMeta?.name || rawName} (PM Ahmed Ben Bella · 1962)`
+      );
+    }
+    if (s >= 38) {
+      const top = getTop('FRA');
+      const isAlgiersCrisis = cleanId === 'DZ16' || cleanId === 'DZ42' || cleanId === 'DZ09';
+      const isFrontierLines = cleanId === 'DZ23' || cleanId === 'DZ41' || cleanId === 'DZ36' || cleanId === 'DZ12' || cleanId === 'DZ13';
+      const isKabylieAures =
+        cleanId === 'DZ06' || cleanId === 'DZ15' || cleanId === 'DZ10' || cleanId === 'DZ35' ||
+        cleanId === 'DZ05' || cleanId === 'DZ40' || cleanId === 'DZ07';
+      return makeResult(
+        'FRA',
+        isAlgiersCrisis
+          ? `${dzMeta?.historicalName || p.HISTORICAL_NAME || rawName} (Putsch dei Generali d'Algeri 21–26 Apr · OAS & Trattative d'Évian · Algeria Francese 1961)`
+          : isFrontierLines
+          ? `${dzMeta?.historicalName || p.HISTORICAL_NAME || rawName} (Linee Morice/Challe · Algeria Francese al 31 Dic 1961)`
+          : isKabylieAures
+          ? `${dzMeta?.historicalName || p.HISTORICAL_NAME || rawName} (Guerra d'Algeria · Presidio Francese in Cabilia/Aurès, Dic 1961)`
+          : `${dzMeta?.historicalName || top.name || p.HISTORICAL_NAME || rawName} (Algérie française · Negoziati d'Évian 1961 — Ancora Sovranità Francese)`,
+        `${dzMeta?.name || rawName} (${dzMeta?.capital || 'Algérie'}) · 31 Dicembre 1961 (Quinta Repubblica Francese · Guerra d'Algeria): dopo il referendum dell'8 gennaio sull'autodeterminazione e il fallito Putsch dei Generali di Algeri (21–26 aprile, Challe/Salan/Jouhaud/Zeller), l'OAS intensifica gli attentati mentre il governo De Gaulle negozia con il GPRA a Évian e Lugrin; l'indipendenza dell'Algeria avverrà solo nel luglio 1962.`,
+        'Alleati',
+        "Cinquième République Française — Délégation Générale en Algérie (Post-Putsch Apr & Negoziati Évian · Dic 1961)"
+      );
+    }
+    if (s >= 36) {
+      const top = getTop('FRA');
+      const isAlgiersCrisis = cleanId === 'DZ16' || cleanId === 'DZ42' || cleanId === 'DZ09';
+      const isFrontierLines = cleanId === 'DZ23' || cleanId === 'DZ41' || cleanId === 'DZ36' || cleanId === 'DZ12' || cleanId === 'DZ13';
+      const isKabylieAures =
+        cleanId === 'DZ06' || cleanId === 'DZ15' || cleanId === 'DZ10' || cleanId === 'DZ35' ||
+        cleanId === 'DZ05' || cleanId === 'DZ40' || cleanId === 'DZ07';
+      return makeResult(
+        'FRA',
+        isAlgiersCrisis
+          ? `${dzMeta?.historicalName || p.HISTORICAL_NAME || rawName} (Piano Challe & Discorso Autodeterminazione De Gaulle 16 Set 1959)`
+          : isFrontierLines
+          ? `${dzMeta?.historicalName || p.HISTORICAL_NAME || rawName} (Linee Elettrificate Morice & Challe · Piano Challe 1959)`
+          : isKabylieAures
+          ? `${dzMeta?.historicalName || p.HISTORICAL_NAME || rawName} (Operazione Jumelles / Piano Challe contro ALN — Cabilia & Aurès · 1959)`
+          : `${dzMeta?.historicalName || top.name || p.HISTORICAL_NAME || rawName} (Algérie française · Piano Challe & Autodeterminazione 1959)`,
+        `${dzMeta?.name || rawName} (${dzMeta?.capital || 'Algérie'}) · 31 Dicembre 1959 (Quinta Repubblica Francese — Piano Challe): nel 1959 le offensive francesi del Gen. Maurice Challe (Oranie, Ouarsenis, Cabilia *Op. Jumelles*) colpiscono duramente l'ALN interna alle spalle delle linee confinarie Morice e Challe, mentre il 16 settembre 1959 il Presidente De Gaulle riconosce il principio di autodeterminazione per l'Algeria.`,
+        'Alleati',
+        "Cinquième République Française — Délégation Générale à Alger (Piano Challe & Autodeterminazione 16 Set 1959)"
+      );
+    }
+    if (s >= 35) {
+      const top = getTop('FRA');
+      const isAlgiersCrisis = cleanId === 'DZ16' || cleanId === 'DZ42' || cleanId === 'DZ09';
+      const isFrontierLines = cleanId === 'DZ23' || cleanId === 'DZ41' || cleanId === 'DZ36' || cleanId === 'DZ12' || cleanId === 'DZ13';
+      const isKabylieAures =
+        cleanId === 'DZ06' || cleanId === 'DZ15' || cleanId === 'DZ10' || cleanId === 'DZ35' ||
+        cleanId === 'DZ05' || cleanId === 'DZ40' || cleanId === 'DZ07';
+      return makeResult(
+        'FRA',
+        isAlgiersCrisis
+          ? `${dzMeta?.historicalName || p.HISTORICAL_NAME || rawName} (Crisi di Algeri 13 Mag · Quinta Repubblica De Gaulle · GPRA 19 Set 1958)`
+          : isFrontierLines
+          ? `${dzMeta?.historicalName || p.HISTORICAL_NAME || rawName} (Linee Elettrificate Morice & Challe · Dic 1958)`
+          : isKabylieAures
+          ? `${dzMeta?.historicalName || p.HISTORICAL_NAME || rawName} (Guerriglia Rurale ALN / GPRA — Cabilia & Aurès · Dic 1958)`
+          : `${dzMeta?.historicalName || top.name || p.HISTORICAL_NAME || rawName} (Algérie française · Quinta Repubblica & GPRA Set 1958)`,
+        isAlgiersCrisis
+          ? `${dzMeta?.name || rawName} (${dzMeta?.capital || 'Algeri'}) · 31 Dicembre 1958: la crisi politico-militare di Algeri del 13 maggio 1958 porta alla caduta della Quarta Repubblica e all'avvento della Quinta Repubblica di Charles de Gaulle (Piano di Costantina), mentre il 19 settembre 1958 l'FLN proclama al Cairo il GPRA guidato da Ferhat Abbas.`
+          : isFrontierLines
+          ? `${dzMeta?.name || rawName} (${dzMeta?.capital || 'Frontiera'}) · 31 Dicembre 1958: rafforzamento degli sbarramenti elettrificati e minati lungo i confini (Linee Morice e Challe) per interdire i rifornimenti dell'ALN dall'esterno.`
+          : isKabylieAures
+          ? `${dzMeta?.name || rawName} (${dzMeta?.capital || 'Tizi Ouzou / Batna'}) · 31 Dicembre 1958: mentre i centri urbani restano sotto controllo francese della Quinta Repubblica, nei massicci della Cabilia e dell'Aurès prosegue intensa la guerriglia rurale dell'ALN (Wilayat III e I) sotto l'egida politica del GPRA proclamato il 19 settembre 1958.`
+          : `${dzMeta?.name || rawName} (${dzMeta?.capital || 'Algérie'}) · 31 Dicembre 1958 (Quinta Repubblica Francese): controllo urbano e sahariano francese a fronte della proclamazione al Cairo del GPRA (19 settembre 1958) e del proseguimento della Guerra d'Algeria.`,
+        'Alleati',
+        isAlgiersCrisis
+          ? "Cinquième République Française — Délégation Générale à Alger (Piano di Costantina · 1958)"
+          : isFrontierLines
+          ? "Cinquième République Française — Sbarramenti Confinari Morice & Challe (1958)"
+          : "Cinquième République Française (Communauté française) — Algérie & Sahara (Dic 1958)"
+      );
+    }
     if (s >= 34) {
       const top = getTop('FRA');
       const isAlgiersBattle = cleanId === 'DZ16' || cleanId === 'DZ42' || cleanId === 'DZ09';
@@ -10196,9 +12924,9 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
 
   // Protectorat français au Maroc (9 Régions et Territoires 1936-1940)
   const isMoroccoFranceProv =
-    !['ES_RIF', 'TANGER', 'ES_IFNI'].includes(String(ft.id || '')) &&
-    !['ES_RIF', 'TANGER', 'ES_IFNI'].includes(String(p.CNTR_ID || '')) &&
-    !['ES_RIF', 'TANGER', 'ES_IFNI'].includes(String(nid || '')) &&
+    !['ES_RIF', 'TANGER', 'ES_IFNI', 'ES_TARFAYA', 'ES_SAHARA_NORTE'].includes(String(ft.id || '')) &&
+    !['ES_RIF', 'TANGER', 'ES_IFNI', 'ES_TARFAYA', 'ES_SAHARA_NORTE'].includes(String(p.CNTR_ID || '')) &&
+    !['ES_RIF', 'TANGER', 'ES_IFNI', 'ES_TARFAYA', 'ES_SAHARA_NORTE'].includes(String(nid || '')) &&
     (
       p.REGION_KIND === 'MOROCCO_PROVINCE' ||
       (ft.id && (MOROCCO_PROVINCES_META as any)?.[ft.id]) ||
@@ -10209,7 +12937,47 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
   if (isMoroccoFranceProv) {
     const cleanId = String(ft.id || nid || '').replace(/^MA_/, 'MA').toUpperCase();
     const maMeta = (MOROCCO_PROVINCES_META as any)?.[cleanId];
+    const cleanMaTitle = (rawTitle: string) =>
+      rawTitle.replace(' (Capitale du Protectorat e Port-Lyautey)', ' (Capitale — Rabat-Salé & Kénitra)');
+    if (s >= 38) {
+      const maName = cleanMaTitle(maMeta?.historicalName || p.HISTORICAL_NAME || rawName);
+      const ifniSuffix = s >= 46 ? ' · Retrocessione di Sidi Ifni 30 Giu 1969' : '';
+      return makeResult(
+        'MAR',
+        `${maName} (Regno del Marocco · Re Hassan II${ifniSuffix})`,
+        `${maMeta?.name || rawName} (${maMeta?.capital || 'Maroc'}) · Regno del Marocco sotto Re Hassan II (salito al trono il 26 febbraio 1961)${s >= 46 ? ', con la retrocessione spagnola dell\'enclave di Sidi Ifni completata il 30 giugno 1969.' : '.'}`,
+        'Neutrale',
+        `Regno del Marocco — Re Hassan II · Capitale Rabat${s >= 47 ? ' (Dic 1970)' : s >= 46 ? ' (Ifni 1969)' : ''}`
+      );
+    }
+    if (s >= 35) {
+      if (cleanId === 'MA10') {
+        return makeResult(
+          'MAR',
+          `${maMeta?.historicalName || p.HISTORICAL_NAME || rawName} (Regno del Marocco · Riunificazione con Tarfaya sul Drâa — Apr 1958)`,
+          `${maMeta?.name || rawName} (${maMeta?.capital || 'Guelmim'}) · 1958: dopo l'operazione franco-spagnola Écouvillon lungo il Drâa (febbraio 1958) e il Trattato di Angra de Cintra (1°–10 aprile 1958), Guelmim e la riva nord dell'Oued Drâa si ricongiungono senza più frontiera internazionale alla neocostituita Provincia di Tarfaya (ex Cabo Juby), mentre Sidi Ifni resta enclave spagnola.`,
+          'Neutrale',
+          'Regno del Marocco — Re (Malik) Mohammed V · Capitale Rabat (Tarfaya Apr · Lega Araba Ott 1958)'
+        );
+      }
+      return makeResult(
+        'MAR',
+        `${maMeta?.historicalName || p.HISTORICAL_NAME || rawName} (Regno del Marocco · Re Mohammed V · Tarfaya Apr & Lega Araba Ott 1958)`,
+        `${maMeta?.name || rawName} (${maMeta?.capital || 'Maroc'}) · 31 Dicembre 1958 (Regno del Marocco): sotto Re (Malik) Mohammed V, il Paese integra la fascia di Tarfaya (Trattato di Angra de Cintra, 1°–10 aprile 1958) e aderisce alla Lega Araba il 1° ottobre 1958.`,
+        'Neutrale',
+        'Regno del Marocco — Re (Malik) Mohammed V · Capitale Rabat (Tarfaya Apr · Lega Araba Ott 1958)'
+      );
+    }
     if (s >= 34) {
+      if (cleanId === 'MA10') {
+        return makeResult(
+          'MAR',
+          `${maMeta?.historicalName || p.HISTORICAL_NAME || rawName} (Regno del Marocco · Base ALN dell'Oued Drâa — Guerra d'Ifni, Nov–Dic 1957)`,
+          `${maMeta?.name || rawName} (${maMeta?.capital || 'Guelmim'}) · Novembre–Dicembre 1957: dalla città marocchina di Guelmim e dai villaggi a nord dell'Oued Drâa le colonne irregolari dell'Esercito di Liberazione del Sud (ALN) lanciano dal 23 novembre l'offensiva verso l'enclave spagnola di Sidi Ifni e varcano l'Oued Drâa contro la Zona Sur di Cabo Juby/Tarfaya (tuttora spagnola al 31 dic 1957).`,
+          'Neutrale',
+          'Regno del Marocco — Re (Malik) Mohammed V · Settore Frontiera Sud (Guelmim / Oued Drâa, Dic 1957)'
+        );
+      }
       return makeResult(
         'MAR',
         `${maMeta?.historicalName || p.HISTORICAL_NAME || rawName} (Regno del Marocco · Re Mohammed V Ago 1957)`,
@@ -10219,6 +12987,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       );
     }
     if (s >= 33) {
+      if (cleanId === 'MA10') {
+        return makeResult(
+          'MAR',
+          `${maMeta?.historicalName || p.HISTORICAL_NAME || rawName} (Stato Sovrano del Marocco · Frontiera dell'Oued Drâa — Indipendenza 1956)`,
+          `${maMeta?.name || rawName} (${maMeta?.capital || 'Guelmim'}) · 2 Marzo – 31 Dicembre 1956: con la fine del Protettorato francese (2 marzo 1956), Guelmim e la riva settentrionale dell'Oued Drâa passano al Marocco indipendente di Sultano Mohammed V, fronteggiando direttamente Sidi Ifni e la Zona Sur spagnola di Cabo Juby / Tarfaya ancora trattenute da Madrid oltre il fiume.`,
+          'Neutrale',
+          'Stato Sovrano del Marocco — Sultano Mohammed V (Rabat · Frontiera Oued Drâa, Dic 1956)'
+        );
+      }
       return makeResult(
         'MAR',
         `${maMeta?.historicalName || p.HISTORICAL_NAME || rawName} (Stato Sovrano del Marocco · Indipendenza 2 Mar / 7 Apr 1956)`,
@@ -10279,6 +13056,52 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
   if (isTunisiaProv) {
     const cleanId = String(ft.id || nid || '').replace(/^TN_/, 'TN').toUpperCase();
     const tnMeta = (TUNISIA_PROVINCES_META as any)?.[cleanId];
+    const cleanTnTitle = (rawTitle: string) =>
+      rawTitle.replace(' (Capitale della Reggenza, Résidence Générale e La Goulette)', ' (Capitale della Repubblica — Tunisi & La Goulette)');
+    if (s >= 41) {
+      const tnName = cleanTnTitle(tnMeta?.historicalName || p.HISTORICAL_NAME || rawName);
+      const tag = s >= 47 ? 'Dic 1970' : s >= 46 ? 'Dic 1969' : '1964–1968';
+      return makeResult(
+        'TUN',
+        `${tnName} (Repubblica di Tunisia · Presidente Habib Bourguiba · ${tag})`,
+        `${tnMeta?.name || rawName} (${tnMeta?.capital || 'Tunisie'}) · Repubblica di Tunisia sotto il Presidente Habib Bourguiba (${tag}): dopo l'evacuazione francese di Biserta del 1963, la Tunisia consolida lo Stato repubblicano unitario a guida del Partito Socialista Destouriano.`,
+        'Neutrale',
+        `Repubblica di Tunisia — Presidente Habib Bourguiba (${tag})`
+      );
+    }
+    if (s >= 40) {
+      const tnName = cleanTnTitle(tnMeta?.historicalName || p.HISTORICAL_NAME || rawName);
+      const isBizerte = cleanId === 'TN23' || rawName.toLowerCase().includes('bizerte') || rawName.toLowerCase().includes('biserta');
+      return makeResult(
+        'TUN',
+        isBizerte
+          ? `${tnName} (Evacuazione Militare Francese Completata — 15 Ottobre 1963)`
+          : `${tnName} (Repubblica di Tunisia · Evacuazione Biserta 15 Ott 1963 · OUA)`,
+        isBizerte
+          ? "15 Ottobre – 31 Dicembre 1963 (Biserta — Evacuazione Francese): il 15 ottobre 1963 la Francia completa l'evacuazione militare della base aeronavale di Biserta, restituendo il 100% della sovranità e del controllo effettivo della città e del porto alla Repubblica di Tunisia."
+          : `${tnMeta?.name || rawName} (${tnMeta?.capital || 'Tunisie'}) · 31 Dicembre 1963 (Repubblica di Tunisia): membro fondatore dell'OUA (25 maggio 1963), ottiene il 15 ottobre 1963 la restituzione integrale della base di Biserta da parte francese.`,
+        'Neutrale',
+        isBizerte
+          ? 'Repubblica di Tunisia — Porto & Città di Biserta (100% Controllo Tunisino dal 15 Ott 1963)'
+          : 'Repubblica di Tunisia — Presidente Habib Bourguiba (Tunisi · Dic 1963)'
+      );
+    }
+    if (s >= 38) {
+      const isBizerte = cleanId === 'TN23' || rawName.toLowerCase().includes('bizerte') || rawName.toLowerCase().includes('biserta');
+      return makeResult(
+        'TUN',
+        isBizerte
+          ? `${tnMeta?.historicalName || p.HISTORICAL_NAME || rawName} (Crisi di Biserta 19–23 Luglio 1961 · Base Navale Francese)`
+          : `${tnMeta?.historicalName || p.HISTORICAL_NAME || rawName} (Repubblica di Tunisia · Pres. Habib Bourguiba — Crisi di Biserta 1961)`,
+        isBizerte
+          ? "19–23 Luglio – 31 Dicembre 1961 (Biserta — Crisi di Biserta): la Tunisia di Habib Bourguiba impone il blocco alla base aeronavale ancora presidiata dalla Francia a Biserta; la reazione militare francese (Op. Bouledogue / Charrue, 19–23 luglio) provoca oltre 1.300 caduti tunisini e l'intervento diplomatico ONU, pur restando la base sotto controllo militare francese fino al 1963."
+          : `${tnMeta?.name || rawName} (${tnMeta?.capital || 'Tunisie'}) · 31 Dicembre 1961 (Repubblica di Tunisia): la Tunisia guidata dal Presidente Habib Bourguiba fronteggia la Crisi di Biserta contro la Francia (luglio 1961) pur mantenendo la piena sovranità statale.`,
+        'Neutrale',
+        isBizerte
+          ? 'Repubblica di Tunisia (Governatorato di Biserta — Crisi Aeronavale Franco-Tunisina Lug 1961)'
+          : 'Repubblica di Tunisia — Presidente Habib Bourguiba (Tunisi · Dic 1961)'
+      );
+    }
     if (s >= 34) {
       return makeResult(
         'TUN',
@@ -10363,12 +13186,211 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     const egTop = getTop('EGY');
     const isCanalZone = cleanId === 'EGIS' || cleanId === 'EGSUZ' || cleanId === 'EGPTS';
     const isSinai = cleanId === 'EGSIN' || cleanId === 'EGJS';
+    const egDisplayBase =
+      s >= 19
+        ? (egMeta?.nameLatn || p.NAME_LATN || rawName || '')
+        : (egMeta?.historicalName || p.HISTORICAL_NAME || rawName || '');
+    const cleanEgAdmin = (rawAdmin?: string) =>
+      (rawAdmin || 'Repubblica Araba Unita (Il Cairo)')
+        .replace(/^Regno d'Egitto\s*—\s*/i, s >= 35 ? 'Repubblica Araba Unita — ' : "Repubblica d'Egitto — ")
+        .replace(/della Capitale Reale del Cairo/i, 'del Cairo')
+        .replace(/\/\s*Base Navale della Royal Navy/i, '')
+        .replace(/\s*\((?:Zona|Comando)\s+Militare\s+Britannic[ao]\s+del\s+Canale\)/i, ' (Sponda Ovest Canale di Suez)');
+    if (s >= 50) {
+      if (isSinai) {
+        return makeResult(
+          'ISR',
+          `${egDisplayBase || rawName} — Penisola del Sinai (>90% Occupazione IDF & Due Teste di Ponte Egiziane · Dic 1973)`,
+          `${egMeta?.nameLatn || rawName} · 31 Dicembre 1973 (Sinai — Guerra del Kippur Congelata pre-Sinai I): l'esercito egiziano presidia due strette teste di ponte della II e III Armata lungo la riva orientale del Canale di Suez dopo l'offensiva del 6 ottobre, ma oltre il 90% del Sinai resta sotto controllo IDF in attesa del primo Accordo di Disimpegno Sinai I (18 gennaio 1974).`,
+          'Alleati',
+          `Penisola del Sinai (${egMeta?.nameLatn || 'Sinai'}) — Fronte Congelato Kippur IDF / Teste di Ponte EGY (Dic 1973)`
+        );
+      }
+      if (cleanId === 'EGSUZ' || cleanId === 'EGIS') {
+        return makeResult(
+          'ISR',
+          `${egDisplayBase || rawName} — Saliente IDF Sponda Occidentale del Canale (Km 101 / Adabiya · Pre-Sinai I Dic 1973)`,
+          `${egMeta?.nameLatn || rawName} · 31 Dicembre 1973 (Sponda Occidentale Canale di Suez — Saliente Israeliano del Deversoir / Km 101): dopo l'Operazione Abirey-Halev (16–24 ottobre 1973), le forze corazzate israeliane occupano il settore occidentale tra Ismailia Sud, il Km 101 sulla Cairo–Suez e il porto di Adabiya accerchiando la città di Suez e la III Armata egiziana (presenza UNEF II Ris. 340 · nessun ritiro prima del disimpegno Sinai I del 18 gen 1974).`,
+          'Alleati',
+          `${egMeta?.nameLatn || rawName} — Saliente Occidentale IDF Km 101 / Adabiya (Guerra del Kippur Congelata al 31 Dic 1973)`
+        );
+      }
+      if (isCanalZone) {
+        return makeResult(
+          'EGY',
+          `${egDisplayBase || rawName} — Canale di Suez (Porto Said Egiziana · UNEF II & Canale Chiuso Dic 1973)`,
+          `${egMeta?.nameLatn || rawName} · 31 Dicembre 1973 (Porto Said — Repubblica Araba d'Egitto): Porto Said resiste sotto controllo della II Armata egiziana mentre il settore meridionale tra Ismailia Sud e Adabiya è occupato dal saliente israeliano; il Canale resta chiuso alla navigazione internazionale e sventola la bandiera FAR (EGY_1972).`,
+          'Neutrale',
+          `${(egMeta?.adminTitle || "Repubblica Araba d'Egitto").replace(/^Regno d'Egitto\s*—\s*/i, "Repubblica Araba d'Egitto — ").replace(/della Capitale Reale del Cairo/i, 'del Cairo').replace(/\/\s*Base Navale della Royal Navy/i, '')} — Porto Said EGY · Pres. Anwar al-Sadat (Dic 1973)`
+        );
+      }
+      return makeResult(
+        'EGY',
+        egDisplayBase ? `${egDisplayBase} (Repubblica Araba d'Egitto — Post-Kippur & UNEF II Dic 1973)` : `${egTop.name || rawName} (Repubblica Araba d'Egitto — Dic 1973)`,
+        `${egMeta?.nameLatn || rawName} · 31 Dicembre 1973 (Repubblica Araba d'Egitto — Anwar al-Sadat): dopo la Guerra del Kippur (6–25 ott) e l'apertura della Conferenza di Ginevra (21 dic), il fronte resta congelato con la III Armata accerchiata ad Adabiya/Suez e i Caschi Blu UNEF II sul Canale (bandiera FAR con Falco di Quraysh EGY_1972, pre-disimpegno Sinai I gen 1974).`,
+        'Neutrale',
+        `Repubblica Araba d'Egitto — Pres. Anwar al-Sadat (Post-Kippur · Bandiera FAR EGY_1972 · Dic 1973)`
+      );
+    }
+    if (s >= 49) {
+      if (isSinai) {
+        return makeResult(
+          'ISR',
+          `${egDisplayBase || rawName} — Penisola del Sinai (Occupazione Militare Israeliana · Linea Bar-Lev 1972)`,
+          `${egMeta?.nameLatn || rawName} · 31 Dicembre 1972 (Sinai — Occupazione Militare Israeliana 100%): prosegue la tregua sul Canale di Suez chiuso lungo la Linea Bar-Lev davanti alla Repubblica Araba d'Egitto (bandiera FAR EGY_1972, espulsione consiglieri sovietici lug 1972).`,
+          'Alleati',
+          `Penisola del Sinai (${egMeta?.nameLatn || 'Sinai'}) — Occupazione Militare Israeliana (Linea Bar-Lev · Dic 1972)`
+        );
+      }
+      if (isCanalZone) {
+        return makeResult(
+          'EGY',
+          `${egDisplayBase || rawName} — Canale di Suez (Repubblica Araba d'Egitto · Bandiera FAR EGY_1972)`,
+          `${egMeta?.nameLatn || rawName} · 1° Gennaio – 31 Dicembre 1972 (Canale di Suez — Repubblica Araba d'Egitto): dal 1° gennaio 1972 l'Egitto espone la bandiera comune FAR con il Falco di Quraysh (EGY_1972); il Canale resta chiuso con sponda est israeliana e sponda ovest egiziana.`,
+          'Neutrale',
+          `${(egMeta?.adminTitle || "Repubblica Araba d'Egitto").replace(/^Regno d'Egitto\s*—\s*/i, "Repubblica Araba d'Egitto — ").replace(/della Capitale Reale del Cairo/i, 'del Cairo').replace(/\/\s*Base Navale della Royal Navy/i, '')} — Pres. Anwar al-Sadat (EGY_1972 · Dic 1972)`
+        );
+      }
+      return makeResult(
+        'EGY',
+        egDisplayBase ? `${egDisplayBase} (Repubblica Araba d'Egitto — EGY_1972)` : `${egTop.name || rawName} (Repubblica Araba d'Egitto — EGY_1972)`,
+        `${egMeta?.nameLatn || rawName} · 1° Gennaio – 31 Dicembre 1972 (Repubblica Araba d'Egitto — EGY): dal 1° gennaio 1972 l'Egitto guidato da Anwar al-Sadat adotta la bandiera della Federazione delle Repubbliche Arabe con il Falco di Quraysh (EGY_1972) ed espelle a luglio i consiglieri militari sovietici.`,
+        'Neutrale',
+        `Repubblica Araba d'Egitto — Pres. Anwar al-Sadat (Bandiera FAR EGY_1972 · Dic 1972)`
+      );
+    }
+    if (s >= 48) {
+      if (isSinai) {
+        return makeResult(
+          'ISR',
+          `${egDisplayBase || rawName} — Penisola del Sinai (Occupazione Militare Israeliana · Linea Bar-Lev 1971)`,
+          `${egMeta?.nameLatn || rawName} · 31 Dicembre 1971 (Sinai — Occupazione Militare Israeliana 100%): prosegue la tregua sul Canale di Suez chiuso mentre l'esercito israeliano presidia integralmente il Sinai lungo la Linea Bar-Lev davanti alla neonata Repubblica Araba d'Egitto.`,
+          'Alleati',
+          `Penisola del Sinai (${egMeta?.nameLatn || 'Sinai'}) — Occupazione Militare Israeliana (Linea Bar-Lev · Dic 1971)`
+        );
+      }
+      if (isCanalZone) {
+        return makeResult(
+          'EGY',
+          `${egDisplayBase || rawName} — Canale di Suez (Repubblica Araba d'Egitto 2 Set 1971 · Bandiera UAR_1958 fino al 31 Dic)`,
+          `${egMeta?.nameLatn || rawName} · 2 Settembre – 31 Dicembre 1971 (Canale di Suez — Repubblica Araba d'Egitto): all'indomani del referendum sulla Federazione delle Repubbliche Arabe (1° set), il 2 settembre 1971 l'Egitto di Anwar al-Sadat abbandona la sigla RAU assumendo il nome di Repubblica Araba d'Egitto (EGY). Al 31 dicembre 1971 il Canale resta chiuso con sponda est israeliana e sponda ovest egiziana, e vige ancora per l'ultimo giorno la bandiera a due stelle verdi (il Falco FAR entrerà in vigore solo domani 1° gen 1972).`,
+          'Neutrale',
+          `${(egMeta?.adminTitle || "Repubblica Araba d'Egitto").replace(/^Regno d'Egitto\s*—\s*/i, "Repubblica Araba d'Egitto — ").replace(/della Capitale Reale del Cairo/i, 'del Cairo').replace(/\/\s*Base Navale della Royal Navy/i, '')} — Pres. Anwar al-Sadat (Dic 1971)`
+        );
+      }
+      return makeResult(
+        'EGY',
+        egDisplayBase ? `${egDisplayBase} (Repubblica Araba d'Egitto — 2 Set 1971)` : `${egTop.name || rawName} (Repubblica Araba d'Egitto — 2 Set 1971)`,
+        `${egMeta?.nameLatn || rawName} · 2 Settembre – 31 Dicembre 1971 (Repubblica Araba d'Egitto — EGY): dopo l'approvazione referendaria della Federazione delle Repubbliche Arabe (1° set), dal 2 settembre 1971 lo Stato assume la denominazione ufficiale di Repubblica Araba d'Egitto sotto Anwar al-Sadat, continuando a esporre al 31 dicembre 1971 la bandiera rosso-bianco-nera a due stelle verdi (il Falco di Quraysh FAR entrerà in vigore solo il 1° gennaio 1972).`,
+        'Neutrale',
+        `Repubblica Araba d'Egitto — Pres. Anwar al-Sadat (dal 2 Set 1971 · Bandiera UAR_1958 fino al 31 Dic)`
+      );
+    }
+    if (s >= 47) {
+      if (isSinai) {
+        return makeResult(
+          'ISR',
+          `${egDisplayBase || rawName} — Penisola del Sinai (Occupazione Israeliana 100% · Cessate il Fuoco Piano Rogers Ago 1970)`,
+          `${egMeta?.nameLatn || rawName} · 7 Agosto – 31 Dicembre 1970 (Sinai — Occupazione Militare Israeliana): nonostante l'entrata in vigore del Piano Rogers di cessate il fuoco lungo il Canale di Suez (7–8 agosto 1970) che chiude la Guerra d'Attrito, nessuna modifica territoriale interviene: Israele mantiene l'occupazione militare del 100% della Penisola del Sinai lungo la Linea Bar-Lev.`,
+          'Alleati',
+          `Penisola del Sinai (${egMeta?.nameLatn || 'Sinai'}) — Occupazione Militare Israeliana (Piano Rogers 7–8 Ago 1970 · Status Quo)`
+        );
+      }
+      if (isCanalZone) {
+        return makeResult(
+          'UAR',
+          `${egDisplayBase || rawName} — Canale di Suez (Cessate il Fuoco Piano Rogers 7–8 Ago 1970 · Pres. Anwar Sadat)`,
+          `${egMeta?.nameLatn || rawName} · 7 Agosto – 31 Dicembre 1970 (Canale di Suez — Fine Guerra d'Attrito): il 7–8 agosto 1970 entra in vigore il Piano Rogers che pone fine ai duelli d'artiglieria e ai raid aerei sul Canale di Suez (che resta chiuso alla navigazione internazionale, sponda orientale sotto ISR). Alla morte di Nasser (28 set), Anwar Sadat assume la presidenza della RAU (15 ott).`,
+          'Neutrale',
+          `${cleanEgAdmin(egMeta?.adminTitle)} — Pres. Anwar Sadat (Cessate il Fuoco Piano Rogers 7–8 Ago 1970)`
+        );
+      }
+      return makeResult(
+        'UAR',
+        egDisplayBase ? `${egDisplayBase} (Repubblica Araba Unita — Pres. Anwar Sadat · 15 Ott 1970)` : `${egTop.name || rawName} (Repubblica Araba Unita — Presidenza Anwar Sadat · 15 Ott 1970)`,
+        `${egMeta?.nameLatn || rawName} · 28 Settembre / 15 Ottobre – 31 Dicembre 1970 (Egitto / RAU — Successione ad Anwar Sadat): dopo il cessate il fuoco del Piano Rogers sul Canale di Suez (7–8 agosto 1970) e l'improvvisa morte del Presidente Gamal Abdel Nasser (28 settembre, subito dopo il vertice del Cairo sul Settembre Nero), il vicepresidente Anwar Sadat diviene Presidente della RAU (confermato dal plebiscito del 15 ottobre 1970; bandiera a due stelle verdi UAR_1958 senza Falco di Quraysh fino al 1972).`,
+        'Neutrale',
+        `${cleanEgAdmin(egMeta?.adminTitle || egTop.adminTitle)} — Pres. Anwar Sadat (dal 15 Ott 1970 · UAR_1958)`
+      );
+    }
+    if (s >= 44) {
+      if (isSinai) {
+        return makeResult(
+          'ISR',
+          `${egDisplayBase || rawName} — Penisola del Sinai (Occupazione Militare Israeliana · 5–9 Giu 1967)`,
+          `${egMeta?.nameLatn || rawName} · 5 Giugno – 31 Dicembre 1967 (Sinai — Occupazione Israeliana 100%): nella Guerra dei Sei Giorni l'esercito israeliano conquista l'intera Penisola del Sinai (inclusi al-Arish, Bir Gifgafa, Passo di Mitla, Sharm el-Sheikh) attestandosi lungo la sponda orientale del Canale di Suez chiuso al traffico (Linea Bar-Lev pre-1968 · Ris. ONU 242).`,
+          'Alleati',
+          `Penisola del Sinai (${egMeta?.nameLatn || 'Sinai'}) — Occupazione Militare Israeliana (Sponda Est Suez · Dal 9 Giu 1967)`
+        );
+      }
+      if (isCanalZone) {
+        return makeResult(
+          'UAR',
+          `${egDisplayBase || rawName} — Sponda Ovest Canale di Suez Chiuso (Guerra d'Attrito 1967)`,
+          `${egMeta?.nameLatn || rawName} · 5 Giugno – 31 Dicembre 1967 (Canale di Suez — Chiuso & Guerra d'Attrito): il Canale è bloccato dalla Guerra dei Sei Giorni ("Flotta Gialla" intrappolata ai Laghi Amari); la sponda occidentale (Porto Said, Ismailia, Suez) resta alla RAU sotto bombardamenti della Guerra d'Attrito (affondamento cacciatorpediniere israeliano INS Eilat, 21 ott).`,
+          'Neutrale',
+          `${cleanEgAdmin(egMeta?.adminTitle)} — Canale Chiuso dal 5 Giu 1967 · Guerra d'Attrito`
+        );
+      }
+      return makeResult(
+        'UAR',
+        egDisplayBase ? `${egDisplayBase} (Repubblica Araba Unita — Post-Guerra dei Sei Giorni)` : `${egTop.name || rawName} (Repubblica Araba Unita — Post-Guerra dei Sei Giorni)`,
+        `${egMeta?.nameLatn || rawName} · 31 Dicembre 1967 (Repubblica Araba Unita / Egitto): sconfitto nella Guerra dei Sei Giorni con la perdita del Sinai e di Gaza e il blocco di Suez, il presidente Gamal Abd el-Nasser ritira le forze egiziane dallo Yemen del Nord e partecipa al Vertice di Khartoum ("Tre No", 29 ago–1° set).`,
+        'Neutrale',
+        `${cleanEgAdmin(egMeta?.adminTitle || egTop.adminTitle)} — Post-Guerra dei Sei Giorni (Dic 1967)`
+      );
+    }
+    if (s >= 35) {
+      if (isSinai) {
+        return makeResult(
+          'UAR',
+          s >= 38
+            ? `${egDisplayBase || p.NAME_LATN || rawName} (Repubblica Araba Unita — RAU / Solo Egitto · Sinai, Dic 1961)`
+            : `${egDisplayBase || p.NAME_LATN || rawName} (Repubblica Araba Unita — RAU · Regione Meridionale / Sinai, Dic 1958)`,
+          s >= 38
+            ? `31 Dicembre 1961 (${egMeta?.nameLatn || rawName} — RAU / Egitto): dopo la secessione della Siria dalla RAU (28 settembre 1961), l'Egitto conserva nome e bandiera della RAU e presidia il Sinai con i Caschi Blu UNEF lungo il confine israeliano e gli Stretti di Tiran.`
+            : `1°/22 Febbraio – 31 Dicembre 1958 (${egMeta?.nameLatn || rawName} — RAU / UAR): con la fusione unitaria tra Egitto e Siria nella Repubblica Araba Unita (bandiera tricolore rosso-bianco-nero con due stelle verdi), il Sinai fa parte della Regione Meridionale della RAU sotto Gamal Abdel Nasser, con i Caschi Blu UNEF al confine e agli Stretti di Tiran.`,
+          'Neutrale',
+          s >= 38
+            ? "Repubblica Araba Unita (RAU / Solo Egitto · Pres. Gamal Abdel Nasser · Sinai & UNEF, Dic 1961)"
+            : "Repubblica Araba Unita (RAU) — Regione Meridionale / Egitto (Pres. Gamal Abdel Nasser · UNEF a Tiran)"
+        );
+      }
+      if (isCanalZone) {
+        return makeResult(
+          'UAR',
+          s >= 38
+            ? `${egDisplayBase || p.NAME_LATN || rawName} (Repubblica Araba Unita — RAU / Egitto · Canale di Suez, Dic 1961)`
+            : `${egDisplayBase || p.NAME_LATN || rawName} (Repubblica Araba Unita — RAU · Canale di Suez, Dic 1958)`,
+          s >= 38
+            ? `31 Dicembre 1961 (${egMeta?.nameLatn || rawName} — RAU / Egitto): arteria marittima strategica della Repubblica Araba Unita (solo Egitto dopo la secessione siriana del 28 set 1961) pienamente gestita dall'Autorità del Canale di Suez.`
+            : `1°/22 Febbraio – 31 Dicembre 1958 (${egMeta?.nameLatn || rawName} — RAU / UAR): arteria marittima strategica della neonata Repubblica Araba Unita (Egitto + Siria) pienamente operante sotto l'Autorità del Canale di Suez e il Presidente Gamal Abdel Nasser.`,
+          'Neutrale',
+          s >= 38
+            ? "Repubblica Araba Unita (RAU / Egitto) — Autorità del Canale di Suez (Dic 1961)"
+            : "Repubblica Araba Unita (RAU) — Autorità del Canale di Suez (Pres. Gamal Abdel Nasser · Dic 1958)"
+        );
+      }
+      return makeResult(
+        'UAR',
+        s >= 38
+          ? `${egDisplayBase || rawName || 'Repubblica Araba Unita (RAU)'} (Repubblica Araba Unita — RAU · Solo Egitto, Dic 1961)`
+          : `${egDisplayBase || rawName || 'Repubblica Araba Unita (RAU)'} (Repubblica Araba Unita — RAU · Regione Meridionale / Egitto, 22 Feb 1958)`,
+        s >= 38
+          ? `31 Dicembre 1961 (${egMeta?.name || rawName} — ${egMeta?.capital || 'Il Cairo'}): in seguito alla secessione della Siria dalla RAU (28 settembre 1961) e allo scioglimento degli Stati Arabi Uniti con lo Yemen (26 dicembre 1961), l'Egitto di Gamal Abdel Nasser conserva comunque nome ufficiale e bandiera di Repubblica Araba Unita.`
+          : `1°/22 Febbraio – 31 Dicembre 1958 (${egMeta?.name || rawName} — ${egMeta?.capital || 'Il Cairo'}): Egitto e Siria si fondono nello Stato unitario della Repubblica Araba Unita (RAU / UAR, capitale Il Cairo, Presidente Gamal Abdel Nasser, bandiera rosso-bianco-nero con due stelle verdi), confederato dall'8 marzo 1958 negli Stati Arabi Uniti con il Regno Mutawakkilita dello Yemen.`,
+        'Neutrale',
+        s >= 38
+          ? "Repubblica Araba Unita (RAU / Solo Egitto · Pres. Gamal Abdel Nasser — Il Cairo, Dic 1961)"
+          : "Repubblica Araba Unita (RAU) — Regione Meridionale / Egitto (Pres. Gamal Abdel Nasser)"
+      );
+    }
     if (s >= 34) {
       if (isSinai) {
         return makeResult(
           'EGY',
-          `${egMeta?.historicalName || p.HISTORICAL_NAME || rawName} (Sinai Restituito all'Egitto · Ritiro Israeliano Completato il 7–8 Mar 1957 & Caschi Blu UNEF)`,
-          `7–8 Marzo – 31 Dicembre 1957 (${egMeta?.name || rawName} — 100% Repubblica d'Egitto): in seguito al ritiro progressivo israeliano da El Arish (gennaio 1957) fino a Sharm el-Sheikh e Ras Nasrani completato il 7–8 marzo 1957, l'intera Penisola del Sinai torna al 100% sotto sovranità della Repubblica d'Egitto, con il dispiegamento della Forza di Emergenza ONU (UNEF) lungo il confine internazionale e a Sharm el-Sheikh/Stretti di Tiran.`,
+          `${egDisplayBase || p.NAME_LATN || rawName} (Sinai Restituito all'Egitto · Ritiro Israeliano Completato il 7–8 Mar 1957 & Caschi Blu UNEF)`,
+          `7–8 Marzo – 31 Dicembre 1957 (${egMeta?.nameLatn || rawName} — 100% Repubblica d'Egitto): in seguito al ritiro progressivo israeliano da El Arish (gennaio 1957) fino a Sharm el-Sheikh e Ras Nasrani completato il 7–8 marzo 1957, l'intera Penisola del Sinai torna al 100% sotto sovranità della Repubblica d'Egitto, con il dispiegamento della Forza di Emergenza ONU (UNEF) lungo il confine internazionale e a Sharm el-Sheikh/Stretti di Tiran.`,
           'Neutrale',
           "Jumhūriyyat Miṣr (Repubblica d'Egitto — Sinai Restituito Mar 1957 · Caschi Blu UNEF agli Stretti di Tiran)"
         );
@@ -10376,16 +13398,16 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       if (isCanalZone) {
         return makeResult(
           'EGY',
-          `${egMeta?.historicalName || p.HISTORICAL_NAME || rawName} (Canale di Suez Riaperto nell'Aprile 1957 sotto Gestione Egiziana)`,
-          `Aprile – 31 Dicembre 1957 (${egMeta?.name || rawName} — Canale di Suez): ultimato lo sgombero dei relitti affondati durante la crisi del 1956, nell'aprile 1957 il Canale di Suez riapre integralmente al traffico marittimo internazionale sotto piena gestione dell'Autorità Egiziana del Canale di Suez (Pres. Gamal Abdel Nasser).`,
+          `${egDisplayBase || p.NAME_LATN || rawName} (Canale di Suez Riaperto nell'Aprile 1957 sotto Gestione Egiziana)`,
+          `Aprile – 31 Dicembre 1957 (${egMeta?.nameLatn || rawName} — Canale di Suez): ultimato lo sgombero dei relitti affondati durante la crisi del 1956, nell'aprile 1957 il Canale di Suez riapre integralmente al traffico marittimo internazionale sotto piena gestione dell'Autorità Egiziana del Canale di Suez (Pres. Gamal Abdel Nasser).`,
           'Neutrale',
           "Jumhūriyyat Miṣr (Repubblica d'Egitto — Autorità del Canale di Suez · Riapertura Aprile 1957)"
         );
       }
       return makeResult(
         'EGY',
-        `${egMeta?.historicalName || p.HISTORICAL_NAME || rawName || "Repubblica d'Egitto"} (Repubblica d'Egitto — Sinai Restituito & Suez Riaperto, Dic 1957)`,
-        `31 Dicembre 1957 (${egMeta?.name || rawName} — ${egMeta?.capital || 'Egitto'}): con l'evacuazione israeliana da Gaza e dal Sinai (6–8 marzo 1957) presidiata dall'UNEF e la riapertura del Canale di Suez (aprile 1957), il Presidente Gamal Abdel Nasser consolida l'autorità dell'Egitto nel mondo arabo (ancora Repubblica d'Egitto con bandiera verde 1922 + Lib. 1953 — la RAU nascerà solo nel febbraio 1958).`,
+        `${egDisplayBase || p.NAME_LATN || rawName || "Repubblica d'Egitto"} (Repubblica d'Egitto — Sinai Restituito & Suez Riaperto, Dic 1957)`,
+        `31 Dicembre 1957 (${egMeta?.nameLatn || rawName} — ${egMeta?.capital || 'Egitto'}): con l'evacuazione israeliana da Gaza e dal Sinai (6–8 marzo 1957) presidiata dall'UNEF e la riapertura del Canale di Suez (aprile 1957), il Presidente Gamal Abdel Nasser consolida l'autorità dell'Egitto nel mondo arabo (ancora Repubblica d'Egitto con bandiera verde 1922 + Lib. 1953 — la RAU nascerà solo nel febbraio 1958).`,
         'Neutrale',
         "Jumhūriyyat Miṣr (Repubblica d'Egitto — Presidente Gamal Abdel Nasser · Pre-RAU 1958)"
       );
@@ -10411,8 +13433,8 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       }
       return makeResult(
         'EGY',
-        `${egMeta?.historicalName || p.HISTORICAL_NAME || rawName || "Repubblica d'Egitto"} (Repubblica d'Egitto — Crisi di Suez & Pres. Gamal Abdel Nasser, Dic 1956)`,
-        `31 Dicembre 1956 (${egMeta?.name || rawName} — ${egMeta?.capital || 'Egitto'}): eletto Presidente con la nuova Costituzione (23 giugno 1956), Gamal Abdel Nasser nazionalizza il Canale di Suez (26 luglio) e resiste politicamente all'attacco tripartito israelo-anglo-francese. Al 31 dicembre UK e Francia hanno evacuato il Canale (22 dicembre, sostituiti dall'UNEF), mentre il Sinai e Gaza restano ancora occupati da Israele.`,
+        `${egDisplayBase || p.NAME_LATN || rawName || "Repubblica d'Egitto"} (Repubblica d'Egitto — Crisi di Suez & Pres. Gamal Abdel Nasser, Dic 1956)`,
+        `31 Dicembre 1956 (${egMeta?.nameLatn || rawName} — ${egMeta?.capital || 'Egitto'}): eletto Presidente con la nuova Costituzione (23 giugno 1956), Gamal Abdel Nasser nazionalizza il Canale di Suez (26 luglio) e resiste politicamente all'attacco tripartito israelo-anglo-francese. Al 31 dicembre UK e Francia hanno evacuato il Canale (22 dicembre, sostituiti dall'UNEF), mentre il Sinai e Gaza restano ancora occupati da Israele.`,
         'Neutrale',
         "Jumhūriyyat Miṣr (Repubblica d'Egitto — Presidente Gamal Abdel Nasser · Post-Crisi di Suez, Dic 1956)"
       );
@@ -10421,16 +13443,16 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       if (isCanalZone) {
         return makeResult(
           'EGY',
-          `${egMeta?.historicalName || p.HISTORICAL_NAME || rawName} (Zona del Canale di Suez — Evacuazione Britannica in Corso · Bandung 1955)`,
-          `31 Dicembre 1955 (${egMeta?.name || rawName} — Zona del Canale di Suez): prosegue lo sgombero graduale delle truppe britanniche previsto dall'Accordo del 19 ottobre 1954 (scadenza giugno 1956; il Canale rimane ancora gestito dalla Compagnie Universelle fino alla nazionalizzazione del luglio 1956). Nel 1955 Nasser emerge tra i leader di Bandung e sigla l'accordo cecoslovacco-sovietico sugli armamenti (settembre 1955).`,
+          `${egDisplayBase || p.NAME_LATN || rawName} (Zona del Canale di Suez — Evacuazione Britannica in Corso · Bandung 1955)`,
+          `31 Dicembre 1955 (${egMeta?.nameLatn || rawName} — Zona del Canale di Suez): prosegue lo sgombero graduale delle truppe britanniche previsto dall'Accordo del 19 ottobre 1954 (scadenza giugno 1956; il Canale rimane ancora gestito dalla Compagnie Universelle fino alla nazionalizzazione del luglio 1956). Nel 1955 Nasser emerge tra i leader di Bandung e sigla l'accordo cecoslovacco-sovietico sugli armamenti (settembre 1955).`,
           'Neutrale',
           "Jumhūriyyat Miṣr (Repubblica d'Egitto — Gamal Abdel Nasser · Evacuazione Canale di Suez in Corso · Dic 1955)"
         );
       }
       return makeResult(
         'EGY',
-        `${egMeta?.historicalName || p.HISTORICAL_NAME || rawName || "Repubblica d'Egitto"} (Repubblica d'Egitto — Bandung & Non Allineati 1955 · Nasser)`,
-        `31 Dicembre 1955 (${egMeta?.name || rawName} — ${egMeta?.capital || 'Egitto'}): sotto la guida di Gamal Abdel Nasser, la Repubblica d'Egitto partecipa da protagonista alla Conferenza di Bandung (18–24 aprile 1955), respinge il Patto di Baghdad e annuncia lo storico accordo sugli armamenti con il blocco orientale/Cecoslovacchia (27 settembre 1955).`,
+        `${egDisplayBase || p.NAME_LATN || rawName || "Repubblica d'Egitto"} (Repubblica d'Egitto — Bandung & Non Allineati 1955 · Nasser)`,
+        `31 Dicembre 1955 (${egMeta?.nameLatn || rawName} — ${egMeta?.capital || 'Egitto'}): sotto la guida di Gamal Abdel Nasser, la Repubblica d'Egitto partecipa da protagonista alla Conferenza di Bandung (18–24 aprile 1955), respinge il Patto di Baghdad e annuncia lo storico accordo sugli armamenti con il blocco orientale/Cecoslovacchia (27 settembre 1955).`,
         'Neutrale',
         "Jumhūriyyat Miṣr (Repubblica d'Egitto — Gamal Abdel Nasser · Bandung & Accordo Armamenti Set 1955)"
       );
@@ -10439,16 +13461,16 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       if (isCanalZone) {
         return makeResult(
           'EGY',
-          `${egMeta?.historicalName || p.HISTORICAL_NAME || rawName} (Zona del Canale di Suez — Accordo Anglo-Egiziano di Evacuazione del 19 Ottobre 1954)`,
-          `31 Dicembre 1954 (${egMeta?.name || rawName} — Zona del Canale di Suez): il 19 ottobre 1954 il Primo Ministro Gamal Abdel Nasser e il Regno Unito firmano lo storico Accordo sul Canale di Suez che sancisce il ritiro completo delle truppe britanniche entro 20 mesi (da completarsi entro giugno 1956), segnando la svolta nazionalista della Repubblica d'Egitto.`,
+          `${egDisplayBase || p.NAME_LATN || rawName} (Zona del Canale di Suez — Accordo Anglo-Egiziano di Evacuazione del 19 Ottobre 1954)`,
+          `31 Dicembre 1954 (${egMeta?.nameLatn || rawName} — Zona del Canale di Suez): il 19 ottobre 1954 il Primo Ministro Gamal Abdel Nasser e il Regno Unito firmano lo storico Accordo sul Canale di Suez che sancisce il ritiro completo delle truppe britanniche entro 20 mesi (da completarsi entro giugno 1956), segnando la svolta nazionalista della Repubblica d'Egitto.`,
           'Neutrale',
           "Jumhūriyyat Miṣr (Repubblica d'Egitto — Gamal Abdel Nasser · Accordo Anglo-Egiziano sul Canale di Suez, 19 Ott 1954)"
         );
       }
       return makeResult(
         'EGY',
-        `${egMeta?.historicalName || p.HISTORICAL_NAME || rawName || "Repubblica d'Egitto"} (Repubblica d'Egitto — Consolidamento di Gamal Abdel Nasser & Accordo di Suez 1954)`,
-        `31 Dicembre 1954 (${egMeta?.name || rawName} — ${egMeta?.capital || 'Egitto'}): dopo l'Accordo anglo-egiziano su Suez del 19 ottobre 1954 e il fallito attentato di Alessandria (26 ottobre), il Primo Ministro e Presidente del CCR Gamal Abdel Nasser destituisce Muhammad Naguib il 14 novembre 1954 assumendo il pieno controllo dell'Egitto repubblicano (bandiera verde 1922–58 affiancata dalla Bandiera della Liberazione).`,
+        `${egDisplayBase || p.NAME_LATN || rawName || "Repubblica d'Egitto"} (Repubblica d'Egitto — Consolidamento di Gamal Abdel Nasser & Accordo di Suez 1954)`,
+        `31 Dicembre 1954 (${egMeta?.nameLatn || rawName} — ${egMeta?.capital || 'Egitto'}): dopo l'Accordo anglo-egiziano su Suez del 19 ottobre 1954 e il fallito attentato di Alessandria (26 ottobre), il Primo Ministro e Presidente del CCR Gamal Abdel Nasser destituisce Muhammad Naguib il 14 novembre 1954 assumendo il pieno controllo dell'Egitto repubblicano (bandiera verde 1922–58 affiancata dalla Bandiera della Liberazione).`,
         'Neutrale',
         "Jumhūriyyat Miṣr (Repubblica d'Egitto — Primo Ministro & Capo del CCR Gamal Abdel Nasser · Post-Nov 1954)"
       );
@@ -10457,16 +13479,16 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       if (isCanalZone) {
         return makeResult(
           'EGY',
-          `${egMeta?.historicalName || p.HISTORICAL_NAME || rawName} (Zona del Canale di Suez — Repubblica d'Egitto Proclamata il 18 Giugno 1953 · Negoziati Evacuazione)`,
-          `31 Dicembre 1953 (${egMeta?.name || rawName} — Zona del Canale di Suez): dopo la proclamazione della Repubblica d'Egitto (18 giugno 1953, abolizione della monarchia e deposizione di Re Fuad II), il Presidente e Primo Ministro Gen. Muhammad Naguib e il Vice Primo Ministro Gamal Abdel Nasser conducono tesi negoziati con il Regno Unito sullo sgombero della base britannica del Canale (bandiera verde 1922–58 affiancata dalla Bandiera della Liberazione).`,
+          `${egDisplayBase || p.NAME_LATN || rawName} (Zona del Canale di Suez — Repubblica d'Egitto Proclamata il 18 Giugno 1953 · Negoziati Evacuazione)`,
+          `31 Dicembre 1953 (${egMeta?.nameLatn || rawName} — Zona del Canale di Suez): dopo la proclamazione della Repubblica d'Egitto (18 giugno 1953, abolizione della monarchia e deposizione di Re Fuad II), il Presidente e Primo Ministro Gen. Muhammad Naguib e il Vice Primo Ministro Gamal Abdel Nasser conducono tesi negoziati con il Regno Unito sullo sgombero della base britannica del Canale (bandiera verde 1922–58 affiancata dalla Bandiera della Liberazione).`,
           'Neutrale',
           "Jumhūriyyat Miṣr (Repubblica d'Egitto — Pres. Muhammad Naguib & Gamal Abdel Nasser · Zona del Canale di Suez, Dic 1953)"
         );
       }
       return makeResult(
         'EGY',
-        `${egMeta?.historicalName || p.HISTORICAL_NAME || rawName || "Repubblica d'Egitto"} (Repubblica d'Egitto — Proclamazione del 18 Giugno 1953 · Pres. Muhammad Naguib & Gamal Abdel Nasser)`,
-        `31 Dicembre 1953 (${egMeta?.name || rawName} — ${egMeta?.capital || 'Egitto'}): il 18 giugno 1953 il Consiglio del Comando della Rivoluzione abolisce formalmente la monarchia (deponendo il piccolo Re Fuad II) e proclama la Repubblica d'Egitto con il Gen. Muhammad Naguib primo Presidente e Primo Ministro e Gamal Abdel Nasser Vice Primo Ministro (bandiera nazionale verde del 1922–58 affiancata dalla Bandiera della Liberazione — mai la bandiera RAU del 1958).`,
+        `${egDisplayBase || p.NAME_LATN || rawName || "Repubblica d'Egitto"} (Repubblica d'Egitto — Proclamazione del 18 Giugno 1953 · Pres. Muhammad Naguib & Gamal Abdel Nasser)`,
+        `31 Dicembre 1953 (${egMeta?.nameLatn || rawName} — ${egMeta?.capital || 'Egitto'}): il 18 giugno 1953 il Consiglio del Comando della Rivoluzione abolisce formalmente la monarchia (deponendo il piccolo Re Fuad II) e proclama la Repubblica d'Egitto con il Gen. Muhammad Naguib primo Presidente e Primo Ministro e Gamal Abdel Nasser Vice Primo Ministro (bandiera nazionale verde del 1922–58 affiancata dalla Bandiera della Liberazione — mai la bandiera RAU del 1958).`,
         'Neutrale',
         "Jumhūriyyat Miṣr (Repubblica d'Egitto — Pres. Muhammad Naguib & Vice P.M. Gamal Abdel Nasser, 18 Giu 1953)"
       );
@@ -10510,8 +13532,8 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     if (s >= 20) {
       return makeResult(
         'EGY',
-        `${egMeta?.historicalName || p.HISTORICAL_NAME || rawName || "Regno d'Egitto"} (Dicembre 1947)`,
-        `${egMeta?.name || rawName} (${egMeta?.capital || 'Egitto'}) · Dicembre 1947: il Cairo ospita il vertice della Lega Araba (8–17 dicembre) contro la partizione della Palestina (Ris. ONU 181), mentre dopo lo stallo al Consiglio di Sicurezza ONU persiste il presidio militare britannico nella sola Zona del Canale di Suez e il governo di Mahmoud an-Nukrashi Pasha fronteggia l'ondata di manifestazioni nazionaliste ed islamiste.`,
+        `${egDisplayBase || p.NAME_LATN || rawName || "Regno d'Egitto"} (Dicembre 1947)`,
+        `${egMeta?.nameLatn || rawName} (${egMeta?.capital || 'Egitto'}) · Dicembre 1947: il Cairo ospita il vertice della Lega Araba (8–17 dicembre) contro la partizione della Palestina (Ris. ONU 181), mentre dopo lo stallo al Consiglio di Sicurezza ONU persiste il presidio militare britannico nella sola Zona del Canale di Suez e il governo di Mahmoud an-Nukrashi Pasha fronteggia l'ondata di manifestazioni nazionaliste ed islamiste.`,
         'Neutrale',
         "Al-Mamlakah al-Miṣriyyah (Regno d'Egitto — Re Faruq I · P.M. Mahmoud an-Nukrashi Pasha, Dic. 1947)"
       );
@@ -10519,8 +13541,8 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     if (s >= 19) {
       return makeResult(
         'EGY',
-        egMeta?.historicalName || p.HISTORICAL_NAME || rawName || "Regno d'Egitto",
-        `${egMeta?.name || rawName} (${egMeta?.capital || 'Egitto'}) · Regno d'Egitto pienamente sovrano dopo il completamento dello sgombero militare britannico dal Cairo, da Alessandria e dal Delta verso la sola Zona del Canale di Suez (marzo 1947). Nell'estate-settembre 1947 il Primo Ministro Mahmoud an-Nukrashi Pasha porta davanti al Consiglio di Sicurezza dell'ONU la richiesta di evacuazione totale e di unità della Valle del Nilo.`,
+        egDisplayBase || p.NAME_LATN || rawName || "Regno d'Egitto",
+        `${egMeta?.nameLatn || rawName} (${egMeta?.capital || 'Egitto'}) · Regno d'Egitto pienamente sovrano dopo il completamento dello sgombero militare britannico dal Cairo, da Alessandria e dal Delta verso la sola Zona del Canale di Suez (marzo 1947). Nell'estate-settembre 1947 il Primo Ministro Mahmoud an-Nukrashi Pasha porta davanti al Consiglio di Sicurezza dell'ONU la richiesta di evacuazione totale e di unità della Valle del Nilo.`,
         'Neutrale',
         "Al-Mamlakah al-Miṣriyyah (Regno d'Egitto — Re Faruq I · P.M. Mahmoud an-Nukrashi Pasha)"
       );
@@ -10592,6 +13614,42 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
 
     // Caso 1: Porto e Insediamento di Aden (YEAD) - Porto del Raj (1936) vs Colonia della Corona (1937-1947)
     if (cleanId === 'YEAD' || yeMeta?.entityKind === 'ADEN_PORT') {
+      if (s >= 47) {
+        return makeResult(
+          'YMD',
+          'Aden — Capitale Repubblica Democratica Popolare dello Yemen (PDRY Costituzione 30 Nov 1970)',
+          "30 Novembre – 31 Dicembre 1970 (Aden — PDRY): nel terzo anniversario dell'indipendenza viene promulgata la nuova Costituzione socialista che rinomina ufficialmente lo Stato in **Repubblica Democratica Popolare dello Yemen (PDRY)** sotto il Presidente Salim Rubai Ali, consolidando l'allineamento marxista-leninista con l'URSS (`YMD_1967`).",
+          'Comintern',
+          "People's Democratic Republic of Yemen (PDRY) — Aden · Pres. Salim Rubai Ali (Costituzione 30 Nov 1970)"
+        );
+      }
+      if (s >= 46) {
+        return makeResult(
+          'YMD',
+          'Aden — Capitale Yemen del Sud (Svolta Marxista "Corrective Move" 22 Giu 1969 · Pres. Salim Rubai Ali)',
+          "22 Giugno – 31 Dicembre 1969 (Aden — Yemen del Sud PDRY): il 22 giugno 1969 l'ala marxista radicale dell'NLF ('Movimento Correttivo') depone il primo Presidente Qahtan Muhammad al-Shaabi, istituendo un Consiglio Presidenziale guidato da Salim Rubai Ali e Abdul Fattah Ismail e consolidando l'orientamento socialista-sovietico.",
+          'Comintern',
+          "People's Republic of Southern Yemen — Aden (Movimento Correttivo 22 Giu 1969 · Pres. Salim Rubai Ali)"
+        );
+      }
+      if (s >= 44) {
+        return makeResult(
+          'YMD',
+          'Aden — Capitale della Repubblica Popolare dello Yemen Meridionale (Indipendenza 30 Novembre 1967 · NLF)',
+          "30 Novembre – 31 Dicembre 1967 (Aden — Capitale PDRY): completato lo sgombero militare britannico il 29 novembre, il Fronte di Liberazione Nazionale (NLF) proclama il 30 novembre l'indipendenza della Repubblica Popolare dello Yemen Meridionale (`YMD`, bandiera `YMD_1967`) sotto il Presidente Qahtan al-Shaabi; le isole Kuria Muria vengono cedute da Londra a Mascate e Oman.",
+          'Neutrale',
+          'People\'s Republic of Southern Yemen — Capitale Aden (Pres. Qahtan al-Shaabi · Indip. 30 Nov 1967)'
+        );
+      }
+      if (s >= 43) {
+        return makeResult(
+          'UK',
+          'Stato di Aden — Federazione dell’Arabia Meridionale (Impero Britannico · Emergenza NLF/FLOSY 1966)',
+          "Febbraio – 31 Dicembre 1966 (Stato di Aden — Regno Unito): nonostante il Libro Bianco sulla Difesa britannico di febbraio 1966 annunci lo sgombero militare entro il 1968 e crescano gli attentati di NLF e FLOSY a Crater, Aden resta al 31 dicembre 1966 sotto sovranità britannica (`UK`; l'indipendenza dello Yemen del Sud avverrà solo il 30 novembre 1967).",
+          'Alleati',
+          'State of Aden · Federation of South Arabia (UK · Emergenza NLF/FLOSY · Pre-Nov 1967)'
+        );
+      }
       if (s === 0) {
         return makeResult(
           'RAJ',
@@ -10630,6 +13688,42 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
 
     // Caso 2: Protettorato di Aden (7 Governatorati — WAP / EAP)
     if (yeMeta?.entityKind === 'ADEN_PROTECTORATE') {
+      if (s >= 47) {
+        return makeResult(
+          'YMD',
+          `${yeMeta?.historicalName || p.HISTORICAL_NAME || rawName} — Rep. Democratica Popolare dello Yemen (PDRY · 30 Nov 1970)`,
+          `${yeMeta?.name || rawName} · 30 Novembre – 31 Dicembre 1970 (Yemen del Sud — PDRY \`YMD\`): la nuova Costituzione socialista del 30 novembre 1970 rinomina lo Stato in Repubblica Democratica Popolare dello Yemen (PDRY), consolidando l'allineamento sovietico nell'Hadhramaut, Lahej e Socotra.`,
+          'Comintern',
+          `People's Democratic Republic of Yemen (PDRY) — ${yeMeta?.name || rawName} (30 Nov 1970)`
+        );
+      }
+      if (s >= 46) {
+        return makeResult(
+          'YMD',
+          `${yeMeta?.historicalName || p.HISTORICAL_NAME || rawName} — Yemen del Sud (Svolta Marxista 22 Giu 1969 · Salim Rubai Ali)`,
+          `${yeMeta?.name || rawName} · 22 Giugno – 31 Dicembre 1969 (Yemen del Sud — PDRY \`YMD\`): in seguito al Movimento Correttivo del 22 giugno 1969 guidato da Salim Rubai Ali, lo Yemen del Sud consolida le nazionalizzazioni e il riallineamento filo-sovietico nell'intero Hadhramaut, Lahej e Socotra.`,
+          'Comintern',
+          `People's Republic of Southern Yemen — ${yeMeta?.name || rawName} (Svolta 22 Giu 1969)`
+        );
+      }
+      if (s >= 44) {
+        return makeResult(
+          'YMD',
+          `${yeMeta?.historicalName || p.HISTORICAL_NAME || rawName} — Repubblica Popolare dello Yemen Meridionale (Indip. 30 Nov 1967)`,
+          `${yeMeta?.name || rawName} · 30 Novembre – 31 Dicembre 1967 (Yemen del Sud — PDRY \`YMD\`): caduti i sultanati della Federazione e del Protettorato dell'Arabia Meridionale (Lahej, Fadhli, Dhala, Wahidi, Qu'aiti nell'Hadhramaut e Mahra/Socotra), l'intero territorio entra a far parte della Repubblica Popolare dello Yemen Meridionale sotto l'NLF (\`YMD_1967\`).`,
+          'Neutrale',
+          `People's Republic of Southern Yemen — ${yeMeta?.name || rawName} (NLF · Indip. 30 Nov 1967)`
+        );
+      }
+      if (s >= 43) {
+        return makeResult(
+          'UK',
+          `${yeMeta?.historicalName || p.HISTORICAL_NAME || rawName} (Federazione & Protettorato Arabia Meridionale · UK · Emergenza NLF/FLOSY 1966)`,
+          `${yeMeta?.name || rawName} · Febbraio – 31 Dicembre 1966 (Arabia Meridionale — Sovranità UK): i sultanati di Lahej, Abyan, Shabwah/Wahidi e l'Hadhramaut orientale restano sotto protezione militare britannica (\`UK\`) nonostante l'insurrezione NLF/FLOSY e l'annuncio londinese di ritiro al 1968 (indipendenza PDRY solo il 30 novembre 1967).`,
+          'Alleati',
+          `${yeMeta?.adminTitle || 'Federation & Protectorate of South Arabia'} (UK · Pre-Nov 1967)`
+        );
+      }
       if (s >= 19) {
         return makeResult(
           'UK',
@@ -10650,7 +13744,63 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       );
     }
 
-    // Caso 3: Regno Mutawakkilita dello Yemen (14 Governatorati)
+    // Caso 3: Regno Mutawakkilita dello Yemen / Guerra Civile YAR vs Realisti (14 Governatorati)
+    if (s >= 47) {
+      return makeResult(
+        'YAR',
+        `${yeMeta?.historicalName || p.HISTORICAL_NAME || rawName} — Repubblica Araba dello Yemen (Fine Guerra Civile · Unificata 100%, 1970)`,
+        `${yeMeta?.name || rawName} · Marzo – Luglio – 31 Dicembre 1970 (Yemen del Nord — 100% YAR): tra marzo e maggio 1970, con la mediazione dell'Arabia Saudita, repubblicani e monarchici raggiungono la riconciliazione nazionale integrando esponenti realisti nel governo di Sana'a (seguita dal riconoscimento diplomatico saudita della YAR a luglio). Cessa ogni stato di guerra civile anche nelle province settentrionali (\`Sa'dah\`, \`Hajjah\`, \`'Amran\`, \`Al Jawf\`, \`Ma'rib\`): il 100% dello Yemen del Nord è riunificato sotto la **Repubblica Araba dello Yemen** (\`YAR\`).`,
+        'Neutrale',
+        `Al-Jumhūriyya al-ʿArabiyya al-Yamaniyya (YAR — Pres. Abd al-Rahman al-Eryani · Pace Nazionale 1970)`
+      );
+    }
+    if (s >= 39) {
+      const YAR_REPUBLICAN_PROVS = new Set([
+        'YESA',
+        'YESN',
+        'YETA',
+        'YEHU',
+        'YEIB',
+        'YEDH',
+        'YERA',
+        'YEMW',
+        'YEBA',
+      ]);
+      if (s >= 44) {
+        if (YAR_REPUBLICAN_PROVS.has(cleanId)) {
+          return makeResult(
+            'YAR',
+            `${yeMeta?.historicalName || p.HISTORICAL_NAME || rawName} — Repubblica Araba dello Yemen (Ritiro RAU Dic & Golpe Al-Eryani 5 Nov 1967)`,
+            `${yeMeta?.name || rawName} · 5 Novembre – 31 Dicembre 1967 (Yemen del Nord — Post-Ritiro RAU): ritiratesi le ultime truppe egiziane dopo Khartoum e deposto al-Sallal dal Consiglio Repubblicano di Abd al-Rahman al-Eryani (5 nov), i repubblicani difendono Sana'a e la fascia centro-costiera dall'assedio monarchico.`,
+            'Neutrale',
+            `Al-Jumhūriyya al-ʿArabiyya al-Yamaniyya (YAR — Pres. Abd al-Rahman al-Eryani · Dic 1967)`
+          );
+        }
+        return makeResult(
+          'YEM',
+          `${yeMeta?.historicalName || p.HISTORICAL_NAME || rawName} — Forze Monarchiche Realiste (Assedio di Sana'a · Dic 1967)`,
+          `${yeMeta?.name || rawName} · Dicembre 1967 (Settore Realista — Yemen del Nord): sfruttando l'evacuazione egiziana dalla Tihamah e dagli altopiani, le forze realiste dell'Imam al-Badr (appoggiate da Riad) avanzano dalle roccaforti settentrionali stringendo d'assedio Sana'a a fine anno.`,
+          'Neutrale',
+          `Forze Realiste del Regno Mutawakkilita dello Yemen (Assedio di Sana'a · Dic 1967)`
+        );
+      }
+      if (YAR_REPUBLICAN_PROVS.has(cleanId)) {
+        return makeResult(
+          'YAR',
+          `${yeMeta?.historicalName || p.HISTORICAL_NAME || rawName} — Repubblica Araba dello Yemen (YAR · Controllo Repubblicano / RAU)`,
+          `${yeMeta?.name || rawName} · 26–27 Settembre – 31 Dicembre 1962 (Guerra Civile dello Yemen del Nord — Repubblica Araba dello Yemen): dopo il colpo di Stato militare del col. Abdullah al-Sallal a Sana'a (una settimana dopo la morte dell'Imam Ahmad), la nuova YAR — sostenuta da truppe della RAU / Egitto — consolida il controllo sulle principali città, le pianure costiere della Tihamah e gli altopiani centro-meridionali (Sana'a, Ta'izz, Al Hudaydah, Ibb, Dhamar).`,
+          'Neutrale',
+          `Al-Jumhūriyya al-ʿArabiyya al-Yamaniyya (YAR — Col. Abdullah al-Sallal · Supporto RAU/Egitto)`
+        );
+      }
+      return makeResult(
+        'YEM',
+        `${yeMeta?.historicalName || p.HISTORICAL_NAME || rawName} — Forze Realiste Monarchiche (Imam al-Badr · Supporto Saudita)`,
+        `${yeMeta?.name || rawName} · 26–27 Settembre – 31 Dicembre 1962 (Guerra Civile dello Yemen del Nord — Settore Realista): sfuggito al bombardamento di Sana'a, il deposto Imam Muhammad al-Badr riorganizza le tribù monarchiche zaidite con appoggio dell'Arabia Saudita nelle province montuose settentrionali e nord-orientali (Sa'dah, Hajjah, 'Amran, Al Jawf, Ma'rib).`,
+        'Neutrale',
+        `Forze Realiste del Regno Mutawakkilita dello Yemen (Imam Muhammad al-Badr · Supporto Arabia Saudita)`
+      );
+    }
     if (s >= 20) {
       return makeResult(
         'YEM',
@@ -10794,6 +13944,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     nrm === 'gibraltar crown colony';
 
   if (isGibraltar) {
+    if (s >= 46) {
+      return makeResult(
+        'GIB',
+        'Gibraltar (Costituzione del 30 Maggio 1969 & Chiusura Totale Frontiera Spagnola 8 Giu 1969 · Sovranità UK)',
+        "30 Maggio / 8 Giugno – 31 Dicembre 1969 (Gibilterra — Blocco di La Línea): il 30 maggio 1969 entra in vigore la nuova Costituzione con pieno autogoverno interno britannico; per ritorsione l'8 giugno 1969 la Spagna franchista ordina la chiusura totale della frontiera terrestre e delle telecomunicazioni a La Línea (blocco che durerà fino al 1982–1985).",
+        'Alleati',
+        'British Crown Colony of Gibraltar (Costituzione 30 Mag · Blocco Spagnolo 8 Giu 1969 · Sir Varyl Begg)'
+      );
+    }
     if (s >= 21) {
       return makeResult(
         'GIB',
@@ -11085,6 +14244,17 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     nrm.includes('guiana francese');
 
   if (isGuiana) {
+    if (s >= 35) {
+      return makeResult(
+        'FRA',
+        `Guyane française (Département d'Outre-Mer — Ve République${s >= 44 ? ' & Centre Spatial de Kourou' : ''})`,
+        s >= 44
+          ? 'Guyana Francese (Département d\'Outre-Mer 973 della Quinta Repubblica): con l\'entrata in operatività del Centre Spatial Guyanais (CSG) di Kourou dal 1968 e capoluogo Cayenne, la regione è il principale spazioporto europeo della Francia.'
+          : 'Guyana Francese (Département d\'Outre-Mer 973 della Quinta Repubblica Francese, capoluogo Cayenne).',
+        'Alleati',
+        `Cinquième République — Département d'Outre-Mer de la Guyane française (Cayenne${s >= 44 ? ' / Kourou' : ''})`
+      );
+    }
     if (s >= 19) {
       return makeResult(
         'FRA',
@@ -11701,10 +14871,10 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       if (s >= 10 && s < 16) {
         return makeResult(
           'FIN',
-          'Suursaari (Hogland) & Tytärsaari — Operazione Tytärsaari (FIN/Asse 1942–44)',
+          'Suursaari (Hogland) & Tytärsaari — Operazione Tytärsaari (FIN/Asse)',
           '27–30 marzo 1942: truppe finlandesi del Gruppo Pajari conquistano Suursaari (Hogland) e Tytärsaari attraverso il Golfo di Finlandia ghiacciato, istituendo sbarramenti navali e mine anti-sommergibile a blocco della Flotta del Baltico sovietica (mentre Lavansaari e Seiskari restano capisaldi avanzati URSS).',
           'Asse',
-          'Suomen tasavalta — Suomenlahden saaristo (Jatkosota 1942–1944)'
+          'Suomen tasavalta — Suomenlahden saaristo (Jatkosota)'
         );
       }
       return makeResult(
@@ -11721,17 +14891,28 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     }
 
     case 'FIN_PORKKALA': {
-      if (s >= 16) {
+      if (s >= 16 && s < 33) {
         return makeResult(
           'SOV',
           s >= 20
             ? 'Base Navale di Porkkala-Udd (Affitto Militare URSS 1944–1956)'
             : 'Porkkala-Udd (Area Militare Sovietica — Armistizio di Mosca 1944)',
-          s >= 19
-            ? '1947–1954: in base all\'Armistizio di Mosca (1944) e al Trattato di Parigi (1947), l\'URSS detiene in affitto cinquantennale la penisola di Porkkala (solo 30 km a SW di Helsinki) come base aeronavale strategica a controllo del Golfo di Finlandia; verrà restituita alla Finlandia solo nel gennaio 1956.'
-            : 'Articolo 8 dell\'Armistizio di Mosca (19 settembre 1944): in sostituzione di Hanko, la Finlandia concede in affitto all\'URSS la penisola di Porkkala per 50 anni; evacuazione dell\'intera popolazione civile finlandese.',
+          s >= 32
+            ? 'Protocollo di Mosca (19 settembre 1955): nell\'ambito della distensione post-staliniana e del rinnovo del Trattato YYA, l\'URSS accetta di restituire anticipatamente la penisola di Porkkala alla Finlandia; smobilitazione sovietica in corso fino alla consegna formale del 26 gennaio 1956.'
+            : s >= 19
+              ? 'In base all\'Armistizio di Mosca (1944) e al Trattato di Parigi (1947), l\'URSS detiene in affitto cinquantennale la penisola di Porkkala (solo 30 km a SW di Helsinki) come base aeronavale strategica a controllo del Golfo di Finlandia (verrà restituita anticipatamente nel gennaio 1956).'
+              : 'Articolo 8 dell\'Armistizio di Mosca (19 settembre 1944): in sostituzione di Hanko, la Finlandia concede in affitto all\'URSS la penisola di Porkkala per 50 anni; evacuazione dell\'intera popolazione civile finlandese.',
           'Comintern',
-          'SSSR — Voenno-morskaja baza Porkkala (Affitto 1944–1956)'
+          'SSSR — Voenno-morskaja baza Porkkala (Trattato d\'Affitto Militare 1944–1956)'
+        );
+      }
+      if (s >= 33) {
+        return makeResult(
+          'FIN',
+          'Penisola di Porkkala (Restituita all\'amministrazione finlandese — 26 Gennaio 1956)',
+          'Restituita anticipatamente dall\'URSS alla sovranità della Repubblica di Finlandia il 26 gennaio 1956 (in esecuzione del Protocollo di Mosca del 19 settembre 1955, contestuale al rinnovo ventennale del Trattato YYA di amicizia e neutralità) e reintegrata nella provincia di Uusimaa (Kirkkonummi, Siuntio e Inkoo).',
+          undefined,
+          'Suomen tasavalta — Uudenmaan lääni (Porkkala restituita 1956)'
         );
       }
       return makeResult(
@@ -11748,7 +14929,7 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'SOV_MASSR':
     case 'MDA_TRANSNISTRIA': {
       const histName = p.HISTORICAL_NAME || p.NUTS_NAME || rawName;
-      if (s >= 9) {
+      if (s >= 9 && s < 15) {
         return makeResult(
           'ROM',
           `${histName} — Guvernământul Transnistriei (Tiraspol / Balta)`,
@@ -11776,10 +14957,47 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'RO_BES':
     case 'MDA_BESSARABIA': {
       const histName = p.HISTORICAL_NAME || p.NUTS_NAME || rawName;
+      const sovBase = resolveSovietBessarabiaBaseName(cleanId, nid, histName);
+      const isHotinUkSsr = cleanId === 'ROM_BES_JUD_HOTIN' || nid === 'ROM_BES_JUD_HOTIN';
+      if (isHotinUkSsr) {
+        if (s >= 15) {
+          return makeResult(
+            'SOV',
+            `${sovBase} — RSS Ucraina (Oblast' di Černivci)`,
+            'Decreto del 2 agosto 1940 e Offensiva Iași-Chișinău (agosto 1944): il distretto di Hotin (Bessarabia settentrionale) è aggregato alla RSS Ucraina nell\'Oblast\' di Černivci.',
+            'Comintern',
+            'SSSR — Ukrainskaya SSR (Chernovitskaya oblast)'
+          );
+        }
+        if (s >= 9) {
+          return makeResult(
+            'ROM',
+            `${histName} — Guvernământul Bucovinei (Hotin)`,
+            'Operazione München (luglio 1941): il distretto di Hotin viene riconquistato dall\'esercito romeno ed integrato nel Governatorato della Bucovina (Cernăuți).',
+            'Asse',
+            'Regatul României — Guvernământul Bucovinei (Hotin)'
+          );
+        }
+        if (s < 6) {
+          return makeResult(
+            'ROM',
+            histName,
+            'Regatul României — Basarabia (România Mare / Județul Hotin)',
+            'Neutrale'
+          );
+        }
+        return makeResult(
+          'SOV',
+          `${sovBase} — Ukrainskaya SSR (Chernovitskaya oblast)`,
+          'Ukrainskaya SSR / Decreto 2 agosto 1940 (Chernovitskaya oblast)',
+          'Comintern',
+          'SSSR — Ukrainskaya SSR (Chernovitskaya oblast)'
+        );
+      }
       if (s >= 15) {
         return makeResult(
           'SOV',
-          `${histName} — Moldavskaya SSR (Basarabia Liberata)`,
+          `${sovBase} — Moldavskaya SSR (RSS Moldava)`,
           'Offensiva Iași-Chișinău (agosto 1944): l\'Armata Rossa libera la Bessarabia dall\'occupazione dell\'Asse, reintegrandola come Repubblica Socialista Sovietica Moldava.',
           'Comintern',
           'SSSR — Moldavskaya SSR (Chișinău)'
@@ -11804,21 +15022,27 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       }
       return makeResult(
         'SOV',
-        `${histName} — Moldavskaya SSR (Basarabia)`,
+        `${sovBase} — Moldavskaya SSR`,
         'Moldavskaya SSR (SSSR — 28 iyunya 1940)',
-        'Comintern'
+        'Comintern',
+        'SSSR — Moldavskaya SSR (Chișinău)'
       );
     }
 
     case 'RO_BUD': {
       const histName = p.HISTORICAL_NAME || p.NUTS_NAME || rawName;
+      const sovBase = resolveSovietBessarabiaBaseName(cleanId, nid, histName);
       if (s >= 15) {
         return makeResult(
           'SOV',
-          `${histName} — Ukrainskaya SSR (Bugeac / Izmailskaya oblast)`,
-          'Offensiva Iași-Chișinău (agosto 1944): liberazione sovietica della Bessarabia meridionale (Bugeac, Cetatea Albă e Ismail) e reintegrazione nella RSS Ucraina.',
+          s >= 31
+            ? `${sovBase} — RSS Ucraina (Oblast' di Odessa)`
+            : `${sovBase} — Ukrainskaya SSR (Izmailskaya oblast)`,
+          s >= 31
+            ? 'Dal 15 febbraio 1954 l\'Oblast\' di Izmail è accorpato all\'Oblast\' di Odessa nella RSS Ucraina (già Bugeac annesso nel 1940 e liberato nell\'agosto 1944).'
+            : 'Offensiva Iași-Chișinău (agosto 1944): liberazione sovietica della Bessarabia meridionale (Bugeac, Cetatea Albă e Ismail) e reintegrazione nella RSS Ucraina.',
           'Comintern',
-          'SSSR — Ukrainskaya SSR (Izmailskaya oblast)'
+          s >= 31 ? 'SSSR — Ukrainskaya SSR (Odesskaya oblast)' : 'SSSR — Ukrainskaya SSR (Izmailskaya oblast)'
         );
       }
       if (s >= 9) {
@@ -11840,9 +15064,10 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       }
       return makeResult(
         'SOV',
-        `${histName} — Ukrainskaya SSR (Izmailskaya oblast)`,
+        `${sovBase} — Ukrainskaya SSR (Izmailskaya oblast)`,
         'Prisoyedineniye k SSSR (28 iyunya 1940)',
-        'Comintern'
+        'Comintern',
+        'SSSR — Ukrainskaya SSR (Izmailskaya oblast)'
       );
     }
 
@@ -12084,6 +15309,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
 
       // Danzica (PL633 o DANZIG)
       if (nid === 'PL633' || nid === 'DANZIG' || nid === 'FREE_CITY_OF_DANZIG') {
+        if (s >= 47) {
+          return makeResult(
+            'POL',
+            'Gdańsk / Danzica (PRL — Scioperi del Baltico Dic 1970 & Ascesa di Edward Gierek)',
+            "7–20 Dicembre – 31 Dicembre 1970 (Danzica — Crisi del Baltico & Trattato di Varsavia): dopo la firma del Trattato di Varsavia con la RFT di Willy Brandt che riconosce la Linea Oder–Neisse (7 dicembre), gli aumenti dei prezzi alimentari scatenano violente proteste operaie ai cantieri navali Lenin di Danzica, a Gdynia e a Stettino (14–20 dic) represse nel sangue; il 20 dicembre Władysław Gomułka si dimette ed **Edward Gierek** diviene Primo Segretario del POUP.",
+            'Comintern',
+            'Polska Rzeczpospolita Ludowa (PRL · 1° Segr. Edward Gierek dal 20 Dic 1970 · Gdańsk)'
+          );
+        }
         if (s >= 17) {
           return makeResult(
             'POL',
@@ -12128,6 +15362,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
 
       // Corridoio Polacco / Gdynia (PL_HIST_CORRIDOR)
       if (nid === 'PL_HIST_CORRIDOR' || rawName.includes('Polish Corridor') || nrm.includes('korytarz')) {
+        if (s >= 47) {
+          return makeResult(
+            'POL',
+            'Gdynia / Pomorskie (PRL — Crisi Operaia Baltica 14–20 Dic 1970 & Edward Gierek)',
+            "14–20 Dicembre 1970 (Gdynia — Cantieri del Baltico): durante le proteste operaie del dicembre 1970 innescate dai rincari alimentari, a Gdynia («giovedì nero» del 17 dic) e lungo la costa baltica l'esercito apre il fuoco sui lavoratori, provocando la caduta di Gomułka e l'ascesa di Edward Gierek alla guida del POUP (20 dic).",
+            'Comintern',
+            'Polska Rzeczpospolita Ludowa (PRL · Edward Gierek 20 Dic 1970 · Gdynia / Pomorskie)'
+          );
+        }
         if (s >= 17) {
           return makeResult(
             'POL',
@@ -12187,6 +15430,16 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       );
 
       if (isPreWarGerman) {
+        if (s >= 47) {
+          const cleanPl = rawName || 'Ziemie Odzyskane';
+          return makeResult(
+            'POL',
+            `${cleanPl} (PRL — Trattato di Varsavia 7 Dic 1970 Linea Oder–Neisse · Crisi Baltica & Gierek)`,
+            "7–20 Dicembre 1970 (Polonia Occidentale / Linea Oder–Neisse): il **Trattato di Varsavia** (7 dicembre 1970) tra Polonia e RFT (Brandt–Cyrankiewicz) riconosce l'inviolabilità della **Linea Oder–Neisse** come frontiera occidentale polacca; dopo le proteste operaie di Danzica, Gdynia e Stettino (14–20 dic), **Edward Gierek** succede a Władysław Gomułka alla guida del POUP.",
+            'Comintern',
+            'Polska Rzeczpospolita Ludowa (PRL · Trattato di Varsavia 7 Dic & 1° Segr. Edward Gierek 20 Dic 1970)'
+          );
+        }
         if (s >= 18) {
           const cleanPl = rawName || 'Ziemie Odzyskane';
           return makeResult(
@@ -12550,12 +15803,57 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         return resolveFelvidek(s, rawName || 'Južné Slovensko', p.NUTS_NAME || rawName, p.NAME_GERM || '', p.HISTORICAL_NOTE || '', nid);
       }
       if (nid === 'CZE_ZAOLZIE' || p.REGION_KIND === 'ZAOLZIE') {
+        if (s >= 46) {
+          return makeResult(
+            'CZE',
+            'Český Těšín, Karviná & Bohumín (Repubblica Socialista Ceca · Federazione ČSSR 1° Gen 1969)',
+            "1° Gennaio – 31 Dicembre 1969 (Těšínsko — Repubblica Socialista Ceca): con la Legge Costituzionale sulla Federazione (1° gen 1969) la Slesia di Cieszyn entra nella Repubblica Socialista Ceca federata nella ČSSR (`CZE`), sotto il regime di \"Normalizzazione\" di Gustáv Husák (dal 17 apr) e la tutela del Gruppo Centrale delle Forze URSS.",
+            'Comintern',
+            'Česká socialistická republika — ČSSR Federata (Normalizzazione Husák · CGF URSS · Dic 1969)'
+          );
+        }
+        if (s >= 45) {
+          return makeResult(
+            'CZE',
+            'Český Těšín, Karviná & Bohumín (ČSSR Unitaria · Post-Operazione Danubio, Dic 1968)',
+            "31 Dicembre 1968 (Těšínsko / Ostravský kraj — ČSSR): nell'agosto 1968 reparti polacchi e sovietici dell'Operazione Danubio attraversano il confine della Slesia di Cieszyn contro la Primavera di Praga. Il trattato del 16 ottobre 1968 staziona in permanenza il Gruppo Centrale delle Forze URSS; la ČSSR resta formalmente unitaria al 31 dic 1968 (federazione effettiva dal 1° gen 1969).",
+            'Comintern',
+            'Československá socialistická republika — Unitaria al 31 Dic 1968 (CGF URSS)'
+          );
+        }
         if (s >= 18) return makeResult('CZE', 'Český Těšín, Karviná & Bohumín (Těšínsko)', 'Territorio del Zaolzie/Těšínsko reintegrato nella Cecoslovacchia.', s >= 21 ? 'Comintern' : 'Alleati', s >= 23 ? 'Československá republika — Ostravský kraj' : 'Československá republika');
+        if (s === 17) {
+          return makeResult(
+            'SOV',
+            'Těšínsko / Zaolzie (Bohumín, Karviná & Český Těšín — Liberata dall\'Armata Rossa, Offensiva di Ostrava)',
+            '30 aprile – 3 maggio 1945: nell\'ambito dell\'Offensiva di Moravská Ostrava il 4° Fronte Ucraino dell\'Armata Rossa (con il 1° Corpo Cecoslovacco) supera l\'Ostravice e l\'Olza liberando Bohumín, Karviná e Český Těšín insieme al bacino industriale ostraviense.',
+            'Comintern',
+            'Armata Rossa — 4° Fronte Ucraino (Offensiva di Moravská Ostrava–Těšín)'
+          );
+        }
         if (s < 2) return makeResult('CZE', 'Český Těšín, Karviná & Bohumín (Těšínsko)', 'Československá republika', undefined, 'Československá republika');
         if (s < 5) return makeResult('POL', 'Zaolzie (Śląsk Cieszyński)', 'Rzeczpospolita Polska', 'Alleati', 'Rzeczpospolita Polska — Autonomiczne Województwo Śląskie');
         return makeResult('GER', 'Teschen (Oderberg und Karwin)', 'Landkreis Teschen (Gau Oberschlesien)', 'Asse', s >= 8 ? 'Deutsches Reich — Provinz Oberschlesien (Reg.-Bez. Kattowitz)' : 'Deutsches Reich — Provinz Schlesien (Reg.-Bez. Kattowitz)');
       }
       if (nid === 'CZE_HLUCINSKO' || p.REGION_KIND === 'HLUCINSKO') {
+        if (s >= 46) {
+          return makeResult(
+            'CZE',
+            'Hlučínsko / Hlučín (Repubblica Socialista Ceca · Federazione ČSSR 1° Gen 1969)',
+            "1° Gennaio – 31 Dicembre 1969 (Hlučínsko — Repubblica Socialista Ceca): dal 1° gennaio 1969 parte della Repubblica Socialista Ceca federata entro la ČSSR (`CZE`), sotto la guida normalizzatrice di Gustáv Husák (dal 17 apr) e il presidio permanente del Gruppo Centrale delle Forze dell'URSS.",
+            'Comintern',
+            'Česká socialistická republika — ČSSR Federata (Normalizzazione Husák · CGF URSS · Dic 1969)'
+          );
+        }
+        if (s >= 45) {
+          return makeResult(
+            'CZE',
+            'Hlučínsko / Hlučín (ČSSR Unitaria · Presenza Militare Sovietica CGF, Dic 1968)',
+            "31 Dicembre 1968 (Hlučínsko — ČSSR): dopo la Primavera di Praga e l'Operazione Danubio (20–21 ago 1968), il trattato bilaterale del 16 ottobre 1968 sancisce lo stazionamento permanente del Gruppo Centrale delle Forze URSS in Cecoslovacchia; la ČSSR permane formalmente unitaria fino al 1° gennaio 1969.",
+            'Comintern',
+            'Československá socialistická republika — Unitaria al 31 Dic 1968 (CGF URSS)'
+          );
+        }
         if (s >= 18) return makeResult('CZE', 'Hlučínsko / Hlučín', 'Territorio di Hlučín reintegrato nella Cecoslovacchia.', s >= 21 ? 'Comintern' : 'Alleati', s >= 23 ? 'Československá republika — Ostravský kraj' : 'Československá republika — Země Moravskoslezská');
         if (s < 2) return makeResult('CZE', 'Hlučínsko (Hlučín / Kravaře)', 'Československá republika — Země Moravskoslezská (Hlučínsko)', undefined, 'Československá republika — Země Moravskoslezská (Hlučínsko)');
         if (s === 17) return makeResult('SOV', 'Hlučín / Hultschin (Liberata — Armata Rossa, Aprile 1945)', '17–22 aprile 1945: liberata dal 4° Fronte Ucraino.', 'Comintern', 'Armata Rossa — 4° Fronte Ucraino');
@@ -12567,6 +15865,24 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
           s >= 8
             ? 'Deutsches Reich — Preußische Provinz Oberschlesien (Reg.-Bez. Oppeln · Landkreis Ratibor)'
             : 'Deutsches Reich — Preußische Provinz Schlesien (Reg.-Bez. Oppeln · Landkreis Ratibor)'
+        );
+      }
+      if (s >= 46) {
+        return makeResult(
+          'CZE',
+          `${rawName || 'Československo'} (Repubblica Socialista Ceca · Federazione ČSSR 1° Gen 1969 · Normalizzazione Husák)`,
+          "1° Gennaio – 31 Dicembre 1969 (Cecoslovacchia — Federazione & Normalizzazione): il 1° gennaio 1969 entra in vigore la federazione tra Repubblica Socialista Ceca (Praga) e Repubblica Socialista Slovacca (Bratislava) nella ČSSR (`CZE`). Dopo il sacrificio di Jan Palach (16 gen), il 17 aprile 1969 Gustáv Husák sostituisce Alexander Dubček al vertice del KSČ avviando le epurazioni della \"Normalizzazione\" sotto il presidio sovietico.",
+          'Comintern',
+          'Česká socialistická republika — ČSSR Federata (Gustáv Husák dal 17 Apr · Gruppo Centrale URSS)'
+        );
+      }
+      if (s >= 45) {
+        return makeResult(
+          'CZE',
+          `${rawName || 'Československo'} (ČSSR Unitaria — Post-Operazione Danubio · Gruppo Centrale Forze URSS, Dic 1968)`,
+          "31 Dicembre 1968 (Cecoslovacchia — Primavera di Praga & Invasione del Patto di Varsavia): dopo il corso riformatore di Alexander Dubček, la notte del 20–21 agosto ~500.000 truppe del Patto di Varsavia invadono il Paese (Operazione Danubio). Col Protocollo di Mosca (27 ago) e il trattato del 16 ottobre 1968 il Gruppo Centrale delle Forze URSS resta stazionato in permanenza (Milovice/Bruntál); la Legge Costituzionale sulla federazione entrerà in vigore solo il 1° gennaio 1969: al 31 dic 1968 la ČSSR è ancora formalmente unitaria.",
+          'Comintern',
+          'Československá socialistická republika (Unitaria al 31 Dic 1968 · Presenza Militare URSS CGF)'
         );
       }
       if (s >= 21) {
@@ -12655,6 +15971,26 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       if (s < 2) {
         const cTop = getTop('CZE');
         return makeResult('CZE', cTop.name || rawName, 'Krajina Slovenská (Československá republika)');
+      }
+
+      if (s >= 46) {
+        return makeResult(
+          'CZE',
+          `${rawName || 'Slovensko'} (Repubblica Socialista Slovacca · Federazione ČSSR 1° Gen 1969 · Normalizzazione Husák)`,
+          "1° Gennaio – 31 Dicembre 1969 (Slovacchia — Federazione ČSSR): il 1° gennaio 1969 entra in vigore la Legge Costituzionale sulla Federazione Cecoslovacca che istituisce la Repubblica Socialista Slovacca (capitale Bratislava) pari ordinata alla Repubblica Socialista Ceca nella ČSSR (`CZE`); dal 17 aprile Gustáv Husák sostituisce Dubček guidando la «Normalizzazione» sotto presidio militare URSS.",
+          'Comintern',
+          'Slovenská socialistická republika — Bratislava (ČSSR Federata · Gruppo Centrale URSS · 1969)'
+        );
+      }
+
+      if (s >= 45) {
+        return makeResult(
+          'CZE',
+          `${rawName || 'Slovensko'} (ČSSR Unitaria — Gruppo Centrale Forze URSS · Federazione Effettiva 1° Gen 1969)`,
+          "31 Dicembre 1968 (Slovacchia — ČSSR): dopo l'Operazione Danubio (20–21 ago 1968) e il trattato del 16 ott sullo stazionamento permanente del Gruppo Centrale delle Forze dell'URSS, la Slovacchia rimane parte della ČSSR ancora formalmente unitaria (la Repubblica Socialista Slovacca federata nascerà alla mezzanotte del 1° gennaio 1969).",
+          'Comintern',
+          'Československá socialistická republika — Slovensko (Unitaria al 31 Dic 1968 · CGF URSS)'
+        );
       }
 
       // Step >= 17 (Apr 1945 - Giu 1948): Programma di Košice, reintegrazione e Colpo di Praga (Feb 1948)
@@ -12751,6 +16087,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         const hFac: FactionType =
           bTop.owner === 'SOV' ? 'Comintern' : s >= 19 ? 'Comintern' : s >= 18 ? 'Alleati' : 'Asse';
         return makeResult(bTop.owner, bTop.name, bTop.note, hFac, bTop.adminTitle);
+      }
+      if (s >= 35) {
+        return makeResult(
+          'HUN',
+          'Magyar Népköztársaság (Regime János Kádár · Membro Patto di Varsavia & COMECON, Dic 1958)',
+          "31 Dicembre 1958 (Repubblica Popolare Ungherese): consolidamento del regime di János Kádár dopo il processo ed esecuzione di Imre Nagy (16 giugno 1958), mantenendo il tricolore nazionale privo dello stemma staliniano.",
+          'Comintern',
+          'Magyar Népköztársaság — Governo János Kádár (Dic 1958 · Bandiera Tricolore Pura)'
+        );
       }
       if (s >= 34) {
         return makeResult(
@@ -13014,7 +16359,9 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case '724':
     case 'XES':
     case 'ES_RIF':
-    case 'ES_IFNI': {
+    case 'ES_IFNI':
+    case 'ES_TARFAYA':
+    case 'ES_SAHARA_NORTE': {
       // Risoluzione esaustiva delle 63 province e territori storici della Spagna (1936-1941)
       const esProv = resolveSpainProvince(nid || ft.id || rawName, s, rawName);
       if (esProv) {
@@ -13049,6 +16396,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       }
       if (nid === 'ES64' || nid === 'ES640' || nrm.includes('melilla')) {
         return resolveSpanishAfricanTerritory('ES640', s);
+      }
+      if (
+        nid === 'ES_SAHARA_NORTE' ||
+        nid === 'ES_TARFAYA' ||
+        nrm.includes('cabo juby') ||
+        nrm.includes('tarfaya') ||
+        nrm.includes('villa bens')
+      ) {
+        return resolveSpanishAfricanTerritory('ES_TARFAYA', s);
       }
 
       if (s === 0) {
@@ -13224,24 +16580,32 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       if (s >= 19 && (nid === 'HR031' || nrm.includes('primorsko') || nrm.includes('rijeka') || nrm.includes('fiume') || nrm.includes('susak'))) {
         return makeResult(
           'DFJ',
-          'Fiume / Rijeka (Repubblica Popolare di Croazia — FNRJ)',
-          s >= 21
+          s >= 40 ? 'Fiume / Rijeka (Repubblica Socialista di Croazia — SFRJ)' : 'Fiume / Rijeka (Repubblica Popolare di Croazia — FNRJ)',
+          s >= 40
+            ? 'Costituzione del 7 aprile 1963: Fiume e il Quarnero fanno parte della Repubblica Socialista di Croazia nella Repubblica Socialista Federativa di Jugoslavia (SFRJ).'
+            : s >= 21
             ? 'Giugno 1948 (Rottura Tito-Stalin, 28 giugno 1948): Fiume e il Carnaro fanno parte della Repubblica Federativa Popolare di Jugoslavia (FNRJ), espulsa dal Cominform e divenuta Stato socialista indipendente non allineato a Mosca.'
             : 'Trattato di Pace di Parigi (15 settembre 1947): l\'Italia cede definitivamente Fiume e la Provincia del Carnaro alla Repubblica Federativa Popolare di Jugoslavia (FNRJ).',
           s >= 21 ? 'Neutrale' : 'Comintern',
-          'Repubblica Federativa Popolare di Jugoslavia — Narodna Republika Hrvatska (NRH)'
+          s >= 40
+            ? 'Repubblica Socialista Federativa di Jugoslavia (SFRJ) — Socijalistička Republika Hrvatska (SRH)'
+            : 'Repubblica Federativa Popolare di Jugoslavia — Narodna Republika Hrvatska (NRH)'
         );
       }
 
       if (s >= 19 && (nid === 'HR033' || nrm.includes('zadar') || nrm.includes('zara'))) {
         return makeResult(
           'DFJ',
-          'Zara / Zadar (Repubblica Popolare di Croazia — FNRJ)',
-          s >= 21
+          s >= 40 ? 'Zara / Zadar (Repubblica Socialista di Croazia — SFRJ)' : 'Zara / Zadar (Repubblica Popolare di Croazia — FNRJ)',
+          s >= 40
+            ? 'Costituzione del 7 aprile 1963: Zara e la Dalmazia settentrionale appartengono alla Repubblica Socialista di Croazia nella Repubblica Socialista Federativa di Jugoslavia (SFRJ).'
+            : s >= 21
             ? 'Giugno 1948 (Rottura Tito-Stalin, 28 giugno 1948): Zara e la Dalmazia settentrionale fanno parte della Repubblica Federativa Popolare di Jugoslavia (FNRJ), Stato socialista indipendente fuori dal Cominform.'
             : 'Trattato di Pace di Parigi (15 settembre 1947): cessione definitiva dell\'ex enclave italiana di Zara e delle isole adriatiche alla Repubblica Popolare di Croazia (FNRJ).',
           s >= 21 ? 'Neutrale' : 'Comintern',
-          'Repubblica Federativa Popolare di Jugoslavia — Narodna Republika Hrvatska (NRH)'
+          s >= 40
+            ? 'Repubblica Socialista Federativa di Jugoslavia (SFRJ) — Socijalistička Republika Hrvatska (SRH)'
+            : 'Repubblica Federativa Popolare di Jugoslavia — Narodna Republika Hrvatska (NRH)'
         );
       }
 
@@ -13413,10 +16777,16 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         if (s >= 19) {
           return makeResult(
             'DFJ',
-            'Goriška / Alta Valle dell\'Isonzo (Repubblica Popolare di Slovenia — FNRJ)',
-            'Trattato di Pace di Parigi (15 settembre 1947): cessione alla Jugoslavia dell\'alta valle dell\'Isonzo (Tolmino, Caporetto, Idria) e dei quartieri orientali di Gorizia, ove sorge la città nuova di Nova Gorica.',
+            s >= 40
+              ? 'Goriška / Nova Gorica (Repubblica Socialista di Slovenia — SFRJ)'
+              : 'Goriška / Alta Valle dell\'Isonzo (Repubblica Popolare di Slovenia — FNRJ)',
+            s >= 40
+              ? 'Repubblica Socialista di Slovenia nella Repubblica Socialista Federativa di Jugoslavia (SFRJ — Costituzione 7 aprile 1963): comprensorio dell\'Alta Valle dell\'Isonzo e della città pianificata di Nova Gorica.'
+              : 'Trattato di Pace di Parigi (15 settembre 1947): cessione alla Jugoslavia dell\'alta valle dell\'Isonzo (Tolmino, Caporetto, Idria) e dei quartieri orientali di Gorizia, ove sorge la città nuova di Nova Gorica.',
             s >= 21 ? 'Neutrale' : 'Comintern',
-            'Repubblica Federativa Popolare di Jugoslavia — Ljudska Republika Slovenija (LRS)'
+            s >= 40
+              ? 'Repubblica Socialista Federativa di Jugoslavia (SFRJ) — Socijalistička Republika Slovenija (SRS)'
+              : 'Repubblica Federativa Popolare di Jugoslavia — Ljudska Republika Slovenija (LRS)'
           );
         }
         if (s >= 18) {
@@ -13649,6 +17019,17 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         const owner = bTop?.owner || 'DFJ';
         const rsFac: FactionType =
           owner === 'CRO' ? 'Fantoccio' : owner === 'GER' ? 'Asse' : owner === 'DFJ' ? (s >= 21 ? 'Neutrale' : s >= 19 ? 'Comintern' : 'Alleati') : 'Alleati';
+        if (s >= 40) {
+          return makeResult(
+            owner,
+            nid === 'RS110' || nrm.includes('beograd') || nrm.includes('belgrad')
+              ? 'Beograd / Belgrado (Capitale RSFJ / SFRJ — Pres. Josip Broz Tito)'
+              : bTop?.name || `${rawName || 'Srbija'} (Repubblica Socialista di Serbia — SFRJ)`,
+            bTop?.note || 'Costituzione del 7 aprile 1963: la Repubblica Federativa Popolare di Jugoslavia assume il nome ufficiale di Repubblica Socialista Federativa di Jugoslavia (SFRJ), Stato socialista federale e non allineato.',
+            rsFac,
+            'Socijalistička Federativna Republika Jugoslavija (SFRJ) — Socijalistička Republika Srbija'
+          );
+        }
         return makeResult(
           owner,
           s >= 21 && (nid === 'RS110' || nrm.includes('beograd') || nrm.includes('belgrad'))
@@ -13875,18 +17256,26 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         if (cntr === 'YU' || cntr === 'YUG') {
           return makeResult(
             'DFJ',
-            s >= 21
+            s >= 40
+              ? 'Repubblica Socialista Federativa di Jugoslavia (SFRJ — Pres. Josip Broz Tito)'
+              : s >= 21
               ? 'Repubblica Federativa Popolare di Jugoslavia (FNRJ — Rottura Tito-Stalin, 28 Giugno 1948)'
               : s >= 19
               ? 'Repubblica Federativa Popolare di Jugoslavia (FNRJ — Maresciallo Tito)'
               : 'Jugoslavia Federale Democratica (Demokratska Federativna Jugoslavija — Maresciallo Tito)',
-            s >= 21
+            s >= 40
+              ? 'Costituzione del 7 aprile 1963: ridenominazione ufficiale in Repubblica Socialista Federativa di Jugoslavia (SFRJ) sotto la presidenza a vita di Josip Broz Tito, Paese fondatore del Movimento dei Non Allineati.'
+              : s >= 21
               ? '28 Giugno 1948 (Rottura Tito-Stalin): espulsa dal Cominform con la risoluzione di Bucarest, la Repubblica Federativa Popolare di Jugoslavia (FNRJ) guidata da Josip Broz Tito si sgancia dal blocco sovietico divenendo uno Stato socialista sovrano e non allineato.'
               : s >= 19
               ? 'Settembre 1947: Repubblica Federativa Popolare di Jugoslavia (FNRJ) guidata dal Maresciallo Josip Broz Tito.'
               : 'Dicembre 1944 - 1945: liberazione della Jugoslavia ad opera dell\'Armata di Liberazione Nazionale (NOVJ) di Tito.',
             s >= 21 ? 'Neutrale' : s >= 19 ? 'Comintern' : 'Alleati',
-            s >= 19 ? 'Federativna Narodna Republika Jugoslavija (FNRJ)' : 'Demokratska Federativna Jugoslavija (DFJ)'
+            s >= 40
+              ? 'Socijalistička Federativna Republika Jugoslavija (SFRJ)'
+              : s >= 19
+              ? 'Federativna Narodna Republika Jugoslavija (FNRJ)'
+              : 'Demokratska Federativna Jugoslavija (DFJ)'
           );
         }
         const bTop = resolveBalkansToponym(nid, rawName, nrm, 'DFJ', s);
@@ -13938,6 +17327,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
 
     case 'ALB':
     case 'AL': {
+      if (s >= 45) {
+        return makeResult(
+          'ALB',
+          `${rawName || 'Albania'} (Repubblica Popolare d'Albania — Uscita Formale dal Patto di Varsavia, 13 Set 1968)`,
+          "13 Settembre – 31 Dicembre 1968 (Repubblica Popolare d'Albania): in segno di ferma condanna dell'invasione sovietica della Cecoslovacchia (20–21 ago), l'Assemblea Popolare di Tirana guidata da Enver Hoxha denuncia il Trattato il 13 settembre 1968 ritirando formalmente l'Albania dal Patto di Varsavia (allineamento sino-albanese con Pechino).",
+          'Comintern',
+          'Republika Popullore e Shqipërisë (Enver Hoxha — Uscita dal Patto di Varsavia 13 Set 1968)'
+        );
+      }
       if (s >= 16) {
         const albTop = resolveBalkansToponym(nid, rawName, nrm, 'ALB', s);
         return makeResult(
@@ -14031,6 +17429,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         if (s >= 18) {
           const bTop = resolveBalkansToponym('EL421', rawName, nrm, 'UK', s);
           const owner = bTop?.owner || (s >= 19 ? 'GRE' : 'UK');
+          if (s >= 50 && owner === 'GRE') {
+            return makeResult(
+              'GRE',
+              `${bTop?.name || 'Rodi e Dodecaneso'} (Repubblica Ellenica — Giunta Militare Ioannidis 25 Nov 1973 · GRE_1970)`,
+              `${bTop?.note || 'Dodecaneso in Grecia.'} — Il 1° giugno 1973 la giunta abolisce la monarchia proclamando la Repubblica Ellenica (seguita dal contro-golpe del Brig. Gen. Dimitrios Ioannidis il 25 novembre), conservando invariata la bandiera blu scuro 7:12 del Decreto 48/1970 (GRE_1970).`,
+              'Alleati',
+              'Ellinikí Dimokratía — Giunta Militare (Dodecaneso · Rep. 1° Giu / Ioannidis 25 Nov 1973 · GRE_1970)'
+            );
+          }
           if (s >= 29 && owner === 'GRE') {
             return makeResult(
               'GRE',
@@ -14081,6 +17488,24 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         const greOwner = bTop?.owner || 'GRE';
         const greCivilFac: FactionType =
           greOwner === 'GER' ? 'Asse' : greOwner === 'DSE' ? 'Comintern' : 'Alleati';
+        if (s >= 50 && greOwner === 'GRE') {
+          return makeResult(
+            'GRE',
+            `${bTop?.name || `${rawName || 'Ellas'}`} (Repubblica Ellenica — Abolizione Monarchia 1 Giu · Contro-Golpe Ioannidis 25 Nov 1973 · NATO)`,
+            `1° Giugno / 25 Novembre – 31 Dicembre 1973 (Repubblica Ellenica — Giunta Ioannidis): il 1° giugno 1973 Georgios Papadopoulos depone formalmente Re Costantino II e proclama la Repubblica Ellenica (confermata dal plebiscito del 29 luglio); dopo la rivolta del Politecnico di Atene (14–17 novembre), il 25 novembre 1973 l'ala dura guidata dal brigadiere Dimitrios Ioannidis rovescia Papadopoulos insediando il gen. Phaedon Gizikis. La bandiera blu scuro 7:12 del Decreto 48/1970 resta invariata fino al 1975.`,
+            'Alleati',
+            'Elliniki Dimokratia — Repubblica Ellenica (Regime Militare Brig. Dimitrios Ioannidis · Pres. Phaedon Gizikis · NATO)'
+          );
+        }
+        if (s >= 44 && greOwner === 'GRE') {
+          return makeResult(
+            'GRE',
+            `${bTop?.name || `${rawName || 'Ellas'}`} (Regno di Grecia — Regime dei Colonnelli 21 Apr 1967 · Esilio Re Costantino II 13 Dic · NATO)`,
+            `${bTop?.note || 'Regno di Grecia.'} — Il 21 aprile 1967 una giunta militare di ufficiali guidata dal col. Georgios Papadopoulos attua il golpe dei Colonnelli ad Atene sospendendo le libertà costituzionali; fallito il controrovesciamento del 13 dicembre 1967, Re Costantino II va in esilio (Papadopoulos assume la guida del governo; la Grecia resta membro NATO).`,
+            'Alleati',
+            'Vasileion tis Ellados — Regime dei Colonnelli (Col. Georgios Papadopoulos · Esilio Re Costantino II Dic 1967 · NATO)'
+          );
+        }
         if (s >= 29 && greOwner === 'GRE') {
           return makeResult(
             'GRE',
@@ -14293,17 +17718,23 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nrm.includes('greven') ||
         nrm.includes('pind');
       const greNote =
-        s >= 7
+        s >= 50
+          ? `${bTop?.note || 'Grecia'} — Il 1° giugno 1973 la giunta militare di Georgios Papadopoulos abolisce la monarchia proclamando la Repubblica Ellenica; il 25 novembre 1973, dopo la rivolta del Politecnico di Atene, il Brig. Gen. Dimitrios Ioannidis assume il potere con un contro-golpe mantenendo invariata la bandiera nazionale blu scuro 7:12 del Decreto 48/1970 (GRE_1970).`
+          : s >= 7
           ? isEpirusOrPindus
             ? `${bTop?.note || 'Regno di Grecia'} — Fronte greco-italiano (28 ottobre 1940): l'8ª Divisione di Fanteria greca (Gen. Katsimitros) e il Distaccamento del Pindo (Col. Davakis) arrestano l'offensiva italiana sulla linea fortificata di Elaia-Kalamas (Kalpaki) e sulle gole del Pindo.`
             : `${bTop?.note || 'Regno di Grecia (Regime del 4 Agosto)'} — Il 28 ottobre 1940 ("Giorno dell'Oxi") il Primo Ministro Ioannis Metaxas respinge l'ultimatum italiano; la Grecia entra in guerra al fianco degli Alleati.`
           : bTop?.note || 'Regno di Grecia (Regime del 4 Agosto)';
       return makeResult(
         'GRE',
-        top.name || rawName,
+        s >= 50 ? `${top.name || rawName} (Repubblica Ellenica · Giunta Militare 1973 · GRE_1970)` : top.name || rawName,
         greNote,
         greFac,
-        s >= 7 ? `${bTop?.adminTitle || 'Vasileion tis Ellados'} — Comando Supremo Ellenico (Gen. Alexandros Papagos)` : bTop?.adminTitle || 'Regno di Grecia'
+        s >= 50
+          ? 'Ellinikí Dimokratía — Giunta Militare (Rep. 1° Giu / Ioannidis 25 Nov 1973 · Bandiera GRE_1970)'
+          : s >= 7
+          ? `${bTop?.adminTitle || 'Vasileion tis Ellados'} — Comando Supremo Ellenico (Gen. Alexandros Papagos)`
+          : bTop?.adminTitle || 'Regno di Grecia'
       );
     }
 
@@ -14351,6 +17782,18 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         // Step >= 12: Ralliement al CFLN (Antille 14 Luglio 1943, Guadalupa Giugno 1943, Guyana Marzo 1943)
         if (s >= 12) {
           if (nid === 'FRY30' || nrm.includes('guyane') || nrm.includes('french guiana')) {
+            if (s >= 35) {
+              return makeResult(
+                'FRA',
+                `Guyane française (Département d'Outre-Mer — Ve République${s >= 44 ? ' & Kourou CSG' : ''})`,
+                'Département d\'Outre-Mer 973 della Quinta Repubblica Francese (Cayenne / Kourou).',
+                'Alleati',
+                `Cinquième République — Département d'Outre-Mer de la Guyane française (Cayenne${s >= 44 ? ' / Kourou' : ''})`
+              );
+            }
+            if (s >= 19) {
+              return makeResult('FRA', "Guyane française (Département d'Outre-Mer — Quatrième République)", 'Département d\'Outre-Mer 973 dal 19 marzo 1946.', 'Alleati', "Quatrième République — Département d'Outre-Mer de la Guyane française (Cayenne)");
+            }
             return makeResult(
               'FRA',
               'Guyane française (Ralliement CFLN — Comité de Salut Public de Cayenne, Marzo 1943)',
@@ -14360,6 +17803,12 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             );
           }
           if (nid === 'FRY20' || nrm.includes('martinique') || nrm.includes('fort-de-france')) {
+            if (s >= 35) {
+              return makeResult('FRA', "Martinica (Département d'Outre-Mer — Cinquième République · Fort-de-France)", 'Département d\'Outre-Mer 972 della Quinta Repubblica Francese.', 'Alleati', "Cinquième République — Département d'Outre-Mer de la Martinique (Fort-de-France)");
+            }
+            if (s >= 19) {
+              return makeResult('FRA', "Martinica (Département d'Outre-Mer — Quatrième République · Fort-de-France)", 'Département d\'Outre-Mer 972 dal 19 marzo 1946.', 'Alleati', "Quatrième République — Département d'Outre-Mer de la Martinique (Fort-de-France)");
+            }
             return makeResult(
               'FRA',
               'Martinica (Ralliement CFLN — Presa della Bastiglia & Henri Hoppenot, 14 Luglio 1943)',
@@ -14369,6 +17818,12 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             );
           }
           if (nid === 'FRY10' || nrm.includes('guadeloupe') || nrm.includes('basse-terre')) {
+            if (s >= 35) {
+              return makeResult('FRA', "Guadalupa (Département d'Outre-Mer — Cinquième République · Basse-Terre)", 'Département d\'Outre-Mer 971 della Quinta Repubblica Francese.', 'Alleati', "Cinquième République — Département d'Outre-Mer de la Guadeloupe (Basse-Terre)");
+            }
+            if (s >= 19) {
+              return makeResult('FRA', "Guadalupa (Département d'Outre-Mer — Quatrième République · Basse-Terre)", 'Département d\'Outre-Mer 971 dal 19 marzo 1946.', 'Alleati', "Quatrième République — Département d'Outre-Mer de la Guadeloupe (Basse-Terre)");
+            }
             return makeResult(
               'FRA',
               'Guadalupa (Ralliement CFLN — Sollevazione Popolare e Rimozione Sorin, Giugno 1943)',
@@ -14378,7 +17833,16 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             );
           }
           if (nid === 'FRY40' || nrm.includes('reunion')) {
-          if (s >= 19) {
+            if (s >= 35) {
+              return makeResult(
+                'FRA',
+                "La Réunion (Département d'Outre-Mer — Cinquième République · Saint-Denis)",
+                'Département d\'Outre-Mer 974 della Quinta Repubblica Francese nell\'Oceano Indiano (Saint-Denis).',
+                'Alleati',
+                "Cinquième République — Département d'Outre-Mer de La Réunion (Saint-Denis)"
+              );
+            }
+            if (s >= 19) {
               return makeResult(
                 'FRA',
                 'La Réunion (Département d\'Outre-Mer — Quatrième République)',
@@ -14396,7 +17860,16 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             );
           }
           if (nid === 'FRY50' || nrm.includes('mayotte')) {
-          if (s >= 19) {
+            if (s >= 35) {
+              return makeResult(
+                'FRA',
+                "Mayotte & Comores (Territoire d'Outre-Mer — Cinquième République · Moroni / Dzaoudzi)",
+                'Territoire d\'Outre-Mer delle Comore nella Quinta Repubblica Francese con autonomia interna dal 1961 e capitale trasferita a Moroni (presidio francese a Dzaoudzi/Mayotte).',
+                'Alleati',
+                "Cinquième République — Territoire d'Outre-Mer des Comores (Moroni / Dzaoudzi)"
+              );
+            }
+            if (s >= 19) {
               return makeResult(
                 'FRA',
                 'Mayotte — Territoire d\'Outre-Mer des Comores (Dzaoudzi)',
@@ -14439,14 +17912,7 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
           );
         }
         if (s >= 11 && (nid === 'FRY40' || nrm.includes('reunion'))) {
-          const top = getTop('FRA');
-          return makeResult(
-            'FRA',
-            'La Réunion (Ralliée à la France Libre — 28 Novembre 1942)',
-            'Operazione della marina francese libera: il cacciatorpediniere Léopard sbarca truppe golliste a Saint-Denis; il governatore Pierre Émile Aubert capitola e La Réunion si unisce alla Francia Libera.',
-            'Alleati',
-            'Colonie de la Réunion — France Libre (Gouverneur Jean Capagorry)'
-          );
+          return resolveReunion(s);
         }
         if (s >= 10 && (nid === 'FRY50' || nrm.includes('mayotte'))) {
           return makeResult(
@@ -14911,22 +18377,8 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
 
     case 'FO':
     case 'FRO': {
-      if (s >= 6) {
-        return makeResult(
-          'UK',
-          'Isole Fær Øer (Occupazione Britannica — Operazione Valentine)',
-          'Occupate militarmente dalle forze britanniche (Royal Navy / Lovat Scouts) il 12-13 aprile 1940 (Operazione Valentine) per negare alla Germania basi navali strategiche nel Nord Atlantico. Mantenuta l\'amministrazione civile del Løgting e dell\'amtmand Carl Aage Hilbert; bandiera Merkið formalmente riconosciuta dall\'Ammiragliato.',
-          'Alleati',
-          'Military Administration of the Faroe Islands (British Garrison / Royal Navy Command, Tórshavn) & Løgting'
-        );
-      }
-      return makeResult(
-        'DEN',
-        'Isole Fær Øer (Færøerne / Føroyar)',
-        'Contea insulare del Regno di Danimarca (Færø Amt). Amministrazione civile guidata dall\'amtmand Carl Aage Hilbert con sede a Tórshavn (Streymoy) e assemblea rappresentativa del Løgting, sotto la sovranità di re Cristiano X.',
-        'Neutrale',
-        'Færø Amt (Amtmand Carl Aage Hilbert — Tórshavn) / Løgting'
-      );
+      const resFo = resolveFaroeIslands(s);
+      return makeResult(resFo.owner, resFo.name, resFo.note, resFo.faction, resFo.adminTitle);
     }
 
     case 'GL':
@@ -14957,21 +18409,8 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nrm.includes('føroyar') ||
         (c[0] >= -8 && c[0] <= -5 && c[1] >= 61 && c[1] <= 63);
       if (isDkFaroe) {
-        return s >= 6
-          ? makeResult(
-              'UK',
-              'Isole Fær Øer (Occupazione Britannica — Operazione Valentine)',
-              'Occupate militarmente dalle forze britanniche (Royal Navy / Lovat Scouts) il 12-13 aprile 1940 (Operazione Valentine) per negare alla Germania basi navali strategiche nel Nord Atlantico. Mantenuta l\'amministrazione civile del Løgting e dell\'amtmand Carl Aage Hilbert; bandiera Merkið formalmente riconosciuta dall\'Ammiragliato.',
-              'Alleati',
-              'Military Administration of the Faroe Islands (British Garrison / Royal Navy Command, Tórshavn) & Løgting'
-            )
-          : makeResult(
-              'DEN',
-              'Isole Fær Øer (Færøerne / Føroyar)',
-              'Contea insulare del Regno di Danimarca (Færø Amt). Amministrazione civile guidata dall\'amtmand Carl Aage Hilbert con sede a Tórshavn (Streymoy) e assemblea rappresentativa del Løgting, sotto la sovranità di re Cristiano X.',
-              'Neutrale',
-              'Færø Amt (Amtmand Carl Aage Hilbert — Tórshavn) / Løgting'
-            );
+        const resFo = resolveFaroeIslands(s);
+        return makeResult(resFo.owner, resFo.name, resFo.note, resFo.faction, resFo.adminTitle);
       }
       return resolveDenmarkProvince(ft, s, rawName);
     }
@@ -15331,6 +18770,60 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         return resolveCyprusProvince(ft, s);
       }
 
+      if (nid === 'NR_NAURU' || nrm.includes('nauru')) {
+        if (s >= 45) {
+          return makeResult(
+            'NRU',
+            'Repubblica di Nauru (Indipendenza Sovrana — 31 Gennaio 1968 · Yaren · Pres. Hammer DeRoburt)',
+            "31 Gennaio – 31 Dicembre 1968 (Repubblica di Nauru): cessa l'amministrazione fiduciaria ONU dell'Australia e nasce la Repubblica sovrana di Nauru (`NRU_1968`).",
+            'Neutrale',
+            'Republic of Nauru — Pres. Hammer DeRoburt (Yaren · Indipendenza 31 Gen 1968 · NRU_1968)'
+          );
+        }
+        if (s >= 18) {
+          return makeResult(
+            'AST',
+            s >= 19
+              ? 'Nauru (Territorio Fiduciario ONU — Amministrazione Australiana)'
+              : 'Nauru (Resa della Guarnigione Giapponese — 13 Settembre 1945)',
+            s >= 19
+              ? "L'isola di Nauru è amministrata dall'Australia nel quadro dell'accordo fiduciario ONU (Australia, Regno Unito e Nuova Zelanda)."
+              : "Il 13 settembre 1945 a bordo dell'HMAS Diamantina la guarnigione giapponese di Nauru capitola davanti alle forze australiane.",
+            'Alleati',
+            'Commonwealth of Australia — Territory of Nauru'
+          );
+        }
+      }
+
+      if (s >= 45 && (nid === 'MU_MAURITIUS' || nrm.includes('mauritius'))) {
+        return makeResult(
+          'MUS',
+          'Mauritius (Indipendenza Sovrana — 12 Marzo 1968 · Reame del Commonwealth · Port Louis · PM S. Ramgoolam)',
+          "12 Marzo – 31 Dicembre 1968 (Mauritius): cessa la colonia della Corona britannica e nasce Mauritius indipendente come Reame del Commonwealth (`MUS_1968`, membro ONU e OUA).",
+          'Alleati',
+          'Mauritius — Commonwealth Realm · PM Sir Seewoosagur Ramgoolam (Port Louis · 12 Mar 1968 · MUS_1968)'
+        );
+      }
+
+      if (s >= 45 && (nid === 'MV_MALDIVE' || nrm.includes('maldive'))) {
+        return makeResult(
+          'MDV',
+          'Repubblica delle Maldive (Proclamata l\'11 Novembre 1968 · 1° Pres. Ibrahim Nasir · RAF Gan UK fino al 1976)',
+          "11 Novembre – 31 Dicembre 1968 (Repubblica delle Maldive): abolito il Sultanato, l'11 novembre 1968 è proclamata la Repubblica delle Maldive sotto il Presidente Ibrahim Nasir (Malé · bandiera `MDV_1965` confermata · RAF Gan UK fino al 1976).",
+          'Neutrale',
+          'Republic of Maldives — Presidente Ibrahim Nasir (Malé · Repubblica 11 Nov 1968 · RAF Gan UK)'
+        );
+      }
+      if (s >= 42 && (nid === 'MV_MALDIVE' || nrm.includes('maldive'))) {
+        return makeResult(
+          'MDV',
+          'Sultanato delle Maldive (Indipendenza Sovrana — 26 Luglio 1965 · Base Aerea Britannica RAF Gan fino al 1976)',
+          "26 Luglio – 31 Dicembre 1965 (Sultanato delle Maldive): termina il protettorato britannico (1887) e nasce il Sultanato sovrano delle Maldive (Sultano Muhammad Fareed Didi · PM Ibrahim Nasir · Malé · 116° membro ONU); il Regno Unito mantiene in affitto la base aerea RAF Gan nell'atollo di Addu fino al 1976.",
+          'Neutrale',
+          'Sultanate of the Maldives — Sultano Muhammad Fareed Didi & PM Ibrahim Nasir (Malé · RAF Gan UK · Indip. 26 Lug 1965)'
+        );
+      }
+
       // Risoluzione esaustiva delle province del Regno Unito (NUTS-3 metropolitane)
       const ukProv = resolveUKProvince(nid || ft.id || rawName, s, rawName);
       if (ukProv) {
@@ -15390,6 +18883,24 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nrm.includes('antakya')
       ) {
         return resolveHatay(s, rawName);
+      }
+      if (s >= 48) {
+        return makeResult(
+          'TUR',
+          `${getTop('TUR').name || rawName || 'Repubblica di Turchia'} (Golpe del Memorandum 12 Mar 1971 · Gov. Tecnocratico Nihat Erim)`,
+          "12 Marzo – 31 Dicembre 1971 (Repubblica di Turchia): il 12 marzo 1971 le forze armate consegnano il Memorandum che costringe alle dimissioni il premier Süleyman Demirel, insediando l'esecutivo tecnocratico sotto tutela militare guidato da Nihat Erim (NATO / CENTO).",
+          'Alleati',
+          'Türkiye Cumhuriyeti — PM Nihat Erim (Golpe del Memorandum 12 Mar 1971 · NATO)'
+        );
+      }
+      if (s >= 37) {
+        return makeResult(
+          'TUR',
+          `${getTop('TUR').name || rawName || 'Repubblica di Turchia'} (Colpo di Stato del 27 Maggio 1960 · Gen. Cemal Gürsel · NATO / CENTO)`,
+          "27 Maggio – 31 Dicembre 1960 (Repubblica di Turchia): colpo di Stato militare del Comitato di Unità Nazionale guidato dal Gen. Cemal Gürsel che depone il Presidente Celâl Bayar e il Primo Ministro Adnan Menderes (processi di Yassıada da ottobre). La Turchia resta membro di NATO e CENTO e potenza garante di Cipro.",
+          'Alleati',
+          'Türkiye Cumhuriyeti — Comitato di Unità Nazionale (Gen. Cemal Gürsel · NATO / CENTO · Dic 1960)'
+        );
       }
       if (s >= 32) {
         return makeResult(
@@ -15461,6 +18972,24 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'BRA':
     case '076':
     case 'XBR':
+      if (s >= 45) {
+        return makeResult(
+          'BRA',
+          'República Federativa do Brasil (Regime Militare Costa e Silva · Atto Istituzionale Nº 5 / AI-5, 13 Dic 1968)',
+          "13–31 Dicembre 1968 (Brasile — AI-5): il 13 dicembre 1968 il governo militare di Artur da Costa e Silva emana l'Atto Istituzionale Nº 5 (AI-5), chiudendo il Congresso Nazionale e sospendendo le garanzie costituzionali.",
+          'Alleati',
+          'República Federativa do Brasil — Pres. Mar. Artur da Costa e Silva (AI-5 · 13 Dic 1968)'
+        );
+      }
+      if (s >= 41) {
+        return makeResult(
+          'BRA',
+          `${getTop('BRA').name || 'Estados Unidos do Brasil'} (Colpo di Stato Militare 31 Mar–1° Apr 1964 · Regime Mar. Castelo Branco)`,
+          '31 Marzo / 1° Aprile – 31 Dicembre 1964 (Brasile): colpo di Stato militare contro João Goulart; dal 15 aprile il Maresciallo Humberto de Alencar Castelo Branco presiede il regime militare (Atto Istituzionale n. 1 · alleanza strategica con Washington).',
+          'Alleati',
+          'Estados Unidos do Brasil — Regime Militare Mar. Castelo Branco (dal 15 Apr 1964)'
+        );
+      }
       if (s >= 31) {
         return makeResult(
           'BRA',
@@ -15484,6 +19013,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'ARG':
     case '032':
     case 'XAR':
+      if (s >= 43) {
+        return makeResult(
+          'ARG',
+          `${getTop('ARG').name || rawName} (Revolución Argentina · Giunta Militare Gen. Juan Carlos Onganía, 28 Giu 1966)`,
+          "28 Giugno – 31 Dicembre 1966 (Repubblica Argentina): golpe militare della Revolución Argentina del Gen. Juan Carlos Onganía contro il Presidente Arturo Illia (scioglimento del Congresso e dei partiti politici).",
+          'Neutrale',
+          'República Argentina — Revolución Argentina (Gen. Juan Carlos Onganía · 28 Giu 1966)'
+        );
+      }
       if (s >= 32) {
         return resolveArgentinaStep32(getTop('ARG').name || rawName);
       }
@@ -15492,6 +19030,24 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'CHL':
     case '152':
     case 'XCL':
+      if (s >= 50) {
+        return makeResult(
+          'CHL',
+          `${getTop('CHL').name || rawName || 'Repubblica del Cile'} (Golpe Militare Gen. Augusto Pinochet — 11 Settembre 1973)`,
+          "11 Settembre – 31 Dicembre 1973 (Repubblica del Cile — Giunta Militare): l'11 settembre 1973 le Forze Armate cilene guidate dal Gen. Augusto Pinochet bombardano il palazzo della Moneda rovesciando il Presidente Salvador Allende (morto durante l'assalto) e instaurando la Giunta Militare di Governo a Santiago.",
+          'Alleati',
+          'República de Chile — Junta Militar de Gobierno (Gen. Augusto Pinochet · Golpe 11 Set 1973)'
+        );
+      }
+      if (s >= 47) {
+        return makeResult(
+          'CHL',
+          `${getTop('CHL').name || rawName || 'Repubblica del Cile'} (Presidenza Salvador Allende · Unidad Popular, 3 Nov 1970)`,
+          "4 Settembre / 3 Novembre – 31 Dicembre 1970 (Repubblica del Cile — Governo di Unidad Popular): il candidato socialista **Salvador Allende** vince le elezioni presidenziali del 4 settembre e presta giuramento il **3 novembre 1970** come primo presidente marxista democraticamente eletto in America Latina, avviando la via cilena al socialismo.",
+          'Neutrale',
+          'República de Chile — Presidente Salvador Allende (Unidad Popular · dal 3 Nov 1970)'
+        );
+      }
       return makeResult('CHL', getTop('CHL').name, 'Repubblica del Cile');
     case 'PE':
     case 'PER':
@@ -15560,6 +19116,33 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'BOL':
     case '068':
     case 'XBO':
+      if (s >= 48) {
+        return makeResult(
+          'BOL',
+          `${getTop('BOL').name || 'República de Bolivia'} (Golpe Militare Col. Hugo Banzer Suárez — 21 Agosto 1971)`,
+          "21 Agosto – 31 Dicembre 1971 (Bolivia — Regime Banzer): il 21 agosto 1971 il Col. Hugo Banzer Suárez rovescia il presidente Juan José Torres instaurando un regime militare autoritario a La Paz.",
+          'Alleati',
+          'República de Bolivia — Presidente Col. Hugo Banzer Suárez (La Paz · Golpe 21 Ago 1971)'
+        );
+      }
+      if (s >= 44) {
+        return makeResult(
+          'BOL',
+          `${getTop('BOL').name || 'República de Bolivia'} (Cattura ed Esecuzione Che Guevara a La Higuera 8–9 Ott 1967 · Santa Cruz)`,
+          "8–9 Ottobre – 31 Dicembre 1967 (Bolivia — Gen. René Barrientos): le truppe boliviane catturano ed eseguono Ernesto «Che» Guevara a La Higuera / Vallegrande (Santa Cruz), sgominando il focolaio guerrigliero dell'ELN nel Ñancahuazú.",
+          'Alleati',
+          'República de Bolivia — Presidente Gen. René Barrientos Ortuño (La Paz · Ott 1967)'
+        );
+      }
+      if (s >= 41) {
+        return makeResult(
+          'BOL',
+          `${getTop('BOL').name || 'República de Bolivia'} (Colpo di Stato Militare 4 Nov 1964 · Giunta Gen. René Barrientos)`,
+          "4 Novembre – 31 Dicembre 1964 (Bolivia): il Gen. René Barrientos Ortuño rovescia il presidente riformista Víctor Paz Estenssoro guidando la Giunta Militare a La Paz.",
+          'Alleati',
+          'República de Bolivia — Giunta Militare Gen. René Barrientos Ortuño (dal 4 Nov 1964)'
+        );
+      }
       if (s >= 29) {
         return makeResult(
           'BOL',
@@ -15581,6 +19164,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'URU':
     case '858':
     case 'XUY':
+      if (s >= 50) {
+        return makeResult(
+          'URU',
+          `${getTop('URU').name || rawName || "República Oriental del Uruguay"} (Auto-Golpe Civico-Militare Bordaberry — 27 Giugno 1973)`,
+          "27 Giugno – 31 Dicembre 1973 (Repubblica Orientale dell'Uruguay — Dittatura Civico-Militare): il 27 giugno 1973 il Presidente Juan María Bordaberry, sostenuto dalle Forze Armate e dal COSENA, scioglie l'Assemblea Generale instaurando la dittatura civico-militare (1973–1985).",
+          'Alleati',
+          'República Oriental del Uruguay — Pres. Juan María Bordaberry / Forze Armate (Montevideo · 27 Giu 1973)'
+        );
+      }
       return makeResult('URU', getTop('URU').name, 'Repubblica Orientale dell\'Uruguay');
 
     // Messico & America del Nord Latina
@@ -15624,6 +19216,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'SLV':
     case '222':
     case 'XSV':
+      if (s >= 46) {
+        return makeResult(
+          'SLV',
+          'Repubblica di El Salvador (Guerra del Calcio / delle 100 Ore contro l\'Honduras, 14–18 Lug 1969)',
+          "14–18 Luglio – 31 Dicembre 1969 (El Salvador — Guerra del Calcio): dopo le qualificazioni mondiali e le tensioni per le espulsioni di contadini salvadoregni, l'esercito di El Salvador (Pres. Fidel Sánchez Hernández) invade il sud dell'Honduras il 14 luglio prima del cessate il fuoco mediato dall'OSA il 18 luglio (ritiro ad agosto).",
+          'Alleati',
+          'República de El Salvador — Pres. Gen. Fidel Sánchez Hernández (Post-Guerra 100 Ore · Dic 1969)'
+        );
+      }
       if (s >= 22) {
         return makeResult(
           'SLV',
@@ -15639,12 +19240,39 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'HND':
     case '340':
     case 'XHN':
+      if (s >= 49) {
+        return makeResult(
+          'HND',
+          "Repubblica dell'Honduras (Golpe Militare Gen. Oswaldo López Arellano — 4 Dicembre 1972)",
+          "4–31 Dicembre 1972 (Honduras — Golpe di López Arellano): il 4 dicembre 1972 il comandante delle Forze Armate Gen. Oswaldo López Arellano rovescia senza spargimento di sangue il presidente eletto Ramón Ernesto Cruz, sospendendo il Congresso nazionale e proclamando un governo riformista militare a Tegucigalpa.",
+          'Alleati',
+          'República de Honduras — Capo di Stato Gen. Oswaldo López Arellano (Tegucigalpa · Golpe 4 Dic 1972)'
+        );
+      }
+      if (s >= 46) {
+        return makeResult(
+          'HND',
+          'Repubblica dell\'Honduras (Guerra del Calcio / delle 100 Ore · Invasione & Ripristino Frontiera OSA, Lug 1969)',
+          "14–18 Luglio – 31 Dicembre 1969 (Honduras — Guerra delle 100 Ore): colpito dall'offensiva salvadoregna del 14–18 luglio 1969 lungo il corridoio di Nueva Ocotepeque e El Amatillo, il governo di Oswaldo López Arellano ottiene l'intervento dell'OSA che impone il cessate il fuoco e il ritiro delle truppe salvadoregne nell'agosto 1969.",
+          'Alleati',
+          'República de Honduras — Pres. Gen. Oswaldo López Arellano (Post-Guerra delle 100 Ore · 1969)'
+        );
+      }
       return makeResult('HND', getTop('HND').name || 'Repubblica dell\'Honduras', getTop('HND').note || 'Presidenza del Gen. Tiburcio Carías Andino (El Cariato)', s >= 9 ? 'Alleati' : 'Neutrale', getTop('HND').adminTitle);
 
     case 'NI':
     case 'NIC':
     case '558':
     case 'XNI':
+      if (s >= 49) {
+        return makeResult(
+          'NIC',
+          'Repubblica del Nicaragua (Terremoto di Managua 23 Dic 1972 · Giunta Nazionale / Anastasio Somoza Debayle)',
+          "23–31 Dicembre 1972 (Nicaragua — Devastante Terremoto di Managua): il 23 dicembre 1972 un sisma di magnitudo 6,2 distrugge il centro storico della capitale Managua (oltre 5.000–10.000 vittime); pur guidata formalmente dal triumvirato Giunta Nazionale di Governo (dal 1° mag 1972), la gestione dell'emergenza e dei fondi di soccorso internazionali è saldamente accentrata dal Gen. Anastasio Somoza Debayle, capo della Guardia Nacional.",
+          'Alleati',
+          'República de Nicaragua — Gen. Anastasio Somoza Debayle & Giunta (Managua · Emergenza Sisma 23 Dic 1972)'
+        );
+      }
       return makeResult('NIC', getTop('NIC').name || 'Repubblica del Nicaragua', getTop('NIC').note || 'Governo del Gen. Anastasio Somoza García', s >= 9 ? 'Alleati' : 'Neutrale', getTop('NIC').adminTitle);
 
     case 'CR':
@@ -15681,6 +19309,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         const topCanal = getExtendedToponym('Panama Canal Zone', 'USA', nid, c, s);
         return makeResult('USA', topCanal.name || 'Zona del Canale di Panama (USA)', topCanal.note || 'Territorio Strategico USA (Trattato Hay-Bunau-Varilla)', 'Alleati', topCanal.adminTitle);
       }
+      if (s >= 45) {
+        return makeResult(
+          'PAN',
+          'República de Panamá (Golpe Guardia Nazionale 11 Ott 1968 — Torrijos & Martínez)',
+          "11 Ottobre – 31 Dicembre 1968 (Panamá): la Guardia Nazionale guidata da Omar Torrijos e Boris Martínez depone il Presidente Arnulfo Arias l'11 ottobre 1968 instaurando una giunta militare nazionalista (la Zona del Canale resta `'USA'`).",
+          'Alleati',
+          'República de Panamá — Giunta Militare (Torrijos / Martínez · 11 Ott 1968)'
+        );
+      }
       return makeResult('PAN', getTop('PAN').name || 'Repubblica di Panama', getTop('PAN').note || 'Repubblica di Panama', s >= 9 ? 'Alleati' : 'Neutrale', getTop('PAN').adminTitle);
     }
 
@@ -15688,7 +19325,12 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'CUB':
     case '192':
     case 'XCU': {
-      if (nrm.includes('guantanamo')) {
+      if (
+        p.REGION_KIND !== 'CUBA_PROVINCE' &&
+        fidClean !== 'CU14' &&
+        nid !== 'CU14' &&
+        (fidClean === 'US_GUANTANAMO' || p.REGION_KIND === 'US_MILITARY_BASE' || nrm.includes('guantanamo'))
+      ) {
         const topG = getExtendedToponym('guantanamo', 'USA', nid, c, s);
         return makeResult(
           'USA',
@@ -15697,6 +19339,37 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             'Base navale permanente di 116 km² affittata in perpetuità dagli Stati Uniti sulla baia di Guantánamo nel sud-est di Cuba in virtù del trattato cubano-statunitense del 1903 (confermato dal trattato del 1934). Base navale operativa primaria per il controllo del Paso de los Vientos (Windward Passage) tra Cuba e Haiti e la sorveglianza delle rotte dei Caraibi.',
           'Alleati',
           topG.adminTitle || 'U.S. Naval Operating Base Guantanamo Bay (Treaty of 1934)'
+        );
+      }
+      const cubProv = resolveCubaProvince(nid || ft.id || rawName, s, rawName);
+      if (cubProv) {
+        return cubProv;
+      }
+      if (s >= 38) {
+        return makeResult(
+          'CUB',
+          `${getTop('CUB').name || 'República de Cuba'} (Vittoria Baia dei Porci Apr & Svolta Socialista, Dic 1961)`,
+          "17–19 Aprile – 31 Dicembre 1961 (Repubblica di Cuba): le forze rivoluzionarie cubane sconfiggono lo sbarco della Brigata 2506 alla Baia dei Porci / Playa Girón; Fidel Castro proclama il carattere socialista e marxista-leninista della Rivoluzione (Guantánamo USA esclusa).",
+          'Comintern',
+          'República de Cuba — PM Fidel Castro · Pres. Osvaldo Dorticós (Post-Playa Girón 1961)'
+        );
+      }
+      if (s >= 36) {
+        return makeResult(
+          'CUB',
+          `${getTop('CUB').name || 'República de Cuba'} (Governo Rivoluzionario di Cuba — Trionfo della Rivoluzione, 1°–8 Gennaio 1959)`,
+          "1°–8 Gennaio – 31 Dicembre 1959 (Governo Rivoluzionario di Cuba): all'alba del 1° gennaio 1959 Fulgencio Batista fugge da L'Avana; tra il 2 e l'8 gennaio 1959 le colonne dell'M-26-7 guidate da Fidel Castro, Ernesto \"Che\" Guevara e Camilo Cienfuegos completano la presa di Santiago de Cuba, Santa Clara e L'Avana, unificando il 100% di Cuba (tranne la base navale USA della Baia di Guantánamo) sotto il Governo Rivoluzionario guidato dal Primo Ministro Fidel Castro (dal 16 febbraio 1959).",
+          'Neutrale',
+          "Governo Rivoluzionario di Cuba — Primo Ministro Fidel Castro (1°–8 Gen 1959 · 100% Cuba tranne Guantánamo USA)"
+        );
+      }
+      if (s >= 35) {
+        return makeResult(
+          'CUB',
+          `${getTop('CUB').name || 'República de Cuba'} (Vigilia del Trionfo Rivoluzionario — Santa Clara & Assedio di Santiago, 31 Dicembre 1958)`,
+          "31 Dicembre 1958 (Ultime ore di Batista all'Avana — Vigilia del 1° Gennaio 1959): Oriente (90% M-26-7 Fidel e Raúl Castro, assedio di Santiago), Las Villas (75% Che Guevara e Camilo Cienfuegos a Santa Clara e Yaguajay / 25% Batista); Camagüey, Matanzas, La Habana e Pinar del Río ancora formalmente sotto Batista al 31 dic 1958.",
+          'Alleati',
+          "República de Cuba — Gen. Fulgencio Batista all'Avana (Las Villas 75% & Oriente 90% M-26-7 · Dic 1958)"
         );
       }
       if (s >= 34) {
@@ -15733,6 +19406,33 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'DOM':
     case '214':
     case 'XDO':
+      if (s >= 43) {
+        return makeResult(
+          'DOM',
+          'Repubblica Dominicana (Insediamento Pres. Joaquín Balaguer 1° Lug 1966 · Ritiro Completo USA/IAPF 21 Set 1966)',
+          "1° Luglio – 21 Settembre – 31 Dicembre 1966 (Repubblica Dominicana): dopo le elezioni del 1° giugno, Joaquín Balaguer assume la Presidenza il 1° luglio e tra giugno e il 21 settembre 1966 tutte le truppe USA e la forza OSA (IAPF) completano l'evacuazione.",
+          'Alleati',
+          'República Dominicana — Presidente Joaquín Balaguer (Santo Domingo · Ritiro USA/IAPF 21 Set 1966)'
+        );
+      }
+      if (s >= 42) {
+        return makeResult(
+          'DOM',
+          'Repubblica Dominicana (Guerra Civile d\'Aprile · Intervento USA Op. Power Pack & IAPF · Pres. Provv. García-Godoy)',
+          "24 Aprile – 31 Dicembre 1965 (Repubblica Dominicana): guerra civile costituzionalista ad aprile, intervento militare USA (*Operation Power Pack*, 28 aprile) e Forza Interamericana di Pace OSA (IAPF); dal 3 settembre 1965 governo provvisorio di Héctor García-Godoy con forze USA/IAPF ancora dispiegate.",
+          'Alleati',
+          'República Dominicana — Pres. Provvisorio Héctor García-Godoy · USA Op. Power Pack & IAPF (Dic 1965)'
+        );
+      }
+      if (s >= 38) {
+        return makeResult(
+          'DOM',
+          'Repubblica Dominicana (Post-Assassinio Trujillo 30 Mag 1961 · Consiglio di Stato)',
+          "30 Maggio – 31 Dicembre 1961 (Repubblica Dominicana): il 30 maggio 1961 il dittatore Rafael Leónidas Trujillo viene assassinato in un'imboscata; entro novembre 1961 la famiglia Trujillo viene esiliata, la capitale Ciudad Trujillo torna Santo Domingo e si insedia un Consiglio di Stato transitorio guidato da Joaquín Balaguer.",
+          'Alleati',
+          'República Dominicana — Consiglio di Stato Transitorio (Post-Trujillo · Nov–Dic 1961)'
+        );
+      }
       return makeResult('DOM', getTop('DOM').name || 'Repubblica Dominicana', getTop('DOM').note || 'Dittatura del Generalissimo Trujillo', s >= 9 ? 'Alleati' : 'Neutrale', getTop('DOM').adminTitle);
 
     case 'HT':
@@ -15740,6 +19440,24 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'HAI':
     case '332':
     case 'XHT':
+      if (s >= 41) {
+        return makeResult(
+          'HAI',
+          'Repubblica di Haiti (Regime di François Duvalier · Bandiera HAI_1964)',
+          '1964–1970: Repubblica di Haiti sotto il Presidente a vita François "Papa Doc" Duvalier (regime autoritario sostenuto dai Tontons Macoutes; nuova bandiera bicolore verticale nero-rosso adottata il 25 maggio 1964).',
+          'Neutrale',
+          'République d\'Haïti — Président à vie François Duvalier (Port-au-Prince · HAI_1964)'
+        );
+      }
+      if (s >= 34) {
+        return makeResult(
+          'HAI',
+          'Repubblica di Haiti (Presidenza François Duvalier · Port-au-Prince)',
+          '1957–1963: Repubblica di Haiti sotto la presidenza di François "Papa Doc" Duvalier (eletto nel settembre 1957).',
+          'Neutrale',
+          'République d\'Haïti — Président François Duvalier (Port-au-Prince)'
+        );
+      }
       return makeResult('HAI', getTop('HAI').name || 'Repubblica di Haiti', getTop('HAI').note || 'Présidence Sténio Vincent / Élie Lescot', s >= 9 ? 'Alleati' : 'Neutrale', getTop('HAI').adminTitle);
 
     case 'BZ':
@@ -15754,6 +19472,24 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'JAM':
     case '388':
     case 'XJM': {
+      if (s >= 39) {
+        return makeResult(
+          'JAM',
+          'Giamaica (Indipendenza Sovrana — 6 Agosto 1962 · Reame del Commonwealth · Kingston)',
+          '6 Agosto – 31 Dicembre 1962: indipendenza della Giamaica dopo la fine della Federazione delle Indie Occidentali (PM Sir Alexander Bustamante).',
+          'Alleati',
+          'Jamaica — Commonwealth Realm · PM Sir Alexander Bustamante (Kingston)'
+        );
+      }
+      if (s >= 35) {
+        return makeResult(
+          'WIF',
+          'Giamaica — Federazione delle Indie Occidentali (West Indies Federation, 3 Gennaio 1958)',
+          "3 Gennaio – 31 Dicembre 1958: la Colonia della Giamaica è membro fondatore e territorio più popoloso della Federazione delle Indie Occidentali (capitale Port of Spain, Trinidad; Gov.-Gen. Lord Hailes; Primo Ministro federale Sir Grantley Adams; bandiera 'Sun and Seas').",
+          'Alleati',
+          'West Indies Federation — Jamaica (Member Territory · Port of Spain · 3 Gen 1958)'
+        );
+      }
       const topJm = getExtendedToponym('Jamaica', 'UK', nid, c, s);
       return makeResult('UK', topJm.name || 'Jamaica (Crown Colony)', topJm.note || 'Colonia della Corona Britannica', s >= 4 ? 'Alleati' : 'Neutrale', topJm.adminTitle);
     }
@@ -15791,22 +19527,32 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         if (resUsa) return resUsa;
       }
       if (s >= 15 && (cntr === 'GU' || cntr === 'GUM' || cntr === '316' || cntr === 'XGU' || nrm.includes('guam'))) {
+        if (s >= 23) {
+          const resGuam = resolveUSAProvince({ ...ft, id: 'GU', properties: { ...p, id: 'GU', NAME: 'Guam' } }, s);
+          if (resGuam) return resGuam;
+        }
         return makeResult(
           'USA',
-          'Guam (Isole Marianne — Base Aeronavale USA per B-29 Superfortress)',
-          'Luglio-Agosto 1944: riconquista anfibia di Guam da parte dei Marines e dell\'Esercito USA (21 luglio - 10 agosto 1944); trasformazione in base strategica per i bombardieri B-29 Superfortress e quartier generale del Pacifico.',
+          s >= 19
+            ? 'Territory of Guam (Amministrazione Navale USA — Postbellica 1947–1948)'
+            : 'Guam (Isole Marianne — Base Aeronavale USA per B-29 Superfortress)',
+          'Luglio-Agosto 1944 / Postbellica: riconquista anfibia di Guam da parte dei Marines e dell\'Esercito USA (21 luglio - 10 agosto 1944); trasformazione in base strategica nelle Marianne (Apra Harbor & North Field).',
           'Alleati',
-          'United States Navy / XX Bomber & XXI Bomber Command (Guam)'
+          'United States Navy / XXI Bomber Command (Guam)'
         );
       }
       if (s >= 18 && (nrm.includes('wake') || nid.includes('WAKE'))) {
+        if (s >= 23) {
+          const resWake = resolveUSAProvince({ ...ft, id: 'UM_WAKE', properties: { ...p, id: 'UM_WAKE', NAME: 'Wake Island' } }, s);
+          if (resWake) return resWake;
+        }
         return makeResult(
           'USA',
           s >= 19
             ? 'Wake Island (Territorio Non Incorporato USA — Civil Aeronautics Administration)'
             : 'Wake Island (Resa Giapponese del 4 Settembre 1945 — Ritorno agli USA)',
           s >= 19
-            ? 'Al 30 settembre 1947 l\'atollo di Wake opera come strategico scalo transpacifico dell\'aviazione civile e navale degli Stati Uniti (CAA / U.S. Navy).'
+            ? '1947–1948: l\'atollo di Wake opera come strategico scalo transpacifico dell\'aviazione civile e navale degli Stati Uniti (CAA / U.S. Navy).'
             : 'Il 4 settembre 1945 il contrammiraglio Shigematsu Sakaibara firma la resa della guarnigione giapponese di Wake Island dinanzi al generale dei Marines Lawson H. M. Sanderson.',
           'Alleati',
           'United States Navy / Civil Aeronautics Administration — Wake Island'
@@ -15857,12 +19603,30 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'NTZ':
     case '536':
     case 'XNT':
+      if (s >= 41) {
+        return makeResult(
+          'SAU',
+          "Regno dell'Arabia Saudita — Ascesa al Trono di Re Faysal bin Abd al-Aziz (2 Novembre 1964)",
+          "2 Novembre – 31 Dicembre 1964: il 2 novembre 1964 Re Faysal succede al deposto Re Sa'ud alla guida dell'Arabia Saudita (Riad).",
+          'Alleati',
+          "Al-Mamlakah al-‘Arabiyyah as-Su‘ūdiyyah — Re Faysal bin Abd al-Aziz (2 Nov 1964)"
+        );
+      }
       return makeResult('SAU', getTop('SAU').name || rawName || 'Regno dell\'Arabia Saudita', 'Regno dell\'Arabia Saudita');
     case 'AF':
     case 'AFG':
     case '004': {
       const resAfg = resolveAfghanistanProvince(ft.id || p.id || p.shapeISO || rawName, s);
       if (resAfg) return resAfg;
+      if (s >= 50) {
+        return makeResult(
+          'AFG',
+          "Repubblica dell’Afghanistan (Golpe Daoud Khan 17 Lug 1973 · Bandiera AFG_1973 Senza Corona)",
+          "17 Luglio – 31 Dicembre 1973 (Repubblica dell'Afghanistan): Mohammed Daoud Khan depone Re Zahir Shah e proclama la Repubblica adottando la bandiera transitoria senza corona (AFG_1973, prima del disegno 1974 con l'aquila).",
+          'Neutrale',
+          'Da Afghānistān Jamhūriyat — Pres. & PM Mohammed Daoud Khan (Kabul · Dal 17 Lug 1973)'
+        );
+      }
       return makeResult(
         'AFG',
         getTop('AFG').name || rawName || 'Regno dell\'Afghanistan',
@@ -15907,6 +19671,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'SIA': {
       const thProv = p.REGION_KIND === 'THAILAND_PROVINCE' ? (p.NUTS_NAME || p.NAME_LATN || p.name || '') : '';
       const thPrefix = thProv ? `${thProv} — ` : '';
+      if (s >= 35) {
+        return makeResult(
+          'SIA',
+          `${thPrefix}Regno di Thailandia (Auto-Golpe Militare del Maresciallo Sarit Thanarat — 20 Ottobre 1958)`,
+          "20 Ottobre – 31 Dicembre 1958: il Maresciallo Sarit Thanarat abolisce la Costituzione, scioglie il Parlamento e impone la legge marziale del Consiglio Rivoluzionario sotto Re Bhumibol Adulyadej (Rama IX).",
+          'Alleati',
+          'Ratcha-anachak Thai — Consiglio Rivoluzionario (Mar. Sarit Thanarat · SEATO · 20 Ott 1958)'
+        );
+      }
       if (s >= 18) {
         return makeResult(
           'SIA',
@@ -16082,8 +19855,39 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'AST':
     case 'AU':
       return makeResult('AST', getTop('AST').name, 'Commonwealth d\'Australia');
+    case 'WS':
+    case 'WSM':
+    case '882':
+      if (s >= 39) {
+        return makeResult(
+          'WSM',
+          'Samoa Occidentali (Indipendenza Sovrana — 1° Gennaio 1962 · Apia)',
+          "1° Gennaio – 31 Dicembre 1962 (Samoa Occidentali): cessa la tutela ONU neozelandese e nasce lo Stato sovrano delle Samoa Occidentali (capitale Apia).",
+          'Neutrale',
+          'Independent State of Western Samoa (Apia · 1° Gen 1962)'
+        );
+      }
+      return makeResult('NZL', 'Western Samoa (Tutela Neozelandese)', 'Territorio sotto mandato / tutela ONU della Nuova Zelanda.', s >= 4 ? 'Alleati' : 'Neutrale');
     case 'NZL':
     case 'NZ':
+      if (s >= 39 && (nid === 'HIST_XX_SAMOA' || (nrm.includes('samoa') && !nrm.includes('american')))) {
+        return makeResult(
+          'WSM',
+          'Samoa Occidentali (Indipendenza Sovrana — 1° Gennaio 1962 · Apia)',
+          "1° Gennaio – 31 Dicembre 1962 (Samoa Occidentali): cessa l'amministrazione fiduciaria neozelandese ONU e nasce lo Stato sovrano delle Samoa Occidentali (capitale Apia).",
+          'Neutrale',
+          'Independent State of Western Samoa (Apia · 1° Gen 1962)'
+        );
+      }
+      if (s >= 42 && (nid === 'CK_COOK' || nrm.includes('cook island') || nrm.includes('isole cook'))) {
+        return makeResult(
+          'NZL',
+          'Isole Cook — Autogoverno Interno in Libera Associazione con la Nuova Zelanda (4 Agosto 1965 · Premier Albert Henry)',
+          "4 Agosto – 31 Dicembre 1965 (Isole Cook — Nuova Zelanda): dal 4 agosto 1965 le Isole Cook (Rarotonga, Premier Albert Henry) godono di pieno autogoverno interno in libera associazione con la Nuova Zelanda (`NZL`), che mantiene esteri e difesa.",
+          'Alleati',
+          'Cook Islands — Free Association with New Zealand (4 Ago 1965 · Premier Albert Henry · NZL)'
+        );
+      }
       return makeResult(
         'NZL',
         s >= 20
@@ -16099,6 +19903,24 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       );
     case 'SAF':
     case 'ZA':
+      if (s >= 38) {
+        return makeResult(
+          'SAF',
+          'Repubblica del Sudafrica (Proclamazione 31 Maggio 1961 · Uscita dal Commonwealth)',
+          "31 Maggio – 31 Dicembre 1961 (Repubblica del Sudafrica): in seguito al referendum del 1960, il 31 maggio 1961 l'Unione Sudafricana abolisce il legame con la Corona britannica, esce dal Commonwealth e diventa la Repubblica del Sudafrica (1° Presidente dello Stato Charles Robberts Swart, Primo Ministro Hendrik Verwoerd; avvio della lotta armata uMkhonto we Sizwe il 16 dicembre).",
+          'Neutrale',
+          'Republic of South Africa / Republiek van Suid-Afrika — Pres. Charles Robberts Swart · PM Hendrik Verwoerd'
+        );
+      }
+      if (s >= 37) {
+        return makeResult(
+          'SAF',
+          "Unione Sudafricana (Massacro di Sharpeville 21 Mar · Stato d'Emergenza, Bando ANC/PAC & Referendum Repubblicano 5 Ott 1960)",
+          "21 Marzo – 31 Dicembre 1960 (Unione Sudafricana): il 21 marzo 1960 la polizia apre il fuoco sui manifestanti anti-pass a Sharpeville (69 morti), innescando lo stato d'emergenza (30 marzo) e il bando dell'ANC (Nelson Mandela / Oliver Tambo) e del PAC (Robert Sobukwe). Il 5 ottobre 1960 il referendum dei bianchi approva di misura (52,3%) la futura Repubblica, ma al 31 dicembre 1960 il Sudafrica resta ancora l'Unione Sudafricana reame del Commonwealth (repubblica il 31 maggio 1961).",
+          'Alleati',
+          'Union of South Africa — PM Hendrik Verwoerd · Ancora Reame del Commonwealth fino al 31 Mag 1961'
+        );
+      }
       if (s >= 21) {
         return makeResult(
           'SAF',
@@ -16123,6 +19945,51 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'YE':
     case 'YEM':
     case '887':
+      if (s >= 47) {
+        return makeResult(
+          'YAR',
+          "Repubblica Araba dello Yemen — YAR (Fine Guerra Civile 1970 · 100% Unificata)",
+          "Marzo – Luglio – 31 Dicembre 1970 (Yemen del Nord — Pace Nazionale): con gli accordi di riconciliazione mediati dall'Arabia Saudita (mar–mag 1970) e il riconoscimento di Riad (luglio 1970), termina definitivamente la guerra civile e tutto lo Yemen del Nord è riunificato sotto la YAR (`Sa'dah`, `Hajjah`, `'Amran`, `Al Jawf`, `Ma'rib`).",
+          'Neutrale',
+          "Repubblica Araba dello Yemen (YAR — Pres. Abd al-Rahman al-Eryani · Pace 1970)"
+        );
+      }
+      if (s >= 45) {
+        return makeResult(
+          'YAR',
+          "Repubblica Araba dello Yemen — YAR (Fine Assedio di Sana'a Feb 1968 · Monarchici a Sa'dah)",
+          "Febbraio – 31 Dicembre 1968 (Yemen del Nord): nel febbraio 1968 le forze repubblicane rompono l'assedio monarchico di Sana'a respingendo le tribù realiste verso Sa'dah sotto il Pres. Abd al-Rahman al-Eryani.",
+          'Neutrale',
+          "Repubblica Araba dello Yemen (YAR — Pres. Abd al-Rahman al-Eryani · Dic 1968)"
+        );
+      }
+      if (s >= 44) {
+        return makeResult(
+          'YAR',
+          "Repubblica Araba dello Yemen — YAR (Ritiro RAU Dic · Golpe Al-Eryani 5 Nov · Assedio Monarchico Sana'a)",
+          "5 Novembre – 31 Dicembre 1967: evacuate le forze egiziane (RAU) dallo Yemen del Nord e deposto al-Sallal da Abd al-Rahman al-Eryani (5 nov), Sana'a affronta l'assedio delle forze monarchiche realiste mentre a sud nasce l'indipendente Yemen del Sud (`YMD`, 30 nov).",
+          'Neutrale',
+          "Repubblica Araba dello Yemen (YAR — Pres. Abd al-Rahman al-Eryani · Dic 1967)"
+        );
+      }
+      if (s >= 39) {
+        return makeResult(
+          'YAR',
+          "Repubblica Araba dello Yemen — YAR (Golpe 26–27 Settembre 1962 · Sana'a)",
+          "26–27 Settembre – 31 Dicembre 1962: colpo di Stato repubblicano del col. Abdullah al-Sallal e proclamazione della Repubblica Araba dello Yemen (YAR), in guerra civile contro le tribù monarchiche dell'Imam Muhammad al-Badr a nord.",
+          'Neutrale',
+          "Repubblica Araba dello Yemen (YAR — Col. Abdullah al-Sallal · Sana'a)"
+        );
+      }
+      if (s >= 35) {
+        return makeResult(
+          'YEM',
+          'Regno Mutawakkilita dello Yemen (Stati Arabi Uniti con la RAU dall’8 Marzo 1958 · Piena Sovranità)',
+          "8 Marzo – 31 Dicembre 1958 (Stati Arabi Uniti): lo Yemen del Nord dell'Imam Ahmad bin Yahya stipula con la Repubblica Araba Unita la confederazione degli Stati Arabi Uniti, conservando integralmente sovranità distinta, monarchia, amministrazione e bandiera nazionale rossa con spada e 5 stelle (Aden e i protettorati del Sud restano britannici).",
+          'Neutrale',
+          'Regno Mutawakkilita dello Yemen — Imam Ahmad bin Yahya (Confederazione Stati Arabi Uniti · 8 Mar 1958)'
+        );
+      }
       return makeResult('YEM', 'Regno Mutawakkilita dello Yemen / Aden');
             // -------------------------------------------------------------
     // MANDATO BRITANNICO DELLA PALESTINA (1920-1948) — 8 PROVINCE
@@ -16191,6 +20058,42 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'IRQ':
     case '368':
     case 'XIQ':
+      if (s >= 45) {
+        return makeResult(
+          'IRQ',
+          "Al-Jumhūriyyah al-‘Irāqiyyah (Repubblica dell'Iraq — Rivoluzione Ba'ath 17/30 Lug 1968 · Al-Bakr)",
+          "17–30 Luglio – 31 Dicembre 1968 (Iraq — Rivoluzione del 17 Luglio): colpo di Stato del Partito Ba'ath di Ahmed Hassan al-Bakr e Saddam Hussein a Baghdad contro Abdul Rahman Arif; il 30 luglio al-Bakr assume pieni poteri alla guida del Consiglio del Comando della Rivoluzione.",
+          'Neutrale',
+          "Al-Jumhūriyyah al-'Irāqiyyah — Pres. Gen. Ahmed Hassan al-Bakr (Ba'ath · 17/30 Lug 1968)"
+        );
+      }
+      if (s >= 40) {
+        return makeResult(
+          'IRQ',
+          "Al-Jumhūriyyah al-‘Irāqiyyah (Repubblica dell'Iraq — Rivoluzione del Ramadan 8 Feb 1963 · Pres. Abdul Salam Arif)",
+          "8 Febbraio – 31 Dicembre 1963 (Rivoluzione del Ramadan in Iraq): l'8 febbraio 1963 militari baathisti e nazionalisti arabi rovesciano e giustiziano Qasim; Abdul Salam Arif diviene Presidente (assumendo i pieni poteri nel nov 1963 con l'epurazione dell'ala radicale Ba'ath). Il 31 luglio è adottata la nuova bandiera a tre stelle verdi (`IRQ_1963`).",
+          'Neutrale',
+          "Al-Jumhūriyyah al-'Irāqiyyah — Pres. Abdul Salam Arif (Golpe 8 Feb · Bandiera 3 Stelle Verdi 31 Lug 1963)"
+        );
+      }
+      if (s >= 36) {
+        return makeResult(
+          'IRQ',
+          "Al-Jumhūriyyah al-‘Irāqiyyah (Repubblica d'Iraq — Uscita Patto di Baghdad 24 Mar & Bandiera Qasim 14 Lug 1959)",
+          "24 Marzo / 14 Luglio – 31 Dicembre 1959 (Repubblica d'Iraq): il 24 marzo 1959 il governo del Gen. Abd al-Karim Qasim notifica il ritiro formale dell'Iraq dal Patto di Baghdad (che diventerà CENTO ad Ankara ad agosto). Dopo la repressione della rivolta di Mosul (marzo) e gli incidenti di Kirkuk, il 14 luglio 1959 — primo anniversario della rivoluzione — viene adottata la nuova bandiera repubblicana verticale nero-bianco-verde con stella rossa a otto punte e disco giallo oro (IRQ_1959).",
+          'Neutrale',
+          "Al-Jumhūriyyah al-'Irāqiyyah — PM Gen. Abd al-Karim Qasim (Ritiro Patto di Baghdad 24 Mar · Bandiera Verticale 14 Lug 1959)"
+        );
+      }
+      if (s >= 35) {
+        return makeResult(
+          'IRQ',
+          "Al-Jumhūriyyah al-‘Irāqiyyah (Repubblica d'Iraq — Rivoluzione del 14 Luglio 1958 · Gen. Abd al-Karim Qasim)",
+          "14 Luglio – 31 Dicembre 1958 (Rivoluzione del 14 Luglio in Iraq): il movimento dei Liberi Ufficiali iracheni guidato dal Gen. Abd al-Karim Qasim e dal Col. Abd al-Salam Arif rovescia a Baghdad la monarchia hascemita di Re Faysal II e il premier Nuri al-Sa'id. Proclamata la Repubblica d'Iraq (Consiglio di Sovranità & PM Qasim), Baghdad scioglie la Federazione Araba con la Giordania e si ritira de facto dal Patto di Baghdad (in uso provvisorio la bandiera orizzontale con trapezio rosso fino alla bandiera verticale del 14 luglio 1959).",
+          'Neutrale',
+          "Al-Jumhūriyyah al-'Irāqiyyah — PM Gen. Abd al-Karim Qasim (Rivoluzione 14 Lug 1958 · Bandiera Provvisoria pre-Lug 1959)"
+        );
+      }
       if (s >= 32) {
         return makeResult(
           'IRQ',
@@ -16259,6 +20162,51 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'EG':
     case 'EGY':
     case '818':
+      if (s >= 48) {
+        return makeResult(
+          'EGY',
+          "Repubblica Araba d'Egitto (Ridenominata 2 Set 1971 · Referendum FAR · Bandiera UAR_1958 fino al 31 Dic)",
+          "2 Settembre – 31 Dicembre 1971 (Repubblica Araba d'Egitto — EGY): dopo l'approvazione referendaria della Federazione delle Repubbliche Arabe (1° set), l'Egitto guidato da Anwar al-Sadat abbandona la sigla RAU assumendo la denominazione di Repubblica Araba d'Egitto; il 31 dicembre 1971 sventola ancora per l'ultimo giorno la bandiera a due stelle verdi (il Falco di Quraysh entra in vigore il 1° gen 1972; Sinai ancora ISR).",
+          'Neutrale',
+          "Repubblica Araba d'Egitto — Pres. Anwar al-Sadat (dal 2 Set 1971 · Il Cairo)"
+        );
+      }
+      if (s >= 47) {
+        return makeResult(
+          'UAR',
+          "Repubblica Araba Unita / Egitto (Piano Rogers 7–8 Ago 1970 & Presidenza Anwar Sadat · 15 Ott 1970)",
+          "7 Agosto / 15 Ottobre – 31 Dicembre 1970 (RAU / Egitto): il 7–8 agosto 1970 il Piano Rogers sancisce il cessate il fuoco della Guerra d'Attrito sul Canale di Suez senza ritiro israeliano dal Sinai; alla morte di Gamal Abdel Nasser (28 set), Anwar Sadat diviene Presidente della RAU (plebiscito 15 ott; bandiera UAR_1958 senza Falco di Quraysh pre-1972).",
+          'Neutrale',
+          'Repubblica Araba Unita (Egitto · Pres. Anwar Sadat · Cessate il Fuoco Rogers Ago 1970)'
+        );
+      }
+      if (s >= 46) {
+        return makeResult(
+          'UAR',
+          "Repubblica Araba Unita / Egitto (Guerra d'Attrito sul Canale di Suez · 8 Mar–Dic 1969 · Pres. Nasser)",
+          "8 Marzo – 31 Dicembre 1969 (RAU / Egitto — Guerra d'Attrito sul Canale di Suez): l'8 marzo 1969 l'Egitto di Gamal Abdel Nasser apre la Guerra d'Attrito contro le posizioni israeliane lungo il Canale (Linea Bar-Lev) con intensi duelli d'artiglieria e raid aerei incrociati; il 9 marzo cade sotto il fuoco israeliano il Capo di Stato Maggiore egiziano Abdel Moneim Riad.",
+          'Neutrale',
+          "Repubblica Araba Unita (Egitto · Guerra d'Attrito sul Canale di Suez · Pres. Nasser · 1969)"
+        );
+      }
+      if (s >= 38) {
+        return makeResult(
+          'UAR',
+          "Al-Jumhūriyyah al-‘Arabiyyah al-Muttaḥidah (Repubblica Araba Unita — RAU · Solo Egitto, Post-Secessione Siria 28 Set 1961)",
+          "28 Settembre – 31 Dicembre 1961 (RAU / Egitto): dopo la secessione della Siria dalla RAU (28 settembre) e lo scioglimento degli Stati Arabi Uniti con lo Yemen (26 dicembre 1961), l'Egitto di Gamal Abdel Nasser conserva il nome ufficiale e la bandiera della Repubblica Araba Unita nonché il controllo su Gaza.",
+          'Neutrale',
+          "Repubblica Araba Unita (RAU / Solo Egitto · Presidente Gamal Abdel Nasser — Il Cairo, Dic 1961)"
+        );
+      }
+      if (s >= 35) {
+        return makeResult(
+          'UAR',
+          "Al-Jumhūriyyah al-‘Arabiyyah al-Muttaḥidah (Repubblica Araba Unita — RAU · Egitto e Siria, 22 Feb 1958)",
+          "1°/22 Febbraio – 31 Dicembre 1958 (Repubblica Araba Unita — RAU / UAR): fusione unitaria tra Egitto (Regione Meridionale) e Siria (Regione Settentrionale) con capitale Il Cairo sotto il Presidente Gamal Abdel Nasser e confederazione negli Stati Arabi Uniti con lo Yemen (8 marzo 1958).",
+          'Neutrale',
+          "Repubblica Araba Unita (RAU) — Presidente Gamal Abdel Nasser (Capitale Il Cairo · Dic 1958)"
+        );
+      }
       if (s >= 34) {
         return makeResult(
           'EGY',
@@ -16326,6 +20274,33 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'JO':
     case 'JOR':
     case '400':
+      if (s >= 48) {
+        return makeResult(
+          'JOR',
+          'Regno Hascemita di Giordania (Espulsione Definitiva OLP da Ajloun–Jerash · 13–19 Luglio 1971)',
+          "13–19 Luglio – 31 Dicembre 1971 (Giordania — Liquidazione Enclave OLP): nel luglio 1971 l'esercito di Re Hussein espugna le ultime basi dei fedayin ad Ajloun e Jerash espellendo completamente l'OLP dalla Giordania verso il Libano.",
+          'Neutrale',
+          'Regno Hascemita di Giordania — Re Hussein (Controllo Completo post-Ajloun Lug 1971)'
+        );
+      }
+      if (s >= 47) {
+        return makeResult(
+          'JOR',
+          'Regno Hascemita di Giordania (Settembre Nero · Scontri con Siria & Enclave OLP Ajloun–Jerash, Dic 1970)',
+          "16 Settembre – 31 Dicembre 1970 (Giordania — Settembre Nero): Re Hussein espelle i fedayin dell'OLP da Amman e dalle città principali respingendo un'incursione corazzata siriana presso Ar-Ramtha / Irbid (18–22 set); al 31 dicembre 1970 i miliziani dell'OLP restano confinati in un'enclave boschiva assediata tra Ajloun e Jerash.",
+          'Neutrale',
+          'Regno Hascemita di Giordania — Re Hussein (Settembre Nero 1970 · Enclave Ajloun–Jerash)'
+        );
+      }
+      if (s >= 45) {
+        return makeResult(
+          'JOR',
+          'Regno Hascemita di Giordania (Re Hussein · Battaglia di Karameh 21 Mar & Basi OLP/Fatah 1968)',
+          "21 Marzo – 31 Dicembre 1968 (Giordania): con la Cisgiordania sotto occupazione israeliana dal 1967, il 21 marzo 1968 forze giordane e fedayyin palestinesi respingono l'incursione israeliana a Karameh nella valle del Giordano, rafforzando le basi OLP/Fatah sulla riva orientale.",
+          'Neutrale',
+          'Regno Hascemita di Giordania — Re Hussein (Battaglia di Karameh 21 Mar 1968 · OLP/Fatah)'
+        );
+      }
       if (s >= 29) {
         return makeResult(
           'JOR',
@@ -16375,6 +20350,24 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'KW':
     case 'KWT':
     case '414':
+      if (s >= 38) {
+        return makeResult(
+          'KWT',
+          'Stato del Kuwait (Indipendenza 19 Giugno 1961 — Operazione Vantage & Lega Araba)',
+          "19 Giugno – 31 Dicembre 1961 (Stato del Kuwait): termina il protettorato britannico e nasce lo Stato sovrano del Kuwait sotto l'Emiro Abdullah III Al-Salim Al-Sabah; difesa britannica (Operazione Vantage, lug) e della Lega Araba contro le rivendicazioni irachene di Qasim.",
+          'Neutrale',
+          'Dawlat al-Kuwait — Emiro Abdullah III Al-Salim Al-Sabah (Indipendenza 19 Giu 1961 · OPEC)'
+        );
+      }
+      if (s >= 37) {
+        return makeResult(
+          'UK',
+          'Sceiccato del Kuwait (Protettorato Britannico · Co-Fondatore OPEC a Baghdad, 14 Settembre 1960)',
+          "14 Settembre – 31 Dicembre 1960 (Kuwait — Protettorato Britannico fino al 19 Giu 1961): sotto l'Emiro Abdullah Al-Salim Al-Sabah e la tutela britannica del Golfo Persico, il Kuwait co-fonda l'OPEC a Baghdad il 14 settembre 1960.",
+          s >= 4 ? 'Alleati' : 'Neutrale',
+          'British Persian Gulf Residency — Sheikhdom of Kuwait (Co-Fondatore OPEC 1960 · Protettorato UK)'
+        );
+      }
       return makeResult(
         'UK',
         'Sheikhdom of Kuwait (Protettorato Britannico — Al-Kuwait)',
@@ -16384,17 +20377,55 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       );
     case 'QA':
     case 'QAT':
-    case '634':
+    case '634': {
+      if (s >= 48) {
+        return makeResult(
+          'QAT',
+          'Stato del Qatar (Indipendenza Sovrana — 3 Settembre 1971 · Emiro Ahmad bin Ali Al Thani · Doha)',
+          "3 Settembre – 31 Dicembre 1971 (Stato del Qatar): terminano i trattati speciali britannici e nasce lo Stato sovrano del Qatar sotto l'Emiro Ahmad bin Ali Al Thani con capitale Doha (bandiera QAT_1971).",
+          'Neutrale',
+          'Dawlat Qaṭar — Emiro Ahmad bin Ali Al Thani (Doha · Indipendenza 3 Set 1971)'
+        );
+      }
+      const qatarEmir = s >= 37 ? 'Ahmad bin Ali Al Thani' : 'Abdullah bin Jassim Al Thani';
       return makeResult(
         'UK',
         'Sheikhdom of Qatar (Protettorato Britannico — Doha)',
-        `Protettorato britannico del Qatar (Trattato Anglo-Qatariota del 1916) sotto l'Emiro Abdullah bin Jassim Al Thani.${s >= 19 ? ' Sotto giurisdizione del Foreign Office tramite la Residency di Manama dal 1947.' : ''}`,
+        `Protettorato britannico del Qatar (Trattato Anglo-Qatariota del 1916) sotto l'Emiro ${qatarEmir}.${s >= 19 ? ' Sotto giurisdizione del Foreign Office tramite la Residency di Manama dal 1947.' : ''}`,
         s >= 4 ? 'Alleati' : 'Neutrale',
-        'British Persian Gulf Residency — Qatar'
+        `British Persian Gulf Residency — Qatar (${qatarEmir})`
       );
+    }
     case 'AE':
     case 'ARE':
     case '784':
+      if (s >= 50) {
+        return makeResult(
+          'ARE',
+          'Emirati Arabi Uniti (Federazione Completa a 7 Emirati · Embargo Petrolifero OAPEC Ott 1973)',
+          "1973 (Emirati Arabi Uniti — EAU): federazione sovrana dei sette emirati guidata dal Presidente Zayed bin Sultan Al Nahyan (Abu Dhabi), attiva nell'embargo petrolifero OAPEC dell'ottobre 1973 (bandiera ARE_1971).",
+          'Neutrale',
+          'United Arab Emirates — Pres. Sceicco Zayed bin Sultan Al Nahyan (7 Emirati · 1973)'
+        );
+      }
+      if (s >= 49) {
+        return makeResult(
+          'ARE',
+          'Emirati Arabi Uniti (Federazione Completa a 7 Emirati · Adesione di Ras al-Khaimah 10 Feb 1972)',
+          "10 Febbraio – 31 Dicembre 1972 (Emirati Arabi Uniti — EAU): completamento della federazione a sette emirati con l'adesione di Ras al-Khaimah il 10 febbraio 1972 (capitale Abu Dhabi, Pres. Zayed bin Sultan Al Nahyan).",
+          'Neutrale',
+          'United Arab Emirates — Pres. Sceicco Zayed bin Sultan Al Nahyan (7 Emirati · 1972)'
+        );
+      }
+      if (s >= 48) {
+        return makeResult(
+          'ARE',
+          'Emirati Arabi Uniti (Federazione Sovrana — 2 Dicembre 1971 · 6 Emirati · Escl. Ras al-Khaimah)',
+          "2–31 Dicembre 1971 (Emirati Arabi Uniti — EAU): federazione sovrana dei sei emirati (Abu Dhabi, Dubai, Sharjah, Ajman, Umm al-Quwain, Fujairah) con capitale Abu Dhabi e Presidente Zayed bin Sultan Al Nahyan (Ras al-Khaimah separato al 31 dic 1971).",
+          'Neutrale',
+          'United Arab Emirates — Pres. Sceicco Zayed bin Sultan Al Nahyan (2 Dic 1971)'
+        );
+      }
       return makeResult(
         'UK',
         'Trucial States / Trucial Oman (Stati della Tregua — Sharjah & Dubai)',
@@ -16405,6 +20436,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'OM':
     case 'OMN':
     case '512':
+      if (s >= 47) {
+        return makeResult(
+          'OMN',
+          "Sultanato dell'Oman (Golpe Qaboos bin Said 23 Lug 1970 · Guerra del Dhofar & Bandiera OMN_1970)",
+          "Sultanato dell'Oman sotto il Sultano Qaboos bin Said al-Said (23 luglio 1970 · bandiera OMN_1970 · guerra del Dhofar).",
+          'Neutrale',
+          "Saltanat 'Uman — Sultano Qaboos bin Said al-Said"
+        );
+      }
       return makeResult(
         'UK',
         'Sultanate of Muscat and Oman (Protettorato & Sfera Britannica — Mascate)',
@@ -16415,6 +20455,24 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'BH':
     case 'BHR':
     case '048':
+      if (s >= 49) {
+        return makeResult(
+          'BHR',
+          'Stato del Bahrein (Emiro Isa bin Salman Al Khalifa · Bandiera BHR_1972 a 8 Punte · Manama)',
+          "17 Febbraio – 31 Dicembre 1972 (Stato del Bahrein): il 17 febbraio 1972 la bandiera nazionale viene standardizzata a otto punte bianche all'asta (BHR_1972) sotto l'Emiro Isa bin Salman Al Khalifa.",
+          'Neutrale',
+          'Dawlat al-Baḥrayn — Emiro Isa bin Salman Al Khalifa (Manama · BHR_1972)'
+        );
+      }
+      if (s >= 48) {
+        return makeResult(
+          'BHR',
+          'Stato del Bahrein (Indipendenza Sovrana — 15 Agosto 1971 · Emiro Isa bin Salman Al Khalifa · Manama)',
+          "15 Agosto – 31 Dicembre 1971 (Stato del Bahrein): termina il protettorato britannico e nasce lo Stato sovrano del Bahrein sotto l'Emiro Isa bin Salman Al Khalifa con capitale Manama (bandiera BHR_1971).",
+          'Neutrale',
+          'Dawlat al-Baḥrayn — Emiro Isa bin Salman Al Khalifa (Manama · 15 Ago 1971)'
+        );
+      }
       return makeResult(
         'UK',
         'Sheikhdom of Bahrain (British Persian Gulf Residency — Manama)',
@@ -16469,6 +20527,24 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         : makeResult('ITA', 'Africa Orientale Italiana (Etiopia)', 'Annessa al Regno d\'Italia (maggio 1936)');
 
     case 'GY':
+      if (s >= 43) {
+        return makeResult(
+          'GUY',
+          'Guyana (Indipendenza Sovrana — 26 Maggio 1966 · Reame del Commonwealth · Georgetown)',
+          "26 Maggio – 31 Dicembre 1966 (Guyana Sovrana): indipendenza dalla Guiana Britannica come Reame del Commonwealth (capitale Georgetown, PM Forbes Burnham, bandiera 'Golden Arrowhead' `GUY_1966`; rivendicazione venezuelana Essequibo post-Accordo di Ginevra 17 feb 1966).",
+          'Alleati',
+          'Guyana — Commonwealth Realm · PM Forbes Burnham (Georgetown · 26 Mag 1966 · GUY_1966)'
+        );
+      }
+      if (s >= 41) {
+        return makeResult(
+          'UK',
+          'Guiana Britannica (Colonia Britannica — Emergenza Mag 1964 · Premier Forbes Burnham Dic 1964 · Pre-1966)',
+          "Maggio – 31 Dicembre 1964 (Guiana Britannica — Regno Unito): stato d'emergenza (maggio 1964) ed elezioni del 7 dicembre con formazione del governo di Forbes Burnham; il territorio resta colonia britannica fino al maggio 1966.",
+          'Alleati',
+          'British Guiana (UK — Premier Forbes Burnham · Pre-Indipendenza 1966)'
+        );
+      }
       return makeResult('UK', 'Guiana Britannica');
     case 'SR':
       return makeResult('HOL', 'Guiana Olandese (Suriname)', undefined, s >= 6 ? 'Alleati' : 'Neutrale');
@@ -16503,6 +20579,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         s >= 18 ? 'Neutrale' : undefined
       );
     case 'GQ':
+      if (s >= 45) {
+        return makeResult(
+          'GNQ',
+          'Repubblica della Guinea Equatoriale (Indipendenza dalla Spagna — 12 Ott 1968 · Santa Isabel · Pres. Macías Nguema)',
+          "12 Ottobre – 31 Dicembre 1968 (Repubblica della Guinea Equatoriale): indipendenza dalla Spagna di Fernando Poo/Bioko, Annobón e Río Muni (Bata) sotto il Presidente Francisco Macías Nguema (`GNQ_1968`, ONU 12 nov 1968).",
+          'Neutrale',
+          'República de Guinea Ecuatorial — Pres. Francisco Macías Nguema (12 Ott 1968 · GNQ_1968)'
+        );
+      }
       if (s >= 19) {
         return makeResult(
           'SPA',
@@ -16524,6 +20609,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case '504':
     case 'XMA':
     case 'FR_MOROCCO': {
+      if (s >= 35) {
+        return makeResult(
+          'MAR',
+          'Regno del Marocco (Re Mohammed V · Tarfaya / Capo Juby Ceduta 1°–10 Apr 1958 · Lega Araba 1° Ott)',
+          "31 Dicembre 1958 (Regno del Marocco): dopo l'Operazione ispano-francese Teide/Écouvillon nel Sahara (febbraio 1958), con il Trattato di Angra de Cintra del 1°–10 aprile 1958 la Spagna cede al Marocco la fascia di Tarfaya/Capo Juby; il 1° ottobre 1958 il Marocco aderisce alla Lega Araba.",
+          'Neutrale',
+          'Regno del Marocco — Re (Malik) Mohammed V (Rabat · Tarfaya Apr · Lega Araba Ott 1958)'
+        );
+      }
       if (s >= 34) {
         return makeResult(
           'MAR',
@@ -16828,6 +20922,62 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       }
 
       if (
+        s >= 39 &&
+        (nrm.includes('jamaica') ||
+          nrm.includes('giamaica') ||
+          nrm.includes('trinidad') ||
+          nrm.includes('barbados') ||
+          nrm.includes('antigua') ||
+          (nrm.includes('dominica') && !nrm.includes('dominican')) ||
+          nrm.includes('grenada') ||
+          nrm.includes('montserrat') ||
+          nrm.includes('saint kitts') ||
+          nrm.includes('st. kitts') ||
+          nrm.includes('saint lucia') ||
+          nrm.includes('st. lucia') ||
+          nrm.includes('saint vincent') ||
+          nrm.includes('st. vincent') ||
+          ['JM', 'TT', 'BB', 'AG', 'DM', 'GD', 'MS', 'KN', 'LC', 'VC'].some((k) => nid.startsWith(k)))
+      ) {
+        if (nrm.includes('jamaica') || nrm.includes('giamaica') || nid.startsWith('JM')) {
+          return makeResult('JAM', 'Giamaica (Indipendenza 6 Agosto 1962 · Kingston)', 'Stato sovrano nel Commonwealth (PM Sir Alexander Bustamante).', 'Alleati', 'Jamaica (6 Ago 1962)');
+        }
+        if (nrm.includes('trinidad') || nid.startsWith('TT')) {
+          return makeResult('TTO', 'Trinidad e Tobago (Indipendenza 31 Agosto 1962 · Port of Spain)', 'Stato sovrano nel Commonwealth (PM Eric Williams).', 'Alleati', 'Trinidad and Tobago (31 Ago 1962)');
+        }
+        if (s >= 44 && (nrm.includes('antigua') || nrm.includes('saint kitts') || nrm.includes('st. kitts') || (nrm.includes('dominica') && !nrm.includes('dominican')) || nrm.includes('saint lucia') || nrm.includes('st. lucia') || nrm.includes('grenada') || ['AG', 'DM', 'GD', 'KN', 'LC'].some((k) => nid.startsWith(k)))) {
+          return makeResult('UK', `${rawName || 'West Indies'} (Stato Associato delle Indie Occidentali · West Indies Act 1967 · Sovranità Estera UK)`, 'Autogoverno interno dal feb–mar 1967 sotto la Corona britannica (`UK`).', 'Alleati', 'West Indies Associated State (1967 · Sovranità UK)');
+        }
+        return makeResult('UK', `${rawName || 'West Indies'} (Colonia della Corona Britannica — Scioglimento WIF 31 Mag 1962)`, 'Ritorno allo status di Colonia della Corona britannica separata dopo lo scioglimento della WIF (31 mag 1962).', 'Alleati', 'British Crown Colony (Post-WIF)');
+      }
+      if (
+        s >= 35 &&
+        (nrm.includes('jamaica') ||
+          nrm.includes('giamaica') ||
+          nrm.includes('trinidad') ||
+          nrm.includes('barbados') ||
+          nrm.includes('antigua') ||
+          (nrm.includes('dominica') && !nrm.includes('dominican')) ||
+          nrm.includes('grenada') ||
+          nrm.includes('montserrat') ||
+          nrm.includes('saint kitts') ||
+          nrm.includes('st. kitts') ||
+          nrm.includes('saint lucia') ||
+          nrm.includes('st. lucia') ||
+          nrm.includes('saint vincent') ||
+          nrm.includes('st. vincent') ||
+          ['JM', 'TT', 'BB', 'AG', 'DM', 'GD', 'MS', 'KN', 'LC', 'VC'].some((k) => nid.startsWith(k)))
+      ) {
+        return makeResult(
+          'WIF',
+          `${rawName || 'West Indies'} — Federazione delle Indie Occidentali (West Indies Federation, 3 Gennaio 1958)`,
+          "3 Gennaio – 31 Dicembre 1958: territorio membro della Federazione delle Indie Occidentali istituita dalla Corona Britannica con capitale a Port of Spain (Trinidad), Gov.-Gen. Lord Hailes e Primo Ministro Sir Grantley Adams.",
+          'Alleati',
+          'West Indies Federation (British Caribbean Federation · Port of Spain · 3 Gen 1958)'
+        );
+      }
+
+      if (
         nrm.includes('jamaica') ||
         nrm.includes('giamaica') ||
         nid.startsWith('JM')
@@ -16866,13 +21016,13 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nrm.includes('hejaz') ||
         nrm.includes('hedjaz') ||
         nrm.includes('hijaz') ||
-        nrm.includes('asir') ||
         nrm.includes('aseer') ||
+        (nrm.includes('asir') && !nid.includes('OMAN') && !nrm.includes('oman') && !nrm.includes('masirah')) ||
         nrm.includes('al-hasa') ||
         nrm.includes('al-ahsa') ||
         nrm.includes('el hasa') ||
         nrm.includes('eastern province') ||
-        nrm.includes('ash sharqiyah') ||
+        (nrm.includes('ash sharqiyah') && !nid.includes('OMAN') && !nrm.includes('oman')) ||
         nrm.includes('riyadh') ||
         nrm.includes('ar riyad') ||
         nrm.includes('mecca') ||
@@ -16919,7 +21069,16 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nid === '682' ||
         nid === '536'
       ) {
-        return makeResult('SAU', getTop('SAU').name || rawName || 'Regno dell\'Arabia Saudita', s >= 19 ? 'Regno sovrano dell\'Arabia Saudita (Malik Abdulaziz Al Saud), membro fondatore di ONU e Lega Araba; espansione ARAMCO nell\'Hasa.' : 'Regno dell\'Arabia Saudita', 'Neutrale');
+        if (s >= 41) {
+          return makeResult(
+            'SAU',
+            "Regno dell'Arabia Saudita — Ascesa al Trono di Re Faysal bin Abd al-Aziz (2 Novembre 1964)",
+            "2 Novembre – 31 Dicembre 1964: Re Faysal bin Abd al-Aziz succede al deposto Re Sa'ud sul trono saudita (2 nov 1964 · Riad).",
+            'Alleati',
+            "Al-Mamlakah al-‘Arabiyyah as-Su‘ūdiyyah — Re Faysal (dal 2 Nov 1964)"
+          );
+        }
+        return makeResult('SAU', getTop('SAU').name || rawName || "Regno dell'Arabia Saudita", s >= 19 ? "Regno sovrano dell'Arabia Saudita (Malik Abdulaziz Al Saud), membro fondatore di ONU e Lega Araba; espansione ARAMCO nell'Hasa." : "Regno dell'Arabia Saudita", 'Neutrale');
       }
 
       if (
@@ -16950,6 +21109,24 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         !nrm.includes('syria') &&
         !nrm.includes('iran')
       ) {
+        if (s >= 40) {
+          return makeResult(
+            'IRQ',
+            "Al-Jumhūriyyah al-‘Irāqiyyah (Repubblica dell'Iraq — Rivoluzione del Ramadan 8 Feb 1963 · Pres. Abdul Salam Arif)",
+            "8 Febbraio – 31 Dicembre 1963 (Rivoluzione del Ramadan in Iraq): l'8 febbraio 1963 militari baathisti rovesciano Qasim; Abdul Salam Arif assume la Presidenza (epurando l'ala radicale Ba'ath nel nov 1963). Il 31 luglio entra in vigore la bandiera a 3 stelle verdi (`IRQ_1963`).",
+            'Neutrale',
+            "Al-Jumhūriyyah al-'Irāqiyyah — Pres. Abdul Salam Arif (Rivoluzione 8 Feb · Bandiera 3 Stelle Verdi 31 Lug 1963)"
+          );
+        }
+        if (s >= 35) {
+          return makeResult(
+            'IRQ',
+            "Al-Jumhūriyyah al-‘Irāqiyyah (Repubblica d'Iraq — Rivoluzione del 14 Luglio 1958 · Gen. Abd al-Karim Qasim)",
+            "14 Luglio – 31 Dicembre 1958 (Rivoluzione del 14 Luglio in Iraq): colpo di Stato repubblicano del Gen. Abd al-Karim Qasim e del Col. Abd al-Salam Arif che rovescia la monarchia hascemita, scioglie la Federazione Araba con la Giordania e ritira de facto l'Iraq dal Patto di Baghdad.",
+            'Neutrale',
+            "Al-Jumhūriyyah al-'Irāqiyyah — PM Gen. Abd al-Karim Qasim (Rivoluzione 14 Lug 1958 · Bandiera Provvisoria pre-Lug 1959)"
+          );
+        }
         if (s >= 19) {
           return makeResult(
             'IRQ',
@@ -17087,7 +21264,12 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nrm.includes('pinar del rio') ||
         nid.startsWith('CU')
       ) {
-        if (nrm.includes('guantanamo')) {
+        if (
+          p.REGION_KIND !== 'CUBA_PROVINCE' &&
+          fidClean !== 'CU14' &&
+          nid !== 'CU14' &&
+          (fidClean === 'US_GUANTANAMO' || p.REGION_KIND === 'US_MILITARY_BASE' || nrm.includes('guantanamo'))
+        ) {
           const topG = getExtendedToponym('guantanamo', 'USA', nid, c, s);
           return makeResult(
             'USA',
@@ -17109,6 +21291,33 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nrm.includes('santiago de los caballeros') ||
         nid.startsWith('DO')
       ) {
+        if (s >= 43) {
+          return makeResult(
+            'DOM',
+            'Repubblica Dominicana (Insediamento Pres. Joaquín Balaguer 1° Lug 1966 · Ritiro Completo USA/IAPF 21 Set 1966)',
+            "1° Luglio – 21 Settembre – 31 Dicembre 1966 (Repubblica Dominicana): elezione e insediamento del Pres. Joaquín Balaguer (1° lug) e completamento dell'evacuazione di tutte le truppe USA e OSA/IAPF entro il 21 settembre 1966.",
+            'Alleati',
+            'República Dominicana — Presidente Joaquín Balaguer (Santo Domingo · Ritiro USA/IAPF 21 Set 1966)'
+          );
+        }
+        if (s >= 42) {
+          return makeResult(
+            'DOM',
+            'Repubblica Dominicana (Guerra Civile d\'Aprile · Intervento USA Op. Power Pack & IAPF · Pres. Provv. García-Godoy)',
+            "24 Aprile – 31 Dicembre 1965 (Repubblica Dominicana): guerra civile (24 apr), intervento USA (*Operation Power Pack*, 28 apr) e OAS IAPF, Presidente provvisorio Héctor García-Godoy dal 3 set 1965 con forze straniere ancora presenti.",
+            'Alleati',
+            'República Dominicana — Pres. Provv. Héctor García-Godoy · Op. Power Pack & IAPF (Dic 1965)'
+          );
+        }
+        if (s >= 38) {
+          return makeResult(
+            'DOM',
+            'Repubblica Dominicana (Post-Assassinio Trujillo 30 Mag 1961 · Consiglio di Stato)',
+            "30 Maggio – 31 Dicembre 1961: assassinio di Rafael Trujillo (30 mag), esilio della famiglia Trujillo a novembre, ritorno di Santo Domingo e Consiglio di Stato transitorio.",
+            'Alleati',
+            'República Dominicana — Consiglio di Stato Transitorio (Dic 1961)'
+          );
+        }
         return makeResult('DOM', getTop('DOM').name || 'Repubblica Dominicana', 'Dittatura del Generalissimo Trujillo');
       }
 
@@ -17119,6 +21328,24 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nrm.includes('cap-haitien') ||
         nid.startsWith('HT')
       ) {
+        if (s >= 41) {
+          return makeResult(
+            'HAI',
+            'Repubblica di Haiti (Regime di François Duvalier · Bandiera HAI_1964)',
+            'Repubblica di Haiti sotto il Presidente a vita François Duvalier (bandiera nero-rossa HAI_1964).',
+            'Neutrale',
+            'République d\'Haïti — Président à vie François Duvalier'
+          );
+        }
+        if (s >= 34) {
+          return makeResult(
+            'HAI',
+            'Repubblica di Haiti (Presidenza François Duvalier · Port-au-Prince)',
+            'Presidenza di François Duvalier a Port-au-Prince (dal 1957).',
+            'Neutrale',
+            'République d\'Haïti — Président François Duvalier'
+          );
+        }
         return makeResult('HAI', getTop('HAI').name || 'Repubblica di Haiti', 'Présidence Sténio Vincent');
       }
 
@@ -17144,6 +21371,42 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nrm.includes('cape verde') ||
         nrm.includes('sao tome')
       ) {
+        if (s >= 41 && nrm.includes('mozambique')) {
+          return makeResult(
+            'POR',
+            "Mozambico Portoghese — Scoppio Guerra d'Indipendenza FRELIMO (25 Settembre 1964 · Chai / Cabo Delgado & Niassa)",
+            "25 Settembre – 31 Dicembre 1964 (Moçambique Portuguêsa): il 25 settembre 1964 il FRELIMO attacca Chai nel Cabo Delgado aprendo la guerra d'indipendenza nel nord (Cabo Delgado e Niassa) contro il Portogallo.",
+            'Alleati',
+            'República Portuguesa — Província Ultramarina de Moçambique (Conflitto FRELIMO dal 25 Set 1964)'
+          );
+        }
+        if (
+          nid === 'HIST_XX_GUINEA_BISSAU_PAIGC' ||
+          nid === 'HIST_XX_GUINEA_BISSAU' ||
+          nrm.includes('paigc') ||
+          nrm.includes('madina do boe') ||
+          nrm.includes('guinea-bissau') ||
+          nrm.includes('guinea bissau') ||
+          nrm.includes('guine-bissau') ||
+          nrm.includes('guine bissau') ||
+          nrm.includes('guine portuguesa') ||
+          nrm.includes('bissau')
+        ) {
+          const isPaigcInterior =
+            nid === 'HIST_XX_GUINEA_BISSAU_PAIGC' ||
+            nrm.includes('paigc') ||
+            nrm.includes('madina do boe');
+          return resolveGuineaBissauTerritory(s, isPaigcInterior);
+        }
+        if (s >= 38 && nrm.includes('angola')) {
+          return makeResult(
+            'POR',
+            "Angola Portoghese — Guerra d'Indipendenza nel Nord (Luanda / Uíge / Zaire, 1961)",
+            "4 Febbraio / 15 Marzo – 31 Dicembre 1961: dopo gli assalti alle prigioni di Luanda (MPLA) e la rivolta dell'UPA/FNLA nel nord (Uíge, Zaire, Bengo, Cuanza Norte, Malanje), infuria la Guerra d'Indipendenza in Angola sotto sovranità portoghese.",
+            'Alleati',
+            'República Portuguesa — Província Ultramarina de Angola (Conflitto Coloniale 1961)'
+          );
+        }
         return makeResult('POR', getTop('POR').name || rawName, 'Province d\'Oltremare Portoghesi');
       }
 
@@ -17152,6 +21415,7 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
 
       if (
         s >= 30 &&
+        s < 40 &&
         (nrm.includes('malawi') ||
           nrm.includes('nyasaland') ||
           nrm.includes('nyassa') ||
@@ -17172,6 +21436,145 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
           `31 Dicembre 1953 (Federazione di Rhodesia e Nyasaland / Federazione Centrafricana — ${compLabel}): istituita nell'agosto–ottobre 1953 dal Regno Unito unificando Rhodesia Meridionale, Rhodesia Settentrionale e Nyasaland sotto capitale federale Salisbury (PM Sir Godfrey Huggins) e bandiera Blue Ensign del 7 settembre 1953.`,
           'Alleati',
           'Federation of Rhodesia and Nyasaland (Salisbury · Gov. Gen. Lord Llewellin · PM Sir Godfrey Huggins)'
+        );
+      }
+      if (
+        s >= 41 &&
+        (nrm.includes('malawi') ||
+          nrm.includes('nyasaland') ||
+          nrm.includes('nyassa') ||
+          nrm.includes('zambia') ||
+          nrm.includes('northern rhodesia') ||
+          nrm.includes('zimbabwe') ||
+          nrm.includes('southern rhodesia') ||
+          (nrm.includes('rhodesia') && !nrm.includes('rhodes ')))
+      ) {
+        const isSRhod = nrm.includes('southern rhodesia') || nrm.includes('zimbabwe');
+        const isNRhod = nrm.includes('northern rhodesia') || nrm.includes('zambia');
+        if (isNRhod) {
+          return makeResult(
+            'ZMB',
+            'Repubblica dello Zambia (Indipendenza Sovrana — 24 Ottobre 1964 · Lusaka · Pres. Kenneth Kaunda)',
+            "24 Ottobre – 31 Dicembre 1964 (Repubblica dello Zambia): cessa il protettorato britannico della Rhodesia Settentrionale e nasce la repubblica sovrana dello Zambia (Lusaka, Kenneth Kaunda · `ZMB_1964`).",
+            'Neutrale',
+            'Republic of Zambia — Pres. Kenneth Kaunda (Lusaka · Indipendenza 24 Ott 1964)'
+          );
+        }
+        if (isSRhod) {
+          if (s >= 47) {
+            return makeResult(
+              'RHO',
+              'Repubblica di Rhodesia (Proclamata 2 Marzo 1970 · Pres. Dupont · PM Ian Smith · Non Riconosciuta)',
+              "2 Marzo – 31 Dicembre 1970 (Repubblica di Rhodesia): il governo secessionista non riconosciuto di Ian Smith recide ogni legame nominale con la Corona britannica proclamando la **Repubblica di Rhodesia** (Pres. Clifford Dupont, PM Ian Smith · `RHO_1968` · sanzioni ONU).",
+              'Alleati',
+              'Republic of Rhodesia — Pres. Clifford Dupont · PM Ian Smith (Salisbury · 2 Mar 1970)'
+            );
+          }
+          if (s >= 45) {
+            return makeResult(
+              'RHO',
+              "Rhodesia (Regime UDI di Ian Smith · Nuova Bandiera RHO_1968 11 Nov · Sanzioni Totali ONU Ris. 253)",
+              "29 Maggio / 11 Novembre – 31 Dicembre 1968 (Rhodesia UDI): sanzioni economiche totali ONU (Ris. 253 del 29 mag) e adozione l'11 novembre 1968 della nuova bandiera verde-bianco-verde (`RHO_1968`) al posto dell'insegna azzurra del 1964.",
+              'Alleati',
+              'Rhodesia (Unrecognized De Facto UDI State — PM Ian Smith · Nuova Bandiera RHO_1968 11 Nov · Ris. ONU 253)'
+            );
+          }
+          if (s >= 43) {
+            return makeResult(
+              'RHO',
+              "Rhodesia (Regime UDI di Ian Smith · Inizio Guerra della Boscaglia Chinhoyi 28 Apr 1966 · Ris. ONU 232)",
+              "28 Aprile – 16 Dicembre – 31 Dicembre 1966 (Rhodesia — Guerra della Boscaglia): lo scontro di Chinhoyi (28 aprile 1966) apre la guerriglia indipendentista ZANLA contro il regime non riconosciuto di Ian Smith (`RHO_1964`); il 16 dicembre la Risoluzione 232 CdS ONU impone sanzioni obbligatorie.",
+              'Alleati',
+              'Rhodesia (Unrecognized De Facto UDI State — PM Ian Smith · Salisbury · Guerra della Boscaglia · Ris. ONU 232)'
+            );
+          }
+          if (s >= 42) {
+            return makeResult(
+              'RHO',
+              'Rhodesia (Dichiarazione Unilaterale d\'Indipendenza UDI — 11 Novembre 1965 · PM Ian Smith · Non Riconosciuta)',
+              "11 Novembre – 31 Dicembre 1965 (Rhodesia UDI): l'11 novembre 1965 il governo del Rhodesian Front di Ian Smith proclama la Dichiarazione Unilaterale d'Indipendenza (UDI) dal Regno Unito. Stato sovrano de facto non riconosciuto a livello internazionale (Risoluzioni ONU 216 e 217 · embargo petrolifero), mantiene la bandiera azzurro cielo `RHO_1964`.",
+              'Alleati',
+              'Rhodesia (Unrecognized De Facto UDI State — PM Ian Smith · Salisbury · Bandiera RHO_1964)'
+            );
+          }
+          return makeResult(
+            'UK',
+            'Rhodesia (Colonia Autogovernata Britannica — Ridenominata 24 Ott 1964 · PM Ian Smith · Pre-UDI Nov 1965)',
+            "31 Dicembre 1964 (Colonia Autonoma della Rhodesia): PM Ian Smith (dall'apr 1964 · bandiera azzurra `RHO_1964` dell'8 apr 1964); dal 24 ott 1964 assume il nome di Rhodesia restando comunque colonia britannica fino all'UDI del nov 1965.",
+            'Alleati',
+            'Colony of Rhodesia (UK — Salisbury · PM Ian Smith · RHO_1964 · Pre-UDI 1965)'
+          );
+        }
+        if (s >= 43) {
+          return makeResult(
+            'MWI',
+            'Repubblica del Malawi (Proclamata 6 Luglio 1966 · 1° Pres. Hastings Kamuzu Banda · Commonwealth)',
+            "6 Luglio – 31 Dicembre 1966 (Repubblica del Malawi): il 6 luglio 1966 il Malawi diviene Repubblica presidenziale monopartitica nel Commonwealth con Hastings Banda primo Presidente (`MWI_1964`).",
+            'Alleati',
+            'Republic of Malawi — Pres. Hastings Kamuzu Banda (Zomba · Repubblica dal 6 Lug 1966 · Commonwealth)'
+          );
+        }
+        return makeResult(
+          'MWI',
+          'Malawi (Reame del Commonwealth — Indipendenza 6 Luglio 1964 · Zomba · PM Hastings Banda)',
+          "6 Luglio – 31 Dicembre 1964 (Malawi): cessa il protettorato del Nyasaland e nasce lo Stato sovrano del Malawi nel Commonwealth (Zomba, PM Hastings Banda · `MWI_1964` · repubblica solo lug 1966).",
+          'Alleati',
+          'State of Malawi — PM Hastings Banda (Zomba · Reame del Commonwealth · 6 Lug 1964)'
+        );
+      }
+      if (
+        s === 40 &&
+        (nrm.includes('malawi') ||
+          nrm.includes('nyasaland') ||
+          nrm.includes('nyassa') ||
+          nrm.includes('zambia') ||
+          nrm.includes('northern rhodesia') ||
+          nrm.includes('zimbabwe') ||
+          nrm.includes('southern rhodesia') ||
+          (nrm.includes('rhodesia') && !nrm.includes('rhodes ')))
+      ) {
+        const isSRhod = nrm.includes('southern rhodesia') || nrm.includes('zimbabwe');
+        const isNRhod = nrm.includes('northern rhodesia') || nrm.includes('zambia');
+        return makeResult(
+          'UK',
+          isSRhod
+            ? 'Rhodesia Meridionale (Colonia Autogovernata Britannica — Scioglimento Federazione 31 Dic 1963 · PM Winston Field)'
+            : isNRhod
+            ? 'Protettorato della Rhodesia Settentrionale (Regno Unito — Scioglimento Federazione 31 Dic 1963)'
+            : 'Protettorato del Nyasaland (Regno Unito — Scioglimento Federazione 31 Dic 1963 · PM Hastings Banda)',
+          isSRhod
+            ? "31 Dicembre 1963 (Scioglimento della Federazione di Rhodesia e Nyasaland): alla mezzanotte del 31 dicembre 1963 la Rhodesia Meridionale torna colonia autogovernata britannica separata (Premier Winston Field · Blue Ensign scura `SRHOD_1963`)."
+            : isNRhod
+            ? "31 Dicembre 1963 (Scioglimento della Federazione di Rhodesia e Nyasaland): la Rhodesia Settentrionale torna protettorato britannico separato (fino all'indipendenza dello Zambia ott 1964)."
+            : "31 Dicembre 1963 (Scioglimento della Federazione di Rhodesia e Nyasaland): il Nyasaland torna protettorato britannico separato (fino all'indipendenza del Malawi lug 1964).",
+          'Alleati',
+          isSRhod
+            ? 'Self-Governing Colony of Southern Rhodesia (UK — Salisbury · 31 Dic 1963)'
+            : isNRhod
+            ? 'Protectorate of Northern Rhodesia (UK — Lusaka · 31 Dic 1963)'
+            : 'Nyasaland Protectorate (UK — Zomba · 31 Dic 1963)'
+        );
+      }
+
+      const bcamFt = resolveBritishCameroonsProvince(cleanId, p, rawName, s);
+      if (bcamFt) {
+        return makeResult(bcamFt.owner, bcamFt.name, bcamFt.note, bcamFt.faction, bcamFt.adminTitle);
+      }
+      const ngaFt = resolveNigeriaProvince(ft, s);
+      if (ngaFt) {
+        return ngaFt;
+      }
+
+      if (
+        cleanId === 'HIST_XX_BIAFRA_CORE' ||
+        nid === 'HIST_XX_BIAFRA_CORE' ||
+        cleanId === 'HIST_XX_BIAFRA_RIVERS_COAST' ||
+        nid === 'HIST_XX_BIAFRA_RIVERS_COAST' ||
+        nrm.includes('biafra')
+      ) {
+        return resolveBiafraCoreHistory(
+          s,
+          cleanId === 'HIST_XX_BIAFRA_RIVERS_COAST' || nid === 'HIST_XX_BIAFRA_RIVERS_COAST' || nrm.includes('port harcourt')
         );
       }
 
@@ -17202,6 +21605,133 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nrm.includes('gambia') ||
         nrm.includes('british somaliland')
       ) {
+        if (s >= 41 && nrm.includes('kenya')) {
+          return makeResult(
+            'KEN',
+            'Repubblica del Kenya (Proclamata 12 Dicembre 1964 · 1° Pres. Jomo Kenyatta · Guerra dello Shifta nel North Eastern)',
+            "12 – 31 Dicembre 1964 (Repubblica del Kenya): al primo anniversario dell'indipendenza il Kenya abolisce il Reame del Commonwealth e proclama la Repubblica con Jomo Kenyatta 1° Presidente (Nairobi · `KEN_1963`). Guerra dello Shifta attiva nel North Eastern.",
+            'Alleati',
+            'Republic of Kenya — Pres. Jomo Kenyatta (Nairobi · Repubblica dal 12 Dic 1964)'
+          );
+        }
+        if (s >= 40 && nrm.includes('kenya')) {
+          return makeResult(
+            'KEN',
+            'Kenya (Indipendenza Sovrana — 12 Dicembre 1963 · Reame del Commonwealth · Guerra dello Shifta nel North Eastern)',
+            "12 – 31 Dicembre 1963 (Kenya Indipendente): cessano Colonia e Protettorato e nasce il Kenya sovrano nel Commonwealth (Nairobi · PM Jomo Kenyatta; bandiera `KEN_1963` con scudo Maasai). Guerra dello Shifta attiva nella provincia North Eastern (ex NFD).",
+            'Alleati',
+            'Kenya — PM Jomo Kenyatta (Nairobi · Indipendenza 12 Dic 1963 · Guerra dello Shifta)'
+          );
+        }
+        if (s >= 43 && (nrm.includes('botswana') || nrm.includes('bechuanaland'))) {
+          return makeResult(
+            'BWA',
+            'Repubblica del Botswana (Indipendenza Sovrana — 30 Settembre 1966 · Gaborone · Pres. Seretse Khama)',
+            "30 Settembre – 31 Dicembre 1966 (Repubblica del Botswana): cessa il protettorato britannico del Bechuanaland e nasce lo Stato sovrano del Botswana (Gaborone, Pres. Seretse Khama · `BWA_1966`).",
+            'Neutrale',
+            'Republic of Botswana — Pres. Sir Seretse Khama (Gaborone · 30 Set 1966)'
+          );
+        }
+        if (s >= 43 && (nrm.includes('lesotho') || nrm.includes('basutoland'))) {
+          return makeResult(
+            'LSO',
+            'Regno del Lesotho (Indipendenza Sovrana — 4 Ottobre 1966 · Maseru · Enclave nel Sudafrica)',
+            "4 Ottobre – 31 Dicembre 1966 (Regno del Lesotho): cessa il Basutoland e nasce il Regno del Lesotho nel Commonwealth (Maseru, Re Moshoeshoe II & PM Leabua Jonathan · `LSO_1966`).",
+            'Neutrale',
+            'Kingdom of Lesotho — Re Moshoeshoe II & PM Leabua Jonathan (Maseru · 4 Ott 1966)'
+          );
+        }
+        if (s >= 45 && (nid === 'HIST_XX_SWAZILAND' || nrm.includes('swaziland') || nrm.includes('eswatini'))) {
+          return makeResult(
+            'SWZ',
+            'Regno dello Swaziland (Indipendenza Sovrana — 6 Settembre 1968 · Mbabane · Re Sobhuza II)',
+            "6 Settembre – 31 Dicembre 1968 (Regno dello Swaziland): cessa il protettorato britannico e nasce il Regno sovrano dello Swaziland nel Commonwealth sotto Re Sobhuza II e il PM Makhosini Dlamini (Mbabane · `SWZ_1968`).",
+            'Neutrale',
+            'Kingdom of Swaziland — Re Sobhuza II & PM Makhosini Dlamini (Mbabane · 6 Set 1968 · SWZ_1968)'
+          );
+        }
+        if (s >= 43 && nrm.includes('uganda')) {
+          return makeResult(
+            'UGA',
+            "Repubblica dell'Uganda (Golpe Milton Obote & Battaglia di Mengo · Abolizione Autonomia Buganda, Mag 1966)",
+            "22 Febbraio – 24 Maggio – 31 Dicembre 1966 (Uganda): Milton Obote depone Mutesa II (assalto al palazzo di Mengo 24 mag) abolendo l'autonomia del Buganda.",
+            'Neutrale',
+            'Republic of Uganda — Presidente Apollo Milton Obote (Kampala · 24 Mag 1966)'
+          );
+        }
+        if (s >= 39 && nrm.includes('uganda')) {
+          return makeResult(
+            'UGA',
+            'Uganda (Indipendenza Sovrana — 9 Ottobre 1962 · Kampala)',
+            "9 Ottobre – 31 Dicembre 1962 (Uganda): Stato sovrano nel Commonwealth (PM Milton Obote; statuto federale autonomo per il Regno del Buganda).",
+            'Neutrale',
+            'State of Uganda — PM Milton Obote (Kampala · 9 Ott 1962)'
+          );
+        }
+        if (s >= 38 && nrm.includes('sierra leone')) {
+          return makeResult(
+            'SLE',
+            'Sierra Leone (Indipendenza Sovrana — 27 Aprile 1961 · Freetown)',
+            "27 Aprile – 31 Dicembre 1961 (Sierra Leone): indipendenza dal Regno Unito nel Commonwealth (PM Sir Milton Margai, 100° membro ONU dal 27 set 1961).",
+            'Neutrale',
+            'Sierra Leone — PM Sir Milton Margai (Freetown · 27 Apr 1961)'
+          );
+        }
+        if (
+          s >= 41 &&
+          (nrm.includes('tanganyika') || nrm.includes('tanzania') || nrm.includes('zanzibar'))
+        ) {
+          const isZanz = nrm.includes('zanzibar');
+          return makeResult(
+            'TZA',
+            isZanz
+              ? 'Zanzibar & Pemba — Repubblica Unita di Tanzania (Rivoluzione 12 Gen · Unione 26 Apr / 29 Ott 1964)'
+              : 'Repubblica Unita di Tanzania — Tanganica (Unione Tanganica–Zanzibar 26 Apr / 29 Ott 1964)',
+            isZanz
+              ? "12 Gennaio / 26 Aprile – 31 Dicembre 1964 (Zanzibar nella Tanzania): Rivoluzione di Zanzibar (12 gen, Abeid Karume) e fusione con il Tanganica (26 apr / 29 ott 1964) nella Repubblica Unita di Tanzania con governo semi-autonomo isolano."
+              : "26 Aprile / 29 Ottobre – 31 Dicembre 1964 (Repubblica Unita di Tanzania): unione di Tanganica e Zanzibar sotto il Presidente Julius Nyerere (Dar es Salaam · `TZA_1964`).",
+            'Neutrale',
+            isZanz
+              ? 'Zanzibar Semi-Autonomous Region — United Republic of Tanzania (1° VP Abeid Karume · TZA_1964)'
+              : 'United Republic of Tanzania — Pres. Julius Nyerere (Dar es Salaam · TZA_1964)'
+          );
+        }
+        if (s >= 38 && (nrm.includes('tanganyika') || nrm.includes('tanzania')) && !nrm.includes('zanzibar')) {
+          return makeResult(
+            'TGN',
+            'Tanganica (Indipendenza Sovrana — 9 Dicembre 1961 · Dar es Salaam)',
+            "9 – 31 Dicembre 1961 (Tanganica): indipendenza nel Commonwealth (PM Julius Nyerere; Zanzibar resta protettorato britannico separato).",
+            'Neutrale',
+            'Tanganyika — PM Julius Nyerere (Dar es Salaam · 9 Dic 1961)'
+          );
+        }
+        if (s >= 40 && nrm.includes('zanzibar')) {
+          return makeResult(
+            'ZAN',
+            'Sultanato di Zanzibar (Indipendenza Sovrana — 10 Dicembre 1963 · Sultano Jamshid bin Abdullah)',
+            "10 – 31 Dicembre 1963 (Sultanato di Zanzibar): cessa il protettorato britannico e nasce lo Stato sovrano del Sultanato di Zanzibar (Sultano Jamshid bin Abdullah; bandiera rossa con disco verde e due chiodi di garofano d'oro `ZAN_1963`; pre-Rivoluzione gen 1964).",
+            'Neutrale',
+            'Sultanate of Zanzibar — Sultano Jamshid bin Abdullah (Indipendenza 10 Dic 1963)'
+          );
+        }
+        if (s >= 38 && nrm.includes('zanzibar')) {
+          return makeResult(
+            'UK',
+            'Sultanato di Zanzibar (Protettorato Britannico Separato dal Tanganica — Dic 1961)',
+            'Al 31 dicembre 1961 Zanzibar rimane protettorato britannico separato (indipendenza solo nel dicembre 1963).',
+            'Alleati',
+            'Sultanate of Zanzibar — British Protectorate'
+          );
+        }
+        if (nrm.includes('british somaliland') && s >= 37) {
+          return makeResult(
+            'SOM',
+            'Repubblica Somala — Ex Somaliland Britannico (Indipendenza 26 Giu & Unificazione 1° Luglio 1960 · Hargeisa)',
+            "26 Giugno / 1° Luglio – 31 Dicembre 1960 (Repubblica Somala Unificata): lo Stato del Somaliland (indipendente il 26 giugno) si unisce il 1° luglio 1960 all'ex Somalia Fiduciaria nella Repubblica Somala (Pres. Aden Abdullah Osman Daar; bandiera SOM_1960).",
+            'Neutrale',
+            'Jamhuuriyadda Soomaaliya (Regione Settentrionale Hargeisa — Unificazione 1° Luglio 1960)'
+          );
+        }
         if (nrm.includes('british somaliland') && s === 7) {
           const top = getExtendedToponym('British Somaliland', 'ITA', nid, c, s);
           return makeResult(
@@ -17222,6 +21752,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             'British Somaliland Military Administration (Brig. Arthur Chater)'
           );
         }
+        if (nrm.includes('kenya') && s >= 37) {
+          return makeResult(
+            'UK',
+            'Colonia del Kenya (Fine Emergenza Mau Mau Gen 1960 · Conferenza Lancaster House · NFD Britannico)',
+            "Gennaio – 31 Dicembre 1960 (Colonia e Protettorato del Kenya): revocato il 12 gennaio 1960 lo Stato di Emergenza Mau Mau e avviati gli accordi di Lancaster House; il Distretto di Frontiera Settentrionale (NFD) rimane sotto sovranità britannica.",
+            'Alleati',
+            'Kenya Colony and Protectorate (Gov. Sir Patrick Renison · NFD Britannico)'
+          );
+        }
         if (nrm.includes('kenya') && s >= 30) {
           return makeResult(
             'UK',
@@ -17240,6 +21779,42 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             'Kenya Colony and Protectorate — Stato di Emergenza Mau Mau (Gov. Sir Evelyn Baring · 20 Ott 1952)'
           );
         }
+        if (s >= 49 && (nrm.includes('gold coast') || nrm.includes('ghana'))) {
+          return makeResult(
+            'GHA',
+            'Repubblica del Ghana (Golpe Col. Ignatius Kutu Acheampong — NRC, 13 Gennaio 1972)',
+            "13 Gennaio – 31 Dicembre 1972 (Ghana — NRC): il 13 gennaio 1972 il Col. Ignatius Kutu Acheampong rovescia il PM civile Kofi Abrefa Busia instaurando il National Redemption Council ad Accra.",
+            'Neutrale',
+            'Republic of Ghana — NRC Col. Ignatius Kutu Acheampong (Accra · Golpe 13 Gen 1972)'
+          );
+        }
+        if (s >= 46 && (nrm.includes('gold coast') || nrm.includes('ghana'))) {
+          return makeResult(
+            'GHA',
+            'Seconda Repubblica del Ghana (PM Kofi Abrefa Busia · Set–Ott 1969 · Bandiera GHA_1966)',
+            "Settembre – 31 Dicembre 1969 (Seconda Repubblica del Ghana): con il ritorno al governo civile guidato dal Primo Ministro Kofi Abrefa Busia, il Ghana conferma il tricolore nazionale rosso-oro-verde con stella nera (`GHA_1966` già ripristinato il 28 feb 1966).",
+            'Neutrale',
+            'Second Republic of Ghana — PM Kofi Abrefa Busia (Accra · Set 1969 · GHA_1966)'
+          );
+        }
+        if (s >= 43 && (nrm.includes('gold coast') || nrm.includes('ghana'))) {
+          return makeResult(
+            'GHA',
+            'Repubblica del Ghana (Golpe NLC Gen. Ankrah 24 Feb 1966 · Ripristino Bandiera 1957 il 28 Feb 1966)',
+            "24–28 Febbraio – 31 Dicembre 1966 (Ghana — NLC): il 24 febbraio 1966 il National Liberation Council guidato dal Gen. Joseph Arthur Ankrah rovescia Kwame Nkrumah e il 28 febbraio abolisce la fascia bianca del 1964 (`GHA_1964`), ripristinando il tricolore rosso-oro-verde del 1957 (`GHA_1966`).",
+            'Neutrale',
+            'Republic of Ghana — National Liberation Council (Gen. Joseph A. Ankrah · Accra · 24 Feb 1966)'
+          );
+        }
+        if ((nrm.includes('gold coast') || nrm.includes('ghana')) && s >= 37) {
+          return makeResult(
+            'GHA',
+            'Repubblica del Ghana (Proclamata il 1° Luglio 1960 · Presidente Kwame Nkrumah — Accra)',
+            "1° Luglio – 31 Dicembre 1960 (Repubblica del Ghana): abolita la monarchia del Dominion, il 1° luglio 1960 il Ghana diviene Repubblica presidenziale nel Commonwealth con Kwame Nkrumah Presidente.",
+            'Neutrale',
+            'Republic of Ghana — Presidente Kwame Nkrumah (Accra · Costituzione Repubblicana 1° Lug 1960)'
+          );
+        }
         if ((nrm.includes('gold coast') || nrm.includes('ghana')) && s >= 34) {
           return makeResult(
             'GHA',
@@ -17249,6 +21824,51 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             'Dominion of Ghana — Primo Ministro Kwame Nkrumah · Capitale Accra (Indipendenza 6 Marzo 1957)'
           );
         }
+        if (s >= 45 && nrm.includes('nigeria')) {
+          return makeResult(
+            'NGA',
+            'Repubblica Federale della Nigeria (12 Stati · Riconquista Port Harcourt 19 Mag · Aba & Owerri Set 1968)',
+            "31 Dicembre 1968 (Nigeria Federale): il Governo Militare Federale del Gen. Yakubu Gowon riconquista Onitsha, Port Harcourt (19 mag), Aba e Owerri, stringendo l'assedio all'enclave interna del Biafra (`HIST_XX_BIAFRA_CORE`).",
+            'Neutrale',
+            'Federal Military Government of Nigeria — Gen. Yakubu Gowon (Lagos · Riconquista Port Harcourt 1968)'
+          );
+        }
+        if (s >= 44 && nrm.includes('nigeria')) {
+          return makeResult(
+            'NGA',
+            'Repubblica Federale della Nigeria (12 Stati 27 Mag · Guerra Civile contro Biafra · Enugu 4 Ott & Calabar 18 Ott)',
+            "27 Maggio – 31 Dicembre 1967 (Nigeria Federale): riorganizzazione in 12 Stati (27 mag) sotto il Gen. Yakubu Gowon; guerra civile dal 6 luglio con riconquista federale di Nsukka, Enugu (4 ott), Bonny e Calabar (18 ott).",
+            'Neutrale',
+            'Federal Military Government of Nigeria — Gen. Yakubu Gowon (Lagos · Dic 1967)'
+          );
+        }
+        if (s >= 43 && nrm.includes('nigeria')) {
+          return makeResult(
+            'NGA',
+            'Repubblica Federale della Nigeria (Doppio Golpe Gen & Lug 1966 · Ironsi / Yakubu Gowon · Unita Pre-Biafra)',
+            "15 Gennaio & 29 Luglio – 31 Dicembre 1966 (Nigeria): golpe di gennaio (Gen. Ironsi), controgolpe del 29 luglio (Ten. Col. Yakubu Gowon) e crisi anti-Igbo; al 31 dicembre 1966 l'intera Nigeria resta ancora unita (`NGA`, pre-Biafra mag 1967).",
+            'Neutrale',
+            'Federal Military Government of Nigeria — Ten. Col. Yakubu Gowon (Lagos · Unità Pre-Biafra · 1966)'
+          );
+        }
+        if (nrm.includes('nigeria') && s >= 40) {
+          return makeResult(
+            'NGA',
+            'Repubblica Federale della Nigeria (1° Ottobre 1963 · Mid-Western Region · Pres. Nnamdi Azikiwe)',
+            "1° Ottobre – 31 Dicembre 1963 (Repubblica Federale della Nigeria): proclamata la Repubblica Federale nel Commonwealth (Pres. Nnamdi Azikiwe · PM Abubakar Tafawa Balewa · 4ª regione Mid-Western istituita nell'agosto 1963).",
+            'Neutrale',
+            'Federal Republic of Nigeria — Pres. Nnamdi Azikiwe · Lagos (1° Ott 1963)'
+          );
+        }
+        if (nrm.includes('nigeria') && s >= 37) {
+          return makeResult(
+            'NGA',
+            'Federazione della Nigeria (Indipendenza 1° Ottobre 1960 · PM Sir Abubakar Tafawa Balewa — Lagos)',
+            "1° Ottobre – 31 Dicembre 1960 (Federazione della Nigeria Sovrana): indipendenza dal Regno Unito il 1° ottobre 1960 (PM Abubakar Tafawa Balewa · Nnamdi Azikiwe · ONU 7 ott 1960 · bandiera NGA_1960). Il Camerun Britannico rimane separato sotto tutela britannica.",
+            'Neutrale',
+            'Federation of Nigeria — PM Abubakar Tafawa Balewa · Lagos (Indipendenza 1° Ott 1960)'
+          );
+        }
         if ((nrm.includes('gold coast') || nrm.includes('ghana')) && s >= 33) {
           return makeResult(
             'UK',
@@ -17256,6 +21876,42 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             "31 Dicembre 1956 (Colonia della Costa d'Oro & Togoland Britannico): con il plebiscito del 9 maggio e la Risoluzione ONU 1044 (13 dicembre 1956) viene sancita l'unione del Togoland Britannico con la Gold Coast (PM Kwame Nkrumah) ancora sotto sovranità britannica fino all'indipendenza del Ghana (6 marzo 1957).",
             'Alleati',
             'British Crown Colony of the Gold Coast & Trust Territory of British Togoland (Gov. Sir Charles Arden-Clarke · PM Kwame Nkrumah)'
+          );
+        }
+        if (s >= 49 && nrm.includes('uganda')) {
+          return makeResult(
+            'UGA',
+            "Repubblica dell'Uganda (Regime Idi Amin · Espulsione degli Asiatici Ago–Nov & Scontri Kagera Set 1972)",
+            "Agosto–Novembre – 31 Dicembre 1972 (Uganda): Idi Amin ordina l'espulsione entro 90 giorni di decine di migliaia di residenti indo-asiatici e respinge in settembre un'incursione di esuli pro-Obote sul fiume Kagera.",
+            'Neutrale',
+            'Republic of Uganda — Presidente Idi Amin Dada (Kampala · Espulsione Asiatici 1972)'
+          );
+        }
+        if (s >= 48 && nrm.includes('uganda')) {
+          return makeResult(
+            'UGA',
+            "Repubblica dell'Uganda (Dittatura Militare Gen. Idi Amin Dada — Golpe 25 Gennaio 1971)",
+            "25 Gennaio – 31 Dicembre 1971 (Uganda): il Magg. Gen. Idi Amin Dada rovescia Milton Obote instaurando la dittatura militare a Kampala.",
+            'Neutrale',
+            'Republic of Uganda — Magg. Gen. Idi Amin Dada (Kampala · 25 Gen 1971)'
+          );
+        }
+        if (s >= 47 && nrm.includes('gambia')) {
+          return makeResult(
+            'GMB',
+            'Repubblica del Gambia (Proclamata il 24 Aprile 1970 · 1° Pres. Dawda Jawara · Commonwealth)',
+            "24 Aprile – 31 Dicembre 1970 (Repubblica del Gambia): a seguito del referendum costituzionale, il Gambia diventa repubblica nel Commonwealth sotto il Presidente Dawda Jawara (`GMB_1965`).",
+            'Neutrale',
+            'Republic of The Gambia — Pres. Dawda Jawara (Bathurst · 24 Apr 1970)'
+          );
+        }
+        if (s >= 42 && nrm.includes('gambia')) {
+          return makeResult(
+            'GMB',
+            'The Gambia (Indipendenza Sovrana — 18 Febbraio 1965 · Reame del Commonwealth · Bathurst)',
+            "18 Febbraio – 31 Dicembre 1965 (The Gambia): indipendenza sovrana dal Regno Unito come Reame del Commonwealth (Bathurst / Banjul, PM Dawda Jawara · bandiera `GMB_1965` · repubblica nel 1970).",
+            'Neutrale',
+            'The Gambia — Commonwealth Realm · PM Dawda Jawara (Bathurst · 18 Feb 1965)'
           );
         }
         return makeResult('UK', getTop('UK').name || rawName, 'Impero Britannico in Africa');
@@ -17275,7 +21931,92 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nrm.includes('tunisie') ||
         nrm.includes('bizerte')
       ) {
-        if (s >= 34) {
+        if (s >= 42 && (nrm.includes('alger') || nrm.includes('oran') || nrm.includes('constantine'))) {
+          return makeResult(
+            'DZA',
+            'Repubblica Democratica Popolare di Algeria (Colpo di Stato di Houari Boumédiène 19 Giu 1965 · Consiglio della Rivoluzione)',
+            "19 Giugno – 31 Dicembre 1965 (Algeria — Golpe Boumédiène): il Col. Houari Boumédiène depone incruentemente il Presidente Ahmed Ben Bella instaurando il Consiglio della Rivoluzione (concessioni francesi di Mers el-Kébir/Reggane ancora attive).",
+            'Neutrale',
+            'République Algérienne Démocratique et Populaire — Col. Houari Boumédiène (Algeri · 19 Giu 1965)'
+          );
+        }
+        if (s >= 39 && (nrm.includes('alger') || nrm.includes('oran') || nrm.includes('constantine'))) {
+          return makeResult(
+            'DZA',
+            "Repubblica Democratica Popolare di Algeria (Indipendenza 3/5 Luglio 1962 · Accordi di Évian)",
+            "3/5 Luglio – 31 Dicembre 1962 (Algeria Sovrana): piena indipendenza dalla Francia dopo gli Accordi di Évian (PM Ahmed Ben Bella; concessioni francesi transitorie a Mers el-Kébir, Reggane e In Ekker).",
+            'Neutrale',
+            "République Algérienne Démocratique et Populaire (Algeri · 1962)"
+          );
+        }
+        if (s >= 38 && (nrm.includes('alger') || nrm.includes('oran') || nrm.includes('constantine'))) {
+          return makeResult(
+            'FRA',
+            "Algérie française — Putsch dei Generali d'Algeri (21–26 Apr) & Negoziati d'Évian (Dic 1961)",
+            "31 Dicembre 1961 (Quinta Repubblica Francese · Guerra d'Algeria): dopo il Putsch d'Algeri di aprile e l'offensiva terroristica OAS, proseguono i colloqui di Évian con il GPRA (indipendenza algerina solo nel luglio 1962).",
+            'Alleati',
+            "Cinquième République Française — Délégation Générale en Algérie (Dic 1961)"
+          );
+        }
+        if (s >= 36 && (nrm.includes('alger') || nrm.includes('oran') || nrm.includes('constantine'))) {
+          return makeResult(
+            'FRA',
+            "Algérie française — Piano Challe & Autodeterminazione De Gaulle (16 Set 1959)",
+            "31 Dicembre 1959 (Quinta Repubblica Francese · Guerra d'Algeria): le offensive del Piano Challe (*Op. Jumelles* in Cabilia) e gli sbarramenti elettrificati Morice/Challe colpiscono le forze ALN, mentre il 16 settembre 1959 De Gaulle annuncia il principio di autodeterminazione.",
+            'Alleati',
+            "Cinquième République Française — Délégation Générale en Algérie (Piano Challe · 16 Set 1959)"
+          );
+        }
+        if (s >= 35) {
+          if (nrm.includes('alger') || nrm.includes('oran') || nrm.includes('constantine')) {
+            return makeResult(
+              'FRA',
+              "Algérie française — Quinta Repubblica De Gaulle, GPRA al Cairo (19 Set) & Linee Morice/Challe (Dic 1958)",
+              "31 Dicembre 1958 (Quinta Repubblica Francese · Guerra d'Algeria): crisi del 13 maggio, ritorno di De Gaulle, proclamazione al Cairo del GPRA (19 settembre 1958) e sbarramenti di confine Morice/Challe.",
+              'Alleati',
+              "Cinquième République Française — Délégation Générale en Algérie (Dic 1958)"
+            );
+          }
+          if (s >= 40 && (nrm.includes('tunisi') || nrm.includes('bizerte'))) {
+            return makeResult(
+              'TUN',
+              nrm.includes('bizerte')
+                ? 'Biserta — Repubblica di Tunisia (Evacuazione Militare Francese Completata — 15 Ottobre 1963)'
+                : 'Repubblica di Tunisia (Evacuazione Biserta 15 Ott 1963 · Pres. Habib Bourguiba · OUA)',
+              '15 Ottobre – 31 Dicembre 1963: la Francia completa l\'evacuazione militare della base aeronavale di Biserta restituendo il 100% della sovranità alla Repubblica di Tunisia.',
+              'Neutrale',
+              'Repubblica di Tunisia — Presidente Habib Bourguiba (Tunisi / Biserta 100% Tunisini · Dic 1963)'
+            );
+          }
+          if (s >= 38 && (nrm.includes('tunisi') || nrm.includes('bizerte'))) {
+            return makeResult(
+              'TUN',
+              nrm.includes('bizerte')
+                ? 'Biserta — Repubblica di Tunisia (Crisi di Biserta 19–23 Luglio 1961 · Base Francese)'
+                : 'Repubblica di Tunisia (Pres. Habib Bourguiba · Crisi di Biserta 1961)',
+              '19–23 Luglio – 31 Dicembre 1961: Crisi di Biserta tra Tunisia e Francia attorno alla base aeronavale francese di Biserta.',
+              'Neutrale',
+              'Repubblica di Tunisia — Presidente Habib Bourguiba (Tunisi / Biserta · Dic 1961)'
+            );
+          }
+          if (nrm.includes('tunisi') || nrm.includes('bizerte')) {
+            return makeResult(
+              'TUN',
+              'Repubblica di Tunisia (Pres. Habib Bourguiba · Ingresso Lega Araba 1° Ott 1958)',
+              '31 Dicembre 1958: Repubblica di Tunisia sovrana sotto Habib Bourguiba (Lega Araba 1° ottobre 1958).',
+              'Neutrale',
+              'Repubblica di Tunisia — Presidente Habib Bourguiba (Tunisi)'
+            );
+          }
+          return makeResult(
+            'MAR',
+            'Regno del Marocco (Re Mohammed V · Riacquisizione di Tarfaya 1°–10 Apr 1958 · Lega Araba 1° Ott)',
+            '31 Dicembre 1958: con il Trattato di Angra de Cintra il Marocco acquisisce Tarfaya/Capo Juby e il 1° ottobre 1958 entra nella Lega Araba.',
+            'Neutrale',
+            'Regno del Marocco — Re (Malik) Mohammed V (Rabat)'
+          );
+        }
+      if (s >= 34) {
           if (nrm.includes('alger') || nrm.includes('oran') || nrm.includes('constantine')) {
             return makeResult(
               'FRA',
@@ -17283,6 +22024,28 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
               "31 Dicembre 1957 (Quarta Repubblica Francese · Guerra d'Algeria): la 10ª Divisione Paracadutisti del Gen. Jacques Massu vince la Battaglia di Algeri (gen–ott 1957) e dal settembre 1957 la Linea Morice sbarra il confine tunisino, mentre continua la guerriglia rurale dell'ALN.",
               'Alleati',
               "Quatrième République (Union Française) — Ministre Résidant Robert Lacoste & Gen. Massu (Dic 1957)"
+            );
+          }
+          if (s >= 40 && (nrm.includes('tunisi') || nrm.includes('bizerte'))) {
+            return makeResult(
+              'TUN',
+              nrm.includes('bizerte')
+                ? 'Biserta — Repubblica di Tunisia (Evacuazione Militare Francese Completata — 15 Ottobre 1963)'
+                : 'Repubblica di Tunisia (Evacuazione Biserta 15 Ott 1963 · Pres. Habib Bourguiba · OUA)',
+              '15 Ottobre – 31 Dicembre 1963: la Francia completa l\'evacuazione militare della base aeronavale di Biserta restituendo il 100% della sovranità alla Repubblica di Tunisia.',
+              'Neutrale',
+              'Repubblica di Tunisia — Presidente Habib Bourguiba (Tunisi / Biserta 100% Tunisini · Dic 1963)'
+            );
+          }
+          if (s >= 38 && (nrm.includes('tunisi') || nrm.includes('bizerte'))) {
+            return makeResult(
+              'TUN',
+              nrm.includes('bizerte')
+                ? 'Biserta — Repubblica di Tunisia (Crisi di Biserta 19–23 Luglio 1961 · Base Francese)'
+                : 'Repubblica di Tunisia (Pres. Habib Bourguiba · Crisi di Biserta 1961)',
+              '19–23 Luglio – 31 Dicembre 1961: Crisi di Biserta tra Tunisia e Francia attorno alla base aeronavale francese di Biserta.',
+              'Neutrale',
+              'Repubblica di Tunisia — Presidente Habib Bourguiba (Tunisi / Biserta · Dic 1961)'
             );
           }
           if (nrm.includes('tunisi') || nrm.includes('bizerte')) {
@@ -17310,6 +22073,28 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
               "31 Dicembre 1956 (Quarta Repubblica Francese · Guerra d'Algeria): dopo il Congresso della Soummam (20 agosto 1956) e gli attentati della Battaglia di Algeri, oltre 400.000 soldati francesi operano sotto il Ministro Residente Robert Lacoste.",
               'Alleati',
               "Quatrième République (Union Française) — Ministre Résidant en Algérie (Robert Lacoste · Dic 1956)"
+            );
+          }
+          if (s >= 40 && (nrm.includes('tunisi') || nrm.includes('bizerte'))) {
+            return makeResult(
+              'TUN',
+              nrm.includes('bizerte')
+                ? 'Biserta — Repubblica di Tunisia (Evacuazione Militare Francese Completata — 15 Ottobre 1963)'
+                : 'Repubblica di Tunisia (Evacuazione Biserta 15 Ott 1963 · Pres. Habib Bourguiba · OUA)',
+              '15 Ottobre – 31 Dicembre 1963: la Francia completa l\'evacuazione militare della base aeronavale di Biserta restituendo il 100% della sovranità alla Repubblica di Tunisia.',
+              'Neutrale',
+              'Repubblica di Tunisia — Presidente Habib Bourguiba (Tunisi / Biserta 100% Tunisini · Dic 1963)'
+            );
+          }
+          if (s >= 38 && (nrm.includes('tunisi') || nrm.includes('bizerte'))) {
+            return makeResult(
+              'TUN',
+              nrm.includes('bizerte')
+                ? 'Biserta — Repubblica di Tunisia (Crisi di Biserta 19–23 Luglio 1961 · Base Francese)'
+                : 'Repubblica di Tunisia (Pres. Habib Bourguiba · Crisi di Biserta 1961)',
+              '19–23 Luglio – 31 Dicembre 1961: Crisi di Biserta tra Tunisia e Francia attorno alla base aeronavale francese di Biserta.',
+              'Neutrale',
+              'Repubblica di Tunisia — Presidente Habib Bourguiba (Tunisi / Biserta · Dic 1961)'
             );
           }
           if (nrm.includes('tunisi') || nrm.includes('bizerte')) {
@@ -17477,6 +22262,9 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       }
 
       if (
+        cleanId.startsWith('CD_') ||
+        p.CNTR_CODE === 'CD' ||
+        p.REGION_KIND === 'CONGO_PROVINCE' ||
         nrm.includes('belgian congo') ||
         nrm.includes('congo belge') ||
         nrm.includes('kinshasa') ||
@@ -17488,6 +22276,84 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nrm.includes('ruanda') ||
         nrm.includes('urundi')
       ) {
+        const isRuandaDef =
+          nrm.includes('rwanda') || nrm.includes('burundi') || nrm.includes('ruanda') || nrm.includes('urundi');
+        if (isRuandaDef) {
+          if (s >= 39) {
+            const isRwanda = nrm.includes('rwanda') || nrm.includes('ruanda');
+            if (isRwanda) {
+              return makeResult(
+                'RWA',
+                'Repubblica del Ruanda (Indipendenza Sovrana — 1° Luglio 1962 · Kigali)',
+                "1° Luglio – 31 Dicembre 1962: Repubblica del Ruanda (Pres. Grégoire Kayibanda, scissione dal Ruanda-Urundi).",
+                'Neutrale',
+                'République Rwandaise — Pres. Grégoire Kayibanda (Kigali · 1° Lug 1962)'
+              );
+            }
+            if (s >= 44) {
+              return makeResult(
+                'BDI',
+                'Repubblica del Burundi (Bandiera Ufficiale a Tre Stelle Rosse — 28 Giugno 1967 · Pres. Michel Micombero)',
+                "28 Giugno – 31 Dicembre 1967 (Repubblica del Burundi): il presidente Michel Micombero (UPRONA) adotta ufficialmente il 28 giugno 1967 la bandiera nazionale a tre stelle rosse in proporzione 2:3 (`BDI_1967`).",
+                'Neutrale',
+                'République du Burundi — Pres. Michel Micombero (Bujumbura · BDI_1967 · 28 Giu 1967)'
+              );
+            }
+            if (s >= 43) {
+              return makeResult(
+                'BDI',
+                'Repubblica del Burundi (Proclamata 28 Nov 1966 · Cap. Michel Micombero · Bandiera Senza Tamburo BDI_1966)',
+                "28–29 Novembre – 31 Dicembre 1966 (Repubblica del Burundi): il Cap. Michel Micombero depone Ntare V e proclama la Repubblica; dal 29 nov sventola la bandiera priva del tamburo karyenda (`BDI_1966`, pre-tre stelle 1967).",
+                'Neutrale',
+                'République du Burundi — Pres. Cap. Michel Micombero (Bujumbura · BDI_1966)'
+              );
+            }
+            if (s >= 42) {
+              return makeResult(
+                'BDI',
+                'Regno del Burundi (Fallito Golpe Hutu 18–19 Ott 1965 · Fuga Mwami Mwambutsa IV & Cap. Michel Micombero)',
+                "18–19 Ottobre – 31 Dicembre 1965 (Regno del Burundi): dopo il fallito golpe militare hutu, il Mwami Mwambutsa IV fugge in esilio in Europa lasciando il controllo della sicurezza al Cap. Michel Micombero.",
+                'Neutrale',
+                'Royaume du Burundi — Controllo Militare Cap. Michel Micombero (Bujumbura · Ott–Dic 1965)'
+              );
+            }
+            return makeResult(
+              'BDI',
+              'Regno del Burundi (Indipendenza Sovrana — 1° Luglio 1962 · Usumbura)',
+              "1° Luglio – 31 Dicembre 1962: Regno del Burundi (Mwami Mwambutsa IV, scissione dal Ruanda-Urundi).",
+              'Neutrale',
+              'Royaume du Burundi — Mwami Mwambutsa IV (Usumbura · 1° Lug 1962)'
+            );
+          }
+          if (s >= 37) {
+            return makeResult(
+              'BEL',
+              'Ruanda-Urundi (Tutela Belga ONU — Comuni Provvisori & Vigilia Referendum 1961)',
+              "1960 (Ruanda-Urundi): governi provvisori locali sotto tutela belga ONU e controllo militare del Col. Logiest in vista del referendum del 1961.",
+              'Alleati',
+              'Territoire du Ruanda-Urundi (Tutelle ONU / Belgio · Col. Guy Logiest · 1960)'
+            );
+          }
+          if (s >= 36) {
+            return makeResult(
+              'BEL',
+              'Ruanda-Urundi (Amministrazione Fiduciaria Belga ONU — Rivoluzione Ruandese del Nov 1959 & Col. Guy Logiest)',
+              "1–14 Novembre – 31 Dicembre 1959 (Ruanda-Urundi): a seguito della morte del Mwami Mutara III (luglio) e dell'insurrezione popolare hutu (Parmehutu) contro l'aristocrazia tutsi del Mwami Kigeli V (1–14 nov 1959), il Belgio proclama lo stato d'emergenza militare (Col. Guy Logiest) e avvia la sostituzione dei capi tutsi con autorità locali hutu.",
+              'Alleati',
+              'Territoire du Ruanda-Urundi (Tutelle ONU / Belgio · Col. Guy Logiest · Nov 1959)'
+            );
+          }
+          return makeResult(
+            'BEL',
+            getTop('BEL').name || rawName,
+            'Territoire du Ruanda-Urundi (Mandat / Tutelle Belga)',
+            s >= 6 ? 'Alleati' : 'Neutrale'
+          );
+        }
+        const resCongoDef = resolveCongoProvince(cleanId, p, rawName, s);
+        if (resCongoDef) {
+          return makeResult(resCongoDef.owner, resCongoDef.name, resCongoDef.note, resCongoDef.faction, resCongoDef.adminTitle);
+        }
         return makeResult(
           'BEL',
           getTop('BEL').name || rawName,
@@ -17506,10 +22372,46 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         p.shapeISO === 'ZA' ||
         p.CNTR_CODE === 'ZA'
       ) {
+        if (s >= 38) {
+          return makeResult(
+            'SAF',
+            'Repubblica del Sudafrica (Proclamazione 31 Maggio 1961 · Uscita dal Commonwealth)',
+            "31 Maggio – 31 Dicembre 1961 (Repubblica del Sudafrica): abolito il legame con la Corona britannica, il Sudafrica esce dal Commonwealth (Pres. Charles Robberts Swart, PM Hendrik Verwoerd).",
+            'Neutrale',
+            'Republic of South Africa / Republiek van Suid-Afrika — Pres. Charles Robberts Swart · PM Hendrik Verwoerd'
+          );
+        }
+        if (s >= 37) {
+          return makeResult(
+            'SAF',
+            "Unione Sudafricana (Massacro di Sharpeville 21 Mar · Stato d'Emergenza, Bando ANC/PAC & Referendum Repubblicano 5 Ott 1960)",
+            "21 Marzo – 31 Dicembre 1960 (Unione Sudafricana): massacro di Sharpeville (69 morti), bando di ANC e PAC e referendum bianco del 5 ottobre (52,3%) per la futura Repubblica (proclamata solo il 31 maggio 1961).",
+            'Alleati',
+            'Union of South Africa — PM Hendrik Verwoerd · Ancora Reame del Commonwealth fino al 31 Mag 1961'
+          );
+        }
         return makeResult('SAF', getTop('SAF').name || rawName, 'Unione Sudafricana');
       }
 
       if (nrm.includes('reunion') || nid === 'RE_REUNION' || nid === 'FRY40') {
+        if (s >= 35) {
+          return makeResult(
+            'FRA',
+            "La Réunion (Département d'Outre-Mer — Cinquième République · Saint-Denis)",
+            'Département d\'Outre-Mer della Quinta Repubblica Francese nell\'Oceano Indiano (Saint-Denis).',
+            'Alleati',
+            "Cinquième République — Département d'Outre-Mer de La Réunion (Saint-Denis)"
+          );
+        }
+        if (s >= 19) {
+          return makeResult(
+            'FRA',
+            "La Réunion (Département d'Outre-Mer — Quatrième République · Saint-Denis)",
+            'Con la Loi de départementalisation del 19 marzo 1946, l\'isola di La Réunion diviene ufficialmente Département d\'Outre-Mer (DOM) della Quarta Repubblica Francese.',
+            'Alleati',
+            "Quatrième République (Union Française) — Département d'Outre-Mer de La Réunion (Saint-Denis)"
+          );
+        }
         if (s >= 11) {
           return makeResult(
             'FRA',
@@ -17545,12 +22447,57 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         const isComoros = nrm.includes('comor') || nid === 'KM' || nid === 'COM' || nid === 'KM_COMOROS';
         if (s >= 19) {
           if (isComoros) {
+            if (s >= 38) {
+              return makeResult(
+                'FRA',
+                "Archipel des Comores (Territoire d'Outre-Mer — Ve République · Autonomie Interne 1961)",
+                'Territoire d\'Outre-Mer delle Comore nella Quinta Repubblica Francese (statuto d\'autonomia interna del 22 dicembre 1961, capitale a Moroni e presidio francese a Dzaoudzi/Mayotte).',
+                'Alleati',
+                "Cinquième République — Territoire d'Outre-Mer des Comores (Moroni / Dzaoudzi)"
+              );
+            }
+            if (s >= 35) {
+              return makeResult(
+                'FRA',
+                "Archipel des Comores (Territoire d'Outre-Mer — Cinquième République · Dzaoudzi)",
+                'Territoire d\'Outre-Mer dell\'arcipelago delle Comore nella Quinta Repubblica Francese (referendum 1958).',
+                'Alleati',
+                "Cinquième République — Territoire d'Outre-Mer des Comores (Dzaoudzi)"
+              );
+            }
             return makeResult(
               'FRA',
               'Archipel des Comores (Territoire d\'Outre-Mer des Comores — Dzaoudzi)',
               'Con la legge francese del 9 maggio 1946 l\'arcipelago delle Comore è separato dal Madagascar ed eretto in Territoire d\'Outre-Mer (TOM) della Quarta Repubblica nell\'Union Française (capoluogo Dzaoudzi).',
               'Alleati',
               'Quatrième République (Union Française) — Territoire des Comores (Dzaoudzi)'
+            );
+          }
+          if (s >= 49) {
+            return makeResult(
+              'MDG',
+              'Repubblica Malgascia (Transizione Militare Gen. Gabriel Ramanantsoa · Mag–Ott 1972)',
+              "Maggio / 8 Ottobre – 31 Dicembre 1972 (Madagascar): in seguito alle proteste del maggio 1972 (Rotaka) e al referendum dell'8 ottobre, il Presidente Tsiranana cede il potere al Gen. Gabriel Ramanantsoa.",
+              'Neutrale',
+              'République Malgache — Gen. Gabriel Ramanantsoa (Antananarivo · 1972)'
+            );
+          }
+          if (s >= 37) {
+            return makeResult(
+              'MDG',
+              'Repubblica Malgascia (Indipendenza 26 Giugno 1960 · Presidente Philibert Tsiranana — Antananarivo)',
+              "26 Giugno – 31 Dicembre 1960 (Repubblica Malgascia Sovrana): piena indipendenza dalla Francia sotto il Presidente Philibert Tsiranana (ONU 20 settembre 1960; bandiera MAD_1958).",
+              'Neutrale',
+              'République Malgache — Presidente Philibert Tsiranana (Antananarivo · Indipendenza 26 Giu 1960)'
+            );
+          }
+          if (s >= 35) {
+            return makeResult(
+              'FRA',
+              'Repubblica Malgascia (République Malgache — Stato Autonomo della Comunità Francese, 14 Ottobre 1958 · Antananarivo)',
+              "14 Ottobre – 31 Dicembre 1958 (Comunità Francese): proclamazione della Repubblica Malgascia autonoma guidata da Philibert Tsiranana nell'ambito della Comunità Francese (bandiera nazionale bianco-rosso-verde adottata il 14/21 ottobre 1958).",
+              'Alleati',
+              'Communauté française — République Malgache (Pres. Philibert Tsiranana · 14 Ott 1958)'
             );
           }
           return makeResult(
@@ -17604,6 +22551,24 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nrm.includes('french somaliland') ||
         nrm.includes('gibuti')
       ) {
+        if (s >= 44) {
+          return makeResult(
+            'FRA',
+            "Territoire français des Afars et des Issas / TFAI (Gibuti — Cinquième République · Lug 1967+)",
+            'Dopo il referendum del 19 marzo 1967, la legge del 3 luglio 1967 ridenomina l\'ex Somalia Francese in Territoire français des Afars et des Issas (TFAI), Territoire d\'Outre-Mer della Quinta Repubblica con Presidente del Consiglio di Governo Ali Aref Bourhan e base aeronavale strategica francese a Gibuti.',
+            'Alleati',
+            "Cinquième République — Territoire français des Afars et des Issas (Djibouti · Ali Aref Bourhan)"
+          );
+        }
+        if (s >= 35) {
+          return makeResult(
+            'FRA',
+            "Côte Française des Somalis (Territoire d'Outre-Mer — Cinquième République · Djibouti)",
+            'Territoire d\'Outre-Mer della Quinta Repubblica Francese (referendum 1958) e base strategica di Gibuti sullo Stretto di Bab el-Mandeb.',
+            'Alleati',
+            "Cinquième République — Territoire de la Côte Française des Somalis (Djibouti)"
+          );
+        }
         if (s >= 19) {
           return makeResult(
             'FRA',
@@ -17644,6 +22609,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
 
       if (ITA_COL[cntr] || cntr === 'LY' || cntr === 'LBY' || nid.startsWith('LY') || nrm.includes('italian somaliland')) {
         if (s >= 8 && (cntr === 'ER' || cntr === 'ERI' || nrm.includes('eritrea') || nid.startsWith('ER'))) {
+          if (s >= 39) {
+            return makeResult(
+              'ETH',
+              "Eritrea — 14ª Provincia Ordinaria dell'Impero d'Etiopia (Annessione 15 Novembre 1962 · Guerriglia ELF)",
+              "15 Novembre – 31 Dicembre 1962: l'Imperatore Hailé Selassié scioglie lo statuto federale ed annette il 100% dell'Eritrea come 14ª provincia ordinaria dell'Impero d'Etiopia, mantenendo attiva la guerriglia ELF nel bassopiano occidentale.",
+              'Alleati',
+              "Impero d'Etiopia — Provincia dell'Eritrea (Annessione 15 Nov 1962)"
+            );
+          }
           if (s >= 29) {
             return makeResult(
               'ETH',
@@ -17680,6 +22654,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
           );
         }
         if (s >= 8 && (cntr === 'SO' || cntr === 'SOM' || nrm.includes('somal') || nid.startsWith('SO'))) {
+          if (s >= 37) {
+            return makeResult(
+              'SOM',
+              'Repubblica Somala — Mogadiscio & Ex AFIS (Indipendenza & Unificazione 1° Luglio 1960 · Pres. Aden Abdullah Osman Daar)',
+              "1° Luglio – 31 Dicembre 1960 (Repubblica Somala Unificata): alla scadenza dell'AFIS, ex Somalia Italiana ed ex Somaliland Britannico si unificano nella Repubblica Somala (capitale Mogadiscio, Presidente Aden Abdullah Osman Daar, bandiera SOM_1960).",
+              'Neutrale',
+              'Jamhuuriyadda Soomaaliya — Presidente Aden Abdullah Osman Daar (Mogadiscio · 1° Lug 1960)'
+            );
+          }
           if (s >= 25) {
             const afis = resolveSomaliaItalianAndAfisPhase(s);
             return makeResult('AFIS', afis.name, afis.note, 'Alleati', afis.adminTitle);
@@ -18037,7 +23020,77 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             );
           }
           if (vicKey === 'VIC_NAF' && s >= 11) {
-            if (s >= 34) {
+            if (s >= 42 && (nid === 'HB_ALGERIA' || lbl.toLowerCase().includes('algér') || lbl.toLowerCase().includes('alger'))) {
+              return makeResult(
+                'DZA',
+                `${lbl} (Repubblica Democratica Popolare di Algeria — Golpe di Houari Boumédiène 19 Giu 1965)`,
+                "19 Giugno – 31 Dicembre 1965 (Algeria — Golpe Boumédiène): il Col. Houari Boumédiène depone il Presidente Ahmed Ben Bella instaurando il Consiglio della Rivoluzione.",
+                'Neutrale',
+                'République Algérienne Démocratique et Populaire — Col. Houari Boumédiène (19 Giu 1965)'
+              );
+            }
+            if (s >= 39 && (nid === 'HB_ALGERIA' || lbl.toLowerCase().includes('algér') || lbl.toLowerCase().includes('alger'))) {
+              return makeResult(
+                'DZA',
+                `${lbl} (Repubblica Democratica Popolare di Algeria — Indipendenza 3/5 Lug 1962)`,
+                "3/5 Luglio – 31 Dicembre 1962 (Algeria Sovrana): piena indipendenza dalla Francia dopo gli Accordi di Évian (PM Ahmed Ben Bella; basi francesi in affitto Mers el-Kébir, Reggane, In Ekker).",
+                'Neutrale',
+                "République Algérienne Démocratique et Populaire — PM Ahmed Ben Bella (1962)"
+              );
+            }
+            if (s >= 38 && (nid === 'HB_ALGERIA' || lbl.toLowerCase().includes('algér') || lbl.toLowerCase().includes('alger'))) {
+              return makeResult(
+                'FRA',
+                `${lbl} (Algérie française — Putsch d'Algeri Apr · OAS & Negoziati d'Évian, Dic 1961)`,
+                "31 Dicembre 1961 (Quinta Repubblica Francese · Guerra d'Algeria): dopo il Putsch dei Generali d'Algeri (21–26 apr) e gli attentati OAS, proseguono i colloqui di Évian (indipendenza algerina solo nel luglio 1962).",
+                'Alleati',
+                "Cinquième République Française — Délégation Générale en Algérie (Dic 1961)"
+              );
+            }
+            if (s >= 36) {
+              const lowLbl = lbl.toLowerCase();
+              const isAlg = nid === 'HB_ALGERIA' || lowLbl.includes('algér') || lowLbl.includes('alger');
+              if (isAlg) {
+                return makeResult(
+                  'FRA',
+                  `${lbl} (Algérie française — Piano Challe & Discorso Autodeterminazione De Gaulle 16 Set 1959)`,
+                  "31 Dicembre 1959 (Quinta Repubblica Francese · Guerra d'Algeria): offensive del Piano Challe, sbarramenti elettrificati Morice/Challe e discorso sull'autodeterminazione del 16 settembre 1959.",
+                  'Alleati',
+                  "Cinquième République Française — Délégation Générale en Algérie (Piano Challe · 1959)"
+                );
+              }
+            }
+            if (s >= 35) {
+              const lowLbl = lbl.toLowerCase();
+              const isAlg = nid === 'HB_ALGERIA' || lowLbl.includes('algér') || lowLbl.includes('alger');
+              const isTun = lowLbl.includes('tunis');
+              if (isAlg) {
+                return makeResult(
+                  'FRA',
+                  `${lbl} (Algérie française — Quinta Repubblica De Gaulle & GPRA Set 1958)`,
+                  "31 Dicembre 1958 (Quinta Repubblica Francese · Guerra d'Algeria): crisi del 13 maggio, avvento di Charles de Gaulle, GPRA al Cairo (19 set) e Linee Morice e Challe.",
+                  'Alleati',
+                  "Cinquième République Française — Délégation Générale en Algérie (Dic 1958)"
+                );
+              }
+              if (isTun) {
+                return makeResult(
+                  'TUN',
+                  `${lbl} (Repubblica di Tunisia — Pres. Habib Bourguiba · Lega Araba Ott 1958)`,
+                  '31 Dicembre 1958: Repubblica di Tunisia sovrana sotto Habib Bourguiba.',
+                  'Neutrale',
+                  'Repubblica di Tunisia — Presidente Habib Bourguiba (Tunisi)'
+                );
+              }
+              return makeResult(
+                'MAR',
+                `${lbl} (Regno del Marocco — Tarfaya 1°–10 Apr 1958 & Lega Araba Ott 1958)`,
+                '31 Dicembre 1958: cessione spagnola di Tarfaya al Marocco (Angra de Cintra, apr 1958) e ingresso nella Lega Araba (1° ott).',
+                'Neutrale',
+                'Regno del Marocco — Re (Malik) Mohammed V (Rabat)'
+              );
+            }
+      if (s >= 34) {
               const lowLbl = lbl.toLowerCase();
               const isAlg = nid === 'HB_ALGERIA' || lowLbl.includes('algér') || lowLbl.includes('alger');
               const isTun = lowLbl.includes('tunis');
@@ -18222,8 +23275,84 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         const fTop = getTop(t);
         return makeResult(t, fTop.name || lbl, fTop.note, undefined, fTop.adminTitle);
       }
-      if (BEL_COL[cntr])
+      if (BEL_COL[cntr]) {
+        const isRuandaCol = cntr === 'RW' || cntr === 'RWA' || cntr === 'BI' || cntr === 'BDI';
+        if (!isRuandaCol) {
+          const resCongoCol = resolveCongoProvince(cleanId, p, rawName, s);
+          if (resCongoCol) {
+            return makeResult(resCongoCol.owner, resCongoCol.name, resCongoCol.note, resCongoCol.faction, resCongoCol.adminTitle);
+          }
+        }
+        if (s >= 39 && isRuandaCol) {
+          const isRwanda = cntr === 'RW' || cntr === 'RWA' || nrm.includes('rwanda') || nrm.includes('ruanda');
+          if (isRwanda && s >= 50) {
+            return makeResult(
+              'RWA',
+              'Repubblica Ruandese (Golpe Militare Gen. Juvénal Habyarimana — 5 Luglio 1973 · Seconda Repubblica)',
+              '5 Luglio – 31 Dicembre 1973 (Ruanda — Seconda Repubblica): il 5 luglio 1973 il Magg. Gen. Juvénal Habyarimana rovescia con un colpo di Stato incruento il Presidente Grégoire Kayibanda a Kigali.',
+              'Neutrale',
+              'République Rwandaise — Pres. Magg. Gen. Juvénal Habyarimana (Kigali · Golpe 5 Lug 1973)'
+            );
+          }
+          if (!isRwanda && s >= 49) {
+            return makeResult(
+              'BDI',
+              'Repubblica del Burundi (Crisi & Massacri dell’Ikiza Apr–Ago 1972 · Regime Michel Micombero)',
+              "29 Aprile – Agosto / 31 Dicembre 1972 (Repubblica del Burundi — Ikiza): dopo la fallita rivolta hutu nel sud e la morte dell'ex Re Ntare V, il regime militare di Michel Micombero scatena la repressione dell'Ikiza contro decine di migliaia di cittadini hutu.",
+              'Neutrale',
+              'République du Burundi — Pres. Col. Michel Micombero (Bujumbura · Ikiza 1972)'
+            );
+          }
+          if (!isRwanda && s >= 44) {
+            return makeResult(
+              'BDI',
+              'Repubblica del Burundi (Bandiera Ufficiale a Tre Stelle Rosse — 28 Giugno 1967 · Pres. Michel Micombero)',
+              "28 Giugno – 31 Dicembre 1967 (Repubblica del Burundi): il Pres. Michel Micombero adotta il 28 giugno 1967 la bandiera nazionale a tre stelle rosse in proporzione 2:3 (`BDI_1967`).",
+              'Neutrale',
+              'République du Burundi — Pres. Michel Micombero (Bujumbura · BDI_1967 · 28 Giu 1967)'
+            );
+          }
+          if (!isRwanda && s >= 43) {
+            return makeResult(
+              'BDI',
+              'Repubblica del Burundi (Proclamata 28 Nov 1966 · Cap. Michel Micombero · Bandiera Senza Tamburo BDI_1966)',
+              "28–29 Novembre – 31 Dicembre 1966 (Repubblica del Burundi): il Cap. Michel Micombero proclama la Repubblica; dal 29 nov sventola la bandiera con sorgo senza tamburo karyenda (`BDI_1966`, pre-tre stelle 1967).",
+              'Neutrale',
+              'République du Burundi — Cap. Michel Micombero (Bujumbura · BDI_1966)'
+            );
+          }
+          if (!isRwanda && s >= 42) {
+            return makeResult(
+              'BDI',
+              'Regno del Burundi (Fallito Golpe Hutu 18–19 Ott 1965 · Controllo Cap. Michel Micombero)',
+              "18–19 Ottobre – 31 Dicembre 1965 (Regno del Burundi): fallito golpe hutu, fuga del Mwami Mwambutsa IV in Europa e controllo della sicurezza da parte del Cap. Michel Micombero.",
+              'Neutrale',
+              'Royaume du Burundi — Cap. Michel Micombero (Bujumbura · Ott–Dic 1965)'
+            );
+          }
+          return makeResult(
+            isRwanda ? 'RWA' : 'BDI',
+            isRwanda
+              ? 'Repubblica del Ruanda (Indipendenza Sovrana — 1° Luglio 1962 · Kigali)'
+              : 'Regno del Burundi (Indipendenza Sovrana — 1° Luglio 1962 · Usumbura)',
+            isRwanda
+              ? "1° Luglio – 31 Dicembre 1962 (Repubblica del Ruanda): scissione dal Ruanda-Urundi e abolizione monarchia tutsi (Pres. Grégoire Kayibanda)."
+              : "1° Luglio – 31 Dicembre 1962 (Regno del Burundi): scissione dal Ruanda-Urundi e monarchia costituzionale Mwami Mwambutsa IV.",
+            'Neutrale',
+            isRwanda ? 'République Rwandaise (Kigali · 1° Lug 1962)' : 'Royaume du Burundi (Usumbura · 1° Lug 1962)'
+          );
+        }
+        if (s >= 36 && isRuandaCol) {
+          return makeResult(
+            'BEL',
+            'Ruanda-Urundi (Amministrazione Fiduciaria Belga ONU — Rivoluzione Ruandese del Nov 1959 & Col. Logiest)',
+            "1–14 Novembre – 31 Dicembre 1959 (Ruanda-Urundi): dopo la morte del Mwami Mutara III (luglio) e la rivolta popolare hutu (Parmehutu) contro l'aristocrazia tutsi del Mwami Kigeli V (1–14 nov 1959), l'amministrazione belga dichiara lo stato d'emergenza militare (Col. Guy Logiest) e sostituisce i capi tutsi con autorità locali hutu.",
+            'Alleati',
+            'Territoire du Ruanda-Urundi (Tutelle ONU / Belgio · Col. Guy Logiest · Rivoluzione Nov 1959)'
+          );
+        }
         return makeResult('BEL', BEL_COL[cntr], undefined, s >= 6 ? 'Alleati' : 'Neutrale');
+      }
       if (HOL_COL[cntr]) {
         if (s >= 10 && s < 18 && (cntr === 'ID' || cntr === 'IDN')) {
           return makeResult(
@@ -18267,6 +23396,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
           );
         }
         return makeResult('POR', POR_COL[cntr]);
+      }
+      if (s >= 45 && (nid === 'NR_NAURU' || cntr === 'NR' || cntr === 'NRU')) {
+        return makeResult(
+          'NRU',
+          'Repubblica di Nauru (Indipendenza Sovrana — 31 Gennaio 1968 · Yaren · Pres. Hammer DeRoburt)',
+          "31 Gennaio – 31 Dicembre 1968 (Repubblica di Nauru): cessa l'amministrazione fiduciaria ONU dell'Australia e nasce la Repubblica di Nauru sotto il Presidente Hammer DeRoburt (`NRU_1968`).",
+          'Neutrale',
+          'Republic of Nauru — Pres. Hammer DeRoburt (Yaren · Indipendenza 31 Gen 1968 · NRU_1968)'
+        );
       }
       if (s >= 18 && (nid === 'NR_NAURU' || cntr === 'NR' || cntr === 'NRU')) {
         return makeResult(
@@ -18315,6 +23453,69 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         );
       }
       if (UK_COL[cntr]) {
+        if (s >= 47 && (nid === 'HIST_XX_TONGA' || cntr === 'TO' || cntr === 'TON' || nrm.includes('tonga'))) {
+          return makeResult(
+            'TON',
+            'Regno di Tonga (Indipendenza Sovrana — 4 Giugno 1970 · Re Tāufaʻāhau Tupou IV)',
+            "4 Giugno – 31 Dicembre 1970 (Regno di Tonga): cessa il protettorato britannico e Tonga torna monarchia pienamente sovrana nel Commonwealth (Nukuʻalofa · `TON_1970`).",
+            'Alleati',
+            'Kingdom of Tonga — Re Tāufaʻāhau Tupou IV (Nukuʻalofa · 4 Giu 1970)'
+          );
+        }
+        if (s >= 47 && (nid === 'HIST_XX_FIJI' || cntr === 'FJ' || cntr === 'FJI' || nrm.includes('fiji') || nrm.includes('figi'))) {
+          return makeResult(
+            'FJI',
+            'Figi — Dominion of Fiji (Indipendenza 10 Ottobre 1970 · PM Ratu Sir Kamisese Mara)',
+            "10 Ottobre – 31 Dicembre 1970 (Dominion of Fiji): indipendenza dal Regno Unito come Reame del Commonwealth e 127° membro ONU (Suva · `FJI_1970`).",
+            'Alleati',
+            'Dominion of Fiji — PM Ratu Sir Kamisese Mara (Suva · 10 Ott 1970)'
+          );
+        }
+        if (s >= 45 && (nid === 'MU_MAURITIUS' || cntr === 'MU' || cntr === 'MUS' || nrm.includes('mauritius'))) {
+          return makeResult(
+            'MUS',
+            'Mauritius (Indipendenza Sovrana — 12 Marzo 1968 · Port Louis · PM S. Ramgoolam)',
+            "12 Marzo – 31 Dicembre 1968 (Mauritius): indipendenza dal Regno Unito come Reame del Commonwealth (`MUS_1968`).",
+            'Alleati',
+            'Mauritius — PM Sir Seewoosagur Ramgoolam (Port Louis · 12 Mar 1968 · MUS_1968)'
+          );
+        }
+        if (s >= 45 && (nid === 'SZ_SWAZILAND' || cntr === 'SZ' || cntr === 'SWZ' || nrm.includes('swaziland'))) {
+          return makeResult(
+            'SWZ',
+            'Regno dello Swaziland (Indipendenza Sovrana — 6 Settembre 1968 · Mbabane · Re Sobhuza II)',
+            "6 Settembre – 31 Dicembre 1968 (Swaziland): indipendenza dal Regno Unito (`SWZ_1968`).",
+            'Neutrale',
+            'Kingdom of Swaziland — Re Sobhuza II (Mbabane · 6 Set 1968 · SWZ_1968)'
+          );
+        }
+        if (s >= 45 && (nid === 'MV_MALDIVE' || cntr === 'MV' || cntr === 'MDV' || nrm.includes('maldive'))) {
+          return makeResult(
+            'MDV',
+            'Repubblica delle Maldive (Proclamata l\'11 Novembre 1968 · 1° Pres. Ibrahim Nasir · RAF Gan UK fino al 1976)',
+            "11 Novembre – 31 Dicembre 1968 (Repubblica delle Maldive): abolito il Sultanato, nasce la Repubblica delle Maldive sotto il Pres. Ibrahim Nasir (`MDV_1965` confermata · RAF Gan UK fino al 1976).",
+            'Neutrale',
+            'Republic of Maldives — Presidente Ibrahim Nasir (Malé · Repubblica 11 Nov 1968 · RAF Gan UK)'
+          );
+        }
+        if (s >= 42 && (nid === 'MV_MALDIVE' || cntr === 'MV' || cntr === 'MDV' || nrm.includes('maldive'))) {
+          return makeResult(
+            'MDV',
+            'Sultanato delle Maldive (Indipendenza Sovrana — 26 Luglio 1965 · Base Aerea Britannica RAF Gan fino al 1976)',
+            "26 Luglio – 31 Dicembre 1965 (Sultanato delle Maldive): termina il protettorato britannico (1887) e nasce il Sultanato sovrano delle Maldive (Sultano Muhammad Fareed Didi · PM Ibrahim Nasir · Malé · 116° membro ONU); il Regno Unito conserva in affitto RAF Gan fino al 1976.",
+            'Neutrale',
+            'Sultanate of the Maldives — Sultano Muhammad Fareed Didi & PM Ibrahim Nasir (Malé · RAF Gan UK · Indip. 26 Lug 1965)'
+          );
+        }
+        if (s >= 41 && (cntr === 'MT' || cntr === 'MLT' || nrm.includes('malta'))) {
+          return makeResult(
+            'MLT',
+            'Stato di Malta (Indipendenza Sovrana — 21 Settembre 1964 · Reame del Commonwealth · Basi Difesa UK)',
+            "21 Settembre – 31 Dicembre 1964 (Stato di Malta): cessa la Colonia della Corona britannica e nasce lo Stato sovrano di Malta nel Commonwealth (La Valletta, PM George Borg Olivier, bandiera `MLT_1964` con George Cross); le basi militari britanniche restano sull'isola per l'accordo di difesa.",
+            'Alleati',
+            'State of Malta — PM George Borg Olivier (La Valletta · Basi UK · Indipendenza 21 Set 1964)'
+          );
+        }
         if (s >= 21 && (cntr === 'MM' || cntr === 'MMR' || nrm.includes('burma') || nrm.includes('birmania'))) {
           return makeResult(
             'BUR',
@@ -18322,6 +23523,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             'Il 4 gennaio 1948 la Birmania proclama la piena indipendenza dal Regno Unito come Repubblica sovrana al di fuori del Commonwealth sotto il Presidente Sao Shwe Thaik e il Primo Ministro U Nu; dalla primavera 1948 il governo affronta l\'insurrezione armata del Partito Comunista della Birmania (CPB) nelle province centrali e meridionali.',
             'Neutrale',
             'Union of Burma · Pyidaungzu Myanma Naingngandaw (Pres. Sao Shwe Thaik · PM U Nu)'
+          );
+        }
+        if (s >= 49 && (cntr === 'LK' || cntr === 'LKA' || nrm.includes('ceylon') || nrm.includes('sri lanka'))) {
+          return makeResult(
+            'CEY',
+            'Repubblica dello Sri Lanka (Costituzione Repubblicana 22 Mag 1972 · Bandiera LKA_1972)',
+            '22 Maggio – 31 Dicembre 1972 (Repubblica dello Sri Lanka): entra in vigore la nuova Costituzione repubblicana che abolisce lo status di Dominion dell\'ex Ceylon (Pres. William Gopallawa, PM Sirimavo Bandaranaike, capitale Colombo, membro del Commonwealth) adottando la bandiera LKA_1972 con le quattro foglie Bo.',
+            'Neutrale',
+            'Repubblica dello Sri Lanka — Pres. William Gopallawa · PM Sirimavo Bandaranaike (Colombo · 22 Mag 1972)'
           );
         }
         if (s >= 21 && (cntr === 'LK' || cntr === 'LKA' || nrm.includes('ceylon') || nrm.includes('sri lanka'))) {
@@ -18382,6 +23592,33 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             'Battaglia di Hong Kong (8-25 dicembre 1941): dopo 18 giorni di combattimenti nei Nuovi Territori, a Kowloon e sull\'isola di Hong Kong contro la 38ª Divisione giapponese, il Governatore Sir Mark Young si arrende nel "Black Christmas" del 25 dicembre 1941.',
             'Asse',
             'Dai Nippon Teikoku — Honkon Senryōchi Sōtokubu (Ten. Gen. Rensuke Isogai)'
+          );
+        }
+        if (s >= 40 && (cntr === 'BN' || cntr === 'BRN' || nrm.includes('brunei'))) {
+          return makeResult(
+            'UK',
+            'State of Brunei (Protettorato Britannico — Escluso dalla Malaysia 16 Set 1963)',
+            "16 Settembre – 31 Dicembre 1963 (Sultanato del Brunei): a differenza di Sarawak e Sabah che aderiscono alla Federazione della Malaysia il 16 settembre 1963, il Sultano Omar Ali Saifuddien III rifiuta l'adesione mantenendo il Brunei protettorato dell'Impero Britannico presidiato da truppe UK e Gurkha.",
+            'Alleati',
+            'British Protected State of Brunei (Protettorato UK — Escluso dalla Federazione della Malaysia 1963)'
+          );
+        }
+        if (s >= 39 && (cntr === 'BN' || cntr === 'BRN' || nrm.includes('brunei'))) {
+          return makeResult(
+            'UK',
+            'State of Brunei (Protettorato Britannico — Soppressione Rivolta del Brunei, 8–17 Dic 1962)',
+            "8–17 Dicembre – 31 Dicembre 1962 (Sultanato del Brunei): le truppe britanniche inviate da Singapore soffocano la rivolta del Brunei (TNKU / Azahari); il sultanato resta protettorato britannico separato (escluso dalla futura Malesia).",
+            'Alleati',
+            'British Protected State of Brunei (Post-Rivolta del Brunei Dic 1962 · UK)'
+          );
+        }
+        if (s >= 36 && (cntr === 'BN' || cntr === 'BRN' || nrm.includes('brunei'))) {
+          return makeResult(
+            'UK',
+            'State of Brunei (Protettorato Britannico — Costituzione del 29 Settembre 1959 & Nuovo Emblema)',
+            "29 Settembre – 31 Dicembre 1959 (Sultanato del Brunei): il Sultano Omar Ali Saifuddien III promulga la prima Costituzione scritta del Brunei (29 settembre 1959), istituendo il governo interno e adottando l'emblema di Stato rosso sulla bandiera nazionale (BRU_1959), mentre difesa ed esteri restano al Regno Unito.",
+            'Alleati',
+            'British Protected State of Brunei (Costituzione 29 Set 1959 · Sultano Omar Ali Saifuddien III · UK)'
           );
         }
         if (s >= 34 && (cntr === 'BN' || cntr === 'BRN' || nrm.includes('brunei'))) {
@@ -18528,7 +23765,18 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         !nrm.includes('aden') &&
         !nrm.includes('oman') &&
         !nrm.includes('muscat') &&
+        !nid.includes('OMAN') &&
+        !nrm.includes('dhofar') &&
+        !nid.includes('TRUCIAL') &&
+        nid !== 'HIST_XX_RAS_AL_KHAIMAH' &&
         !nrm.includes('trucial') &&
+        !nrm.includes('dubai') &&
+        !nrm.includes('sharjah') &&
+        !nrm.includes('ajman') &&
+        !nrm.includes('quwain') &&
+        !nrm.includes('fujairah') &&
+        !nrm.includes('khaimah') &&
+        !nrm.includes('abu_dhabi') &&
         !nrm.includes('emirates') &&
         !nrm.includes('qatar') &&
         !nrm.includes('bahrain') &&
@@ -18541,6 +23789,28 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         !nrm.includes('egypt')
       ) {
         return makeResult('SAU', getTop('SAU').name || rawName || 'Regno dell\'Arabia Saudita', 'Regno dell\'Arabia Saudita');
+      }
+
+      if (nid === 'HIST_XX_EQUATORIAL_GUINEA' || nrm.includes('equatorial guinea')) {
+        if (s >= 50) {
+          return makeResult(
+            'GNQ',
+            'Repubblica della Guinea Equatoriale (Regime Macías Nguema · Stemma PUNT GNQ_1973 dal 12 Lug 1973)',
+            "12 Luglio – 31 Dicembre 1973 (Repubblica della Guinea Equatoriale): il regime del Presidente a vita Francisco Macías Nguema (PUNT) adotta la nuova Costituzione autoritaria e la bandiera di regime con l'emblema di Nguema (GNQ_1973); Santa Isabel è ridenominata Malabo.",
+            'Neutrale',
+            'República de Guinea Ecuatorial — Pres. Francisco Macías Nguema (Malabo · Stemma PUNT 12 Lug 1973 · GNQ_1973)'
+          );
+        }
+        if (s >= 45) {
+          return makeResult(
+            'GNQ',
+            'Repubblica della Guinea Equatoriale (Indipendenza dalla Spagna — 12 Ott 1968 · Santa Isabel · Pres. Macías Nguema)',
+            "12 Ottobre – 31 Dicembre 1968 (Repubblica della Guinea Equatoriale): indipendenza dalla Spagna (`GNQ_1968`, 126° membro ONU dal 12 nov 1968).",
+            'Neutrale',
+            'República de Guinea Ecuatorial — Pres. Francisco Macías Nguema (12 Ott 1968 · GNQ_1968)'
+          );
+        }
+        return makeResult('SPA', 'Territorios Españoles del Golfo de Guinea (Santa Isabel / Bata)', 'Guinea Spagnola (Spagna)');
       }
 
       return makeResult('NEU', ITNAMES[cntr] || cntr);

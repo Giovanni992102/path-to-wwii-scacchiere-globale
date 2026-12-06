@@ -553,6 +553,52 @@ const IRAN_UK_SOUTH_ZONE = new Set([
 ]);
 
 function resolveIranMetaAtStep(meta: IranProvinceInfo, s: number): ResolvedTerritory {
+  if (s >= 42) {
+    const cleanAdmin = meta.id === 'IRN_BSH'
+      ? 'Ostān-e Būshehr (Porto di Bushehr & Terminale Petrolifero dell\'Isola di Kharg)'
+      : meta.adminTitle;
+    const isHoveyda = s >= 42; // Amir-Abbas Hoveyda PM dal 27 gennaio 1965
+    const yearTag = s >= 48 ? 'Dic 1971' : s >= 47 ? 'Dic 1970' : s >= 46 ? 'Dic 1969' : '1965–1968';
+    const noteBody = s >= 48
+      ? "30 Novembre – 31 Dicembre 1971 (Stato Imperiale dell'Iran): sotto lo Scià Mohammad Reza Pahlavi (celebrazioni di Persepoli ott 1971) e il PM Amir-Abbas Hoveyda, alla vigilia della nascita degli Emirati Arabi Uniti l'Iran assume il controllo militare delle isole strategiche di Abu Musa, Grande Tunb e Piccola Tunb nello Stretto di Hormuz (status disputato)."
+      : s >= 47
+      ? '31 Dicembre 1970 (Stato Imperiale dell\'Iran): sotto lo Scià Mohammad Reza Pahlavi e il Primo Ministro Amir-Abbas Hoveyda (in carica dal 1965), l\'Iran consolida le riforme della Rivoluzione Bianca, l\'espansione petrolifera nel Golfo Persico (terminale di Kharg e Abadan) e l\'allineamento difensivo CENTO in attesa della ritirata britannica dal Golfo nel 1971.'
+      : 'Stato Imperiale dell\'Iran (Rivoluzione Bianca — Scià Mohammad Reza Pahlavi & PM Amir-Abbas Hoveyda): consolidamento economico, modernizzazione infrastrutturale e cooperazione difensiva regionale nel quadro del CENTO.';
+    if (s >= 48 && (meta.id === 'IRN_HRZ' || meta.id === 'IRN_HOR')) {
+      return makeResult(
+        'IRN',
+        'Hormozgan & Isole Stretto di Hormuz (Occupazione Iraniana Abu Musa & Tunb — 30 Nov 1971 · Status Disputato)',
+        "30 Novembre – 31 Dicembre 1971 (Hormozgan / Stretto di Hormuz — Isole Abu Musa, Grande Tunb e Piccola Tunb): due giorni prima della fondazione degli EAU e subito dopo il ritiro militare britannico dal Golfo, reparti iraniani sbarcano occupando militarmente Abu Musa (contesa da Sharjah/EAU) e le isole Grande Tunb e Piccola Tunb (contese da Ras al-Khaimah), ponendo le tre isole sotto controllo effettivo iraniano con status internazionale disputato.",
+        'Alleati',
+        'Ostān-e Hormozgān · Isole Abu Musa, Grande & Piccola Tunb (Controllo Militare IRN 30 Nov 1971 · Disputato)'
+      );
+    }
+    if (meta.id === 'IRN_KHZ' || meta.id === 'IRN_KHU') {
+      return makeResult(
+        'IRN',
+        `Khuzestan / Abadan (Stato Imperiale dell'Iran — Petrolio & CENTO · ${yearTag})`,
+        `${noteBody} Settore petrolifero strategico di Abadan, Ahvaz e raffinerie sul Golfo Persico.`,
+        'Alleati',
+        `Ostān-e Khūzestān · Complesso Petrolifero di Abadan (Iran · Scià Pahlavi / PM Hoveyda · ${yearTag})`
+      );
+    }
+    if (meta.id === 'IRN_TEH') {
+      return makeResult(
+        'IRN',
+        `Tehran (Stato Imperiale dell'Iran — Scià Pahlavi & PM Amir-Abbas Hoveyda · ${yearTag})`,
+        noteBody,
+        'Alleati',
+        `Ostān-e Tehrān · Capitale Imperiale — Scià Mohammad Reza Pahlavi · PM Amir-Abbas Hoveyda (${yearTag})`
+      );
+    }
+    return makeResult(
+      'IRN',
+      `${meta.historicalName} (Stato Imperiale dell'Iran — ${yearTag})`,
+      `${meta.nutsName} · ${noteBody}`,
+      'Alleati',
+      `${cleanAdmin} — Scià Mohammad Reza Pahlavi · PM ${isHoveyda ? 'Amir-Abbas Hoveyda' : "Hossein Ala'"} (${yearTag})`
+    );
+  }
   if (s >= 32) {
     if (meta.id === 'IRN_KHZ' || meta.id === 'IRN_KHU') {
       return makeResult(

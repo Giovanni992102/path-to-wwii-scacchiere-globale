@@ -25,6 +25,8 @@ export const TopBar: React.FC<TopBarProps> = ({
   onExportMap,
 }) => {
   const step = STEPS[currentStep] || STEPS[0];
+  const firstYear = STEPS[0]?.d.trim().split(/\s+/).pop() || '1936';
+  const lastYear = STEPS[STEPS.length - 1]?.d.trim().split(/\s+/).pop() || '1966';
   const stepBattlesCount = HISTORICAL_BATTLES.filter((b) => b.step === currentStep).length;
   const activeOrgsCount = countActiveOrgsAtStep(currentStep);
 
@@ -34,11 +36,11 @@ export const TopBar: React.FC<TopBarProps> = ({
       <div className="tactical-panel pointer-events-auto px-4 py-2 flex flex-col justify-center shadow-2xl">
         <div className="flex items-center gap-3">
           <div className="font-oswald text-xl sm:text-2xl font-bold tracking-[3.5px] text-[#e6d9ae] uppercase leading-none drop-shadow-[0_2px_8px_#000]">
-            PATH TO WWII
+            SCACCHIERE GLOBALE
           </div>
           <span className="hidden sm:inline-block h-3.5 w-[1px] bg-[#6a5a2f]" />
-          <div className="hidden sm:block text-[11.5px] tracking-[2px] text-[#8b9298] uppercase font-semibold">
-            Scacchiere Globale · 1936–1951
+          <div className="hidden sm:block text-[11.5px] tracking-[2px] text-[#a5aeb5] uppercase font-semibold">
+            Atlante Geopolitico · {firstYear}–{lastYear}
           </div>
         </div>
       </div>

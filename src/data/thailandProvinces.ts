@@ -333,6 +333,39 @@ export function resolveThailandProvince(ft: any, s: number): ResolvedTerritory |
     );
   }
 
+  // Step 50: Rivolta Studentesca del 14-16 Ottobre 1973 & Governo Civile di Sanya Dharmasakti
+  if (s >= 50) {
+    return makeResult(
+      'SIA',
+      `${meta.name} — Regno di Thailandia (Rivolta Studentesca 14–16 Ott 1973 · Governo Civile Sanya Dharmasakti)`,
+      `${meta.name} (${meta.role}) · 14–16 Ottobre – 31 Dicembre 1973: l'imponente sollevazione studentesca e popolare a Bangkok costringe alle dimissioni e all'esilio il Maresciallo Thanom Kittikachorn; Re Bhumibol Adulyadej (Rama IX) nomina Primo Ministro il rettore civile Sanya Dharmasakti aprendo la transizione democratica thailandese (1973–1976).`,
+      'Alleati',
+      'Ratcha-anachak Thai — Governo Civile PM Sanya Dharmasakti (Re Rama IX · Post-Rivolta Ott 1973)'
+    );
+  }
+
+  // Step 48: Auto-golpe militare del Maresciallo Thanom Kittikachorn (17 Novembre 1971)
+  if (s >= 48) {
+    return makeResult(
+      'SIA',
+      `${meta.name} — Regno di Thailandia (Auto-Golpe Maresciallo Thanom Kittikachorn · 17 Novembre 1971)`,
+      `${meta.name} (${meta.role}) · 17 Novembre – 31 Dicembre 1971: il Maresciallo di Campo Thanom Kittikachorn attua un auto-golpe militare sciogliendo il Parlamento, sospendendo la Costituzione del 1968 e assumendo pieni poteri tramite il Consiglio Esecutivo Nazionale sotto Re Bhumibol Adulyadej (Rama IX) in stretto allineamento con Stati Uniti e SEATO.`,
+      'Alleati',
+      'Ratcha-anachak Thai — Consiglio Esecutivo Nazionale (Mar. Thanom Kittikachorn · Auto-Golpe 17 Nov 1971)'
+    );
+  }
+
+  // Step 35: Auto-golpe militare del Maresciallo Sarit Thanarat (20 Ottobre 1958)
+  if (s >= 35) {
+    return makeResult(
+      'SIA',
+      `${meta.name} — Regno di Thailandia (Regime Militare del Maresciallo Sarit Thanarat · 20 Ottobre 1958)`,
+      `${meta.name} (${meta.role}) · 20 Ottobre – 31 Dicembre 1958: il Maresciallo di Campo Sarit Thanarat attua un auto-golpe militare abolendo la Costituzione, sciogliendo il Parlamento e imponendo la legge marziale tramite il Consiglio Rivoluzionario sotto Re Bhumibol Adulyadej (Rama IX) in stretto allineamento alla SEATO.`,
+      'Alleati',
+      'Ratcha-anachak Thai — Consiglio Rivoluzionario (Mar. Sarit Thanarat dal 20 Ott 1958 · SEATO)'
+    );
+  }
+
   // Steps 20–22: Golpe dell'8 Nov 1947 & Ritorno di Phibunsongkhram (Apr–Dic 1948)
   const postLabel =
     s === 20

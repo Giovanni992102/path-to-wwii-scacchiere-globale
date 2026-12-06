@@ -176,6 +176,8 @@ RESOLVER_REGISTRY['HR_HIST_BUIE'] = (s) => resolveBuieZoneB(s);
  * In ambiente browser esegue una fetch asincrona con supporto al reporting di avanzamento.
  * In ambiente Node.js legge direttamente dal filesystem.
  */
+declare const __APP_BUILD_ID__: string | undefined;
+
 export async function loadUnifiedGeoDatabase(
   onProgress?: (percent: number) => void
 ): Promise<UnifiedGeoDatabaseResult> {
@@ -184,13 +186,59 @@ export async function loadUnifiedGeoDatabase(
   // Ambiente browser
   if (typeof window !== 'undefined' && typeof fetch === 'function') {
     if (onProgress) onProgress(10);
-    const res = await fetch(`/data/world_historical_1938_unified.json?v=${Date.now()}`);
+    const buildTag = typeof __APP_BUILD_ID__ !== 'undefined' ? `?v=${__APP_BUILD_ID__}` : '';
+    const res = await fetch(`./data/world_historical_1938_unified.json${buildTag}`, { cache: 'no-store' });
     if (!res.ok) {
       throw new Error(`Impossibile caricare il database unificato: HTTP ${res.status}`);
     }
-    if (onProgress) onProgress(50);
-    raw = await res.json();
-    if (onProgress) onProgress(80);
+    if (res.body && typeof res.body.getReader === 'function') {
+      const contentLengthHeader = res.headers.get('content-length');
+      const totalBytes = contentLengthHeader ? Number(contentLengthHeader) : 54570000;
+      const reader = res.body.getReader();
+      const chunks: Uint8Array[] = [];
+      let receivedBytes = 0;
+      let lastPct = 10;
+      let lastYield = typeof performance !== 'undefined' ? performance.now() : Date.now();
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (value) {
+          chunks.push(value);
+          receivedBytes += value.byteLength;
+          if (onProgress && totalBytes > 0) {
+            const dlPct = Math.min(72, 10 + Math.round((receivedBytes / totalBytes) * 62));
+            if (dlPct > lastPct) {
+              lastPct = dlPct;
+              onProgress(dlPct);
+            }
+          }
+          const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+          if (now - lastYield > 32) {
+            await new Promise((r) => setTimeout(r, 0));
+            lastYield = typeof performance !== 'undefined' ? performance.now() : Date.now();
+          }
+        }
+      }
+
+      if (onProgress) onProgress(75);
+      await new Promise((r) => setTimeout(r, 0));
+
+      const merged = new Uint8Array(receivedBytes);
+      let offset = 0;
+      for (const chunk of chunks) {
+        merged.set(chunk, offset);
+        offset += chunk.byteLength;
+      }
+      const jsonText = new TextDecoder('utf-8').decode(merged);
+      if (onProgress) onProgress(82);
+      raw = JSON.parse(jsonText);
+      if (onProgress) onProgress(90);
+    } else {
+      if (onProgress) onProgress(50);
+      raw = await res.json();
+      if (onProgress) onProgress(90);
+    }
   }
   // Ambiente Node.js (test suites e build scripts)
   else {
@@ -211,11 +259,15 @@ export async function loadUnifiedGeoDatabase(
   for (let i = 0; i < features.length; i++) {
     const f = features[i];
     const p = f.properties || (f.properties = {});
-    // Zero overlap: escludi entità duplicate/ridondanti (Libia unificata, frammenti e duplicati HB nel Golfo Persico coperti da Muscat & Oman / Qatar / Trucial States)
+    // Zero overlap: escludi entità duplicate/ridondanti (Libia unificata, frammenti, duplicati HB nel Golfo Persico e vecchi sottostati sovrapposti all'Arabia Saudita unificata)
     if (
       f?.id === 'HB_LIBYA' ||
       f?.id === 'HB_FRAG_Denmark' ||
       f?.id === 'HB_FRAG_Norway' ||
+      f?.id === 'HIST_XX_SAUDI_ARABIA_NORTHERN_BORDERS_AL_JAWF' ||
+      f?.id === 'HIST_XX_EMIRATE_OF_BIN_SHAL_AN' ||
+      f?.id === 'HIST_XX_HEJAZ' ||
+      f?.id === 'HIST_XX_HAIL' ||
       (p.NAME === 'Oman (British Raj)' && p.SUBJECTO === 'United Kingdom') ||
       (p.NAME === 'India' && p.SUBJECTO === 'India' && p.PARTOF === 'India') ||
       (p.NAME === 'Qatar' && p.SUBJECTO === 'Qatar') ||

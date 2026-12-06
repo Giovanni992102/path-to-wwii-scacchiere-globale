@@ -19,6 +19,7 @@ export interface OrgMemberEntry {
   role: MemberRole;
   joinStep: number;
   leaveStep?: number; // primo step in cui lo Stato non è più membro attivo (es. uscita/annessione/espulsione)
+  rejoinStep?: number; // eventuale step di rientro successivo a leaveStep (es. Indonesia all'ONU nel 1966)
   exitReason?: string;
   exitType?: 'Uscito' | 'Espulso' | 'Sospeso / Occupato';
 }
@@ -83,6 +84,8 @@ const OWNER_ALIAS_MAP: Record<string, string> = {
   KHM: 'CAM',
   VNM: 'VIE',
   ROK: 'KOR',
+  RAU: 'UAR',
+  GIN: 'GUI',
 };
 
 export function normalizeOwnerForOrg(code: string): string {
@@ -157,7 +160,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 19,
-        toStep: 34,
+        toStep: 50,
         status: 'dissolved',
         statusLabel: 'Sciolta (Apr 1946)',
         phaseTitle: 'Ultima Assemblea di Ginevra & Passaggio dei Mandati all’ONU',
@@ -357,6 +360,150 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
         summary:
           'Nel 1957 le Nazioni Unite salgono a 82 membri con l’ingresso del Ghana (`GHA`, 8 marzo, due giorni dopo l’indipendenza) e della Federazione della Malesia (`MAL`, 17 settembre). Sotto il Segretario Generale Dag Hammarskjöld (rieletto nel set 1957), l’UNEF presidia il ritiro israeliano da Gaza e dal Sinai (marzo 1957) e garantisce lo Stretto di Tiran mentre il Canale di Suez riapre in aprile.',
       },
+      {
+        fromStep: 35,
+        toStep: 35,
+        status: 'active',
+        statusLabel: 'Attiva · 82 Stati (RAU Unificata & Ingresso Guinea 12 Dic 1958)',
+        phaseTitle: 'Seggio Unificato della RAU (Feb 1958), Missione UNOGIL in Libano & Ammissione della Guinea (12 Dic 1958)',
+        summary:
+          'Nel 1958 Egitto (`EGY`) e Siria (`SYR`) fondono i due seggi nell’unico seggio della Repubblica Araba Unita (`UAR`, dal feb 1958) e il 12 dicembre 1958 la neo-indipendente Repubblica di Guinea (`GUI`) entra all’ONU quale 82° Stato membro. Sotto Dag Hammarskjöld l’ONU schiera la missione d’osservazione UNOGIL nella crisi del Libano mentre l’UNEF prosegue il presidio su Gaza e Sharm el-Sheikh.',
+      },
+      {
+        fromStep: 36,
+        toStep: 36,
+        status: 'active',
+        statusLabel: 'Attiva · 82 Stati · Trattato Antartico (1° Dic 1959)',
+        phaseTitle: 'Risoluzioni su Tibet e Laos · Firma del Trattato Antartico a Washington (1° Dicembre 1959)',
+        summary:
+          'Al 31 dicembre 1959 le Nazioni Unite mantengono 82 Stati membri sotto il Segretario Generale Dag Hammarskjöld (precedendo l’ondata delle ammissioni africane dell’autunno 1960). L’Assemblea approva la Risoluzione 1353 sul Tibet e il Consiglio di Sicurezza avvia una sottocommissione sul Laos (set 1959), mentre il 1° dicembre 1959 dodici Paesi firmano a Washington il Trattato Antartico congelando tutte le rivendicazioni territoriali sull’Antartide per scopi scientifici pacifici (in vigore dal giugno 1961).',
+      },
+      {
+        fromStep: 37,
+        toStep: 37,
+        status: 'active',
+        statusLabel: 'Attiva · 99 Stati (+17 nel 1960) · Caschi Blu ONUC & Ris. 1514',
+        phaseTitle: 'L’Anno dell’Africa all’ONU (+17 Membri, 99 Totali) · Forza ONUC in Congo & Risoluzione 1514 sulla Decolonizzazione',
+        summary:
+          'Nell’autunno 1960 le Nazioni Unite salgono a 99 membri con l’ammissione di sedici nuovi Stati africani (CMR, TOG, MDG, COD, SOM, BEN, NER, HVO, CIV, TCD, CAF, COG, GAB il 20 set; SEN e MLI il 28 set; NGA 99° il 7 ott) più la Repubblica di Cipro (CYP, 20 set; Mauritania rinviata dal veto sovietico al 1961). In luglio il Consiglio di Sicurezza autorizza la missione militare ONUC nella Crisi del Congo, mentre il 14 dicembre 1960 l’Assemblea Generale approva la storica Risoluzione 1514 (XV) sull’indipendenza dei popoli coloniali.',
+      },
+      {
+        fromStep: 38,
+        toStep: 38,
+        status: 'active',
+        statusLabel: 'Attiva · 104 Stati (+SLE, MNG, MRT, TGN & Seggio Siria) · U Thant Segr. Gen.',
+        phaseTitle: '104 Membri ONU (Sierra Leone, Mongolia, Mauritania, Tanganica & Ripristino Siria) · Crisi Katanga ONUC & Morte Hammarskjöld',
+        summary:
+          'Nel 1961 l’ONU raggiunge 104 Stati membri con l’ammissione di Sierra Leone (`SLE`, 27 set), Mongolia (`MON`, 27 ott), Mauritania (`MRT`, 27 ott) e Tanganica (`TGN`, 14 dic), oltre al ripristino del seggio sovrano della Repubblica Araba Siriana (`SYR`, 13 ott) dopo la secessione dalla RAU (il Kuwait `KWT` è bloccato dal veto sovietico di nov 1961). Dopo la morte di Dag Hammarskjöld a Ndola (18 set), il birmano U Thant assume la guida del Segretariato (3 nov) mentre i Caschi Blu ONUC conducono Morthor e Unokat in Katanga.',
+      },
+      {
+        fromStep: 39,
+        toStep: 39,
+        status: 'active',
+        statusLabel: 'Attiva · 110 Stati (+RWA, BDI, JAM, TTO, DZA, UGA · UNTEA)',
+        phaseTitle: '110 Membri ONU · Ammissione di 6 Nuovi Stati (Escl. WSM), Seggio Yemen `YAR`, UNTEA in Papua & Op. Grand Slam in Katanga',
+        summary:
+          'Nel 1962 l’Assemblea Generale ammette Ruanda (`RWA`, 18 set), Burundi (`BDI`, 18 set), Giamaica (`JAM`, 18 set), Trinidad e Tobago (`TTO`, 18 set), Algeria (`DZA`, 8 ott) e Uganda (`UGA`, 25 ott) portando l’ONU a 110 membri (le Samoa Occidentali `WSM` scelgono di non aderire nel 1962); il 20 dicembre il seggio yemenita passa alla Repubblica Araba dello Yemen (`YAR`). L’ONU assume l’amministrazione diretta `UNTEA` della Nuova Guinea Occidentale (1° ott), media nella Crisi di Cuba, conferma U Thant Segretario Generale (30 nov) e lancia l’Operazione Grand Slam in Katanga (28 dic).',
+      },
+      {
+        fromStep: 40,
+        toStep: 40,
+        status: 'active',
+        statusLabel: 'Attiva · 113 Stati (+Kuwait, Zanzibar, Kenya · Fine UNTEA & Katanga)',
+        phaseTitle: '113 Membri ONU · Ingresso Kuwait (14 Mag), Zanzibar & Kenya (16 Dic) · Trasferimento UNTEA all’Indonesia (1° Mag 1963)',
+        summary:
+          'Nel 1963 l’ONU raggiunge 113 membri ammettendo il Kuwait (`KWT`, 14 mag — 111°), il Sultanato di Zanzibar (`ZAN`, 16 dic — 112°) e il Kenya (`KEN`, 16 dic — 113°), mentre la Malesia succede come Federazione della Malaysia (`MAL`, 16 set). L’ONUC riceve la resa del Katanga a Kolwezi (gen 1963) e il 1° maggio 1963 cessa l’amministrazione transitoria `UNTEA` trasferendo l’Irian Barat all’Indonesia.',
+      },
+      {
+        fromStep: 41,
+        toStep: 41,
+        status: 'active',
+        statusLabel: 'Attiva · 115 Stati (+Malawi, Malta, Zambia · Unione Tanzania · UNFICYP)',
+        phaseTitle: '115 Membri ONU · Unione Tanganica–Zanzibar -> Tanzania (`TZA`) · Ingresso `MWI`, `MLT`, `ZMB` (1° Dic) · Missione UNFICYP Cipro',
+        summary:
+          'Nel 1964 l’ONU istituisce la missione UNFICYP a Cipro (Ris. 186, 4 mar 1964), conclude la missione ONUC in Congo (30 giu), unifica i seggi di Tanganica (`TGN`) e Zanzibar (`ZAN`) nella Repubblica Unita di Tanzania (`TZA`, ott 1964) e il 1° dicembre 1964 ammette simultaneamente Malawi (`MWI`), Stato di Malta (`MLT`) e Zambia (`ZMB`), raggiungendo 115 Stati membri (pre-ritiro indonesiano di gen 1965).',
+      },
+      {
+        fromStep: 42,
+        toStep: 42,
+        status: 'active',
+        statusLabel: 'Attiva · 117 Stati (Ritiro Indonesia Gen · +Gambia, Maldive & Singapore Set 1965)',
+        phaseTitle: '117 Membri ONU · Ritiro Storico dell’Indonesia (Gen) · Ingresso `GMB`, `MDV`, `SGP` (21 Set) · Ris. 211 (Indo-Pak) & 216/217 (Rhodesia)',
+        summary:
+          'Nel gennaio 1965 l’Indonesia di Sukarno compie il primo ritiro della storia dall’ONU per protesta contro il seggio della Malaysia al CdS; il 21 settembre 1965 l’Assemblea Generale ammette The Gambia (`GMB`), Maldive (`MDV`) e Singapore (`SGP`), portando i membri a 117. Il CdS approva le Risoluzioni 211 (cessate il fuoco Seconda Guerra Indo-Pakistana, 20 set) e 216/217 (condanna e sanzioni contro l’UDI della Rhodesia, nov 1965).',
+      },
+      {
+        fromStep: 43,
+        toStep: 43,
+        status: 'active',
+        statusLabel: 'Attiva · 122 Stati (Rientro Indonesia 28 Set · +GUY, BWA, LSO, BRB · Ris. AG 2145 & CdS 232)',
+        phaseTitle: '122 Membri ONU · Rientro Indonesia (28 Set) · Ingresso `GUY`, `BWA`, `LSO`, `BRB` · Revoca Mandato SWA (Ris. 2145) & Sanzioni Rhodesia (Ris. 232)',
+        summary:
+          'Nel 1966 le Nazioni Unite salgono a 122 Stati membri: dopo la svolta *Supersemar* e la fine della *Konfrontasi*, il 28 settembre 1966 l’Indonesia (`IDN`) rientra ufficialmente all’ONU, mentre l’Assemblea Generale ammette Guyana (`GUY`, 20 set), Botswana (`BWA`, 17 ott), Lesotho (`LSO`, 17 ott) e Barbados (`BRB`, 9 dic). Il 27 ottobre l’Assemblea revoca il Mandato del Sudafrica sull’Africa del Sud-Ovest/Namibia (Risoluzione 2145) e il 16 dicembre il CdS impone sanzioni obbligatorie contro la Rhodesia (Risoluzione 232).',
+      },
+      {
+        fromStep: 44,
+        toStep: 44,
+        status: 'active',
+        statusLabel: 'Attiva · 123 Stati (+Yemen del Sud `YMD` 14 Dic · Ris. CdS 242 Medio Oriente · UNFICYP)',
+        phaseTitle: '123 Membri ONU · Risoluzione CdS 242 (22 Nov) · Ingresso Yemen del Sud (`YMD`, 14 Dic 1967)',
+        summary:
+          'Nel 1967 il Consiglio di Sicurezza dell’ONU approva all’unanimità la storica Risoluzione 242 (22 nov 1967) dopo la Guerra dei Sei Giorni (ritiro UNEF dal Sinai/Gaza a maggio e linee armistiziali sostituite dall’occupazione israeliana), rinnova UNFICYP a Cipro dopo la crisi di Kophinou (nov) e il 14 dicembre 1967 ammette lo Yemen del Sud (`YMD`) come 123° Stato membro.',
+      },
+      {
+        fromStep: 45,
+        toStep: 45,
+        status: 'active',
+        statusLabel: 'Attiva · 126 Stati (+Mauritius, +Swaziland, +Guinea Eq. · Ris. 253 Rhodesia & TNP)',
+        phaseTitle: '126 Membri ONU (+`MUS`, +`SWZ`, +`GNQ` · Nauru non membro) · TNP (1° Lug) & Ris. CdS 253 (29 Mag 1968)',
+        summary:
+          'Nel 1968 le Nazioni Unite salgono a 126 Stati membri con l’ammissione di Mauritius (`MUS`, 24 apr), Swaziland (`SWZ`, 24 set) e Guinea Equatoriale (`GNQ`, 12 nov), mentre la Repubblica di Nauru (`NRU`, indipendente il 31 gen 1968) sceglie lo status speciale di non membro. Il 29 maggio la Risoluzione CdS 253 impone sanzioni economiche totali alla Rhodesia; il 1° luglio viene aperto alla firma il Trattato di Non Proliferazione Nucleare (TNP).',
+      },
+      {
+        fromStep: 46,
+        toStep: 46,
+        status: 'active',
+        statusLabel: 'Attiva · 126 Stati (Nessun Nuovo Ingresso 1969 · Ris. UNGA 2504 Irian Barat)',
+        phaseTitle: '126 Membri ONU Invariati (Pausa 1969) · Risoluzione UNGA 2504 Irian Barat (19 Nov 1969)',
+        summary:
+          'Nel 1969 nessun nuovo Stato sovrano raggiunge l’indipendenza né entra alle Nazioni Unite (stabilità a 126 membri). Il 19 novembre 1969 l’Assemblea Generale approva la Risoluzione 2504 prendendo atto del plebiscito PEPERA e perfezionando l’annessione indonesiana dell’Irian Barat (IDN), mentre la Spagna retrocede Ifni al Marocco (MAR, 30 giu) in linea con la Risoluzione 2072.',
+      },
+      {
+        fromStep: 47,
+        toStep: 47,
+        status: 'active',
+        statusLabel: 'Attiva · 127 Stati (+Figi FJI 13 Ott · Tonga & Oman Non Membri · Seggio Cina ancora CHI)',
+        phaseTitle: '127 Membri ONU (+FJI 13 Ott 1970) · Cessate il Fuoco Piano Rogers · Seggio Cina ancora Repubblica di Cina (CHI)',
+        summary:
+          'Nel 1970 le Nazioni Unite salgono a 127 Stati membri con la sola ammissione delle Figi (FJI, 13 ott), mentre Tonga (TON, indipendente il 4 giu) e il riformato Sultanato dell’Oman (OMN, golpe di Qaboos il 23 lug) restano non membri nel 1970 (Oman entrerà nel 1971). Guyana e Gambia rimangono membri come repubbliche, e la Repubblica di Cina (CHI) conserva il seggio permanente sino a fine 1970.',
+      },
+      {
+        fromStep: 48,
+        toStep: 48,
+        status: 'active',
+        statusLabel: 'Attiva · 132 Stati (Ris. 2758: RPC P5 · +BHU, +BHR, +QAT, +OMN, +ARE · BGD Non Ancora Membro)',
+        phaseTitle: 'Risoluzione AG 2758 (25 Ott 1971: RPC subentra alla ROC nel P5) & 132 Membri ONU (+5 Ammissioni)',
+        summary:
+          'Il 25 ottobre 1971 l’Assemblea Generale approva la Risoluzione 2758 (76 sì, 35 no, 17 astenuti): la Repubblica Popolare Cinese (CCP_CHI) subentra alla Repubblica di Cina (CHI) come unico rappresentante della Cina all’ONU e membro permanente P5. Entrano nel 1971 Bhutan (BHU, 21 set), Bahrein (BHR, 21 set), Qatar (QAT, 21 set), Oman (OMN, 7 ott) ed Emirati Arabi Uniti (ARE, 9 dic), portando i membri a 132. Ridenominati Repubblica Araba d’Egitto (EGY) e Repubblica dello Zaire (ZAI); il neo-indipendente Bangladesh (BGD) non è ancora membro ONU al 31 dicembre 1971 (entrerà nel 1974).',
+      },
+      {
+        fromStep: 49,
+        toStep: 49,
+        status: 'active',
+        statusLabel: 'Attiva · 132 Stati (Nessuna Nuova Ammissione 1972 · RPC P5 · BGD, BRD & DDR Non Ancora Membri)',
+        phaseTitle: '132 Membri ONU (Stasi 1972) · Comunicato di Shanghai (Feb) & Grundlagenvertrag BRD–DDR (21 Dic 1972)',
+        summary:
+          'Nel 1972 non viene ammesso alcuno Stato sovrano alle Nazioni Unite (132 membri invariati): Ceylon diviene Repubblica dello Sri Lanka (22 mag), il Camerun diviene repubblica unitaria (2 giu) e Ras al-Khaimah confluisce negli Emirati Arabi Uniti (10 feb). La visita di Richard Nixon a Pechino (feb) e il Trattato Fondamentale tra RFT e RDT (21 dic) aprono il percorso verso l’ingresso simultaneo delle due Germanie (set 1973); Bangladesh (BGD), RFT e RDT restano non membri ONU al 31 dicembre 1972.',
+      },
+      {
+        fromStep: 50,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 135 Stati (+BRD, +DDR, +BHS 18 Set 1973 · UNEF II Kippur · GNB & BGD Non Ancora Membri)',
+        phaseTitle: 'Ammissione Simultanea di RFT, RDT & Bahamas (18 Set 1973 · 135 Membri) & Forza UNEF II nel Sinai',
+        summary:
+          'Il 18 settembre 1973 l’Assemblea Generale ammette simultaneamente Repubblica Federale Tedesca (BRD), Repubblica Democratica Tedesca (DDR) e Commonwealth delle Bahamas (BHS), portando i membri ONU a 135. Durante la Guerra del Kippur il Consiglio di Sicurezza approva le Risoluzioni 338, 339 e 340 istituendo i Caschi Blu UNEF II tra Egitto e Israele (25 ott); Guinea-Bissau (GNB, UDI del 24 set) e Bangladesh (BGD, veto cinese fino al 1974) non sono ancora membri ONU al 31 dicembre 1973.',
+      },
     ],
     milestones: [
       { step: 10, dateLabel: '1° Gen 1942', title: 'Dichiarazione delle Nazioni Unite', detail: '26 nazioni alleate firmano a Washington la Carta dell’alleanza contro il Patto Tripartito.' },
@@ -372,12 +519,17 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 32, dateLabel: '14 Dic 1955', title: 'Package Deal — Ammissione in Blocco di 16 Stati', detail: 'Ammessi simultaneamente ALB, AUS, BUL, CAM, CEY, FIN, HUN, IRE, ITA, JOR, LAO, LBY, NEP, POR, ROM, SPA (Risoluzione 995).' },
       { step: 33, dateLabel: 'Nov – 18 Dic 1956', title: 'Creazione Caschi Blu UNEF · Ingresso SUD, MAR, TUN e Giappone (80 Membri)', detail: 'Sessione speciale su Suez e Ungheria; prima forza di pace UNEF in Egitto (Risoluzione 1000) e ingresso all’ONU di SUD, MAR, TUN (12 nov) e JAP (18 dic).' },
       { step: 34, dateLabel: '6 Mar – 17 Set 1957', title: 'Dispiegamento UNEF a Gaza/Tiran · Ingresso di Ghana (81°) e Malesia (82°)', detail: 'UNEF subentra al ritiro israeliano da Gaza e Sharm el-Sheikh (marzo 1957); ammessi Ghana (8 mar) e Federazione della Malesia (17 set).' },
+      { step: 35, dateLabel: '22 Feb & 12 Dic 1958', title: 'Seggio Unificato RAU (UAR) & Ammissione della Guinea (GUI)', detail: 'Egitto e Siria si fondono in un solo seggio (UAR); il 12 dicembre 1958 entra la Repubblica di Guinea mantenendo a 82 il numero degli Stati membri.' },
+      { step: 36, dateLabel: '21 Ott & 1° Dic 1959', title: 'Ris. 1353 sul Tibet & Trattato Antartico di Washington', detail: 'L’ONU discute le crisi di Tibet e Laos mentre il 1° dicembre 1959 dodici Paesi firmano il Trattato Antartico congelando ogni rivendicazione territoriale sull’Antartide.' },
+      { step: 42, dateLabel: '20 Gen & 21 Set – Nov 1965', title: 'Ritiro Indonesia · +GMB, MDV, SGP (117) · Ris. 211 & 216/217', detail: 'L’Indonesia esce temporaneamente dall’ONU; ammessi Gambia, Maldive e Singapore; risoluzioni CdS su Kashmir/Punjab e Rhodesia UDI.' },
+      { step: 44, dateLabel: '22 Nov & 14 Dic 1967', title: 'Risoluzione CdS 242 & Ammissione `YMD` (123 Membri)', detail: 'Formula «terra in cambio di pace» dopo la Guerra dei Sei Giorni; ammesso lo Yemen del Sud (123° membro).' },
+      { step: 48, dateLabel: '21 Set – 9 Dic 1971', title: 'Risoluzione AG 2758 (Seggio P5 alla RPC) & 132 Membri ONU', detail: 'La Repubblica Popolare Cinese (CCP_CHI) sostituisce la ROC (CHI) all\'ONU e al Consiglio di Sicurezza (25 ott); entrano Bhutan, Bahrein, Qatar, Oman ed EAU.' },
     ],
     members: [
       { code: 'USA', role: 'P5 · Veto', joinStep: 10 },
       { code: 'UK', role: 'P5 · Veto', joinStep: 10 },
       { code: 'SOV', role: 'P5 · Veto', joinStep: 10 },
-      { code: 'CHI', label: 'Rep. di Cina (ROC)', role: 'P5 · Veto', joinStep: 10 },
+      { code: 'CHI', label: 'Rep. di Cina (ROC)', role: 'P5 · Veto', joinStep: 10, leaveStep: 48, exitType: 'Espulso', exitReason: 'Risoluzione AG ONU 2758 (25 ott 1971): la Repubblica Popolare Cinese (CCP_CHI) subentra come unico rappresentante della Cina e P5' },
       { code: 'FRA', role: 'P5 · Veto', joinStep: 14 },
       { code: 'CAN', role: 'Fondatore', joinStep: 10 },
       { code: 'AST', role: 'Fondatore', joinStep: 10 },
@@ -403,11 +555,11 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'PRU', role: 'Fondatore', joinStep: 17 },
       { code: 'VEN', role: 'Fondatore', joinStep: 17 },
       { code: 'CUB', role: 'Fondatore', joinStep: 10 },
-      { code: 'EGY', role: 'Fondatore', joinStep: 17 },
+      { code: 'EGY', role: 'Fondatore', joinStep: 17, leaveStep: 35, rejoinStep: 48, exitReason: 'Unificazione nella Repubblica Araba Unita (RAU, 22 feb 1958) · Ripristino denominazione Repubblica Araba d\'Egitto (2 set 1971)' },
       { code: 'IRQ', role: 'Fondatore', joinStep: 12 },
       { code: 'IRN', role: 'Fondatore', joinStep: 13 },
       { code: 'SAU', role: 'Fondatore', joinStep: 17 },
-      { code: 'SYR', role: 'Fondatore', joinStep: 18 },
+      { code: 'SYR', role: 'Fondatore', joinStep: 18, leaveStep: 35, exitReason: 'Unificazione nella Repubblica Araba Unita (RAU, 22 feb 1958)' },
       { code: 'LEB', role: 'Fondatore', joinStep: 18 },
       { code: 'ETH', role: 'Fondatore', joinStep: 12 },
       { code: 'LBR', role: 'Fondatore', joinStep: 14 },
@@ -417,10 +569,10 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'SWE', role: 'Membro', joinStep: 19 },
       { code: 'SIA', label: 'Thailandia', role: 'Membro', joinStep: 19 },
       { code: 'PAK', role: 'Membro', joinStep: 19 },
-      { code: 'YEM', role: 'Membro', joinStep: 19 },
+      { code: 'YEM', role: 'Membro', joinStep: 19, leaveStep: 39, exitReason: 'Sostituito dal seggio della Repubblica Araba dello Yemen (YAR, Risoluzione AG ONU 20 dic 1962)' },
       { code: 'BUR', role: 'Membro', joinStep: 21 },
       { code: 'ISR', role: 'Membro', joinStep: 23 },
-      { code: 'IDN', role: 'Membro', joinStep: 26 },
+      { code: 'IDN', role: 'Membro', joinStep: 26, leaveStep: 42, rejoinStep: 43, exitType: 'Uscito', exitReason: 'Ritiro unilaterale dell’Indonesia di Sukarno (20 Gennaio 1965) · Rientro formale il 28 Settembre 1966' },
       { code: 'ALB', label: 'Albania', role: 'Membro', joinStep: 32 },
       { code: 'AUS', label: 'Austria', role: 'Membro', joinStep: 32 },
       { code: 'BUL', label: 'Bulgaria', role: 'Membro', joinStep: 32 },
@@ -443,6 +595,66 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'JAP', label: 'Giappone', role: 'Membro', joinStep: 33 },
       { code: 'GHA', label: 'Ghana', role: 'Membro', joinStep: 34 },
       { code: 'MAL', label: 'Federazione della Malesia', role: 'Membro', joinStep: 34 },
+      { code: 'UAR', label: 'Repubblica Araba Unita (RAU)', role: 'Membro', joinStep: 35, leaveStep: 48 },
+      { code: 'GUI', label: 'Guinea', role: 'Membro', joinStep: 35 },
+      { code: 'CMR', label: 'Camerun', role: 'Membro', joinStep: 37 },
+      { code: 'TOG', label: 'Togo', role: 'Membro', joinStep: 37 },
+      { code: 'MDG', label: 'Madagascar', role: 'Membro', joinStep: 37 },
+      { code: 'SOM', label: 'Repubblica Somala', role: 'Membro', joinStep: 37 },
+      { code: 'COD', label: 'Congo-Léopoldville', role: 'Membro', joinStep: 37, leaveStep: 48 },
+      { code: 'BEN', label: 'Dahomey (Benin)', role: 'Membro', joinStep: 37 },
+      { code: 'NER', label: 'Niger', role: 'Membro', joinStep: 37 },
+      { code: 'HVO', label: 'Alto Volta', role: 'Membro', joinStep: 37 },
+      { code: 'CIV', label: "Costa d'Avorio", role: 'Membro', joinStep: 37 },
+      { code: 'TCD', label: 'Ciad', role: 'Membro', joinStep: 37 },
+      { code: 'CAF', label: 'Repubblica Centrafricana', role: 'Membro', joinStep: 37 },
+      { code: 'COG', label: 'Congo-Brazzaville', role: 'Membro', joinStep: 37 },
+      { code: 'GAB', label: 'Gabon', role: 'Membro', joinStep: 37 },
+      { code: 'SEN', label: 'Senegal', role: 'Membro', joinStep: 37 },
+      { code: 'MLI', label: 'Mali', role: 'Membro', joinStep: 37 },
+      { code: 'NGA', label: 'Nigeria', role: 'Membro', joinStep: 37 },
+      { code: 'CYP', label: 'Cipro', role: 'Membro', joinStep: 37 },
+      { code: 'SLE', label: 'Sierra Leone', role: 'Membro', joinStep: 38 },
+      { code: 'MON', label: 'Mongolia', role: 'Membro', joinStep: 38 },
+      { code: 'MRT', label: 'Mauritania', role: 'Membro', joinStep: 38 },
+      { code: 'TGN', label: 'Tanganica', role: 'Membro', joinStep: 38, leaveStep: 41 },
+      { code: 'SYR', label: 'Siria (Seggio Ripristinato Post-RAU)', role: 'Fondatore', joinStep: 38 },
+      { code: 'RWA', label: 'Ruanda', role: 'Membro', joinStep: 39 },
+      { code: 'BDI', label: 'Burundi', role: 'Membro', joinStep: 39 },
+      { code: 'JAM', label: 'Giamaica', role: 'Membro', joinStep: 39 },
+      { code: 'TTO', label: 'Trinidad e Tobago', role: 'Membro', joinStep: 39 },
+      { code: 'DZA', label: 'Algeria', role: 'Membro', joinStep: 39 },
+      { code: 'UGA', label: 'Uganda', role: 'Membro', joinStep: 39 },
+      { code: 'YAR', label: 'Yemen del Nord (YAR)', role: 'Membro', joinStep: 39 },
+      { code: 'KWT', label: 'Kuwait', role: 'Membro', joinStep: 40 },
+      { code: 'ZAN', label: 'Sultanato di Zanzibar', role: 'Membro', joinStep: 40, leaveStep: 41 },
+      { code: 'KEN', label: 'Kenya', role: 'Membro', joinStep: 40 },
+      { code: 'TZA', label: 'Tanzania (Unione Tanganica–Zanzibar)', role: 'Membro', joinStep: 41 },
+      { code: 'MWI', label: 'Malawi', role: 'Membro', joinStep: 41 },
+      { code: 'MLT', label: 'Malta', role: 'Membro', joinStep: 41 },
+      { code: 'ZMB', label: 'Zambia', role: 'Membro', joinStep: 41 },
+      { code: 'GMB', label: 'The Gambia', role: 'Membro', joinStep: 42 },
+      { code: 'MDV', label: 'Maldive', role: 'Membro', joinStep: 42 },
+      { code: 'SGP', label: 'Singapore', role: 'Membro', joinStep: 42 },
+      { code: 'GUY', label: 'Guyana', role: 'Membro', joinStep: 43 },
+      { code: 'BWA', label: 'Botswana', role: 'Membro', joinStep: 43 },
+      { code: 'LSO', label: 'Lesotho', role: 'Membro', joinStep: 43 },
+      { code: 'BRB', label: 'Barbados', role: 'Membro', joinStep: 43 },
+      { code: 'YMD', label: 'Yemen del Sud (PDRY · 14 Dic 1967)', role: 'Membro', joinStep: 44 },
+      { code: 'MUS', label: 'Mauritius (24 Apr 1968)', role: 'Membro', joinStep: 45 },
+      { code: 'SWZ', label: 'Swaziland (24 Set 1968)', role: 'Membro', joinStep: 45 },
+      { code: 'GNQ', label: 'Guinea Equatoriale (12 Nov 1968)', role: 'Membro', joinStep: 45 },
+      { code: 'FJI', label: 'Figi (13 Ott 1970)', role: 'Membro', joinStep: 47 },
+      { code: 'CCP_CHI', label: 'Rep. Popolare Cinese (RPC · Ris. 2758)', role: 'P5 · Veto', joinStep: 48 },
+      { code: 'ZAI', label: 'Repubblica dello Zaire', role: 'Membro', joinStep: 48 },
+      { code: 'BHU', label: 'Bhutan (21 Set 1971)', role: 'Membro', joinStep: 48 },
+      { code: 'BHR', label: 'Bahrein (21 Set 1971)', role: 'Membro', joinStep: 48 },
+      { code: 'QAT', label: 'Qatar (21 Set 1971)', role: 'Membro', joinStep: 48 },
+      { code: 'OMN', label: 'Oman (7 Ott 1971)', role: 'Membro', joinStep: 48 },
+      { code: 'ARE', label: 'Emirati Arabi Uniti (9 Dic 1971)', role: 'Membro', joinStep: 48 },
+      { code: 'BRD', label: 'Germania Ovest · RFT (18 Set 1973)', role: 'Membro', joinStep: 50 },
+      { code: 'DDR', label: 'Germania Est · RDT (18 Set 1973)', role: 'Membro', joinStep: 50 },
+      { code: 'BHS', label: 'Bahamas (18 Set 1973)', role: 'Membro', joinStep: 50 },
     ],
   },
 
@@ -562,6 +774,51 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
         summary:
           'Dal 1° gennaio 1957 il Saarland rientra politicamente nella Repubblica Federale Tedesca (`BRD`) pur mantenendo il regime economico transitorio con la Francia fino al 1959. Il 25 marzo 1957 i Sei della CECA (`BEL`, `FRA`, `BRD`, `ITA`, `LUX`, `HOL`) firmano a Roma i Trattati di Roma istitutivi della Comunità Economica Europea (CEE — Mercato Comune) e dell’Euratom, ratificati entro fine 1957 (entrata in vigore 1° gennaio 1958).',
       },
+      {
+        fromStep: 35,
+        toStep: 43,
+        status: 'active',
+        statusLabel: 'Attive le Tre Comunità · CEE, Euratom & CECA in Vigore',
+        phaseTitle: 'Entrata in Vigore di CEE ed Euratom (1° Gennaio 1958) · Commissione Hallstein a Bruxelles & Prima Seduta Parlamento Europeo',
+        summary:
+          'Il 1° gennaio 1958 entrano ufficialmente in vigore i Trattati di Roma tra i Sei (`BEL`, `FRA`, `BRD`, `ITA`, `LUX`, `HOL`): accanto alla CECA (Alta Autorità Paul Finet dal gen 1958) divengono operative la Comunità Economica Europea (CEE, Commissione presieduta da Walter Hallstein a Bruxelles) e l’Euratom (Louis Armand), dotate dal marzo 1958 di un’unica Assemblea Parlamentare Europea guidata da Robert Schuman a Strasburgo.',
+      },
+      {
+        fromStep: 44,
+        toStep: 45,
+        status: 'active',
+        statusLabel: 'Attive · Trattato di Fusione (1° Lug 1967) · Commissione Unica Comunità Europee (Jean Rey)',
+        phaseTitle: 'Trattato di Fusione degli Esecutivi (1° Luglio 1967) — Commissione Unificata delle Comunità Europee a Bruxelles',
+        summary:
+          'Il 1° luglio 1967 entra in vigore il Trattato di Bruxelles (Trattato di Fusione, firmato l’8 apr 1965): CECA, CEE ed Euratom unificano Alta Autorità, Commissioni e Consigli in una sola Commissione delle Comunità Europee presieduta dal belga Jean Rey a Bruxelles e in un unico Consiglio.',
+      },
+      {
+        fromStep: 46,
+        toStep: 48,
+        status: 'active',
+        statusLabel: 'Attive · Vertice dell’Aia & Avvio Negoziati Allargamento (1969–1971)',
+        phaseTitle: 'Vertice Europeo dell’Aia (1–2 Dicembre 1969) — Rilancio CEE & Apertura ai Negoziati d’Allargamento',
+        summary:
+          'Dopo le dimissioni di De Gaulle (28 apr) e l’elezione di Georges Pompidou (15 giu 1969), i Sei capi di Stato e di governo riuniti all’Aia il 1°–2 dicembre 1969 sbloccano i negoziati d’adesione per Regno Unito, Irlanda, Danimarca e Norvegia, completano il finanziamento agricolo PAC e avviano il Piano Werner per l’unione monetaria.',
+      },
+      {
+        fromStep: 49,
+        toStep: 49,
+        status: 'active',
+        statusLabel: 'Attive · 6 Membri (Trattato di Adesione 22 Gen 1972 per UK/IRE/DEN dal 1° Gen 1973 · No Norvegia)',
+        phaseTitle: 'Firma Trattato di Adesione di Bruxelles (22 Gen 1972) · No Referendario in Norvegia (25 Set) · Allargamento Effettivo 1973',
+        summary:
+          'Il 22 gennaio 1972 i Sei firmano a Bruxelles il Trattato di Adesione con Regno Unito, Irlanda, Danimarca e Norvegia; il 25 settembre gli elettori norvegesi respingono però l’ingresso al referendum (53,5% no). Al 31 dicembre 1972 la CEE conta ancora i 6 membri originari (BEL, FRA, BRD, ITA, LUX, HOL): l’Europa dei Nove diverrà operativa il 1° gennaio 1973.',
+      },
+      {
+        fromStep: 50,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attive · CEE a 9 Membri (1° Gen 1973: +UK, +IRE, +DEN incl. Groenlandia, escl. Fær Øer · Commissione Ortoli)',
+        phaseTitle: 'Primo Allargamento delle Comunità Europee (1° Gennaio 1973) — L’Europa dei Nove (+UK, +IRE, +DEN)',
+        summary:
+          'Il 1° gennaio 1973 entrano ufficialmente nella CEE, CECA ed Euratom il Regno Unito (UK), l’Irlanda (IRE) e la Danimarca (DEN, inclusa la Groenlandia ma escluse le Isole Fær Øer), portando i Paesi membri da sei a nove sotto la nuova Commissione guidata da François-Xavier Ortoli (la Norvegia resta fuori dopo il referendum del 1972).',
+      },
     ],
     milestones: [
       { step: 23, dateLabel: '28 Apr 1949', title: 'Autorità Internazionale della Ruhr', detail: 'Regime alleato di controllo sul carbone della Ruhr prima dell’iniziativa francese.' },
@@ -574,6 +831,8 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 32, dateLabel: '1–3 Giu 1955', title: 'Conferenza di Messina & Comitato Spaak', detail: 'I Sei rilanciano il processo d’integrazione europea ponendo le basi dei futuri Trattati di Roma (CEE ed Euratom).' },
       { step: 33, dateLabel: '21 Apr – 27 Ott 1956', title: 'Rapporto Spaak & Trattato del Lussemburgo (Saar)', detail: 'Avvio negoziati di Val Duchesse verso CEE/Euratom (non ancora firmati fino al mar 1957); accordi franco-tedeschi sul rientro della Saar dal 1° gen 1957.' },
       { step: 34, dateLabel: '25 Mar 1957', title: 'Firma dei Trattati di Roma (CEE ed Euratom)', detail: 'I Sei (BEL, FRA, BRD, ITA, LUX, HOL) firmano in Campidoglio i trattati istitutivi del Mercato Comune (CEE) e dell’Euratom (in vigore 1° gen 1958); la Saar è già Land della RFT dal 1° gen.' },
+      { step: 35, dateLabel: '1° Gen – Mar 1958', title: 'CEE & Euratom in Vigore · Commissione Hallstein', detail: 'Entrano in vigore il Mercato Comune Europeo (CEE) e l’Euratom tra i Sei; Walter Hallstein guida la Commissione CEE e Robert Schuman l’Assemblea Parlamentare Europea.' },
+      { step: 44, dateLabel: '1° Lug 1967', title: 'Entrata in Vigore del Trattato di Fusione (CEE/CECA/Euratom)', detail: 'Unificati gli esecutivi delle tre Comunità Europee sotto la Commissione Jean Rey a Bruxelles.' },
     ],
     members: [
       { code: 'FRA', role: 'Fondatore', joinStep: 25 },
@@ -582,6 +841,9 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'BEL', role: 'Fondatore', joinStep: 25 },
       { code: 'HOL', role: 'Fondatore', joinStep: 25 },
       { code: 'LUX', role: 'Fondatore', joinStep: 25 },
+      { code: 'UK', label: 'Regno Unito (1° Gen 1973)', role: 'Membro', joinStep: 50 },
+      { code: 'IRE', label: 'Irlanda (1° Gen 1973)', role: 'Membro', joinStep: 50 },
+      { code: 'DEN', label: 'Danimarca incl. Groenlandia, escl. Fær Øer (1° Gen 1973)', role: 'Membro', joinStep: 50 },
     ],
   },
 
@@ -621,7 +883,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 23,
-        toStep: 34,
+        toStep: 50,
         status: 'active',
         statusLabel: 'Attivo (Strasburgo · Bandiera 12 Stelle)',
         phaseTitle: '10 Fondatori → RFT (1951), Austria (16 Apr 1956) & Bandiera Europea (8 Dic 1955)',
@@ -702,12 +964,30 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 21,
-        toStep: 34,
+        toStep: 36,
         status: 'active',
-        statusLabel: 'Attiva (EPU · EMA & Crisi Energetica Suez)',
-        phaseTitle: 'Gestione Aiuti ERP, EPU, Accordo Monetario Europeo (1955) & Rifornimenti Petroliferi Emergenza Suez (Dic 1956)',
+        statusLabel: 'Attiva (EPU · EMA & Cooperazione Occidentale)',
+        phaseTitle: 'Gestione Aiuti ERP, EPU, Emergenza Suez (1956) & Accordo Monetario Europeo in Vigore (27 Dic 1958)',
         summary:
-          'Dal 16 aprile 1948 l’OECE coordina l’European Recovery Program (con Germania Ovest dal 1949), l’Unione Europea dei Pagamenti (EPU) e l’Accordo Monetario Europeo (5 agosto 1955). Nel novembre–dicembre 1956 il Comitato Petrolio OECE attiva il piano di emergenza per compensare la chiusura del Canale di Suez.',
+          'Dal 16 aprile 1948 l’OECE coordina l’European Recovery Program (con Germania Ovest dal 1949), l’Unione Europea dei Pagamenti (EPU) e l’Accordo Monetario Europeo (entrato in vigore il 27 dicembre 1958 con la convertibilità esterna delle valute europee). Nel novembre–dicembre 1956 il Comitato Petrolio OECE attiva il piano di emergenza per compensare la chiusura del Canale di Suez.',
+      },
+      {
+        fromStep: 37,
+        toStep: 37,
+        status: 'active',
+        statusLabel: 'Attiva (Firma Convenzione OCSE 14 Dic 1960 · Transizione)',
+        phaseTitle: 'Firma della Convenzione dell’OCSE a Parigi (14 Dicembre 1960) · OECE Ancora in Vigore fino al 1961',
+        summary:
+          'Il 14 dicembre 1960 venti Paesi (i 18 dell’OECE più Stati Uniti e Canada) firmano a Parigi la Convenzione per trasformare l’OECE in OCSE (Organizzazione per la Cooperazione e lo Sviluppo Economico). Al 31 dicembre 1960 l’OECE resta ancora giuridicamente attiva fino alla ratifica ed entrata in vigore nel settembre 1961.',
+      },
+      {
+        fromStep: 38,
+        toStep: 50,
+        status: 'active',
+        statusLabel: 'Attiva · Trasformazione in OCSE (30 Set 1961)',
+        phaseTitle: 'Entrata in Vigore dell’OCSE / OECD (30 Settembre 1961 · 20 Membri incl. USA & Canada)',
+        summary:
+          'Il 30 settembre 1961 entra ufficialmente in vigore la Convenzione di Parigi che trasforma l’OECE europea nell’OCSE (Organizzazione per la Cooperazione e lo Sviluppo Economico) con l’adesione a pieno titolo di Stati Uniti (`USA`) e Canada (`CAN`) accanto ai 18 Paesi europei.',
       },
     ],
     milestones: [
@@ -793,7 +1073,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 32,
-        toStep: 34,
+        toStep: 50,
         status: 'active',
         statusLabel: 'Attiva · UEO a Sette (BRD & ITA)',
         phaseTitle: 'Unione Europea Occidentale — UEO a Sette Membri (6 Mag 1955) & Trattato del Lussemburgo sulla Saar (27 Ott 1956)',
@@ -933,6 +1213,96 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
         summary:
           'Nel 1957 il Saarland entra politicamente nella Repubblica Federale Tedesca (coperto dal Patto Atlantico come decimo Land della RFT) mentre la distensione anglo-americana sotto Harold Macmillan e il Vertice NATO di Parigi del 16–19 dicembre rispondono allo shock strategico dello Sputnik sovietico.',
       },
+      {
+        fromStep: 35,
+        toStep: 38,
+        status: 'active',
+        statusLabel: 'Attiva · 15 Membri (Crisi Muro di Berlino Ago 1961)',
+        phaseTitle: 'Alleanza Atlantica (15 Membri) · Vertice di Vienna, Muro di Berlino (13 Ago 1961) & Checkpoint Charlie',
+        summary:
+          'Al 31 dicembre 1961 i 15 membri NATO fronteggiano la Crisi di Berlino culminata nella costruzione del Muro (12–13 agosto 1961) e nel faccia-a-faccia dei carri al Checkpoint Charlie (27–28 ottobre), tutelando i settori occidentali e le vie aeree verso Berlino Ovest.',
+      },
+      {
+        fromStep: 39,
+        toStep: 39,
+        status: 'active',
+        statusLabel: 'Attiva · 15 Membri (Crisi Missili di Cuba & Allerta DEFCON)',
+        phaseTitle: 'Alleanza Atlantica (15 Membri) · Crisi dei Missili di Cuba (Ott 1962), Nassau & Muro di Berlino',
+        summary:
+          'Durante la Crisi dei Missili di Cuba (16–28 ottobre 1962) i 15 membri NATO sostengono gli USA (allerta nucleare NATO e futuro smantellamento concordato dei missili Jupiter in Turchia e Italia); nel dicembre 1962 gli Accordi di Nassau ridefiniscono la deterrenza nucleare anglo-americana.',
+      },
+      {
+        fromStep: 40,
+        toStep: 42,
+        status: 'active',
+        statusLabel: 'Attiva · 15 Membri (Trattato Bando Test Nucleari Ago 1963 · MLF)',
+        phaseTitle: 'Trattato sul Bando Parziale ai Test Nucleari (5 Ago 1963) · Veto Francese alla CEE & Progetto MLF',
+        summary:
+          'Nel 1963 USA e Regno Unito firmano a Mosca con l’URSS il Trattato sul bando parziale agli esperimenti nucleari (5 ago), mentre la Francia di De Gaulle rifiuta il trattato, avvia la Force de Frappe autonoma e sigla il Trattato dell’Eliseo con la RFT (22 gen). Dopo l’assassinio di JFK (22 nov), Lyndon B. Johnson conferma l’ombrello nucleare sull’Europa.',
+      },
+      {
+        fromStep: 43,
+        toStep: 43,
+        status: 'active',
+        statusLabel: 'Attiva · 15 Membri Politici (Ritiro Francia Comando Integrato 7 Mar 1966)',
+        phaseTitle: 'Uscita della Francia dal Comando Militare Integrato NATO (7 Mar 1966) & Sgombero SHAPE',
+        summary:
+          'Il 7 marzo 1966 il Presidente francese Charles de Gaulle annuncia il ritiro della Francia dal comando militare integrato della NATO (pur mantenendo l’adesione politica all’Alleanza Atlantica), ordinando il trasferimento dei comandi SHAPE/NATO e delle basi USA dal suolo francese (Bruxelles/Mons dal 1967).',
+      },
+      {
+        fromStep: 44,
+        toStep: 44,
+        status: 'active',
+        statusLabel: 'Attiva · 15 Membri Politici (SHAPE a Mons/Casteau Apr 1967 · Rapporto Harmel Dic)',
+        phaseTitle: 'Inaugurazione SHAPE a Casteau/Mons (31 Mar/1° Apr 1967) · Golpe in Grecia & Rapporto Harmel (Dic 1967)',
+        summary:
+          'Completato lo sgombero delle basi USA/NATO dalla Francia il 1° aprile 1967, SHAPE apre ufficialmente a Casteau presso Mons (`BEL`) mentre il Consiglio Atlantico si trasferisce a Bruxelles (Evere). La Grecia (`GRE`, golpe dei Colonnelli 21 apr) resta membro; a dicembre 1967 la NATO approva il Rapporto Harmel su difesa e distensione.',
+      },
+      {
+        fromStep: 45,
+        toStep: 45,
+        status: 'active',
+        statusLabel: 'Attiva · 15 Membri Politici (Allerta Post-Praga Ago 1968 · Comando MARAIRMED Nov)',
+        phaseTitle: 'Reazione all’Invasione della Cecoslovacchia (Ago 1968) & Attivazione MARAIRMED nel Mediterraneo (Nov 1968)',
+        summary:
+          'In risposta all’invasione del Patto di Varsavia in Cecoslovacchia (20–21 ago 1968) e alla crescente presenza navale sovietica nel Mediterraneo (Eskadra), il 21 novembre 1968 la NATO attiva a Napoli il comando aeronavale MARAIRMED (Maritime Air Forces Mediterranean), mantenendo i 15 membri politici con la Francia esterna al comando militare integrato.',
+      },
+      {
+        fromStep: 46,
+        toStep: 46,
+        status: 'active',
+        statusLabel: 'Attiva · 15 Membri (Ventennale NATO Apr 1969 · Ostpolitik BRD & Negoziati SALT)',
+        phaseTitle: 'Ventennale dell’Alleanza Atlantica (Apr 1969) · Nixon, Pompidou & Cancelliere Willy Brandt',
+        summary:
+          'Nel ventennale del Trattato Nord Atlantico (Washington, apr 1969), i 15 Alleati combinano la prontezza MARAIRMED nel Mediterraneo con la distensione bipolare: avvio dei colloqui USA–URSS `SALT I` a Helsinki (nov 1969) e svolta della `BRD` con il neo-Cancelliere Willy Brandt verso l’*Ostpolitik* (21 ott 1969).',
+      },
+      {
+        fromStep: 47,
+        toStep: 48,
+        status: 'active',
+        statusLabel: 'Attiva · 15 Membri (Ostpolitik Mosca & Varsavia · PM Edward Heath UK · Grecia GRE_1970)',
+        phaseTitle: 'Ostpolitik (Trattati di Mosca 12 Ago & Varsavia 7 Dic 1970) · Elezione Edward Heath UK · Evacuazione Basi in Libia',
+        summary:
+          'Nel 1970 i 15 membri NATO sostengono la Ostpolitik di Willy Brandt (Trattato di Mosca del 12 ago e Trattato di Varsavia del 7 dic) pur mantenendo la vigilanza nel Mediterraneo orientale (crisi di Settembre Nero in Giordania), mentre nel Regno Unito sale Edward Heath (19 giu) e Regno Unito e USA completano l’evacuazione di El Adem/Tobruk e Wheelus Air Base in Libia (mar–giu 1970).',
+      },
+      {
+        fromStep: 49,
+        toStep: 49,
+        status: 'active',
+        statusLabel: 'Attiva · 15 Membri (SALT I & ABM Mag 1972 · Direct Rule UK Irlanda del Nord · Grundlagenvertrag BRD–DDR)',
+        phaseTitle: 'Distensione SALT I (26 Mag 1972) & Grundlagenvertrag (21 Dic) · Governo Diretto UK a Belfast & Operazione Motorman',
+        summary:
+          'Nel 1972 i 15 Alleati NATO accompagnano gli accordi USA–URSS SALT I e ABM (26 mag) e il Trattato Fondamentale intertedesco (21 dic) preparando i negoziati multilaterali di Helsinki (CSCE). Nel Regno Unito il Governo Heath assume il Governo Diretto sull’Irlanda del Nord (30 mar, sospeso Stormont) e lancia l’Operazione Motorman (31 lug).',
+      },
+      {
+        fromStep: 50,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 15 Membri (Anno dell’Europa · Allarme Kippur Ott 1973 · Repubblica in Grecia · BRD all’ONU)',
+        phaseTitle: 'Tensioni Transatlantiche sulla Guerra del Kippur (Ott 1973), Repubblica Militare in Grecia & Accordo di Sunningdale UK',
+        summary:
+          'Nel 1973 i 15 membri NATO attraversano forti attriti durante la Guerra del Kippur (ott), quando gli alleati europei — tranne il Portogallo con le Azzorre/Lajes — negano il transito al ponte aereo USA Nickel Grass e Washington dichiara l’allarme nucleare DEFCON 3 (24–25 ott). La Germania Ovest entra all’ONU (18 set), Regno Unito e Danimarca entrano nella CEE (1° gen), mentre in Grecia la giunta abolisce la monarchia (1° giu) passando poi al Brig. Gen. Ioannidis (25 nov).',
+      },
     ],
     milestones: [
       { step: 23, dateLabel: '4 Apr 1949', title: 'Firma del Trattato Nord Atlantico', detail: '12 Paesi firmano a Washington (USA, CAN, UK, FRA, ITA, BEL, HOL, LUX, NOR, DEN, ICE, POR).' },
@@ -943,12 +1313,14 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 31, dateLabel: '23 Ott 1954', title: 'Accordi di Parigi Firmati (Ratifiche 1955)', detail: 'Firmato il protocollo d’accesso della BRD alla NATO, ma l’ingresso effettivo avverrà solo nel maggio 1955 (14 membri al 31 dic 1954).' },
       { step: 32, dateLabel: '5–9 Mag 1955', title: 'Ingresso della Germania Ovest (15° Membro NATO)', detail: 'Con gli Accordi di Parigi in vigore (5 mag), il 9 maggio 1955 la RFT diviene il 15° Paese membro del Patto Atlantico.' },
       { step: 33, dateLabel: 'Nov–Dic 1956', title: 'Frattura su Suez & Rapporto dei Tre Saggi', detail: 'Lauris Norstad SACEUR (20 nov); il Consiglio Atlantico adotta il Rapporto Martino–Lange–Pearson sulla cooperazione non militare.' },
+      { step: 43, dateLabel: '7 Mar 1966', title: 'Ritiro Francese dal Comando Militare Integrato', detail: 'De Gaulle ritira la Francia dalle strutture militari integrate NATO mantenendo il vincolo politico del Trattato.' },
+      { step: 44, dateLabel: '31 Mar / 14 Dic 1967', title: 'SHAPE a Casteau/Mons & Rapporto Harmel', detail: 'Completato sgombero dalla Francia; il QG militare SHAPE apre in Belgio e il Consiglio adotta il Rapporto Harmel.' },
     ],
     members: [
       { code: 'USA', role: 'Fondatore', joinStep: 23 },
       { code: 'CAN', role: 'Fondatore', joinStep: 23 },
       { code: 'UK', role: 'Fondatore', joinStep: 23 },
-      { code: 'FRA', role: 'Fondatore', joinStep: 23 },
+      { code: 'FRA', label: 'Francia (Membro politico; fuori comando militare dal 7 mar 1966)', role: 'Fondatore', joinStep: 23 },
       { code: 'ITA', role: 'Fondatore', joinStep: 23 },
       { code: 'BEL', role: 'Fondatore', joinStep: 23 },
       { code: 'HOL', role: 'Fondatore', joinStep: 23 },
@@ -1025,12 +1397,12 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 32,
-        toStep: 34,
+        toStep: 50,
         status: 'active',
-        statusLabel: 'Attivo · Blocco Orientale Post-XX Congresso',
-        phaseTitle: 'Coordinamento Piani Quinquennali (1955–56), Commissioni Permanenti & Crisi Autunnale in Polonia/Ungheria',
+        statusLabel: 'Attivo · Blocco Orientale Integrato',
+        phaseTitle: 'Coordinamento Piani Quinquennali (1955–58), Commissioni Permanenti & Sviluppo Blocco Socialista',
         summary:
-          'Istituite nel maggio 1956 le prime Commissioni Permanenti settoriali, il Comecon coordina l’integrazione economica degli otto Stati socialisti europei nel corso del 1956, sostenendo con crediti e forniture la stabilizzazione dei governi Gomułka in Polonia e Kádár in Ungheria dopo la crisi d’ottobre–novembre.',
+          'Istituite nel maggio 1956 le prime Commissioni Permanenti settoriali, il Comecon coordina l’integrazione economica degli otto Stati socialisti europei (inclusi oleodotto dell’Amicizia e interconnessioni industriali avviate al vertice di Praga del dic 1958) sostenendo i regimi di Gomułka in Polonia e Kádár in Ungheria.',
       },
     ],
     milestones: [
@@ -1141,7 +1513,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 33,
-        toStep: 34,
+        toStep: 50,
         status: 'dissolved',
         statusLabel: 'Sciolto (17 Apr 1956)',
         phaseTitle: 'Scioglimento Ufficiale del Cominform (17 Aprile 1956 — Dopo il XX Congresso PCUS)',
@@ -1216,12 +1588,12 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 19,
-        toStep: 34,
+        toStep: 50,
         status: 'active',
         statusLabel: 'Attivo (FMI · BIRS · GATT)',
-        phaseTitle: 'Operatività FMI/BIRS, GATT, Ruolo FMI nella Crisi di Suez (Dic 1956) & Sostegno alla Sterlina',
+        phaseTitle: 'Operatività FMI/BIRS, GATT, Crisi di Suez (1956) & Convertibilità Esterna Valute Europee (Dic 1958)',
         summary:
-          'FMI, Banca Mondiale e GATT coordinano i cambi fissi e il commercio internazionale. Nel dicembre 1956, durante la crisi finanziaria britannica provocata dalla Crisi di Suez, il FMI concede al Regno Unito un maxi-pacchetto di sostegno valutario per difendere la parità della sterlina.',
+          'FMI, Banca Mondiale e GATT coordinano i cambi fissi e il commercio internazionale. Dopo il maxi-pacchetto di sostegno britannico durante Suez (dic 1956), dal 27 dicembre 1958 le principali valute dell’Europa occidentale (tra cui sterlina, marco tedesco e nuovo franco francese) ripristinano la convertibilità esterna prevista dallo statuto di Bretton Woods.',
       },
     ],
     milestones: [
@@ -1356,6 +1728,96 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
         summary:
           'Tra il 6 e l’8 marzo 1957 Israele completa lo sgombero della Striscia di Gaza (`APG`) e del Sinai (`EGY`) sotto vigilanza UNEF, e in aprile l’Egitto di Nasser riapre il Canale di Suez; la Lega Araba rimane a 9 membri al 31 dic 1957 (Marocco e Tunisia aderiranno nell’ottobre 1958; nessuna Repubblica Araba Unita fino al feb 1958).',
       },
+      {
+        fromStep: 35,
+        toStep: 37,
+        status: 'active',
+        statusLabel: 'Attiva · 10 Stati (RAU Unificata, Marocco & Tunisia 1° Ott 1958)',
+        phaseTitle: 'Nascita della RAU (Feb 1958), Rivoluzione Irachena (14 Lug) & Ingresso di Marocco e Tunisia (1° Ott 1958)',
+        summary:
+          'Con la fusione di Egitto e Siria nella Repubblica Araba Unita (`UAR`, 22 feb 1958) e l’adesione di Marocco (`MAR`) e Tunisia (`TUN`) il 1° ottobre 1958, la Lega Araba abbraccia dal Maghreb al Mashreq (10 Stati membri attivi al 31 dic 1958, incluso il nuovo regime repubblicano iracheno di Qasim dal 14 luglio 1958).',
+      },
+      {
+        fromStep: 38,
+        toStep: 38,
+        status: 'active',
+        statusLabel: 'Attiva · 12 Stati (Ingresso Kuwait 20 Lug & Riammissione Siria Ott 1961)',
+        phaseTitle: 'Adesione del Kuwait (20 Lug 1961 · Forza Araba) & Secessione Siriana dalla RAU (28 Set / Ott 1961)',
+        summary:
+          'Il 20 luglio 1961 il neo-indipendente Stato del Kuwait (`KWT`) entra nella Lega Araba ottenendo il dispiegamento di una forza araba a protezione contro le rivendicazioni irachene di Qasim (che boicotta la seduta). Dopo il golpe di Damasco del 28 settembre 1961, la Repubblica Araba Siriana (`SYR`) rioccupa il proprio seggio separato accanto alla `UAR` (Egitto).',
+      },
+      {
+        fromStep: 39,
+        toStep: 39,
+        status: 'active',
+        statusLabel: 'Attiva · 13 Stati (Ingresso Algeria `DZA` · Seggio `YAR`)',
+        phaseTitle: 'Adesione dell’Algeria Indipendente (16 Ago 1962) & Guerra Civile dello Yemen (YAR vs. Arabia Saudita)',
+        summary:
+          'Il 16 agosto 1962 la Repubblica di Algeria (`DZA`) diviene il tredicesimo Stato membro della Lega Araba. Dal 26–27 settembre 1962 la guerra civile nello Yemen del Nord spacca il mondo arabo tra l’intervento militare della RAU a fianco della Repubblica (`YAR`) e il sostegno dell’Arabia Saudita ai monarchici.',
+      },
+      {
+        fromStep: 40,
+        toStep: 43,
+        status: 'active',
+        statusLabel: 'Attiva · 13 Stati (Golpe Ba’ath Iraq & Siria · Guerra Yemen)',
+        phaseTitle: 'Rivoluzioni Ba’ath in Iraq (8 Feb) e Siria (8 Mar 1963) · Colloqui Unione Tripartita & Guerra dello Yemen',
+        summary:
+          'Nel 1963 i colpi di Stato baathisti in Iraq (`IRQ`, 8 feb) e Siria (`SYR`, 8 mar) aprono i falliti negoziati per una federazione tripartita con la RAU (Egitto) mentre i tre Paesi adottano la bandiera rossa-bianca-nera a tre stelle verdi. Prosegue la guerra civile nello Yemen con oltre 30.000 soldati egiziani a sostegno della `YAR`.',
+      },
+      {
+        fromStep: 44,
+        toStep: 45,
+        status: 'active',
+        statusLabel: 'Attiva · 14 Stati (Vertice di Khartoum · Yemen del Sud `YMD`)',
+        phaseTitle: 'Vertice di Khartoum (29 Ago – 1° Set 1967 · «Tre No») & Adesione dello Yemen del Sud (`YMD`, 12 Dic)',
+        summary:
+          'Dopo la disfatta della Guerra dei Sei Giorni (5–10 giu 1967), il Vertice della Lega Araba di Khartoum (29 ago – 1° set) approva la risoluzione dei «Tre No» (nessuna pace, nessun riconoscimento, nessun negoziato con Israele) e avvia aiuti finanziari arabi a RAU e Giordania. Il 12 dicembre 1967 la neo-indipendente Repubblica Popolare dello Yemen Meridionale (`YMD`) aderisce come 14° membro.',
+      },
+      {
+        fromStep: 46,
+        toStep: 46,
+        status: 'active',
+        statusLabel: 'Attiva · 14 Stati (Guerra d’Attrito Suez · Repubbliche `SUD`/`LBY` & Accordo del Cairo `LEB`)',
+        phaseTitle: 'Guerra d’Attrito (`UAR`), Rivoluzioni in Sudan (`SUD`) e Libia (`LBY`), Accordo del Cairo (3 Nov) & Vertice di Rabat (Dic 1969)',
+        summary:
+          'Nel 1969 i colpi di Stato rivoluzionari in Sudan (Nimeiry, 25 mag) e Libia (Gheddafi, 1° set) spostano gli equilibri panarabi verso Nasser durante la Guerra d’Attrito su Suez (8 mar+); il 3 novembre il Cairo media l’Accordo tra `LEB` e OLP sul «Fatahland», seguito dal Vertice Arabo di Rabat (21–23 dic 1969).',
+      },
+      {
+        fromStep: 47,
+        toStep: 47,
+        status: 'active',
+        statusLabel: 'Attiva · 14 Stati (Settembre Nero JOR · Morte di Nasser 28 Set · Sadat & Assad · PDRY)',
+        phaseTitle: 'Vertice del Cairo su Settembre Nero & Scomparsa di Nasser (28 Set) · Ascesa di Sadat (UAR) e Hafez al-Assad (SYR)',
+        summary:
+          'Nel settembre 1970 la Lega Araba media al Vertice del Cairo la tregua fra Re Hussein di Giordania e Yasser Arafat (OLP) dopo Settembre Nero; il 28 settembre muore Gamal Abdel Nasser, sostituito alla guida della RAU da Anwar al-Sadat (15 ott), mentre in Siria Hafez al-Assad assume il potere (13 nov), nello Yemen del Nord finisce la guerra civile (YAR) e ad Aden nasce la PDRY (30 nov). L’Oman aderirà solo nel 1971.',
+      },
+      {
+        fromStep: 48,
+        toStep: 48,
+        status: 'active',
+        statusLabel: 'Attiva · 18 Stati (+BHR, +QAT, +OMN, +ARE · Egitto Ridenominato EGY)',
+        phaseTitle: 'Allargamento del Golfo 1971 (+Bahrein, +Qatar, +Oman, +EAU) · Repubblica Araba d’Egitto (2 Set) & Crisi Giordano–OLP',
+        summary:
+          'Nel 1971 la Lega Araba si espande a 18 Stati membri ammettendo Bahrein (BHR, 11 set), Qatar (QAT, 11 set), Oman (OMN, 29 set) ed Emirati Arabi Uniti (ARE, 6 dic; Ras al-Khaimah resta ancora separato al 31 dic). Il 2 settembre l’Egitto riassume il nome di Repubblica Araba d’Egitto (EGY), mentre in luglio l’Esercito Giordano espelle definitivamente le milizie OLP da Ajloun–Jerash provocando tensioni diplomatiche interarabe.',
+      },
+      {
+        fromStep: 49,
+        toStep: 49,
+        status: 'active',
+        statusLabel: 'Attiva · 18 Stati (Ras al-Khaimah in EAU 10 Feb · Bandiere FAR EGY/SYR/LBY · Espulsione Tecnici URSS da EGY)',
+        phaseTitle: 'Unificazione Completa EAU con Ras al-Khaimah (10 Feb 1972) · Emblema FAR & Ritiro Consiglieri URSS dall’Egitto (Lug)',
+        summary:
+          'Nel 1972 la Lega Araba mantiene i 18 Stati membri: Ras al-Khaimah aderisce agli Emirati Arabi Uniti (10 feb) completando i 7 emirati membri, mentre Egitto (EGY), Siria (SYR) e Libia (LBY) adottano dal 1° gennaio la bandiera federale della FAR con il Falco dei Quraish e in luglio il Presidente egiziano Sadat espelle i consiglieri militari sovietici.',
+      },
+      {
+        fromStep: 50,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 19 Stati (+Mauritania 26 Nov 1973 · Guerra del Kippur Ott 1973 & Vertice Algeri OLP)',
+        phaseTitle: 'Guerra del Kippur (6–25 Ott 1973), Vertice di Algeri (OLP Unico Rappresentante) & Ingresso Mauritania (26 Nov)',
+        summary:
+          'Durante la Guerra del Kippur (6–25 ott 1973) la Lega Araba coordina il sostegno politico ed economico a Egitto e Siria e l’arma petrolifera OAPEC. Al VI Vertice di Algeri (26–28 nov 1973) i leader arabi riconoscono l’OLP come unico rappresentante legittimo del popolo palestinese e ammettono la Mauritania (MRT, 26 nov) come 19° Stato membro.',
+      },
     ],
     milestones: [
       { step: 17, dateLabel: '22 Mar 1945', title: 'Firma del Patto del Cairo', detail: 'Istituita formalmente la Lega Araba tra Egitto, Iraq, Siria, Libano, Transgiordania, Arabia Saudita e Yemen.' },
@@ -1366,18 +1828,33 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 31, dateLabel: '19 Ott & 1° Nov 1954', title: 'Accordo di Suez & Toussaint Rouge', detail: 'Firmato l’accordo di evacuazione britannica da Suez; dal Cairo appoggio al neonato FLN algerino.' },
       { step: 32, dateLabel: '24 Feb & 27 Set 1955', title: 'Patto di Baghdad Iracheno & Accordo Armamenti Egitto', detail: 'Baghdad rompe l’isolamento filo-egiziano firmando con la Turchia; Nasser ottiene armamenti cecoslovacco-sovietici.' },
       { step: 33, dateLabel: '19 Gen & Nov 1956', title: 'Ingresso del Sudan & Vertice di Beirut su Suez', detail: 'La Repubblica del Sudan diviene il 9° membro della Lega; solidarietà panaraba con il Cairo durante la Guerra di Suez (Gaza ancora occupata da ISR).' },
+      { step: 35, dateLabel: '22 Feb & 1° Ott 1958', title: 'Seggio RAU & Ingresso di Marocco e Tunisia', detail: 'Egitto e Siria fondono i seggi nella Repubblica Araba Unita (UAR); Marocco e Tunisia diventano nuovi Stati membri della Lega Araba.' },
+      { step: 44, dateLabel: '29 Ago & 12 Dic 1967', title: 'Vertice di Khartoum & Ingresso Yemen del Sud (`YMD`)', detail: 'Risoluzione dei «Tre No» dopo la Guerra dei Sei Giorni e adesione dello Yemen Meridionale (`YMD`) come 14° membro della Lega.' },
     ],
     members: [
-      { code: 'EGY', role: 'Fondatore', joinStep: 17 },
+      { code: 'EGY', role: 'Fondatore', joinStep: 17, leaveStep: 35, rejoinStep: 48, exitReason: 'Fusione nella Repubblica Araba Unita (RAU, 22 feb 1958) · Ridenominata Repubblica Araba d\'Egitto (2 set 1971)' },
       { code: 'IRQ', role: 'Fondatore', joinStep: 17 },
-      { code: 'SYR', label: 'Siria', role: 'Fondatore', joinStep: 17 },
+      { code: 'SYR', label: 'Siria', role: 'Fondatore', joinStep: 17, leaveStep: 35, exitReason: 'Fusione nella Repubblica Araba Unita (RAU, 22 feb 1958)' },
       { code: 'LEB', label: 'Libano', role: 'Fondatore', joinStep: 17 },
       { code: 'JOR', label: 'Giordania', role: 'Fondatore', joinStep: 17 },
       { code: 'SAU', role: 'Fondatore', joinStep: 17 },
-      { code: 'YEM', role: 'Fondatore', joinStep: 17 },
+      { code: 'YEM', role: 'Fondatore', joinStep: 17, leaveStep: 39, exitReason: 'Proclamazione della Repubblica Araba dello Yemen (YAR, 26–27 settembre 1962)' },
       { code: 'LBY', label: 'Libia', role: 'Membro', joinStep: 30 },
       { code: 'SUD', label: 'Sudan', role: 'Membro', joinStep: 33 },
-      { code: 'APG', label: 'Tutto-Palestina', role: 'Osservatore', joinStep: 22 },
+      { code: 'UAR', label: 'Repubblica Araba Unita (RAU)', role: 'Fondatore', joinStep: 35, leaveStep: 48 },
+      { code: 'MAR', label: 'Marocco', role: 'Membro', joinStep: 35 },
+      { code: 'TUN', label: 'Tunisia', role: 'Membro', joinStep: 35 },
+      { code: 'KWT', label: 'Kuwait', role: 'Membro', joinStep: 38 },
+      { code: 'SYR', label: 'Siria (Riammissione Post-RAU)', role: 'Fondatore', joinStep: 38 },
+      { code: 'DZA', label: 'Algeria', role: 'Membro', joinStep: 39 },
+      { code: 'YAR', label: 'Yemen del Nord (YAR)', role: 'Membro', joinStep: 39 },
+      { code: 'YMD', label: 'Yemen del Sud (YMD)', role: 'Membro', joinStep: 44 },
+      { code: 'BHR', label: 'Bahrein (11 Set 1971)', role: 'Membro', joinStep: 48 },
+      { code: 'QAT', label: 'Qatar (11 Set 1971)', role: 'Membro', joinStep: 48 },
+      { code: 'OMN', label: 'Oman (29 Set 1971)', role: 'Membro', joinStep: 48 },
+      { code: 'ARE', label: 'Emirati Arabi Uniti (6 Dic 1971)', role: 'Membro', joinStep: 48 },
+      { code: 'MRT', label: 'Mauritania (26 Nov 1973)', role: 'Membro', joinStep: 50 },
+      { code: 'APG', label: 'Tutto-Palestina', role: 'Osservatore', joinStep: 22, leaveStep: 35, exitReason: 'Assorbita dall’amministrazione RAU a Gaza (1958)' },
     ],
   },
 
@@ -1468,6 +1945,96 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
         summary:
           'Nel luglio 1956 i Presidenti americani si riuniscono a Città di Panama per il 130° anniversario del Congresso di Bolívar (Pres. Eisenhower USA). In America Latina permangono i regimi militari di Aramburu (Argentina), Rojas Pinilla (Colombia), Pérez Jiménez (Venezuela) e Batista (Cuba), ma il 2 dicembre 1956 lo sbarco del Granma sulla Sierra Maestra apre la rivoluzione cubana.',
       },
+      {
+        fromStep: 35,
+        toStep: 38,
+        status: 'active',
+        statusLabel: 'Attiva · Baia dei Porci (Apr 1961) & Post-Trujillo (DOM)',
+        phaseTitle: 'Svolta Socialista a Cuba (Playa Girón Apr 1961), Alleanza per il Progresso & Caduta Clan Trujillo (DOM)',
+        summary:
+          'Nel 1961 gli Stati Uniti lanciano l’Alleanza per il Progresso (Punta del Este, ago 1961) mentre la fallita invasione della Baia dei Porci (17–19 apr) accelera la rottura tra Cuba (`CUB`) e Washington prima della sospensione cubana a Punta del Este del gennaio 1962; nella Repubblica Dominicana (`DOM`) l’assassinio di Trujillo (30 mag) apre la transizione verso il Consiglio di Stato.',
+      },
+      {
+        fromStep: 39,
+        toStep: 39,
+        status: 'active',
+        statusLabel: 'Attiva · 20 Membri (Cuba Sospesa 31 Gen · Crisi Missili Ott 1962)',
+        phaseTitle: 'Sospensione di Cuba a Punta del Este (31 Gen 1962) & Risoluzione sul Blocco Navale nella Crisi d’Ottobre',
+        summary:
+          'Il 31 gennaio 1962 la VIII Riunione Consultiva di Punta del Este sospende il governo di Cuba (`CUB`) dall’OSA; il 23 ottobre 1962 il Consiglio dell’OSA approva all’unanimità il sostegno alla «quarantena» navale statunitense durante la Crisi dei Missili di Cuba.',
+      },
+      {
+        fromStep: 40,
+        toStep: 40,
+        status: 'active',
+        statusLabel: 'Attiva · 20 Membri (Cuba Sospesa · Ondata Golpe Militari 1963)',
+        phaseTitle: 'Golpe Militari in Guatemala, Ecuador, Rep. Dominicana & Honduras (1963) · Transizione JFK → Lyndon B. Johnson',
+        summary:
+          'Nel 1963 quattro governi civili dell’emisfero sono rovesciati da giunte militari (Guatemala 30 mar, Ecuador 11 lug, Repubblica Dominicana 25 set, Honduras 3 ott), mettendo alla prova l’Alleanza per il Progresso dopo l’assassinio di John F. Kennedy (22 nov 1963). Cuba (`CUB`) rimane sospesa.',
+      },
+      {
+        fromStep: 41,
+        toStep: 41,
+        status: 'active',
+        statusLabel: 'Attiva · 20 Membri (Sanzioni Cuba Lug 1964 · Crisi Panama & Golpe Brasile/Bolivia)',
+        phaseTitle: 'IX Riunione di Washington (26 Lug 1964: Sanzioni Obbligatorie vs Cuba) · Mediazione Panama · Golpe in Brasile & Bolivia',
+        summary:
+          'Nel 1964 l’OSA media la crisi tra USA e Panama dopo la «Giornata dei Martiri» (9 gen) e alla IX Riunione Consultiva di Washington (26 lug 1964) impone la rottura diplomatica e l’embargo commerciale di massa contro Cuba (`CUB`, unico contrario il Messico `MEX`); intanto Brasile (`BRA`, 31 mar) e Bolivia (`BOL`, 4 nov) passano sotto regimi militari.',
+      },
+      {
+        fromStep: 42,
+        toStep: 42,
+        status: 'active',
+        statusLabel: 'Attiva · 20 Membri (Forza Interamericana IAPF nella Rep. Dominicana · Cuba Sospesa)',
+        phaseTitle: 'Creazione Forza Interamericana di Pace (IAPF, Mag 1965) nella Crisi della Repubblica Dominicana',
+        summary:
+          'Nel maggio 1965, dopo lo scoppio della guerra civile dominicana e l’intervento USA (*Operation Power Pack*, 28 apr), l’OSA istituisce la Forza Interamericana di Pace (`IAPF`, integrata con truppe USA, brasiliane e latinoamericane) dispiegata a Santo Domingo a sostegno della transizione presieduta da Héctor García-Godoy; Cuba (`CUB`) resta sospesa.',
+      },
+      {
+        fromStep: 43,
+        toStep: 45,
+        status: 'active',
+        statusLabel: 'Attiva · 20 Membri (Ritiro Completo USA/IAPF Rep. Dominicana 21 Set 1966)',
+        phaseTitle: 'Insediamento Pres. Balaguer (1° Lug) & Evacuazione Completa Forza Interamericana IAPF dalla Rep. Dominicana (21 Set 1966)',
+        summary:
+          'Dopo le elezioni del 1° giugno 1966 e l’insediamento di Joaquín Balaguer (1° lug), la Forza Interamericana di Pace dell’OSA (`IAPF`) e le truppe statunitensi completano il ritiro totale dalla Repubblica Dominicana entro il 21 settembre 1966. Cuba (`CUB`) resta sospesa.',
+      },
+      {
+        fromStep: 46,
+        toStep: 46,
+        status: 'active',
+        statusLabel: 'Attiva · 20+ Membri (Mediazione OSA nella Guerra del Calcio `SLV` vs `HND`, Lug 1969)',
+        phaseTitle: 'Cessate il Fuoco OSA nella Guerra delle 100 Ore tra El Salvador (`SLV`) e Honduras (`HND`, 18 Lug 1969)',
+        summary:
+          'Scoppiata il 14 luglio 1969 la «Guerra del Calcio» tra El Salvador (`SLV`) e Honduras (`HND`), la XIII Riunione di Consultazione dell’OSA impone il cessate il fuoco del 18 luglio e dispiega osservatori militari per garantire il ritiro salvadoregno di agosto (Cuba resta sospesa).',
+      },
+      {
+        fromStep: 47,
+        toStep: 48,
+        status: 'active',
+        statusLabel: 'Attiva · Elezione Salvador Allende in Cile (3 Nov 1970) & Golpe Banzer in Bolivia (Ago 1971)',
+        phaseTitle: 'Insediamento di Salvador Allende a Santiago (3 Nov 1970) · Guyana Repubblica Cooperativa & Sorveglianza Honduras–El Salvador',
+        summary:
+          'Nel 1970 il quadro interamericano è segnato dall’insediamento democratico di Salvador Allende (Unidad Popular) alla presidenza del Cile (3 nov) e dal passaggio della Guyana a Repubblica Cooperativa (23 feb), mentre proseguono gli osservatori OSA sulla frontiera Honduras–El Salvador e Cuba resta sospesa.',
+      },
+      {
+        fromStep: 49,
+        toStep: 49,
+        status: 'active',
+        statusLabel: 'Attiva · Golpe in Ecuador (15 Feb) & Honduras (4 Dic) · Terremoto di Managua (23 Dic 1972)',
+        phaseTitle: 'Svolte Militari in Ecuador (Rodríguez Lara) & Honduras (López Arellano) · Sciopero dei Camionisti in Cile & Crisi Managua',
+        summary:
+          'Nel 1972 l’emisfero registra i colpi di Stato militari in Ecuador (15 feb, Gen. Guillermo Rodríguez Lara) e Honduras (4 dic, Gen. Oswaldo López Arellano), la mobilitazione sociale contro Allende in Cile (sciopero di ottobre) e la catastrofe del terremoto di Managua (23 dic) con soccorsi interamericani nel Nicaragua di Somoza.',
+      },
+      {
+        fromStep: 50,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · Golpe Pinochet in Cile (11 Set 1973) & Bordaberry in Uruguay (27 Giu) · Ecuador OPEC (Nov)',
+        phaseTitle: 'Dittature Militari in Uruguay (27 Giu 1973) & Cile (11 Set 1973 · Pinochet) · Cuba Ancora Sospesa',
+        summary:
+          'Nel 1973 le democrazie del Cono Sud crollano con l’auto-golpe civico-militare di Bordaberry in Uruguay (27 giu) e il colpo di Stato militare del Gen. Augusto Pinochet contro Salvador Allende in Cile (11 set), mentre l’Ecuador entra nell’OPEC (nov), le Bahamas raggiungono l’indipendenza (10 lug, ancora non nell’OSA al 31 dic 1973) e Cuba resta sospesa.',
+      },
     ],
     milestones: [
       { step: 2, dateLabel: 'Dic 1938', title: 'Dichiarazione di Lima', detail: 'Conferenza panamericana contro penetrazioni extra-continentali nelle Americhe.' },
@@ -1490,7 +2057,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'BOL', role: 'Fondatore', joinStep: 0 },
       { code: 'PAR', role: 'Fondatore', joinStep: 0 },
       { code: 'URY', role: 'Fondatore', joinStep: 0 },
-      { code: 'CUB', role: 'Fondatore', joinStep: 0 },
+      { code: 'CUB', role: 'Fondatore', joinStep: 0, leaveStep: 39, exitType: 'Sospeso / Occupato', exitReason: 'Sospensione di Cuba alla VIII Conferenza di Punta del Este (31 Gennaio 1962)' },
       { code: 'DOM', role: 'Fondatore', joinStep: 0 },
       { code: 'HAI', role: 'Fondatore', joinStep: 0 },
       { code: 'GTM', role: 'Fondatore', joinStep: 0 },
@@ -1598,6 +2165,114 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
         summary:
           'Nel 1957 entrano nel Commonwealth come Stati sovrani il Dominion del Ghana (`GHA`, 6 marzo 1957 — primo Stato dell’Africa subsahariana coloniale a conquistare l’indipendenza, PM Kwame Nkrumah) e la Federazione della Malesia (`MAL`, 31 agosto 1957 — Hari Merdeka, PM Tunku Abdul Rahman), mentre Singapore, Sarawak, Sabah/Labuan e Brunei restano ancora britannici e il Canada aggiorna la Red Ensign (8 ott 1957).',
       },
+      {
+        fromStep: 35,
+        toStep: 36,
+        status: 'active',
+        statusLabel: 'Attiva · Commonwealth · Federazione Indie Occidentali (WIF) & Golpe Pakistan',
+        phaseTitle: 'Federazione delle Indie Occidentali sotto la Corona (3 Gen 1958) · Golpe Militare in Pakistan (Ott 1958)',
+        summary:
+          'Il 3 gennaio 1958 entra in funzione la Federazione delle Indie Occidentali (`WIF`, dieci colonie caraibiche britanniche con autonomia interna e co-vessillo UK, escludendo Bahamas, Bermuda, Belize e Guyana). Singapore, Sarawak, Sabah e Brunei restano colonie britanniche; in Pakistan il Gen. Muhammad Ayub Khan instaura il regime militare il 27 ottobre 1958 restando nel Commonwealth.',
+      },
+      {
+        fromStep: 37,
+        toStep: 37,
+        status: 'active',
+        statusLabel: 'Attiva · Commonwealth · Ghana Repubblica, Nigeria (1° Ott) & Tensioni Apartheid SAF',
+        phaseTitle: 'Ghana Repubblica (1° Lug), Indipendenza della Nigeria (1° Ott 1960) & Sudafrica Ancora Membro dopo il Massacro di Sharpeville',
+        summary:
+          'Nel 1960 il Ghana (`GHA`) diviene repubblica presidenziale all’interno del Commonwealth (1° luglio) e il 1° ottobre entra come membro sovrano la Federazione della Nigeria (`NGA`). Dopo Sharpeville (21 mar) e il referendum repubblicano del 5 ottobre, il Sudafrica (`SAF`) resta ancora Unione e membro del Commonwealth al 31 dicembre 1960 (ritiro e proclamazione della Repubblica avverranno nel marzo–maggio 1961; Cipro aderirà nel marzo 1961).',
+      },
+      {
+        fromStep: 38,
+        toStep: 38,
+        status: 'active',
+        statusLabel: 'Attiva · +Cipro, Sierra Leone & Tanganica · Uscita Sudafrica (31 Mag 1961)',
+        phaseTitle: 'Ritiro del Sudafrica (31 Mag 1961) & Ingresso di Cipro (13 Mar), Sierra Leone (27 Apr) e Tanganica (9 Dic 1961)',
+        summary:
+          'Nel corso del 1961 il Commonwealth muta profondamente: il 13 marzo entra Cipro (`CYP`), il 27 aprile entra la neo-indipendente Sierra Leone (`SLE`) e il 9 dicembre il Tanganica (`TGN`), mentre il 31 maggio 1961 il Sudafrica (`SAF`) proclama la Repubblica ritirandosi ufficialmente dal Commonwealth per le critiche internazionali contro l’Apartheid.',
+      },
+      {
+        fromStep: 39,
+        toStep: 39,
+        status: 'active',
+        statusLabel: 'Attiva · +Giamaica, Trinidad e Tobago & Uganda (Ago–Ott 1962)',
+        phaseTitle: 'Ingresso di Giamaica (`JAM`, 6 Ago), Trinidad e Tobago (`TTO`, 31 Ago) e Uganda (`UGA`, 9 Ott 1962)',
+        summary:
+          'Dopo lo scioglimento della Federazione delle Indie Occidentali (31 mag 1962), aderiscono al Commonwealth come Reami sovrani la Giamaica (`JAM`, 6 ago) e Trinidad e Tobago (`TTO`, 31 ago), seguite il 9 ottobre 1962 dall’Uganda (`UGA`) mentre il Tanganica adotta la forma repubblicana (9 dic 1962) restando membro.',
+      },
+      {
+        fromStep: 40,
+        toStep: 40,
+        status: 'active',
+        statusLabel: 'Attiva · +Malaysia (`MAL`), Zanzibar (`ZAN`), Kenya (`KEN`) & Nigeria Repubblica',
+        phaseTitle: 'Nascita Malaysia (16 Set), Nigeria Repubblica (1° Ott) & Ingresso di Zanzibar (10 Dic) e Kenya (12 Dic 1963)',
+        summary:
+          'Nel 1963 la Federazione della Malaysia (`MAL`, 16 set) subentra con Singapore, Sarawak e Sabah sostenuta da UK/Australia/Nuova Zelanda nella Konfrontasi; il 1° ottobre la Nigeria (`NGA`) diventa Repubblica Federale nel Commonwealth; il 10 e 12 dicembre entrano Zanzibar (`ZAN`) e Kenya (`KEN`), mentre il 31 dicembre si scioglie la Federazione Rhodesia-Nyasaland (`FRN`).',
+      },
+      {
+        fromStep: 41,
+        toStep: 41,
+        status: 'active',
+        statusLabel: 'Attiva · +Malawi (`MWI`), Malta (`MLT`), Zambia (`ZMB`) · Tanzania (`TZA`) & Kenya Repubblica',
+        phaseTitle: 'Ingresso di Malawi (6 Lug), Malta (21 Set) & Zambia (24 Ott) · Unione Tanzania (`TZA`) & Kenya Repubblica (12 Dic 1964)',
+        summary:
+          'Nel 1964 aderiscono al Commonwealth i nuovi Stati sovrani di Malawi (`MWI`, 6 lug — Reame), Stato di Malta (`MLT`, 21 set — Reame) e Repubblica dello Zambia (`ZMB`, 24 ott), Tanganica e Zanzibar si fondono nella Tanzania (`TZA`, apr/ott) e il 12 dicembre 1964 il Kenya (`KEN`) diviene repubblica presidenziale restando nel Commonwealth (la Rhodesia resta colonia britannica sotto crisi con Londra).',
+      },
+      {
+        fromStep: 42,
+        toStep: 42,
+        status: 'active',
+        statusLabel: 'Attiva · +Gambia (`GMB`) & Singapore (`SGP`) · Crisi UDI Rhodesia (11 Nov 1965)',
+        phaseTitle: 'Ingresso di Gambia (18 Feb) & Singapore (9 Ago 1965) · Rottura su UDI Rhodesia (Salisbury)',
+        summary:
+          'Nel 1965 entrano nel Commonwealth The Gambia (`GMB`, 18 feb) e la Repubblica di Singapore (`SGP`, 9 ago, uscita dalla Malaysia), mentre le Maldive (`MDV`) restano fuori dal Commonwealth pur concedendo RAF Gan al Regno Unito. La Dichiarazione Unilaterale d’Indipendenza della Rhodesia (`RHO`, 11 nov 1965) provoca sanzioni britanniche e una profonda frattura diplomatica con i membri africani (Tanzania e Ghana rompono le relazioni con Londra a dic 1965).',
+      },
+      {
+        fromStep: 43,
+        toStep: 44,
+        status: 'active',
+        statusLabel: 'Attiva · +Guyana, Botswana, Lesotho, Barbados · Malawi Repubblica (6 Lug 1966)',
+        phaseTitle: 'Allargamento 1966 (`GUY`, `BWA`, `LSO`, `BRB`) · Malawi Repubblica (6 Lug) · Crisi Rhodesia NIBMAR',
+        summary:
+          'Nel 1966 entrano nel Commonwealth i quattro nuovi Stati sovrani di Guyana (`GUY`, 26 mag), Botswana (`BWA`, 30 set), Lesotho (`LSO`, 4 ott) e Barbados (`BRB`, 30 nov). Il 6 luglio il Malawi (`MWI`) diventa Repubblica restando nel Commonwealth, mentre al vertice di Londra di settembre la crisi sull’UDI rhodesiana porta alla dottrina NIBMAR («nessuna indipendenza prima del governo di maggioranza»).',
+      },
+      {
+        fromStep: 45,
+        toStep: 46,
+        status: 'active',
+        statusLabel: 'Attiva · +Nauru (Speciale), +Mauritius (`MUS`), +Swaziland (`SWZ`) · Colloqui HMS Fearless',
+        phaseTitle: 'Allargamento 1968 (`NRU` Membro Speciale · `MUS` 12 Mar · `SWZ` 6 Set) & Vertice HMS Fearless su Rhodesia',
+        summary:
+          'Nel 1968 aderiscono al Commonwealth la Repubblica di Nauru (`NRU`, primo Membro Speciale dal 31 gen), Mauritius (`MUS`, 12 mar) e il Regno dello Swaziland (`SWZ`, 6 set). Nell’ottobre 1968 falliscono i colloqui britannico-rhodesiani sull’HMS Fearless a Gibilterra.',
+      },
+      {
+        fromStep: 47,
+        toStep: 48,
+        status: 'active',
+        statusLabel: 'Attiva · Dichiarazione di Singapore (Gen 1971) · +Tonga & Figi · BGD Non Ancora nel Commonwealth',
+        phaseTitle: 'Allargamento Pacifico 1970 (+Tonga TON & Figi FJI) · Repubbliche Guyana (23 Feb) e Gambia (24 Apr)',
+        summary:
+          'Nel 1970 entrano a pieno titolo nel Commonwealth i due nuovi Stati indipendenti del Pacifico: il Regno di Tonga (TON, 4 giu) e il Dominion delle Figi (FJI, 10 ott). Guyana (23 feb) e The Gambia (24 apr) adottano la forma repubblicana restando membri, mentre la proclamazione della Repubblica di Rhodesia (2 mar) resta non riconosciuta e fuori dall’organizzazione.',
+      },
+      {
+        fromStep: 49,
+        toStep: 49,
+        status: 'active',
+        statusLabel: 'Attiva · Ritiro del Pakistan (30 Gen 1972) · Ingresso Bangladesh (18 Apr) · Sri Lanka Repubblica (22 Mag)',
+        phaseTitle: 'Uscita del Pakistan (30 Gen 1972) · Adesione del Bangladesh (18 Apr) & Repubblica dello Sri Lanka (22 Mag 1972)',
+        summary:
+          'Il 30 gennaio 1972 il Pakistan si ritira dal Commonwealth in protesta contro il riconoscimento del Bangladesh da parte dei paesi membri (vi rientrerà solo nel 1989). Il 18 aprile 1972 entra la Repubblica Popolare del Bangladesh (BGD), mentre il 22 maggio l’ex Dominion di Ceylon diventa la Repubblica dello Sri Lanka restando membro.',
+      },
+      {
+        fromStep: 50,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · +Bahamas (10 Lug 1973) · Vertice CHOGM di Ottawa (Ago 1973) · Regno Unito nella CEE',
+        phaseTitle: 'Indipendenza e Adesione delle Bahamas (10 Lug 1973) & Vertice CHOGM di Ottawa (2–10 Ago 1973)',
+        summary:
+          'Il 10 luglio 1973 entra nel Commonwealth come Reame sovrano il Commonwealth delle Bahamas (BHS, PM Lynden Pindling), accolto con gli altri membri al Vertice CHOGM di Ottawa (2–10 ago 1973) dominato dall’ingresso del Regno Unito nella CEE (1° gen) e dall’opposizione all’apartheid e alla Rhodesia; il Pakistan resta fuori dal blocco.',
+      },
     ],
     milestones: [
       { step: 19, dateLabel: '15 Ago 1947', title: 'Nuovi Dominions di India e Pakistan', detail: 'Prima adesione di Stati asiatici sovrani al Commonwealth.' },
@@ -1609,19 +2284,47 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 32, dateLabel: 'Apr–Nov 1955', title: 'Patto di Baghdad (UK/PAK) · Emergenza Cipro · Ceylon all’ONU', detail: 'Londra e Karachi nel Patto di Baghdad; EOKA a Cipro; Ceylon ammessa all’ONU il 14 dic 1955.' },
       { step: 33, dateLabel: '23 Mar & Nov 1956', title: 'Pakistan Repubblica nel Commonwealth · Crisi di Suez', detail: 'Costituzione repubblicana del Pakistan (23 mar); frattura tra Regno Unito e reami/repubbliche su Suez (Ghana e Malesia ancora UK al 31 dic).' },
       { step: 34, dateLabel: '6 Mar & 31 Ago 1957', title: 'Indipendenza di Ghana e Federazione della Malesia', detail: 'Il Ghana (6 mar) e la Federazione della Malesia (31 ago) diventano nuovi membri sovrani del Commonwealth; Red Ensign canadese con foglie rosse (8 ott).' },
+      { step: 35, dateLabel: '3 Gen & 27 Ott 1958', title: 'Federazione Indie Occidentali (WIF) & Regime Ayub Khan in Pakistan', detail: 'Avviata la Federazione autonoma delle Indie Occidentali sotto la Corona UK; colpo di Stato militare del Gen. Ayub Khan a Karachi.' },
+      { step: 37, dateLabel: '1° Lug & 1° Ott 1960', title: 'Ghana Repubblica & Ingresso della Nigeria Sovrana', detail: 'Il Ghana adotta la Costituzione repubblicana restando nel Commonwealth; il 1° ottobre la Nigeria ottiene l’indipendenza aderendo al Commonwealth.' },
     ],
     members: [
       { code: 'UK', role: 'Fondatore', joinStep: 0 },
       { code: 'CAN', role: 'Fondatore', joinStep: 0 },
       { code: 'AST', role: 'Fondatore', joinStep: 0 },
       { code: 'NZL', role: 'Fondatore', joinStep: 0 },
-      { code: 'SAF', role: 'Fondatore', joinStep: 0 },
+      { code: 'SAF', role: 'Fondatore', joinStep: 0, leaveStep: 38, exitType: 'Uscito', exitReason: 'Proclamazione Repubblica del Sudafrica & Uscita dal Commonwealth (31 maggio 1961)' },
       { code: 'IRE', role: 'Fondatore', joinStep: 0, leaveStep: 23, exitType: 'Uscito', exitReason: 'Republic of Ireland Act (18 aprile 1949)' },
       { code: 'IND', role: 'Membro', joinStep: 19 },
-      { code: 'PAK', role: 'Membro', joinStep: 19 },
-      { code: 'CEY', role: 'Membro', joinStep: 21 },
+      { code: 'PAK', role: 'Membro', joinStep: 19, leaveStep: 49, exitType: 'Uscito', exitReason: 'Ritiro del Pakistan dal Commonwealth (30 gennaio 1972) dopo il riconoscimento britannico/Commonwealth del Bangladesh' },
+      { code: 'CEY', label: 'Sri Lanka (ex Ceylon)', role: 'Membro', joinStep: 21 },
       { code: 'GHA', label: 'Ghana', role: 'Membro', joinStep: 34 },
       { code: 'MAL', label: 'Federazione della Malesia', role: 'Membro', joinStep: 34 },
+      { code: 'NGA', label: 'Federazione della Nigeria', role: 'Membro', joinStep: 37 },
+      { code: 'CYP', label: 'Repubblica di Cipro', role: 'Membro', joinStep: 38 },
+      { code: 'SLE', label: 'Sierra Leone', role: 'Membro', joinStep: 38 },
+      { code: 'TGN', label: 'Tanganica', role: 'Membro', joinStep: 38, leaveStep: 41 },
+      { code: 'JAM', label: 'Giamaica', role: 'Membro', joinStep: 39 },
+      { code: 'TTO', label: 'Trinidad e Tobago', role: 'Membro', joinStep: 39 },
+      { code: 'UGA', label: 'Uganda', role: 'Membro', joinStep: 39 },
+      { code: 'ZAN', label: 'Sultanato di Zanzibar', role: 'Membro', joinStep: 40, leaveStep: 41 },
+      { code: 'KEN', label: 'Kenya', role: 'Membro', joinStep: 40 },
+      { code: 'TZA', label: 'Tanzania', role: 'Membro', joinStep: 41 },
+      { code: 'MWI', label: 'Malawi', role: 'Membro', joinStep: 41 },
+      { code: 'MLT', label: 'Malta', role: 'Membro', joinStep: 41 },
+      { code: 'ZMB', label: 'Zambia', role: 'Membro', joinStep: 41 },
+      { code: 'GMB', label: 'The Gambia', role: 'Membro', joinStep: 42 },
+      { code: 'SGP', label: 'Singapore', role: 'Membro', joinStep: 42 },
+      { code: 'GUY', label: 'Guyana', role: 'Membro', joinStep: 43 },
+      { code: 'BWA', label: 'Botswana', role: 'Membro', joinStep: 43 },
+      { code: 'LSO', label: 'Lesotho', role: 'Membro', joinStep: 43 },
+      { code: 'BRB', label: 'Barbados', role: 'Membro', joinStep: 43 },
+      { code: 'NRU', label: 'Nauru (Membro Speciale · 31 Gen 1968)', role: 'Associato', joinStep: 45 },
+      { code: 'MUS', label: 'Mauritius (12 Mar 1968)', role: 'Membro', joinStep: 45 },
+      { code: 'SWZ', label: 'Swaziland (6 Set 1968)', role: 'Membro', joinStep: 45 },
+      { code: 'TON', label: 'Regno di Tonga (4 Giu 1970)', role: 'Membro', joinStep: 47 },
+      { code: 'FJI', label: 'Figi (10 Ott 1970)', role: 'Membro', joinStep: 47 },
+      { code: 'BGD', label: 'Bangladesh (18 Apr 1972)', role: 'Membro', joinStep: 49 },
+      { code: 'BHS', label: 'Commonwealth delle Bahamas (10 Lug 1973)', role: 'Membro', joinStep: 50 },
     ],
   },
 
@@ -1687,7 +2390,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 18,
-        toStep: 34,
+        toStep: 50,
         status: 'dissolved',
         statusLabel: 'Sciolto (1945)',
         phaseTitle: 'Capitolazione Totale dell’Asse (Mag–Set 1945)',
@@ -1766,6 +2469,33 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
         summary:
           'Nel marzo 1956 il secondo Consiglio dei Ministri SEATO riunito a Karachi ribadisce il protocollo protettivo verso Repubblica del Vietnam (`SVN`), Regno del Laos (`LAO`) e Regno di Cambogia (`CAM`), mentre la Thailandia e il Pakistan (neo-proclamata Repubblica Islamica) restano pilastri regionali accanto a USA, UK, Francia, Australia, Nuova Zelanda e Filippine.',
       },
+      {
+        fromStep: 35,
+        toStep: 48,
+        status: 'active',
+        statusLabel: 'Attiva · 8 Membri (Crisi Laos & Vietnam)',
+        phaseTitle: 'Regimi Militari in Thailandia (Sarit Thanarat 20 Ott) e Pakistan (Ayub Khan 27 Ott) · Tensioni in Laos (1958)',
+        summary:
+          'Nel 1958 i due pilastri asiatici della SEATO passano sotto guida militare filo-occidentale (il Maresciallo Sarit Thanarat a Bangkok e il Gen. Ayub Khan in Pakistan), mentre il protocollo difensivo continua a coprire Vietnam del Sud (`SVN`), Cambogia (`CAM`) e Regno del Laos (`LAO`, passato nell’agosto 1958 al governo filo-occidentale Phoui Sananikone).',
+      },
+      {
+        fromStep: 49,
+        toStep: 49,
+        status: 'active',
+        statusLabel: 'Attiva (In Crisi) · Notifica Uscita Pakistan (8 Nov 1972) · Legge Marziale nelle Filippine (Set 1972)',
+        phaseTitle: 'Offensiva di Pasqua in Vietnam · Ritiro Pakistano dalla SEATO (8 Nov 1972) & Legge Marziale Marcos nelle Filippine',
+        summary:
+          'L’8 novembre 1972 il Pakistan notifica il ritiro formale dal Trattato di Manila (SEATO) dopo la secessione del Bangladesh e il riallineamento post-1971; il 21–23 settembre nelle Filippine il Presidente Ferdinand Marcos proclama la legge marziale mentre il protocollo SEATO copre ancora Saigon sotto assalto nell’Offensiva di Pasqua.',
+      },
+      {
+        fromStep: 50,
+        toStep: 99,
+        status: 'crisis',
+        statusLabel: 'In Crisi · Ritiro Effettivo Pakistan (8 Nov 1973) · Ritiro USA dal Vietnam & Caduta Giunta Bangkok (Ott)',
+        phaseTitle: 'Ritiro Definitivo del Pakistan (8 Nov 1973) · Post-Accordi di Parigi in Indocina & Governo Civile in Thailandia',
+        summary:
+          'L’8 novembre 1973 diventa definitivo dopo un anno di preavviso il ritiro del Pakistan dalla SEATO (ridotta a 7 membri). Con il ritiro militare USA dal Vietnam del Sud (29 mar), lo stop ai bombardamenti in Cambogia (15 ago) e la caduta della giunta militare a Bangkok dopo la rivolta studentesca del 14–16 ottobre 1973, l’architettura militare SEATO entra in declino irreversibile.',
+      },
     ],
     milestones: [
       { step: 31, dateLabel: '8 Set 1954', title: 'Firma del Patto di Manila (SEATO)', detail: '8 nazioni firmano il Trattato di Difesa Collettiva del Sud-Est Asiatico a Manila con protocollo protettivo per SVN, LAO e CAM.' },
@@ -1777,7 +2507,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'FRA', role: 'Fondatore', joinStep: 31 },
       { code: 'AST', role: 'Fondatore', joinStep: 31 },
       { code: 'NZL', role: 'Fondatore', joinStep: 31 },
-      { code: 'PAK', role: 'Fondatore', joinStep: 31 },
+      { code: 'PAK', role: 'Fondatore', joinStep: 31, leaveStep: 49, exitType: 'Uscito', exitReason: 'Notifica di ritiro formale del Pakistan dalla SEATO l’8 novembre 1972' },
       { code: 'PHL', role: 'Fondatore', joinStep: 31 },
       { code: 'SIA', label: 'Thailandia', role: 'Fondatore', joinStep: 31 },
     ],
@@ -1843,15 +2573,80 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
         summary:
           'Dopo la crisi del 1956, gli 8 membri del Patto di Varsavia consolidano la propria coesione militare (accordo di stazionamento truppe URSS in Ungheria del 27 maggio 1957) mentre Mosca inaugura l’era missilistica intercontinentale con Sputnik 1 (4 ott) e Sputnik 2 (3 nov 1957).',
       },
+      {
+        fromStep: 35,
+        toStep: 38,
+        status: 'active',
+        statusLabel: 'Attivo · 8 Membri (Muro di Berlino Ago 1961)',
+        phaseTitle: 'Vertice di Mosca, Costruzione del Muro di Berlino (12–13 Ago 1961) & XXII Congresso PCUS',
+        summary:
+          'Dopo il vertice di Vienna Krusciov–Kennedy (giugno 1961), i Paesi del Patto di Varsavia avallano la chiusura settoriale a Berlino da parte della RDT (12–13 agosto 1961, Muro di Berlino) mentre crescono le frizioni ideologiche tra Mosca e l’Albania di Enver Hoxha al XXII Congresso del PCUS.',
+      },
+      {
+        fromStep: 39,
+        toStep: 44,
+        status: 'active',
+        statusLabel: 'Attivo · 8 Membri (Crisi di Cuba Ott 1962 & Dissidio URSS–Albania)',
+        phaseTitle: 'Allerta nella Crisi dei Missili di Cuba (Ott 1962) & Rafforzamento Frontiera di Berlino',
+        summary:
+          'Durante la Crisi d’Ottobre a Cuba (16–28 ottobre 1962) le forze del Patto di Varsavia vengono poste in massima prontezza operativa; l’Albania di Enver Hoxha rimane de jure firmataria pur avendo sospeso de facto la partecipazione alle attività congiunte.',
+      },
+      {
+        fromStep: 45,
+        toStep: 45,
+        status: 'crisis',
+        statusLabel: 'Crisi & 7 Membri Attivi (Operazione Danubio Ago · Ritiro Formale Albania 13 Set 1968)',
+        phaseTitle: 'Invasione della Cecoslovacchia (20–21 Ago) · Dottrina Brežnev & Uscita Formale Albania (13 Set 1968)',
+        summary:
+          'Nella notte tra il 20 e il 21 agosto 1968 cinque Paesi del Patto (`SOV`, `POL`, `DDR`, `HUN`, `BUL`, con l’astensione della Romania `ROM`) invadono la Cecoslovacchia (`CZE`, Operazione Danubio) schiacciando la Primavera di Praga; il trattato del 16 ottobre istituisce in `CZE` il Gruppo Centrale delle Forze URSS. Il 13 settembre 1968 l’Albania (`ALB`) denuncia formalmente il Trattato ritirandosi dall’alleanza (7 membri attivi).',
+      },
+      {
+        fromStep: 46,
+        toStep: 46,
+        status: 'active',
+        statusLabel: 'Attivo · 7 Membri (Appello di Budapest Mar 1969 · Normalizzazione ČSSR & Allerta Sino-Sovietica)',
+        phaseTitle: 'Appello di Budapest (17 Mar 1969) · Federazione/Normalizzazione ČSSR (`CZE`) & Crisi Ussuri (`SOV` vs `CCP_CHI`)',
+        summary:
+          'Con l’Albania ormai ritirata (7 membri attivi), il Comitato Politico Consultivo del Patto di Varsavia lancia l’Appello di Budapest del 17 marzo 1969 per una conferenza paneuropea sulla sicurezza, mentre mantiene il Gruppo Centrale delle Forze nella federata ČSSR (`CZE`, Husák dal 17 apr) sullo sfondo degli scontri sino-sovietici sull’Ussuri e nello Xinjiang.',
+      },
+      {
+        fromStep: 47,
+        toStep: 48,
+        status: 'active',
+        statusLabel: 'Attivo · 7 Membri (Trattati Ostpolitik Mosca & Varsavia · Proteste Baltico & Gierek in POL)',
+        phaseTitle: 'Trattati Ostpolitik (Mosca 12 Ago · Varsavia 7 Dic 1970) · Crisi Operaia sul Baltico & Edward Gierek in Polonia',
+        summary:
+          'Nel 1970 i 7 Paesi attivi del Patto di Varsavia firmano gli storici accordi di distensione con Bonn: il Trattato di Mosca (12 ago, URSS–RFT) e il Trattato di Varsavia (7 dic, riconoscimento linea Oder–Neisse). A metà dicembre le proteste sul Baltico portano alle dimissioni di Władysław Gomułka e all’ascesa di Edward Gierek (20 dic) a capo del POUP in Polonia.',
+      },
+      {
+        fromStep: 49,
+        toStep: 49,
+        status: 'active',
+        statusLabel: 'Attivo · 7 Membri (Vertice di Praga Gen 1972 · SALT I/ABM Mag & Grundlagenvertrag Dic 1972)',
+        phaseTitle: 'Dichiarazione di Praga (26 Gen 1972) · Trattati SALT I/ABM (26 Mag) & Grundlagenvertrag BRD–DDR (21 Dic 1972)',
+        summary:
+          'Nel gennaio 1972 a Praga i 7 membri del Patto di Varsavia rilanciano l’iniziativa per la sicurezza europea; in maggio USA e URSS siglano SALT I e ABM a Mosca, e il 21 dicembre RFT e RDT firmano il Grundlagenvertrag a Berlino Est. Nel luglio 1972 Sadat espelle però i consiglieri militari sovietici dall’Egitto.',
+      },
+      {
+        fromStep: 50,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attivo · 7 Membri (DDR all’ONU 18 Set 1973 · Apertura CSCE Helsinki · Ponte Aereo Kippur Ott 1973)',
+        phaseTitle: 'Ammissione DDR all’ONU (18 Set 1973), Conferenza CSCE di Helsinki & Ponte Aereo Sovietico nella Guerra del Kippur',
+        summary:
+          'Nel 1973 la Repubblica Democratica Tedesca entra all’ONU (18 set) coronando il riconoscimento internazionale del blocco orientale mentre a Helsinki si apre la prima fase della Conferenza CSCE (lug). Durante la Guerra del Kippur (6–25 ott), l’URSS attiva un massiccio ponte aereo e navale verso Egitto e Siria fino alle risoluzioni di tregua.',
+      },
     ],
     milestones: [
       { step: 32, dateLabel: '14 Mag 1955', title: 'Firma del Patto di Varsavia (8 Stati)', detail: 'Risposta immediata al riarmo e all’ingresso della Germania Ovest nella NATO (9 maggio 1955).' },
       { step: 32, dateLabel: '20 Set 1955', title: 'Trattato di Sovranità URSS–DDR', detail: 'Abolita l’Alta Commissione Sovietica; la Germania Est diviene pilastro sovrano avanzato del Patto.' },
       { step: 33, dateLabel: '19 Ott – 11 Nov 1956', title: 'Crisi di Polonia & Rivoluzione Ungherese', detail: 'Gomułka mantiene la Polonia nel Patto; l’Operazione Turbine annulla il ritiro ungherese di Nagy insediando Kádár.' },
+      { step: 35, dateLabel: 'Mag–Nov 1958', title: 'Ritiro Sovietico da Romania & Ultimatum su Berlino', detail: 'Mosca evacua le truppe stanziate in Romania (giu–lug 1958) e apre la crisi diplomatica su Berlino Ovest (nov 1958).' },
+      { step: 45, dateLabel: '20–21 Ago & 13 Set 1968', title: 'Operazione Danubio & Ritiro Formale dell’Albania (7 Membri)', detail: 'Invasione della Cecoslovacchia e Dottrina Brežnev; l’Albania esce formalmente dal Patto il 13 settembre 1968.' },
     ],
     members: [
       { code: 'SOV', role: 'Fondatore', joinStep: 32 },
-      { code: 'ALB', role: 'Fondatore', joinStep: 32 },
+      { code: 'ALB', label: 'Albania (Uscita Formale 13 Set 1968)', role: 'Fondatore', joinStep: 32, leaveStep: 45, exitType: 'Uscito', exitReason: 'Ritiro formale approvato dall’Assemblea Popolare di Tirana il 13 Settembre 1968 in condanna dell’invasione della Cecoslovacchia' },
       { code: 'BUL', role: 'Fondatore', joinStep: 32 },
       { code: 'CZE', role: 'Fondatore', joinStep: 32 },
       { code: 'DDR', label: 'Germania Est (RDT)', role: 'Fondatore', joinStep: 32 },
@@ -1902,17 +2697,393 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
         summary:
           'Al 31 dicembre 1956 il Patto di Baghdad riunisce i cinque firmatari (Iraq, Turchia, Regno Unito, Pakistan e Iran), pur attraversando forti tensioni interne nel novembre 1956 quando i quattro membri musulmani condannano l’attacco anglo-francese-israeliano a Suez riunendosi temporaneamente senza Londra a Teheran.',
       },
+      {
+        fromStep: 35,
+        toStep: 35,
+        status: 'crisis',
+        statusLabel: 'Crisi · Ritiro De Facto dell’Iraq (14 Lug 1958)',
+        phaseTitle: 'Rivoluzione del 14 Luglio a Baghdad · Sospensione De Facto Irachena & Trasferimento Sede ad Ankara',
+        summary:
+          'Dopo la Rivoluzione del 14 luglio 1958 a Baghdad (rovesciamento della monarchia hascemita e ascesa del Gen. Abd al-Karim Qasim), la neonata Repubblica d’Iraq cessa immediatamente ogni partecipazione al Patto di Baghdad (il ritiro formale avverrà nel marzo 1959 con ridenominazione in CENTO e sede permanente trasferita ad Ankara).',
+      },
+      {
+        fromStep: 36,
+        toStep: 50,
+        status: 'active',
+        statusLabel: 'Attiva · CENTO (4 Membri + Supporto USA · Sede Ankara)',
+        phaseTitle: 'Uscita Formale Iraq (24 Mar 1959) · CENTO (Central Treaty Organization — Ankara)',
+        summary:
+          'Il 24 marzo 1959 la Repubblica dell’Iraq (`IRQ`) notifica il ritiro formale dal Patto di Baghdad; dal 19 agosto 1959 i restanti quattro membri — Regno Unito (`UK`), Turchia (`TUR`), Iran (`IRN`) e Pakistan (`PAK`), affiancati dagli Stati Uniti — operano come CENTO (Central Treaty Organization) ad Ankara, mantenendo l’alleanza anche dopo il golpe turco del 27 maggio 1960.',
+      },
     ],
     milestones: [
       { step: 32, dateLabel: '24 Feb 1955', title: 'Firma del Patto a Baghdad (Iraq & Turchia)', detail: 'Nuri al-Sa\'id e Adnan Menderes varano il perno mediorientale anti-sovietico.' },
       { step: 32, dateLabel: '5 Apr – 3 Nov 1955', title: 'Ingresso di Regno Unito, Pakistan e Iran', detail: 'Con l’adesione britannica (apr), pakistana (set) e iraniana (nov) si chiude la cintura del Northern Tier.' },
+      { step: 35, dateLabel: '14 Lug – Ott 1958', title: 'Rivoluzione Irachena · Paralisi di Baghdad & Spostamento ad Ankara', detail: 'Il governo Qasim congela l’adesione irachena al Patto (uscita formale mar 1959) spostando il baricentro politico ad Ankara.' },
+      { step: 36, dateLabel: '24 Mar & 19 Ago 1959', title: 'Ritiro Formale Iraq & Nascita della CENTO (Ankara)', detail: 'L’Iraq si ritira formalmente il 24 marzo; dal 19 agosto 1959 l’alleanza assume il nome ufficiale CENTO ad Ankara con UK, TUR, IRN, PAK e sostegno USA.' },
     ],
     members: [
-      { code: 'IRQ', label: 'Iraq', role: 'Fondatore', joinStep: 32 },
+      { code: 'IRQ', label: 'Iraq', role: 'Fondatore', joinStep: 32, leaveStep: 35, exitType: 'Uscito', exitReason: 'Rivoluzione repubblicana del 14 lug 1958 (ritiro de facto immediato · formale mar 1959)' },
       { code: 'TUR', label: 'Turchia', role: 'Fondatore', joinStep: 32 },
       { code: 'UK', label: 'Regno Unito', role: 'Membro', joinStep: 32 },
       { code: 'PAK', label: 'Pakistan', role: 'Membro', joinStep: 32 },
       { code: 'IRN', label: 'Iran', role: 'Membro', joinStep: 32 },
+    ],
+  },
+
+  // 18. OPEC — ORGANIZZAZIONE DEI PAESI ESPORTATORI DI PETROLIO (14 SETTEMBRE 1960)
+  {
+    id: 'opec',
+    acronym: 'OPEC',
+    name: 'OPEC · Paesi Esportatori di Petrolio',
+    officialName: 'Organization of the Petroleum Exporting Countries (Conferenza di Baghdad)',
+    category: 'regional',
+    categoryLabel: 'Cooperazione Economica & Energia',
+    accentColor: '#15803d',
+    headquarters: 'Conferenza di Baghdad · Segretariato Provvisorio a Ginevra (1960)',
+    foundedDate: '14 Settembre 1960',
+    treaty: 'Accordo della Conferenza Petrolifera di Baghdad (10–14 Settembre 1960)',
+    keyFigures: 'Juan Pablo Pérez Alfonzo (Venezuela) · Abdullah Tariki (Arabia Saudita) · Fuad Rouhani (Iran) · Talaat al-Shaibani (Iraq)',
+    mission:
+      'Coordinare e unificare le politiche petrolifere dei Paesi membri produttori, difendendo i prezzi del greggio dalle riduzioni unilaterali imposte dal cartello occidentale delle "Sette Sorelle".',
+    keyArticles: [
+      'Risoluzione I.1 (Baghdad, 14 Settembre 1960): richiesta alle compagnie concessionarie di mantenere prezzi equi e stabili consultando preventivamente i governi produttori.',
+      'Risoluzione I.2: istituzione formale dell’OPEC quale organismo intergovernativo permanente tra i cinque Stati produttori fondatori.',
+    ],
+    organs: [
+      { name: 'Conferenza dell’OPEC', role: 'Organo supremo composto dai ministri del Petrolio di Iran, Iraq, Arabia Saudita, Venezuela e Kuwait.' },
+      { name: 'Segretariato Provvisorio', role: 'Struttura tecnico-statistica istituita dopo il vertice di Baghdad per coordinare la difesa dei posted prices.' },
+    ],
+    phases: [
+      {
+        fromStep: 0,
+        toStep: 36,
+        status: 'inactive',
+        statusLabel: 'Non Istituita',
+        phaseTitle: 'Pre-OPEC — Egemonia delle "Sette Sorelle" & Tagli Unilaterali dei Prezzi (1959–Ago 1960)',
+        summary:
+          'Fino al settembre 1960 le sette maggiori compagnie petrolifere internazionali ("Sette Sorelle") fissano unilateralmente il prezzo di riferimento del greggio mediorientale; i tagli di prezzo imposti nell’agosto 1960 spingono i produttori a convocare la Conferenza di Baghdad.',
+      },
+      {
+        fromStep: 37,
+        toStep: 37,
+        status: 'active',
+        statusLabel: 'Attiva · 5 Paesi Fondatori (Conferenza di Baghdad)',
+        phaseTitle: 'Fondazione dell’OPEC alla Conferenza di Baghdad (10–14 Settembre 1960)',
+        summary:
+          'Il 14 settembre 1960 a Baghdad, Iran (`IRN`), Iraq (`IRQ`), Arabia Saudita (`SAU`), Venezuela (`VEN`) e lo Sceiccato del Kuwait (`UK`, ancora protettorato britannico fino al giugno 1961) fondano ufficialmente l’OPEC su impulso di Juan Pablo Pérez Alfonzo e Abdullah Tariki per difendere la sovranità sulle risorse petrolifere e i prezzi del greggio.',
+      },
+      {
+        fromStep: 38,
+        toStep: 38,
+        status: 'active',
+        statusLabel: 'Attiva · 5 Membri Sovrani (Incluso Kuwait Indipendente)',
+        phaseTitle: 'Conferenza OPEC di Caracas (Gen) & Teheran (Ott 1961) — Kuwait Membro Sovrano (19 Giu 1961)',
+        summary:
+          'Nel 1961 l’OPEC adotta lo statuto formale alla Conferenza di Caracas (gennaio) e fissa il segretariato permanente a Ginevra; dal 19 giugno 1961 il Kuwait (`KWT`) vi siede quale Stato pienamente sovrano accanto a Iran, Iraq, Arabia Saudita e Venezuela.',
+      },
+      {
+        fromStep: 39,
+        toStep: 47,
+        status: 'active',
+        statusLabel: 'Attiva · 7 Membri (+Libia `LBY` & Indonesia `IDN` · Giu 1962)',
+        phaseTitle: 'Primo Allargamento OPEC (Giu 1962): Adesione del Regno di Libia (`LBY`) & dell’Indonesia (`IDN`)',
+        summary:
+          'Alla IV Conferenza di Ginevra (giugno 1962) il Regno Unito di Libia (`LBY`) e la Repubblica d’Indonesia (`IDN`) entrano ufficialmente nell’OPEC accanto ai 5 fondatori (`IRN`, `IRQ`, `SAU`, `VEN`, `KWT`), portando l’organizzazione a 7 Paesi esportatori.',
+      },
+      {
+        fromStep: 48,
+        toStep: 48,
+        status: 'active',
+        statusLabel: 'Attiva · 11 Membri (Accordi Teheran Feb & Tripoli Apr 1971 · +NGA · QAT & ARE Sovrani)',
+        phaseTitle: 'Accordi di Teheran (14 Feb) e Tripoli (2 Apr 1971) · Ingresso Nigeria (Lug) · Qatar (QAT) & EAU/Abu Dhabi (ARE) Sovrani',
+        summary:
+          'Nel 1971 l’OPEC rafforza il potere contrattuale sui prezzi del greggio con gli accordi di Teheran (14 feb) e Tripoli (2 apr). La Nigeria (NGA) entra come 11° membro (luglio 1971); Qatar (QAT, già membro dal 1961) ed Emirati Arabi Uniti (ARE, continuità del seggio di Abu Dhabi membro dal 1967) vi partecipano ora come Stati sovrani.',
+      },
+      {
+        fromStep: 49,
+        toStep: 49,
+        status: 'active',
+        statusLabel: 'Attiva · 11 Membri (Nazionalizzazione IPC Iraq 1° Giu 1972 · Accordo di Ginevra Partecipazione)',
+        phaseTitle: 'Nazionalizzazione Iraq Petroleum Company (1° Giu 1972) · Prima Spinta OPEC su Partecipazione Statale (25%)',
+        summary:
+          'Nel 1972 gli 11 membri OPEC avviano l’offensiva sulla sovranità petrolifera: il 1° giugno l’Iraq nazionalizza l’Iraq Petroleum Company (IPC) e il 20 gennaio/ottobre i paesi del Golfo siglano gli accordi di Ginevra e New York sulla partecipazione statale iniziale del 25% nelle concessioni petrolifere (Ecuador entrerà solo nel 1973).',
+      },
+      {
+        fromStep: 50,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 12 Membri (+Ecuador Nov 1973) · Embargo Petrolifero d’Ottobre & Shock Prezzi 4x',
+        phaseTitle: 'Shock Petrolifero dell’Ottobre 1973 (Guerra del Kippur · Embargo OAPEC) & Ingresso dell’Ecuador (12° Membro)',
+        summary:
+          'Tra il 16–17 ottobre e il dicembre 1973, in risposta al ponte aereo USA a favore di Israele nella Guerra del Kippur, i produttori OPEC del Golfo e i membri OAPEC alzano unilateralmente i prezzi del greggio (quadruplicati da ~3 a ~11,65 dollari/barile tra Kuwait ott e Teheran dic) accompagnati da embargo e tagli produttivi verso Stati Uniti e Paesi Bassi; a novembre aderisce l’Ecuador (ECU, 12° membro).',
+      },
+    ],
+    milestones: [
+      { step: 37, dateLabel: '10–14 Set 1960', title: 'Conferenza di Baghdad & Fondazione OPEC', detail: 'Iran, Iraq, Arabia Saudita, Venezuela e Kuwait (protettorato UK) istituiscono ufficialmente l’OPEC contro i tagli unilaterali ai prezzi del greggio.' },
+      { step: 38, dateLabel: '19 Giu & Ott 1961', title: 'Kuwait Sovrano nell’OPEC & Segretariato a Ginevra', detail: 'Con l’indipendenza del Kuwait (19 giugno 1961), tutti e cinque i fondatori OPEC siedono come Stati sovrani.' },
+    ],
+    members: [
+      { code: 'IRN', label: 'Iran', role: 'Fondatore', joinStep: 37 },
+      { code: 'IRQ', label: 'Iraq', role: 'Fondatore', joinStep: 37 },
+      { code: 'SAU', label: 'Arabia Saudita', role: 'Fondatore', joinStep: 37 },
+      { code: 'VEN', label: 'Venezuela', role: 'Fondatore', joinStep: 37 },
+      { code: 'UK', label: 'Kuwait (Protettorato UK)', role: 'Fondatore', joinStep: 37, leaveStep: 38 },
+      { code: 'KWT', label: 'Kuwait (Stato Sovrano)', role: 'Fondatore', joinStep: 38 },
+      { code: 'LBY', label: 'Regno di Libia', role: 'Membro', joinStep: 39 },
+      { code: 'IDN', label: 'Indonesia', role: 'Membro', joinStep: 39 },
+      { code: 'QAT', label: 'Qatar (Stato Sovrano)', role: 'Membro', joinStep: 48 },
+      { code: 'ARE', label: 'Emirati Arabi Uniti (Abu Dhabi)', role: 'Membro', joinStep: 48 },
+      { code: 'DZA', label: 'Algeria (Lug 1969)', role: 'Membro', joinStep: 46 },
+      { code: 'NGA', label: 'Nigeria (Lug 1971)', role: 'Membro', joinStep: 48 },
+      { code: 'ECU', label: 'Ecuador (Nov 1973)', role: 'Membro', joinStep: 50 },
+    ],
+  },
+
+  // 19. ORGANIZZAZIONE DELL'UNITÀ AFRICANA — OUA / OAU (25 Maggio 1963)
+  {
+    id: 'oua',
+    acronym: 'OUA / OAU',
+    name: "Organizzazione dell'Unità Africana",
+    officialName: "Organizzazione dell'Unità Africana — OUA (Organization of African Unity)",
+    category: 'regional',
+    categoryLabel: 'Integrazione Regionale & Pan-Africana',
+    accentColor: '#16a34a',
+    headquarters: 'Addis Abeba (Impero d’Etiopia)',
+    foundedDate: '25 Maggio 1963',
+    treaty: 'Carta dell’Organizzazione dell’Unità Africana (Addis Abeba, 25 Maggio 1963)',
+    keyFigures: 'Hailé Selassié I (Etiopia) · Kwame Nkrumah (Ghana) · Gamal Abdel Nasser (RAU) · Ahmed Ben Bella (Algeria) · Julius Nyerere (Tanganica) · Modibo Keïta (Mali)',
+    mission:
+      'Promuovere l’unità e la solidarietà tra gli Stati africani, difendere sovranità e integrità territoriale dei confini post-coloniali e sradicare ogni forma di colonialismo dal continente.',
+    keyArticles: [
+      'Art. II–III (Carta di Addis Abeba, 25 Maggio 1963): uguaglianza sovrana, non ingerenza, risoluzione pacifica delle controversie e sostegno ai movimenti di liberazione nazionale.',
+      'Istituzione del Comitato di Liberazione Africana (sede Dar es Salaam) per assistere i movimenti anticoloniali in Guinea-Bissau, Angola, Mozambico e Africa australe.',
+    ],
+    organs: [
+      { name: 'Assemblea dei Capi di Stato e di Governo', role: 'Organo supremo dell’OUA convocato annualmente per definire gli indirizzi politici continentali.' },
+      { name: 'Consiglio dei Ministri & Segretariato Generale (Addis Abeba)', role: 'Organo esecutivo e amministrativo permanente con sede nella capitale etiopica.' },
+      { name: 'Comitato di Liberazione (Dar es Salaam)', role: 'Organo incaricato di coordinare il supporto politico e materiale ai movimenti anticoloniali.' },
+    ],
+    phases: [
+      {
+        fromStep: 0,
+        toStep: 39,
+        status: 'inactive',
+        statusLabel: 'Non Ancora Istituita (Fondata il 25 Maggio 1963)',
+        phaseTitle: 'Pre-Istituzione — Gruppi di Casablanca & Monrovia (1961–1962)',
+        summary:
+          "Prima del 25 maggio 1963 gli Stati africani indipendenti sono divisi tra il Gruppo progressista di Casablanca e il Gruppo moderato di Monrovia; la Carta dell'OUA sarà firmata ad Addis Abeba il 25 maggio 1963.",
+      },
+      {
+        fromStep: 40,
+        toStep: 40,
+        status: 'active',
+        statusLabel: 'Attiva · 34 Stati (32 Fondatori Mag 1963 + Zanzibar & Kenya Dic 1963)',
+        phaseTitle: "Carta di Addis Abeba (25 Maggio 1963) — 32 Stati Fondatori, Comitato di Liberazione & Ingresso Zanzibar/Kenya",
+        summary:
+          "Il 25 maggio 1963 ad Addis Abeba trentadue Stati africani indipendenti firmano la Carta dell'Organizzazione dell'Unità Africana (OUA) superando la frattura tra i gruppi di Casablanca e Monrovia e istituendo il Comitato di Liberazione di Dar es Salaam contro il colonialismo (Guinea-Bissau, Angola, Mozambico, Rhodesia). A dicembre 1963 aderiscono anche i nuovi Stati sovrani di Zanzibar (`ZAN`) e Kenya (`KEN`).",
+      },
+      {
+        fromStep: 41,
+        toStep: 41,
+        status: 'active',
+        statusLabel: 'Attiva · 35 Stati (Vertice del Cairo Lug 1964 · +Tanzania `TZA`, Malawi `MWI` & Zambia `ZMB`)',
+        phaseTitle: 'I Vertice Ordinario del Cairo (17–21 Lug 1964 · Uti Possidetis) · Unione Tanzania & Ingresso Malawi/Zambia',
+        summary:
+          "Al primo Vertice ordinario del Cairo (luglio 1964) l'OUA approva la storica risoluzione sull'intangibilità delle frontiere coloniali ereditate (uti possidetis juris). L'organizzazione integra la Repubblica Unita di Tanzania (`TZA`) al posto di Tanganica (`TGN`) e Zanzibar (`ZAN`), accogliendo i nuovi Stati sovrani del Malawi (`MWI`) e dello Zambia (`ZMB`) e sostenendo il FRELIMO (Mozambico), il PAIGC (Guinea-Bissau) e il nazionalismo dello Zimbabwe.",
+      },
+      {
+        fromStep: 42,
+        toStep: 42,
+        status: 'active',
+        statusLabel: 'Attiva · 36 Stati (+Gambia `GMB` · II Vertice di Accra Ott 1965 · Crisi UDI Rhodesia)',
+        phaseTitle: 'II Vertice Ordinario di Accra (21–25 Ott 1965) · Adesione Gambia (`GMB`) · Mobilitazione vs UDI Rhodesia',
+        summary:
+          "Nel 1965 l'OUA sale a 36 Stati membri con l'ingresso di The Gambia (`GMB`, indipendente il 18 feb) e tiene il II Vertice ordinario ad Accra (21–25 ottobre 1965, presieduto da Kwame Nkrumah), approvando una linea intransigente contro il regime della minoranza bianca in Rhodesia (dopo l'UDI dell'11 nov 1965, il Consiglio dei Ministri OUA del dic 1965 invita alla rottura diplomatica con Londra).",
+      },
+      {
+        fromStep: 43,
+        toStep: 43,
+        status: 'active',
+        statusLabel: 'Attiva · 38 Stati (+Botswana `BWA` & Lesotho `LSO` · Vertice di Addis Abeba Nov 1966)',
+        phaseTitle: 'III Vertice di Addis Abeba (Nov 1966) · Ingresso Botswana (`BWA`) & Lesotho (`LSO`) · Sostegno SWAPO & ZANLA',
+        summary:
+          "Nel 1966 l'OUA sale a 38 Stati membri con l'adesione di Botswana (`BWA`) e Lesotho (`LSO`) e al Vertice di Addis Abeba di novembre condanna il rifiuto del Sudafrica di evacuare la Namibia (post-Ris. ONU 2145) e sostiene le guerre di liberazione nell'Africa australe e in Rhodesia.",
+      },
+      {
+        fromStep: 44,
+        toStep: 44,
+        status: 'active',
+        statusLabel: 'Attiva · 38 Stati (Vertice di Kinshasa Set 1967 · Integrità Nigeria vs Secessione Biafra)',
+        phaseTitle: 'IV Vertice OUA di Kinshasa (11–14 Set 1967) · Condanna Mercenari Bukavu & Non-Riconoscimento Biafra (`BIA`)',
+        summary:
+          "Al IV Vertice OUA di Kinshasa (11–14 set 1967) i 38 Stati membri ribadiscono il principio dell'integrità territoriale africana: condannano l'ammutinamento dei mercenari a Bukavu (`COD`) e negano il riconoscimento diplomatico alla secessione del Biafra (`BIA`), inviando una missione consultiva presso Lagos.",
+      },
+      {
+        fromStep: 45,
+        toStep: 45,
+        status: 'active',
+        statusLabel: 'Attiva · 41 Stati (+`MUS`, +`SWZ`, +`GNQ` · Vertice di Algeri Set 1968)',
+        phaseTitle: 'V Vertice OUA di Algeri (13–16 Set 1968) · Adesione `MUS`, `SWZ`, `GNQ` & Sostegno a Lagos contro il Biafra',
+        summary:
+          "Nel 1968 l'OUA sale a 41 Stati membri con l'ingresso di Mauritius (`MUS`), Swaziland (`SWZ`) e Guinea Equatoriale (`GNQ`). Al V Vertice di Algeri (13–16 set 1968) i capi di Stato africani approvano a schiacciante maggioranza il sostegno all'integrità territoriale della Nigeria contro la secessione del Biafra (pur con i riconoscimenti isolati di Tanzania, Gabon, Costa d'Avorio e Zambia).",
+      },
+      {
+        fromStep: 46,
+        toStep: 46,
+        status: 'active',
+        statusLabel: 'Attiva · 41 Stati (Vertice di Addis Abeba Set 1969 · Ifni `MAR` · Sostegno a `NGA`)',
+        phaseTitle: 'VI Vertice OUA di Addis Abeba (6–10 Set 1969) · Retrocessione Ifni (`MAR`) & Stretta Finale sul Biafra (`BIA`)',
+        summary:
+          "Al VI Vertice OUA di Addis Abeba (6–10 settembre 1969) i 41 Stati membri accolgono la retrocessione spagnola di Ifni al Marocco (`MAR`, 30 giu) e rinnovano l'appello all'unità territoriale nigeriana mentre il Biafra (`BIA`, persa Umuahia il 22 apr) è stretto nella sacca Owerri–Uli.",
+      },
+      {
+        fromStep: 47,
+        toStep: 47,
+        status: 'active',
+        statusLabel: 'Attiva · 41 Stati (VII Vertice Addis Abeba Set 1970 · Nigeria Riunificata NGA · Congo COG_1970)',
+        phaseTitle: 'VII Vertice OUA di Addis Abeba (1–4 Set 1970) · Riunificazione Nigeriana & Sgombero Basi Straniere in Libia',
+        summary:
+          "Al VII Vertice OUA di Addis Abeba (1–4 set 1970) i 41 Stati membri sanciscono la riconciliazione africana attorno alla Nigeria riunificata (NGA) dopo la resa del Biafra del 15 gennaio; Congo-Brazzaville (COG) adotta la bandiera rossa socialista (2 gen), il Gambia diventa repubblica (24 apr) e la Libia celebra l'evacuazione delle basi UK e USA.",
+      },
+      {
+        fromStep: 48,
+        toStep: 48,
+        status: 'active',
+        statusLabel: 'Attiva · 41 Stati (VIII Vertice Addis Abeba Giu 1971 · Zaire ZAI & Egitto EGY)',
+        phaseTitle: 'VIII Vertice OUA di Addis Abeba (21–23 Giu 1971) · Golpe Idi Amin UGA · Repubblica dello Zaire (ZAI) & Egitto (EGY)',
+        summary:
+          'All\'VIII Vertice OUA di Addis Abeba (giugno 1971) i 41 Stati respingono il dialogo con il Sudafrica e affrontano le tensioni per il golpe militare di Idi Amin in Uganda (25 gen). Nella seconda metà dell\'anno la RAU riassume il nome di Repubblica Araba d\'Egitto (EGY, 2 set) e la RDC diviene Repubblica dello Zaire (ZAI, 27 ott).',
+      },
+      {
+        fromStep: 49,
+        toStep: 49,
+        status: 'active',
+        statusLabel: 'Attiva · 41 Stati (IX Vertice Rabat Giu 1972 · Camerun Unito · Golpi GHA, BEN, MDG · Accordo Sudan & Ikiza BDI)',
+        phaseTitle: 'IX Vertice OUA di Rabat (12–15 Giu 1972) · Accordo di Addis Abeba sul Sudan (27 Feb) · Golpi in Ghana/Dahomey & Ikiza Burundi',
+        summary:
+          'Al IX Vertice OUA di Rabat (giugno 1972) i 41 Stati africani celebrano l’Accordo di Addis Abeba che chiude la prima guerra civile sudanese creando la Regione Autonoma del Sudan Meridionale. L’anno registra il passaggio del Camerun a repubblica unitaria (2 giu), i golpi in Ghana (Acheampong, 13 gen), Dahomey (Kérékou, 26 ott) e Madagascar (Ramanantsoa, mag), i massacri dell’Ikiza in Burundi (apr–ago) e l’espulsione degli asiatici dall’Uganda di Idi Amin (ago–nov).',
+      },
+      {
+        fromStep: 50,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 42 Stati (+Guinea-Bissau UDI 19 Nov 1973 · Rottura con Israele Ott · Golpe Habyarimana RWA)',
+        phaseTitle: 'Ammissione della Guinea-Bissau (19 Nov 1973 · 42° Membro) & Compattezza OUA nella Guerra del Kippur',
+        summary:
+          'Dopo la dichiarazione unilaterale d’indipendenza della Repubblica di Guinea-Bissau (24 set), il 19 novembre 1973 il Consiglio dei Ministri straordinario OUA di Addis Abeba ammette la Guinea-Bissau (GNB) come 42° Stato membro. Durante la Guerra del Kippur d’ottobre quasi tutti gli Stati africani membri rompono le relazioni diplomatiche con Israele in solidarietà con l’Egitto; il 5 luglio il Gen. Juvénal Habyarimana prende il potere in Ruanda.',
+      },
+    ],
+    milestones: [
+      { step: 40, dateLabel: '25 Mag 1963', title: 'Vertice di Addis Abeba & Firma Carta OUA', detail: "32 capi di Stato e di governo africani ospitati dall'Imperatore Hailé Selassié I fondano l'OUA (il Togo vi aderirà dopo la normalizzazione post-golpe)." },
+      { step: 40, dateLabel: '10–16 Dic 1963', title: 'Adesione di Zanzibar & Kenya (34 Membri)', detail: 'Con l’indipendenza di dicembre 1963 Zanzibar e Kenya entrano subito tra gli Stati membri OUA.' },
+      { step: 41, dateLabel: '17–21 Lug & Ott 1964', title: 'Vertice del Cairo (Confini Uti Possidetis) · +MWI, ZMB & TZA', detail: 'Sancita l’intangibilità delle frontiere coloniali post-indipendenza; entrano Malawi e Zambia e subentra la Tanzania.' },
+      { step: 42, dateLabel: '21–25 Ott & Dic 1965', title: 'Vertice di Accra & Crisi Rhodesia UDI (+Gambia `GMB`)', detail: 'Ingresso del Gambia (36° membro) e ultimatum OUA sulle sanzioni contro l’UDI di Ian Smith a Salisbury.' },
+      { step: 43, dateLabel: 'Nov 1966', title: 'Vertice di Addis Abeba & Adesione `BWA` e `LSO` (38 Membri)', detail: 'Entrano Botswana e Lesotho; mozione su revoca mandato Namibia e sanzioni vs Rhodesia.' },
+      { step: 44, dateLabel: '11–14 Set 1967', title: 'IV Vertice OUA di Kinshasa · Risoluzione su Nigeria & Biafra', detail: 'L’OUA riconosce l’integrità della Repubblica Federale della Nigeria contro la secessione del Biafra e condanna i mercenari in Congo.' },
+      { step: 45, dateLabel: '13–16 Set 1968', title: 'V Vertice OUA di Algeri · +`MUS`, `SWZ`, `GNQ` (41 Membri)', detail: 'Confermato il principio di integrità territoriale contro il Biafra; aderiscono Mauritius, Swaziland e Guinea Equatoriale.' },
+    ],
+    members: [
+      { code: 'DZA', role: 'Fondatore', joinStep: 40 },
+      { code: 'BDI', role: 'Fondatore', joinStep: 40 },
+      { code: 'CMR', role: 'Fondatore', joinStep: 40 },
+      { code: 'CAF', role: 'Fondatore', joinStep: 40 },
+      { code: 'TCD', role: 'Fondatore', joinStep: 40 },
+      { code: 'COG', role: 'Fondatore', joinStep: 40 },
+      { code: 'COD', role: 'Fondatore', joinStep: 40, leaveStep: 48 },
+      { code: 'BEN', role: 'Fondatore', joinStep: 40 },
+      { code: 'UAR', label: 'RAU / Egitto', role: 'Fondatore', joinStep: 40, leaveStep: 48 },
+      { code: 'ETH', role: 'Fondatore', joinStep: 40 },
+      { code: 'GAB', role: 'Fondatore', joinStep: 40 },
+      { code: 'GHA', role: 'Fondatore', joinStep: 40 },
+      { code: 'GUI', role: 'Fondatore', joinStep: 40 },
+      { code: 'CIV', role: 'Fondatore', joinStep: 40 },
+      { code: 'LBR', role: 'Fondatore', joinStep: 40 },
+      { code: 'LBY', role: 'Fondatore', joinStep: 40 },
+      { code: 'MDG', role: 'Fondatore', joinStep: 40 },
+      { code: 'MLI', role: 'Fondatore', joinStep: 40 },
+      { code: 'MRT', role: 'Fondatore', joinStep: 40 },
+      { code: 'MAR', role: 'Fondatore', joinStep: 40 },
+      { code: 'NER', role: 'Fondatore', joinStep: 40 },
+      { code: 'NGA', role: 'Fondatore', joinStep: 40 },
+      { code: 'RWA', role: 'Fondatore', joinStep: 40 },
+      { code: 'SEN', role: 'Fondatore', joinStep: 40 },
+      { code: 'SLE', role: 'Fondatore', joinStep: 40 },
+      { code: 'SOM', role: 'Fondatore', joinStep: 40 },
+      { code: 'SUD', role: 'Fondatore', joinStep: 40 },
+      { code: 'TGN', role: 'Fondatore', joinStep: 40, leaveStep: 41 },
+      { code: 'TOG', label: 'Togo (Firmatario Successivo 1963)', role: 'Membro', joinStep: 40 },
+      { code: 'TUN', role: 'Fondatore', joinStep: 40 },
+      { code: 'UGA', role: 'Fondatore', joinStep: 40 },
+      { code: 'HVO', role: 'Fondatore', joinStep: 40 },
+      { code: 'ZAN', label: 'Sultanato di Zanzibar', role: 'Membro', joinStep: 40, leaveStep: 41 },
+      { code: 'KEN', label: 'Kenya', role: 'Membro', joinStep: 40 },
+      { code: 'TZA', label: 'Tanzania', role: 'Membro', joinStep: 41 },
+      { code: 'MWI', label: 'Malawi', role: 'Membro', joinStep: 41 },
+      { code: 'ZMB', label: 'Zambia', role: 'Membro', joinStep: 41 },
+      { code: 'GMB', label: 'The Gambia', role: 'Membro', joinStep: 42 },
+      { code: 'BWA', label: 'Botswana', role: 'Membro', joinStep: 43 },
+      { code: 'LSO', label: 'Lesotho', role: 'Membro', joinStep: 43 },
+      { code: 'MUS', label: 'Mauritius', role: 'Membro', joinStep: 45 },
+      { code: 'SWZ', label: 'Swaziland', role: 'Membro', joinStep: 45 },
+      { code: 'GNQ', label: 'Guinea Equatoriale', role: 'Membro', joinStep: 45 },
+      { code: 'ZAI', label: 'Repubblica dello Zaire', role: 'Fondatore', joinStep: 48 },
+      { code: 'EGY', label: "Repubblica Araba d'Egitto", role: 'Fondatore', joinStep: 48 },
+      { code: 'GNB', label: 'Repubblica di Guinea-Bissau (19 Nov 1973 · UDI PAIGC)', role: 'Membro', joinStep: 50 },
+    ],
+  },
+
+  // 20. ASEAN — ASSOCIAZIONE DELLE NAZIONI DEL SUD-EST ASIATICO (8 Agosto 1967)
+  {
+    id: 'asean',
+    acronym: 'ASEAN',
+    name: 'Associazione delle Nazioni del Sud-Est Asiatico',
+    officialName: 'Association of Southeast Asian Nations — ASEAN (Dichiarazione di Bangkok)',
+    category: 'regional',
+    categoryLabel: 'Integrazione Regionale & Cooperazione Sud-Est Asiatico',
+    accentColor: '#0284c7',
+    headquarters: 'Bangkok / Giacarta (Dichiarazione di Bangkok)',
+    foundedDate: '8 Agosto 1967',
+    treaty: 'Dichiarazione ASEAN di Bangkok (8 Agosto 1967)',
+    keyFigures: 'Adam Malik (Indonesia) · Tun Abdul Razak (Malaysia) · Narciso Ramos (Filippine) · S. Rajaratnam (Singapore) · Thanat Khoman (Thailandia)',
+    mission:
+      'Accelerare la crescita economica, il progresso sociale e la stabilità politica nel Sud-Est asiatico nel clima post-Konfrontasi e della Guerra del Vietnam, promuovendo cooperazione regionale tra gli Stati non comunisti.',
+    keyArticles: [
+      'Dichiarazione di Bangkok (8 Ago 1967): cooperazione economica, sociale, culturale e salvaguardia della stabilità e sicurezza regionale contro ingerenze esterne.',
+    ],
+    organs: [
+      { name: 'Riunione Annuale dei Ministri degli Esteri (AMM)', role: 'Organo politico direttivo dei cinque Stati fondatori ASEAN.' },
+      { name: 'Comitato Permanente (Standing Committee)', role: 'Organo di coordinamento diplomatico rotante fra le cinque capitali.' },
+    ],
+    phases: [
+      {
+        fromStep: 0,
+        toStep: 43,
+        status: 'inactive',
+        statusLabel: 'Non Ancora Istituita (Fondata l’8 Agosto 1967)',
+        phaseTitle: 'Pre-ASEAN (ASA 1961 & Maphilindo 1963 · Konfrontasi 1963–1966)',
+        summary:
+          "Prima dell'8 agosto 1967 i tentativi di cooperazione regionale nel Sud-Est asiatico erano paralizzati dalla Konfrontasi tra Indonesia e Malaysia (conclusa solo l'11 agosto 1966).",
+      },
+      {
+        fromStep: 44,
+        toStep: 50,
+        status: 'active',
+        statusLabel: 'Attiva · 5 Stati Fondatori (Dichiarazione di Bangkok 8 Ago 1967 · ZOPFAN 27 Nov 1971 · Vertice Singapore Apr 1972)',
+        phaseTitle: 'Dichiarazione di Bangkok (8 Agosto 1967) — Nascita dell’ASEAN a Cinque (`IDN`, `MAL`, `PHL`, `SGP`, `SIA`)',
+        summary:
+          "L'8 agosto 1967 a Bangkok i ministri degli Esteri di Indonesia (`IDN`), Malaysia (`MAL`), Filippine (`PHL`), Singapore (`SGP`) e Thailandia (`SIA`) firmano la Dichiarazione istitutiva dell'ASEAN, suggellando la riconciliazione post-Konfrontasi tra Giacarta e Kuala Lumpur e creando un blocco regionale di cooperazione economica e stabilità nel Sud-Est asiatico.",
+      },
+    ],
+    milestones: [
+      { step: 44, dateLabel: '8 Ago 1967', title: 'Firma della Dichiarazione di Bangkok', detail: 'I cinque ministri degli Esteri fondano l’ASEAN a Bangkok come organizzazione di cooperazione del Sud-Est asiatico.' },
+    ],
+    members: [
+      { code: 'IDN', label: 'Indonesia (Nuovo Ordine Suharto)', role: 'Fondatore', joinStep: 44 },
+      { code: 'MAL', label: 'Malaysia', role: 'Fondatore', joinStep: 44 },
+      { code: 'PHL', label: 'Filippine', role: 'Fondatore', joinStep: 44 },
+      { code: 'SGP', label: 'Singapore', role: 'Fondatore', joinStep: 44 },
+      { code: 'SIA', label: 'Thailandia', role: 'Fondatore', joinStep: 44 },
     ],
   },
 ];
@@ -1931,7 +3102,11 @@ export function getOrgStateAtStep(org: InternationalOrganization, step: number):
 
   for (const m of org.members) {
     if (step >= m.joinStep) {
-      if (m.leaveStep !== undefined && step >= m.leaveStep) {
+      if (
+        m.leaveStep !== undefined &&
+        step >= m.leaveStep &&
+        (m.rejoinStep === undefined || step < m.rejoinStep)
+      ) {
         if (m.exitType) {
           formerMembers.push(m);
         }

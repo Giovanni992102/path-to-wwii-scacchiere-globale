@@ -1,5 +1,5 @@
 /**
- * HIGH-PERFORMANCE STATIC & SPA SERVER FOR "PATH TO WWII — SCACCHIERE GLOBALE"
+ * HIGH-PERFORMANCE STATIC & SPA SERVER FOR "SCACCHIERE GLOBALE — ATLANTE GEOPOLITICO"
  *
  * Ottimizzazioni di Ingegneria e Architettura:
  * 1. Compressione HTTP Gzip / Deflate nativa (zlib): riduce il payload GeoJSON da 43MB a ~4.8MB (-89%).
@@ -134,26 +134,28 @@ const server = http.createServer((req, res) => {
 
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+    const isHtml = ext === '.html';
+    const isDynamicData = isHtml || ext === '.json' || ext === '.geojson';
+    const isAsset = filePath.includes(path.sep + 'assets' + path.sep);
 
-    // 1. ETag & Conditional Request (HTTP 304 Not Modified)
+    // 1. ETag & Conditional Request (HTTP 304 Not Modified — disabilitato per HTML/JSON per evitare mismatch di cache tra build)
     const etag = `W/"${stat.size.toString(16)}-${stat.mtimeMs.toString(16)}"`;
-    if (req.headers['if-none-match'] === etag) {
+    if (!isDynamicData && req.headers['if-none-match'] === etag) {
       res.writeHead(304, {
         ETag: etag,
-        'Cache-Control': filePath.includes('assets')
-          ? 'public, max-age=31536000, immutable'
-          : 'public, max-age=3600, must-revalidate',
+        'Cache-Control':
+          isAsset && !isHtml
+            ? 'public, max-age=31536000, immutable'
+            : 'no-cache, must-revalidate',
       });
       res.end();
       return;
     }
 
     // 2. Cache-Control Header
-    const isHtml = ext === '.html';
-    const isAsset = filePath.includes(path.sep + 'assets' + path.sep);
     let cacheControl;
-    if (isHtml || ext === '.json') {
-      cacheControl = 'no-cache, must-revalidate';
+    if (isDynamicData) {
+      cacheControl = 'no-store, no-cache, must-revalidate, max-age=0';
     } else if (isAsset) {
       cacheControl = 'public, max-age=31536000, immutable';
     } else {
@@ -214,9 +216,9 @@ const server = http.createServer((req, res) => {
   }
 });
 
-server.listen(PORT, '0.0.0.0', () => {
+server.listen(PORT, () => {
   console.log('========================================================');
-  console.log('  PATH TO WWII — High Performance Server Attivo');
+  console.log('  SCACCHIERE GLOBALE — Atlante Geopolitico Server Attivo');
   console.log(`  URL: http://localhost:${PORT}`);
   console.log('  Features: Gzip On-the-Fly, ETag 304, Immutable Assets');
   console.log('========================================================');

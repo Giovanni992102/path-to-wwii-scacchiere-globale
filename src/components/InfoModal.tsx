@@ -1,6 +1,7 @@
 import React from 'react';
 import { X, BookOpen, Layers, Keyboard, Award, Shield, Crosshair, Anchor, Navigation } from 'lucide-react';
 import { tacticalAudio } from '../data/audioSynthesizer';
+import { STEPS } from '../data/historySteps';
 
 interface InfoModalProps {
   isOpen: boolean;
@@ -9,6 +10,8 @@ interface InfoModalProps {
 
 export const InfoModal: React.FC<InfoModalProps> = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
+  const firstYear = STEPS[0]?.d.trim().split(/\s+/).pop() || '1936';
+  const lastYear = STEPS[STEPS.length - 1]?.d.trim().split(/\s+/).pop() || '1973';
 
   return (
     <div
@@ -42,7 +45,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({ isOpen, onClose }) => {
               <Layers className="h-3.5 w-3.5" /> Motore Geospaziale & Fonti Storiche
             </div>
             <p className="text-[#cfd3d6]">
-              L'atlante geopolitico adotta un'architettura ibrida ad altissima risoluzione per il periodo 1936–1940:
+              L'atlante geopolitico adotta un'architettura ibrida ad altissima risoluzione per il periodo {firstYear}–{lastYear}:
             </p>
             <ul className="list-disc list-inside mt-1.5 space-y-1 text-[#8b9298]">
               <li>
@@ -162,7 +165,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({ isOpen, onClose }) => {
         </div>
 
         <div className="p-3 border-t border-[#3a3420] bg-[#101316] flex justify-between items-center text-[10.5px] text-[#8b9298]">
-          <span>© Eurostat GISCO · Historical Basemaps · Ricostruzione Cartografica 1936–1940</span>
+          <span>© Eurostat GISCO · Historical Basemaps · Ricostruzione Cartografica {firstYear}–{lastYear}</span>
           <button
             onClick={() => {
               tacticalAudio.playClick();

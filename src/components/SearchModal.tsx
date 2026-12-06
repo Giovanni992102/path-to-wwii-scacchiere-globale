@@ -7,6 +7,7 @@ import { HISTORICAL_BATTLES, HistoricalBattle } from '../data/historicalBattles'
 import { HISTORICAL_FORTIFICATION_LINES, FortificationLine, HISTORICAL_NAVAL_BASES, NavalBase } from '../data/historicalFortifications';
 import { tacticalAudio } from '../data/audioSynthesizer';
 import { CountryFlag } from '../data/historicalFlags';
+import { renderRichHistoricalText, stripHistoricalMarkdown } from '../utils/formatHistoricalText';
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -38,6 +39,43 @@ export const ISLAND_SEARCH_ALIASES: Record<string, string[]> = {
   NR_NAURU: ['nauru', 'pleasant island', 'fosfati'],
   TV_ELLICE: ['tuvalu', 'ellice', 'isole ellice', 'funafuti'],
   KI_GILBERT: ['gilbert', 'isole gilbert', 'kiribati', 'tarawa'],
+  NG_AB: ['abia', 'umuahia', 'aba', 'bende', 'owerri province', 'biafra', 'igbo', 'igboland', 'regione orientale', 'eastern region'],
+  NG_IM: ['imo', 'owerri', 'orlu', 'okigwe', 'owerri province', 'biafra', 'igbo'],
+  NG_AN: ['anambra', 'onitsha', 'awka', 'nnewi', 'uli', 'pista uli', 'onitsha province', 'biafra', 'igbo'],
+  NG_EB: ['ebonyi', 'abakaliki', 'afikpo', 'ogoja province', 'biafra 1967'],
+  NG_RI: ['rivers', 'rivers province', 'port harcourt', 'bonny', 'mv hemifusus', 'biafra 1967', 'delta orientale'],
+  NG_BY: ['bayelsa', 'yenagoa', 'brass', 'oloibiri', 'rivers province', 'delta del niger', 'petrolio nigeria', 'biafra 1967'],
+  NG_AK: ['akwa ibom', 'uyo', 'ikot ekpene', 'eket', 'calabar province', 'ibibio', 'biafra 1967'],
+  NG_EN: ['enugu', 'nsukka', 'udi', 'iva valley', 'eastern region', 'regione orientale', 'eastern provinces'],
+  NG_CR: ['cross river', 'calabar', 'calabar province', 'ogoja', 'tiger claw', 'eastern region'],
+  NG_LA: ['lagos', 'apapa', 'colony of lagos', 'territorio federale lagos', 'nigeria', 'capitale nigeria'],
+  NG_OY: ['oyo', 'oyo province', 'ibadan', 'western region', 'western provinces', 'operation wetie'],
+  NG_OS: ['osun', 'oshogbo', 'ife', 'ile-ife', 'ilesha', 'oyo province'],
+  NG_OG: ['ogun', 'abeokuta', 'ijebu', 'abeokuta province'],
+  NG_ON: ['ondo', 'akure', 'ore', 'ondo province'],
+  NG_EK: ['ekiti', 'ado-ekiti', 'ondo province'],
+  NG_ED: ['edo', 'benin city', 'benin province', 'mid-western region'],
+  NG_DE: ['delta', 'warri', 'warri province', 'sapele', 'asaba', 'mid-western region'],
+  NG_KD: ['kaduna', 'zaria', 'zaria province', 'northern region', 'northern provinces'],
+  NG_KN: ['kano', 'emirato kano', 'kano province', 'moti kano 1953', 'northern region'],
+  NG_KT: ['katsina', 'daura', 'katsina province'],
+  NG_JI: ['jigawa', 'hadejia', 'gumel', 'dutse', 'kano province'],
+  NG_SO: ['sokoto', 'califfato sokoto', 'sultanato sokoto', 'sokoto province'],
+  NG_KE: ['kebbi', 'gwandu', 'argungu', 'birnin kebbi', 'sokoto province'],
+  NG_ZA: ['zamfara', 'gusau', 'kaura namoda', 'sokoto province'],
+  NG_BO: ['borno', 'bornu', 'bornu province', 'maiduguri'],
+  NG_YO: ['yobe', 'damaturu', 'nguru', 'potiskum', 'bornu province'],
+  NG_BA: ['bauchi', 'bauchi province', 'balewa'],
+  NG_GO: ['gombe', 'bauchi province'],
+  NG_AD: ['adamawa', 'yola', 'adamawa province'],
+  NG_TA: ['taraba', 'wukari', 'muri', 'jalingo'],
+  NG_PL: ['plateau', 'plateau province', 'jos', 'stagno jos', 'tin mines'],
+  NG_BE: ['benue', 'benue province', 'makurdi', 'tiv', 'gboko'],
+  NG_NA: ['nasarawa', 'lafia', 'keffi', 'benue province'],
+  NG_KO: ['kogi', 'kabba', 'kabba province', 'lokoja'],
+  NG_KW: ['kwara', 'ilorin', 'ilorin province', 'jebba'],
+  NG_NI: ['niger province', 'minna', 'bida', 'kontagora', 'kainji'],
+  NG_FC: ['abuja', 'emirato abuja', 'fct', 'gwagwalada', 'niger province'],
 };
 
 export const SearchModal: React.FC<SearchModalProps> = ({
@@ -257,7 +295,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
       const nid = String(p.NUTS_ID || p.CNTR_ID || '');
       const note = res.note || res.historicalContext || '';
       const admin = res.adminEntity || '';
-      const ownerMeta = getOwnerMeta(res.o);
+      const ownerMeta = getOwnerMeta(res.o, currentStep);
       const ownerLabel = ownerMeta.l(currentStep);
       const ownerShort = ownerMeta.shortName || '';
       const ownerLeader = ownerMeta.leader || '';
@@ -713,9 +751,9 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                   >
                     <div>
                       <div className="font-oswald text-sm font-semibold text-[#f0e6c8]">
-                        ⚔️ {b.name} <span className="text-[11px] text-[#e8c979] font-mono-tech">({b.historicalDate})</span>
+                        ⚔️ {renderRichHistoricalText(b.name)} <span className="text-[11px] text-[#e8c979] font-mono-tech">({b.historicalDate})</span>
                       </div>
-                      <div className="text-[11px] text-[#8b9298] line-clamp-1">{b.belligerents} · {b.result}</div>
+                      <div className="text-[11px] text-[#8b9298] line-clamp-1">{renderRichHistoricalText(b.belligerents)} · {renderRichHistoricalText(b.result)}</div>
                     </div>
                     <ArrowRight className="h-4 w-4 text-[#8a7440]" />
                   </div>
@@ -743,9 +781,9 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                   >
                     <div>
                       <div className="font-oswald text-sm font-semibold text-[#f0e6c8]">
-                        🛡️ {fline.name} <span className="text-[11px] text-[#5f87c0]">({fline.nation})</span>
+                        🛡️ {renderRichHistoricalText(fline.name)} <span className="text-[11px] text-[#5f87c0]">({renderRichHistoricalText(fline.nation)})</span>
                       </div>
-                      <div className="text-[11px] text-[#8b9298] line-clamp-1">{fline.description}</div>
+                      <div className="text-[11px] text-[#8b9298] line-clamp-1">{renderRichHistoricalText(fline.description)}</div>
                     </div>
                     <ArrowRight className="h-4 w-4 text-[#8a7440]" />
                   </div>
@@ -821,10 +859,10 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                         </button>
                         <div>
                           <div className="font-oswald text-sm font-semibold text-[#f0e6c8] group-hover:text-[#e8c979] flex items-center gap-2">
-                            {item.historicalName}
+                            {stripHistoricalMarkdown(item.historicalName)}
                           </div>
                           <div className="text-[11px] text-[#8b9298]">
-                            Oggi: {item.modernName || '—'} · {item.ownerLabel}
+                            Oggi: {item.modernName || '—'} · {stripHistoricalMarkdown(item.ownerLabel)}
                           </div>
                         </div>
                       </div>

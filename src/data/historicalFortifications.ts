@@ -1665,7 +1665,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Corridoio Ferroviario & Autostradale Helmstedt–Marienborn', coords: [11.06, 52.21], desc: 'Principale valico tra RFT e RDT verso il ponte terrestre di Berlino Ovest.' },
       { name: 'Settore di Eisenach / Wartha–Herleshausen', coords: [10.18, 50.99], desc: 'Passaggio strategico tra Assia (Zona USA/RFT) e Turingia (RDT).' },
     ],
-    activeSteps: [24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34],
+    activeSteps: [24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35],
   },
   {
     id: 'korean_war_han_river_front_june1950',
@@ -1919,7 +1919,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Settore di Kumsong & Chorwon (DMZ Centrale)', coords: [127.60, 38.30], desc: 'Teatro dell\'ultima offensiva cinese del luglio 1953 prima del congelamento nella DMZ.' },
       { name: 'Settore Orientale oltre il 38° Parallelo (Kosong)', coords: [128.36, 38.62], desc: 'Territori settentrionali del Gangwon sudcoreano inclusi a sud della DMZ armistiziale.' },
     ],
-    activeSteps: [30, 31, 32, 33, 34],
+    activeSteps: [30, 31, 32, 33, 34, 35],
   },
   {
     id: 'indochina_dien_bien_phu_castor_laos_dec1953',
@@ -1986,7 +1986,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Massiccio dell\'Aurès (Batna · Khenchela — Zona I FLN)', coords: [6.17, 35.55], desc: 'Focolaio principale dell\'insurrezione armata del 1° novembre 1954.' },
       { name: 'Cabilia (Tizi Ouzou · Béjaïa — Zona III FLN)', coords: [4.05, 36.71], desc: 'Settore montuoso cabile di resistenza anticoloniale dal novembre 1954.' },
     ],
-    activeSteps: [31, 32, 33, 34],
+    activeSteps: [31, 32, 33, 34, 35],
   },
   {
     id: 'vietnam_17th_parallel_dmz_1955',
@@ -2005,7 +2005,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'DMZ del Fiume Bến Hải (17° Parallelo · Vĩnh Linh vs Đông Hà)', coords: [107.05, 16.95], desc: 'Confine di fatto tra RDV (100% Nord dopo sgombero Hải Phòng) e nuova Repubblica del Vietnam (26 ott 1955).' },
     ],
-    activeSteps: [32, 33, 34],
+    activeSteps: [32, 33, 34, 35],
   },
   {
     id: 'cyprus_eoka_insurgency_1955',
@@ -2026,7 +2026,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Nicosia (Comando Emergenza Sir John Harding)', coords: [33.38, 35.19], desc: 'Stato d\'emergenza proclamato il 26 novembre 1955.' },
       { name: 'Massiccio del Troodos (Basi Guerriglia EOKA)', coords: [32.88, 34.93], desc: 'Rifugio montuoso dei combattenti di Georgios Grivas ("Digenis").' },
     ],
-    activeSteps: [32, 33, 34],
+    activeSteps: [32, 33, 34, 35],
   },
   {
     id: 'sudan_torit_civil_war_1955',
@@ -2047,7 +2047,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Torit (Focolaio Ammutinamento 18 Ago 1955)', coords: [32.57, 4.41], desc: 'Casermaggio dell\'Equatorial Corps dove ha inizio la Prima Guerra Civile Sudanese.' },
       { name: 'Juba (Capoluogo di Equatoria)', coords: [31.58, 4.85], desc: 'Principale snodo fluviale e amministrativo del Sudan meridionale.' },
     ],
-    activeSteps: [32, 33, 34],
+    activeSteps: [32, 33, 34, 35],
   },
   {
     id: 'suez_sinai_unef_occupation_line_1956',
@@ -2090,7 +2090,1408 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Bône / Annaba (Caposaldo Nord Linea Morice)', coords: [7.76, 36.90], desc: 'Sbarramento elettrificato costiero e radar lungo la frontiera tunisina.' },
       { name: 'Souk Ahras — Tébessa (Settore Centrale Barrage Est)', coords: [8.12, 35.40], desc: 'Fascia minata ed elettrificata che blocca i convogli ALN dalla Tunisia.' },
     ],
-    activeSteps: [34],
+    activeSteps: [34, 35, 36, 37, 38],
+  },
+  {
+    id: 'taiwan_strait_kinmen_matsu_1958',
+    name: 'Fronte dello Stretto di Taiwan (Crisi di Kinmen / Quemoy & Matsu, Ago–Dic 1958)',
+    nation: 'Repubblica Popolare Cinese (EPL) vs Repubblica di Cina (ROC / 7ª Flotta USA)',
+    builder: 'Artiglieria EPL su Xiamen–Weitou (23 Ago 1958) · Difesa Fortificata ROC di Kinmen e Matsu',
+    description:
+      'Dal 23 agosto 1958 l\'Esercito Popolare di Liberazione scaglia oltre 470.000 proiettili contro le isole costiere fortificate di Kinmen (Quemoy) e Matsu nella Seconda Crisi dello Stretto di Taiwan; grazie ai rifornimenti scortati dalla 7ª Flotta USA e alla superiorità aerea ROC sui cieli dello Stretto, Taiwan mantiene il 100% delle isole al 31 dicembre 1958.',
+    type: 'heavy',
+    color: '#ef4444',
+    coordinates: [
+      [118.08, 24.48], // Xiamen (Batterie costiere EPL Fujian)
+      [118.38, 24.44], // Grande & Piccola Kinmen (Presidio ROC)
+      [119.93, 26.16], // Arcipelago Matsu / Nangan (Presidio ROC)
+    ],
+    keyForts: [
+      { name: 'Kinmen / Quemoy & Lieyu (Caposaldi Insulari ROC)', coords: [118.38, 24.44], desc: 'Guarnigione nazionalista sotto bombardamento EPL dal 23 agosto 1958 (0 perdite territoriali ROC).' },
+      { name: 'Arcipelago di Matsu / Fujian Costiero', coords: [119.93, 26.16], desc: 'Avamposto settentrionale ROC nello Stretto di Taiwan di fronte alle batterie di Fuzhou/Xiamen.' },
+    ],
+    activeSteps: [35],
+  },
+  {
+    id: 'cuba_sierra_maestra_sanctuary_1956_1957',
+    name: 'Fronte Guerrigliero M-26-7 della Sierra Maestra (Granma · La Plata · El Uvero, 1956–1957)',
+    nation: 'Ejército Rebelde / Movimento 26 Luglio (Fidel Castro, Che Guevara, Raúl Castro)',
+    builder: 'Colonne Ribelli sulla Cordigliera della Sierra Maestra (Oriente)',
+    description:
+      'Dopo lo sbarco dello yacht Granma a Playa Las Coloradas (2 dicembre 1956), i superstiti organizzano il santuario guerrigliero inespugnabile della Sierra Maestra (Comandancia General a La Plata e vittoria di El Uvero del 28 maggio 1957), trasformando i crinali meridionali dell\'Oriente nel focolaio armato della Rivoluzione Cubana.',
+    type: 'field',
+    color: '#ef4444',
+    coordinates: [
+      [-77.41, 19.93], // Playa Las Coloradas (Sbarco Granma, 2 Dic 1956)
+      [-76.89, 20.02], // La Plata / Pico Turquino (Comandancia General)
+      [-76.40, 19.97], // El Uvero (Vittoria M-26-7, 28 Mag 1957)
+    ],
+    keyForts: [
+      { name: 'Playa Las Coloradas (Granma, 2 Dic 1956)', coords: [-77.41, 19.93], desc: 'Punto di sbarco degli 82 rivoluzionari guidati da Fidel Castro.' },
+      { name: 'La Plata & El Uvero (Comandancia Sierra Maestra)', coords: [-76.89, 20.02], desc: 'Quartier generale montano di Fidel Castro consolidato dopo El Uvero (28 mag 1957).' },
+    ],
+    activeSteps: [33, 34],
+  },
+  {
+    id: 'cuba_santa_clara_sierra_maestra_1958',
+    name: 'Offensiva Finale della Rivoluzione Cubana (Santa Clara · Yaguajay · Santiago, 31 Dic 1958)',
+    nation: 'Esercito Ribelle (M-26-7: Castro, Guevara, Cienfuegos) vs Esercito di Batista (CUB)',
+    builder: 'Colonne Ribelli nella Sierra Maestra, Sierra del Escambray e Oriente (Dic 1958)',
+    description:
+      'Alla sera del 31 dicembre 1958 — poche ore prima della fuga di Fulgencio Batista all\'Avana all\'alba del 1° gennaio 1959 — le colonne del Movimento 26 Luglio comandate da Fidel Castro stringono l\'assedio attorno a Santiago de Cuba nell\'Oriente (90% liberato), mentre Ernesto "Che" Guevara travolge il treno blindato a Santa Clara e Camilo Cienfuegos espugna Yaguajay in Las Villas.',
+    type: 'field',
+    color: '#f59e0b',
+    coordinates: [
+      [-79.96, 22.41], // Santa Clara (Battaglia di Las Villas — Che Guevara)
+      [-79.24, 22.33], // Yaguajay (Camilo Cienfuegos)
+      [-76.62, 20.38], // Bayamo / Corridoio Oriente (Guisa–Palma Soriano)
+      [-75.83, 20.02], // Santiago de Cuba (Assediata al 31 dic 1958)
+    ],
+    keyForts: [
+      { name: 'Santa Clara & Treno Blindato (Las Villas, Che Guevara)', coords: [-79.96, 22.41], desc: 'Battaglia decisiva del 28–31 dic 1958 che spezza in due i collegamenti dell\'esercito di Batista.' },
+      { name: 'Santiago de Cuba & Sierra Maestra (Oriente — Fidel Castro)', coords: [-75.83, 20.02], desc: 'L\'Oriente è al 90% in mano ribelle alla vigilia del crollo del regime del 1° gen 1959.' },
+    ],
+    activeSteps: [35],
+  },
+  {
+    id: 'laos_ho_chi_minh_trail_1959',
+    name: 'Fronte del Pathet Lao, Corridoio del Sentiero di Ho Chi Minh (Gruppo 559) & Guerriglia Sud Vietnam (Mag–Dic 1959)',
+    nation: 'Vietnam del Nord (RDV / Gruppo 559) & Pathet Lao vs Regno del Laos & Repubblica del Vietnam',
+    builder: 'Gruppo 559 & Gruppo 959 di Hanoi (Maggio–Luglio 1959) · Nuclei Guerriglieri Altipiani Centrali & Delta Mekong',
+    description:
+      'Dopo l\'arresto di Souphanouvong (28 luglio 1959), il Pathet Lao appoggiato da Hanoi riapre la guerra civile in Phongsaly, Houaphanh e Piana delle Giare. Parallelamente il Gruppo 559 nordvietnamita apre dal maggio 1959 il Sentiero di Ho Chi Minh lungo il Laos orientale rifornendo la guerriglia rurale Viet Cong negli Altipiani Centrali e nel Delta del Mekong.',
+    type: 'field',
+    color: '#ef4444',
+    coordinates: [
+      [102.11, 21.68], // Phongsaly (Pathet Lao / RDV)
+      [104.05, 20.42], // Sam Neua / Houaphanh (Pathet Lao / Gruppo 959)
+      [103.15, 19.45], // Xiangkhouang / Piana delle Giare
+      [105.65, 16.55], // Corridoio Sentiero Ho Chi Minh (Savannakhet / Laos Orientale)
+      [106.83, 14.80], // Attapeu / Tri-border verso Altipiani Centrali (Kon Tum / Gia Lai)
+      [108.00, 13.98], // Pleiku / Gia Lai (Altipiani Centrali Vietnam del Sud)
+      [106.37, 10.24], // Bến Tre / Delta del Mekong (Guerriglia rurale fine 1959)
+    ],
+    keyForts: [
+      { name: 'Phongsaly & Sam Neua / Houaphanh (Riconquista Pathet Lao, Lug 1959)', coords: [104.05, 20.42], desc: 'Province settentrionali laotiane riprese da Pathet Lao e Gruppo 959 dopo l\'arresto di Souphanouvong.' },
+      { name: 'Sentiero di Ho Chi Minh — Gruppo 559 (Mag 1959)', coords: [106.00, 16.20], desc: 'Corridoio logistico nella Cordigliera Annamita tra Laos orientale e Altipiani Centrali del Vietnam del Sud.' },
+      { name: 'Delta del Mekong (Bến Tre / Cà Mau / Đồng Tháp)', coords: [106.37, 10.24], desc: 'Focolaio dell\'insurrezione armata rurale Viet Cong contro la Legge 10/59 alla fine del 1959 (pre-FNL 1960).' },
+    ],
+    activeSteps: [36],
+  },
+  {
+    id: 'sino_indian_border_clashes_1959',
+    name: 'Fronte Confinario Sino-Indiano (Aksai Chin / Passo Kongka & Linea McMahon / Longju, Ago–Ott 1959)',
+    nation: 'Repubblica Popolare Cinese (EPL) vs Repubblica dell\'India',
+    builder: 'EPL (Rivolta di Lhasa Mar 1959 · Strada Xinjiang–Tibet Aksai Chin) vs Pattuglie di Frontiera Indiane',
+    description:
+      'In seguito alla Rivolta di Lhasa (10–21 mar), alla fuga del XIV Dalai Lama in India e all\'abolizione del Kashag (28 mar 1959), scoppiano i primi scontri armati lungo la frontiera himalayana a Longju sulla Linea McMahon (25 agosto 1959) e al Passo Kongka nel Ladakh / Aksai Chin (20–21 ottobre 1959).',
+    type: 'field',
+    color: '#dc2626',
+    coordinates: [
+      [79.04, 34.33], // Passo Kongka / Aksai Chin (20–21 Ott 1959)
+      [81.20, 32.10], // Asse Xinjiang–Tibet G219 (Ngari / Tibet Occidentale)
+      [91.17, 29.65], // Lhasa (Abolizione Kashag 28 Mar 1959 · EPL)
+      [93.38, 28.45], // Longju / Linea McMahon NEFA (25 Ago 1959)
+    ],
+    keyForts: [
+      { name: 'Passo Kongka / Aksai Chin (Scontri 20–21 Ott 1959)', coords: [79.04, 34.33], desc: 'Scontro tra pattuglie indiane ed EPL che consolida il controllo de facto della RPC sull\'Aksai Chin.' },
+      { name: 'Lhasa (Scioglimento Kashag, 28 Mar 1959)', coords: [91.17, 29.65], desc: 'Soppressione del governo tradizionale tibetano e pieno controllo diretto RPC su Xizang.' },
+      { name: 'Longju / Linea McMahon — NEFA (Scontro 25 Ago 1959)', coords: [93.38, 28.45], desc: 'Primo scontro armato sulla frontiera himalayana orientale dopo l\'esilio del Dalai Lama.' },
+    ],
+    activeSteps: [36, 37, 38],
+  },
+  {
+    id: 'congo_crisis_onuc_front_1960',
+    name: 'Fronte della Crisi del Congo (Secessioni Katanga/Sud Kasai · Rivale Stanleyville & ONUC, Lug–Dic 1960)',
+    nation: 'Repubblica del Congo & ONUC vs. Stato del Katanga, Sud Kasai & Stanleyville',
+    builder: 'Caschi Blu ONUC · ANC (Mobutu) · Gendarmeria Katanghese (Tshombe) · Governo Rivale di Stanleyville (Gizenga)',
+    description:
+      'Dall\'11 luglio al 31 dicembre 1960 l\'ex Congo Belga si frammenta lungo quattro poli contrapposti: il governo centrale a Léopoldville (Kasa-Vubu / Mobutu, con Lumumba detenuto a Thysville), le secessioni minerarie di Katanga (Élisabethville) e Sud Kasai (Bakwanga) e il governo rivale legittimista proclamato da Antoine Gizenga a Stanleyville il 12 dicembre.',
+    type: 'field',
+    color: '#d97706',
+    coordinates: [
+      [15.31, -4.32], // Léopoldville
+      [23.59, -6.15], // Bakwanga (Sud Kasai)
+      [27.47, -11.66], // Élisabethville (Katanga)
+      [25.92, -2.95], // Kindu (Kivu)
+      [25.19, 0.52], // Stanleyville (Province Orientale)
+    ],
+    keyForts: [
+      { name: 'Léopoldville / Thysville (Governo Centrale & ONUC)', coords: [15.31, -4.32], desc: 'Sede del governo Kasa-Vubu / Mobutu e del quartier generale ONUC; Lumumba è detenuto a Thysville dal 1° dic.' },
+      { name: 'Élisabethville (Secessione del Katanga — 11 Lug 1960)', coords: [27.47, -11.66], desc: 'Capitale separatista di Moïse Tshombe sostenuta da Union Minière e ufficiali belgi.' },
+      { name: 'Stanleyville (Governo Rivale Gizenga — 12 Dic 1960)', coords: [25.19, 0.52], desc: 'Roccaforte orientale lumumbista estesa a Province Orientale e Kivu.' },
+    ],
+    activeSteps: [37],
+  },
+  {
+    id: 'laos_vientiane_viet_cong_fnl_1960',
+    name: 'Fronte Laos (Piana delle Giare / Vientiane) & Fondazione FNL / Viet Cong a Tây Ninh (Dic 1960)',
+    nation: 'Pathet Lao, Neutralisti di Kong Le, FNL/Viet Cong & RDV vs. Regno del Laos & Repubblica del Vietnam',
+    builder: 'Gruppo 559 RDV · Kong Le & Pathet Lao (LAXI) · Fronte Nazionale di Liberazione (VN37, 20 Dic 1960)',
+    description:
+      'Dopo la Battaglia di Vientiane (13–16 dicembre 1960), la coalizione tra Kong Le e il Pathet Lao consolida la Piana delle Giare (Xiangkhouang, rifornita da ponte aereo URSS/RDV). Nel Vietnam del Sud la rivolta rurale di Bến Tre (Đồng Khởi) culmina il 20 dicembre 1960 nella fondazione dell\'FNL / Viet Cong nella provincia di Tây Ninh (VN37).',
+    type: 'field',
+    color: '#dc2626',
+    coordinates: [
+      [102.63, 17.97], // Vientiane
+      [103.15, 19.45], // Xiangkhouang / Piana delle Giare (LAXI -> VIE)
+      [105.65, 16.55], // Corridoio Sentiero Ho Chi Minh
+      [106.10, 11.31], // Tây Ninh (VN37 — Fondazione FNL 20 Dic 1960)
+      [106.37, 10.24], // Bến Tre / Delta del Mekong (Đồng Khởi)
+    ],
+    keyForts: [
+      { name: 'Piana delle Giare / Xiangkhouang (LAXI)', coords: [103.15, 19.45], desc: 'Altopiano conquistato dalla coalizione Kong Le – Pathet Lao nel dicembre 1960.' },
+      { name: 'Vientiane (Battaglia 13–16 Dic 1960)', coords: [102.63, 17.97], desc: 'Capitale riconquistata dalla destra di Phoumi Nosavan / Principe Boun Oum.' },
+      { name: 'Tây Ninh (Fondazione FNL / Viet Cong, 20 Dic 1960)', coords: [106.10, 11.31], desc: 'Luogo di fondazione del Fronte Nazionale di Liberazione del Vietnam del Sud (Nguyễn Hữu Thọ).' },
+    ],
+    activeSteps: [37],
+  },
+  {
+    id: 'berlin_wall_1961',
+    name: 'Muro di Berlino (Berliner Mauer — Chiusura Settoriale 12–13 Ago 1961)',
+    nation: 'Repubblica Democratica Tedesca (RDT / DDR) & URSS vs. Berlino Ovest (BRD / Alleati)',
+    builder: 'NVA, Volkspolizei & Kampfgruppen der Arbeiterklasse (Direttiva Walter Ulbricht, 12–13 Ago 1961)',
+    description:
+      'Nella notte tra il 12 e il 13 agosto 1961 le autorità della RDT sigillano con filo spinato e blocchi di cemento l’intero perimetro di 155 km attorno a Berlino Ovest ("Barriera di Protezione Antifascista"), trasformando West-Berlin in un’enclave murata nel Brandeburgo fino al 1989.',
+    type: 'heavy',
+    color: '#ef4444',
+    coordinates: [
+      [13.21, 52.59], // Frohnau / Settore Nord
+      [13.38, 52.52], // Porta di Brandeburgo / Bernauer Straße
+      [13.39, 52.51], // Checkpoint Charlie (Friedrichstraße)
+      [13.44, 52.49], // Kreuzberg / Oberbaumbrücke
+      [13.18, 52.41], // Wannsee / Glienicker Brücke (Potsdam)
+    ],
+    keyForts: [
+      { name: 'Porta di Brandeburgo / Bernauer Straße', coords: [13.38, 52.52], desc: 'Sbarramento simbolico centrale tra Ost-Berlin e West-Berlin eretto il 13 agosto 1961.' },
+      { name: 'Checkpoint Charlie (Friedrichstraße)', coords: [13.39, 52.51], desc: 'Valico settoriale alleato teatro del confronto tra carri armati USA e URSS il 27–28 ottobre 1961.' },
+      { name: 'Ponte di Glienicke (Glienicker Brücke)', coords: [13.09, 52.41], desc: 'Valico sigillato tra Berlino Ovest e Potsdam (Brandeburgo).' },
+    ],
+    activeSteps: [38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50],
+  },
+  {
+    id: 'angola_northern_insurgency_front_1961',
+    name: "Fronte della Guerra d'Indipendenza in Angola (Uíge · Zaire · Bengo · Luanda, 1961)",
+    nation: 'Portogallo (Forças Armadas) vs. UPA / FNLA & MPLA',
+    builder: 'Guerriglia UPA/FNLA nelle foreste dei Dembos e dell’Uíge vs. Controffensiva Portoghese a Nambuangongo (1961)',
+    description:
+      "Dopo gli assalti di Luanda (4 feb, MPLA) e la rivolta rurale nel nord (15 mar 1961, UPA/FNLA), il Portogallo riconquista entro ottobre i centri abitati come Nambuangongo ma prosegue la guerra di guerriglia in Uíge e Zaire.",
+    type: 'field',
+    color: '#dc2626',
+    coordinates: [
+      [13.23, -8.84], // Luanda (4 Febbraio 1961)
+      [14.18, -7.90], // Nambuangongo / Dembos (Bengo)
+      [15.05, -7.62], // Carmona / Uíge
+      [14.24, -6.26], // São Salvador do Congo / Zaire
+    ],
+    keyForts: [
+      { name: 'Luanda (Assalti alle Prigioni — 4 Feb 1961)', coords: [13.23, -8.84], desc: 'Prima azione armata urbana del MPLA.' },
+      { name: 'Nambuangongo / Uíge (Fronte Settentrionale 1961)', coords: [15.05, -7.62], desc: 'Epicentro della rivolta UPA del 15 marzo e della campagna portoghese di rioccupazione.' },
+    ],
+    activeSteps: [38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50],
+  },
+  {
+    id: 'katanga_onuc_front_1961',
+    name: 'Fronte ONUC–Katanga (Operazioni Morthor & Unokat · Riunificazione Nord/Sud-Kasai in COD, 1961)',
+    nation: 'Repubblica del Congo (Adoula) & Caschi Blu ONUC vs. Stato del Katanga (Tshombe)',
+    builder: 'Caschi Blu ONUC & ANC (Léopoldville) vs. Gendarmeria Katanghese (Élisabethville)',
+    description:
+      'Entro dicembre 1961 il Governo Adoula riassorbe Stanleyville, Kivu e Sud-Kasai, concentrando lo scontro militare attorno al Katanga secessionista (operazioni ONUC Rumpunch, Morthor e Unokat a Élisabethville e Kamina).',
+    type: 'field',
+    color: '#d97706',
+    coordinates: [
+      [25.00, -8.74], // Kamina Base (ONUC / Katanga)
+      [26.74, -10.99], // Jadotville / Likasi
+      [27.47, -11.66], // Élisabethville (Morthor & Unokat)
+    ],
+    keyForts: [
+      { name: 'Élisabethville (Morthor Set & Unokat Dic 1961)', coords: [27.47, -11.66], desc: 'Scontri diretti tra Caschi Blu ONUC e Gendarmeria Katanghese di Tshombe.' },
+      { name: 'Base di Kamina', coords: [25.00, -8.74], desc: 'Snodo aereo e logistico conteso nel Katanga settentrionale.' },
+    ],
+    activeSteps: [38],
+  },
+  {
+    id: 'laos_plain_of_jars_pathet_lao_1961',
+    name: 'Fronte del Laos (Piana delle Giare, Khammouane & Savannakhet — Pathet Lao / Sentiero Ho Chi Minh, 1961)',
+    nation: 'Pathet Lao, Kong Le & RDV vs. Regno del Laos (Vientiane)',
+    builder: 'Pathet Lao · Gruppo 959 & Gruppo 559 RDV',
+    description:
+      'Nel corso del 1961 la coalizione Pathet Lao–Kong Le espande il proprio controllo su Phongsaly, Houaphanh, la Piana delle Giare e l’asse montano orientale di Khammouane e Savannakhet lungo il Sentiero di Ho Chi Minh.',
+    type: 'field',
+    color: '#b91c1c',
+    coordinates: [
+      [103.15, 19.45], // Xiangkhouang / Piana delle Giare
+      [104.83, 17.40], // Khammouane (Corridoio Orientale)
+      [105.90, 16.55], // Savannakhet Orientale / Tchepone
+    ],
+    keyForts: [
+      { name: 'Piana delle Giare / Xiangkhouang (LAXI)', coords: [103.15, 19.45], desc: 'Roccaforte strategica consolidata nel 1961 prima della Conferenza di Ginevra.' },
+      { name: 'Corridoio Tchepone / Savannakhet Orientale', coords: [105.90, 16.55], desc: 'Snodo chiave del Sentiero di Ho Chi Minh lungo la Cordigliera Annamita.' },
+    ],
+    activeSteps: [38],
+  },
+  {
+    id: 'sino_indian_aksai_chin_front_1962',
+    name: 'Fronte Sino-Indiano — Settore Occidentale Aksai Chin / Ladakh (Ott–Nov 1962)',
+    nation: 'Repubblica Popolare Cinese (EPL) vs. Repubblica dell’India',
+    builder: 'Esercito Popolare di Liberazione (RPC) — Valle di Galwan, Pangong & LAC Aksai Chin',
+    description:
+      'Tra il 20 ottobre e il 21 novembre 1962 l’EPL conquista le postazioni avanzate indiane e consolida stabilmente l’intero Aksai Chin lungo la dorsale occidentale del Ladakh.',
+    type: 'field',
+    color: '#ef4444',
+    coordinates: [
+      [78.40, 34.75], // Valle di Galwan
+      [79.00, 35.10], // Aksai Chin Centrale
+      [79.55, 34.30], // Settore Lago Pangong
+    ],
+    keyForts: [
+      { name: 'Valle di Galwan & Aksai Chin (LAC)', coords: [79.00, 35.10], desc: 'Consolidato stabilmente sotto controllo RPC (21 nov 1962).' },
+    ],
+    activeSteps: [39],
+  },
+  {
+    id: 'sino_indian_nefa_front_1962',
+    name: 'Fronte Sino-Indiano — Settore Orientale NEFA / Linea McMahon (Ott–Dic 1962)',
+    nation: 'Repubblica Popolare Cinese (EPL) vs. Repubblica dell’India',
+    builder: 'Offensiva EPL fino a Bomdila & Ritiro Unilaterale a Nord della Linea McMahon (Dic 1962)',
+    description:
+      'Dopo lo sfondamento oltre la Linea McMahon verso Tawang, Bomdila e Walong (ottobre–novembre 1962), entro dicembre 1962 le forze cinesi ripiegano unilateralmente a nord della linea restituendo la NEFA all’India.',
+    type: 'field',
+    color: '#f97316',
+    coordinates: [
+      [91.86, 27.58], // Tawang
+      [92.42, 27.27], // Bomdila
+      [97.02, 28.13], // Settore Walong
+    ],
+    keyForts: [
+      { name: 'Tawang / Bomdila — Linea McMahon (NEFA)', coords: [91.86, 27.58], desc: 'Restituita all’amministrazione indiana dopo il ritiro cinese di dicembre 1962.' },
+    ],
+    activeSteps: [39],
+  },
+  {
+    id: 'yemen_civil_war_front_1962',
+    name: 'Fronte della Guerra Civile nello Yemen del Nord (YAR Repubblicana vs. Realisti Imam al-Badr, 1962)',
+    nation: 'Repubblica Araba dello Yemen (`YAR` + RAU) vs. Realisti Monarchici (`YEM` + Arabia Saudita)',
+    builder: "Asse Sana'a–Al Hudaydah–Ta'izz (`YAR`) contro Roccaforti Montane Sa'dah–Hajjah–Ma'rib (`YEM`)",
+    description:
+      "Dopo il golpe repubblicano del 26–27 settembre 1962 a Sana'a, la YAR sostenuta da truppe egiziane/RAU controlla le città e la Tihamah mentre le tribù monarchiche dell'Imam al-Badr resistono nelle province montuose settentrionali e orientali.",
+    type: 'field',
+    color: '#dc2626',
+    coordinates: [
+      [43.76, 16.94], // Sa'dah (Realisti YEM)
+      [44.21, 15.35], // Sana'a (Capitale YAR)
+      [44.02, 13.58], // Ta'izz (YAR)
+    ],
+    keyForts: [
+      { name: "Sana'a (Rivoluzione 26–27 Set 1962)", coords: [44.21, 15.35], desc: 'Capitale della Repubblica Araba dello Yemen (YAR).' },
+      { name: "Sa'dah & Hajjah (Settore Realista YEM)", coords: [43.76, 16.94], desc: 'Roccaforte delle tribù realiste dell’Imam Muhammad al-Badr.' },
+    ],
+    activeSteps: [39],
+  },
+  {
+    id: 'katanga_grand_slam_front_1962',
+    name: 'Operazione Grand Slam ONUC in Katanga (28–31 Dicembre 1962)',
+    nation: 'ONUC & Repubblica del Congo (`COD`) vs. Stato del Katanga (`KAT`)',
+    builder: 'Caschi Blu ONUC su Élisabethville vs. Ridotto Tshombe a Jadotville/Kolwezi',
+    description:
+      "Dal 28 al 30 dicembre 1962 l'ONUC lancia l'Operazione Grand Slam conquistando Élisabethville, ma al 31 dicembre Tshombe non si è ancora arreso ripiegando su Jadotville e Kolwezi (resa finale gen 1963).",
+    type: 'field',
+    color: '#d97706',
+    coordinates: [
+      [25.47, -10.71], // Kolwezi
+      [26.74, -10.99], // Jadotville / Likasi
+      [27.47, -11.66], // Élisabethville (Grand Slam)
+    ],
+    keyForts: [
+      { name: 'Élisabethville (Presa ONUC 29–30 Dic 1962)', coords: [27.47, -11.66], desc: 'Conquistata dai Caschi Blu nell’Operazione Grand Slam.' },
+      { name: 'Jadotville & Kolwezi (Ultima Ritirata KAT)', coords: [25.47, -10.71], desc: 'Ultimo ridotto delle forze di Tshombe al 31 dicembre 1962.' },
+    ],
+    activeSteps: [39],
+  },
+  {
+    id: 'cuba_missile_crisis_quarantine_1962',
+    name: 'Crisi dei Missili di Cuba — Quarantena Navale USA & Siti R-12/R-14 (Ott 1962)',
+    nation: 'Stati Uniti (`USA`) vs. Unione Sovietica (`SOV`) & Cuba (`CUB`)',
+    builder: 'Blocco Navale US Navy (EXCOMM) attorno a Cuba · Ritiro Missili R-12 / Il-28 (Nov 1962)',
+    description:
+      "Durante la Crisi d'Ottobre (16–28 ottobre 1962) la US Navy impone la quarantena attorno a Cuba per fermare i convogli sovietici verso i siti missilistici di San Cristóbal; entro novembre i missili vengono ritirati lasciando invariata la base USA di Guantánamo.",
+    type: 'field',
+    color: '#6b7e9c',
+    coordinates: [
+      [-83.05, 22.72], // San Cristóbal (R-12)
+      [-82.36, 23.11], // La Habana
+      [-75.15, 19.91], // Baia di Guantánamo (USA)
+    ],
+    keyForts: [
+      { name: 'San Cristóbal (Pinar del Río — Siti R-12)', coords: [-83.05, 22.72], desc: 'Principale sito di lancio missili R-12 sovietici evacuati in novembre.' },
+      { name: 'Base Navale USA di Guantánamo', coords: [-75.15, 19.91], desc: 'Piazzaforte statunitense invariata durante e dopo la crisi.' },
+    ],
+    activeSteps: [39],
+  },
+  {
+    id: 'borneo_konfrontasi_front_1963',
+    name: 'Fronte del Borneo (Konfrontasi Indonesia–Malaysia, Apr–Dic 1963)',
+    nation: 'Indonesia (`IDN`) vs. Federazione della Malaysia (`MAL`) & Regno Unito (`UK`)',
+    builder: 'Incursioni di frontiera KKO/TNI & TNKU lungo il confine Kalimantan–Sarawak/Sabah',
+    description:
+      "Dopo la rivolta del Brunei e la nascita della Malaysia (16 settembre 1963), l'Indonesia di Sukarno avvia la campagna Konfrontasi con incursioni armate lungo il confine montuoso tra Kalimantan e gli Stati del Sarawak e del Sabah.",
+    type: 'field',
+    color: '#d97706',
+    coordinates: [
+      [109.96, 1.38],  // Tebedu (Sarawak, raid 12 apr 1963)
+      [111.50, 1.05],  // Lubok Antu / Batang Lupar
+      [115.68, 4.35],  // Long Bawan / Lawas
+      [117.75, 4.38],  // Kalabakan (Sabah, raid 29 dic 1963)
+    ],
+    keyForts: [
+      { name: 'Tebedu (Sarawak — 1ª Incursione Konfrontasi 12 Apr 1963)', coords: [109.96, 1.38], desc: 'Prima incursione armata indonesiana in Sarawak.' },
+      { name: 'Kalabakan (Sabah — Scontro 29 Dic 1963)', coords: [117.75, 4.38], desc: 'Attacco indonesiano contro il presidio malaysiano a fine 1963.' },
+    ],
+    activeSteps: [40, 41, 42],
+  },
+  {
+    id: 'guinea_bissau_paigc_front_1963',
+    name: 'Fronte di Liberazione PAIGC in Guinea Portoghese (Gen–Dic 1963)',
+    nation: 'Portogallo (`POR`) vs. PAIGC di Amílcar Cabral',
+    builder: 'Attacco a Tite (23 Gen 1963) & Zone Liberate a Sud del Rio Corubal',
+    description:
+      "Il 23 gennaio 1963 il PAIGC attacca la caserma portoghese di Tite aprendo la guerra d'indipendenza nella Guinea-Bissau; entro dicembre 1963 i guerriglieri consolidano ampie sacche nelle foreste meridionali e su Como.",
+    type: 'field',
+    color: '#c2410c',
+    coordinates: [
+      [-15.40, 11.78], // Tite (attacco PAIGC 23 gen 1963)
+      [-15.10, 11.42], // Cacine / Como
+      [-14.65, 11.68], // Boé / confine sud-orientale
+    ],
+    keyForts: [
+      { name: 'Tite (23 Gennaio 1963 — Inizio Lotta Armata PAIGC)', coords: [-15.40, 11.78], desc: 'Prima azione militare del PAIGC contro il presidio portoghese.' },
+      { name: 'Isola di Como (Roccaforte Guerriglia PAIGC 1963)', coords: [-15.10, 11.42], desc: 'Settore meridionale controllato dalla guerriglia indipendentista.' },
+    ],
+    activeSteps: [40, 41, 42, 43, 44, 45, 46, 47, 48, 49],
+  },
+  {
+    id: 'kenya_shifta_nfd_front_1963',
+    name: 'Fronte della Guerra Shifta nel Northern Frontier District (Nov–Dic 1963)',
+    nation: 'Kenya (`KEN`) vs. Insorti Somalo-Kenioti (`NFDLA`)',
+    builder: 'Guerriglia secessionista pan-somala lungo il confine Kenya–Somalia (Wajir–Garissa–Mandera)',
+    description:
+      "Alla vigilia e all'indomani dell'indipendenza del Kenya (12 dicembre 1963), gli insorti del Northern Frontier District (Provincia Nord-Orientale) combattono le forze keniote per la riunificazione alla Somalia.",
+    type: 'field',
+    color: '#ca8a04',
+    coordinates: [
+      [41.85, 3.94],   // Mandera
+      [40.06, 1.75],   // Wajir
+      [39.64, -0.45],  // Garissa (fiume Tana)
+    ],
+    keyForts: [
+      { name: 'Wajir (Settore NFD — Stato d\'Emergenza Dic 1963)', coords: [40.06, 1.75], desc: 'Epicentro degli scontri nella Provincia Nord-Orientale.' },
+      { name: 'Mandera (Triangolo di Confine Kenya–Somalia–Etiopia)', coords: [41.85, 3.94], desc: 'Corridoio di infiltrazione lungo la frontiera nord-orientale.' },
+    ],
+    activeSteps: [40, 41, 42, 43],
+  },
+  {
+    id: 'kwilu_mulele_insurgency_1963',
+    name: 'Fronte della Ribellione del Kwilu di Pierre Mulele (Autunno–Dic 1963)',
+    nation: 'Repubblica del Congo (`COD`) vs. Partigiani Simba/Mulele',
+    builder: 'Basi maoiste nei distretti del Kwilu (Gungu / Idiofa — Provincia di Léopoldville)',
+    description:
+      "Mentre il Katanga viene reintegrato a gennaio 1963, nel Congo sud-occidentale Pierre Mulele organizza nella seconda metà del 1963 i primi maquis rurali nel Kwilu contro il governo centrale di Adoula.",
+    type: 'field',
+    color: '#b91c1c',
+    coordinates: [
+      [18.81, -5.03],  // Kikwit
+      [19.32, -5.80],  // Gungu
+      [19.60, -4.97],  // Idiofa
+    ],
+    keyForts: [
+      { name: 'Gungu & Idiofa (Maquis del Kwilu 1963)', coords: [19.32, -5.80], desc: 'Prime basi della rivolta rurale mulelista in Congo.' },
+    ],
+    activeSteps: [40, 41, 42, 43],
+  },
+  {
+    id: 'vietnam_vc_expansion_front_1963',
+    name: 'Espansione Guerriglia FNL/Viet Cong nel Delta del Mekong (Gen–Dic 1963)',
+    nation: 'Repubblica del Vietnam (`SVN`) vs. FNL / Viet Cong (`NLF`)',
+    builder: 'Da Ấp Bắc (2 Gen 1963) al collasso degli Strategic Hamlets dopo il golpe anti-Diệm',
+    description:
+      "Dopo la vittoria tattica di Ấp Bắc (2 gennaio 1963) e la paralisi politica della crisi buddista e del golpe dell'1–2 novembre contro Ngô Đình Diệm, il Viet Cong amplia il controllo sulle campagne del Delta del Mekong.",
+    type: 'field',
+    color: '#dc2626',
+    coordinates: [
+      [106.19, 10.44], // Ấp Bắc (Mỹ Tho)
+      [105.78, 10.03], // Cần Thơ (Delta del Mekong)
+      [106.35, 9.93],  // Bến Tre / Bãi Cà Mau
+    ],
+    keyForts: [
+      { name: 'Ấp Bắc (2 Gennaio 1963)', coords: [106.19, 10.44], desc: 'Battaglia dimostrativa vinta dalle unità regolari Viet Cong.' },
+      { name: 'Cần Thơ (Settore IV Corpo d\'Armata ARVN)', coords: [105.78, 10.03], desc: 'Cuore del Delta del Mekong contestato a fine 1963.' },
+    ],
+    activeSteps: [40, 41, 42, 43, 44, 45, 46],
+  },
+  {
+    id: 'yemen_civil_war_front_1963',
+    name: 'Fronte della Guerra Civile nello Yemen del Nord (1963)',
+    nation: 'Repubblica Araba dello Yemen (`YAR`) & Egitto (`UAR`) vs. Realisti (`al-Badr` / `SAU`)',
+    builder: 'Offensiva Repubblicana Egiziana & Stallo Montano attorno a Sana\'a–Sa\'da–Harib',
+    description:
+      "Nel 1963 la guerra civile yemenita si consolida: la Repubblica Araba dello Yemen sostenuta dal corpo di spedizione egiziano tiene Sana'a, Taiz e Hodeida mentre le tribù realiste resistono sui monti settentrionali e orientali nonostante la missione d'osservazione ONU UNYOM.",
+    type: 'field',
+    color: '#e11d48',
+    coordinates: [
+      [43.76, 16.94],  // Sa'da (roccaforte nord)
+      [44.21, 15.35],  // Sana'a
+      [45.36, 14.93],  // Harib (offensiva Ramadan 1963)
+    ],
+    keyForts: [
+      { name: 'Sana\'a (Presidio Congiunto YAR–UAR)', coords: [44.21, 15.35], desc: 'Capitale repubblicana difesa dall\'esercito egiziano.' },
+      { name: 'Harib & Monti di Sa\'da (Fronte Realista)', coords: [45.36, 14.93], desc: 'Settore orientale e settentrionale contestato tra YAR/UAR e tribù realiste.' },
+    ],
+    activeSteps: [40, 41, 42, 43],
+  },
+  // ============================================================================
+  // LINEE & FRONTI 1964 (STEP 41: DIC 1964)
+  // ============================================================================
+  {
+    id: 'congo_simba_rebellion_front_1964',
+    name: 'Fronte della Rivolta Simba & Controffensiva Dragon Rouge in RDC (1964)',
+    nation: 'Repubblica Democratica del Congo (`COD` · Belgio/USA) vs. Ribelli Simba (`Gbenye` / `Soumialot`)',
+    builder: 'Offensiva Simba su Stanleyville–Kindu vs. Operazione Dragon Rouge (24 Nov 1964)',
+    description:
+      "Nella seconda metà del 1964 i ribelli Simba dilagano nell'est congolese proclamando una repubblica rivale a Stanleyville; il 24 novembre 1964 i paracadutisti belgi e le colonne ANC/mercenari riconquistano Stanleyville e Kindu respingendo le sacche Simba verso Ituri, Haut-Uele e Sud-Kivu (Fizi).",
+    type: 'field',
+    color: '#b91c1c',
+    coordinates: [
+      [25.19, 0.52],   // Stanleyville (Dragon Rouge 24 nov 1964)
+      [25.92, -2.94],  // Kindu
+      [28.83, -2.51],  // Bukavu (resistenza ANC ago 1964)
+      [28.94, -4.30],  // Fizi / Baraka (sacca Sud-Kivu)
+    ],
+    keyForts: [
+      { name: 'Stanleyville (Operazione Dragon Rouge — 24 Nov 1964)', coords: [25.19, 0.52], desc: 'Lancio paracadutisti belgi su aerei C-130 USA e riconquista governativa ANC.' },
+      { name: 'Fizi / Baraka (Sacca Simba del Sud-Kivu)', coords: [28.94, -4.30], desc: 'Ridotto montuoso sul Lago Tanganica dopo la perdita di Stanleyville.' },
+    ],
+    activeSteps: [41, 42],
+  },
+  {
+    id: 'mozambique_frelimo_north_front_1964',
+    name: 'Fronte FRELIMO in Mozambico Settentrionale (Cabo Delgado & Niassa, 25 Set 1964)',
+    nation: 'Portogallo (`POR`) vs. FRELIMO (Eduardo Mondlane · Samora Machel)',
+    builder: 'Attacco a Chai (25 Set 1964) & Infiltrazioni dal Confine sul Rovuma (Tanzania)',
+    description:
+      "Il 25 settembre 1964 il FRELIMO attacca il posto amministrativo di Chai nel distretto di Cabo Delgado e avvia azioni di guerriglia nel Niassa operando dalle basi posteriori nella neo-nata Tanzania, aprendo il terzo fronte africano per il Portogallo.",
+    type: 'field',
+    color: '#c2410c',
+    coordinates: [
+      [35.24, -12.78], // Lichinga / Vila Cabral (Niassa)
+      [38.45, -11.40], // Valle del Rovuma / Mueda
+      [39.85, -11.83], // Chai / Macomia (Cabo Delgado)
+    ],
+    keyForts: [
+      { name: 'Chai (25 Settembre 1964 — Primo Attacco FRELIMO)', coords: [39.85, -11.83], desc: 'Inizio ufficiale della Guerra d’Indipendenza del Mozambico.' },
+      { name: 'Altopiano dei Makonde / Mueda (Cabo Delgado)', coords: [39.55, -11.67], desc: 'Principale area d’infiltrazione nord-orientale dal confine del Rovuma.' },
+    ],
+    activeSteps: [41, 42, 43, 44, 45, 46, 47, 48, 49, 50],
+  },
+  {
+    id: 'cyprus_green_line_unficyp_1964',
+    name: 'Linea Verde di Nicosia & Enclavi Turco-Cipriote UNFICYP (1964)',
+    nation: 'Repubblica di Cipro (`CYP`) · Forza ONU UNFICYP vs. Enclavi Turco-Cipriote (`TMT`)',
+    builder: 'Zona Cuscinetto UNFICYP (Ris. 186, Mar 1964) & Capisaldi di Kokkina–St. Hilarion',
+    description:
+      "In seguito alla crisi intercomunitaria di Nicosia (dic 1963), i caschi blu dell'UNFICYP presidiano da marzo 1964 la Linea Verde nella capitale mentre le comunità turco-cipriote presidiano enclavi armate fortificate a Kokkina (bombardata dall'aviazione turca nell'agosto 1964), Lefka, Boğaz/St. Hilarion e Nicosia Nord.",
+    type: 'medium',
+    color: '#0284c7',
+    coordinates: [
+      [32.60, 35.18],  // Kokkina / Erenköy (enclave costiera)
+      [33.28, 35.31],  // Castello Sant'Ilarione / Passo di Kyrenia
+      [33.36, 35.18],  // Linea Verde di Nicosia
+      [33.94, 35.12],  // Settore Famagosta
+    ],
+    keyForts: [
+      { name: 'Kokkina / Erenköy (Crisi Aerea Turca Ago 1964)', coords: [32.60, 35.18], desc: 'Enclave costiera difesa durante l’offensiva di Tillyria.' },
+      { name: 'Nicosia — Linea Verde UNFICYP', coords: [33.36, 35.18], desc: 'Demarcazione intercomunitaria presidiata dall’ONU da marzo 1964.' },
+    ],
+    activeSteps: [41, 42, 43, 44, 45, 46, 47, 48, 49, 50],
+  },
+  {
+    id: 'ho_chi_minh_trail_barrel_roll_1964',
+    name: 'Corridoio Sentiero di Ho Chi Minh, Piana delle Giare & Operazione Barrel Roll (1964)',
+    nation: 'Vietnam del Nord (`VIE`) & Pathet Lao vs. USA / ARVN / Forze Reali Laos (`LAO`)',
+    builder: 'Potenziamento Logistico Gruppo 559 & Bombardamenti USA «Barrel Roll» (Dic 1964)',
+    description:
+      "Nel 1964 Hanoi trasforma il Sentiero di Ho Chi Minh attraverso il Laos orientale in una rete stradale camionabile strategica verso il Vietnam del Sud; in risposta agli scontri nel Laos centrale (Operazione Triangolo lug 1964), il 14 dicembre gli Stati Uniti avviano l'Operazione Barrel Roll.",
+    type: 'field',
+    color: '#dc2626',
+    coordinates: [
+      [103.22, 19.45], // Piana delle Giare (Xiangkhouang)
+      [105.17, 17.80], // Passo di Mụ Giạ / Khammouane
+      [106.25, 16.65], // Tchepone (Savannakhet)
+      [107.60, 14.35], // Tri-border Altipiani Centrali
+    ],
+    keyForts: [
+      { name: 'Piana delle Giare (Settore Pathet Lao / Barrel Roll)', coords: [103.22, 19.45], desc: 'Altopiano conteso colpito dai raid USA da dicembre 1964.' },
+      { name: 'Tchepone (Snodo Principale Sentiero Ho Chi Minh)', coords: [106.25, 16.65], desc: 'Asse logistico chiave verso il Vietnam del Sud.' },
+    ],
+    activeSteps: [41, 42, 43, 44, 45, 46, 47],
+  },
+  // ============================================================================
+  // LINEE & FRONTI 1965 (STEP 42: DIC 1965)
+  // ============================================================================
+  {
+    id: 'vietnam_rolling_thunder_1965',
+    name: 'Campagna Aerea USA «Rolling Thunder» & Difesa Aerea RDV (1965)',
+    nation: 'USAF & Task Force 77 US Navy (`USA`) vs. Vietnam del Nord (`VIE`)',
+    builder: 'Direttive «Rolling Thunder» (2 Mar 1965) & Rete Difesa SAM SA-2 di Hanoi–Haiphong',
+    description:
+      "Dal 2 marzo 1965 l'aviazione e l'aviazione imbarcata statunitensi conducono bombardamenti sistematici progressivi contro ponti, depositi e vie logistiche del Vietnam del Nord lungo l'asse Vĩnh Linh–Vinh–Thanh Hóa–Hải Phòng–Quảng Ninh, fronteggiati da batterie antiaeree e missili SA-2 intorno a Hà Nội.",
+    type: 'heavy',
+    color: '#ef4444',
+    coordinates: [
+      [107.08, 17.07], // Vĩnh Linh / 17° Parallelo
+      [106.62, 17.47], // Đồng Hới (Quảng Bình)
+      [105.68, 18.67], // Vinh (Nghệ An)
+      [105.79, 19.84], // Ponte Hàm Rồng (Thanh Hóa)
+      [106.68, 20.84], // Hải Phòng
+      [107.08, 20.95], // Hồng Gai / Quảng Ninh
+    ],
+    keyForts: [
+      { name: 'Ponte del Drago / Hàm Rồng (Thanh Hóa)', coords: [105.79, 19.84], desc: 'Snodo ferroviario chiave difeso con successo contro decine di raid dal 3 aprile 1965.' },
+      { name: 'Hà Nội — Anello Difensivo Missili SA-2', coords: [105.85, 21.03], desc: 'Prima batteria terra-aria sovietica SA-2 operativa dal luglio 1965.' },
+    ],
+    activeSteps: [42, 43, 44],
+  },
+  {
+    id: 'vietnam_us_enclaves_ia_drang_1965',
+    name: 'Enclavi Terrestri USA/Alleati in Vietnam del Sud & Fronte Ia Drang (1965)',
+    nation: 'USA (>184.300 effettivi · ROK · AUS · NZL) & ARVN (`SVN`) vs. FNL/Viet Cong & PAVN (`VIE`)',
+    builder: 'Sbarchi USMC Đà Nẵng/Chu Lai (Mar–Mag) & 1st Cavalry a An Khê / Ia Drang (Set–Nov 1965)',
+    description:
+      "Entro dicembre 1965 il comando MACV presidia l'arco costiero e gli snodi strategici di Đà Nẵng, Chu Lai (Operazione Starlite), Quy Nhơn, An Khê, Cam Ranh Bay, Biên Hòa e Saigon, proiettando la 1ª Divisione Cavalleria Aeromobile negli Altipiani Centrali fino alla battaglia della Valle di Ia Drang.",
+    type: 'medium',
+    color: '#2563eb',
+    coordinates: [
+      [108.22, 16.07], // Đà Nẵng (USMC Mar 1965)
+      [108.84, 15.32], // Chu Lai / Vạn Tường (Starlite Ago 1965)
+      [109.22, 13.78], // Quy Nhơn (ROK Tiger)
+      [108.66, 13.95], // An Khê (Camp Radcliff)
+      [107.72, 13.56], // Valle di Ia Drang (Nov 1965)
+      [109.20, 11.91], // Baia di Cam Ranh
+      [106.82, 10.95], // Biên Hòa
+      [106.66, 10.76], // Saigon (MACV HQ)
+    ],
+    keyForts: [
+      { name: 'Đà Nẵng (Sbarco USMC 8 Mar 1965)', coords: [108.22, 16.07], desc: 'Prima testa di ponte di truppe terrestri USA nel Vietnam del Sud.' },
+      { name: 'Valle di Ia Drang / LZ X-Ray (14–18 Nov 1965)', coords: [107.72, 13.56], desc: 'Primo scontro diretto su vasta scala USA vs PAVN regolare.' },
+    ],
+    activeSteps: [42, 43, 44, 45, 46],
+  },
+  {
+    id: 'indo_pak_war_ceasefire_1965',
+    name: 'Linea del Cessate il Fuoco Seconda Guerra Indo-Pakistana (23 Set 1965 · Pre-Tashkent)',
+    nation: 'Repubblica dell’India (`IND`) vs. Repubblica Islamica del Pakistan (`PAK`)',
+    builder: 'Risoluzione ONU 211 (20 Set) — Posizioni Sul Terreno al 31 Dic 1965 Pre-Tashkent',
+    description:
+      "Al 31 dicembre 1965 indiani e pakistani restano schierati sulle linee d'armistizio del 23 settembre prima del ritiro negoziato a Tashkent nel gen-feb 1966: l'India presidia Haji Pir/Tithwal, Sialkot/Chawinda e il Canale Ichogil di Lahore, mentre il Pakistan presidia Chumb, la sacca di Khem Karan e avamposti del Rajasthan.",
+    type: 'heavy',
+    color: '#d97706',
+    coordinates: [
+      [74.11, 33.98],  // Passo Haji Pir
+      [74.41, 32.82],  // Chumb / Akhnoor
+      [74.71, 32.34],  // Chawinda / Sialkot
+      [74.51, 31.55],  // Canale Ichogil / Lahore
+      [74.56, 31.15],  // Khem Karan / Asal Uttar
+      [70.25, 25.74],  // Settore Munabao / Rajasthan
+    ],
+    keyForts: [
+      { name: 'Haji Pir (Occupazione Indiana in Kashmir)', coords: [74.11, 33.98], desc: 'Passo strategico mantenuto dall’India fino a Tashkent 1966.' },
+      { name: 'Canale Ichogil / Barki–Dograi (Settore Lahore)', coords: [74.51, 31.55], desc: 'Limite raggiunto dall’avanzata indiana in Punjab.' },
+    ],
+    activeSteps: [42],
+  },
+  {
+    id: 'dominican_republic_power_pack_1965',
+    name: 'Perimetro di Sicurezza «Operation Power Pack» & IAPF a Santo Domingo (1965)',
+    nation: 'Stati Uniti (`USA`) & Forza Interamericana OAS (`IAPF`) vs. Costituzionalisti (`DOM`)',
+    builder: '82nd Airborne / US Marines (28 Apr 1965) & Corridoio di Sicurezza OSA a Santo Domingo',
+    description:
+      "Dopo lo scoppio della guerra civile dominicana del 24 aprile 1965 e lo sbarco statunitense del 28 aprile, il corridoio internazionale di sicurezza (ISZ) presidiato da truppe USA e dalla Forza Interamericana IAPF separa le fazioni attorno a Ciudad Nueva fino alle elezioni del 1966.",
+    type: 'field',
+    color: '#0ea5e9',
+    coordinates: [
+      [-69.98, 18.49], // San Isidro Air Base / Corridoio Est
+      [-69.89, 18.47], // Ciudad Nueva / Zona Costituzionalista
+      [-69.93, 18.48], // Zona di Sicurezza Internazionale (ISZ)
+    ],
+    keyForts: [
+      { name: 'Zona di Sicurezza Internazionale OSA/USA (Santo Domingo)', coords: [-69.93, 18.48], desc: 'Corridoio armato gestito da USA e contingenti IAPF nel 1965.' },
+    ],
+    activeSteps: [42],
+  },
+  // ============================================================================
+  // LINEE & FRONTI 1966 (STEP 43: DIC 1966)
+  // ============================================================================
+  {
+    id: 'namibia_swapo_ovamboland_1966',
+    name: 'Fronte Guerriglia SWAPO / Ovamboland in Africa del Sud-Ovest (Namibia, 26 Ago 1966)',
+    nation: 'Sudafrica (`SAF` de facto) vs. SWAPO / PLAN (Mandato Revocato ONU Ris. 2145)',
+    builder: 'Scontro di Omugulugwombashe (26 Ago 1966) & Fascia Settentrionale Ovamboland–Caprivi',
+    description:
+      "Dal 26 agosto 1966 (attacco sudafricano al campo di Omugulugwombashe nell'Ovamboland) si apre la guerra d'indipendenza della Namibia lungo il confine settentrionale con l'Angola e la Striscia di Caprivi; il 27 ottobre l'ONU revoca il Mandato con Ris. 2145 ma Pretoria mantiene l'occupazione de facto.",
+    type: 'field',
+    color: '#d97706',
+    coordinates: [
+      [14.68, -17.77], // Omugulugwombashe (Ovamboland)
+      [15.69, -17.78], // Oshakati / Ondangwa
+      [19.76, -17.91], // Rundu (Kavango)
+      [24.28, -17.50], // Katima Mulilo (Caprivi)
+    ],
+    keyForts: [
+      { name: 'Omugulugwombashe (26 Agosto 1966)', coords: [14.68, -17.77], desc: 'Prima battaglia aperta tra PLAN/SWAPO e forze sudafricane.' },
+      { name: 'Katima Mulilo / Striscia di Caprivi', coords: [24.28, -17.50], desc: 'Corridoio strategico nord-orientale controllato da Pretoria.' },
+    ],
+    activeSteps: [43, 44, 45, 46, 47, 48, 49, 50],
+  },
+  {
+    id: 'rhodesia_bush_war_chinhoyi_1966',
+    name: 'Fronte della Guerra della Boscaglia in Rhodesia (Valle dello Zambesi / Chinhoyi, Apr 1966)',
+    nation: 'Rhodesia UDI (RHO · Ian Smith) vs. ZANLA / ZIPRA',
+    builder: 'Battaglia di Chinhoyi (28 Apr 1966) & Infiltrazioni lungo la Valle dello Zambesi',
+    description:
+      "Dopo la Dichiarazione Unilaterale d'Indipendenza del 1965 e lo scontro di Chinhoyi (Sinoia, 28 aprile 1966), la valle del fiume Zambesi al confine con lo Zambia diviene il fronte attivo della guerra di guerriglia indipendentista contro il regime non riconosciuto di Ian Smith (colpito il 16 dic dalla Ris. ONU 232).",
+    type: 'field',
+    color: '#b45309',
+    coordinates: [
+      [25.83, -17.93], // Cascate Vittoria / confine Zambesi
+      [28.80, -16.52], // Kariba / Valle dello Zambesi
+      [30.19, -17.36], // Chinhoyi (Sinoia, 28 Apr 1966)
+      [31.05, -17.83], // Salisbury (Harare)
+    ],
+    keyForts: [
+      { name: 'Chinhoyi / Sinoia (28 Aprile 1966)', coords: [30.19, -17.36], desc: 'Primo scontro armato della Guerra della Boscaglia.' },
+      { name: 'Settore Lago Kariba — Confine dello Zambesi', coords: [28.80, -16.52], desc: 'Linea d’infiltrazione lungo il confine con lo Zambia.' },
+    ],
+    activeSteps: [43, 44, 45, 46, 47, 48, 49, 50],
+  },
+  {
+    id: 'aden_south_arabia_insurgency_1966',
+    name: 'Fronte dell’Emergenza di Aden & Arabia Meridionale (NLF / FLOSY · 1966)',
+    nation: 'Impero Britannico (`UK` · Federazione Arabia Meridionale) vs. NLF & FLOSY',
+    builder: 'Guerriglia Urbana a Crater/Sheikh Othman & Monti del Radfan (Pre-Indipendenza Nov 1967)',
+    description:
+      "Dopo il Libro Bianco britannico di febbraio 1966 che fissa il futuro ritiro al 1968, intensificano gli attacchi armati del NLF e del FLOSY nei quartieri di Aden (Crater, Sheikh Othman) e nel Radfan/Hadhramaut mentre l'intero territorio resta ancora sotto sovranità britannica al 31 dicembre 1966.",
+    type: 'field',
+    color: '#dc2626',
+    coordinates: [
+      [45.03, 12.78],  // Aden (Crater / Sheikh Othman)
+      [44.85, 13.45],  // Monti del Radfan / Lahej
+      [45.38, 13.12],  // Zinjibar / Abyan
+    ],
+    keyForts: [
+      { name: 'Aden — Crater & Sheikh Othman (Emergenza NLF/FLOSY)', coords: [45.03, 12.78], desc: 'Centro della guerriglia urbana anti-britannica nel 1966.' },
+      { name: 'Monti del Radfan (Protettorato Occidentale / UK)', coords: [44.85, 13.45], desc: 'Settore montano presidiato dalle forze britanniche e locali.' },
+    ],
+    activeSteps: [43],
+  },
+  // ============================================================================
+  // LINEE & FRONTI 1967 (STEP 44: DIC 1967)
+  // ============================================================================
+  {
+    id: 'suez_canal_war_of_attrition_1967',
+    name: 'Fronte del Canale di Suez & Inizio Guerra d’Attrito (Giu–Dic 1967)',
+    nation: 'Israele (`ISR` · Riva Est del Sinai) vs. Repubblica Araba Unita (`UAR` · Riva Ovest)',
+    builder: 'Chiusura del Canale (Flotta Gialla) & Duelli d’Artiglieria Post-Guerra dei Sei Giorni',
+    description:
+      "Dall'8 giugno 1967 l'IDF presidia la sponda orientale del Canale di Suez da Kantara Nord a Port Taufiq di fronte alle linee fortificate della RAU lungo Porto Said, Ismailia e Suez; l'affondamento dell'INS Eilat il 21 ottobre e i duelli di artiglieria aprono la Guerra d'Attrito mentre 15 mercantili restano bloccati nel Grande Lago Amaro.",
+    type: 'heavy',
+    color: '#2563eb',
+    coordinates: [
+      [32.33, 31.26], // Porto Said / Kantara
+      [32.28, 30.60], // Ismailia
+      [32.35, 30.33], // Grande Lago Amaro (Flotta Gialla)
+      [32.55, 29.97], // Suez / Port Taufiq
+    ],
+    keyForts: [
+      { name: 'Porto Said / Kantara Est (Settore Nord Suez)', coords: [32.33, 31.26], desc: 'Linea di contatto del cessate il fuoco e affondamento INS Eilat (21 Ott 1967).' },
+      { name: 'Grande Lago Amaro (Flotta Gialla Bloccata)', coords: [32.35, 30.33], desc: '15 navi internazionali immobilizzate nel canale chiuso dal 6 giugno 1967.' },
+      { name: 'Suez / Port Taufiq (Settore Sud)', coords: [32.55, 29.97], desc: 'Caposaldo meridionale lungo il Canale bloccato.' },
+    ],
+    activeSteps: [44, 45],
+  },
+  {
+    id: 'golan_purple_line_1967',
+    name: 'Linea Viola delle Alture del Golan (SYR_GOL · UNTSO 1967)',
+    nation: 'Israele (ISR) vs. Repubblica Araba Siriana (SYR)',
+    builder: 'Linea di Cessate il Fuoco ONU dell’11 Giugno 1967 dal Monte Hermon al Fiume Yarmouk',
+    description:
+      "Dopo l'offensiva del 9–10 giugno 1967, Israele controlla ~70% del Governatorato di Quneitra incluse le pendici occidentali del Monte Hermon e il caposaldo di Quneitra lungo la Linea Viola presidiata dagli osservatori UNTSO.",
+    type: 'heavy',
+    color: '#0284c7',
+    coordinates: [
+      [35.78, 33.41], // Monte Hermon (pendici occidentali)
+      [35.82, 33.12], // Quneitra
+      [35.85, 32.84], // Rafid / Golan meridionale
+      [35.70, 32.70], // Al-Hamma / Yarmouk
+    ],
+    keyForts: [
+      { name: 'Quneitra (Caposaldo Linea Viola UNTSO)', coords: [35.82, 33.12], desc: 'Capoluogo del Golan occupato da Israele il 10 giugno 1967.' },
+      { name: 'Monte Hermon (Quota Strategica Nord)', coords: [35.78, 33.41], desc: 'Osservatorio settentrionale sulla piana di Damasco.' },
+    ],
+    activeSteps: [44, 45, 46, 47, 48, 49],
+  },
+  {
+    id: 'biafra_nigerian_civil_war_front_1967',
+    name: 'Fronte della Guerra Civile Nigeriana — Sacca Secessionista del Biafra (Mag–Dic 1967)',
+    nation: 'Repubblica Federale della Nigeria (`NGA`) vs. Repubblica del Biafra (`BIA`)',
+    builder: 'Perimetro Difensivo Biafrano Post-Caduta di Enugu (4 Ott) & Blocco di Bonny/Calabar',
+    description:
+      "Dopo la secessione del 30 maggio 1967, le offensive federali conquistano Nsukka, l'isola di Bonny (lug), respingono l'incursione biafrana a Ore (set) ed espugnano Enugu (4 ott) e Calabar (18 ott). Al 31 dicembre 1967 il Biafra tiene il ridotto centrale attorno alla nuova capitale Umuahia, Owerri, Onitsha e Port Harcourt.",
+    type: 'heavy',
+    color: '#16a34a',
+    coordinates: [
+      [6.79, 6.14],  // Onitsha (sul Niger)
+      [7.49, 5.53],  // Umuahia (capitale `BIA` da ott 1967)
+      [7.03, 5.48],  // Owerri
+      [7.01, 4.78],  // Port Harcourt (ancora `BIA` a dic 1967)
+      [7.45, 5.11],  // Aba
+    ],
+    keyForts: [
+      { name: 'Umuahia (Capitale del Biafra da Ottobre 1967)', coords: [7.49, 5.53], desc: 'Sede del governo di Ojukwu dopo la perdita di Enugu.' },
+      { name: 'Port Harcourt (Principale Città Costiera ancora `BIA`)', coords: [7.01, 4.78], desc: 'Resta sotto controllo biafrano fino al maggio 1968 nonostante il blocco di Bonny.' },
+      { name: 'Onitsha (Caposaldo sul Fiume Niger)', coords: [6.79, 6.14], desc: 'Testa di ponte chiave contro la 2ª Divisione federale di Murtala Mohammed.' },
+    ],
+    activeSteps: [44],
+  },
+  {
+    id: 'sanaa_royalist_siege_1967',
+    name: 'Assedio dei Settanta Giorni a Sana’a & Fine Intervento Egiziano (`YAR`, Dic 1967)',
+    nation: 'Repubblica Araba dello Yemen (`YAR`) vs. Forze Realiste (`al-Badr` · `SAU`)',
+    builder: 'Perimetro Difensivo Repubblicano attorno a Sana’a dopo il Golpe al-Eryani e il Ritiro RAU',
+    description:
+      "Dopo l'accordo di Khartoum (ago 1967), il golpe contro al-Sallal (5 nov) e l'evacuazione finale del corpo di spedizione egiziano a dicembre, le forze tribali realiste circondano Sana'a avviando l'Assedio dei Settanta Giorni mentre lo Yemen Meridionale diviene indipendente come `YMD` (30 nov).",
+    type: 'field',
+    color: '#e11d48',
+    coordinates: [
+      [44.21, 15.35], // Sana'a (circondata)
+      [44.10, 15.65], // Settore Amran / al-Hayma
+      [44.52, 15.48], // Jabal Nuqum / Arhab
+      [44.36, 14.99], // Corridoio sud verso Taiz
+    ],
+    keyForts: [
+      { name: 'Sana’a (Assedio Realista dei Settanta Giorni — Dic 1967)', coords: [44.21, 15.35], desc: 'Difesa repubblicana senza copertura egiziana lungo la cerchia montuosa.' },
+      { name: 'Jabal Nuqum & Passo di Amran', coords: [44.10, 15.65], desc: 'Alture d’artiglieria attorno alla capitale yemenita.' },
+    ],
+    activeSteps: [44],
+  },
+  // ============================================================================
+  // LINEE & FRONTI 1968 (STEP 45: DIC 1968)
+  // ============================================================================
+  {
+    id: 'czechoslovakia_soviet_central_group_1968',
+    name: 'Dispiegamento Gruppo Centrale delle Forze URSS in Cecoslovacchia (CZE · Post-Danubio 1968)',
+    nation: 'Unione Sovietica (SOV · Gruppo Centrale delle Forze) in Cecoslovacchia (CZE)',
+    builder: 'Invasione Operazione Danubio (20–21 Ago) & Trattato Bilaterale Permanente del 16 Ott 1968',
+    description:
+      "Dopo l'invasione del Patto di Varsavia del 20–21 agosto 1968 contro la Primavera di Praga, il trattato del 16 ottobre legittima lo stazionamento permanente di cinque divisioni sovietiche (Milovice, Bruntál, Sliač, Bratislava) nella ČSSR.",
+    type: 'heavy',
+    color: '#b91c1c',
+    coordinates: [
+      [14.43, 50.07], // Praga
+      [14.89, 50.23], // Milovice (QG Gruppo Centrale URSS)
+      [16.61, 49.19], // Brno / Moravia
+      [19.14, 48.64], // Sliač / Slovacchia Centrale
+      [17.11, 48.15], // Bratislava
+    ],
+    keyForts: [
+      { name: 'Milovice (Quartier Generale CGF URSS dal 16 Ott 1968)', coords: [14.89, 50.23], desc: 'Comando permanente del Gruppo Centrale delle Forze sovietiche in Boemia.' },
+      { name: 'Praga (Occupazione Patto di Varsavia 20–21 Ago 1968)', coords: [14.43, 50.07], desc: 'Cuore dell’Operazione Danubio e del processo di «normalizzazione».' },
+      { name: 'Sliač & Bratislava (Guarnigioni Sovietiche in Slovacchia)', coords: [19.14, 48.64], desc: 'Dislocazione militare permanente sovietica in Slovacchia.' },
+    ],
+    activeSteps: [45, 46, 47, 48, 49, 50],
+  },
+  {
+    id: 'biafra_landlocked_enclave_uli_1968',
+    name: 'Sacca Interna del Biafra (`NG_AB`–`NG_IM`–`NG_AN` · Umuahia–Uli Post-Caduta Port Harcourt, 1968)',
+    nation: 'Repubblica Federale della Nigeria (`NGA`) vs. Enclave Secessionista del Biafra (`BIA`)',
+    builder: 'Perimetro Terrestre Accerchiato dopo la Perdita di Onitsha (Mar), Port Harcourt (Mag), Aba & Owerri (Set)',
+    description:
+      "Al 31 dicembre 1968 la riconquista federale di Port Harcourt (19 mag), Aba e Owerri (set) ha privato il Biafra dello sbocco al mare (`NG_RI` Rivers, `NG_BY` Bayelsa, `NG_AK` Akwa Ibom & `NG_EB` Ebonyi tornate `NGA`), comprimendo la Repubblica di Ojukwu nell'enclave interna Umuahia–Orlu–Nnewi–Awka rifornita unicamente dal ponte aereo notturno sulla pista di Uli.",
+    type: 'heavy',
+    color: '#15803d',
+    coordinates: [
+      [6.87, 5.78], // Uli Airstrip (pista vitale ponte aereo)
+      [7.08, 6.21], // Awka (fronte settentrionale enclave)
+      [7.49, 5.53], // Umuahia (capitale `BIA`)
+      [7.35, 5.83], // Okigwe
+      [7.04, 5.80], // Orlu
+      [6.87, 5.78], // Uli
+    ],
+    keyForts: [
+      { name: 'Umuahia (Capitale dell’Enclave Accerchiata del Biafra)', coords: [7.49, 5.53], desc: 'Ridotto interno igbo al 31 dicembre 1968 privo di sbocco costiero.' },
+      { name: 'Pista Aerea di Uli (Code Name «Annabelle»)', coords: [6.87, 5.78], desc: 'Tratto stradale convertito in aeroporto notturno vitale per il Biafra.' },
+    ],
+    activeSteps: [45],
+  },
+  {
+    id: 'vietnam_post_tet_border_front_1968',
+    name: 'Fronte Post-Têt in Vietnam (`SVN` · Stop Bombardamenti su `VIE` 1° Nov · Pressione Frontiera & U Minh)',
+    nation: 'Stati Uniti (`USA` ~536k) & RVN (`SVN`) vs. NVA / FNL (`VIE` · Fine Rolling Thunder 1° Nov)',
+    builder: '100% Capoluoghi tenuti da RVN/USA Post-Têt · Sgombero Khe Sanh (Lug) · Raid su Sentiero Ho Chi Minh',
+    description:
+      "Dopo il fallimento insurrezionale dell'Offensiva del Têt (gen–feb) e della Mini-Têt (mag), ARVN e MACV (~536.000 USA) presidiano il 100% dei capoluoghi provinciali confinando VC/NVA alla fascia di frontiera, alla valle di A Shau e alla foresta di U Minh; dal 1° novembre 1968 cessano totalmente i bombardamenti su `VIE`.",
+    type: 'field',
+    color: '#0369a1',
+    coordinates: [
+      [106.73, 16.65], // Khe Sanh / DMZ
+      [107.22, 16.22], // Valle di A Shau / Huế ovest
+      [107.75, 14.40], // Dak To / Kon Tum (frontiera Laos)
+      [106.12, 11.31], // Tây Ninh (frontiera Cambogia)
+      [105.05, 9.45],  // Foresta di U Minh (Delta del Mekong)
+    ],
+    keyForts: [
+      { name: 'Valle di A Shau & DMZ (I Corps Post-Khe Sanh)', coords: [107.22, 16.22], desc: 'Corridoio d’infiltrazione nordvietnamita dopo il ripiegamento da Huế e Khe Sanh.' },
+      { name: 'Foresta di U Minh (Delta Meridionale)', coords: [105.05, 9.45], desc: 'Santuario rurale residuo Viet Cong dopo il fallimento del Têt nei centri urbani.' },
+    ],
+    activeSteps: [45],
+  },
+  {
+    id: 'suez_bar_lev_line_attrition_1969',
+    name: 'Linea Bar-Lev & Guerra d\'Attrito sul Canale di Suez (Mar–Dic 1969)',
+    nation: 'Israele (`ISR`) vs. Repubblica Araba Unita (`UAR`)',
+    builder: 'Fortificazioni IDF a Est del Canale (Linea Bar-Lev) · Duelli d\'Artiglieria & Incursioni Aeree sul Delta',
+    description:
+      "L'8 marzo 1969 l'Egitto di Gamal Abdel Nasser apre ufficialmente la Guerra d'Attrito contro le fortificazioni israeliane della Linea Bar-Lev lungo il Canale di Suez; il 9 marzo cade il Capo di Stato Maggiore egiziano Abdel Moneim Riad mentre Israele risponde con raid aerei in profondità (*Operazione Boxer*).",
+    type: 'heavy',
+    color: '#d97706',
+    coordinates: [
+      [32.30, 31.26],
+      [32.34, 30.88],
+      [32.28, 30.58],
+      [32.38, 30.25],
+      [32.55, 29.97],
+    ],
+    keyForts: [
+      { name: 'Ismailia (Settore Centrale · Morte Gen. Riad 9 Mar 1969)', coords: [32.28, 30.58], desc: 'Epicentro dei duelli d\'artiglieria tra sponda egiziana e capisaldi Bar-Lev.' },
+      { name: 'Port Taufiq / Suez (Settore Sud)', coords: [32.55, 29.97], desc: 'Terminale meridionale del Canale sbarrato dal 1967.' },
+    ],
+    activeSteps: [46],
+  },
+  {
+    id: 'sino_soviet_ussuri_xinjiang_1969',
+    name: 'Fronte di Crisi Sino-Sovietico: Ussuri (Zhenbao / Damanskij) & Xinjiang (Tielieketi, 1969)',
+    nation: 'URSS (`SOV` Distretti Estremo Oriente / Kazakistan) vs. RPC (`CCP_CHI` EPL)',
+    builder: 'Scontri di Frontiera del 2 & 15 Marzo (Ussuri) e del 13 Agosto 1969 (Žalanaškol / Tielieketi)',
+    description:
+      "Culmine armato dello scisma sino-sovietico: combattimenti con carri T-62 e artiglieria sull'isola fluviale di Zhenbao/Damanskij nel fiume Ussuri (2 e 15 mar) seguiti dallo scontro corazzato di Tielieketi/Žalanaškol sul confine dello Xinjiang (13 ago), disinnescati solo dall'incontro Kossygin–Zhou Enlai dell'11 settembre 1969.",
+    type: 'field',
+    color: '#b91c1c',
+    coordinates: [
+      [82.86, 45.48],
+      [133.85, 46.48],
+      [134.10, 48.45],
+    ],
+    keyForts: [
+      { name: 'Isola Zhenbao / Damanskij (Fiume Ussuri · 2 & 15 Mar 1969)', coords: [133.85, 46.48], desc: 'Teatro degli scontri d\'artiglieria e corazzati tra EPL cinese e guardie di frontiera sovietiche.' },
+      { name: 'Passo di Tielieketi / Žalanaškol (Xinjiang–Kazakistan · 13 Ago 1969)', coords: [82.86, 45.48], desc: 'Scontro di frontiera in Asia Centrale tra reparti KGB sovietici e pattuglie EPL.' },
+    ],
+    activeSteps: [46],
+  },
+  {
+    id: 'northern_ireland_operation_banner_1969',
+    name: 'Irlanda del Nord: The Troubles, Peace Lines & Operazione Banner (Ago 1969)',
+    nation: 'Regno Unito (`UK` — Esercito Britannico) vs. Conflitto Intercomunitario Nordirlandese',
+    builder: 'Schieramento Militare Britannico a Derry e Belfast (14 Ago 1969) dopo la Battaglia del Bogside',
+    description:
+      "Dopo gli scontri di Derry/Londonderry (Battaglia del Bogside, 12–14 ago) e Belfast, il 14 agosto 1969 il governo britannico avvia l'Operazione Banner schierando permanentemente l'Esercito Britannico e erigendo le prime *Peace Lines* fra i quartieri cattolici e protestanti.",
+    type: 'field',
+    color: '#2563eb',
+    coordinates: [
+      [-7.32, 54.99],
+      [-6.65, 54.75],
+      [-5.93, 54.60],
+    ],
+    keyForts: [
+      { name: 'Derry / Londonderry — Quartiere del Bogside (12–14 Ago 1969)', coords: [-7.32, 54.99], desc: 'Scontri per i diritti civili che provocano il dispiegamento dell\'esercito.' },
+      { name: 'Belfast — West Belfast Peace Lines (Operazione Banner)', coords: [-5.93, 54.60], desc: 'Barriere di separazione tra Falls Road e Shankill Road presidiate dall\'esercito britannico.' },
+    ],
+    activeSteps: [46, 47, 48, 49, 50],
+  },
+  {
+    id: 'lebanon_fatahland_cairo_agreement_1969',
+    name: 'Libano Meridionale & Monte Hermon — Zona OLP / «Fatahland» (Accordo del Cairo, 3 Nov 1969)',
+    nation: 'Repubblica Libanese (`LEB`) / OLP-Fatah vs. Israele (`ISR`)',
+    builder: 'Corridoio Militare Palestinese nell\'Arkub & Monte Hermon Occidentale (Accordo del Cairo 3 Nov 1969)',
+    description:
+      "Sottoscritto il 3 novembre 1969 tra il gen. libanese Émile Bustani e Yasser Arafat con la mediazione egiziana, l'Accordo del Cairo riconosce la libertà operativa dei fedayyin palestinesi nell'estremo sud-est libanese (regione dell'Arkub / «Fatahland») lungo le pendici del Monte Hermon.",
+    type: 'field',
+    color: '#16a34a',
+    coordinates: [
+      [35.20, 33.27],
+      [35.62, 33.36],
+      [35.79, 33.42],
+    ],
+    keyForts: [
+      { name: 'Arkub / Hasbaya («Fatahland» — Accordo del Cairo 3 Nov 1969)', coords: [35.68, 33.39], desc: 'Base operativa avanzata palestinese nel Libano meridionale verso l\'alta Galilea.' },
+    ],
+    activeSteps: [46, 47, 48, 49, 50],
+  },
+  {
+    id: 'biafra_final_pocket_owerri_uli_1969',
+    name: 'Sacca Finale del Biafra (`NG_IM`–`NG_AN` · Owerri–Orlu–Uli dopo Caduta Umuahia 22 Apr 1969)',
+    nation: 'Repubblica Federale della Nigeria (`NGA`) vs. Repubblica del Biafra (`BIA`)',
+    builder: 'Ultimo Perimetro Biafrano Stretti d\'Assedio alla Vigilia di Operation Tail-Wind (Dic 1969)',
+    description:
+      "Espugnata Umuahia il 22 aprile 1969 dalle divisioni federali di Yakubu Gowon (`NG_AB` torna `NGA`), il Biafra — pur avendo riconquistato temporaneamente Owerri in aprile — resiste al 31 dicembre 1969 in una sacca ridotta attorno a Owerri, Orlu, Awka e alla pista aerea di Uli (`NG_IM` e `NG_AN`).",
+    type: 'heavy',
+    color: '#15803d',
+    coordinates: [
+      [6.87, 5.78],
+      [7.08, 6.21],
+      [7.15, 5.95],
+      [7.03, 5.48],
+      [6.87, 5.78],
+    ],
+    keyForts: [
+      { name: 'Owerri (Capitale Provvisoria Finale · Riconquistata da BIA Apr 1969)', coords: [7.03, 5.48], desc: 'Centro di comando residuo del Biafra prima del collasso di gennaio 1970.' },
+      { name: 'Pista Aerea di Uli («Annabelle»)', coords: [6.87, 5.78], desc: 'Ultimo collegamento aereo notturno della sacca assediata.' },
+    ],
+    activeSteps: [46],
+  },
+  {
+    id: 'vietnam_vietnamization_prg_1969',
+    name: 'Fronte della Vietnamizzazione (`SVN` ~475k USA) & Basi GRP/PRG del Vietnam del Sud (8 Giu 1969)',
+    nation: 'Stati Uniti (`USA` ~475k) & RVN (`SVN`) vs. GRP/PRG & NVA (`VIE`)',
+    builder: 'Hamburger Hill (Mag 1969) · Proclamazione GRP/PRG (8 Giu) · Operazione Menu Cambogia (Mar)',
+    description:
+      "Nel 1969 l'amministrazione Nixon riduce le forze USA da 543.000 a ~475.000 uomini avviando la «Vietnamizzazione» e bombardando segretamente i santuari in Cambogia (*Operazione Menu*, mar 1969), mentre FNL e alleati proclamano l'8 giugno il Governo Rivoluzionario Provvisorio del Vietnam del Sud (GRP/PRG) e ad Hà Nội muore Hồ Chí Minh (2 set).",
+    type: 'field',
+    color: '#0369a1',
+    coordinates: [
+      [106.73, 16.65],
+      [107.22, 16.22],
+      [107.75, 14.40],
+      [106.12, 11.31],
+      [105.05, 9.45],
+    ],
+    keyForts: [
+      { name: 'Collina 937 / Ap Bia («Hamburger Hill» · Valle di A Shau, Mag 1969)', coords: [107.17, 16.25], desc: 'Battaglia simbolica prima della svolta verso il disimpegno terrestre USA.' },
+      { name: 'Santuari Confine Cambogiano (Tây Ninh / GRP-PRG 8 Giu 1969)', coords: [106.12, 11.31], desc: 'Zone rurali rivendicate dal neo-proclamato Governo Rivoluzionario Provvisorio.' },
+    ],
+    activeSteps: [46],
+  },
+  // ============================================================================
+  // LINEE DIFENSIVE & FRONTI ATTIVI NEL 1970 (STEP 47 — DIC 1970)
+  // ============================================================================
+  {
+    id: 'cambodia_civil_war_campaign_x_1970',
+    name: 'Cambogia: Fronte Guerra Civile (Repubblica Khmer Lon Nol ↔ GRUNK / PAVN, 1970)',
+    nation: 'Repubblica Khmer (CAM) vs. GRUNK / Khmer Rossi & PAVN (Campagna X)',
+    builder: 'Golpe Lon Nol (18 Mar) · Incursione USA/ARVN (Apr–Giu) · Repubblica Khmer (9 Ott 1970)',
+    description:
+      "Dopo il golpe di Lon Nol (18 marzo), l'incursione USA/ARVN (30 aprile – 30 giugno) e la proclamazione della Repubblica Khmer (9 ottobre 1970), la coalizione GRUNK (Sihanouk/Khmer Rossi) sostenuta dal Vietnam del Nord controlla il Nord-Est e gran parte delle province rurali intorno a Siem Reap e al Mekong settentrionale.",
+    type: 'field',
+    color: '#d97706',
+    coordinates: [
+      [103.50, 13.80],
+      [104.20, 13.35],
+      [104.90, 12.70],
+      [105.45, 12.00],
+      [106.05, 11.10],
+    ],
+    keyForts: [
+      { name: 'Siem Reap / Angkor Wat (GRUNK)', coords: [103.86, 13.36], desc: 'Settore settentrionale passato sotto controllo GRUNK/PAVN nel giugno 1970.' },
+      { name: 'Snoul / Snuol (Incursione USA/ARVN Apr–Giu 1970)', coords: [106.42, 12.07], desc: 'Teatro dell\'offensiva alleata contro i santuari COSVN al confine orientale.' },
+      { name: 'Phnom Penh (Capitale Repubblica Khmer)', coords: [104.92, 11.55], desc: 'Bastione assediato del generale Lon Nol al 31 dicembre 1970.' },
+    ],
+    activeSteps: [47, 48, 49, 50],
+  },
+  {
+    id: 'suez_rogers_ceasefire_bar_lev_1970',
+    name: 'Canale di Suez: Linea Bar-Lev & Cessate il Fuoco Piano Rogers (7–8 Ago 1970)',
+    nation: 'Israele (IDF · Bar-Lev) vs. Repubblica Araba Unita / Egitto (Difesa SAM-2/SAM-3)',
+    builder: 'Piano Rogers (7–8 Ago 1970) · Cintura Missilistica RAU/URSS a Ovest del Canale',
+    description:
+      "Il cessate il fuoco del Piano Rogers (7–8 agosto 1970) congela la Guerra d'Attrito sul Canale di Suez: l'IDF resta trincerata sulla Linea Bar-Lev a est, mentre l'Egitto consolida una densa cintura missilistica SAM-2/SAM-3 con consiglieri sovietici lungo la riva occidentale.",
+    type: 'heavy',
+    color: '#ca8a04',
+    coordinates: [
+      [32.30, 31.26],
+      [32.35, 30.80],
+      [32.28, 30.60],
+      [32.42, 30.25],
+      [32.56, 29.96],
+    ],
+    keyForts: [
+      { name: 'Ismailia (Cintura SAM-2/SAM-3 RAU)', coords: [32.28, 30.60], desc: 'Batterie missilistiche egiziane avanzate a ridosso del Canale nell\'agosto 1970.' },
+      { name: 'Porto Tawfiq / Sinai Occidentale (IDF)', coords: [32.58, 29.96], desc: 'Caposaldo meridionale della Linea Bar-Lev nel dicembre 1970.' },
+    ],
+    activeSteps: [47, 48, 49],
+  },
+  {
+    id: 'jordan_black_september_ajloun_jerash_1970',
+    name: 'Giordania: Confine Irbid–Ar-Ramtha & Enclave OLP Ajloun–Jerash (Settembre Nero 1970)',
+    nation: 'Regno di Giordania (JAF) vs. Fedayin OLP & Settore Confine Siriano',
+    builder: 'Battaglia di Irbid/Ar-Ramtha (16–22 Set 1970) & Accerchiamento di Ajloun–Jerash',
+    description:
+      "Dopo la vittoria dell'Esercito Giordano su OLP e brigate corazzate siriane ad Ar-Ramtha/Irbid (16–22 settembre) e gli accordi del Cairo/Amman, al 31 dicembre 1970 i fedayin restano confinati nella sacca montuosa accerchiata di Ajloun–Jerash nel nord del Paese.",
+    type: 'field',
+    color: '#dc2626',
+    coordinates: [
+      [35.60, 32.68],
+      [35.85, 32.55],
+      [36.00, 32.56],
+      [35.75, 32.33],
+      [35.89, 32.28],
+    ],
+    keyForts: [
+      { name: 'Ar-Ramtha / Irbid', coords: [35.92, 32.56], desc: 'Linea su cui la 40ª Brigata giordana e la RJAF respinsero i carri siriani nel settembre 1970.' },
+      { name: 'Ajloun – Jerash (Sacca OLP)', coords: [35.80, 32.31], desc: 'Ultima enclave dei fedayin in Giordania a fine 1970.' },
+    ],
+    activeSteps: [47],
+  },
+  {
+    id: 'oman_dhofar_pfloag_front_1970',
+    name: 'Oman: Fronte della Ribellione del Dhofar (Sultanato di Qaboos vs. PFLOAG, 1970)',
+    nation: "Sultanato dell'Oman (Qaboos · SAF/SAS UK) vs. Guerriglia PFLOAG (Appoggio PDRY)",
+    builder: 'Colpo di Stato Qaboos (23 Lug 1970) · Campagna nel Jebel Qara & Base Salalah',
+    description:
+      "Dopo il colpo di Stato di palazzo di Qaboos bin Said (23 luglio 1970), il Sultanato dell'Oman con supporto di consulenti britannici (SAS/RAF) affronta sulle montagne del Dhofar la guerriglia marxista del PFLOAG rifornita dallo Yemen del Sud (PDRY).",
+    type: 'field',
+    color: '#b91c1c',
+    coordinates: [
+      [53.10, 16.70],
+      [53.80, 17.05],
+      [54.10, 17.02],
+      [54.70, 17.04],
+    ],
+    keyForts: [
+      { name: 'Salalah (Base SAF & RAF)', coords: [54.10, 17.02], desc: 'Perimetro difensivo costiero del Dhofar sostenuto dall\'aviazione britannica.' },
+      { name: 'Jebel Qara / Hauf (Fronte PFLOAG)', coords: [53.20, 16.75], desc: 'Roccaforte montana della guerriglia lungo il confine con il PDRY.' },
+    ],
+    activeSteps: [47, 48, 49, 50],
+  },
+  {
+    id: 'vietnam_vietnamization_334k_1970',
+    name: 'Vietnam del Sud: Vietnamizzazione al 31 Dic 1970 (Riduzione USA a ~334.600 Uomini)',
+    nation: 'Vietnam del Sud (ARVN) & USA (MACV ~334.600) vs. PAVN / Viet Cong (PRG)',
+    builder: 'Ridimensionamento Contingente USA (~334.600 al 31 Dic 1970) & Operazioni Confine Cambogia',
+    description:
+      "Entro il 31 dicembre 1970 il ritiro statunitense riduce il contingente americano nel Vietnam del Sud a circa 334.600 effettivi rispetto al picco del 1968–69, trasferendo alle divisioni ARVN il presidio degli altopiani, del confine cambogiano e del Delta del Mekong.",
+    type: 'field',
+    color: '#0369a1',
+    coordinates: [
+      [107.18, 16.82],
+      [107.60, 15.10],
+      [106.50, 12.20],
+      [105.75, 10.05],
+    ],
+    keyForts: [
+      { name: 'Tây Ninh / Confine Cambogiano', coords: [106.10, 11.31], desc: 'Settore di transizione alle unità ARVN dopo le operazioni congiunte in Cambogia.' },
+      { name: 'Cần Thơ (IV Corpo ARVN)', coords: [105.78, 10.03], desc: 'Controllo territoriale sudvietnamita nel Delta del Mekong al dicembre 1970.' },
+    ],
+    activeSteps: [47],
+  },
+  // ============================================================================
+  // LINEE DIFENSIVE & FRONTI ATTIVI NEL 1971 (STEP 48 — DIC 1971)
+  // ============================================================================
+  {
+    id: 'indopak_western_front_ceasefire_1971',
+    name: 'Fronte Occidentale Indo-Pakistano: Cessate il Fuoco 17 Dic 1971 & Occupazioni Reciproche',
+    nation: 'India (IND) vs. Pakistan (PAK)',
+    builder: 'Linea di Cessate il Fuoco 17 Dic 1971 (Turtuk/Kargil IND · Chumb PAK · Shakargarh IND · Hussainiwala PAK · Tharparkar IND)',
+    description:
+      "Al cessate il fuoco del 17 dicembre 1971 lungo il fronte occidentale, entrambe le forze restano su ampi territori occupati oltre il confine prebellico: l'India presidia ~13.000 kmq nel Sindh (Tharparkar, Chachro, Umerkot), il saliente di Shakargarh nel Punjab e Turtuk/Kargil in Kashmir, mentre il Pakistan trattiene il saliente di Chumb e l'enclave di Hussainiwala (nessun ritiro fino al dicembre 1972).",
+    type: 'heavy',
+    color: '#ea580c',
+    coordinates: [
+      [74.42, 34.48],
+      [74.43, 32.81],
+      [75.16, 32.27],
+      [74.62, 30.95],
+      [70.25, 25.35],
+    ],
+    keyForts: [
+      { name: 'Turtuk / Kargil (Occupazione Indiana in Ladakh-Baltistan)', coords: [76.82, 34.84], desc: 'Conquistate dall\'India sul fronte del Kashmir settentrionale fino al 17 dic 1971.' },
+      { name: 'Chumb (Saliente Occupato dal Pakistan)', coords: [74.43, 32.81], desc: 'Settore oltre la Cease-Fire Line conquistato dalle forze pakistane.' },
+      { name: 'Shakargarh / Basantar (Occupazione Indiana)', coords: [75.16, 32.27], desc: 'Ampia sacca nel Punjab pakistano occupata dall\'Esercito Indiano.' },
+      { name: 'Tharparkar / Chachro / Umerkot (Occupazione Indiana ~13.000 kmq)', coords: [70.25, 25.35], desc: 'Profonda avanzata indiana nel Sindh dopo Longewala ancora attiva il 31 dic 1971.' },
+    ],
+    activeSteps: [48],
+  },
+  {
+    id: 'bangladesh_liberation_surrender_1971',
+    name: 'Teatro Orientale: Resa di Dacca (16 Dic 1971) & Presenza Militare Indiana Temporanea in Bangladesh',
+    nation: 'Repubblica Popolare del Bangladesh (BGD · Mukti Bahini) & Forze Alleate Indiane (IND) vs. Ex Comando Orientale PAK',
+    builder: 'Atto di Resa Incondizionata a Ramna Race Course (16 Dic 1971 · 93.000 Prigionieri Pakistani)',
+    description:
+      "Con la firma dell'Atto di Resa il 16 dicembre 1971 a Dacca da parte del gen. pakistano A.A.K. Niazi al ten. gen. indiano Jagjit Singh Aurora, l'ex Pakistan Orientale diviene Repubblica Popolare del Bangladesh. Un contingente dell'Esercito Indiano resta temporaneamente sul territorio insieme ai Mukti Bahini (ritiro completato solo nel marzo 1972).",
+    type: 'heavy',
+    color: '#15803d',
+    coordinates: [
+      [88.60, 25.62],
+      [90.41, 23.81],
+      [91.83, 22.35],
+    ],
+    keyForts: [
+      { name: 'Dacca / Ramna Race Course (Resa del 16 Dic 1971)', coords: [90.41, 23.81], desc: 'Capitolazione di 93.000 militari e civili pakistani; Mujibur Rahman ancora detenuto in Pakistan fino all\'8 gen 1972.' },
+      { name: 'Chittagong (Porto Liberato)', coords: [91.83, 22.35], desc: 'Principale porto orientale consolidato dalle forze congiunte IND–Mukti Bahini.' },
+    ],
+    activeSteps: [48],
+  },
+  {
+    id: 'hormuz_iran_islands_occupation_1971',
+    name: 'Stretto di Hormuz: Occupazione Iraniana di Abu Musa e Isole Tunb (30 Nov 1971)',
+    nation: 'Stato Imperiale dell\'Iran (IRN) vs. Emirati di Sharjah / EAU (ARE) & Ras al-Khaimah (RAK)',
+    builder: 'Sbarco Aeronavale Iraniano alla Vigilia della Fine del Protettorato Britannico (30 Nov 1971)',
+    description:
+      "Il 30 novembre 1971, alla vigilia della nascita degli Emirati Arabi Uniti, le forze navali imperiali iraniane occupano le isole strategiche di Grande Tunb e Piccola Tunb (rivendicate da Ras al-Khaimah) e sbarcano nella parte settentrionale di Abu Musa in base a un accordo contestato con Sharjah.",
+    type: 'medium',
+    color: '#0d9488',
+    coordinates: [
+      [55.02, 25.87],
+      [55.14, 26.24],
+      [55.28, 26.26],
+    ],
+    keyForts: [
+      { name: 'Isola di Abu Musa (Sbarco IRN 30 Nov 1971)', coords: [55.02, 25.87], desc: 'Sovranità contesa tra Iran (Hormozgan) e Sharjah / Emirati Arabi Uniti.' },
+      { name: 'Grande e Piccola Tunb (Occupazione IRN 30 Nov 1971)', coords: [55.28, 26.26], desc: 'Occupate con scontri armati da forze iraniane contro la polizia di Ras al-Khaimah.' },
+    ],
+    activeSteps: [48, 49, 50],
+  },
+  {
+    id: 'laos_lam_son_719_pathet_lao_1971',
+    name: 'Laos: Sentiero di Ho Chi Minh, Operazione Lam Son 719 (Feb–Mar 1971) & Fronte Pathet Lao',
+    nation: 'Regno del Laos (LAO) & ARVN / Aviazione USA vs. PAVN (VIE) & Pathet Lao (LASV)',
+    builder: 'Incursione ARVN lungo la Strada 9 fino a Tchepone (8 Feb – 25 Mar 1971) & Controllo Orientale PAVN',
+    description:
+      "Nel febbraio-marzo 1971 l'Operazione Lam Son 719 vede l'ARVN sudvietnamita con massiccio appoggio aereo USA penetrare nel Laos meridionale lungo la Strada 9 verso Tchepone (Xepone) per recidere il Sentiero di Ho Chi Minh; la controffensiva nordvietnamita respinge l'offensiva e consolida il controllo Pathet Lao/PAVN sull'est e sul nord del Paese.",
+    type: 'field',
+    color: '#dc2626',
+    coordinates: [
+      [103.20, 19.45],
+      [105.05, 17.40],
+      [106.21, 16.69],
+      [106.65, 16.63],
+    ],
+    keyForts: [
+      { name: 'Tchepone / Xepone (Obiettivo Lam Son 719 · Mar 1971)', coords: [106.21, 16.69], desc: 'Snodo chiave sul Sentiero di Ho Chi Minh riconquistato dalla PAVN il 25 marzo 1971.' },
+      { name: 'Piana delle Giare (Offensiva Invernale PAVN–Pathet Lao)', coords: [103.20, 19.45], desc: 'Area contesa nel Laos settentrionale al dicembre 1971.' },
+    ],
+    activeSteps: [48, 49, 50],
+  },
+  {
+    id: 'sudan_anyanya_south_civil_war_1971',
+    name: 'Sudan Meridionale: Fronte Anya-Nya / SSLM (Prima Guerra Civile ancora in Corso al 31 Dic 1971)',
+    nation: 'Repubblica Democratica del Sudan (SUD · Khartoum) vs. Ribelli Anya-Nya / SSLM (Sud Sudan)',
+    builder: 'Operazioni di Guerriglia in Equatoria, Alto Nilo & Bahr el-Ghazal prima dell\'Accordo di Addis Abeba (Feb 1972)',
+    description:
+      "Al 31 dicembre 1971 la Prima Guerra Civile Sudanese fra il governo Nimeiry (scampato al golpe filocomunista del 19–22 luglio) e i ribelli separatisti Anya-Nya di Joseph Lagu nel Sud Sudan rimane pienamente attiva; i negoziati di pace di Addis Abeba non si chiuderanno fino al 27 febbraio 1972.",
+    type: 'field',
+    color: '#b45309',
+    coordinates: [
+      [28.00, 7.70],
+      [31.58, 4.85],
+      [33.10, 6.20],
+    ],
+    keyForts: [
+      { name: 'Juba / Equatoria (Settore Anya-Nya SSLM)', coords: [31.58, 4.85], desc: 'Principale presidio meridionale in un Sud Sudan ancora teatro di guerra civile nel 1971.' },
+    ],
+    activeSteps: [48],
+  },
+  {
+    id: 'vietnam_vietnamization_156k_1971',
+    name: 'Vietnam del Sud: Vietnamizzazione al 31 Dic 1971 (Riduzione USA a ~156.800 Uomini)',
+    nation: 'Vietnam del Sud (SVN · ARVN) & USA (MACV ~156.800) vs. PAVN / PRG (VIE)',
+    builder: 'Ritiro USA da ~334.600 (1970) a ~156.800 (31 Dic 1971) & Presidio Rurale ARVN',
+    description:
+      "Nel corso del 1971 il programma di Vietnamizzazione riduce ulteriormente il contingente statunitense nel Vietnam del Sud a circa 156.800 uomini al 31 dicembre 1971, lasciando alle divisioni ARVN (reduci dall'Operazione Lam Son 719 in Laos) il controllo delle linee di frontiera settentrionali e del Delta del Mekong.",
+    type: 'field',
+    color: '#0369a1',
+    coordinates: [
+      [107.18, 16.82],
+      [107.60, 15.10],
+      [106.50, 12.20],
+      [105.75, 10.05],
+    ],
+    keyForts: [
+      { name: 'DMZ / Khe Sanh (Supporto Logistico ARVN)', coords: [106.73, 16.65], desc: 'Area di schieramento avanzato al 17° parallelo alla vigilia del 1972.' },
+      { name: 'Saigon / Delta del Mekong (ARVN)', coords: [106.66, 10.76], desc: 'Presidio territoriale sudvietnamita con ridotto supporto terrestre USA a fine 1971.' },
+    ],
+    activeSteps: [48],
+  },
+  {
+    id: 'simla_loc_kashmir_1972',
+    name: 'Kashmir: Linea di Controllo (LoC) — Accordo di Simla (2 Lug / 11 Dic 1972) & Ritiro Confine Occidentale',
+    nation: 'Repubblica dell’India (IND) vs. Repubblica Islamica del Pakistan (PAK)',
+    builder: 'Demarcazione LoC Suwachetgarh–Kargil–Turtuk (11 Dic) & Sgombero Sindh–Shakargarh–Hussainiwala (20 Dic 1972)',
+    description:
+      "In attuazione dell'Accordo di Simla (2 luglio 1972), l'11 dicembre 1972 India e Pakistan formalizzano nel Jammu e Kashmir la nuova Linea di Controllo (LoC) in sostituzione della linea ONU del 1949 (l'India conserva Turtuk e Kargil, il Pakistan mantiene Chumb). Il 20 dicembre 1972 si completa il reciproco ritiro lungo il confine internazionale (Sindh, Shakargarh e Hussainiwala).",
+    type: 'medium',
+    color: '#ea580c',
+    coordinates: [
+      [74.43, 32.81],
+      [74.20, 34.08],
+      [76.15, 34.55],
+      [76.82, 34.84],
+    ],
+    keyForts: [
+      { name: 'Settore Chumb (Consolidato PAK · LoC 11 Dic 1972)', coords: [74.43, 32.81], desc: 'Saliente sud-occidentale incorporato sul versante pakistano della LoC.' },
+      { name: 'Turtuk / Kargil (Consolidato IND · LoC 11 Dic 1972)', coords: [76.82, 34.84], desc: 'Villaggi della valle dello Shyok e alture di Kargil consolidati dall’India lungo la LoC.' },
+    ],
+    activeSteps: [49, 50],
+  },
+  {
+    id: 'vietnam_easter_offensive_linebacker2_1972',
+    name: 'Vietnam: Offensiva di Pasqua (Quảng Trị Nord, An Lộc, Kon Tum) & Linebacker II (Dic 1972)',
+    nation: 'Repubblica Democratica del Vietnam (VIE · PAVN/GRP) vs. Vietnam del Sud (SVN · ARVN) & USA (~24.200)',
+    builder: 'Sfondo PAVN su Quảng Trị/Đông Hà, Lộc Ninh & Raid Aerei USA Linebacker I–II (18–29 Dic 1972)',
+    description:
+      "Dopo l'Offensiva di Pasqua (30 mar–ott 1972), il Vietnam del Nord e il GRP mantengono il controllo stabile di Quảng Trị Nord (Đông Hà / Khe Sanh), di Lộc Ninh e di vaste aree rurali mentre le truppe USA calano a circa 24.200 uomini. Tra il 18 e il 29 dicembre i bombardieri USA conducono l'Operazione Linebacker II su Hà Nội e Hải Phòng, sospesa il 30 dicembre in assenza di firma degli Accordi di Parigi.",
+    type: 'field',
+    color: '#dc2626',
+    coordinates: [
+      [105.85, 21.03],
+      [106.73, 16.65],
+      [107.18, 16.82],
+      [108.00, 14.35],
+      [106.59, 11.65],
+    ],
+    keyForts: [
+      { name: 'Hà Nội / Hải Phòng (Linebacker II 18–29 Dic 1972)', coords: [105.85, 21.03], desc: 'Obiettivi strategici dei B-52 e della difesa SAM-2 nordvietnamita.' },
+      { name: 'Quảng Trị Nord / Đông Hà (Permanenza NVA–GRP)', coords: [107.18, 16.82], desc: 'Metà settentrionale della provincia conquistata nella primavera 1972 e tenuta al 31 dic.' },
+      { name: 'An Lộc / Lộc Ninh (Confine Cambogiano)', coords: [106.59, 11.65], desc: 'Resistenza ARVN ad An Lộc; Lộc Ninh resta base avanzata GRP.' },
+    ],
+    activeSteps: [49],
+  },
+  {
+    id: 'northern_ireland_direct_rule_motorman_1972',
+    name: 'Irlanda del Nord: Governo Diretto Britannico (30 Mar) & Operazione Motorman (31 Lug 1972)',
+    nation: 'Regno Unito (UK · British Army / RUC) vs. IRA Provvisoria & Paramilitari Unionisti',
+    builder: 'Sospensione Parlamento di Stormont, Segretario William Whitelaw & Smantellamento No-Go Areas',
+    description:
+      "Dopo il Bloody Sunday di Derry (30 gen 1972), il 30 marzo Londra sospende il Parlamento e il governo di Stormont instaurando il Governo Diretto (Direct Rule); il 31 luglio, dopo il Bloody Friday a Belfast, l'Esercito Britannico lancia l'Operazione Motorman smantellando con blindati e 21.000 uomini le roccaforti repubblicane Free Derry e West Belfast.",
+    type: 'field',
+    color: '#2563eb',
+    coordinates: [
+      [-7.32, 54.99],
+      [-6.65, 54.62],
+      [-5.93, 54.60],
+    ],
+    keyForts: [
+      { name: 'Derry / Bogside (Bloody Sunday & Motorman 31 Lug 1972)', coords: [-7.32, 54.99], desc: 'Fine dell’enclave Free Derry con sgombero delle barricate IRA.' },
+      { name: 'Belfast / Stormont (Direct Rule dal 30 Mar 1972)', coords: [-5.93, 54.60], desc: 'Sospensione del parlamento autonomo e cessazione effettiva della co-bandiera locale.' },
+    ],
+    activeSteps: [49],
+  },
+  // ============================================================================
+  // LINEE DIFENSIVE & FRONTI ATTIVI NEL 1973 (STEP 50 — DIC 1973)
+  // ============================================================================
+  {
+    id: 'yom_kippur_suez_west_bank_1973',
+    name: 'Canale di Suez: Saliente IDF Sponda Occidentale (Km 101 / Adabiya) & Teste di Ponte Egiziane (Dic 1973)',
+    nation: 'Israele (IDF · Deversoir / Km 101 / Adabiya) vs. Egitto (II & III Armata · UNEF II)',
+    builder: 'Attraversamento Op. Badr (6 Ott) & Controffensiva IDF Abirey-Halev (16–24 Ott) · Ris. ONU 338/340',
+    description:
+      'Al 31 dicembre 1973 — prima dell’Accordo Sinai I del 18 gennaio 1974 — le forze israeliane presidiano la sponda occidentale del Canale tra Ismailia Sud, il Km 101 sulla Cairo–Suez e Adabiya accerchiando Suez e la III Armata egiziana, mentre due teste di ponte egiziane resistono sulla riva orientale del Sinai sotto sorveglianza UNEF II.',
+    type: 'heavy',
+    color: '#dc2626',
+    coordinates: [
+      [32.28, 30.58], // Ismailia Sud / Grande Lago Amaro
+      [32.33, 30.40], // Testa di ponte Deversoir
+      [32.16, 30.14], // Km 101 Cairo-Suez
+      [32.47, 29.87], // Porto di Adabiya (Accerchiamento III Armata)
+      [32.63, 29.97], // Sponda Est Suez (III Armata)
+    ],
+    keyForts: [
+      { name: 'Deversoir / Ismailia Sud (Varco IDF 16 Ott 1973)', coords: [32.33, 30.40], desc: 'Testa di ponte israeliana sul Grande Lago Amaro tra II e III Armata egiziana.' },
+      { name: 'Km 101 (Colloqui Tregua & Saliente IDF Cairo–Suez)', coords: [32.16, 30.14], desc: 'Punto più avanzato israeliano e sede dei negoziati militari sotto egida UNEF II.' },
+      { name: 'Adabiya / Suez (Accerchiamento III Armata Egiziana)', coords: [32.47, 29.87], desc: 'Blocco meridionale sul Golfo di Suez congelato fino al disimpegno Sinai I (gen 1974).' },
+    ],
+    activeSteps: [50],
+  },
+  {
+    id: 'yom_kippur_golan_bashan_1973',
+    name: 'Fronte Siriano: Alture del Golan & Saliente IDF del Bashan verso Damasco (Dic 1973)',
+    nation: 'Israele (IDF · Golan & Bashan) vs. Repubblica Araba Siriana (Damasco · Corpo Iracheno-Giordano)',
+    builder: 'Battaglia della Valle delle Lacrime & Avanzata IDF nel Bashan (Sa’sa’–Monte Hermon, Ott 1973)',
+    description:
+      'Dopo i feroci combattimenti della Guerra del Kippur sul Golan (6–24 ott 1973), al 31 dicembre l’IDF occupa integralmente Quneitra e il Golan spingendosi nel saliente del Bashan (circa 400–500 kmq fino alle porte di Sa’sa’ e sulla vetta del Monte Hermon) prima del disimpegno del 31 maggio 1974.',
+    type: 'heavy',
+    color: '#b91c1c',
+    coordinates: [
+      [35.85, 33.41], // Monte Hermon (vetta)
+      [36.02, 33.28], // Settore Mazraat Beit Jinn / Sa'sa' (Bashan)
+      [35.95, 33.05], // Tell Shams / Saliente Est Quneitra
+      [35.79, 32.85], // Alture Golan sud
+    ],
+    keyForts: [
+      { name: 'Monte Hermon (Riconquista IDF 21–22 Ott 1973)', coords: [35.85, 33.41], desc: 'Osservatorio strategico dominante Golan e conca di Damasco.' },
+      { name: 'Sa’sa’ / Tell Shams (Punta Saliente del Bashan)', coords: [36.02, 33.28], desc: 'Limite orientale dell’avanzata IDF congelata fino al maggio 1974.' },
+    ],
+    activeSteps: [50],
+  },
+  {
+    id: 'vietnam_paris_leopard_skin_1973',
+    name: 'Vietnam: Fronte «Pelle di Leopardo» Post-Accordi di Parigi & Ritiro USA (27 Gen / 29 Mar 1973)',
+    nation: 'Vietnam del Sud (SVN · ARVN senza Truppe USA) vs. RDV & GRP (VIE · Đông Hà & Lộc Ninh)',
+    builder: 'Accordi di Pace di Parigi (27 Gen), Ritiro Totale USA (29 Mar) & Guerra delle Bandiere',
+    description:
+      'Firmati gli Accordi di Parigi il 27 gennaio e completato il ritiro delle truppe terrestri USA il 29 marzo 1973, la tregua lascia una mappa frammentata a pelle di leopardo: Quảng Trị Nord con Đông Hà (sede provvisoria GRP) e Lộc Ninh (Bình Phước) restano al Nord/GRP mentre Saigon presidia città e coste.',
+    type: 'field',
+    color: '#ea580c',
+    coordinates: [
+      [107.18, 16.82], // Đông Hà (Quảng Trị Nord - GRP)
+      [107.60, 15.85], // Altopiani occidentali
+      [107.98, 14.35], // Kon Tum
+      [106.59, 11.83], // Lộc Ninh (Bình Phước - GRP)
+      [106.66, 10.76], // Saigon (SVN)
+    ],
+    keyForts: [
+      { name: 'Đông Hà / Cam Lộ (Sede Provvisoria GRP Set 1973)', coords: [107.18, 16.82], desc: 'Centro amministrativo del Governo Rivoluzionario Provvisorio dopo Parigi.' },
+      { name: 'Lộc Ninh / Bình Phước Nord (Roccaforte GRP)', coords: [106.59, 11.83], desc: 'Caposaldo meridionale GRP/NVA sul confine cambogiano.' },
+    ],
+    activeSteps: [50],
+  },
+  {
+    id: 'guinea_bissau_udi_paigc_1973',
+    name: 'Guinea-Bissau: Linea di Contatto UDI PAIGC (Madina do Boé) vs. Enclave Costiera Portoghese (Dic 1973)',
+    nation: 'Repubblica di Guinea-Bissau (GNB · PAIGC UDI 24 Set 1973) vs. Portogallo (POR · Bissau & Cacheu)',
+    builder: 'Proclamazione UDI a Madina do Boé (24 Set) & Difesa Portoghese di Bissau–Mansôa–Cacheu',
+    description:
+      'Dopo la dichiarazione unilaterale d’indipendenza del 24 settembre 1973 a Madina do Boé (42° membro OUA dal 19 nov), la Repubblica di Guinea-Bissau (GNB) controlla le regioni orientali e meridionali (Gabú, Boé, Bafatá, Tombali, Quinara), fronteggiando la fascia costiera e il corridoio Mansôa–Bissau–Cacheu ancora tenuti dal Portogallo.',
+    type: 'field',
+    color: '#ca8a04',
+    coordinates: [
+      [-15.52, 12.43], // Frontiera Oio / Farim
+      [-15.38, 12.18], // Settore Mansôa–Oio
+      [-15.24, 11.90], // Estuario del Rio Geba
+      [-14.21, 11.75], // Madina do Boé (UDI PAIGC)
+    ],
+    keyForts: [
+      { name: 'Bissau / Mansôa (Caposaldo Costiero POR 1973)', coords: [-15.59, 11.86], desc: 'Enclave fortificata costiera dell’Estado Novo portoghese prima dell’apr 1974.' },
+      { name: 'Madina do Boé (Capitale UDI GNB · 24 Set 1973)', coords: [-14.21, 11.75], desc: 'Sede della proclamazione d’indipendenza della Repubblica di Guinea-Bissau.' },
+    ],
+    activeSteps: [50],
+  },
+  {
+    id: 'pakistan_balochistan_insurgency_1973',
+    name: 'Pakistan: Fronte dell’Insurrezione Armata del Belucistan (Quetta · Kalat · Marri–Mengal, 1973)',
+    nation: 'Repubblica Islamica del Pakistan (PAK · Esercito Pakistano) vs. Ribelli Nazionalisti Beluci',
+    builder: 'Scioglimento Governo NAP Belucistan (15 Feb 1973) & Operazioni nei Distretti Montani di Kalat e Sibi',
+    description:
+      'In seguito alla destituzione del governo provinciale NAP di Ataullah Mengal (feb 1973), le tribù beluci guidate dal BPLF di Khair Bakhsh Marri e dai capi Mengal avviano una vasta guerriglia sui monti intorno a Quetta, Sibi, Kalat e Khuzdar contro l’Esercito Pakistano (sostenuto da elicotteri iraniani).',
+    type: 'field',
+    color: '#b45309',
+    coordinates: [
+      [67.00, 30.18], // Quetta
+      [67.85, 29.55], // Sibi / Settore Marri
+      [66.59, 29.02], // Kalat
+      [66.62, 27.80], // Khuzdar / Wadh (Settore Mengal)
+    ],
+    keyForts: [
+      { name: 'Settore Montano Kohlu–Sibi (BPLF Marri)', coords: [68.25, 29.75], desc: 'Epicentro degli scontri tra guerriglia Marri ed esercito pakistano nel 1973.' },
+      { name: 'Kalat & Khuzdar (Settore Mengal)', coords: [66.60, 28.40], desc: 'Zona di operazioni nell’altopiano del Belucistan centrale.' },
+    ],
+    activeSteps: [50],
   },
 ];
 
@@ -2985,9 +4386,15 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
       break;
 
     case 'brest':
-      if (step >= 18) {
+      if (step >= 35) {
+        nation = 'Francia (Marine Nationale — Cinquième République)';
+        historicalName = 'Arsenale Navale & Base Île Longue / Brest (Marine Nationale — Ve République)';
+        strokeColor = '#3a82c4';
+        fillColor = '#152438';
+        description = 'Principale porto militare atlantico della Marine Nationale francese nella Quinta Repubblica (e base SNLE di Île Longue nella rada di Brest).';
+      } else if (step >= 18) {
         nation = 'Francia (Marine Nationale — Arsenale Restaurato)';
-        historicalName = 'Arsenale Navale di Brest (Quatrième République / GPRF)';
+        historicalName = step >= 19 ? 'Arsenale Navale di Brest (Quatrième République)' : 'Arsenale Navale di Brest (GPRF)';
         strokeColor = '#3a82c4';
         fillColor = '#152438';
         description = 'Dopo la ricostruzione degli impianti portuali distrutti nell\'assedio del 1944, l\'arsenale militare di Brest torna a ospitare le squadre atlantiche della Marine Nationale.';
@@ -3013,7 +4420,13 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
       break;
 
     case 'saint_nazaire_naval':
-      if (step >= 18) {
+      if (step >= 19) {
+        nation = 'Francia (Marine Nationale / Chantiers de l\'Atlantique)';
+        historicalName = 'Porto & Cantieri Navali di Saint-Nazaire (Estuario della Loira)';
+        strokeColor = '#3a82c4';
+        fillColor = '#152438';
+        description = 'Grande polo cantieristico e portuale francese sull\'estuario della Loira.';
+      } else if (step >= 18) {
         nation = 'Francia (Marine Nationale — Resa Sacca 11 Maggio 1945)';
         historicalName = 'Porto & Base di Saint-Nazaire (Liberata a Bouvron — 11 Maggio 1945)';
         strokeColor = '#3a82c4';
@@ -3031,7 +4444,13 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
       break;
 
     case 'la_pallice_naval':
-      if (step >= 18) {
+      if (step >= 19) {
+        nation = 'Francia (Marine Nationale / Porto Atlantico)';
+        historicalName = 'Porto d\'Acque Profonde di La Pallice / La Rochelle';
+        strokeColor = '#3a82c4';
+        fillColor = '#152438';
+        description = 'Scalo atlantico francese d\'acque profonde e bacini di La Rochelle–La Pallice.';
+      } else if (step >= 18) {
         nation = 'Francia (Marine Nationale — Resa Sacca 8 Maggio 1945)';
         historicalName = 'Porto & Base di La Pallice / La Rochelle (Liberata — 8 Maggio 1945)';
         strokeColor = '#3a82c4';
@@ -3049,7 +4468,13 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
       break;
 
     case 'dunkerque_naval':
-      if (step >= 18) {
+      if (step >= 19) {
+        nation = 'Francia (Porto Strategico del Mare del Nord)';
+        historicalName = 'Porto Marittimo di Dunkerque (Francia)';
+        strokeColor = '#3a82c4';
+        fillColor = '#152438';
+        description = 'Principale porto industriale francese sul Mare del Nord ricostruito nel dopoguerra.';
+      } else if (step >= 18) {
         nation = 'Francia (Marine Nationale — Resa Sacca 9 Maggio 1945)';
         historicalName = 'Porto di Dunkerque (Liberata — 9 Maggio 1945)';
         strokeColor = '#3a82c4';
@@ -3067,7 +4492,13 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
       break;
 
     case 'lorient':
-      if (step >= 18) {
+      if (step >= 19) {
+        nation = 'Francia (Marine Nationale — Base Sottomarina Keroman)';
+        historicalName = 'Base Navale e Sottomarina di Lorient-Keroman (Marine Nationale)';
+        strokeColor = '#3a82c4';
+        fillColor = '#152438';
+        description = 'Base operativa dei sommergibili della Marine Nationale nei bunker corazzati di Keroman (Base Ingénieur Général Stocker).';
+      } else if (step >= 18) {
         nation = 'Francia (Marine Nationale — Resa Sacca 10 Maggio 1945)';
         historicalName = 'Arsenale & Base di Lorient-Keroman (Liberata — 10 Maggio 1945)';
         strokeColor = '#3a82c4';
@@ -3105,7 +4536,13 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
       break;
 
     case 'toulon':
-      if (step >= 18) {
+      if (step >= 35) {
+        nation = 'Francia (Marine Nationale — Flotte de Méditerranée · Ve République)';
+        historicalName = 'Grand Arsenal de Toulon (Marine Nationale — Cinquième République)';
+        strokeColor = '#1d5bc4';
+        fillColor = '#0b2866';
+        description = 'Principale base navale mediterranea e sede della squadra d\'alto mare e dei futuri sottomarini nucleari francesi a Tolone.';
+      } else if (step >= 18) {
         nation = 'Francia (Marine Nationale — Escadre de la Méditerranée)';
         historicalName = 'Grand Arsenal de Toulon (Marine Nationale — Quatrième République)';
         strokeColor = '#1d5bc4';
@@ -3133,7 +4570,19 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
       break;
 
     case 'mers_el_kebir':
-      if (step >= 11) {
+      if (step >= 45) {
+        nation = 'Algeria (Base Navale di Mers-el-Kébir · Evacuazione Francese Feb 1968)';
+        historicalName = 'Base Navale di Mers-el-Kébir (Restituita all\'Algeria — Febbraio 1968)';
+        strokeColor = '#2e8b57';
+        fillColor = '#12291c';
+        description = 'Nel gennaio–febbraio 1968 la Francia completa anticipatamente lo sgombero della base aeronavale di Mers-el-Kébir consegnandola alla Marina Nazionale Algerina (ANP) del Presidente Houari Boumédiène.';
+      } else if (step >= 39) {
+        nation = 'Francia (Concessione Militare in Algeria Indipendente)';
+        historicalName = 'Base Navale di Mers-el-Kébir (Concessione Francese ex Accordi di Évian · fino al 1968)';
+        strokeColor = '#3a82c4';
+        fillColor = '#152438';
+        description = 'Nonostante l\'indipendenza dell\'Algeria (3–5 luglio 1962), gli Accordi di Évian concedono alla Francia l\'uso della base aeronavale strategica di Mers-el-Kébir fino al 1968 (unitamente ai poligoni sahariani di Reggane e In Ekker fino al 1966–1967).';
+      } else if (step >= 11) {
         nation = 'Francia / Alleati (Operazione Torch)';
         historicalName = 'Base Navale di Mers-el-Kébir (Controllo Alleato / Torch)';
         strokeColor = '#3a82c4';
@@ -3149,7 +4598,19 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
       break;
 
     case 'bizerte':
-      if (step >= 12) {
+      if (step >= 40) {
+        nation = 'Repubblica di Tunisia (Marine Nationale Tunisienne · Evacuazione Francese 15 Ott 1963)';
+        historicalName = 'Porto e Arsenale di Biserta (Restituito alla Tunisia — 15 Ottobre 1963)';
+        strokeColor = '#c53030';
+        fillColor = '#291414';
+        description = 'Dopo la crisi di Biserta del luglio 1961, il 15 ottobre 1963 la Francia completa l\'evacuazione finale dell\'arsenale e della base aeronavale di Biserta trasferendola alla Repubblica di Tunisia di Habib Bourguiba.';
+      } else if (step >= 33) {
+        nation = 'Tunisia / Francia (Base Militare Francese a Biserta)';
+        historicalName = 'Base Stratégique de Bizerte (Enclave Militare Francese in Tunisia Indipendente)';
+        strokeColor = '#3a82c4';
+        fillColor = '#152438';
+        description = 'Dopo l\'indipendenza tunisina del marzo 1956, la Francia conserva la base aeronavale di Biserta fino al sanguinoso scontro dell\'estate 1961 e all\'evacuazione finale nell\'ottobre 1963.';
+      } else if (step >= 12) {
         nation = 'Francia / Alleati (Marine Nationale & Royal Navy)';
         historicalName = 'Piazzaforte Navale di Biserta (Liberata dagli Alleati — Maggio 1943)';
         strokeColor = '#3a82c4';
@@ -3186,7 +4647,13 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
       break;
 
     case 'fort_de_france_base':
-      if (step >= 12) {
+      if (step >= 19) {
+        nation = 'Francia (Marine Nationale — Forces Armées aux Antilles)';
+        historicalName = 'Base Navale de Fort-de-France (Fort Saint-Louis — DOM Martinica)';
+        strokeColor = '#3a82c4';
+        fillColor = '#152438';
+        description = 'Principale scalo navale francese dei Caraibi nel Dipartimento d\'Oltremare della Martinica a presidio delle Antille e del canale atlantico.';
+      } else if (step >= 12) {
         nation = 'Francia / Alleati (CFLN — Henri Hoppenot)';
         historicalName = 'Base Navale di Fort-de-France (Ralliement CFLN — 14 Luglio 1943)';
         strokeColor = '#3a82c4';
@@ -3203,7 +4670,13 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
 
     case 'gotenhafen':
       displayName = step >= 17 || step < 5 ? 'Gdynia' : 'Gotenhafen (Gdynia)';
-      if (step >= 18) {
+      if (step >= 32) {
+        nation = 'Repubblica Popolare di Polonia (Marynarka Wojenna · Patto di Varsavia)';
+        historicalName = 'Port Wojenny Gdynia (Marynarka Wojenna PRL — Baltico)';
+        strokeColor = '#ad7e64';
+        fillColor = '#241a15';
+        description = 'Principale base navale della Marina Polacca (Marynarka Wojenna) nel Patto di Varsavia e grande porto cantieristico di Danzica–Gdynia sul Mar Baltico.';
+      } else if (step >= 18) {
         nation = 'Polonia (Marynarka Wojenna — Porto del Baltico)';
         historicalName = step >= 21 ? 'Port Wojenny Gdynia (Repubblica di Polonia, 1948)' : 'Port Wojenny Gdynia (Ricostruzione Postbellica — Polonia)';
         strokeColor = '#ad7e64';
@@ -3259,7 +4732,15 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
       break;
 
     case 'constanta_naval_base':
-      if (step >= 20) {
+      if (step >= 32) {
+        nation = 'Romania (RPR / RSR · Flotta del Mar Nero · Patto di Varsavia)';
+        historicalName = step >= 42
+          ? 'Portul Militar Constanța (Repubblica Socialista di Romania — Mar Nero)'
+          : 'Baza Navală Constanța (Repubblica Popolare Romena · Patto di Varsavia)';
+        strokeColor = '#d9534f';
+        fillColor = '#291212';
+        description = 'Principale base navale e porto petrolifero della Romania sul Mar Nero (dal 1965 Repubblica Socialista di Romania sotto Nicolae Ceaușescu).';
+      } else if (step >= 20) {
         nation = 'Romania (RPR / URSS — Flotta del Mar Nero)';
         historicalName = step >= 21 ? 'Baza Navală Constanța (Repubblica Popolare Romena, 1948)' : 'Baza Navală Constanța (Repubblica Popolare Romena — 30 Dicembre 1947)';
         strokeColor = '#d9534f';
@@ -3303,6 +4784,12 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
         strokeColor = '#86b0d9';
         fillColor = '#102434';
         description = 'Completamente evacuata dalla Marina Sovietica a fine novembre 1941 ed espugnata dalle truppe finlandesi il 2 dicembre 1941 durante la Guerra di Continuazione.';
+      } else if (step >= 33) {
+        nation = 'Finlandia (Merivoimat — Hanko)';
+        historicalName = 'Hanko (Porto Militare e Navale della Repubblica di Finlandia)';
+        strokeColor = '#86b0d9';
+        fillColor = '#102434';
+        description = 'Porto navale e strategico finlandese all\'imbocco del Golfo di Finlandia dopo la restituzione di Porkkala nel gennaio 1956.';
       } else {
         nation = 'Finlandia (Post-Armistizio di Mosca 1944)';
         historicalName = 'Hanko (Sovranità Finlandese — Affitto Sovietico Trasferito a Porkkala-Udd)';
@@ -3325,12 +4812,24 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
         strokeColor = '#5aa0c2';
         fillColor = '#102434';
         description = 'Caduta in mano alle forze britanniche e del Commonwealth l\'8 aprile 1941 dopo l\'autoaffondamento delle navi italiane; riattivata dagli Alleati per la manutenzione navale nel Mar Rosso.';
+      } else if (step >= 38) {
+        nation = 'Impero d\'Etiopia (Imperial Ethiopian Navy — Provincia d\'Eritrea)';
+        historicalName = 'Porto & Base Navale di Massaua (Imperial Ethiopian Navy · Nov 1962+)';
+        strokeColor = '#3f6e49';
+        fillColor = '#16291a';
+        description = 'Dopo la dissoluzione della federazione e l\'annessione dell\'Eritrea come provincia etiopica (14 novembre 1962), Massaua è il principale porto e quartier generale della Marina Imperiale Etiopica sul Mar Rosso.';
+      } else if (step >= 29) {
+        nation = 'Etiopia / Eritrea (Imperial Ethiopian Navy — Federazione 1952)';
+        historicalName = 'Porto & Base Navale di Massaua (Federazione Etiopia–Eritrea, Set 1952)';
+        strokeColor = '#3f6e49';
+        fillColor = '#16291a';
+        description = 'Dal 15 settembre 1952, terminata l\'amministrazione britannica, Massaua passa alla Federazione di Etiopia ed Eritrea ospitando dal 1955 il quartier generale della Marina Imperiale Etiopica.';
       } else {
         nation = 'Regno Unito (BMA Eritrea — Royal Navy)';
-        historicalName = 'Porto di Massawa (British Military Administration of Eritrea, 1945–1948)';
+        historicalName = 'Porto di Massawa (British Military Administration of Eritrea, 1945–1952)';
         strokeColor = '#5aa0c2';
         fillColor = '#102434';
-        description = 'Porto principale dell\'Eritrea sotto Amministrazione Militare Britannica (BMA) post-1945, in attesa della decisione delle Nazioni Unite sulle ex colonie italiane (Trattato di Parigi 1947).';
+        description = 'Porto principale dell\'Eritrea sotto Amministrazione Militare Britannica (BMA) fino alla federazione con l\'Etiopia del 15 settembre 1952.';
       }
       break;
 
@@ -3358,12 +4857,30 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
         strokeColor = '#5aa0c2';
         fillColor = '#102434';
         description = 'Riconquistata definitivamente il 13 novembre 1942 dall\'8ª Armata britannica del generale Montgomery dopo la disfatta italo-tedesca di El Alamein; riattivata immediatamente come porto logistico di sbarco rifornimenti per l\'inseguimento della Panzerarmee Afrika verso la Tripolitania.';
-      } else {
-        nation = 'Regno Unito (BMA Cyrenaica — Royal Navy)';
-        historicalName = 'Porto di Tobruk (British Military Administration of Cyrenaica, 1945–1948)';
+      } else if (step >= 47) {
+        nation = 'Repubblica Araba Libica (Gheddafi — Basi Straniere Sgomberate Mar–Giu 1970)';
+        historicalName = 'Porto di Tobruk & Base Aerea Gamal Abdel Nasser / Ex El Adem (Evacuazione Completa Mar 1970)';
+        strokeColor = '#239e46';
+        fillColor = '#14291a';
+        description = 'Il 28 marzo 1970 il Regno Unito completa l\'evacuazione della base aerea di El Adem (ribattezzata Gamal Abdel Nasser) e del presidio navale di Tobruk; l\'11 giugno 1970 anche gli Stati Uniti lasciano Wheelus Air Base a Tripoli, consolidando la piena sovranità della Repubblica Araba Libica di Muʿammar Gheddafi.';
+      } else if (step >= 46) {
+        nation = 'Repubblica Araba Libica (Gheddafi — Negoziazione Evacuazione UK)';
+        historicalName = 'Porto di Tobruk & Base RAF El Adem (Rivoluzione 1° Set 1969 · Sgombero Concordato)';
+        strokeColor = '#239e46';
+        fillColor = '#14291a';
+        description = 'Dopo la rivoluzione del 1° settembre 1969 guidata da Muʿammar Gheddafi (LBY_1969), il Consiglio del Comando Rivoluzionario ottiene dal Regno Unito (dicembre 1969) l\'accordo per l\'evacuazione entro marzo 1970 della base aerea di El Adem e del presidio navale britannico a Tobruk.';
+      } else if (step >= 28) {
+        nation = 'Regno Unito di Libia / Presidio UK (Trattato 1953 · RAF El Adem)';
+        historicalName = 'Porto di Tobruk & Base Aerea RAF El Adem (Regno di Libia — Re Idris I)';
         strokeColor = '#5aa0c2';
         fillColor = '#102434';
-        description = 'Base avanzata britannica e scalo della British Military Administration in Cirenaica dopo il Trattato di Parigi 1947, a presidio delle rotte aeronavali del Mediterraneo orientale.';
+        description = 'Dopo l\'indipendenza del Regno di Libia (24 dicembre 1951) e il trattato anglo-libico del 1953, il Regno Unito mantiene installazioni militari a Tobruk e alla base RAF di El Adem fino alla rivoluzione del 1969.';
+      } else {
+        nation = 'Regno Unito (BMA Cyrenaica — Royal Navy)';
+        historicalName = 'Porto di Tobruk (British Military Administration of Cyrenaica, 1945–1951)';
+        strokeColor = '#5aa0c2';
+        fillColor = '#102434';
+        description = 'Base avanzata britannica e scalo della British Military Administration in Cirenaica dopo il 1945 fino all\'indipendenza della Libia nel dicembre 1951.';
       }
       break;
 
@@ -3394,6 +4911,12 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
         strokeColor = '#d9534f';
         fillColor = '#291212';
         description = 'Il 9 maggio 1944 l\'Armata Rossa (4° Fronte Ucraino del generale Fëdor Tolbuchin e Armata Costiera Indipendente) espugna la fortezza di Sebastopoli dopo aver espugnato il monte Sapun; il 12 maggio le ultime truppe della 17ª Armata tedesca e romena si arrendono a Capo Chersoneso, completando la liberazione della Crimea.';
+      } else if (step >= 37) {
+        nation = 'Repubblica Malgascia / Francia (Accordi Franco-Malgasci 1960)';
+        historicalName = 'Base Navale di Diego-Suarez (Antsiranana — Base Strategica Marine Nationale in Madagascar)';
+        strokeColor = '#5aa0c2';
+        fillColor = '#102434';
+        description = 'Dopo l\'indipendenza del Madagascar (26 giugno 1960), gli accordi di difesa franco-malgasci mantengono temporaneamente la presenza militare della Marine Nationale nella grande rada strategica di Diego-Suarez (Antsiranana).';
       } else if (step >= 10) {
         nation = 'Germania / Asse (Kriegsmarine)';
         historicalName = 'Sevastopol\' (Espugnata dall\'11ª Armata di Manstein — 4 Luglio 1942)';
@@ -3414,7 +4937,25 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
       break;
 
     case 'singapore':
-      if (step >= 21) {
+      if (step >= 48) {
+        nation = 'Repubblica di Singapore (RSN & Forza ANZUK · Ritiro Far East Fleet 31 Ott 1971)';
+        historicalName = 'Sembawang Naval Base — Repubblica di Singapore (ANZUK · Fine Comando Estremo Oriente UK)';
+        strokeColor = '#c53030';
+        fillColor = '#291414';
+        description = 'Il 31 ottobre 1971 il Regno Unito scioglie ufficialmente il Far East Command ritirando la squadra permanente britannica da Sembawang (sostituito dall\'accordo difensivo ANZUK con Australia, Nuova Zelanda e Regno Unito accanto alla Marina di Singapore).';
+      } else if (step >= 42) {
+        nation = 'Repubblica di Singapore / Regno Unito (Far East Fleet)';
+        historicalName = 'HMNB Singapore — Sembawang (Repubblica di Singapore Sovrana, 9 Ago 1965+)';
+        strokeColor = '#5aa0c2';
+        fillColor = '#102434';
+        description = 'Dopo l\'indipendenza della Repubblica di Singapore dalla Malesia (9 agosto 1965), i cantieri di Sembawang ospitano la Far East Fleet britannica fino al ritiro programmato del 1971.';
+      } else if (step >= 36) {
+        nation = 'Regno Unito / Stato di Singapore (Difesa Britannica, 3 Giu 1959)';
+        historicalName = 'HMNB Singapore — Sembawang Royal Navy Base (State of Singapore · Far East Fleet)';
+        strokeColor = '#5aa0c2';
+        fillColor = '#102434';
+        description = 'Principale roccaforte aeronavale della Far East Fleet britannica nello Stato autonomo di Singapore (autogoverno interno di Lee Kuan Yew dal 3 giugno 1959; difesa ed esteri restano sotto la Corona britannica).';
+      } else if (step >= 21) {
         nation = 'Regno Unito (Crown Colony of Singapore — Emergenza Malese, Giugno 1948)';
         historicalName = 'HMNB Singapore — Sembawang Royal Navy Base (Emergenza Malese, Giugno 1948)';
         strokeColor = '#5aa0c2';
@@ -3432,6 +4973,12 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
         strokeColor = '#5aa0c2';
         fillColor = '#102434';
         description = 'Liberata nell\'Operazione Zipper / Tiderace: il 12 settembre 1945 il generale Itagaki firma la resa delle armate giapponesi del Sud-Est Asiatico dinanzi all\'Ammiraglio Mountbatten al Municipal Building di Singapore.';
+      } else if (step >= 37) {
+        nation = 'Repubblica Malgascia / Francia (Accordi Franco-Malgasci 1960)';
+        historicalName = 'Base Navale di Diego-Suarez (Antsiranana — Base Strategica Marine Nationale in Madagascar)';
+        strokeColor = '#5aa0c2';
+        fillColor = '#102434';
+        description = 'Dopo l\'indipendenza del Madagascar (26 giugno 1960), gli accordi di difesa franco-malgasci mantengono temporaneamente la presenza militare della Marine Nationale nella grande rada strategica di Diego-Suarez (Antsiranana).';
       } else if (step >= 10) {
         nation = 'Giappone (Marina Imperiale)';
         historicalName = 'Shōnan-tō Kaigun Kichi (Ex-HMNB Singapore — Conquistata il 15 Febbraio 1942)';
@@ -3448,6 +4995,12 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
         strokeColor = '#8d77a3';
         fillColor = '#241a29';
         description = 'Grande rada naturale del Madagascar settentrionale sotto il governatore Vichy Armand Annet, sorvegliata dalla Royal Navy per il timore di un suo utilizzo da parte dei sommergibili giapponesi.';
+      } else if (step >= 37) {
+        nation = 'Repubblica Malgascia / Francia (Accordi Franco-Malgasci 1960)';
+        historicalName = 'Base Navale di Diego-Suarez (Antsiranana — Base Strategica Marine Nationale in Madagascar)';
+        strokeColor = '#5aa0c2';
+        fillColor = '#102434';
+        description = 'Dopo l\'indipendenza del Madagascar (26 giugno 1960), gli accordi di difesa franco-malgasci mantengono temporaneamente la presenza militare della Marine Nationale nella grande rada strategica di Diego-Suarez (Antsiranana).';
       } else if (step >= 10) {
         nation = step >= 18 ? 'Francia (Marine Nationale — Madagascar)' : 'Regno Unito (Royal Navy — Op. Ironclad)';
         historicalName = step >= 18
@@ -3462,7 +5015,19 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
       break;
 
     case 'saigon_naval':
-      if (step >= 18) {
+      if (step >= 32) {
+        nation = step >= 42
+          ? 'Repubblica del Vietnam (RVN / VNN) & Stati Uniti (U.S. Navy / MACV)'
+          : 'Repubblica del Vietnam (Việt Nam Cộng hòa · VNN)';
+        historicalName = step >= 47
+          ? 'Base Navale di Saigon (Repubblica del Vietnam — Guerra del Vietnam & Vietnamizzazione)'
+          : 'Base Navale di Saigon (Repubblica del Vietnam — Marina Sudvietnamita VNN)';
+        strokeColor = '#3a82c4';
+        fillColor = '#152438';
+        description = step >= 47
+          ? 'Principale scalo fluviale e navale della Repubblica del Vietnam (Vietnam del Sud) e comando navale congiunto VNN/US Navy durante il graduale disimpegno terrestre statunitense (1970–1971).'
+          : 'Dopo gli Accordi di Ginevra (1954) e la proclamazione della Repubblica del Vietnam (1955), l\'arsenale di Saigon diviene il quartier generale della Marina della Repubblica del Vietnam e fulcro logistico navale USA nel Mekong.';
+      } else if (step >= 18) {
         nation = step >= 23
           ? 'Stato del Vietnam (Quốc gia Việt Nam) & Unione Francese (FNEO)'
           : step >= 21
@@ -3518,7 +5083,13 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
       break;
 
     case 'hong_kong_naval':
-      if (step >= 18) {
+      if (step >= 36) {
+        nation = 'Regno Unito (Royal Navy — British Forces Hong Kong)';
+        historicalName = 'HMS Tamar — Victoria Harbour (Quartier Generale Royal Navy Hong Kong)';
+        strokeColor = '#5aa0c2';
+        fillColor = '#102434';
+        description = 'Dopo la chiusura dello storico arsenale navale nel 1959, la stazione terrestre HMS Tamar a Victoria Harbour resta il quartier generale della squadra pattugliatori e dragamine della Royal Navy a Hong Kong.';
+      } else if (step >= 18) {
         nation = 'Regno Unito (Royal Navy / British Pacific Fleet)';
         historicalName = step >= 19
           ? 'HMS Tamar — Hong Kong Royal Naval Dockyard (Ricostruzione Postbellica)'
@@ -3564,7 +5135,13 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
       break;
 
     case 'cavite_manila':
-      if (step >= 19) {
+      if (step >= 48) {
+        nation = 'Filippine / Stati Uniti (Cessione Sangley Point 1 Set 1971 · Subic Bay U.S. Navy)';
+        historicalName = 'Baia di Manila, Cavite & Base di Sangley Point (Restituita alle Filippine — 1 Set 1971)';
+        strokeColor = '#3a82c4';
+        fillColor = '#152438';
+        description = 'Il 1° settembre 1971 gli Stati Uniti restituiscono formalmente la U.S. Naval Station Sangley Point alla Marina Filippina (la U.S. Navy mantiene i grandi cantieri di Subic Bay a Olongapo).';
+      } else if (step >= 19) {
         nation = 'Filippine / Stati Uniti (Subic Bay & Sangley Point Agreement 1947)';
         historicalName = 'Baia di Manila, Cavite & Sangley Point (Repubblica delle Filippine / U.S. Navy)';
         strokeColor = '#3a82c4';
@@ -3598,7 +5175,13 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
       break;
 
     case 'kotor_naval_base':
-      if (step >= 21) {
+      if (step >= 40) {
+        nation = 'Jugoslavia (SFRJ / JRM — Non Allineata)';
+        historicalName = 'Pomorska Baza Boka Kotorska (SFRJ — Jugoslovenska Ratna Mornarica)';
+        strokeColor = '#336b56';
+        fillColor = '#122b22';
+        description = 'Principale base e cantiere navale di Tivat nelle Bocche di Cattaro della Marina Militare della Repubblica Socialista Federativa di Jugoslavia (SFRJ).';
+      } else if (step >= 21) {
         nation = 'Jugoslavia (FNRJ / JRM — Non Allineata dal 28 Giugno 1948)';
         historicalName = 'Pomorska Baza Boka Kotorska (FNRJ / Jugoslovenska Ratna Mornarica, 1948)';
         strokeColor = '#336b56';
@@ -3626,7 +5209,13 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
       break;
 
     case 'sibenik_naval_base':
-      if (step >= 21) {
+      if (step >= 40) {
+        nation = 'Jugoslavia (SFRJ / JRM — Non Allineata)';
+        historicalName = 'Pomorska Baza Šibenik (SFRJ — Jugoslovenska Ratna Mornarica)';
+        strokeColor = '#336b56';
+        fillColor = '#122b22';
+        description = 'Base adriatica della Marina della Repubblica Socialista Federativa di Jugoslavia (SFRJ) in Dalmazia.';
+      } else if (step >= 21) {
         nation = 'Jugoslavia (FNRJ / JRM — Non Allineata dal 28 Giugno 1948)';
         historicalName = 'Pomorska Baza Šibenik (FNRJ / Jugoslovenska Ratna Mornarica, 1948)';
         strokeColor = '#336b56';
@@ -3812,7 +5401,13 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
 
     case 'pola_naval':
       displayName = step >= 19 ? 'Pola / Pula' : 'Pola';
-      if (step >= 19) {
+      if (step >= 40) {
+        nation = 'Jugoslavia (SFRJ / JRM — Non Allineata)';
+        historicalName = 'Vojnopomorska Baza Pula (SFRJ — Marina Militare Jugoslava)';
+        strokeColor = '#336b56';
+        fillColor = '#122b22';
+        description = 'Principale centro di addestramento e base navale istriana della Marina della Repubblica Socialista Federativa di Jugoslavia (SFRJ).';
+      } else if (step >= 19) {
         nation = step >= 21 ? 'Jugoslavia (FNRJ / JRM — Non Allineata dal 28 Giugno 1948)' : 'Jugoslavia (JRM — Trattato di Parigi 15 Settembre 1947)';
         historicalName = 'Vojnopomorska Baza Pula (Cessione alla Jugoslavia — Settembre 1947)';
         strokeColor = '#336b56';
@@ -3914,7 +5509,19 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
     case 'wilhelmshaven':
     case 'kiel':
     case 'helgoland':
-      if (step >= 18) {
+      if (step >= 32) {
+        nation = 'Repubblica Federale di Germania (Bundesmarine — NATO)';
+        historicalName = base.id === 'helgoland'
+          ? 'Helgoland (Repubblica Federale di Germania · Restituita dal UK 1° Mar 1952)'
+          : base.id === 'kiel'
+          ? 'Marinestützpunkt Kiel (Bundesmarine / RFT — Comando Baltico NATO)'
+          : 'Marinestützpunkt Wilhelmshaven (Bundesmarine / RFT — Mare del Nord)';
+        strokeColor = '#5aa0c2';
+        fillColor = '#102434';
+        description = base.id === 'helgoland'
+          ? 'Restituita dalla Gran Bretagna alla Repubblica Federale di Germania il 1° marzo 1952 e ricostruita come avamposto marittimo tedesco-occidentale nel Mare del Nord.'
+          : 'Principale base navale ricostruita della Bundesmarine nella Repubblica Federale di Germania all\'interno del dispositivo difensivo NATO (1955+).';
+      } else if (step >= 18) {
         nation = step >= 21 ? 'Regno Unito (Royal Navy — Zona Britannica / Trizona)' : 'Regno Unito (Royal Navy — Zona d\'Occupazione Britannica)';
         historicalName = `${base.historicalName} (${step >= 21 ? 'Trizona Occidentale 1948' : 'Smantellamento Alleato — Zona Britannica'})`;
         strokeColor = '#5aa0c2';
@@ -3930,7 +5537,13 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
 
     case 'swinemunde':
       displayName = step >= 18 ? 'Świnoujście (ex-Swinemünde)' : 'Swinemünde';
-      if (step >= 18) {
+      if (step >= 32) {
+        nation = 'Repubblica Popolare di Polonia / Flotta Baltica URSS';
+        historicalName = 'Porto Navale di Świnoujście (Polonia / Patto di Varsavia)';
+        strokeColor = '#d9534f';
+        fillColor = '#291212';
+        description = 'Porto strategico polacco sull\'estuario dell\'Oder utilizzato congiuntamente dalla Marynarka Wojenna e dalla Flotta Baltica sovietica.';
+      } else if (step >= 18) {
         nation = 'Polonia / URSS (Świnoujście — Accordi di Potsdam)';
         historicalName = step >= 21 ? 'Świnoujście (Flotta Baltica URSS & Polonia — 1948)' : 'Świnoujście / Base Baltica (Amministrazione Polacca & Flotta Sovietica del Baltico)';
         strokeColor = '#d9534f';
@@ -3944,7 +5557,17 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
 
     case 'kure':
     case 'yokosuka':
-      if (step >= 18) {
+      if (step >= 29) {
+        nation = base.id === 'yokosuka' ? 'Giappone (JMSDF) / Stati Uniti (U.S. Seventh Fleet)' : 'Giappone (Forza Marittima di Autodifesa — JMSDF)';
+        historicalName = base.id === 'yokosuka'
+          ? 'U.S. Fleet Activities Yokosuka & Base JMSDF (Post-Trattato di San Francisco 1952)'
+          : 'Base Navale JMSDF di Kure (Distretto Marittimo di Kure · Sovranità Giapponese 1952+)';
+        strokeColor = '#3a82c4';
+        fillColor = '#152438';
+        description = base.id === 'yokosuka'
+          ? 'Con l\'entrata in vigore del Trattato di Pace di San Francisco e del Trattato di Sicurezza USA-Giappone (28 aprile 1952), Yokosuka ospita congiuntamente la 7ª Flotta USA e la Forza Marittima di Autodifesa giapponese.'
+          : 'Terminata l\'occupazione alleata BCOF il 28 aprile 1952, Kure torna alla piena sovranità giapponese quale sede di distretto regionale della Forza Marittima di Autodifesa (JMSDF).';
+      } else if (step >= 18) {
         nation = base.id === 'yokosuka' ? 'Stati Uniti / SCAP (U.S. Navy)' : 'Commonwealth Britannico / SCAP (BCOF)';
         historicalName = base.id === 'yokosuka'
           ? 'U.S. Fleet Activities Yokosuka (Occupazione Alleata SCAP)'
@@ -3961,13 +5584,19 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
       break;
 
     case 'ryojun_naval':
-      displayName = step >= 18 ? 'Port Arthur / Lüshun (ex-Ryojun)' : 'Ryojun (Port Arthur)';
-      if (step >= 18) {
+      displayName = step >= 32 ? 'Lüshunkou / Port Arthur (ex-Ryojun)' : step >= 18 ? 'Port Arthur / Lüshun (ex-Ryojun)' : 'Ryojun (Port Arthur)';
+      if (step >= 32) {
+        nation = 'Repubblica Popolare Cinese (Marina EPL — Flotta del Mare del Nord)';
+        historicalName = 'Base Navale di Lüshunkou / Port Arthur (Restituita dall\'URSS 24–26 Maggio 1955)';
+        strokeColor = '#c53030';
+        fillColor = '#2d1212';
+        description = 'Il 24–26 maggio 1955, in attuazione dell\'accordo sino-sovietico di Pechino del 12 ottobre 1954, l\'URSS completa il ritiro militare e restituisce integralmente la base navale di Port Arthur (Lüshunkou) alla Repubblica Popolare Cinese.';
+      } else if (step >= 18) {
         nation = 'URSS (Flotta del Pacifico — Accordo Sino-Sovietico 1945)';
         historicalName = 'Voenno-Morskaja Baza Port-Artur (Base Navale Sovietica di Lüshun)';
         strokeColor = '#d9534f';
         fillColor = '#291212';
-        description = 'Dall\'agosto 1945 al 1955 la rada fortificata di Port Arthur (Lüshunkou / ex-Ryojun) torna sotto controllo della Flotta Sovietica del Pacifico in attuazione degli accordi di Yalta e del Trattato Sino-Sovietico.';
+        description = 'Dall\'agosto 1945 al maggio 1955 la rada fortificata di Port Arthur (Lüshunkou / ex-Ryojun) è sotto controllo della Flotta Sovietica del Pacifico (Trattati Sino-Sovietici 1945/1950 e proroga Corea del 1952 fino all\'accordo di ritiro del 12 ott 1954).';
       } else {
         strokeColor = '#b33d4a';
         fillColor = '#2b1414';
@@ -3975,7 +5604,13 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
       break;
 
     case 'trincomalee':
-      if (step >= 21) {
+      if (step >= 34) {
+        nation = 'Dominion di Ceylon (Royal Ceylon Navy — Sgombero UK 15 Ott 1957)';
+        historicalName = 'Base Navale di Trincomalee (Royal Ceylon Navy · Cessione Britannica Ott 1957)';
+        strokeColor = '#2e8b57';
+        fillColor = '#12291c';
+        description = 'Il 15 ottobre 1957, sotto il governo di S.W.R.D. Bandaranaike, il Regno Unito trasferisce integralmente la storica base navale di Trincomalee alla Royal Ceylon Navy, chiudendo l\'East Indies Station britannica.';
+      } else if (step >= 21) {
         nation = 'Ceylon / Regno Unito (Defence Agreement, 4 Febbraio 1948)';
         historicalName = 'HMNB Trincomalee (East Indies Fleet — Commonwealth Defence Agreement 1948)';
         strokeColor = '#5aa0c2';
@@ -3988,7 +5623,37 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
       break;
 
     case 'alexandria':
-      if (step >= 19) {
+      if (step >= 48) {
+        nation = "Repubblica Araba d'Egitto (EGY — dal 2 Set 1971 · Pres. Anwar al-Sadat)";
+        historicalName = "Porto Navale di Alessandria d'Egitto (Marina Egiziana & Flotta Mediterranea URSS · Suez Chiuso)";
+        strokeColor = '#3f6e49';
+        fillColor = '#16291a';
+        description = "Dal 2 settembre 1971 (ridenominazione in Repubblica Araba d'Egitto), Alessandria rimane il perno della Marina Egiziana e degli attracchi logistici della 5ª Eskadra sovietica mentre il Canale di Suez resta chiuso.";
+      } else if (step >= 47) {
+        nation = 'Repubblica Araba Unita / Egitto (Pres. Anwar al-Sadat · Cessate il Fuoco Piano Rogers)';
+        historicalName = 'Porto Navale di Alessandria d\'Egitto (Post-Nasser · 5ª Eskadra Sovietica & Suez Chiuso)';
+        strokeColor = '#3f6e49';
+        fillColor = '#16291a';
+        description = 'Dopo il cessate il fuoco sul Canale di Suez (Piano Rogers, agosto 1970) e la morte di Nasser (28 settembre 1970), sotto il nuovo presidente Anwar al-Sadat Alessandria resta il perno della flotta RAU e degli attracchi navali sovietici nel Mediterraneo mentre Suez rimane chiuso.';
+      } else if (step >= 46) {
+        nation = 'Repubblica Araba Unita / Egitto (Guerra d\'Attrito 1969)';
+        historicalName = 'Porto Navale di Alessandria d\'Egitto (Flotta RAU & Appoggio Sovietico · Suez Chiuso)';
+        strokeColor = '#3f6e49';
+        fillColor = '#16291a';
+        description = 'Nel 1969, con il Canale di Suez chiuso e la Guerra d\'Attrito sul fronte del Sinai, Alessandria funge da principale base operativa e porto logistico della Marina Egiziana (RAU) e di rischieramento della Squadra Navale Sovietica del Mediterraneo (5ª Eskadra).';
+      } else if (step >= 35) {
+        nation = 'Repubblica Araba Unita / Egitto (Marina RAU)';
+        historicalName = 'Porto Navale di Alessandria d\'Egitto (Repubblica Araba Unita — Ras el-Tin)';
+        strokeColor = '#3f6e49';
+        fillColor = '#16291a';
+        description = 'Quartier generale della Marina Militare della Repubblica Araba Unita (RAU) nel Mediterraneo orientale sotto la presidenza di Gamal Abdel Nasser.';
+      } else if (step >= 30) {
+        nation = 'Repubblica d\'Egitto (Marina Egiziana)';
+        historicalName = 'Porto Navale di Alessandria d\'Egitto (Repubblica d\'Egitto — 18 Giu 1953+)';
+        strokeColor = '#3f6e49';
+        fillColor = '#16291a';
+        description = 'Con la proclamazione della Repubblica d\'Egitto (18 giugno 1953), Alessandria è la principale base navale della Marina Egiziana nel Mediterraneo.';
+      } else if (step >= 19) {
         nation = 'Regno d\'Egitto (Regia Marina Egiziana — Evacuazione Britannica Marzo 1947)';
         historicalName = step >= 21
           ? 'Porto Navale di Alessandria d\'Egitto (Base Principale Regia Marina Egiziana, 1948)'
@@ -4005,7 +5670,13 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
       break;
 
     case 'varna_naval_base':
-      if (step >= 19) {
+      if (step >= 32) {
+        nation = 'Repubblica Popolare di Bulgaria (VMF · Patto di Varsavia)';
+        historicalName = 'Morska Baza Varna (Repubblica Popolare di Bulgaria · Mar Nero)';
+        strokeColor = '#d9534f';
+        fillColor = '#291212';
+        description = 'Principale porto militare della Repubblica Popolare di Bulgaria sul Mar Nero nell\'ambito del Patto di Varsavia.';
+      } else if (step >= 19) {
         nation = 'Repubblica Popolare di Bulgaria (VMS / Blocco Sovietico)';
         historicalName = 'Morska Baza Varna (Repubblica Popolare di Bulgaria — Georgi Dimitrov)';
         strokeColor = '#d9534f';
@@ -4045,7 +5716,19 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
     case 'aden_naval':
       strokeColor = '#5aa0c2';
       fillColor = '#102434';
-      if (step >= 19) {
+      if (step >= 47) {
+        nation = 'Repubblica Democratica Popolare dello Yemen (PDRY — Costituzione 30 Nov 1970)';
+        historicalName = 'Porto di Aden (Capitale PDRY · Supporto al PFLOAG nel Dhofar & Accesso Navale URSS)';
+        strokeColor = '#d9534f';
+        fillColor = '#291212';
+        description = 'Con la Costituzione socialista del 30 novembre 1970 il paese diviene Repubblica Democratica Popolare dello Yemen (PDRY); lo storico scalo imperiale di Aden ospita unità sovietiche e funge da retrovia per il fronte PFLOAG nel Dhofar omanita.';
+      } else if (step >= 44) {
+        nation = 'Repubblica Popolare dello Yemen Meridionale (PRSY — Indipendenza 30 Nov 1967)';
+        historicalName = 'Porto di Aden (Capitale Yemen Meridionale — Evacuazione Britannica 29 Nov 1967)';
+        strokeColor = '#d9534f';
+        fillColor = '#291212';
+        description = 'Il 29–30 novembre 1967 le ultime truppe britanniche evacuano Aden e nasce la Repubblica Popolare dello Yemen Meridionale (PRSY), guidata dal Fronte di Liberazione Nazionale (NLF).';
+      } else if (step >= 19) {
         nation = 'Regno Unito (Colonia della Corona di Aden — Royal Navy)';
         historicalName = step >= 21 ? 'Aden Naval Station (Hub Mar Rosso / Golfo Persico, 1948)' : 'Aden Naval Station (Rotte Imperiali Postbelliche)';
         description = 'Dopo l\'indipendenza di India, Pakistan e Birmania (1947–48), Aden accresce il proprio peso strategico quale bastione britannico a guardia del Mar Rosso e dei giacimenti del Golfo Persico.';
@@ -4078,7 +5761,11 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
     case 'murmansk_naval':
       strokeColor = '#d9534f';
       fillColor = '#291212';
-      if (step >= 9 && step < 18) {
+      if (step >= 32) {
+        nation = 'URSS (Flotta del Nord — Severomorsk / Murmansk)';
+        historicalName = 'Porto Artico & Quartier Generale Flotta del Nord — Murmansk / Severomorsk';
+        description = 'Principale bastione artico strategico della Flotta del Nord sovietica (sommergibili nucleari e scorte artiche) sul Mare di Barents.';
+      } else if (step >= 9 && step < 18) {
         nation = 'URSS (Flotta del Nord — Terminale Convogli Artici Lend-Lease)';
         historicalName = 'Porto Artico di Murmansk (Terminale Convogli PQ / JW Alleati)';
         description = 'Terminale chiave dei convogli artici britannici e statunitensi (Lend-Lease) sotto attacco continuo della Luftwaffe e degli U-Boot dal Nord della Norvegia; mai espugnata dai tedeschi nonostante l\'Operazione Silberfuchs.';
@@ -4089,7 +5776,13 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
       break;
 
     case 'shanghai_naval':
-      if (step >= 18) {
+      if (step >= 23) {
+        nation = 'Repubblica Popolare Cinese (Marina dell\'EPL — Flotta del Mare Orientale)';
+        historicalName = 'Porto & Base Navale di Shanghai (RPC / Flotta del Mare Orientale — 27 Mag 1949+)';
+        strokeColor = '#c53030';
+        fillColor = '#2d1212';
+        description = 'Conquistata dall\'Esercito Popolare di Liberazione il 27 maggio 1949, Shanghai diviene il maggiore porto industriale della Repubblica Popolare Cinese e base chiave dei cantieri Jiangnan per la Flotta del Mare Orientale dell\'EPL.';
+      } else if (step >= 18) {
         nation = 'Repubblica di Cina / U.S. Seventh Fleet';
         historicalName = step >= 21 ? 'Porto di Shanghai (Repubblica di Cina — Crisi Guerra Civile, 1948)' : 'Porto di Shanghai (Resa Giapponese — Presidio Navale KMT & U.S. Navy)';
         strokeColor = '#3d6c96';
@@ -4111,7 +5804,13 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
 
     case 'szczecin_naval':
       displayName = step >= 18 ? 'Szczecin (ex-Stettin)' : 'Stettin';
-      if (step >= 17) {
+      if (step >= 32) {
+        nation = 'Repubblica Popolare di Polonia (Porto Baltico Occidentale)';
+        historicalName = 'Port Szczecin (Repubblica Popolare di Polonia)';
+        strokeColor = '#ad7e64';
+        fillColor = '#241a15';
+        description = 'Maggiore porto commerciale e cantieristico occidentale della Repubblica Popolare di Polonia lungo la Linea Oder–Neisse.';
+      } else if (step >= 17) {
         nation = step >= 18 ? 'Polonia / URSS (Linea Oder-Neisse — Accordi di Potsdam)' : 'URSS (2° Fronte Bielorusso — 26 Aprile 1945)';
         historicalName = step >= 18 ? 'Port Szczecin (Repubblica di Polonia & Flotta Baltica Sovietica)' : 'Stettin (Espugnata dall\'Armata Rossa — Aprile 1945)';
         strokeColor = '#ad7e64';
@@ -4169,6 +5868,10 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
         description = step >= 11
           ? 'Batterie costiere di Monte Hacho in stato di massima allerta davanti ai convogli alleati dell\'Operazione Torch sullo Stretto di Gibilterra.'
           : 'Base d\'appoggio spagnola per l\'occupazione militare di Tangeri (giugno 1940) e caposaldo delle batterie di Monte Hacho nei piani Operación Felix.';
+      } else if (step >= 33) {
+        nation = 'Estado Español (Plaza de Soberanía de Ceuta)';
+        historicalName = 'Base Naval y Plaza de Soberanía de Ceuta (Estrecho de Gibraltar)';
+        description = 'Plaza de Soberanía spagnola sullo Stretto di Gibilterra, distinta dal Regno del Marocco indipendente dal 1956.';
       } else if (step >= 18) {
         nation = 'Estado Español (Neutralità Postbellica)';
         historicalName = step >= 19 ? 'Base Naval y Plaza de Soberanía de Ceuta (Estrecho)' : 'Base Naval de Ceuta (Smobilitazione Post-1945)';
@@ -4193,6 +5896,10 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
         description = step >= 11
           ? 'Piazzaforte del Rif orientale in allerta difensiva rispetto agli sbarchi anglo-americani a Orano (Operazione Torch, novembre 1942).'
           : 'Base navale e idroscalo sul Mar d\'Alborán a presidio della frontiera con l\'Algeria di Vichy ed esportazione del ferro del Gurugú.';
+      } else if (step >= 33) {
+        nation = 'Estado Español (Plaza de Soberanía de Melilla)';
+        historicalName = 'Base Naval y Plaza de Soberanía de Melilla (Rif Oriental)';
+        description = 'Plaza de Soberanía sovrana spagnola e porto minerario nel Rif orientale, distinta dal Regno del Marocco indipendente dal 1956.';
       } else if (step >= 18) {
         nation = 'Estado Español (Neutralità Postbellica)';
         historicalName = 'Base Naval y Plaza de Soberanía de Melilla (Rif Oriental)';
@@ -4251,6 +5958,21 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
       }
       strokeColor = '#3a82c4';
       fillColor = '#152438';
+      break;
+
+    case 'gibraltar':
+      if (step >= 46) {
+        nation = 'Regno Unito (GIB — Costituzione 30 Mag & Blocco Terrestre Spagnolo 8 Giu 1969)';
+        historicalName = 'Piazzaforte Navale di Gibilterra (Royal Navy · Frontiera Chiusa da Madrid)';
+        strokeColor = '#5aa0c2';
+        fillColor = '#102434';
+        description = 'Dopo la Costituzione del 30 maggio 1969 che garantisce l\'autogoverno interno sotto sovranità britannica, l\'8 giugno 1969 la Spagna chiude integralmente il confine di La Línea; la base aeronavale della Royal Navy rifornisce la Rocca interamente via mare e via aria.';
+      } else if (step >= 23) {
+        nation = 'Regno Unito (NATO Mediterranean Gateway)';
+        historicalName = 'Piazzaforte Navale di Gibilterra (Royal Navy · Controllo Stretto NATO)';
+      }
+      strokeColor = '#5aa0c2';
+      fillColor = '#102434';
       break;
   }
 

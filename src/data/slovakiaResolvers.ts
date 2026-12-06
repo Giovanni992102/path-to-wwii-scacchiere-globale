@@ -40,6 +40,26 @@ export function resolveSlovakia(
   nid = ''
 ): ResolvedTerritory {
   const low = `${name} ${nid}`.toLowerCase();
+  if (s >= 46) {
+    const kraj = getSlovakKrajLabel(low);
+    return res(
+      'CZE',
+      `${name} (${kraj} — Repubblica Socialista Slovacca · Federazione ČSSR, 1° Gen 1969)`,
+      `1° Gennaio – 31 Dicembre 1969 (Slovacchia — ${kraj} · Federazione Cecoslovacca & Normalizzazione): il 1° gennaio 1969 entra in vigore la Legge Costituzionale n. 143/1968 sulla Federazione Cecoslovacca che suddivide internamente la ČSSR ('CZE') in due repubbliche federate pari ordinate — Repubblica Socialista Ceca (Praga) e Repubblica Socialista Slovacca (Bratislava). Il 17 aprile 1969 Gustáv Husák sostituisce Alexander Dubček alla guida del KSČ avviando la "Normalizzazione" sotto la tutela del Gruppo Centrale delle Forze sovietico.`,
+      'Comintern',
+      `Slovenská socialistická republika — ${kraj} (ČSSR Federata · Gruppo Centrale URSS)`
+    );
+  }
+  if (s >= 45) {
+    const kraj = getSlovakKrajLabel(low);
+    return res(
+      'CZE',
+      `${name} (${kraj} — ČSSR Unitaria · Presenza Militare Sovietica CGF, Dic 1968)`,
+      `31 Dicembre 1968 (Cecoslovacchia — ${kraj} · Post-Operazione Danubio): dopo la Primavera di Praga guidata da Alexander Dubček, l'invasione del Patto di Varsavia (20–21 ago 1968) e il trattato bilaterale del 16 ottobre 1968 mantengono stazionato in permanenza il Gruppo Centrale delle Forze dell'URSS (basi a Milovice, Sliač e Bratislava). La Legge Costituzionale n. 143/1968 sulla federazione ceco-slovacca entrerà in vigore solo alla mezzanotte del 1° gennaio 1969: al 31 dicembre 1968 la ČSSR resta formalmente unitaria.`,
+      'Comintern',
+      `Československá socialistická republika — ${kraj} (Unitaria al 31 Dic 1968 · Gruppo Centrale URSS)`
+    );
+  }
   if (s >= 23) {
     const kraj = getSlovakKrajLabel(low);
     return res(
@@ -209,6 +229,26 @@ export function resolveFelvidek(
     );
   }
 
+  if (s >= 46) {
+    const kraj = getSlovakKrajLabel(low);
+    return res(
+      'CZE',
+      `${name} (${kraj} — Repubblica Socialista Slovacca · Federazione ČSSR, 1° Gen 1969)`,
+      `1° Gennaio – 31 Dicembre 1969 (Slovacchia meridionale — ${kraj}): dall'1° gennaio 1969 la Slovacchia meridionale fa parte della Repubblica Socialista Slovacca federata (capitale Bratislava) entro la ČSSR ('CZE'), soggetta al processo di "Normalizzazione" di Gustáv Husák (17 apr 1969) e al Gruppo Centrale delle Forze dell'URSS.`,
+      'Comintern',
+      `Slovenská socialistická republika — ${kraj} (ČSSR Federata · Gruppo Centrale URSS)`
+    );
+  }
+  if (s >= 45) {
+    const kraj = getSlovakKrajLabel(low);
+    return res(
+      'CZE',
+      `${name} (${kraj} — ČSSR Unitaria · Presenza Militare Sovietica CGF, Dic 1968)`,
+      `31 Dicembre 1968 (Slovacchia meridionale — ${kraj}): dopo l'Operazione Danubio (20–21 ago) e il trattato del 16 ott 1968 sul Gruppo Centrale delle Forze dell'URSS, la Slovacchia meridionale resta nella ČSSR ancora formalmente unitaria (la federazione entrerà in vigore il 1° gennaio 1969).`,
+      'Comintern',
+      `Československá socialistická republika — ${kraj} (Unitaria al 31 Dic 1968 · Gruppo Centrale URSS)`
+    );
+  }
   if (s >= 23) {
     const kraj = getSlovakKrajLabel(low);
     return res(
@@ -250,6 +290,24 @@ export function resolveLittleWar(
   _deName: string,
   _note: string
 ): ResolvedTerritory {
+  if (s >= 46) {
+    return res(
+      'CZE',
+      `${name} (Slovacchia Orientale — Repubblica Socialista Slovacca · ČSSR Federata, 1969)`,
+      "1° Gennaio – 31 Dicembre 1969 (Slovacchia orientale — Sobrance, Stakčín e Snina): dal 1° gennaio 1969 il territorio è integrato nella Repubblica Socialista Slovacca federata nella ČSSR ('CZE'), sotto il regime di Normalizzazione guidato da Gustáv Husák (17 apr 1969) e la presenza permanente del Gruppo Centrale delle Forze sovietico.",
+      'Comintern',
+      'Slovenská socialistická republika — Východné Slovensko (ČSSR Federata · CGF URSS)'
+    );
+  }
+  if (s >= 45) {
+    return res(
+      'CZE',
+      `${name} (Slovacchia Orientale — ČSSR Unitaria · Post-Operazione Danubio, Dic 1968)`,
+      "31 Dicembre 1968 (Slovacchia orientale — Sobrance, Stakčín e Snina): lungo il confine carpatico-ucraino attraverso cui sono transitate le colonne sovietiche dell'Operazione Danubio (ago 1968), la ČSSR permane sotto il Gruppo Centrale delle Forze URSS e resta giuridicamente unitaria fino al 1° gennaio 1969.",
+      'Comintern',
+      'Československá socialistická republika — Východné Slovensko (Unitaria al 31 Dic 1968 · CGF URSS)'
+    );
+  }
   if (s >= 23) {
     return res(
       'CZE',

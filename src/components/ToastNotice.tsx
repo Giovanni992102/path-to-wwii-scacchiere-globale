@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { renderRichHistoricalText } from '../utils/formatHistoricalText';
 
 interface ToastNoticeProps {
   date: string;
@@ -29,7 +30,7 @@ export const ToastNotice: React.FC<ToastNoticeProps> = ({
         ✦ {date} ✦
       </div>
       <div className="font-oswald text-lg sm:text-xl font-bold tracking-[2.5px] text-[#f0e6c8] uppercase leading-tight mt-0.5">
-        {title}
+        {renderRichHistoricalText(title)}
       </div>
     </div>
   );

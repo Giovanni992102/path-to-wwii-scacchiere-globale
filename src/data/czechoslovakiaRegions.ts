@@ -216,7 +216,7 @@ export function resolveHlucinsko(s: number, _name: string, _itName: string, deNa
   );
 }
 
-// 2. Zaolzie: CZE (Step 0-1) -> POL (Step 2-4) -> GER (Step 5-17) -> CZE Reintegrato (Step 18+)
+// 2. Zaolzie: CZE (Step 0-1) -> POL (Step 2-4) -> GER (Step 5-16) -> SOV (Step 17) -> CZE Reintegrato (Step 18+)
 export function resolveZaolzie(s: number, _name: string, _itName: string, deName: string, _note: string): ResolvedTerritory {
   if (s >= 23) {
     return makeResult(
@@ -243,6 +243,15 @@ export function resolveZaolzie(s: number, _name: string, _itName: string, deName
       "Maggio-Settembre 1945: con la sconfitta del Reich e la liberazione della Slesia, il territorio del Zaolzie / Těšínsko (incl. Bohumín, Karviná e Třinec) viene ristabilito sotto la sovranità della Terza Repubblica Cecoslovacca ai confini antecedenti il settembre 1938.",
       'Alleati',
       'Československá republika — Země Moravskoslezská (Slezsko)'
+    );
+  }
+  if (s === 17) {
+    return makeResult(
+      'SOV',
+      'Těšínsko / Zaolzie (Bohumín, Karviná & Český Těšín — Liberata dall\'Armata Rossa, Offensiva di Ostrava)',
+      '30 aprile – 3 maggio 1945: nell\'ambito dell\'Offensiva di Moravská Ostrava il 4° Fronte Ucraino dell\'Armata Rossa (con il 1° Corpo Cecoslovacco) supera l\'Ostravice e l\'Olza liberando Bohumín, Karviná e Český Těšín insieme al bacino industriale ostraviense.',
+      'Comintern',
+      'Armata Rossa — 4° Fronte Ucraino (Offensiva di Moravská Ostrava–Těšín)'
     );
   }
   if (s < 2) {

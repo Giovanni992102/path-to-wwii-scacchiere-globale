@@ -782,6 +782,15 @@ for (const meta of Object.values(PNG_PROVINCES_META)) {
     return origFac(s);
   };
   meta.getHistoricalName = (s: number) => {
+    if (s >= 48) {
+      return `${meta.modernName} (Papua New Guinea Act 1971${s === 49 ? ' · Coalizione Michael Somare 1972' : ''} · Tutela Australia)`;
+    }
+    if (s >= 41) {
+      return `${meta.historicalName} (House of Assembly Eletto 1964 · Transizione all'Autonomia)`;
+    }
+    if (s >= 25) {
+      return `${meta.historicalName} (Territory of Papua and New Guinea — Tutela Fiduciaria ONU / Australia)`;
+    }
     if (s >= 19) {
       return `${meta.historicalName} (Territorio di Papua e Nuova Guinea — Amministrazione Civile Australiana)`;
     }
@@ -819,6 +828,14 @@ for (const meta of Object.values(PNG_PROVINCES_META)) {
     return meta.historicalName;
   };
   meta.getAdminTitle = (s: number) => {
+    if (s >= 48) {
+      return s >= 49
+        ? 'Commonwealth of Australia — Papua New Guinea (Chief Minister Michael Somare · Apr 1972)'
+        : 'Commonwealth of Australia — Papua New Guinea (Papua New Guinea Act · Dic 1971)';
+    }
+    if (s >= 41) {
+      return 'Commonwealth of Australia — Territory of Papua and New Guinea (House of Assembly · 1964+)';
+    }
     if (s >= 19) {
       return 'Commonwealth of Australia — Territory of Papua-New Guinea (Provisional Civil Administration, Col. J. K. Murray)';
     }
@@ -843,6 +860,17 @@ for (const meta of Object.values(PNG_PROVINCES_META)) {
     return meta.adminTitle;
   };
   meta.getNote = (s: number) => {
+    if (s >= 48) {
+      return s >= 49
+        ? `${meta.modernName} (${meta.territoryGroup}) · 1972: dopo il Papua New Guinea Act del dicembre 1971 che ha unificato il nome in Papua New Guinea, le elezioni del febbraio-marzo 1972 portano al potere la National Coalition guidata dal Chief Minister Michael Somare in preparazione dell'autogoverno del 1° dicembre 1973.`
+        : `${meta.modernName} (${meta.territoryGroup}) · Dicembre 1971: con il Papua New Guinea Act 1971 il territorio unificato sotto amministrazione australiana assume ufficialmente il nome di Papua New Guinea (con bandiera territoriale Bird of Paradise adottata nel 1971) in vista dell'autogoverno.`;
+    }
+    if (s >= 41) {
+      return `${meta.modernName} (${meta.territoryGroup}) · 1964–1970: l'Australia istituisce la prima House of Assembly eletta a suffragio universale (1964) avviando l'amministrazione parlamentare e le riforme verso l'autogoverno interno (Administrator's Executive Council 1968).`;
+    }
+    if (s >= 25) {
+      return `${meta.modernName} (${meta.territoryGroup}) · 1950–1963: in attuazione del Papua and New Guinea Act 1949 (entrato a regime nel 1949–50), l'Australia amministra congiuntamente il Territory of Papua e il Trust Territory of New Guinea (sotto tutela fiduciaria ONU).`;
+    }
     if (s >= 19) {
       return "Al 30 settembre 1947 l'amministrazione militare bellica (ANGAU) è cessata: il Territorio di Papua e l'ex Mandato della Nuova Guinea (affidato all'Australia in amministrazione fiduciaria ONU il 13 dicembre 1946) sono retti congiuntamente dall'Amministrazione Civile Provvisoria guidata dal Col. Jack Keith Murray a Port Moresby.";
     }
@@ -949,6 +977,15 @@ export function resolvePapuaNewGuineaProvince(ft: any, s: number): ResolvedTerri
   if (meta) {
     const sov = meta.getSovereign ? meta.getSovereign(s) : meta.sovereign;
     const fac = meta.getFaction ? meta.getFaction(s) : meta.faction;
+    if (s >= 50) {
+      return makeResult(
+        sov,
+        `${meta.modernName} — Papua Nuova Guinea (Autogoverno Interno 1° Dic 1973 · Amm. Australia)`,
+        `${meta.modernName} (${meta.territoryGroup}) · 1° – 31 Dicembre 1973 (Autogoverno Interno della Papua Nuova Guinea): il 1° dicembre 1973 il territorio ottiene dall'Australia il pieno autogoverno interno sotto la guida del Chief Minister Michael Somare in preparazione dell'indipendenza (fissata al settembre 1975); difesa ed esteri restano ancora affidati a Canberra (AST).`,
+        fac,
+        `Papua New Guinea — Pieno Autogoverno Interno (Chief Minister Michael Somare · 1° Dic 1973 · Tutela AST)`
+      );
+    }
     const histName = meta.getHistoricalName ? meta.getHistoricalName(s) : meta.historicalName;
     const admin = meta.getAdminTitle ? meta.getAdminTitle(s) : meta.adminTitle;
     const note = meta.getNote(s);

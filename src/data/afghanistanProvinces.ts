@@ -1546,17 +1546,29 @@ export function resolveAfghanistanProvince(
     return null;
   }
 
+  const formatAfghanistan = (item: AfghanistanProvinceInfo): ResolvedTerritory => {
+    if (s >= 50) {
+      return makeResult(
+        item.getSovereign(s, ctx),
+        `${item.name} (${item.capital}) — Repubblica dell'Afghanistan (17 Lug 1973 · AFG_1973)`,
+        `${item.name} (${item.modernName}) · 17 Luglio – 31 Dicembre 1973 (Repubblica dell'Afghanistan — Golpe di Mohammed Daoud Khan): il 17 luglio 1973 l'ex Primo Ministro Mohammed Daoud Khan depone con un golpe incruento Re Zahir Shah, abolendo la monarchia e proclamando la Repubblica dell'Afghanistan (bandiera transitoria senza corona AFG_1973 fino al maggio 1974).`,
+        item.getFaction(s, ctx),
+        `Da Afghānistān Jamhūriyat — Pres. & PM Mohammed Daoud Khan (${item.capital} · Dal 17 Lug 1973 · AFG_1973)`
+      );
+    }
+    return makeResult(
+      item.getSovereign(s, ctx),
+      item.getHistoricalName(s),
+      item.getNote(s),
+      item.getFaction(s, ctx),
+      item.getAdminTitle(s)
+    );
+  };
+
   // Lookup diretto per ID o ISO
   const cleanUpper = idOrKey.toUpperCase().replace('-', '_').trim();
   if (AFGHANISTAN_PROVINCES_META[cleanUpper]) {
-    const meta = AFGHANISTAN_PROVINCES_META[cleanUpper];
-    return makeResult(
-      meta.getSovereign(s, ctx),
-      meta.getHistoricalName(s),
-      meta.getNote(s),
-      meta.getFaction(s, ctx),
-      meta.getAdminTitle(s)
-    );
+    return formatAfghanistan(AFGHANISTAN_PROVINCES_META[cleanUpper]);
   }
 
   // Match euristico per nome provincia
@@ -1619,13 +1631,7 @@ export function resolveAfghanistanProvince(
 
   if (!meta) return null;
 
-  return makeResult(
-    meta.getSovereign(s, ctx),
-    meta.getHistoricalName(s),
-    meta.getNote(s),
-    meta.getFaction(s, ctx),
-    meta.getAdminTitle(s)
-  );
+  return formatAfghanistan(meta);
 }
 
 /**

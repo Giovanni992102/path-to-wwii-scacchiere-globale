@@ -58,6 +58,7 @@ export type SpanishAfricanZone =
   | 'ES640'
   | 'ES_IFNI'
   | 'ES_SAHARA_NORTE'
+  | 'ES_TARFAYA'
   | 'ES_RIO_DE_ORO';
 
 /**
@@ -74,6 +75,24 @@ export function resolveSpanishAfricanTerritory(
   const faction: FactionType = s === 0 ? 'Comintern' : s >= 18 ? 'Neutrale' : 'Asse';
 
   if (zone === 'ES_RIF') {
+    if (s >= 46) {
+      return makeResult(
+        'MAR',
+        'Marocco Settentrionale — Rif, Tetuán, Nador, Larache (Regno del Marocco · Re Hassan II)',
+        "1969–1970 (Regno del Marocco — Re Hassan II): le province settentrionali di Tetuán, del Rif, di Nador e Larache sono pienamente integrate nel Regno del Marocco sotto Re Hassan II; dopo la retrocessione di Ifni del 30 giugno 1969 restano sotto sovranità spagnola soltanto Ceuta, Melilla, le isole minori e il Sahara Spagnolo.",
+        'Neutrale',
+        'Regno del Marocco — Province Settentrionali (Tetuán / Rif · Re Hassan II)'
+      );
+    }
+    if (s >= 38) {
+      return makeResult(
+        'MAR',
+        'Marocco Settentrionale — Rif, Tetuán, Nador, Larache (Regno del Marocco · Re Hassan II)',
+        "1961–1968 (Regno del Marocco — Re Hassan II): le province settentrionali del Rif e di Tetuán (cedute dalla Spagna nel 1956) fanno parte integrante del Regno del Marocco sotto Re Hassan II (salito al trono il 26 febbraio 1961), mentre restano alla Spagna Ceuta, Melilla, Ifni e il Sahara Spagnolo.",
+        'Neutrale',
+        'Regno del Marocco — Province Settentrionali (Tetuán / Rif · Re Hassan II)'
+      );
+    }
     if (s >= 34) {
       return makeResult(
         'MAR',
@@ -298,16 +317,30 @@ export function resolveSpanishAfricanTerritory(
 
   if (zone === 'ES_IFNI') {
     const histName =
-      s >= 19
-        ? 'África Occidental Española — Territorio de Ifni (Sidi Ifni)'
-        : 'Territorio de Ifni (Sidi Ifni)';
+      s >= 46
+        ? 'Provincia di Sidi Ifni (Regno del Marocco · ex Ifni spagnola)'
+        : s >= 35
+          ? 'Provincia de Ifni (Sidi Ifni — Provincia d\'Oltremare Spagnola)'
+          : s >= 19
+            ? 'África Occidental Española — Territorio de Ifni (Sidi Ifni)'
+            : 'Territorio de Ifni (Sidi Ifni)';
+    if (s >= 46) {
+      return makeResult(
+        'MAR',
+        histName,
+        "31 Dicembre 1969 (Retrocessione di Ifni al Marocco · Trattato di Fez): in esecuzione del Trattato di Fez (4 gennaio 1969), il 30 giugno 1969 la Spagna cede definitivamente l'enclave costiera di Ifni (Sidi Ifni) al Regno del Marocco ('MAR'). Restano sotto sovranità spagnola il Sahara Spagnolo, Ceuta e Melilla.",
+        'Neutrale',
+        'Provincia del Regno del Marocco (ex Enclave Spagnola di Ifni)'
+      );
+    }
     let adminTitle = '';
     if (s === 0) adminTitle = 'Segunda República Española — Gobierno Político-Militar de Ifni (Sidi Ifni)';
     else if (s < 3) adminTitle = 'Bando Nacional — Gobierno Político-Militar de Ifni (Tiradores de Ifni)';
     else if (s <= 5) adminTitle = 'Estado Español — Gobierno Político-Militar de Ifni (Col. Antonio Oro Pulido)';
     else if (s <= 18) adminTitle = 'Estado Español — Gobierno Político-Militar de Ifni (Col. José Bermejo López)';
     else if (s <= 23) adminTitle = 'Estado Español — Gobierno del África Occidental Española (Sidi Ifni — Gen. José Bermejo López)';
-    else adminTitle = 'Estado Español — Gobierno del África Occidental Española (Sidi Ifni — Col. Francisco Rosaleny Burguet)';
+    else if (s < 35) adminTitle = 'Estado Español — Gobierno del África Occidental Española (Sidi Ifni — Col. Francisco Rosaleny Burguet)';
+    else adminTitle = 'Estado Español — Gobierno General de la Provincia de Ifni (Sidi Ifni)';
 
     let note = '';
     if (s === 0) {
@@ -352,6 +385,12 @@ export function resolveSpanishAfricanTerritory(
     } else if (s === 24) {
       note =
         "Dicembre 1949: l'África Occidental Española (istituita con decreto del 20 luglio 1946 unificando Ifni e Sahara Spagnolo) è retta dal 17 agosto 1949 dal nuovo Governatore Col. Francisco Rosaleny Burguet con capitale Sidi Ifni e caposaldi a Villa Cisneros e Cabo Juby.";
+    } else if (s >= 45) {
+      note =
+        "31 Dicembre 1968 (Provincia spagnola di Ifni · Pre-Retrocessione 1969): nonostante la risoluzione ONU sulla decolonizzazione, al 31 dicembre 1968 l'enclave di Sidi Ifni rimane saldamente sotto sovranità e amministrazione spagnola ('SPA'); il trattato di Fez per la retrocessione al Marocco verrà firmato il 4 gennaio ed eseguito il 30 giugno 1969.";
+    } else if (s >= 35) {
+      note =
+        "10 Gennaio – 31 Dicembre 1958 (Provincia d'Oltremare di Ifni · Accordo di Angra de Cintra): con decreto del 10 gennaio 1958 Ifni è eretta in Provincia d'Oltremare spagnola; dopo la controffensiva ispano-francese Teide/Écouvillon (febbraio) e il Trattato di Angra de Cintra (1°–10 aprile 1958), la Spagna conserva stabilmente il perimetro fortificato costiero e l'aeroporto di Sidi Ifni mentre l'entroterra montuoso Aït Baâmrane è presidiato dalle forze marocchine.";
     } else if (s >= 34) {
       note =
         "23 Novembre – 31 Dicembre 1957 (Guerra d'Ifni — Assedio di Sidi Ifni): il 23 novembre 1957 le milizie irregolari dell'Esercito di Liberazione Marocchino (ALN) lanciano un'offensiva generale contro l'enclave spagnola. Dopo la resistenza di avamposti accerchiati come Tiluin, Telata e Tiugsa e le colonne di soccorso ispano-canarie (Operación Netol e Operación Pañuelo con paracadutisti e Legione sotto il Gen. Mariano Gómez-Zamalloa), al 31 dicembre 1957 la Spagna mantiene un perimetro difensivo fortificato attorno alla città costiera e all'aeroporto di Sidi Ifni, mentre le zone montuose interne restano contese o in mano alle bande dell'ALN.";
@@ -365,18 +404,93 @@ export function resolveSpanishAfricanTerritory(
     return makeResult(owner, histName, note, faction, adminTitle);
   }
 
+  if (zone === 'ES_TARFAYA') {
+    if (s >= 35) {
+      return makeResult(
+        'MAR',
+        'Regno del Marocco — Provincia di Tarfaya / Capo Juby (Trattato di Angra de Cintra, 1°–10 Aprile 1958)',
+        "1°–10 Aprile – 31 Dicembre 1958 (Cessione di Tarfaya / Capo Juby al Marocco): dopo lo scioglimento dell'AOE (10 gennaio 1958) e l'operazione congiunta ispano-francese Teide/Écouvillon (febbraio 1958) lungo il Drâa, con il Trattato di Angra de Cintra (firmato il 1° aprile ed eseguito il 10 aprile 1958) la Spagna retrocede al Regno del Marocco (Re Mohammed V) l'intera Zona Sur tra l'Oued Drâa, il meridiano 11° W di Parigi e il 27°40' N (Cabo Juby / Villa Bens, ribattezzata Tarfaya, oltre a Tan-Tan e Zag), conservando invece Saguia el-Hamra (El Aaiún) e Río de Oro come Provincia del Sahara Spagnolo.",
+        'Neutrale',
+        'Regno del Marocco — Provincia di Tarfaya (Ex Cabo Juby · Trattato di Angra de Cintra 1°–10 Apr 1958)'
+      );
+    }
+
+    const jubyName =
+      s >= 19
+        ? 'África Occidental Española — Protectorado Sur (Cabo Juby / Villa Bens — Tarfaya)'
+        : 'Protectorado Español de Marruecos (Zona Sur — Cabo Juby / Villa Bens)';
+
+    let jubyAdmin = '';
+    if (s === 0) jubyAdmin = 'Segunda República Española — Alta Comisaría (Delegación Zona Sur, Cabo Juby / Villa Bens)';
+    else if (s < 3) jubyAdmin = 'Bando Nacional — Gobierno Político-Militar de Cabo Juby (Villa Bens / Zona Sur)';
+    else if (s <= 5) jubyAdmin = 'Estado Español — Alta Comisaría (Delegación Zona Sur, Cabo Juby / Villa Bens)';
+    else if (s <= 18) jubyAdmin = 'Estado Español — Gobierno Político-Militar de Ifni y Sáhara (Cabo Juby · Col. José Bermejo López)';
+    else if (s <= 23) jubyAdmin = 'Estado Español — África Occidental Española (Zona Sur / Cabo Juby · Gen. José Bermejo López)';
+    else jubyAdmin = 'Estado Español — África Occidental Española (Zona Sur / Villa Bens · Col. Francisco Rosaleny Burguet)';
+
+    let jubyNote = '';
+    if (s === 0) {
+      jubyNote =
+        "Gennaio 1936: Zona Sur del Protettorato spagnolo in Marocco, istituita dalla Convenzione franco-spagnola del 27 novembre 1912 (Art. 2) tra il thalweg dell'Oued Drâa a nord, il meridiano 11° Ovest di Parigi (~8°40' W) a est e il parallelo 27°40' N a sud (comprendente Villa Bens/Capo Juby, Tan-Tan, Msied e Zag). Celebre scalo della linea aeropostale francese Aéropostale / Air France (dove nel 1927–28 fu capo-scalo Antoine de Saint-Exupéry).";
+    } else if (s === 1) {
+      jubyNote =
+        "Luglio 1936 – Marzo 1938: rapida adesione del presidio di Villa Bens (Cabo Juby) all'Alzamiento nazionalista dalla vicina base delle Isole Canarie; sorveglianza militare dei guadi dell'Oued Drâa verso il Marocco francese.";
+    } else if (s === 2) {
+      jubyNote =
+        "Ottobre 1938: la pista aerea di Villa Bens (Cabo Juby) opera come ponte aereo e radiotelegrafico strategico del Bando Nacional tra Las Palmas, Sidi Ifni e il Sahara.";
+    } else if (s === 3 || s === 4) {
+      jubyNote =
+        "Primavera – Settembre 1939: vittoria franchista; giuridicamente parte del Califfato marocchino sotto l'Alta Comisaría di Tetuán, la Zona Sur di Cabo Juby (Villa Bens) funge da corridoio cuscinetto tra il Marocco francese e la Saguia el-Hamra.";
+    } else if (s === 5) {
+      jubyNote =
+        "Settembre 1939 – Maggio 1940: con lo scoppio della guerra in Europa, la Spagna neutrale presidia il confine sull'Oued Drâa tra Villa Bens, Tan-Tan e Zag di fronte al Cercle de l'Oued Noun francese.";
+    } else if (s === 6 || s === 7) {
+      jubyNote =
+        "Giugno – Ottobre 1940: sotto il Col. José Bermejo López (dal maggio 1940) la guarnigione di Cabo Juby / Villa Bens potenzia la pista desertica e il controllo confinario lungo l'Oued Drâa rispetto al Marocco di Vichy.";
+    } else if (s >= 8 && s <= 10) {
+      jubyNote =
+        "1941 – Agosto 1942: gruppi nomadi meharisti e Policía Territorial pattugliano Villa Bens (Capo Juby), Tan-Tan, Msied e Zag davanti alle Canarie (Lanzarote e Fuerteventura) durante la battaglia dell'Atlantico.";
+    } else if (s === 11) {
+      jubyNote =
+        "Novembre 1942: dopo lo sbarco anglo-americano Operazione Torch in Marocco, Madrid pone in stato d'allerta i posti avanzati spagnoli lungo la riva meridionale dell'Oued Drâa e il forte di Villa Bens.";
+    } else if (s >= 12 && s <= 17) {
+      jubyNote =
+        "1943 – Aprile 1945: riduzione dell'allerta atlantica; Villa Bens / Cabo Juby mantiene i collegamenti aerei con Gando (Gran Canaria) e gli scambi carovanieri regolati con Guelmim.";
+    } else if (s === 18) {
+      jubyNote =
+        "Settembre 1945: nell'immediato dopoguerra la Zona Sur di Cabo Juby (Villa Bens) resta sotto governo militare spagnolo nonostante le prime rivendicazioni unitarie marocchine sull'intera fascia a sud del Drâa.";
+    } else if (s >= 19 && s <= 23) {
+      jubyNote =
+        "1947 – Giugno 1949: col decreto del 20 luglio 1946 la Zona Sur di Cabo Juby (Villa Bens, Tan-Tan e Zag) entra amministrativamente nel Gobierno del África Occidental Española (AOE, sede a Sidi Ifni), pur conservando lo statuto formale di protettorato marocchino fino al 27°40' N.";
+    } else if (s >= 24 && s <= 32) {
+      jubyNote =
+        "Dicembre 1949 – Dicembre 1955: sotto l'AOE del Col. Francisco Rosaleny Burguet, Villa Bens e i posti desertici di Tan-Tan e Zag presidiano la fascia del Drâa; nel tardo 1955 il rientro di Mohammed V a Rabat riaccende la rivendicazione sulla Zona Sur.";
+    } else if (s === 33) {
+      jubyNote =
+        "31 Dicembre 1956 (Zona Sur ancora Spagnola): dopo l'indipendenza del Marocco e la Dichiarazione ispano-marocchina del 7 aprile 1956, Madrid restituisce soltanto la Zona Norte (Rif/Tetuán) ma trattiene Cabo Juby / Villa Bens a sud dell'Oued Drâa come fascia strategica di sicurezza davanti alle Canarie e al Sahara.";
+    } else {
+      jubyNote =
+        "23 Novembre – 31 Dicembre 1957 (Guerra d'Ifni-Sahara — Cabo Juby / Villa Bens): colonne dell'Armata di Liberazione Marocchina (ALN) attraversano l'Oued Drâa da Guelmim attaccando i presidi di Tan-Tan, Msied e Zag; Villa Bens (Capo Juby) resta saldamente presidiata dalle forze spagnole dell'AOE al 31 dicembre 1957 (sarà ceduta solo nell'aprile 1958).";
+    }
+
+    return makeResult(owner, jubyName, jubyNote, faction, jubyAdmin);
+  }
+
   if (zone === 'ES_SAHARA_NORTE') {
     const histName =
-      s >= 19
-        ? 'África Occidental Española — Sahara Español (Cabo Juby / Saguia el-Hamra — El Aaiún)'
-        : 'Sahara Español y Protectorado Sur (Cabo Juby / Villa Bens & Saguia el-Hamra)';
+      s >= 35
+        ? 'Provincia del Sahara Español — Saguia el-Hamra (El Aaiún)'
+        : s >= 19
+          ? 'África Occidental Española — Sahara Español (Cabo Juby / Saguia el-Hamra — El Aaiún)'
+          : 'Sahara Español y Protectorado Sur (Cabo Juby / Villa Bens & Saguia el-Hamra)';
     let adminTitle = '';
     if (s === 0) adminTitle = 'Segunda República Española — Delegación del Protectorado Sur en Cabo Juby (Villa Bens)';
     else if (s < 3) adminTitle = 'Bando Nacional — Gobierno Político-Militar de Cabo Juby y Saguia el-Hamra';
     else if (s <= 5) adminTitle = 'Estado Español — Alta Comisaría (Delegación Zona Sur, Cabo Juby)';
     else if (s <= 18) adminTitle = 'Estado Español — Gobierno Político-Militar de Ifni y Sáhara (Col. José Bermejo López)';
     else if (s <= 23) adminTitle = 'Estado Español — Gobierno del África Occidental Española (Gen. José Bermejo López — Villa Bens / El Aaiún)';
-    else adminTitle = 'Estado Español — Gobierno del África Occidental Española (Col. Francisco Rosaleny Burguet — El Aaiún / Cabo Juby)';
+    else if (s < 35) adminTitle = 'Estado Español — Gobierno del África Occidental Española (Col. Francisco Rosaleny Burguet — El Aaiún / Cabo Juby)';
+    else adminTitle = 'Estado Español — Gobierno General de la Provincia del Sáhara (El Aaiún · Saguia el-Hamra)';
 
     let note = '';
     if (s === 0) {
@@ -415,6 +529,9 @@ export function resolveSpanishAfricanTerritory(
     } else if (s === 24) {
       note =
         "Dicembre 1949: sotto il Governatore AOE Col. Francisco Rosaleny Burguet (dall'agosto 1949), El Aaiún in Saguia el-Hamra e Villa Bens (Cabo Juby) vengono potenziati come nodi amministrativi e aeronautici del Sahara settentrionale.";
+    } else if (s >= 35) {
+      note =
+        "10 Gennaio – 31 Dicembre 1958 (Provincia d'Oltremare del Sahara Spagnolo — Settore Settentrionale Saguia el-Hamra): eretto il Sahara Spagnolo in Provincia d'Oltremare il 10 gennaio 1958, nel febbraio 1958 l'operazione congiunta ispano-francese Teide/Écouvillon sgombera l'ALN da El Aaiún e Smara; il 1°–10 aprile 1958 (Trattato di Angra de Cintra) la Spagna cede la striscia settentrionale di Capo Juby/Tarfaya al Marocco trattenendo Saguia el-Hamra e Río de Oro.";
     } else if (s >= 34) {
       note =
         "23 Novembre – 31 Dicembre 1957 (Guerra d'Ifni-Sahara — Saguia el-Hamra & Capo Juby / Tarfaya ancora Spagnola): dall'autunno 1957 colonne desertiche dell'ALN attaccano posti avanzati attorno a El Aaiún, Smara e Villa Bens (Capo Juby / Tarfaya), scatenando intensi scontri con la Legione Spagnola e i gruppi nomadi nel deserto. Al 31 dicembre 1957 l'intero territorio — inclusa la fascia di Capo Juby / Tarfaya (che verrà ceduta al Marocco solo il 1° aprile 1958) — resta sotto sovranità spagnola (AOE).";
@@ -430,16 +547,19 @@ export function resolveSpanishAfricanTerritory(
 
   // zone === 'ES_RIO_DE_ORO'
   const histName =
-    s >= 19
-      ? 'África Occidental Española — Colonia de Río de Oro (Villa Cisneros / La Güera)'
-      : 'Colonia de Río de Oro (Villa Cisneros / La Güera)';
+    s >= 35
+      ? 'Provincia del Sahara Español — Río de Oro (Villa Cisneros / La Güera)'
+      : s >= 19
+        ? 'África Occidental Española — Colonia de Río de Oro (Villa Cisneros / La Güera)'
+        : 'Colonia de Río de Oro (Villa Cisneros / La Güera)';
   let adminTitle = '';
   if (s === 0) adminTitle = 'Segunda República Española — Subgobierno de Río de Oro (Villa Cisneros)';
   else if (s < 3) adminTitle = 'Bando Nacional — Colonia de Río de Oro (Villa Cisneros)';
   else if (s <= 5) adminTitle = 'Estado Español — Gobierno Político-Militar del Sáhara Español (Villa Cisneros)';
   else if (s <= 18) adminTitle = 'Estado Español — Gobierno Político-Militar de Ifni y Sáhara (Col. José Bermejo López)';
   else if (s <= 23) adminTitle = 'Estado Español — Gobierno del África Occidental Española (Río de Oro — Gen. José Bermejo López)';
-  else adminTitle = 'Estado Español — Gobierno del África Occidental Española (Río de Oro — Col. Francisco Rosaleny Burguet)';
+  else if (s < 35) adminTitle = 'Estado Español — Gobierno del África Occidental Española (Río de Oro — Col. Francisco Rosaleny Burguet)';
+  else adminTitle = 'Estado Español — Gobierno General de la Provincia del Sáhara (Río de Oro — Villa Cisneros)';
 
   let note = '';
   if (s === 0) {
@@ -478,6 +598,9 @@ export function resolveSpanishAfricanTerritory(
   } else if (s === 24) {
     note =
       "Dicembre 1949: sotto il Governatore AOE Col. Francisco Rosaleny Burguet (dall'agosto 1949), Villa Cisneros e la penisola di Río de Oro avviano piani di espansione portuale e peschereccia.";
+  } else if (s >= 35) {
+    note =
+      "10 Gennaio – 31 Dicembre 1958 (Provincia d'Oltremare del Sahara Spagnolo — Río de Oro / Villa Cisneros): eretta in Provincia d'Oltremare il 10 gennaio 1958 e ripulita dalle incursioni sahariane dell'ALN durante l'Operazione ispano-francese Teide/Écouvillon (febbraio 1958), Villa Cisneros resta saldamente sotto sovranità spagnola anche dopo la cessione di Tarfaya al Marocco (aprile 1958).";
   } else if (s >= 34) {
     note =
       "Novembre – 31 Dicembre 1957 (Guerra d'Ifni-Sahara — Río de Oro / Villa Cisneros): le incursioni sahariane dell'Esercito di Liberazione Marocchino (ALN) raggiungono anche la pista atlantica tra Argoub e Villa Cisneros (Dakhla), fronteggiate dai reparti della Legione Spagnola e dalla marina; Villa Cisneros e La Güera restano saldamente sotto sovranità dell'Estado Español.";
@@ -507,7 +630,7 @@ export interface SpainProvinceInfo {
   s6: string;
   s7: string;
   s8: string;
-  getOwner: (step: number) => 'SPR' | 'SPA';
+  getOwner: (step: number) => 'SPR' | 'SPA' | 'MAR';
   getHistoricalName: (step: number) => string;
   getAdminTitle: (step: number) => string;
   getFaction: (step: number) => FactionType;
@@ -3244,7 +3367,7 @@ export const SPAIN_PROVINCES_META: Record<string, SpainProvinceInfo> = {
     s6: "Estate 1940: le fortificazioni e la pista di volo di Sidi Ifni sono poste in allerta difensiva in clima di non belligeranza.",
     s7: "Fine 1940: la guarnigione militare vigila sul traffico navale atlantico e sui movimenti delle tribù berbere circostanti.",
     s8: "1941: Ifni continua a fungere da presidio militare sovrano della Spagna franchista sulla costa atlantica africana.",
-    getOwner: (step: number): 'SPR' | 'SPA' => resolveSpanishAfricanTerritory('ES_IFNI', step).o as 'SPR' | 'SPA',
+    getOwner: (step: number): 'SPR' | 'SPA' | 'MAR' => resolveSpanishAfricanTerritory('ES_IFNI', step).o as 'SPR' | 'SPA' | 'MAR',
     getHistoricalName: (step: number) => resolveSpanishAfricanTerritory('ES_IFNI', step).name,
     getAdminTitle: (step: number): string => resolveSpanishAfricanTerritory('ES_IFNI', step).adminEntity || '',
     getFaction: (step: number): FactionType => resolveSpanishAfricanTerritory('ES_IFNI', step).fac || 'Neutrale',
@@ -3327,12 +3450,21 @@ export function resolveSpainProvince(
     ) {
       meta = SPAIN_PROVINCES_META['ES_RIF'];
     } else if (
+      normId === 'es_sahara_norte' ||
+      normId === 'es_tarfaya' ||
       normId.includes('spanish_sahara') ||
       normId.includes('sahara_espanol') ||
       normId.includes('rio_de_oro') ||
+      normId.includes('cabo_juby') ||
+      normId.includes('tarfaya') ||
+      normId.includes('villa_bens') ||
+      normId.includes('saguia') ||
       normRaw.includes('spanish_sahara') ||
       normRaw.includes('sahara_espanol') ||
-      normRaw.includes('rio_de_oro')
+      normRaw.includes('rio_de_oro') ||
+      normRaw.includes('cabo_juby') ||
+      normRaw.includes('tarfaya') ||
+      normRaw.includes('villa_bens')
     ) {
       meta = SPAIN_PROVINCES_META['ES_SAHARA'];
     } else if (
@@ -3389,7 +3521,19 @@ export function resolveSpainProvince(
     return resolveSpanishAfricanTerritory(meta.nuts, step);
   }
   if (meta.nuts === 'ES_SAHARA') {
-    const zone = normId.includes('rio_de_oro') || normRaw.includes('rio_de_oro') ? 'ES_RIO_DE_ORO' : 'ES_SAHARA_NORTE';
+    const isTarfaya =
+      normId === 'es_sahara_norte' ||
+      normId.includes('tarfaya') ||
+      normId.includes('cabo_juby') ||
+      normRaw.includes('cabo_juby') ||
+      normRaw.includes('tarfaya') ||
+      normRaw.includes('villa_bens');
+    const zone =
+      normId.includes('rio_de_oro') || normRaw.includes('rio_de_oro')
+        ? 'ES_RIO_DE_ORO'
+        : isTarfaya
+        ? 'ES_TARFAYA'
+        : 'ES_SAHARA_NORTE';
     return resolveSpanishAfricanTerritory(zone, step);
   }
 

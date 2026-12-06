@@ -41,7 +41,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [-3.00, 53.40],  // Liverpool
     ],
     description: 'La fondamentale linea di rifornimento vitale per la sopravvivenza della Gran Bretagna (armi, petrolio, cibo) e successiva arteria postbellica.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50],
   },
   {
     id: 'mediterranean_suez_lifeline',
@@ -63,7 +63,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [45.00, 12.80],  // Aden (Oceano Indiano)
     ],
     description: 'Il corridoio imperiale britannico più rapido per collegare la madrepatria con l\'India Britannica, il Medio Oriente e l\'Estremo Oriente.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43],
   },
   {
     id: 'cape_route',
@@ -85,7 +85,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [72.85, 18.95],  // Bombay (India)
     ],
     description: 'Rotta strategica oceanica dell\'Atlantico meridionale e dell\'Oceano Indiano lungo il Capo di Buona Speranza.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50],
   },
   {
     id: 'pacific_singapore_tokyo',
@@ -128,7 +128,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       ],
     ],
     description: 'La fondamentale linea di comunicazione aeronavale e mercantile che unisce la costa pacifica statunitense a Pearl Harbor, Guam e alle Filippine attraverso l\'Oceano Pacifico.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50],
   },
 
   // Nuove rotte strategiche per il conflitto bellico (1940-1945)
@@ -199,7 +199,46 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
 
   switch (lane.id) {
     case 'north_atlantic_convoy':
-      if (step >= 34) {
+      if (step >= 47) {
+        status = 'Dorsale Marittima NATO & Rifornimento Occidentale (1970)';
+        color = '#5f87c0';
+        description = 'Nel 1970, nell’anno della Ostpolitik (Trattati di Mosca e Varsavia) e sotto il nuovo governo conservatore britannico di Edward Heath, la dorsale atlantica sostiene gli scambi euro-americani e i rischieramenti strategici NATO.';
+      } else if (step >= 46) {
+        statusNote = 'Corridoio Atlantico NATO 1969 — Vertice CEE dell\'Aia, Cancelliere Brandt & Blocco di Gibilterra';
+        isContested = false;
+        color = '#5f87c0';
+        description = 'Al 31 dicembre 1969 la NATO celebra il ventennale mentre in Europa Georges Pompidou succede a Charles de Gaulle (15 giu) sbloccando l\'allargamento CEE al Vertice dell\'Aia (1–2 dic) e Willy Brandt guida la BRD (21 ott, Ostpolitik). Alla porta atlantica del Mediterraneo la Spagna chiude totalmente il confine con Gibilterra (8 giu), mentre l\'Esercito Britannico è schierato in Irlanda del Nord (Operazione Banner, 14 ago).';
+      } else if (step >= 45) {
+        statusNote = 'Corridoio Atlantico NATO 1968 (Invasione Cecoslovacchia · Ritiro ALB · Evacuazione Mers el-Kébir)';
+        isContested = false;
+        color = '#5f87c0';
+        description = 'Al 31 dicembre 1968 la NATO potenzia la vigilanza aero-marittima nel Mediterraneo (MARAIRMED a Napoli) e nell\'Atlantico dopo l\'invasione sovietica della Cecoslovacchia (20–21 ago) e l\'uscita dell\'Albania dal Patto di Varsavia (13 set), mentre la Francia (`FRA`) evacua anticipatamente Mers el-Kébir (`DZA`, 1° feb) e Lyndon B. Johnson resta Presidente USA al 31 dic (Nixon eletto il 5 nov).';
+      } else if (step >= 44) {
+        statusNote = 'Corridoio Atlantico NATO (15 Membri · SHAPE a Mons/Casteau Apr 1967) — Trattato di Fusione CEE (1° Lug)';
+        isContested = false;
+        color = '#5f87c0';
+        description = 'Al 31 dicembre 1967 il comando militare NATO (`SHAPE`) opera da Mons/Casteau (`BE32`, Belgio) dopo lo sgombero finale delle basi USA/NATO dalla Francia (1° apr), mentre entra in vigore il Trattato di Fusione delle Comunità Europee (`CEE`/`CECA`/`Euratom`, 1° lug) e la crisi della sterlina colpisce Londra tra blocco di Beira sulla Rhodesia e blocco navale federale sul Biafra (`BIA`).';
+      } else if (step >= 38) {
+        statusNote = 'Corridoio Atlantico NATO (15 Membri · OCSE 30 Set 1961) — JFK, Muro di Berlino & Baia dei Porci';
+        isContested = false;
+        color = '#5f87c0';
+        description = 'Al 31 dicembre 1961 John F. Kennedy guida la Casa Bianca (insediato il 20 gen), l\'OCSE / OECD entra in vigore con USA e Canada (30 set), la NATO fronteggia la crisi del Muro di Berlino (12–13 ago) e a Cuba la Brigata 2506 è sconfitta alla Baia dei Porci (17–19 apr).';
+      } else if (step >= 37) {
+        statusNote = 'Corridoio Atlantico NATO (15 Membri) — USA Bandiera 50★ (4 Lug 1960) · Crisi U-2, Embargo Cuba & Elezione JFK';
+        isContested = false;
+        color = '#5f87c0';
+        description = 'Al 31 dicembre 1960 entra in vigore dal 4 luglio la bandiera USA a 50 stelle; John F. Kennedy viene eletto l\'8 novembre (Dwight D. Eisenhower ancora in carica fino al 20 gen 1961) mentre scatta l\'embargo commerciale USA contro Cuba, fallisce il vertice di Parigi dopo il caso U-2 e venti nazioni firmano la Convenzione OCSE (14 dic 1960, in vigore dal 1961).';
+      } else if (step >= 36) {
+        statusNote = 'Corridoio Atlantico NATO (15 Membri · Post-Tag X Saarland) — USA 50 Stati (Alaska & Hawaii) & Rivoluzione Cubana';
+        isContested = false;
+        color = '#5f87c0';
+        description = 'Al 31 dicembre 1959 la NATO presidia l\'Atlantico Settentrionale mentre la RFT completa l\'integrazione economica del Saarland (Tag X, 6 lug), gli USA salgono a 50 Stati con Alaska (3 gen) e Hawaii (21 ago, bandiera 49 stelle in vigore / EO 10834), a Cuba trionfa il Governo Rivoluzionario di Fidel Castro (1°–8 gen) e 12 nazioni firmano il Trattato Antartico (1° dic 1959).';
+      } else if (step >= 35) {
+        statusNote = 'Corridoio Atlantico NATO (15 Membri · Crisi Berlino Nov 1958) — CEE/Euratom in Vigore (1° Gen) & V Repubblica Francese';
+        isContested = false;
+        color = '#5f87c0';
+        description = 'Al 31 dicembre 1958 entrano in vigore CEE ed Euratom tra i Sei (1° gennaio), nasce la V Repubblica Francese (4 ottobre) con la Comunità Franco-Africana, debutta la Federazione delle Indie Occidentali nei Caraibi e la NATO respinge l\'ultimatum sovietico di novembre su Berlino Ovest.';
+      } else if (step >= 34) {
         statusNote = 'Corridoio Atlantico NATO (15 Membri · Vertice di Parigi Dic 1957) — Trattati di Roma (25 Mar) & Saarland in RFT (1° Gen)';
         isContested = false;
         color = '#5f87c0';
@@ -299,7 +338,36 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'mediterranean_suez_lifeline':
-      if (step >= 34) {
+      if (step >= 47) {
+        status = 'Canale di Suez Chiuso — Cessate il Fuoco Rogers (Ago 1970) & Allerta VI Flotta USA';
+        color = '#d9534f';
+        description = 'Il Canale di Suez resta bloccato al traffico commerciale dalla Guerra dei Sei Giorni (1967) nonostante il cessate il fuoco del Piano Rogers (7–8 agosto 1970); nel settembre 1970 la VI Flotta USA e la 5ª Eskadra sovietica incrociano nel Mediterraneo orientale durante la crisi di Settembre Nero in Giordania.';
+      } else if (step >= 46) {
+        statusNote = 'CANALE DI SUEZ CHIUSO — Guerra d\'Attrito (8 Mar 1969) · Linea Bar-Lev · Gheddafi Libia (1° Set) & Blocco Gibilterra';
+        isContested = true;
+        color = '#e07a5f';
+        description = 'Al 31 dicembre 1969 il Canale di Suez rimane sbarrato dalla Guerra d\'Attrito egiziano-israeliana scoppiata l\'8 marzo 1969 lungo la Linea Bar-Lev (\'UAR\' vs \'ISR\'). Nel Mediterraneo la Spagna serra il confine di Gibilterra (8 giu), il Libano sottoscrive l\'Accordo del Cairo sull\'OLP/Fatahland (3 nov) e in Libia la rivoluzione del 1° settembre di Muʿammar Gheddafi (`LBY_1969`, 7 nov) avvia le trattative per lo sgombero delle basi UK/USA.';
+      } else if (step >= 38) {
+        statusNote = 'Corridoio Mediterraneo–Suez — Crisi di Biserta, Putsch d’Algeri, Secessione Siria/RAU & Operazione Vantage (Kuwait)';
+        isContested = true;
+        color = '#e8c979';
+        description = 'Al 31 dicembre 1961 il Corridoio Mediterraneo attraversa l\'Algeria francese (Putsch d\'Algeri apr, OAS & negoziati Évian) e Biserta (crisi aeronavale franco-tunisina lug 1961), il Canale di Suez gestito dalla RAU/Egitto dopo la secessione siriana (28 set), fino al Golfo Persico dove il neo-indipendente Kuwait (19 giu, Op. Vantage lug) presidia l\'OPEC.';
+      } else if (step >= 37) {
+        statusNote = 'Corridoio Mediterraneo–Suez — Repubblica di Cipro (16 Ago 1960), Basi UK Akrotiri/Dhekelia, Golpe Turchia & Nascita OPEC';
+        isContested = true;
+        color = '#e8c979';
+        description = 'Al 31 dicembre 1960 il Corridoio Mediterraneo tocca la neo-indipendente Repubblica di Cipro (16 ago, bandiera CYP_1960, basi sovrane britanniche ad Akrotiri/Dhekelia) e la Turchia del Comitato di Unità Nazionale (golpe 27 mag, NATO/CENTO), prosegue oltre il Canale di Suez (RAU) fino al Corno d\'Africa con l\'unificazione della Repubblica Somala (1° lug) e al Golfo Persico dopo la fondazione dell\'OPEC a Baghdad (14 set, con il Kuwait ancora protettorato UK).';
+      } else if (step >= 36) {
+        statusNote = 'Corridoio Mediterraneo–Suez — Accordi Zurigo–Londra Cipro (19 Feb), Piano Challe Algeria & Nascita CENTO / Iraq';
+        isContested = true;
+        color = '#e8c979';
+        description = 'Al 31 dicembre 1959 il Canale di Suez opera sotto sovranità RAU mentre il Medio Oriente vede il ritiro formale dell\'Iraq dal Patto di Baghdad (24 mar, bandiera verticale Qasim 14 lug) e la nascita della CENTO ad Ankara (19 ago). Nel Mediterraneo Cipro revoca lo stato d\'emergenza EOKA dopo gli Accordi di Zurigo-Londra ed elegge Makarios III (13 dic, colonia fino ago 1960), mentre in Algeria proseguono il Piano Challe e il discorso De Gaulle del 16 set.';
+      } else if (step >= 35) {
+        statusNote = 'Corridoio Mediterraneo–Suez — RAU Unita (Feb 1958), Rivoluzione Iraq (14 Lug), Libano & Angra de Cintra';
+        isContested = true;
+        color = '#e8c979';
+        description = 'Al 31 dicembre 1958 il Canale di Suez opera sotto piena sovranità della nuova Repubblica Araba Unita (Egitto + Siria + amministrazione Gaza); in Iraq la Rivoluzione del 14 luglio rovescia la monarchia hascemita paralizzando il Patto di Baghdad, il Libano chiude la crisi dopo il ritiro USA d\'ottobre (UNOGIL), il Marocco recupera Tarfaya (Angra de Cintra) mentre in Algeria infuriano GPRA e Linea Morice e a Cipro l\'EOKA prosegue sotto dominio britannico.';
+      } else if (step >= 34) {
         statusNote = 'CANALE DI SUEZ RIAPERTO (Apr 1957) — Ritiro Israeliano da Gaza/Sinai (Mar 1957), UNEF a Sharm el-Sheikh & Linea Morice';
         isContested = true;
         color = '#e8c979';
@@ -393,7 +461,66 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'cape_route':
-      if (step >= 34) {
+      if (step >= 47) {
+        status = 'Arteria Petrolifera Principale Golfo Persico–Europa (Suez Chiuso · 1970)';
+        color = '#d98a4a';
+        description = 'Con il Canale di Suez ancora chiuso nel 1970, la Rotta del Capo resta il corridoio obbligato delle superpetroliere dal Golfo Persico (Oman di Qaboos e protettorati britannici del Golfo) verso l’Europa occidentale e il Nord America.';
+      } else if (step >= 46) {
+        statusNote = 'ROTTA OBBLIGATA DEL CAPO (1969) — Ifni a `MAR`, Golpi `LBY`/`SUD`/`SOM`, Biafra Owerri–Uli & Suez Chiuso';
+        isContested = true;
+        color = '#e07a5f';
+        description = 'Con il Canale di Suez bloccato dalla Guerra d\'Attrito (`UAR` vs `ISR`), il traffico energetico tra Golfo Persico ed Europa transita lungo il Capo di Buona Speranza (`SAF`). In Africa la Spagna retrocede Ifni al Marocco (`MAR`, 30 giu), cambiano regime Sudan (`SUD`, 25 mag, bandiera `SUD_1956`), Libia (`LBY`, 1° set, `LBY_1969`) e Somalia (`SOM`, 21 ott), il Congo-Brazzaville proclama la Repubblica Popolare (`COG`, 31 dic, `COG_1958`), mentre il Biafra (`BIA`) resiste nella sola sacca di Owerri–Uli dopo la perdita di Umuahia (22 apr).';
+      } else if (step >= 45) {
+        statusNote = 'ARTERIA MONDIALE OBBLIGATA POST-SUEZ (1968) — Indipendenza `MUS`/`SWZ`/`GNQ` · Port Harcourt `NGA` · `RHO_1968`';
+        isContested = true;
+        color = '#e07a5f';
+        description = 'Al 31 dicembre 1968 il Canale di Suez resta chiuso al traffico internazionale dirottando le superpetroliere lungo il Capo di Buona Speranza (`SAF`). Nell\'Oceano Indiano accedono all\'indipendenza Mauritius (`MUS`, 12 mar) e Swaziland (`SWZ`, 6 set) e le Maldive (`MDV`) divengono Repubblica (11 nov, RAF Gan UK); nel Golfo di Guinea nasce la Guinea Equatoriale (`GNQ`, 12 ott) e la Nigeria (`NGA`) conquista Port Harcourt (19 mag) tagliando il Biafra (`BIA`) dal mare; la Rhodesia adotta la bandiera `RHO_1968` (11 nov).';
+      } else if (step >= 44) {
+        statusNote = 'ARTERIA MONDIALE OBBLIGATA POST-SUEZ (Chiusura 5 Giu 1967) — Yemen del Sud (`YMD`), Biafra & Embargo Rhodesia';
+        isContested = true;
+        color = '#e07a5f';
+        description = 'Al 31 dicembre 1967, con la chiusura del Canale di Suez (5 giu 1967, "Flotta Gialla" bloccata ai Laghi Amari), l\'intero traffico petrolifero e commerciale tra Europa, Golfo Persico e Asia è dirottato attorno al Capo di Buona Speranza. Sul Mar Rosso debutta la Repubblica Popolare dello Yemen Meridionale (`YMD`, Aden 30 nov); nel Golfo di Guinea il blocco navale nigeriano stringe il Biafra (`BIA`), mentre prosegue il Beira Patrol contro la Rhodesia (`RHO`).';
+      } else if (step >= 43) {
+        statusNote = 'Rotta del Capo & Oceano Indiano 1966 — Guyana, Botswana, Lesotho & Barbados Indipendenti · SWAPO Namibia · Fine Konfrontasi';
+        isContested = true;
+        color = '#ad7e64';
+        description = 'Al 31 dicembre 1966 Guyana (`GUY`), Botswana (`BWA`), Lesotho (`LSO`) e Barbados (`BRB`) sono indipendenti nel Commonwealth, Indonesia e Malaysia hanno posto fine alla Konfrontasi (11 ago), persiste l\'embargo navale/petrolifero Beira Patrol sulla Rhodesia UDI (`RHO`), scoppia la guerriglia SWAPO in Namibia (`SAF`) e cresce la tensione intorno a Aden (`UK`).';
+      } else if (step >= 42) {
+        statusNote = 'Rotta del Capo & Oceano Indiano 1965 — Gambia & Maldive Indipendenti, Rhodesia UDI & Embargo, Singapore Sovrana';
+        isContested = true;
+        color = '#ad7e64';
+        description = 'Al 31 dicembre 1965 Gambia (`GMB`, 18 feb) e Sultanato delle Maldive (`MDV`, 26 lug · base RAF Gan UK) sono indipendenti, Singapore (`SGP`, 9 ago) presidia lo Stretto di Malacca, mentre la Rhodesia (`RHO`) proclama l\'UDI (11 nov) affrontando l\'embargo petrolifero ONU e il blocco navale Beira Patrol.';
+      } else if (step >= 41) {
+        statusNote = 'Rotta del Capo & Oceano Indiano 1964 — Tanzania Unita, Malawi & Zambia Indipendenti, Mozambico FRELIMO';
+        isContested = true;
+        color = '#ad7e64';
+        description = 'Al 31 dicembre 1964 Tanganica e Zanzibar sono unificate nella Repubblica Unita di Tanzania (`TZA`), Malawi (`MWI`) e Zambia (`ZMB`) sono indipendenti nel Commonwealth, il Kenya è Repubblica (`KEN`), la Rhodesia è colonia autogovernata sotto Ian Smith (`UK`, bandiera azzurra `RHO_1964`) e in Mozambico (`POR`) il FRELIMO lancia la guerra d\'indipendenza (25 set).';
+      } else if (step >= 40) {
+        statusNote = 'Rotta del Capo & Oceano Indiano 1963 — OUA, Kenya & Zanzibar Indipendenti, Guinea-Bissau & Scioglimento Rhodesia-Nyasaland';
+        isContested = true;
+        color = '#ad7e64';
+        description = 'Al 31 dicembre 1963 nasce ad Addis Abeba l\'OUA (25 mag), il Sultanato di Zanzibar (10 dic) e il Kenya (12 dic) accedono all\'indipendenza sull\'Oceano Indiano, il Katanga rientra definitivamente nel Congo-Léopoldville (gen), scoppia la guerra del PAIGC in Guinea-Bissau (gen) e la Federazione di Rhodesia e Nyasaland si scioglie alla mezzanotte del 31 dicembre.';
+      } else if (step >= 38) {
+        statusNote = 'Rotta del Capo & Atlantico Africano 1961 — Sierra Leone, Tanganica, Repubblica Sudafrica, Angola & Congo';
+        isContested = true;
+        color = '#ad7e64';
+        description = 'Al 31 dicembre 1961 Sierra Leone (27 apr) e Tanganica (9 dic, esclusa Zanzibar UK) diventano sovrani, il Sudafrica proclama la Repubblica uscendo dal Commonwealth (31 mag), il Camerun Britannico si divide tra Nigeria (1° giu) e Camerun Federale (1° ott), scoppia la Guerra d\'Indipendenza in Angola (Portogallo) e in Congo Léopoldville riassorbe Stanleyville/Kivu/Sud-Kasai contro il Katanga.';
+      } else if (step >= 37) {
+        statusNote = 'Rotta del Capo & "L\'Anno dell\'Africa" (1960) — 17 Nuove Repubbliche Sovrane · Crisi del Congo & Massacro di Sharpeville';
+        isContested = true;
+        color = '#ad7e64';
+        description = 'Al 31 dicembre 1960 diciassette nuovi Stati africani sovrani si affacciano sulle rotte atlantiche e indiane (Camerun, Togo, Madagascar, Congo-Léopoldville, Somalia, Dahomey, Niger, Alto Volta, Costa d\'Avorio, Ciad, Centrafrica, Congo-Brazzaville, Gabon, Senegal, Mali, Nigeria e Mauritania). L\'ex Congo Belga è diviso tra Léopoldville, Katanga, Sud Kasai e Stanleyville sotto missione ONUC, mentre il Sudafrica vive lo stato d\'emergenza post-Sharpeville restando Unione nel Commonwealth.';
+      } else if (step >= 36) {
+        statusNote = 'Rotta del Capo & Golfo di Guinea — Federazione del Mali (4 Apr), 7 Bandiere Comunità Francese & Rivoluzione Ruandese (Nov 1959)';
+        isContested = false;
+        color = '#ad7e64';
+        description = 'Al 31 dicembre 1959 Senegal e Sudan Francese sono uniti nella Federazione del Mali (Dakar, 4 apr), sette repubbliche autonome adottano le bandiere 1959 nella Comunità Francese (Gabon col cantone francese), il Camerun è a poche ore dall\'indipendenza del 1° gen 1960, il Congo Belga è agitato dai moti post-Léopoldville e il Ruanda-Urundi affronta la Rivoluzione Ruandese del nov 1959 sotto tutela belga.';
+      } else if (step >= 35) {
+        statusNote = 'Rotta del Capo & Golfo di Guinea — Indipendenza Guinea (2 Ott) & Comunità Francese (Dic 1958)';
+        isContested = false;
+        color = '#ad7e64';
+        description = 'Al 31 dicembre 1958 la Guinea di Ahmed Sékou Touré (2 ottobre 1958) diviene Stato sovrano nell\'Africa Occidentale mentre 11 repubbliche autonome AOF/AEF e il Madagascar aderiscono alla nuova Comunità Francese della V Repubblica; la navigazione commerciale lungo il Capo e Suez prosegue regolarmente.';
+      } else if (step >= 34) {
         statusNote = 'Rotta del Capo Rientrata alla Normalità Post-Suez (Apr 1957) — Indipendenza del Ghana (6 Mar 1957)';
         isContested = false;
         color = '#ad7e64';
@@ -446,7 +573,46 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'transpacific_us_hawaii':
-      if (step >= 34) {
+      if (step >= 47) {
+        status = 'Ponte Aeronavale USA–Indocina (Vietnamizzazione 334.600) & Pacifico Sud Sovrano (1970)';
+        color = '#3d6c96';
+        description = 'Nel dicembre 1970 la linea transpacifica supporta il ripiegamento graduale del contingente USA nel Vietnam del Sud (~334.600 militari), l’incursione di primavera in Cambogia e l’ingresso nella sovranità dei nuovi Stati pacifici di Tonga (4 giu) e Figi (10 ott).';
+      } else if (step >= 46) {
+        statusNote = 'Rotta Transpacifica USA 1969 — Apollo 11, Nixon & Vietnamizzazione (~475k), Morte Hồ Chí Minh & Scontri Ussuri';
+        isContested = true;
+        color = '#3d6c96';
+        description = 'Al 31 dicembre 1969 gli Stati Uniti guidati da Richard Nixon celebrano l\'allunaggio dell\'Apollo 11 (20 lug, ammaraggio nel Pacifico) e avviano la Vietnamizzazione (~475.000 truppe USA in `SVN`) davanti al nuovo GRP/PRG (8 giu), mentre ad Hà Nội muore Hồ Chí Minh (2 set). In Indonesia l\'ONU approva la Ris. 2504 sull\'Irian Barat (19 nov), la Malaysia è sotto emergenza MAGERAN (13 mag), Nixon e Satō concordano il futuro ritorno di Okinawa (nov) e l\'Estremo Oriente è scosso dagli scontri sino-sovietici sull\'Ussuri/Zhenbao.';
+      } else if (step >= 45) {
+        statusNote = 'Rotta Transpacifica USA 1968 — Indipendenza Nauru (`NRU`), Ritorno Ogasawara (`JAP`), Offensiva Têt & Stop *Rolling Thunder*';
+        isContested = true;
+        color = '#3d6c96';
+        description = 'Al 31 dicembre 1968 la Repubblica di Nauru (`NRU`, 31 gen) è sovrana nel Pacifico centrale e gli USA hanno restituito Ogasawara/Bonin e Iwo Jima al Giappone (`JP13`, 26 giu, mentre Okinawa resta USCAR). In Vietnam (~536.000 truppe USA) dopo l\'Offensiva del Têt (gen–feb) gli Stati Uniti hanno sospeso tutti i bombardamenti *Rolling Thunder* sul Vietnam del Nord (`VIE`, 1° nov) aprendo i negoziati di Parigi, mentre in Corea cattura della `USS Pueblo` (23 gen) e in Cina tutti i 29 Comitati Rivoluzionari sono attivi dal 5 set.';
+      } else if (step >= 44) {
+        statusNote = 'Rotta Transpacifica USA — Fondazione ASEAN (8 Ago 1967), ~485.000 Truppe USA in Vietnam & Deposizione Sukarno';
+        isContested = true;
+        color = '#3d6c96';
+        description = 'Al 31 dicembre 1967 cinque nazioni del Sud-Est Asiatico fondano l\'ASEAN a Bangkok (8 ago: `IDN`, `MAL`, `PHL`, `SGP`, `SIA`); in Indonesia l\'MPRS depone formalmente Sukarno nominando Suharto Presidente ad interim (12 mar). In Vietnam (`SVN`, Seconda Repubblica Thiệu–Kỳ 31 ott) i militari USA raggiungono ~485.000 unità tra la battaglia di Đắk Tô (nov) e l\'assedio PAVN di Khe Sanh (fine dic, vigilia pre-Têt 1968).';
+      } else if (step >= 38) {
+        statusNote = 'Rotta Transpacifica USA — Operazione Vijay (Goa), Golpe Park Chung-hee (ROK), Laos 1961 & Trikora Papua';
+        isContested = true;
+        color = '#3d6c96';
+        description = 'Al 31 dicembre 1961 la Repubblica dell\'India annette Goa, Daman e Diu (Operazione Vijay, 18–19 dic), il magg. gen. Park Chung-hee guida la giunta SCNR a Seul (golpe 16 mag), il Pathet Lao consolida Xiangkhouang e le alture orientali laotiane mentre la Nuova Guinea Occidentale resta sotto sovranità olandese nonostante l\'ordine Trikora (19 dic).';
+      } else if (step >= 37) {
+        statusNote = 'Rotta Transpacifica USA 50★ — Fine Emergenza Malese, Seconda Repubblica ROK, Battaglia Vientiane & Fondazione FNL Vietnam';
+        isContested = true;
+        color = '#3d6c96';
+        description = 'Al 31 dicembre 1960 la dorsale transpacifica collega le Hawaii (bandiera USA 50★ dal 4 lug) all\'Asia orientale: in Corea del Sud la Rivoluzione d\'Aprile instaura la Seconda Repubblica (Chang Myon / Yun Posun), in Malesia si chiude l\'Emergenza Malese (31 lug) restando Singapore autonomo sotto UK, in Laos i neutralisti di Kong Le e il Pathet Lao occupano la Piana delle Giare dopo la Battaglia di Vientiane (13–16 dic) e in Vietnam del Sud nasce l\'FNL / Viet Cong a Tây Ninh (20 dic).';
+      } else if (step >= 36) {
+        statusNote = 'Rotta Transpacifica USA — Hawaii 50° Stato & Alaska 49° Stato (49★/50★) · Rivolta Lhasa/Tibet, Autogoverno Singapore, Laos & Cuba';
+        isContested = true;
+        color = '#3d6c96';
+        description = 'Al 31 dicembre 1959 la rotta transpacifica collega la California al neoproclamato 50° Stato delle Hawaii (21 ago) e al 49° Stato dell\'Alaska (3 gen); nel Sud-Est Asiatico Singapore ottiene il pieno autogoverno interno (3 giu, Lee Kuan Yew, bandiera SGP_1959 3 dic), riprende la guerra civile in Laos con il Sentiero di Ho Chi Minh verso il Vietnam del Sud, mentre nell\'Himalaya la Rivolta di Lhasa porta allo scioglimento del Kashag e agli scontri sino-indiani a Longju e Passo Kongka.';
+      } else if (step >= 35) {
+        statusNote = 'Rotta Transpacifica USA — Seconda Crisi Stretto di Taiwan (Kinmen/Matsu), Controffensiva TNI & Golpe Asia/Cuba';
+        isContested = true;
+        color = '#3d6c96';
+        description = 'Al 31 dicembre 1958 la 7ª Flotta USA scorta i rifornimenti verso Kinmen e Matsu nella Seconda Crisi dello Stretto di Taiwan (dal 23 agosto 1958, zero perdite insulari ROC). Nel Sud-Est Asiatico l\'esercito indonesiano schiaccia i governi ribelli PRRI/Permesta a Sumatra e Sulawesi (restando la Nuova Guinea Occidentale olandese), Phoui Sananikone guida il Laos mentre i militari prendono il potere in Thailandia e Birmania; nell\'emisfero occidentale Cuba è all\'offensiva ribelle di Santa Clara alla vigilia della caduta di Batista.';
+      } else if (step >= 34) {
         statusNote = 'Rotta Transpacifica USA — Malesia Indipendente (Hari Merdeka 31 Ago), Laos Vientiane (Nov) & Era Sputnik (4 Ott 1957)';
         isContested = true;
         color = '#3d6c96';

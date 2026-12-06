@@ -54,6 +54,22 @@ export const STEP_YEARS: readonly number[] = [
   1955.98, // 32: DIC 1955
   1956.98, // 33: DIC 1956
   1957.98, // 34: DIC 1957
+  1958.98, // 35: DIC 1958
+  1959.98, // 36: DIC 1959
+  1960.98, // 37: DIC 1960
+  1961.98, // 38: DIC 1961
+  1962.98, // 39: DIC 1962
+  1963.98, // 40: DIC 1963
+  1964.98, // 41: DIC 1964
+  1965.98, // 42: DIC 1965
+  1966.98, // 43: DIC 1966
+  1967.98, // 44: DIC 1967
+  1968.98, // 45: DIC 1968
+  1969.98, // 46: DIC 1969
+  1970.98, // 47: DIC 1970
+  1971.98, // 48: DIC 1971
+  1972.98, // 49: DIC 1972
+  1973.98, // 50: DIC 1973
 ];
 
 type AnchorSeries = readonly [number, number][];
@@ -63,7 +79,7 @@ function interpolateSeries(series: AnchorSeries, year: number): number {
   const last = series[series.length - 1];
   if (year > last[0]) {
     // Post-1951.0 semiannual natural demographic growth (~1.5% yr per Step 27+ lasciando 0..26 inalterati)
-    return last[1] * (1 + 0.015 * Math.min(10, year - last[0]));
+    return last[1] * (1 + 0.015 * Math.min(20, year - last[0]));
   }
   if (year === last[0]) return last[1];
   for (let i = 0; i < series.length - 1; i++) {
@@ -433,6 +449,7 @@ const REGION_SERIES: Record<string, AnchorSeries> = {
   NZL: growthSeries(1.57, 1.92),
   PACIFIC_UK_US_FR: growthSeries(0.95, 1.20), // Fiji, Salomone, Nuova Caledonia, Nuove Ebridi, Guam, Hawaii, Samoa...
   HAWAII: growthSeries(0.39, 0.50),
+  MDV: growthSeries(0.075, 0.082),
 
   // === AFRICA ===
   EGY: growthSeries(15.8, 20.9),
@@ -454,10 +471,13 @@ const REGION_SERIES: Record<string, AnchorSeries> = {
   KEN: growthSeries(4.5, 6.1),
   UGA: growthSeries(3.8, 5.2),
   TZA: growthSeries(5.5, 7.7),
+  ZAN: growthSeries(0.24, 0.27),
   RWA: growthSeries(1.7, 2.1),
   BDI: growthSeries(1.8, 2.3),
   BEL_CONGO: growthSeries(10.1, 12.2),
-  NGA: growthSeries(24.0, 30.2),
+  NGA: growthSeries(23.5, 29.5),
+  CAMEROONS_UK_N: growthSeries(0.54, 0.69),
+  CAMEROONS_UK_S: growthSeries(0.56, 0.75),
   GHA: growthSeries(3.7, 5.0),
   SLE: growthSeries(1.75, 2.02),
   GMB: growthSeries(0.21, 0.27),
@@ -650,6 +670,20 @@ const PACIFIC_ISLAND_PREFIXES = [
   'NH_HEBRIDES', 'NC_CALEDONIA', 'WF_WALLIS_FUTUNA', 'PF_POLYNESIA',
 ];
 
+function getNigeriaWeight(id: string, a: number): number {
+  if (id === 'NG_LA') return a * 11.0; // Colonia e porto di Lagos
+  if (id === 'NG_AB' || id === 'NG_IM' || id === 'NG_AN') return a * 7.0; // Cuore ad altissima densita Igbo
+  if (id === 'NG_RI' || id === 'NG_AK' || id === 'NG_BY' || id === 'NG_EB' || id === 'NG_EN') return a * 4.2; // Delta orientale / Owerri / Enugu
+  if (id === 'NG_KN') return a * 3.2; // Emirato di Kano (polo demografico del Nord)
+  if (id === 'NG_OY' || id === 'NG_OS' || id === 'NG_OG') return a * 2.4; // Bacino urbano Yoruba (Ibadan-Ife-Abeokuta)
+  if (id === 'NG_KT' || id === 'NG_SO' || id === 'NG_KD' || id === 'NG_BE' || id === 'NG_ON' || id === 'NG_EK') {
+    return a * 1.8;
+  }
+  if (id === 'NG_ED' || id === 'NG_DE' || id === 'NG_CR') return a * 1.5; // Mid-West & Calabar
+  if (id === 'NG_BO' || id === 'NG_YO' || id === 'NG_NI' || id === 'NG_TA') return a * 0.65; // Fascia saheliana / centrale estesa
+  return a;
+}
+
 /**
  * Classifica ogni feature geografica nel proprio bacino demografico storico + peso relativo.
  * Garantisce classificazione esplicita per 3.006/3.006 feature.
@@ -745,7 +779,8 @@ export function classifyFeatureDemographics(
   if (cntr === 'FI' || cntr === 'FIN_HANKO' || cntr === 'FIN_PORKKALA' || id.startsWith('FI')) return { region: 'FIN_CORE', weight: a };
 
   // 7. Europa Occidentale & Meridionale
-  if (cntr === 'UK' || id.startsWith('UK')) {
+  if (id === 'UK_AKROTIRI' || id === 'UK_DHEKELIA') return { region: 'CYPRUS', weight: a };
+  if (cntr === 'UK' || (id.startsWith('UK') && !id.startsWith('UK_'))) {
     // Città/contee inglesi ad altissima densità vs Highlands scozzesi
     const ukW = id.startsWith('UKI') ? a * 22.0 : id.startsWith('UKM6') ? a * 0.15 : a;
     return { region: 'UK_METRO', weight: ukW };
@@ -824,8 +859,8 @@ export function classifyFeatureDemographics(
     }
     return { region: 'YEM_SOUTH_ADEN', weight: a };
   }
-  if (id.includes('OMAN')) return { region: 'OMAN', weight: a };
-  if (cntr === 'KW' || id.includes('QATAR') || id.includes('TRUCIAL_OMAN') || id === 'HB_KUWAIT') {
+  if (id.includes('OMAN') && !id.includes('TRUCIAL')) return { region: 'OMAN', weight: a };
+  if (cntr === 'KW' || id.includes('QATAR') || id.includes('TRUCIAL') || id.includes('BAHRAIN') || id.includes('RAS_AL_KHAIMAH') || id === 'HB_KUWAIT') {
     return { region: 'GULF_STATES', weight: a };
   }
 
@@ -837,6 +872,7 @@ export function classifyFeatureDemographics(
   if (cntr === 'BD') return { region: 'PAK_EAST', weight: a };
   if (cntr === 'MM') return { region: 'BUR', weight: id === 'MM_RAN' ? a * 8.0 : a };
   if (id === 'HIST_XX_CEYLON') return { region: 'CEY', weight: a };
+  if (id === 'MV_MALDIVE') return { region: 'MDV', weight: a };
   if (id === 'HIST_XX_NEPAL') return { region: 'NEP', weight: a };
   if (id === 'BHU' || id.includes('BHUTAN')) return { region: 'BHU', weight: a };
 
@@ -895,7 +931,16 @@ export function classifyFeatureDemographics(
   if (cntr === 'TN') return { region: 'F_NAF_TN', weight: a };
   if (cntr === 'ES_RIF') return { region: 'ES_MAR', weight: a };
   if (cntr === 'TANGER' || id === 'TANGER') return { region: 'TANGER', weight: a };
-  if (cntr === 'ES_IFNI' || id.includes('SPANISH_SAHARA') || id.includes('RIO_DE_ORO')) return { region: 'ES_SAHARA_IFNI', weight: a };
+  if (
+    cntr === 'ES_IFNI' ||
+    cntr === 'ES_TARFAYA' ||
+    id === 'ES_TARFAYA' ||
+    id === 'ES_SAHARA_NORTE' ||
+    id.includes('SPANISH_SAHARA') ||
+    id.includes('RIO_DE_ORO')
+  ) {
+    return { region: 'ES_SAHARA_IFNI', weight: a };
+  }
   if (id === 'HIST_XX_EQUATORIAL_GUINEA') return { region: 'ES_GUINEA', weight: a };
   if (cntr === 'SD') return { region: 'SUD', weight: a };
   if (cntr === 'SS') return { region: 'SSD', weight: a };
@@ -907,15 +952,32 @@ export function classifyFeatureDemographics(
   if (id === 'HIST_XX_KENYA') return { region: 'KEN', weight: a };
   if (id === 'HIST_XX_UGANDA') return { region: 'UGA', weight: a };
   if (id === 'HIST_XX_TANZANIA_UNITED_REPUBLIC_OF') return { region: 'TZA', weight: a };
+  if (id === 'HIST_XX_ZANZIBAR') return { region: 'ZAN', weight: a };
   if (id === 'HIST_XX_RWANDA_BELGIUM') return { region: 'RWA', weight: a };
   if (id === 'HIST_XX_BURUNDI') return { region: 'BDI', weight: a };
-  if (id === 'HIST_XX_BELGIAN_CONGO') return { region: 'BEL_CONGO', weight: a };
-  if (id === 'HIST_XX_NIGERIA') return { region: 'NGA', weight: a };
+  if (id === 'CD_LEOPOLDVILLE') return { region: 'BEL_CONGO', weight: a * 1.48 };
+  if (id === 'CD_ORIENTALE') return { region: 'BEL_CONGO', weight: a * 0.88 };
+  if (id === 'CD_KIVU') return { region: 'BEL_CONGO', weight: a * 1.45 };
+  if (id === 'CD_KATANGA') return { region: 'BEL_CONGO', weight: a * 0.62 };
+  if (id === 'CD_EQUATEUR') return { region: 'BEL_CONGO', weight: a * 0.72 };
+  if (id === 'CD_KASAI_WEST') return { region: 'BEL_CONGO', weight: a * 0.85 };
+  if (id === 'CD_SUD_KASAI') return { region: 'BEL_CONGO', weight: a * 5.10 };
+  if (id === 'HIST_XX_BELGIAN_CONGO' || id.startsWith('CD_')) return { region: 'BEL_CONGO', weight: a };
+  if (id === 'UK_NORTHERN_CAMEROONS') return { region: 'CAMEROONS_UK_N', weight: a };
+  if (id === 'UK_SOUTHERN_CAMEROONS') return { region: 'CAMEROONS_UK_S', weight: a };
+  if (id === 'HIST_XX_BIAFRA_CORE' || id === 'HIST_XX_BIAFRA_RIVERS_COAST') return { region: 'NGA', weight: a * 6.5 };
+  if (id === 'HIST_XX_NIGERIA' || cntr === 'NG' || id.startsWith('NG_')) {
+    return { region: 'NGA', weight: getNigeriaWeight(id, a) };
+  }
   if (id === 'HIST_XX_GOLD_COAST' || id === 'HIST_XX_TOGO') return { region: 'GHA', weight: a };
   if (id === 'HIST_XX_SIERRA_LEONE') return { region: 'SLE', weight: a };
   if (id === 'HIST_XX_GAMBIA_THE') return { region: 'GMB', weight: a };
   if (id === 'HIST_XX_LIBERIA') return { region: 'LBR', weight: a };
-  if (['SN', 'ML', 'MR', 'GN', 'CI', 'BF', 'NE', 'BJ'].includes(cntr) || id === 'HIST_XX_GUINEA_BISSAU') {
+  if (
+    ['SN', 'ML', 'MR', 'GN', 'CI', 'BF', 'NE', 'BJ'].includes(cntr) ||
+    id === 'HIST_XX_GUINEA_BISSAU' ||
+    id === 'HIST_XX_GUINEA_BISSAU_PAIGC'
+  ) {
     return { region: 'F_AOF', weight: a };
   }
   if (['TD', 'CF', 'CM', 'CG', 'GA'].includes(cntr)) return { region: 'F_AEF', weight: a };
@@ -952,7 +1014,9 @@ export function classifyFeatureDemographics(
   if (id === 'HIST_XX_NICARAGUA') return { region: 'NIC', weight: a };
   if (id === 'HIST_XX_COSTA_RICA') return { region: 'CRI', weight: a };
   if (id === 'HIST_XX_PANAMA') return { region: 'PAN', weight: a };
-  if (id === 'HIST_XX_CUBA') return { region: 'CUB', weight: a };
+  if (id === 'HIST_XX_CUBA' || cntr === 'CU' || cntr === 'CUB' || p.REGION_KIND === 'CUBA_PROVINCE' || /^CU\d{2}$/.test(id)) {
+    return { region: 'CUB', weight: a };
+  }
   if (id === 'HIST_XX_DOMINICAN_REPUBLIC') return { region: 'DOM', weight: a };
   if (id === 'HIST_XX_HAITI') return { region: 'HAI', weight: a };
   if (BRITISH_CARIB_PREFIXES.some((p_) => id.startsWith(p_))) return { region: 'UK_CARIBBEAN', weight: a };

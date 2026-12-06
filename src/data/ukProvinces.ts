@@ -7163,6 +7163,26 @@ export const UK_PROVINCES_META: Record<string, UKProvinceInfo> = {
   },
 };
 
+let _ukValuesCache: UKProvinceInfo[] | null = null;
+let _ukExactNormMap: Map<string, UKProvinceInfo> | null = null;
+const _ukMetaResolveCache = new Map<string, UKProvinceInfo | null>();
+
+function getUkLookupTables() {
+  if (!_ukValuesCache || !_ukExactNormMap) {
+    _ukValuesCache = Object.values(UK_PROVINCES_META);
+    const exact = new Map<string, UKProvinceInfo>();
+    for (const item of _ukValuesCache) {
+      const nl = item.nuts.toLowerCase();
+      if (!exact.has(nl)) exact.set(nl, item);
+      for (const k of item.keys) {
+        if (!exact.has(k)) exact.set(k, item);
+      }
+    }
+    _ukExactNormMap = exact;
+  }
+  return { values: _ukValuesCache, exact: _ukExactNormMap };
+}
+
 /**
  * Risolve una provincia/distretto del Regno Unito o Crown Dependency per uno specifico timeline step.
  */
@@ -7172,28 +7192,75 @@ export function resolveUKProvince(
   rawName?: string
 ): ResolvedTerritory | null {
   const cleanId = String(idOrKey || "").trim().toUpperCase();
-  let meta = UK_PROVINCES_META[cleanId];
+  let meta: UKProvinceInfo | null | undefined = UK_PROVINCES_META[cleanId];
 
   if (!meta) {
     const rawClean = String(rawName || idOrKey || "").trim();
     const norm = rawClean.toLowerCase().replace(/[^a-z0-9]/g, "_");
-    for (const item of Object.values(UK_PROVINCES_META)) {
-      if (item.nuts.toLowerCase() === norm || item.keys.includes(norm)) {
-        meta = item;
-        break;
-      }
-    }
-    if (!meta) {
-      for (const item of Object.values(UK_PROVINCES_META)) {
-        if (item.keys.some(k => norm === k || (k.length >= 4 && norm.includes(k)))) {
-          meta = item;
-          break;
+    const cached = _ukMetaResolveCache.get(norm);
+    if (cached !== undefined) {
+      meta = cached;
+    } else {
+      const { values, exact } = getUkLookupTables();
+      meta = exact.get(norm) || null;
+      if (!meta) {
+        for (const item of values) {
+          if (item.keys.some(k => norm === k || (k.length >= 4 && norm.includes(k)))) {
+            meta = item;
+            break;
+          }
         }
       }
+      if (_ukMetaResolveCache.size > 8000) _ukMetaResolveCache.clear();
+      _ukMetaResolveCache.set(norm, meta);
     }
   }
 
   if (!meta) return null;
+
+  if (s >= 50 && meta.country === 'Northern Ireland') {
+    const isDerry = meta.nuts === 'UKN0A';
+    const isBelfast = meta.nuts === 'UKN06';
+    const niName = isDerry
+      ? `${meta.name} (Derry — Post-Sunningdale 9 Dic 1973 · Direct Rule fino al 1° Gen 1974 · UK CEE)`
+      : isBelfast
+      ? `${meta.name} (Irlanda del Nord — Accordo di Sunningdale 9 Dic 1973 · Power-Sharing dal 1° Gen 1974)`
+      : `${meta.name} (Irlanda del Nord — Accordo di Sunningdale 9 Dic 1973 · CEE a Nove)`;
+    const niNote = isDerry
+      ? "9 – 31 Dicembre 1973 (Derry / Londonderry — Accordo di Sunningdale): dopo i colloqui di Sunningdale tra governi britannico, irlandese e partiti nordirlandesi (9 dicembre 1973) e la svolta CEE (1° gen 1973), resta attiva la vigilanza militare britannica mentre il nuovo Esecutivo power-sharing entrerà in carica il 1° gennaio 1974."
+      : isBelfast
+      ? "9 – 31 Dicembre 1973 (Belfast — Accordo di Sunningdale): il 9 dicembre 1973 Regno Unito (PM Edward Heath), Repubblica d'Irlanda (Taoiseach Liam Cosgrave) e i partiti moderati di Stormont (UUP di Brian Faulkner, SDLP di Gerry Fitt, Alliance) firmano l'Accordo di Sunningdale per un Esecutivo condiviso unionista-nazionalista e il Council of Ireland (operativo dal 1° gennaio 1974)."
+      : "1° Gennaio & 9 Dicembre 1973 (Irlanda del Nord — Regno Unito nella CEE & Accordo di Sunningdale): insieme a tutta la Gran Bretagna e alla Repubblica d'Irlanda, l'Irlanda del Nord entra nella CEE il 1° gennaio 1973; il 9 dicembre l'Accordo di Sunningdale delinea il ritorno a un governo devoluto bi-comunitario (operativo dal gen 1974).";
+    return makeResult(
+      'UK',
+      niName,
+      niNote,
+      'Alleati',
+      'United Kingdom — Northern Ireland (Sunningdale Agreement 9 Dec 1973 · EEC Member 1 Jan 1973)'
+    );
+  }
+
+  if (s >= 49 && meta.country === 'Northern Ireland') {
+    const isDerry = meta.nuts === 'UKN0A';
+    const isBelfast = meta.nuts === 'UKN06';
+    const niName = isDerry
+      ? `${meta.name} (Derry — Bloody Sunday 30 Gen & Operazione Motorman 31 Lug 1972 · Direct Rule UK)`
+      : isBelfast
+      ? `${meta.name} (Irlanda del Nord — Sospensione Stormont & Governo Diretto UK 30 Mar 1972 · Bloody Friday)`
+      : `${meta.name} (Irlanda del Nord — Governo Diretto da Westminster · Segretario William Whitelaw 1972)`;
+    const niNote = isDerry
+      ? "30 Gennaio – 31 Luglio / 31 Dicembre 1972 (Derry / Londonderry — Bloody Sunday & Operazione Motorman): il 30 gennaio 1972 paracadutisti britannici aprono il fuoco a Bogside causando 14 vittime civili (Bloody Sunday). Dopo la sospensione del Parlamento di Stormont (30 mar), il 31 luglio l'Esercito Britannico lancia l'Operazione Motorman smantellando le Free Derry No-Go Areas sotto Governo Diretto da Westminster."
+      : isBelfast
+      ? "30 Marzo – 31 Dicembre 1972 (Belfast — Governo Diretto Britannico / Direct Rule): il Parlamento nordirlandese di Stormont viene sospeso dal governo conservatore di Edward Heath (Northern Ireland Temporary Provisions Act, 30 marzo 1972); Londra assume l'amministrazione diretta tramite il primo Segretario di Stato William Whitelaw (Bloody Friday il 21 luglio e Operazione Motorman il 31 luglio). La co-bandiera autonoma di Stormont cessa di avere effetto."
+      : "30 Marzo – 31 Dicembre 1972 (Irlanda del Nord — Governo Diretto UK): con la sospensione del Parlamento e del governo unionista di Stormont (30 marzo 1972), l'Irlanda del Nord passa interamente sotto Governo Diretto del Parlamento e del Governo di Londra tramite il Northern Ireland Office (William Whitelaw).";
+    return makeResult(
+      'UK',
+      niName,
+      niNote,
+      'Alleati',
+      'United Kingdom — Northern Ireland Direct Rule (Secretary of State William Whitelaw · Stormont Suspended 30 Mar 1972)'
+    );
+  }
 
   const ext = resolveUKExtendedStep(meta, s);
   if (ext) return ext;

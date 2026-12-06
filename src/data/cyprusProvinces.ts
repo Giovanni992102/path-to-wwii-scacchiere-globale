@@ -490,7 +490,7 @@ export function isCyprusProvince(id: string): boolean {
   );
 }
 
-export function getCyprusStep32Dossier(cleanId: string, fallbackName?: string): {
+export function getCyprusStep32Dossier(cleanId: string, fallbackName?: string, step: number = 32): {
   name: string;
   adminTitle: string;
   note: string;
@@ -499,6 +499,77 @@ export function getCyprusStep32Dossier(cleanId: string, fallbackName?: string): 
   const dossier = CYPRUS_PROVINCES_META[up];
   const baseName = dossier?.districtName || dossier?.modernName || fallbackName || (up === 'CY000' ? 'Cyprus' : up);
   const isMilEnclave = up === 'UK_AKROTIRI' || up === 'UK_DHEKELIA';
+  if (step >= 44) {
+    if (isMilEnclave) {
+      return {
+        name: `${baseName} (Sovereign Base Areas Britanniche — Accordo 1960 · Basi RAF/UNFICYP · Dic 1967)`,
+        adminTitle: 'British Sovereign Base Areas of Akrotiri and Dhekelia (Sovranità UK · Supporto UNFICYP · Dic 1967)',
+        note: `31 Dicembre 1967 (Akrotiri e Dhekelia — Regno Unito): le due basi sovrane britanniche restano sotto piena sovranità UK mentre l'isola attraversa la crisi di Kophinou (15 nov) e la nascita dell'Amministrazione Provvisoria Turco-Cipriota (28 dic).`,
+      };
+    }
+    const isTurkishEnclave = up === 'CY_NICOSIA_N' || up === 'CY_KYRENIA' || up === 'CY_FAMAGUSTA_N';
+    const enclave1967 =
+      up === 'CY_UN_BUFFER'
+        ? 'Linea Verde di Nicosia presidiata dai caschi blu UNFICYP tra la Repubblica di Cipro e le enclavi turco-cipriote.'
+        : isTurkishEnclave
+        ? "Enclave turco-cipriota formalizzata il 28 dicembre 1967 sotto l'Amministrazione Provvisoria Turco-Cipriota (Fazıl Küçük / Rauf Denktaş) dopo gli scontri di Kophinou (15 nov) e il ritiro forzato delle truppe greche di Grivas."
+        : "Territorio sotto governo della Repubblica di Cipro (Pres. Arcivescovo Makarios III); dopo la crisi di Kophinou (15 nov 1967), la giunta di Atene ritira la divisione greca e il 28 dicembre i turco-ciprioti formalizzano l'Amministrazione Provvisoria nelle enclavi.";
+    return {
+      name: isTurkishEnclave
+        ? `${baseName} — Repubblica di Cipro · Amministrazione Provvisoria Turco-Cipriota (28 Dic 1967)`
+        : `${baseName} — Repubblica di Cipro (Crisi Kophinou Nov · Amm. Provv. Turco-Cipriota 28 Dic 1967)`,
+      adminTitle: isTurkishEnclave
+        ? 'Repubblica di Cipro (De Jure) · Enclavi Amministrazione Provvisoria Turco-Cipriota (28 Dic 1967 · UNFICYP)'
+        : 'Repubblica di Cipro — Presidente Arcivescovo Makarios III (Post-Kophinou · UNFICYP · Dic 1967)',
+      note: `28–31 Dicembre 1967 (Cipro — ${baseName}): ${enclave1967}`,
+    };
+  }
+  if (step >= 41) {
+    if (isMilEnclave) {
+      return {
+        name: `${baseName} (Sovereign Base Areas Britanniche — Accordo Istitutivo 1960 · Basi RAF/UNFICYP 1964)`,
+        adminTitle: 'British Sovereign Base Areas of Akrotiri and Dhekelia (Sovranità UK — Supporto Logistico UNFICYP 1964)',
+        note: `31 Dicembre 1964 (Akrotiri e Dhekelia — Regno Unito): le due enclavi militari sovrane restano sotto piena sovranità britannica (` + "'UK'" + `), fungendo da snodo logistico per le truppe britanniche e la forza ONU UNFICYP dispiegata sull'isola dal marzo 1964.`,
+      };
+    }
+    const enclaveNote =
+      up === 'CY_UN_BUFFER'
+        ? 'Zona Cuscinetto & Linea Verde di Nicosia (tracciata a fine 1963 / presidiata dai caschi blu ONU UNFICYP dal marzo 1964 per separare i quartieri greco-ciprioti da quelli turco-ciprioti).'
+        : up === 'CY_NICOSIA_N'
+        ? 'Include l’enclave armata turco-cipriota di Nicosia Nord / Gönyeli-Boğaz lungo la direttrice verso Kyrenia, presidiata dalla TMT con separazione lungo la Linea Verde UNFICYP.'
+        : up === 'CY_KYRENIA'
+        ? 'Comprende l’enclave strategica turco-cipriota del Castello di Sant’Ilarione e del passo di Aghirda/Boğaz sui monti Pentadaktylos.'
+        : up === 'CY_NICOSIA_S' || up === 'CY_PAPHOS'
+        ? 'Nel settore occidentale si trovano le enclavi fortificate turco-cipriote di Kokkina (Erenköy — bombardata dall’aviazione turca nell’agosto 1964 durante la crisi militare) e di Lefka.'
+        : 'Nel settore sorgono enclavi urbane turco-cipriote protette dalle forze UNFICYP (quartieri di Famagosta/Larnaca/Limassol) sotto la cornice giuridica della Repubblica di Cipro.';
+    return {
+      name: `${baseName} — Repubblica di Cipro (Crisi 1964 · Linea Verde UNFICYP & Enclavi Armate Turco-Cipriote)`,
+      adminTitle: 'Repubblica di Cipro (Pres. Makarios III · Missione ONU UNFICYP Mar 1964 · Enclavi Armate Turco-Cipriote)',
+      note: `31 Dicembre 1964 (Repubblica di Cipro — Crisi Intercomunitaria & Enclavi): dopo gli scontri del dicembre 1963 ("Natale di Sangue"), il Consiglio di Sicurezza ONU istituisce la missione UNFICYP (Ris. 186, 4 marzo 1964) lungo la Linea Verde. ${enclaveNote}`,
+    };
+  }
+  if (step >= 37) {
+    return {
+      name: isMilEnclave
+        ? `${baseName} (Sovereign Base Areas di Akrotiri e Dhekelia — Sovranità Britannica Trattato 16 Ago 1960)`
+        : `${baseName} — Repubblica di Cipro (Indipendenza 16 Agosto 1960 · Pres. Arcivescovo Makarios III)`,
+      adminTitle: isMilEnclave
+        ? 'British Sovereign Base Areas of Akrotiri and Dhekelia (Treaty of Establishment 16 Aug 1960 — UK)'
+        : 'Repubblica di Cipro (Kypros / Kıbrıs) — Pres. Makarios III · V.P. Fazıl Küçük (ONU 20 Set 1960)',
+      note: isMilEnclave
+        ? `16 Agosto – 31 Dicembre 1960 (Sovereign Base Areas of Akrotiri and Dhekelia — Impero Britannico): in forza del Trattato di Istituzione del 16 agosto 1960 che sancisce l'indipendenza della Repubblica di Cipro, il Regno Unito mantiene la piena sovranità territoriale sulle enclavi militari strategiche di Akrotiri e Dhekelia nel Mediterraneo orientale (RAF Akrotiri).`
+        : `16 Agosto – 31 Dicembre 1960 (Repubblica di Cipro Sovrana): in attuazione degli Accordi di Zurigo e Londra, il 16 agosto 1960 cessa la Colonia della Corona britannica e nasce la Repubblica di Cipro indipendente con capitale Nicosia (Presidente Arcivescovo greco-cipriota Makarios III, Vicepresidente turco-cipriota Fazıl Küçük, Trattato di Garanzia di Regno Unito, Grecia e Turchia; 99°/85° gruppo ONU il 20 settembre 1960; bandiera CYP_1960 con sagoma color rame e ramoscelli d'ulivo disegnata da İsmet Güney). Le basi di Akrotiri e Dhekelia restano sotto sovranità britannica.`,
+    };
+  }
+  if (step >= 36) {
+    return {
+      name: isMilEnclave
+        ? `${baseName} (Basi Sovrane Britanniche di Cipro — Accordi di Zurigo/Londra 19 Feb 1959)`
+        : `${baseName} — Colonia della Corona di Cipro in Transizione all'Indipendenza (Accordi Zurigo/Londra 19 Feb · Makarios III 13 Dic 1959)`,
+      adminTitle: "Crown Colony of Cyprus (Transizione all'Indipendenza 16 Ago 1960 · Accordi Zurigo-Londra 19 Feb · Pres. Eletto Makarios III 13 Dic 1959)",
+      note: `19 Febbraio – 31 Dicembre 1959 (Cipro Britannica in Transizione all'Indipendenza): il 19 febbraio 1959 Regno Unito, Grecia, Turchia e i rappresentanti greco-ciprioti (Arcivescovo Makarios III) e turco-ciprioti (Fazıl Küçük) firmano gli Accordi di Zurigo e Londra per la futura Repubblica di Cipro. Cessa la guerriglia dell'EOKA (tregua di marzo 1959), viene formalmente revocato lo Stato d'Emergenza il 4 dicembre e il 13 dicembre 1959 Makarios III viene eletto primo Presidente (al 31 dic 1959 Cipro resta tuttavia ancora Colonia della Corona britannica in transizione fino all'indipendenza del 16 agosto 1960; Blue Ensign CYP_1922).`,
+    };
+  }
   return {
     name: isMilEnclave
       ? `${baseName} (British Military Enclave in Cyprus — Stato d'Emergenza EOKA 26 Nov 1955)`
@@ -515,8 +586,17 @@ export function resolveCyprusProvince(ft: any, s: number): ResolvedTerritory {
 
   const fac: FactionType = s >= 4 ? 'Alleati' : 'Neutrale';
 
+  if (s >= 37) {
+    const info = getCyprusStep32Dossier(cleanId, p.NAME || p.shapeName, s);
+    const upId = cleanId.toUpperCase().trim();
+    const isMilEnclave = upId === 'UK_AKROTIRI' || upId === 'UK_DHEKELIA';
+    return isMilEnclave
+      ? makeResult('UK', info.name, info.note, 'Alleati', info.adminTitle)
+      : makeResult('CYP', info.name, info.note, 'Neutrale', info.adminTitle);
+  }
+
   if (s >= 32) {
-    const info = getCyprusStep32Dossier(cleanId, p.NAME || p.shapeName);
+    const info = getCyprusStep32Dossier(cleanId, p.NAME || p.shapeName, s);
     return makeResult('UK', info.name, info.note, fac, info.adminTitle);
   }
 

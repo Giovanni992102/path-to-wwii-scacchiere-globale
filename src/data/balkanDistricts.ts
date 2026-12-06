@@ -4405,6 +4405,18 @@ export function resolveBalkansToponym(
   const step = yearStep !== undefined ? yearStep : 0;
   const cleanId = String(id || '').trim();
 
+  // Esclusione esplicita delle province storiche di Bessarabia/Budjak (es. Cetatea Albă ≠ Alba Iulia)
+  if (
+    cleanId.toUpperCase().startsWith('ROM_BES_') ||
+    normKey.includes('cetatea_alba') ||
+    normKey.includes('cetatea alba') ||
+    normKey.includes('ismail') ||
+    normKey.includes('lapusna') ||
+    normKey.includes('chisinau')
+  ) {
+    return null;
+  }
+
   // 1. Ricerca diretta per codice univoco NUTS-3
   let found = BALKAN_DISTRICTS_CATALOG.find(
     (d) => d.nuts === cleanId || cleanId.startsWith(d.nuts)
@@ -4510,6 +4522,14 @@ export function resolveBalkansToponym(
 
     // JUGOSLAVIA (RS, ME, MK, XK, BA, HR, SI)
     if (d.country === 'BA') {
+      if (step >= 40) {
+        return {
+          name: `${d.capitalOrChefLieu} (Repubblica Socialista di Bosnia ed Erzegovina — SFRJ)`,
+          adminTitle: 'Repubblica Socialista Federativa di Jugoslavia (SFRJ) — Socijalistička Republika Bosna i Hercegovina (SRBiH)',
+          note: 'Costituzione del 7 aprile 1963: la Bosnia ed Erzegovina (capitale Sarajevo) è repubblica costituente della Repubblica Socialista Federativa di Jugoslavia (SFRJ · Pres. Josip Broz Tito).',
+          owner: 'DFJ',
+        };
+      }
       if (step >= 19) {
         return {
           name: `${d.capitalOrChefLieu} (Repubblica Popolare di Bosnia ed Erzegovina — FNRJ)`,
@@ -4529,9 +4549,18 @@ export function resolveBalkansToponym(
     }
 
     if (d.country === 'RS') {
+      const serbCityLabel = d.nuts === 'RS126' && step >= 19 ? 'Zrenjanin' : d.capitalOrChefLieu;
+      if (step >= 40) {
+        return {
+          name: d.nuts === 'RS110' ? 'Beograd / Belgrado (Capitale della SFRJ — Pres. Josip Broz Tito)' : `${serbCityLabel} (Repubblica Socialista di Serbia — SFRJ)`,
+          adminTitle: 'Repubblica Socialista Federativa di Jugoslavia (SFRJ) — Socijalistička Republika Srbija (SRS)',
+          note: 'Costituzione del 7 aprile 1963: la Repubblica Socialista di Serbia (capitale federale Belgrado) comprende le province autonome della Voivodina (SAPV) e del Kosovo nell\'ambito della SFRJ.',
+          owner: 'DFJ',
+        };
+      }
       if (step >= 19) {
         return {
-          name: d.nuts === 'RS110' ? 'Beograd (Capitale della FNRJ — Maresciallo Tito)' : `${d.capitalOrChefLieu} (Repubblica Popolare di Serbia — FNRJ)`,
+          name: d.nuts === 'RS110' ? 'Beograd (Capitale della FNRJ — Maresciallo Tito)' : `${serbCityLabel} (Repubblica Popolare di Serbia — FNRJ)`,
           adminTitle: 'Repubblica Federativa Popolare di Jugoslavia — Narodna Republika Srbija (NRS)',
           note: 'Settembre 1947: la Repubblica Popolare di Serbia (NRS) con capitale federale Belgrado comprende la Voivodina e la Regione Autonoma di Kosovo e Metochia nel quadro della FNRJ.',
           owner: 'DFJ',
@@ -4562,6 +4591,14 @@ export function resolveBalkansToponym(
     }
 
     if (d.country === 'SI') {
+      if (step >= 40) {
+        return {
+          name: `${d.capitalOrChefLieu} (Repubblica Socialista di Slovenia — SFRJ)`,
+          adminTitle: 'Repubblica Socialista Federativa di Jugoslavia (SFRJ) — Socijalistička Republika Slovenija (SRS)',
+          note: 'Costituzione del 7 aprile 1963: la Slovenia (capitale Lubiana) è repubblica costituente della Repubblica Socialista Federativa di Jugoslavia (SFRJ).',
+          owner: 'DFJ',
+        };
+      }
       if (step >= 19) {
         return {
           name: `${d.capitalOrChefLieu} (Repubblica Popolare di Slovenia — FNRJ)`,
@@ -4589,6 +4626,14 @@ export function resolveBalkansToponym(
     }
 
     if (d.country === 'ME') {
+      if (step >= 40) {
+        return {
+          name: `${d.capitalOrChefLieu} (Repubblica Socialista del Montenegro — SFRJ)`,
+          adminTitle: 'Repubblica Socialista Federativa di Jugoslavia (SFRJ) — Socijalistička Republika Crna Gora (SRCG)',
+          note: 'Costituzione del 7 aprile 1963: la Repubblica Socialista del Montenegro (capitale Titograd / Podgorica) nella Repubblica Socialista Federativa di Jugoslavia (SFRJ).',
+          owner: 'DFJ',
+        };
+      }
       if (step >= 19) {
         return {
           name: `${d.capitalOrChefLieu} (Repubblica Popolare del Montenegro — FNRJ)`,
@@ -4606,6 +4651,14 @@ export function resolveBalkansToponym(
     }
 
     if (d.country === 'MK') {
+      if (step >= 40) {
+        return {
+          name: `${d.capitalOrChefLieu} (Repubblica Socialista di Macedonia — SFRJ)`,
+          adminTitle: 'Repubblica Socialista Federativa di Jugoslavia (SFRJ) — Socijalistička Republika Makedonija (SRM)',
+          note: 'Costituzione del 7 aprile 1963: la Repubblica Socialista di Macedonia (capitale Skopje) nella Repubblica Socialista Federativa di Jugoslavia (SFRJ).',
+          owner: 'DFJ',
+        };
+      }
       if (step >= 19) {
         return {
           name: `${d.capitalOrChefLieu} (Repubblica Popolare di Macedonia — FNRJ)`,
@@ -4623,6 +4676,20 @@ export function resolveBalkansToponym(
     }
 
     if (d.country === 'XK') {
+      if (step >= 40) {
+        return {
+          name: step >= 45
+            ? `${d.capitalOrChefLieu} (Provincia Socialista Autonoma del Kosovo — SRS / SFRJ)`
+            : `${d.capitalOrChefLieu} (Provincia Autonoma di Kosovo e Metochia — SRS / SFRJ)`,
+          adminTitle: step >= 45
+            ? 'Repubblica Socialista Federativa di Jugoslavia (SFRJ) — Socijalistička Autonomna Pokrajina Kosovo (SAP Kosovo)'
+            : 'Repubblica Socialista Federativa di Jugoslavia (SFRJ) — Autonomna Pokrajina Kosovo i Metohija (APKM)',
+          note: step >= 45
+            ? 'Emendamenti costituzionali del novembre 1968: la provincia assume la denominazione di Provincia Socialista Autonoma del Kosovo (SAP Kosovo) nella RS di Serbia / SFRJ.'
+            : 'Costituzione del 7 aprile 1963: il Kosovo e Metochia è elevato a Provincia Autonoma (APKM) nella Repubblica Socialista di Serbia / SFRJ.',
+          owner: 'DFJ',
+        };
+      }
       if (step >= 19) {
         return {
           name: `${d.capitalOrChefLieu} (Regione Autonoma di Kosovo e Metochia — NRS / FNRJ)`,
@@ -4640,6 +4707,22 @@ export function resolveBalkansToponym(
     }
 
     if (d.country === 'HR') {
+      if (step >= 40) {
+        if (d.nuts === 'HR036') {
+          return {
+            name: 'Pola / Pula (Repubblica Socialista di Croazia — SFRJ)',
+            adminTitle: 'Repubblica Socialista Federativa di Jugoslavia (SFRJ) — Socijalistička Republika Hrvatska (Kotar Pula)',
+            note: 'Costituzione del 7 aprile 1963: Pola e l\'Istria croata appartengono alla Repubblica Socialista di Croazia nella Repubblica Socialista Federativa di Jugoslavia (SFRJ).',
+            owner: 'DFJ',
+          };
+        }
+        return {
+          name: `${d.capitalOrChefLieu} (Repubblica Socialista di Croazia — SFRJ)`,
+          adminTitle: 'Repubblica Socialista Federativa di Jugoslavia (SFRJ) — Socijalistička Republika Hrvatska (SRH)',
+          note: 'Costituzione del 7 aprile 1963: la Repubblica Socialista di Croazia (capitale Zagabria) è repubblica costituente della Repubblica Socialista Federativa di Jugoslavia (SFRJ).',
+          owner: 'DFJ',
+        };
+      }
       if (step >= 19) {
         if (d.nuts === 'HR036') {
           return {

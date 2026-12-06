@@ -4748,6 +4748,22 @@ for (const [k, meta] of Object.entries(FRENCH_INDOCHINA_PROVINCES_META)) {
   };
 }
 
+function getIndochinaLocalName(meta?: FrenchIndochinaProvinceInfo, fallback = ''): string {
+
+  const raw = meta?.historicalName || fallback;
+
+  return raw.replace(
+
+    /^(?:Protectorat du Cambodge|Protectorat du Laos|Protectorat du Tonkin|Protectorat de l'Annam|Colonie de la Cochinchine)\s*—\s*/i,
+
+    ''
+
+  );
+
+}
+
+
+
 export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerritory {
   if (s >= 9 && s < 19) {
     const p = ft.properties || {};
@@ -4819,10 +4835,82 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
     const isLaos = meta?.cntrCode === 'LA' || rawId.startsWith('LA') || cleanId.startsWith('LA');
 
     if (isCambodia) {
+      if (s >= 50) {
+        const upCam = cleanId.toUpperCase();
+        // Al 31 Dic 1973 (post-stop bombardamenti USA 15 ago 1973), i Khmer Rossi/GRUNK controllano ~75-80% delle campagne cambogiane;
+        // la Repubblica Khmer (Lon Nol) presidia la sacca assediata di Phnom Penh, Kandal, Battambang, Kampong Cham città e porto di Kampong Som.
+        const CAM_1973_ENCLAVES = new Set(['KH12', 'KH8', 'KH2', 'KH3', 'KH18']);
+        const isCamEnclave = CAM_1973_ENCLAVES.has(upCam);
+        if (!isCamEnclave) {
+          return makeResult(
+            'GRUNK',
+            `${getIndochinaLocalName(meta, 'Cambodge')} (Zone Liberate GRUNK / Khmer Rossi · ~75–80% Territorio Rurale, Dic 1973)`,
+            `15 Agosto – 31 Dicembre 1973 (${meta ? meta.name : upCam} — Controllo GRUNK / Khmer Rossi): dopo la cessazione dei bombardamenti aerei americani imposta dal Congresso USA il 15 agosto 1973, le forze dei Khmer Rossi e del GRUNK consolidano il controllo su circa il 75–80% del territorio rurale cambogiano isolando le guarnigioni urbane di Lon Nol.`,
+            'Comintern',
+            `GRUNK / Khmer Rossi — Zone Liberate Rurali (${meta ? meta.name : upCam} · Post-Stop Bomb. USA 15 Ago 1973)`
+          );
+        }
+        const camRepName = getIndochinaLocalName(meta, 'Cambodge').replace(/^Capitale Royale de /i, 'Capitale de ');
+        return makeResult(
+          'CAM',
+          `${camRepName} (Repubblica Khmer — Sacca Urbana Lon Nol · Fine Bombardamenti USA 15 Ago 1973)`,
+          `15 Agosto – 31 Dicembre 1973 (Repubblica Khmer — Enclave Urbana/Mekong): privata dell'appoggio aereo USA dal 15 agosto 1973, la Repubblica Khmer del Maresciallo Lon Nol (CAM_1970) mantiene Phnom Penh, il corridoio del Mekong/Battambang e il porto di Kampong Som circondata dai Khmer Rossi.`,
+          'Alleati',
+          `République khmère — Pres. Mar. Lon Nol (${meta ? meta.name : upCam} · Sacca Assediata Dic 1973 · CAM_1970)`
+        );
+      }
+      if (s >= 47) {
+        const upCam = cleanId.toUpperCase();
+        // Province nord-orientali e centro-settentrionali sotto controllo stabile GRUNK / Khmer Rossi & NVA al 31 Dic 1970
+        const GRUNK_1970_IDS = new Set([
+          'KH16', // Ratanakiri
+          'KH11', // Mondulkiri
+          'KH19', // Stung Treng
+          'KH10', // Kratié
+          'KH13', // Preah Vihear
+          'KH22', // Oddar Meanchey
+          'KH6',  // Kampong Thom (entroterra)
+          'KH17', // Siem Reap (Angkor Wat occupata giugno 1970)
+          'KH25', // Tboung Khmum (est Mekong / piantagioni Chup-Memot)
+        ]);
+        const isGrunk = GRUNK_1970_IDS.has(upCam);
+        if (isGrunk) {
+          const isAngkor = upCam === 'KH17';
+          return makeResult(
+            'GRUNK',
+            `${getIndochinaLocalName(meta, 'Cambodge')} (Controllo GRUNK / Khmer Rossi & NVA · ${isAngkor ? 'Angkor Wat Giugno 1970' : 'Campagna X 1970'})`,
+            isAngkor
+              ? "Giugno – 31 Dicembre 1970 (Siem Reap / Angkor Wat — Forze Comuniste GRUNK & NVA): dopo il colpo di Stato di Lon Nol (18 marzo) e la nascita a Pechino della coalizione GRUNK guidata da Norodom Sihanouk con i Khmer Rossi, l'offensiva nordvietnamita Campagna X conquista il nord-est e l'entroterra di Siem Reap incluse le rovine di Angkor Wat (giugno 1970, bandiera reale `GRUNK_1970` in opposizione alla Repubblica Khmer)."
+              : "Marzo – 31 Dicembre 1970 (Nord-Est Cambogia — Controllo Stabile GRUNK / Khmer Rossi & NVA): all'indomani della deposizione di Sihanouk (18 marzo 1970) e dell'alleanza GRUNK/FUNK con i Khmer Rossi, le divisioni dell'Esercito Nordvietnamita (NVA) e la guerriglia khmer rossa conquistano nella Campagna X l'intero terzo nord-orientale della Cambogia (`Ratanakiri`, `Mondulkiri`, `Stung Treng`, `Kratié`, `Preah Vihear`, `Oddar Meanchey` ed entroterra di `Kampong Thom`–`Siem Reap`), recando il supporto logistico lungo il Mekong nonostante i bombardamenti USA.",
+            'Comintern',
+            `GRUNK / Khmer Rossi & NVA (${meta ? meta.name : upCam} · Campagna X 1970)`
+          );
+        }
+        const isIncursionZone = upCam === 'KH20' || upCam === 'KH3';
+        const camRepName = getIndochinaLocalName(meta, 'Cambodge').replace(/^Capitale Royale de /i, 'Capitale de ');
+        return makeResult(
+          'CAM',
+          `${camRepName} (Repubblica Khmer — Proclamata 9 Ott 1970 · Gov. Lon Nol · ` + (isIncursionZone ? 'Incursione USA/ARVN Apr–Lug)' : 'CAM_1970)'),
+          isIncursionZone
+            ? "18 Marzo / 9 Ottobre – 31 Dicembre 1970 (Repubblica Khmer — Capoluoghi Mekong & Confine Orientale): dopo il colpo di Stato di Lon Nol e Sirik Matak contro Sihanouk (18 marzo) e la proclamazione della Repubblica Khmer (9 ottobre, `CAM_1970`), forze USA e sudvietnamite ARVN conducono tra il 29 aprile e il 22 luglio l'Incursione in Cambogia contro i santuari NVA nel 'Becco di Pappagallo' (`Svay Rieng`) e nell''Amo da Pesca' (`Kampong Cham`) prima di ritirarsi entro luglio; le FANK di Lon Nol presidiano il capoluogo isolato lungo le vie fluviali del Mekong."
+            : "18 Marzo / 9 Ottobre – 31 Dicembre 1970 (Repubblica Khmer — Governo Lon Nol): il 18 marzo 1970 Lon Nol e Sisowath Sirik Matak depongono il Principe Norodom Sihanouk, e il 9 ottobre 1970 aboliscono la monarchia proclamando la Repubblica Khmer (République khmère, PM Lon Nol, Capo di Stato Cheng Heng, nuova bandiera blu con cantone rosso Angkor Wat e 3 stelle `CAM_1970`). Al 31 dicembre 1970 il governo controlla Phnom Penh, il bacino del Tonlé Sap, il sud-ovest e la fascia costiera mentre il Nord-Est è in mano a GRUNK/Khmer Rossi e NVA.",
+          'Alleati',
+          `République khmère — PM Gen. Lon Nol · Capo di Stato Cheng Heng (${meta ? meta.name : upCam} · 9 Ott 1970 · CAM_1970)`
+        );
+      }
+      if (s >= 46) {
+        return makeResult(
+          'CAM',
+          `${getIndochinaLocalName(meta, 'Cambodge')} (Regno di Cambogia Neutrale — Operazione Menu USA & Norodom Sihanouk, Dic 1969)`,
+          "18 Marzo – 31 Dicembre 1969 (Regno di Cambogia — Principe Norodom Sihanouk): nonostante l'avvio segreto dei bombardamenti B-52 statunitensi (*Operation Menu*) lungo i santuari NVA/VC confinari orientali dal marzo 1969 e le tensioni con la destra di Lon Nol (nominato Premier ad agosto), al 31 dicembre 1969 la Cambogia resta ancora il Regno neutrale retto dal Capo di Stato Principe Norodom Sihanouk (il golpe di Lon Nol avverrà solo il 18 marzo 1970).",
+          'Neutrale',
+          'Regno di Cambogia (Capo di Stato Principe Norodom Sihanouk · PM Lon Nol · Pre-Golpe 18 Mar 1970)'
+        );
+      }
       if (s >= 32) {
         return makeResult(
           'CAM',
-          `${meta ? meta.historicalName : 'Cambodge'} (Regno di Cambogia — Governo Sangkum del Principe Sihanouk & Ammissione ONU 14 Dic 1955)`,
+          `${getIndochinaLocalName(meta, 'Cambodge')} (Regno di Cambogia — Governo Sangkum del Principe Sihanouk & Ammissione ONU 14 Dic 1955)`,
           "31 Dicembre 1955 (100% Regno di Cambogia Sovrano e Indipendente): dopo l'abdicazione del 2 marzo 1955 in favore del padre Re Norodom Suramarit, il Principe Norodom Sihanouk vince le elezioni di settembre con il movimento Sangkum Reastr Niyum, aderisce ai principi di neutralità di Bandung ed entra all'ONU il 14 dicembre 1955.",
           'Alleati',
           'Regno di Cambogia (Re Norodom Suramarit · PM Principe Norodom Sihanouk · Membro ONU 14 Dic 1955)'
@@ -4831,7 +4919,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
       if (s >= 31) {
         return makeResult(
           'CAM',
-          `${meta ? meta.historicalName : 'Cambodge'} (Regno di Cambogia — Sovranità Unitaria Consolidata Post-Ginevra, 1954)`,
+          `${getIndochinaLocalName(meta, 'Cambodge')} (Regno di Cambogia — Sovranità Unitaria Consolidata Post-Ginevra, 1954)`,
           "31 Dicembre 1954 (100% Regno di Cambogia Unitario e Sovrano): con gli Accordi di Ginevra del 20–21 luglio 1954 tutte le forze straniere (Việt Minh e truppe dell'Unione Francese) completano il ritiro dal territorio cambogiano, consolidando l'integrità nazionale sotto Re Norodom Sihanouk.",
           'Alleati',
           'Regno di Cambogia (Sovranità Unitaria · Re Norodom Sihanouk · Accordi di Ginevra 20 Lug 1954)'
@@ -4840,7 +4928,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
       if (s >= 30) {
         return makeResult(
           'CAM',
-          `${meta ? meta.historicalName : 'Cambodge'} (Regno di Cambogia — Piena Indipendenza Effettiva dal 9 Novembre 1953 · Re Norodom Sihanouk)`,
+          `${getIndochinaLocalName(meta, 'Cambodge')} (Regno di Cambogia — Piena Indipendenza Effettiva dal 9 Novembre 1953 · Re Norodom Sihanouk)`,
           "31 Dicembre 1953 (100% Regno di Cambogia Sovrano e Indipendente): a conclusione della 'crociata reale per l'indipendenza' condotta da Re Norodom Sihanouk, il 9 novembre 1953 la Francia completa il trasferimento di tutti i poteri militari e giudiziari, sancendo la piena indipendenza effettiva della Cambogia (la divisione del Vietnam al 17° parallelo avverrà solo a Ginevra nel luglio 1954).",
           'Alleati',
           'Regno di Cambogia (Stato Sovrano e Indipendente dal 9 Novembre 1953 · Re Norodom Sihanouk · PM Chan Nak)'
@@ -4849,7 +4937,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
       if (s >= 27) {
         return makeResult(
           'CAM',
-          `${meta ? meta.historicalName : 'Cambodge'} (Regno di Cambogia — Stato Associato Unione Francese, 1951)`,
+          `${getIndochinaLocalName(meta, 'Cambodge')} (Regno di Cambogia — Stato Associato Unione Francese, 1951)`,
           "Nel 1951 il Regno di Cambogia (Re Norodom Sihanouk, governo Huy Kanthoul in attuazione degli Accordi di Pau) mantiene la sovranità interna nell'Unione Francese mentre le forze franco-khmer presidiano le province contro le infiltrazioni Issarak.",
           'Alleati',
           'Regno di Cambogia (Union Française — Re Norodom Sihanouk · PM Huy Kanthoul · 1951)'
@@ -4858,7 +4946,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
       if (s >= 26) {
         return makeResult(
           'CAM',
-          `${meta ? meta.historicalName : 'Cambodge'} (Regno di Cambogia — Stato Associato & Accordi di Pau, Dicembre 1950)`,
+          `${getIndochinaLocalName(meta, 'Cambodge')} (Regno di Cambogia — Stato Associato & Accordi di Pau, Dicembre 1950)`,
           "Al 31 dicembre 1950 il Regno di Cambogia (Re Norodom Sihanouk, PM Principe Sisowath Monipong) firma con la Francia gli Accordi di Pau (novembre-dicembre 1950), assumendo la gestione autonoma di dogane, tesoro e poste nell'ambito dell'Unione Francese, mentre reparti franco-khmer contrastano le forze Issarak nelle campagne.",
           'Alleati',
           'Regno di Cambogia (Union Française — Re Norodom Sihanouk · Accordi di Pau, Dic 1950)'
@@ -4867,7 +4955,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
       if (s >= 25) {
         return makeResult(
           'CAM',
-          `${meta ? meta.historicalName : 'Cambodge'} (Regno di Cambogia — Stato Associato & Conferenza di Pau, Giugno 1950)`,
+          `${getIndochinaLocalName(meta, 'Cambodge')} (Regno di Cambogia — Stato Associato & Conferenza di Pau, Giugno 1950)`,
           "Al 30 giugno 1950 il Regno di Cambogia è Stato Associato nell'Unione Francese riconosciuto da USA e Regno Unito (7 febbraio 1950). Dopo la crisi di governo di maggio, il 1° giugno Re Norodom Sihanouk affida la guida dell'esecutivo al Principe Sisowath Monipong mentre i delegati cambogiani partecipano alla Conferenza di Pau (29 giugno) per il trasferimento delle competenze economiche e le bande del Fronte Unito Issarak di Sơn Ngọc Minh (aprile 1950) intensificano le azioni rurali.",
           'Alleati',
           'Regno di Cambogia (Union Française — Re Norodom Sihanouk · PM Principe Sisowath Monipong · Giu 1950)'
@@ -4876,7 +4964,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
       if (s >= 24) {
         return makeResult(
           'CAM',
-          `${meta ? meta.historicalName : 'Cambodge'} (Regno di Cambogia — Stato Associato nell'Unione Francese, 8 Novembre 1949)`,
+          `${getIndochinaLocalName(meta, 'Cambodge')} (Regno di Cambogia — Stato Associato nell'Unione Francese, 8 Novembre 1949)`,
           "Al 31 dicembre 1949, con il Trattato franco-cambogiano dell'8 novembre 1949 firmato tra la Quarta Repubblica Francese e Re Norodom Sihanouk (governo Yem Sambaur), il Regno di Cambogia ottiene formalmente lo status di Stato Associato sovrano interno all'Unione Francese (difesa ed esteri coordinati con la Francia).",
           'Alleati',
           'Regno di Cambogia (Union Française — Re Norodom Sihanouk · PM Yem Sambaur · 8 Nov 1949)'
@@ -4923,12 +5011,408 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         ? 'Champassak / Bassac (Pakse)'
         : rawId === 'LAXA' || cleanId === 'LAXA'
           ? 'Sayaboury / Xaignabouli (Riva Occidentale del Mekong)'
-          : (meta ? meta.historicalName : 'Laos');
+          : (s >= 24 ? getIndochinaLocalName(meta, 'Laos') : (meta ? meta.historicalName : 'Laos'));
       const washingtonContext = rawId === 'LACH' || cleanId === 'LACH'
         ? ' La riva destra di Champassak (ex Changwat Nakhon Champassak) è stata retrocessa dalla Thailandia con il Trattato di Washington del 17 novembre 1946 e unificata con Pakse nel Regno del Laos dopo la rinuncia dinastica del Principe Boun Oum (Modus Vivendi del 27 agosto 1946).'
         : rawId === 'LAXA' || cleanId === 'LAXA'
           ? ' La provincia di Sayaboury (ex Changwat Lan Chang) è stata retrocessa dalla Thailandia con il Trattato di Washington del 17 novembre 1946 e pienamente reintegrata nel Regno del Laos a ovest del Mekong.'
           : '';
+      if (s >= 50) {
+        const upId = cleanId.toUpperCase();
+        if (upId === 'LASV' || upId === 'LAHO' || upId === 'LAPH' || upId === 'LAXI' || upId === 'LAKH' || upId === 'LAAT' || upId === 'LASE') {
+          return makeResult(
+            'LAO',
+            `${laoProvLabel} (Laos — Zona Pathet Lao post-Accordo di Vientiane 21 Feb / Protocollo 14 Set 1973)`,
+            `21 Febbraio / 14 Settembre – 31 Dicembre 1973 (Laos — Zona Pathet Lao): gli Accordi di Vientiane (21 feb 1973) e il Protocollo del 14 settembre 1973 sanciscono il cessate il fuoco e riconoscono al Neo Lao Hak Sat (Pathet Lao) il controllo amministrativo delle province orientali e settentrionali in attesa del Governo Provvisorio di Unione Nazionale.${washingtonContext}`,
+            'Neutrale',
+            'Royaume du Laos — Zona Pathet Lao (Accordo di Vientiane 21 Feb & Protocollo 14 Set 1973)'
+          );
+        }
+        return makeResult(
+          'LAO',
+          `${laoProvLabel} (Regno del Laos — Accordo di Vientiane 1973 · Souvanna Phouma)`,
+          `21 Febbraio / 14 Settembre – 31 Dicembre 1973 (Regno del Laos — Vientiane · Luang Prabang · Valle del Mekong): attuati gli Accordi di Vientiane con cessazione dei bombardamenti USA e neutralizzazione congiunta di Vientiane e Luang Prabang sotto il PM Souvanna Phouma.${washingtonContext}`,
+          'Neutrale',
+          'Royaume du Laos (Re Savang Vatthana · PM Souvanna Phouma · Accordi di Vientiane 1973)'
+        );
+      }
+      if (s >= 49) {
+        const upId = cleanId.toUpperCase();
+        if (upId === 'LASV' || upId === 'LAHO' || upId === 'LAPH' || upId === 'LAXI' || upId === 'LAKH') {
+          return makeResult(
+            'LAO',
+            `${laoProvLabel} (Laos Orientale — Controllo Pathet Lao / NVA & Logistica Ho Chi Minh, Dic 1972)`,
+            `31 Dicembre 1972 (Laos Settentrionale e Orientale): mentre nell'ottobre 1972 si aprono a Vientiane i negoziati preliminari di pace tra Governo Reale e Pathet Lao, il fronte orientale (Houaphanh, Phongsaly, Xiangkhouang, Khammouane e settore Tchepone di Savannakhet) resta stabilmente in mano a Pathet Lao e NVA sotto i bombardamenti USA.${washingtonContext}`,
+            'Neutrale',
+            'Royaume du Laos — Zone Liberate Pathet Lao / NVA (Colloqui di Vientiane Ott–Dic 1972)'
+          );
+        }
+        return makeResult(
+          'LAO',
+          `${laoProvLabel} (Regno del Laos — Governo Reale di Souvanna Phouma, Dic 1972)`,
+          `31 Dicembre 1972 (Regno del Laos — Vientiane · Luang Prabang · Valle del Mekong): il Primo Ministro Principe Souvanna Phouma guida le trattative iniziate in ottobre a Vientiane con il Pathet Lao (l'accordo di cessate il fuoco di Vientiane sarà firmato solo il 21 febbraio 1973).${washingtonContext}`,
+          'Neutrale',
+          'Royaume du Laos (Re Savang Vatthana · PM Souvanna Phouma · Dic 1972)'
+        );
+      }
+      if (s >= 48) {
+        const upId = cleanId.toUpperCase();
+        if (upId === 'LASV' || upId === 'LAHO' || upId === 'LAPH' || upId === 'LAXI' || upId === 'LAKH') {
+          const isLamSon = upId === 'LASV';
+          return makeResult(
+            'LAO',
+            isLamSon
+              ? `${laoProvLabel} / Tchepone (Operazione Lam Son 719 Feb–Mar 1971 · Controllo Pathet Lao / NVA)`
+              : `${laoProvLabel} (Laos Orientale e Settentrionale — Controllo Pathet Lao / NVA · Dic 1971)`,
+            isLamSon
+              ? `8 Febbraio – 25 Marzo / 31 Dicembre 1971 (Savannakhet / Strada 9 — Tchepone): nell'Operazione Lam Son 719 forze sudvietnamite ARVN con supporto aereo USA penetrano lungo la Strada 9 verso Tchepone per recidere il Sentiero di Ho Chi Minh, ma vengono respinte con gravi perdite dall'Esercito Popolare Nordvietnamita (NVA). Al 31 dicembre 1971 il Pathet Lao / NVA controlla stabilmente il settore orientale di Savannakhet.${washingtonContext}`
+              : `31 Dicembre 1971 (Laos Settentrionale e Orientale): dopo il fallimento di Lam Son 719 lungo la Strada 9 (Savannakhet, feb–mar 1971), il Pathet Lao e le unità NVA consolidano stabilmente il controllo militare sull'intero entroterra orientale e settentrionale del Laos (Houaphanh, Phongsaly, Xiangkhouang / Piana delle Giare, Khammouane).${washingtonContext}`,
+            'Neutrale',
+            isLamSon
+              ? 'Royaume du Laos — Strada 9 / Tchepone (Operazione Lam Son 719 1971 · Pathet Lao / NVA)'
+              : 'Royaume du Laos — Entroterra Orientale/Settentrionale Pathet Lao & NVA (Dic 1971)'
+          );
+        }
+        return makeResult(
+          'LAO',
+          `${laoProvLabel} (Regno del Laos — Governo Reale di Souvanna Phouma, Dic 1971)`,
+          `31 Dicembre 1971 (Regno del Laos — Vientiane · Luang Prabang · Valle del Mekong): mentre il Pathet Lao e l'NVA tengono stabilmente tutto l'entroterra orientale e settentrionale dopo l'Operazione Lam Son 719, il governo reale di Souvanna Phouma presidia le valli lungo il Mekong.${washingtonContext}`,
+          'Neutrale',
+          'Royaume du Laos (Re Savang Vatthana · PM Souvanna Phouma · Dic 1971)'
+        );
+      }
+      if (s >= 47) {
+        const upId = cleanId.toUpperCase();
+        if (upId === 'LAHO' || upId === 'LAPH' || upId === 'LAXI' || upId === 'LAKH' || upId === 'LASV') {
+          return makeResult(
+            'LAO',
+            `${laoProvLabel} (Regno del Laos — Sentiero Ho Chi Minh & Fronte Piana delle Giare / Commando Hunt, Dic 1970)`,
+            `31 Dicembre 1970 (Regno del Laos — Settore Orientale / Piana delle Giare): dopo la controffensiva nordvietnamita/Pathet Lao di inizio 1970 che riprende la Piana delle Giare (Xiangkhouang) e Attapeu-Saravane, la guerriglia Hmong di Vang Pao e il Pathet Lao restano su posizioni contrapposte mentre prosegue la campagna aerea USA Commando Hunt VI-VII lungo il Sentiero di Ho Chi Minh.${washingtonContext}`,
+            'Neutrale',
+            'Royaume du Laos — Corridoio Sentiero Ho Chi Minh / Piana delle Giare (Dic 1970)'
+          );
+        }
+        return makeResult(
+          'LAO',
+          `${laoProvLabel} (Regno del Laos — Governo Reale di Souvanna Phouma, Dic 1970)`,
+          `31 Dicembre 1970 (Regno del Laos — Vientiane · Luang Prabang · Valle del Mekong): il governo del Primo Ministro Principe Souvanna Phouma mantiene il controllo della capitale e della fascia del Mekong sotto Re Savang Vatthana mentre continua il conflitto nelle regioni orientali.${washingtonContext}`,
+          'Neutrale',
+          'Royaume du Laos (Re Savang Vatthana · PM Souvanna Phouma · Dic 1970)'
+        );
+      }
+
+      if (s >= 46) {
+        const upId = cleanId.toUpperCase();
+        if (upId === 'LAHO' || upId === 'LAPH' || upId === 'LAXI' || upId === 'LAKH' || upId === 'LASV') {
+          return makeResult(
+            'LAO',
+            `${laoProvLabel} (Regno del Laos — Sentiero Ho Chi Minh & Offensiva Piana delle Giare / Commando Hunt, Dic 1969)`,
+            `31 Dicembre 1969 (Regno del Laos — Settore Orientale / Piana delle Giare): nel 1969 l'aviazione USA intensifica *Commando Hunt* sul Sentiero di Ho Chi Minh lungo l'Annamite, mentre nella Piana delle Giare (*Xiangkhouang*) le truppe Hmong di Vang Pao sostenute dalla CIA (*Offensiva About Face*, ago–set 1969) strappano temporaneamente il bacino al Pathet Lao/PAVN prima della controffensiva invernale nordvietnamita.${washingtonContext}`,
+            'Neutrale',
+            'Royaume du Laos — Corridoio Sentiero Ho Chi Minh / Piana delle Giare (Dic 1969)'
+          );
+        }
+        return makeResult(
+          'LAO',
+          `${laoProvLabel} (Regno del Laos — Governo Reale di Souvanna Phouma, Dic 1969)`,
+          `31 Dicembre 1969 (Regno del Laos — Vientiane · Luang Prabang · Valle del Mekong): il governo neutrale del Primo Ministro Principe Souvanna Phouma presidia le valli del Mekong con il sostegno statunitense, mentre prosegue la "guerra segreta" sul fronte orientale.${washingtonContext}`,
+          'Neutrale',
+          'Royaume du Laos (Re Savang Vatthana · PM Souvanna Phouma · Dic 1969)'
+        );
+      }
+      if (s >= 45) {
+        const upId = cleanId.toUpperCase();
+        if (upId === 'LAHO' || upId === 'LAPH' || upId === 'LAXI' || upId === 'LAKH' || upId === 'LASV') {
+          return makeResult(
+            'LAO',
+            `${laoProvLabel} (Regno del Laos — Sentiero Ho Chi Minh & Fronte Pathet Lao / Barrel Roll 1968)`,
+            `31 Dicembre 1968 (Regno del Laos — Zona Orientale / Sentiero di Ho Chi Minh): dopo lo stop parziale (31 mar) e totale (1° nov 1968) di Rolling Thunder sul Vietnam del Nord, l'aviazione statunitense concentra i bombardamenti sul corridoio logistico del Sentiero Ho Chi Minh nel Laos orientale controllato dal Pathet Lao (Appoggio aereo Operazione Commando Hunt dal nov 1968).${washingtonContext}`,
+            'Neutrale',
+            'Royaume du Laos — Corridoio Sentiero Ho Chi Minh / Zona Pathet Lao (Dic 1968)'
+          );
+        }
+        return makeResult(
+          'LAO',
+          `${laoProvLabel} (Regno del Laos — Governo Reale di Souvanna Phouma, Dic 1968)`,
+          `31 Dicembre 1968 (Regno del Laos — Vientiane · Luang Prabang · Valle del Mekong): il governo neutrale del Primo Ministro Principe Souvanna Phouma e le Forze Armate Reali (FAR) presidiano la fascia occidentale lungo il Mekong mentre nelle province montuose orientali imperversano gli scontri con il Pathet Lao e i raid sul Sentiero Ho Chi Minh.${washingtonContext}`,
+          'Neutrale',
+          'Royaume du Laos (Re Savang Vatthana · PM Souvanna Phouma · Dic 1968)'
+        );
+      }
+      if (s >= 44) {
+        const upId = cleanId.toUpperCase();
+        if (upId === 'LAHO' || upId === 'LAPH' || upId === 'LAXI' || upId === 'LAKH' || upId === 'LASV') {
+          const zoneLabel =
+            upId === 'LAPH'
+              ? 'Phongsaly — Zona Pathet Lao (Dic 1967)'
+              : upId === 'LAHO'
+              ? 'Houaphanh / Sam Neua — Roccaforte Pathet Lao (Barrel Roll USA 1967)'
+              : upId === 'LAXI'
+              ? 'Xiangkhouang / Piana delle Giare — Pathet Lao / PAVN (Dic 1967)'
+              : `${upId === 'LAKH' ? 'Khammouane' : 'Savannakhet'} Orientale — Sentiero Ho Chi Minh (Steel Tiger USA 1967)`;
+          return makeResult(
+            'VIE',
+            `${laoProvLabel} (${zoneLabel})`,
+            `1967 (Laos Orientale — Sentiero di Ho Chi Minh): intensificazione continua dei raid USA *Barrel Roll* e *Steel Tiger* sul corridoio logistico nordvietnamita (\`PAVN\` / Pathet Lao) che alimenta l'assedio di Đắk Tô e Khe Sanh in Vietnam del Sud.${washingtonContext}`,
+            'Comintern',
+            `Pathet Lao / PAVN — ${laoProvLabel} (Sentiero Ho Chi Minh · Dic 1967)`
+          );
+        }
+        return makeResult(
+          'LAO',
+          `${laoProvLabel} — Regno del Laos (Governo Souvanna Phouma · Re Savang Vatthana · Dic 1967)`,
+          `1967 (Regno del Laos — Vientiane): il governo neutralista filo-occidentale di Souvanna Phouma presidia la valle del Mekong mentre le province orientali restano lungo il corridoio Pathet Lao / PAVN.${washingtonContext}`,
+          'Neutrale',
+          'Regno del Laos — Re Savang Vatthana & PM Souvanna Phouma (Vientiane · Dic 1967)'
+        );
+      }
+      if (s >= 43) {
+        const upId = cleanId.toUpperCase();
+        if (upId === 'LAHO' || upId === 'LAPH' || upId === 'LAXI' || upId === 'LAKH' || upId === 'LASV') {
+          const zoneLabel =
+            upId === 'LAPH'
+              ? 'Phongsaly — Zona Pathet Lao (Dic 1966)'
+              : upId === 'LAHO'
+              ? 'Houaphanh / Sam Neua — Roccaforte Pathet Lao (Barrel Roll USA 1966)'
+              : upId === 'LAXI'
+              ? 'Xiangkhouang / Piana delle Giare — Pathet Lao & Bombing USA Barrel Roll 1966'
+              : `${upId === 'LAKH' ? 'Khammouane' : 'Savannakhet'} Orientale — Sentiero di Ho Chi Minh (Intensificazione Steel Tiger / Tiger Hound 1966)`;
+          return makeResult(
+            'VIE',
+            `${laoProvLabel} (${zoneLabel})`,
+            `1966 (Laos Orientale — Sentiero di Ho Chi Minh): intensificazione massiccia dei bombardamenti USA *Barrel Roll*, *Steel Tiger* e *Tiger Hound* contro la rete logistica nordvietnamita (` + "`PAVN`" + ` / Pathet Lao) in Khammouane, Savannakhet, Piana delle Giare e Sam Neua.${washingtonContext}`,
+            'Comintern',
+            `Pathet Lao / PAVN — ${laoProvLabel} (Barrel Roll & Steel Tiger USA · Dic 1966)`
+          );
+        }
+        return makeResult(
+          'LAO',
+          `${laoProvLabel} — Regno del Laos (Governo Souvanna Phouma · Fallito Golpe Ma 21 Ott 1966)`,
+          `1966 (Regno del Laos — Vientiane): il governo neutralista filo-occidentale di Souvanna Phouma respinge il fallito golpe aeronautico del Gen. Thao Ma (21 ottobre 1966) e presidia la valle del Mekong mentre l'est del Paese resta sotto il controllo Pathet Lao / PAVN.${washingtonContext}`,
+          'Neutrale',
+          'Regno del Laos — Re Savang Vatthana & PM Souvanna Phouma (Vientiane · Dic 1966)'
+        );
+      }
+      if (s >= 42) {
+        const upId = cleanId.toUpperCase();
+        if (upId === 'LAHO' || upId === 'LAPH' || upId === 'LAXI' || upId === 'LAKH' || upId === 'LASV') {
+          const zoneLabel =
+            upId === 'LAPH'
+              ? 'Phongsaly — Zona Pathet Lao (Dic 1965)'
+              : upId === 'LAHO'
+              ? 'Houaphanh / Sam Neua — Roccaforte Pathet Lao (Barrel Roll USA 1965)'
+              : upId === 'LAXI'
+              ? 'Xiangkhouang / Piana delle Giare — Pathet Lao & Bombing USA Barrel Roll 1965'
+              : `${upId === 'LAKH' ? 'Khammouane' : 'Savannakhet'} Orientale — Sentiero di Ho Chi Minh (Campagna Steel Tiger USA Apr 1965)`;
+          return makeResult(
+            'VIE',
+            `${laoProvLabel} (${zoneLabel})`,
+            `1965 (Laos Orientale — Sentiero di Ho Chi Minh, Barrel Roll & Steel Tiger): mentre prosegue la campagna aerea USA Barrel Roll su Sam Neua e sulla Piana delle Giare, dal 3 aprile 1965 l'aviazione statunitense avvia l'Operazione Steel Tiger contro i convogli dell'Esercito Popolare Nordvietnamita (` + "`PAVN`" + `) e del Pathet Lao lungo il Sentiero Ho Chi Minh in Khammouane e Savannakhet.${washingtonContext}`,
+            'Comintern',
+            `Pathet Lao / PAVN — ${laoProvLabel} (Barrel Roll & Steel Tiger USA · Dic 1965)`
+          );
+        }
+        return makeResult(
+          'LAO',
+          `${laoProvLabel} — Regno del Laos (Governo Souvanna Phouma · Campagne Aeree USA 1965)`,
+          `1965 (Regno del Laos): dopo aver respinto il colpo di forza di Phoumi Nosavan (febbraio 1965), il governo di Vientiane di Souvanna Phouma mantiene il controllo della valle del Mekong con supporto aereo e logistico USA, mentre le province orientali restano al Pathet Lao e al PAVN sotto le incursioni *Barrel Roll* e *Steel Tiger*.${washingtonContext}`,
+          'Neutrale',
+          'Regno del Laos — Re Savang Vatthana & PM Souvanna Phouma (Vientiane · Dic 1965)'
+        );
+      }
+      if (s >= 41) {
+        const upId = cleanId.toUpperCase();
+        if (upId === 'LAHO' || upId === 'LAPH' || upId === 'LAXI' || upId === 'LAKH' || upId === 'LASV') {
+          const zoneLabel =
+            upId === 'LAPH'
+              ? 'Phongsaly — Pathet Lao & Operazione Barrel Roll (Dic 1964)'
+              : upId === 'LAHO'
+              ? 'Houaphanh / Sam Neua — Roccaforte Pathet Lao (Bombardamenti USA Barrel Roll Dic 1964)'
+              : upId === 'LAXI'
+              ? 'Xiangkhouang / Piana delle Giare — Pathet Lao vs Offensiva Triangolo · Incursioni USA Barrel Roll (Dic 1964)'
+              : `${upId === 'LAKH' ? 'Khammouane' : 'Savannakhet'} Orientale — Sentiero di Ho Chi Minh (Operazione Barrel Roll Dic 1964)`;
+          return makeResult(
+            'VIE',
+            `${laoProvLabel} (${zoneLabel})`,
+            `1964 (Laos — Guerra Segreta, Operazione Triangolo & Barrel Roll): dopo il golpe di destra di aprile a Vientiane e l'offensiva governativa-neutralista Operazione Triangolo lungo la Strada 13 (luglio 1964), dal 14 dicembre 1964 l'aviazione USA lancia l'Operazione Barrel Roll contro i reparti Pathet Lao/RDV nella Piana delle Giare e lungo il corridoio logistico del Sentiero Ho Chi Minh nelle province orientali.${washingtonContext}`,
+            'Comintern',
+            `Pathet Lao / Neo Lao Hak Sat — ${laoProvLabel} (Barrel Roll USA Dic 1964)`
+          );
+        }
+        return makeResult(
+          'LAO',
+          `${laoProvLabel} — Regno del Laos (Golpe Apr · Operazione Triangolo Lug · Bombardamenti USA Barrel Roll Dic 1964)`,
+          `1964 (Regno del Laos): mentre il governo di Souvanna Phouma affronta il golpe militare di aprile a Vientiane e consolida la Strada 13 con l'Operazione Triangolo (luglio 1964), le regioni orientali restano al Pathet Lao/RDV sotto i bombardamenti USA dell'Operazione Barrel Roll avviata il 14 dicembre 1964.${washingtonContext}`,
+          'Neutrale',
+          'Regno del Laos — Re Savang Vatthana & PM Souvanna Phouma (Vientiane · Dic 1964)'
+        );
+      }
+      if (s >= 39) {
+        const upId = cleanId.toUpperCase();
+        if (upId === 'LAHO' || upId === 'LAPH' || upId === 'LAXI' || upId === 'LAKH' || upId === 'LASV') {
+          const zoneLabel =
+            upId === 'LAPH'
+              ? 'Phongsaly — Zona Pathet Lao (Accordo di Ginevra 23 Lug 1962)'
+              : upId === 'LAHO'
+              ? 'Houaphanh / Sam Neua — Zona Pathet Lao (Accordo di Ginevra 23 Lug 1962)'
+              : upId === 'LAXI'
+              ? 'Xiangkhouang / Piana delle Giare — Pathet Lao & Neutralisti (Ginevra 23 Lug 1962)'
+              : `${upId === 'LAKH' ? 'Khammouane' : 'Savannakhet'} Orientale — Sentiero Ho Chi Minh & Pathet Lao (1962)`;
+          return makeResult(
+            'VIE',
+            `${laoProvLabel} (${zoneLabel})`,
+            `23 Luglio – 31 Dicembre 1962 (Accordo Internazionale di Ginevra sulla Neutralità del Laos): nonostante l'insediamento del secondo governo di coalizione nazionale guidato da Souvanna Phouma (giugno–luglio 1962) e la firma della Dichiarazione di Neutralità a Ginevra (23 luglio), le province orientali e la Piana delle Giare restano di fatto sotto controllo militare Pathet Lao e nordvietnamita lungo il corridoio logistico del Sentiero Ho Chi Minh.${washingtonContext}`,
+            'Comintern',
+            `Pathet Lao / Neo Lao Hak Sat — ${laoProvLabel} (Post-Accordo di Ginevra 23 Lug 1962)`
+          );
+        }
+        return makeResult(
+          'LAO',
+          `${laoProvLabel} — Regno del Laos (Accordo di Ginevra 23 Lug 1962 · Governo di Coalizione Souvanna Phouma)`,
+          `23 Luglio – 31 Dicembre 1962 (Regno del Laos — Neutralità di Ginevra): dopo la formazione del governo di coalizione tripartito di Souvanna Phouma (giugno 1962) e l'Accordo di Ginevra del 23 luglio 1962 sulla neutralità del Laos, l'amministrazione reale mantiene il bacino del Mekong mentre Pathet Lao e Vietnam del Nord conservano il controllo de facto delle province settentrionali e orientali.${washingtonContext}`,
+          'Neutrale',
+          'Regno del Laos — Re Savang Vatthana & PM Souvanna Phouma (Neutralità di Ginevra · Dic 1962)'
+        );
+      }
+      if (s >= 38) {
+        const upId = cleanId.toUpperCase();
+        if (upId === 'LAHO' || upId === 'LAPH' || upId === 'LAXI' || upId === 'LAKH' || upId === 'LASV') {
+          const zoneLabel =
+            upId === 'LAPH'
+              ? 'Phongsaly — Roccaforte Pathet Lao / RDV (1961)'
+              : upId === 'LAHO'
+              ? 'Houaphanh / Sam Neua — Roccaforte Pathet Lao / RDV (1961)'
+              : upId === 'LAXI'
+              ? 'Xiangkhouang / Piana delle Giare — Consolidamento Pathet Lao, Kong Le & Ponte Aereo URSS/RDV (1961)'
+              : `${upId === 'LAKH' ? 'Khammouane' : 'Savannakhet'} Orientale — Espansione Pathet Lao & Sentiero Ho Chi Minh (1961)`;
+          return makeResult(
+            'VIE',
+            `${laoProvLabel} (${zoneLabel})`,
+            `31 Dicembre 1961 (Guerra Civile Laotiana — Offensiva Pathet Lao 1961): mentre ad aprile–maggio 1961 si apre la Conferenza di Ginevra sul Laos, l'alleanza tra Pathet Lao, neutralisti di Kong Le e forze nordvietnamite (Gruppo 959/559) consolida il controllo su Phongsaly, Houaphanh, l'intera Piana delle Giare (Xiangkhouang) e il corridoio montano orientale di Khammouane e Savannakhet lungo il Sentiero di Ho Chi Minh.${washingtonContext}`,
+            'Comintern',
+            `Pathet Lao / Neo Lao Hak Sat & Gruppo 959/559 RDV — ${laoProvLabel} (Dic 1961)`
+          );
+        }
+        if (upId === 'LAVT') {
+          return makeResult(
+            'LAO',
+            `${laoProvLabel} — Regno del Laos (Governo Boun Oum / Phoumi Nosavan — Vientiane, Dic 1961)`,
+            "31 Dicembre 1961 (Regno del Laos — Vientiane): il governo filo-occidentale del Principe Boun Oum e del Gen. Phoumi Nosavan conserva la capitale Vientiane e la sponda del Mekong mentre sono in corso i negoziati internazionali alla Conferenza di Ginevra sul Laos.",
+            'Neutrale',
+            'Regno del Laos — Re Savang Vatthana & PM Principe Boun Oum (Vientiane · Dic 1961)'
+          );
+        }
+        return makeResult(
+          'LAO',
+          `${laoProvLabel} — Regno del Laos (Corridoio Occidentale del Mekong, Dic 1961)`,
+          `31 Dicembre 1961 (Regno del Laos): le forze reali conservano la fascia occidentale lungo il Mekong (Luang Prabang, Sayaboury, Vientiane, Champasak), mentre le alture orientali e la Piana delle Giare sono in mano al Pathet Lao e ai neutralisti.${washingtonContext}`,
+          'Neutrale',
+          'Regno del Laos — Re Savang Vatthana & Gen. Phoumi Nosavan (Dic 1961)'
+        );
+      }
+      if (s >= 37) {
+        const upId = cleanId.toUpperCase();
+        if (upId === 'LAHO' || upId === 'LAPH' || upId === 'LAXI') {
+          const zoneLabel =
+            upId === 'LAPH'
+              ? 'Phongsaly'
+              : upId === 'LAXI'
+              ? 'Xiangkhouang / Piana delle Giare — Coalizione Neutralisti Kong Le & Pathet Lao (Ponte Aereo Sovietico / RDV, Dic 1960)'
+              : 'Houaphanh / Sam Neua';
+          return makeResult(
+            'VIE',
+            `${laoProvLabel} (${zoneLabel})`,
+            upId === 'LAXI'
+              ? "31 Dicembre 1960 (Guerra Civile Laotiana — Piana delle Giare): dopo il golpe neutralista del Capitano Kong Le a Vientiane (9 agosto 1960) e la sua ritirata strategica dalla Battaglia di Vientiane (13–16 dicembre 1960), i paracadutisti neutralisti si alleano con il Pathet Lao e conquistano la Piana delle Giare (Xiangkhouang, LAXI), riforniti direttamente da un ponte aereo sovietico e nordvietnamita (Gruppo 959)."
+              : `31 Dicembre 1960 (Guerra Civile Laotiana — Roccaforte Pathet Lao / RDV): dopo la svolta dell'agosto–dicembre 1960, ${upId === 'LAPH' ? 'Phongsaly' : 'Houaphanh (Sam Neua)'} resta sotto saldo controllo militare del Pathet Lao e dei quadri nordvietnamiti in saldatura strategica con la Piana delle Giare.`,
+            'Comintern',
+            upId === 'LAXI'
+              ? 'Pathet Lao & Forze Neutraliste di Kong Le — Piana delle Giare (Xiangkhouang · Dic 1960)'
+              : `Pathet Lao & Gruppo 959 RDV — ${upId === 'LAPH' ? 'Phongsaly' : 'Houaphanh / Sam Neua'} (Dic 1960)`
+          );
+        }
+        if (upId === 'LASV' || upId === 'LASL' || upId === 'LAXE' || upId === 'LAAT' || upId === 'LAKH') {
+          return makeResult(
+            'LAO',
+            `${laoProvLabel} — Regno del Laos (Governo Boun Oum · Espansione Sentiero di Ho Chi Minh, Dic 1960)`,
+            `31 Dicembre 1960 (Regno del Laos · Sentiero di Ho Chi Minh): mentre la giunta filo-occidentale di Phoumi Nosavan e del Principe Boun Oum assume il potere a Vientiane dopo la battaglia di dicembre, lungo la fascia orientale laotiana (asse Khammouane–Savannakhet–Salavan–Sekong–Attapeu) proseguono le infiltrazioni nordvietnamite lungo il Sentiero di Ho Chi Minh verso il Vietnam del Sud.${washingtonContext}`,
+            'Neutrale',
+            'Regno del Laos — Governo Boun Oum / Phoumi Nosavan · Corridoio Sentiero Ho Chi Minh (Dic 1960)'
+          );
+        }
+        if (upId === 'LAVT') {
+          return makeResult(
+            'LAO',
+            `${laoProvLabel} — Regno del Laos (Battaglia di Vientiane 13–16 Dicembre 1960 · PM Principe Boun Oum)`,
+            "13 – 31 Dicembre 1960 (Regno del Laos — Battaglia di Vientiane): rovesciato il governo filo-occidentale col golpe del Capitano Kong Le (9 agosto), la crisi culmina nella battaglia d'artiglieria di Vientiane (13–16 dicembre 1960), in cui le truppe di destra del Gen. Phoumi Nosavan (sostenute dagli USA) espellono Kong Le dalla capitale e insediano il Principe Boun Oum sotto Re Savang Vatthana.",
+            'Neutrale',
+            'Regno del Laos — Re Savang Vatthana & PM Principe Boun Oum (Post Battaglia di Vientiane, Dic 1960)'
+          );
+        }
+        return makeResult(
+          'LAO',
+          `${laoProvLabel} — Regno del Laos (Re Savang Vatthana & PM Principe Boun Oum — Guerra Civile, Dic 1960)`,
+          `31 Dicembre 1960 (Regno del Laos): dopo la battaglia di Vientiane (13–16 dicembre), il governo conservatore del Principe Boun Oum controlla la valle del Mekong ma perde la strategica Piana delle Giare (LAXI) a favore della coalizione tra il Pathet Lao e i neutralisti di Kong Le.${washingtonContext}`,
+          'Neutrale',
+          'Regno del Laos — Re Savang Vatthana & PM Principe Boun Oum (Dic 1960)'
+        );
+      }
+      if (s >= 36) {
+        const upId = cleanId.toUpperCase();
+        if (upId === 'LAHO' || upId === 'LAPH') {
+          const isPho = upId === 'LAPH';
+          return makeResult(
+            'VIE',
+            `${laoProvLabel} (${isPho ? 'Phongsaly' : 'Houaphanh / Sam Neua'} — Riconquista Pathet Lao & Gruppo 959 RDV · Ripresa Guerra Civile Laotiana, Mag–Dic 1959)`,
+            `31 Dicembre 1959 (Ripresa Guerra Civile Laotiana — Controllo Pathet Lao / RDV): dopo il fallimento a maggio 1959 dell'integrazione del 2° Battaglione Pathet Lao a Plain of Jars e l'arresto del Principe Souphanouvong a Vientiane (28 luglio 1959), il Pathet Lao sostenuto direttamente dal Vietnam del Nord (Gruppo 959 di Hanoi) riapre la guerra civile e riprende il controllo militare di ${isPho ? 'Phongsaly' : 'Houaphanh (Sam Neua)'}.`,
+            'Comintern',
+            `Pathet Lao & Gruppo 959 RDV — Fronte Nord-Orientale (${isPho ? 'Phongsaly' : 'Houaphanh / Sam Neua'} · Lug–Dic 1959)`
+          );
+        }
+        if (upId === 'LAXI') {
+          return makeResult(
+            'LAO',
+            `${laoProvLabel} (Xiangkhouang / Piana delle Giare — Incursioni Pathet Lao & Scontri Guerra Civile, 1959)`,
+            "31 Dicembre 1959 (Regno del Laos — Settore Contestato della Piana delle Giare): in seguito al disarmo fallito di maggio e agli scontri di luglio–agosto 1959, il Pathet Lao appoggiato da Hanoi avvia incursioni armate nella Piana delle Giare (Xiangkhouang) contro l'Esercito Reale Laotiano.",
+            'Neutrale',
+            'Regno del Laos — Fronte della Piana delle Giare (Xiangkhouang · Incursioni Pathet Lao, Lug–Dic 1959)'
+          );
+        }
+        if (upId === 'LASV' || upId === 'LASL' || upId === 'LAXE' || upId === 'LAAT' || upId === 'LAKH') {
+          return makeResult(
+            'LAO',
+            `${laoProvLabel} — Regno del Laos (Corridoio del Sentiero di Ho Chi Minh · Gruppo 559 RDV, Maggio 1959)`,
+            `31 Dicembre 1959 (Regno del Laos · Corridoio del Sentiero di Ho Chi Minh): dal maggio 1959 il Gruppo 559 nordvietnamita apre attraverso la Cordigliera Annamita e il Laos orientale (asse Khammouane–Savannakhet–Salavan–Sekong–Attapeu) le piste logistiche del Sentiero di Ho Chi Minh per rifornire la nascente guerriglia nel Vietnam del Sud.${washingtonContext}`,
+            'Neutrale',
+            'Regno del Laos — Settore Orientale / Transito Sentiero di Ho Chi Minh (Gruppo 559 · Mag–Dic 1959)'
+          );
+        }
+        return makeResult(
+          'LAO',
+          `${laoProvLabel} — Regno del Laos (Re Savang Vatthana · Ripresa Guerra Civile Laotiana, Mag–Dic 1959)`,
+          `31 Dicembre 1959 (Regno del Laos): dopo l'arresto di Souphanouvong (28 luglio 1959) e l'ascesa al trono di Re Savang Vatthana (29 ottobre 1959), il governo filo-occidentale di Phoui Sananikone affronta la ripresa su vasta scala della guerra civile laotiana in Phongsaly, Houaphanh e Piana delle Giare.${washingtonContext}`,
+          'Neutrale',
+          'Regno del Laos — Re Savang Vatthana & PM Phoui Sananikone (Guerra Civile Laotiana · Dic 1959)'
+        );
+      }
+      if (s >= 35) {
+        const upId = cleanId.toUpperCase();
+        const isPathetTension = upId === 'LAHO' || upId === 'LAPH';
+        const provDetail = upId === 'LAPH'
+          ? ' (Phongsaly — Riacutizzazione Tensioni Armate con il Pathet Lao, Dic 1958)'
+          : upId === 'LAHO'
+          ? ' (Houaphanh / Sam Neua — Riacutizzazione Tensioni Armate con il Pathet Lao, Dic 1958)'
+          : '';
+        return makeResult(
+          'LAO',
+          `${laoProvLabel}${provDetail} — Regno del Laos (Governo Filo-Occidentale Phoui Sananikone, Ago–Dic 1958)`,
+          isPathetTension
+            ? `31 Dicembre 1958 (Regno del Laos — Fine della Coalizione & Ripresa Tensioni Pathet Lao): dopo le elezioni suppletive del maggio 1958 vinte dal fronte Neo Lao Hak Sat e la caduta del governo Souvanna Phouma (luglio), nell'agosto 1958 si insedia il governo di destra filo-occidentale di Phoui Sananikone (che esclude i ministri del Pathet Lao e sospende gli organismi di controllo ONU). A fine 1958 si riaccende la tensione armata con i battaglioni del Pathet Lao di Souphanouvong nelle roccaforti montuose di ${upId === 'LAPH' ? 'Phongsaly' : 'Houaphanh (Sam Neua)'}.`
+            : `31 Dicembre 1958 (Regno del Laos — Governo Phoui Sananikone): caduto nel luglio 1958 il gabinetto di unità nazionale di Souvanna Phouma dopo i successi elettorali della sinistra (maggio 1958), dall'agosto 1958 governa Phoui Sananikone con aperto allineamento agli Stati Uniti mentre riprendono gli attriti armati col Pathet Lao in Phongsaly e Houaphanh.${washingtonContext}`,
+          'Neutrale',
+          'Regno del Laos — Governo Phoui Sananikone (Ago–Dic 1958 · Tensione Pathet Lao a Phongsaly/Houaphanh)'
+        );
+      }
       if (s >= 34) {
         const upId = cleanId.toUpperCase();
         const isIntegratedPathet = upId === 'LAHO' || upId === 'LAPH';
@@ -5135,6 +5619,187 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
           'VN14', 'VN18', 'VN20', 'VN21', 'VN22', 'VN23', 'VN24', 'VN53', 'VN54', 'VN56',
           'VN61', 'VN63', 'VN66', 'VN67', 'VN68', 'VN69', 'VN70',
         ]);
+        if (s >= 50 && (NORTH_ALL_IDS.has(upRaw) || NORTH_ALL_IDS.has(upClean) || upRaw === 'VN25_S' || upClean === 'VN25S' || upRaw === 'VN25' || upClean === 'VN25')) {
+          const isHanoi = upRaw === 'VNHN' || upClean === 'VNHN' || upRaw === 'VN17' || upClean === 'VN17';
+          const isHaiphong = upRaw === 'VNHP' || upClean === 'VNHP' || upRaw === 'VN16' || upClean === 'VN16';
+          const isQuangTriSouth = upRaw === 'VN25_S' || upClean === 'VN25S' || upRaw === 'VN25' || upClean === 'VN25';
+          const sectorDesc = isHanoi
+            ? 'Hà Nội (RDV — Post-Accordi di Pace di Parigi 27 Gen 1973 & Operazione Homecoming)'
+            : isHaiphong
+            ? 'Hải Phòng (Porto RDV — Sminamento USA End Sweep & Riapertura Post-Parigi 1973)'
+            : isQuangTriSouth
+            ? 'Quảng Trị Nord / Đông Hà (Sede Provvisoria GRP / Zone Liberate RDV Post-Accordi di Parigi 1973)'
+            : `${getIndochinaLocalName(meta, rawId)} (Repubblica Democratica del Vietnam — Post-Accordi di Parigi 1973)`;
+          const sectorNote = isQuangTriSouth
+            ? "27 Gennaio – 31 Dicembre 1973 (Quảng Trị Nord / Đông Hà — GRP / PRG): gli Accordi di Pace di Parigi (27 gen 1973) congelano il controllo nordvietnamita/GRP su Quảng Trị settentrionale; nel settembre 1973 Đông Hà e Cam Lộ ospitano la sede amministrativa del Governo Rivoluzionario Provvisorio del Vietnam del Sud (PRG) visitata da Fidel Castro."
+            : isHanoi || isHaiphong
+            ? "27 Gennaio / 29 Marzo – 31 Dicembre 1973 (Vietnam del Nord — Accordi di Parigi): dopo la firma degli Accordi di Pace di Parigi (27 gen 1973) cessano tutti i bombardamenti USA, i prigionieri americani rientrano con Operazione Homecoming (feb–mar) e la US Navy smina il porto di Hải Phòng (Operazione End Sweep, completata nel lug 1973)."
+            : "31 Dicembre 1973 (Repubblica Democratica del Vietnam): completato il ritiro militare USA dal Vietnam del Sud (29 mar 1973), Hanoi consolida la ricostruzione a nord del 17° parallelo sostenendo le sacche a pelle di leopardo del GRP nel Sud.";
+          return makeResult(
+            'VIE',
+            sectorDesc,
+            sectorNote,
+            'Comintern',
+            isQuangTriSouth
+              ? 'Governo Rivoluzionario Provvisorio (GRP / PRG) — Sede Đông Hà / Quảng Trị Nord (Post-Parigi 1973)'
+              : isHanoi || isHaiphong
+              ? `Việt Nam Dân chủ Cộng hòa — ${isHanoi ? 'Hà Nội' : 'Hải Phòng'} (Post-Accordi di Parigi · Sminamento 1973)`
+              : 'Việt Nam Dân chủ Cộng hòa (Vietnam del Nord — Lê Duẩn · Tôn Đức Thắng · Dic 1973)'
+          );
+        }
+        if (s >= 49 && (NORTH_ALL_IDS.has(upRaw) || NORTH_ALL_IDS.has(upClean) || upRaw === 'VN25_S' || upClean === 'VN25S' || upRaw === 'VN25' || upClean === 'VN25')) {
+          const isHanoi = upRaw === 'VNHN' || upClean === 'VNHN' || upRaw === 'VN17' || upClean === 'VN17';
+          const isHaiphong = upRaw === 'VNHP' || upClean === 'VNHP' || upRaw === 'VN16' || upClean === 'VN16';
+          const isQuangTriSouth = upRaw === 'VN25_S' || upClean === 'VN25S' || upRaw === 'VN25' || upClean === 'VN25';
+          const sectorDesc = isHanoi
+            ? 'Hà Nội (RDV — Bombardamenti USA Operazione Linebacker II, 18–29 Dic 1972)'
+            : isHaiphong
+            ? 'Hải Phòng (Porto RDV — Minamento Navale Operazione Pocket Money & Linebacker II 1972)'
+            : isQuangTriSouth
+            ? 'Quảng Trị Nord / Đông Hà & Khe Sanh (Controllo NVA / GRP dopo l’Offensiva di Pasqua 1972)'
+            : `${getIndochinaLocalName(meta, rawId)} (Repubblica Democratica del Vietnam — Linebacker II & Stasi Negoziati Dic 1972)`;
+          const sectorNote = isQuangTriSouth
+            ? "Maggio – 31 Dicembre 1972 (Quảng Trị Nord — Offensiva di Pasqua): durante l'Offensiva di Pasqua (30 mar–ott 1972) l'Esercito Popolare Vietnamita (NVA) oltrepassa la DMZ del 17° parallelo travolgendo Đông Hà, Camp Carroll e la provincia di Quảng Trị; nonostante la riconquista sudvietnamita delle rovine della Cittadella di Quảng Trị città (16 set), tutta la metà settentrionale della provincia con Đông Hà e Khe Sanh resta stabilmente sotto controllo militare RDV/GRP al 31 dicembre 1972."
+            : isHanoi || isHaiphong
+            ? "18–29 Dicembre – 31 Dicembre 1972 (Vietnam del Nord — Operazione Linebacker II & Stasi di Parigi): dopo la rottura dei colloqui di Parigi tra Henry Kissinger e Lê Đức Thọ (13 dic), i B-52 e i cacciabombardieri USA conducono dal 18 al 29 dicembre i bombardamenti di Natale su Hà Nội e sul porto già minato di Hải Phòng (Operazione Pocket Money dal maggio 1972); il 30 dicembre Washington sospende i raid a nord del 20° parallelo per riprendere i negoziati nel gennaio 1973 (nessun accordo di pace firmato nel 1972)."
+            : "31 Dicembre 1972 (Repubblica Democratica del Vietnam): mentre il porto di Hải Phòng è bloccato dalle mine USA da maggio e l'Operazione Linebacker II si conclude il 29–30 dicembre senza che siano ancora firmati gli Accordi di Parigi, le divisioni NVA consolidano le nuove zone liberate nel Vietnam del Sud dopo l'Offensiva di Pasqua.";
+          return makeResult(
+            'VIE',
+            sectorDesc,
+            sectorNote,
+            'Comintern',
+            isQuangTriSouth
+              ? 'Governo Rivoluzionario Provvisorio (GRP) / Comando NVA — Settore Quảng Trị Nord & Đông Hà (Dic 1972)'
+              : isHanoi || isHaiphong
+              ? `Việt Nam Dân chủ Cộng hòa — ${isHanoi ? 'Hà Nội' : 'Hải Phòng'} (Difesa Aerea SAM-2 · Post-Linebacker II 30 Dic 1972)`
+              : 'Việt Nam Dân chủ Cộng hòa (Vietnam del Nord — Lê Duẩn · Tôn Đức Thắng · Dic 1972)'
+          );
+        }
+        if (s >= 47 && (NORTH_ALL_IDS.has(upRaw) || NORTH_ALL_IDS.has(upClean))) {
+          const isHanoi = upRaw === 'VNHN' || upClean === 'VNHN' || upRaw === 'VN17' || upClean === 'VN17';
+          const isHaiphong = upRaw === 'VNHP' || upClean === 'VNHP' || upRaw === 'VN16' || upClean === 'VN16';
+          const sectorDesc = isHanoi
+            ? 'Hà Nội (RDV — Offensiva Campagna X in Cambogia & Sostegno GRUNK 1970)'
+            : isHaiphong
+            ? 'Hải Phòng (Porto RDV — Rifornimenti Sovietici/Cinesi & Logistica Indocina 1970)'
+            : `${getIndochinaLocalName(meta, rawId)} (Repubblica Democratica del Vietnam — Guerra d'Indocina 1970)`;
+          return makeResult(
+            'VIE',
+            sectorDesc,
+            "31 Dicembre 1970 (Vietnam del Nord — RDV): dopo la caduta di Sihanouk a Phnom Penh (18 marzo), la RDV (Lê Duẩn · Võ Nguyên Giáp · Pres. Tôn Đức Thắng) lancia la *Campagna X* nella Cambogia nord-orientale e riorganizza la rete logistica del Sentiero di Ho Chi Minh lungo la Cambogia orientale (`GRUNK`) e il Laos meridionale per sostenere il Viet Cong nonostante l'incursione USA/ARVN di aprile–luglio.",
+            'Comintern',
+            isHanoi || isHaiphong
+              ? `Việt Nam Dân chủ Cộng hòa — ${isHanoi ? 'Hà Nội' : 'Hải Phòng'} (Lê Duẩn · Riorganizzazione Logistica Cambogia/Laos 1970)`
+              : 'Việt Nam Dân chủ Cộng hòa (Vietnam del Nord — Lê Duẩn · Tôn Đức Thắng · Dic 1970)'
+          );
+        }
+        if (s >= 46 && (NORTH_ALL_IDS.has(upRaw) || NORTH_ALL_IDS.has(upClean))) {
+          const isHanoi = upRaw === 'VNHN' || upClean === 'VNHN' || upRaw === 'VN17' || upClean === 'VN17';
+          const isHaiphong = upRaw === 'VNHP' || upClean === 'VNHP' || upRaw === 'VN16' || upClean === 'VN16';
+          const sectorDesc = isHanoi
+            ? 'Hà Nội (RDV — Morte di Hồ Chí Minh 2 Set 1969 · Direzione Collettiva Lê Duẩn / Tôn Đức Thắng)'
+            : isHaiphong
+            ? 'Hải Phòng (Porto RDV — Rifornimenti Sovietici/Cinesi & Post-Rolling Thunder 1969)'
+            : `${getIndochinaLocalName(meta, rawId)} (Repubblica Democratica del Vietnam — Post-Hồ Chí Minh 1969)`;
+          return makeResult(
+            'VIE',
+            sectorDesc,
+            "2 Settembre – 31 Dicembre 1969 (Vietnam del Nord — Morte di Hồ Chí Minh): il 2 settembre 1969 muore ad Hà Nội il Presidente Hồ Chí Minh (gli succede alla Presidenza Tôn Đức Thắng, con il Segretario Generale Lê Duẩn al vertice effettivo del Politburo); mentre proseguono i colloqui di Parigi, la RDV sostiene logisticamente il nuovo Governo Rivoluzionario Provvisorio (GRP/PRG) in Vietnam del Sud.",
+            'Comintern',
+            isHanoi || isHaiphong
+              ? `Việt Nam Dân chủ Cộng hòa — ${isHanoi ? 'Hà Nội' : 'Hải Phòng'} (Pres. Tôn Đức Thắng · Lê Duẩn · Post-Hồ Chí Minh 2 Set 1969)`
+              : 'Việt Nam Dân chủ Cộng hòa (Vietnam del Nord — Pres. Tôn Đức Thắng · Lê Duẩn · Dic 1969)'
+          );
+        }
+        if (s >= 45 && (NORTH_ALL_IDS.has(upRaw) || NORTH_ALL_IDS.has(upClean))) {
+          const isHanoi = upRaw === 'VNHN' || upClean === 'VNHN' || upRaw === 'VN17' || upClean === 'VN17';
+          const isHaiphong = upRaw === 'VNHP' || upClean === 'VNHP' || upRaw === 'VN16' || upClean === 'VN16';
+          const sectorDesc = isHanoi
+            ? 'Hà Nội (100% RDV — Cessazione Totale dei Bombardamenti USA dal 1° Nov 1968 & Negoziati di Parigi)'
+            : isHaiphong
+            ? 'Hải Phòng (Porto RDV — Fine dell\'Operazione Rolling Thunder 1° Nov 1968 · Flotta Mercantile Internazionale)'
+            : `${getIndochinaLocalName(meta, rawId)} (Repubblica Democratica del Vietnam — Sospensione Totale Rolling Thunder, 1° Nov 1968)`;
+          return makeResult(
+            'VIE',
+            sectorDesc,
+            "1° Novembre – 31 Dicembre 1968 (100% Vietnam del Nord — Fine di Rolling Thunder): dopo la sospensione parziale a nord del 20° parallelo (31 mar) e l'avvio dei colloqui preliminari di Parigi (10 mag), il Presidente USA Lyndon B. Johnson ordina dal 1° novembre 1968 la cessazione totale di tutti i bombardamenti aerei, navali e d'artiglieria sul territorio della RDV (Hồ Chí Minh · Võ Nguyên Giáp).",
+            'Comintern',
+            isHanoi || isHaiphong
+              ? `Việt Nam Dân chủ Cộng hòa — ${isHanoi ? 'Hà Nội' : 'Hải Phòng'} (Tregua Bombardamenti USA 1° Nov 1968)`
+              : 'Việt Nam Dân chủ Cộng hòa (Vietnam del Nord — Stop Bombardamenti USA 1° Nov 1968 · Parigi)'
+          );
+        }
+        if (s >= 43 && (NORTH_ALL_IDS.has(upRaw) || NORTH_ALL_IDS.has(upClean))) {
+          const isHanoi = upRaw === 'VNHN' || upClean === 'VNHN' || upRaw === 'VN17' || upClean === 'VN17';
+          const isHaiphong = upRaw === 'VNHP' || upClean === 'VNHP' || upRaw === 'VN16' || upClean === 'VN16';
+          const sectorDesc = isHanoi
+            ? 'Hà Nội (Capitale RDV — Incursioni USA Depositi Carburante POL dal 29 Giu 1966 & Difesa Aerea SA-2)'
+            : isHaiphong
+            ? 'Hải Phòng (Porto RDV — Bombardamenti USA Depositi Petroliferi POL dal 29 Giu 1966 · Rolling Thunder)'
+            : `${getIndochinaLocalName(meta, rawId)} (Repubblica Democratica del Vietnam — Escalation Rolling Thunder 1966)`;
+          return makeResult(
+            'VIE',
+            sectorDesc,
+            "29 Giugno – 31 Dicembre 1966 (Vietnam del Nord — Escalation Rolling Thunder): dal 29 giugno 1966 l'aviazione e la marina USA estendono i bombardamenti *Rolling Thunder* ai grandi depositi petroliferi (POL) alla periferia di Hà Nội e Hải Phòng, fronteggiati dalle batterie antiaeree e dai missili sovietici SA-2 della RDV (Hồ Chí Minh · Võ Nguyên Giáp).",
+            'Comintern',
+            isHanoi || isHaiphong
+              ? `Việt Nam Dân chủ Cộng hòa — ${isHanoi ? 'Hà Nội' : 'Hải Phòng'} (Attacchi POL 29 Giu 1966 · SA-2)`
+              : 'Việt Nam Dân chủ Cộng hòa (Vietnam del Nord — Campagna Rolling Thunder 1966)'
+          );
+        }
+        if (s >= 42 && (NORTH_ALL_IDS.has(upRaw) || NORTH_ALL_IDS.has(upClean))) {
+          const isRollingThunderCorridor =
+            upRaw === 'VN13' || upClean === 'VN13' ||
+            upRaw === 'VNHP' || upClean === 'VNHP' || upRaw === 'VN16' || upClean === 'VN16' ||
+            upRaw === 'VN21' || upClean === 'VN21' ||
+            upRaw === 'VN22' || upClean === 'VN22' ||
+            upRaw === 'VN23' || upClean === 'VN23' ||
+            upRaw === 'VN24' || upClean === 'VN24' ||
+            upRaw === 'VN25_N' || upClean === 'VN25N';
+          const isHanoi = upRaw === 'VNHN' || upClean === 'VNHN' || upRaw === 'VN17' || upClean === 'VN17';
+          const isThanhHoa = upRaw === 'VN21' || upClean === 'VN21';
+          const sectorDesc = isHanoi
+            ? 'Hà Nội (Capitale RDV — Difesa Aerea Integrata & Missili SAM SA-2 · Campagna Rolling Thunder 1965)'
+            : isThanhHoa
+            ? `${getIndochinaLocalName(meta, rawId)} — Vietnam del Nord (Ponte di Hàm Rồng / Thanh Hóa · Obiettivo Operazione Rolling Thunder 1965)`
+            : isRollingThunderCorridor
+            ? `${getIndochinaLocalName(meta, rawId)} — Vietnam del Nord (Corridoio Bombardamenti USA «Rolling Thunder» dal 2 Mar 1965)`
+            : `${getIndochinaLocalName(meta, rawId)} (Repubblica Democratica del Vietnam — Mobilitazione Bellica 1965)`;
+          return makeResult(
+            'VIE',
+            sectorDesc,
+            "2 Marzo – 31 Dicembre 1965 (Vietnam del Nord — Operazione Rolling Thunder): il 2 marzo 1965 l'USAF e la US Navy danno inizio ai bombardamenti sistematici *Operation Rolling Thunder* sulle vie di comunicazione e infrastrutture di Vĩnh Linh, Quảng Bình, Hà Tĩnh, Nghệ An, Thanh Hóa (epici combattimenti aerei intorno al Ponte del Drago / Hàm Rồng dal 3–4 aprile), Hải Phòng e Quảng Ninh, mentre attorno a Hà Nội vengono schierate batterie antiaeree e missili terra-aria sovietici SA-2 Guideline (prima batteria operativa da luglio 1965).",
+            'Comintern',
+            isHanoi
+              ? 'Việt Nam Dân chủ Cộng hòa — Capitale Hà Nội (Pres. Hồ Chí Minh · Gen. Võ Nguyên Giáp · Difesa Aerea SA-2 1965)'
+              : 'Việt Nam Dân chủ Cộng hòa (Vietnam del Nord — Campagna Aerea USA Rolling Thunder dal 2 Mar 1965)'
+          );
+        }
+        if (s >= 41 && (NORTH_ALL_IDS.has(upRaw) || NORTH_ALL_IDS.has(upClean))) {
+          const isTonkinTargets =
+            upRaw === 'VNHP' || upClean === 'VNHP' ||
+            upRaw === 'VN13' || upClean === 'VN13' ||
+            upRaw === 'VN16' || upClean === 'VN16' ||
+            upRaw === 'VN21' || upClean === 'VN21' ||
+            upRaw === 'VN22' || upClean === 'VN22' ||
+            upRaw === 'VN23' || upClean === 'VN23' ||
+            upRaw === 'VN24' || upClean === 'VN24' ||
+            upRaw === 'VN25_N' || upClean === 'VN25N';
+          const isHanoi = upRaw === 'VNHN' || upClean === 'VNHN' || upRaw === 'VN17' || upClean === 'VN17';
+          return makeResult(
+            'VIE',
+            isHanoi
+              ? 'Hà Nội (Capitale della Repubblica Democratica del Vietnam — Post-Golfo del Tonchino Ago 1964)'
+              : isTonkinTargets
+              ? `${getIndochinaLocalName(meta, rawId)} — Vietnam del Nord (Incidenti Golfo del Tonchino 2–4 Ago & Raid USA «Pierce Arrow» 5 Ago 1964)`
+              : `${getIndochinaLocalName(meta, rawId)} (Repubblica Democratica del Vietnam — Mobilitazione Post-Tonchino 1964)`,
+            "2–5 Agosto – 31 Dicembre 1964 (Vietnam del Nord — Golfo del Tonchino & Operazione Pierce Arrow): in seguito agli incidenti nel Golfo del Tonchino (2 e 4 agosto, cacciatorpediniere USS Maddox e Turner Joy), il 5 agosto 1964 i cacciabombardieri imbarcati della Settima Flotta USA lanciano l'Operazione Pierce Arrow colpendo le basi navali nordvietnamite di Hồng Gai, Lộc Chao, Phúc Lợi, Quảng Khê e i depositi petroliferi di Vinh (prima della campagna continua Rolling Thunder del marzo 1965).",
+            'Comintern',
+            isHanoi
+              ? 'Việt Nam Dân chủ Cộng hòa — Capitale Hà Nội (Pres. Hồ Chí Minh · Gen. Võ Nguyên Giáp · Post-Tonchino 1964)'
+              : 'Việt Nam Dân chủ Cộng hòa (Vietnam del Nord — Raid USA «Pierce Arrow» Ago 1964 · Pre-Rolling Thunder 1965)'
+          );
+        }
         if (upRaw === 'VNHP' || upClean === 'VNHP' || upRaw === 'VN16' || upClean === 'VN16' || upRaw === 'VN13' || upClean === 'VN13') {
           const isHp = upRaw === 'VNHP' || upClean === 'VNHP' || upRaw === 'VN16' || upClean === 'VN16';
           return makeResult(
@@ -5168,15 +5833,591 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
           }
           return makeResult(
             'VIE',
-            `${meta ? meta.historicalName : rawId} (100% Repubblica Democratica del Vietnam / Vietnam del Nord, Dic 1955)`,
+            `${getIndochinaLocalName(meta, rawId)} (100% Repubblica Democratica del Vietnam / Vietnam del Nord, Dic 1955)`,
             "31 Dicembre 1955 (100% Vietnam del Nord — RDV): con l'evacuazione francese di Hải Phòng completata il 16 maggio 1955, il 100% delle province a nord del 17° parallelo è amministrato dalla Repubblica Democratica del Vietnam (Pres. Hồ Chí Minh, PM Phạm Văn Đồng; nuova bandiera con stella a raggi dritti dal 30 novembre 1955).",
             'Comintern',
             'Việt Nam Dân chủ Cộng hòa (Vietnam del Nord — Pres. Hồ Chí Minh · PM Phạm Văn Đồng · Nuova Bandiera 30 Nov 1955)'
           );
         }
+      if (s >= 50) {
+          const isHue = upRaw === 'VN26' || upClean === 'VN26';
+          const isSaigon = upRaw === 'VNSG' || upClean === 'VNSG';
+          const isKonTum = upRaw === 'VN28' || upClean === 'VN28';
+          const isBinhDinh = upRaw === 'VN31' || upClean === 'VN31';
+          const isBinhPhuoc = upRaw === 'VN58' || upClean === 'VN58';
+          if (isBinhPhuoc) {
+            return makeResult(
+              'VIE',
+              'Lộc Ninh / Bình Phước Nord (Roccaforte GRP / PRG — Pelle di Leopardo Post-Parigi Dic 1973)',
+              "27 Gennaio – 31 Dicembre 1973 (Lộc Ninh / Bình Long Nord — Controllo GRP/NVA): congelata dagli Accordi di Parigi del 27 gennaio 1973 la conquista del settore settentrionale di Bình Phước intorno a Lộc Ninh diviene il principale polo meridionale del Governo Rivoluzionario Provvisorio (GRP) nel mosaico a pelle di leopardo dopo il ritiro USA del 29 marzo.",
+              'Comintern',
+              'Governo Rivoluzionario Provvisorio (GRP / PRG) — Settore Lộc Ninh / Confine Cambogiano (Dic 1973)'
+            );
+          }
+          if (isSaigon) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Saigon — Ritiro Totale Truppe Terrestri USA 29 Mar 1973 · Pre-1975)`,
+              "29 Marzo – 31 Dicembre 1973 (Vietnam del Sud · Saigon — Post-Accordi di Parigi): con l'imbarco degli ultimi militari USA il 29 marzo 1973 termina il coinvolgimento terrestre americano; il Presidente Nguyễn Văn Thiệu controlla Saigon, le grandi città e il Delta mentre nelle campagne prosegue la guerra delle bandiere a pelle di leopardo contro il GRP.",
+              'Alleati',
+              'Việt Nam Cộng hòa (Saigon · Zero Truppe Combat USA dal 29 Mar 1973 · Pres. Nguyễn Văn Thiệu)'
+            );
+          }
+          if (isKonTum || isBinhDinh || isHue) {
+            const frontDesc = isKonTum
+              ? 'Kon Tum (Altopiani Centrali — Controllo a Pelle di Leopardo ARVN vs Sacche NVA/GRP · Post-Parigi Dic 1973)'
+              : isBinhDinh
+              ? 'Bình Định (Costa Centrale — Linea di Cessate il Fuoco a Pelle di Leopardo Post-Parigi 1973)'
+              : 'Thừa Thiên / Huế (Confine Post-Parigi a Sud di Quảng Trị Nord GRP · Dic 1973)';
+            const frontNote = isKonTum
+              ? "27 Gennaio – 31 Dicembre 1973 (Kon Tum — Altopiani Centrali): dopo gli Accordi di Parigi del 27 gennaio e il ritiro USA del 29 marzo, l'ARVN presidia i capoluoghi sugli Altopiani mentre NVA/GRP tengono le zone montane occidentali lungo il confine."
+              : isBinhDinh
+              ? "27 Gennaio – 31 Dicembre 1973 (Bình Định — Costa Centrale): i combattimenti localizzati per il controllo dei villaggi proseguono nella seconda metà del 1973 lungo la fascia costiera e i distretti interni (Hoài Ân) senza più copertura aerea USA."
+              : "27 Gennaio – 31 Dicembre 1973 (Thừa Thiên / Huế): la 1ª Divisione ARVN presidia Huế e la linea meridionale lungo il Thạch Hãn di fronte alle basi GRP/NVA di Đông Hà senza supporto terrestre americano.";
+            return makeResult(
+              'SVN',
+              frontDesc,
+              frontNote,
+              'Alleati',
+              'Việt Nam Cộng hòa (RVN — Fronte a Pelle di Leopardo Post-Accordi di Parigi Dic 1973)'
+            );
+          }
+          return makeResult(
+            'SVN',
+            `${getIndochinaLocalName(meta, rawId)} (Repubblica del Vietnam — Post-Ritiro USA 29 Mar 1973 · Pelle di Leopardo)`,
+            "29 Marzo – 31 Dicembre 1973 (Repubblica del Vietnam): dopo gli Accordi di Parigi (27 gen) e il completamento del ritiro militare americano (29 mar 1973), Saigon controlla i centri urbani, le coste e gran parte del Delta in un fronte frammentato a pelle di leopardo contro le aree GRP/NVA.",
+            'Alleati',
+            'Việt Nam Cộng hòa (RVN — Ritiro USA 29 Mar 1973 · Pres. Nguyễn Văn Thiệu · Dic 1973)'
+          );
+      }
+      if (s >= 49) {
+          const isHue = upRaw === 'VN26' || upClean === 'VN26';
+          const isSaigon = upRaw === 'VNSG' || upClean === 'VNSG';
+          const isKonTum = upRaw === 'VN28' || upClean === 'VN28';
+          const isBinhDinh = upRaw === 'VN31' || upClean === 'VN31';
+          const isBinhPhuoc = upRaw === 'VN58' || upClean === 'VN58';
+          if (isSaigon) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Saigon — Vietnamizzazione ~24.200 USA & Pre-Accordi di Parigi Dic 1972)`,
+              "31 Dicembre 1972 (Vietnam del Sud · Saigon — Post-Offensiva di Pasqua): al 31 dicembre le forze terrestri USA sono scese a circa 24.200 effettivi residui, mentre l'ARVN (Presidente Nguyễn Văn Thiệu) presidia Saigon e i capoluoghi dopo aver contenuto l'Offensiva di Pasqua col supporto aereo USA (Linebacker I e II). Gli Accordi di Pace di Parigi non sono ancora firmati al 31 dicembre 1972.",
+              'Alleati',
+              'Việt Nam Cộng hòa (Saigon · ~24.200 Truppe USA Residue · Pres. Nguyễn Văn Thiệu · Dic 1972)'
+            );
+          }
+          if (isKonTum || isBinhDinh || isBinhPhuoc || isHue) {
+            const frontDesc = isKonTum
+              ? 'Kon Tum (Altopiani Centrali — Difesa ARVN 23ª Div. & Raid B-52 nell’Offensiva di Pasqua 1972)'
+              : isBinhDinh
+              ? 'Bình Định (Costa Centrale — Offensive NVA in Hoài Ân / Bồng Sơn & Controffensiva ARVN 22ª Div. 1972)'
+              : isBinhPhuoc
+              ? 'Bình Long / Bình Phước (Battaglia di An Lộc Apr–Lug 1972 & Caduta di Lộc Ninh sotto Controllo NVA/VC)'
+              : 'Thừa Thiên / Huế (Prima Linea Post-Quảng Trị · Rischieramento ARVN a Sud del Fiume Mỹ Chánh 1972)';
+            const frontNote = isKonTum
+              ? "Maggio – 31 Dicembre 1972 (Kon Tum — Altopiani Centrali): dopo aver travolto Tân Cảnh e Đắk Tô ad aprile, le divisioni nordvietnamite assediano Kon Tum nel maggio–giugno 1972 ma vengono respinte dalla 23ª Divisione ARVN e dai massicci bombardamenti B-52 USA, pur conservando sacche montane lungo il confine."
+              : isBinhDinh
+              ? "Aprile – 31 Dicembre 1972 (Bình Định — Costa Centrale): la 3ª Divisione NVA espugna in aprile i distretti settentrionali di Hoài Ân, Hoài Nhơn e Tam Quan prima che il contrattacco ARVN d'estate recuperi i principali corridoi costieri."
+              : isBinhPhuoc
+              ? "Aprile – 31 Dicembre 1972 (Bình Long / An Lộc — Confine Cambogiano): il 7 aprile Lộc Ninh cade nelle mani di NVA e Viet Cong, che poi cingono d'assedio An Lộc (apr–lug 1972); la guarnigione ARVN resiste con rifornimenti aerei e appoggio B-52 ma il settore nord di Lộc Ninh rimane saldamente in mano comunista (futura capitale provvisoria GRP)."
+              : "16 Settembre – 31 Dicembre 1972 (Thừa Thiên / Huế): bloccata l'Offensiva di Pasqua lungo il fiume Mỹ Chánh a protezione di Huế, le forze ARVN riprendono nel settembre 1972 la città distrutta di Quảng Trị restando fronteggiate a nord dalle divisioni NVA a Đông Hà.";
+            return makeResult(
+              'SVN',
+              frontDesc,
+              frontNote,
+              'Alleati',
+              'Việt Nam Cộng hòa (RVN — Fronte Post-Offensiva di Pasqua 1972)'
+            );
+          }
+          return makeResult(
+            'SVN',
+            `${getIndochinaLocalName(meta, rawId)} (Repubblica del Vietnam — ~24.200 USA & Sacche GRP Rurali · Dic 1972)`,
+            "31 Dicembre 1972 (Repubblica del Vietnam): dopo l'Offensiva di Pasqua (mar–ott 1972), la Repubblica del Vietnam controlla Saigon, Huế e quasi tutti i capoluoghi con soli ~24.200 militari USA rimasti in teatro; ampie fasce di Quảng Trị Nord, altopiani e aree di confine restano contese o in mano a NVA/GRP mentre i colloqui di Parigi restano sospesi fino a gennaio 1973.",
+            'Alleati',
+            'Việt Nam Cộng hòa (RVN — Post-Offensiva di Pasqua · ~24.200 Truppe USA · Dic 1972)'
+          );
+      }
+      if (s >= 48) {
+          const isKheSanh = upRaw === 'VN25' || upClean === 'VN25';
+          const isHue = upRaw === 'VN26' || upClean === 'VN26';
+          const isSaigon = upRaw === 'VNSG' || upClean === 'VNSG';
+          if (isSaigon) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Saigon — Vietnamizzazione ~156.800 USA al 31 Dic 1971)`,
+              "31 Dicembre 1971 (Vietnam del Sud · Saigon — Vietnamizzazione 1971): prosegue il ritiro progressivo statunitense che porta il contingente USA a circa 156.800 uomini al 31 dicembre 1971; il governo di Saigon (Presidente Nguyễn Văn Thiệu) e le forze USA presidiano tutte le città principali mentre il Viet Cong / NVA prepara l'offensiva di primavera del 1972.",
+              'Alleati',
+              'Việt Nam Cộng hòa (Saigon · Vietnamizzazione ~156.800 USA · Pres. Nguyễn Văn Thiệu · Dic 1971)'
+            );
+          }
+          return makeResult(
+            'SVN',
+            isHue || isKheSanh
+              ? `${getIndochinaLocalName(meta, rawId)} (Vietnam del Sud — I Corps & Confine Strada 9 · ~156.800 USA · Dic 1971)`
+              : `${getIndochinaLocalName(meta, rawId)} (Repubblica del Vietnam — Vietnamizzazione ~156.800 USA · Dic 1971)`,
+            isHue || isKheSanh
+              ? "31 Dicembre 1971 (I Corps — Quảng Trị / Thừa Thiên): dopo le pesanti perdite dell'ARVN nell'Operazione Lam Son 719 oltre il confine laotiano (feb–mar 1971), i reparti sudvietnamiti presidiano le piazzaforti sulla Strada 9 e sulla DMZ con copertura aerea USA (~156.800 americani in teatro)."
+              : "31 Dicembre 1971 (Repubblica del Vietnam — Vietnamizzazione): le truppe USA scendono a circa 156.800 effettivi al 31 dicembre 1971; Saigon e tutti i capoluoghi provinciali restano saldamente tenuti da RVN e USA mentre NVA e Viet Cong preparano l'offensiva di primavera del 1972.",
+            'Alleati',
+            'Việt Nam Cộng hòa (RVN — Vietnamizzazione ~156.800 Truppe USA · Dic 1971)'
+          );
+      }
+      if (s >= 47) {
+          const isKheSanh = upRaw === 'VN25' || upClean === 'VN25';
+          const isHue = upRaw === 'VN26' || upClean === 'VN26';
+          const isSaigon = upRaw === 'VNSG' || upClean === 'VNSG';
+          const isPrgBorder =
+            upRaw === 'VN59' || upClean === 'VN59' ||
+            upRaw === 'VN37' || upClean === 'VN37' ||
+            upRaw === 'VN28' || upClean === 'VN28' ||
+            upRaw === 'VN30' || upClean === 'VN30';
+          if (isSaigon) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Saigon — Vietnamizzazione ~334.600 USA & Incursione Cambogia 1970)`,
+              "29 Aprile – 31 Dicembre 1970 (Vietnam del Sud · Saigon — Vietnamizzazione 1970): il contingente militare USA scende a circa 334.600 uomini al 31 dicembre 1970; tra il 29 aprile e il 22 luglio reparti statunitensi e dell'ARVN conducono l'Incursione in Cambogia contro i santuari comunisti lungo il confine mentre prosegue la pacificazione rurale sotto il Presidente Nguyễn Văn Thiệu.",
+              'Alleati',
+              'Việt Nam Cộng hòa (Saigon · Vietnamizzazione ~334.600 USA · Gen. Creighton Abrams · Dic 1970)'
+            );
+          }
+          if (isHue || isKheSanh) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Vietnam del Sud — I Corps · Vietnamizzazione ~334.600 USA · Dic 1970)`,
+              "31 Dicembre 1970 (I Corps — Quảng Trị / Thừa Thiên): i comandi dell'ARVN assumono la prima linea lungo la DMZ e la fascia costiera di Huế mentre il ritiro progressivo USA porta il corpo di spedizione a ~334.600 effettivi a fine anno.",
+              'Alleati',
+              `Việt Nam Cộng hòa — ${isHue ? 'Thừa Thiên / Huế' : 'Quảng Trị / DMZ'} (Vietnamizzazione 1970)`
+            );
+          }
+          return makeResult(
+            'SVN',
+            isPrgBorder
+              ? `${getIndochinaLocalName(meta, rawId)} (RVN Confine Cambogiano — Base Incursione USA/ARVN Apr–Lug 1970 & Pacificazione)`
+              : `${getIndochinaLocalName(meta, rawId)} (Repubblica del Vietnam — Vietnamizzazione ~334.600 USA · Dic 1970)`,
+            isPrgBorder
+              ? "29 Aprile – 31 Dicembre 1970 (Settore Confine Cambogiano / Tây Ninh): area di schieramento per l'Incursione USA/ARVN in Cambogia (29 apr–22 lug 1970) contro i santuari NVA/VC nel Becco di Pappagallo e nell'Amo da Pesca; dopo il ritiro estivo, Viet Cong e NVA riorganizzano le basi nella Cambogia orientale."
+              : "31 Dicembre 1970 (Repubblica del Vietnam — Vietnamizzazione): le forze USA scendono a ~334.600 effettivi al 31 dicembre mentre l'ARVN (Presidente Nguyễn Văn Thiệu) amplia il programma di pacificazione rurale contro le reti clandestine FNL/GRP.",
+            'Alleati',
+            'Việt Nam Cộng hòa (RVN — Vietnamizzazione ~334.600 Truppe USA · Dic 1970)'
+          );
+      }
+      if (s >= 46) {
+          const isKheSanh = upRaw === 'VN25' || upClean === 'VN25';
+          const isHue = upRaw === 'VN26' || upClean === 'VN26';
+          const isSaigon = upRaw === 'VNSG' || upClean === 'VNSG';
+          const isPrgBorder =
+            upRaw === 'VN59' || upClean === 'VN59' ||
+            upRaw === 'VN37' || upClean === 'VN37' ||
+            upRaw === 'VN28' || upClean === 'VN28' ||
+            upRaw === 'VN30' || upClean === 'VN30';
+          if (isSaigon) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Saigon — Vietnamizzazione Nixon · ~475.000 USA & Contro-Governo GRP/PRG 8 Giu 1969)`,
+              "8 Giugno – 31 Dicembre 1969 (Vietnam del Sud · Saigon — Dottrina della Vietnamizzazione): mentre l'FNL/NLF e le forze alleate proclamano l'8 giugno 1969 il Governo Rivoluzionario Provvisorio del Vietnam del Sud (GRP/PRG, Pres. Huỳnh Tấn Phát), gli USA di Richard Nixon avviano il graduale ritiro delle truppe terrestri (scese a ~475.000 unità entro fine dicembre) trasferendo i compiti di combattimento all'ARVN di Nguyễn Văn Thiệu.",
+              'Alleati',
+              'Việt Nam Cộng hòa (Saigon · Vietnamizzazione ~475.000 USA · GRP/PRG 8 Giu 1969)'
+            );
+          }
+          if (isHue) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Huế / A Shau — Battaglia di Hamburger Hill Mag 1969 & Ritiro Parziale USA)`,
+              "Maggio – 31 Dicembre 1969 (Thừa Thiên / Huế — Valle di A Shau & Hamburger Hill): nel maggio 1969 truppe USA (101ª Aviotrasportata) e ARVN espugnano la Collina 937 (Ap Bia / *Hamburger Hill*) nella valle di A Shau prima di ripiegare nell'ambito della svolta politica verso la Vietnamizzazione.",
+              'Alleati',
+              'Việt Nam Cộng hòa — Thừa Thiên / Huế (Post-Hamburger Hill Mag 1969)'
+            );
+          }
+          if (isKheSanh) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Quảng Trị — Fascia DMZ & Infiltrazione PAVN/GRP 1969)`,
+              "31 Dicembre 1969 (Quảng Trị — DMZ & I Corps): la fascia confinaria lungo il 17° parallelo resta presidiata dalle unità ARVN e USA in ripiegamento graduale davanti alla pressione nordvietnamita e alla nascita del GRP/PRG.",
+              'Alleati',
+              'Việt Nam Cộng hòa — Quảng Trị / I Corps (Vietnamizzazione 1969)'
+            );
+          }
+          return makeResult(
+            'SVN',
+            isPrgBorder
+              ? `${getIndochinaLocalName(meta, rawId)} (RVN Contesa — Basi GRP/PRG 8 Giu 1969 & Ridotte U Minh / Confine Cambogiano)`
+              : `${getIndochinaLocalName(meta, rawId)} (Repubblica del Vietnam — Vietnamizzazione ~475.000 USA · Dic 1969)`,
+            isPrgBorder
+              ? "8 Giugno – 31 Dicembre 1969 (Vietnam del Sud — Zone Rurali Contese GRP/PRG): l'8 giugno 1969 l'FNL proclama nelle zone liberate di frontiera (Tây Ninh / U Minh) il Governo Rivoluzionario Provvisorio del Vietnam del Sud (GRP/PRG), fronteggiato dalle operazioni di pacificazione ARVN/MACV e dai bombardamenti USA."
+              : "31 Dicembre 1969 (Repubblica del Vietnam — Vietnamizzazione 1969): sotto la presidenza USA di Richard Nixon le truppe statunitensi scendono dal picco di 543.000 (inizio 1969) a ~475.000 a fine anno (con lo scandalo di Mỹ Lai reso pubblico a novembre), mentre Thiệu mantiene i centri urbani contro il GRP/PRG.",
+            'Alleati',
+            'Việt Nam Cộng hòa (RVN — Vietnamizzazione 1969 · ~475.000 Truppe USA)'
+          );
+      }
+      if (s >= 45) {
+          const isKheSanh = upRaw === 'VN25' || upClean === 'VN25';
+          const isHue = upRaw === 'VN26' || upClean === 'VN26';
+          const isSaigon = upRaw === 'VNSG' || upClean === 'VNSG';
+          const isUMinhOrBorder =
+            upRaw === 'VN59' || upClean === 'VN59' ||
+            upRaw === 'VN37' || upClean === 'VN37' ||
+            upRaw === 'VN28' || upClean === 'VN28' ||
+            upRaw === 'VN30' || upClean === 'VN30';
+          if (isSaigon) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Saigon — Post-Têt 1968 · ~536.000 Truppe USA · 100% Capoluoghi RVN)`,
+              "31 Dicembre 1968 (Vietnam del Sud · Saigon — Post-Offensiva del Têt): respinti gli attacchi Viet Cong all'Ambasciata USA e alla capitale durante il Têt (30–31 gen) e la \"Mini-Têt\" di maggio/agosto, la Repubblica del Vietnam (Thiệu–Kỳ) e il comando MACV (Gen. Creighton Abrams, ~536.000 militari USA al picco del 1968) mantengono il controllo del 100% dei capoluoghi provinciali.",
+              'Alleati',
+              'Việt Nam Cộng hòa (Saigon · Post-Têt 1968 · ~536.000 USA · 100% Capoluoghi)'
+            );
+          }
+          if (isHue) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Huế — Riconquista RVN/USMC di Febbraio dopo la Battaglia del Têt)`,
+              "31 Dicembre 1968 (Thừa Thiên / Huế): occupata in gran parte da NVA/FNL il 31 gennaio durante l'Offensiva del Têt, la Cittadella imperiale viene riconquistata dai Marines USA e dall'ARVN a fine febbraio 1968 al termine della più sanguinosa battaglia urbana della guerra.",
+              'Alleati',
+              'Việt Nam Cộng hòa — Thừa Thiên / Huế (Riconquistata Feb 1968 · Post-Têt)'
+            );
+          }
+          if (isKheSanh) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Quảng Trị / Khe Sanh — Fine Assedio Apr & Sgombero Base Lug 1968 · I Corps)`,
+              "31 Dicembre 1968 (Quảng Trị — DMZ & Khe Sanh): liberata dall'assedio nordvietnamita di 77 giorni ad aprile (Operazione Pegasus) e sgomberata dal comando MACV a luglio 1968, la provincia resta sotto giurisdizione della I Zona Tattica ARVN/USA con infiltrazioni NVA lungo la fascia confinaria.",
+              'Alleati',
+              'Việt Nam Cộng hòa — Quảng Trị / I Corps (Post-Khe Sanh 1968)'
+            );
+          }
+          return makeResult(
+            'SVN',
+            isUMinhOrBorder
+              ? `${getIndochinaLocalName(meta, rawId)} (RVN — Ridotte FNL/NVA alla Frontiera & U Minh dopo il Fallimento del Têt 1968)`
+              : `${getIndochinaLocalName(meta, rawId)} (Repubblica del Vietnam — Consolidamento Post-Têt · 100% Capoluoghi RVN)`,
+            isUMinhOrBorder
+              ? "31 Dicembre 1968 (Vietnam del Sud — Fascia Confinaria / Delta U Minh): dopo le pesanti perdite subite nell'Offensiva del Têt (gen–feb) e nella «Mini-Têt» di maggio, le forze Viet Cong/NVA sono respinte verso i santuari rurali confinari e la foresta di U Minh, mentre tutti i capoluoghi provinciali restano saldamente sotto controllo ARVN/USA (~536.000 truppe statunitensi)."
+              : "31 Dicembre 1968 (Repubblica del Vietnam — Post-Têt 1968): nonostante lo shock politico dell'Offensiva del Têt negli Stati Uniti, le forze congiunte ARVN e MACV (~536.000 militari USA) riconquistano ogni centro urbano e mantengono il 100% dei capoluoghi provinciali al 31 dicembre 1968.",
+            'Alleati',
+            'Việt Nam Cộng hòa (RVN — Post-Têt 1968 · ~536.000 Truppe USA)'
+          );
+      }
+      if (s >= 44) {
+          const isKheSanh = upRaw === 'VN25' || upClean === 'VN25';
+          const isDakTo = upRaw === 'VN30' || upClean === 'VN30' || upRaw === 'VN28' || upClean === 'VN28';
+          const isSaigon = upRaw === 'VNSG' || upClean === 'VNSG';
+          if (isSaigon) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Saigon — Seconda Repubblica Thiệu–Kỳ 31 Ott · ~485.000 Truppe USA Dic 1967)`,
+              "31 Ottobre – 31 Dicembre 1967 (Vietnam del Sud · Saigon): insediamento della Seconda Repubblica costituzionale con il Presidente Nguyễn Văn Thiệu e il Vicepresidente Nguyễn Cao Kỳ (31 ott); il contingente statunitense MACV sale a ~485.000 militari (pre-Offensiva del Têt del 30–31 gennaio 1968).",
+              'Alleati',
+              'Việt Nam Cộng hòa (Saigon · Seconda Repubblica Thiệu–Kỳ 31 Ott · ~485.000 USA · Dic 1967)'
+            );
+          }
+          if (isKheSanh) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Quảng Trị / Khe Sanh & Con Thien — Accerchiamento PAVN Fine Dic 1967 · Pre-Têt)`,
+              "Dicembre 1967 (Quảng Trị — Khe Sanh & Linea DMZ): dopo le aspre battaglie di Con Thien e delle colline di Khe Sanh, a fine dicembre 1967 due divisioni regolari nordvietnamite (`PAVN`) completano l'accerchiamento attorno alla base dei Marines USA a Khe Sanh alla vigilia del grande assedio del gennaio 1968 (pre-Offensiva del Têt).",
+              'Alleati',
+              'Việt Nam Cộng hòa / USMC (Quảng Trị · Accerchiamento PAVN di Khe Sanh · Dic 1967)'
+            );
+          }
+          if (isDakTo) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Altipiani Centrali / Đắk Tô — Battaglia di Collina 875 · Nov 1967)`,
+              "3–22 Novembre – 31 Dicembre 1967 (Đắk Tô / Kon Tum — Altipiani Centrali): dura battaglia di attrito tra forze USA/ARVN (173rd Airborne & 4th Infantry) e divisioni PAVN lungo il confine cambogiano-laotiano culminata nella presa di Collina 875.",
+              'Alleati',
+              'Việt Nam Cộng hòa / MACV USA (Đắk Tô · Collina 875 · Nov 1967)'
+            );
+          }
+          return makeResult(
+            'SVN',
+            `${getIndochinaLocalName(meta, rawId)} (Repubblica del Vietnam — Seconda Repubblica Thiệu–Kỳ · ~485k USA · Dic 1967)`,
+            "31 Dicembre 1967 (Vietnam del Sud — Pre-Têt): sotto la Seconda Repubblica (Thiệu–Kỳ dal 31 ott) operano ~485.000 militari statunitensi (Operazioni Cedar Falls, Junction City, Đắk Tô) contro la rete PAVN/FNL nelle zone rurali, mentre a nord di Quảng Trị scatta l'accerchiamento di Khe Sanh (nessuna Offensiva del Têt prima di gen 1968).",
+            'Alleati',
+            'Việt Nam Cộng hòa (Seconda Repubblica Thiệu–Kỳ · ~485k Truppe USA · Pre-Têt Dic 1967)'
+          );
+        }
+      if (s >= 43) {
+          const isHue = upRaw === 'VN26' || upClean === 'VN26';
+          const isDaNang = upRaw === 'VNDN' || upClean === 'VNDN';
+          const isTayNinh = upRaw === 'VN37' || upClean === 'VN37';
+          const isBinhDuongIronTriangle = upRaw === 'VN57' || upClean === 'VN57' || upRaw === 'VN39' || upClean === 'VN39';
+          const isCentralHighlands = upRaw === 'VN30' || upClean === 'VN30' || upRaw === 'VN31' || upClean === 'VN31';
+          const isSaigon = upRaw === 'VNSG' || upClean === 'VNSG';
+          if (isSaigon) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Saigon — Giunta Thiệu-Kỳ · Comando MACV & ~385.000 Truppe USA Dic 1966)`,
+              "31 Dicembre 1966 (Vietnam del Sud · Saigon): confermata la leadership militare del Gen. Nguyễn Văn Thiệu e del PM Nguyễn Cao Kỳ (elezioni dell'Assemblea Costituente dell'11 settembre), il contingente statunitense MACV guidato dal Gen. William Westmoreland sale a circa 385.000 soldati affiancati da oltre 45.000 sudcoreani e forze australiano-neozelandesi.",
+              'Alleati',
+              'Việt Nam Cộng hòa (Saigon · Gen. Thiệu & PM Nguyễn Cao Kỳ · MACV ~385.000 Truppe USA · Dic 1966)'
+            );
+          }
+          if (isHue || isDaNang) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (${isHue ? 'Huế' : 'Đà Nẵng'} — Repressione Rivolta Buddista Mar–Giu 1966 & Enclave I Corps)`,
+              `Marzo–Giugno – 31 Dicembre 1966 (${isHue ? 'Huế / Thừa Thiên' : 'Đà Nẵng'}): tra marzo e giugno 1966 l'agitazione buddista e la rivolta della 1ª Divisione ARVN guidata da Thích Trí Quang e dal Gen. Nguyễn Chánh Thi a Huế e Đà Nẵng vengono stroncate dalle truppe lealiste inviate da Saigon dal PM Nguyễn Cao Kỳ; l'area I Corps resta vitale per il III MAF dei Marines USA.`,
+              'Alleati',
+              `Việt Nam Cộng hòa / USMC III MAF (${isHue ? 'Huế' : 'Đà Nẵng'} · Post-Rivolta Buddista Giu 1966)`
+            );
+          }
+          if (isTayNinh || isBinhDuongIronTriangle) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Operazione Attleboro & Triangolo di Ferro / Tây Ninh — Set–Nov 1966)`,
+              "14 Settembre – 24 Novembre – 31 Dicembre 1966 (Zone C / Triangolo di Ferro — Tây Ninh & Bình Dương): l'esercito USA conduce la grande offensiva di accerchiamento *Operazione Attleboro* (oltre 22.000 soldati statunitensi e sudvietnamiti nella Zona di Guerra C), mentre le campagne rurali circostanti restano fortemente contese dalla 9ª Divisione Viet Cong e dal COSVN.",
+              'Alleati',
+              `Việt Nam Cộng hòa & MACV USA (Operazione Attleboro / Zona C · Set–Nov 1966)`
+            );
+          }
+          if (isCentralHighlands) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Altipiani Centrali — Operazioni 1st Cavalry & ROK Tiger 1966)`,
+              "1966 (Altipiani Centrali / Gia Lai–Bình Định): intense operazioni di ricerca e distruzione (*search and destroy*, Op. Masher/White Wing e Paul Revere) da parte della 1st Cavalry Division statunitense e delle truppe sudcoreane lungo la fascia centrale.",
+              'Alleati',
+              `Việt Nam Cộng hòa / MACV (Altipiani Centrali · Campagne 1966)`
+            );
+          }
+          return makeResult(
+            'SVN',
+            `${getIndochinaLocalName(meta, rawId)} (Repubblica del Vietnam — Escalation MACV ~385k USA & Guerriglia FNL Dic 1966)`,
+            "31 Dicembre 1966 (Vietnam del Sud): mentre ~385.000 militari statunitensi presidiano le basi e lanciano grandi offensive in tutto il Paese al fianco dell'ARVN (giunta Thiệu–Kỳ), ampie zone rurali del Delta del Mekong, della Zona D e delle fasce interne restano sotto influenza o contesa dell'FNL/Viet Cong.",
+            'Alleati',
+            'Việt Nam Cộng hòa (ARVN / Giunta Thiệu–Kỳ · ~385k Truppe USA · Conteso FNL · Dic 1966)'
+          );
+        }
+      if (s >= 42) {
+          const isDaNang = upRaw === 'VNDN' || upClean === 'VNDN';
+          const isChuLaiStarlite = upRaw === 'VN27' || upClean === 'VN27' || upRaw === 'VN29' || upClean === 'VN29';
+          const isBinhDinhAnKhe = upRaw === 'VN31' || upClean === 'VN31';
+          const isIaDrangGiaLai = upRaw === 'VN30' || upClean === 'VN30';
+          const isCamRanh = upRaw === 'VN34' || upClean === 'VN34';
+          const isBienHoa = upRaw === 'VN39' || upClean === 'VN39';
+          const isSaigon = upRaw === 'VNSG' || upClean === 'VNSG';
+          if (isSaigon) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Saigon — Giunta Thiệu-Kỳ · Comando MACV & >184.000 Truppe USA Dic 1965)`,
+              "Giugno – 31 Dicembre 1965 (Vietnam del Sud · Saigon): dal giugno 1965 il Gen. Nguyễn Văn Thiệu (Capo dello Stato) e il Maresciallo dell'Aria Nguyễn Cao Kỳ (Primo Ministro) guidano il Comitato di Direzione Nazionale a Saigon. Entro fine dicembre 1965 il contingente statunitense del MACV (Gen. Westmoreland) supera 184.300 effettivi affiancati da truppe sudcoreane (Divisione Capitale), australiane (1st RAR) e neozelandesi.",
+              'Alleati',
+              'Việt Nam Cộng hòa (Saigon · Gen. Thiệu & PM Nguyễn Cao Kỳ · MACV Gen. Westmoreland · >184k USA)'
+            );
+          }
+          if (isDaNang) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Đà Nẵng — Sbarco 9ª Brigata US Marines 8 Mar 1965 · Enclave Base Aerea I Corps)`,
+              "8 Marzo – 31 Dicembre 1965 (Đà Nẵng): l'8 marzo 1965 i battaglioni della 9th Marine Expeditionary Brigade sbarcano a Red Beach / Đà Nẵng per difendere l'aeroporto militare, segnando l'inizio ufficiale dell'intervento delle truppe da combattimento terrestri degli Stati Uniti nella Guerra del Vietnam.",
+              'Alleati',
+              'Việt Nam Cộng hòa / USMC III MAF (Đà Nẵng — Sbarco Terrestre USA 8 Marzo 1965)'
+            );
+          }
+          if (isChuLaiStarlite) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Enclave USMC Chu Lai & Operazione Starlite Ago 1965 vs Reggimento 1 VC)`,
+              "Maggio – 31 Dicembre 1965 (Quảng Nam / Quảng Ngãi — Chu Lai & Vạn Tường): dopo lo sbarco dei Marines a Chu Lai (7 maggio 1965) e il completamento della pista SATS in alluminio, tra il 18 e il 24 agosto 1965 i Marines conducono l'Operazione Starlite nella penisola di Vạn Tường (Quảng Ngãi), primo grande scontro convenzionale statunitense contro il Viet Cong (mentre l'entroterra montuoso rimane conteso dall'FNL).",
+              'Alleati',
+              'Việt Nam Cộng hòa / USMC (Chu Lai & Operazione Starlite Ago 1965 · Entroterra Conteso FNL)'
+            );
+          }
+          if (isIaDrangGiaLai) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Gia Lai / Pleiku — Attacco Camp Holloway Feb & Battaglia di Ia Drang 14–18 Nov 1965)`,
+              "14–18 Novembre – 31 Dicembre 1965 (Valle di Ia Drang / Pleiku — Altipiani Centrali): dopo il raid VC contro la base elicotteristica USA di Camp Holloway a Pleiku (7 feb 1965), tra il 14 e il 18 novembre 1965 la 1st Cavalry Division (Airmobile) statunitense (1º Btg. 7th Cavalry a LZ X-Ray, Ten. Col. Hal Moore) sostiene presso il massiccio Chu Pong nella valle di Ia Drang la prima grande battaglia campale diretta tra esercito regolare USA ed Esercito Popolare Nordvietnamita (`PAVN`), segnando l'escalation verso la guerra d'attrito.",
+              'Alleati',
+              'Việt Nam Cộng hòa / US 1st Cavalry (Pleiku & Battaglia di Ia Drang 14–18 Nov 1965 vs PAVN)'
+            );
+          }
+          if (isBinhDinhAnKhe || isCamRanh || isBienHoa) {
+            const baseLabel = isBinhDinhAnKhe
+              ? 'An Khê / Quy Nhơn — Base 1st Cavalry Division USA & Divisione Capitale ROK (1965)'
+              : isCamRanh
+              ? 'Baia di Cam Ranh / Nha Trang — Grande Polo Logistico USA & Contingent ROK (1965)'
+              : 'Biên Hòa / Đồng Nai — Base Aerea USA, 173ª Brigata Aviotrasportata & Contingente Australiano 1RAR (1965)';
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (${baseLabel})`,
+              "1965 (Enclave Strategiche Alleate in Vietnam del Sud): con il massiccio dispiegamento americano avviato nella primavera-autunno 1965 (173rd Airborne a Biên Hòa da maggio, 1st Cavalry ad An Khê da settembre, ingegneri e banchine profonde a Cam Ranh Bay, più i reparti sudcoreani *Tiger* a Quy Nhơn e australiano-neozelandesi a Biên Hòa), le forze alleate presidiavano le basi costiere e gli snodi strategici fronteggiando l'FNL/Viet Cong e le divisioni PAVN nelle campagne circostanti.",
+              'Alleati',
+              `Việt Nam Cộng hòa & Forze Alleate MACV (${isBinhDinhAnKhe ? 'An Khê/Quy Nhơn' : isCamRanh ? 'Cam Ranh Bay' : 'Biên Hòa'} · Dic 1965)`
+            );
+          }
+          return makeResult(
+            'SVN',
+            `${getIndochinaLocalName(meta, rawId)} (Repubblica del Vietnam — Presidio Urbano ARVN / Guerriglia Rurale Viet Cong Dic 1965)`,
+            "31 Dicembre 1965 (Vietnam del Sud — Intervento Terrestre USA & Guerra Civile): mentre oltre 184.300 militari statunitensi presidiano le grandi enclave costiere e gli snodi di Đà Nẵng, Chu Lai, Quy Nhơn, An Khê, Cam Ranh, Biên Hòa e Saigon con l'ARVN (giunta Thiệu–Kỳ), ampie zone rurali del Delta del Mekong e della fascia centrale restano sotto controllo o forte contestazione dell'FNL/Viet Cong.",
+            'Alleati',
+            'Việt Nam Cộng hòa (ARVN / Giunta Thiệu–Kỳ · Controllo Rurale Conteso con FNL/Viet Cong · Dic 1965)'
+          );
+        }
+      if (s >= 41) {
+          const isBinhGiaSector =
+            upRaw === 'VN43' || upClean === 'VN43' ||
+            upRaw === 'VN44' || upClean === 'VN44' ||
+            upRaw === 'VN39' || upClean === 'VN39' ||
+            upRaw === 'VN40' || upClean === 'VN40';
+          const isSaigon = upRaw === 'VNSG' || upClean === 'VNSG';
+          const isApBacDelta =
+            upRaw === 'VN50' || upRaw === 'VN59' || upRaw === 'VN45' || upRaw === 'VN46' || upRaw === 'VN51' ||
+            upClean === 'VN50' || upClean === 'VN59' || upClean === 'VN45' || upClean === 'VN46' || upClean === 'VN51';
+          if (isSaigon) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Saigon — Golpe Gen. Nguyễn Khánh 30 Gen · Crisi Politica & Consiglieri MACV 1964)`,
+              "30 Gennaio – 31 Dicembre 1964 (Vietnam del Sud · Saigon): dopo il colpo di Stato di «rettifica» del Gen. Nguyễn Khánh (30 gennaio 1964), la capitale è scossa da tumulti studenteschi-buddisti, dall'attentato all'hotel Brinks (24 dicembre) e dalla crisi tra giunta e governo civile di Trần Văn Hương, mentre il Gen. William Westmoreland guida il MACV con circa 23.300 consiglieri USA (nessuno sbarco di fanteria USA a Đà Nẵng fino a mar 1965).",
+              'Alleati',
+              'Việt Nam Cộng hòa (Saigon · Gen. Nguyễn Khánh / PM Trần Văn Hương · MACV Gen. Westmoreland)'
+            );
+          }
+          if (isBinhGiaSector) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Vietnam del Sud — Battaglia di Bình Giã 28–31 Dic 1964 · Offensiva Convenzionale Viet Cong)`,
+              "28–31 Dicembre 1964 (Battaglia di Bình Giã — Provincia di Phước Tuy / Bà Rịa): l'anno 1964 si chiude con la prima grande vittoria campale dell'Esercito di Liberazione del Sud (Viet Cong) che a Bình Giã impegna in battaglia convenzionale e sconfigge battaglioni scelti dell'ARVN (Ranger e Marines sudvietnamiti) a soli 65 km da Saigon, accelerando la svolta verso il futuro intervento terrestre USA del 1965.",
+              'Alleati',
+              'Việt Nam Cộng hòa (Settore Bình Giã / Phước Tuy — Sconfitta ARVN 28–31 Dic 1964 · Pre-Marines 1965)'
+            );
+          }
+          return makeResult(
+            'SVN',
+            isApBacDelta
+              ? `${getIndochinaLocalName(meta, rawId)} (Vietnam del Sud — Delta del Mekong · Espansione FNL/Viet Cong 1964)`
+              : `${getIndochinaLocalName(meta, rawId)} (Repubblica del Vietnam — Post-Golpe Khánh & Offensiva Bình Giã Dic 1964)`,
+            "31 Dicembre 1964 (Repubblica del Vietnam — Việt Nam Cộng hòa): dopo il golpe del Gen. Nguyễn Khánh (30 gennaio) e la Risoluzione del Golfo del Tonchino (7 agosto), il Fronte di Liberazione Nazionale (`FNL`/VC) controlla vaste aree rurali culminando nella battaglia di Bình Giã (28–31 dic). In teatro operano consiglieri militari USA (~23.300 uomini), senza ancora reparti terrestri da combattimento.",
+            'Alleati',
+            'Việt Nam Cộng hòa (Gen. Nguyễn Khánh · MACV Consiglieri USA · Pre-Marines Đà Nẵng Mar 1965)'
+          );
+        }
+      if (s >= 40) {
+          const isApBacDelta =
+            upRaw === 'VN50' || upRaw === 'VN59' || upRaw === 'VN45' || upRaw === 'VN46' || upRaw === 'VN51' ||
+            upClean === 'VN50' || upClean === 'VN59' || upClean === 'VN45' || upClean === 'VN46' || upClean === 'VN51';
+          const isSaigon = upRaw === 'VNSG' || upClean === 'VNSG';
+          const isCentralHighlands =
+            upRaw === 'VN28' || upRaw === 'VN30' || upRaw === 'VN33' || upRaw === 'VN72' ||
+            upClean === 'VN28' || upClean === 'VN30' || upClean === 'VN33' || upClean === 'VN72';
+          if (isSaigon) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Saigon — Golpe Militare 1–2 Nov 1963 contro Ngô Đình Diệm · Consiglio Militare Rivoluzionario)`,
+              "1–2 Novembre – 31 Dicembre 1963 (Vietnam del Sud · Saigon): dopo la crisi buddista e la battaglia di Ấp Bắc (2 gen 1963), i generali dell'ARVN guidati da Dương Văn Minh rovesciano ed eliminano il presidente Ngô Đình Diệm (1–2 nov), instaurando il Consiglio Militare Rivoluzionario. Al 31 dicembre 1963 operano nel Paese solo consiglieri militari statunitensi (pre-Incidente del Tonchino ago 1964).",
+              'Alleati',
+              'Việt Nam Cộng hòa (Saigon · Consiglio Militare Rivoluzionario Gen. Dương Văn Minh · Pre-Tonchino 1964)'
+            );
+          }
+          if (isApBacDelta) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Vietnam del Sud — Delta del Mekong & Ấp Bắc · Espansione Controllo Rurale Viet Cong 1963)`,
+              "2 Gennaio – 31 Dicembre 1963 (Delta del Mekong — Battaglia di Ấp Bắc): dopo la vittoria tattica del Viet Cong a Ấp Bắc (2 gen 1963, Tiền Giang / Định Tường) e la paralisi politica seguita al golpe di novembre contro Diệm, il Fronte di Liberazione Nazionale (`FNL` / Viet Cong) consolida ampio controllo rurale nel Delta del Mekong (solo consiglieri USA; nessuno sbarco di combattimento fino al 1965).",
+              'Alleati',
+              'Việt Nam Cộng hòa (Delta del Mekong · Post-Ấp Bắc 2 Gen 1963 · Espansione Rurale FNL/VC)'
+            );
+          }
+          if (isCentralHighlands) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Vietnam del Sud — Altipiani Centrali · Espansione Viet Cong & Sentiero Ho Chi Minh 1963)`,
+              "31 Dicembre 1963 (Altipiani Centrali — Vietnam del Sud): nel vuoto politico successivo al golpe del 1–2 novembre contro Ngô Đình Diệm, le forze del Viet Cong alimentate dal Sentiero Ho Chi Minh ampliano sensibilmente il proprio controllo territoriale nelle zone rurali e boscose degli Altipiani Centrali (solo consiglieri militari USA in teatro al dic 1963).",
+              'Alleati',
+              'Việt Nam Cộng hòa (Altipiani Centrali · Espansione FNL/VC & Consiglieri USA · Dic 1963)'
+            );
+          }
+          return makeResult(
+            'SVN',
+            `${getIndochinaLocalName(meta, rawId)} (Repubblica del Vietnam — Giunta Gen. Dương Văn Minh · Post-Golpe Nov 1963)`,
+            "31 Dicembre 1963 (Repubblica del Vietnam — Việt Nam Cộng hòa): dopo la Battaglia di Ấp Bắc (2 gen), la crisi buddista e il colpo di Stato dell'1–2 novembre 1963 che depone ed uccide Ngô Đình Diệm, la giunta del Gen. Dương Văn Minh affronta l'avanzata rurale del Viet Cong con il supporto dei soli consiglieri militari USA (pre-Tonchino 1964).",
+            'Alleati',
+            'Việt Nam Cộng hòa (Consiglio Militare Rivoluzionario Gen. Dương Văn Minh · Soli Consiglieri USA)'
+          );
+        }
+      if (s >= 37) {
+          const isTayNinh = upRaw === 'VN37' || upClean === 'VN37';
+          const isSaigon = upRaw === 'VNSG' || upClean === 'VNSG';
+          const isCentralHighlands =
+            upRaw === 'VN28' || upRaw === 'VN30' || upRaw === 'VN33' || upRaw === 'VN72' ||
+            upClean === 'VN28' || upClean === 'VN30' || upClean === 'VN33' || upClean === 'VN72';
+          const isMekongDeltaInsurgency =
+            upRaw === 'VN50' || upRaw === 'VN59' || upRaw === 'VN45' ||
+            upClean === 'VN50' || upClean === 'VN59' || upClean === 'VN45';
+          if (isTayNinh) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Repubblica del Vietnam — Fondazione del FNL / Viet Cong il 20 Dicembre 1960 nella Provincia di Tây Ninh)`,
+              "20 – 31 Dicembre 1960 (Repubblica del Vietnam · Nascita del FNL / Viet Cong a Tây Ninh): il 20 dicembre 1960 nella giungla di Tân Lập (provincia di Tây Ninh, presso il confine cambogiano) i delegati rivoluzionari meridionali diretti da Hanoi fondano formalmente il Fronte Nazionale di Liberazione del Vietnam del Sud (FNL / Mặt trận Dân tộc Giải phóng miền Nam Việt Nam, comunemente noto come Viet Cong), presieduto dall'avvocato Nguyễn Hữu Thọ contro il regime di Ngô Đình Diệm.",
+              'Alleati',
+              'Việt Nam Cộng hòa (Vietnam del Sud · Pres. Ngô Đình Diệm · Fondazione FNL/Viet Cong a Tây Ninh 20 Dic 1960)'
+            );
+          }
+          if (isSaigon) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Saigon — Capitale Repubblica del Vietnam · Fallito Golpe dei Paracadutisti 11 Nov 1960)`,
+              "31 Dicembre 1960 (Repubblica del Vietnam · Capitale Saigon): l'11 novembre 1960 reparti paracadutisti guidati da Nguyễn Chánh Thi e Vương Văn Đông cingono d'assedio il Palazzo dell'Indipendenza a Saigon contro Ngô Đình Diệm, fallendo il golpe per il mancato sfondamento e il rapido afflusso di truppe lealiste; il regime resta al potere ma l'insorgenza FNL/Viet Cong si organizza su scala nazionale dal 20 dicembre 1960.",
+              'Alleati',
+              'Việt Nam Cộng hòa (Saigon · Pres. Ngô Đình Diệm · Post Fallito Golpe 11 Nov 1960)'
+            );
+          }
+          if (isCentralHighlands) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Repubblica del Vietnam — Altipiani Centrali · Infiltrazioni Sentiero di Ho Chi Minh & FNL/Viet Cong 1960)`,
+              "31 Dicembre 1960 (Repubblica del Vietnam · Altipiani Centrali): intensificate le infiltrazioni di quadri e armi dal Vietnam del Nord lungo il Sentiero di Ho Chi Minh a sostegno della guerriglia Viet Cong (dal 20 dicembre inquadrata nel nuovo Fronte Nazionale di Liberazione — FNL) contro le forze dell'ARVN di Ngô Đình Diệm.",
+              'Alleati',
+              'Việt Nam Cộng hòa (Vietnam del Sud · Altipiani Centrali · FNL / Sentiero Ho Chi Minh, Dic 1960)'
+            );
+          }
+          if (isMekongDeltaInsurgency) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Repubblica del Vietnam — Delta del Mekong · Rivolta Đồng Khởi di Bến Tre & FNL/Viet Cong 1960)`,
+              "Gennaio – 31 Dicembre 1960 (Repubblica del Vietnam · Delta del Mekong): a partire dalla sollevazione simultanea (Đồng Khởi) di Bến Tre nel gennaio 1960 guidata da Nguyễn Thị Định, ampie aree rurali del Delta del Mekong (Bến Tre, Cà Mau, Đồng Tháp) diventano teatri attivi della guerriglia Viet Cong culminata nella fondazione formale dell'FNL il 20 dicembre 1960.",
+              'Alleati',
+              'Việt Nam Cộng hòa (Delta del Mekong · Đồng Khởi 1960 & FNL / Viet Cong)'
+            );
+          }
+          return makeResult(
+            'SVN',
+            `${getIndochinaLocalName(meta, rawId)} (Repubblica del Vietnam / Vietnam del Sud — Pres. Ngô Đình Diệm · Fondazione FNL 20 Dic 1960)`,
+            "31 Dicembre 1960 (Repubblica del Vietnam — Việt Nam Cộng hòa): dopo la rivolta rurale di Bến Tre (Đồng Khởi, gen 1960) e il fallito golpe militare a Saigon (11 nov 1960), il 20 dicembre 1960 a Tây Ninh viene fondato il Fronte Nazionale di Liberazione del Vietnam del Sud (FNL / Viet Cong) sostenuto da Hanoi.",
+            'Alleati',
+            'Việt Nam Cộng hòa (Saigon · Pres. Ngô Đình Diệm · Fondazione FNL 20 Dic 1960)'
+          );
+        }
+      if (s >= 36) {
+          const isCentralHighlands = upRaw === 'VN28' || upRaw === 'VN30' || upRaw === 'VN33' || upRaw === 'VN72' || upClean === 'VN28' || upClean === 'VN30' || upClean === 'VN33' || upClean === 'VN72';
+          const isMekongDeltaInsurgency = upRaw === 'VN50' || upRaw === 'VN59' || upRaw === 'VN45' || upClean === 'VN50' || upClean === 'VN59' || upClean === 'VN45';
+          if (isCentralHighlands) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Repubblica del Vietnam — Altipiani Centrali: Infiltrazioni Sentiero di Ho Chi Minh & Guerriglia Rurale Viet Cong, 1959)`,
+              "Maggio – 31 Dicembre 1959 (Repubblica del Vietnam · Guerriglia Rurale negli Altipiani Centrali): istituita la Risoluzione 15 ad Hanoi e attivato il Gruppo 559 sul Sentiero di Ho Chi Minh (maggio 1959), colonne nordvietnamite infiltrano armi e quadri negli Altipiani Centrali (Kon Tum, Gia Lai, Đắk Lắk) accendendo l'insurrezione rurale armata Viet Cong contro il governo di Ngô Đình Diệm (prima della fondazione formale dell'FNL del dicembre 1960).",
+              'Alleati',
+              'Việt Nam Cộng hòa (Vietnam del Sud · Pres. Ngô Đình Diệm · Guerriglia Viet Cong / Sentiero Ho Chi Minh, 1959)'
+            );
+          }
+          if (isMekongDeltaInsurgency) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Repubblica del Vietnam — Delta del Mekong: Insurrezione Armata Rurale & Vigilia Rivolta di Bến Tre, Dic 1959)`,
+              "Seconda Metà 1959 – 31 Dicembre 1959 (Repubblica del Vietnam · Guerriglia Viet Cong nel Delta del Mekong): in risposta alla dura repressione della Legge anticomunista 10/59 emanata da Ngô Đình Diệm nel maggio 1959, esplode nel Delta del Mekong (Bến Tre, Cà Mau, Đồng Tháp) la guerriglia armata rurale Viet Cong, preludio immediato ai primi assalti coordinati e alla rivolta di Bến Tre d'inizio gennaio 1960 (senza FNL unificato fino al 20 dic 1960).",
+              'Alleati',
+              'Việt Nam Cộng hòa (Vietnam del Sud · Legge 10/59 & Insorgenza Rurale Delta del Mekong · Pre-FNL 1960)'
+            );
+          }
+          return makeResult(
+            'SVN',
+            `${getIndochinaLocalName(meta, rawId)} (Repubblica del Vietnam / Vietnam del Sud — Pres. Ngô Đình Diệm · Legge 10/59 & Insorgenza Rurale, 1959)`,
+            "31 Dicembre 1959 (Repubblica del Vietnam — Việt Nam Cộng hòa): sotto il Presidente Ngô Đình Diệm (Legge marziale 10/59 contro i quadri comunisti), il Vietnam del Sud affronta l'apertura del Sentiero di Ho Chi Minh (Gruppo 559, maggio 1959) e la ripresa dell'insurrezione armata rurale Viet Cong negli Altipiani Centrali e nel Delta del Mekong (l'FNL formale verrà costituito solo il 20 dicembre 1960).",
+            'Alleati',
+            'Việt Nam Cộng hòa (Repubblica del Vietnam · Saigon · Pres. Ngô Đình Diệm · Dic 1959)'
+          );
+        }
         return makeResult(
           'SVN',
-          `${meta ? meta.historicalName : rawId} (Repubblica del Vietnam / Vietnam del Sud — Proclamata il 26 Ottobre 1955 · Pres. Ngô Đình Diệm)`,
+          `${getIndochinaLocalName(meta, rawId)} (Repubblica del Vietnam / Vietnam del Sud — Proclamata il 26 Ottobre 1955 · Pres. Ngô Đình Diệm)`,
           "31 Dicembre 1955 (100% Repubblica del Vietnam — Việt Nam Cộng hòa): dopo aver sgominato le milizie private Bình Xuyên nella Battaglia di Saigon (aprile–maggio 1955) e ridimensionato le sette Hòa Hảo e Cao Đài nel Delta del Mekong, Ngô Đình Diệm vince il referendum del 23 ottobre 1955 deponendo Bảo Đại e proclama il 26 ottobre la Repubblica del Vietnam sotto la bandiera giallo oro a tre strisce rosse (Cờ vàng ba sọc đỏ).",
           'Alleati',
           'Việt Nam Cộng hòa (Repubblica del Vietnam — Capitale Saigon · 1° Presidente Ngô Đình Diệm dal 26 Ott 1955)'
@@ -5236,7 +6477,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
           if (upRaw === 'VN71' || upClean === 'VN71') {
             return makeResult(
               'VIE',
-              `${meta ? meta.historicalName : 'Điện Biên'} (Điện Biên Phủ — 100% RDV · Vittoria del 7 Maggio 1954)`,
+              `${getIndochinaLocalName(meta, 'Điện Biên')} (Điện Biên Phủ — 100% RDV · Vittoria del 7 Maggio 1954)`,
               "31 Dicembre 1954 (100% Vietnam del Nord — RDV): dopo 56 giorni d'assedio le truppe di Võ Nguyên Giáp costringono alla resa il campo trincerato francese del Gen. Christian de Castries il 7 maggio 1954, sancendo la fine del dominio coloniale francese e la Conferenza di Ginevra.",
               'Comintern',
               'Việt Nam Dân chủ Cộng hòa — Điện Biên Phủ (Vittoria Storica del 7 Maggio 1954)'
@@ -5244,7 +6485,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
           }
           return makeResult(
             'VIE',
-            `${meta ? meta.historicalName : rawId} (Repubblica Democratica del Vietnam / Vietnam del Nord — Nord 17° Parallelo, Dic 1954)`,
+            `${getIndochinaLocalName(meta, rawId)} (Repubblica Democratica del Vietnam / Vietnam del Nord — Nord 17° Parallelo, Dic 1954)`,
             "31 Dicembre 1954 (100% Vietnam del Nord — RDV): territorio a nord del 17° parallelo unificato sotto la Repubblica Democratica del Vietnam (Hồ Chí Minh, capitale Hà Nội dal 10 ottobre 1954) a seguito degli Accordi di Ginevra e dell'evacuazione francese del Delta meridionale (Nam Định, Ninh Bình, Thái Bình) — restando la sola enclave di Hải Phòng in sgombero dei 300 giorni.",
             'Comintern',
             'Việt Nam Dân chủ Cộng hòa (Vietnam del Nord — Pres. Hồ Chí Minh · PM Phạm Văn Đồng · Capitale Hà Nội)'
@@ -5253,7 +6494,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         // 4. Tutto il territorio a sud del 17° parallelo (comprese le ex sacche Việt Minh di Interzona V e Nam Bộ evacuate verso nord) -> Stato del Vietnam
         return makeResult(
           'SVN',
-          `${meta ? meta.historicalName : rawId} (Stato del Vietnam / Vietnam del Sud — Sud 17° Parallelo · Capo di Stato Bảo Đại & PM Ngô Đình Diệm, Dic 1954)`,
+          `${getIndochinaLocalName(meta, rawId)} (Stato del Vietnam / Vietnam del Sud — Sud 17° Parallelo · Capo di Stato Bảo Đại & PM Ngô Đình Diệm, Dic 1954)`,
           "31 Dicembre 1954 (100% Stato del Vietnam — Vietnam del Sud): in esecuzione degli Accordi di Ginevra (20–21 luglio 1954), tutte le unità Việt Minh di Quảng Ngãi, Bình Định, Đồng Tháp Mười e Cà Mau si sono raggruppate ed evacuate a nord del 17° parallelo, lasciando l'intero territorio meridionale sotto lo Stato del Vietnam (Capo di Stato Bảo Đại, Primo Ministro Ngô Đình Diệm dal 7 luglio 1954; ancora Stato del Vietnam prima del referendum dell'ottobre 1955).",
           'Alleati',
           'Stato del Vietnam (Quốc gia Việt Nam — Saigon · Capo di Stato Bảo Đại · PM Ngô Đình Diệm · Nessuna Repubblica del Vietnam prima di Ott 1955)'
@@ -5263,7 +6504,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (rawId === 'VN05' || cleanId === 'VN05') {
           return makeResult(
             'VIE',
-            `${meta ? meta.historicalName : 'Sơn La'} (Sơn La — 100% RDV / Việt Minh dopo l'Evacuazione Aerea Francese di Nà Sản dell'Agosto 1953)`,
+            `${getIndochinaLocalName(meta, 'Sơn La')} (Sơn La — 100% RDV / Việt Minh dopo l'Evacuazione Aerea Francese di Nà Sản dell'Agosto 1953)`,
             "31 Dicembre 1953 (100% Repubblica Democratica del Vietnam / Việt Minh): nell'agosto 1953 il comando dell'Unione Francese (Gen. Henri Navarre) completa l'evacuazione aerea del campo trincerato di Nà Sản (Operazione Hirondelle / ritiro strategico) per recuperare forze mobili, lasciando il 100% della provincia di Sơn La sotto controllo Việt Minh.",
             'Comintern',
             'Việt Nam Dân chủ Cộng hòa — Sơn La (100% Việt Minh dopo l\'Evacuazione di Nà Sản, Ago 1953)'
@@ -5272,7 +6513,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (rawId === 'VN01' || cleanId === 'VN01') {
           return makeResult(
             'VIE',
-            `${meta ? meta.historicalName : 'Lai Châu'} (Federazione Tai — 95% RDV / Việt Minh · 5% Unione Francese dopo l'Evacuazione del Capoluogo Lai Châu del Dicembre 1953)`,
+            `${getIndochinaLocalName(meta, 'Lai Châu')} (Federazione Tai — 95% RDV / Việt Minh · 5% Unione Francese dopo l'Evacuazione del Capoluogo Lai Châu del Dicembre 1953)`,
             "31 Dicembre 1953 (95% RDV / Việt Minh · 5% Unione Francese / Stato del Vietnam): nel dicembre 1953 le truppe francesi e i partigiani della Federazione Tai evacuano il capoluogo Lai Châu (Operazione Pollux verso Điện Biên Phủ), lasciando il 95% della provincia sotto controllo della Repubblica Democratica del Vietnam.",
             'Comintern',
             'Việt Nam Dân chủ Cộng hòa (95% Việt Minh dopo il Ritiro da Lai Châu, Dic 1953) / Unione Francese (5%)'
@@ -5281,7 +6522,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (rawId === 'VN71' || cleanId === 'VN71') {
           return makeResult(
             'VIE',
-            `${meta ? meta.historicalName : 'Điện Biên'} (Điện Biên Phủ — 90% RDV / Việt Minh sulle Alture · 10% Unione Francese Campo Trincerato Operazione Castor del 20 Nov 1953 · Non Caduta)`,
+            `${getIndochinaLocalName(meta, 'Điện Biên')} (Điện Biên Phủ — 90% RDV / Việt Minh sulle Alture · 10% Unione Francese Campo Trincerato Operazione Castor del 20 Nov 1953 · Non Caduta)`,
             "31 Dicembre 1953 (90% RDV / Việt Minh · 10% Unione Francese / Stato del Vietnam — Campo Trincerato Attivo): il 20 novembre 1953 (Operazione Castor) i paracadutisti del CEFEO rioccupano il fondovalle di Điện Biên Phủ trasformandolo in una grande base aeroterrestre fortificata (Col. Christian de Castries) per interdire la strada verso il Laos. Al 31 dicembre 1953 le divisioni di Võ Nguyên Giáp controllano le alture circostanti (90%), ma la piazzaforte di Điện Biên Phủ è ancora saldamente presidiata dalla Francia (l'assedio inizierà solo il 13 marzo 1954 e cadrà il 7 maggio 1954; nessuna spartizione al 17° parallelo nel 1953).",
             'Comintern',
             'Việt Nam Dân chủ Cộng hòa (90% Alture · Accerchiamento) / Unione Francese — Campo Trincerato di Điện Biên Phủ (10% · Operazione Castor 20 Nov 1953)'
@@ -5290,7 +6531,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isPaysMuong) {
           return makeResult(
             'VIE',
-            `${meta ? meta.historicalName : rawId} (Hòa Bình / Paese Mường — 100% RDV / Việt Minh, Dic 1953)`,
+            `${getIndochinaLocalName(meta, rawId)} (Hòa Bình / Paese Mường — 100% RDV / Việt Minh, Dic 1953)`,
             "31 Dicembre 1953 (100% RDV / Việt Minh): corridoio interno consolidato della Repubblica Democratica del Vietnam tra Việt Bắc, Interzona IV e il fronte di Điện Biên Phủ e del Laos.",
             'Comintern',
             'Việt Nam Dân chủ Cộng hòa — Hòa Bình (100% Việt Minh, Dic 1953)'
@@ -5319,7 +6560,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isCochinchine) {
           return makeResult(
             'SVN',
-            `${meta ? meta.historicalName : 'Cochinchine'} (Saigon & Cocincina — Stato del Vietnam · Unione Francese, Dic 1953)`,
+            `${getIndochinaLocalName(meta, 'Cochinchine')} (Saigon & Cocincina — Stato del Vietnam · Unione Francese, Dic 1953)`,
             "31 Dicembre 1953 (Stato del Vietnam · Nessuna Spartizione al 17° Parallelo): Saigon è capitale dello Stato del Vietnam (Capo di Stato Bảo Đại, governo Principe Bửu Lộc designato a dicembre dopo Nguyễn Văn Tâm) associato all'Unione Francese con crescente sostegno militare USA e comando CEFEO del Gen. Henri Navarre.",
             'Alleati',
             'Stato del Vietnam (Quốc gia Việt Nam — Saigon · Capo di Stato Bảo Đại · Gen. Henri Navarre CEFEO, Dic 1953)'
@@ -5328,7 +6569,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isTonkinDelta) {
           const isHanoi = rawId === 'VNHN' || rawId === 'VN17';
           const isHaiphong = rawId === 'VNHP' || rawId === 'VN16';
-          const cityName = isHanoi ? 'Hà Nội' : isHaiphong ? 'Hải Phòng' : (meta ? meta.historicalName : 'Delta del Fiume Rosso');
+          const cityName = isHanoi ? 'Hà Nội' : isHaiphong ? 'Hải Phòng' : (getIndochinaLocalName(meta, 'Delta del Fiume Rosso'));
           return makeResult(
             'SVN',
             `${cityName} (Delta del Fiume Rosso — Stato del Vietnam & Unione Francese · Ponte Aereo verso Điện Biên Phủ, Dic 1953)`,
@@ -5341,8 +6582,8 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
           return makeResult(
             'SVN',
             isPmsiHighlands
-              ? `${meta ? meta.historicalName : 'PMSI'} (Hoàng triều Cương thổ / Altopiani PMSI — Stato del Vietnam, Dic 1953)`
-              : `${meta ? meta.historicalName : 'Annam'} (Huế, Đà Nẵng & Costa dell'Annam — Stato del Vietnam, Dic 1953)`,
+              ? `${getIndochinaLocalName(meta, 'PMSI')} (Hoàng triều Cương thổ / Altopiani PMSI — Stato del Vietnam, Dic 1953)`
+              : `${getIndochinaLocalName(meta, 'Annam')} (Huế, Đà Nẵng & Costa dell'Annam — Stato del Vietnam, Dic 1953)`,
             isPmsiHighlands
               ? "31 Dicembre 1953 (Stato del Vietnam — Dominio della Corona): Altopiani Centrali sotto amministrazione dello Stato del Vietnam alla vigilia dell'Operazione Atlante (gennaio 1954)."
               : "31 Dicembre 1953 (Stato del Vietnam · Nessuna Divisione al 17° Parallelo): Huế, Đà Nẵng (Tourane), Nha Trang e la costa dell'Annam centrale/meridionale restano sotto controllo dello Stato del Vietnam e del CEFEO.",
@@ -5355,7 +6596,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isNamBoVietMinh) {
           return makeResult(
             'VIE',
-            `${meta ? meta.historicalName : 'Nam Bộ'} (Santuario Việt Minh del Nam Bộ, Dic 1953)`,
+            `${getIndochinaLocalName(meta, 'Nam Bộ')} (Santuario Việt Minh del Nam Bộ, Dic 1953)`,
             "31 Dicembre 1953 (RDV / Việt Minh): Đồng Tháp Mười e Cà Mau–Rừng U Minh restano santuari della resistenza Việt Minh nel delta del Mekong.",
             'Comintern',
             'Việt Nam Dân chủ Cộng hòa — Nam Bộ (Việt Minh, Dic 1953)'
@@ -5365,7 +6606,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         const isInterzone5 = rawId === 'VN27' || rawId === 'VN29' || rawId === 'VN31' || rawId === 'VN32';
         return makeResult(
           'VIE',
-          `${meta ? meta.historicalName : 'Việt Bắc'} (${isInterzone5 ? 'Zona Libera Liên khu V' : isInterzone4 ? 'Annam Settentrionale (100% RDV / Base Invasione Laos Centrale)' : 'Việt Bắc / Tonchino Settentrionale (100% RDV / Việt Minh)'}, Dic 1953)`,
+          `${getIndochinaLocalName(meta, 'Việt Bắc')} (${isInterzone5 ? 'Zona Libera Liên khu V' : isInterzone4 ? 'Annam Settentrionale (100% RDV / Base Invasione Laos Centrale)' : 'Việt Bắc / Tonchino Settentrionale (100% RDV / Việt Minh)'}, Dic 1953)`,
           isInterzone5
             ? "31 Dicembre 1953 (100% RDV): Zona Libera di Nam–Ngãi–Bình–Phú (Liên khu V della Repubblica Democratica del Vietnam)."
             : isInterzone4
@@ -5379,7 +6620,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (rawId === 'VN05' || cleanId === 'VN05') {
           return makeResult(
             'VIE',
-            `${meta ? meta.historicalName : 'Sơn La'} (Sơn La — 95% RDV / Việt Minh · 5% Unione Francese Campo Trincerato Aerotrasportato di Nà Sản, Dic 1952)`,
+            `${getIndochinaLocalName(meta, 'Sơn La')} (Sơn La — 95% RDV / Việt Minh · 5% Unione Francese Campo Trincerato Aerotrasportato di Nà Sản, Dic 1952)`,
             "31 Dicembre 1952 (95% Repubblica Democratica del Vietnam / Việt Minh · 5% Unione Francese / Stato del Vietnam): durante la Campagna del Nord-Ovest (Chiến dịch Tây Bắc, ottobre–dicembre 1952), le divisioni del Việt Minh conquistano Nghĩa Lộ (18 ottobre) e il capoluogo provinciale Sơn La (22 novembre 1952). L'unica posizione tenuta dalle forze dell'Unione Francese nella provincia al 31 dicembre 1952 è il campo trincerato aerotrasportato di Nà Sản (dove la guarnigione del Col. Jean Gilles ha respinto gli assalti di Võ Nguyên Giáp tra il 30 novembre e il 2 dicembre 1952).",
             'Comintern',
             'Việt Nam Dân chủ Cộng hòa (95% Việt Minh — Presa di Sơn La, 22 Nov 1952) / Unione Francese (5% — Campo Trincerato Aerotrasportato di Nà Sản)'
@@ -5390,8 +6631,8 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
           return makeResult(
             'VIE',
             isDienBien
-              ? `${meta ? meta.historicalName : 'Điện Biên'} (Điện Biên Phủ — 75% RDV / Việt Minh Occupazione del 30 Novembre 1952 · 25% Unione Francese / Federazione Tai a Lai Châu Nord)`
-              : `${meta ? meta.historicalName : 'Lai Châu'} (Federazione Tai — 75% RDV / Việt Minh Conca di Điện Biên Phủ · 25% Unione Francese Isolata a Lai Châu e Phong Thổ, Dic 1952)`,
+              ? `${getIndochinaLocalName(meta, 'Điện Biên')} (Điện Biên Phủ — 75% RDV / Việt Minh Occupazione del 30 Novembre 1952 · 25% Unione Francese / Federazione Tai a Lai Châu Nord)`
+              : `${getIndochinaLocalName(meta, 'Lai Châu')} (Federazione Tai — 75% RDV / Việt Minh Conca di Điện Biên Phủ · 25% Unione Francese Isolata a Lai Châu e Phong Thổ, Dic 1952)`,
             "31 Dicembre 1952 (75% Repubblica Democratica del Vietnam / Việt Minh · 25% Unione Francese / Stato del Vietnam): durante la Campagna del Nord-Ovest, il 30 novembre 1952 il Việt Minh occupa la conca strategica di Điện Biên Phủ (all'epoca presidiata da una piccola guarnigione franco-tai prima dell'abbandono), avanzando fino al confine con il Laos (che non è ancora invaso nel 1952). Le forze francesi e della Federazione Tai (Đèo Văn Long) restano isolate nella fascia settentrionale (25%) attorno al capoluogo Lai Châu e a Phong Thổ (la rioccupazione francese di Điện Biên Phủ con l'Operazione Castor avverrà solo il 20 novembre 1953).",
             'Comintern',
             'Việt Nam Dân chủ Cộng hòa (75% Việt Minh — Presa di Điện Biên Phủ, 30 Nov 1952) / Unione Francese & Federazione Tai (25% — Isolati a Lai Châu e Phong Thổ)'
@@ -5400,7 +6641,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isPaysMuong) {
           return makeResult(
             'VIE',
-            `${meta ? meta.historicalName : rawId} (Hòa Bình / Paese Mường — 100% RDV / Việt Minh dopo l'Evacuazione Francese del 22–24 Febbraio 1952)`,
+            `${getIndochinaLocalName(meta, rawId)} (Hòa Bình / Paese Mường — 100% RDV / Việt Minh dopo l'Evacuazione Francese del 22–24 Febbraio 1952)`,
             "31 Dicembre 1952 (100% Repubblica Democratica del Vietnam / Việt Minh): tra il 22 e il 24 febbraio 1952 (Operazione Amarante) le truppe dell'Unione Francese sotto il Gen. Raoul Salan completano l'evacuazione della città e del saliente di Hòa Bình e della RC6, ripiegando dietro la Linea De Lattre. L'intera provincia di Hòa Bình torna al 100% sotto il controllo del Việt Minh.",
             'Comintern',
             'Việt Nam Dân chủ Cộng hòa — Hòa Bình (100% Việt Minh dopo l\'Evacuazione Francese del 22–24 Feb 1952)'
@@ -5429,7 +6670,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isCochinchine) {
           return makeResult(
             'SVN',
-            `${meta ? meta.historicalName : 'Cochinchine'} (Saigon & Cocincina — Stato del Vietnam · Governo Nguyễn Văn Tâm, Dic 1952)`,
+            `${getIndochinaLocalName(meta, 'Cochinchine')} (Saigon & Cocincina — Stato del Vietnam · Governo Nguyễn Văn Tâm, Dic 1952)`,
             "31 Dicembre 1952: Saigon è capitale dello Stato del Vietnam (Capo di Stato Bảo Đại, Primo Ministro Nguyễn Văn Tâm dal giugno 1952) nell'Unione Francese, con l'espansione dei battaglioni dell'Esercito Nazionale Vietnamita e dei rifornimenti MAAG statunitensi.",
             'Alleati',
             'Stato del Vietnam (Quốc gia Việt Nam — Saigon · PM Nguyễn Văn Tâm, Dic 1952)'
@@ -5438,7 +6679,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isTonkinDelta) {
           const isHanoi = rawId === 'VNHN' || rawId === 'VN17';
           const isHaiphong = rawId === 'VNHP' || rawId === 'VN16';
-          const cityName = isHanoi ? 'Hà Nội' : isHaiphong ? 'Hải Phòng' : (meta ? meta.historicalName : 'Delta del Fiume Rosso');
+          const cityName = isHanoi ? 'Hà Nội' : isHaiphong ? 'Hải Phòng' : (getIndochinaLocalName(meta, 'Delta del Fiume Rosso'));
           return makeResult(
             'SVN',
             `${cityName} (Delta del Fiume Rosso — Stato del Vietnam & Unione Francese dietro la Linea De Lattre · Infiltrazione Guerrigliera Rurale, Dic 1952)`,
@@ -5451,8 +6692,8 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
           return makeResult(
             'SVN',
             isPmsiHighlands
-              ? `${meta ? meta.historicalName : 'PMSI'} (Hoàng triều Cương thổ / Altopiani PMSI — Stato del Vietnam, Dic 1952)`
-              : `${meta ? meta.historicalName : 'Annam'} (Huế, Đà Nẵng & Costa dell'Annam — Stato del Vietnam, Dic 1952)`,
+              ? `${getIndochinaLocalName(meta, 'PMSI')} (Hoàng triều Cương thổ / Altopiani PMSI — Stato del Vietnam, Dic 1952)`
+              : `${getIndochinaLocalName(meta, 'Annam')} (Huế, Đà Nẵng & Costa dell'Annam — Stato del Vietnam, Dic 1952)`,
             isPmsiHighlands
               ? "31 Dicembre 1952: gli Altopiani Centrali (Đà Lạt, Pleiku, Kon Tum, Ban Mê Thuột) restano parte del Dominio della Corona di Bảo Đại nello Stato del Vietnam."
               : "31 Dicembre 1952: Huế, Đà Nẵng (Tourane), Nha Trang e la costa dell'Annam centrale e meridionale restano sotto controllo dello Stato del Vietnam e del CEFEO.",
@@ -5465,7 +6706,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isNamBoVietMinh) {
           return makeResult(
             'VIE',
-            `${meta ? meta.historicalName : 'Nam Bộ'} (Santuario Việt Minh del Nam Bộ, Dic 1952)`,
+            `${getIndochinaLocalName(meta, 'Nam Bộ')} (Santuario Việt Minh del Nam Bộ, Dic 1952)`,
             "31 Dicembre 1952 (RDV / Việt Minh): il Đồng Tháp Mười e Cà Mau–Rừng U Minh restano santuari della resistenza Việt Minh nel delta del Mekong.",
             'Comintern',
             'Việt Nam Dân chủ Cộng hòa — Nam Bộ (Việt Minh, Dic 1952)'
@@ -5475,7 +6716,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         const isInterzone5 = rawId === 'VN27' || rawId === 'VN29' || rawId === 'VN31' || rawId === 'VN32';
         return makeResult(
           'VIE',
-          `${meta ? meta.historicalName : 'Việt Bắc'} (${isInterzone5 ? 'Zona Libera Liên khu V' : isInterzone4 ? 'Annam Settentrionale (100% RDV / Việt Minh)' : 'Việt Bắc / Tonchino Settentrionale (100% RDV / Việt Minh)'}, Dic 1952)`,
+          `${getIndochinaLocalName(meta, 'Việt Bắc')} (${isInterzone5 ? 'Zona Libera Liên khu V' : isInterzone4 ? 'Annam Settentrionale (100% RDV / Việt Minh)' : 'Việt Bắc / Tonchino Settentrionale (100% RDV / Việt Minh)'}, Dic 1952)`,
           isInterzone5
             ? "31 Dicembre 1952 (100% RDV): Zona Libera di Nam–Ngãi–Bình–Phú (Liên khu V della Repubblica Democratica del Vietnam)."
             : isInterzone4
@@ -5489,7 +6730,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isPaysTai) {
           return makeResult(
             'SVN',
-            `${meta ? meta.historicalName : rawId} (Tonchino Nord-Occidentale / Fédération Taï — Stato del Vietnam & Unione Francese, Dic 1951)`,
+            `${getIndochinaLocalName(meta, rawId)} (Tonchino Nord-Occidentale / Fédération Taï — Stato del Vietnam & Unione Francese, Dic 1951)`,
             "Al 31 dicembre 1951 la Fédération Taï (Lai Châu, Điện Biên Phủ, Sơn La — Dominio della Corona di Đèo Văn Long nello Stato del Vietnam) rimane sotto il controllo dello Stato del Vietnam e dell'Unione Francese.",
             'Alleati',
             'Stato del Vietnam & Unione Francese — Fédération Taï (Pres. Đèo Văn Long · Dic 1951)'
@@ -5498,7 +6739,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isPaysMuong) {
           return makeResult(
             'SVN',
-            `${meta ? meta.historicalName : rawId} (Hòa Bình / Paese Mường — Riconquistata nell'Offensiva Francese del 14 Novembre 1951 · Presidiata da Unione Francese / SVN al 31 Dicembre 1951)`,
+            `${getIndochinaLocalName(meta, rawId)} (Hòa Bình / Paese Mường — Riconquistata nell'Offensiva Francese del 14 Novembre 1951 · Presidiata da Unione Francese / SVN al 31 Dicembre 1951)`,
             "31 Dicembre 1951 (Presidio Unione Francese / Stato del Vietnam sotto Contrattacco Việt Minh): il 14 novembre 1951 le forze dell'Unione Francese (Gen. Jean de Lattre de Tassigny / Gen. Raoul Salan) lanciano l'offensiva oltre la Linea de Lattre riconquistando la città di Hòa Bình, il corridoio del Fiume Nero (Đà) e il massiccio del Ba Vì per spezzare le linee logistiche del Việt Minh tra Việt Bắc e Annam. Al 31 dicembre 1951 infuriano i contrattacchi delle divisioni 304, 308 e 312 di Võ Nguyên Giáp lungo il Fiume Nero e la RC6, ma Hòa Bình resta saldamente presidiata dalle truppe franco-vietnamite (sarà evacuata solo il 22–24 febbraio 1952).",
             'Alleati',
             'Stato del Vietnam & Unione Francese (CEFEO — Saliente Fortificato di Hòa Bình & Corridoio del Fiume Nero, 14 Nov – 31 Dic 1951)'
@@ -5517,7 +6758,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isCochinchine) {
           return makeResult(
             'SVN',
-            `${meta ? meta.historicalName : 'Cochinchine'} (Saigon & Cocincina — Stato del Vietnam, Dic 1951)`,
+            `${getIndochinaLocalName(meta, 'Cochinchine')} (Saigon & Cocincina — Stato del Vietnam, Dic 1951)`,
             "31 Dicembre 1951: Saigon è capitale dello Stato del Vietnam (Capo di Stato Bảo Đại, PM Trần Văn Hữu) nell'Unione Francese, con il rafforzamento dell'Esercito Nazionale Vietnamita (QĐQGVN) e dell'assistenza MAAG statunitense.",
             'Alleati',
             'Stato del Vietnam (Quốc gia Việt Nam — Saigon · PM Trần Văn Hữu, Dic 1951)'
@@ -5526,7 +6767,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isTonkinDelta) {
           const isHanoi = rawId === 'VNHN' || rawId === 'VN17';
           const isHaiphong = rawId === 'VNHP' || rawId === 'VN16';
-          const cityName = isHanoi ? 'Hà Nội' : isHaiphong ? 'Hải Phòng' : (meta ? meta.historicalName : 'Delta del Fiume Rosso');
+          const cityName = isHanoi ? 'Hà Nội' : isHaiphong ? 'Hải Phòng' : (getIndochinaLocalName(meta, 'Delta del Fiume Rosso'));
           return makeResult(
             'SVN',
             `${cityName} (Delta del Fiume Rosso & Massiccio del Ba Vì — Linea de Lattre & Base dell'Offensiva su Hòa Bình, Dic 1951)`,
@@ -5539,8 +6780,8 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
           return makeResult(
             'SVN',
             isPmsiHighlands
-              ? `${meta ? meta.historicalName : 'PMSI'} (Hoàng triều Cương thổ / Altopiani PMSI — Stato del Vietnam, Dic 1951)`
-              : `${meta ? meta.historicalName : 'Annam'} (Huế, Đà Nẵng & Costa dell'Annam — Stato del Vietnam, Dic 1951)`,
+              ? `${getIndochinaLocalName(meta, 'PMSI')} (Hoàng triều Cương thổ / Altopiani PMSI — Stato del Vietnam, Dic 1951)`
+              : `${getIndochinaLocalName(meta, 'Annam')} (Huế, Đà Nẵng & Costa dell'Annam — Stato del Vietnam, Dic 1951)`,
             isPmsiHighlands
               ? "31 Dicembre 1951: gli Altopiani Centrali (Đà Lạt, Pleiku, Kon Tum, Ban Mê Thuột) restano parte del Dominio della Corona di Bảo Đại nello Stato del Vietnam."
               : "31 Dicembre 1951: Huế, Đà Nẵng (Tourane), Nha Trang e la costa dell'Annam centrale e meridionale restano sotto controllo dello Stato del Vietnam e del CEFEO.",
@@ -5553,7 +6794,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isNamBoVietMinh) {
           return makeResult(
             'VIE',
-            `${meta ? meta.historicalName : 'Nam Bộ'} (Santuario Việt Minh del Nam Bộ, Dic 1951)`,
+            `${getIndochinaLocalName(meta, 'Nam Bộ')} (Santuario Việt Minh del Nam Bộ, Dic 1951)`,
             "31 Dicembre 1951 (RDV / Việt Minh): il Đồng Tháp Mười e Cà Mau–Rừng U Minh restano santuari della resistenza Việt Minh nel delta del Mekong.",
             'Comintern',
             'Việt Nam Dân chủ Cộng hòa — Nam Bộ (Việt Minh, Dic 1951)'
@@ -5563,7 +6804,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         const isInterzone5 = rawId === 'VN27' || rawId === 'VN29' || rawId === 'VN31' || rawId === 'VN32';
         return makeResult(
           'VIE',
-          `${meta ? meta.historicalName : 'Việt Bắc'} (${isInterzone5 ? 'Zona Libera Liên khu V' : isInterzone4 ? 'Annam Settentrionale (100% RDV / Việt Minh)' : 'Việt Bắc / Tonchino Settentrionale (100% RDV / Việt Minh)'}, Dic 1951)`,
+          `${getIndochinaLocalName(meta, 'Việt Bắc')} (${isInterzone5 ? 'Zona Libera Liên khu V' : isInterzone4 ? 'Annam Settentrionale (100% RDV / Việt Minh)' : 'Việt Bắc / Tonchino Settentrionale (100% RDV / Việt Minh)'}, Dic 1951)`,
           isInterzone5
             ? "31 Dicembre 1951 (100% RDV): Zona Libera di Nam–Ngãi–Bình–Phú (Liên khu V della Repubblica Democratica del Vietnam)."
             : isInterzone4
@@ -5577,7 +6818,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isPaysTai) {
           return makeResult(
             'SVN',
-            `${meta ? meta.historicalName : rawId} (Tonchino Nord-Occidentale / Fédération Taï — Stato del Vietnam & Unione Francese, Giu 1951)`,
+            `${getIndochinaLocalName(meta, rawId)} (Tonchino Nord-Occidentale / Fédération Taï — Stato del Vietnam & Unione Francese, Giu 1951)`,
             "Al 30 giugno 1951 la Fédération Taï (Lai Châu, Điện Biên Phủ, Sơn La — Dominio della Corona di Đèo Văn Long nello Stato del Vietnam) rimane stabilmente sotto il controllo dello Stato del Vietnam e dell'Unione Francese, collegata per ponte aereo con il Delta fortificato.",
             'Alleati',
             'Stato del Vietnam & Unione Francese — Fédération Taï (Pres. Đèo Văn Long · Giu 1951)'
@@ -5586,7 +6827,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isPaysMuong) {
           return makeResult(
             'VIE',
-            `${meta ? meta.historicalName : rawId} (Hòa Bình / Paese Mường — 100% RDV / Việt Minh, Giu 1951)`,
+            `${getIndochinaLocalName(meta, rawId)} (Hòa Bình / Paese Mường — 100% RDV / Việt Minh, Giu 1951)`,
             "30 Giugno 1951 (100% Repubblica Democratica del Vietnam / Việt Minh): il settore di Hòa Bình resta stabilmente in mano Việt Minh, garantendo il corridoio logistico tra il Việt Bắc e il Liên khu IV lungo l'esterno della Linea de Lattre.",
             'Comintern',
             'Việt Nam Dân chủ Cộng hòa — Hòa Bình (100% Việt Minh, Giu 1951)'
@@ -5605,7 +6846,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isCochinchine) {
           return makeResult(
             'SVN',
-            `${meta ? meta.historicalName : 'Cochinchine'} (Saigon & Cocincina — Stato del Vietnam, Giu 1951)`,
+            `${getIndochinaLocalName(meta, 'Cochinchine')} (Saigon & Cocincina — Stato del Vietnam, Giu 1951)`,
             "30 Giugno 1951: Saigon è capitale dello Stato del Vietnam (Bảo Đại, PM Trần Văn Hữu) nell'Unione Francese con rifornimenti statunitensi MAAG e consolidamento amministrativo dopo le vittorie difensive del Gen. de Lattre nel Tonchino.",
             'Alleati',
             'Stato del Vietnam (Quốc gia Việt Nam — Saigon · PM Trần Văn Hữu, Giu 1951)'
@@ -5614,7 +6855,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isTonkinDelta) {
           const isHanoi = rawId === 'VNHN' || rawId === 'VN17';
           const isHaiphong = rawId === 'VNHP' || rawId === 'VN16';
-          const cityName = isHanoi ? 'Hà Nội' : isHaiphong ? 'Hải Phòng' : (meta ? meta.historicalName : 'Delta del Fiume Rosso');
+          const cityName = isHanoi ? 'Hà Nội' : isHaiphong ? 'Hải Phòng' : (getIndochinaLocalName(meta, 'Delta del Fiume Rosso'));
           return makeResult(
             'SVN',
             `${cityName} (Delta del Fiume Rosso — Consolidamento Linea de Lattre dopo Vĩnh Yên, Mạo Khê & Fiume Đáy, Giu 1951)`,
@@ -5627,8 +6868,8 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
           return makeResult(
             'SVN',
             isPmsiHighlands
-              ? `${meta ? meta.historicalName : 'PMSI'} (Hoàng triều Cương thổ / Altopiani PMSI — Stato del Vietnam, Giu 1951)`
-              : `${meta ? meta.historicalName : 'Annam'} (Huế, Đà Nẵng & Costa dell'Annam — Stato del Vietnam, Giu 1951)`,
+              ? `${getIndochinaLocalName(meta, 'PMSI')} (Hoàng triều Cương thổ / Altopiani PMSI — Stato del Vietnam, Giu 1951)`
+              : `${getIndochinaLocalName(meta, 'Annam')} (Huế, Đà Nẵng & Costa dell'Annam — Stato del Vietnam, Giu 1951)`,
             isPmsiHighlands
               ? "30 Giugno 1951: gli Altopiani Centrali (Đà Lạt, Pleiku, Kon Tum, Ban Mê Thuột) restano parte del Dominio della Corona di Bảo Đại nello Stato del Vietnam."
               : "30 Giugno 1951: Huế, Đà Nẵng (Tourane), Nha Trang e la costa dell'Annam centrale e meridionale restano sotto controllo dello Stato del Vietnam e del CEFEO.",
@@ -5641,7 +6882,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isNamBoVietMinh) {
           return makeResult(
             'VIE',
-            `${meta ? meta.historicalName : 'Nam Bộ'} (Santuario Việt Minh del Nam Bộ, Giu 1951)`,
+            `${getIndochinaLocalName(meta, 'Nam Bộ')} (Santuario Việt Minh del Nam Bộ, Giu 1951)`,
             "30 Giugno 1951 (RDV / Việt Minh): il Đồng Tháp Mười e Cà Mau–Rừng U Minh restano santuari della resistenza Việt Minh nel delta del Mekong.",
             'Comintern',
             'Việt Nam Dân chủ Cộng hòa — Nam Bộ (Việt Minh, Giu 1951)'
@@ -5651,7 +6892,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         const isInterzone5 = rawId === 'VN27' || rawId === 'VN29' || rawId === 'VN31' || rawId === 'VN32';
         return makeResult(
           'VIE',
-          `${meta ? meta.historicalName : 'Việt Bắc'} (${isInterzone5 ? 'Zona Libera Liên khu V' : isInterzone4 ? 'Annam Settentrionale (100% RDV / Việt Minh)' : 'Việt Bắc / Tonchino Settentrionale (100% RDV / Việt Minh)'}, Giu 1951)`,
+          `${getIndochinaLocalName(meta, 'Việt Bắc')} (${isInterzone5 ? 'Zona Libera Liên khu V' : isInterzone4 ? 'Annam Settentrionale (100% RDV / Việt Minh)' : 'Việt Bắc / Tonchino Settentrionale (100% RDV / Việt Minh)'}, Giu 1951)`,
           isInterzone5
             ? "30 Giugno 1951 (100% RDV): Zona Libera di Nam–Ngãi–Bình–Phú (Liên khu V della Repubblica Democratica del Vietnam)."
             : isInterzone4
@@ -5665,7 +6906,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isPaysTai) {
           return makeResult(
             'SVN',
-            `${meta ? meta.historicalName : rawId} (Fédération Taï — Enclave Dominio della Corona Isolata dopo la RC4, Dic 1950)`,
+            `${getIndochinaLocalName(meta, rawId)} (Fédération Taï — Enclave Dominio della Corona Isolata dopo la RC4, Dic 1950)`,
             "Al 31 dicembre 1950 la Fédération Taï di Đèo Văn Long (Lai Châu, Sơn La e Điện Biên Phủ, Dominio della Corona dello Stato del Vietnam) resiste nell'alto Fiume Nero sotto protezione CEFEO ma rimane strategicamente esposta dopo l'evacuazione francese di Lào Cai e Hòa Bình (novembre 1950).",
             'Alleati',
             'Stato del Vietnam — Fédération Taï / CEFEO (Pres. Đèo Văn Long, Dic 1950)'
@@ -5674,7 +6915,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isPaysMuong) {
           return makeResult(
             'VIE',
-            `${meta ? meta.historicalName : rawId} (Hòa Bình / Paese Mường — Liberato dal Việt Minh Nov 1950)`,
+            `${getIndochinaLocalName(meta, rawId)} (Hòa Bình / Paese Mường — Liberato dal Việt Minh Nov 1950)`,
             "31 Dicembre 1950 (Repubblica Democratica del Vietnam): dopo la disfatta francese sulla RC4, il CEFEO evacua Hòa Bình nel novembre 1950. Il Việt Minh ristabilisce la continuità territoriale tra il Việt Bắc e il Liên khu IV, isolando la Fédération Taï dal Delta del Fiume Rosso.",
             'Comintern',
             'Việt Nam Dân chủ Cộng hòa — Zona di Hòa Bình (Việt Minh, Dic 1950)'
@@ -5693,7 +6934,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isCochinchine) {
           return makeResult(
             'SVN',
-            `${meta ? meta.historicalName : 'Cochinchine'} (Saigon & Cocincina — Stato del Vietnam & Accordi di Pau, Dicembre 1950)`,
+            `${getIndochinaLocalName(meta, 'Cochinchine')} (Saigon & Cocincina — Stato del Vietnam & Accordi di Pau, Dicembre 1950)`,
             "Al 31 dicembre 1950 Saigon è la capitale dello Stato del Vietnam (Capo di Stato Bảo Đại, PM Trần Văn Hữu) che completa gli Accordi di Pau (27 nov – dic 1950) e avvia la costituzione dell'Esercito Nazionale Vietnamita con il sostegno militare USA (MAAG) e l'arrivo del Gen. Jean de Lattre de Tassigny (17 dicembre 1950).",
             'Alleati',
             'Stato del Vietnam (Quốc gia Việt Nam — Bảo Đại · Gen. de Lattre · MAAG, Dic 1950)'
@@ -5703,7 +6944,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
           const isHanoi = rawId === 'VNHN' || rawId === 'VN17';
           const isHaiphong = rawId === 'VNHP' || rawId === 'VN16';
           const isAnthracite = rawId === 'VN18' || rawId === 'VN67';
-          const cityName = isHanoi ? 'Hà Nội' : isHaiphong ? 'Hải Phòng' : (meta ? meta.historicalName : 'Tonkin Delta');
+          const cityName = isHanoi ? 'Hà Nội' : isHaiphong ? 'Hải Phòng' : (getIndochinaLocalName(meta, 'Tonkin Delta'));
           return makeResult(
             'SVN',
             `${cityName} (Delta del Fiume Rosso — Difesa Linea de Lattre & CEFEO, Dicembre 1950)`,
@@ -5718,8 +6959,8 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
           return makeResult(
             'SVN',
             isPmsiHighlands
-              ? `${meta ? meta.historicalName : 'PMSI'} (Hoàng triều Cương thổ / Altopiani PMSI — Stato del Vietnam, Dicembre 1950)`
-              : `${meta ? meta.historicalName : 'Annam'} (Huế, Tourane & Costa dell'Annam — Stato del Vietnam, Dicembre 1950)`,
+              ? `${getIndochinaLocalName(meta, 'PMSI')} (Hoàng triều Cương thổ / Altopiani PMSI — Stato del Vietnam, Dicembre 1950)`
+              : `${getIndochinaLocalName(meta, 'Annam')} (Huế, Tourane & Costa dell'Annam — Stato del Vietnam, Dicembre 1950)`,
             isPmsiHighlands
               ? "Al 31 dicembre 1950 gli Altopiani Centrali delle minoranze Montagnard (Đà Lạt, Pleiku, Kon Tum, Ban Mê Thuột) restano parte del Dominio della Corona di Bảo Đại nello Stato del Vietnam."
               : "Al 31 dicembre 1950 Huế, Tourane (Đà Nẵng), Nha Trang e la costa dell'Annam meridionale restano sotto l'amministrazione dello Stato del Vietnam e il presidio del CEFEO.",
@@ -5732,7 +6973,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isNamBoVietMinh) {
           return makeResult(
             'VIE',
-            `${meta ? meta.historicalName : 'Nam Bộ'} (Santuario Việt Minh del Nam Bộ — Dicembre 1950)`,
+            `${getIndochinaLocalName(meta, 'Nam Bộ')} (Santuario Việt Minh del Nam Bộ — Dicembre 1950)`,
             rawId === 'VN45'
               ? "Al 31 dicembre 1950 la piana del Đồng Tháp Mười (Zona Militare 8) rimane la roccaforte principale della Repubblica Democratica del Vietnam nel delta del Mekong."
               : "Al 31 dicembre 1950 la penisola di Cà Mau e la foresta di Rừng U Minh (Zona Militare 9) restano saldo bastione della Repubblica Democratica del Vietnam nel Nam Bộ.",
@@ -5744,7 +6985,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         const isInterzone5 = rawId === 'VN27' || rawId === 'VN29' || rawId === 'VN31' || rawId === 'VN32';
         return makeResult(
           'VIE',
-          `${meta ? meta.historicalName : 'Việt Bắc'} (${isInterzone5 ? 'Zona Libera Liên khu V' : isInterzone4 ? 'Zona Libera Liên khu IV' : 'Việt Bắc — Confine Cinese Aperto & Riarmo Regolare'}, Dicembre 1950)`,
+          `${getIndochinaLocalName(meta, 'Việt Bắc')} (${isInterzone5 ? 'Zona Libera Liên khu V' : isInterzone4 ? 'Zona Libera Liên khu IV' : 'Việt Bắc — Confine Cinese Aperto & Riarmo Regolare'}, Dicembre 1950)`,
           isInterzone5
             ? "Al 31 dicembre 1950 la Zona Libera di Nam–Ngãi–Bình–Phú (Liên khu V della RDV) consolida il fronte centro-meridionale."
             : isInterzone4
@@ -5758,7 +6999,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isPaysTai) {
           return makeResult(
             'SVN',
-            `${meta ? meta.historicalName : rawId} (Hoàng triều Cương thổ / Fédération Taï — Stato del Vietnam, Giugno 1950)`,
+            `${getIndochinaLocalName(meta, rawId)} (Hoàng triều Cương thổ / Fédération Taï — Stato del Vietnam, Giugno 1950)`,
             "Al 30 giugno 1950 la Fédération Taï di Đèo Văn Long (Lai Châu, Sơn La e Điện Biên Phủ) — inquadrata dal decreto di Bảo Đại del 15 aprile 1950 nello statuto autonomo del Dominio della Corona (Hoàng triều Cương thổ) — presidia con il CEFEO l'alto Fiume Nero davanti al confine dello Yunnan.",
             'Alleati',
             'Stato del Vietnam — Dominio della Corona (Hoàng triều Cương thổ · Pres. Đèo Văn Long / CEFEO)'
@@ -5767,7 +7008,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isPaysMuong) {
           return makeResult(
             'SVN',
-            `${meta ? meta.historicalName : rawId} (Hoàng triều Cương thổ / Pays Mường — Stato del Vietnam, Giugno 1950)`,
+            `${getIndochinaLocalName(meta, rawId)} (Hoàng triều Cương thổ / Pays Mường — Stato del Vietnam, Giugno 1950)`,
             "Al 30 giugno 1950 il Paese Mường di Hòa Bình (annesso da Bảo Đại al Dominio della Corona con decreto del 15 aprile 1950) funge da cerniera strategica tra il Delta del Fiume Rosso e l'alta valle del Fiume Nero.",
             'Alleati',
             'Stato del Vietnam — Dominio della Corona (Hoàng triều Cương thổ · Hòa Bình / CEFEO)'
@@ -5776,7 +7017,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isRC4Corridor) {
           return makeResult(
             'SVN',
-            `${meta ? meta.historicalName : rawId} (Corridoio RC4 — Scontro di Đông Khê & Presidio CEFEO, Giugno 1950)`,
+            `${getIndochinaLocalName(meta, rawId)} (Corridoio RC4 — Scontro di Đông Khê & Presidio CEFEO, Giugno 1950)`,
             "Al 30 giugno 1950 i capisaldi franco-vietnamiti della Route Coloniale 4 (Lạng Sơn, Thất Khê, Đông Khê, Cao Bằng e Lào Cai) restano ancora in mano al CEFEO e allo Stato del Vietnam: il 25–27 maggio 1950 il 174° Reggimento Việt Minh aveva espugnato brevemente Đông Khê, subito ripresa dai paracadutisti francesi del 3e BCCP il 27 maggio, preludio alla grande Campagna di Frontiera d'autunno.",
             'Alleati',
             'Stato del Vietnam / CEFEO RC4 (Gén. Marcel Carpentier · Capisaldi RC4, Giu 1950)'
@@ -5785,7 +7026,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isCochinchine) {
           return makeResult(
             'SVN',
-            `${meta ? meta.historicalName : 'Cochinchine'} (Saigon & Cocincina — Stato del Vietnam & Aiuti USA MAAG, Giugno 1950)`,
+            `${getIndochinaLocalName(meta, 'Cochinchine')} (Saigon & Cocincina — Stato del Vietnam & Aiuti USA MAAG, Giugno 1950)`,
             "Al 30 giugno 1950 Saigon è la capitale dello Stato del Vietnam riconosciuto da USA e Regno Unito (7 febbraio 1950) e guidato dal Primo Ministro Trần Văn Hữu (nominato il 27 aprile / 6 maggio 1950). Dopo le proteste studentesche antiamericane di marzo, Washington avvia a maggio i primi aiuti militari diretti (MAAG Indochina) e il 29 giugno si apre in Francia la Conferenza di Pau.",
             'Alleati',
             'Stato del Vietnam (Quốc gia Việt Nam — Bảo Đại · PM Trần Văn Hữu · Capitale Saigon, Giu 1950)'
@@ -5795,7 +7036,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
           const isHanoi = rawId === 'VNHN' || rawId === 'VN17';
           const isHaiphong = rawId === 'VNHP' || rawId === 'VN16';
           const isAnthracite = rawId === 'VN18' || rawId === 'VN67';
-          const cityName = isHanoi ? 'Hà Nội' : isHaiphong ? 'Hải Phòng' : (meta ? meta.historicalName : 'Tonkin Delta');
+          const cityName = isHanoi ? 'Hà Nội' : isHaiphong ? 'Hải Phòng' : (getIndochinaLocalName(meta, 'Tonkin Delta'));
           return makeResult(
             'SVN',
             `${cityName} (Delta del Fiume Rosso — Stato del Vietnam & Presidio CEFEO, Giugno 1950)`,
@@ -5810,8 +7051,8 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
           return makeResult(
             'SVN',
             isPmsiHighlands
-              ? `${meta ? meta.historicalName : 'PMSI'} (Hoàng triều Cương thổ / Altopiani PMSI — Stato del Vietnam, Giugno 1950)`
-              : `${meta ? meta.historicalName : 'Annam'} (Huế, Tourane & Costa dell'Annam — Stato del Vietnam, Giugno 1950)`,
+              ? `${getIndochinaLocalName(meta, 'PMSI')} (Hoàng triều Cương thổ / Altopiani PMSI — Stato del Vietnam, Giugno 1950)`
+              : `${getIndochinaLocalName(meta, 'Annam')} (Huế, Tourane & Costa dell'Annam — Stato del Vietnam, Giugno 1950)`,
             isPmsiHighlands
               ? "Al 30 giugno 1950 gli Altopiani Centrali delle minoranze Montagnard (PMSI: Đà Lạt, Pleiku, Kon Tum, Ban Mê Thuột) costituiscono con il decreto di Bảo Đại del 15 aprile 1950 il Dominio della Corona (Hoàng triều Cương thổ), amministrato direttamente dal Capo dello Stato nel quadro dell'Unione Francese."
               : "Al 30 giugno 1950 Huế, Tourane (Đà Nẵng), Nha Trang e la fascia costiera dell'Annam meridionale restano sotto l'amministrazione dello Stato del Vietnam (PM Trần Văn Hữu) e il presidio militare del CEFEO.",
@@ -5824,7 +7065,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isNamBoVietMinh) {
           return makeResult(
             'VIE',
-            `${meta ? meta.historicalName : 'Nam Bộ'} (Santuario Việt Minh del Nam Bộ — Giugno 1950)`,
+            `${getIndochinaLocalName(meta, 'Nam Bộ')} (Santuario Việt Minh del Nam Bộ — Giugno 1950)`,
             rawId === 'VN45'
               ? "Al 30 giugno 1950 la piana alluvionale del Đồng Tháp Mười (Zona Militare 8) rimane la roccaforte principale della Repubblica Democratica del Vietnam (UBHC Kháng chiến Nam Bộ) nel delta del Mekong."
               : "Al 30 giugno 1950 la penisola di Cà Mau e la foresta di Rừng U Minh (Zona Militare 9) restano saldo bastione della Repubblica Democratica del Vietnam (Việt Minh) nel Nam Bộ.",
@@ -5836,7 +7077,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         const isInterzone5 = rawId === 'VN27' || rawId === 'VN29' || rawId === 'VN31' || rawId === 'VN32';
         return makeResult(
           'VIE',
-          `${meta ? meta.historicalName : 'Việt Bắc'} (${isInterzone5 ? 'Zona Libera Liên khu V' : isInterzone4 ? 'Zona Libera Liên khu IV' : 'Việt Bắc — Riconoscimento RPC/URSS & Scontro di Đông Khê'}, Giugno 1950)`,
+          `${getIndochinaLocalName(meta, 'Việt Bắc')} (${isInterzone5 ? 'Zona Libera Liên khu V' : isInterzone4 ? 'Zona Libera Liên khu IV' : 'Việt Bắc — Riconoscimento RPC/URSS & Scontro di Đông Khê'}, Giugno 1950)`,
           isInterzone5
             ? "Al 30 giugno 1950 la Zona Libera di Nam–Ngãi–Bình–Phú (Liên khu V della RDV) sostiene lo sforzo militare ed economico del Việt Minh nel Vietnam centro-meridionale."
             : isInterzone4
@@ -5850,7 +7091,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isPaysTai) {
           return makeResult(
             'SVN',
-            `${meta ? meta.historicalName : rawId} (Fédération Taï — Stato del Vietnam & Arrivo EPL a Ovest, Dicembre 1949)`,
+            `${getIndochinaLocalName(meta, rawId)} (Fédération Taï — Stato del Vietnam & Arrivo EPL a Ovest, Dicembre 1949)`,
             "Al 31 dicembre 1949 la Fédération Taï di Đèo Văn Long (Lai Châu, Sơn La e conca di Điện Biên Phủ) presidia l'alto Fiume Nero nello Stato del Vietnam associato all'Unione Francese, mentre a dicembre la caduta dello Yunnan meridionale porta le forze cinesi comuniste a ridosso del confine settentrionale.",
             'Alleati',
             'Stato del Vietnam / Union Française — Fédération Taï (Pres. Đèo Văn Long / CEFEO)'
@@ -5859,7 +7100,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isPaysMuong) {
           return makeResult(
             'SVN',
-            `${meta ? meta.historicalName : rawId} (Pays Mường — Stato del Vietnam & CEFEO, Dicembre 1949)`,
+            `${getIndochinaLocalName(meta, rawId)} (Pays Mường — Stato del Vietnam & CEFEO, Dicembre 1949)`,
             "Al 31 dicembre 1949 il Territorio Autonomo Mường di Hòa Bình rimane cardine difensivo tra il Delta del Fiume Rosso e la Fédération Taï sotto il governo dello Stato del Vietnam di Bảo Đại.",
             'Alleati',
             'Stato del Vietnam / Union Française — Territoire Autonome Mường (Hòa Bình / CEFEO)'
@@ -5868,7 +7109,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isRC4Corridor) {
           return makeResult(
             'SVN',
-            `${meta ? meta.historicalName : rawId} (Corridoio RC4 Lạng Sơn – Cao Bằng – Lào Cai — Pressione EPL/Việt Minh, Dicembre 1949)`,
+            `${getIndochinaLocalName(meta, rawId)} (Corridoio RC4 Lạng Sơn – Cao Bằng – Lào Cai — Pressione EPL/Việt Minh, Dicembre 1949)`,
             "Al 31 dicembre 1949 l'arrivo dell'Esercito Popolare di Liberazione della Repubblica Popolare Cinese (RPC) al valico di Zhennanguan (11 dicembre) e lungo i confini del Tonchino (Lạng Sơn, Cao Bằng, Lào Cai) rompe l'isolamento della Repubblica Democratica del Vietnam (Việt Minh). Dal 13 dicembre le autorità del CEFEO (Gén. Marcel Carpentier) disarmano e internano oltre 30.000 militari nazionalisti cinesi del KMT (Gen. Huang Jie) ripiegati nel settore di Lạng Sơn, mentre i capisaldi della Route Coloniale 4 restano esposti a crescente assedio.",
             'Alleati',
             'Stato del Vietnam / CEFEO RC4 (Gén. Marcel Carpentier · Confine Tonchino-RPC, Dic 1949)'
@@ -5877,7 +7118,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isCochinchine) {
           return makeResult(
             'SVN',
-            `${meta ? meta.historicalName : 'Cochinchine'} (Saigon & Cocincina — Stato del Vietnam di Bảo Đại, Dicembre 1949)`,
+            `${getIndochinaLocalName(meta, 'Cochinchine')} (Saigon & Cocincina — Stato del Vietnam di Bảo Đại, Dicembre 1949)`,
             "Al 31 dicembre 1949 Saigon è la capitale dello Stato del Vietnam (Quốc gia Việt Nam — Accordi dell'Eliseo e convenzioni applicative firmate il 30 dicembre 1949 con Léon Pignon) guidato dal Capo di Stato Bảo Đại all'interno dell'Unione Francese, sostenuto militarmente dal CEFEO (Gén. Marcel Carpentier) e dalle milizie Cao Đài/Hòa Hảo.",
             'Alleati',
             'Stato del Vietnam (Quốc gia Việt Nam — Capo di Stato Bảo Đại · Capitale Saigon)'
@@ -5888,7 +7129,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
           const isHaiphong = rawId === 'VNHP' || rawId === 'VN16';
           // Phát Diệm (Ninh Bình VN18) e Bùi Chu (Nam Định VN67) sono i due vescovadi cattolici investiti dall'Operazione Anthracite (16 ott – nov 1949)
           const isAnthracite = rawId === 'VN18' || rawId === 'VN67';
-          const cityName = isHanoi ? 'Hà Nội' : isHaiphong ? 'Hải Phòng' : (meta ? meta.historicalName : 'Tonkin Delta');
+          const cityName = isHanoi ? 'Hà Nội' : isHaiphong ? 'Hải Phòng' : (getIndochinaLocalName(meta, 'Tonkin Delta'));
           return makeResult(
             'SVN',
             `${cityName} (Delta del Fiume Rosso — Stato del Vietnam & ${isAnthracite ? 'Operazione Anthracite' : 'Presidio CEFEO'}, Dicembre 1949)`,
@@ -5902,7 +7143,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isAnnamCoastPmsi) {
           return makeResult(
             'SVN',
-            `${meta ? meta.historicalName : 'Annam'} (Huế, Tourane & Altopiani PMSI — Stato del Vietnam, Dicembre 1949)`,
+            `${getIndochinaLocalName(meta, 'Annam')} (Huế, Tourane & Altopiani PMSI — Stato del Vietnam, Dicembre 1949)`,
             "Al 31 dicembre 1949 Huế, Tourane (Đà Nẵng), Nha Trang e gli Altopiani Centrali del PMSI (Đà Lạt, Pleiku, Ban Mê Thuột) restano amministrati dallo Stato del Vietnam associato all'Unione Francese con presidio militare CEFEO.",
             'Alleati',
             'Stato del Vietnam (Quốc gia Việt Nam — Bảo Đại) & Union Française (Annam / PMSI)'
@@ -5911,7 +7152,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isNamBoVietMinh) {
           return makeResult(
             'VIE',
-            `${meta ? meta.historicalName : 'Nam Bộ'} (Santuario Việt Minh del Nam Bộ — Dicembre 1949)`,
+            `${getIndochinaLocalName(meta, 'Nam Bộ')} (Santuario Việt Minh del Nam Bộ — Dicembre 1949)`,
             rawId === 'VN45'
               ? "Al 31 dicembre 1949 la piana paludosa del Đồng Tháp Mười (Zona Militare 8) rimane saldo bastione della Repubblica Democratica del Vietnam (Việt Minh) nel delta del Mekong."
               : "Al 31 dicembre 1949 la penisola di Cà Mau e U Minh (Zona Militare 9) restano sotto fermo controllo della Repubblica Democratica del Vietnam (Việt Minh).",
@@ -5923,7 +7164,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         const isInterzone5 = rawId === 'VN27' || rawId === 'VN29' || rawId === 'VN31' || rawId === 'VN32';
         return makeResult(
           'VIE',
-          `${meta ? meta.historicalName : 'Việt Bắc'} (${isInterzone5 ? 'Zona Libera Liên khu V' : isInterzone4 ? 'Zona Libera Liên khu IV' : 'Việt Bắc & Confine Cinese — Collegamento con la RPC'}, Dicembre 1949)`,
+          `${getIndochinaLocalName(meta, 'Việt Bắc')} (${isInterzone5 ? 'Zona Libera Liên khu V' : isInterzone4 ? 'Zona Libera Liên khu IV' : 'Việt Bắc & Confine Cinese — Collegamento con la RPC'}, Dicembre 1949)`,
           isInterzone5
             ? "Al 31 dicembre 1949 la Zona Libera di Nam–Ngãi–Bình–Phú (Liên khu V della RDV) consolida l'amministrazione rivoluzionaria del Việt Minh tra l'Annam centrale e il PMSI."
             : isInterzone4
@@ -5937,7 +7178,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isPaysTai) {
           return makeResult(
             'SVN',
-            `${meta ? meta.historicalName : rawId} (Fédération Taï / Pays Taï — Associata allo Stato del Vietnam, Giugno 1949)`,
+            `${getIndochinaLocalName(meta, rawId)} (Fédération Taï / Pays Taï — Associata allo Stato del Vietnam, Giugno 1949)`,
             "Al 30 giugno 1949, dopo gli Accordi dell'Eliseo (8 marzo) e la proclamazione dello Stato del Vietnam guidato da Bảo Đại (14 giugno 1949), la Fédération Taï (Lai Châu, Sơn La e conca di Điện Biên Phủ sotto Đèo Văn Long) resta presidiata dal CEFEO nell'ambito associato dell'Unione Francese lungo l'alto Fiume Nero.",
             'Alleati',
             'Stato del Vietnam / Union Française — Fédération Taï (Pres. Đèo Văn Long / CEFEO)'
@@ -5946,7 +7187,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isPaysMuong) {
           return makeResult(
             'SVN',
-            `${meta ? meta.historicalName : rawId} (Pays Mường — Stato del Vietnam & Unione Francese, Giugno 1949)`,
+            `${getIndochinaLocalName(meta, rawId)} (Pays Mường — Stato del Vietnam & Unione Francese, Giugno 1949)`,
             "Al 30 giugno 1949 il Territorio Autonomo Mường di Hòa Bình funge da cardine difensivo del neonato Stato del Vietnam (Quốc gia Việt Nam) e del CEFEO tra il Delta del Fiume Rosso e la Fédération Taï contro la pressione del Việt Minh dal Việt Bắc e da Thanh Hóa.",
             'Alleati',
             'Stato del Vietnam / Union Française — Territoire Autonome Mường (Hòa Bình / CEFEO)'
@@ -5955,7 +7196,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isRC4Corridor) {
           return makeResult(
             'SVN',
-            `${meta ? meta.historicalName : rawId} (Corridoio Fortificato RC4 & Alto Fiume Rosso — Stato del Vietnam / CEFEO, Giugno 1949)`,
+            `${getIndochinaLocalName(meta, rawId)} (Corridoio Fortificato RC4 & Alto Fiume Rosso — Stato del Vietnam / CEFEO, Giugno 1949)`,
             "Al 30 giugno 1949 le piazzeforti fortificate della Route Coloniale 4 (Cao Bằng – Đông Khê – Thất Khê – Lạng Sơn) e di Lào Cai rappresentano gli avamposti di frontiera del CEFEO e dello Stato del Vietnam di Bảo Đại (proclamato il 14 giugno), sempre più esposti dopo l'avanzata comunista cinese a sud dello Yangtze.",
             'Alleati',
             'Stato del Vietnam / Union Française — CEFEO Zone Nord & RC4 (Gén. Roger Blaizot)'
@@ -5964,7 +7205,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isCochinchine) {
           return makeResult(
             'SVN',
-            `${meta ? meta.historicalName : 'Cochinchine'} (Saigon & Cocincina Unificata — Capitale dello Stato del Vietnam, 14 Giugno 1949)`,
+            `${getIndochinaLocalName(meta, 'Cochinchine')} (Saigon & Cocincina Unificata — Capitale dello Stato del Vietnam, 14 Giugno 1949)`,
             "In attuazione degli Accordi dell'Eliseo dell'8 marzo 1949 e della legge francese del 4 giugno 1949 che abroga lo statuto coloniale separato della Cocincina, il 14 giugno 1949 l'ex imperatore Bảo Đại proclama solennemente a Saigon lo Stato del Vietnam (Quốc gia Việt Nam), Stato Associato all'interno dell'Unione Francese con capitale Saigon, sostenuto dal CEFEO e dalle milizie Cao Đài/Hòa Hảo contro la guerriglia del Việt Minh.",
             'Alleati',
             'Stato del Vietnam (Quốc gia Việt Nam — Capo di Stato Bảo Đại · Capitale Saigon, 14 Giu 1949)'
@@ -5973,7 +7214,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isTonkinDelta) {
           const isHanoi = rawId === 'VNHN' || rawId === 'VN17';
           const isHaiphong = rawId === 'VNHP' || rawId === 'VN16';
-          const cityName = isHanoi ? 'Hà Nội' : isHaiphong ? 'Hải Phòng' : (meta ? meta.historicalName : 'Tonkin Delta');
+          const cityName = isHanoi ? 'Hà Nội' : isHaiphong ? 'Hải Phòng' : (getIndochinaLocalName(meta, 'Tonkin Delta'));
           return makeResult(
             'SVN',
             `${cityName} (Delta del Fiume Rosso — Stato del Vietnam & Presidio CEFEO, Giugno 1949)`,
@@ -5985,7 +7226,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isAnnamCoastPmsi) {
           return makeResult(
             'SVN',
-            `${meta ? meta.historicalName : 'Annam'} (Huế, Tourane & Altopiani PMSI — Stato del Vietnam, Giugno 1949)`,
+            `${getIndochinaLocalName(meta, 'Annam')} (Huế, Tourane & Altopiani PMSI — Stato del Vietnam, Giugno 1949)`,
             "Al 30 giugno 1949 Huế, la base aeronavale di Tourane (Đà Nẵng), Cam Ranh/Nha Trang e gli Altopiani Centrali PMSI (Đà Lạt, Pleiku, Ban Mê Thuột) passano sotto lo Stato del Vietnam associato all'Unione Francese (Accordi dell'Eliseo / 14 giugno 1949), presidiati dal CEFEO tra Liên khu IV e Liên khu V.",
             'Alleati',
             'Stato del Vietnam (Quốc gia Việt Nam — Bảo Đại) & Union Française (Annam / PMSI)'
@@ -5994,7 +7235,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         if (isNamBoVietMinh) {
           return makeResult(
             'VIE',
-            `${meta ? meta.historicalName : 'Nam Bộ'} (Santuario Guerrigliero del Nam Bộ — ${rawId === 'VN45' ? 'Đồng Tháp Mười' : 'Rừng U Minh / Cà Mau'}, Giugno 1949)`,
+            `${getIndochinaLocalName(meta, 'Nam Bộ')} (Santuario Guerrigliero del Nam Bộ — ${rawId === 'VN45' ? 'Đồng Tháp Mười' : 'Rừng U Minh / Cà Mau'}, Giugno 1949)`,
             rawId === 'VN45'
               ? "Al 30 giugno 1949 la piana paludosa del Đồng Tháp Mười resta la roccaforte inespugnata del Việt Minh nel Nam Bộ (Zona Militare 8), in aperta ostilità armata contro il neo-proclamato Stato del Vietnam di Bảo Đại e i battelli Dinassaut francesi."
               : "Al 30 giugno 1949 la foresta alluvionale di Rừng U Minh e la penisola di Cà Mau consolidano la Zona Militare 9 della Repubblica Democratica del Vietnam contro lo Stato del Vietnam sostenuto dalla Francia.",
@@ -6005,7 +7246,7 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         const isInterzone5 = rawId === 'VN27' || rawId === 'VN29' || rawId === 'VN31' || rawId === 'VN32';
         return makeResult(
           'VIE',
-          `${meta ? meta.historicalName : 'Việt Bắc'} (${isInterzone5 ? 'Zona Libera Nam-Ngãi-Bình-Phú · Liên khu V' : 'Santuario del Việt Bắc & Interzona IV'} — Giugno 1949)`,
+          `${getIndochinaLocalName(meta, 'Việt Bắc')} (${isInterzone5 ? 'Zona Libera Nam-Ngãi-Bình-Phú · Liên khu V' : 'Santuario del Việt Bắc & Interzona IV'} — Giugno 1949)`,
           isInterzone5
             ? "Al 30 giugno 1949 la Zona Libera di Nam–Ngãi–Bình–Phú (Liên khu V della RDV) respinge le operazioni francesi mantenendo amministrazione rivoluzionaria autonoma e fabbriche d'armi tra Tourane e gli altopiani del PMSI."
             : "Al 30 giugno 1949 il governo di Hồ Chí Minh e l'Armata Popolare di Võ Nguyên Giáp controllano stabilmente il santuario montano del Việt Bắc (Liên khu I) e l'Interzona IV (Thanh Hóa–Nghệ An–Hà Tĩnh), rigettando come governo fantoccio lo Stato del Vietnam di Bảo Đại (14 giugno) mentre le vittorie comuniste cinesi oltre lo Yangtze aprono la prospettiva di un confine alleato a nord.",

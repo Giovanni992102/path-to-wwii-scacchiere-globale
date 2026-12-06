@@ -1212,6 +1212,235 @@ export function resolveIndonesiaProvince(ft: any, s: number): ResolvedTerritory 
     const isDec1950 = s >= 26;
     const isJune1951 = s >= 27;
 
+    if (s >= 46) {
+      const isPapua = meta && meta.islandGroup === 'Papua';
+      const isJakarta = fid === 'IDJK' || norm(rawName).includes('jakarta') || norm(rawName).includes('batavia');
+      if (isPapua || fid.startsWith('IDP')) {
+        return makeResult(
+          'IDN',
+          `${meta ? meta.historicalName : rawName} (Irian Barat — Annessione Formale ONU Res. 2504 · 19 Nov 1969)`,
+          "Luglio – 31 Dicembre 1969 (Irian Barat — PEPERA & Risoluzione ONU 2504): dopo il controverso plebiscito tra 1.025 delegati selezionati ('Atto di Libera Scelta' / PEPERA, 14 luglio – 2 agosto 1969), il 19 novembre 1969 l'Assemblea Generale delle Nazioni Unite approva la Risoluzione 2504 prendendo atto del risultato e perfezionando sul piano internazionale l'incorporazione della Nuova Guinea Occidentale (Irian Barat) nella Repubblica d'Indonesia.",
+          'Alleati',
+          "Repubblica d'Indonesia — Provinsi Irian Barat (Incorporazione Formale UNGA Res. 2504 · 19 Nov 1969)"
+        );
+      }
+      return makeResult(
+        'IDN',
+        isJakarta
+          ? "Jakarta — Repubblica d'Indonesia (Pres. Gen. Suharto · Annessione Irian Barat 19 Nov 1969)"
+          : `${meta ? meta.historicalName : rawName} (Repubblica d'Indonesia — Nuovo Ordine Gen. Suharto · 1969)`,
+        isJakarta
+          ? "31 Dicembre 1969 (Jakarta — Nuovo Ordine Suharto & Irian Barat): sotto la presidenza del Gen. Suharto, l'Indonesia consolida il Primo Piano Quinquennale (`Repelita I`, varato nell'aprile 1969) e ottiene il 19 novembre 1969 dall'Assemblea Generale ONU la Risoluzione 2504 che perfeziona l'annessione formale dell'Irian Barat dopo l'Atto di Libera Scelta."
+          : "31 Dicembre 1969 (Indonesia — Nuovo Ordine Gen. Suharto): consolidamento economico (`Repelita I`) sotto il presidente Gen. Suharto e ratifica ONU (Risoluzione 2504 del 19 novembre 1969) dell'incorporazione definitiva dell'Irian Barat.",
+        'Alleati',
+        "Repubblica d'Indonesia — Presidente Gen. Suharto (Nuovo Ordine · Dic 1969)"
+      );
+    }
+    if (s >= 44) {
+      const isPapua = meta && meta.islandGroup === 'Papua';
+      const isJakarta = fid === 'IDJK' || norm(rawName).includes('jakarta') || norm(rawName).includes('batavia');
+      if (isPapua || fid.startsWith('IDP')) {
+        return makeResult(
+          'IDN',
+          `${meta ? meta.historicalName : rawName} (Irian Barat — Repubblica d'Indonesia · Nuovo Ordine Suharto 1967)`,
+          "12 Marzo – 31 Dicembre 1967 (Irian Barat — Indonesia): dopo la deposizione formale di Sukarno da parte dell'MPRS (12 marzo) e la nomina del Gen. Suharto a Presidente ad interim, Giacarta consolida l'amministrazione sull'Irian Barat in vista del futuro Act of Free Choice (1969).",
+          'Alleati',
+          "Repubblica d'Indonesia — Provinsi Irian Barat (Pres. ad interim Gen. Suharto · Dic 1967)"
+        );
+      }
+      return makeResult(
+        'IDN',
+        isJakarta
+          ? "Jakarta — Repubblica d'Indonesia (Deposizione Sukarno MPRS 12 Mar · Suharto Pres. ad Interim · ASEAN 8 Ago 1967)"
+          : `${meta ? meta.historicalName : rawName} (Repubblica d'Indonesia — Nuovo Ordine Gen. Suharto · Cofondatrice ASEAN 1967)`,
+        isJakarta
+          ? "12 Marzo / 8 Agosto – 31 Dicembre 1967 (Jakarta — Deposizione Sukarno & ASEAN): il 12 marzo 1967 l'Assemblea Consultiva Popolare Provvisoria (`MPRS`) revoca formalmente il mandato presidenziale a Sukarno e nomina il Gen. Suharto Presidente ad interim (Presidente effettivo dal mar 1968). L'8 agosto l'Indonesia co-fonda a Bangkok l'ASEAN con Malaysia, Filippine, Singapore e Thailandia."
+          : "12 Marzo – 31 Dicembre 1967 (Indonesia — Nuovo Ordine Suharto): destituito formalmente Sukarno dall'MPRS (12 mar), il Gen. Suharto guida il Paese come Presidente ad interim inaugurando il Nuovo Ordine filo-occidentale e co-fondando l'ASEAN (8 ago 1967).",
+        'Alleati',
+        "Repubblica d'Indonesia — Presidente ad interim Gen. Suharto (MPRS 12 Mar · ASEAN 8 Ago 1967)"
+      );
+    }
+    if (s >= 43) {
+      const isPapua = meta && meta.islandGroup === 'Papua';
+      const isJakarta = fid === 'IDJK' || norm(rawName).includes('jakarta') || norm(rawName).includes('batavia');
+      const isKalimantanBorder = fid === 'IDKB' || fid === 'IDKI' || fid === 'IDKU';
+      if (isPapua || fid.startsWith('IDP')) {
+        return makeResult(
+          'IDN',
+          `${meta ? meta.historicalName : rawName} (Irian Barat — Repubblica d'Indonesia · Nuovo Ordine Suharto Post-Supersemar 1966)`,
+          "11 Marzo – 31 Dicembre 1966 (Irian Barat — Indonesia Post-Supersemar): consolidamento del potere militare del Gen. Suharto su Sukarnopura (Hollandia) nell'Irian Barat dopo la *Supersemar* dell'11 marzo 1966; Sukarno conserva il titolo formale di Presidente fino al marzo 1967.",
+          'Neutrale',
+          "Repubblica d'Indonesia — Provinsi Irian Barat (Esecutivo De Facto Gen. Suharto · Sukarno Pres. Formale · 1966)"
+        );
+      }
+      if (isKalimantanBorder) {
+        return makeResult(
+          'IDN',
+          `${meta ? meta.historicalName : rawName} (Kalimantan — Fine della Konfrontasi · Accordo di Giacarta 11 Ago 1966)`,
+          "11 Agosto – 31 Dicembre 1966 (Kalimantan): in seguito alla svolta di *Supersemar* (11 marzo 1966), l'11 agosto 1966 il governo indonesiano firma con Kuala Lumpur l'Accordo di Pace di Giacarta ponendo ufficialmente fine alle ostilità della *Konfrontasi* nel Borneo.",
+          'Neutrale',
+          "Repubblica d'Indonesia — Kalimantan (Accordo di Pace di Giacarta 11 Ago 1966 · Fine Konfrontasi)"
+        );
+      }
+      return makeResult(
+        'IDN',
+        isJakarta
+          ? "Jakarta — Repubblica d'Indonesia (Supersemar 11 Mar · Potere De Facto Gen. Suharto · Sukarno Pres. Formale)"
+          : `${meta ? meta.historicalName : rawName} (Repubblica d'Indonesia — Regime Post-Supersemar Gen. Suharto · Bando PKI 12 Mar 1966)`,
+        isJakarta
+          ? "11–12 Marzo – 28 Settembre – 31 Dicembre 1966 (Jakarta — Supersemar & Nuovo Ordine): l'11 marzo 1966 il Presidente Sukarno firma il decreto *Supersemar* che trasferisce l'autorità esecutiva effettiva al Gen. Suharto; il 12 marzo il Partito Comunista Indonesiano (`PKI`) viene formalmente messo al bando, l'11 agosto termina la *Konfrontasi* con la Malaysia e il 28 settembre 1966 l'Indonesia rientra alle Nazioni Unite. Al 31 dicembre 1966 Sukarno conserva ancora il titolo formale di Presidente (destituzione formale da parte del MPRS solo nel marzo 1967)."
+          : "11 Marzo – 31 Dicembre 1966 (Indonesia — Transizione al Nuovo Ordine): dopo la *Supersemar* dell'11 marzo e il bando ufficiale del `PKI` (12 marzo 1966), il Gen. Suharto esercita il potere esecutivo reale a Giacarta chiudendo la *Konfrontasi* (11 ago) e rientrando all'ONU (28 set), mentre Sukarno rimane formalmente Presidente fino al marzo 1967.",
+        'Neutrale',
+        "Repubblica d'Indonesia — Esecutivo De Facto Gen. Suharto (Supersemar 11 Mar 1966 · Sukarno Pres. Formale Pre-1967)"
+      );
+    }
+    if (s >= 42) {
+      const isPapua = meta && meta.islandGroup === 'Papua';
+      const isJakarta = fid === 'IDJK' || norm(rawName).includes('jakarta') || norm(rawName).includes('batavia');
+      const isKalimantanBorder = fid === 'IDKB' || fid === 'IDKI' || fid === 'IDKU';
+      const isPurgeHotspot =
+        fid === 'IDJT' || fid === 'IDJI' || fid === 'IDYO' || fid === 'IDBA' || fid === 'IDSU' || fid === 'IDAC';
+      if (isPapua || fid.startsWith('IDP')) {
+        return makeResult(
+          'IDN',
+          `${meta ? meta.historicalName : rawName} (Irian Barat — Repubblica d'Indonesia · Crisi G30S, Dic 1965)`,
+          "31 Dicembre 1965 (Irian Barat — Repubblica d'Indonesia): amministrata come provincia dell'Irian Barat dal 1° maggio 1963 sotto sovranità di Jakarta; dopo la crisi G30S di ottobre l'esercito consolida l'apparato di sicurezza su Sukarnopura (Hollandia).",
+          'Neutrale',
+          "Repubblica d'Indonesia — Provinsi Irian Barat (Sukarno Pres. · Controllo Militare Esercito · Dic 1965)"
+        );
+      }
+      if (isKalimantanBorder) {
+        return makeResult(
+          'IDN',
+          `${meta ? meta.historicalName : rawName} (Repubblica d'Indonesia — Confine Konfrontasi verso Sarawak/Sabah · Rallentamento Post-G30S, Dic 1965)`,
+          "31 Dicembre 1965 (Kalimantan — Fronte Konfrontasi): lungo la frontiera del Borneo con Sarawak e Sabah proseguono operazioni di pattugliamento a bassa intensità della *Konfrontasi*, tuttavia fortemente ridimensionate dopo il 1° ottobre 1965 per il concentramento delle truppe del TNI nella crisi interna successiva al G30S.",
+          'Neutrale',
+          "Repubblica d'Indonesia — Kalimantan (Konfrontasi a Bassa Intensità · Riorientamento Esercito Post-G30S 1965)"
+        );
+      }
+      return makeResult(
+        'IDN',
+        isJakarta
+          ? "Jakarta — Repubblica d'Indonesia (Crisi G30S 30 Set 1965 · Controllo Militare Magg. Gen. Suharto · Sukarno Presidente Formale)"
+          : isPurgeHotspot
+          ? `${meta ? meta.historicalName : rawName} (Repubblica d'Indonesia — Repressione Anti-PKI sotto Controllo Militare Suharto, Ott–Dic 1965)`
+          : `${meta ? meta.historicalName : rawName} (Repubblica d'Indonesia — Emergenza Post-G30S Ott–Dic 1965 · Sukarno Presidente Formale)`,
+        isJakarta
+          ? "30 Settembre – 31 Dicembre 1965 (Jakarta — Movimento del 30 Settembre / G30S): nella notte tra il 30 settembre e il 1° ottobre 1965 un gruppo legato a elementi militari di sinistra (Ten. Col. Untung) rapisce e assassina sei generali di vertice dell'esercito tra cui il Gen. Ahmad Yani (Lubang Buaya). Il Magg. Gen. Suharto (comandante del Kostrad) schiaccia rapidamente il moto, assume di fatto il comando dell'esercito (ott) e avvia la repressione nazionale contro il Partito Comunista Indonesiano (`PKI`), mentre **Sukarno resta formalmente Presidente** della Repubblica fino al passaggio di poteri *Supersemar* dell'11 marzo 1966."
+          : "Ott–Dicembre 1965 (Indonesia — Emergenza Militare Post-G30S): in seguito al fallito Movimento del 30 Settembre a Giacarta, i comandi territoriali dell'Esercito (guidati dal Magg. Gen. Suharto) e le milizie alleate conducono una vasta campagna armata contro il `PKI` (Giava Centrale, Giava Orientale, Bali e Sumatra), mentre Sukarno mantiene formalmente la carica presidenziale in attesa della *Supersemar* del marzo 1966.",
+        'Neutrale',
+        isJakarta
+          ? "Repubblica d'Indonesia (Pres. Formale Sukarno · Controllo Militare Magg. Gen. Suharto post-G30S · Dic 1965)"
+          : "Repubblica d'Indonesia — Controllo Militare Esercito (Magg. Gen. Suharto) · Pres. Formale Sukarno (Dic 1965)"
+      );
+    }
+    if (s >= 40) {
+      const isPapua = meta && meta.islandGroup === 'Papua';
+      if (isPapua || fid.startsWith('IDP')) {
+        return makeResult(
+          'IDN',
+          `${meta ? meta.historicalName : rawName} (Irian Barat — Repubblica d'Indonesia · Trasferimento ONU/UNTEA 1° Maggio 1963)`,
+          "1° Maggio – 31 Dicembre 1963 (Irian Barat — Repubblica d'Indonesia): in attuazione dell'Accordo di New York (15 agosto 1962), il 1° maggio 1963 cessa l'amministrazione transitoria ONU (`UNTEA`) e il 100% della Nuova Guinea Occidentale (`IDPA`/`IDPB`) passa sotto la sovranità effettiva della Repubblica d'Indonesia come provincia dell'Irian Barat (capitale Kota Baru / Sukarnopura), con impegno all'atto di libera scelta entro il 1969.",
+          'Neutrale',
+          "Repubblica d'Indonesia — Provinsi Irian Barat (Trasferimento UNTEA 1° Mag 1963 · Kota Baru / Sukarnopura)"
+        );
+      }
+      if (fid === 'IDKB' || fid === 'IDKI' || fid === 'IDKU') {
+        return makeResult(
+          'IDN',
+          `${meta ? meta.historicalName : rawName} (Repubblica d'Indonesia — Fronte Konfrontasi sul Confine con Sarawak & Sabah, 1963)`,
+          "1963 (Kalimantan — Fronte della *Konfrontasi*): opponendosi alla nascita della Federazione della Malaysia (16 settembre 1963), il governo indonesiano di Sukarno lancia dalla frontiera di Kalimantan Barat (`IDKB`), Kalimantan Timur (`IDKI`) e Kalimantan Utara (`IDKU`) incursioni militari e azioni di guerriglia verso Sarawak e Sabah (conflitto a bassa intensità contro forze malaysiane, britanniche, australiane e neozelandesi).",
+          'Neutrale',
+          "Repubblica d'Indonesia — Kalimantan (Fronte Konfrontasi vs Malaysia · Dic 1963)"
+        );
+      }
+    }
+
+    if (s >= 39) {
+      const isPapua = meta && meta.islandGroup === 'Papua';
+      if (isPapua || fid.startsWith('IDP')) {
+        return makeResult(
+          'UNTEA',
+          `${meta ? meta.historicalName : rawName} (UNTEA — Amministrazione Transitoria ONU · Nuova Guinea Occidentale)`,
+          "1° Ottobre 1962 – 31 Dicembre 1962 (UNTEA — Nuova Guinea Occidentale): in attuazione dell'Accordo di New York firmato il 15 agosto 1962 tra Paesi Bassi e Indonesia, il 1° ottobre 1962 cessa il dominio coloniale olandese su Papua Occidentale (`IDPA`/`IDPB`) e subentra l'amministrazione transitoria delle Nazioni Unite (UNTEA · bandiera ONU affiancata da quella olandese fino al 31 dicembre 1962, prima del trasferimento definitivo all'Indonesia previsto per il 1° maggio 1963).",
+          'Alleati',
+          'United Nations Temporary Executive Authority (UNTEA — Hollandia/Kota Baru · Djalal Abdoh · 1° Ott 1962)'
+        );
+      }
+    }
+    if (s >= 38) {
+      const isPapua = meta && meta.islandGroup === 'Papua';
+      if (isPapua || fid.startsWith('IDP')) {
+        return makeResult(
+          'HOL',
+          `${meta ? meta.historicalName : rawName} (Nederlands-Nieuw-Guinea — Sovranità Paesi Bassi · Ordine Trikora 19 Dic 1961)`,
+          "31 Dicembre 1961 (100% Paesi Bassi — Pre-UNTEA): nonostante il discorso Trikora lanciato il 19 dicembre 1961 da Sukarno a Yogyakarta, la Nuova Guinea Occidentale (Hollandia) resta ancora al 100% sotto sovranità dei Paesi Bassi (l'amministrazione UNTEA inizierà solo nell'ottobre 1962).",
+          'Alleati',
+          'Koninkrijk der Nederlanden — Nederlands-Nieuw-Guinea (100% Paesi Bassi · Pre-UNTEA 1962)'
+        );
+      }
+    }
+    if (s >= 35) {
+      const isPapua = meta && meta.islandGroup === 'Papua';
+      if (isPapua || fid.startsWith('IDP')) {
+        return makeResult(
+          'HOL',
+          `${meta ? meta.historicalName : rawName} (Nederlands-Nieuw-Guinea — 100% Colonia dei Paesi Bassi, Dic 1958)`,
+          '31 Dicembre 1958 (100% Paesi Bassi): la Nuova Guinea Occidentale (Hollandia) permane colonia olandese esclusa dalla sovranità di Jakarta.',
+          'Alleati',
+          'Koninkrijk der Nederlanden — Nederlands-Nieuw-Guinea (100% Paesi Bassi)'
+        );
+      }
+      if (fid === 'IDRI') {
+        return makeResult(
+          'IDN',
+          `${meta ? meta.historicalName : rawName} (Repubblica d'Indonesia — Operazione Tegas 12 Mar 1958 · Campo Petrolifero Pekanbaru Messo in Sicurezza)`,
+          "12 Marzo – 31 Dicembre 1958 (Riau — Operazione Tegas): il 12 marzo 1958 le truppe aviotrasportate del TNI (Col. Kaharuddin Nasution) conquistano Pekanbaru e proteggono gli impianti petroliferi Caltex contro il PRRI; controllo pieno del governo di Jakarta.",
+          'Neutrale',
+          "Repubblica d'Indonesia — Riau (Operazione Tegas, 12 Mar 1958 · 100% Controllo Jakarta)"
+        );
+      }
+      if (fid === 'IDSB') {
+        return makeResult(
+          'IDN',
+          `${meta ? meta.historicalName : rawName} (Repubblica d'Indonesia — Riconquista di Padang 17 Apr & Bukittinggi 4 Mag 1958 · 85% Jakarta / 15% Guerriglia Residua PRRI)`,
+          "31 Dicembre 1958 (Sumatra Centrale — Sconfitta del PRRI): proclamato a Padang il 15 febbraio 1958 il governo ribelle PRRI di Sjafruddin Prawiranegara, l'Operazione 17 Agustus (Col. Ahmad Yani) riconquista Padang il 17 aprile e la capitale ribelle Bukittinggi il 4 maggio 1958. Al 31 dicembre 1958 Jakarta controlla saldamente le città e l'85% della provincia, mentre sacche residue di guerriglia PRRI sopravvivono sulle montagne interne di Bukit Barisan.",
+          'Neutrale',
+          "Repubblica d'Indonesia — Sumatera Barat (Riconquista Padang/Bukittinggi Apr–Mag 1958 · Guerriglia Residua PRRI 15%)"
+        );
+      }
+      if (fid === 'IDSU') {
+        return makeResult(
+          'IDN',
+          `${meta ? meta.historicalName : rawName} (Repubblica d'Indonesia — Medan sotto Jakarta 90% / 10% Guerriglia Residua PRRI a Tapanuli)`,
+          "31 Dicembre 1958 (Sumatra Settentrionale): il governo centrale di Jakarta riprende saldamente il controllo di Medan e dell'intera fascia costiera (90%), relegando piccole sacche di guerriglia del PRRI nell'entroterra interno di Tapanuli (10%).",
+          'Neutrale',
+          "Repubblica d'Indonesia — Sumatera Utara (Controllo Jakarta 90% · Sacche PRRI Tapanuli 10%)"
+        );
+      }
+      if (fid === 'IDSA') {
+        return makeResult(
+          'IDN',
+          `${meta ? meta.historicalName : rawName} (Repubblica d'Indonesia — Riconquista di Manado 26 Giu 1958 · 85% Jakarta / 15% Guerriglia Permesta in Minahasa)`,
+          "31 Dicembre 1958 (Sulawesi Settentrionale — Operazione Merdeka): proclamata l'adesione di Manado al PRRI/Permesta il 17 febbraio 1958 con segreto appoggio aereo CIA (abbattimento del B-26 di Allen Pope il 18 maggio ad Ambon), gli sbarchi anfibi del TNI (Operazione Merdeka, Col. Rukmito Hendraningrat) riconquistano Manado il 26 giugno 1958. Al 31 dicembre 1958 Jakarta controlla tutti i centri urbani e costieri (85%), mentre la resistenza residua della Permesta resta confinata alle montagne di Minahasa (15%).",
+          'Neutrale',
+          "Repubblica d'Indonesia — Sulawesi Utara (Riconquista Manado 26 Giu 1958 · Guerriglia Residua Permesta 15%)"
+        );
+      }
+      const isJakarta = fid === 'IDJK' || norm(rawName).includes('jakarta') || norm(rawName).includes('batavia');
+      return makeResult(
+        'IDN',
+        isJakarta
+          ? "Jakarta (Capitale della Repubblica d'Indonesia — Sconfitta Militare di PRRI e Permesta, Dic 1958)"
+          : `${meta ? meta.historicalName : rawName} (Repubblica d'Indonesia — Consolidamento Centrale post-PRRI/Permesta, Dic 1958)`,
+        isJakarta
+          ? "31 Dicembre 1958: sotto la presidenza di Sukarno, il gabinetto Djuanda e il Capo di S.M. Gen. A.H. Nasution, l'esercito indonesiano schiaccia militarmente le insurrezioni regionaliste PRRI (Sumatra) e Permesta (Sulawesi) tra marzo e giugno 1958, consolidando la supremazia centrale di Jakarta."
+          : "31 Dicembre 1958 (Repubblica d'Indonesia — Controllo Governativo): provincia sotto saldo controllo dell'amministrazione di Jakarta dopo il fallimento delle secessioni militari PRRI/Permesta.",
+        'Neutrale',
+        "Repubblica d'Indonesia (Pres. Sukarno · PM Djuanda · Gen. A.H. Nasution, Dic 1958)"
+      );
+    }
+
     if (s >= 34) {
       const isPapua = meta && meta.islandGroup === 'Papua';
       if (isPapua || fid.startsWith('IDP')) {

@@ -415,7 +415,7 @@ export const CANADA_PROVINCES_META: Record<string, CanadaProvinceInfo> = {
     region: "Northern Canada / Eastern Arctic",
     isProvince: false,
     historicalToponym: "Baffin Island / Frobisher Bay / Chesterfield Inlet / Pangnirtung / Ellesmere",
-    s0_1: "Distretti Orientali dei Territori del Nord-Ovest (Franklin e Keewatin, attuale Nunavut). Vaste distese ghiacciate dell'Arcipelago Artico e coste occidentali della Baia di Hudson abitate dalle comunità inuit. La presenza della sovranità canadese è assicurata dagli avamposti commerciali della Hudson's Bay Company, dalle missioni religiose e dai posti di polizia della RCMP.",
+    s0_1: "Distretti Orientali dei Territori del Nord-Ovest (Distretti di Franklin e Keewatin — Artico Canadese). Vaste distese ghiacciate dell'Arcipelago Artico e coste occidentali della Baia di Hudson abitate dalle comunità inuit. La presenza della sovranità canadese è assicurata dagli avamposti commerciali della Hudson's Bay Company, dalle missioni religiose e dai posti di polizia della RCMP.",
     s2_4: "Distretti di Franklin e Keewatin (Artico Orientale). La goletta a motore della RCMP 'St. Roch' compie periodiche missioni di pattugliamento polare per censire le popolazioni e mantenere la bandiera canadese sulle isole artiche più remote; istituzione delle prime stazioni meteorologiche polari.",
     s5_6: "Distretti di Franklin e Keewatin (settembre 1939 - giugno 1940). Con l'inizio della guerra, le stazioni meteorologiche costiere della Baia di Hudson e della Terra di Baffin acquisiscono importanza critica per le previsioni meteorologiche atlantiche necessarie ai convogli navali e alle rotte aeree verso l'Europa.",
     s7: "Distretti di Franklin e Keewatin (ottobre 1940). Il sergente Henry Larsen e l'equipaggio della goletta della RCMP 'St. Roch' salpano da Vancouver con l'ordine segreto di attraversare il Passaggio a Nord-Ovest da ovest a est per riaffermare e difendere la sovranità canadese nell'Arcipelago Artico durante il conflitto mondiale.",
@@ -707,6 +707,16 @@ export function resolveCanadaProvince(
   }
 
   if (!meta) return null;
+
+  if (s >= 47 && meta.id === 'CA_QC') {
+    return makeResult(
+      'CAN',
+      "Québec — Crisi d'Ottobre Risolta (War Measures Act & Ordine Ristabilito, Dic 1970)",
+      "Ottobre – 31 Dicembre 1970 (Provincia del Québec — Montréal / Ville de Québec): nell'ottobre 1970 il Front de Libération du Québec (FLQ) rapisce il diplomatico britannico James Cross e il vicepremier provinciale Pierre Laporte (poi ucciso il 17 ott), inducendo il governo federale di Pierre Elliott Trudeau ad applicare temporaneamente il *War Measures Act* e lo schieramento militare di supporto. Entro dicembre 1970 Cross viene liberato, la cellula FLQ è smantellata e l'ordine civile è pienamente ristabilito in tutto il Québec.",
+      'Alleati',
+      'Canada — Province of Québec (Premier Robert Bourassa · PM Federale Pierre Trudeau · Ordine Ristabilito Dic 1970)'
+    );
+  }
 
   return makeResult(
     meta.getSovereign(s),

@@ -13,6 +13,11 @@
  */
 
 import { ResolvedTerritory, FactionType, ToponymMatch } from '../types';
+import {
+  resolveUSAPostwarAdmin,
+  resolveUSAPostwarName,
+  resolveUSAPostwarNote,
+} from './usaPostwarExtension';
 
 function makeResult(
   o: string,
@@ -2700,6 +2705,10 @@ for (const meta of new Set(Object.values(USA_PROVINCES_META))) {
     return origFac(s);
   };
   meta.getHistoricalName = (s: number) => {
+    if (s >= 23) {
+      const postwarName = resolveUSAPostwarName(meta.id, s);
+      if (postwarName) return postwarName;
+    }
     if (s >= 22 && upd?.hist22) return upd.hist22;
     if (s >= 22) {
       return `${origHist(8)} (Amministrazione Truman II · Ponte Aereo & Guerra Fredda, Dic 1948)`;
@@ -2739,6 +2748,10 @@ for (const meta of new Set(Object.values(USA_PROVINCES_META))) {
     return origHist(s);
   };
   meta.getAdminTitle = (s: number) => {
+    if (s >= 23) {
+      const postwarAdmin = resolveUSAPostwarAdmin(meta.id, meta.modernName, s);
+      if (postwarAdmin) return postwarAdmin;
+    }
     if (s >= 22 && upd?.admin22) return upd.admin22;
     if (s >= 22) {
       return `United States of America — ${meta.modernName} (Amministrazione Truman II, Dic 1948)`;
@@ -2767,6 +2780,10 @@ for (const meta of new Set(Object.values(USA_PROVINCES_META))) {
     return origAdmin(s);
   };
   meta.getNote = (s: number) => {
+    if (s >= 23) {
+      const postwarNote = resolveUSAPostwarNote(meta.id, s);
+      if (postwarNote) return postwarNote;
+    }
     if (upd) {
       if (s >= 22) return upd.s22;
       if (s >= 21) return upd.s21;
@@ -2815,14 +2832,25 @@ for (const meta of new Set(Object.values(USA_PROVINCES_META))) {
   };
 }
 
+const USA_HB_ID_ALIASES: Record<string, string> = {
+  HIST_XX_PUERTO_RICO: 'PR',
+  HIST_XX_UNITED_STATES_VIRGIN_ISLANDS: 'VI',
+  HIST_XX_GUAM: 'GU',
+  HIST_XX_AMERICAN_SAMOA: 'AS',
+  HIST_US_PCZ_PANAMA_CANAL_ZONE: 'US_PCZ',
+};
+
 export function resolveUSAProvince(ft: any, s: number): ResolvedTerritory | null {
   const p = ft.properties || {};
   const rawId = String(ft.id || p.id || '').trim();
   const rawName = String(p.NAME || p.name || p.shapeName || '').trim();
   const rawIso = String(p.shapeISO || '').trim().replace('-', '_');
 
-  // 1. Ricerca diretta per ID esatto
-  let meta: USAProvinceInfo | undefined = USA_PROVINCES_META[rawId] || USA_PROVINCES_META[rawIso];
+  // 1. Ricerca diretta per ID esatto o alias basemap storico
+  let meta: USAProvinceInfo | undefined =
+    USA_PROVINCES_META[rawId] ||
+    USA_PROVINCES_META[USA_HB_ID_ALIASES[rawId]] ||
+    USA_PROVINCES_META[rawIso];
 
   // 2. Normalizzazione ID
   if (!meta) {

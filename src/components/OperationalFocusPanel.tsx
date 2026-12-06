@@ -6,6 +6,7 @@ import { HISTORICAL_BATTLES } from '../data/historicalBattles';
 import { getOwnerMembershipsAtStep } from '../data/internationalOrganizations';
 import { tacticalAudio } from '../data/audioSynthesizer';
 import { CountryFlag, getSecondaryCoFlag } from '../data/historicalFlags';
+import { renderRichHistoricalText, stripHistoricalMarkdown } from '../utils/formatHistoricalText';
 import * as d3 from 'd3';
 
 interface OperationalFocusPanelProps {
@@ -169,7 +170,7 @@ export const OperationalFocusPanel: React.FC<OperationalFocusPanelProps> = ({
             </div>
             <div className="flex flex-col min-w-0 flex-1">
               <span className="font-semibold text-[#f0e6c8] text-[13px] leading-tight truncate">
-                {res.o === 'NEU' ? 'Indipendente / Neutrale' : meta.l(currentStep)}
+                {res.o === 'NEU' ? 'Indipendente / Neutrale' : stripHistoricalMarkdown(meta.l(currentStep))}
               </span>
               <div className="flex items-center gap-2 mt-0.5 flex-wrap">
                 <button
@@ -210,7 +211,7 @@ export const OperationalFocusPanel: React.FC<OperationalFocusPanelProps> = ({
               {meta.leader && (
                 <div className="flex items-center gap-1 truncate">
                   <User className="h-3 w-3 text-[#c9a557] flex-none" />
-                  <span className="truncate">{meta.leader}</span>
+                  <span className="truncate">{stripHistoricalMarkdown(meta.leader)}</span>
                 </div>
               )}
               {meta.capital && (
@@ -224,7 +225,7 @@ export const OperationalFocusPanel: React.FC<OperationalFocusPanelProps> = ({
 
           {(res.note || res.historicalContext) && (
             <div className="text-[11.5px] text-[#c8b98a] italic leading-snug pt-0.5 border-t border-[#3a3420]/40">
-              {res.note || res.historicalContext}
+              {renderRichHistoricalText(res.note || res.historicalContext || '')}
             </div>
           )}
         </div>

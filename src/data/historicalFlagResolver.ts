@@ -72,6 +72,22 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   32: '1955-12-31', // DIC 1955: Trattato di Stato Austriaco (15 mag / 27 lug) & Neutralità Permanente dell'Austria (26 ott, fine occupazione quadripartita); Sovranità RFT (5 mag) & Ingresso NATO/UEO (9 mag); Sovranità RDT (20 set) & Nascita del Patto di Varsavia (14 mag, 8 membri); Referendum Saar (23 ott, ancora protettorato autonomo); Patto di Baghdad (feb–nov: IRQ, TUR, UK, PAK, IRN); Evacuazione francese di Hải Phòng (16 mag -> 100% Nord 17° parallelo alla RDV, nuova bandiera stella a bordi dritti 30 nov 1955) & Proclamazione Repubblica del Vietnam a Sud (26 ott, Ngô Đình Diệm); Presa RPC di Yijiangshan e Dachen nello Zhejiang (gen–feb) & Ritiro URSS da Port Arthur/Dalian (mag); Insurrezione EOKA a Cipro (1° apr / emergenza 26 nov); Ammutinamento di Torit e guerra civile nel Sudan meridionale (18 ago, Sudan ancora Condominio Anglo-Egiziano al 31 dic); Massacri di Philippeville in Algeria (20 ago) & Rientro Sultano Mohammed V in Marocco (16 nov, ancora protettorato); Revolución Libertadora in Argentina (16–23 set); Conferenza di Bandung (apr) & Ammissione di 16 Stati all'ONU (14 dic)
   33: '1956-12-31', // DIC 1956: Indipendenza Repubblica del Sudan (1° gen, bandiera SUD_1956 & guerra civile meridionale); Indipendenza Marocco (2 mar FRA / 7 apr SPA / Tangeri de facto 29 ott, bandiera MAR_1956; Ceuta/Melilla/Ifni/Capo Juby/Sahara alla SPA); Indipendenza Regno di Tunisia (20 mar, bandiera TUN_1956, ancora monarchia); Repubblica Islamica del Pakistan (23 mar, PAK_1956); XX Congresso PCUS (25 feb), scioglimento Cominform (17 apr) & declassamento RSS Carelo-Finlandese a RSSA nella RSFSR (16 lug, 15 RSS URSS); Ottobre Polacco (Gomułka 19–21 ott) & Rivoluzione Ungherese (23 ott – 11 nov, Operazione Turbine 4 nov, Kádár, tricolore HUN_1956 senza stemma Rákosi); Crisi di Suez (nazionalizzazione 26 lug, invasione 29 ott–6 nov, evacuazione UK/FRA 22 dic con UNEF & Sinai/Gaza ancora occupati da Israele al 31 dic); States Reorganisation Act in India (1° nov: 14 Stati e 6 Territori dell'Unione) & cessione Pondichéry (28 mag); Rivolta Khampa in Sichuan/Qinghai; Repubblica Autonoma del Togo (30 ago) & unione Togo Britannico alla Costa d'Oro (Ris. ONU 1044 13 dic); Congresso Soummam & Battaglia d'Algeri; Trattato di Lussemburgo Saar (27 ott, ultimo giorno protettorato al 31 dic); sbarco del Granma a Cuba (2 dic -> Sierra Maestra)
   34: '1957-12-31', // DIC 1957: Reintegrazione politica del Saarland come 10° Land della RFT (1° gen); Indipendenza del Dominion del Ghana + Togo Britannico (6 mar, bandiera GHA_1957); Evacuazione israeliana dal Sinai e da Gaza con UNEF (6–8 mar); Trattati di Roma CEE/Euratom (25 mar); Legge II ungherese formalizza il tricolore senza stemma (23 mag, HUN_1956); Proclamazione della Repubblica di Tunisia (25 lug, Habib Bourguiba) & Re Mohammed V in Marocco (ago, Tangeri integrata 1° gen); Indipendenza della Federazione della Malesia (31 ago, Hari Merdeka, bandiera sovrana MAL_FED_1950; Singapore/Sarawak/Sabah/Brunei ancora UK); Sputnik 1 (4 ott); Canadian Red Ensign con foglie d'acero rosse (8 ott, CAN_1957); Fine Battaglia d'Algeri (ott) & Linea Morice (set); Accordi di Vientiane in Laos (2–19 nov -> Phongsaly/Houaphanh reintegrate); Guerra d'Ifni nell'AOE (23 nov); Dissidenze Permesta/Sumatra in Indonesia (mar/dic); NHTA in India (1° dic)
+  35: '1958-12-31', // DIC 1958: Repubblica Araba Unita RAU Egitto-Siria (1°/22 feb, UAR_1958) & Stati Arabi Uniti con lo Yemen (8 mar); Rivoluzione del 14 luglio in Iraq (Gen. Qasim, scioglimento Federazione Araba, bandiera provvisoria pre-luglio 1959); Crisi del Libano (Blue Bat & Fuad Chehab); Quinta Repubblica Francese (4 ott, De Gaulle), Indipendenza Guinea (2 ott, GUI_1958) & 12 Repubbliche autonome Comunità Francese (prime bandiere MAD_1958, COG_1958, CAF_1958); GPRA al Cairo (19 set); Trattato Angra de Cintra (1°–10 apr, Tarfaya al Marocco); Federazione Indie Occidentali (3 gen, WIF_1958); CEE/Euratom in vigore (1° gen); Colpi militari in Pakistan, Tailandia e Birmania (ott); 2ª Crisi Stretto di Taiwan (23 ago); Sconfitta PRRI/Permesta; Vigilia caduta di Batista a Cuba (31 dic)
+  36: '1959-12-31', // DIC 1959: Trionfo Rivoluzione Cubana (1°–8 gen, Governo Rivoluzionario di Cuba); Alaska 49° Stato USA (3 gen) & Hawaii 50° Stato USA (21 ago, bandiera 49 stelle dal 4 lug & EO 10834 50 stelle 21 ago); Rivolta di Lhasa (10–21 mar) & abolizione Kashag Tibet (28 mar, sola bandiera RPC); Scontri sino-indiani Longju (25 ago) & Passo Kongka/Aksai Chin (20–21 ott); Stato di Singapore autogoverno interno (3 giu, Lee Kuan Yew, bandiera SGP_1959 3 dic); Ripresa Guerra Civile Laos (Pathet Lao Phongsaly/Houaphanh) & Sentiero Ho Chi Minh/guerriglia Sud Vietnam (Gruppo 559 mag); Federazione del Mali (4 apr, MLI_FED_1959) & 7 bandiere 1959 Comunità Francese (MRT, GAB con cantone, TCD, BEN, NER, CIV, HVO); Rivoluzione Ruandese (1–14 nov) & moti Léopoldville Congo Belga (4–7 gen); Camerun vigilia 1° gen 1960; Saarland Tag X (6 lug); Accordi Zurigo-Londra Cipro (19 feb) & elezione Makarios III (13 dic); Uscita formale Iraq Patto di Baghdad (24 mar), nuova bandiera Iraq Qasim (14 lug) & nascita CENTO (19 ago, Ankara); Trattato Antartico (1° dic); Galles Drago Rosso (23 feb) & Costituzione Brunei (29 set)
+  37: '1960-12-31', // DIC 1960: "L'Anno dell'Africa" — 17 Nuovi Stati Indipendenti (CMR, TOG, MDG, COD, SOM, BEN, NER, HVO, CIV, TCD, CAF, COG, GAB, SEN, MLI, NGA, MRT); Crisi del Congo in 4 zone (COD, KAT, SKAS, CON_STA · ONUC · Lumumba vivo a Thysville); Unificazione Repubblica Somala (1° lug); Scissione Federazione del Mali (SEN 20 ago / MLI 22 set con kanaga provvisorio); Indipendenza Repubblica di Cipro & Basi Sovrane UK Akrotiri/Dhekelia (16 ago); Ghana Repubblica (1° lug); Corea del Sud Rivoluzione d'Aprile & 2ª Repubblica; Golpe Turchia (27 mag, Cemal Gürsel); Fondazione OPEC a Baghdad (14 set); Bandiera USA 50 stelle (4 lug) & Elezione JFK (Eisenhower in carica al 31 dic); Fine Emergenza Malese (31 lug); Laos (Kong Le & Battaglia di Vientiane); Nascita FNL/Viet Cong a Tây Ninh (20 dic); Sharpeville Sudafrica (Unione Commonwealth)
+  38: '1961-12-31', // DIC 1961: Muro di Berlino (12–13 ago); Indipendenza Sierra Leone (27 apr, SLE_1961), Kuwait (19 giu, KWT_1961) & Tanganica (9 dic, TGN_1961; Zanzibar ancora UK); Repubblica del Sudafrica fuori dal Commonwealth (31 mag); Secessione della Siria dalla RAU (28 set, SYR_1961 tre stelle rosse) & fine Stati Arabi Uniti con Yemen (26 dic); Camerun Britannico: Nord alla Nigeria (1° giu) & Sud alla Rep. Federale del Camerun (1° ott, CMR_1961 2 stelle gialle); Mali senza kanaga (1° mar, MLI_1961); Operazione Vijay India su Goa, Daman e Diu (18–19 dic) & DNH Territorio Unione (11 ago); Guerra d'Indipendenza in Angola; Riunificazione Stanleyville/Kivu/Sud-Kasai in COD vs Katanga ONUC; Crisi Biserta & Algeria francese; Baia dei Porci Cuba (17–19 apr); Park Chung-hee Corea (16 mag); Morte Trujillo Rep. Dom. (30 mag); Volgograd (10 nov)
+  39: '1962-12-31', // DIC 1962: 7 Nuovi Stati Indipendenti (WSM 1° gen, RWA & BDI 1° lug, DZA 3/5 lug, JAM 6 ago, TTO 31 ago, UGA 9 ott); Fine Federazione Indie Occidentali (31 mag); Annessione dell'Eritrea all'Etiopia (15 nov, fine ERI_1952); Nuova Guinea Occidentale sotto UNTEA (1° ott); Golpe Ne Win in Birmania (2 mar); Guerra Civile Yemen del Nord (YAR 26–27 set vs realisti YEM); Guerra Sino-Indiana Aksai Chin & NEFA (20 ott – 21 nov) + ratifica Pondichéry (16 ago); Crisi dei Missili di Cuba (16–28 ott); Op. Grand Slam ONUC in Katanga (28–30 dic)
+  40: '1963-12-31', // DIC 1963: Federazione della Malaysia (`MYS_1963`, 16 set) & Konfrontasi; Irian Barat dall'UNTEA all'Indonesia (1° mag); Indipendenza Sultanato di Zanzibar (`ZAN_1963`, 10 dic) & Kenya (`KEN_1963`, 12 dic · Guerra Shifta); Resa Katanga a Kolwezi (15–21 gen) & rivolta Kwilu; Scioglimento Federazione Rhodesia-Nyasaland (31 dic); Guerra Guinea-Bissau PAIGC (23 gen); Evacuazione francese Biserta (15 ott); Golpe Ba'ath in Iraq (8 feb, `IRQ_1963` 31 lug) & Siria (8 mar, `SYR_1963`); Fondazione OUA (25 mag); Repubblica Federale Nigeria (1° ott); Nagaland 16° Stato India (1° dic); Assassinio JFK -> LBJ (22 nov); Golpe contro Diệm Vietnam del Sud (1–2 nov); Terza Repubblica Corea del Sud (17 dic)
+  41: '1964-12-31', // DIC 1964: Rivoluzione Zanzibar (12 gen) & Unione Tanganica–Zanzibar -> Tanzania (`TZA_1964`, 26 apr / 29 ott); Indipendenza Malawi (`MWI_1964`, 6 lug), Stato di Malta (`MLT_1964`, 21 set) & Repubblica dello Zambia (`ZMB_1964`, 24 ott); Costituzione Luluabourg RDC (`COD_1964`, 1° ago · Dragon Rouge 24 nov); Rhodesia bandiera azzurra (`RHO_1964`, 8 apr · ridenominazione 24 ott); Repubblica del Kenya (12 dic); Golfo del Tonchino & Pierce Arrow (2–5 ago); Bình Giã (dic) & Barrel Roll Laos; FRELIMO Mozambico (25 set); UNFICYP Linea Verde & Enclavi Cipro; Test Nucleare RPC Lop Nur (16 ott); Destituzione Chruščëv (14 ott); Golpe Brasile (31 mar) & Bolivia (4 nov); Re Faysal Arabia Saudita (2 nov); Fondazione OLP Gerusalemme Est (28 mag)
+  42: '1965-12-31', // DIC 1965: 3 Nuovi Stati Indipendenti (Gambia `GMB_1965` 18 feb, Sultanato Maldive `MDV_1965` 26 lug, Repubblica di Singapore `SGP_1965` 9 ago); Bandiera canadese Maple Leaf (`CAN_1965` 15 feb); UDI Rhodesia (`RHO` / `RHO_1964` 11 nov); Autogoverno Isole Cook (`CK_COOK` / `NZL` 4 ago); Golpe Boumédiène Algeria (`DZA` 19 giu), crisi G30S Indonesia (`IDN` 30 set, Sukarno presidente formale), Mobutu RDC (`COD` 24–25 nov), Soglo Dahomey (`BEN` nov-dic), Bokassa RCA (`CAF` 31 dic) & fallito golpe Hutu Burundi (`BDI` ott); Guerra del Vietnam (Rolling Thunder 2 mar, Marines Đà Nẵng 8 mar, Ia Drang nov); Seconda Guerra Indo-Pakistana (cessate il fuoco 23 set pre-Tashkent); Op. Power Pack Rep. Dominicana (28 apr); Regione Autonoma Tibet (`CHN_TIBET` 1° set)
+  43: '1966-12-31', // DIC 1966: 4 Nuovi Stati Indipendenti (Guyana `GUY_1966` 26 mag, Botswana `BWA_1966` 30 set, Lesotho `LSO_1966` 4 ott, Barbados `BRB_1966` 30 nov); Malawi Repubblica (6 lug) & Burundi Repubblica (`BDI_1966` senza tamburo karyenda dal 29 nov, prima delle 3 stelle del giu 1967); Ghana golpe NLC (24 feb) con abolizione della banda bianca del 1964–1966 (`GHA_1964`) e ripristino della fascia oro del 1957 (`GHA_1966`, 28 feb); Uscita Francia dal comando militare integrato NATO (7 mar); Supersemar Indonesia (11 mar); Rivoluzione Culturale RPC (mag-ago); Ritiro Tashkent India-Pakistan (25 feb) & Punjab Reorganisation Act (`IN_HAR`/`IN_CHA`/`IN_HP`/`IN_PUN` 1° nov); Africanizzazione toponimi RDC (Kinshasa 30 giu); Inizio guerriglia SWAPO Namibia (26 ago) & Guerra della Boscaglia Rhodesia (28 apr); Fine Konfrontasi Borneo (11 ago); Escalation Vietnam & ritiro USA dalla Rep. Dominicana (21 set)
+  44: '1967-12-31', // DIC 1967: Guerra dei Sei Giorni (5–10 giu: Israele `ISR` su Sinai, Gaza, Cisgiordania, Gerusalemme Est & Golan · chiusura Canale di Suez); Secessione Repubblica del Biafra (`BIA`, 30 mag, `BIA_1967` · Guerra Civile Nigeriana · Umuahia & Port Harcourt tenute); Indipendenza Repubblica Popolare dello Yemen Meridionale (`YMD`, 30 nov, `YMD_1967` · NLF · Aden) & Kuria Muria a Mascate e Oman; Golpe dei Colonnelli in Grecia (21 apr) & esilio Re Costantino II (13 dic); Deposizione formale Sukarno MPRS Indonesia (12 mar, Gen. Suharto Pres. ad interim); 5 Stati Associati Indie Occidentali UK (`ATG_1967`, `LCA_1967`, `GRD_1967`, Dominica, Saint Kitts-Nevis-Anguilla); Bandiera Burundi a 3 stelle rosse (`BDI_1967`, 28 giu); Amministrazione Provvisoria Turco-Cipriota (28 dic); Sgombero finale basi NATO/USA dalla Francia (1° apr -> SHAPE a Mons/Casteau); Trattato di Fusione CEE (1° lug) & ASEAN (8 ago); 9 Comitati Rivoluzionari RPC; Morte Che Guevara in Bolivia (9 ott) & assedio Khe Sanh Pre-Têt in Vietnam (~485k USA)
+  45: '1968-12-31', // DIC 1968: 4 Nuovi Stati Sovrani (Nauru `NRU_1968` 31 gen, Mauritius `MUS_1968` 12 mar, Swaziland `SWZ_1968` 6 set, Guinea Equatoriale `GNQ_1968` 12 ott); Primavera di Praga & Invasione Patto di Varsavia in Cecoslovacchia (`CZE`, 20–21 ago Operazione Danubio, presenza permanente URSS dal 16 ott, Stato ancora unitario fino al 1° gen 1969); Ritiro formale Albania (`ALB`) dal Patto di Varsavia (13 set); Offensiva del Têt (`SVN`) & Stop totale bombardamenti USA *Rolling Thunder* su `VIE` (1° nov); Biafra (`BIA`) ridotto alla sacca interna di Umuahia–Uli dopo perdita Onitsha (mar), Port Harcourt (19 mag), Aba & Owerri (set); Repubblica delle Maldive (11 nov, `MDV_1965` senza stendardo sultaniale); Bandiera Rhodesia verde-bianco-verde (`RHO_1968`, 11 nov); Restituzione USA Ogasawara/Bonin al Giappone (`JP13`, 26 giu); Evacuazione francese Mers el-Kébir (`DZA`, 1° feb); 29 Comitati Rivoluzionari completati in Cina (5 set); Golpe Iraq (lug), Congo-Brazzaville (dic), Perù (3 ott), Panama (11 ott), Mali (19 nov) & AI-5 Brasile (13 dic); LBJ ancora Presidente USA al 31 dic & Ifni ancora spagnola
+  46: '1969-12-31', // DIC 1969: Nessun nuovo Stato sovrano; Retrocessione Ifni (`ES_IFNI` SPA -> `MAR`, Trattato di Fez 4 gen / 30 giu); Federazione interna Cecoslovacca (1° gen) & Husák (17 apr); Annessione formale Irian Barat (`IDPA`/`IDPB` -> `IDN`, PEPERA & Ris. AG ONU 2504 19 nov); Rivoluzioni/Golpe Sudan (Nimeiry 25 mag, ancora bandiera 1956), Yemen del Sud (`YMD` Movimento Correttivo 22 giu), Libia (Gheddafi 1° set, nuova bandiera `LBY_1969` 7 nov), Somalia (Siad Barre 21 ott); Bhutan bandiera arancio `BHU_1969`; Ghana Seconda Repubblica conferma `GHA_1966`; Scontri sino-sovietici Ussuri/Zhenbao (2–15 mar) & Xinjiang/Tielieketi (13 ago); Irlanda del Nord Operation Banner (14 ago) & chiusura Gibilterra (8 giu); Guerra d'Attrito Suez/Bar-Lev (8 mar) & Accordo del Cairo Libano (3 nov); Biafra sacca finale Owerri–Orlu–Uli dopo caduta Umuahia (22 apr, ancora vivo pre-gen 1970); Nixon (20 gen), Apollo 11 (20 lug), Pompidou (20 giu), Brandt Ostpolitik (21 ott), Ho Chi Minh +2 set, GRP Vietnam Sud (8 giu), Malaysia MAGERAN (13 mag), Guerra del Calcio SLV/HND (lug, zero cambi confini) & Anguilla Sheepskin (19 mar)
+  47: '1970-12-31', // DIC 1970: 2 Nuovi Stati Sovrani nel Pacifico (Tonga `TON_1970` 4 giu, Figi `FJI_1970` 10 ott, 127° ONU); Resa definitiva del Biafra (`NGA` 100%, 15 gen); Repubblica Khmer (`CAM_1970`, 9 ott dopo golpe Lon Nol 18 mar) vs `GRUNK`/Khmer Rossi & NVA nel NE + Incursione Cambogia (29 apr–22 lug); Vietnamizzazione ~334.6k USA; Cessate il fuoco Piano Rogers su Suez (7–8 ago, Sinai ancora 100% `ISR`) & Sadat succede a Nasser (28 set/15 ott); Settembre Nero in Giordania (Ajloun–Jerash); Assad Siria (13 nov); Qaboos Sultanato dell'Oman (`OMN_1970`, 23 lug/17 dic); Fine guerra civile Yemen del Nord (`YAR` 100%); Yemen del Sud PDRY (30 nov); Bandiera Sudan panaraba (`SUD_1970`, 20 mag) & Congo-Brazzaville rossa (`COG_1970`, 2 gen); Repubbliche di Guyana (23 feb), Rhodesia (2 mar) & Gambia (24 apr); Allende in Cile (3 nov); Ostpolitik (Mosca 12 ago & Varsavia 7 dic); Crisi Baltica Polonia (Gierek 20 dic); Elezioni Pakistan (7 dic, Est ancora `PAK`); Crisi d'Ottobre Quebec risolta; Anti-1971 guardrails (NO Bangladesh, NO Idi Amin, NO Indip. Golfo, NO Zaire, NO PRC all'ONU, NO Falco di Quraysh)
+  48: '1971-12-31', // DIC 1971: 4 Nuovi Stati Sovrani (Bahrein `BHR_1971` 15 ago, Qatar `QAT_1971` 3 set, Emirati Arabi Uniti `ARE_1971` 2 dic senza Ras al-Khaimah `RAK_1820`, Bangladesh `BGD_1971` con mappa dorata 16 dic); Terza Guerra Indo-Pakistana (occupazioni occidentali Turtuk/Kargil, Tharparkar/Sindh, Shakargarh vs Chumb/Hussainiwala al 31 dic) & Bhutto (20 dic); Himachal Pradesh 18° Stato India (25 gen); Occupazione iraniana Abu Musa & Tunb (30 nov); Espulsione OLP da Ajloun-Jerash in Giordania (13-19 lug); Repubblica Araba d'Egitto (`EGY` dal 2 set, ancora bandiera `UAR_1958` 2 stelle); Repubblica dello Zaire (`ZAI_1971` 27 ott/21 nov); Ris. ONU 2758 (`CCP_CHI` sostituisce `CHI` 25 ott, morte Lin Biao 13 set); Golpe Idi Amin Uganda (25 gen), Memorandum Turchia (12 mar), Assad eletto Siria (mar), Sudan contro-golpe Nimeiry lug & guerra Anyanya, Hugo Banzer Bolivia (21 ago), auto-golpe Thanom Thailandia (17 nov), Lam Son 719 Laos & ~156.8k USA Vietnam Sud; Anti-1972 guardrails (NO Falco Quraysh FAR, NO Bangladesh senza mappa, NO RAK negli EAU, NO Nixon Cina, NO pace Addis Abeba, NO Okinawa JAP, NO Sri Lanka)
+  49: '1972-12-31', // DIC 1972: Zero nuovi Stati sovrani indipendenti; Adesione Ras al-Khaimah agli EAU (10 feb); Restituzione USA di Okinawa al Giappone (`JP47` -> `JAP`, 15 mag); Repubblica dello Sri Lanka (`LKA_1972`, 22 mag); Repubblica Unita del Camerun (`CMR`, 20 mag/2 giu); Visita Nixon Cina & Comunicato di Shanghai (21-28 feb); SALT I & ABM Mosca (26 mag); Grundlagenvertrag RFT-RDT (21 dic); Accordo di Simla & Linea di Controllo LoC Kashmir + Riorganizzazione Nord-Est India (`Manipur`/`Tripura`/`Meghalaya`/`Mizoram`/`Arunachal Pradesh`, 21 gen); Accordo di Addis Abeba Sud Sudan Autonomo (27 feb); Offensiva di Pasqua Vietnam (`VN25_S` -> `VIE`, Linebacker II 18-29 dic, ~24.2k USA); Governo Diretto UK in Irlanda del Nord (24-30 mar); Bandiere FAR Falco di Quraysh (`EGY_1972`/`SYR_1972`/`LBY_1972`, 1° gen), Bangladesh senza mappa (`BGD_1972`, 13/17 gen), Bahrein 8 punte standardizzate (`BHR_1972`, 17 feb); Anti-1973 guardrails (NO Accordi di Parigi Vietnam, NO Bahamas/Guinea-Bissau, NO RFT/RDT all'ONU, NO Repubbliche Grecia/Afghanistan, NO golpe Pinochet Cile, NO Guerra del Kippur)
+  50: '1973-12-31', // DIC 1973: Bahamas indipendenti (`BHS_1973` 10 lug), Guinea-Bissau UDI PAIGC (`GNB_1973` 24 set) vs Portogallo a Bissau/costa/Bolama, Papua Nuova Guinea autogoverno (1° dic); Abolizioni monarchiche Grecia (1° giu / Ioannidis 25 nov, mantiene `GRE_1970`) & Afghanistan (`AFG_1973` 17 lug, senza aquila 1974); Golpe Uruguay (27 giu), Ruanda (5 lug), Cile (Pinochet 11 set) & rivolta studenti Thailandia (14 ott); CEE 9 (UK/IRE/DEN 1° gen), BRD+DDR+BHS all'ONU (18 set -> 135 membri), OUA `GNB` (19 nov), OPEC `ECU` + embargo ott; Guerra del Kippur congelata (Egitto km 101/Adabiya su West Bank & Sinai `ISR` con 2 teste ponte; Siria Golan + Bashan `ISR`); Accordi di Parigi Vietnam (ritiro USA 29 mar, pelle di leopardo) & stop bombardamenti Cambogia (15 ago); India `Karnataka`/`Lakshadweep` (1° nov) & `GNQ_1973` (12 lug); Anti-1974 guardrails (NO disimpegni Sinai/Golan 1974, NO Rivoluzione Garofani POR, NO crisi Cipro lug 1974, NO dimissioni Nixon, NO Derg Etiopia, NO Grenada, NO AFG_1974)
 };
 
 /**
@@ -373,7 +389,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   },
   {
     entity_id: 'VIC_FRANCE',
-    match_codes: ['VIC', 'VICHY', 'ETAT_FRANCAIS', 'VIC_AOF', 'VIC_MAD', 'VIC_COL'],
+    match_codes: ['VIC', 'VICHY', 'ETAT_FRANCAIS', 'VIC_AOF', 'VIC_MAD', 'VIC_COL', 'VIC_IND', 'VIC_NAF', 'VIC_SOM', 'VIC_SYR'],
     common_name: 'Stato Francese (Vichy)',
     historical_name: 'État Français (Régime de Vichy — Maréchal Pétain)',
     valid_from: '1940-06-22',
@@ -383,7 +399,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     file_name: 'Flag_of_Vichy_France.svg',
     wikidata_item_id: 'Q69808',
     license: 'Public Domain',
-    historical_rationale: "Tricolore francese con al centro l'insegna personale del Capo dello Stato Philippe Pétain: ascia bipenne gallica (Francisque) a lame smaltate tricolori con manico a bastone da Maresciallo di Francia ornato da 7 stelle dorate.",
+    historical_rationale: "Tricolore francese con al centro l'insegna personale del Capo dello Stato Philippe Pétain: ascia bipenne gallica (Francisque) a lame smaltate tricolori con manico a bastone da Maresciallo di Francia ornato da 7 stelle dorate (impiegata dal regime di Vichy e dalle sue amministrazioni coloniali fino alla Liberazione).",
     fotw_url: 'https://www.crwflags.com/fotw/flags/fr_vichy.html',
   },
   {
@@ -391,14 +407,29 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     match_codes: ['FFL', 'FRANCE_LIBRE', 'FFL_AEF', 'GPRF'],
     common_name: 'Francia Libera',
     historical_name: 'France Libre / Forces Françaises Libres (Général De Gaulle)',
-    valid_from: '1940-07-01',
+    valid_from: '1940-06-22',
     valid_to: '1944-08-25',
     flag_status: 'official',
     flag_category: 'state_war',
     file_name: 'Flag_of_Free_France_(1940-1944).svg',
     wikidata_item_id: 'Q151198',
     license: 'Public Domain',
-    historical_rationale: "Tricolore francese caricato al centro della striscia bianca con la Croce di Lorena rossa a due bracci, istituita dal Viceammiraglio Émile Muselier il 3 luglio 1940 come simbolo di combattimento contro la croce uncinata nazista.",
+    historical_rationale: "Tricolore francese caricato al centro della striscia bianca con la Croce di Lorena rossa a due bracci, adottata nel giugno-luglio 1940 dalla Francia Libera del Generale de Gaulle e dell'Ammiraglio Muselier e innalzata nei territori africani dell'AEF (Ciad, Congo, Camerun, Gabon) e del Pacifico.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/fr_ffl.html',
+  },
+  {
+    entity_id: 'FRA_FIGHTING_CFLN',
+    match_codes: ['FRA', 'FR', 'FRANCE', 'F_NAF', 'F_AOF', 'FFL_FRANCE'],
+    common_name: 'Francia Combattente / CFLN (Algeri)',
+    historical_name: 'France Combattante / Comité Français de Libération Nationale (Nov 1942 – Ago 1944)',
+    valid_from: '1942-11-08',
+    valid_to: '1944-08-25',
+    flag_status: 'official',
+    flag_category: 'state_war',
+    file_name: 'Flag_of_Free_France_(1940-1944).svg',
+    wikidata_item_id: 'Q151198',
+    license: 'Public Domain',
+    historical_rationale: "Dallo sbarco alleato in Nordafrica (Operazione Torch, 8 novembre 1942) e dal passaggio di Nordafrica (F_NAF) e AOF (F_AOF) al campo alleato sotto la Francia Combattente e il CFLN/GPRF di Algeri fino alla Liberazione di Parigi (25 agosto 1944), il tricolore francese reca la Croce di Lorena simbolo della Resistenza.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/fr_ffl.html',
   },
   {
@@ -882,14 +913,44 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     common_name: 'Repubblica Siriana',
     historical_name: 'Repubblica Siriana (Indipendenza)',
     valid_from: '1932-01-01',
-    valid_to: '1958-02-22',
+    valid_to: '1958-02-21',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Syria_(1930–1958,_1961–1963).svg',
     wikidata_item_id: 'Q858',
     license: 'Public Domain',
-    historical_rationale: "Tricolore verde-bianco-nero della Prima Repubblica Siriana adottato dalla Costituzione del 1930 (issato nel 1932) con tre stelle rosse a cinque punte per Damasco, Aleppo e Deir ez-Zor.",
+    historical_rationale: "Tricolore verde-bianco-nero della Prima Repubblica Siriana adottato dalla Costituzione del 1930 (issato nel 1932) con tre stelle rosse a cinque punte per Damasco, Aleppo e Deir ez-Zor (sostituito il 22 febbraio 1958 dalla bandiera della Repubblica Araba Unita).",
     fotw_url: 'https://www.crwflags.com/fotw/flags/sy-1932.html',
+  },
+  {
+    entity_id: 'SYR_1961',
+    match_codes: ['SYR_1961', 'SYR', 'SY', 'SYRIA', 'SIRIA', 'SYRIAN_ARAB_REPUBLIC'],
+    common_name: 'Repubblica Araba Siriana (1961–1963)',
+    historical_name: 'Repubblica Araba Siriana — Ripristino Bandiera Indipendenza (28 Settembre 1961)',
+    valid_from: '1961-09-28',
+    valid_to: '1963-03-07',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Syria_(1930–1958,_1961–1963).svg',
+    wikidata_item_id: 'Q858',
+    license: 'Public Domain',
+    historical_rationale: "Con la secessione della Siria dalla RAU (28 settembre 1961), Damasco ripristina immediatamente lo storico tricolore verde-bianco-nero del 1932 con tre stelle rosse a cinque punte.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/sy-1932.html',
+  },
+  {
+    entity_id: 'SYR_1963',
+    match_codes: ['SYR', 'SY', 'SYRIA', 'SIRIA', 'SYR_1963'],
+    common_name: 'Repubblica Araba Siriana (1963–1972)',
+    historical_name: 'Al-Jumhūriyya al-ʿArabiyya as-Sūriyya — Bandiera Baathista a Tre Stelle Verdi (8 Marzo / Maggio 1963)',
+    valid_from: '1963-03-08',
+    valid_to: '1971-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Syria_(1963–1972).svg',
+    wikidata_item_id: 'Q165827',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore orizzontale rosso-bianco-nero con tre stelle verdi a cinque punte al centro (2:3), adottato dopo la Rivoluzione Baathista dell'8 marzo 1963 in vista dell'unione tripartita con Egitto e Iraq, in sostituzione della bandiera verde-bianco-nera a tre stelle rosse.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/sy_1963.html',
   },
   {
     entity_id: 'LEB',
@@ -909,23 +970,23 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   {
     entity_id: 'IRQ',
     match_codes: ['IRQ', 'IQ', 'IRAQ', 'IRAK'],
-    common_name: "Regno dell'Iraq",
-    historical_name: "Al-Mamlakah al-‘Irāqiyyah (Monarchia Hashemita)",
+    common_name: "Iraq (Regno 1924–Lug 1958 · Repubblica Provvisoria pre-Lug 1959)",
+    historical_name: "Regno dell'Iraq (1924–14 Lug 1958) -> Repubblica d'Iraq (Insegna orizzontale provvisoria pre-14 Lug 1959)",
     valid_from: '1924-03-22',
-    valid_to: '1959-07-14',
+    valid_to: '1959-07-13',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Iraq_(1924–1959).svg',
     wikidata_item_id: 'Q149805',
     license: 'Public Domain',
-    historical_rationale: "Bandiera del Regno Hashemita dell'Iraq in vigore dal 1924 al 1959: tricolore panarabo nero-bianco-verde con trapezio rosso all'asta recante due stelle bianche a sette punte.",
+    historical_rationale: "Tricolore panarabo orizzontale nero-bianco-verde con trapezio rosso all'asta vigente nel Regno dell'Iraq fino alla Rivoluzione del 14 luglio 1958 e rimasto provvisoriamente in uso (con abolizione delle due stelle monarchiche) fino all'adozione della nuova bandiera repubblicana verticale di Qasim con stella a otto punte il 14 luglio 1959.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/iq_1924.html',
   },
   {
     entity_id: 'IRN',
     match_codes: ['IRN', 'IR', 'IRAN', 'PERSIA', 'PER_IR'],
     common_name: "Stato Imperiale dell'Iran",
-    historical_name: "Keshvar-e Shāhanshāhi-ye Irān (Dinastia Pahlavi)",
+    historical_name: "Keshvar-e Shāhanshāhi-ye Irān (Dinastia Pahlavi · 1933–1964)",
     valid_from: '1933-01-01',
     valid_to: '1964-08-01',
     flag_status: 'official',
@@ -933,8 +994,23 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     file_name: 'State_flag_of_Iran_(1933–1964).svg',
     wikidata_item_id: 'Q207991',
     license: 'Public Domain',
-    historical_rationale: "Bandiera di Stato dell'Iran Pahlavi (1933–1964): tricolore verde-bianco-rosso allungato con emblema centrale dorato del Leone e del Sole (Shir-o-Khorshid) con scimitarra.",
+    historical_rationale: "Bandiera di Stato dell'Iran Pahlavi (1933–1964): tricolore verde-bianco-rosso allungato (proporzioni 1:3) con emblema centrale dorato del Leone e del Sole (Shir-o-Khorshid) con scimitarra.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/ir-1925.html',
+  },
+  {
+    entity_id: 'IRN_1964',
+    match_codes: ['IRN', 'IR', 'IRAN', 'PERSIA', 'PER_IR', 'IRN_1964'],
+    common_name: "Stato Imperiale dell'Iran (1964–1979)",
+    historical_name: "Keshvar-e Shāhanshāhi-ye Irān (Standardizzazione Pahlavi 4:7, 1964–1979)",
+    valid_from: '1964-08-02',
+    valid_to: '1979-02-11',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'State_flag_of_Iran_(1964–1980).svg',
+    wikidata_item_id: 'Q207991',
+    license: 'Public Domain',
+    historical_rationale: "Standardizzazione del 1964 della bandiera di Stato dell'Iran Imperiale sotto lo Scià Mohammad Reza Pahlavi: adozione delle nuove proporzioni 4:7 (rispetto al precedente 1:3) e disegno codificato del Leone e del Sole dorato (Shir-o-Khorshid) con scimitarra e corona Pahlavi al centro della banda bianca fino alla Rivoluzione del 1979.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ir_imp.html',
   },
   {
     entity_id: 'SAU_1934',
@@ -968,17 +1044,17 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   },
   {
     entity_id: 'YEM',
-    match_codes: ['YEM', 'YE', 'YEMEN'],
+    match_codes: ['YEM', 'YE', 'YEMEN', 'KINGDOM_OF_YEMEN'],
     common_name: 'Regno Mutawakkilita dello Yemen',
-    historical_name: 'Al-Mamlakah al-Mutawakkiliyyah al-Yamaniyyah',
+    historical_name: 'Al-Mamlakah al-Mutawakkiliyyah al-Yamaniyyah (1927–1962 · Sacca Realista 1962–1970)',
     valid_from: '1927-01-01',
-    valid_to: '1962-09-26',
+    valid_to: '1970-12-01',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_the_Mutawakkilite_Kingdom_of_Yemen.svg',
     wikidata_item_id: 'Q193065',
     license: 'Public Domain',
-    historical_rationale: "Bandiera ufficiale del Regno Mutawakkilita dell'Imam Yahya (1927–1962): campo rosso intenso con scimitarra bianca orizzontale e cinque stelle bianche a cinque punte.",
+    historical_rationale: "Bandiera ufficiale del Regno Mutawakkilita dello Yemen (Imam Yahya e Ahmad dal 1927 al 26 settembre 1962); dopo il golpe repubblicano di Sana'a (YAR), resta l'insegna delle forze realiste dell'Imam al-Badr negli altipiani settentrionali per l'intera Guerra Civile Yemenita fino alla riconciliazione del 1970.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/ye-king.html',
   },
   {
@@ -1248,6 +1324,21 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     historical_rationale: "Bandiera della Repubblica Popolare Rumena aggiornata con la Costituzione socialista del 24 settembre 1952: tricolore verticale blu (#002B7F), giallo (#FCD116) e rosso (#CE1126) con lo stemma socialista del 1948 al centro sormontato dall'aggiunta di una stella rossa a cinque punte bordata d'oro tra le punte delle spighe di grano (proporzioni 2:3).",
     fotw_url: 'https://www.crwflags.com/fotw/flags/ro-rpr.html',
   },
+  {
+    entity_id: 'ROM_RSR_1965',
+    match_codes: ['ROM', 'RO', 'ROU', 'ROMANIA', 'RSR', 'REPUBLICA_SOCIALISTA_ROMANIA', 'ROM_1965'],
+    common_name: 'Repubblica Socialista di Romania (Costituzione 21 Agosto 1965)',
+    historical_name: 'Republica Socialistă România (RSR — Stemma del 1965–1989)',
+    valid_from: '1965-08-21',
+    valid_to: '1989-12-27',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Romania_(1965–1989).svg',
+    wikidata_item_id: 'Q842794',
+    license: 'Public Domain',
+    historical_rationale: "Con la Costituzione del 21 agosto 1965 (inizio dell'era Ceaușescu), lo Stato muta denominazione da Repubblica Popolare a Repubblica Socialista di Romania: il nastro tricolore alla base dello stemma viene aggiornato con la scritta 'REPUBLICA SOCIALISTĂ ROMÂNIA', restando in vigore fino alla Rivoluzione del dicembre 1989.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ro-rsr.html',
+  },
 
   // BULGARIA — ZARATO E REPUBBLICA POPOLARE DI BULGARIA (Costituzione Dimitrov del 4 dicembre 1947)
   {
@@ -1294,6 +1385,36 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: "Bandiera della Repubblica Popolare di Bulgaria ai sensi della Costituzione Dimitrov entrata in vigore il 4 dicembre 1947: tricolore bianco-verde-rosso con il nuovo emblema del leone rampante circondato da spighe di grano, ruota dentata e stella rossa con la data '9 IX 1944' nel cantone superiore sinistro.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/bg-1947.html',
+  },
+  {
+    entity_id: 'BUL_NRB_1967',
+    match_codes: ['BUL', 'BG', 'BGR', 'BULGARIA', 'NRB', 'NARODNA_REPUBLIKA_BALGARIYA', 'BUL_1967'],
+    common_name: 'Repubblica Popolare di Bulgaria (Stemma 1967–1971)',
+    historical_name: 'Narodna Republika Bălgariya (Revisione Araldica del 1967–1971)',
+    valid_from: '1967-05-19',
+    valid_to: '1971-05-17',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Bulgaria_(1967–1971).svg',
+    wikidata_item_id: 'Q121932',
+    license: 'Public Domain',
+    historical_rationale: "Revisione del 1967 dello stemma della Repubblica Popolare di Bulgaria nel cantone superiore della banda bianca (spighe di grano chiare/argentate al posto delle precedenti dorate e contorni araldici aggiornati sul nastro '9 IX 1944'), in vigore fino alla Costituzione Živkov del maggio 1971.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bg-1967.html',
+  },
+  {
+    entity_id: 'BUL_NRB_1971',
+    match_codes: ['BUL', 'BG', 'BGR', 'BULGARIA', 'NRB', 'NARODNA_REPUBLIKA_BALGARIYA', 'BUL_1971'],
+    common_name: 'Repubblica Popolare di Bulgaria (Costituzione 1971)',
+    historical_name: 'Narodna Republika Bălgariya (Costituzione Živkov del 18 Maggio 1971)',
+    valid_from: '1971-05-18',
+    valid_to: '1990-11-26',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Bulgaria_(1971–1990).svg',
+    wikidata_item_id: 'Q121932',
+    license: 'Public Domain',
+    historical_rationale: "Con la Costituzione della Repubblica Popolare di Bulgaria adottata dal referendum del 16 maggio ed entrata in vigore il 18 maggio 1971, il nuovo stemma statale nel cantone superiore sinistro introduce lo scudo azzurro chiaro con il nastro tricolore e la scritta commemorativa '681–1944' (1300º anniversario dello Stato bulgaro e rivoluzione del 1944).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bg-1971.html',
   },
 
   // UNIONE DELLA BIRMANIA (4 gennaio 1948)
@@ -1534,6 +1655,309 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     fotw_url: 'https://www.crwflags.com/fotw/flags/pk-azk.html',
   },
 
+  // MOVIMIENTO 26 DE JULIO / ESERCITO RIBELLE DI CUBA (2 Dic 1956 – 1° Gen 1959)
+  {
+    entity_id: 'M26_7_1956',
+    match_codes: ['M26_7', 'M_26_7', 'M267', 'EJERCITO_REBELDE', 'MOVIMIENTO_26_DE_JULIO'],
+    common_name: 'Movimiento 26 de Julio (M-26-7)',
+    historical_name: 'Movimiento 26 de Julio — Ejército Rebelde (Sierra Maestra, Oriente & Las Villas)',
+    valid_from: '1956-12-02',
+    valid_to: '1959-01-01',
+    flag_status: 'de_facto',
+    flag_category: 'state_war',
+    file_name: 'M-26-7.svg',
+    wikidata_item_id: 'Q217121',
+    license: 'Public Domain',
+    historical_rationale: "Vessillo rosso e nero bicolore orizzontale caricato dalle lettere bianche e rosse 'M-26-7' del Movimiento 26 de Julio ed Ejército Rebelde guidato da Fidel Castro, Raúl Castro, Ernesto 'Che' Guevara e Camilo Cienfuegos dalla spedizione del Granma (2 dic 1956) alla liberazione dell'Oriente e di Las Villas (dic 1958).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cu%7Dm26j.html',
+  },
+
+  // REGNO UNITO — 4 NAZIONI COSTITUTIVE & 3 DIPENDENZE DELLA CORONA
+  {
+    entity_id: 'UK_SCOTLAND',
+    match_codes: ['UK_SCOTLAND', 'SCOTLAND'],
+    common_name: 'Scozia',
+    historical_name: 'Scozia (Nazione Costitutiva del Regno Unito)',
+    valid_from: '1603-01-01',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Scotland.svg',
+    license: 'Public Domain',
+    historical_rationale: "Croce di Sant'Andrea (Saltire) bianca su fondo azzurro, vessillo nazionale storico della Scozia in unione dal 1707.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gb-scotl.html',
+  },
+  {
+    entity_id: 'UK_ENGLAND',
+    match_codes: ['UK_ENGLAND', 'ENGLAND'],
+    common_name: 'Inghilterra',
+    historical_name: 'Inghilterra (Nazione Costitutiva del Regno Unito)',
+    valid_from: '1603-01-01',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_England.svg',
+    license: 'Public Domain',
+    historical_rationale: 'Croce di San Giorgio rossa su fondo bianco, bandiera nazionale storica dell\'Inghilterra.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gb-eng.html',
+  },
+  {
+    entity_id: 'UK_WALES_1807',
+    match_codes: ['UK_WALES_1807'],
+    common_name: 'Galles (1807–1953)',
+    historical_name: 'Principato del Galles — Y Ddraig Goch (pre-1953)',
+    valid_from: '1807-01-01',
+    valid_to: '1953-03-10',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Wales_(1807–1953).svg',
+    license: 'Public Domain',
+    historical_rationale: 'Vessillo storico gallese con il Drago Rosso in uso dal XIX secolo fino alla concessione dello stemma reale aumentato dell\'11 marzo 1953.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gb-wales.html',
+  },
+  {
+    entity_id: 'UK_WALES_1953',
+    match_codes: ['UK_WALES_1953'],
+    common_name: 'Galles (1953–1959)',
+    historical_name: 'Galles — Stendardo Reale Aumentato con Motto (11 Mar 1953 – 23 Feb 1959)',
+    valid_from: '1953-03-11',
+    valid_to: '1959-02-22',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Wales_(1953–1959).svg',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera ufficiale del Galles concessa l\'11 marzo 1953 con lo scudo reale circondato dal motto "Y Ddraig Goch ddyry cychwyn", sostituita dall\'attuale Drago Rosso semplice il 23 febbraio 1959.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gb-wales.html',
+  },
+  {
+    entity_id: 'UK_NI_1924',
+    match_codes: ['UK_NI_1924'],
+    common_name: 'Irlanda del Nord (1924–1953)',
+    historical_name: 'Irlanda del Nord (Governo di Stormont — Corona Tudor)',
+    valid_from: '1924-07-01',
+    valid_to: '1953-06-01',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Northern_Ireland_(1924–1953).svg',
+    license: 'Public Domain',
+    historical_rationale: 'Vessillo dell\'Irlanda del Nord con la croce di San Giorgio, la Mano Rossa dell\'Ulster e la Corona Tudor di Giorgio V/Giorgio VI fino all\'incoronazione del 1953.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gb-ni.html',
+  },
+  {
+    entity_id: 'UK_NI_1953',
+    match_codes: ['UK_NI_1953'],
+    common_name: 'Irlanda del Nord (1953–1972)',
+    historical_name: 'Irlanda del Nord — Ulster Banner (Corona di Sant\'Edoardo, 1953–1972)',
+    valid_from: '1953-06-02',
+    valid_to: '1972-03-30',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Northern_Ireland_(1953–1972).svg',
+    license: 'Public Domain',
+    historical_rationale: 'Ulster Banner ufficializzato per il Governo dell\'Irlanda del Nord nel giugno 1953 in occasione dell\'Incoronazione di Elisabetta II con la Corona di Sant\'Edoardo.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gb-ni.html',
+  },
+  {
+    entity_id: 'UK_IOM',
+    match_codes: ['UK_IOM', 'ISLE_OF_MAN'],
+    common_name: 'Isola di Man',
+    historical_name: 'Isle of Man — Crown Dependency (Triskelion)',
+    valid_from: '1929-08-27',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Isle_of_Mann.svg',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera ufficiale del Tynwald / Isola di Man (Triskelion in argento e oro su campo rosso), approvata dal 1929.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/im.html',
+  },
+  {
+    entity_id: 'UK_GG_1936',
+    match_codes: ['UK_GG_1936', 'GUERNSEY'],
+    common_name: 'Guernsey (1936–1985)',
+    historical_name: 'Baliato di Guernsey — Croce di San Giorgio (1936–1985)',
+    valid_from: '1936-01-01',
+    valid_to: '1985-02-14',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Guernsey_(1936).svg',
+    license: 'Public Domain',
+    historical_rationale: 'Croce di San Giorgio autorizzata da Re Edoardo VIII nel 1936 per il Baliato di Guernsey; la croce dorata di Guglielmo il Conquistatore verrà aggiunta solo nel 1985.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gg.html',
+  },
+  {
+    entity_id: 'UK_JE_PRE81',
+    match_codes: ['UK_JE_PRE81', 'JERSEY'],
+    common_name: 'Jersey (pre-1981)',
+    historical_name: 'Baliato di Jersey — Croce di Sant\'Andrea Rossa (pre-1981)',
+    valid_from: '1900-01-01',
+    valid_to: '1981-04-06',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Jersey_(pre_1981).svg',
+    license: 'Public Domain',
+    historical_rationale: 'Decusse rosso su sfondo bianco privo dello stemma reale coronato dei Plantageneti (introdotto solo il 7 aprile 1981).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/je.html',
+  },
+
+  // TERRITORI ESTERNI E NON INCORPORATI USA
+  {
+    entity_id: 'US_ALASKA_1927',
+    match_codes: ['US_ALASKA_1927', 'ALASKA'],
+    common_name: 'Territorio dell\'Alaska',
+    historical_name: 'Territory of Alaska (1927–1959)',
+    valid_from: '1927-05-02',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Alaska.svg',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera di Benny Benson (Orsa Maggiore e Stella Polare d\'oro su campo blu) adottata il 2 maggio 1927 dal Territorio dell\'Alaska (Stato federato dal 3 gennaio 1959).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/us-ak.html',
+  },
+  {
+    entity_id: 'US_HAWAII',
+    match_codes: ['US_HAWAII', 'HAWAII'],
+    common_name: 'Territorio delle Hawaii',
+    historical_name: 'Territory of Hawaii — Ka Hae Hawaiʻi (1898–1959)',
+    valid_from: '1898-07-07',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Hawaii.svg',
+    license: 'Public Domain',
+    historical_rationale: 'Ka Hae Hawaiʻi a 8 strisce e Union Jack nel cantone, vessillo del Territorio delle Hawaii fino all\'ammissione come 50° Stato il 21 agosto 1959.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/us-hi.html',
+  },
+  {
+    entity_id: 'US_GUAM_1948',
+    match_codes: ['US_GUAM_1948', 'GUAM'],
+    common_name: 'Territorio di Guam',
+    historical_name: 'Territory of Guam (dal 9 Febbraio 1948)',
+    valid_from: '1948-02-09',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Guam.svg',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera di Guam con bordo rosso approvata il 9 febbraio 1948 sotto amministrazione navale/civile USA.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gu.html',
+  },
+  {
+    entity_id: 'US_PCZ_1915',
+    match_codes: ['US_PCZ_1915', 'PANAMA_CANAL_ZONE'],
+    common_name: 'Zona del Canale di Panama',
+    historical_name: 'Panama Canal Zone (1915–1979)',
+    valid_from: '1915-06-08',
+    valid_to: '1979-10-01',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Panama_Canal_Zone.svg',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera blu con il sigillo del Governatorato della Zona del Canale introdotta nel giugno 1915.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/pa-cz.html',
+  },
+  {
+    entity_id: 'US_VI_1921',
+    match_codes: ['US_VI_1921', 'US_VIRGIN_ISLANDS'],
+    common_name: 'Isole Vergini Statunitensi',
+    historical_name: 'United States Virgin Islands (dal 17 Maggio 1921)',
+    valid_from: '1921-05-17',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_United_States_Virgin_Islands.svg',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera ufficiale delle Isole Vergini Americane adottata il 17 maggio 1921.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/vi.html',
+  },
+  {
+    entity_id: 'US_AS_1960',
+    match_codes: ['US_AS_1960', 'AMERICAN_SAMOA'],
+    common_name: 'Samoa Americane',
+    historical_name: 'Territory of American Samoa (dal 27 Aprile 1960)',
+    valid_from: '1960-04-27',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_American_Samoa.svg',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera ufficiale delle Samoa Americane con aquila calva, fue e uatogi adottata il 27 aprile 1960 (prima di tale data era usata solo la bandiera federale USA).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/as.html',
+  },
+
+  // 6 REPUBBLICHE COSTITUTIVE DELLA JUGOSLAVIA FNRJ (1946–1992)
+  {
+    entity_id: 'YUG_SLO_1947',
+    match_codes: ['YUG_SLO_1947'],
+    common_name: 'NR Slovenija (FNRJ)',
+    historical_name: 'Repubblica Popolare di Slovenia (1947–1991)',
+    valid_from: '1947-01-16',
+    valid_to: '1991-06-25',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Slovenia_(1945–1991).svg',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera repubblicana della NR Slovenija adottata costituzionalmente il 16 gennaio 1947.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/yu_sl.html',
+  },
+  {
+    entity_id: 'YUG_CRO_1947',
+    match_codes: ['YUG_CRO_1947'],
+    common_name: 'NR Hrvatska (FNRJ)',
+    historical_name: 'Repubblica Popolare di Croazia (1947–1990)',
+    valid_from: '1947-01-18',
+    valid_to: '1990-06-27',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Croatia_(1947–1990).svg',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera repubblicana della NR Hrvatska adottata con la Costituzione del 18 gennaio 1947.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/yu_hr.html',
+  },
+  {
+    entity_id: 'YUG_BIH_1946',
+    match_codes: ['YUG_BIH_1946'],
+    common_name: 'NR Bosna i Hercegovina (FNRJ)',
+    historical_name: 'Repubblica Popolare di Bosnia ed Erzegovina (1946–1992)',
+    valid_from: '1946-12-31',
+    valid_to: '1992-05-04',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Bosnia_and_Herzegovina_(1946–1992).svg',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera rossa con la bandiera federale FNRJ nel cantone adottata il 31 dicembre 1946.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/yu_ba.html',
+  },
+  {
+    entity_id: 'YUG_MNE_SRB_1947',
+    match_codes: ['YUG_MNE_SRB_1947'],
+    common_name: 'NR Crna Gora / NR Srbija (FNRJ)',
+    historical_name: 'Repubblica Popolare di Montenegro (31 Dic 1946) / Serbia (17 Gen 1947)',
+    valid_from: '1946-12-31',
+    valid_to: '1992-04-27',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Montenegro_(1946–1993),_Flag_of_Serbia_(1947–1992).svg',
+    license: 'Public Domain',
+    historical_rationale: 'Tricolore rosso-blu-bianco con stella rossa bordata d\'oro adottato dalla NR Crna Gora (31 dic 1946) e dalla NR Srbija (17 gen 1947).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/yu_rs.html',
+  },
+  {
+    entity_id: 'YUG_MKD_1946',
+    match_codes: ['YUG_MKD_1946'],
+    common_name: 'NR Makedonija (FNRJ)',
+    historical_name: 'Repubblica Popolare di Macedonia (1946–1992)',
+    valid_from: '1946-12-31',
+    valid_to: '1992-08-11',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Socialist_Republic_of_Macedonia_(1946–1991);_Flag_of_North_Macedonia_(1991-1992).svg',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera rossa con stella d\'oro contornata nel cantone adottata dalla NR Makedonija il 31 dicembre 1946.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/yu_mk.html',
+  },
+
   // STATO DI SUMATRA ORIENTALE / NEGARA SUMATERA TIMUR (25 dicembre 1947)
   {
     entity_id: 'NST_1947',
@@ -1750,7 +2174,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     common_name: 'Regno di Grecia',
     historical_name: 'Vasileion tis Ellados (Bandiera Reale di Stato 1935–1970)',
     valid_from: '1935-11-03',
-    valid_to: '1970-08-18',
+    valid_to: '1970-08-17',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'State_Flag_of_Greece_(1863-1924_and_1935-1973).svg',
@@ -1791,9 +2215,9 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   },
   {
     entity_id: 'RAJ_BRITISH',
-    match_codes: ['RAJ', 'BRITISH_RAJ', 'INDIA_BRITANNICA', 'IMPERO_ANGLO_INDIANO'],
+    match_codes: ['RAJ', 'BRITISH_RAJ', 'INDIA_BRITANNICA', 'IMPERO_ANGLO_INDIANO', 'RAJ_BRITISH'],
     common_name: 'Impero Anglo-Indiano (British Raj)',
-    historical_name: 'Indian Empire (Star of India Red Ensign — fino al 14 Agosto 1947)',
+    historical_name: 'Indian Empire (Star of India Red Ensign — 1885–14 Agosto 1947)',
     valid_from: '1885-01-01',
     valid_to: '1947-08-14',
     flag_status: 'official',
@@ -1801,7 +2225,22 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     file_name: 'British_Raj_Red_Ensign.svg',
     wikidata_item_id: 'Q129286',
     license: 'Public Domain',
-    historical_rationale: "Red Ensign britannica caricata della Stella dell'India (Order of the Star of India) in vigore fino alla partizione e indipendenza del 14–15 agosto 1947.",
+    historical_rationale: "Red Ensign britannica (1:2) caricata della Stella dell'India (Order of the Star of India, corona Tudor e motto 'Heaven's Light Our Guide'): insegna ufficiale di rappresentanza internazionale del British Raj (Società delle Nazioni, ONU, Olimpiadi) fino alla partizione del 14–15 agosto 1947.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/in-colon.html',
+  },
+  {
+    entity_id: 'RAJ_VICEROY',
+    match_codes: ['RAJ_VICEROY', 'VICEROY_OF_INDIA'],
+    common_name: "Viceré e Governatore Generale dell'India",
+    historical_name: 'Viceroy and Governor-General of India (Union Flag + Star of India Coronata, 1885–14 Ago 1947)',
+    valid_from: '1885-01-01',
+    valid_to: '1947-08-14',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Governor-General_of_India_(1885–1947).svg',
+    wikidata_item_id: 'Q129286',
+    license: 'Public Domain',
+    historical_rationale: "Union Flag britannica caricata al centro della Stella dell'India sormontata dalla Corona Tudor: stendardo ufficiale del Viceré e dell'amministrazione imperiale britannica in India fino al 14 agosto 1947 (affiancato in patria alla Union Jack mentre la Red Ensign fungeva da vessillo di rappresentanza esterna).",
     fotw_url: 'https://www.crwflags.com/fotw/flags/in-colon.html',
   },
   {
@@ -1833,6 +2272,21 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: "Modifica ufficiale della Canadian Red Ensign adottata l'8 ottobre 1957: le tre foglie d'acero nella punta dello scudo canadese passano da verdi a rosse (rimarrà in vigore fino al 15 febbraio 1965).",
     fotw_url: 'https://www.crwflags.com/fotw/flags/ca-1957.html',
+  },
+  {
+    entity_id: 'CAN_1965',
+    match_codes: ['CAN', 'CA', 'CANADA', 'CAN_1965'],
+    common_name: 'Canada',
+    historical_name: 'Canada (National Flag of Canada — Maple Leaf, 15 Febbraio 1965)',
+    valid_from: '1965-02-15',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Canada.svg',
+    wikidata_item_id: 'Q16',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera nazionale della Foglia d'Acero (Maple Leaf) innalzata ufficialmente il 15 febbraio 1965 su Parlamento di Ottawa in sostituzione della Canadian Red Ensign (proclamazione della Regina Elisabetta II su proposta di Lester B. Pearson e disegno di George Stanley).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ca.html',
   },
   {
     entity_id: 'NZL',
@@ -2125,9 +2579,9 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     entity_id: 'AFG_KINGDOM',
     match_codes: ['AFG', 'AF', 'AFGHANISTAN'],
     common_name: 'Regno dell\'Afghanistan',
-    historical_name: 'Da Afghānistān Shāhī Dawlat (Re Mohammed Zahir Shah, 1931–1973)',
+    historical_name: 'Da Afghānistān Shāhī Dawlat (Re Mohammed Zahir Shah, 1931–16 Lug 1973)',
     valid_from: '1931-10-31',
-    valid_to: '1973-07-17',
+    valid_to: '1973-07-16',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Afghanistan_(1931–1973).svg',
@@ -2140,22 +2594,37 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     entity_id: 'NEP_RANA',
     match_codes: ['NEP', 'NP', 'NPL', 'NEPAL'],
     common_name: 'Regno del Nepal',
-    historical_name: 'Regno del Nepal (Dinastia Shah / Rana)',
+    historical_name: 'Regno del Nepal (Dinastia Shah / Rana · fino al 15 Dic 1962)',
     valid_from: '1928-01-01',
-    valid_to: '1962-12-16',
+    valid_to: '1962-12-15',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Nepal_(1743–1962).svg',
     wikidata_item_id: 'Q837',
     license: 'Public Domain',
-    historical_rationale: "Doppio gagliardetto cremisi bordato di blu con proporzioni originali 294:435 e sole e luna recanti volti stilizzati (standard 1928 fino alla Costituzione del 1962).",
+    historical_rationale: "Doppio gagliardetto cremisi bordato di blu con proporzioni originali 294:435 e sole e luna recanti volti stilizzati (standard 1928 fino alla Costituzione del 16 dicembre 1962).",
     fotw_url: 'https://www.crwflags.com/fotw/flags/np-hist.html',
+  },
+  {
+    entity_id: 'NEP_1962',
+    match_codes: ['NEP', 'NP', 'NPL', 'NEPAL', 'NEP_1962'],
+    common_name: 'Regno del Nepal (Costituzione 16 Dicembre 1962)',
+    historical_name: 'Nepal Adhirajya (Costituzione Panchayat di Re Mahendra — 16 Dic 1962)',
+    valid_from: '1962-12-16',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Nepal.svg',
+    wikidata_item_id: 'Q837',
+    license: 'Public Domain',
+    historical_rationale: "Con la Costituzione del 16 dicembre 1962 (Art. 5 e Allegato 1, sistema Panchayat di Re Mahendra), il Nepal codifica matematicamente il celebre doppio gagliardetto cremisi bordato di blu rimuovendo i volti umani da Sole e Luna e fissando la costruzione geometrica moderna in vigore tuttora.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/np.html',
   },
   {
     entity_id: 'BHU_WANGCHUCK',
     match_codes: ['BHU', 'BT', 'BTN', 'BHUTAN'],
     common_name: 'Regno del Bhutan',
-    historical_name: 'Druk Yul (Regno del Bhutan — Re Jigme Wangchuck)',
+    historical_name: 'Druk Yul (Regno del Bhutan — Versione 1949–1956)',
     valid_from: '1926-08-21',
     valid_to: '1956-12-31',
     flag_status: 'official',
@@ -2163,8 +2632,38 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     file_name: 'Flag_of_Bhutan_(1949–1956).svg',
     wikidata_item_id: 'Q917',
     license: 'Public Domain',
-    historical_rationale: "Bandiera reale storica del Bhutan con campo diviso diagonalmente in giallo senape e rosso scuro e il Drago del Tuono (Druk) bianco al centro.",
+    historical_rationale: "Bandiera reale storica del Bhutan con campo diviso diagonalmente in giallo senape e rosso scuro e il Drago del Tuono (Druk) verde/chiaro centrato (in uso fino alla riforma del 1956).",
     fotw_url: 'https://www.crwflags.com/fotw/flags/bt-hist.html',
+  },
+  {
+    entity_id: 'BHU_1956',
+    match_codes: ['BHU', 'BT', 'BTN', 'BHUTAN', 'BHU_1956'],
+    common_name: 'Regno del Bhutan (1956–1968)',
+    historical_name: 'Druk Yul (Regno del Bhutan — Riforma di Re Jigme Dorji Wangchuck, 1956–1968)',
+    valid_from: '1957-01-01',
+    valid_to: '1968-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Bhutan_(1956–1969).svg',
+    wikidata_item_id: 'Q917',
+    license: 'Public Domain',
+    historical_rationale: "Seconda versione ufficiale della bandiera del Bhutan introdotta nel 1956 da Re Jigme Dorji Wangchuck per il viaggio reale nel Bhutan orientale: il Drago del Tuono (Druk) diventa bianco candido ingrandito lungo la diagonale giallo-rossa, prima del cambio del triangolo inferiore da rosso ad arancio nel 1969.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bt-hist.html',
+  },
+  {
+    entity_id: 'BHU_1969',
+    match_codes: ['BHU', 'BT', 'BTN', 'BHUTAN', 'BHU_1969'],
+    common_name: 'Regno del Bhutan (Riforma Arancio-Zafferano del 1969)',
+    historical_name: 'Druk Yul (Regno del Bhutan — Standardizzazione di Dasho Shingkhar Lam · 1969)',
+    valid_from: '1969-01-01',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Bhutan.svg',
+    wikidata_item_id: 'Q917',
+    license: 'Public Domain',
+    historical_rationale: "Nel 1969 Re Jigme Dorji Wangchuck affida a Dasho Shingkhar Lam il ridisegno definitivo della bandiera nazionale in proporzioni rettangolari 2:3 (ispirate allo standard indiano) con il passaggio del triangolo inferiore da rosso scuro ad arancio-zafferano e il Druk bianco allineato lungo la diagonale, tuttora vigente.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bt.html',
   },
   {
     entity_id: 'TIB_GANDEN',
@@ -2179,6 +2678,21 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     wikidata_item_id: 'Q17252',
     license: 'Public Domain',
     historical_rationale: "Bandiera dei Leoni delle Nevi codificata dal XIII Dalai Lama (1916–1925) e in uso a Lhasa come bandiera nazionale de facto fino all'Accordo dei 17 Punti (23 maggio 1951); successivamente permane esclusivamente come insegna regionale/locale del Kashag.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/xtb.html',
+  },
+  {
+    entity_id: 'TIB_SNOW_LION_AUTONOMY',
+    match_codes: ['TIB_SNOW_LION'],
+    common_name: 'Tibet (Kashag — Leone delle Nevi)',
+    historical_name: 'Governo Locale del Tibet (Kashag) sotto Accordo dei 17 Punti (Mag 1951 – Mar 1959)',
+    valid_from: '1951-05-23',
+    valid_to: '1959-03-28',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Tibet.svg',
+    wikidata_item_id: 'Q17252',
+    license: 'Public Domain',
+    historical_rationale: "Insegna regionale del governo locale tibetano (Kashag) mantenuta al fianco della sovranità RPC tra la firma dell'Accordo dei 17 Punti (23 maggio 1951) e lo scioglimento del marzo 1959.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/xtb.html',
   },
   {
@@ -2200,18 +2714,51 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   // AMERICHE (1936–1947)
   {
     entity_id: 'BRA_1889',
-    match_codes: ['BRA', 'BR', 'BRAZIL', 'BRASILE'],
+    match_codes: ['BRA', 'BR', 'BRAZIL', 'BRASILE', 'BRA_1889'],
     common_name: 'Stati Uniti del Brasile',
     historical_name: 'Estados Unidos do Brasil (21 Stelle — 1889–1960)',
     valid_from: '1889-11-19',
-    valid_to: '1960-04-14',
+    valid_to: '1960-04-20',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Brazil_(1889–1960).svg',
     wikidata_item_id: 'Q155',
     license: 'Public Domain',
-    historical_rationale: "Bandiera repubblicana brasiliana con esattamente 21 stelle nella sfera celeste ('Ordem e Progresso'), in vigore fino alla fondazione di Brasilia nel 1960.",
+    historical_rationale:
+      "Bandiera repubblicana brasiliana istituita con Decreto nº 4 del 19 novembre 1889 con esattamente 21 stelle nella sfera celeste ('Ordem e Progresso': 20 Stati + Municipio Neutro/Rio de Janeiro); in vigore lungo la Repubblica Velha, l'Estado Novo di Getúlio Vargas (1937–45), la campagna della FEB in Italia (1944–45) e fino all'inaugurazione di Brasília il 21 aprile 1960.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/br-1889.html',
+  },
+  {
+    entity_id: 'BRA_1960',
+    match_codes: ['BRA', 'BR', 'BRAZIL', 'BRASILE', 'BRA_1960'],
+    common_name: 'Stati Uniti / Repubblica Federativa del Brasile',
+    historical_name: 'Estados Unidos do Brasil (22 Stelle — 21 Apr 1960 – 27 Mag 1968)',
+    valid_from: '1960-04-21',
+    valid_to: '1968-05-27',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Brazil_(1960–1968).svg',
+    wikidata_item_id: 'Q155',
+    license: 'Public Domain',
+    historical_rationale:
+      "Prima modifica al campo stellato dalla proclamazione della Repubblica (Decreto nº 48.124 del 16 aprile 1960, in vigore dal 21 aprile 1960 con l'inaugurazione di Brasília e la trasformazione dell'ex Distretto Federale di Rio de Janeiro nello Stato di Guanabara): la sfera celeste sale da 21 a 22 stelle con l'aggiunta di Alpha Hydrae (Alphard). Accompagna le presidenze Kubitschek, Jânio Quadros e João Goulart, il golpe militare del 31 marzo 1964 (Mar. Castelo Branco) e la Costituzione del 1967 (ridenominazione in República Federativa do Brasil).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/br.html',
+  },
+  {
+    entity_id: 'BRA_1968',
+    match_codes: ['BRA', 'BR', 'BRAZIL', 'BRASILE', 'BRA_1968'],
+    common_name: 'Repubblica Federativa del Brasile',
+    historical_name: 'República Federativa do Brasil (23 Stelle — 28 Mag 1968 – 1992)',
+    valid_from: '1968-05-28',
+    valid_to: '1992-05-11',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Brazil_(1968–1992).svg',
+    wikidata_item_id: 'Q155',
+    license: 'Public Domain',
+    historical_rationale:
+      "Adottata con la Legge nº 5.443 del 28 maggio 1968 (innalzata ufficialmente il 30 maggio 1968 durante la presidenza militare del Maresciallo Artur da Costa e Silva), aggiorna la sfera celeste della República Federativa do Brasil da 22 a 23 stelle aggiungendo Gamma Hydrae per lo Stato dell'Acre (elevato a Stato nel 1962). È l'insegna nazionale in vigore alla promulgazione dell'Atto Istituzionale Nº 5 (AI-5, 13 dicembre 1968) e fino alla riforma delle 27 stelle del 1992.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/br.html',
   },
   {
     entity_id: 'MEX_1934',
@@ -2219,14 +2766,29 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     common_name: 'Stati Uniti Messicani',
     historical_name: 'Estados Unidos Mexicanos (Stemma del 1934–1968)',
     valid_from: '1934-02-05',
-    valid_to: '1968-09-16',
+    valid_to: '1968-09-15',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Mexico_(1934-1968).svg',
     wikidata_item_id: 'Q96',
     license: 'Public Domain',
-    historical_rationale: "Tricolore messicano con la versione dello stemma dell'aquila su cactus codificata nel 1934 e usata fino al 1968.",
+    historical_rationale: "Tricolore messicano con la versione dello stemma dell'aquila su cactus codificata nel decreto del 5 febbraio 1934 (sotto Abelardo L. Rodríguez) e rimasta ufficiale fino al 15 settembre 1968.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/mx_1934.html',
+  },
+  {
+    entity_id: 'MEX_1968',
+    match_codes: ['MEX', 'MX', 'MEXICO', 'MESSICO', 'MEX_1968'],
+    common_name: 'Stati Uniti Messicani (Riforma del 16 Settembre 1968)',
+    historical_name: 'Estados Unidos Mexicanos (Decreto Díaz Ordaz / Francisco Eppens Helguera · 16 Set 1968)',
+    valid_from: '1968-09-16',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Mexico.svg',
+    wikidata_item_id: 'Q96',
+    license: 'Public Domain',
+    historical_rationale: "Adottata ufficialmente il 16 settembre 1968 (Giorno dell'Indipendenza, alla vigilia delle Olimpiadi di Città del Messico) su decreto del Presidente Gustavo Díaz Ordaz con il nuovo disegno araldico dell'aquila reale sul nopal firmato da Francisco Eppens Helguera e uso obbligatorio dello stemma sull'insegna nazionale.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/mx.html',
   },
   {
     entity_id: 'ARG',
@@ -2444,14 +3006,29 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     common_name: 'Repubblica di Haiti',
     historical_name: 'République d\'Haïti (Bicolore Blu-Rosso 1859–1964)',
     valid_from: '1859-01-15',
-    valid_to: '1964-06-21',
+    valid_to: '1964-06-20',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Haiti_(1820–1849,_1859–1964).svg',
     wikidata_item_id: 'Q790',
     license: 'Public Domain',
-    historical_rationale: "Bicolore orizzontale blu e rosso con lo stemma haitiano su pannello bianco (prima del cambio nero-rosso di Duvalier nel 1964).",
+    historical_rationale: "Bicolore orizzontale blu e rosso con lo stemma haitiano su pannello bianco (prima del cambio nero-rosso di Duvalier nel giugno 1964).",
     fotw_url: 'https://www.crwflags.com/fotw/flags/ht-hist.html',
+  },
+  {
+    entity_id: 'HAI_1964',
+    match_codes: ['HAI', 'HT', 'HTI', 'HAITI', 'HAI_1964'],
+    common_name: 'Repubblica di Haiti (Regime Duvalier · 1964–1986)',
+    historical_name: 'République d\'Haïti (Costituzione Duvalier del 21 Giugno 1964 — Nero-Rosso Verticale)',
+    valid_from: '1964-06-21',
+    valid_to: '1986-02-25',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Haiti_(1964–1986).svg',
+    wikidata_item_id: 'Q790',
+    license: 'Public Domain',
+    historical_rationale: "Sancita dalla Costituzione duvalierista del 21 giugno 1964 (dopo l'autoproclamazione di François 'Papa Doc' Duvalier a Presidente a vita): sostituisce l'orizzontale blu-rosso con il bicolore verticale nero all'asta e rosso al battente (richiamando i colori del 1805 di Dessalines e l'ideologia noiriste), con bandierine nere-rosse nello stemma privo di berretto frigio.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ht-1964.html',
   },
   {
     entity_id: 'GTM',
@@ -2511,6 +3088,21 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     wikidata_item_id: 'Q811',
     license: 'Public Domain',
     historical_rationale: "Tricolore blu-bianco-blu con triangolo e arcobaleno storico adottato nel 1908.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ni.html',
+  },
+  {
+    entity_id: 'NIC_1971',
+    match_codes: ['NIC', 'NI', 'NICARAGUA', 'NIC_1971'],
+    common_name: 'Repubblica del Nicaragua (Decreto 27 Agosto 1971)',
+    historical_name: 'República de Nicaragua (Standardizzazione Vessillologica del 27 Agosto 1971)',
+    valid_from: '1971-08-28',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Nicaragua.svg',
+    wikidata_item_id: 'Q184601',
+    license: 'Public Domain',
+    historical_rationale: "Con la Ley sobre Características y Uso de los Símbolos Patrios del 27 agosto 1971, il Nicaragua standardizza il tricolore nazionale (blu cobalto e bianco, proporzioni 3:5) e il disegno ufficiale dello stemma con i cinque vulcani, il berretto frigio radiante e l'arcobaleno.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/ni.html',
   },
   {
@@ -2595,7 +3187,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   // REPUBBLICA DEMOCRATICA TEDESCA — GERMANIA EST (7 ottobre 1949 – 30 settembre 1959: senza emblema)
   {
     entity_id: 'DDR_1949',
-    match_codes: ['DDR', 'RDT', 'GDR', 'EAST_GERMANY', 'GERMANIA_EST', 'DEUTSCHE_DEMOKRATISCHE_REPUBLIK'],
+    match_codes: ['DDR', 'DDR_1949', 'RDT', 'GDR', 'EAST_GERMANY', 'GERMANIA_EST', 'DEUTSCHE_DEMOKRATISCHE_REPUBLIK'],
     common_name: 'Repubblica Democratica Tedesca (Germania Est)',
     historical_name: 'Deutsche Demokratische Republik (7 Ottobre 1949 – 30 Settembre 1959 — Tricolore senza emblema)',
     valid_from: '1949-10-07',
@@ -2607,6 +3199,22 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: "Dal 7 ottobre 1949 fino al 1° ottobre 1959 la RDT/DDR adottò il tricolore nero-rosso-oro senza alcuno stemma centrale (l'emblema con martello, compasso e spighe venne aggiunto solo con la legge del 1° ottobre 1959).",
     fotw_url: 'https://www.crwflags.com/fotw/flags/de_ddr49.html',
+  },
+  // REPUBBLICA DEMOCRATICA TEDESCA — GERMANIA EST (1° ottobre 1959 – 2 ottobre 1990: legge sull'emblema di Stato sulla bandiera)
+  {
+    entity_id: 'DDR_1959',
+    match_codes: ['DDR', 'DDR_1959', 'RDT', 'GDR', 'EAST_GERMANY', 'GERMANIA_EST', 'DEUTSCHE_DEMOKRATISCHE_REPUBLIK'],
+    common_name: 'Repubblica Democratica Tedesca (Germania Est)',
+    historical_name: 'Deutsche Demokratische Republik (Legge 1° Ottobre 1959 — Schwarz-Rot-Gold con Hammer, Zirkel und Ährenkranz)',
+    valid_from: '1959-10-01',
+    valid_to: '1990-10-02',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_East_Germany.svg',
+    wikidata_item_id: 'Q16957',
+    license: 'Public Domain',
+    historical_rationale: "Con la legge del 1° ottobre 1959 di modifica alla legge sull'emblema e la bandiera di Stato, la RDT/DDR caricò il centro del tricolore nero-rosso-oro (3:5) con lo stemma socialista adottato nel 1955: martello (classe operaia), compasso (intellighenzia) e corona di spighe di segale avvolta da un nastro nero-rosso-oro (contadini), differenziando formalmente il vessillo da quello della RFT.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/de_ddr.html',
   },
 
   // REPUBBLICA POPOLARE UNGHERESE — RÁKOSI COAT OF ARMS (20 agosto 1949 – 1956)
@@ -2646,9 +3254,9 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     entity_id: 'GHA_1957',
     match_codes: ['GHA', 'GH', 'GHANA', 'DOMINION_OF_GHANA', 'GHA_1957'],
     common_name: 'Dominion del Ghana',
-    historical_name: 'Dominion of Ghana (Indipendenza 6 Marzo 1957 — Tricolore Panafricano con Stella Nera)',
+    historical_name: 'Dominion / Republic of Ghana (1957–1963 — Tricolore Panafricano Rosso-Oro-Verde)',
     valid_from: '1957-03-06',
-    valid_to: '1964-01-01',
+    valid_to: '1963-12-31',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Ghana.svg',
@@ -2657,13 +3265,43 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     historical_rationale: "Disegnata da Theodosia Okoh e issata il 6 marzo 1957 all'indipendenza del Ghana (fusione della Colonia della Costa d'Oro e del Togo Britannico): tricolore orizzontale rosso, oro e verde con stella nera a cinque punte (Black Star of African Freedom) al centro della banda gialla.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/gh.html',
   },
+  {
+    entity_id: 'GHA_1964',
+    match_codes: ['GHA', 'GH', 'GHANA', 'GHA_1964'],
+    common_name: 'Repubblica del Ghana (CPP 1964–1966)',
+    historical_name: 'Republic of Ghana — One-Party CPP Regime (1° Gennaio 1964 – 27 Febbraio 1966)',
+    valid_from: '1964-01-01',
+    valid_to: '1966-02-27',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Ghana_(1964–1966).svg',
+    wikidata_item_id: 'Q117',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera di Stato monopartitica adottata dal 1° gennaio 1964 da Kwame Nkrumah (i colori rosso, bianco e verde del Convention People's Party con la stella nera al centro). Abolita dalla giunta militare NLC del gen. Ankrah dopo il golpe del 24 febbraio 1966.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gh-1964.html',
+  },
+  {
+    entity_id: 'GHA_1966',
+    match_codes: ['GHA', 'GH', 'GHANA', 'GHA_1966'],
+    common_name: 'Repubblica del Ghana (Ripristino NLC 1966 & Seconda Repubblica Set 1969)',
+    historical_name: 'Republic of Ghana — Restoration of 1957 Gold-Stripe Tricolor (dal 28 Feb 1966 / Seconda Repubblica Set 1969)',
+    valid_from: '1966-02-28',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Ghana.svg',
+    wikidata_item_id: 'Q117',
+    license: 'Public Domain',
+    historical_rationale: "Dopo la parentesi monopartitica CPP con fascia centrale bianca (1964–24 feb 1966), il tricolore nazionale originale rosso (#CE1126) – giallo oro (#FCD116) – verde (#006B3F) con stella nera a cinque punte viene ripristinato il 28 febbraio 1966 dalla giunta NLC e solennemente confermato nel settembre 1969 al ritorno al governo civile con la Seconda Repubblica di Kofi Abrefa Busia.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gh.html',
+  },
 
-  // REPUBBLICA DEL SUDAN (1° gennaio 1956 – 19 maggio 1970)
+  // REPUBBLICA / REPUBBLICA DEMOCRATICA DEL SUDAN (1° gennaio 1956 – 19 maggio 1970)
   {
     entity_id: 'SUD_1956',
     match_codes: ['SUD', 'SDN', 'SD', 'SUDAN', 'REPUBLIC_OF_SUDAN', 'SUD_1956'],
-    common_name: 'Repubblica del Sudan',
-    historical_name: 'Repubblica del Sudan (Jumhūriyyat as-Sūdān — Tricolore Nilo-Deserto-Agricoltura 1956–1970)',
+    common_name: 'Repubblica / Rep. Democratica del Sudan (1956 – Mag 1970)',
+    historical_name: 'Jumhūriyyat as-Sūdān (Tricolore 1956–1970 mantenuto dopo il Golpe Nimeiry del 25 Mag 1969)',
     valid_from: '1956-01-01',
     valid_to: '1970-05-19',
     flag_status: 'official',
@@ -2671,7 +3309,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     file_name: 'Flag_of_Sudan_(1956–1970).svg',
     wikidata_item_id: 'Q1049',
     license: 'Public Domain',
-    historical_rationale: "Prima bandiera nazionale della Repubblica del Sudan sovrana issata il 1° gennaio 1956 a Khartoum alla cessazione del Condominio Anglo-Egiziano: tricolore orizzontale blu (#0072C6, il Nilo), giallo (#FCD116, il deserto) e verde (#007A3D, l'agricoltura), in vigore fino al maggio 1970.",
+    historical_rationale: "Prima bandiera nazionale del Sudan sovrano issata il 1° gennaio 1956: tricolore orizzontale blu (#0072C6), giallo (#FCD116) e verde (#007A3D). Rimane pienamente in vigore anche dopo il golpe militare del Col. Jaafar Nimeiry (25 maggio 1969, Repubblica Democratica del Sudan) fino al 20 maggio 1970, quando sarà sostituita dal tricolore panarabo con triangolo verde.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/sd_1956.html',
   },
 
@@ -2784,7 +3422,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     common_name: 'Regno di Cambogia (Piena Sovranità)',
     historical_name: 'Kingdom of Cambodia (Stato Pienamente Sovrano — Indipendenza Effettiva 9 Novembre 1953)',
     valid_from: '1953-11-09',
-    valid_to: '1970-10-09',
+    valid_to: '1970-10-08',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Cambodia.svg',
@@ -2879,38 +3517,69 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     fotw_url: 'https://www.crwflags.com/fotw/flags/my_1950.html',
   },
 
-  // COMANDO DELLE NAZIONI UNITE IN COREA — UNC (7 luglio 1950)
+  // COMANDO DELLE NAZIONI UNITE IN COREA — UNC (7 luglio 1950+)
   {
     entity_id: 'UNC_1950',
     match_codes: ['UNC', 'ROK_UNC', 'UN_COMMAND_KOREA', 'COMANDO_ONU_COREA'],
     common_name: 'Comando delle Nazioni Unite in Corea (UNC)',
-    historical_name: 'United Nations Command Korea (Risoluzione ONU 84 del 7 Luglio 1950)',
+    historical_name: 'United Nations Command Korea (Risoluzione ONU 84 del 7 Luglio 1950 · Armistizio DMZ 1953+)',
     valid_from: '1950-07-07',
-    valid_to: '1953-07-27',
+    valid_to: '9999-12-31',
     flag_status: 'official',
     flag_category: 'state_war',
     file_name: 'Flag_of_the_United_Nations.svg',
     wikidata_item_id: 'Q482411',
     license: 'Public Domain',
-    historical_rationale: "Istituito con la Risoluzione 84 del Consiglio di Sicurezza ONU del 7 luglio 1950 sotto il comando del Gen. Douglas MacArthur a fianco della Repubblica di Corea: affianca la bandiera delle Nazioni Unite al Taegeukgi sudcoreano.",
+    historical_rationale: "Istituito con la Risoluzione 84 del Consiglio di Sicurezza ONU del 7 luglio 1950 sotto comando statunitense a fianco della Repubblica di Corea durante la Guerra di Corea (1950–1953) e mantenuto permanentemente in vigore dopo l'Armistizio di Panmunjom (27 luglio 1953) come comando congiunto garante della Zona Demilitarizzata (DMZ) lungo il 38° parallelo.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/uno.html',
+  },
+  // NAZIONI UNITE — BANDIERA UFFICIALE ONU & AMMINISTRAZIONI FIDUCIARIE (20 ottobre 1947+)
+  {
+    entity_id: 'UN_1947',
+    match_codes: ['UN', 'ONU', 'UN_1947', 'UNITED_NATIONS'],
+    common_name: 'Organizzazione delle Nazioni Unite (ONU)',
+    historical_name: 'United Nations / ONU (Risoluzione Assemblea Generale 167 (II) del 20 Ottobre 1947)',
+    valid_from: '1947-10-20',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_United_Nations.svg',
+    wikidata_item_id: 'Q189524',
+    license: 'Public Domain',
+    historical_rationale: "Adozione ufficiale dell'emblema ONU in campo azzurro chiaro (#5b92e5) con planisfero in proiezione azimutale equidistante centrato sul Polo Nord racchiuso da due rami d'ulivo (Risoluzione A/RES/167 (II), 20 ottobre 1947). Esposta congiuntamente alle bandiere delle potenze amministratrici nei Territori Fiduciari ONU (Trust Territories) ai sensi della Risoluzione 325 (IV) del 15 novembre 1949 (Nuova Guinea, Samoa, Ruanda-Urundi, Tanganica, Camerun, Togo, Isole del Pacifico).",
     fotw_url: 'https://www.crwflags.com/fotw/flags/uno.html',
   },
 
-  // REGNO UNITO DI LIBIA — INDIPENDENZA (24 dicembre 1951 – 31 agosto 1969)
+  // REGNO UNITO DI LIBIA (24 dicembre 1951 – 6 novembre 1969) & REPUBBLICA ARABA LIBICA (7 novembre 1969 – 1972)
   {
     entity_id: 'LBY_1951',
     match_codes: ['LBY', 'LY', 'LIBYA', 'LIBIA', 'UNITED_KINGDOM_OF_LIBYA', 'REGNO_UNITO_DI_LIBIA', 'KINGDOM_OF_LIBYA', 'REGNO_DI_LIBIA'],
     common_name: 'Regno Unito di Libia',
-    historical_name: 'Al-Mamlakah al-Lībiyyah al-Muttaḥidah (Regno Unito di Libia — Costituzione del 7 Ottobre 1951, Indipendenza del 24 Dicembre 1951)',
+    historical_name: 'Al-Mamlakah al-Lībiyyah al-Muttaḥidah (Regno Unito di Libia — Costituzione del 7 Ottobre 1951, Indipendenza del 24 Dicembre 1951 – 6 Novembre 1969)',
     valid_from: '1951-12-24',
-    valid_to: '1969-08-31',
+    valid_to: '1969-11-06',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Libya_(1951–1969).svg',
     wikidata_item_id: 'Q31454',
     license: 'Public Domain',
-    historical_rationale: "Tricolore orizzontale rosso (#e70013), nero (#000000, altezza doppia 1:2:1) e verde (#239e46) con crescente lunare e stella bianca a cinque punte al centro (proporzioni 1:2): adottata dalla Costituzione federale del 7 ottobre 1951 e issata ufficialmente il 24 dicembre 1951 con la proclamazione d'indipendenza sotto Re Idris I in rappresentanza delle tre province federate di Fezzan (rosso), Cirenaica (nero con crescente e stella) e Tripolitania (verde).",
+    historical_rationale: "Tricolore orizzontale rosso (#e70013), nero (#000000, altezza doppia 1:2:1) e verde (#239e46) con crescente lunare e stella bianca a cinque punte al centro (proporzioni 1:2): adottata dalla Costituzione federale del 7 ottobre 1951 e issata ufficialmente il 24 dicembre 1951 sotto Re Idris I fino alla Rivoluzione del 1° settembre / adozione del nuovo vessillo il 7 novembre 1969.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/ly_1951.html',
+  },
+  {
+    entity_id: 'LBY_1969',
+    match_codes: ['LBY', 'LY', 'LIBYA', 'LIBIA', 'LIBYAN_ARAB_REPUBLIC', 'REPUBBLICA_ARABA_LIBICA', 'LBY_1969'],
+    common_name: 'Repubblica Araba Libica (1969–1972)',
+    historical_name: 'Al-Jumhūriyyah al-ʻArabiyyah al-Lībiyyah (Rivoluzione del 1° Settembre · Vessillo del 7 Novembre 1969 – 1972)',
+    valid_from: '1969-11-07',
+    valid_to: '1971-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Libya_(1969–1972).svg',
+    wikidata_item_id: 'Q31454',
+    license: 'Public Domain',
+    historical_rationale: "Adottata il 7 novembre 1969 dal Consiglio del Comando della Rivoluzione guidato dal Col. Muammar Gheddafi dopo la deposizione di Re Idris I (1° settembre 1969): tricolore orizzontale panarabo della Liberazione Araba rosso (#CE1126), bianco (#FFFFFF) e nero (#000000) in proporzioni 1:2, privo di stemmi o stelle fino all'introduzione del Falco di Quraish della Federazione delle Repubbliche Arabe nel gennaio 1972.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ly-1969.html',
   },
 
   // ERITREA AUTONOMA — FEDERAZIONE DI ETIOPIA ED ERITREA (15 settembre 1952 – 14 novembre 1962)
@@ -2947,14 +3616,14 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     fotw_url: 'https://www.crwflags.com/fotw/flags/pr.html',
   },
 
-  // FEDERAZIONE DI RHODESIA E NYASALAND — FEDERAZIONE CENTRAFRICANA (7 settembre 1953 – 31 dicembre 1963)
+  // FEDERAZIONE DI RHODESIA E NYASALAND — FEDERAZIONE CENTRAFRICANA (7 settembre 1953 – 30 dicembre 1963)
   {
     entity_id: 'FRN_1953',
     match_codes: ['FRN', 'FRN_1953', 'RHODESIA_NYASALAND', 'FEDERATION_OF_RHODESIA_AND_NYASALAND', 'CENTRAL_AFRICAN_FEDERATION'],
     common_name: 'Federazione di Rhodesia e Nyasaland',
     historical_name: 'Federation of Rhodesia and Nyasaland (Blue Ensign con Stemma Federale — Adottata il 7 Settembre 1953)',
     valid_from: '1953-09-07',
-    valid_to: '1963-12-31',
+    valid_to: '1963-12-30',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Rhodesia_and_Nyasaland_(1953–1963).svg',
@@ -3133,8 +3802,8 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   {
     entity_id: 'TUV_1935',
     match_codes: ['TUV', 'TANNU_TUVA', 'TUVA'],
-    common_name: 'Repubblica Popolare di Tannu Tuva (1935–1939)',
-    historical_name: 'Tyva Arat Respublika (Vessillo 1935–1939)',
+    common_name: 'Repubblica Popolare di Tannu Tuva (1935–1941)',
+    historical_name: 'Tyva Arat Respublika (Vessillo 1935–1941)',
     valid_from: '1935-07-04',
     valid_to: '1941-06-24',
     flag_status: 'official',
@@ -3142,8 +3811,53 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     file_name: "Flag_of_the_Tuvan_People's_Republic_(1935-1939).svg",
     wikidata_item_id: 'Q207299',
     license: 'Public Domain',
-    historical_rationale: "Bandiera di Stato della Repubblica Popolare di Tannu Tuva (1935–1939) su campo rosso con l'emblema nazionale dell'aratro/cavaliere nello sfondo montano-solare sormontato dalle lettere TAPR e stella rossa.",
+    historical_rationale: "Bandiera di Stato della Repubblica Popolare di Tannu Tuva (1935–1941) su campo rosso con l'emblema nazionale del cavaliere nello sfondo montano-solare sormontato dalle lettere TAPR e stella rossa.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/su-tuva.html',
+  },
+  {
+    entity_id: 'TUV_1941',
+    match_codes: ['TUV', 'TANNU_TUVA', 'TUVA', 'TUV_1941'],
+    common_name: 'Repubblica Popolare di Tannu Tuva (1941–1943)',
+    historical_name: 'Tıva Arat Respublika (Vessillo del 25 Giugno 1941 — Lettere Latine TAR)',
+    valid_from: '1941-06-25',
+    valid_to: '1943-09-07',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: "Flag_of_the_Tuvan_People's_Republic_(1941-1943).svg",
+    wikidata_item_id: 'Q207299',
+    license: 'Public Domain',
+    historical_rationale: "Adottata il 25 giugno 1941 allo scoppio della guerra contro la Germania in segno di solidarietà con l'URSS: campo rosso sul modello delle repubbliche sovietiche con le iniziali 'TAR' in alfabeto turco latino nel cantone superiore.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-tuva.html',
+  },
+  {
+    entity_id: 'TUV_1943',
+    match_codes: ['TUV', 'TANNU_TUVA', 'TUVA', 'TUV_1943'],
+    common_name: 'Repubblica Popolare di Tannu Tuva (1943–1944)',
+    historical_name: 'Тыва Арат Республик (Vessillo dell\'8 Settembre 1943 — Caratteri Cirillici ТАР)',
+    valid_from: '1943-09-08',
+    valid_to: '1944-10-11',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: "Flag_of_the_Tuvan_People's_Republic_(1943-1944).svg",
+    wikidata_item_id: 'Q207299',
+    license: 'Public Domain',
+    historical_rationale: "Adottata l'8 settembre 1943 con la transizione della lingua tuvana dall'alfabeto latino a quello cirillico (caratteri dorati 'ТАР' nel cantone su drappo rosso): rimase in vigore fino all'annessione di Tuva all'Unione Sovietica l'11 ottobre 1944.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-tuva.html',
+  },
+  {
+    entity_id: 'HAT_1938',
+    match_codes: ['HAT', 'HATAY', 'HAT_1938', 'REPUBLIC_OF_HATAY', 'STATE_OF_HATAY'],
+    common_name: 'Stato di Hatay (1938–1939)',
+    historical_name: 'Hatay Devleti (Repubblica di Hatay / Sangiaccato di Alessandretta · Set 1938 – Giu 1939)',
+    valid_from: '1938-09-02',
+    valid_to: '1939-06-29',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Hatay.svg',
+    wikidata_item_id: 'Q209582',
+    license: 'Public Domain',
+    historical_rationale: "Disegnata da Mustafa Kemal Atatürk e adottata ufficialmente il 2 settembre 1938 alla proclamazione dello Stato autonomo di Hatay (Antiochia/Alessandretta): campo rosso con mezzaluna bianca e stella a cinque punte profilata di bianco con cuore rosso, in vigore fino all'annessione alla Turchia il 29 giugno 1939.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/tr-hatay.html',
   },
   {
     entity_id: 'WJ_CHI_1938',
@@ -3285,6 +3999,36 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     fotw_url: 'https://www.crwflags.com/fotw/flags/lb-1920.html',
   },
   {
+    entity_id: 'SYR_MANDATE_1932',
+    match_codes: ['SYR_MANDATE_1932', 'SYR_1932'],
+    common_name: 'Repubblica Siriana sotto Mandato Francese (1932–1946)',
+    historical_name: 'République Syrienne — Mandat Français du Levant (1932–1946)',
+    valid_from: '1932-01-01',
+    valid_to: '1946-04-17',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Syria_(1930–1958,_1961–1963).svg',
+    wikidata_item_id: 'Q858',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore verde-bianco-nero con tre stelle rosse a cinque punte issato nel 1932 dalla Repubblica Siriana sotto Mandato della Società delle Nazioni amministrato dalla Francia (affiancato al tricolore francese fino al ritiro definitivo del 17 aprile 1946).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/sy-1932.html',
+  },
+  {
+    entity_id: 'JOR_1928',
+    match_codes: ['JOR_1928'],
+    common_name: 'Emirato di Transgiordania (Mandato Britannico 1928–1946)',
+    historical_name: 'Emirate of Transjordan — British Mandate (1928–1946)',
+    valid_from: '1928-04-16',
+    valid_to: '1946-05-24',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Jordan.svg',
+    wikidata_item_id: 'Q149818',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera dell'Emirato Hashemita di Transgiordania istituita con la Legge Organica del 16 aprile 1928 sotto Mandato Britannico: tre bande nero-bianco-verde della Rivolta Araba e triangolo rosso all'asta con stella hashemita a sette punte.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/jo.html',
+  },
+  {
     entity_id: 'MAR_1915',
     match_codes: ['MAR_1915'],
     common_name: 'Protettorato del Marocco (Bandiera Cherifiana 1915–1956)',
@@ -3389,6 +4133,224 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     historical_rationale: "Blue Ensign britannica caricata dei due leoni passanti rossi di Cipro (adottata nell'aprile 1922 e mantenuta fino all'indipendenza cipriota del 16 agosto 1960).",
     fotw_url: 'https://www.crwflags.com/fotw/flags/cy-gb.html',
   },
+  // IMPERO BRITANNICO IN MEDIO ORIENTE (Aden, Protettorato Arabo Meridionale & Stati Protetti del Golfo Persico)
+  {
+    entity_id: 'ADEN_1937',
+    match_codes: ['ADEN_1937'],
+    common_name: 'Colonia della Corona di Aden (1937–1963)',
+    historical_name: 'Crown Colony of Aden — British Blue Ensign (1° Apr 1937 – 18 Gen 1963)',
+    valid_from: '1937-04-01',
+    valid_to: '1963-01-18',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Aden_(1937–1963).svg',
+    wikidata_item_id: 'Q508090',
+    license: 'Public Domain',
+    historical_rationale: "Blue Ensign della Colonia della Corona di Aden adottata dopo il distacco dall'India Britannica (1° aprile 1937), caricata dello stemma circolare con il sambuco arabo disegnato da George Kruger Gray.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ye-adenc.html',
+  },
+  {
+    entity_id: 'ADEN_QUAITI_1880',
+    match_codes: ['ADEN_QUAITI_1880'],
+    common_name: "Stato Qu'aiti nell'Hadhramaut (1880–1939)",
+    historical_name: "Qu'aiti State in Hadhramaut — Bandiera 1880–1° Ott 1939",
+    valid_from: '1880-01-01',
+    valid_to: '1939-10-01',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: "Flag_of_Qu'aiti_State_in_Hadhramaut_(1880-1939).svg",
+    license: 'Public Domain',
+    historical_rationale: "Bandiera rossa con banda verticale bianca all'asta dello Stato Qu'aiti di Shihr e Mukalla, in uso dal 1880 fino all'adozione del tricolore con le tre torri il 2 ottobre 1939.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ye-quai.html',
+  },
+  {
+    entity_id: 'ADEN_QUAITI_1939',
+    match_codes: ['ADEN_QUAITI_1939'],
+    common_name: "Sultanato Qu'aiti di Shihr e Mukalla (1939–1967)",
+    historical_name: "Qu'aiti Sultanate of Shihr and Mukalla — Tricolore (2 Ott 1939 – 1967)",
+    valid_from: '1939-10-02',
+    valid_to: '1967-09-17',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: "Flag_of_the_Qu'aiti_Sultanate_(1939-1967).svg",
+    license: 'Public Domain',
+    historical_rationale: 'Tricolore orizzontale rosso-giallo-blu adottato il 2 ottobre 1939 con le tre torri bianche sui dischi raffiguranti Al-Shihr, Al-Mukalla e Shibam.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ye-quai.html',
+  },
+  {
+    entity_id: 'ADEN_LAHEJ',
+    match_codes: ['ADEN_LAHEJ'],
+    common_name: 'Sultanato di Lahej (Protettorato di Aden)',
+    historical_name: 'Sultanate of Lahej (Abdali Dynasty — Western Aden Protectorate)',
+    valid_from: '1930-01-01',
+    valid_to: '1967-08-18',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Sultanate_of_Lahej.svg',
+    license: 'Public Domain',
+    historical_rationale: 'Vessillo dinastico bicolore bianco e rosso con jambiya incrociate e lancia dello storico Sultanato Abdali di Lahej, principale stato del Protettorato Occidentale di Aden.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ye-lahj.html',
+  },
+  {
+    entity_id: 'ADEN_FADHLI',
+    match_codes: ['ADEN_FADHLI'],
+    common_name: 'Sultanato di Fadhli (Protettorato di Aden)',
+    historical_name: 'Fadhli Sultanate — Zinjibar / Shuqrah (Western Aden Protectorate)',
+    valid_from: '1930-01-01',
+    valid_to: '1967-11-29',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Sultanate_of_Fadhli.svg',
+    license: 'Public Domain',
+    historical_rationale: 'Tricolore nero, verde e blu separato da sottili filetti bianchi con mezzaluna e stella bianca al centro del Sultanato di Fadhli nel Protettorato di Aden.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ye-fadh.html',
+  },
+  {
+    entity_id: 'ADEN_MAHRA',
+    match_codes: ['ADEN_MAHRA'],
+    common_name: 'Sultanato Mahra di Qishn e Socotra',
+    historical_name: 'Mahra Sultanate of Qishn and Socotra (Eastern Aden Protectorate)',
+    valid_from: '1886-04-23',
+    valid_to: '1967-10-16',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Mahra_Sultanate.svg',
+    license: 'Public Domain',
+    historical_rationale: 'Vessillo storico verde-bianco-rosso con mezzaluna e stella nera del Sultanato Mahra di Qishn e dell\'isola di Socotra sotto protettorato britannico dal 1886.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ye-mahr.html',
+  },
+  {
+    entity_id: 'ADEN_WAHIDI',
+    match_codes: ['ADEN_WAHIDI'],
+    common_name: 'Sultanato Wahidi di Balhaf (Shabwah)',
+    historical_name: 'Wahidi Sultanate of Balhaf (Eastern Aden Protectorate)',
+    valid_from: '1930-01-01',
+    valid_to: '1967-11-29',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Wahidi_Balhaf.svg',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera verde-giallo-blu con palo rosso all\'asta caricato di mezzaluna e stella bianca del Sultanato Wahidi di Balhaf nel Protettorato di Aden.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ye-wahd.html',
+  },
+  {
+    entity_id: 'ADEN_DHALA',
+    match_codes: ['ADEN_DHALA'],
+    common_name: 'Emirato di Dhala (Protettorato di Aden)',
+    historical_name: 'Emirate of Dhala (Amiri Dynasty — Western Aden Protectorate)',
+    valid_from: '1930-01-01',
+    valid_to: '1967-11-29',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Dhala.svg',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera storica dell'Emirato Amiri di Dhala lungo la frontiera montana dell'Aden Protectorate.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ye-dhal.html',
+  },
+  {
+    entity_id: 'KUW_1921',
+    match_codes: ['KUW_1921'],
+    common_name: 'Sceiccato del Kuwait (1921–1940)',
+    historical_name: 'Sheikhdom of Kuwait (British Protected State — 1921–1940)',
+    valid_from: '1921-01-01',
+    valid_to: '1940-05-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Kuwait_(1921-1940).svg',
+    wikidata_item_id: 'Q817',
+    license: 'Public Domain',
+    historical_rationale: 'Vessillo cremisi con il nome "Kuwait" in calligrafia araba al centro, adottato dallo sceicco Ahmad Al-Jaber Al-Sabah nel 1921 fino all\'aggiunta del bordo dentellato e della Shahada nel 1940.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/kw-hist.html',
+  },
+  {
+    entity_id: 'KUW_1940',
+    match_codes: ['KUW_1940', 'KWT', 'KW', 'KUW', 'KUWAIT'],
+    common_name: 'Sceiccato del Kuwait (1940–1961)',
+    historical_name: 'Sheikhdom of Kuwait (British Protected State — 1940–1961)',
+    valid_from: '1940-01-01',
+    valid_to: '1961-09-06',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Kuwait_(1940-1961).svg',
+    wikidata_item_id: 'Q817',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera cremisi del protettorato del Kuwait con striscia bianca seghettata all\'asta, artiglio di falco stilizzato, Shahada verticale e iscrizione "Kuwait" (1940–1961).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/kw-hist.html',
+  },
+  {
+    entity_id: 'QAT_1936',
+    match_codes: ['QAT_1936'],
+    common_name: 'Sceiccato del Qatar (1936–1949)',
+    historical_name: 'Sheikhdom of Qatar (British Protected State — 1936–1949)',
+    valid_from: '1936-01-01',
+    valid_to: '1949-08-20',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Qatar_(1936–1949).svg',
+    wikidata_item_id: 'Q846',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera ufficiale del Qatar definita con l\'Agente Politico Britannico nel 1936 con rombi rossi e iscrizione araba "Qatar", in uso fino al cambio dinastico dell\'agosto 1949.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/qa-hist.html',
+  },
+  {
+    entity_id: 'QAT_1949',
+    match_codes: ['QAT_1949'],
+    common_name: 'Sceiccato del Qatar (1949–1971)',
+    historical_name: 'Sheikhdom of Qatar (British Protected State — Ago 1949 – Lug 1971)',
+    valid_from: '1949-08-20',
+    valid_to: '1971-07-08',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Qatar_(1949–1971).svg',
+    wikidata_item_id: 'Q846',
+    license: 'Public Domain',
+    historical_rationale: 'Vessillo amaranto del Qatar con nove punte bianche seghettate in proporzione 11:30 confermato nel 1949 sotto lo sceicco Ali bin Abdullah Al Thani fino alla standardizzazione del 9 luglio 1971.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/qa-hist.html',
+  },
+  {
+    entity_id: 'BHR_1932',
+    match_codes: ['BHR_1932'],
+    common_name: 'Sceiccato del Bahrein (1932–1972)',
+    historical_name: 'Sheikhdom of Bahrain (British Protected State — 1932–1972)',
+    valid_from: '1932-01-01',
+    valid_to: '1972-08-19',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Bahrain_(1932–1972).svg',
+    wikidata_item_id: 'Q398',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera rossa del Bahrein con bordo dentellato bianco a 28 punte (adottata nel 1932 fino alla riduzione a 8 punte del 1972); Manama ospita la British Political Residency nel Golfo dal 1946.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bh-hist.html',
+  },
+  {
+    entity_id: 'TRUC_1820',
+    match_codes: ['TRUC_1820'],
+    common_name: 'Stati della Tregua / Trucial Oman (1820–1968)',
+    historical_name: 'Trucial States — General Maritime Treaty Trucial Flag No. 1 (1820–1968)',
+    valid_from: '1820-01-08',
+    valid_to: '1968-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'General_Maritime_Truce_Flag.svg',
+    license: 'Public Domain',
+    historical_rationale: 'Insegna rossa con bordo bianco circostante (Trucial Flag No. 1, Art. 3 del Trattato Generale Marittimo del 1820 con la Gran Bretagna), distinta dalla bandiera del Trucial States Council introdotta solo nel 1968.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ae-truc.html',
+  },
+  {
+    entity_id: 'OMN_1856',
+    match_codes: ['OMN_1856', 'OMN', 'OM', 'OMAN'],
+    common_name: 'Sultanato di Mascate e Oman (1856–1970)',
+    historical_name: 'Sultanate of Muscat and Oman (1856–1970)',
+    valid_from: '1856-10-19',
+    valid_to: '1970-12-16',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Muscat.svg',
+    wikidata_item_id: 'Q842',
+    license: 'Public Domain',
+    historical_rationale: 'Storico stendardo cremisi pieno del Sultanato di Mascate e Oman utilizzato per tutto il regno di Said bin Taimur fino alla riforma vessillologica del dicembre 1970.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/om-hist.html',
+  },
   {
     entity_id: 'MLT_1923',
     match_codes: ['MLT_1923'],
@@ -3467,10 +4429,10 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   {
     entity_id: 'SRHOD_1924',
     match_codes: ['SRHOD_1924'],
-    common_name: 'Colonia Autonoma della Rhodesia Meridionale (1924–1964)',
-    historical_name: 'Self-Governing Colony of Southern Rhodesia (Blue Ensign 1924–1964)',
+    common_name: 'Colonia Autonoma della Rhodesia Meridionale (1924–1953)',
+    historical_name: 'Self-Governing Colony of Southern Rhodesia (Blue Ensign 1924–1953)',
     valid_from: '1924-08-11',
-    valid_to: '1964-04-07',
+    valid_to: '1953-09-06',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Southern_Rhodesia_(1924–1964).svg',
@@ -3493,6 +4455,2938 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: "Blue Ensign ufficiale del Dominion di Terranova con medaglione di Mercurio che presenta il pescatore a Britannia ('Terra Nova'), vigente fino all'ingresso di Terranova e Labrador nella Confederazione canadese il 31 marzo 1949.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/ca-nl.html',
+  },
+  // 1958: REPUBBLICA ARABA UNITA, GUINEA, FEDERAZIONE INDIE OCCIDENTALI & PRIME REPUBBLICHE AUTONOME DELLA COMUNITÀ FRANCESE
+  {
+    entity_id: 'UAR_1958',
+    match_codes: ['UAR', 'RAU', 'UAR_1958', 'EGY', 'EG', 'SYR', 'SY', 'UNITED_ARAB_REPUBLIC', 'REPUBBLICA_ARABA_UNITA'],
+    common_name: 'Repubblica Araba Unita (RAU)',
+    historical_name: 'Al-Jumhūriyya al-ʿArabiyya al-Muttaḥida (Egitto & Siria, 22 Febbraio 1958)',
+    valid_from: '1958-02-22',
+    valid_to: '1971-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_United_Arab_Republic_(1958–1971).svg',
+    wikidata_item_id: 'Q170468',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore orizzontale rosso-bianco-nero con due stelle verdi a cinque punte (simbolo dell'unione organica tra Egitto e Siria proclamata il 1°/22 febbraio 1958 sotto Gamal Abdel Nasser). Dopo il referendum sulla Federazione delle Repubbliche Arabe (1° settembre 1971) e il cambio di nome in Repubblica Araba d'Egitto (2 settembre 1971), Il Cairo mantiene in vigore questo vessillo fino alla mezzanotte del 31 dicembre 1971 (il Falco di Quraysh dorato entrerà in vigore solo il 1° gennaio 1972).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/eg-uar.html',
+  },
+  {
+    entity_id: 'GUI_1958',
+    match_codes: ['GUI', 'GIN', 'GUI_1958', 'GUINEA', 'REPUBBLICA_DI_GUINEA'],
+    common_name: 'Repubblica di Guinea',
+    historical_name: 'République de Guinée (Indipendenza 2 Ottobre · Bandiera 10 Novembre 1958)',
+    valid_from: '1958-10-02',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Guinea.svg',
+    wikidata_item_id: 'Q1006',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore verticale panafricano rosso-giallo-verde adottato dalla Repubblica di Guinea il 10 novembre 1958 dopo l'indipendenza immediata del 2 ottobre 1958 guidata da Ahmed Sékou Touré.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gn.html',
+  },
+  {
+    entity_id: 'WIF_1958',
+    match_codes: ['WIF', 'WIF_1958', 'WEST_INDIES_FEDERATION', 'FEDERAZIONE_DELLE_INDIE_OCCIDENTALI'],
+    common_name: 'Federazione delle Indie Occidentali',
+    historical_name: 'West Indies Federation (3 Gennaio 1958 – 31 Maggio 1962)',
+    valid_from: '1958-01-03',
+    valid_to: '1962-05-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_West_Indies_Federation_(1958–1962).svg',
+    wikidata_item_id: 'Q652560',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera ufficiale 'Sun and Seas' della Federazione delle Indie Occidentali istituita il 3 gennaio 1958: campo blu con quattro onde bianche e disco solare arancio-oro al centro.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/xc-wif.html',
+  },
+  {
+    entity_id: 'MAD_1958',
+    match_codes: ['MAD_1958', 'MDG', 'MADAGASCAR'],
+    common_name: 'Repubblica Malgascia (Comunità Francese -> Indipendenza 1960)',
+    historical_name: 'République Malgache (14 Ott 1958 Comunità Francese · Indipendenza 26 Giu 1960)',
+    valid_from: '1958-10-14',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Madagascar.svg',
+    wikidata_item_id: 'Q1019',
+    license: 'Public Domain',
+    historical_rationale: "Banda verticale bianca all'asta e due bande orizzontali rosso-verde al battente, adottata dalla Repubblica autonoma malgascia il 14/21 ottobre 1958 e mantenuta all'indipendenza del 26 giugno 1960.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/mg.html',
+  },
+  {
+    entity_id: 'COG_1958',
+    match_codes: ['COG_1958', 'COG', 'CONGO_BRAZZAVILLE'],
+    common_name: 'Repubblica del Congo — Brazzaville (dal 1958)',
+    historical_name: 'République du Congo (18 Ago 1958 Comunità Francese · Indipendenza 15 Ago 1960)',
+    valid_from: '1958-08-18',
+    valid_to: '1970-01-01',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Republic_of_the_Congo.svg',
+    wikidata_item_id: 'Q971',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore diagonale panafricano verde-giallo-rosso adottato dalla Repubblica del Congo il 18 agosto 1958 e confermato all'indipendenza del 15 agosto 1960.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cg.html',
+  },
+  {
+    entity_id: 'CAF_1958',
+    match_codes: ['CAF_1958', 'CAF', 'CAR'],
+    common_name: 'Repubblica Centrafricana (dal 1° Dic 1958)',
+    historical_name: 'République Centrafricaine (1° Dic 1958 Comunità Francese · Indipendenza 13 Ago 1960)',
+    valid_from: '1958-12-01',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Central_African_Republic.svg',
+    wikidata_item_id: 'Q929',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera disegnata da Barthélemy Boganda (quattro bande blu-bianco-verde-giallo, stella gialla e palo rosso centrale) adottata il 1° dicembre 1958 e mantenuta all'indipendenza del 13 agosto 1960.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cf.html',
+  },
+  // ESTENSIONE COLONIE IMPERO BRITANNICO, CONGO BELGA, TOGO AUTONOMO, CINA SOVIETICA, RSS URSS & BANDIERE DI GUERRA
+  {
+    entity_id: 'BUR_1939',
+    match_codes: ['BUR_1939', 'BRITISH_BURMA'],
+    common_name: 'Birmania Britannica',
+    historical_name: 'Colony of Burma (British Burma Blue Ensign, 6 Febbraio 1939 – 3 Gennaio 1948)',
+    valid_from: '1939-02-06',
+    valid_to: '1948-01-03',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Burma_(1939–1941,_1945–1948).svg',
+    wikidata_item_id: 'Q237645',
+    license: 'Public Domain',
+    historical_rationale: "Blue Ensign coloniale britannica caricata del pavone d'oro birmano su disco azzurro, introdotta il 6 febbraio 1939 dopo la separazione amministrativa dal British Raj (1° aprile 1937) fino all'indipendenza del 4 gennaio 1948.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/mm_colon.html',
+  },
+  {
+    entity_id: 'CEY_1875',
+    match_codes: ['CEY_1875', 'BRITISH_CEYLON'],
+    common_name: 'Ceylon Britannica',
+    historical_name: 'Crown Colony of Ceylon (Colonial Blue Ensign, 1875 – 3 Febbraio 1948)',
+    valid_from: '1875-01-01',
+    valid_to: '1948-02-03',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Ceylon_(1875–1948).svg',
+    wikidata_item_id: 'Q215760',
+    license: 'Public Domain',
+    historical_rationale: "Blue Ensign coloniale con il sigillo dell'elefante davanti allo stupa e alle palme, in vigore nella Colonia della Corona di Ceylon fino all'indipendenza del 4 febbraio 1948.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/lk-colon.html',
+  },
+  {
+    entity_id: 'GHA_COLONIAL',
+    match_codes: ['GHA_COLONIAL', 'GOLD_COAST'],
+    common_name: "Colonia della Costa d'Oro",
+    historical_name: 'Gold Coast Colony (Blue Ensign, 1877 – 5 Marzo 1957)',
+    valid_from: '1877-01-01',
+    valid_to: '1957-03-05',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Gold_Coast_(1877–1957).svg',
+    wikidata_item_id: 'Q503623',
+    license: 'Public Domain',
+    historical_rationale: "Blue Ensign britannica con l'elefante e la palma d'Africa occidentale e la sigla 'G.C.' coronata fino all'indipendenza del Ghana il 6 marzo 1957.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gh-colon.html',
+  },
+  {
+    entity_id: 'NGA_1914',
+    match_codes: ['NGA_1914', 'NIGERIA_1914'],
+    common_name: 'Colonia e Protettorato della Nigeria (1914–1952)',
+    historical_name: 'Colony and Protectorate of Nigeria (Tudor Crown Blue Ensign)',
+    valid_from: '1914-01-01',
+    valid_to: '1952-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Nigeria_(1914–1952).svg',
+    wikidata_item_id: 'Q1033',
+    license: 'Public Domain',
+    historical_rationale: "Blue Ensign coloniale nigeriana caricata dell'esagramma verde (Sigillo di Salomone) con la Corona Tudor al centro.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ng-colon.html',
+  },
+  {
+    entity_id: 'NGA_1952',
+    match_codes: ['NGA_1952', 'NIGERIA_1952'],
+    common_name: 'Federazione / Colonia della Nigeria (1952–1960)',
+    historical_name: 'Colony and Protectorate of Nigeria (St Edward Crown Blue Ensign)',
+    valid_from: '1952-01-01',
+    valid_to: '1960-09-30',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Nigeria_(1952–1960).svg',
+    wikidata_item_id: 'Q1033',
+    license: 'Public Domain',
+    historical_rationale: "Versione aggiornata con Corona di Sant'Edoardo dopo l'ascesa di Elisabetta II (1952) fino all'indipendenza del 1° ottobre 1960.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ng-colon.html',
+  },
+  {
+    entity_id: 'CAMEROONS_UK_1922',
+    match_codes: ['CAMEROONS_UK_1922', 'CM_UK', 'UK_NORTHERN_CAMEROONS', 'UK_SOUTHERN_CAMEROONS'],
+    common_name: 'Camerun Britannico (1922–1961)',
+    historical_name: 'British Cameroons (Mandato SdN 1922–1946 · Tutela ONU 1946–1961)',
+    valid_from: '1922-07-20',
+    valid_to: '1961-09-30',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_British_Cameroon.svg',
+    wikidata_item_id: 'Q1016419',
+    license: 'Public Domain',
+    historical_rationale: "Blue Ensign coloniale del Camerun Britannico (sigillo bianco bordato d'oro con casco di banane e scritta BRITISH CAMEROON), impiegata nel mandato di Classe B SdN (1922–1946) e nella tutela ONU britannica fino ai plebisciti del 1961 (1° giu Settentrionale in Nigeria, 1° ott Meridionale in Camerun).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cm-hist.html#bri',
+  },
+  {
+    entity_id: 'KEN_1921',
+    match_codes: ['KEN_1921'],
+    common_name: 'Colonia e Protettorato del Kenya',
+    historical_name: 'Colony and Protectorate of Kenya (1921–1963)',
+    valid_from: '1921-01-01',
+    valid_to: '1963-12-11',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Kenya_(1921–1963).svg',
+    wikidata_item_id: 'Q114',
+    license: 'Public Domain',
+    historical_rationale: "Blue Ensign britannica con il leone rosso passante del Kenya fino all'indipendenza del 12 dicembre 1963.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ke-colon.html',
+  },
+  {
+    entity_id: 'SOM_1903',
+    match_codes: ['SOM_1903'],
+    common_name: 'Protettorato del Somaliland Britannico (1903–1950)',
+    historical_name: 'British Somaliland Protectorate (1903–1950)',
+    valid_from: '1903-01-01',
+    valid_to: '1950-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_British_Somaliland_(1903–1950).svg',
+    wikidata_item_id: 'Q662653',
+    license: 'Public Domain',
+    historical_rationale: "Blue Ensign del Protettorato del Somaliland Britannico caricata dell'emblema del kudu fino al riordino araldico del 1950–1952.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/so-brit.html',
+  },
+  {
+    entity_id: 'SOM_1952',
+    match_codes: ['SOM_1952'],
+    common_name: 'Protettorato del Somaliland Britannico (1950/1952–1960)',
+    historical_name: 'British Somaliland Protectorate (1950/1952–1960)',
+    valid_from: '1951-01-01',
+    valid_to: '1960-06-25',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_British_Somaliland_(1952–1960).svg',
+    wikidata_item_id: 'Q662653',
+    license: 'Public Domain',
+    historical_rationale: "Blue Ensign del Protettorato del Somaliland Britannico con nuovo scudo bipartito (testa di kudu e simbolo araldico coloniale concesso dal College of Arms il 18 dicembre 1950 e aggiornato con la Corona di Sant'Edoardo) fino all'indipendenza del 26 giugno 1960.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/so-brit.html',
+  },
+  {
+    entity_id: 'SLE_1916',
+    match_codes: ['SLE_1916', 'SLE', 'SL', 'SIERRA_LEONE'],
+    common_name: 'Colonia e Protettorato della Sierra Leone',
+    historical_name: 'Colony and Protectorate of Sierra Leone (1916–1961)',
+    valid_from: '1916-01-01',
+    valid_to: '1961-04-26',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Sierra_Leone_(1916–1961).svg',
+    wikidata_item_id: 'Q1044',
+    license: 'Public Domain',
+    historical_rationale: "Blue Ensign britannica della Sierra Leone fino all'indipendenza del 27 aprile 1961.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/sl-colon.html',
+  },
+  {
+    entity_id: 'JAM_1906',
+    match_codes: ['JAM_1906'],
+    common_name: 'Colonia della Giamaica (1906–1957)',
+    historical_name: 'Colony of Jamaica (1906–1957)',
+    valid_from: '1906-01-01',
+    valid_to: '1957-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Jamaica_(1906–1957).svg',
+    wikidata_item_id: 'Q766',
+    license: 'Public Domain',
+    historical_rationale: "Blue Ensign coloniale della Giamaica con lo stemma della croce di San Giorgio e cinque ananas fino all'ingresso nella West Indies Federation (1958).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/jm-colon.html',
+  },
+  {
+    entity_id: 'BGU_1919',
+    match_codes: ['BGU_1919'],
+    common_name: 'Guiana Britannica (1919–1955)',
+    historical_name: 'British Guiana (1919–1955)',
+    valid_from: '1919-01-01',
+    valid_to: '1954-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_British_Guiana_(1919–1955).svg',
+    wikidata_item_id: 'Q918120',
+    license: 'Public Domain',
+    historical_rationale: "Blue Ensign della Guiana Britannica con il sigillo navale a veliero fino al nuovo stemma concesso l'8 dicembre 1954.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gy-colon.html',
+  },
+  {
+    entity_id: 'BGU_1955',
+    match_codes: ['BGU_1955'],
+    common_name: 'Guiana Britannica (1955–1966)',
+    historical_name: 'British Guiana (1955–1966)',
+    valid_from: '1955-01-01',
+    valid_to: '1966-05-25',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_British_Guiana_(1955–1966).svg',
+    wikidata_item_id: 'Q918120',
+    license: 'Public Domain',
+    historical_rationale: "Blue Ensign aggiornata della Guiana Britannica con il nuovo stemma araldico coloniale (1955–1966).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gy-colon.html',
+  },
+  {
+    entity_id: 'BHO_1919',
+    match_codes: ['BHO_1919'],
+    common_name: 'Honduras Britannico (Belize)',
+    historical_name: 'Colony of British Honduras (1919–1981)',
+    valid_from: '1919-01-01',
+    valid_to: '1981-09-20',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_British_Honduras_(1919–1981).svg',
+    wikidata_item_id: 'Q242',
+    license: 'Public Domain',
+    historical_rationale: "Blue Ensign coloniale dell'Honduras Britannico fino all'indipendenza del Belize (1981).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bz-colon.html',
+  },
+  {
+    entity_id: 'BHS_1923',
+    match_codes: ['BHS_1923'],
+    common_name: 'Colonia delle Bahamas (1923–1953)',
+    historical_name: 'Crown Colony of the Bahamas (1923–1953)',
+    valid_from: '1923-01-01',
+    valid_to: '1953-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Bahamas_(1923–1953).svg',
+    wikidata_item_id: 'Q778',
+    license: 'Public Domain',
+    historical_rationale: "Blue Ensign coloniale delle Bahamas con Corona Tudor fino al 1953.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bs-colon.html',
+  },
+  {
+    entity_id: 'BHS_1953',
+    match_codes: ['BHS_1953'],
+    common_name: 'Colonia delle Bahamas (1953–1964)',
+    historical_name: 'Crown Colony of the Bahamas (1953–1964)',
+    valid_from: '1953-01-01',
+    valid_to: '1964-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Bahamas_(1953–1964).svg',
+    wikidata_item_id: 'Q778',
+    license: 'Public Domain',
+    historical_rationale: "Blue Ensign delle Bahamas aggiornata con Corona di Sant'Edoardo (1953–1964).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bs-colon.html',
+  },
+  {
+    entity_id: 'MLT_1943',
+    match_codes: ['MLT_1943'],
+    common_name: 'Colonia della Corona di Malta (George Cross)',
+    historical_name: 'Crown Colony of Malta (Blue Ensign con George Cross, 28 Dic 1943 – 1964)',
+    valid_from: '1943-12-28',
+    valid_to: '1964-09-20',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Malta_(1943–1964).svg',
+    wikidata_item_id: 'Q233',
+    license: 'Public Domain',
+    historical_rationale: "Blue Ensign maltese aggiornata il 28 dicembre 1943 con la George Cross d'argento sul cantone dello scudo per l'eroica resistenza dell'isola.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/mt-1943.html',
+  },
+  {
+    entity_id: 'CONGO_BEL',
+    match_codes: ['CONGO_BEL', 'BELGIAN_CONGO'],
+    common_name: 'Congo Belga',
+    historical_name: 'Congo Belge / Belgisch-Congo (Insegna Territoriale alla Stella d\'Oro, 1908–1960)',
+    valid_from: '1908-11-15',
+    valid_to: '1960-06-29',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Congo_Free_State.svg',
+    wikidata_item_id: 'Q1001816',
+    license: 'Public Domain',
+    historical_rationale: "Insegna territoriale blu con stella d'oro a cinque punte (ereditata dallo Stato Libero del 1885) utilizzata sul Congo Belga accanto al tricolore belga di sovranità fino al 30 giugno 1960.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cd-colon.html',
+  },
+  {
+    entity_id: 'TOG_1957',
+    match_codes: ['TOG_1957'],
+    common_name: 'Repubblica Autonoma del Togo',
+    historical_name: 'République Autonome du Togo (Tutela Francese, 1957–1958)',
+    valid_from: '1957-01-01',
+    valid_to: '1960-04-26',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Togo_(1957–1958).svg',
+    wikidata_item_id: 'Q945',
+    license: 'Public Domain',
+    historical_rationale: "Prima bandiera della Repubblica Autonoma del Togo sotto tutela francese ONU: drappo verde con due stelle bianche e tricolore francese nel cantone (1957–1958).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/tg-57.html',
+  },
+  {
+    entity_id: 'CSR_1931',
+    match_codes: ['CSR_1931', 'CHINESE_SOVIET_REPUBLIC'],
+    common_name: 'Repubblica Sovietica Cinese',
+    historical_name: 'Zhōnghuá Sūwéi\'āi Gònghéguó (7 Nov 1931 – 22 Set 1937)',
+    valid_from: '1931-11-07',
+    valid_to: '1937-09-22',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'National_Flag_of_Chinese_Soviet_Republic.svg',
+    wikidata_item_id: 'Q736936',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera statale della Repubblica Sovietica Cinese (Jiangxi -> Shaanxi/Yan'an) dal 7 novembre 1931 fino al suo scioglimento nel Secondo Fronte Unito il 22 settembre 1937.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cn-comm.html',
+  },
+  {
+    entity_id: 'PLA_1949',
+    match_codes: ['PLA_1949'],
+    common_name: 'Esercito Popolare di Liberazione Cinese',
+    historical_name: "Chinese People's Liberation Army (Decreto del 15 Giugno 1949)",
+    valid_from: '1949-06-15',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_war',
+    file_name: "Flag_of_the_People's_Liberation_Army.svg",
+    wikidata_item_id: 'Q200106',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera militare ufficiale dell'Esercito Popolare di Liberazione (stella d'oro e caratteri '8-1' per la Rivolta di Nanchang del 1° agosto 1927), adottata il 15 giugno 1949 prima della proclamazione della RPC.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cn%5Epla.html',
+  },
+  {
+    entity_id: 'RSI_CIVIL',
+    match_codes: ['RSI_CIVIL'],
+    common_name: 'Repubblica Sociale Italiana (Bandiera Nazionale Civile)',
+    historical_name: 'Repubblica Sociale Italiana — Tricolore Nazionale Privo di Stemma (D.Lgs. 28 Gen 1944)',
+    valid_from: '1943-09-08',
+    valid_to: '1945-04-25',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Italy.svg',
+    wikidata_item_id: 'Q153660',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore verde-bianco-rosso privo dello stemma sabaudo adottato quale bandiera nazionale della RSI dal settembre 1943 e distinto dalla bandiera di combattimento con aquila su fascio (D.Lgs. n. 141 del 28 gennaio 1944).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/it_rsi.html',
+  },
+  {
+    entity_id: 'JAP_NAVY',
+    match_codes: ['JAP_NAVY', 'IJN'],
+    common_name: 'Marina Imperiale Giapponese (Kaigun)',
+    historical_name: 'Dai-Nippon Teikoku Kaigun — Insegna Navale da Guerra Kyokujitsu-ki (1889–1945)',
+    valid_from: '1889-10-07',
+    valid_to: '1945-09-02',
+    flag_status: 'official',
+    flag_category: 'state_war',
+    file_name: 'Naval_ensign_of_the_Empire_of_Japan.svg',
+    wikidata_item_id: 'Q219712',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera navale da guerra a 16 raggi del Sole Nascente decentrato verso l'asta, insegna bellica della Marina Imperiale Giapponese fino alla capitolazione del 2 settembre 1945.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/jp%5E.html',
+  },
+  {
+    entity_id: 'GER_WAR',
+    match_codes: ['GER_WAR', 'REICHSKRIEGSFLAGGE'],
+    common_name: 'Wehrmacht / Kriegsmarine (Reichskriegsflagge)',
+    historical_name: 'Reichskriegsflagge (1938 – 8 Maggio 1945)',
+    valid_from: '1938-05-01',
+    valid_to: '1945-05-08',
+    flag_status: 'official',
+    flag_category: 'state_war',
+    file_name: 'War_Ensign_of_Germany_(1938–1945).svg',
+    wikidata_item_id: 'Q155489',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera di guerra delle Forze Armate tedesche (Wehrmacht / Kriegsmarine) nel disegno definitivo adottato nel 1938 fino alla resa dell'8 maggio 1945.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/de1935w.html',
+  },
+  {
+    entity_id: 'UKR_SSR_1937',
+    match_codes: ['UKR_SSR_1937'],
+    common_name: 'RSS Ucraina (1929/1937–1949)',
+    historical_name: 'Repubblica Socialista Sovietica Ucraina (URSS — Costituzione 1929/1937 – 20 Nov 1949)',
+    valid_from: '1929-05-15',
+    valid_to: '1949-11-20',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Ukrainian_Soviet_Socialist_Republic_(1937–1949).svg',
+    wikidata_item_id: 'Q133356',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera rossa con falce, martello e sigla dorata УРСР della RSS Ucraina fino al decreto del 21 novembre 1949 (membro ONU dal 1945).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-ua-h.html',
+  },
+  {
+    entity_id: 'UKR_SSR_1949',
+    match_codes: ['UKR_SSR_1949'],
+    common_name: 'RSS Ucraina (1949–1991)',
+    historical_name: 'Repubblica Socialista Sovietica Ucraina (URSS — Decreto 21 Nov 1949)',
+    valid_from: '1949-11-21',
+    valid_to: '1991-09-04',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Ukrainian_Soviet_Socialist_Republic.svg',
+    wikidata_item_id: 'Q133356',
+    license: 'Public Domain',
+    historical_rationale: "Nuova bandiera della RSS Ucraina con fascia inferiore azzurra (prima delle repubbliche sovietiche a introdurre le bande cromatiche postbelliche, 21 novembre 1949).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-ua.html',
+  },
+  {
+    entity_id: 'BLR_SSR_1937',
+    match_codes: ['BLR_SSR_1937'],
+    common_name: 'RSS Bielorussa (1927/1937–1951)',
+    historical_name: 'Repubblica Socialista Sovietica Bielorussa (URSS — Costituzione 1927/1937 – 24 Dic 1951)',
+    valid_from: '1927-04-11',
+    valid_to: '1951-12-24',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Byelorussian_Soviet_Socialist_Republic_(1937–1951).svg',
+    wikidata_item_id: 'Q2895',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera della RSS Bielorussa con sigla БССР fino al decreto del 25 dicembre 1951 (membro ONU dal 1945).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-by-h.html',
+  },
+  {
+    entity_id: 'BLR_SSR_1951',
+    match_codes: ['BLR_SSR_1951'],
+    common_name: 'RSS Bielorussa (1951–1991)',
+    historical_name: 'Repubblica Socialista Sovietica Bielorussa (URSS — Decreto 25 Dic 1951)',
+    valid_from: '1951-12-25',
+    valid_to: '1991-09-19',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Byelorussian_Soviet_Socialist_Republic.svg',
+    wikidata_item_id: 'Q2895',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera della RSS Bielorussa con banda verde inferiore e ornamento tradizionale bielorusso rosso-bianco all'asta (25 dicembre 1951).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-by.html',
+  },
+  {
+    entity_id: 'RUS_SFSR_1937',
+    match_codes: ['RUS_SFSR_1937'],
+    common_name: 'RSFS Russa (1925/1937–1954)',
+    historical_name: 'Repubblica Socialista Federativa Sovietica Russa (URSS — 1925/1937–8 Gen 1954)',
+    valid_from: '1925-05-11',
+    valid_to: '1954-01-08',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Russian_Soviet_Federative_Socialist_Republic_(1937–1954).svg',
+    wikidata_item_id: 'Q2184',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera della RSFS Russa con sigla dorata РСФСР nel cantone fino al decreto del 9 gennaio 1954.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-ru-h.html',
+  },
+  {
+    entity_id: 'RUS_SFSR_1954',
+    match_codes: ['RUS_SFSR_1954'],
+    common_name: 'RSFS Russa (1954–1991)',
+    historical_name: 'Repubblica Socialista Federativa Sovietica Russa (URSS — Decreto 9 Gen 1954)',
+    valid_from: '1954-01-09',
+    valid_to: '1991-11-01',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Russian_Soviet_Federative_Socialist_Republic.svg',
+    wikidata_item_id: 'Q2184',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera della RSFS Russa con striscia verticale azzurra all'asta (1/8 della larghezza), adottata il 9 gennaio 1954.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-ru.html',
+  },
+  {
+    entity_id: 'KFSSR_1940',
+    match_codes: ['KFSSR_1940'],
+    common_name: 'RSS Carelo-Finlandese (1940–1953)',
+    historical_name: 'Repubblica Socialista Sovietica Carelo-Finlandese (URSS — 31 Mar 1940 – 12 Mar 1953)',
+    valid_from: '1940-03-31',
+    valid_to: '1953-03-12',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Karelo-Finnish_Soviet_Socialist_Republic_(1940–1953).svg',
+    wikidata_item_id: 'Q192180',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera con doppia iscrizione finlandese-russa della RSS Carelo-Finlandese istituita il 31 marzo 1940 dopo la Guerra d'Inverno.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-kf.html',
+  },
+  {
+    entity_id: 'KFSSR_1953',
+    match_codes: ['KFSSR_1953'],
+    common_name: 'RSS Carelo-Finlandese (1953–1956)',
+    historical_name: 'Repubblica Socialista Sovietica Carelo-Finlandese (URSS — 13 Mar 1953 – 16 Lug 1956)',
+    valid_from: '1953-03-13',
+    valid_to: '1956-07-16',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Karelo-Finnish_Soviet_Socialist_Republic_(1953–1956).svg',
+    wikidata_item_id: 'Q192180',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera con fasce azzurra e verde della RSS Carelo-Finlandese fino al declassamento a RSSA della RSFSR il 16 luglio 1956.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-kf.html',
+  },
+  {
+    entity_id: 'GEO_SSR_1937',
+    match_codes: ['GEO_SSR_1937'],
+    common_name: 'RSS Georgiana (1937–1951)',
+    historical_name: 'Repubblica Socialista Sovietica Georgiana (URSS — 1937–10 Apr 1951)',
+    valid_from: '1937-02-13',
+    valid_to: '1951-04-10',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Georgian_Soviet_Socialist_Republic_(1937–1951).svg',
+    wikidata_item_id: 'Q130229',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera con scritta georgiana dorata della RSS Georgiana fino al decreto dell'11 aprile 1951.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-ge.html',
+  },
+  {
+    entity_id: 'GEO_SSR_1951',
+    match_codes: ['GEO_SSR_1951'],
+    common_name: 'RSS Georgiana (1951–1990)',
+    historical_name: 'Repubblica Socialista Sovietica Georgiana (URSS — 11 Apr 1951 – 1990)',
+    valid_from: '1951-04-11',
+    valid_to: '1990-11-14',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Georgian_Soviet_Socialist_Republic.svg',
+    wikidata_item_id: 'Q130229',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera della RSS Georgiana con sole azzurro raggiante nel cantone e fascia azzurra orizzontale (11 aprile 1951).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-ge.html',
+  },
+  {
+    entity_id: 'KAZ_SSR_1940',
+    match_codes: ['KAZ_SSR_1940'],
+    common_name: 'RSS Kazaka (1940–1953)',
+    historical_name: 'Repubblica Socialista Sovietica Kazaka (URSS — 1940–23 Gen 1953)',
+    valid_from: '1940-11-10',
+    valid_to: '1953-01-23',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Kazakh_Soviet_Socialist_Republic_(1940–1953).svg',
+    wikidata_item_id: 'Q168811',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera con iscrizione cirillica bilingue della RSS Kazaka fino al 24 gennaio 1953.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-kz.html',
+  },
+  {
+    entity_id: 'KAZ_SSR_1953',
+    match_codes: ['KAZ_SSR_1953'],
+    common_name: 'RSS Kazaka (1953–1991)',
+    historical_name: 'Repubblica Socialista Sovietica Kazaka (URSS — 24 Gen 1953 – 1991)',
+    valid_from: '1953-01-24',
+    valid_to: '1991-12-16',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Kazakh_Soviet_Socialist_Republic.svg',
+    wikidata_item_id: 'Q168811',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera della RSS Kazaka con fascia azzurra inferiore adottata il 24 gennaio 1953.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-kz.html',
+  },
+  {
+    entity_id: 'MDA_SSR_1941',
+    match_codes: ['MDA_SSR_1941'],
+    common_name: 'RSS Moldava (1940/1941–1952)',
+    historical_name: 'Repubblica Socialista Sovietica Moldava (URSS — Annessione Giu/Ago 1940 · Bandiera 1941–1952)',
+    valid_from: '1940-06-28',
+    valid_to: '1952-01-30',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Moldavian_Soviet_Socialist_Republic_(1941–1952).svg',
+    wikidata_item_id: 'Q170895',
+    license: 'Public Domain',
+    historical_rationale: "Insegna rossa della RSS Moldava con sigla РССМ formalizzata il 10 febbraio 1941 dopo l'occupazione della Bessarabia (28 giugno 1940) e l'istituzione della RSSM (2 agosto 1940), in vigore fino al 31 gennaio 1952.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-md.html',
+  },
+  {
+    entity_id: 'MDA_SSR_1952',
+    match_codes: ['MDA_SSR_1952'],
+    common_name: 'RSS Moldava (1952–1990)',
+    historical_name: 'Repubblica Socialista Sovietica Moldava (URSS — 31 Gen 1952 – 1990)',
+    valid_from: '1952-01-31',
+    valid_to: '1990-04-27',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Moldavian_Soviet_Socialist_Republic.svg',
+    wikidata_item_id: 'Q170895',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera della RSS Moldava con fascia verde centrale su campo rosso adottata il 31 gennaio 1952.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-md.html',
+  },
+  {
+    entity_id: 'EST_SSR_1940',
+    match_codes: ['EST_SSR_1940'],
+    common_name: 'RSS Estone (1940–1953)',
+    historical_name: 'Repubblica Socialista Sovietica Estone (URSS — Giu/Ago 1940 – 5 Feb 1953)',
+    valid_from: '1940-06-21',
+    valid_to: '1953-02-05',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Estonian_Soviet_Socialist_Republic_(1940–1953).svg',
+    wikidata_item_id: 'Q130280',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera della RSS Estone con sigla ENSV (adottata nell'autunno 1940 dopo l'occupazione sovietica del giugno 1940 e l'annessione del 6 agosto 1940) fino al 6 febbraio 1953.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-ee.html',
+  },
+  {
+    entity_id: 'EST_SSR_1953',
+    match_codes: ['EST_SSR_1953'],
+    common_name: 'RSS Estone (1953–1990)',
+    historical_name: 'Repubblica Socialista Sovietica Estone (URSS — 6 Feb 1953 – 1990)',
+    valid_from: '1953-02-06',
+    valid_to: '1990-05-08',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Estonian_Soviet_Socialist_Republic.svg',
+    wikidata_item_id: 'Q130280',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera della RSS Estone con onde marine blu e bianche adottata il 6 febbraio 1953.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-ee.html',
+  },
+  {
+    entity_id: 'LVA_SSR_1940',
+    match_codes: ['LVA_SSR_1940'],
+    common_name: 'RSS Lettone (1940–1953)',
+    historical_name: 'Repubblica Socialista Sovietica Lettone (URSS — Giu/Ago 1940 – 16 Gen 1953)',
+    valid_from: '1940-06-21',
+    valid_to: '1953-01-16',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Latvian_Soviet_Socialist_Republic_(1940–1953).svg',
+    wikidata_item_id: 'Q192184',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera della RSS Lettone con sigla LPSR (formalizzata il 25 agosto 1940 dopo l'occupazione di giugno e l'annessione del 5 agosto 1940) fino al 17 gennaio 1953.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-lv.html',
+  },
+  {
+    entity_id: 'LVA_SSR_1953',
+    match_codes: ['LVA_SSR_1953'],
+    common_name: 'RSS Lettone (1953–1990)',
+    historical_name: 'Repubblica Socialista Sovietica Lettone (URSS — 17 Gen 1953 – 1990)',
+    valid_from: '1953-01-17',
+    valid_to: '1990-02-27',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Latvian_Soviet_Socialist_Republic.svg',
+    wikidata_item_id: 'Q192184',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera della RSS Lettone con onde del Mar Baltico adottata il 17 gennaio 1953.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-lv.html',
+  },
+  {
+    entity_id: 'LTU_SSR_1940',
+    match_codes: ['LTU_SSR_1940'],
+    common_name: 'RSS Lituana (1940–1953)',
+    historical_name: 'Repubblica Socialista Sovietica Lituana (URSS — Giu/Ago 1940 – 14 Lug 1953)',
+    valid_from: '1940-06-21',
+    valid_to: '1953-07-14',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Lithuanian_Soviet_Socialist_Republic_(1940–1953).svg',
+    wikidata_item_id: 'Q173761',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera della RSS Lituana con sigla LIETUVOS TSR (formalizzata il 27 settembre 1940 dopo l'occupazione di giugno e l'annessione del 3 agosto 1940) fino al 15 luglio 1953.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-lt.html',
+  },
+  {
+    entity_id: 'LTU_SSR_1953',
+    match_codes: ['LTU_SSR_1953'],
+    common_name: 'RSS Lituana (1953–1988)',
+    historical_name: 'Repubblica Socialista Sovietica Lituana (URSS — 15 Lug 1953 – 1988)',
+    valid_from: '1953-07-15',
+    valid_to: '1988-11-18',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Lithuanian_Soviet_Socialist_Republic.svg',
+    wikidata_item_id: 'Q173761',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera della RSS Lituana con fasce bianca e verde inferiori adottata il 15 luglio 1953.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-lt.html',
+  },
+  // URSS — ZSFSR (fino al 5 Dic 1936), Caucaso (Armenia, Azerbaigian), Asia Centrale (Uzbekistan, Turkmenistan, Tagikistan, Kirghizistan) & Kazakistan 1937–1940
+  {
+    entity_id: 'TSFSR_1922',
+    match_codes: ['TSFSR_1922', 'ZSFSR'],
+    common_name: 'RSFS Transcaucasica (1922–1936)',
+    historical_name: 'Repubblica Socialista Federativa Sovietica Transcaucasica (URSS — 13 Dic 1922 – 5 Dic 1936)',
+    valid_from: '1922-12-13',
+    valid_to: '1936-12-05',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Transcaucasian_SFSR.svg',
+    wikidata_item_id: 'Q545205',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera costituzionale della RSFS Transcaucasica (Georgia, Armenia e Azerbaigian riunite fino allo scioglimento con la Costituzione Staliniana del 5 dicembre 1936).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-tc.html',
+  },
+  {
+    entity_id: 'ARM_SSR_1937',
+    match_codes: ['ARM_SSR_1937'],
+    common_name: 'RSS Armena (1937–1940)',
+    historical_name: 'Repubblica Socialista Sovietica Armena (URSS — 23 Mar 1937 – 5 Set 1940)',
+    valid_from: '1937-03-23',
+    valid_to: '1940-09-05',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Armenian_Soviet_Socialist_Republic_(1936–1940).svg',
+    wikidata_item_id: 'Q132856',
+    license: 'Public Domain',
+    historical_rationale: 'Prima bandiera della RSS Armena dopo lo scioglimento della ZSFSR, con falce e martello e sigla armena dorata ХССР (HSSR).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-am.html',
+  },
+  {
+    entity_id: 'ARM_SSR_1940',
+    match_codes: ['ARM_SSR_1940'],
+    common_name: 'RSS Armena (1940–1952)',
+    historical_name: 'Repubblica Socialista Sovietica Armena (URSS — 6 Set 1940 – 16 Dic 1952)',
+    valid_from: '1940-09-06',
+    valid_to: '1952-12-16',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Armenian_Soviet_Socialist_Republic_(1940–1952).svg',
+    wikidata_item_id: 'Q132856',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera della RSS Armena adottata il 6 settembre 1940 con la nuova sigla armena ՀՍՍՌ (HSSR) sotto falce e martello.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-am.html',
+  },
+  {
+    entity_id: 'ARM_SSR_1952',
+    match_codes: ['ARM_SSR_1952'],
+    common_name: 'RSS Armena (1952–1990)',
+    historical_name: 'Repubblica Socialista Sovietica Armena (URSS — 17 Dic 1952 – 24 Ago 1990)',
+    valid_from: '1952-12-17',
+    valid_to: '1990-08-24',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Armenian_Soviet_Socialist_Republic_(1952–1990).svg',
+    wikidata_item_id: 'Q132856',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera postbellica della RSS Armena con fascia centrale blu reale adottata con decreto del 17 dicembre 1952.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-am.html',
+  },
+  {
+    entity_id: 'AZE_SSR_1937',
+    match_codes: ['AZE_SSR_1937'],
+    common_name: 'RSS Azera (1937–1940)',
+    historical_name: 'Repubblica Socialista Sovietica Azera (URSS — 14 Mar 1937 – 19 Mar 1940)',
+    valid_from: '1937-03-14',
+    valid_to: '1940-03-19',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Azerbaijan_Soviet_Socialist_Republic_(1937–1940).svg',
+    wikidata_item_id: 'Q131337',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera della RSS Azera con sigla AzSSR in alfabeto latino turco unificato (Costituzione del 14 marzo 1937).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-az.html',
+  },
+  {
+    entity_id: 'AZE_SSR_1940',
+    match_codes: ['AZE_SSR_1940'],
+    common_name: 'RSS Azera (1940–1952)',
+    historical_name: 'Repubblica Socialista Sovietica Azera (URSS — 20 Mar 1940 – 6 Ott 1952)',
+    valid_from: '1940-03-20',
+    valid_to: '1952-10-06',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Azerbaijan_Soviet_Socialist_Republic_(1940–1952).svg',
+    wikidata_item_id: 'Q131337',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera della RSS Azera adottata il 20 marzo 1940 con la sigla cirillica АзССР a seguito della cirillizzazione dell’azero.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-az.html',
+  },
+  {
+    entity_id: 'AZE_SSR_1952',
+    match_codes: ['AZE_SSR_1952'],
+    common_name: 'RSS Azera (1952–1991)',
+    historical_name: 'Repubblica Socialista Sovietica Azera (URSS — 7 Ott 1952 – 5 Feb 1991)',
+    valid_from: '1952-10-07',
+    valid_to: '1991-02-05',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Azerbaijan_Soviet_Socialist_Republic.svg',
+    wikidata_item_id: 'Q131337',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera della RSS Azera con fascia blu inferiore (1/4 dell’altezza) adottata il 7 ottobre 1952.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-az.html',
+  },
+  {
+    entity_id: 'UZB_SSR_1935',
+    match_codes: ['UZB_SSR_1935'],
+    common_name: 'RSS Uzbeka (1935–1937)',
+    historical_name: 'Repubblica Socialista Sovietica Uzbeka (URSS — 1935 – 13 Feb 1937)',
+    valid_from: '1935-01-01',
+    valid_to: '1937-02-13',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Uzbek_Soviet_Socialist_Republic_(1935–1937).svg',
+    wikidata_item_id: 'Q484578',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera della RSS Uzbeka in vigore al 1° gennaio 1936 con sigla latina dorata OzSSR.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-uz.html',
+  },
+  {
+    entity_id: 'UZB_SSR_1937',
+    match_codes: ['UZB_SSR_1937'],
+    common_name: 'RSS Uzbeka (1937–1941)',
+    historical_name: 'Repubblica Socialista Sovietica Uzbeka (URSS — 14 Feb 1937 – 15 Gen 1941)',
+    valid_from: '1937-02-14',
+    valid_to: '1941-01-15',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Uzbek_Soviet_Socialist_Republic_(1937–1941).svg',
+    wikidata_item_id: 'Q484578',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera costituzionale della RSS Uzbeka (14 febbraio 1937) con doppia scritta in caratteri latini uzbechi e cirillici russi.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-uz.html',
+  },
+  {
+    entity_id: 'UZB_SSR_1941',
+    match_codes: ['UZB_SSR_1941'],
+    common_name: 'RSS Uzbeka (1941–1952)',
+    historical_name: 'Repubblica Socialista Sovietica Uzbeka (URSS — 16 Gen 1941 – 28 Ago 1952)',
+    valid_from: '1941-01-16',
+    valid_to: '1952-08-28',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Uzbek_Soviet_Socialist_Republic_(1941–1952).svg',
+    wikidata_item_id: 'Q484578',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera della RSS Uzbeka adottata il 16 gennaio 1941 con doppia iscrizione cirillica ЎзССР / УзССР.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-uz.html',
+  },
+  {
+    entity_id: 'UZB_SSR_1952',
+    match_codes: ['UZB_SSR_1952'],
+    common_name: 'RSS Uzbeka (1952–1991)',
+    historical_name: 'Repubblica Socialista Sovietica Uzbeka (URSS — 29 Ago 1952 – 18 Nov 1991)',
+    valid_from: '1952-08-29',
+    valid_to: '1991-11-18',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Uzbek_Soviet_Socialist_Republic_(1952–1991).svg',
+    wikidata_item_id: 'Q484578',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera della RSS Uzbeka con fascia centrale azzurra bordata di bianco adottata con decreto del 29 agosto 1952.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-uz.html',
+  },
+  {
+    entity_id: 'TKM_SSR_1926',
+    match_codes: ['TKM_SSR_1926'],
+    common_name: 'RSS Turkmena (1926–1937)',
+    historical_name: 'Repubblica Socialista Sovietica Turkmena (URSS — 6 Ott 1926 – 1 Mar 1937)',
+    valid_from: '1926-10-06',
+    valid_to: '1937-03-01',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Turkmen_Soviet_Socialist_Republic_(1926-1937).svg',
+    wikidata_item_id: 'Q199707',
+    license: 'Public Domain',
+    historical_rationale: 'Prima bandiera statale della RSS Turkmena con falce e martello e stella rossa orlata d’oro (art. 83 Costituzione 1926).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-tm.html',
+  },
+  {
+    entity_id: 'TKM_SSR_1937',
+    match_codes: ['TKM_SSR_1937'],
+    common_name: 'RSS Turkmena (1937–1940)',
+    historical_name: 'Repubblica Socialista Sovietica Turkmena (URSS — 2 Mar 1937 – 18 Lug 1940)',
+    valid_from: '1937-03-02',
+    valid_to: '1940-07-18',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Turkmen_Soviet_Socialist_Republic_(1937–1940).svg',
+    wikidata_item_id: 'Q199707',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera della RSS Turkmena con sigla latina T.S.S.R. (Costituzione del 2 marzo 1937).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-tm.html',
+  },
+  {
+    entity_id: 'TKM_SSR_1940',
+    match_codes: ['TKM_SSR_1940'],
+    common_name: 'RSS Turkmena (1940–1953)',
+    historical_name: 'Repubblica Socialista Sovietica Turkmena (URSS — 19 Lug 1940 – 31 Lug 1953)',
+    valid_from: '1940-07-19',
+    valid_to: '1953-07-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Turkmen_Soviet_Socialist_Republic_(1940–1953).svg',
+    wikidata_item_id: 'Q199707',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera della RSS Turkmena con sigla cirillica ТССР adottata il 19 luglio 1940 dopo il passaggio al cirillico.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-tm.html',
+  },
+  {
+    entity_id: 'TKM_SSR_1953',
+    match_codes: ['TKM_SSR_1953'],
+    common_name: 'RSS Turkmena (1953–1974)',
+    historical_name: 'Repubblica Socialista Sovietica Turkmena (URSS — 1 Ago 1953 – 22 Set 1974)',
+    valid_from: '1953-08-01',
+    valid_to: '1974-09-22',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Turkmen_Soviet_Socialist_Republic_(1953–1974).svg',
+    wikidata_item_id: 'Q199707',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera postbellica della RSS Turkmena con doppia fascia azzurra orizzontale adottata il 1° agosto 1953.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-tm.html',
+  },
+  {
+    entity_id: 'TJK_SSR_1935',
+    match_codes: ['TJK_SSR_1935'],
+    common_name: 'RSS Tagika (1935–1936)',
+    historical_name: 'Repubblica Socialista Sovietica Tagika (URSS — 4 Lug 1935 – 25 Mag 1936)',
+    valid_from: '1935-07-04',
+    valid_to: '1936-05-25',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Tajik_Soviet_Socialist_Republic_(1935–1936).svg',
+    wikidata_item_id: 'Q199711',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera della RSS Tagika in vigore nel gennaio 1936 con iscrizione latina ÇSS Tocikiston.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-tj.html',
+  },
+  {
+    entity_id: 'TJK_SSR_1938',
+    match_codes: ['TJK_SSR_1938'],
+    common_name: 'RSS Tagika (1938–1940)',
+    historical_name: 'Repubblica Socialista Sovietica Tagika (URSS — 1938 – 27 Set 1940)',
+    valid_from: '1938-01-01',
+    valid_to: '1940-09-27',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Tajik_Soviet_Socialist_Republic_(1938–1940).svg',
+    wikidata_item_id: 'Q199711',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera bilingue della RSS Tagika con iscrizione latina RSS Tocikiston e cirillica Таджикская ССР.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-tj.html',
+  },
+  {
+    entity_id: 'TJK_SSR_1940',
+    match_codes: ['TJK_SSR_1940'],
+    common_name: 'RSS Tagika (1940–1953)',
+    historical_name: 'Repubblica Socialista Sovietica Tagika (URSS — 28 Set 1940 – 19 Mar 1953)',
+    valid_from: '1940-09-28',
+    valid_to: '1953-03-19',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Tajik_Soviet_Socialist_Republic_(1940–1953).svg',
+    wikidata_item_id: 'Q199711',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera della RSS Tagika adottata il 28 settembre 1940 con doppia iscrizione cirillica РСС Тоҷикистон / Таджикская ССР.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-tj.html',
+  },
+  {
+    entity_id: 'TJK_SSR_1953',
+    match_codes: ['TJK_SSR_1953'],
+    common_name: 'RSS Tagika (1953–1991)',
+    historical_name: 'Repubblica Socialista Sovietica Tagika (URSS — 20 Mar 1953 – 24 Nov 1992)',
+    valid_from: '1953-03-20',
+    valid_to: '1992-11-24',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Tajik_Soviet_Socialist_Republic_(1953–1991),_Flag_of_Tajikistan_(1991–1992).svg',
+    wikidata_item_id: 'Q199711',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera della RSS Tagika con bande orizzontali bianca e verde adottata il 20 marzo 1953.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-tj.html',
+  },
+  {
+    entity_id: 'KGZ_SSR_1937',
+    match_codes: ['KGZ_SSR_1937'],
+    common_name: 'RSS Kirghisa (1937–1940)',
+    historical_name: 'Repubblica Socialista Sovietica Kirghisa (URSS — 23 Mar 1937 – 31 Ago 1940)',
+    valid_from: '1937-03-23',
+    valid_to: '1940-08-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Kirghiz_Soviet_Socialist_Republic_(1936–1940).svg',
+    wikidata_item_id: 'Q130272',
+    license: 'Public Domain',
+    historical_rationale: 'Prima bandiera della RSS Kirghisa (elevata da RASS nella RSFSR il 5 dicembre 1936) con sigla latina kirghisa Qьrƣьz SSR e russa Киргизская ССР.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-kg.html',
+  },
+  {
+    entity_id: 'KGZ_SSR_1940',
+    match_codes: ['KGZ_SSR_1940'],
+    common_name: 'RSS Kirghisa (1940–1952)',
+    historical_name: 'Repubblica Socialista Sovietica Kirghisa (URSS — Set 1940 – 21 Dic 1952)',
+    valid_from: '1940-09-01',
+    valid_to: '1952-12-21',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Kirghiz_Soviet_Socialist_Republic_(1940–1952).svg',
+    wikidata_item_id: 'Q130272',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera della RSS Kirghisa aggiornata in caratteri cirillici КЫРГЫЗ ССР / КИРГИЗСКАЯ ССР dal settembre 1940 fino al dicembre 1952.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-kg.html',
+  },
+  {
+    entity_id: 'KGZ_SSR_1952',
+    match_codes: ['KGZ_SSR_1952'],
+    common_name: 'RSS Kirghisa (1952–1991)',
+    historical_name: 'Repubblica Socialista Sovietica Kirghisa (URSS — 22 Dic 1952 – 3 Mar 1992)',
+    valid_from: '1952-12-22',
+    valid_to: '1992-03-03',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Kirghiz_Soviet_Socialist_Republic_(1952–1991);_Flag_of_Kyrgyzstan_(1991–1992).svg',
+    wikidata_item_id: 'Q130272',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera della RSS Kirghisa con fascia centrale blu navy attraversata da riga bianca adottata il 22 dicembre 1952.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-kg.html',
+  },
+  {
+    entity_id: 'KAZ_SSR_1937',
+    match_codes: ['KAZ_SSR_1937'],
+    common_name: 'RSS Kazaka (1937–1940)',
+    historical_name: 'Repubblica Socialista Sovietica Kazaka (URSS — 26 Mar 1937 – 9 Nov 1940)',
+    valid_from: '1937-03-26',
+    valid_to: '1940-11-09',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Kazakh_Soviet_Socialist_Republic_(1937–1940).svg',
+    wikidata_item_id: 'Q168811',
+    license: 'Public Domain',
+    historical_rationale: 'Prima bandiera della RSS Kazaka (elevata da RASS nella RSFSR il 5 dicembre 1936) con doppia sigla Qazaq SSR / Казахская ССР fino al 10 novembre 1940.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-kz.html',
+  },
+  // BALCANI — ALBANIA (1934–1944), CROAZIA BANOVINA & NDH (1939–1945), SERBIA NEDIĆ, MONTENEGRO & LUBIANA OZAK
+  {
+    entity_id: 'ALB_1934',
+    match_codes: ['ALB_1934'],
+    common_name: "Regno d'Albania (Re Zog I, 1934–1939)",
+    historical_name: 'Mbretëria Shqiptare (1934–7 Apr 1939)',
+    valid_from: '1934-06-28',
+    valid_to: '1939-04-06',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Albania_(1934–1939).svg',
+    wikidata_item_id: 'Q149334',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera del Regno d'Albania di Re Zog I con aquila bicipite nera ed Elmo di Skanderbeg.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/al_1928.html',
+  },
+  {
+    entity_id: 'ALB_1939',
+    match_codes: ['ALB_1939', 'ALB_1939_CIVIL'],
+    common_name: "Regno d'Albania in Unione Personale con l'Italia (1939–1943)",
+    historical_name: "Mbretëria Shqiptare — Unione Personale sotto Vittorio Emanuele III (1939–1943)",
+    valid_from: '1939-04-07',
+    valid_to: '1943-09-07',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Albania_(1939-1943;_crowned).svg',
+    wikidata_item_id: 'Q1075878',
+    license: 'Public Domain',
+    historical_rationale: "Invasione aprile 1939 & decreto reale del 28 settembre 1939: aquila bicipite albanese fiancheggiata dai fasci littori e dai nodi Savoia sotto l'Elmo di Skanderbeg.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/al_1939.html',
+  },
+  {
+    entity_id: 'ALB_1943',
+    match_codes: ['ALB_1943'],
+    common_name: "Regno d'Albania (Reggenza sotto Occupazione Tedesca, 1943–1944)",
+    historical_name: 'Mbretëria Shqiptare — Këshilli i Naltë i Regjencës (Set 1943 – Nov 1944)',
+    valid_from: '1943-09-08',
+    valid_to: '1944-11-28',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Albania_(1943–1944).svg',
+    wikidata_item_id: 'Q2397848',
+    license: 'Public Domain',
+    historical_rationale: "Con l'armistizio italiano del settembre 1943 e l'occupazione tedesca vengono aboliti i fasci littori e ripristinato il drappo 1:2 con aquila bicipite albanese fino alla liberazione del novembre 1944.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/al_1943.html',
+  },
+  {
+    entity_id: 'CRO_BANOVINA_1939',
+    match_codes: ['CRO_BANOVINA_1939'],
+    common_name: 'Banovina di Croazia (1939–1941)',
+    historical_name: 'Banovina Hrvatska — Kraljevina Jugoslavija (26 Ago 1939 – Apr 1941)',
+    valid_from: '1939-08-26',
+    valid_to: '1941-04-05',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Banate_of_Croatia_(1939-1941).svg',
+    wikidata_item_id: 'Q659029',
+    license: 'Public Domain',
+    historical_rationale: 'Entità autonoma creata con l\'Accordo Cvetković-Maček del 26 agosto 1939: tricolore croato caricato con lo scudo šahovnica a primo scacco rosso.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/hr_ban.html',
+  },
+  {
+    entity_id: 'CRO_WAR_1941',
+    match_codes: ['CRO', 'NDH', 'CRO_WAR_1941', 'CRO_STATE_2_3', 'CRO_CIVIL_1941'],
+    common_name: 'Stato Indipendente di Croazia — NDH (1941–1945)',
+    historical_name: 'Nezavisna Država Hrvatska — Ratna i Državna Zastava (1941–1945)',
+    valid_from: '1941-04-06',
+    valid_to: '1945-05-08',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'War_flag_of_Croatia_(1941–1945).svg',
+    wikidata_item_id: 'Q153126',
+    license: 'Public Domain',
+    historical_rationale: 'Legge statutaria sui simboli dell\'NDH (aprile 1941): bandiera di Stato (2:5 / 2:3), bandiera civile e insegna di guerra/marina (Ratna i Pomorska Zastava).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/hr_1941.html',
+  },
+  {
+    entity_id: 'SLO_1939',
+    match_codes: ['SLO', 'SVK_1939', 'SLOVAKIA_1939', 'FIRST_SLOVAK_REPUBLIC'],
+    common_name: 'Prima Repubblica Slovacca (1939–1945)',
+    historical_name: 'Slovenský štát / Slovenská republika (14 Mar 1939 – 8 Mag 1945)',
+    valid_from: '1939-03-14',
+    valid_to: '1945-05-08',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_First_Slovak_Republic_1939-1945.svg',
+    wikidata_item_id: 'Q154409',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore orizzontale bianco-blu-rosso (ufficializzato con Legge n. 151 del 23 giugno 1939) della Prima Repubblica Slovacca di Jozef Tiso, Stato satellite dell'Asse dalla dissoluzione della Cecoslovacchia (14 marzo 1939) fino alla capitolazione del maggio 1945.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/sk-1939.html',
+  },
+  {
+    entity_id: 'SER_1941',
+    match_codes: ['SER_1941'],
+    common_name: 'Serbia — Governo di Salvezza Nazionale (1941–1944)',
+    historical_name: 'Vlada Nacionalnog Spasa (Milan Nedić — 29 Ago 1941 – Ott 1944)',
+    valid_from: '1941-08-29',
+    valid_to: '1944-10-20',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Government_of_National_Salvation_(occupied_Yugoslavia).svg',
+    wikidata_item_id: 'Q703716',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera usata dall\'amministrazione collaborazionista del generale Milan Nedić sotto comando militare tedesco in Serbia fino alla liberazione di Belgrado (20 ottobre 1944).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/rs_1941.html',
+  },
+  {
+    entity_id: 'MNE_1941',
+    match_codes: ['MNE_1941'],
+    common_name: 'Montenegro — Governatorato Italiano & Occupazione Tedesca (1941–1944)',
+    historical_name: 'Governatorato del Montenegro / Militärverwaltung Montenegro (1941–1944)',
+    valid_from: '1941-04-06',
+    valid_to: '1944-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Montenegro_(1905–1918,_1941–1944).svg',
+    wikidata_item_id: 'Q749903',
+    license: 'Public Domain',
+    historical_rationale: 'Tricolore storico montenegrino rosso-blu-bianco riutilizzato in ambito territoriale sotto il Governatorato Italiano (1941–1943) e l\'occupazione tedesca (1943–1944).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/me_1941.html',
+  },
+  {
+    entity_id: 'SLO_LAIBACH_1943',
+    match_codes: ['SLO_LAIBACH_1943'],
+    common_name: 'Provincia di Lubiana — Provinz Laibach / Domobranci (1943–1945)',
+    historical_name: 'Operationszone Adriatisches Küstenland — Provinz Laibach (Set 1943 – Mag 1945)',
+    valid_from: '1943-09-08',
+    valid_to: '1945-05-08',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Slovene_Home_Guard.svg',
+    wikidata_item_id: 'Q699084',
+    license: 'Public Domain',
+    historical_rationale: 'Vessillo territoriale della Carniola/Guardia Civica Slovena reintrodotto nella Provincia di Lubiana integrata nell\'OZAK tedesca tra settembre 1943 e maggio 1945.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/si_1943.html',
+  },
+  {
+    entity_id: 'FMS_1895',
+    match_codes: ['FMS_1895'],
+    common_name: 'Federated Malay States (1895–1946)',
+    historical_name: 'Federated Malay States — Protettorato Britannico (Perak, Selangor, Negeri Sembilan, Pahang)',
+    valid_from: '1895-07-01',
+    valid_to: '1946-03-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Federated_Malay_States_(1895–1946).svg',
+    wikidata_item_id: 'Q1400264',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera federale a 4 fasce (bianco, rosso, giallo, nero) con tigre in salto, in vigore nei Federated Malay States dal 1895 fino allo scioglimento il 31 marzo 1946.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/my-fms.html',
+  },
+  {
+    entity_id: 'JOH_1871',
+    match_codes: ['JOH_1871'],
+    common_name: 'Sultanato di Johor (1871–1948)',
+    historical_name: 'Unfederated Malay States — Sultanate of Johor',
+    valid_from: '1871-01-01',
+    valid_to: '1965-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Johor.svg',
+    wikidata_item_id: 'Q1426630',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera statale del Sultanato di Johor (Stato Malese Non Federato sotto protettorato britannico nel 1936).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/my-jo.html',
+  },
+  {
+    entity_id: 'KED_1912',
+    match_codes: ['KED_1912'],
+    common_name: 'Sultanato di Kedah (1912–1948)',
+    historical_name: 'Unfederated Malay States — Sultanate of Kedah',
+    valid_from: '1912-01-01',
+    valid_to: '1965-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Kedah.svg',
+    wikidata_item_id: 'Q2118874',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera statale rossa con mezzaluna verde, scudo dorato e spighe di riso del Sultanato di Kedah (Unfederated Malay States).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/my-kd.html',
+  },
+  {
+    entity_id: 'KEL_1924',
+    match_codes: ['KEL_1924'],
+    common_name: 'Sultanato di Kelantan (1924–1948)',
+    historical_name: 'Unfederated Malay States — Sultanate of Kelantan',
+    valid_from: '1924-01-01',
+    valid_to: '1965-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Kelantan.svg',
+    wikidata_item_id: 'Q2586655',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera statale rossa con emblema bianco a mezzaluna, stella, lance e kris del Sultanato di Kelantan (dal 1924).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/my-kn.html',
+  },
+  {
+    entity_id: 'PER_1870',
+    match_codes: ['PER_1870'],
+    common_name: 'Regno di Perlis (1870–1948)',
+    historical_name: 'Unfederated Malay States — State of Perlis',
+    valid_from: '1870-01-01',
+    valid_to: '1965-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Perlis.svg',
+    wikidata_item_id: 'Q1859500',
+    license: 'Public Domain',
+    historical_rationale: 'Bicolore giallo-blu del Regno di Perlis (Unfederated Malay States sotto protettorato britannico).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/my-ps.html',
+  },
+  {
+    entity_id: 'TRG_1933',
+    match_codes: ['TRG_1933'],
+    common_name: 'Sultanato di Terengganu (1933–1947)',
+    historical_name: 'Unfederated Malay States — Sultanate of Terengganu (1933–1947)',
+    valid_from: '1933-01-01',
+    valid_to: '1947-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Terengganu_(1933_-_1947).svg',
+    wikidata_item_id: 'Q2595140',
+    license: 'Public Domain',
+    historical_rationale: 'Versione storica 1933–1947 della bandiera di Terengganu con bordo bianco attorno al campo nero caricato di mezzaluna e stella.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/my-tr.html',
+  },
+  {
+    entity_id: 'BRU_1906',
+    match_codes: ['BRU_1906'],
+    common_name: 'Sultanato del Brunei (1906–1959)',
+    historical_name: 'State of Brunei — Protettorato Britannico (1906–1959)',
+    valid_from: '1906-01-01',
+    valid_to: '1959-09-28',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Brunei_1906-1959.svg',
+    wikidata_item_id: 'Q103063',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera gialla con banda diagonale bianco-nera priva dello stemma rosso (introdotto il 29 settembre 1959).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bn_1906.html',
+  },
+  // REGISTRO VESSILLOLOGICO 1959 (Step 36 — 31 Dicembre 1959)
+  {
+    entity_id: 'USA_49_1959',
+    match_codes: ['USA', 'US', 'UNITED_STATES', 'AMERICA', 'USA_49_1959'],
+    common_name: "Stati Uniti d'America (49 Stelle)",
+    historical_name: 'United States of America (49-Star Flag · Ammissione Alaska 3 Gen 1959)',
+    valid_from: '1959-07-04',
+    valid_to: '1960-07-03',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_United_States_(1959–1960).svg',
+    wikidata_item_id: 'Q30',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera ufficiale statunitense a 49 stelle (7 file sfalsate da 7 stelle) entrata in vigore il 4 luglio 1959 a seguito dell'ammissione dell'Alaska come 49° Stato (3 gennaio 1959). Pur essendo stato promulgato il disegno a 50 stelle con l'Ordine Esecutivo 10834 del 21 agosto 1959 dopo l'ammissione delle Hawaii, la bandiera a 49 stelle restò legalmente ufficiale fino al 3 luglio 1960.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/us-1959.html',
+  },
+  {
+    entity_id: 'USA_50_1960',
+    match_codes: ['USA', 'US', 'UNITED_STATES', 'AMERICA', 'USA_50_1960'],
+    common_name: "Stati Uniti d'America (50 Stelle — EO 10834)",
+    historical_name: 'United States of America (50-Star Flag · Ordine Esecutivo 10834 del 21 Ago 1959, in vigore 4 Lug 1960)',
+    valid_from: '1960-07-04',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_United_States.svg',
+    wikidata_item_id: 'Q30',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera a 50 stelle (9 file alternate da 6 e 5 stelle) approvata con Executive Order 10834 del Presidente Eisenhower il 21 agosto 1959 all'ammissione delle Hawaii quale 50° Stato federato ed entrata ufficialmente in vigore il 4 luglio 1960.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/us.html',
+  },
+  {
+    entity_id: 'IRQ_1959',
+    match_codes: ['IRQ', 'IQ', 'IRAQ', 'IRAK', 'IRQ_1959'],
+    common_name: "Repubblica d'Iraq (Qasim 1959–1963)",
+    historical_name: "Al-Jumhūriyyah al-‘Irāqiyyah — Bandiera Repubblicana di Qasim (14 Luglio 1959 – 1963)",
+    valid_from: '1959-07-14',
+    valid_to: '1963-07-30',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Iraq_(1959–1963).svg',
+    wikidata_item_id: 'Q796',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore verticale nero-bianco-verde adottato il 14 luglio 1959 dal governo rivoluzionario di Abd al-Karim Qasim con al centro una stella rossa a otto punte (simbolo kurdo-arabo) e un disco giallo oro bordato di bianco; in vigore fino al golpe baathista del 1963.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/iq_1959.html',
+  },
+  {
+    entity_id: 'SGP_1946',
+    match_codes: ['SGP_1946'],
+    common_name: 'Colonia della Corona di Singapore (1946–1959)',
+    historical_name: 'Crown Colony of Singapore — Blue Ensign Coloniale (1° Apr 1946 – 2 Dic 1959)',
+    valid_from: '1946-04-01',
+    valid_to: '1959-12-02',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Singapore_(1946-1959).svg',
+    wikidata_item_id: 'Q334',
+    license: 'Public Domain',
+    historical_rationale: "Blue Ensign britannica separata dagli Straits Settlements il 1° aprile 1946 con stemma a corona singola sulla losanga rossa, in vigore fino al 2 dicembre 1959.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/sg_colon.html',
+  },
+  {
+    entity_id: 'SGP_1959',
+    match_codes: ['SGP_1959'],
+    common_name: 'Stato di Singapore (Majulah Singapura, 3 Dic 1959 – 8 Ago 1965)',
+    historical_name: 'State of Singapore — Bandiera Nazionale adottata il 3 Dicembre 1959',
+    valid_from: '1959-12-03',
+    valid_to: '1965-08-08',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Singapore.svg',
+    wikidata_item_id: 'Q334',
+    license: 'Public Domain',
+    historical_rationale: "Bicolore orizzontale rosso-bianco con mezzaluna e cinque stelle bianche nel cantone adottato il 3 dicembre 1959 dallo Stato autonomo di Singapore (Primo Ministro Lee Kuan Yew) in sostituzione della Blue Ensign coloniale.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/sg.html',
+  },
+  {
+    entity_id: 'SGP_1965',
+    match_codes: ['SGP_1965', 'SGP', 'SINGAPORE'],
+    common_name: 'Repubblica di Singapore',
+    historical_name: 'Republic of Singapore — Bandiera Sovrana (9 Agosto 1965)',
+    valid_from: '1965-08-09',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Singapore.svg',
+    wikidata_item_id: 'Q334',
+    license: 'Public Domain',
+    historical_rationale: "Con la separazione/espulsione dalla Federazione della Malaysia il 9 agosto 1965 (Proclamation of Singapore), lo stesso bicolore rosso-bianco del 1959 diviene ufficialmente la bandiera nazionale dello Stato sovrano indipendente di Singapore.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/sg.html',
+  },
+  {
+    entity_id: 'MLI_FED_1959',
+    match_codes: ['MLI_FED_1959', 'MLI', 'MALI'],
+    common_name: 'Federazione del Mali / Repubblica del Mali (1959–1° Mar 1961)',
+    historical_name: 'Fédération du Mali (1959) -> République du Mali con kanaga provvisorio fino al 1° Mar 1961',
+    valid_from: '1959-04-04',
+    valid_to: '1961-02-28',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Mali_(1959–1961).svg',
+    wikidata_item_id: 'Q624510',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore verticale verde-giallo-rosso con l'ideogramma nero della maschera Dogon kanaga adottato il 4 aprile 1959 e mantenuto provvisoriamente dalla Repubblica del Mali fino al 1° marzo 1961.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ml_fed.html',
+  },
+  {
+    entity_id: 'MRT_1959',
+    match_codes: ['MRT_1959', 'MRT', 'MAURITANIA'],
+    common_name: 'Repubblica Islamica di Mauritania (1959–2017)',
+    historical_name: 'République Islamique de Mauritanie (1° Apr 1959 · Indipendenza 28 Nov 1960)',
+    valid_from: '1959-04-01',
+    valid_to: '2017-08-15',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Mauritania_(1959–2017).svg',
+    wikidata_item_id: 'Q1025',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera verde con mezzaluna montante e stella a cinque punte giallo oro adottata il 1° aprile 1959 e mantenuta all'indipendenza del 28 novembre 1960.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/mr-1959.html',
+  },
+  {
+    entity_id: 'GAB_1959',
+    match_codes: ['GAB_1959'],
+    common_name: 'Repubblica Gabonese (1959–1960)',
+    historical_name: 'République Gabonaise — Tricolore Orizzontale con Cantone Francese (29 Giugno 1959 – 8 Agosto 1960)',
+    valid_from: '1959-06-29',
+    valid_to: '1960-08-08',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Gabon_(1959–1960).svg',
+    wikidata_item_id: 'Q1000',
+    license: 'Public Domain',
+    historical_rationale: "Prima bandiera della Repubblica Gabonese adottata il 29 giugno 1959 con striscia gialla centrale stretta (metà delle bande verde e blu) e il Tricolore Francese nel cantone superiore sinistro (rimosso solo il 9 agosto 1960).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ga_1959.html',
+  },
+  {
+    entity_id: 'TCD_1959',
+    match_codes: ['TCD_1959', 'TCD', 'CHAD', 'CIAD'],
+    common_name: 'Repubblica del Ciad (dal 6 Nov 1959)',
+    historical_name: 'République du Tchad (6 Nov 1959 · Indipendenza 11 Ago 1960)',
+    valid_from: '1959-11-06',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Chad.svg',
+    wikidata_item_id: 'Q657',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore verticale blu-giallo-rosso adottato dalla Repubblica del Ciad il 6 novembre 1959 e confermato all'indipendenza dell'11 agosto 1960.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/td.html',
+  },
+  {
+    entity_id: 'BEN_1959',
+    match_codes: ['BEN_1959', 'BEN', 'DAHOMEY', 'BENIN'],
+    common_name: 'Repubblica del Dahomey (1959–1975)',
+    historical_name: 'République du Dahomey (16 Nov 1959 · Indipendenza 1° Ago 1960)',
+    valid_from: '1959-11-16',
+    valid_to: '1975-11-30',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Benin.svg',
+    wikidata_item_id: 'Q962',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera verde-giallo-rosso adottata dalla Repubblica del Dahomey il 16 novembre 1959 e mantenuta all'indipendenza del 1° agosto 1960.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bj.html',
+  },
+  {
+    entity_id: 'NER_1959',
+    match_codes: ['NER_1959', 'NER', 'NIGER'],
+    common_name: 'Repubblica del Niger (dal 23 Nov 1959)',
+    historical_name: 'République du Niger (23 Nov 1959 · Indipendenza 3 Ago 1960)',
+    valid_from: '1959-11-23',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Niger.svg',
+    wikidata_item_id: 'Q1032',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore orizzontale arancione-bianco-verde con disco solare arancione centrale adottato il 23 novembre 1959 e confermato all'indipendenza del 3 agosto 1960.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ne.html',
+  },
+  {
+    entity_id: 'CIV_1959',
+    match_codes: ['CIV_1959', 'CIV', 'IVORY_COAST'],
+    common_name: "Repubblica della Costa d'Avorio (dal 3 Dic 1959)",
+    historical_name: "République de Côte d'Ivoire (3 Dic 1959 · Indipendenza 7 Ago 1960)",
+    valid_from: '1959-12-03',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: "Flag_of_Côte_d'Ivoire.svg",
+    wikidata_item_id: 'Q1008',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore verticale arancione-bianco-verde adottato il 3 dicembre 1959 e confermato all'indipendenza del 7 agosto 1960.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ci.html',
+  },
+  {
+    entity_id: 'HVO_1959',
+    match_codes: ['HVO_1959', 'HVO', 'UPPER_VOLTA'],
+    common_name: "Repubblica dell'Alto Volta (1959–1984)",
+    historical_name: 'République de Haute-Volta (9 Dic 1959 · Indipendenza 5 Ago 1960)',
+    valid_from: '1959-12-09',
+    valid_to: '1984-08-03',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Upper_Volta.svg',
+    wikidata_item_id: 'Q797422',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore orizzontale nero-bianco-rosso adottato il 9 dicembre 1959 e mantenuto all'indipendenza del 5 agosto 1960.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bf_hv.html',
+  },
+  {
+    entity_id: 'UK_WALES_1959',
+    match_codes: ['UK_WALES_1959'],
+    common_name: 'Galles (dal 23 Feb 1959)',
+    historical_name: 'Galles (Nazione Costitutiva del Regno Unito) — Y Ddraig Goch Moderno (dal 23 Febbraio 1959)',
+    valid_from: '1959-02-23',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Wales.svg',
+    wikidata_item_id: 'Q165756',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera attuale del Galles con il Drago Rosso su campo partito bianco-verde promulgata dalla Regina Elisabetta II il 23 febbraio 1959 in sostituzione dello stendardo reale aumentato del 1953.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gb-wales.html',
+  },
+  {
+    entity_id: 'BRU_1959',
+    match_codes: ['BRU_1959'],
+    common_name: 'Sultanato del Brunei (dal 29 Set 1959)',
+    historical_name: 'State of Brunei — Protettorato Britannico & Costituzione del 29 Settembre 1959',
+    valid_from: '1959-09-29',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Brunei.svg',
+    wikidata_item_id: 'Q103063',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera del Sultanato del Brunei con l'emblema di Stato rosso (mezzaluna, parasole reale, ali, mani e iscrizione araba) aggiunta con la Costituzione del 29 settembre 1959.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bn.html',
+  },
+  {
+    entity_id: 'TIB_PRC_1959',
+    match_codes: ['TIB', 'TIBET'],
+    common_name: 'Xizang / Tibet (Amministrazione Diretta RPC, post-28 Mar 1959)',
+    historical_name: 'Xizang / Tibet — Scioglimento del Kashag (28 Marzo 1959 · Sola Bandiera RPC)',
+    valid_from: '1959-03-29',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: "Flag_of_the_People's_Republic_of_China.svg",
+    wikidata_item_id: 'Q148',
+    license: 'Public Domain',
+    historical_rationale: "Con l'ordinanza del Consiglio di Stato della RPC del 28 marzo 1959 dopo la Rivolta di Lhasa e la fuga del XIV Dalai Lama, il governo locale del Kashag viene abolito e con esso ogni uso ufficiale della Bandiera del Leone delle Nevi.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cn-51.html',
+  },
+  // REGISTRO VESSILLOLOGICO 1960 ("L'ANNO DELL'AFRICA", CIPRO, CONGO, KATANGA, SUD KASAI — Step 37 · 31 Dicembre 1960)
+  {
+    entity_id: 'CYP_1960',
+    match_codes: ['CYP', 'CYP_1960', 'CYPRUS', 'CIPRO'],
+    common_name: 'Repubblica di Cipro (1960–2006)',
+    historical_name: 'Republic of Cyprus — Disegno Originale di İsmet Güney (16 Agosto 1960 – 2006)',
+    valid_from: '1960-08-16',
+    valid_to: '2006-08-19',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Cyprus_(1960–2006).svg',
+    wikidata_item_id: 'Q229',
+    license: 'Public Domain',
+    historical_rationale: "Campo bianco con la sagoma giallo rame (#D57800) dell'isola di Cipro sopra due rami d'ulivo verdi incrociati (#4E5B31), adottata all'indipendenza del 16 agosto 1960.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cy.html',
+  },
+  {
+    entity_id: 'SOM_1960',
+    match_codes: ['SOM', 'SOM_1960', 'SOMALIA'],
+    common_name: 'Repubblica Somala (dal 1° Lug 1960)',
+    historical_name: 'Jamhuuriyadda Soomaaliyeed — Unificazione Somaliland & AFIS (1° Luglio 1960)',
+    valid_from: '1960-07-01',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Somalia.svg',
+    wikidata_item_id: 'Q1045',
+    license: 'Public Domain',
+    historical_rationale: "Campo azzurro cielo (#4189DD) con stella bianca a cinque punte centrale (simbolo delle cinque terre somale), issata a Mogadiscio all'unificazione del 1° luglio 1960.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/so.html',
+  },
+  {
+    entity_id: 'COD_1960',
+    match_codes: ['COD', 'COD_1960', 'CON_STA', 'CONGO_LEOPOLDVILLE'],
+    common_name: 'Repubblica del Congo — Léopoldville (1960–Giu 1964)',
+    historical_name: 'République du Congo (Congo-Léopoldville & Governo Stanleyville — 30 Giugno 1960 – 30 Giugno 1964)',
+    valid_from: '1960-06-30',
+    valid_to: '1964-06-30',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Republic_of_the_Congo_(Léopoldville)_(1960–1963).svg',
+    wikidata_item_id: 'Q974',
+    license: 'Public Domain',
+    historical_rationale: "Campo blu oltremare (#007FFF) con grande stella gialla centrale e colonna verticale di sei stelle gialle all'asta rappresentanti le sei province all'indipendenza del 30 giugno 1960.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cd_1960.html',
+  },
+  {
+    entity_id: 'KAT_1960',
+    match_codes: ['KAT', 'KAT_1960', 'KATANGA'],
+    common_name: 'Stato del Katanga (1960–1963)',
+    historical_name: 'État du Katanga — Secessione di Moïse Tshombe (11 Luglio 1960 – 21 Gennaio 1963)',
+    valid_from: '1960-07-11',
+    valid_to: '1963-01-21',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Katanga.svg',
+    wikidata_item_id: 'Q752766',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera secessionista disegnata da Louis Dressen con banda diagonale bianca caricata di tre croci handa rosse su campo rosso e verde, adottata dopo la secessione del Katanga dell'11 luglio 1960.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cd-kat.html',
+  },
+  {
+    entity_id: 'SKAS_1960',
+    match_codes: ['SKAS', 'SKAS_1960', 'SOUTH_KASAI', 'SUD_KASAI'],
+    common_name: 'Stato Minerario del Sud Kasai (1960–1961)',
+    historical_name: 'État minier du Sud-Kasaï — Secessione di Albert Kalonji (8 Agosto 1960 – 30 Dicembre 1961)',
+    valid_from: '1960-08-08',
+    valid_to: '1961-12-30',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_South_Kasai.svg',
+    wikidata_item_id: 'Q914203',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera secessionista dello Stato Minerario del Sud Kasai proclamato da Albert Kalonji l'8 agosto 1960 a Élisabethville con capitale a Bakwanga.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cd-skas.html',
+  },
+  {
+    entity_id: 'NGA_1960',
+    match_codes: ['NGA', 'NGA_1960', 'NIGERIA'],
+    common_name: 'Federazione della Nigeria (dal 1° Ott 1960)',
+    historical_name: 'Federation of Nigeria — Indipendenza nel Commonwealth (1° Ottobre 1960)',
+    valid_from: '1960-10-01',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Nigeria.svg',
+    wikidata_item_id: 'Q1033',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore verticale verde-bianco-verde 1:2 disegnato da Michael Taiwo Akinkunmi e innalzato a Lagos alla proclamazione dell'indipendenza del 1° ottobre 1960.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ng.html',
+  },
+  {
+    entity_id: 'TOG_1960',
+    match_codes: ['TOG', 'TOG_1960', 'TOGO'],
+    common_name: 'Repubblica Togolese (dal 27 Apr 1960)',
+    historical_name: 'République Togolaise — Indipendenza (27 Aprile 1960)',
+    valid_from: '1960-04-27',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Togo.svg',
+    wikidata_item_id: 'Q945',
+    license: 'Public Domain',
+    historical_rationale: "Cinque strisce verdi e gialle in sezione aurea con cantone rosso e stella bianca adottate il 27 aprile 1960 alla cessazione dell'amministrazione fiduciaria francese.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/tg.html',
+  },
+  {
+    entity_id: 'CMR_1957',
+    match_codes: ['CMR', 'CMR_1957', 'CAMEROON', 'CAMERUN'],
+    common_name: 'Repubblica del Camerun (1957–1961, senza stelle)',
+    historical_name: 'République du Cameroun (1° Gennaio 1960 – 30 Settembre 1961 · Tricolore privo di stelle)',
+    valid_from: '1957-10-26',
+    valid_to: '1961-09-30',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Cameroon_(1957–1961).svg',
+    wikidata_item_id: 'Q1009',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore verticale verde-rosso-giallo privo di stelle in vigore dall'autonomia (ott 1957) all'indipendenza (1° gen 1960) fino al 30 settembre 1961 (le due stelle furono aggiunte solo il 1° ott 1961 coll'unione col Camerun Meridionale).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cm-1957.html',
+  },
+  {
+    entity_id: 'GAB_1960',
+    match_codes: ['GAB', 'GAB_1960', 'GABON'],
+    common_name: 'Repubblica Gabonese (dal 9 Ago 1960)',
+    historical_name: 'République Gabonaise — Tricolore Uguale senza Cantone Francese (9 Agosto 1960)',
+    valid_from: '1960-08-09',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Gabon.svg',
+    wikidata_item_id: 'Q1000',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera 3:4 adottata il 9 agosto 1960 alla vigilia dell'indipendenza (17 ago) eliminando il Tricolore Francese dal cantone e rendendo uguali in altezza verde, giallo e blu.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ga.html',
+  },
+  {
+    entity_id: 'SEN_1960',
+    match_codes: ['SEN', 'SEN_1960', 'SENEGAL'],
+    common_name: 'Repubblica del Senegal (dal 20 Ago 1960)',
+    historical_name: 'République du Sénégal — Secessione Federazione del Mali (20 Agosto 1960)',
+    valid_from: '1960-08-20',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Senegal.svg',
+    wikidata_item_id: 'Q1041',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore verticale panafricano verde-giallo-rosso con stella verde centrale a cinque punte adottato il 20 agosto 1960 sostituendo il kanaga della disciolta Federazione del Mali.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/sn.html',
+  },
+  // 1961: SIERRA LEONE, KUWAIT, TANGANICA, CAMERUN FEDERALE, MALI SENZA KANAGA & SECESSIONE SIRIA DALLA RAU
+  {
+    entity_id: 'SLE_1961',
+    match_codes: ['SLE_1961', 'SLE', 'SL', 'SIERRA_LEONE'],
+    common_name: 'Sierra Leone (dal 27 Apr 1961)',
+    historical_name: 'Sierra Leone (Indipendenza 27 Aprile 1961)',
+    valid_from: '1961-04-27',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Sierra_Leone.svg',
+    wikidata_item_id: 'Q1044',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore orizzontale verde-bianco-blu adottato il 27 aprile 1961 all'indipendenza dal Regno Unito.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/sl.html',
+  },
+  {
+    entity_id: 'KWT_1961',
+    match_codes: ['KWT_1961', 'KWT', 'KW', 'KUW', 'KUWAIT'],
+    common_name: 'Stato del Kuwait (dal 7 Set 1961)',
+    historical_name: 'State of Kuwait (Bandiera Sovrana — Adottata 7 Settembre 1961)',
+    valid_from: '1961-09-07',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Kuwait.svg',
+    wikidata_item_id: 'Q817',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera panaraba con bande orizzontali verde-bianco-rosso e trapezio nero all'asta adottata per legge il 7 settembre 1961 (issata il 24 novembre 1961) dopo l'indipendenza del 19 giugno 1961.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/kw.html',
+  },
+  {
+    entity_id: 'TGN_1961',
+    match_codes: ['TGN_1961', 'TGN', 'TANGANYIKA', 'TANGANICA'],
+    common_name: 'Tanganica (1961–1964)',
+    historical_name: 'Tanganyika (Indipendenza 9 Dicembre 1961 – 29 Giugno 1964)',
+    valid_from: '1961-12-09',
+    valid_to: '1964-06-29',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Tanganyika_(1961–1964).svg',
+    wikidata_item_id: 'Q649593',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera verde con fascia orizzontale nera bordata d'oro adottata il 9 dicembre 1961 all'indipendenza del Tanganica (prima dell'unione con Zanzibar del 1964).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/tz-tang.html',
+  },
+  {
+    entity_id: 'CMR_1961',
+    match_codes: ['CMR_1961', 'CMR', 'CAMEROON', 'CAMERUN'],
+    common_name: 'Repubblica Federale del Camerun (1961–1975)',
+    historical_name: 'République Fédérale du Cameroun (1° Ottobre 1961 – 19 Maggio 1975 · Due Stelle Gialle)',
+    valid_from: '1961-10-01',
+    valid_to: '1975-05-19',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Cameroon_(1961–1975).svg',
+    wikidata_item_id: 'Q1009',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore verde-rosso-giallo con due stelle d'oro sul verde adottato il 1° ottobre 1961 per rappresentare l'unione federale tra Camerun Orientale e Camerun Meridionale ex britannico (sostituito da una sola stella nel 1975).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cm-1961.html',
+  },
+  {
+    entity_id: 'MLI_1961',
+    match_codes: ['MLI_1961', 'MLI', 'MALI'],
+    common_name: 'Repubblica del Mali (dal 1° Mar 1961)',
+    historical_name: 'République du Mali (Tricolore senza figura Kanaga — 1° Marzo 1961)',
+    valid_from: '1961-03-01',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Mali.svg',
+    wikidata_item_id: 'Q912',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore verticale panafricano verde-giallo-rosso adottato dalla Repubblica del Mali il 1° marzo 1961 eliminando la figura antropomorfa kanaga della disciolta Federazione.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ml.html',
+  },
+  // INDIPENDENZE & CAMBI DI REGIME 1962 (WSM, RWA, BDI, DZA, JAM, TTO, UGA, YAR, UNTEA)
+  {
+    entity_id: 'WSM_1962',
+    match_codes: ['WSM_1962', 'WSM', 'WS', 'SAMOA', 'WESTERN_SAMOA', 'SAMOA_OCCIDENTALI'],
+    common_name: 'Stato Indipendente delle Samoa Occidentali (1962)',
+    historical_name: 'Independent State of Western Samoa / Malo Saʻoloto Tutoʻatasi o Samoa i Sisifo (1° Gennaio 1962)',
+    valid_from: '1962-01-01',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Samoa.svg',
+    wikidata_item_id: 'Q683',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera rossa con cantone blu recante le cinque stelle bianche della Croce del Sud, confermata alla proclamazione dell'indipendenza delle Samoa Occidentali il 1° gennaio 1962.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ws.html',
+  },
+  {
+    entity_id: 'RWA_1962',
+    match_codes: ['RWA_1962', 'RWA', 'RW', 'RWANDA', 'RUANDA'],
+    common_name: 'Repubblica del Ruanda (1962–2001)',
+    historical_name: 'République Rwandaise (Tricolore con "R" nera — 1° Luglio 1962 – 2001)',
+    valid_from: '1962-07-01',
+    valid_to: '2001-12-30',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Rwanda_(1961–2001).svg',
+    wikidata_item_id: 'Q1037',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore verticale rosso-giallo-verde caricato al centro della lettera \"R\" maiuscola nera (adottato per distinguere la Repubblica del Ruanda dalla bandiera della Guinea), in vigore dall'indipendenza del 1° luglio 1962 fino al dicembre 2001.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/rw-1962.html',
+  },
+  {
+    entity_id: 'BDI_1962',
+    match_codes: ['BDI_1962', 'BDI', 'BI', 'BURUNDI'],
+    common_name: 'Regno del Burundi (1962–1966)',
+    historical_name: 'Royaume du Burundi (Tamburo Reale Karyenda e Sorgo — 1° Luglio 1962 – 1966)',
+    valid_from: '1962-07-01',
+    valid_to: '1966-11-27',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Burundi_(1962–1966).svg',
+    wikidata_item_id: 'Q967',
+    license: 'Public Domain',
+    historical_rationale: "Decusse bianca su quarti rossi e verdi con disco bianco centrale recante il tamburo dinastico karyenda e una pianta di sorgo (emblemi della monarchia Mwami prima della repubblica e delle tre stelle del 1966–1967).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bi-1962.html',
+  },
+  {
+    entity_id: 'DZA_1962',
+    match_codes: ['DZA_1962', 'DZA', 'DZ', 'ALGERIA'],
+    common_name: 'Repubblica Democratica Popolare di Algeria (dal 3/5 Lug 1962)',
+    historical_name: 'République Algérienne Démocratique et Populaire (Indipendenza 3/5 Luglio 1962)',
+    valid_from: '1962-07-03',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Algeria.svg',
+    wikidata_item_id: 'Q262',
+    license: 'Public Domain',
+    historical_rationale: "Partito di verde e di bianco con mezzaluna e stella rossa a cinque punte al centro, proclamato bandiera nazionale sovrana il 3/5 luglio 1962 dopo gli Accordi di Évian.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/dz.html',
+  },
+  {
+    entity_id: 'JAM_1962',
+    match_codes: ['JAM_1962', 'JAM', 'JM', 'JAMAICA', 'GIAMAICA'],
+    common_name: 'Giamaica (dal 6 Ago 1962)',
+    historical_name: 'Dominion of Jamaica (Decusse Oro — Indipendenza 6 Agosto 1962)',
+    valid_from: '1962-08-06',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Jamaica.svg',
+    wikidata_item_id: 'Q766',
+    license: 'Public Domain',
+    historical_rationale: "Decusse diagonale gialla su triangoli verdi e neri adottata ufficialmente all'indipendenza della Giamaica il 6 agosto 1962.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/jm.html',
+  },
+  {
+    entity_id: 'TTO_1962',
+    match_codes: ['TTO_1962', 'TTO', 'TT', 'TRINIDAD', 'TRINIDAD_AND_TOBAGO', 'TRINIDAD_E_TOBAGO'],
+    common_name: 'Trinidad e Tobago (dal 31 Ago 1962)',
+    historical_name: 'Dominion of Trinidad and Tobago (Indipendenza 31 Agosto 1962)',
+    valid_from: '1962-08-31',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Trinidad_and_Tobago.svg',
+    wikidata_item_id: 'Q754',
+    license: 'Public Domain',
+    historical_rationale: "Campo rosso traversato da banda diagonale nera bordata di bianco adottata il 31 agosto 1962 all'indipendenza di Trinidad e Tobago nel Commonwealth.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/tt.html',
+  },
+  {
+    entity_id: 'UGA_1962',
+    match_codes: ['UGA_1962', 'UGA', 'UG', 'UGANDA'],
+    common_name: 'Uganda (dal 9 Ott 1962)',
+    historical_name: 'State of Uganda (Gru Coronata grigia — Indipendenza 9 Ottobre 1962)',
+    valid_from: '1962-10-09',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Uganda.svg',
+    wikidata_item_id: 'Q1036',
+    license: 'Public Domain',
+    historical_rationale: "Sei fasce orizzontali nero-giallo-rosso ripetute con disco bianco centrale recante la gru coronata (Balearica regulorum), adottata all'indipendenza del 9 ottobre 1962.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ug.html',
+  },
+  {
+    entity_id: 'YAR_1962',
+    match_codes: ['YAR_1962', 'YAR', 'NORTH_YEMEN', 'YEMEN_ARAB_REPUBLIC', 'REPUBBLICA_ARABA_DELLO_YEMEN'],
+    common_name: 'Repubblica Araba dello Yemen — Yemen del Nord (1962–1990)',
+    historical_name: 'Al-Jumhūriyya al-ʿArabiyya al-Yamaniyya (Stella Verde singola — Golpe 26–27 Settembre 1962)',
+    valid_from: '1962-09-27',
+    valid_to: '1990-05-21',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Yemen_Arab_Republic.svg',
+    wikidata_item_id: 'Q267584',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore panarabo orizzontale rosso-bianco-nero con una sola stella verde a cinque punte al centro, adottata dalla Repubblica Araba dello Yemen (YAR) dopo il colpo di Stato repubblicano del 26–27 settembre 1962.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ye-north.html',
+  },
+  {
+    entity_id: 'UNTEA_1962',
+    match_codes: ['UNTEA_1962', 'UNTEA'],
+    common_name: 'UNTEA — Amministrazione ONU Nuova Guinea Occidentale (1° Ott 1962 – 1° Mag 1963)',
+    historical_name: 'United Nations Temporary Executive Authority in West New Guinea (Accordo di New York)',
+    valid_from: '1962-10-01',
+    valid_to: '1963-04-30',
+    flag_status: 'official',
+    flag_category: 'transitional',
+    file_name: 'Flag_of_the_United_Nations.svg',
+    wikidata_item_id: 'Q1065',
+    license: 'Public Domain',
+    historical_rationale: "Insegna delle Nazioni Unite issata il 1° ottobre 1962 (in co-esposizione con la bandiera olandese fino al 31 dicembre 1962, poi con quella indonesiana fino al 1° maggio 1963) per l'amministrazione transitoria UNTEA.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/id-irian.html',
+  },
+  // ==========================================================
+  // AGGIORNAMENTI VESSILLOLOGICI & INDIPENDENZE 1963 (MYS, KEN, ZAN, IRQ, SYR, EX-FRN)
+  // ==========================================================
+  {
+    entity_id: 'MYS_1963',
+    match_codes: ['MAL', 'MYS', 'MYS_1963', 'MALAYSIA', 'FEDERATION_OF_MALAYSIA', 'FEDERAZIONE_DELLA_MALAYSIA'],
+    common_name: 'Federazione della Malaysia',
+    historical_name: 'Persekutuan Malaysia — Jalur Gemilang (14 Strisce & Stella a 14 Punte · 16 Settembre 1963)',
+    valid_from: '1963-09-16',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Malaysia.svg',
+    wikidata_item_id: 'Q168935',
+    license: 'Public Domain',
+    historical_rationale: "Adottata il 16 settembre 1963 all'istituzione della Malaysia (unione degli 11 Stati della Malesia con Singapore, Sarawak e Sabah): 14 strisce orizzontali alternate rosse (#CC0001) e bianche e stella giallo oro (#FFCC00) a 14 punte con mezzaluna su cantone blu (#010066), in proporzioni 1:2.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/my.html',
+  },
+  {
+    entity_id: 'KEN_1963',
+    match_codes: ['KEN', 'KEN_1963', 'KE', 'KENYA', 'REPUBLIC_OF_KENYA', 'REALM_OF_KENYA'],
+    common_name: 'Kenya',
+    historical_name: 'Kenya — Scudo Maasai & Lance Incrociate (Indipendenza 12 Dicembre 1963)',
+    valid_from: '1963-12-12',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Kenya.svg',
+    wikidata_item_id: 'Q102975',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore orizzontale nero-rosso-verde fimbriato di due sottili filetti bianchi con al centro lo scudo tradizionale Maasai sovrapposto a due lance bianche incrociate (2:3), adottata all'indipendenza del Kenya il 12 dicembre 1963 in sostituzione della Blue Ensign coloniale.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ke.html',
+  },
+  {
+    entity_id: 'ZAN_PROT',
+    match_codes: ['ZAN_PROT', 'ZANZIBAR_PROTECTORATE'],
+    common_name: 'Sultanato di Zanzibar (Protettorato Britannico pre-10 Dic 1963)',
+    historical_name: 'Sultanate of Zanzibar — British Protectorate Red Flag (1890 – 9 Dicembre 1963)',
+    valid_from: '1890-11-04',
+    valid_to: '1963-12-09',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Zanzibar_Under_British_Rule.svg',
+    wikidata_item_id: 'Q146867',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera rossa semplice del Sultanato di Zanzibar sotto protettorato britannico fino all'indipendenza del 10 dicembre 1963 (affiancata alla Union Jack britannica nel riquadro sovrano).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/tz-zz.html',
+  },
+  {
+    entity_id: 'ZAN_1963',
+    match_codes: ['ZAN', 'ZAN_1963', 'ZANZIBAR', 'SULTANATE_OF_ZANZIBAR', 'SULTANATO_DI_ZANZIBAR'],
+    common_name: 'Sultanato di Zanzibar (Indipendenza 10 Dic 1963 – 11 Gen 1964)',
+    historical_name: 'Sultanate of Zanzibar — Bandiera Rossa con Disco Verde e Due Chiodi di Garofano (10 Dic 1963 – 11 Gen 1964)',
+    valid_from: '1963-12-10',
+    valid_to: '1964-01-11',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Sultanate_of_Zanzibar_(1963).svg',
+    wikidata_item_id: 'Q146867',
+    license: 'Public Domain',
+    historical_rationale: "Campo rosso (#CE1126) con al centro un disco verde (#007A3D) caricato di due chiodi di garofano giallo oro (#FCD116) in proporzioni 2:3: adottata all'indipendenza del Sultanato costituzionale il 10 dicembre 1963 e rimasta in vigore solo fino alla Rivoluzione di Zanzibar del 12 gennaio 1964.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/tz-zz.html',
+  },
+  {
+    entity_id: 'IRQ_1963',
+    match_codes: ['IRQ', 'IQ', 'IRAQ', 'IRAK', 'IRQ_1963'],
+    common_name: "Repubblica dell'Iraq (1963–1991)",
+    historical_name: "Al-Jumhūriyyah al-‘Irāqiyyah — Tricolore a Tre Stelle Verdi (31 Luglio 1963)",
+    valid_from: '1963-07-31',
+    valid_to: '1991-01-13',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Iraq_(1963–1991).svg',
+    wikidata_item_id: 'Q163175',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore orizzontale rosso-bianco-nero con tre stelle verdi a cinque punte nella banda bianca (2:3), adottato il 31 luglio 1963 dal regime post-Qasim per simboleggiare la progettata federazione tripartita Iraq–Egitto–Siria in sostituzione della bandiera verticale del 1959.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/iq_1963.html',
+  },
+  {
+    entity_id: 'SRHOD_1963',
+    match_codes: ['SRHOD_1963', 'SRHOD_1924', 'SOUTHERN_RHODESIA'],
+    common_name: 'Rhodesia Meridionale (Ripristino Blue Ensign 31 Dic 1963 – 7 Apr 1964)',
+    historical_name: 'Self-Governing Colony of Southern Rhodesia — Blue Ensign Ripristinata (Pre-Bandiera Azzurra Apr 1964)',
+    valid_from: '1963-12-31',
+    valid_to: '1964-04-07',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Southern_Rhodesia_(1924–1964).svg',
+    wikidata_item_id: 'Q750583',
+    license: 'Public Domain',
+    historical_rationale: "Con lo scioglimento della Federazione di Rhodesia e Nyasaland alla mezzanotte del 31 dicembre 1963, la Colonia Autonoma della Rhodesia Meridionale ripristina la propria Blue Ensign scura (1924–1964; la variante azzurro cielo sarà adottata solo nell'aprile 1964).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/zw_sr23.html',
+  },
+  {
+    entity_id: 'NRHOD_1939',
+    match_codes: ['NRHOD_1939', 'NORTHERN_RHODESIA'],
+    common_name: 'Protettorato della Rhodesia Settentrionale (1939–1964)',
+    historical_name: 'Northern Rhodesia Protectorate — Blue Ensign Ripristinata (31 Dic 1963 – 23 Ott 1964)',
+    valid_from: '1939-01-01',
+    valid_to: '1964-10-23',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Northern_Rhodesia_(1939–1964).svg',
+    wikidata_item_id: 'Q953903',
+    license: 'Public Domain',
+    historical_rationale: "Blue Ensign coloniale della Rhodesia Settentrionale con aquila pescatrice d'oro e fascia ondata (vigente 1939–1953 e ripristinata il 31 dicembre 1963 allo scioglimento della Federazione fino all'indipendenza dello Zambia del 24 ottobre 1964).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/zm-col.html',
+  },
+  {
+    entity_id: 'NYAS_1925',
+    match_codes: ['NYAS_1925', 'NYASALAND'],
+    common_name: 'Protettorato del Nyasaland (1925–1964)',
+    historical_name: 'Nyasaland Protectorate — Blue Ensign Ripristinata (31 Dic 1963 – 5 Lug 1964)',
+    valid_from: '1925-01-01',
+    valid_to: '1964-07-05',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Nyasaland_(1925–1964).svg',
+    wikidata_item_id: 'Q193399',
+    license: 'Public Domain',
+    historical_rationale: "Blue Ensign coloniale del Nyasaland con sole nascente d'oro, albero della febbre e fiume Shire (ripristinata allo scioglimento della Federazione il 31 dicembre 1963 fino all'indipendenza del Malawi del 6 luglio 1964).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/mw-col.html',
+  },
+  {
+    entity_id: 'TZA_1964',
+    match_codes: ['TZA_1964', 'TZA', 'TZ', 'TANZANIA', 'UNITED_REPUBLIC_OF_TANZANIA'],
+    common_name: 'Repubblica Unita di Tanzania (dal 30 Giugno 1964)',
+    historical_name: 'United Republic of Tanganyika and Zanzibar / United Republic of Tanzania (dal 1964)',
+    valid_from: '1964-06-30',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Tanzania.svg',
+    wikidata_item_id: 'Q102993',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera della fusione tra Tanganica e Zanzibar adottata ufficialmente il 30 giugno 1964: diagonale nera bordata d'oro che separa il triangolo superiore verde (Tanganica) e inferiore azzurro (Zanzibar/Oceano Indiano).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/tz.html',
+  },
+  {
+    entity_id: 'MWI_1964',
+    match_codes: ['MWI_1964', 'MWI', 'MW', 'MALAWI', 'STATE_OF_MALAWI'],
+    common_name: 'Malawi (6 Luglio 1964 – 2010)',
+    historical_name: 'Malawi — Sole Nascente Rosso a 31 Raggi (6 Luglio 1964 – 29 Luglio 2010)',
+    valid_from: '1964-07-06',
+    valid_to: '2010-07-28',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Malawi.svg',
+    wikidata_item_id: 'Q102967',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore nero-rosso-verde con sole nascente rosso a 31 raggi nella banda superiore nera adottato all'indipendenza del Malawi il 6 luglio 1964.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/mw.html',
+  },
+  {
+    entity_id: 'MLT_1964',
+    match_codes: ['MLT_1964', 'MLT', 'MT', 'MALTA', 'STATE_OF_MALTA', 'STATO_DI_MALTA'],
+    common_name: 'Stato di Malta (dal 21 Settembre 1964)',
+    historical_name: 'State of Malta / Repubblika ta’ Malta — Bicolore Bianco-Rosso con George Cross (dal 1964)',
+    valid_from: '1964-09-21',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Malta.svg',
+    wikidata_item_id: 'Q131206',
+    license: 'Public Domain',
+    historical_rationale: "Bicolore verticale bianco e rosso con George Cross d'argento bordata di rosso nel cantone, adottata all'indipendenza dello Stato di Malta il 21 settembre 1964.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/mt.html',
+  },
+  {
+    entity_id: 'ZMB_1964',
+    match_codes: ['ZMB_1964', 'ZMB', 'ZM', 'ZAMBIA', 'REPUBLIC_OF_ZAMBIA'],
+    common_name: 'Repubblica dello Zambia (1964–1996)',
+    historical_name: 'Republic of Zambia — Verde Smeraldo Scuro (24 Ottobre 1964 – 1996)',
+    valid_from: '1964-10-24',
+    valid_to: '1996-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Zambia_(1964–1996).svg',
+    wikidata_item_id: 'Q102960',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera originale dell'indipendenza dello Zambia (24 ottobre 1964) con sfondo verde smeraldo scuro, aquila pescatrice arancione e bande verticali rosso-nero-arancio al battente (pre-schiarimento 1996).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/zm.html',
+  },
+  {
+    entity_id: 'COD_1964',
+    match_codes: ['COD_1964', 'COD', 'CONGO_LEOPOLDVILLE', 'DEMOCRATIC_REPUBLIC_OF_THE_CONGO'],
+    common_name: 'Repubblica Democratica del Congo (Lug 1964 – Nov 1966)',
+    historical_name: 'République Démocratique du Congo — Bandiera Blu Cielo, Diagonale Rossa & Stella d’Oro (1964–1966)',
+    valid_from: '1964-07-01',
+    valid_to: '1966-11-23',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Republic_of_the_Congo_(Léopoldville)_(1963–1966).svg',
+    wikidata_item_id: 'Q974',
+    license: 'Public Domain',
+    historical_rationale: "Con la Costituzione di Luluabourg (1° agosto 1964; introdotta dal 1° luglio 1964) la Repubblica Democratica del Congo adotta il campo blu cielo con banda diagonale rossa bordata di giallo e singola stella d'oro in cantone (simbolo dell'unità post-secessionista).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cd_1964.html',
+  },
+  {
+    entity_id: 'COD_1966',
+    match_codes: ['COD_1966', 'COD', 'CONGO_LEOPOLDVILLE', 'CONGO_KINSHASA', 'DEMOCRATIC_REPUBLIC_OF_THE_CONGO'],
+    common_name: 'Repubblica Democratica del Congo (Standard Mobutu · Nov 1966 – 1971)',
+    historical_name: 'République Démocratique du Congo (Congo-Kinshasa · Bandiera 1966–1971)',
+    valid_from: '1966-11-24',
+    valid_to: '1971-10-27',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Democratic_Republic_of_the_Congo_(1966–1971).svg',
+    wikidata_item_id: 'Q974',
+    license: 'Public Domain',
+    historical_rationale: "Dopo la ridenominazione di Léopoldville in Kinshasa (30 giugno 1966) e il consolidamento del regime di Joseph-Désiré Mobutu, l'insegna della RDC viene standardizzata nel novembre-dicembre 1966 con campo blu brillante, banda diagonale rossa più snella bordata d'oro e stella gialla ridimensionata in cantone fino alla proclamazione dello Zaire (27 ottobre 1971).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cd_1966.html',
+  },
+  {
+    entity_id: 'RHO_1964',
+    match_codes: ['RHO_1964', 'RHO', 'SOUTHERN_RHODESIA', 'RHODESIA'],
+    common_name: 'Rhodesia — Sky Blue Ensign (8 Apr 1964 – 10 Nov 1968)',
+    historical_name: 'Rhodesia (Colonia Autonoma / UDI 11 Nov 1965 — Azzurro Cielo fino al Nov 1968)',
+    valid_from: '1964-04-08',
+    valid_to: '1968-11-10',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Rhodesia_(1964–1968).svg',
+    wikidata_item_id: 'Q217169',
+    license: 'Public Domain',
+    historical_rationale: "Insegna azzurro cielo adottata l'8 aprile 1964 e mantenuta dal governo UDI di Ian Smith dopo la dichiarazione unilaterale d'indipendenza dell'11 novembre 1965 (la bandiera verde-bianco-verde sarà introdotta solo l'11 novembre 1968).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/zw_rh64.html',
+  },
+  {
+    entity_id: 'GMB_1965',
+    match_codes: ['GMB', 'GM', 'GAMBIA', 'THE_GAMBIA', 'GMB_1965'],
+    common_name: 'The Gambia',
+    historical_name: 'The Gambia — Reame del Commonwealth (18 Febbraio 1965)',
+    valid_from: '1965-02-18',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_The_Gambia.svg',
+    wikidata_item_id: 'Q1005',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore orizzontale rosso-blu-verde fimbriato di bianco disegnato da Pa Louis Thomasi e issato il 18 febbraio 1965 alla proclamazione d'indipendenza del Gambia (simbolismo del sole/savana, fiume Gambia fimbriato di pace e foreste/agricoltura).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gm.html',
+  },
+  {
+    entity_id: 'MDV_1965',
+    match_codes: ['MDV', 'MV', 'MALDIVES', 'MALDIVE', 'MALDIVE_ISLANDS', 'MDV_1965'],
+    common_name: 'Sultanato delle Maldive',
+    historical_name: 'Sultanate / Republic of the Maldives (26 Luglio 1965 · Repubblica 11 Nov 1968)',
+    valid_from: '1965-07-26',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Maldives.svg',
+    wikidata_item_id: 'Q826',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera nazionale adottata il 26 luglio 1965 all'indipendenza del Sultanato delle Maldive e confermata come unica insegna statale alla proclamazione della Repubblica l'11 novembre 1968 (ritirato lo stendardo reale del Sultano con stella): campo rosso con rettangolo verde e mezzaluna bianca.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/mv.html',
+  },
+  // --- 1966 FLAG RESOLVER ENTRIES (Step 43: GUY, BWA, LSO, BRB, BDI_1966) ---
+  {
+    entity_id: 'GUY_1966',
+    match_codes: ['GUY', 'GY', 'GUYANA', 'CO_OPERATIVE_REPUBLIC_OF_GUYANA', 'GUY_1966'],
+    common_name: 'Guyana',
+    historical_name: 'Guyana (Golden Arrowhead — Indipendenza 26 Maggio 1966)',
+    valid_from: '1966-05-26',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Guyana.svg',
+    wikidata_item_id: 'Q734',
+    license: 'Public Domain',
+    historical_rationale: "La 'Golden Arrowhead', disegnata dal vessillologo Whitney Smith e adottata il 26 maggio 1966 all'indipendenza dalla Guiana Britannica: campo verde con triangolo isoscele aureo bordato di bianco e triangolo rosso all'asta bordato di nero.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gy.html',
+  },
+  {
+    entity_id: 'BWA_1966',
+    match_codes: ['BWA', 'BW', 'BOTSWANA', 'REPUBLIC_OF_BOTSWANA', 'BWA_1966'],
+    common_name: 'Repubblica del Botswana',
+    historical_name: 'Republic of Botswana (Indipendenza 30 Settembre 1966)',
+    valid_from: '1966-09-30',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Botswana.svg',
+    wikidata_item_id: 'Q963',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera della Repubblica del Botswana adottata all'indipendenza del Protettorato del Bechuanaland il 30 settembre 1966: campo azzurro ('pula', la pioggia vitale) attraversato da una banda orizzontale nera fimbriata di bianco simbolo di armonia razziale.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bw.html',
+  },
+  {
+    entity_id: 'LSO_1966',
+    match_codes: ['LSO', 'LS', 'LESOTHO', 'KINGDOM_OF_LESOTHO', 'LSO_1966'],
+    common_name: 'Regno del Lesotho (1966–1987)',
+    historical_name: 'Kingdom of Lesotho (Cappello Mokorotlo — 4 Ottobre 1966 – 1987)',
+    valid_from: '1966-10-04',
+    valid_to: '1987-01-19',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Lesotho_(1966–1987).svg',
+    wikidata_item_id: 'Q1013',
+    license: 'Public Domain',
+    historical_rationale: "Prima bandiera nazionale del Regno del Lesotho dall'indipendenza del Basutoland il 4 ottobre 1966 (fino al gennaio 1987): bande verticali verde e rossa all'asta (i colori del Basotho National Party) su campo blu recante il cappello conico tradizionale Basotho (mokorotlo) bianco.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ls-1966.html',
+  },
+  {
+    entity_id: 'BRB_1966',
+    match_codes: ['BRB', 'BB', 'BARBADOS', 'BRB_1966'],
+    common_name: 'Barbados',
+    historical_name: 'Barbados (Tridente Spezzato — Indipendenza 30 Novembre 1966)',
+    valid_from: '1966-11-30',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Barbados.svg',
+    wikidata_item_id: 'Q244',
+    license: 'Public Domain',
+    historical_rationale: "Disegnata da Grantley W. Prescod e adottata il 30 novembre 1966 all'indipendenza di Barbados: tribanda verticale ultramarino-oro-ultramarino con la testa nera del tridente spezzato (simbolo della rottura con lo status coloniale britannico).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bb.html',
+  },
+  {
+    entity_id: 'BDI_1966',
+    match_codes: ['BDI_1966', 'BDI', 'BI', 'BURUNDI'],
+    common_name: 'Repubblica del Burundi (Nov 1966 – Mar 1967)',
+    historical_name: 'République du Burundi (Senza Tamburo Karyenda, Solo Sorgo — 29 Nov 1966 – 28 Mar 1967)',
+    valid_from: '1966-11-29',
+    valid_to: '1967-03-28',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Burundi_(1966–1967).svg',
+    wikidata_item_id: 'Q967',
+    license: 'Public Domain',
+    historical_rationale: "Dopo la proclamazione della Repubblica (28 novembre 1966, cap. Michel Micombero) e un fugace intermezzo di 48 ore con il disco bianco vuoto (28–29 nov), il Burundi adotta dal 29 novembre 1966 al 28 marzo 1967 la versione priva del tamburo reale karyenda ma con la sola pianta di sorgo al centro (le 3 stelle rosse entreranno in vigore solo il 28 giugno 1967).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bi-1966.html',
+  },
+
+  // --- 1967 FLAG RESOLVER ENTRIES (Step 44: YMD_1967, BIA_1967, BDI_1967, ATG_1967, LCA_1967, GRD_1967) ---
+  {
+    entity_id: 'YMD_1967',
+    match_codes: ['YMD', 'YD', 'SOUTH_YEMEN', 'SOUTHERN_YEMEN', 'YEMEN_DEL_SUD', 'YMD_1967'],
+    common_name: 'Yemen del Sud',
+    historical_name: 'Repubblica Popolare dello Yemen Meridionale (Indipendenza 30 Novembre 1967 · NLF)',
+    valid_from: '1967-11-30',
+    valid_to: '1990-05-22',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_South_Yemen.svg',
+    wikidata_item_id: 'Q199841',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera nazionale adottata il 30 novembre 1967 all'indipendenza della Repubblica Popolare dello Yemen Meridionale guidata dal Fronte di Liberazione Nazionale (NLF): tricolore panarabo orizzontale rosso-bianco-nero con triangolo azzurro all'asta caricato da una stella rossa a cinque punte.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ye-south.html',
+  },
+  {
+    entity_id: 'BIA_1967',
+    match_codes: ['BIA', 'BIAFRA', 'REPUBLIC_OF_BIAFRA', 'BIA_1967'],
+    common_name: 'Biafra',
+    historical_name: 'Repubblica del Biafra (Secessione 30 Maggio 1967 – Gennaio 1970)',
+    valid_from: '1967-05-30',
+    valid_to: '1970-01-15',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Biafra.svg',
+    wikidata_item_id: 'Q189957',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore orizzontale rosso-nero-verde con un sole nascente dorato a undici raggi (simboleggianti le undici province dell'ex Regione Orientale) sopra una barra dorata nel campo centrale nero, adottato alla proclamazione della secessione del Biafra il 30 maggio 1967.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ng-biaf.html',
+  },
+  {
+    entity_id: 'BDI_1967',
+    match_codes: ['BDI_1967', 'BDI', 'BI', 'BURUNDI'],
+    common_name: 'Repubblica del Burundi (dal 28 Giu 1967)',
+    historical_name: 'République du Burundi (Tre Stelle Rosse sul Disco Bianco — 28 Giu 1967 – 1982)',
+    valid_from: '1967-06-28',
+    valid_to: '1982-09-27',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Burundi_(1967–1982).svg',
+    wikidata_item_id: 'Q967',
+    license: 'Public Domain',
+    historical_rationale: "Adottata il 28 giugno 1967 in proporzione 2:3 (anteriore al formato 3:5 del 1982): decusse bianca con triangoli rosso-verde e tre stelle rosse a sei punte bordate di verde nel disco centrale bianco, simboleggianti i tre principi del motto nazionale Unité, Travail, Progrès.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bi.html',
+  },
+  {
+    entity_id: 'ATG_1967',
+    match_codes: ['ATG_1967', 'HIST_XX_ANTIGUA_AND_BARBUDA', 'ANTIGUA'],
+    common_name: 'Antigua e Barbuda (Stato Associato UK)',
+    historical_name: 'Stato Associato di Antigua (West Indies Act · Adottata 27 Febbraio 1967)',
+    valid_from: '1967-02-27',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Antigua_and_Barbuda.svg',
+    wikidata_item_id: 'Q781',
+    license: 'Public Domain',
+    historical_rationale: "Disegnata da Reginald Samuel e issata il 27 febbraio 1967 all'ingresso di Antigua nello status di Stato Associato del Regno Unito (pieno autogoverno interno, difesa/esteri a Londra): sole d'oro nascente dal cielo nero-blu-bianco incorniciato da due triangoli rossi.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ag.html',
+  },
+  {
+    entity_id: 'LCA_1967',
+    match_codes: ['LCA_1967', 'HIST_XX_SAINT_LUCIA', 'SAINT_LUCIA'],
+    common_name: 'Saint Lucia (Stato Associato UK)',
+    historical_name: 'Stato Associato di Saint Lucia (West Indies Act · 1° Marzo 1967 – 1979)',
+    valid_from: '1967-03-01',
+    valid_to: '1979-02-21',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Saint_Lucia_(1967–1979).svg',
+    wikidata_item_id: 'Q760',
+    license: 'Public Domain',
+    historical_rationale: "Adottata il 1° marzo 1967 alla nascita dello Stato Associato di Saint Lucia sotto il West Indies Act (disegnata da Dunstan St. Omer, versione 1967–1979 in blu ceruleo medio con i due Pitons nero-oro bordati di bianco): distinta sia dalla Blue Ensign coloniale pre-1967 sia dalla versione post-indipendenza 1979/2002.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/lc-1967.html',
+  },
+  {
+    entity_id: 'GRD_1967',
+    match_codes: ['GRD_1967', 'HIST_XX_GRENADA', 'GRENADA'],
+    common_name: 'Grenada (Stato Associato UK)',
+    historical_name: 'Stato Associato di Grenada (Noce Moscata · 3 Marzo 1967 – 6 Febbraio 1974)',
+    valid_from: '1967-03-03',
+    valid_to: '1974-02-06',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Grenada_(1967–1974).svg',
+    wikidata_item_id: 'Q769',
+    license: 'Public Domain',
+    historical_rationale: "Adottata il 3 marzo 1967 all'istituzione dello Stato Associato di Grenada: tricolore orizzontale blu-giallo-verde caricato nell'ovale centrale bianco da un frutto di noce moscata, in uso fino all'indipendenza del 7 febbraio 1974.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gd-1967.html',
+  },
+
+  // --- 1968 FLAG RESOLVER ENTRIES (Step 45: NRU_1968, MUS_1968, SWZ_1968, GNQ_1968, RHO_1968) ---
+  {
+    entity_id: 'NRU_1968',
+    match_codes: ['NRU', 'NR', 'NAURU', 'REPUBLIC_OF_NAURU', 'NRU_1968'],
+    common_name: 'Repubblica di Nauru',
+    historical_name: 'Republic of Nauru (Indipendenza 31 Gennaio 1968 · Stella a 12 Punte)',
+    valid_from: '1968-01-31',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Nauru.svg',
+    wikidata_item_id: 'Q697',
+    license: 'Public Domain',
+    historical_rationale: "Adottata il 31 gennaio 1968 alla fine dell'amministrazione fiduciaria ONU australiana (1:2): campo blu reale con fascia orizzontale giallo oro (simbolo dell'Equatore) e grande stella bianca a dodici punte nell'angolo inferiore sinistro per le dodici tribù originarie di Nauru.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/nr.html',
+  },
+  {
+    entity_id: 'MUS_1968',
+    match_codes: ['MUS', 'MU', 'MAURITIUS', 'MUS_1968'],
+    common_name: 'Mauritius',
+    historical_name: 'Mauritius (Reame del Commonwealth · Indipendenza 12 Marzo 1968)',
+    valid_from: '1968-03-12',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Mauritius.svg',
+    wikidata_item_id: 'Q1027',
+    license: 'Public Domain',
+    historical_rationale: "Adottata il 12 marzo 1968 all'indipendenza dal Regno Unito come Reame del Commonwealth (2:3): quattro bande orizzontali uguali rosso, blu scuro, giallo e verde.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/mu.html',
+  },
+  {
+    entity_id: 'SWZ_1968',
+    match_codes: ['SWZ', 'SZ', 'SWAZILAND', 'ESWATINI', 'KINGDOM_OF_SWAZILAND', 'SWZ_1968'],
+    common_name: 'Regno dello Swaziland',
+    historical_name: 'Kingdom of Swaziland (Indipendenza 6 Settembre 1968 · Versione 1968–2011)',
+    valid_from: '1968-09-06',
+    valid_to: '2011-09-30',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Swaziland_(1968–2011).svg',
+    wikidata_item_id: 'Q1050',
+    license: 'Public Domain',
+    historical_rationale: "Elevata a bandiera nazionale sovrana il 6 settembre 1968 all'indipendenza del Regno dello Swaziland sotto Re Sobhuza II (2:3): bande blu cobalto, giallo oro e cremisi centrale caricata dallo scudo Nguni bianco e nero con due lance e bastone decorato (tinjobo).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/sz.html',
+  },
+  {
+    entity_id: 'GNQ_1968',
+    match_codes: ['GNQ', 'GQ', 'EQUATORIAL_GUINEA', 'GUINEA_EQUATORIALE', 'GNQ_1968'],
+    common_name: 'Repubblica della Guinea Equatoriale',
+    historical_name: 'República de Guinea Ecuatorial (Indipendenza 12 Ottobre 1968 · Stemma Albero del Cotone & 6 Stelle)',
+    valid_from: '1968-10-12',
+    valid_to: '1973-07-11',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Equatorial_Guinea.svg',
+    wikidata_item_id: 'Q983',
+    license: 'Public Domain',
+    historical_rationale: "Adottata il 12 ottobre 1968 all'indipendenza dalla Spagna (2:3): tricolore verde-bianco-rosso con triangolo azzurro all'asta e stemma centrale con l'albero del cotone, sei stelle gialle a sei punte e motto Unidad, Paz, Justicia.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gq.html',
+  },
+  {
+    entity_id: 'RHO_1968',
+    match_codes: ['RHO_1968', 'RHO', 'SOUTHERN_RHODESIA', 'RHODESIA'],
+    common_name: 'Rhodesia (Verde-Bianco-Verde 1968–1979)',
+    historical_name: 'Rhodesia (Tribanda Verde-Bianco-Verde con Stemma · 11 Novembre 1968 – 1979)',
+    valid_from: '1968-11-11',
+    valid_to: '1979-09-02',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Rhodesia_(1968–1979).svg',
+    wikidata_item_id: 'Q217169',
+    license: 'Public Domain',
+    historical_rationale: "Adottata l'11 novembre 1968 al terzo anniversario dell'UDI sostituendo definitivamente la Sky Blue Ensign (RHO_1964): tribanda verticale verde-bianco-verde 1:2 con lo stemma completo della Rhodesia (due antilopi neri sable e motto Sit Nomine Digna) al centro.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/zw_rh68.html',
+  },
+
+  // --- 1970 FLAG RESOLVER ENTRIES (Step 47: COG_1970, SUD_1970, TON_1970, CAM_1970, GRUNK_1970, FJI_1970, OMN_1970) ---
+  {
+    entity_id: 'COG_1970',
+    match_codes: ['COG', 'CG', 'CONGO_BRAZZAVILLE', 'PRC_CONGO', 'COG_1970'],
+    common_name: 'Repubblica Popolare del Congo (1970–1991)',
+    historical_name: 'République Populaire du Congo (Bandiera Rossa Socialista — 2 Gennaio 1970)',
+    valid_from: '1970-01-02',
+    valid_to: '1991-06-09',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: "Flag_of_the_People's_Republic_of_the_Congo.svg",
+    wikidata_item_id: 'Q1152087',
+    license: 'Public Domain',
+    historical_rationale: "Adottata il 2 gennaio 1970 con la costituzione della Repubblica Popolare del Congo sotto Marien Ngouabi (2:3): campo rosso con martello e zappa incrociati d'oro, stella dorata e rami di palma verdi nel cantone.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cg-1970.html',
+  },
+  {
+    entity_id: 'SUD_1970',
+    match_codes: ['SUD', 'SDN', 'SD', 'SUDAN', 'DEMOCRATIC_REPUBLIC_OF_SUDAN', 'SUD_1970'],
+    common_name: 'Repubblica Democratica del Sudan (dal 20 Mag 1970)',
+    historical_name: 'Jumhūriyyat as-Sūdān ad-Dīmuqrāṭiyyah (Tricolore Panarabo — 20 Maggio 1970)',
+    valid_from: '1970-05-20',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Sudan.svg',
+    wikidata_item_id: 'Q1049',
+    license: 'Public Domain',
+    historical_rationale: "Adottata il 20 maggio 1970 dal governo di Jaafar Nimeiry sostituendo il tricolore blu-giallo-verde del 1956 (1:2): bande orizzontali panarabe rosso (#D21034), bianco (#FFFFFF) e nero (#000000) con triangolo verde (#007229) all'asta.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/sd.html',
+  },
+  {
+    entity_id: 'TON_1970',
+    match_codes: ['TON', 'TO', 'TONGA', 'KINGDOM_OF_TONGA', 'TON_1970'],
+    common_name: 'Regno di Tonga (Sovrano dal 4 Giu 1970)',
+    historical_name: 'Kingdom of Tonga (Elevata a Bandiera Sovrana — Indipendenza 4 Giugno 1970)',
+    valid_from: '1970-06-04',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Tonga.svg',
+    wikidata_item_id: 'Q678',
+    license: 'Public Domain',
+    historical_rationale: "Alla fine del protettorato britannico il 4 giugno 1970 sotto Re Tāufaʻāhau Tupou IV, lo storico drappo cremisi (1:2) con cantone bianco e croce greca rossa diviene bandiera di Stato pienamente sovrano.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/to.html',
+  },
+  {
+    entity_id: 'CAM_1970',
+    match_codes: ['CAM', 'KHM', 'KH', 'CAMBODIA', 'KHMER_REPUBLIC', 'CAM_1970', 'KHM_1970'],
+    common_name: 'Repubblica Khmer (9 Ott 1970 – 1975)',
+    historical_name: 'République khmère / Cambogia (Adottata il 9 Ottobre 1970)',
+    valid_from: '1970-10-09',
+    valid_to: '1975-04-17',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Khmer_Republic.svg',
+    wikidata_item_id: 'Q1054192',
+    license: 'Public Domain',
+    historical_rationale: "Adottata il 9 ottobre 1970 alla proclamazione della Repubblica Khmer dopo il golpe di Lon Nol (2:3): campo blu oltremare con cantone rosso recante Angkor Wat bianco e tre stelle bianche a cinque punte in alto a destra.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/kh-kr.html',
+  },
+  {
+    entity_id: 'GRUNK_1970',
+    match_codes: ['GRUNK', 'GRUNK_1970', 'KHMER_ROUGE', 'KHMER_ROSSI'],
+    common_name: "GRUNK / Khmer Rossi (Cambogia NE · 1970)",
+    historical_name: "Gouvernement Royal d'Union Nationale du Kampuchéa (GRUNK — Bandiera Reale in Esilio 1970)",
+    valid_from: '1970-05-05',
+    valid_to: '1975-04-17',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Cambodia.svg',
+    wikidata_item_id: 'Q2638486',
+    license: 'Public Domain',
+    historical_rationale: "Nel 1970 la coalizione GRUNK formata a Pechino da Norodom Sihanouk e dai Khmer Rossi rigetta la Repubblica Khmer di Lon Nol e continua a riconoscere l'insegna tradizionale blu-rosso-blu con Angkor Wat (1949/1953) nelle zone nord-orientali conquistate nella Campagna X.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/kh.html',
+  },
+  {
+    entity_id: 'FJI_1970',
+    match_codes: ['FJI', 'FJ', 'FIJI', 'FIGI', 'DOMINION_OF_FIJI', 'FJI_1970'],
+    common_name: 'Figi — Dominion of Fiji (Indipendenza 10 Ott 1970)',
+    historical_name: 'Dominion of Fiji (Indipendenza 10 Ottobre 1970 · Reame del Commonwealth)',
+    valid_from: '1970-10-10',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Fiji.svg',
+    wikidata_item_id: 'Q712',
+    license: 'Public Domain',
+    historical_rationale: "Adottata il 10 ottobre 1970 all'indipendenza della Colonia delle Figi come Reame del Commonwealth (1:2): campo azzurro cielo con Union Jack nel cantone e scudo dello stemma delle Figi al battente.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/fj.html',
+  },
+  {
+    entity_id: 'OMN_1970',
+    match_codes: ['OMN', 'OM', 'OMAN', 'SULTANATE_OF_OMAN', 'OMN_1970'],
+    common_name: "Sultanato dell'Oman (17 Dic 1970 – 1995)",
+    historical_name: "Sultanate of Oman — Bandiera Qaboos (17 Dicembre 1970 – 1995 · Fascia Centrale Stretta)",
+    valid_from: '1970-12-17',
+    valid_to: '1995-04-25',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Oman_(1970–1995).svg',
+    wikidata_item_id: 'Q842',
+    license: 'Public Domain',
+    historical_rationale: "Adottata il 17 dicembre 1970 dopo il golpe modernizzatore di Qaboos bin Said (23 lug): banda verticale rossa all'asta con khanjar e spade bianche e bande orizzontali bianco–rosso stretto–verde sul battente (sostituisce il drappo rosso pieno di Mascate e Oman).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/om.html',
+  },
+  {
+    entity_id: 'GRE_1970',
+    match_codes: ['GRE', 'GRC', 'GR', 'GREECE', 'GRECIA', 'KINGDOM_OF_GREECE', 'HELLENIC_REPUBLIC', 'GRE_1970'],
+    common_name: 'Grecia — Giunta Militare (1970–1975)',
+    historical_name: 'Regno di Grecia / Repubblica Ellenica (Decreto Legislativo 48/1970 · in vigore dal 18 Ago 1970 al 7 Giu 1975)',
+    valid_from: '1970-08-18',
+    valid_to: '1975-06-07',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Greece_(1970–1975).svg',
+    wikidata_item_id: 'Q209065',
+    license: 'Public Domain',
+    historical_rationale: "Con il Decreto Legislativo n. 48 del 18 agosto 1970, la Giunta adotta l'insegna blu scuro (7:12) a nove strisce bianco-azzurre con croce greca nel cantone (senza corona reale). Alla proclamazione della Repubblica Ellenica il 1° giugno 1973 (e anche dopo il contro-golpe Ioannidis del 25 novembre 1973) la bandiera resta invariata fino alla riforma del 7 giugno 1975.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gr-king.html',
+  },
+  // SECONDE BANDIERE STORICHE 1936 & ANNI '60-'70 (Consiglio Stati della Tregua, Bahamas, Aden FSA, URSS pre-1937)
+  {
+    entity_id: 'TRUC_1968',
+    match_codes: ['TRUC_1968', 'TRUCIAL_STATES_COUNCIL'],
+    common_name: 'Consiglio degli Stati della Tregua (1968–1971)',
+    historical_name: 'Trucial States Council — Bandiera Federale dei Sette Emirati (1968–2 Dic 1971)',
+    valid_from: '1968-01-01',
+    valid_to: '1971-12-01',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Trucial_States_(1968–1971).svg',
+    wikidata_item_id: 'Q1342764',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera unitaria del Consiglio degli Stati della Tregua (Trucial States Council), introdotta nel 1968 dopo l'annuncio britannico del ritiro dal Golfo Persico: tre bande orizzontali rosso-bianco-rosso (che aggiornano l'antica Trucial Flag No. 1 del 1820) con una stella verde a sette punte al centro rappresentante i sette emirati (Abu Dhabi, Dubai, Sharjah, Ajman, Umm al-Quwain, Ras al-Khaimah e Fujairah) fino alla nascita degli Emirati Arabi Uniti il 2 dicembre 1971.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ae-truc.html',
+  },
+  // --- 1971 FLAG RESOLVER ENTRIES (Step 48: BGD_1971, BHR_1971, QAT_1971, ARE_1971, RAK_1820, ZAI_1971) ---
+  {
+    entity_id: 'BGD_1971',
+    match_codes: ['BGD', 'BD', 'BANGLADESH', 'PEOPLES_REPUBLIC_OF_BANGLADESH', 'BGD_1971'],
+    common_name: 'Repubblica Popolare del Bangladesh (Mar 1971 – 12 Gen 1972 · con Mappa Dorata)',
+    historical_name: 'People’s Republic of Bangladesh — Bandiera della Guerra di Liberazione con Mappa Dorata (1971–1972)',
+    valid_from: '1971-03-26',
+    valid_to: '1972-01-12',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Bangladesh_(1971).svg',
+    wikidata_item_id: 'Q42436',
+    license: 'Public Domain',
+    historical_rationale: "Prima bandiera nazionale del Bangladesh indipendente (3:5): campo verde scuro (#006A4E) con disco rosso (#F42A41) leggermente spostato verso l'asta contenente al centro la sagoma geografica del Paese in giallo oro (#FFD700). Innalzata durante la Guerra di Liberazione del 1971 e mantenuta dopo la resa pakistana a Dacca del 16 dicembre 1971; la mappa dorata verrà rimossa dal disco rosso solo il 13 gennaio 1972.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bd-hist.html',
+  },
+  {
+    entity_id: 'BHR_1971',
+    match_codes: ['BHR', 'BH', 'BAHRAIN', 'BAHREIN', 'STATE_OF_BAHRAIN', 'BHR_1971'],
+    common_name: 'Stato del Bahrein (15 Ago 1971 – 16 Feb 1972 · 8 Punte Bianche)',
+    historical_name: 'Dawlat al-Baḥrayn — Bandiera Sovrana a Otto Punte Bianche (Indipendenza 15 Agosto 1971)',
+    valid_from: '1971-08-15',
+    valid_to: '1972-02-16',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Bahrain_(1972–2002).svg',
+    wikidata_item_id: 'Q398',
+    license: 'Public Domain',
+    historical_rationale: "Alla fine del protettorato britannico il 15 agosto 1971 sotto l'Emiro Isa bin Salman Al Khalifa, lo Stato del Bahrein adotta il drappo rosso (#CE1126, 3:5) separato all'asta da una fascia bianca verticale tramite una linea seghettata a otto triangoli bianchi (codificata nella transizione 1971–1972 dall'antico disegno a 28 punte del 1932; ridotta a 5 punte solo nel febbraio 2002).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bh-hist.html',
+  },
+  {
+    entity_id: 'QAT_1971',
+    match_codes: ['QAT', 'QA', 'QATAR', 'STATE_OF_QATAR', 'QAT_1971'],
+    common_name: 'Stato del Qatar (dal 9 Lug / 3 Set 1971 · 11:28)',
+    historical_name: 'Dawlat Qaṭar — Bandiera Nazionale Amaranto 11:28 a 9 Punte (1971+)',
+    valid_from: '1971-07-09',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Qatar.svg',
+    wikidata_item_id: 'Q846',
+    license: 'Public Domain',
+    historical_rationale: "Confermata il 9 luglio 1971 alla vigilia della piena indipendenza sovrana proclamata il 3 settembre 1971 dall'Emiro Ahmad bin Ali Al Thani: campo amaranto/bordeaux (#8A1538) separato sul lato dell'asta da una fascia verticale bianca tramite una linea seghettata a nove punte bianche, in proporzione ufficiale allungata 11:28.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/qa.html',
+  },
+  {
+    entity_id: 'ARE_1971',
+    match_codes: ['ARE', 'UAE', 'AE', 'EAU', 'UNITED_ARAB_EMIRATES', 'EMIRATI_ARABI_UNITI', 'ARE_1971', 'UAE_1971'],
+    common_name: 'Emirati Arabi Uniti (dal 2 Dicembre 1971)',
+    historical_name: 'Al-Imārāt al-ʿArabiyya al-Muttaḥida — Bandiera Federale (2 Dicembre 1971+)',
+    valid_from: '1971-12-02',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_United_Arab_Emirates.svg',
+    wikidata_item_id: 'Q878',
+    license: 'Public Domain',
+    historical_rationale: "Adottata il 2 dicembre 1971 all'atto della costituzione federale dei sei emirati fondatori (Abu Dhabi, Dubai, Sharjah, Ajman, Umm al-Quwain e Fujairah; esclusa Ras al-Khaimah fino al 10 febbraio 1972): proporzioni 1:2 con banda verticale rossa all'asta (larghezza 1/4) e tre bande orizzontali verde, bianca e nera ai colori panarabi, disegnata da Abdullah Mohammed Al Maainah.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ae.html',
+  },
+  {
+    entity_id: 'RAK_1820',
+    match_codes: ['RAK', 'RAS_AL_KHAIMAH', 'RAK_1820'],
+    common_name: 'Emirato di Ras al-Khaimah (Emirato Separato al 31 Dic 1971)',
+    historical_name: 'Emirate of Ras al-Khaimah — Insegna Qasimi Rossa con Bordo Bianco (fino al 10 Feb 1972)',
+    valid_from: '1820-01-08',
+    valid_to: '1972-02-09',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Ras_al-Khaimah.svg',
+    wikidata_item_id: 'Q170024',
+    license: 'Public Domain',
+    historical_rationale: "Dopo la scadenza dei trattati di protettorato britannico sugli Stati della Tregua e la nascita degli Emirati Arabi Uniti il 2 dicembre 1971, l'Emirato di Ras al-Khaimah retto dallo Sceicco Saqr bin Mohammad Al Qasimi rifiuta inizialmente l'adesione rimanendo uno Stato emirale separato fino al 10 febbraio 1972 ed esponendo la tradizionale bandiera Qasimi rossa con bordo bianco (1:2).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ae-rk.html',
+  },
+  {
+    entity_id: 'ZAI_1971',
+    match_codes: ['ZAI', 'ZAR', 'ZR', 'ZAIRE', 'REPUBLIC_OF_ZAIRE', 'REPUBBLICA_DELLO_ZAIRE', 'ZAI_1971', 'COD'],
+    common_name: 'Repubblica dello Zaire (21 Nov 1971 – 17 Mag 1997)',
+    historical_name: 'République du Zaïre — Bandiera con Torcia MPR (Authenticité · 27 Ott / 21 Nov 1971)',
+    valid_from: '1971-10-27',
+    valid_to: '1997-05-16',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Zaire_(1971–1997).svg',
+    wikidata_item_id: 'Q650485',
+    license: 'Public Domain',
+    historical_rationale: "Con la ridenominazione della Repubblica Democratica del Congo in Repubblica dello Zaire (27 ottobre 1971) nell'ambito della politica dell'Authenticité di Mobutu Sese Seko, il 21 novembre 1971 entra in vigore la nuova bandiera nazionale (2:3): campo interamente verde brillante (#009543) con al centro un disco giallo (#F7D618) recante un avambraccio nero che impugna una torcia accesa dalla fiamma rossa.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/zr-1971.html',
+  },
+  // --- 1972 FLAG RESOLVER ENTRIES (Step 49: EGY_1972, SYR_1972, LBY_1972, BGD_1972, LKA_1972, BHR_1972) ---
+  {
+    entity_id: 'EGY_1972',
+    match_codes: ['EGY', 'EG', 'EGYPT', 'EGITTO', 'EGY_1972', 'FAR_1972'],
+    common_name: "Repubblica Araba d'Egitto — Federazione delle Repubbliche Arabe (1972–1984)",
+    historical_name: "Jumhūriyya Miṣr al-ʿArabiyya — Bandiera Federale con Falco di Quraysh (1° Gennaio 1972)",
+    valid_from: '1972-01-01',
+    valid_to: '1984-10-03',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Egypt_(1972–1984).svg',
+    wikidata_item_id: 'Q4118678',
+    license: 'Public Domain',
+    historical_rationale: "Adottata il 1° gennaio 1972 come vessillo confederale comune della Federazione delle Repubbliche Arabe (Egitto, Siria, Libia): tricolore orizzontale rosso (#CE1126) – bianco (#FFFFFF) – nero (#000000) con al centro il Falco di Quraysh dorato sormontante il cartiglio cufico della Federazione, sostituendo le due stelle verdi della RAU.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/eg-1972.html',
+  },
+  {
+    entity_id: 'SYR_1972',
+    match_codes: ['SYR', 'SY', 'SYRIA', 'SIRIA', 'SYR_1972'],
+    common_name: 'Repubblica Araba Siriana — Federazione delle Repubbliche Arabe (1972–1980)',
+    historical_name: 'Al-Jumhūriyya al-ʿArabiyya as-Sūriyya — Bandiera con Falco di Quraysh (1° Gennaio 1972)',
+    valid_from: '1972-01-01',
+    valid_to: '1980-03-29',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Syria_(1972–1980).svg',
+    wikidata_item_id: 'Q461215',
+    license: 'Public Domain',
+    historical_rationale: "Adottata dalla Siria il 1° gennaio 1972 nell'ambito della Federazione delle Repubbliche Arabe insieme a Egitto e Libia: tricolore panarabo rosso-bianco-nero recante al centro il Falco di Quraysh dorato al posto delle tre stelle verdi baathiste del 1963.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/sy-1972.html',
+  },
+  {
+    entity_id: 'LBY_1972',
+    match_codes: ['LBY', 'LY', 'LIBYA', 'LIBIA', 'LIBYAN_ARAB_REPUBLIC', 'REPUBBLICA_ARABA_LIBICA', 'LBY_1972'],
+    common_name: 'Repubblica Araba Libica — Federazione delle Repubbliche Arabe (1972–1977)',
+    historical_name: 'Al-Jumhūriyyah al-ʻArabiyyah al-Lībiyyah — Bandiera con Falco di Quraysh (1° Gennaio 1972)',
+    valid_from: '1972-01-01',
+    valid_to: '1977-11-18',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Libya_(1972–1977).svg',
+    wikidata_item_id: 'Q165352',
+    license: 'Public Domain',
+    historical_rationale: "Adottata dalla Repubblica Araba Libica il 1° gennaio 1972 per l'adesione alla Federazione delle Repubbliche Arabe: sostituisce il tricolore spoglio del novembre 1969 introducendo al centro della banda bianca il Falco di Quraysh dorato comune con Egitto e Siria.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ly-1972.html',
+  },
+  {
+    entity_id: 'BGD_1972',
+    match_codes: ['BGD', 'BD', 'BANGLADESH', 'PEOPLES_REPUBLIC_OF_BANGLADESH', 'BGD_1972'],
+    common_name: 'Repubblica Popolare del Bangladesh (dal 13 / 17 Gennaio 1972 · Senza Mappa)',
+    historical_name: "People's Republic of Bangladesh — Bandiera Nazionale Definitiva 3:5 (13 / 17 Gennaio 1972)",
+    valid_from: '1972-01-13',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Bangladesh.svg',
+    wikidata_item_id: 'Q42436',
+    license: 'Public Domain',
+    historical_rationale: "Adottata ufficialmente il 13 / 17 gennaio 1972 in sostituzione della bandiera di liberazione del 1971: rimossa la sagoma dorata del Paese dal disco rosso (#F42A41), mantenuto decentrato verso l'asta a 9/20 della larghezza su campo verde scuro (#006A4E) in proporzioni 3:5.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bd.html',
+  },
+  {
+    entity_id: 'LKA_1972',
+    match_codes: ['CEY', 'LK', 'LKA', 'CEYLON', 'SRI_LANKA', 'REPUBLIC_OF_SRI_LANKA', 'LKA_1972'],
+    common_name: 'Repubblica dello Sri Lanka (dal 22 Maggio 1972 · Quattro Foglie Bo)',
+    historical_name: 'Sri Lanka — Bandiera Repubblicana del Leone con Quattro Foglie di Ficus religiosa (22 Maggio 1972)',
+    valid_from: '1972-05-22',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Sri_Lanka.svg',
+    wikidata_item_id: 'Q160662',
+    license: 'Public Domain',
+    historical_rationale: "Con la proclamazione della Repubblica dello Sri Lanka il 22 maggio 1972, il riquadro amaranto con il leone dorato e le due fasce verde e arancione dell'edizione 1951 sostituisce i quattro pinnacoli tradizionali agli angoli con quattro foglie stilizzate dell'albero sacro Bo (Ficus religiosa), in proporzioni 1:2.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/lk.html',
+  },
+  {
+    entity_id: 'BHR_1972',
+    match_codes: ['BHR', 'BH', 'BAHRAIN', 'BAHREIN', 'STATE_OF_BAHRAIN', 'BHR_1972'],
+    common_name: 'Stato del Bahrein (17 Febbraio 1972 – 2002 · Standard 8 Punte Bianche)',
+    historical_name: 'Dawlat al-Baḥrayn — Bandiera Ufficiale Standardizzata a Otto Punte (17 Febbraio 1972)',
+    valid_from: '1972-02-17',
+    valid_to: '2002-02-13',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Bahrain_(1972–2002).svg',
+    wikidata_item_id: 'Q398',
+    license: 'Public Domain',
+    historical_rationale: "Il 17 febbraio 1972 lo Stato sovrano del Bahrein codifica per decreto ufficiale la dentatura verticale bianca sul campo rosso stabilendola tassativamente in otto punte triangolari bianche (vigente fino al 14 febbraio 2002).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bh-hist.html',
+  },
+  {
+    entity_id: 'ADEN_1963',
+    match_codes: ['ADEN_1963', 'STATE_OF_ADEN'],
+    common_name: 'Stato di Aden — Federazione dell\'Arabia Meridionale (1963–1967)',
+    historical_name: 'State of Aden (Federation of South Arabia — 18 Gennaio 1963 – 29 Novembre 1967)',
+    valid_from: '1963-01-18',
+    valid_to: '1967-11-29',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_State_of_Aden_1963–1967.svg',
+    wikidata_item_id: 'Q3268236',
+    license: 'Public Domain',
+    historical_rationale: "Adottata il 18 gennaio 1963 con l'incorporazione dell'ex Colonia della Corona di Aden nello Stato di Aden all'interno della Federazione dell'Arabia Meridionale: due fasce azzurre ondulate (il Mare Arabico e il Porto di Aden), fascia bianca centrale e trapezi rossi all'asta e al battente con stella verde islamica fino all'indipendenza dello Yemen del Sud (30 novembre 1967).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ye_fsa.html',
+  },
+  {
+    entity_id: 'FSA_1963',
+    match_codes: ['FSA_1963', 'FEDERATION_OF_SOUTH_ARABIA'],
+    common_name: 'Federazione dell\'Arabia Meridionale (1963–1967)',
+    historical_name: 'Federation of South Arabia (Protettorato Britannico · 1959/1963–1967)',
+    valid_from: '1962-04-04',
+    valid_to: '1967-11-29',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Federation_of_South_Arabia.svg',
+    wikidata_item_id: 'Q1465196',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera federale della Federazione dell'Arabia Meridionale (già Federazione degli Emirati Arabi del Sud dal 1959, estesa ad Aden nel gennaio 1963): fasce orizzontali nero, verde e azzurro separate da filetti dorati con mezzaluna e stella bianca al centro, in vigore fino al crollo federale e all'indipendenza dello Yemen del Sud del 30 novembre 1967.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ye_fsa.html',
+  },
+  {
+    entity_id: 'BHS_1964',
+    match_codes: ['BHS_1964'],
+    common_name: 'Colonia Autonoma delle Bahamas (1964–1973)',
+    historical_name: 'Commonwealth / Colony of the Bahama Islands — Blue Ensign (7 Gennaio 1964 – 9 Luglio 1973)',
+    valid_from: '1964-01-07',
+    valid_to: '1973-07-09',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Bahamas_(1964–1973).svg',
+    wikidata_item_id: 'Q778',
+    license: 'Public Domain',
+    historical_rationale: "Blue Ensign coloniale delle Bahamas introdotta con la Costituzione di autogoverno interno del 7 gennaio 1964: sostituisce lo stemma coloniale del 1953 con la versione moderna dello stemma del veliero (Caravella Santa María e navi corsare) sormontato dalla Corona di Sant'Edoardo fino all'indipendenza del 10 luglio 1973.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bs-colon.html',
+  },
+  {
+    entity_id: 'RUS_SFSR_1925',
+    match_codes: ['RUS_SFSR_1925'],
+    common_name: 'RSFS Russa (URSS — Costituzione 1925–1937)',
+    historical_name: 'Repubblica Socialista Federativa Sovietica Russa (1918/1925–20 Gen 1937)',
+    valid_from: '1918-04-14',
+    valid_to: '1937-01-20',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_RSFSR_1918.svg',
+    wikidata_item_id: 'Q2184',
+    license: 'Public Domain',
+    historical_rationale: "Storica insegna rossa della RSFS Russa sancita dalla Costituzione del 1925: cantone delimitato da filetti d'oro recante il monogramma cirillico stilizzato «РСФСР» in lettere dorate, sostituita dal nuovo disegno del 21 gennaio 1937 dopo la Costituzione sovietica del 1936.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-ru_18.html',
+  },
+  {
+    entity_id: 'UKR_SSR_1929',
+    match_codes: ['UKR_SSR_1929'],
+    common_name: 'RSS Ucraina (URSS — Costituzione 1929–1937)',
+    historical_name: 'Repubblica Socialista Sovietica Ucraina (1929–29 Gen 1937)',
+    valid_from: '1929-05-15',
+    valid_to: '1937-01-29',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Ukrainian_Soviet_Socialist_Republic_(1929–1937).svg',
+    wikidata_item_id: 'Q133356',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera rossa della RSS Ucraina adottata dalla Costituzione del 1929 con il cantone bordato d'oro e la sigla dorata «У.С.Р.Р.» priva di falce e martello nel cantone fino alla riforma costituzionale del 30 gennaio 1937.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-ua_29.html',
+  },
+  {
+    entity_id: 'BLR_SSR_1927',
+    match_codes: ['BLR_SSR_1927'],
+    common_name: 'RSS Bielorussa (URSS — Costituzione 1927–1937)',
+    historical_name: 'Repubblica Socialista Sovietica Bielorussa (1927–18 Feb 1937)',
+    valid_from: '1927-04-11',
+    valid_to: '1937-02-18',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Byelorussian_Soviet_Socialist_Republic_(1927–1937).svg',
+    wikidata_item_id: 'Q2895',
+    license: 'Public Domain',
+    historical_rationale: "Insegna rossa della RSS Bielorussa sancita dalla Costituzione dell'11 aprile 1927 con la sigla dorata «БССР» nel cantone superiore sinistro (prima dell'aggiunta di falce, martello e stella del 19 febbraio 1937).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-by_27.html',
+  },
+  // BANDIERE UFFICIALI 1973 (Bahamas, Guinea-Bissau UDI, Repubblica dell'Afghanistan transitoria, Guinea Equatoriale Nguema)
+  {
+    entity_id: 'BHS_1973',
+    match_codes: ['BHS', 'BS', 'BAHAMAS', 'COMMONWEALTH_OF_THE_BAHAMAS', 'BHS_1973'],
+    common_name: 'Commonwealth delle Bahamas',
+    historical_name: 'Commonwealth of the Bahamas (Indipendenza 10 Luglio 1973)',
+    valid_from: '1973-07-10',
+    valid_to: '2026-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Bahamas.svg',
+    wikidata_item_id: 'Q778',
+    license: 'Public Domain',
+    historical_rationale: "Issata a Nassau alla mezzanotte del 10 luglio 1973 all'indipendenza dal Regno Unito (1:2): tre bande orizzontali acquamarina–oro–acquamarina (acque e spiagge) con triangolo equilatero nero all'asta (forza del popolo).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bs.html',
+  },
+  {
+    entity_id: 'GNB_1973',
+    match_codes: ['GNB', 'GW', 'GUINEA_BISSAU', 'GUINEA-BISSAU', 'GNB_1973'],
+    common_name: 'Repubblica di Guinea-Bissau',
+    historical_name: 'República da Guiné-Bissau (UDI PAIGC 24 Settembre 1973 a Madina do Boé)',
+    valid_from: '1973-09-24',
+    valid_to: '2026-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Guinea-Bissau.svg',
+    wikidata_item_id: 'Q1007',
+    license: 'Public Domain',
+    historical_rationale: "Proclamata bandiera della Repubblica sovrana di Guinea-Bissau il 24 settembre 1973 dall'Assemblea Nazionale Popolare del PAIGC a Madina do Boé (1:2): banda verticale rossa all'asta con stella nera a cinque punte (Stella d'Africa) e bande orizzontali giallo e verde.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gw.html',
+  },
+  {
+    entity_id: 'AFG_1973',
+    match_codes: ['AFG', 'AF', 'AFGHANISTAN', 'REPUBLIC_OF_AFGHANISTAN', 'AFG_1973'],
+    common_name: 'Repubblica dell’Afghanistan (Transitoria 1973–1974)',
+    historical_name: 'Da Afghānistān Jamhūriyat (Golpe Daoud Khan 17 Lug 1973 – 8 Mag 1974 · Stemma Senza Corona)',
+    valid_from: '1973-07-17',
+    valid_to: '1974-05-08',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Afghanistan_(1973–1974).svg',
+    wikidata_item_id: 'Q1145764',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera provvisoria della neonata Repubblica dell'Afghanistan dopo il colpo di Stato di Mohammed Daoud Khan del 17 luglio 1973: conserva il tricolore verticale nero-rosso-verde ma elimina la dicitura/anno monarchico e adotta lo stemma repubblicano transitorio privo di corona fino al 9 maggio 1974 (prima del nuovo disegno orizzontale con l'aquila).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/af-1973.html',
+  },
+  {
+    entity_id: 'GNQ_1973',
+    match_codes: ['GNQ', 'GQ', 'EQUATORIAL_GUINEA', 'GUINEA_EQUATORIALE', 'GNQ_1973'],
+    common_name: 'Repubblica della Guinea Equatoriale (Regime Macías Nguema 1973–1979)',
+    historical_name: 'República de Guinea Ecuatorial (Stemma PUNT Macías Nguema · 12 Lug 1973 – 20 Ago 1979)',
+    valid_from: '1973-07-12',
+    valid_to: '1979-08-20',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Equatorial_Guinea_(1973–1979).svg',
+    wikidata_item_id: 'Q983',
+    license: 'Public Domain',
+    historical_rationale: "Adottata il 12 luglio 1973 sotto il regime di Francisco Macías Nguema (PUNT): sostituisce lo stemma dell'indipendenza del 1968 con l'emblema di regime raffigurante l'ascia, il gallo e gli strumenti agricoli con il motto «Trabajo, Unidad, Paz, Justicia» fino al rovesciamento del 1979.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gq-1973.html',
   },
 ];
 
@@ -3753,6 +7647,12 @@ export function validateFlagAgainstAnachronism(
       reason: 'Plain black-red-gold DDR flag ended on October 1, 1959 when hammer-and-compass emblem was added',
     };
   }
+  if (metadata.entity_id === 'DDR_1959' && (targetDate < '1959-10-01' || targetDate > '1990-10-02')) {
+    return {
+      isValid: false,
+      reason: 'DDR hammer-and-compass flag applies strictly from the October 1, 1959 flag law until October 2, 1990',
+    };
+  }
   if (metadata.entity_id === 'HUN_1949' && targetDate < '1949-08-20') {
     return {
       isValid: false,
@@ -3883,10 +7783,10 @@ export function validateFlagAgainstAnachronism(
       reason: 'Commonwealth of Puerto Rico official dark-blue triangle flag is anachronistic before July 24–25, 1952',
     };
   }
-  if (metadata.entity_id === 'ERI_1952' && targetDate < '1952-09-15') {
+  if (metadata.entity_id === 'ERI_1952' && (targetDate < '1952-09-15' || targetDate > '1962-11-14')) {
     return {
       isValid: false,
-      reason: 'Autonomous Eritrea UN-blue olive-wreath flag is anachronistic before the Federation with Ethiopia entered into force on September 15, 1952',
+      reason: 'Autonomous Eritrea UN-blue olive-wreath flag applies only between September 15, 1952 and November 14, 1962 (abolished upon Ethiopian annexation on November 15, 1962)',
     };
   }
   if (metadata.entity_id === 'ROM_RPR_1952' && targetDate < '1952-09-24') {
@@ -4187,6 +8087,1040 @@ export function validateFlagAgainstAnachronism(
       isValid: false,
       reason: 'Turkish Flag Law No. 2994 (May 29, 1936) geometric specification is anachronistic before May 29, 1936',
     };
+  }
+
+  // Guardrail 24: Aggiornamenti vessillologici 1958 e vincoli anti-anacronismo 1959
+  if (metadata.entity_id === 'GUI_1958' && targetDate < '1958-10-02') {
+    return {
+      isValid: false,
+      reason: 'Republic of Guinea flag is anachronistic before Guinean independence on October 2, 1958',
+    };
+  }
+  if (metadata.entity_id === 'WIF_1958' && (targetDate < '1958-01-03' || targetDate > '1962-05-31')) {
+    return {
+      isValid: false,
+      reason: 'West Indies Federation flag is valid only between January 3, 1958 and May 31, 1962',
+    };
+  }
+  if (metadata.entity_id === 'MAD_1958' && targetDate < '1958-10-14') {
+    return {
+      isValid: false,
+      reason: 'Malagasy Republic flag is anachronistic before October 14, 1958',
+    };
+  }
+  if (metadata.entity_id === 'COG_1958' && targetDate < '1958-08-18') {
+    return {
+      isValid: false,
+      reason: 'Republic of the Congo diagonal tricolor is anachronistic before August 18, 1958',
+    };
+  }
+  if (metadata.entity_id === 'CAF_1958' && targetDate < '1958-12-01') {
+    return {
+      isValid: false,
+      reason: 'Central African Republic flag is anachronistic before December 1, 1958',
+    };
+  }
+  if (metadata.entity_id === 'SYR' && targetDate >= '1958-02-22' && targetDate <= '1961-09-27') {
+    return {
+      isValid: false,
+      reason: 'Three-red-star Syrian Republic flag was suspended during the United Arab Republic union (1958–1961)',
+    };
+  }
+  if (
+    (metadata.entity_id.includes('IRQ_1959') || metadata.asset?.file_name?.includes('1959–1963')) &&
+    targetDate < '1959-07-14'
+  ) {
+    return {
+      isValid: false,
+      reason: "Iraq's 1959 Qasim vertical flag with eight-pointed star was adopted only on July 14, 1959 (anachronistic in 1958)",
+    };
+  }
+
+  // Guardrail 25: British Raj (Red Ensign & Viceroy 1885–1947) vs Dominions of India/Pakistan (15 Aug 1947)
+  if ((metadata.entity_id === 'RAJ_BRITISH' || metadata.entity_id === 'RAJ_VICEROY') && targetDate >= '1947-08-15') {
+    return {
+      isValid: false,
+      reason: 'British Raj Star of India ensign and Viceroy standard ended upon the Partition and Independence of India and Pakistan on August 14–15, 1947',
+    };
+  }
+  if ((metadata.entity_id === 'IND' || metadata.entity_id === 'IND_REP_1950') && targetDate < '1947-08-15') {
+    return {
+      isValid: false,
+      reason: 'Dominion / Republic of India Tiranga became state flag upon independence on August 15, 1947 (prior state was the British Raj)',
+    };
+  }
+  if ((metadata.entity_id === 'PAK' || metadata.entity_id === 'PAK_1956') && targetDate < '1947-08-14') {
+    return {
+      isValid: false,
+      reason: 'Dominion / Islamic Republic of Pakistan flag became effective upon independence on August 14, 1947',
+    };
+  }
+
+  // Guardrail 26: Colonie UK/BEL/FRA Trust, Cina Sovietica/PLA, Bandiere di Guerra (RSI/JAP/GER) & RSS Sovietiche
+  if (metadata.entity_id === 'BUR_1939' && (targetDate < '1939-02-06' || targetDate >= '1948-01-04')) {
+    return {
+      isValid: false,
+      reason: 'British Burma Blue Ensign is valid only between February 6, 1939 and January 3, 1948',
+    };
+  }
+  if (metadata.entity_id === 'CEY_1875' && targetDate >= '1948-02-04') {
+    return {
+      isValid: false,
+      reason: 'Colonial Ceylon Blue Ensign ended upon independence on February 4, 1948',
+    };
+  }
+  if (metadata.entity_id === 'GHA_COLONIAL' && targetDate >= '1957-03-06') {
+    return {
+      isValid: false,
+      reason: 'Gold Coast Blue Ensign ended upon Ghanaian independence on March 6, 1957',
+    };
+  }
+  if (metadata.entity_id === 'JAM_1906' && targetDate >= '1958-01-01') {
+    return {
+      isValid: false,
+      reason: '1906 Colonial Jamaica Blue Ensign ended upon West Indies Federation accession in January 1958',
+    };
+  }
+  if (metadata.entity_id === 'MLT_1943' && targetDate < '1943-12-28') {
+    return {
+      isValid: false,
+      reason: 'Malta Blue Ensign with George Cross is anachronistic before December 28, 1943',
+    };
+  }
+  if (metadata.entity_id === 'TOG_1957' && (targetDate < '1957-01-01' || targetDate >= '1960-04-27')) {
+    return {
+      isValid: false,
+      reason: 'French Togoland autonomous flag with French canton was adopted in 1957 (anachronistic before 1957)',
+    };
+  }
+  if (metadata.entity_id === 'CSR_1931' && targetDate > '1937-09-22') {
+    return {
+      isValid: false,
+      reason: 'Chinese Soviet Republic flag ended after dissolution into the Second United Front on September 22, 1937',
+    };
+  }
+  if (metadata.entity_id === 'PLA_1949' && targetDate < '1949-06-15') {
+    return {
+      isValid: false,
+      reason: "Chinese People's Liberation Army flag was officially adopted on June 15, 1949",
+    };
+  }
+  if (metadata.entity_id === 'JAP_NAVY' && targetDate > '1945-09-02') {
+    return {
+      isValid: false,
+      reason: 'Imperial Japanese Navy war ensign was abolished after Japan surrendered on September 2, 1945',
+    };
+  }
+  if (metadata.entity_id === 'GER_WAR' && (targetDate < '1938-05-01' || targetDate > '1945-05-08')) {
+    return {
+      isValid: false,
+      reason: '1938–1945 Reichskriegsflagge is valid only between 1938 and the May 8, 1945 German capitulation',
+    };
+  }
+  if (metadata.entity_id === 'RSI_CIVIL' && (targetDate < '1943-09-08' || targetDate > '1945-04-25')) {
+    return {
+      isValid: false,
+      reason: 'RSI civil tricolore applies only during September 1943 – April 1945',
+    };
+  }
+  if ((metadata.entity_id === 'KFSSR_1940' || metadata.entity_id === 'KFSSR_1953') && (targetDate < '1940-03-31' || targetDate > '1956-07-16')) {
+    return {
+      isValid: false,
+      reason: 'Karelo-Finnish SSR existed only between March 31, 1940 and July 16, 1956',
+    };
+  }
+  if (metadata.entity_id === 'UKR_SSR_1949' && targetDate < '1949-11-21') {
+    return {
+      isValid: false,
+      reason: 'Ukrainian SSR blue-striped flag was adopted on November 21, 1949',
+    };
+  }
+  if (metadata.entity_id === 'BLR_SSR_1951' && targetDate < '1951-12-25') {
+    return {
+      isValid: false,
+      reason: 'Byelorussian SSR green-and-ornament flag was adopted on December 25, 1951',
+    };
+  }
+  if (metadata.entity_id === 'RUS_SFSR_1954' && targetDate < '1954-01-09') {
+    return {
+      isValid: false,
+      reason: 'RSFSR vertical-blue-stripe flag was adopted on January 9, 1954',
+    };
+  }
+
+  // Guardrail 27: Vessillologia Balcanica — Albania (1939/1943), Banovina & NDH Croazia, Serbia Nedić, Montenegro, Lubiana OZAK
+  if (metadata.entity_id === 'ALB_1939' && (targetDate < '1939-04-07' || targetDate > '1943-09-07')) {
+    return {
+      isValid: false,
+      reason: 'Italian Personal Union Albanian flag with fasces applies only between April 7, 1939 and September 7, 1943',
+    };
+  }
+  if (metadata.entity_id === 'ALB_1943' && (targetDate < '1943-09-08' || targetDate > '1944-11-28')) {
+    return {
+      isValid: false,
+      reason: 'German-occupied Albanian Regency flag applies only between September 8, 1943 and November 28, 1944',
+    };
+  }
+  if (metadata.entity_id === 'CRO_BANOVINA_1939' && (targetDate < '1939-08-26' || targetDate >= '1941-04-06')) {
+    return {
+      isValid: false,
+      reason: 'Banovina of Croatia flag applies only between August 26, 1939 and April 5, 1941',
+    };
+  }
+  if (metadata.entity_id === 'CRO_WAR_1941' && (targetDate < '1941-04-06' || targetDate > '1945-05-08')) {
+    return {
+      isValid: false,
+      reason: 'NDH War/State flags apply only between April 6, 1941 and May 8, 1945',
+    };
+  }
+  if (metadata.entity_id === 'SER_1941' && (targetDate < '1941-08-29' || targetDate > '1944-10-20')) {
+    return {
+      isValid: false,
+      reason: "Milan Nedić's Government of National Salvation flag applies only between August 29, 1941 and October 20, 1944",
+    };
+  }
+  if (metadata.entity_id === 'MNE_1941' && (targetDate < '1941-04-06' || targetDate > '1944-12-31')) {
+    return {
+      isValid: false,
+      reason: 'Wartime Montenegro tricolor (Italian Governorate / German occupation) applies only between April 6, 1941 and late 1944',
+    };
+  }
+  if (metadata.entity_id === 'SLO_LAIBACH_1943' && (targetDate < '1943-09-08' || targetDate > '1945-05-08')) {
+    return {
+      isValid: false,
+      reason: 'Province of Ljubljana OZAK / Slovene Home Guard flag applies only between September 8, 1943 and May 8, 1945',
+    };
+  }
+  // Guardrail 28: Federated Malay States (1895–Mar 1946) vs Federation of Malaya (1948+) + Terengganu 1933–1947 + Brunei 1906–1959
+  if (metadata.entity_id === 'FMS_1895' && (targetDate < '1895-07-01' || targetDate > '1946-03-31')) {
+    return {
+      isValid: false,
+      reason: 'Federated Malay States (FMS_1895) flag applies only between July 1, 1895 and March 31, 1946 (before Malayan Union / 1948 Federation)',
+    };
+  }
+  if (metadata.entity_id === 'TRG_1933' && (targetDate < '1933-01-01' || targetDate > '1947-12-31')) {
+    return {
+      isValid: false,
+      reason: 'Terengganu (1933–1947) flag variant applies only between 1933 and 1947',
+    };
+  }
+  if (metadata.entity_id === 'BRU_1906' && (targetDate < '1906-01-01' || targetDate > '1959-09-28')) {
+    return {
+      isValid: false,
+      reason: 'Pre-emblem Brunei flag (1906–1959) applies only before September 29, 1959',
+    };
+  }
+  // Guardrail 29: Impero Britannico in Medio Oriente (Aden Apr 1937, Qu'aiti 2 Ott 1939, Kuwait 1921/1940, Qatar 1936/Ago 1949, Trucial No.1 1820–1968)
+  if (metadata.entity_id === 'ADEN_1937' && (targetDate < '1937-04-01' || targetDate >= '1963-01-18')) {
+    return {
+      isValid: false,
+      reason: 'Crown Colony of Aden Blue Ensign was adopted after separation from British India on April 1, 1937',
+    };
+  }
+  if (metadata.entity_id === 'ADEN_QUAITI_1880' && targetDate >= '1939-10-02') {
+    return {
+      isValid: false,
+      reason: "Qu'aiti 1880–1939 banner was replaced by the Three-Towers tricolour on October 2, 1939",
+    };
+  }
+  if (metadata.entity_id === 'ADEN_QUAITI_1939' && targetDate < '1939-10-02') {
+    return {
+      isValid: false,
+      reason: "Qu'aiti Three-Towers tricolour was adopted only on October 2, 1939",
+    };
+  }
+  if (metadata.entity_id === 'KUW_1921' && targetDate >= '1940-06-01') {
+    return {
+      isValid: false,
+      reason: 'Kuwait 1921–1940 plain crimson flag was superseded in 1940 by the Shahada/scalloped-edge banner',
+    };
+  }
+  if (metadata.entity_id === 'KUW_1940' && (targetDate < '1940-01-01' || targetDate >= '1961-09-07')) {
+    return {
+      isValid: false,
+      reason: 'Kuwait 1940–1961 flag with scalloped edge and Shahada is anachronistic before 1940',
+    };
+  }
+  if (metadata.entity_id === 'QAT_1936' && targetDate >= '1949-08-20') {
+    return {
+      isValid: false,
+      reason: 'Qatar 1936–1949 diamond-inscribed variant was superseded in August 1949',
+    };
+  }
+  if (metadata.entity_id === 'QAT_1949' && targetDate < '1949-08-20') {
+    return {
+      isValid: false,
+      reason: 'Qatar 1949–1971 maroon 11:30 standard applies only from August 1949',
+    };
+  }
+  if (metadata.entity_id === 'TRUC_1820' && targetDate >= '1969-01-01') {
+    return {
+      isValid: false,
+      reason: 'Trucial Flag No. 1 (1820–1968) was superseded by the Trucial States Council flag in 1968',
+    };
+  }
+  if (metadata.entity_id === 'TRUC_1968' && (targetDate < '1968-01-01' || targetDate >= '1971-12-02')) {
+    return {
+      isValid: false,
+      reason: 'Trucial States Council 7-pointed green star flag applies strictly between 1968 and December 1, 1971',
+    };
+  }
+  if (metadata.entity_id === 'BHS_1964' && (targetDate < '1964-01-07' || targetDate >= '1973-07-10')) {
+    return {
+      isValid: false,
+      reason: 'Bahamas 1964–1973 internal self-government Blue Ensign applies only from January 7, 1964 to July 9, 1973',
+    };
+  }
+  if (metadata.entity_id === 'ADEN_1963' && (targetDate < '1963-01-18' || targetDate >= '1967-11-30')) {
+    return {
+      isValid: false,
+      reason: 'State of Aden 1963–1967 flag applies only between January 18, 1963 and November 29, 1967',
+    };
+  }
+  // Guardrail 30: Bandiere e transizioni araldiche 1959 (USA 49/50 stelle, Singapore, Mali Fed, 7 Repubbliche Comunità Francese, Galles, Brunei, scioglimento Kashag Tibet)
+  if (metadata.entity_id === 'USA_49_1959' && (targetDate < '1959-07-04' || targetDate >= '1960-07-04')) {
+    return {
+      isValid: false,
+      reason: 'USA 49-star flag was officially valid only between July 4, 1959 and July 3, 1960',
+    };
+  }
+  if (metadata.entity_id === 'USA_50_1960' && targetDate < '1960-07-04') {
+    return {
+      isValid: false,
+      reason: 'USA 50-star flag (EO 10834) took legal official effect only on July 4, 1960',
+    };
+  }
+  if (metadata.entity_id === 'US_AS_1960' && targetDate < '1960-04-27') {
+    return {
+      isValid: false,
+      reason: 'American Samoa territorial flag was adopted only on April 27, 1960',
+    };
+  }
+  if (metadata.entity_id === 'SGP_1959' && targetDate < '1959-12-03') {
+    return {
+      isValid: false,
+      reason: 'State of Singapore crescent-and-stars flag (Majulah Singapura) was adopted only on December 3, 1959',
+    };
+  }
+  if (metadata.entity_id === 'MLI_FED_1959' && (targetDate < '1959-04-04' || targetDate >= '1961-03-01')) {
+    return {
+      isValid: false,
+      reason: 'Mali Federation kanaga flag applies only from April 4, 1959 to February 28, 1961',
+    };
+  }
+  if (metadata.entity_id === 'MRT_1959' && (targetDate < '1959-04-01' || targetDate > '2017-08-15')) {
+    return {
+      isValid: false,
+      reason: 'Mauritania 1959–2017 green crescent flag was adopted only on April 1, 1959',
+    };
+  }
+  if (metadata.entity_id === 'GAB_1959' && (targetDate < '1959-06-29' || targetDate >= '1960-08-09')) {
+    return {
+      isValid: false,
+      reason: 'Gabon 1959–1960 flag with French tricolour canton applies only from June 29, 1959 to August 8, 1960',
+    };
+  }
+  if (metadata.entity_id === 'TCD_1959' && targetDate < '1959-11-06') {
+    return {
+      isValid: false,
+      reason: 'Chad vertical tricolor was adopted only on November 6, 1959',
+    };
+  }
+  if (metadata.entity_id === 'BEN_1959' && targetDate < '1959-11-16') {
+    return {
+      isValid: false,
+      reason: 'Dahomey (Benin) flag was adopted only on November 16, 1959',
+    };
+  }
+  if (metadata.entity_id === 'NER_1959' && targetDate < '1959-11-23') {
+    return {
+      isValid: false,
+      reason: 'Niger orange-white-green flag with solar disc was adopted only on November 23, 1959',
+    };
+  }
+  if (metadata.entity_id === 'CIV_1959' && targetDate < '1959-12-03') {
+    return {
+      isValid: false,
+      reason: "Côte d'Ivoire orange-white-green vertical tricolor was adopted only on December 3, 1959",
+    };
+  }
+  if (metadata.entity_id === 'HVO_1959' && (targetDate < '1959-12-09' || targetDate >= '1984-08-04')) {
+    return {
+      isValid: false,
+      reason: 'Upper Volta black-white-red tricolor was adopted only on December 9, 1959',
+    };
+  }
+  if (metadata.entity_id === 'UK_WALES_1959' && targetDate < '1959-02-23') {
+    return {
+      isValid: false,
+      reason: 'Modern Red Dragon flag of Wales without royal badge motto was adopted only on February 23, 1959',
+    };
+  }
+  if (metadata.entity_id === 'BRU_1959' && targetDate < '1959-09-29') {
+    return {
+      isValid: false,
+      reason: 'Brunei flag with red state crest was introduced with the Constitution of September 29, 1959',
+    };
+  }
+  if (metadata.entity_id === 'TIB_SNOW_LION_AUTONOMY' && targetDate > '1959-03-28') {
+    return {
+      isValid: false,
+      reason: 'Official regional Kashag Snow Lion flag usage ceased after the PRC State Council Order of March 28, 1959',
+    };
+  }
+
+  // Guardrail 31: Copertura completa URSS & tutte le 16 Repubbliche Socialiste Sovietiche (ZSFSR 1922–1936, Caucaso, Asia Centrale, Kazakistan 1937–1940, Repubbliche postbelliche)
+  if (metadata.entity_id === 'TSFSR_1922' && targetDate > '1936-12-05') {
+    return {
+      isValid: false,
+      reason: 'Transcaucasian SFSR was dissolved into Georgian, Armenian, and Azerbaijan SSRs on December 5, 1936',
+    };
+  }
+  if (metadata.entity_id === 'GEO_SSR_1937' && targetDate < '1936-12-06') {
+    return {
+      isValid: false,
+      reason: 'Separate Georgian SSR flag under the 1936 Constitution applies only after TSFSR dissolution (Dec 1936)',
+    };
+  }
+  if (metadata.entity_id === 'GEO_SSR_1951' && targetDate < '1951-04-11') {
+    return {
+      isValid: false,
+      reason: 'Georgian SSR blue-sun-and-stripe flag was adopted on April 11, 1951',
+    };
+  }
+  if (metadata.entity_id === 'ARM_SSR_1937' && (targetDate < '1936-12-06' || targetDate >= '1940-09-06')) {
+    return {
+      isValid: false,
+      reason: 'Armenian SSR 1937–1940 flag applies only between December 1936 and September 5, 1940',
+    };
+  }
+  if (metadata.entity_id === 'ARM_SSR_1940' && (targetDate < '1940-09-06' || targetDate >= '1952-12-17')) {
+    return {
+      isValid: false,
+      reason: 'Armenian SSR 1940–1952 flag applies only between September 6, 1940 and December 16, 1952',
+    };
+  }
+  if (metadata.entity_id === 'ARM_SSR_1952' && targetDate < '1952-12-17') {
+    return {
+      isValid: false,
+      reason: 'Armenian SSR blue-stripe flag was adopted only on December 17, 1952',
+    };
+  }
+  if (metadata.entity_id === 'AZE_SSR_1937' && (targetDate < '1936-12-06' || targetDate >= '1940-03-20')) {
+    return {
+      isValid: false,
+      reason: 'Azerbaijan SSR 1937–1940 Latin-script flag applies only between December 1936 and March 19, 1940',
+    };
+  }
+  if (metadata.entity_id === 'AZE_SSR_1940' && (targetDate < '1940-03-20' || targetDate >= '1952-10-07')) {
+    return {
+      isValid: false,
+      reason: 'Azerbaijan SSR 1940–1952 Cyrillic flag applies only between March 20, 1940 and October 6, 1952',
+    };
+  }
+  if (metadata.entity_id === 'AZE_SSR_1952' && targetDate < '1952-10-07') {
+    return {
+      isValid: false,
+      reason: 'Azerbaijan SSR blue-band flag was adopted only on October 7, 1952',
+    };
+  }
+  if (metadata.entity_id === 'KAZ_SSR_1937' && (targetDate < '1936-12-06' || targetDate >= '1940-11-10')) {
+    return {
+      isValid: false,
+      reason: 'Kazakh SSR 1937–1940 Latin-Cyrillic flag applies only between December 1936 and November 9, 1940',
+    };
+  }
+  if (metadata.entity_id === 'KAZ_SSR_1940' && (targetDate < '1940-11-10' || targetDate >= '1953-01-24')) {
+    return {
+      isValid: false,
+      reason: 'Kazakh SSR 1940–1953 Cyrillic flag applies only between November 10, 1940 and January 23, 1953',
+    };
+  }
+  if (metadata.entity_id === 'KAZ_SSR_1953' && targetDate < '1953-01-24') {
+    return {
+      isValid: false,
+      reason: 'Kazakh SSR blue-stripe flag was adopted only on January 24, 1953',
+    };
+  }
+  if (metadata.entity_id === 'UZB_SSR_1935' && targetDate >= '1937-02-14') {
+    return {
+      isValid: false,
+      reason: 'Uzbek SSR 1935–1937 flag was superseded on February 14, 1937',
+    };
+  }
+  if (metadata.entity_id === 'UZB_SSR_1937' && (targetDate < '1937-02-14' || targetDate >= '1941-01-16')) {
+    return {
+      isValid: false,
+      reason: 'Uzbek SSR 1937–1941 flag applies only between February 14, 1937 and January 15, 1941',
+    };
+  }
+  if (metadata.entity_id === 'UZB_SSR_1941' && (targetDate < '1941-01-16' || targetDate >= '1952-08-29')) {
+    return {
+      isValid: false,
+      reason: 'Uzbek SSR 1941–1952 Cyrillic flag applies only between January 16, 1941 and August 28, 1952',
+    };
+  }
+  if (metadata.entity_id === 'UZB_SSR_1952' && targetDate < '1952-08-29') {
+    return {
+      isValid: false,
+      reason: 'Uzbek SSR sky-blue fimbriated flag was adopted only on August 29, 1952',
+    };
+  }
+  if (metadata.entity_id === 'TKM_SSR_1926' && targetDate >= '1937-03-02') {
+    return {
+      isValid: false,
+      reason: 'Turkmen SSR 1926–1937 flag was superseded on March 2, 1937',
+    };
+  }
+  if (metadata.entity_id === 'TKM_SSR_1937' && (targetDate < '1937-03-02' || targetDate >= '1940-07-19')) {
+    return {
+      isValid: false,
+      reason: 'Turkmen SSR 1937–1940 Latin-script flag applies only between March 2, 1937 and July 18, 1940',
+    };
+  }
+  if (metadata.entity_id === 'TKM_SSR_1940' && (targetDate < '1940-07-19' || targetDate >= '1953-08-01')) {
+    return {
+      isValid: false,
+      reason: 'Turkmen SSR 1940–1953 Cyrillic flag applies only between July 19, 1940 and July 31, 1953',
+    };
+  }
+  if (metadata.entity_id === 'TKM_SSR_1953' && targetDate < '1953-08-01') {
+    return {
+      isValid: false,
+      reason: 'Turkmen SSR twin-blue-bar flag was adopted only on August 1, 1953',
+    };
+  }
+  if (metadata.entity_id === 'TJK_SSR_1935' && targetDate >= '1936-05-26') {
+    return {
+      isValid: false,
+      reason: 'Tajik SSR 1935–1936 flag was superseded on May 26, 1936',
+    };
+  }
+  if (metadata.entity_id === 'TJK_SSR_1938' && (targetDate < '1938-01-01' || targetDate >= '1940-09-28')) {
+    return {
+      isValid: false,
+      reason: 'Tajik SSR 1938–1940 flag applies only between 1938 and September 27, 1940',
+    };
+  }
+  if (metadata.entity_id === 'TJK_SSR_1940' && (targetDate < '1940-09-28' || targetDate >= '1953-03-20')) {
+    return {
+      isValid: false,
+      reason: 'Tajik SSR 1940–1953 Cyrillic flag applies only between September 28, 1940 and March 19, 1953',
+    };
+  }
+  if (metadata.entity_id === 'TJK_SSR_1953' && targetDate < '1953-03-20') {
+    return {
+      isValid: false,
+      reason: 'Tajik SSR white-and-green striped flag was adopted only on March 20, 1953',
+    };
+  }
+  if (metadata.entity_id === 'KGZ_SSR_1937' && (targetDate < '1936-12-06' || targetDate >= '1940-09-01')) {
+    return {
+      isValid: false,
+      reason: 'Kirghiz SSR 1937–1940 Latin-script flag applies only between December 1936 and August 31, 1940',
+    };
+  }
+  if (metadata.entity_id === 'KGZ_SSR_1940' && (targetDate < '1940-09-01' || targetDate >= '1952-12-22')) {
+    return {
+      isValid: false,
+      reason: 'Kirghiz SSR 1940–1952 Cyrillic flag applies only between September 1940 and December 21, 1952',
+    };
+  }
+  if (metadata.entity_id === 'KGZ_SSR_1952' && targetDate < '1952-12-22') {
+    return {
+      isValid: false,
+      reason: 'Kirghiz SSR white-fimbriated blue band flag was adopted only on December 22, 1952',
+    };
+  }
+  if (metadata.entity_id === 'MDA_SSR_1941' && (targetDate < '1940-08-02' || targetDate >= '1952-01-31')) {
+    return {
+      isValid: false,
+      reason: 'Moldavian SSR 1941–1952 flag applies only from August 1940 to January 30, 1952',
+    };
+  }
+  if (metadata.entity_id === 'MDA_SSR_1952' && targetDate < '1952-01-31') {
+    return {
+      isValid: false,
+      reason: 'Moldavian SSR green-band flag was adopted on January 31, 1952',
+    };
+  }
+  if ((metadata.entity_id === 'EST_SSR_1940' || metadata.entity_id === 'LVA_SSR_1940' || metadata.entity_id === 'LTU_SSR_1940') && targetDate < '1940-08-01') {
+    return {
+      isValid: false,
+      reason: 'Baltic SSR flags are anachronistic before the August 1940 Soviet incorporation',
+    };
+  }
+  if (metadata.entity_id === 'EST_SSR_1953' && targetDate < '1953-02-06') {
+    return {
+      isValid: false,
+      reason: 'Estonian SSR sea-waves flag was adopted on February 6, 1953',
+    };
+  }
+  if (metadata.entity_id === 'LVA_SSR_1953' && targetDate < '1953-01-17') {
+    return {
+      isValid: false,
+      reason: 'Latvian SSR Daugava-waves flag was adopted on January 17, 1953',
+    };
+  }
+  if (metadata.entity_id === 'LTU_SSR_1953' && targetDate < '1953-07-15') {
+    return {
+      isValid: false,
+      reason: 'Lithuanian SSR white-and-green striped flag was adopted on July 15, 1953',
+    };
+  }
+
+  // Guardrail 32: L'Anno dell'Africa, Cipro, Crisi del Congo & Araldica 1960 (anti-anacronismo 1959 vs 1960 vs 1961)
+  if (metadata.entity_id === 'CYP_1960' && (targetDate < '1960-08-16' || targetDate >= '2006-08-20')) {
+    return {
+      isValid: false,
+      reason: 'Republic of Cyprus 1960–2006 copper-map flag took effect only at independence on August 16, 1960',
+    };
+  }
+  if (metadata.entity_id === 'CYP_1922' && targetDate >= '1960-08-16') {
+    return {
+      isValid: false,
+      reason: 'Crown Colony of Cyprus Blue Ensign ended at independence on August 16, 1960',
+    };
+  }
+  if (metadata.entity_id === 'SOM_1960' && targetDate < '1960-07-01') {
+    return {
+      isValid: false,
+      reason: 'Unified Somali Republic sovereign flag applies only from July 1, 1960 merger',
+    };
+  }
+  if (metadata.entity_id === 'CONGO_BEL' && (targetDate < '1908-11-15' || targetDate >= '1960-06-30')) {
+    return {
+      isValid: false,
+      reason: 'Belgian Congo Golden Star territorial ensign ended at independence on June 30, 1960',
+    };
+  }
+  if (metadata.entity_id === 'COD_1960' && (targetDate < '1960-06-30' || targetDate > '1964-06-30')) {
+    return {
+      isValid: false,
+      reason: 'Congo-Léopoldville 6-star blue flag (1960–1964) applies only from June 30, 1960 to June 30, 1964 (before July/Aug 1964 new flag)',
+    };
+  }
+  if (metadata.entity_id === 'KAT_1960' && (targetDate < '1960-07-11' || targetDate > '1963-01-21')) {
+    return {
+      isValid: false,
+      reason: 'State of Katanga secessionist flag applies only between July 11, 1960 and January 21, 1963',
+    };
+  }
+  if (metadata.entity_id === 'SKAS_1960' && (targetDate < '1960-08-08' || targetDate > '1961-12-30')) {
+    return {
+      isValid: false,
+      reason: 'Mining State of South Kasai flag applies only between August 8, 1960 and December 30, 1961',
+    };
+  }
+  if (metadata.entity_id === 'NGA_1960' && targetDate < '1960-10-01') {
+    return {
+      isValid: false,
+      reason: 'Federation of Nigeria green-white-green sovereign flag took effect on October 1, 1960',
+    };
+  }
+  if (metadata.entity_id === 'TOG_1960' && targetDate < '1960-04-27') {
+    return {
+      isValid: false,
+      reason: 'Republic of Togo five-stripe sovereign flag was adopted at independence on April 27, 1960',
+    };
+  }
+  if (metadata.entity_id === 'CMR_1957' && (targetDate < '1957-10-26' || targetDate >= '1961-10-01')) {
+    return {
+      isValid: false,
+      reason: 'Starless Cameroon tricolore applies before the October 1, 1961 union with Southern Cameroons',
+    };
+  }
+  if (metadata.entity_id === 'GAB_1960' && targetDate < '1960-08-09') {
+    return {
+      isValid: false,
+      reason: 'Gabon tricolor without French canton was adopted only on August 9, 1960',
+    };
+  }
+  if (metadata.entity_id === 'GAB_1959' && targetDate >= '1960-08-09') {
+    return {
+      isValid: false,
+      reason: 'Gabon 1959 French-canton flag was superseded on August 9, 1960',
+    };
+  }
+  if (metadata.entity_id === 'SEN_1960' && targetDate < '1960-08-20') {
+    return {
+      isValid: false,
+      reason: 'Senegal green-star tricolor was adopted after leaving the Mali Federation on August 20, 1960',
+    };
+  }
+  if (metadata.entity_id === 'CAMEROONS_UK_1922' && (targetDate < '1922-07-20' || targetDate >= '1961-10-01')) {
+    return {
+      isValid: false,
+      reason: 'British Cameroons Blue Ensign applies only between the League of Nations mandate (July 20, 1922) and final 1961 integration (September 30, 1961)',
+    };
+  }
+  // Guardrail 31: Nuove Bandiere & Indipendenze 1961 (Sierra Leone, Kuwait, Tanganica, Camerun Federale, Mali senza kanaga, Secessione Siriana dalla RAU)
+  if (metadata.entity_id === 'SLE_1961' && targetDate < '1961-04-27') {
+    return {
+      isValid: false,
+      reason: 'Sierra Leone sovereign green-white-blue flag took effect on April 27, 1961',
+    };
+  }
+  if (metadata.entity_id === 'SLE_1916' && targetDate >= '1961-04-27') {
+    return {
+      isValid: false,
+      reason: 'Sierra Leone colonial Blue Ensign was superseded at independence on April 27, 1961',
+    };
+  }
+  if (metadata.entity_id === 'KWT_1961' && targetDate < '1961-09-07') {
+    return {
+      isValid: false,
+      reason: 'State of Kuwait four-colour Pan-Arab flag was legally adopted only on September 7, 1961',
+    };
+  }
+  if (metadata.entity_id === 'TGN_1961' && (targetDate < '1961-12-09' || targetDate >= '1964-06-30')) {
+    return {
+      isValid: false,
+      reason: 'Tanganyika green-gold-black independence flag applies only between December 9, 1961 and June 29, 1964 (pre-Tanzania union flag)',
+    };
+  }
+  if (metadata.entity_id === 'CMR_1961' && (targetDate < '1961-10-01' || targetDate >= '1975-05-20')) {
+    return {
+      isValid: false,
+      reason: 'Federal Republic of Cameroon two-star flag applies only from October 1, 1961 to May 19, 1975',
+    };
+  }
+  if (metadata.entity_id === 'MLI_1961' && targetDate < '1961-03-01') {
+    return {
+      isValid: false,
+      reason: 'Republic of Mali tricolore without kanaga figure was adopted only on March 1, 1961',
+    };
+  }
+  if (metadata.entity_id === 'SYR_1961' && (targetDate < '1961-09-28' || targetDate >= '1963-03-08')) {
+    return {
+      isValid: false,
+      reason: 'Restored Syrian Arab Republic 3-red-star independence flag applies from September 28, 1961 to March 7, 1963',
+    };
+  }
+  // Guardrail 32: Nuove Bandiere & Indipendenze 1962 (WSM, RWA, BDI, DZA, JAM, TTO, YAR, UNTEA, UGA)
+  if (metadata.entity_id === 'WSM_1962' && targetDate < '1962-01-01') {
+    return { isValid: false, reason: 'Western Samoa sovereign flag took effect on independence day, January 1, 1962' };
+  }
+  if (metadata.entity_id === 'RWA_1962' && (targetDate < '1962-07-01' || targetDate >= '2001-12-31')) {
+    return { isValid: false, reason: 'Republic of Rwanda "R" tricolor flag applies from independence on July 1, 1962 to December 30, 2001' };
+  }
+  if (metadata.entity_id === 'BDI_1962' && (targetDate < '1962-07-01' || targetDate >= '1966-11-28')) {
+    return { isValid: false, reason: 'Kingdom of Burundi karyenda-drum flag applies only between July 1, 1962 and November 27, 1966 (pre-3-star republican flag)' };
+  }
+  if (metadata.entity_id === 'DZA_1962' && targetDate < '1962-07-03') {
+    return { isValid: false, reason: 'Algerian sovereign national flag took legal effect upon independence on July 3–5, 1962' };
+  }
+  if (metadata.entity_id === 'JAM_1962' && targetDate < '1962-08-06') {
+    return { isValid: false, reason: 'Jamaica gold-saltire independence flag took effect on August 6, 1962' };
+  }
+  if (metadata.entity_id === 'TTO_1962' && targetDate < '1962-08-31') {
+    return { isValid: false, reason: 'Trinidad and Tobago independence flag took effect on August 31, 1962' };
+  }
+  if (metadata.entity_id === 'YAR_1962' && (targetDate < '1962-09-27' || targetDate >= '1990-05-22')) {
+    return { isValid: false, reason: 'Yemen Arab Republic single-green-star tricolor took effect on September 27, 1962 (unification May 22, 1990)' };
+  }
+  if (metadata.entity_id === 'UNTEA_1962' && (targetDate < '1962-10-01' || targetDate >= '1963-05-01')) {
+    return { isValid: false, reason: 'UNTEA UN administration of West New Guinea applies strictly from October 1, 1962 to April 30, 1963' };
+  }
+  if (metadata.entity_id === 'UGA_1962' && targetDate < '1962-10-09') {
+    return { isValid: false, reason: 'Uganda independence flag took effect on October 9, 1962' };
+  }
+  // Guardrail 33: Nuove Bandiere & Dissoluzioni 1963 (Malaysia, Kenya, Zanzibar, Iraq, Siria, ex-FRN & Anti-1964)
+  if (metadata.entity_id === 'FRN_1953' && targetDate >= '1963-12-31') {
+    return { isValid: false, reason: 'Federation of Rhodesia and Nyasaland dissolved on December 31, 1963' };
+  }
+  if (metadata.entity_id === 'MYS_1963' && targetDate < '1963-09-16') {
+    return { isValid: false, reason: '14-stripe Malaysia Jalur Gemilang flag took effect only on September 16, 1963' };
+  }
+  if (metadata.entity_id === 'KEN_1963' && targetDate < '1963-12-12') {
+    return { isValid: false, reason: 'Kenya Maasai-shield independence flag took effect on December 12, 1963' };
+  }
+  if (metadata.entity_id === 'ZAN_1963' && (targetDate < '1963-12-10' || targetDate > '1964-01-11')) {
+    return { isValid: false, reason: 'Sultanate of Zanzibar two-clove independence flag applies strictly from Dec 10, 1963 to Jan 11, 1964 (pre-revolution)' };
+  }
+  if (metadata.entity_id === 'IRQ_1963' && (targetDate < '1963-07-31' || targetDate > '1991-01-13')) {
+    return { isValid: false, reason: 'Iraq 3-green-star tricolor took effect on July 31, 1963 (1963–1991)' };
+  }
+  if (metadata.entity_id === 'SYR_1963' && (targetDate < '1963-03-08' || targetDate > '1971-12-31')) {
+    return { isValid: false, reason: 'Syria 3-green-star Baathist tricolor took effect on March 8, 1963 (1963–1971)' };
+  }
+  if (metadata.entity_id === 'SRHOD_1963' && (targetDate < '1963-12-31' || targetDate >= '1964-04-08')) {
+    return { isValid: false, reason: 'Restored Southern Rhodesia dark Blue Ensign applies strictly Dec 31, 1963 – Apr 7, 1964 (before sky-blue Apr 1964 flag)' };
+  }
+  // Guardrail 34: Nuove Bandiere & Indipendenze 1964 (Tanzania, Malawi, Malta, Zambia, Congo RDC 1964, Rhodesia Azzurra & Anti-1965)
+  if (metadata.entity_id === 'TZA_1964' && targetDate < '1964-06-30') {
+    return { isValid: false, reason: 'United Republic of Tanzania flag took effect on June 30, 1964 (after union of Tanganyika and Zanzibar)' };
+  }
+  if (metadata.entity_id === 'MWI_1964' && (targetDate < '1964-07-06' || targetDate >= '2010-07-29')) {
+    return { isValid: false, reason: 'Malawi rising-sun independence flag took effect on July 6, 1964 (1964–2010)' };
+  }
+  if (metadata.entity_id === 'MLT_1964' && targetDate < '1964-09-21') {
+    return { isValid: false, reason: 'State of Malta white-red George Cross flag took effect on September 21, 1964' };
+  }
+  if (metadata.entity_id === 'ZMB_1964' && (targetDate < '1964-10-24' || targetDate > '1996-12-31')) {
+    return { isValid: false, reason: 'Republic of Zambia dark green independence flag applies Oct 24, 1964 – 1996' };
+  }
+  if (metadata.entity_id === 'COD_1964' && (targetDate < '1964-07-01' || targetDate >= '1966-11-24')) {
+    return { isValid: false, reason: 'Democratic Republic of the Congo sky-blue diagonal flag applies July 1964 – Nov 1966' };
+  }
+  if (metadata.entity_id === 'RHO_1964' && (targetDate < '1964-04-08' || targetDate >= '1968-11-11')) {
+    return { isValid: false, reason: 'Rhodesia sky-blue ensign applies Apr 8, 1964 – Nov 10, 1968 (before 1968 green-white-green flag)' };
+  }
+  if (metadata.entity_id === 'CAN_1965' && targetDate < '1965-02-15') {
+    return { isValid: false, reason: 'Canadian Maple Leaf flag took effect on February 15, 1965 (Red Ensign CAN_1957 applies through DIC 1964)' };
+  }
+  // Guardrail 35: Nuove Bandiere & Indipendenze 1965 (Gambia, Maldive, Singapore sovrana & Anti-1968 Rhodesia verde-bianco-verde)
+  if (metadata.entity_id === 'GMB_1965' && targetDate < '1965-02-18') {
+    return { isValid: false, reason: 'The Gambia tricolor flag took effect on February 18, 1965 (British Colonial Blue Ensign applies beforehand)' };
+  }
+  if (metadata.entity_id === 'MDV_1965' && targetDate < '1965-07-26') {
+    return { isValid: false, reason: 'Maldives national flag without hoist black-white stripes took effect on July 26, 1965' };
+  }
+  if (metadata.entity_id === 'SGP_1965' && targetDate < '1965-08-09') {
+    return { isValid: false, reason: 'Sovereign Republic of Singapore flag tier (SGP_1965) took effect on August 9, 1965 (use SGP_1959 before separation)' };
+  }
+  if (metadata.entity_id === 'RHO_1968' && targetDate < '1968-11-11') {
+    return { isValid: false, reason: 'Rhodesia green-white-green flag took effect on November 11, 1968 (use Sky Blue Ensign RHO_1964 in 1965)' };
+  }
+  // Guardrail 36: Nuove Bandiere & Indipendenze 1966 (Guyana, Botswana, Lesotho, Barbados, Ghana NLC 1964 vs 1966 & Burundi 1966 senza 3 stelle)
+  if (metadata.entity_id === 'GUY_1966' && targetDate < '1966-05-26') {
+    return { isValid: false, reason: 'Guyana Golden Arrowhead flag took effect upon independence on May 26, 1966 (use British Guiana Blue Ensign beforehand)' };
+  }
+  if (metadata.entity_id === 'BWA_1966' && targetDate < '1966-09-30') {
+    return { isValid: false, reason: 'Botswana national flag took effect upon independence from Bechuanaland on September 30, 1966' };
+  }
+  if (metadata.entity_id === 'LSO_1966' && (targetDate < '1966-10-04' || targetDate >= '1987-01-20')) {
+    return { isValid: false, reason: 'Kingdom of Lesotho 1966–1987 mokorotlo flag took effect on October 4, 1966' };
+  }
+  if (metadata.entity_id === 'BRB_1966' && targetDate < '1966-11-30') {
+    return { isValid: false, reason: 'Barbados Broken Trident flag took effect upon independence on November 30, 1966' };
+  }
+  if (metadata.entity_id === 'GHA_1964' && (targetDate < '1964-01-01' || targetDate >= '1966-02-28')) {
+    return { isValid: false, reason: 'Ghana 1964–1966 CPP white-striped flag applied strictly Jan 1, 1964 – Feb 27, 1966' };
+  }
+  if (metadata.entity_id === 'GHA_1966' && targetDate < '1966-02-28') {
+    return { isValid: false, reason: 'Ghana NLC restoration of the 1957 gold stripe took effect on February 28, 1966' };
+  }
+  if (metadata.entity_id === 'BDI_1966' && (targetDate < '1966-11-29' || targetDate >= '1967-03-29')) {
+    return { isValid: false, reason: 'Burundi republican sorghum flag without karyenda drum (BDI_1966) applies Nov 29, 1966 – Mar 28, 1967' };
+  }
+  if (metadata.entity_id === 'BDI_1967' && targetDate < '1967-06-28') {
+    return { isValid: false, reason: 'Burundi 3-red-star republican flag (1967) is anachronistic in DIC 1966 (use BDI_1966 without stars)' };
+  }
+  // Guardrail 37: Nuove Bandiere 1967 (Yemen del Sud, Biafra, Burundi 3 stelle 28 Giu, Stati Associati Caraibici & Anti-1968)
+  if (metadata.entity_id === 'YMD_1967' && targetDate < '1967-11-30') {
+    return { isValid: false, reason: 'People\'s Republic of Southern Yemen flag (YMD_1967) took effect on November 30, 1967 (use ADEN/UK beforehand)' };
+  }
+  if (metadata.entity_id === 'BIA_1967' && (targetDate < '1967-05-30' || targetDate > '1970-01-15')) {
+    return { isValid: false, reason: 'Republic of Biafra flag (BIA_1967) applies strictly from secession on May 30, 1967 to January 15, 1970' };
+  }
+  if (metadata.entity_id === 'ATG_1967' && targetDate < '1967-02-27') {
+    return { isValid: false, reason: 'Associated State of Antigua flag (ATG_1967) was adopted on February 27, 1967' };
+  }
+  if (metadata.entity_id === 'LCA_1967' && (targetDate < '1967-03-01' || targetDate >= '1979-02-22')) {
+    return { isValid: false, reason: 'Associated State of Saint Lucia 1967–1979 flag (LCA_1967) took effect on March 1, 1967' };
+  }
+  if (metadata.entity_id === 'GRD_1967' && (targetDate < '1967-03-03' || targetDate >= '1974-02-07')) {
+    return { isValid: false, reason: 'Associated State of Grenada nutmeg flag (GRD_1967) applies March 3, 1967 – February 6, 1974' };
+  }
+  if (['MUS_1968', 'SWZ_1968', 'GNQ_1968', 'NRU_1968'].includes(metadata.entity_id) && targetDate < '1968-01-01') {
+    return { isValid: false, reason: `${metadata.entity_id} independence flag belongs to 1968 and is anachronistic at or before DIC 1967` };
+  }
+  // Guardrail 38: Nuove Bandiere & Indipendenze 1968 (Nauru, Mauritius, Swaziland, Guinea Equatoriale, Rhodesia 11 Nov 1968 & Anti-1969)
+  if (metadata.entity_id === 'NRU_1968' && targetDate < '1968-01-31') {
+    return { isValid: false, reason: 'Republic of Nauru 12-star flag took effect upon independence on January 31, 1968' };
+  }
+  if (metadata.entity_id === 'MUS_1968' && targetDate < '1968-03-12') {
+    return { isValid: false, reason: 'Mauritius four-band independence flag took effect on March 12, 1968' };
+  }
+  if (metadata.entity_id === 'SWZ_1968' && targetDate < '1968-09-06') {
+    return { isValid: false, reason: 'Kingdom of Swaziland 1968 independence flag took effect on September 6, 1968' };
+  }
+  if (metadata.entity_id === 'GNQ_1968' && targetDate < '1968-10-12') {
+    return { isValid: false, reason: 'Republic of Equatorial Guinea flag took effect upon independence from Spain on October 12, 1968' };
+  }
+  if (metadata.entity_id === 'LBY_1951' && targetDate >= '1969-11-07') {
+    return { isValid: false, reason: 'Kingdom of Libya 1951–1969 flag was replaced by the plain red-white-black Libyan Arab Republic tricolor on November 7, 1969' };
+  }
+  if (metadata.entity_id === 'LBY_1969' && (targetDate < '1969-11-07' || targetDate > '1971-12-31')) {
+    return { isValid: false, reason: 'Libyan Arab Republic 1969–1972 plain tricolor took effect only on November 7, 1969 (Kingdom of Libya applies through 1968)' };
+  }
+  if (metadata.entity_id === 'SUD_1970' && targetDate < '1970-05-20') {
+    return { isValid: false, reason: 'Sudan pan-Arab tricolor with green triangle was adopted only on May 20, 1970 (1956 blue-yellow-green flag still applies at DIC 1969)' };
+  }
+  if (metadata.entity_id === 'COG_1970' && targetDate < '1970-01-01') {
+    return { isValid: false, reason: "People's Republic of the Congo red flag took effect only on January 1–2, 1970" };
+  }
+  if (['TON_1970', 'FJI_1970'].includes(metadata.entity_id) && targetDate < '1970-06-04') {
+    return { isValid: false, reason: `${metadata.entity_id} 1970 independence flag is anachronistic in DIC 1969 (no sovereign states gained independence in 1969)` };
+  }
+  // Guardrail 41: Transizioni Vessillologiche 1970 & Anti-1971/1972 (SUD_1970, CAM_1970, FJI_1970, OMN_1970, TON_1970, COG_1970 + NO BGD/BHR/QAT/ARE/ZAI/FAR)
+  if (metadata.entity_id === 'CAM_SOVEREIGN_1953' && targetDate >= '1970-10-09') {
+    return { isValid: false, reason: 'Kingdom of Cambodia 1953–1970 royal flag was replaced on October 9, 1970 by the Khmer Republic flag (CAM_1970)' };
+  }
+  if (metadata.entity_id === 'CAM_1970' && (targetDate < '1970-10-09' || targetDate >= '1975-04-17')) {
+    return { isValid: false, reason: 'Khmer Republic flag (CAM_1970) took effect on October 9, 1970' };
+  }
+  if (metadata.entity_id === 'FJI_1970' && targetDate < '1970-10-10') {
+    return { isValid: false, reason: 'Dominion of Fiji independence flag (FJI_1970) took effect only on October 10, 1970' };
+  }
+  if (metadata.entity_id === 'OMN_1856' && targetDate >= '1970-12-17') {
+    return { isValid: false, reason: 'Muscat and Oman solid red flag (OMN_1856) was replaced on December 17, 1970 by Sultanate of Oman OMN_1970' };
+  }
+  if (metadata.entity_id === 'OMN_1970' && (targetDate < '1970-12-17' || targetDate >= '1995-04-25')) {
+    return { isValid: false, reason: 'Sultanate of Oman 1970–1995 narrow-red-stripe flag took effect on December 17, 1970' };
+  }
+  if (metadata.entity_id === 'COG_1958' && targetDate >= '1970-01-02') {
+    return { isValid: false, reason: 'Republic of the Congo 1958–1970 diagonal tricolor was replaced on January 2, 1970 by the red PRC flag (COG_1970)' };
+  }
+  if (metadata.entity_id === 'COG_1970' && (targetDate < '1970-01-02' || targetDate >= '1991-06-10')) {
+    return { isValid: false, reason: "People's Republic of the Congo red flag (COG_1970) applies strictly January 2, 1970 – June 9, 1991" };
+  }
+  if (metadata.entity_id === 'GRE_KINGDOM' && targetDate >= '1970-08-18') {
+    return { isValid: false, reason: 'Kingdom of Greece crowned flag (GRE_KINGDOM) was replaced on August 18, 1970 by Legislative Decree 48/1970 (GRE_1970)' };
+  }
+  if (metadata.entity_id === 'GRE_1970' && (targetDate < '1970-08-18' || targetDate >= '1975-06-08')) {
+    return { isValid: false, reason: 'Greek Military Junta dark-blue 7:12 flag (GRE_1970) took effect strictly from August 18, 1970 to June 7, 1975' };
+  }
+  if (metadata.entity_id === 'BGD_1971' && targetDate < '1971-03-26') {
+    return { isValid: false, reason: 'Anti-1971 Guardrail: Bangladesh flag cannot appear before March 26, 1971 (still East Pakistan in Dec 1970)' };
+  }
+  if (metadata.entity_id === 'BHR_1971' && targetDate < '1971-08-15') {
+    return { isValid: false, reason: 'Anti-1971 Guardrail: Bahrain became independent only on August 15, 1971' };
+  }
+  if (metadata.entity_id === 'QAT_1971' && targetDate < '1971-09-03') {
+    return { isValid: false, reason: 'Anti-1971 Guardrail: Qatar became independent only on September 3, 1971' };
+  }
+  if ((metadata.entity_id === 'ARE_1971' || metadata.entity_id === 'UAE_1971') && targetDate < '1971-12-02') {
+    return { isValid: false, reason: 'Anti-1971 Guardrail: UAE independence flag belongs to December 2, 1971 (Trucial States in Dec 1970)' };
+  }
+  if ((metadata.entity_id === 'ZAI_1971' || metadata.entity_id === 'ZAR_1971') && targetDate < '1971-10-27') {
+    return { isValid: false, reason: 'Anti-1971 Guardrail: Zaire renaming and torch flag began only on October 27, 1971' };
+  }
+  if (['FAR_1972', 'EGY_1972', 'SYR_1972', 'LBY_1972'].includes(metadata.entity_id) && targetDate < '1972-01-01') {
+    return { isValid: false, reason: 'Anti-1972 Guardrail: Hawk of Quraysh Federation of Arab Republics flag took effect only on January 1, 1972' };
+  }
+  // Guardrail 42: Anti-1972 rigoroso al 31 Dicembre 1971 (NO Bangladesh senza mappa prima del 13 Gen 1972, NO Sri Lanka prima del 22 Mag 1972, NO fine BGD_1971 o RAK_1820 nel Dic 1971)
+  if (metadata.entity_id === 'BGD_1972' && targetDate < '1972-01-13') {
+    return { isValid: false, reason: 'Anti-1972 Guardrail: Mapless Bangladesh flag was adopted only on January 13, 1972 (1971 Liberation flag still had the golden map on Dec 31, 1971)' };
+  }
+  if (metadata.entity_id === 'BGD_1971' && targetDate >= '1972-01-13') {
+    return { isValid: false, reason: 'Bangladesh golden-map 1971 flag was replaced on January 13, 1972 by the mapless flag' };
+  }
+  if (metadata.entity_id === 'LKA_1972' && targetDate < '1972-05-22') {
+    return { isValid: false, reason: 'Anti-1972 Guardrail: Ceylon became Sri Lanka only on May 22, 1972' };
+  }
+  if (metadata.entity_id === 'RAK_1820' && targetDate >= '1972-02-10') {
+    return { isValid: false, reason: 'Ras al-Khaimah acceded to the UAE Federal Flag on February 10, 1972' };
+  }
+  if (metadata.entity_id === 'BHR_1972' && targetDate < '1972-02-17') {
+    return { isValid: false, reason: 'Bahrain standardized 8-point decree flag applies from February 17, 1972' };
+  }
+  // Guardrail 43: Anti-1973 rigoroso al 31 Dicembre 1972 (NO Bahamas/Guinea-Bissau 1973, NO repubbliche Grecia/Afghanistan 1973, NO Camerun 1 stella 1975)
+  if ((metadata.entity_id === 'BHS_1973' || metadata.entity_id === 'BHS_INDEP') && targetDate < '1973-07-10') {
+    return { isValid: false, reason: 'Anti-1973 Guardrail: Bahamas became independent only on July 10, 1973' };
+  }
+  if (metadata.entity_id === 'GNB_1973' && targetDate < '1973-09-24') {
+    return { isValid: false, reason: 'Anti-1973 Guardrail: Guinea-Bissau unilaterally proclaimed independence only on September 24, 1973' };
+  }
+  if ((metadata.entity_id === 'AFG_1973' || metadata.entity_id === 'AFG_1974') && targetDate < '1973-07-17') {
+    return { isValid: false, reason: 'Anti-1973 Guardrail: Kingdom of Afghanistan still existed until July 17, 1973' };
+  }
+  if (metadata.entity_id === 'GRE_1973' && targetDate < '1973-06-01') {
+    return { isValid: false, reason: 'Anti-1973 Guardrail: Greek monarchy was abolished only on June 1, 1973' };
+  }
+  if (metadata.entity_id === 'CMR_1975' && targetDate < '1975-05-20') {
+    return { isValid: false, reason: 'Anti-1973 Guardrail: Cameroon 2-star flag remained in force until May 20, 1975' };
+  }
+  // Guardrail 44: Anti-1974 rigoroso al 31 Dicembre 1973 (NO AFG 1974 aquila prima del 9 mag 1974, NO BHS_1964 dopo ind. 10 lug 1973, NO GNQ_1968 dopo stemma Nguema 12 lug 1973)
+  if (metadata.entity_id === 'AFG_KINGDOM' && targetDate >= '1973-07-17') {
+    return { isValid: false, reason: 'Kingdom of Afghanistan ended on July 17, 1973 (Daoud Khan Republic)' };
+  }
+  if (metadata.entity_id === 'AFG_1974' && targetDate < '1974-05-09') {
+    return { isValid: false, reason: 'Anti-1974 Guardrail: Afghanistan horizontal eagle flag (Daoud Khan) was adopted only on May 9, 1974 (crownless 1973 tricolor on Dec 31, 1973)' };
+  }
+  if (metadata.entity_id === 'AFG_1973' && (targetDate < '1973-07-17' || targetDate >= '1974-05-09')) {
+    return { isValid: false, reason: 'Afghanistan 1973–1974 crownless republican tricolor applies strictly from July 17, 1973 through May 8, 1974' };
+  }
+  if (metadata.entity_id === 'GNQ_1968' && targetDate >= '1973-07-12') {
+    return { isValid: false, reason: 'Equatorial Guinea 1968 cotton-tree arms flag was replaced by the Macías Nguema regime emblem on July 12, 1973' };
+  }
+  if (metadata.entity_id === 'GNQ_1973' && (targetDate < '1973-07-12' || targetDate > '1979-08-20')) {
+    return { isValid: false, reason: 'Equatorial Guinea 1973–1979 Macías Nguema emblem flag applies strictly from July 12, 1973 to August 20, 1979' };
+  }
+  if (metadata.entity_id === 'BHS_1964' && targetDate >= '1973-07-10') {
+    return { isValid: false, reason: 'Bahamas 1964 colonial Blue Ensign ended at independence on July 10, 1973' };
+  }
+  // Guardrail 39: Brasile 21 -> 22 stelle (21 Apr 1960 · Guanabara/Brasília) -> 23 stelle (28 Mag 1968 · Lei 5.443 Acre)
+  if (metadata.entity_id === 'BRA_1889' && targetDate >= '1960-04-21') {
+    return { isValid: false, reason: 'Brazil 21-star 1889–1960 flag was superseded by the 22-star Guanabara flag on April 21, 1960 (Decree 48.124)' };
+  }
+  if (metadata.entity_id === 'BRA_1960' && (targetDate < '1960-04-21' || targetDate >= '1968-05-28')) {
+    return { isValid: false, reason: 'Brazil 22-star flag (Guanabara/Brasília) applies strictly from April 21, 1960 through May 27, 1968' };
+  }
+  if (metadata.entity_id === 'BRA_1968' && targetDate < '1968-05-28') {
+    return { isValid: false, reason: 'Brazil 23-star flag (Acre · Law No. 5.443) took effect only on May 28, 1968' };
+  }
+  // Guardrail 40: Audit Riforme Vessillologiche & Copertura Cronologica 1938–1968 (MEX 1968, BHU 1956, NEP 1962, IRN 1964, HAI 1964, ROM 1965, COD 1966, BUL 1967, TUV 1941/43, HAT, SLO)
+  if (metadata.entity_id === 'MEX_1934' && targetDate >= '1968-09-16') {
+    return { isValid: false, reason: 'Mexico 1934–1968 coat-of-arms flag was superseded on September 16, 1968 by the Francisco Eppens Helguera redesign' };
+  }
+  if (metadata.entity_id === 'MEX_1968' && targetDate < '1968-09-16') {
+    return { isValid: false, reason: 'Mexico modern 1968 flag (Decree Díaz Ordaz) took effect only on September 16, 1968' };
+  }
+  if (metadata.entity_id === 'BHU_WANGCHUCK' && targetDate > '1956-12-31') {
+    return { isValid: false, reason: 'Bhutan early 1949–1956 flag was superseded by King Jigme Dorji Wangchuck 1956 white-Druk redesign' };
+  }
+  if (metadata.entity_id === 'BHU_1956' && (targetDate < '1956-01-01' || targetDate > '1968-12-31')) {
+    return { isValid: false, reason: 'Bhutan 1956–1968 red/yellow white-Druk flag is anachronistic outside 1956–1968 (superseded by 1969 orange redesign)' };
+  }
+  if (metadata.entity_id === 'BHU_1969' && targetDate < '1969-01-01') {
+    return { isValid: false, reason: 'Bhutan 1969 orange-saffron 2:3 flag redesign applies only from 1969 onward' };
+  }
+  if (metadata.entity_id === 'NEP_RANA' && targetDate >= '1962-12-16') {
+    return { isValid: false, reason: 'Nepal faced Sun & Moon 1928–1962 flag was replaced on December 16, 1962 under the Panchayat Constitution' };
+  }
+  if (metadata.entity_id === 'NEP_1962' && targetDate < '1962-12-16') {
+    return { isValid: false, reason: 'Nepal 1962 modern geometric flag without human faces applies only from December 16, 1962' };
+  }
+  if (metadata.entity_id === 'IRN' && targetDate >= '1964-08-02') {
+    return { isValid: false, reason: 'Imperial State of Iran 1933–1964 1:3 flag was superseded in 1964 by the 4:7 standardization' };
+  }
+  if (metadata.entity_id === 'IRN_1964' && (targetDate < '1964-08-02' || targetDate > '1979-02-11')) {
+    return { isValid: false, reason: 'Imperial State of Iran 1964–1979 4:7 Lion and Sun flag applies only from 1964 to February 1979' };
+  }
+  if (metadata.entity_id === 'HAI_1859' && targetDate >= '1964-06-21') {
+    return { isValid: false, reason: 'Haiti horizontal blue-and-red 1859–1964 flag was abolished by Duvalier on June 21, 1964' };
+  }
+  if (metadata.entity_id === 'HAI_1964' && (targetDate < '1964-06-21' || targetDate > '1986-02-25')) {
+    return { isValid: false, reason: 'Haiti Duvalier black-and-red vertical flag took effect strictly on June 21, 1964 (until Feb 1986)' };
+  }
+  if (metadata.entity_id === 'ROM_RSR_1965' && (targetDate < '1965-08-21' || targetDate > '1989-12-27')) {
+    return { isValid: false, reason: 'Socialist Republic of Romania (RSR) coat-of-arms flag took effect on August 21, 1965' };
+  }
+  if (metadata.entity_id === 'BUL_NRB_1947' && targetDate >= '1967-05-19') {
+    return { isValid: false, reason: "People's Republic of Bulgaria 1947–1967 emblem was updated in 1967" };
+  }
+  if (metadata.entity_id === 'BUL_NRB_1967' && (targetDate < '1967-05-19' || targetDate > '1971-05-17')) {
+    return { isValid: false, reason: "People's Republic of Bulgaria 1967–1971 coat-of-arms variant applies strictly 1967–1971" };
+  }
+  if (metadata.entity_id === 'COD_1966' && (targetDate < '1966-11-24' || targetDate > '1971-10-27')) {
+    return { isValid: false, reason: 'Congo-Kinshasa 1966–1971 Mobutu flag applies strictly from November 1966 to October 27, 1971' };
+  }
+  if (metadata.entity_id === 'TUV_1935' && targetDate >= '1941-06-25') {
+    return { isValid: false, reason: 'Tannu Tuva 1935–1941 pictorial emblem flag was replaced on June 25, 1941 by the Latin TAR banner' };
+  }
+  if (metadata.entity_id === 'TUV_1941' && (targetDate < '1941-06-25' || targetDate >= '1943-09-08')) {
+    return { isValid: false, reason: 'Tannu Tuva 1941–1943 Latin TAR banner applies strictly from June 25, 1941 to September 7, 1943' };
+  }
+  if (metadata.entity_id === 'TUV_1943' && (targetDate < '1943-09-08' || targetDate > '1944-10-11')) {
+    return { isValid: false, reason: 'Tannu Tuva 1943–1944 Cyrillic ТАР banner applies strictly from September 8, 1943 to USSR annexation (Oct 11, 1944)' };
+  }
+  if (metadata.entity_id === 'HAT_1938' && (targetDate < '1938-09-02' || targetDate > '1939-06-29')) {
+    return { isValid: false, reason: 'Hatay State existed only between September 2, 1938 and June 29, 1939' };
+  }
+  if (metadata.entity_id === 'SLO_1939' && (targetDate < '1939-03-14' || targetDate > '1945-05-08')) {
+    return { isValid: false, reason: 'First Slovak Republic flag applies strictly between March 14, 1939 and May 8, 1945' };
   }
 
   return { isValid: true };

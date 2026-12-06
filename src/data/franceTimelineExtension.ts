@@ -339,6 +339,33 @@ export function resolveFrenchCoastalPocket(id: string, s: number): ResolvedTerri
     );
   }
   const postNote = s === 19 ? prof.s19 : s === 20 ? prof.s20 : s === 21 ? prof.s21 : prof.s22;
+  if (s >= 46) {
+    return makeFrRes(
+      'FRA',
+      `${prof.preName} (Ve République — Pres. Georges Pompidou)`,
+      `Litorale atlantico francese nella Quinta Repubblica (Pres. Georges Pompidou, dal giugno 1969): pieno sviluppo portuale e industriale postbellico dell'area di ${prof.preName}.`,
+      'Alleati',
+      'Cinquième République Française — Pres. Georges Pompidou · PM Jacques Chaban-Delmas'
+    );
+  }
+  if (s >= 35) {
+    return makeFrRes(
+      'FRA',
+      `${prof.preName} (Cinquième République — Pres. Charles de Gaulle)`,
+      `Litorale francese nella Quinta Repubblica (Costituzione del 4 ottobre 1958, Presidenza Charles de Gaulle): infrastrutture portuali, cantieri navali e commercio marittimo a ${prof.preName}.`,
+      'Alleati',
+      'Cinquième République Française — Pres. Charles de Gaulle'
+    );
+  }
+  if (s >= 28) {
+    return makeFrRes(
+      'FRA',
+      `${prof.preName} (Quatrième République)`,
+      `Quarta Repubblica Francese: consolidamento marittimo e portuale postbellico a ${prof.preName}.`,
+      'Alleati',
+      s >= 31 ? 'Quatrième République Française — Pres. René Coty' : 'Quatrième République Française'
+    );
+  }
   const postAdmin =
     s <= 19
       ? 'Quatrième République Française — Pres. Vincent Auriol · PM Paul Ramadier'
@@ -743,7 +770,17 @@ export function resolveFranceExtendedStep(
 
     let admin = 'Administration coloniale de l\'État français (Vichy)';
     let hName = meta.historicalName;
-    if (s >= 19) {
+    if (s >= 35) {
+      if (nuts === 'FRY50') {
+        admin = 'Cinquième République — Territoire d\'Outre-Mer des Comores (Moroni / Dzaoudzi)';
+        hName = 'Comores & Mayotte (Territoire d\'Outre-Mer — Cinquième République)';
+      } else {
+        admin = `Cinquième République — Département d'Outre-Mer (${meta.cheflieu})`;
+        hName = nuts === 'FRY30' && s >= 44
+          ? `${meta.name} (Département d'Outre-Mer — Ve République & Centre Spatial de Kourou)`
+          : `${meta.name} (Département d'Outre-Mer — Cinquième République)`;
+      }
+    } else if (s >= 19) {
       admin = nuts === 'FRY50'
         ? 'Quatrième République (Union Française) — Territoire des Comores (Dzaoudzi)'
         : `Quatrième République (Union Française) — Département d'Outre-Mer (${meta.cheflieu})`;
@@ -763,7 +800,11 @@ export function resolveFranceExtendedStep(
     }
 
     let domNote = buildRegionalFranceFallbackNote(meta, s);
-    if (s >= 19 && ov?.s19) domNote = ov.s19;
+    if (s >= 35) {
+      if (nuts === 'FRY30' && s >= 44) domNote = 'Guyana Francese (Département d\'Outre-Mer della Quinta Repubblica): con l\'entrata in servizio del Centre Spatial Guyanais (CSG) a Kourou dal 1968 e la base di Cayenne, la regione diventa lo spazioporto europeo della Francia.';
+      else if (nuts === 'FRY50') domNote = 'Arcipelago delle Comore e Mayotte (Territorio d\'Oltremare a statuto autonomo dal 1961 nella Quinta Repubblica, capitale trasferita a Moroni su Grande Comore mentre Dzaoudzi conserva il presidio francese su Mayotte).';
+      else domNote = `${meta.name} (Département d'Outre-Mer a pieno titolo nella Quinta Repubblica Francese, capoluogo ${meta.cheflieu}, integrato nell'amministrazione dipartimentale e nella CEE).`;
+    } else if (s >= 19 && ov?.s19) domNote = ov.s19;
     else if (s >= 18 && ov?.s18) domNote = ov.s18;
     else if (s >= 11 && ov?.s11_12) domNote = ov.s11_12;
     else if (nuts === 'FRY10' && s < 12) domNote = 'Isolamento sotto l\'amministrazione pétainista di Constant Sorin ("L\'An Sorin") e resistenza della "Dissidence" via Dominica.';
@@ -850,7 +891,16 @@ export function resolveFranceExtendedStep(
 
   // 3. Note dettagliate per dipartimento & fase
   let note: string;
-  if (s >= 19 && ov?.s19) note = ov.s19;
+  if (s >= 46) {
+    note = `${meta.name} (Cinquième République — Dimissioni di De Gaulle 28 Apr & Presidenza Georges Pompidou 15 Giu 1969): sconfitto il 27 aprile 1969 al referendum sulla riforma del Senato e delle regioni, Charles de Gaulle si dimette il 28 aprile; il 15 giugno 1969 il gollista Georges Pompidou è eletto Presidente della Repubblica (Primo Ministro Jacques Chaban-Delmas). Al Vertice CEE dell'Aia (1–2 dic 1969) Parigi apre all'allargamento europeo e sblocca il veto sul Regno Unito.`;
+  } else if (s >= 45) {
+    note = `${meta.name} (Cinquième République — Maggio '68, Vittoria Gollista di Giugno & Sgombero Mers el-Kébir): scossa a maggio dagli scioperi generali e dalla rivolta studentesca di Parigi (Accordi di Grenelle), la Francia di Charles de Gaulle ottiene alle elezioni legislative del 23–30 giugno una storica maggioranza assoluta UDR; sul fronte strategico l'Algeria assume il 31 gen–1 feb il controllo di Mers el-Kébir dopo l'evacuazione francese.`;
+  } else if (s >= 44) {
+    note = `${meta.name} (Cinquième République — Evacuazione Finale Basi USA/NATO 1° Apr 1967 & Trattato di Fusione CEE): entro il 1° aprile 1967 si completa lo sgombero di tutte le installazioni militari statunitensi e del comando NATO SHAPE (trasferito da Rocquencourt a Mons/Casteau in Belgio); la Francia di Charles de Gaulle resta membro politico NATO e partecipa dal 1° luglio all'Esecutivo Unificato delle Comunità Europee.`;
+  } else if (s >= 43) {
+    note = `${meta.name} (Cinquième République — Uscita dal Comando Militare Integrato NATO, 7 Marzo 1966): il 7 marzo 1966 il Presidente Charles de Gaulle annuncia il ritiro della Francia dal comando militare integrato della NATO e chiede lo sgombero del quartier generale SHAPE (Rocquencourt/Fontainebleau) e delle basi alleate statunitensi/canadesi dal suolo francese entro il 1967, pur restando membro politico del Patto Atlantico e sviluppando la propria dissuasione nucleare autonoma (Force de frappe).`;
+  }
+  else if (s >= 19 && ov?.s19) note = ov.s19;
   else if (s === 18 && ov?.s18) note = ov.s18;
   else if (s === 17 && ov?.s17) note = ov.s17;
   else if (s === 16 && ov?.s16) note = ov.s16;
@@ -865,7 +915,19 @@ export function resolveFranceExtendedStep(
   let histName = `${meta.name} (${s >= 19 ? 'Quatrième République' : 'GPRF'})`;
   let adminTitle = 'Gouvernement Provisoire de la République Française (GPRF)';
 
-  if (s >= 19) {
+  if (s >= 46) {
+    histName = `${meta.name} (Ve République — Pres. Georges Pompidou · Post-De Gaulle 1969)`;
+    adminTitle = 'Cinquième République Française — Pres. Georges Pompidou · PM Jacques Chaban-Delmas (dal Giu 1969)';
+  } else if (s >= 45) {
+    histName = `${meta.name} (Ve République — Post-Maggio '68 · Vittoria UDR di Giugno)`;
+    adminTitle = 'Cinquième République Française — Pres. Charles de Gaulle · PM Maurice Couve de Murville (Post-Maggio \'68)';
+  } else if (s >= 44) {
+    histName = `${meta.name} (Ve République — Evacuazione Basi NATO/USA 1° Apr 1967 · Trattato Fusione CEE)`;
+    adminTitle = 'Cinquième République Française — Pres. Charles de Gaulle (Sgombero Basi NATO 1° Apr 1967 · CEE)';
+  } else if (s >= 43) {
+    histName = `${meta.name} (Ve République — Uscita Comando Militare NATO, 7 Mar 1966)`;
+    adminTitle = 'Cinquième République Française — Presidente Charles de Gaulle (Uscita Comando Militare NATO 7 Mar 1966)';
+  } else if (s >= 19) {
     histName = ov?.hist19 || `${meta.name} (Quatrième République — Plan Monnet 1947)`;
     adminTitle = 'Quatrième République Française — Président Vincent Auriol · PM Paul Ramadier';
   } else if (s === 18) {

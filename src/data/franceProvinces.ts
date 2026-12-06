@@ -4516,6 +4516,8 @@ export const FRANCE_PROVINCES_META: Record<string, FranceProvinceInfo> = {
     s7: "Dipartimento d'Oltremare della Guadeloupe. Ottobre 1940: blocco navale e accordi di sorveglianza con gli Stati Uniti (Accordo Robert-Greenslade), che garantiscono la neutralizzazione dei possedimenti caraibici francesi in cambio di forniture alimentari essenziali.",
     s8: "Dipartimento d'Oltremare della Guadeloupe. Aprile 1941: il regime di Vichy reprime duramente i tentativi di dissidenza clandestina; gruppi di giovani patrioti fuggono a bordo di imbarcazioni verso le vicine isole britanniche (Dominica) per arruolarsi nella Francia Libera di De Gaulle.",
     getNote: (s: number) => {
+      if (s >= 35) return "Département d'outre-mer de la Guadeloupe (971) nella Quinta Repubblica Francese (Costituzione del 1958).";
+      if (s >= 19) return "Département d'outre-mer de la Guadeloupe (971): elevata a Dipartimento d'Oltremare della Quarta Repubblica con la legge del 19 marzo 1946.";
       if (s >= 12) return "Dipartimento d'Oltremare della Guadeloupe. Nel luglio 1943 (14-15 luglio), in coordinamento con la Martinica, l'amministrazione della Guadalupa si sottrae all'autorità di Vichy e si unisce al Comité Français de Libération Nationale (CFLN) di Algeri, ripristinando la sovranità repubblicana e l'alleanza con le Nazioni Unite.";
       if (s >= 8) return FRANCE_PROVINCES_META['FRY10'].s8;
       if (s >= 7) return FRANCE_PROVINCES_META['FRY10'].s7;
@@ -4525,10 +4527,14 @@ export const FRANCE_PROVINCES_META: Record<string, FranceProvinceInfo> = {
       return FRANCE_PROVINCES_META['FRY10'].s0_1;
     },
     getHistoricalName: (s: number) => {
+      if (s >= 35) return "Guadeloupe (Département d'outre-mer 971 — Ve République)";
+      if (s >= 19) return "Guadeloupe (Département d'outre-mer 971 — IVe République)";
       if (s < 6 || s >= 12) return FRANCE_PROVINCES_META['FRY10'].name;
       return FRANCE_PROVINCES_META['FRY10'].armisticeName || FRANCE_PROVINCES_META['FRY10'].name;
     },
     getAdminTitle: (s: number) => {
+      if (s >= 35) return "Cinquième République Française — Département d'outre-mer de la Guadeloupe (Basse-Terre)";
+      if (s >= 19) return "Quatrième République Française — Département d'outre-mer de la Guadeloupe (Basse-Terre)";
       if (s >= 12) return 'Comité Français de Libération Nationale (CFLN) — Colonie de la Guadeloupe';
       if (s < 6) return FRANCE_PROVINCES_META['FRY10'].repAdminTitle || 'Troisième République française';
       return FRANCE_PROVINCES_META['FRY10'].armisticeAdminTitle || 'État français';
@@ -4564,6 +4570,8 @@ export const FRANCE_PROVINCES_META: Record<string, FranceProvinceInfo> = {
     s7: "Dipartimento d'Oltremare della Martinique. Ottobre 1940: firma dell'Accordo Robert-Greenslade con la US Navy: la Martinica promette di non cedere le navi da guerra e l'oro all'Asse in cambio della revoca del blocco economico americano sui viveri di prima necessità.",
     s8: "Dipartimento d'Oltremare della Martinique. Aprile 1941: rigido regime autoritario dell'ammiraglio Robert ('An tan Robè'); centinaia di marinai e cittadini martinicani tentano la pericolosa fuga via mare (la 'dissidence') verso Saint Lucia per raggiungere le Forces Françaises Libres.",
     getNote: (s: number) => {
+      if (s >= 35) return "Département d'outre-mer de la Martinique (972) nella Quinta Repubblica Francese (Fort-de-France).";
+      if (s >= 19) return "Département d'outre-mer de la Martinique (972): elevata a Dipartimento d'Oltremare della Quarta Repubblica con la legge del 19 marzo 1946.";
       if (s >= 12) return "Dipartimento d'Oltremare della Martinique. Il 14 luglio 1943, a seguito di un'insurrezione popolare a Fort-de-France e dell'accordo mediato con gli Stati Uniti, l'ammiraglio Georges Robert rassegna i poteri a Henri Hoppenot, delegato del Comité Français de Libération Nationale (CFLN): la Martinica, la portaerei Béarn, l'incrociatore Émile Bertin e le riserve auree della Banca di Francia si uniscono ufficialmente alla Francia Combattente e alla causa degli Alleati.";
       if (s >= 8) return FRANCE_PROVINCES_META['FRY20'].s8;
       if (s >= 7) return FRANCE_PROVINCES_META['FRY20'].s7;
@@ -4573,10 +4581,14 @@ export const FRANCE_PROVINCES_META: Record<string, FranceProvinceInfo> = {
       return FRANCE_PROVINCES_META['FRY20'].s0_1;
     },
     getHistoricalName: (s: number) => {
+      if (s >= 35) return "Martinique (Département d'outre-mer 972 — Ve République · Fort-de-France)";
+      if (s >= 19) return "Martinique (Département d'outre-mer 972 — IVe République · Fort-de-France)";
       if (s < 6 || s >= 12) return FRANCE_PROVINCES_META['FRY20'].name;
       return FRANCE_PROVINCES_META['FRY20'].armisticeName || FRANCE_PROVINCES_META['FRY20'].name;
     },
     getAdminTitle: (s: number) => {
+      if (s >= 35) return "Cinquième République Française — Département d'outre-mer de la Martinique (Fort-de-France)";
+      if (s >= 19) return "Quatrième République Française — Département d'outre-mer de la Martinique (Fort-de-France)";
       if (s >= 12) return 'Comité Français de Libération Nationale (CFLN) — Haut-Commissariat aux Antilles (Henri Hoppenot)';
       if (s < 6) return FRANCE_PROVINCES_META['FRY20'].repAdminTitle || 'Troisième République française';
       return FRANCE_PROVINCES_META['FRY20'].armisticeAdminTitle || 'État français';
@@ -4612,6 +4624,8 @@ export const FRANCE_PROVINCES_META: Record<string, FranceProvinceInfo> = {
     s7: "Colonia della Guyane française. Ottobre 1940: amministrazione coloniale di Vichy in costante difficoltà economica e dipendenza dalle forniture dal vicino Brasile e dalle colonie olandesi e britanniche della Guyana.",
     s8: "Colonia della Guyane française. Aprile 1941: grave penuria di beni e isolamento; il sentimento della popolazione locale è largamente favorevole alla causa alleata e della Francia Libera, in attesa della liberazione del territorio.",
     getNote: (s: number) => {
+      if (s >= 35) return "Département d'outre-mer de la Guyane française (973) nella Quinta Repubblica (Cayenne e Centro Spaziale di Kourou dal 1964–68).";
+      if (s >= 19) return "Département d'outre-mer de la Guyane (973): elevata a Dipartimento d'Oltremare con la legge del 19 marzo 1946 nella Quarta Repubblica; chiusura definitiva del Bagne.";
       if (s >= 12) return "Colonia della Guyane française. Nel marzo 1943, il Comité de Salut Public di Cayenne rovescia il governatore pétainista René Veber e proclama il ralliement al generale Henri Giraud e a Charles de Gaulle (CFLN); vengono liberati i detenuti politici del Bagno penale e la Guyana torna pienamente nello schieramento alleato.";
       if (s >= 8) return FRANCE_PROVINCES_META['FRY30'].s8;
       if (s >= 7) return FRANCE_PROVINCES_META['FRY30'].s7;
@@ -4621,10 +4635,14 @@ export const FRANCE_PROVINCES_META: Record<string, FranceProvinceInfo> = {
       return FRANCE_PROVINCES_META['FRY30'].s0_1;
     },
     getHistoricalName: (s: number) => {
+      if (s >= 35) return "Guyane française (Département d'outre-mer 973 — Ve République · Cayenne)";
+      if (s >= 19) return "Guyane française (Département d'outre-mer 973 — IVe République · Cayenne)";
       if (s < 6 || s >= 12) return FRANCE_PROVINCES_META['FRY30'].name;
       return FRANCE_PROVINCES_META['FRY30'].armisticeName || FRANCE_PROVINCES_META['FRY30'].name;
     },
     getAdminTitle: (s: number) => {
+      if (s >= 35) return "Cinquième République Française — Département d'outre-mer de la Guyane (Cayenne)";
+      if (s >= 19) return "Quatrième République Française — Département d'outre-mer de la Guyane (Cayenne)";
       if (s >= 12) return 'Comité Français de Libération Nationale (CFLN) — Colonie de la Guyane française';
       if (s < 6) return FRANCE_PROVINCES_META['FRY30'].repAdminTitle || 'Troisième République française';
       return FRANCE_PROVINCES_META['FRY30'].armisticeAdminTitle || 'État français';
@@ -4659,6 +4677,8 @@ export const FRANCE_PROVINCES_META: Record<string, FranceProvinceInfo> = {
     s7: "Dipartimento d'Oltremare de La Réunion. Ottobre 1940: la Royal Navy britannica istituisce un rigoroso blocco marittimo attorno all'isola per impedire comunicazioni e rifornimenti all'Asse; interruzione quasi totale delle esportazioni di zucchero.",
     s8: "Dipartimento d'Oltremare de La Réunion. Aprile 1941: severo razionamento di farina, tessuti e medicinali; nascita dei primi comitati clandestini patriottici creoli a favore delle Forces Françaises Libres di De Gaulle.",
     getNote: (s: number) => {
+      if (s >= 35) return "Département d'outre-mer de La Réunion (974) nella Quinta Repubblica Francese (Saint-Denis).";
+      if (s >= 19) return "Département d'outre-mer de La Réunion (974): elevata a Dipartimento d'Oltremare della Quarta Repubblica con la legge del 19 marzo 1946.";
       if (s >= 11) return "Il 28 novembre 1942 il cacciatorpediniere Léopard delle Forces Navales Françaises Libres (FNFL) al comando del Capitano di Corvetta Jules Évenou sbarca a Saint-Denis; dopo una breve resistenza del governatore Pierre-Émile Aubert, l'isola della Riunione passa ufficialmente sotto l'autorità della Francia Libera del generale de Gaulle con la nomina del governatore Jean Capagorry.";
       if (s >= 8) return FRANCE_PROVINCES_META['FRY40'].s8;
       if (s >= 7) return FRANCE_PROVINCES_META['FRY40'].s7;
@@ -4668,11 +4688,15 @@ export const FRANCE_PROVINCES_META: Record<string, FranceProvinceInfo> = {
       return FRANCE_PROVINCES_META['FRY40'].s0_1;
     },
     getHistoricalName: (s: number) => {
+      if (s >= 35) return "La Réunion (Département d'outre-mer 974 — Ve République · Saint-Denis)";
+      if (s >= 19) return "La Réunion (Département d'outre-mer 974 — IVe République · Saint-Denis)";
       if (s >= 11) return 'La Réunion (Ralliée à la France Libre — 28 Novembre 1942)';
       if (s < 6) return FRANCE_PROVINCES_META['FRY40'].name;
       return 'La Réunion (Colonie sous autorité de Vichy — Saint-Denis)';
     },
     getAdminTitle: (s: number) => {
+      if (s >= 35) return "Cinquième République Française — Département d'outre-mer de La Réunion (Saint-Denis)";
+      if (s >= 19) return "Quatrième République Française — Département d'outre-mer de La Réunion (Saint-Denis)";
       if (s >= 11) return 'Colonie de la Réunion — France Libre (Gouverneur Jean Capagorry)';
       if (s < 6) return FRANCE_PROVINCES_META['FRY40'].repAdminTitle || 'Troisième République française';
       return 'Colonie de la Réunion (Gouverneur Pierre-Émile Aubert — Vichy)';

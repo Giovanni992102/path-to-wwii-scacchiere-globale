@@ -779,6 +779,15 @@ export function resolvePhilippinesProvince(ft: any, s: number): ResolvedTerritor
   // 4. Risoluzione con meta trovato
   if (meta) {
     const sov = meta.getSovereign ? (meta as any).getSovereign(s) : meta.sovereign;
+    if (s >= 49) {
+      return makeResult(
+        'PHL',
+        `${meta.name} (Repubblica delle Filippine — Legge Marziale Marcos, Proclama 1081 · 21–23 Set 1972)`,
+        "21–23 Settembre – 31 Dicembre 1972 (Repubblica delle Filippine — Legge Marziale / Proclama 1081): il Presidente Ferdinand Marcos proclama la legge marziale su tutto l'arcipelago (firmata il 21 settembre e annunciata il 23 settembre 1972), sospende il Congresso, arresta i leader dell'opposizione (tra cui il sen. Benigno Aquino Jr.) e instaura la Nuova Società (Bagong Lipunan) sotto regime autoritario con base strategiche USA attive a Subic Bay e Clark.",
+        'Alleati',
+        `Republic of the Philippines — Pres. Ferdinand E. Marcos (Proclama 1081 · Legge Marziale · ${meta.name})`
+      );
+    }
     const fac = meta.getFaction ? meta.getFaction(s) : meta.faction;
     const histName = meta.getHistoricalName ? meta.getHistoricalName(s) : meta.historicalName;
     const admin = meta.getAdminTitle ? meta.getAdminTitle(s) : meta.adminTitle;

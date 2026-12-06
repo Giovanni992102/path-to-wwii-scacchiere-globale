@@ -1,4 +1,5 @@
 import { CYPRUS_PROVINCES_META, getCyprusStep32Dossier } from './cyprusProvinces';
+import { resolveFaroeIslands } from './faroeIslands';
 import { resolveLibyaColonyToponym } from './libyaTimeline';
 import { resolveEritreaItalianPhase, resolveSomaliaItalianAndAfisPhase } from './italianEastAfricaTimeline';
 import { FRENCH_INDOCHINA_PROVINCES_META } from './frenchIndochinaProvinces';
@@ -11,6 +12,7 @@ import { matchFrenchPacificDossier, isFrenchPacificProvince } from './frenchPaci
 import { NAMIBIA_PROVINCES_META, populateNamibiaToponyms, resolveNamibiaProvince } from './namibiaProvinces';
 import { SUDAN_PROVINCES_META, populateSudanToponyms, resolveSudanProvince } from './sudanProvinces';
 import { AFGHANISTAN_PROVINCES_META, populateAfghanistanToponyms, resolveAfghanistanProvince } from './afghanistanProvinces';
+import { resolveGulfProvinceToponym } from './gulfProvinces';
 import {
   FRANCE_PROVINCES_META,
   populateFranceToponyms,
@@ -29,6 +31,7 @@ import {
   resolveItalyProvince,
   type ItalyProvinceInfo,
 } from './italyProvinces';
+import { resolveCubaProvince } from './cubaProvinces';
 import {
   SPAIN_PROVINCES_META,
   populateSpainToponyms,
@@ -87,6 +90,73 @@ export {
   resolveUKProvince,
   type UKProvinceInfo,
 };
+
+const ASCII_PRINTABLE_RE = /^[\x20-\x7e]*$/;
+const DICT_SORTED_KEYS_CACHE = new WeakMap<Record<string, any>, { len: number; keys: string[] }>();
+
+function getSortedDictKeys(dict: Record<string, any>): string[] {
+  const rawKeys = Object.keys(dict);
+  const cached = DICT_SORTED_KEYS_CACHE.get(dict);
+  if (cached && cached.len === rawKeys.length) {
+    return cached.keys;
+  }
+  const sorted = rawKeys.sort((a, b) => b.length - a.length);
+  DICT_SORTED_KEYS_CACHE.set(dict, { len: sorted.length, keys: sorted });
+  return sorted;
+}
+
+const EXTENDED_TOPONYM_CACHE = new Map<string, { name: string; adminTitle?: string; note?: string }>();
+
+interface OwnerDictIndex {
+  len: number;
+  sortedKeys: string[];
+  lookupCache: Map<string, ToponymMatch | null>;
+}
+const OWNER_DICT_INDEX_CACHE = new WeakMap<Record<string, ToponymMatch>, OwnerDictIndex>();
+
+function getOwnerDictIndex(ownerDict: Record<string, ToponymMatch>): OwnerDictIndex {
+  const keys = Object.keys(ownerDict);
+  const existing = OWNER_DICT_INDEX_CACHE.get(ownerDict);
+  if (existing && existing.len === keys.length) return existing;
+
+  const idx: OwnerDictIndex = {
+    len: keys.length,
+    sortedKeys: getSortedDictKeys(ownerDict),
+    lookupCache: new Map<string, ToponymMatch | null>(),
+  };
+  OWNER_DICT_INDEX_CACHE.set(ownerDict, idx);
+  return idx;
+}
+
+function resolveOwnerDictMatch(ownerDict: Record<string, ToponymMatch>, normKey: string): ToponymMatch | null {
+  const direct = ownerDict[normKey];
+  if (direct) return direct;
+
+  const idx = getOwnerDictIndex(ownerDict);
+  const cached = idx.lookupCache.get(normKey);
+  if (cached !== undefined) return cached;
+
+  // Preserve exact priority order: sorted descending by key length!
+  const normTokenSet = new Set(normKey.split('_').filter(Boolean));
+  let matched: ToponymMatch | null = null;
+  for (const key of idx.sortedKeys) {
+    if (key.length <= 2) continue;
+    if (!key.includes('_')) {
+      if (normTokenSet.has(key) || (key.length >= 6 && normKey.includes(key))) {
+        matched = ownerDict[key];
+        break;
+      }
+    } else {
+      if (normKey.includes(key) || (normKey.length >= 6 && key.includes(normKey))) {
+        matched = ownerDict[key];
+        break;
+      }
+    }
+  }
+  if (idx.lookupCache.size > 12000) idx.lookupCache.clear();
+  idx.lookupCache.set(normKey, matched);
+  return matched;
+}
 
 export const HISTORICAL_TOPONYM_DICT: Record<string, Record<string, ToponymMatch>> = {
   // ================= PRINCIPATO D'ANDORRA =================
@@ -1701,9 +1771,9 @@ export const HISTORICAL_TOPONYM_DICT: Record<string, Record<string, ToponymMatch
   BEL: {
     bruxelles: { historicalName: 'Bruxelles / Brussel', adminTitle: 'Royaume de Belgique' },
     antwerpen: { historicalName: 'Antwerpen', adminTitle: 'Port d\'Anvers' },
-    leopoldville: { historicalName: 'Léopoldville (Kinshasa)', adminTitle: 'Gouvernement Général du Congo Belge' },
-    elisabethville: { historicalName: 'Élisabethville (Lubumbashi)', adminTitle: 'Katanga (Mines de cuivre et d\'uranium Union Minière)' },
-    stanleyville: { historicalName: 'Stanleyville (Kisangani)', adminTitle: 'Province Orientale du Congo Belge' },
+    leopoldville: { historicalName: 'Léopoldville', adminTitle: 'Gouvernement Général du Congo Belge' },
+    elisabethville: { historicalName: 'Élisabethville', adminTitle: 'Katanga (Mines de cuivre et d\'uranium Union Minière)' },
+    stanleyville: { historicalName: 'Stanleyville', adminTitle: 'Province Orientale du Congo Belge' },
     matadi: { historicalName: 'Matadi', adminTitle: 'Port maritime du Congo Belge' },
     ruanda_urundi: { historicalName: 'Ruanda-Urundi (Usumbura)', adminTitle: 'Territoire sous mandat de la Société des Nations' },
   },
@@ -1846,7 +1916,7 @@ export const HISTORICAL_TOPONYM_DICT: Record<string, Record<string, ToponymMatch
   GTM: {
     guatemala: {
       historicalName: 'República de Guatemala (Ciudad de Guatemala)',
-      adminTitle: 'Presidencia Jorge Ubico (1931-1944)',
+      adminTitle: 'República de Guatemala — Presidencia Jorge Ubico',
       historicalNote: 'Regime dittatoriale e militarizzato del generale Jorge Ubico; ordine centralizzato, Ley de Vagancia e forte dominio economico delle concessioni della United Fruit Company.',
     },
     ciudad_de_guatemala: {
@@ -1878,7 +1948,7 @@ export const HISTORICAL_TOPONYM_DICT: Record<string, Record<string, ToponymMatch
   SLV: {
     el_salvador: {
       historicalName: 'República de El Salvador (San Salvador)',
-      adminTitle: 'Gobierno Maximiliano Hernández Martínez (1931-1944)',
+      adminTitle: 'República de El Salvador — Gobierno Maximiliano Hernández Martínez',
       historicalNote: 'Regime autoritario del generale Martínez (Martiniato); repressione delle sollevazioni contadine del 1932 (La Matanza) e predominio dell\'oligarchia del caffè.',
     },
     san_salvador: {
@@ -1989,7 +2059,7 @@ export const HISTORICAL_TOPONYM_DICT: Record<string, Record<string, ToponymMatch
   CRI: {
     costa_rica: {
       historicalName: 'República de Costa Rica (San José)',
-      adminTitle: 'Presidencia León Cortés (1936-40) / Rafael Calderón (1940)',
+      adminTitle: 'Presidencia León Cortés / Rafael Calderón',
       historicalNote: 'Democrazia costituzionale stabile e civile dell\'America Centrale; riforme istituzionali progressive, elevato tasso di scolarizzazione ed economia fondata su caffè e banane.',
     },
     san_jose: {
@@ -2031,7 +2101,7 @@ export const HISTORICAL_TOPONYM_DICT: Record<string, Record<string, ToponymMatch
   PAN: {
     panama: {
       historicalName: 'República de Panamá (Ciudad de Panamá)',
-      adminTitle: 'Presidencia de Juan Demóstenes Arosemena / Arnulfo Arias (1940)',
+      adminTitle: 'Presidencia de Juan Demóstenes Arosemena / Arnulfo Arias',
       historicalNote: 'Repubblica istmica al centro del commercio marittimo mondiale; revisione dei trattati con gli USA (Trattato Hull-Alfaro 1936-39) e ascesa del nazionalismo panameñista di Arnulfo Arias.',
     },
     ciudad_de_panama: {
@@ -2172,7 +2242,7 @@ export const HISTORICAL_TOPONYM_DICT: Record<string, Record<string, ToponymMatch
   HAI: {
     haiti: {
       historicalName: 'République d\'Haïti (Port-au-Prince)',
-      adminTitle: 'Présidence Sténio Vincent (1930-1941)',
+      adminTitle: 'République d\'Haïti — Présidence Sténio Vincent',
       historicalNote: 'Repubblica caraibica francofona; fine dell\'occupazione militare dei Marines USA nel 1934, grave crisi finanziaria e trauma del massacro di migliaia di braccianti haitiani al confine dominicano nel 1937.',
     },
     port_au_prince: {
@@ -5322,6 +5392,19 @@ export function resolveFrenchColonialToponym(
   }
 
   // 14. MADAGASCAR ET DÉPENDANCES
+  if (normKey.includes('comor')) {
+    return isVichyStep
+      ? {
+          name: "Archipel des Comores (Vichy — Moroni / Dzaoudzi)",
+          adminTitle: "Territoire des Comores (Régime de Vichy — Rattaché à Madagascar)",
+          note: "Arcipelago delle Comore amministrato sotto il Governatorato Generale del Madagascar di Vichy fino all'occupazione britannica e al ralliement alla Francia Combattente.",
+        }
+      : {
+          name: "Archipel des Comores (Dépendance de Madagascar)",
+          adminTitle: "Territoire des Comores (Dzaoudzi)",
+          note: "Arcipelago vulcanico delle Comore nell'Oceano Indiano (Grande Comore, Anjouan, Mohéli e Mayotte), amministrativamente dipendente dal Madagascar fino al 1946.",
+        };
+  }
   if (
     normKey.includes('madagascar') ||
     normKey.includes('tananarive') ||
@@ -5329,7 +5412,6 @@ export function resolveFrenchColonialToponym(
     normKey.includes('diego_suarez') ||
     normKey.includes('tamatave') ||
     normKey.includes('majunga') ||
-    normKey.includes('comor') ||
     owner === 'F_MAD' ||
     owner === 'VIC_MAD'
   ) {
@@ -5411,6 +5493,20 @@ export function resolveFrenchColonialToponym(
 
   // 17. MARTINIQUE
   if (normKey.includes('martinique') || normKey.includes('fort_de_france')) {
+    if (step >= 35) {
+      return {
+        name: "Martinique (Département d'outre-mer 972 — Ve République · Fort-de-France)",
+        adminTitle: "Cinquième République — Département d'outre-mer de la Martinique (Fort-de-France)",
+        note: "Dipartimento d'Oltremare (DOM 972) della Quinta Repubblica Francese nelle Piccole Antille (capitale Fort-de-France).",
+      };
+    }
+    if (step >= 19) {
+      return {
+        name: "Martinique (Département d'outre-mer 972 — IVe République · Fort-de-France)",
+        adminTitle: "Quatrième République — Département d'outre-mer de la Martinique (Legge 19 Marzo 1946)",
+        note: "Elevata a Dipartimento d'Oltremare (DOM 972) della Quarta Repubblica Francese con la legge del 19 marzo 1946.",
+      };
+    }
     if (step >= 12) {
       return {
         name: "Martinique (Fort-de-France — CFLN)",
@@ -5433,6 +5529,20 @@ export function resolveFrenchColonialToponym(
 
   // 18. GUADELOUPE
   if (normKey.includes('guadeloupe') || normKey.includes('basse_terre') || normKey.includes('pointe_a_pitre')) {
+    if (step >= 35) {
+      return {
+        name: "Guadeloupe (Département d'outre-mer 971 — Ve République · Basse-Terre / Pointe-à-Pitre)",
+        adminTitle: "Cinquième République — Département d'outre-mer de la Guadeloupe (Basse-Terre)",
+        note: "Dipartimento d'Oltremare (DOM 971) della Quinta Repubblica Francese nei Caraibi (Basse-Terre / Pointe-à-Pitre).",
+      };
+    }
+    if (step >= 19) {
+      return {
+        name: "Guadeloupe (Département d'outre-mer 971 — IVe République · Basse-Terre)",
+        adminTitle: "Quatrième République — Département d'outre-mer de la Guadeloupe (Legge 19 Marzo 1946)",
+        note: "Elevata a Dipartimento d'Oltremare (DOM 971) della Quarta Repubblica Francese con la legge del 19 marzo 1946.",
+      };
+    }
     if (step >= 12) {
       return {
         name: "Guadeloupe (Basse-Terre / Pointe-à-Pitre — CFLN)",
@@ -5461,6 +5571,20 @@ export function resolveFrenchColonialToponym(
     normKey.includes('st_barthelemy')
   ) {
     if (normKey.includes('barthelemy')) {
+      if (step >= 35) {
+        return {
+          name: "Saint-Barthélemy (Guadeloupe — Ve République)",
+          adminTitle: "Cinquième République — Département d'outre-mer de la Guadeloupe (Gustavia / Saint-Barthélemy)",
+          note: "Comune insulare annesso al Dipartimento d'Oltremare della Guadalupa (971) sotto la Quinta Repubblica Francese.",
+        };
+      }
+      if (step >= 19) {
+        return {
+          name: "Saint-Barthélemy (DOM Guadeloupe — IVe République)",
+          adminTitle: "Quatrième République — Département d'outre-mer de la Guadeloupe (Saint-Barthélemy)",
+          note: "Isola delle Piccole Antille integrata come dipendenza del Dipartimento d'Oltremare della Guadalupa dal 19 marzo 1946.",
+        };
+      }
       if (step >= 12) {
         return {
           name: "Saint-Barthélemy (CFLN)",
@@ -5479,6 +5603,20 @@ export function resolveFrenchColonialToponym(
             adminTitle: "Antilles Françaises (Colonie de la Guadeloupe)",
             note: "Île des Petites Antilles rattachée administrativement à la colonie de la Guadeloupe.",
           };
+    }
+    if (step >= 35) {
+      return {
+        name: "Saint-Martin (Guadeloupe — Ve République)",
+        adminTitle: "Cinquième République — Département d'outre-mer de la Guadeloupe (Marigot / Saint-Martin)",
+        note: "Settore settentrionale francese di Saint-Martin integrato nel Dipartimento d'Oltremare della Guadalupa (971).",
+      };
+    }
+    if (step >= 19) {
+      return {
+        name: "Saint-Martin (DOM Guadeloupe — IVe République)",
+        adminTitle: "Quatrième République — Département d'outre-mer de la Guadeloupe (Saint-Martin)",
+        note: "Settore francese di Saint-Martin integrato nel Dipartimento d'Oltremare della Guadalupa dal 19 marzo 1946.",
+      };
     }
     if (step >= 12) {
       return {
@@ -6218,7 +6356,7 @@ export function resolveAfricanToponym(
     (normKey.includes('congo') && (owner === 'BEL' || normKey.includes('kinshasa') || normKey.includes('leopoldville') || normKey.includes('katanga')))
   ) {
     return {
-      name: "Congo Belge (Léopoldville / Kinshasa)",
+      name: "Congo Belge (Léopoldville)",
       adminTitle: "Gouvernement Général du Congo Belge (Gouverneur Général Pierre Ryckmans)",
       note: "Colossale impero coloniale belga (2,3 milioni di km²) guidato con fermezza dal Governatore Generale Pierre Ryckmans. Cuore minerario del mondo per la produzione di rame, cobalto, stagno, gomma, diamanti industriali e uranio a Shinkolobwe (Katanga). Nel maggio 1940, dopo la resa di re Leopoldo III a Bruxelles, Ryckmans rifiutò la capitolazione e mantenne il Congo saldamente alleato della Gran Bretagna e del governo belga in esilio a Londra, mobilitando la Force Publique.",
     };
@@ -6255,15 +6393,40 @@ export function resolveAfricanToponym(
   }
 
   if (
+    normKey.includes('paigc') ||
+    normKey.includes('madina_do_boe')
+  ) {
+    if (step !== undefined && step >= 50) {
+      return {
+        name: "Repubblica di Guinea-Bissau — Zone Liberate PAIGC / Madina do Boé (UDI 24 Set 1973 · Pres. Luís Cabral)",
+        adminTitle: "República da Guiné-Bissau — PAIGC (Madina do Boé · GNB_1973)",
+        note: "Il 24 settembre 1973 a Madina do Boé l'Assemblea Nazionale Popolare del PAIGC proclama unilateralmente l'indipendenza della Repubblica di Guinea-Bissau (Pres. Luís Cabral), subito riconosciuta da oltre 70 Stati e ammessa all'OUA il 19 novembre.",
+      };
+    }
+    return {
+      name: "Guiné Portuguesa — Entroterra Orientale & Meridionale (Bafatá, Gabú & Boé)",
+      adminTitle: "Império Colonial Português — Colónia / Província da Guiné (Entroterra)",
+      note: "Regione interna ed orientale della Guinea Portoghese (Bafatá, Gabú, Boé, Quínara e Tombali), destinata a divenire dal 1963 la culla delle zone liberate del PAIGC.",
+    };
+  }
+
+  if (
     normKey.includes('guinea_bissau') ||
     normKey.includes('portuguese_guinea') ||
     normKey.includes('guine_portuguesa') ||
     normKey.includes('bissau')
   ) {
+    if (step !== undefined && step >= 50) {
+      return {
+        name: "Bissau, Cacheu & Presidi Costieri — Guiné Portuguesa (Controllo Portoghese · Dic 1973)",
+        adminTitle: "República Portuguesa — Guiné Portuguesa (Enclave Costiera Bissau–Cacheu)",
+        note: "Dopo la proclamazione UDI del PAIGC nell'entroterra (24 settembre 1973), il Portogallo mantiene il controllo militare su Bissau, Cacheu, Biombo e sulle isole costiere fino al 1974.",
+      };
+    }
     return {
-      name: "Guiné Portuguesa (Colónia da Guiné — Bissau)",
-      adminTitle: "Império Colonial Português — Colónia da Guiné (Bissau)",
-      note: "Colonia costiera portoghese in Africa occidentale incastonata tra Senegal e Guinea francese (capoluogo Bissau, porti di Bolama e Cacheu), centro di commercio dell'arachide e dell'olio di palma retto dall'Estado Novo di Salazar.",
+      name: "Guiné Portuguesa (Colónia da Guiné — Bolama / Bissau)",
+      adminTitle: "Império Colonial Português — Colónia da Guiné",
+      note: "Colonia portoghese in Africa occidentale tra Senegal e Guinea francese (capitale a Bolama fino al 1941, poi trasferita a Bissau), centro di commercio dell'arachide e dell'olio di palma retto dall'Estado Novo di Salazar.",
     };
   }
 
@@ -6571,7 +6734,23 @@ export function resolveAfricanToponym(
     };
   }
 
-  // 5.10 MADAGASCAR & SOMALIA FRANCESE (Gibuti)
+  // 5.10 COMORE, MADAGASCAR & SOMALIA FRANCESE (Gibuti)
+  if (normKey.includes('comor')) {
+    if (step >= 35) {
+      return {
+        name: "Archipel des Comores (Territoire d'Outre-Mer — Ve République · Moroni / Dzaoudzi)",
+        adminTitle: "Cinquième République — Territoire d'Outre-Mer des Comores (Moroni / Dzaoudzi)",
+        note: "Territoire d'Outre-Mer dell'arcipelago delle Comore nella Quinta Repubblica Francese (separato dal Madagascar dal 1946).",
+      };
+    }
+    if (step >= 19) {
+      return {
+        name: "Archipel des Comores (Territoire d'Outre-Mer des Comores — Dzaoudzi)",
+        adminTitle: "Quatrième République (Union Française) — Territoire des Comores (Dzaoudzi)",
+        note: "Con la legge del 9 maggio 1946 l'arcipelago delle Comore è separato dal Madagascar ed eretto in Territoire d'Outre-Mer.",
+      };
+    }
+  }
   if (normKey.includes('madagascar')) {
     if (step >= 19) {
       return {
@@ -6599,6 +6778,20 @@ export function resolveAfricanToponym(
   }
 
   if (normKey.includes('french_somaliland') || normKey.includes('cote_francaise_des_somalis') || normKey.includes('djibouti') || normKey.includes('gibuti')) {
+    if (step !== undefined && step >= 44) {
+      return {
+        name: "Territoire français des Afars et des Issas / TFAI (Gibuti — Cinquième République · Lug 1967+)",
+        adminTitle: "Cinquième République — Territoire français des Afars et des Issas (Djibouti · Ali Aref Bourhan)",
+        note: "Dopo il referendum del 19 marzo 1967, la legge del 3 luglio 1967 istituisce il Territoire français des Afars et des Issas (TFAI), TOM della Quinta Repubblica guidato da Ali Aref Bourhan.",
+      };
+    }
+    if (step !== undefined && step >= 35) {
+      return {
+        name: "Côte Française des Somalis (Territoire d'Outre-Mer — Cinquième République · Djibouti)",
+        adminTitle: "Cinquième République — Territoire de la Côte Française des Somalis (Djibouti)",
+        note: "Territoire d'Outre-Mer della Quinta Repubblica Francese (referendum 1958) sullo Stretto di Bab el-Mandeb.",
+      };
+    }
     if (step >= 19) {
       return {
         name: "Territoire d'Outre-Mer de la Côte Française des Somalis (Union Française — Djibouti)",
@@ -10265,13 +10458,21 @@ export const JAPAN_PROVINCES_CATALOG: JapanProvDef[] = [
     adminTitle: 'Dai Nippon Teikoku — Kantō-chō & Ryojun Keibifu',
     note: "Territorio in affitto all'estremità della penisola di Liaodong; porto commerciale d'acque profonde di Dairen e base navale fortificata di Ryojun (Port Arthur), culla della potente Armata del Kwantung (Kantō-gun).",
     dynamicName: (s: number) =>
-      s >= 18
+      s >= 32
+        ? 'Lüda / Dalian & Port Arthur (Lüshunkou — 100% Repubblica Popolare Cinese)'
+        : s >= 31
+        ? 'Port Arthur e Dalian (Base Navale URSS — Accordo Ritiro 12 Ott 1954 fino a Mag 1955)'
+        : s >= 26
+        ? 'Port Arthur e Dalian (Base Navale URSS — Prolungamento Difesa Guerra di Corea)'
+        : s >= 24
+        ? 'Port Arthur e Dalian (Base Navale Congiunta Sino-Sovietica — Trattato Feb 1950)'
+        : s >= 18
         ? 'Port Arthur e Dalian (Base Navale e Distretto Militare Sovietico — Lüshun / Dalny)'
         : s >= 16
         ? 'Kantō-shū (Territorio del Kwantung — Pressione Aerea e Navale Alleata)'
         : s >= 13
         ? 'Kantō-shū (Territorio del Kwantung — Dissanguamento dell\'Armata del Kwantung)'
-        : s >= 8
+        : s >= 9
         ? 'Kantō-shū (Territorio del Kwantung — Distretto Navale Ryojun Keibifu)'
         : s >= 4
         ? 'Kantō-shū (Territorio del Kwantung — Ripercussioni di Khalkhin Gol & Nanshin-ron)'
@@ -10279,22 +10480,34 @@ export const JAPAN_PROVINCES_CATALOG: JapanProvDef[] = [
         ? 'Kantō-shū (Territorio del Kwantung — Testa di Ponte Bellica)'
         : 'Kantō-shū (Territorio Affittato del Kwantung — Dairen & Ryojun)',
     dynamicAdminTitle: (s: number) =>
-      s >= 18
+      s >= 32
+        ? 'Repubblica Popolare Cinese — Municipalità di Lüda (Dalian & Lüshunkou / Liaoning)'
+        : s >= 24
+        ? 'Voenno-Morskoj Flot SSSR — Base Navale di Port-Artur (Accordo Sino-Sovietico)'
+        : s >= 18
         ? 'Voenno-Morskoj Flot SSSR — Distretto Navale Speciale di Port-Artur'
         : s >= 16
         ? 'Dai Nippon Teikoku — Ryojun Keibifu & Difesa Contraerea di Dairen'
-        : s >= 8
+        : s >= 9
         ? 'Dai Nippon Teikoku — Kantō-chō & Ryojun Keibifu'
         : 'Dai Nippon Teikoku — Kantō-chō & Ryojun Yōkōbu',
     dynamicNote: (s: number) =>
-      s >= 18
+      s >= 32
+        ? "In attuazione dell'accordo sino-sovietico di Pechino del 12 ottobre 1954, tra il 24 e il 26 maggio 1955 l'URSS completa l'evacuazione militare e trasferisce gratuitamente la base navale di Port Arthur (Lüshunkou) e il porto di Dalian alla Repubblica Popolare Cinese (municipalità di Lüda nel Liaoning)."
+        : s >= 31
+        ? "Con il comunicato congiunto firmato a Pechino il 12 ottobre 1954, URSS e RPC concordano il ritiro completo delle forze sovietiche da Port Arthur entro il 31 maggio 1955; al 31 dicembre 1954 il presidio navale dell'URSS è ancora attivo."
+        : s >= 26
+        ? "Nel pieno della Guerra di Corea, su richiesta di Pechino (note di Mosca del 15 settembre 1952), la Flotta del Pacifico sovietica prolunga il presidio militare di Port Arthur a difesa del Golfo di Bohai mentre la Ferrovia di Changchun viene restituita alla RPC (31 dic 1952)."
+        : s >= 24
+        ? "Dopo il Trattato Sino-Sovietico di Amicizia del 14 febbraio 1950, URSS e RPC concordano la futura restituzione della base di Port Arthur entro il 1952, avviando il passaggio dell'amministrazione civile di Dalian alle autorità popolari cinesi."
+        : s >= 18
         ? "In attuazione degli Accordi di Yalta e del Trattato Sino-Sovietico del 14 agosto 1945, la rada fortificata di Port Arthur (Lüshunkou) viene affittata per 30 anni all'Unione Sovietica come base navale chiusa della Flotta del Pacifico dell'Armata Rossa, mentre il porto di Dalian (Dalny) è posto sotto amministrazione e controllo navale sovietico. Il presidio militare dell'URSS rimarrà attivo fino al maggio 1955."
         : s >= 16
         ? "All'estremità della penisola di Liaodong, Dairen e la base navale di Ryojun (Port Arthur) sono soggette al blocco sottomarino alleato e ai bombardamenti strategici dei B-29 statunitensi del XX Bomber Command (Operazione Matterhorn da Chengdu), che colpiscono i depositi e le banchine portuali. L'Armata del Kwantung, depauperata delle sue divisioni d'élite trasferite a sud nel Pacifico, osserva con crescente allarme l'accumulo di forze dell'Armata Rossa lungo i confini siberiani e mongoli."
         : s >= 13
         ? "Mentre la guerra del Pacifico volge a sfavore dell'Asse, il Gran Quartier Generale Imperiale (Daihonei) preleva d'urgenza le divisioni veterane migliori dell'Armata del Kwantung per rischierarle a difesa delle Marianne, delle Filippine e di Okinawa. Dairen opera al massimo regime per la spedizione marittima delle unità verso sud e il drenaggio di materie prime dal Manciukuò, ma la sicurezza delle rotte verso la madrepatria inizia a essere minacciata dai sommergibili della US Navy."
-        : s >= 8
-        ? "Nel novembre 1941, alla vigilia dell'attacco a Pearl Harbor, la base navale di Port Arthur viene riattivata e promossa a Distretto Navale di Guardia di Ryojun (Ryojun Keibifu). Il Patto di Neutralità sovietico-giapponese dell'aprile 1941 stabilizza il confine settentrionale, consentendo a Dairen e alla ferrovia Mantetsu di fungere da indisturbato polmone siderurgico e logistico per lo sforzo bellico marittimo imperiale."
+        : s >= 9
+        ? "Nel novembre 1941 (20 nov 1941), alla vigilia dell'attacco a Pearl Harbor, la base navale di Port Arthur viene riattivata e promossa a Distretto Navale di Guardia di Ryojun (Ryojun Keibifu). Il Patto di Neutralità sovietico-giapponese dell'aprile 1941 stabilizza il confine settentrionale, consentendo a Dairen e alla ferrovia Mantetsu di fungere da indisturbato polmone siderurgico e logistico per lo sforzo bellico marittimo imperiale."
         : s >= 4
         ? "La drammatica sconfitta subita dall'Armata del Kwantung contro le forze corazzate sovietico-mongole di Žukov a Khalkhin Gol (Nomonhan, estate 1939) induce Tokyo a congelare i piani di espansione a nord (Hokushin-ron) a favore dell'avanzata verso le colonie europee del Sud-Est asiatico (Nanshin-ron). Il porto di Dairen gestisce l'afflusso di rimpiazzi e la riorganizzazione difensiva del dispositivo mancese."
         : s >= 1
@@ -10327,17 +10540,27 @@ export const JAPAN_PROVINCES_CATALOG: JapanProvDef[] = [
     adminTitle: "Dai Nippon Teikoku — Nan'yō-chō (Mandato Società delle Nazioni)",
     note: "Mandato di Classe C della Società delle Nazioni assegnato al Giappone (ex possedimenti insulari tedeschi); sede a Koror (Palau), basi nelle Marianne e gigantesco ancoraggio navale della Flotta Combinata a Truk (Chuuk Lagoon).",
     dynamicName: (s: number) =>
-      s >= 19
+      s >= 31
+        ? 'Trust Territory of the Pacific Islands (TTPI — Micronesia USA/ONU · Interni & Poligono Kwajalein)'
+        : s >= 28
+        ? 'Trust Territory of the Pacific Islands (TTPI — Dept. of Interior USA dal 1951)'
+        : s >= 19
         ? 'Trust Territory of the Pacific Islands (Ex Mandato del Pacifico — USA/ONU)'
         : s >= 18
         ? 'Isole del Pacifico / Micronesia (Amministrazione Navale USA)'
         : "Nan'yō Guntō (Mandato del Pacifico Meridionale — Koror, Saipan & Truk)",
     dynamicAdminTitle: (s: number) =>
-      s >= 18
+      s >= 28
+        ? 'United States Dept. of the Interior — Trust Territory of the Pacific Islands'
+        : s >= 18
         ? 'United States Navy — Trust Territory of the Pacific Islands'
         : "Dai Nippon Teikoku — Nan'yō-chō (Mandato Società delle Nazioni)",
     dynamicNote: (s: number) =>
-      s >= 19
+      s >= 31
+        ? `Amministrazione Fiduciaria strategica ONU affidata agli USA (Dipartimento degli Interni dal 1951; HQ a Saipan dal 1962), con poligoni nucleari alle Marshall (Castle Bravo 1954) e stazione antimissile di Kwajalein.`
+        : s >= 28
+        ? 'Dal 1° luglio 1951 la gestione del Trust Territory passa al Dipartimento degli Interni USA; nel nov 1952 Enewetak ospita il primo test termonucleare (Ivy Mike).'
+        : s >= 19
         ? 'Amministrazione Fiduciaria delle Nazioni Unite affidata agli Stati Uniti (Risoluzione ONU 21 del 18 luglio 1947) su Marianne, Caroline e Marshall.'
         : s >= 18
         ? 'Capitolazione delle residue guarnigioni nipponiche in Micronesia (Truk, Palau, Yap, Ponape) e amministrazione navale diretta statunitense.'
@@ -10350,15 +10573,23 @@ export const JAPAN_PROVINCES_CATALOG: JapanProvDef[] = [
     adminTitle: 'Dai Nippon Teikoku — Okinawa-ken (Naichi)',
     note: "Prefettura insulare meridionale integrata nell'Impero col capoluogo Naha.",
     dynamicName: (s: number) =>
-      s >= 18
+      s >= 38
+        ? 'Okinawa / Isole Ryūkyū (USCAR USA — Alto Commissario Caraway & Basi Kadena/Futenma)'
+        : s >= 30
+        ? 'Okinawa / Isole Ryūkyū a Sud del 27°N (USCAR USA · Amami Tornata al Giappone Dic 1953)'
+        : s >= 18
         ? 'Okinawa / Isole Ryūkyū (Amministrazione Militare USA — USCAR)'
         : 'Ryūkyū Rettō (Okinawa — Naha)',
     dynamicAdminTitle: (s: number) =>
-      s >= 18
+      s >= 34
+        ? 'United States Civil Administration of the Ryukyu Islands (USCAR · High Commissioner)'
+        : s >= 18
         ? 'United States Military Government of the Ryukyu Islands (USCAR)'
         : 'Dai Nippon Teikoku — Okinawa-ken (Naichi)',
     dynamicNote: (s: number) =>
-      s >= 18
+      s >= 34
+        ? "Amministrazione diretta USA sulle Ryūkyū a sud del 27°N (Trattato di San Francisco Art. 3; Isole Amami restituite il 25 dic 1953); dollaro USA dal 1958 e perno strategico di Kadena/Futenma nella Guerra Fredda."
+        : s >= 18
         ? "Conquistata dalle forze statunitensi nella battaglia di Okinawa (aprile-giugno 1945) e separata dall'amministrazione metropolitana di Tokyo sotto controllo militare USA."
         : "Prefettura insulare meridionale integrata nell'Impero col capoluogo Naha.",
   },
@@ -11892,6 +12123,20 @@ export function resolveBritishColonialToponym(
     nid === '048' ||
     n.includes('bahrain')
   ) {
+    if (yearStep !== undefined && yearStep >= 49) {
+      return {
+        name: 'Stato del Bahrein (Emiro Isa bin Salman Al Khalifa · Bandiera BHR_1972 · Manama)',
+        adminTitle: 'Dawlat al-Bahrayn — Emiro Isa bin Salman Al Khalifa',
+        note: 'Stato sovrano indipendente del Golfo; il 17 febbraio 1972 standardizza la bandiera nazionale a otto punte bianche (BHR_1972).',
+      };
+    }
+    if (yearStep !== undefined && yearStep >= 48) {
+      return {
+        name: 'Stato del Bahrein (Indipendenza 15 Ago 1971 · Manama)',
+        adminTitle: 'Dawlat al-Bahrayn — Emiro Isa bin Salman Al Khalifa',
+        note: 'Stato sovrano indipendente dal 15 agosto 1971 sotto la dinastia Al-Khalifa (Manama).',
+      };
+    }
     return {
       name: 'State of Bahrain (British Protected State — Manama)',
       adminTitle: 'British Protected State (Al-Khalifa Dynasty)',
@@ -11906,6 +12151,20 @@ export function resolveBritishColonialToponym(
     nid === '634' ||
     n.includes('qatar')
   ) {
+    if (yearStep !== undefined && yearStep >= 49) {
+      return {
+        name: 'Stato del Qatar (Emiro Khalifa bin Hamad Al Thani dal 22 Feb 1972 · Doha)',
+        adminTitle: 'Dawlat Qatar — Emiro Khalifa bin Hamad Al Thani',
+        note: 'Stato sovrano del Golfo sotto il nuovo Emiro Khalifa bin Hamad Al Thani asceso il 22 febbraio 1972.',
+      };
+    }
+    if (yearStep !== undefined && yearStep >= 48) {
+      return {
+        name: 'Stato del Qatar (Indipendenza 3 Set 1971 · Doha)',
+        adminTitle: 'Dawlat Qatar — Emiro Ahmad bin Ali Al Thani',
+        note: 'Stato sovrano indipendente dal 3 settembre 1971 sotto l\'Emiro Ahmad bin Ali Al Thani (Doha).',
+      };
+    }
     return {
       name: 'State of Qatar (British Protected State — Doha)',
       adminTitle: 'British Protected State (Al-Thani Dynasty)',
@@ -11913,17 +12172,74 @@ export function resolveBritishColonialToponym(
     };
   }
 
-  // Trucial States (Emirati della Tregua)
+  // Ras al-Khaimah & Emirati Arabi Uniti / Trucial States & Oman (18 entità granulari 1936–1971)
+  if (nid) {
+    const gulfToponym = resolveGulfProvinceToponym(nid, yearStep ?? step);
+    if (gulfToponym) {
+      return gulfToponym;
+    }
+  }
+
+  // Ras al-Khaimah & Emirati Arabi Uniti / Trucial States
+  if (n.includes('ras_al_khaimah') || n.includes('ras al-khaimah') || nid === 'RAK') {
+    if (yearStep !== undefined && yearStep >= 49) {
+      return {
+        name: 'Emirato di Ras al-Khaimah — 7° Membro degli Emirati Arabi Uniti (10 Feb 1972)',
+        adminTitle: 'United Arab Emirates (Ras al-Khaimah) — Sceicco Saqr bin Mohammad Al Qasimi',
+        note: 'Il 10 febbraio 1972 Ras al-Khaimah aderisce come settimo e ultimo emirato membro agli Emirati Arabi Uniti.',
+      };
+    }
+    if (yearStep !== undefined && yearStep >= 48) {
+      return {
+        name: 'Emirato di Ras al-Khaimah (Indipendente Separato — Non Ancora negli EAU al 31 Dic 1971)',
+        adminTitle: 'Emirate of Ras al-Khaimah — Sceicco Saqr bin Mohammad Al Qasimi',
+        note: 'Emirato indipendente separato dopo la fine dei protettorati britannici (2 dic 1971); aderirà agli Emirati Arabi Uniti solo il 10 febbraio 1972.',
+      };
+    }
+  }
   if (
     nid === 'AE' ||
     nid === 'ARE' ||
     nid === '784' ||
+    nid.startsWith('HIST_XX_TRUCIAL') ||
     n.includes('trucial') ||
+    n.includes('abu_dhabi') ||
+    n === 'dubai' ||
+    n === 'sharjah' ||
+    n === 'ajman' ||
+    n.includes('umm_al_quwain') ||
+    n.includes('fujairah') ||
     n.includes('costa_dei_pirati') ||
     n.includes('emirati')
   ) {
+    const emirateName =
+      nid === 'HIST_XX_TRUCIAL_DUBAI' || n === 'dubai'
+        ? 'Emirato di Dubai'
+        : nid === 'HIST_XX_TRUCIAL_SHARJAH' || n === 'sharjah'
+          ? 'Emirato di Sharjah'
+          : nid === 'HIST_XX_TRUCIAL_AJMAN' || n === 'ajman'
+            ? 'Emirato di Ajman'
+            : nid === 'HIST_XX_TRUCIAL_UMM_AL_QUWAIN' || n.includes('umm_al_quwain')
+              ? 'Emirato di Umm al-Quwain'
+              : nid === 'HIST_XX_TRUCIAL_FUJAIRAH' || n.includes('fujairah')
+                ? 'Emirato di Fujairah'
+                : 'Emirato di Abu Dhabi';
+    if (yearStep !== undefined && yearStep >= 49) {
+      return {
+        name: `${emirateName} — Emirati Arabi Uniti (Federazione Completa a 7 Emirati · 1972)`,
+        adminTitle: `United Arab Emirates (${emirateName}) — Pres. Zayed bin Sultan Al Nahyan`,
+        note: 'Federazione sovrana completa di tutti e sette gli emirati (con ingresso di Ras al-Khaimah il 10 febbraio 1972).',
+      };
+    }
+    if (yearStep !== undefined && yearStep >= 48) {
+      return {
+        name: `${emirateName} — Emirati Arabi Uniti (Federazione 2 Dic 1971 · Escl. Ras al-Khaimah)`,
+        adminTitle: `United Arab Emirates (${emirateName}) — Pres. Zayed bin Sultan Al Nahyan`,
+        note: 'Federazione sovrana di Abu Dhabi, Dubai, Sharjah, Ajman, Umm al-Quwain e Fujairah costituita il 2 dicembre 1971 (Ras al-Khaimah esclusa fino al 10 feb 1972).',
+      };
+    }
     return {
-      name: 'Trucial States (British Protected Sheikhdoms — Abu Dhabi, Dubai, etc.)',
+      name: `${emirateName} — Trucial States (Protettorato Britannico)`,
       adminTitle: 'British Protected Sheikhdoms (Trucial Coast)',
       note: 'Insieme di sette sceiccati della costa del Golfo (Abu Dhabi, Dubai, Sharjah, Ajman, Umm al-Quwain, Ras al-Khaimah, Fujairah) legati a Whitehall da trattati di protezione esclusiva marittima e terrestre.',
     };
@@ -11934,19 +12250,50 @@ export function resolveBritishColonialToponym(
     nid === 'OM' ||
     nid === 'OMN' ||
     nid === '512' ||
+    nid.startsWith('HIST_XX_OMAN_') ||
+    nid === 'HIST_XX_MUSCAT_AND_OMAN' ||
     n.includes('muscat') ||
     n.includes('oman')
   ) {
+    const omanRegion =
+      nid === 'HIST_XX_OMAN_MUSANDAM'
+        ? 'Musandam & Madha'
+        : nid === 'HIST_XX_OMAN_BATINAH_NORTH'
+          ? 'Al Batinah Settentrionale'
+          : nid === 'HIST_XX_OMAN_BURAYMI'
+            ? 'Al Buraymi'
+            : nid === 'HIST_XX_OMAN_DHAHIRA'
+              ? 'Ad Dhahirah'
+              : nid === 'HIST_XX_OMAN_DHOFAR'
+                ? 'Dhofar & Isole Kuria Muria'
+                : nid === 'HIST_XX_OMAN_WUSTA'
+                  ? 'Al Wusta'
+                  : nid === 'HIST_XX_OMAN_SHARQIYAH_SOUTH'
+                    ? 'Ash Sharqiyah Meridionale & Masirah'
+                    : nid === 'HIST_XX_OMAN_SHARQIYAH_NORTH'
+                      ? 'Ash Sharqiyah Settentrionale'
+                      : nid === 'HIST_XX_OMAN_BATINAH_SOUTH'
+                        ? 'Al Batinah Meridionale'
+                        : nid === 'HIST_XX_OMAN_DAKHILIYAH'
+                          ? 'Ad Dakhiliyah (Imamato Interno)'
+                          : 'Mascate';
+    if (yearStep !== undefined && yearStep >= 47) {
+      return {
+        name: `${omanRegion} — Sultanato dell'Oman (Sultano Qaboos bin Said)`,
+        adminTitle: `Saltanat 'Uman (${omanRegion}) — 23 Luglio 1970`,
+        note: 'Dopo il colpo di Stato di palazzo del 23 luglio 1970, il Sultano Qaboos bin Said unifica il Paese sotto la denominazione Sultanato dell Oman, avvia la modernizzazione e contrasta la guerriglia PFLOAG nel Dhofar.',
+      };
+    }
     if (step >= 19) {
       return {
-        name: 'Sultanate of Muscat and Oman (Protettorato & Sfera Britannica — Mascate)',
-        adminTitle: 'Sultanate of Muscat and Oman — British Residency in the Persian Gulf (Said bin Taimur)',
-        note: 'Sultanato di Mascate e Oman retto dal Sultano Said bin Taimur (Trattato di Seeb). Con la partizione dell\'India del 1947, il coordinamento diplomatico con Mascate transita dall\'Indian Political Service al Foreign Office e alla British Residency del Golfo a Manama.',
+        name: `${omanRegion} — Sultanate of Muscat and Oman (Protettorato & Sfera Britannica)`,
+        adminTitle: `Sultanate of Muscat and Oman (${omanRegion}) — British Residency in the Persian Gulf`,
+        note: 'Sultanato di Mascate e Oman retto dal Sultano Said bin Taimur (Trattato di Seeb). Con la partizione dell India del 1947, il coordinamento diplomatico con Mascate transita dall Indian Political Service al Foreign Office e alla British Residency del Golfo a Manama.',
       };
     }
     return {
-      name: 'Sultanate of Muscat and Oman (British Protected State — Muscat)',
-      adminTitle: 'British Protected Sultanate (Al-Busaid Dynasty)',
+      name: `${omanRegion} — Sultanate of Muscat and Oman (British Protected State)`,
+      adminTitle: `British Protected Sultanate (${omanRegion} — Al-Busaid Dynasty)`,
       note: 'Sultanato retto dalla dinastia Al-Busaid (Sultano Said bin Taimur), legato al Regno Unito da trattati di amicizia perpetua per la salvaguardia delle rotte del Mar Arabico e dello Stretto di Hormuz.',
     };
   }
@@ -12329,16 +12676,53 @@ export function resolveBritishColonialToponym(
     };
   }
 
-  // Camerun Britannico (British Cameroons)
+  // Camerun Britannico (British Cameroons — Northern & Southern Cameroons)
   if (
     n.includes('british_cameroon') ||
     n.includes('camerun_britannico') ||
     n.includes('cameroons')
   ) {
+    const isNorth = n.includes('northern') && !n.includes('southern');
+    const isSouth = n.includes('southern') && !n.includes('northern');
+    const isTrust = step >= 19;
+    if (isNorth) {
+      return {
+        name: isTrust
+          ? 'British Northern Cameroons (United Nations Trust Territory — UK)'
+          : 'British Northern Cameroons (League of Nations Class B Mandate)',
+        adminTitle: isTrust ? 'UN Trust Territory under British Administration' : 'League of Nations Class B Mandate',
+        note: isTrust
+          ? 'Territorio Fiduciario ONU del Camerun Settentrionale (settori Dikwa/Ngala e Chamba-Gashaka-Mambilla-Kurmi) amministrato dal Regno Unito tramite la Nigeria settentrionale.'
+          : 'Mandato SdN di Classe B del Camerun Settentrionale amministrato tramite le Province Settentrionali della Nigeria.',
+      };
+    }
+    if (isSouth) {
+      return {
+        name: step >= 31
+          ? 'British Southern Cameroons (Quasi-Federal UN Trust Territory — Buea)'
+          : isTrust
+          ? 'British Southern Cameroons (United Nations Trust Territory — Buea)'
+          : 'British Southern Cameroons (Cameroons Province — Mandate)',
+        adminTitle: step >= 31
+          ? 'Quasi-Federal UN Trust Territory (Buea)'
+          : isTrust
+          ? 'UN Trust Territory under British Administration (Buea)'
+          : 'League of Nations Class B Mandate (Buea)',
+        note: step >= 31
+          ? 'Dal 1° ottobre 1954 Territorio Quasi-Federale autonomo con capoluogo Buea e governo proprio (E.M.L. Endeley / John Ngu Foncha) sotto tutela ONU britannica.'
+          : isTrust
+          ? 'Territorio Fiduciario ONU del Camerun Meridionale con sede britannica a Buea (Victoria, Kumba, Mamfe, Bamenda e Bakassi).'
+          : 'Mandato SdN di Classe B del Camerun Meridionale (Provincia del Camerun, Resident a Buea).',
+      };
+    }
     return {
-      name: 'British Cameroons (Northern & Southern Cameroons — Mandate)',
-      adminTitle: 'League of Nations Class B Mandate',
-      note: 'Mandato di Classe B della Società delle Nazioni confinante con la Nigeria orientale, amministrato congiuntamente dalle autorità britanniche di Lagos.',
+      name: isTrust
+        ? 'British Cameroons (Northern & Southern Cameroons — UN Trust Territory)'
+        : 'British Cameroons (Northern & Southern Cameroons — Mandate)',
+      adminTitle: isTrust ? 'United Nations Trust Territory (UK)' : 'League of Nations Class B Mandate',
+      note: isTrust
+        ? 'Territorio Fiduciario ONU (ex mandato SdN 1922–1946) amministrato dal Regno Unito al confine orientale della Nigeria.'
+        : 'Mandato di Classe B della Società delle Nazioni confinante con la Nigeria orientale, amministrato dalle autorità britanniche di Lagos e Buea.',
     };
   }
 
@@ -12429,10 +12813,45 @@ export function resolveBritishColonialToponym(
     nid === '044' ||
     n.includes('bahamas')
   ) {
+    if (step !== undefined && step >= 50) {
+      return {
+        name: 'Commonwealth delle Bahamas (Indipendenza Sovrana — 10 Luglio 1973 · Nassau)',
+        adminTitle: 'Commonwealth of the Bahamas — PM Lynden Pindling (Membro ONU dal 18 Set 1973 · BHS_1973)',
+        note: 'Il 10 luglio 1973 l’ex colonia britannica delle Bahamas raggiunge la piena indipendenza come Reame del Commonwealth con capitale Nassau, Primo Ministro Lynden Pindling e bandiera sovrana BHS_1973.',
+      };
+    }
+    if (step !== undefined && step >= 46) {
+      return {
+        name: 'Commonwealth delle Isole Bahama (Autogoverno Costituzionale 1969 — PM Lynden Pindling)',
+        adminTitle: 'Commonwealth of the Bahama Islands — Governo Pindling (Costituzione 10 Mag 1969 · BHS_1964)',
+        note: 'Con la Costituzione del 10 maggio 1969 la colonia assume il nome di Commonwealth of the Bahama Islands e il leader PLP Lynden Pindling assume il titolo di Prime Minister preparando i negoziati per l’indipendenza.',
+      };
+    }
+    if (step !== undefined && step >= 44) {
+      return {
+        name: 'Bahamas (Majority Rule · Vittoria PLP di Lynden Pindling, 10–16 Gen 1967)',
+        adminTitle: 'Colony of the Bahama Islands — Governo di Maggioranza PLP (BHS_1964)',
+        note: 'Le elezioni del gennaio 1967 segnano la svolta del Majority Rule: il Progressive Liberal Party (PLP) guidato da Lynden Pindling pone fine all’egemonia dell’UBP formando il primo governo a maggioranza afro-bahamiana.',
+      };
+    }
+    if (step !== undefined && step >= 41) {
+      return {
+        name: 'Bahamas (Autogoverno Interno — Costituzione 7 Gen 1964 · Sir Roland Symonette)',
+        adminTitle: 'Colony of the Bahama Islands — Autogoverno Interno (BHS_1964)',
+        note: 'Il 7 gennaio 1964 entra in vigore la nuova costituzione con ampio autogoverno interno, Sir Roland Symonette primo Premier e la Blue Ensign coloniale riformata BHS_1964.',
+      };
+    }
+    if (step !== undefined && step >= 7 && step <= 18) {
+      return {
+        name: 'Bahamas (Crown Colony — Governatorato del Duca di Windsor & Basi Alleate, 1940–1945)',
+        adminTitle: 'British Crown Colony — Gov. Duca di Windsor · Basi USA/RAF',
+        note: 'Dal 18 agosto 1940 al marzo 1945 l’ex Re Edoardo VIII (Duca di Windsor) è Governatore delle Bahamas; gli accordi anglo-americani istituiscono basi aeree a Nassau e Mayaguana per la difesa atlantica.',
+      };
+    }
     return {
       name: 'Bahamas (Crown Colony — Nassau)',
-      adminTitle: 'British Crown Colony',
-      note: 'Arcipelago atlantico e colonia della Corona britannica; nel 1940 il Duca di Windsor (l\'ex Re Edoardo VIII) vi fu assegnato come Governatore per ragioni di sicurezza e propaganda durante il conflitto.',
+      adminTitle: 'British Crown Colony (Nassau)',
+      note: 'Arcipelago atlantico e colonia della Corona britannica retta da governatore reale e assemblea di Nassau; economia marittima, spugne, turismo e finanza coloniale.',
     };
   }
 
@@ -12955,7 +13374,7 @@ export function resolveUKToponym(
     normKey.includes('dhekelia')
   ) {
     if (typeof yearStep === 'number' && yearStep >= 32) {
-      return getCyprusStep32Dossier(id || '', rawName);
+      return getCyprusStep32Dossier(id || '', rawName, yearStep);
     }
     if (CYPRUS_PROVINCES_META[id]) {
       const step = typeof yearStep === 'number' ? yearStep : 0;
@@ -15107,6 +15526,12 @@ function getBeneluxDistrictPostwarDetail(d: BeneluxDistrictDef): string {
 
 function getBeneluxPostwarContext(country: 'BE' | 'NL' | 'LU', step: number): { nameSuffix?: string; adminTitle: string; eraNote: string } {
   if (country === 'BE') {
+    if (step >= 44) {
+      return {
+        adminTitle: 'Royaume de Belgique — Re Baldovino · Sede NATO SHAPE Mons/Casteau (Apr 1967) & Comunità Europee (1° Lug 1967)',
+        eraNote: "31 Dicembre 1967 (Regno del Belgio — SHAPE & Trattato di Fusione CEE): completato lo sgombero militare NATO dalla Francia, il 31 marzo / 1° aprile 1967 apre a Casteau presso Mons (Hainaut · BE32) il nuovo Quartier Generale Supremo NATO (SHAPE), mentre Bruxelles ospita dal 1° luglio la Commissione Unificata delle Comunità Europee (CEE/CECA/Euratom) e il Consiglio Atlantico.",
+      };
+    }
     if (step >= 28) {
       return {
         adminTitle: 'Royaume de Belgique / Koninkrijk België — Re Baldovino (dal 17 Lug 1951) · PM Joseph Pholien · NATO & CECA',
@@ -16650,7 +17075,7 @@ export function resolveUSAToponym(
         note: usaDict[normKey].historicalNote,
       };
     }
-    const sortedKeys = Object.keys(usaDict).sort((a, b) => b.length - a.length);
+    const sortedKeys = getSortedDictKeys(usaDict);
     for (const k of sortedKeys) {
       if (k.length <= 3) continue;
       if (normKey === k || normKey.includes(k) || (k.length >= 6 && k.includes(normKey))) {
@@ -16773,7 +17198,7 @@ export function resolveMexicoToponym(
         note: mexDict[normKey].historicalNote || mexDict[normKey].note,
       };
     }
-    const sortedKeys = Object.keys(mexDict).sort((a, b) => b.length - a.length);
+    const sortedKeys = getSortedDictKeys(mexDict);
     for (const k of sortedKeys) {
       if (k.length <= 3) continue;
       if (normKey === k || normKey.includes(k) || (k.length >= 5 && k.includes(normKey))) {
@@ -16907,7 +17332,7 @@ export function resolveAOFToponym(
         note: aofDict[normKey].historicalNote || aofDict[normKey].note,
       };
     }
-    const sortedKeys = Object.keys(aofDict).sort((a, b) => b.length - a.length);
+    const sortedKeys = getSortedDictKeys(aofDict);
     for (const k of sortedKeys) {
       if (k.length <= 3) continue;
       if (normKey === k || normKey.includes(k) || (k.length >= 5 && k.includes(normKey))) {
@@ -17051,7 +17476,7 @@ export function resolveAEFToponym(
         note: aefDict[normKey].historicalNote || aefDict[normKey].note,
       };
     }
-    const sortedKeys = Object.keys(aefDict).sort((a, b) => b.length - a.length);
+    const sortedKeys = getSortedDictKeys(aefDict);
     for (const k of sortedKeys) {
       if (k.length <= 3) continue;
       if (normKey === k || normKey.includes(k) || (k.length >= 5 && k.includes(normKey))) {
@@ -17342,13 +17767,34 @@ export function getExtendedToponym(
 ): { name: string; adminTitle?: string; note?: string } {
   if (!rawName) return { name: 'Territorio non assegnato' };
 
-  const normKey = rawName
-    .replace(/[łŁ]/g, 'l')
-    .replace(/[øØ]/g, 'o')
-    .replace(/[æÆ]/g, 'ae')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
+  const cacheKey = `${rawName}\0${owner}\0${nid || ''}\0${centroid ? `${centroid[0]},${centroid[1]}` : ''}\0${yearStep ?? ''}`;
+  const cachedRes = EXTENDED_TOPONYM_CACHE.get(cacheKey);
+  if (cachedRes) return cachedRes;
+
+  const res = computeExtendedToponym(rawName, owner, nid, centroid, yearStep);
+  if (EXTENDED_TOPONYM_CACHE.size > 160000) EXTENDED_TOPONYM_CACHE.clear();
+  EXTENDED_TOPONYM_CACHE.set(cacheKey, res);
+  return res;
+}
+
+function computeExtendedToponym(
+  rawName: string,
+  owner: string,
+  nid?: string,
+  centroid?: [number, number],
+  yearStep?: number
+): { name: string; adminTitle?: string; note?: string } {
+  const normKey = (
+    ASCII_PRINTABLE_RE.test(rawName)
+      ? rawName.toLowerCase()
+      : rawName
+          .replace(/[łŁ]/g, 'l')
+          .replace(/[øØ]/g, 'o')
+          .replace(/[æÆ]/g, 'ae')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+  )
     .replace(/[^a-z0-9]/g, '_')
     .replace(/_+/g, '_');
 
@@ -17483,18 +17929,12 @@ export function getExtendedToponym(
     normKey.includes('62_0') ||
     (centroid && centroid[0] >= -8 && centroid[0] <= -5 && centroid[1] >= 61 && centroid[1] <= 63)
   ) {
-    const isBritishOcc = owner === 'UK' || (yearStep !== undefined && yearStep >= 6);
-    if (isBritishOcc) {
-      return {
-        name: 'Isole Fær Øer (Occupazione Britannica — Operazione Valentine)',
-        adminTitle: 'Military Administration of the Faroe Islands (British Garrison / Royal Navy Command, Tórshavn) & Løgting',
-        note: 'A seguito dell\'invasione tedesca della Danimarca (aprile 1940), le forze britanniche occuparono preventivamente l\'arcipelago (Operazione Valentine) per negare alla Kriegsmarine basi navali strategiche nel Nord Atlantico. L\'amministrazione civile del Løgting e dell\'amtmand Carl Aage Hilbert fu preservata e l\'Ammiragliato riconobbe ufficialmente la bandiera faroese (Merkið) per la flotta peschereccia.',
-      };
-    }
+    const stp = yearStep !== undefined ? yearStep : (owner === 'UK' ? 6 : 0);
+    const resFo = resolveFaroeIslands(stp);
     return {
-      name: 'Isole Fær Øer (Færøerne / Føroyar)',
-      adminTitle: 'Færø Amt (Amtmand Carl Aage Hilbert — Tórshavn) / Løgting',
-      note: 'Contea insulare del Regno di Danimarca nell\'Atlantico settentrionale. Governata dall\'amtmand Carl Aage Hilbert con sede a Tórshavn (isola di Streymoy) e assemblea rappresentativa del Løgting, sotto la sovranità costituzionale di re Cristiano X.',
+      name: resFo.name,
+      adminTitle: resFo.adminTitle,
+      note: resFo.note,
     };
   }
 
@@ -17798,6 +18238,7 @@ export function getExtendedToponym(
     if (frTop) return frTop;
   }
   // 0.07b Overrides prioritari per Regno Unito (UK / GB / codici UK / toponimi britannici d'epoca)
+  let triedUK = false;
   if (
     owner === 'UK' ||
     owner === 'GB' ||
@@ -17811,9 +18252,10 @@ export function getExtendedToponym(
     normKey.includes('northern_ireland') ||
     normKey.includes('isle_of_man') ||
     normKey.includes('channel_islands') ||
-    normKey.includes('jersey') ||
+    (!id.startsWith('US') && owner !== 'USA' && normKey.includes('jersey') && !normKey.includes('new_jersey')) ||
     normKey.includes('guernsey')
   ) {
+    triedUK = true;
     const ukTop = resolveUKToponym(id, rawName, normKey, owner, yearStep);
     if (ukTop) return ukTop;
   }
@@ -17952,8 +18394,10 @@ export function getExtendedToponym(
     const colonialTop = resolveBritishColonialToponym(id, rawName, normKey, owner, yearStep);
     if (colonialTop) return colonialTop;
 
-    const ukTop = resolveUKToponym(id, rawName, normKey, owner, yearStep);
-    if (ukTop) return ukTop;
+    if (!triedUK) {
+      const ukTop = resolveUKToponym(id, rawName, normKey, owner, yearStep);
+      if (ukTop) return ukTop;
+    }
   }
 
   // 0.135 Overrides prioritari per Stati Uniti d'America (USA / US / codici US_... / stati e territori statunitensi)
@@ -17974,8 +18418,7 @@ export function getExtendedToponym(
     if (usaTop) return usaTop;
   }
 
-
-    // 0.136 Overrides prioritari per Stati Uniti Messicani (MEX / MX / codici MX_... / stati e territori messicani)
+  // 0.136 Overrides prioritari per Stati Uniti Messicani (MEX / MX / codici MX_... / stati e territori messicani)
   if (
     owner === 'MEX' ||
     owner === 'MX' ||
@@ -17991,32 +18434,6 @@ export function getExtendedToponym(
   ) {
     const mexTop = resolveMexicoToponym(id, rawName, normKey, owner, yearStep);
     if (mexTop) return mexTop;
-  }
-
-  // 0.137 Overrides prioritari per Africa Occidentale Francese (AOF / F_AOF / VIC_AOF / codici AOF_... / territori coloniali AOF)
-  if (
-    owner === 'F_AOF' ||
-    owner === 'VIC_AOF' ||
-    id.startsWith('AOF_') ||
-    id.startsWith('AOF-') ||
-    id === 'AOF' ||
-    id === 'F_AOF' ||
-    id === 'VIC_AOF' ||
-    id === 'FWA' ||
-    normKey.includes('french_west_africa') ||
-    normKey.includes('afrique_occidentale') ||
-    normKey.includes('africa_occidentale_francese') ||
-    normKey.includes('senegal') ||
-    normKey.includes('mauritanie') ||
-    normKey.includes('mauritania') ||
-    normKey.includes('soudan') ||
-    normKey.includes('dakar') ||
-    normKey.includes('dahomey') ||
-    Boolean((AOF_PROVINCES_META as any)?.[id]) ||
-    Boolean((AOF_PROVINCES_META as any)?.[normKey])
-  ) {
-    const aofTop = resolveAOFToponym(id, rawName, normKey, owner, yearStep);
-    if (aofTop) return aofTop;
   }
 
   // 0.14 Overrides prioritari per Unione Sovietica (SOV / codici RU, BY, UA, MD, KZ, UZ, TM, TJ, KG, GE, AM, AZ / toponimi sovietici)
@@ -18187,50 +18604,16 @@ export function getExtendedToponym(
     }
   }
 
-  // 2. Match diretto dizionario per owner
+  // 2. Match diretto dizionario per owner (indicizzato & cached per normKey)
   const ownerDict = HISTORICAL_TOPONYM_DICT[owner];
   if (ownerDict) {
-    // Exact key
-    if (ownerDict[normKey]) {
+    const matched = resolveOwnerDictMatch(ownerDict, normKey);
+    if (matched) {
       return {
-        name: ownerDict[normKey].historicalName,
-        adminTitle: ownerDict[normKey].adminTitle,
-        note: ownerDict[normKey].historicalNote,
+        name: matched.historicalName,
+        adminTitle: matched.adminTitle,
+        note: matched.historicalNote,
       };
-    }
-
-    // Substring / token lookup (avoid false substring matches like 'ain' in 'saint')
-    // Ordiniamo le chiavi per lunghezza decrescente affinché chiavi composte come 'bouches_du_rhone' abbiano priorità su 'rhone'
-    const sortedKeys = Object.keys(ownerDict).sort((a, b) => b.length - a.length);
-    const normTokens = normKey.split('_').filter(Boolean);
-    for (const key of sortedKeys) {
-      if (key.length <= 2) continue;
-      // Single word key: require exact token match or key of length >= 5
-      if (!key.includes('_')) {
-        if (normTokens.includes(key)) {
-          return {
-            name: ownerDict[key].historicalName,
-            adminTitle: ownerDict[key].adminTitle,
-            note: ownerDict[key].historicalNote,
-          };
-        }
-        if (key.length >= 6 && normKey.includes(key)) {
-          return {
-            name: ownerDict[key].historicalName,
-            adminTitle: ownerDict[key].adminTitle,
-            note: ownerDict[key].historicalNote,
-          };
-        }
-      } else {
-        // Multi-word key
-        if (normKey.includes(key) || (normKey.length >= 6 && key.includes(normKey))) {
-          return {
-            name: ownerDict[key].historicalName,
-            adminTitle: ownerDict[key].adminTitle,
-            note: ownerDict[key].historicalNote,
-          };
-        }
-      }
     }
   }
 
@@ -18840,12 +19223,21 @@ export function getExtendedToponym(
   }
 
   if (owner === 'BOL' || owner === 'BO' || owner === 'BOLIVIA') {
+    const isS36 = yearStep !== undefined && yearStep >= 29;
     return {
       name: (normKey === 'bolivia' || normKey.includes('country'))
         ? 'República de Bolivia (La Paz / Sucre)'
         : `${rawName} (Bolivia)`,
-      adminTitle: 'República de Bolivia — Socialismo Militare & Trattato di Pace del Chaco 1938',
-      note: 'Difficile dopoguerra del Chaco; governi del "socialismo militare" di David Toro e Germán Busch (nazionalizzazione della Standard Oil nel 1937). Trattato di pace di Buenos Aires del luglio 1938 con il Paraguay; principale fornitore di stagno e tungsteno per gli Alleati.',
+      adminTitle: isS36
+        ? 'República de Bolivia — Rivoluzione Nazionale MNR (Paz Estenssoro / Siles Zuazo)'
+        : yearStep !== undefined && yearStep >= 2
+        ? 'República de Bolivia — Socialismo Militare & Trattato di Pace del Chaco (1938)'
+        : 'República de Bolivia — Dopoguerra del Chaco (Governo David Toro / Germán Busch)',
+      note: isS36
+        ? 'Rivoluzione Nazionale Boliviana (aprile 1952) guidata dal MNR (Víctor Paz Estenssoro e Hernán Siles Zuazo), suffragio universale e nazionalizzazione mineraria (COMIBOL).'
+        : yearStep !== undefined && yearStep >= 2
+        ? 'Dopoguerra del Chaco e governi del "socialismo militare" (nazionalizzazione della Standard Oil nel 1937); Trattato di pace di Buenos Aires del luglio 1938 con il Paraguay e ruolo strategico per stagno e tungsteno.'
+        : 'Difficile dopoguerra del Chaco (tregua del 1935); governi del "socialismo militare" di David Toro e Germán Busch e contesa diplomatica per il confine con il Paraguay.',
     };
   }
 
@@ -18897,8 +19289,16 @@ export function getExtendedToponym(
       name: (normKey === 'guatemala' || normKey.includes('country'))
         ? 'República de Guatemala (Ciudad de Guatemala)'
         : `${rawName} (Guatemala)`,
-      adminTitle: 'República de Guatemala — Régimen del Gral. Jorge Ubico (1931-1944)',
-      note: 'Dittatura centralista e paternalista del generale Jorge Ubico Castañeda; ordine pubblico inflessibile, militarizzazione delle scuole e lavoro coatto indigeno attraverso la "Ley contra la Vagancia". Enorme influenza economica della United Fruit Company (UFCO) e dell\'IRCA con monopolio su porti e ferrovie. Storica rivendicazione irredentista sull\'Honduras Britannico (Belize).',
+      adminTitle: (yearStep !== undefined && yearStep >= 31)
+        ? 'República de Guatemala — Regime Militare Anticomunista (Post-1954)'
+        : (yearStep !== undefined && yearStep >= 16)
+        ? 'República de Guatemala — Primavera Democratica (Arévalo / Árbenz)'
+        : 'República de Guatemala — Régimen del Gral. Jorge Ubico',
+      note: (yearStep !== undefined && yearStep >= 31)
+        ? 'Dopo il colpo di Stato del giugno 1954 (Operazione PBSuccess), il paese è retto da governi militari conservatori e autoritari sostenuti dagli Stati Uniti.'
+        : (yearStep !== undefined && yearStep >= 16)
+        ? 'Dopo la Rivoluzione dell\'Ottobre 1944, le presidenze riformiste di Juan José Arévalo e Jacobo Árbenz avviano riforme sociali e agrarie nel cuore dell\'America Centrale.'
+        : 'Dittatura centralista e militarista del generale Jorge Ubico Castañeda; ordine pubblico inflessibile, militarizzazione delle scuole e lavoro coatto indigeno ("Ley contra la Vagancia"). Forte influenza economica della United Fruit Company (UFCO) e dell\'IRCA e storica rivendicazione sull\'Honduras Britannico (Belize).',
     };
   }
 
@@ -18908,8 +19308,12 @@ export function getExtendedToponym(
       name: (normKey === 'el salvador' || normKey === 'el_salvador' || normKey === 'salvador' || normKey.includes('country'))
         ? 'República de El Salvador (San Salvador)'
         : `${rawName} (El Salvador)`,
-      adminTitle: 'República de El Salvador — Dictadura del Gral. Maximiliano Hernández Martínez (1931-1944)',
-      note: 'Regime autoritario del generale Martínez (il "Martiniato"), instauratosi dopo la sanguinosa repressione dell\'insurrezione contadina indigena del 1932 ("La Matanza"). Forte monopolio economico dell\'oligarchia cafetalera delle "Catorce Familias"; precoce riconoscimento diplomatico del Manchukuo (1934) e della Spagna franchista, temperato dal progressivo allineamento emisferico con Washington.',
+      adminTitle: (yearStep !== undefined && yearStep >= 22)
+        ? 'República de El Salvador — Consiglio Rivoluzionario / PRUD'
+        : 'República de El Salvador — Dictadura del Gral. Maximiliano Hernández Martínez',
+      note: (yearStep !== undefined && yearStep >= 22)
+        ? 'Dopo la caduta del gen. Hernández Martínez (1944) e la rivoluzione dei militari riformisti (1948), governi guidati da Óscar Osorio e José María Lemus guidano la modernizzazione statale salvadoregna.'
+        : 'Regime autoritario del generale Martínez (il "Martiniato"), instauratosi dopo la repressione contadina del 1932 ("La Matanza"). Monopolio economico cafetalero delle "Catorce Familias" e allineamento emisferico.',
     };
   }
 
@@ -18919,8 +19323,12 @@ export function getExtendedToponym(
       name: (normKey === 'honduras' || normKey.includes('country'))
         ? 'República de Honduras (Tegucigalpa)'
         : `${rawName} (Honduras)`,
-      adminTitle: 'República de Honduras — El Cariato (Gral. Tiburcio Carías Andino, 1933-1949)',
-      note: 'Lungo regime conservatore e autoritario del generale Tiburcio Carías Andino ("El Cariato"), caratterizzato dal motto "Paz, Unión y Trabajo" dopo decenni di conflitti civili. Il paese è il cuore della cosiddetta "Banana Republic", la cui fascia costiera caraibica e trasporti ferroviari sono dominati dalla United Fruit Company e dalla Standard Fruit Company; contesa di confine aperta con il Nicaragua per la Mosquitia.',
+      adminTitle: (yearStep !== undefined && yearStep >= 23)
+        ? 'República de Honduras — Dopoguerra Civile & Riformismo (Gálvez / Villeda Morales)'
+        : 'República de Honduras — El Cariato (Gral. Tiburcio Carías Andino)',
+      note: (yearStep !== undefined && yearStep >= 23)
+        ? 'Concluso nel 1949 il lungo regime di Tiburcio Carías Andino, l\'Honduras attraversa i governi di Juan Manuel Gálvez, crisi istituzionali e l\'avvio riformista di Ramón Villeda Morales tra forti scioperi bananieri sulla costa nord.'
+        : 'Regime conservatore e autoritario del generale Tiburcio Carías Andino ("El Cariato"), con la fascia costiera caraibica dominata dalla United Fruit Company e dalla Standard Fruit Company; contesa frontaliera con il Nicaragua per la Mosquitia.',
     };
   }
 
@@ -18930,8 +19338,8 @@ export function getExtendedToponym(
       name: (normKey === 'nicaragua' || normKey.includes('country'))
         ? 'República de Nicaragua (Managua)'
         : `${rawName} (Nicaragua)`,
-      adminTitle: 'República de Nicaragua — Régimen de Anastasio Somoza García (Guardia Nacional)',
-      note: 'Presidenza del generale Anastasio "Tacho" Somoza García, salito al potere assoluto dopo il golpe del 1936 e la destituzione di Juan Bautista Sacasa. Fondatore della dinastia Somoza e capo supremo della Guardia Nacional, creata sotto l\'occupazione dei Marines USA. Relazioni ferree di subordinazione geostrategica con Washington e diritti esclusivi concessi agli Stati Uniti sul Canale del Nicaragua (Trattato Bryan-Chamorro).',
+      adminTitle: 'República de Nicaragua — Régimen Somoza (Guardia Nacional)',
+      note: 'Regime dinastico della famiglia Somoza sostenuto dalla Guardia Nacional e legato strategicamente agli Stati Uniti nel bacino caraibico e lungo la rotta interoceanica nicaraguense.',
     };
   }
 
@@ -18941,10 +19349,16 @@ export function getExtendedToponym(
       name: (normKey === 'costa rica' || normKey === 'costa_rica' || normKey.includes('country'))
         ? 'República de Costa Rica (San José)'
         : `${rawName} (Costa Rica)`,
-      adminTitle: (yearStep !== undefined && yearStep >= 6)
-        ? 'República de Costa Rica — Pres. Rafael Ángel Calderón Guardia (1940)'
-        : 'República de Costa Rica — Pres. León Cortés Castro (1936-1940)',
-      note: 'Stabile democrazia costituzionale dell\'istmo centroamericano fondata sul suffragio, l\'istruzione primaria universale e una precoce tradizione pacifista civile. Mandato presidenziale di León Cortés Castro fino al maggio 1940, seguito dall\'insediamento riformista di Rafael Ángel Calderón Guardia. Economia imperniata sul caffè dell\'Altiplano Centrale e sulle piantagioni bananiere atlantiche e pacifiche (Golfito/Limón).',
+      adminTitle: (yearStep !== undefined && yearStep >= 22)
+        ? 'República de Costa Rica — Seconda Repubblica (Figueres · Costituzione 1949 senza Esercito)'
+        : (yearStep !== undefined && yearStep >= 6)
+        ? 'República de Costa Rica — Pres. Rafael Ángel Calderón Guardia'
+        : 'República de Costa Rica — Pres. León Cortés Castro',
+      note: (yearStep !== undefined && yearStep >= 22)
+        ? 'Dopo la Guerra Civile del 1948, José Figueres Ferrer e la Seconda Repubblica aboliscono l\'esercito permanente (Costituzione del 1949), consolidando la democrazia sociale e civile costarricense.'
+        : (yearStep !== undefined && yearStep >= 6)
+        ? 'Democrazia costituzionale centroamericana sotto la presidenza riformista di Rafael Ángel Calderón Guardia; riforme sociali ed economia imperniata su caffè e banane.'
+        : 'Stabile democrazia costituzionale dell\'istmo centroamericano sotto la presidenza di León Cortés Castro, fondata sul suffragio e sull\'economia cafetalera e bananiera.',
     };
   }
 
@@ -18954,15 +19368,25 @@ export function getExtendedToponym(
       name: (normKey === 'panama' || normKey === 'panamá' || normKey.includes('country'))
         ? 'República de Panamá (Ciudad de Panamá)'
         : `${rawName} (Panamá)`,
-      adminTitle: (yearStep !== undefined && yearStep >= 6)
+      adminTitle: (yearStep !== undefined && yearStep >= 10)
+        ? 'República de Panamá — Repubblica Sovrana (Snodo del Canale)'
+        : (yearStep !== undefined && yearStep >= 6)
         ? 'República de Panamá — Pres. Arnulfo Arias Madrid (Doctrina Panameñista)'
         : 'República de Panamá — Pres. Juan Demóstenes Arosemena (Tratado Hull-Alfaro)',
-      note: 'Stato istmico sovrano territorialmente bisecato dalla Zona del Canale sotto amministrazione militare statunitense. Nel 1936-1939 viene negoziato il Trattato Hull-Alfaro che abroga il diritto unilaterale d\'ingerenza armata USA sancito dal 1903 e riconosce maggiori compensazioni economiche. Nel 1940 sale alla presidenza il nazionalista panameñista Arnulfo Arias Madrid, promotore della dottrina del "panameñismo" e diffidente verso l\'influenza anglosassone.',
+      note: 'Stato istmico sovrano territorialmente bisecato dalla Zona del Canale sotto amministrazione militare statunitense; snodo commerciale e strategico interoceanico emisferico.',
     };
   }
 
   // Cuba
   if (owner === 'CUB' || owner === 'CU' || owner === 'CUBA') {
+    const cubProv = resolveCubaProvince(id || rawName, yearStep ?? 0, rawName);
+    if (cubProv) {
+      return {
+        name: cubProv.name,
+        adminTitle: cubProv.adminEntity,
+        note: cubProv.note,
+      };
+    }
     return {
       name: (normKey === 'cuba' || normKey.includes('country'))
         ? 'República de Cuba (La Habana)'
@@ -18991,8 +19415,16 @@ export function getExtendedToponym(
       name: (normKey === 'haiti' || normKey === 'haïti' || normKey.includes('country'))
         ? 'République d\'Haïti (Port-au-Prince)'
         : `${rawName} (Haïti)`,
-      adminTitle: 'République d\'Haïti — Présidence Sténio Vincent (1930-1941)',
-      note: 'Repubblica caraibica francofona con capitale Port-au-Prince; presidenza dell\'avvocato e nazionalista Sténio Vincent. Dopo il ritiro delle truppe d\'occupazione dei Marines USA nel 1934, il paese affronta gravissime difficoltà economiche e il trauma nazionale dell\'eccidio di migliaia di propri cittadini per mano dell\'esercito dominicano di Trujillo nel 1937, risolto con una controversa mediazione diplomatica panamericana.',
+      adminTitle: (yearStep !== undefined && yearStep >= 34)
+        ? 'République d\'Haïti — Régime François Duvalier (dal 1957)'
+        : (yearStep !== undefined && yearStep >= 26)
+        ? 'République d\'Haïti — Presidenza Paul Magloire'
+        : (yearStep !== undefined && yearStep >= 11)
+        ? 'République d\'Haïti — Presidenze Élie Lescot / Dumarsais Estimé'
+        : 'République d\'Haïti — Présidence Sténio Vincent',
+      note: (yearStep !== undefined && yearStep >= 34)
+        ? 'Repubblica caraibica francofona con capitale Port-au-Prince sotto il regime autoritario di François Duvalier ("Papa Doc", eletto nel settembre 1957) e la milizia dei Tonton Macoutes.'
+        : 'Repubblica caraibica francofona con capitale Port-au-Prince; dopo il ritiro dei Marines USA (1934), la vita politica haitiana alterna difficoltà economiche, tensioni alla frontiera dominicana e transizioni presidenziali.',
     };
   }
 

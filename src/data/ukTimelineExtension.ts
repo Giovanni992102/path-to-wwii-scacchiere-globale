@@ -60,6 +60,9 @@ export function getUKAdminTitle(
   s: number
 ): string {
   if (country === 'Northern Ireland') {
+    if (s >= 46) {
+      return 'Regno Unito di Gran Bretagna e Irlanda del Nord (Stormont · Operazione Banner / Esercito Britannico schierato dal 14 Ago 1969)';
+    }
     if (s >= 19) {
       return 'Regno Unito di Gran Bretagna e Irlanda del Nord (Governo Laburista Attlee · Stormont Sir Basil Brooke)';
     }
@@ -815,6 +818,26 @@ export function resolveUKExtendedStep(
   else if (s >= 12 && ov?.hist12_13) histName = ov.hist12_13;
   else if (s >= 19) {
     histName = `${meta.name} (${meta.historicCounty} — Era Attlee 1947)`;
+  }
+
+  if (s >= 46 && meta.country === 'Northern Ireland') {
+    const isDerryOrBelfast =
+      meta.name.toLowerCase().includes('belfast') ||
+      meta.name.toLowerCase().includes('derry') ||
+      meta.name.toLowerCase().includes('londonderry');
+    const niHistName = isDerryOrBelfast
+      ? `${meta.name} (Irlanda del Nord — Operazione Banner / Inizio dei Troubles, Ago 1969)`
+      : `${meta.name} (Irlanda del Nord — Operazione Banner & Crisi Stormont, 1969)`;
+    const niNote = isDerryOrBelfast
+      ? `Agosto – 31 Dicembre 1969 (${meta.name} — Battaglia del Bogside & Operazione Banner): dopo i violenti scontri interconfessionali nella Battaglia del Bogside a Derry/Londonderry (12–14 agosto 1969) e gli incendi a Belfast, il 14 agosto 1969 il governo britannico di Harold Wilson dispiega l'Esercito Britannico in Irlanda del Nord (Operazione Banner) segnando l'inizio militare dei Troubles e la nascita delle prime "Peace Lines".`
+      : `31 Dicembre 1969 (${meta.name} — Irlanda del Nord, The Troubles): a seguito delle tensioni sui diritti civili, delle dimissioni del premier Terence O'Neill (28 aprile) sostituito da James Chichester-Clark e della Battaglia del Bogside (12–14 agosto), l'Esercito Britannico è schierato permanentemente in supporto al potere civile (Operazione Banner).`;
+    return makeUKRes(
+      'UK',
+      niHistName,
+      niNote,
+      'Alleati',
+      getUKAdminTitle(meta.country, s)
+    );
   }
 
   return makeUKRes(

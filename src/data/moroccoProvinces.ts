@@ -88,11 +88,11 @@ export const MOROCCO_PROVINCES_META: Record<string, {
   "MA10": {
     "nameLatn": "Guelmim-Oued Noun",
     "nameArabic": "كلميم - واد نون",
-    "historicalName": "Territoire du Bas-Drâa e Oued Noun (Porta del Sahara e Presidi dell'Anti-Atlas)",
+    "historicalName": "Territoire du Bas-Drâa e Oued Noun (Sponda Nord Oued Drâa — Guelmim & Assa)",
     "adminTitle": "Protectorat français au Maroc — Cercle militaire de l'Oued Noun (Guelmim)",
     "nameEngl": "Guelmim-Oued Noun",
     "region": "CONFINS_SAHARIENS",
-    "note": "Fascia presahariana dell'estremo sud marocchino lungo il corso inferiore dell'Oued Drâa; celebre 'Porta del Deserto' e snodo delle carovane transahariane verso Chinguetti e il Senegal; confina direttamente a sud con la zona spagnola di Cape Juby (Tarfaya / Sahara Spagnolo) e circonda l'enclave di Sidi Ifni."
+    "note": "Fascia presahariana dell'estremo sud del Protettorato francese situata rigorosamente a nord del corso dell'Oued Drâa (Guelmim, Bouizakarne, Assa); 'Porta del Deserto' pacifica dal 1934, affronta attraverso l'Oued Drâa la Zona Sur spagnola di Cabo Juby / Tarfaya e racchiude sul litorale l'enclave spagnola di Sidi Ifni."
   }
 };
 

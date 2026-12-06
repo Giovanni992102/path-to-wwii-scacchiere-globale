@@ -63,6 +63,8 @@ export const FRENCH_PACIFIC_META: Record<string, FrenchPacificDossier> = {
       if (s <= 12) return "Établissements Français de l'Océanie (Base Navale USA \"Bobcat\" — Bora Bora)";
       if (s === 13) return "Établissements Français de l'Océanie (Roccaforte Logistica del Pacifico & BIMP)";
       if (s <= 17) return "Établissements Français de l'Océanie (GPRF — Il BIMP sul Fronte Europeo)";
+      if (s >= 43) return "Polynésie française (Territoire d'Outre-Mer — Ve République & CEP Moruroa)";
+      if (s >= 35) return "Polynésie française (Territoire d'Outre-Mer — Ve République · Papeete)";
       return "Établissements Français de l'Océanie (Vittoria nel Pacifico & Eroi del BIMP)";
     },
     getAdminTitle: (s: number) => {
@@ -73,6 +75,8 @@ export const FRENCH_PACIFIC_META: Record<string, FrenchPacificDossier> = {
       if (s <= 12) return "US Navy Forward Base \"Bobcat\" & Gouvernement des EFO (Gouverneur Georges Orselli)";
       if (s === 13) return "Haut-Commissariat de la France Libre dans le Pacifique (Gouverneur Georges Orselli)";
       if (s <= 17) return "Gouvernement Provisoire de la République Française (Gouverneur Jean-Charles Schwarz)";
+      if (s >= 43) return "Territoire d'Outre-Mer de Polynésie française — Cinquième République (Papeete / CEP Moruroa)";
+      if (s >= 35) return "Territoire d'Outre-Mer de Polynésie française — Cinquième République (Papeete)";
       return "Territoire d'Outre-Mer de la République Française (Chef-lieu Papeete)";
     },
     getNote: (s: number) => {
@@ -97,6 +101,12 @@ export const FRENCH_PACIFIC_META: Record<string, FrenchPacificDossier> = {
       if (s <= 17) {
         return "Con la costituzione del Governo Provvisorio della Repubblica Francese (GPRF), la Polinesia rientra sotto l'autorità della Repubblica Francese sovrana. Sul teatro europeo, il BIMP scrive pagine memorabili di gloria militare: sfondamento della Linea Gustav sul Garigliano (maggio 1944), espugnazione della roccaforte del Belvedere e di Montefiascone, sbarco in Provenza (Operazione Dragoon, agosto 1944) con la liberazione di Tolone, Hyères e Lione, fino ai sanguinosi combattimenti invernali nell'Authion alpino. 76 polinesiani cadono in combattimento e il battaglione riceve la prestigiosa Croix de la Libération (Compagnons de la Libération).";
       }
+      if (s >= 43) {
+        return "Polynésie française (Territorio d'Oltremare della Quinta Repubblica Francese — ex EFO rinominati il 26 luglio 1957): dopo l'approvazione della Quinta Repubblica nel referendum del 1958 e l'istituzione del Centre d'Expérimentation du Pacifique (CEP), gli atolli remoti di Moruroa e Fangataufa ospitano dal 1966 i test nucleari atmosferici francesi, mentre Papeete conosce una rapida trasformazione economica e infrastrutturale.";
+      }
+      if (s >= 35) {
+        return "Polynésie française (Territorio d'Oltremare della Quinta Repubblica Francese): ridenominato ufficialmente Polinesia francese con la legge del 26 luglio 1957 in sostituzione degli Établissements Français de l'Océanie, l'arcipelago aderisce alla Quinta Repubblica nel referendum costituzionale del settembre 1958 con capoluogo Papeete.";
+      }
       return "2 Settembre 1945: con la resa incondizionata dell'Impero Giapponese nella Baia di Tokyo, la pace trionfa nel Pacifico e nel mondo. Gli Établissements Français de l'Océanie accolgono a Papeete il rientro trionfale dei Tamarii del Bataillon du Pacifique, celebrati come eroi dell'indipendenza e dell'onore nazionale. La US Navy smobilita pacificamente la base 'Bobcat' lasciando in eredità a Bora Bora la pista d'aviazione di Motu Mute, pietra miliare dell'aviazione civile oceanica. Gli EFO si incamminano verso il nuovo assetto di Territorio d'Oltremare (TOM) nella IV Repubblica francese.";
     },
   },
@@ -117,6 +127,7 @@ export const FRENCH_PACIFIC_META: Record<string, FrenchPacificDossier> = {
       if (s === 7) return 'Nouvelle-Calédonie (France Libre — Nouméa)';
       if (s <= 12) return 'Nouvelle-Calédonie (Quartier Generale Alleato South Pacific — Base 44)';
       if (s <= 17) return 'Nouvelle-Calédonie (GPRF — Roccaforte Navale Alleata)';
+      if (s >= 35) return "Nouvelle-Calédonie (Territoire d'Outre-Mer — Ve République · Nouméa)";
       return 'Nouvelle-Calédonie (Vittoria nel Pacifico & Presidio Francese)';
     },
     getAdminTitle: (s: number) => {
@@ -125,6 +136,7 @@ export const FRENCH_PACIFIC_META: Record<string, FrenchPacificDossier> = {
       if (s === 7) return 'Ralliée à la France Libre (19 Settembre 1940 — Henri Sautot)';
       if (s <= 12) return 'US South Pacific Area Command HQ (Base 44 — Ammiraglio Halsey / Ghormley)';
       if (s <= 17) return 'Gouvernement Provisoire de la République Française (Gouverneur Jacques Tallec)';
+      if (s >= 35) return "Territoire d'Outre-Mer de la République Française — Cinquième République (Nouméa)";
       return "Territoire d'Outre-Mer de la République Française (Nouméa)";
     },
     getNote: (s: number) => {
@@ -142,6 +154,9 @@ export const FRENCH_PACIFIC_META: Record<string, FrenchPacificDossier> = {
       }
       if (s <= 17) {
         return "Sotto l'egida del Governo Provvisorio della Repubblica Francese (GPRF), la Nuova Caledonia prosegue il suo contributo logistico alleato nel Pacifico mentre i fanti di marina caledoniani del BIMP si battono valorosamente per la liberazione della Francia metropolitana.";
+      }
+      if (s >= 35) {
+        return "Nuova Caledonia (Territorio d'Oltremare della Quinta Repubblica Francese, capoluogo Nouméa): principale produttore mondiale di nichel dopo il boom minerario degli anni Sessanta e sede dell'amministrazione territoriale francese nel Pacifico sud-occidentale.";
       }
       return "Settembre 1945: con la vittoria definitiva sul Giappone, la Nuova Caledonia celebra la pace postbellica e la fine della presenza militare di massa americana. La colonia viene elevata allo status di Territorio d'Oltremare (TOM) nella Repubblica Francese.";
     },
@@ -208,6 +223,7 @@ export const FRENCH_PACIFIC_META: Record<string, FrenchPacificDossier> = {
       if (s <= 10) return 'Wallis-et-Futuna (Vichy — Amministrazione Vrignaud)';
       if (s <= 12) return 'Wallis-et-Futuna (France Libre & Base USA Seabees di Hihifo)';
       if (s <= 17) return 'Wallis-et-Futuna (GPRF — Protettorato Francese)';
+      if (s >= 38) return "Îles Wallis-et-Futuna (Territoire d'Outre-Mer — Ve République · Legge 29 Lug 1961)";
       return 'Protectorat des Îles Wallis et Futuna (TOM Postbellico)';
     },
     getAdminTitle: (s: number) => {
@@ -215,6 +231,7 @@ export const FRENCH_PACIFIC_META: Record<string, FrenchPacificDossier> = {
       if (s <= 10) return 'Protectorat de Wallis-et-Futuna (Résident Léon Vrignaud — Régime de Vichy)';
       if (s <= 12) return "Forces Navales Françaises Libres (Aviso Chevreuil) & US Navy Base Hihifo";
       if (s <= 17) return 'Gouvernement Provisoire de la République Française (Mata-Utu)';
+      if (s >= 38) return "Territoire d'Outre-Mer des Îles Wallis-et-Futuna — Cinquième République (Mata-Utu)";
       return "Territoire d'Outre-Mer de la République Française (Mata-Utu)";
     },
     getNote: (s: number) => {
@@ -229,6 +246,9 @@ export const FRENCH_PACIFIC_META: Record<string, FrenchPacificDossier> = {
       }
       if (s <= 17) {
         return "Reintegrazione istituzionale nel quadro del Governo Provvisorio della Repubblica Francese; cooperazione militare con le squadriglie aeree americane.";
+      }
+      if (s >= 38) {
+        return "29 Luglio 1961 – Wallis e Futuna: a seguito del referendum popolare del dicembre 1959 (94,4% favorevoli), la legge statutarìa francese trasforma l'ex protettorato in Territorio d'Oltremare (TOM) a pieno titolo della Quinta Repubblica con capoluogo Mata-Utu, conservando i tre regni consuetudinari di Uvea, Alo e Sigave.";
       }
       return "Settembre 1945: pace vittoriosa nel Pacifico e avvio del processo che condurrà l'arcipelago a diventare Territorio d'Oltremare (TOM) della Repubblica Francese, conservando le istituzioni monarchiche tradizionali e i diritti fondiari consuetudinari.";
     },

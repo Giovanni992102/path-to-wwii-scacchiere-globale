@@ -227,14 +227,23 @@ function getRegionalPostwarTheme(canonId: string, step: number): string {
     }
     return '1949–Giugno 1950: con l\'ingresso dell\'Italia nella NATO (4 aprile 1949) e l\'avvio del Piano INA-Casa (1949), si moltiplicano i cantieri d\'edilizia operaia e la meccanizzazione manifatturiera e agricola.';
   }
-  if (step <= 28) {
+  if (step === 26) {
     if (isSouth || isSicily || isSardinia) {
-      return 'Dicembre 1950–1951: entra in funzione la Cassa per il Mezzogiorno (istituita il 10 agosto 1950) insieme alla Legge Stralcio di Riforma Agraria, finanziando acquedotti, bonifiche, dighe e strade nella provincia.';
+      return 'Dicembre 1950: entra in funzione la Cassa per il Mezzogiorno (istituita il 10 agosto 1950) insieme alla Legge Stralcio di Riforma Agraria, finanziando acquedotti, bonifiche, dighe e strade nella provincia.';
     }
     if (isNorthEast) {
-      return 'Dicembre 1950–1951: aderente alla CECA (aprile 1951), l\'Italia consolida la ricostruzione industriale; nel tardo autunno 1951 il Nord-Est si mobilita per soccorrere il Veneto sconvolto dall\'alluvione del Polesine.';
+      return 'Dicembre 1950: l\'Italia consolida la ricostruzione industriale con i crediti ERP e i negoziati europei per il Piano Schuman (pre-CECA), sostenendo il tessuto manifatturiero del Nord-Est.';
     }
-    return 'Dicembre 1950–1951: con la firma del Trattato CECA (18 aprile 1951) e i crediti ERP al culmine, la provincia sperimenta una crescita sostenuta dell\'acciaio, della chimica, dell\'edilizia INA-Casa e dell\'energia.';
+    return 'Dicembre 1950: sostenuta dal Piano Marshall (ERP) e impegnata nei negoziati europei del Piano Schuman (verso il Trattato CECA del 1951), la provincia accelera lo sviluppo dell\'acciaio, della chimica e dei cantieri INA-Casa.';
+  }
+  if (step <= 28) {
+    if (isSouth || isSicily || isSardinia) {
+      return '1951: opera a pieno ritmo la Cassa per il Mezzogiorno insieme alla Legge Stralcio di Riforma Agraria, finanziando acquedotti, bonifiche, dighe e strade nella provincia.';
+    }
+    if (isNorthEast) {
+      return '1951: firmato il Trattato CECA (18 aprile 1951), l\'Italia consolida la ricostruzione industriale; nel tardo autunno 1951 il Nord-Est si mobilita per soccorrere il Veneto sconvolto dall\'alluvione del Polesine.';
+    }
+    return '1951: con la firma del Trattato CECA (18 aprile 1951) e i crediti ERP al culmine, la provincia sperimenta una crescita sostenuta dell\'acciaio, della chimica, dell\'edilizia INA-Casa e dell\'energia.';
   }
   if (isSouth || isSicily || isSardinia) {
     return '1952–1954: i programmi della Cassa per il Mezzogiorno e della Riforma Agraria trasformano campagne e infrastrutture civili mentre nasce l\'ENI (1953) e lo Schema Vanoni (1954) punta a colmare il divario occupazionale col Nord.';
@@ -267,8 +276,10 @@ export function resolveItalyPostwarStep(
       ? 'Repubblica Italiana — Piano Marshall 1948'
       : s <= 25
       ? 'Repubblica Italiana — NATO & INA-Casa 1949–50'
+      : s === 26
+      ? 'Repubblica Italiana — Cassa per il Mezzogiorno & Piano Schuman (Dic. 1950)'
       : s <= 28
-      ? 'Repubblica Italiana — Cassa Mezzogiorno & CECA 1950–51'
+      ? 'Repubblica Italiana — Cassa Mezzogiorno & CECA 1951'
       : 'Repubblica Italiana — ENI, RAI TV & Sviluppo 1952–54';
 
   const adminRegionNote =
@@ -292,7 +303,7 @@ export function resolveItalyPostwarStep(
 
   const custom = PROVINCIAL_POSTWAR_HIGHLIGHTS[canonId];
   const specific =
-    s >= 26
+    s >= 27
       ? custom?.e51_54 || custom?.e48_50 || ''
       : s >= 21
       ? custom?.e48_50 || ''

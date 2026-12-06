@@ -2,7 +2,8 @@ import fs from 'fs';
 import esbuild from 'esbuild';
 import { loadUnifiedGeoDatabase } from '../src/data/unifiedGeoDatabase';
 import { processHistoricalCartographyPipeline, resolveHistoricalTruth } from '../src/data/historicalEngine';
-import { buildFeaturePopulationContext } from '../src/data/historicalPopulation';
+import { buildFeaturePopulationContext, STEP_YEARS } from '../src/data/historicalPopulation';
+import { STEP_CHRONOLOGICAL_DATES } from '../src/data/historicalFlagResolver';
 import {
   INTERNATIONAL_ORGANIZATIONS,
   getOrgStateAtStep,
@@ -65,7 +66,7 @@ async function verifyAll() {
     'HISTORICAL_FORTIFICATION_LINES', 'HISTORICAL_NAVAL_BASES', 'getDynamicNavalBaseStatus',
     'HISTORICAL_SEA_LANES', 'getDynamicSeaLaneStatus', 'getStrategicIslandLabel', 'HISTORICAL_BATTLES',
     'HISTORICAL_CITIES', 'getCityOwner', 'getCityIsCapital',
-    'processHistoricalCartographyPipeline', 'buildFeaturePopulationContext',
+    'processHistoricalCartographyPipeline', 'buildFeaturePopulationContext', 'STEP_YEARS', 'STEP_CHRONOLOGICAL_DATES',
     'INTERNATIONAL_ORGANIZATIONS', 'getOrgStateAtStep', 'getOwnerMembershipsAtStep',
     'getFactionEraBadge', 'getChronologicalFactionLabel',
     'buildCountryProfile', 'deriveStateFormSummary',
@@ -79,7 +80,7 @@ async function verifyAll() {
     HISTORICAL_FORTIFICATION_LINES, HISTORICAL_NAVAL_BASES, getDynamicNavalBaseStatus,
     HISTORICAL_SEA_LANES, getDynamicSeaLaneStatus, getStrategicIslandLabel, HISTORICAL_BATTLES,
     HISTORICAL_CITIES, getCityOwner, getCityIsCapital,
-    processHistoricalCartographyPipeline, buildFeaturePopulationContext,
+    processHistoricalCartographyPipeline, buildFeaturePopulationContext, STEP_YEARS, STEP_CHRONOLOGICAL_DATES,
     INTERNATIONAL_ORGANIZATIONS, getOrgStateAtStep, getOwnerMembershipsAtStep,
     getFactionEraBadge, getChronologicalFactionLabel,
     buildCountryProfile, deriveStateFormSummary

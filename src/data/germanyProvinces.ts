@@ -8550,6 +8550,11 @@ export function resolveGermanyProvince(feature: any, step: number): ResolvedTerr
     const isStep32 = step >= 32;
     const isStep33 = step >= 33;
     const isStep34 = step >= 34;
+    const isStep36 = step >= 36;
+    const isStep38 = step >= 38;
+    const isStep47 = step >= 47;
+    const isStep49 = step >= 49;
+    const isStep50 = step >= 50;
 
     // 1. Königsberg & Gumbinnen / Kaliningrad (annessa all'URSS — RSFSR)
     if (cleanId === 'DE_HIST_KONIGSBERG' || cleanId === 'DE_HIST_GUMBINNEN' || nrm.includes('konigsberg') || nrm.includes('kaliningrad') || nrm.includes('gumbinnen')) {
@@ -8561,7 +8566,7 @@ export function resolveGermanyProvince(feature: any, step: number): ResolvedTerr
           ? `${kalTag} (Oblast' di Kaliningrad — RSFSR, Dic. 1947)`
           : isStep19
           ? `${kalTag} (Kaliningradskaya Oblast' — RSFSR / URSS, 1947)`
-          : `${cityTag} (Kaliningrad — Annessione Sovietica, Potsdam 1945)`,
+          : `${cityTag} (Prussia Orientale Settentrionale / futura Kaliningrad — Potsdam 1945)`,
         isStep20
           ? 'Dicembre 1947 (Kaliningradskaya Oblast\', RSFSR): fase conclusiva dell\'espulsione dei tedeschi residui verso la Zona Sovietica in Germania (1947-48), riforma monetaria del 14-16 dicembre e potenziamento di Baltijsk, Sovetsk e Černjachovsk.'
           : isStep19
@@ -8576,7 +8581,13 @@ export function resolveGermanyProvince(feature: any, step: number): ResolvedTerr
     if (cleanId === 'DE300_WEST' || nrm.includes('west-berlin') || nrm.includes('berlino ovest')) {
       return makeResult(
         isStep23 ? 'BRD' : 'USA',
-        isStep32
+        isStep50
+          ? 'West-Berlin (Ingresso Simultaneo BRD & DDR all’ONU 18 Set 1973 · Status Quadripartito)'
+          : isStep49
+          ? 'West-Berlin (Accordo Quadripartito 3 Giu & Grundlagenvertrag 21 Dic 1972 · Muro di Berlino)'
+          : isStep38
+          ? 'West-Berlin (Enclave Isolata dal Muro di Berlino — 13 Ago 1961 · Associata RFT & Tutela Quadripartita)'
+          : isStep32
           ? 'West-Berlin (Associata alla RFT Sovrana & NATO — Riserve Quadripartite Alleate su Berlino, Dic 1955)'
           : isStep31
           ? 'West-Berlin (Associata alla RFT — Accordi di Parigi 23 Ott 1954 · Status Quadripartito, pre-NATO 1955)'
@@ -8591,7 +8602,13 @@ export function resolveGermanyProvince(feature: any, step: number): ResolvedTerr
           : isStep19
           ? 'West-Berlin (Settori Occidentali — USA, Regno Unito, Francia)'
           : 'West-Berlin (Settori Occidentali Alleati — Kommandatura Tripartita)',
-        isStep32
+        isStep50
+          ? '18 Settembre – 31 Dicembre 1973 (Berlino Ovest — Due Germanie all’ONU): dopo il Grundlagenvertrag, il 18 settembre 1973 la RFT (Willy Brandt) e la RDT vengono ammesse simultaneamente all’ONU come membri a pieno titolo; West-Berlin (sindaco Klaus Schütz) conserva lo status quadripartito speciale sotto tutela occidentale.'
+          : isStep49
+          ? '3 Giugno / 21 Dicembre 1972 (Berlino Ovest — Accordo Quadripartito & Grundlagenvertrag): il 3 giugno 1972 entra in vigore il Protocollo Finale dell’Accordo Quadripartito su Berlino che garantisce i transiti dalla RFT a Berlino Ovest (sindaco Klaus Schütz), confermando i legami ma non l’incorporazione costituzionale nella Repubblica Federale; il 21 dicembre RFT e RDT firmano il Trattato Fondamentale.'
+          : isStep38
+          ? 'Al 31 dicembre 1961: dopo il vertice di Vienna Krusciov–Kennedy (3–4 giugno), nella notte tra il 12 e il 13 agosto 1961 la RDT sigilla il confine erigendo il Muro di Berlino (Berliner Mauer) e isolando fisicamente Berlino Ovest come enclave nel territorio del Brandeburgo. Il 27–28 ottobre i carri USA e URSS si fronteggiano al Checkpoint Charlie; il sindaco Willy Brandt guida West-Berlin associata alla RFT sotto protezione quadripartita occidentale.'
+          : isStep32
           ? 'Al 31 dicembre 1955: con l\'entrata in vigore degli Accordi di Parigi (5 maggio 1955) la RFT ha riacquistato la piena sovranità aderendo alla UEO (6 maggio) e alla NATO (9 maggio); Berlino Ovest (sindaco Otto Suhr) resta associata alla Repubblica Federale Tedesca sotto salvaguardia dei diritti quadripartiti alleati su Berlino.'
           : isStep31
           ? 'Al 31 dicembre 1954: Berlino Ovest (sindaco Otto Suhr eletto il 5 dicembre 1954) resta associata alla Repubblica Federale Tedesca sotto tutela quadripartita della Kommandatura Tripartita (la firma degli Accordi di Parigi del 23 ottobre 1954 attende ratifica: la fine dello Statuto d\'Occupazione AHK e l\'ingresso della BRD nella NATO avverranno solo nel maggio 1955).'
@@ -8607,7 +8624,13 @@ export function resolveGermanyProvince(feature: any, step: number): ResolvedTerr
           ? 'Settori americano, britannico e francese di Berlino presidiati dalle potenze occidentali al centro della Zona Sovietica.'
           : 'Dall\'estate 1945 i settori occidentali di Berlino sono presidiati congiuntamente da USA, Regno Unito e Francia sotto l\'Alliierte Kommandantur.',
         'Alleati',
-        isStep32
+        isStep50
+          ? 'Senato West-Berlin (Klaus Schütz) · RFT all’ONU 18 Set 1973 & Tutela Quadripartita'
+          : isStep49
+          ? 'Senato West-Berlin (Klaus Schütz) · Accordo Quadripartito 3 Giu 1972 & Tutela Alleata'
+          : isStep38
+          ? 'Senato West-Berlin (Willy Brandt) · Associata RFT & Presidio Tripartito Alleato (Enclave circondata dal Muro di Berlino, 13 Ago 1961)'
+          : isStep32
           ? 'Senato West-Berlin (Otto Suhr) · Associata RFT Sovrana & NATO (Riserve Quadripartite su Berlino, Mag 1955)'
           : isStep24
           ? 'Senato West-Berlin (Ernst Reuter) · Associata RFT (AHK · Fine Luftbrücke 30 Sett 1949)'
@@ -8624,7 +8647,13 @@ export function resolveGermanyProvince(feature: any, step: number): ResolvedTerr
     if (cleanId === 'DE300_EAST' || nrm.includes('hauptstadt der ddr') || nrm.includes('ost-berlin') || nrm.includes('berlino est')) {
       return makeResult(
         isStep24 ? 'DDR' : 'SOV',
-        isStep32
+        isStep50
+          ? 'Ost-Berlin (Capitale RDT / DDR — Ammissione RDT all’ONU con la RFT, 18 Settembre 1973)'
+          : isStep49
+          ? 'Ost-Berlin (Capitale RDT / DDR — Firma del Grundlagenvertrag con la RFT, 21 Dicembre 1972)'
+          : isStep38
+          ? 'Ost-Berlin (Capitale RDT / DDR · Muro di Berlino dal 12–13 Ago 1961 · Patto di Varsavia)'
+          : isStep32
           ? 'Ost-Berlin (Capitale della RDT / DDR — Patto di Varsavia 14 Mag & Trattato Sovranità URSS 20 Set 1955)'
           : isStep31
           ? 'Ost-Berlin (Capitale della RDT / DDR — Dichiarazione di Sovranità URSS 1954, pre-Patto di Varsavia 1955)'
@@ -8641,7 +8670,13 @@ export function resolveGermanyProvince(feature: any, step: number): ResolvedTerr
           : isStep19
           ? 'Ost-Berlin (Settore di Occupazione Sovietico — SMAD)'
           : 'Ost-Berlin (Settore Sovietico — Kommandatura Interalleata)',
-        isStep32
+        isStep50
+          ? '18 Settembre – 31 Dicembre 1973 (Berlino Est — DDR all’ONU): in attuazione del Grundlagenvertrag, il 18 settembre 1973 la Repubblica Democratica Tedesca (Erich Honecker) entra simultaneamente alle Nazioni Unite accanto alla RFT ottenendo il pieno riconoscimento diplomatico internazionale.'
+          : isStep49
+          ? '21 Dicembre 1972 (Berlino Est — Grundlagenvertrag / Trattato Fondamentale Intertedesco): il 21 dicembre 1972 a Berlino Est i plenipotenziari di RFT (Egon Bahr) e RDT (Michael Kohl) firmano il Trattato Fondamentale con cui Bonn e Berlino Est (Erich Honecker) riconoscono reciprocamente sovranità ed esistenza statale di fatto, aprendo la strada al simultaneo ingresso all\'ONU previsto per il 1973.'
+          : isStep38
+          ? '31 Dicembre 1961 (RDT / DDR · Muro di Berlino 12–13 Agosto 1961): per fermare l’esodo verso Ovest, su ordine di Walter Ulbricht e con l’avallo sovietico, le unità NVA, Volkspolizei e Kampfgruppen sigillano nella notte del 12–13 agosto tutti i valichi settoriali attorno a Berlino Ovest, avviando la costruzione del Muro di Berlino ("Barriera di Protezione Antifascista") che taglia in due la città e culmina nella crisi di ottobre al Checkpoint Charlie.'
+          : isStep32
           ? '31 Dicembre 1955 (RDT / DDR · Patto di Varsavia & Trattato URSS–RDT): il 14 maggio 1955 la Repubblica Democratica Tedesca firma come membro fondatore il Patto di Varsavia; il 20 settembre 1955 URSS e RDT sottoscrivono a Mosca il Trattato sulle relazioni reciproche che abolisce l\'Alta Commissione Sovietica e riconosce formalmente la piena sovranità della Germania Est (capitale Ost-Berlin).'
           : isStep31
           ? "31 Dicembre 1954 (RDT / DDR · Nessun Patto di Varsavia prima del 14 Maggio 1955): dal 1° gennaio 1954 cessano le riparazioni di guerra verso l'URSS e il 25 marzo 1954 Mosca proclama la sovranità della Repubblica Democratica Tedesca (Walter Ulbricht, Otto Grotewohl), pur mantenendo il Gruppo delle Truppe Sovietiche in Germania."
@@ -8659,7 +8694,13 @@ export function resolveGermanyProvince(feature: any, step: number): ResolvedTerr
           ? 'Settore orientale di Berlino sotto Amministrazione Militare Sovietica (SMAD).'
           : 'Settore orientale di Berlino sotto controllo sovietico della SMAD nella Kommandatura quadrigemina.',
         isStep19 ? 'Comintern' : 'Alleati',
-        isStep32
+        isStep50
+          ? 'Deutsche Demokratische Republik — Hauptstadt Ost-Berlin (Erich Honecker · Membro ONU dal 18 Set 1973)'
+          : isStep49
+          ? 'Deutsche Demokratische Republik — Hauptstadt Ost-Berlin (Erich Honecker · Grundlagenvertrag 21 Dic 1972 · Pre-ONU)'
+          : isStep38
+          ? 'Deutsche Demokratische Republik — Hauptstadt Ost-Berlin (Walter Ulbricht · Muro di Berlino / Berliner Mauer, 13 Ago 1961)'
+          : isStep32
           ? 'Deutsche Demokratische Republik — Hauptstadt Ost-Berlin (Patto di Varsavia 14 Mag & Trattato Sovranità URSS 20 Set 1955)'
           : isStep31
           ? 'Deutsche Demokratische Republik — Hauptstadt Ost-Berlin (Sovranità URSS Mar 1954 · Pre-Patto di Varsavia Mag 1955)'
@@ -8678,7 +8719,13 @@ export function resolveGermanyProvince(feature: any, step: number): ResolvedTerr
     if (cleanId === 'DE300' || nrm.includes('berlin')) {
       return makeResult(
         isStep24 ? 'DDR' : 'SOV',
-        isStep32
+        isStep50
+          ? 'Berlin (Ost-Berlin & West-Berlin — Due Germanie Ammesse Simultaneamente all’ONU 18 Set 1973)'
+          : isStep49
+          ? 'Berlin (Ost-Berlin Capitale RDT · Firma Grundlagenvertrag 21 Dic 1972 · West-Berlin Accordo Quadripartito)'
+          : isStep38
+          ? 'Berlin (Capitale RDT a Est · Muro di Berlino dal 13 Ago 1961 · West-Berlin Isolata)'
+          : isStep32
           ? 'Berlin (Capitale RDT a Est · West-Berlin Associata RFT Sovrana — Patto di Varsavia & NATO, Dic 1955)'
           : isStep31
           ? 'Berlin (Capitale RDT a Est · West-Berlin Associata RFT — Pre-NATO & Pre-Varsavia, Dic 1954)'
@@ -8714,6 +8761,17 @@ export function resolveGermanyProvince(feature: any, step: number): ResolvedTerr
       !nrm.includes('trier-saarburg');
 
     if (isSaarDistrict) {
+      if (isStep36) {
+        const isSaarlouis = cleanId === 'DEC04' || nrm.includes('saarlouis');
+        const saarLabel = isSaarlouis ? 'Saarlouis' : cleanId === 'DEC01' || nrm.includes('saarbrucken') ? 'Saarbrücken' : label;
+        return makeResult(
+          'BRD',
+          `${saarLabel} (Saarland — Integrazione Economica Totale RFT · Tag X, 6 Luglio 1959)`,
+          "6 Luglio – 31 Dicembre 1959 (Saarland — Tag X, Integrazione Economica, Doganale e Monetaria Completa nella RFT): alle ore 00:00 del 6 luglio 1959 (*Tag X*) cessa definitivamente anche la residua unione doganale ed economica con la Francia con la sostituzione del Franco della Saar mediante il Marco Tedesco (DM). Il Saarland (Ministro-Presidente Franz-Josef Röder dal 30 aprile 1959) è ora integrato al 100% sotto ogni profilo politico, economico e valutario nella Repubblica Federale Tedesca.",
+          'Alleati',
+          `Bundesrepublik Deutschland — Land Saarland (Tag X 6 Lug 1959 · Marco Tedesco · MP Franz-Josef Röder)`
+        );
+      }
       if (isStep34) {
         const isSaarlouis = cleanId === 'DEC04' || nrm.includes('saarlouis');
         const saarLabel = isSaarlouis ? 'Saarlouis' : cleanId === 'DEC01' || nrm.includes('saarbrucken') ? 'Saarbrücken' : label;
@@ -8964,7 +9022,15 @@ export function resolveGermanyProvince(feature: any, step: number): ResolvedTerr
       const isBonnCapital = cleanId === 'DEA22' || nrm.includes('bonn');
       return makeResult(
         isStep23 ? 'BRD' : 'UK',
-        isStep34
+        isStep50
+          ? isBonnCapital
+            ? `Bonn (${landInfo.land} — Capitale RFT · Ammissione Simultanea BRD & DDR all’ONU 18 Set 1973)`
+            : `${label} (${landInfo.land} — Repubblica Federale Tedesca RFT · Membro ONU dal 18 Set 1973)`
+          : isStep47
+          ? isBonnCapital
+            ? `Bonn (${landInfo.land} — Capitale RFT · Ostpolitik: Trattati di Mosca 12 Ago & Varsavia 7 Dic 1970)`
+            : `${label} (${landInfo.land} — Repubblica Federale Tedesca RFT · Ostpolitik 1970)`
+          : isStep34
           ? isBonnCapital
             ? `Bonn (${landInfo.land} — Capitale RFT · Reintegrazione Saar 1° Gen, Trattati di Roma 25 Mar & Trionfo Elettorale Adenauer 15 Set 1957)`
             : `${label} (${landInfo.land} — Repubblica Federale Tedesca RFT · Reintegrazione Saarland & CEE 1957)`
@@ -8983,7 +9049,15 @@ export function resolveGermanyProvince(feature: any, step: number): ResolvedTerr
           : isStep19
           ? `${label} (${landInfo.land} — British Occupation Zone CCG/BE / Bizona)`
           : `${label} (${landInfo.land} — British Occupation Zone CCG/BE)`,
-        isStep34
+        isStep50
+          ? isBonnCapital
+            ? `${landInfo.detail} Il 18 settembre 1973 la Repubblica Federale Tedesca (Cancelliere Willy Brandt) entra ufficialmente alle Nazioni Unite insieme alla RDT, coronando il Trattato Fondamentale e la Ostpolitik (membro CEE).`
+            : `${landInfo.detail} Il 18 settembre 1973 la Repubblica Federale Tedesca (Cancelliere Willy Brandt) entra alle Nazioni Unite simultaneamente alla RDT (membro CEE a Nove dal 1973).`
+          : isStep47
+          ? isBonnCapital
+            ? `${landInfo.detail} Nel 1970 il Cancelliere Willy Brandt attua la Ostpolitik firmando il Trattato di Mosca (12 agosto, con l'URSS) e il Trattato di Varsavia (7 dicembre, con la Polonia), riconoscendo l'inviolabilità dei confini post-bellici in Europa inclusa la Linea Oder–Neisse e il confine con la RDT.`
+            : `${landInfo.detail} Nel 1970 la Repubblica Federale Tedesca (Cancelliere Willy Brandt) firma i trattati della Ostpolitik con Mosca (12 agosto) e Varsavia (7 dicembre), sancendo la distensione europea e il riconoscimento della Linea Oder–Neisse.`
+          : isStep34
           ? isBonnCapital
             ? `${landInfo.detail} Nel 1957 la Repubblica Federale Tedesca integra il Saarland come 10° Land (1° gennaio 1957), sottoscrive i Trattati di Roma istitutivi di CEE ed Euratom (25 marzo 1957) e riconferma il Cancelliere Konrad Adenauer con la storica maggioranza assoluta CDU/CSU alle elezioni del 15 settembre 1957.`
             : `${landInfo.detail} Nel 1957 la Repubblica Federale Tedesca accoglie il Saarland come 10° Land (1° gennaio), co-fonda CEE ed Euratom con i Trattati di Roma (25 marzo) e riconferma Konrad Adenauer alle elezioni federali del 15 settembre 1957.`

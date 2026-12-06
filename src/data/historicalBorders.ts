@@ -21,6 +21,7 @@
 
 import { makeResult, resolveKoperZoneB, resolveBuieZoneB, resolveFeature } from './georesolver';
 import { resolveGermanyProvince } from './germanyProvinces';
+import { resolveFaroeIslands } from './faroeIslands';
 import { ResolvedTerritory } from '../types';
 
 /** Delega a georesolver.ts evitando la ricorsione su ft.__resolve. */
@@ -1002,6 +1003,26 @@ export const FRENCH_GUIANA_FEATURE: any = {
 };
 
 FRENCH_GUIANA_FEATURE.__resolve = (step: number): ResolvedTerritory => {
+  if (step >= 35) {
+    return makeResult(
+      'FRA',
+      `Guyane française (Département d'Outre-Mer — Ve République${step >= 44 ? ' & Centre Spatial de Kourou' : ''})`,
+      step >= 44
+        ? "Guyana Francese (Département d'Outre-Mer 973 della Quinta Repubblica): con l'entrata in servizio del Centre Spatial Guyanais (CSG) di Kourou dal 1968 e capoluogo Cayenne, la regione opera come spazioporto europeo della Francia."
+        : "Guyana Francese (Département d'Outre-Mer 973 della Quinta Repubblica Francese, capoluogo Cayenne).",
+      'Alleati',
+      `Cinquième République — Département d'Outre-Mer de la Guyane française (Cayenne${step >= 44 ? ' / Kourou' : ''})`
+    );
+  }
+  if (step >= 19) {
+    return makeResult(
+      'FRA',
+      "Guyane française (Département d'Outre-Mer — Quatrième République, Loi 1946)",
+      "Con la Loi de départementalisation del 19 marzo 1946, la Guyana Francese diviene ufficialmente Département d'Outre-Mer (DOM 973) della Quarta Repubblica Francese.",
+      'Alleati',
+      "Quatrième République (Union Française) — Département d'Outre-Mer de la Guyane française (Cayenne)"
+    );
+  }
   if (step >= 12) {
     return makeResult(
       'FRA',
@@ -1384,22 +1405,8 @@ export const FAROE_ISLANDS_FEATURE: any = {
   __layer: 'prov',
   __kind: 'FAROE_ISLANDS',
   __resolve: (s: number): ResolvedTerritory => {
-    if (s >= 6) {
-      return makeResult(
-        'UK',
-        'Isole Fær Øer (Occupazione Britannica — Operazione Valentine)',
-        "Occupate militarmente dalle forze britanniche (Royal Navy / Lovat Scouts) il 12-13 aprile 1940 (Operazione Valentine) per negare alla Germania basi navali strategiche nel Nord Atlantico. Mantenuta l'amministrazione civile del Løgting e dell'amtmand Carl Aage Hilbert; bandiera Merkið formalmente riconosciuta dall'Ammiragliato.",
-        'Alleati',
-        'Military Administration of the Faroe Islands (British Garrison / Royal Navy Command, Tórshavn) & Løgting'
-      );
-    }
-    return makeResult(
-      'DEN',
-      'Isole Fær Øer (Færøerne / Føroyar)',
-      "Contea insulare del Regno di Danimarca (Færø Amt). Amministrazione civile guidata dall'amtmand Carl Aage Hilbert con sede a Tórshavn (Streymoy) e assemblea rappresentativa del Løgting, sotto la sovranità di re Cristiano X.",
-      'Neutrale',
-      'Færø Amt (Amtmand Carl Aage Hilbert — Tórshavn) / Løgting'
-    );
+    const resFo = resolveFaroeIslands(s);
+    return makeResult(resFo.owner, resFo.name, resFo.note, resFo.faction, resFo.adminTitle);
   },
 };
 

@@ -2294,6 +2294,26 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
 
   // 1. Burma / Birmania (MM_) — Independent Union of Burma from 4 January 1948 (s >= 21)
   if (fid.startsWith('MM_') || (meta && meta.cntrCode === 'MM')) {
+    if (s >= 39) {
+      const provLabel = (meta && (meta.nutsName || meta.name)) || rawName || 'Birmania';
+      return makeResult(
+        'BUR',
+        `Unione della Birmania — ${provLabel} (Colpo di Stato del Gen. Ne Win, 2 Marzo 1962 · Consiglio Rivoluzionario)`,
+        `2 Marzo – 31 Dicembre 1962 (Unione della Birmania — Regime Militare Ne Win): il 2 marzo 1962 il Generale Ne Win rovescia con un colpo di Stato militare il governo democratico del Primo Ministro U Nu, sospende la Costituzione del 1947 e instaura il Consiglio Rivoluzionario dell'Unione con il programma socialista-nazionalista della «Via Birmana al Socialismo» (mentre in ${provLabel} proseguono le tensioni interne ed etniche).`,
+        'Neutrale',
+        'Union of Burma · Revolutionary Council (Gen. Ne Win — Golpe 2 Mar 1962 · Rangoon)'
+      );
+    }
+    if (s >= 35) {
+      const provLabel = (meta && (meta.nutsName || meta.name)) || rawName || 'Birmania';
+      return makeResult(
+        'BUR',
+        `Unione della Birmania — ${provLabel} (Governo Militare Provvisorio del Gen. Ne Win, 28 Ott 1958)`,
+        `28 Ottobre – 31 Dicembre 1958 (Unione della Birmania — Caretaker Government): a seguito della grave scissione politica del partito AFPFL, il 28 ottobre 1958 il Primo Ministro U Nu cede temporaneamente il potere al Comandante delle forze armate Generale Ne Win, che guida un governo militare provvisorio impegnato nelle operazioni contro le residue insorgenze comuniste ed etniche in ${provLabel}.`,
+        'Neutrale',
+        'Union of Burma · Caretaker Military Government (PM Gen. Ne Win dal 28 Ott 1958 — Rangoon)'
+      );
+    }
     if (isJune1948) {
       const isInsurgentProv = fid === 'MM_BAG' || fid === 'MM_IRR' || fid === 'MM_MAG' || fid === 'MM_RAK';
       const provLabel = (meta && (meta.nutsName || meta.name)) || rawName || 'Birmania';
@@ -2331,6 +2351,72 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
     if (isDec1956) {
       if (fid === 'IN_JK' || fid === 'IN_LAD') {
         const isLadakh = fid === 'IN_LAD';
+        if (s >= 49) {
+          return makeResult(
+            'IND',
+            isLadakh
+              ? "Repubblica dell'India — Jammu e Kashmir · Settore Ladakh (Linea di Controllo LoC di Simla 11 Dic 1972 · Turtuk IND)"
+              : "Repubblica dell'India — Stato di Jammu e Kashmir (Linea di Controllo LoC · Accordo di Simla 1972 · Kargil IND / Chumb PAK)",
+            isLadakh
+              ? "2 Luglio / 11 Dicembre 1972 (Accordo di Simla & Linea di Controllo LoC — Settore Ladakh / Turtuk): l'Accordo di Simla (2 lug) trasforma la vecchia Linea del Cessate il Fuoco ONU del 1949 nella nuova Linea di Controllo bilaterale (LoC), demarcata l'11 dicembre 1972: l'India consolida il settore strategico di Turtuk nella valle dello Shyok e le alture di Kargil (mentre l'Aksai Chin resta sotto controllo RPC dal 1962)."
+              : "2 Luglio / 11 Dicembre 1972 (Accordo di Simla — Fronte Kashmir & LoC): con il completamento della demarcazione dell'11 dicembre 1972, la Linea di Controllo (LoC) sostituisce la CFL del 1949 sancendo le posizioni del 17 dicembre 1971: l'India conserva Kargil e i settori montani settentrionali mentre il Pakistan mantiene il saliente meridionale di Chumb (a ovest del fiume Munawar Tawi).",
+            'Neutrale',
+            isLadakh
+              ? 'Republic of India · Jammu & Kashmir — Ladakh Sector (Simla Line of Control LoC · 11 Dec 1972 · Turtuk IND)'
+              : 'Republic of India · State of Jammu & Kashmir (Simla Line of Control LoC · 11 Dec 1972 · Kargil IND / Chumb PAK)'
+          );
+        }
+        if (s >= 48) {
+          return makeResult(
+            'IND',
+            isLadakh
+              ? "Repubblica dell'India — Jammu e Kashmir · Settore Ladakh & Turtuk (Occupazione Turtuk Dic 1971 · Aksai Chin RPC)"
+              : "Repubblica dell'India — Stato di Jammu e Kashmir (Cessate il Fuoco 17 Dic 1971 · Kargil IND / Saliente Chumb PAK)",
+            isLadakh
+              ? "3–31 Dicembre 1971 (Terza Guerra Indo-Pakistana — Settore Ladakh / Baltistan Meridionale): al cessate il fuoco del 17 dicembre 1971 l'Esercito Indiano conquista e occupa militarmente i quattro villaggi strategici di Turtuk nella valle dello Shyok (Baltistan meridionale) e le posizioni montane di Kargil (mentre l'Aksai Chin orientale resta controllato dalla RPC dal 1962; la Linea di Controllo LoC sarà formalizzata solo a Simla nel luglio 1972)."
+              : "3–31 Dicembre 1971 (Terza Guerra Indo-Pakistana — Fronte Kashmir): al cessate il fuoco del 17 dicembre 1971 le forze indiane presidiano le alture strategiche attorno a Kargil e Turtuk, mentre forze pakistane occupano militarmente il saliente di Chumb a ovest del fiume Munawar Tawi nel sud-ovest del Jammu e Kashmir (pre-Accordo di Simla lug 1972).",
+            'Neutrale',
+            isLadakh
+              ? 'Republic of India · Jammu & Kashmir — Ladakh & Turtuk Occupied Sector (Ceasefire 17 Dec 1971)'
+              : 'Republic of India · State of Jammu & Kashmir (Ceasefire 17 Dec 1971 · Kargil IND / Chumb Salient PAK)'
+          );
+        }
+        if (s >= 39 && isLadakh) {
+          return makeResult(
+            'IND',
+            "Repubblica dell'India — Jammu e Kashmir · Settore del Ladakh (Guerra Sino-Indiana 20 Ott – 21 Nov 1962 · Perdita Aksai Chin)",
+            "20 Ottobre – 31 Dicembre 1962 (Guerra Sino-Indiana — Settore Occidentale Ladakh / Aksai Chin): il 20 ottobre 1962 l'Esercito Popolare di Liberazione (RPC) conquista le postazioni avanzate indiane nelle valli dei fiumi Galwan, Chip Chap e Pangong. Con il cessate il fuoco unilaterale cinese del 21 novembre 1962 la RPC consolida definitivamente il controllo effettivo sull'intero Aksai Chin (~38.000 km² nello Xinjiang/Xizang), mentre l'India conserva Leh e il Ladakh occidentale.",
+            'Neutrale',
+            'Republic of India · State of Jammu & Kashmir — Ladakh Sector (Linea di Controllo Effettivo · 21 Nov 1962)'
+          );
+        }
+        if (s >= 36 && isLadakh) {
+          return makeResult(
+            'IND',
+            "Repubblica dell'India — Stato di Jammu e Kashmir · Settore del Ladakh & Aksai Chin (Disputa Confinaria Attiva & Incidente del Passo Kongka, 20–21 Ott 1959)",
+            "20–21 Ottobre – 31 Dicembre 1959 (Settore Ladakh / Aksai Chin — Disputa Confinaria Sino-Indiana Attiva): mentre Leh e il Ladakh occidentale restano sotto amministrazione dello Stato indiano di Jammu e Kashmir, nell'ottobre 1959 esplodono i gravi scontri di frontiera al Passo Kongka (20–21 ottobre) tra pattuglie di polizia indiana e truppe dell'Esercito Popolare di Liberazione cinese, consolidando il controllo militare de facto della RPC sul plateau nord-orientale dell'Aksai Chin lungo la strada strategica Xinjiang–Tibet (G219).",
+            'Neutrale',
+            'Republic of India · State of Jammu & Kashmir — Ladakh Sector (Scontri Passo Kongka · Aksai Chin de facto RPC, Ott 1959)'
+          );
+        }
+        if (s >= 43 && !isLadakh) {
+          return makeResult(
+            'IND',
+            "Repubblica dell'India — Stato di Jammu e Kashmir (Ritiro Post-Tashkent · Linea del Cessate il Fuoco ONU Ripristinata, 25 Feb 1966)",
+            "10 Gennaio – 25 Febbraio – 31 Dicembre 1966 (Dichiarazione di Tashkent & Governo Indira Gandhi): in esecuzione dell'accordo firmato il 10 gennaio 1966 a Tashkent da Lal Bahadur Shastri e Ayub Khan (poche ore prima della morte di Shastri), il 25 febbraio 1966 le truppe indiane e pakistane completano il ritiro sulle posizioni anteriori al 5 agosto 1965: l'India sgombera Haji Pir, Tithwal e le alture di Kargil mentre il Pakistan evacua Chumb/Jaurian, ripristinando la Linea del Cessate il Fuoco ONU del 1949.",
+            'Neutrale',
+            'Republic of India · State of Jammu & Kashmir (Post-Tashkent Withdrawal Complete 25 Feb 1966 · 1949 CFL)'
+          );
+        }
+        if (s >= 42 && !isLadakh) {
+          return makeResult(
+            'IND',
+            "Repubblica dell'India — Stato di Jammu e Kashmir (Cessate il Fuoco 23 Set 1965 · Pre-Tashkent)",
+            "Agosto–23 Settembre – 31 Dicembre 1965 (Seconda Guerra Indo-Pakistana — Fronte Kashmir): in seguito all'Operazione Gibraltar pakistana e alla controffensiva indiana, al cessate il fuoco ONU del 23 settembre 1965 (Risoluzione 211) l'India presidia il Passo Haji Pir, Tithwal e le alture di Kargil, mentre forze pakistane occupano il settore di Chumb/Jaurian verso Akhnoor in attesa della conferenza di Tashkent (gen–feb 1966).",
+            'Neutrale',
+            'Republic of India · State of Jammu & Kashmir (CFL 23 Set 1965 · Haji Pir/Tithwal vs Chumb · Pre-Tashkent)'
+          );
+        }
         return makeResult(
           'IND',
           isLadakh
@@ -2346,6 +2432,69 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
         );
       }
       const isGilgit = fid === 'PK_GB';
+      if (s >= 49) {
+        return makeResult(
+          'PAK',
+          isGilgit
+            ? 'Repubblica Islamica del Pakistan — Gilgit-Baltistan (Linea di Controllo LoC di Simla 11 Dic 1972 · Turtuk all\'India)'
+            : 'Repubblica Islamica del Pakistan — Azad Jammu e Kashmir (Linea di Controllo LoC di Simla 11 Dic 1972 · Chumb al Pakistan)',
+          isGilgit
+            ? "2 Luglio / 11 Dicembre 1972 (Accordo di Simla & Linea di Controllo LoC — Gilgit-Baltistan): lungo i Territori del Nord (Gilgit-Baltistan) amministrati da Islamabad (Presidente Zulfikar Ali Bhutto), la nuova Linea di Controllo demarcata l'11 dicembre 1972 conferma il controllo indiano sui villaggi strategici di Turtuk nella valle dello Shyok e quello pakistano su Skardu/Gilgit."
+            : "2 Luglio / 11 Dicembre 1972 (Accordo di Simla — Azad Kashmir & LoC): firmata il 2 luglio da Zulfikar Ali Bhutto e Indira Gandhi e demarcata l'11 dicembre 1972, la Linea di Controllo (LoC) sostituisce la linea ONU del 1949 lasciando all'Azad Kashmir / Pakistan il saliente di Chumb conquistato nel 1971.",
+          'Alleati',
+          isGilgit
+            ? 'Islamic Republic of Pakistan · Gilgit-Baltistan (Simla LoC 11 Dec 1972 · Turtuk Retained by India)'
+            : 'Islamic Republic of Pakistan · Azad Jammu & Kashmir (Simla LoC 11 Dec 1972 · Chumb Retained by Pakistan)'
+        );
+      }
+      if (s >= 48) {
+        return makeResult(
+          'PAK',
+          isGilgit
+            ? 'Repubblica Islamica del Pakistan — Gilgit-Baltistan (Settore Turtuk Occupato dall\'India · Cessate il Fuoco 17 Dic 1971)'
+            : 'Repubblica Islamica del Pakistan — Azad Jammu e Kashmir (Cessate il Fuoco 17 Dic 1971 · Chumb Occupato da PAK)',
+          isGilgit
+            ? "3–31 Dicembre 1971 (Terza Guerra Indo-Pakistana — Gilgit-Baltistan): al cessate il fuoco del 17 dicembre 1971 il Pakistan (guidato dal 20 dicembre dal nuovo Presidente Zulfikar Ali Bhutto) mantiene il controllo di Gilgit e Baltistan settentrionale, mentre il settore meridionale di Turtuk nella valle dello Shyok è occupato militarmente dall'India."
+            : "3–31 Dicembre 1971 (Terza Guerra Indo-Pakistana — Azad Kashmir): al cessate il fuoco del 17 dicembre 1971 l'Azad Kashmir resta sotto protezione pakistana (Presidente Zulfikar Ali Bhutto dal 20 dic), con truppe pakistane attestate sul saliente di Chumb conquistato nel sud-ovest del J&K e reparti indiani su posizioni d'altura a Kargil (pre-Simla lug 1972).",
+          'Alleati',
+          isGilgit
+            ? 'Islamic Republic of Pakistan · Gilgit-Baltistan (Turtuk Held by India · Pres. Z.A. Bhutto 20 Dec 1971)'
+            : 'Islamic Republic of Pakistan · Azad Jammu & Kashmir (Ceasefire 17 Dec 1971 · Chumb Salient Held by PAK)'
+        );
+      }
+      if (s >= 43 && !isGilgit) {
+        return makeResult(
+          'PAK',
+          'Repubblica Islamica del Pakistan — Azad Jammu e Kashmir (Ritiro Post-Tashkent · CFL 1949 Ripristinata, 25 Feb 1966)',
+          "10 Gennaio – 25 Febbraio – 31 Dicembre 1966 (Dichiarazione di Tashkent — Settore Azad Kashmir): con il completamento del ritiro bilaterale del 25 febbraio 1966 sancito dalla Dichiarazione di Tashkent (10 gennaio 1966), le truppe indiane evacuano il saliente di Haji Pir e Tithwal restaurando la Linea del Cessate il Fuoco ONU del 1949 lungo l'Azad Jammu e Kashmir sotto protezione pakistana.",
+          'Alleati',
+          'Islamic Republic of Pakistan · Azad Jammu & Kashmir (Post-Tashkent Withdrawal 25 Feb 1966 · 1949 CFL)'
+        );
+      }
+      if (s >= 42 && !isGilgit) {
+        return makeResult(
+          'PAK',
+          'Repubblica Islamica del Pakistan — Azad Jammu e Kashmir (Guerra del 1965 · Cessate il Fuoco 23 Set · Pre-Tashkent)',
+          "31 Dicembre 1965 (Seconda Guerra Indo-Pakistana — Settore Azad Kashmir): dopo gli scontri seguiti all'Operazione Gibraltar, al cessate il fuoco ONU del 23 settembre 1965 (Risoluzione 211) l'Azad Kashmir resta sotto protezione pakistana mentre truppe indiane occupano il saliente di Haji Pir e Tithwal prima del ritiro negoziato a Tashkent nel gennaio–febbraio 1966.",
+          'Alleati',
+          'Islamic Republic of Pakistan · Azad Jammu & Kashmir (Cessate il Fuoco 23 Set 1965 · Pre-Tashkent)'
+        );
+      }
+      if (s >= 35) {
+        return makeResult(
+          'PAK',
+          isGilgit
+            ? 'Repubblica Islamica del Pakistan — Gilgit-Baltistan (Regime Militare Gen. Ayub Khan · Ott 1958)'
+            : 'Repubblica Islamica del Pakistan — Azad Jammu e Kashmir (Regime Militare Gen. Ayub Khan · Ott 1958)',
+          isGilgit
+            ? '7–27 Ottobre – 31 Dicembre 1958: dopo il colpo di Stato militare e l\'abrogazione della Costituzione del 1956 (7 ottobre) e l\'assunzione della Presidenza da parte del Gen. Muhammad Ayub Khan (27 ottobre 1958), Gilgit e Baltistan restano sotto controllo pakistano lungo la Linea del Cessate il Fuoco ONU.'
+            : '7–27 Ottobre – 31 Dicembre 1958: a seguito del colpo di Stato d\'ottobre del Gen. Muhammad Ayub Khan (Presidente dal 27 ottobre 1958 sotto legge marziale), l\'Azad Kashmir permane sotto protezione pakistana lungo la Ceasefire Line ONU.',
+          'Alleati',
+          isGilgit
+            ? 'Islamic Republic of Pakistan · Gilgit-Baltistan (Regime Militare Gen. Ayub Khan · Ott 1958)'
+            : 'Islamic Republic of Pakistan · Azad Jammu & Kashmir (Regime Militare Gen. Ayub Khan · Ott 1958)'
+        );
+      }
       return makeResult(
         'PAK',
         isGilgit
@@ -2560,6 +2709,15 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
 
   // 4. European Enclaves: Portuguese India (Goa, Daman, Diu, Dadra & Nagar Haveli)
   if (fid === 'IN_DNH') {
+    if (s >= 38) {
+      return makeResult(
+        'IND',
+        "Dadra e Nagar Haveli (Territorio dell'Unione dell'India — 11 Agosto 1961)",
+        "11 Agosto – 31 Dicembre 1961 (Territorio dell'Unione dell'India): in seguito al riconoscimento della Corte Internazionale di Giustizia e all'emendamento costituzionale indiano (10th Amendment Act), l'11 agosto 1961 l'ex enclave portoghese di Dadra e Nagar Haveli (Silvassa) è formalmente integrata de jure nella Repubblica dell'India come Territorio dell'Unione.",
+        'Neutrale',
+        "Repubblica dell'India — Territorio dell'Unione di Dadra e Nagar Haveli (11 Ago 1961)"
+      );
+    }
     if (s >= 33) {
       return makeResult(
         'IND',
@@ -2587,6 +2745,15 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
     );
   }
   if (fid === 'IN_GOA' || fid === 'IN_DNH_DAM') {
+    if (s >= 38) {
+      return makeResult(
+        'IND',
+        "Goa, Daman e Diu — Territorio dell'Unione dell'India (Operazione Vijay, 18–19 Dicembre 1961)",
+        "18–19 Dicembre 1961 (Operazione Vijay): le forze armate indiane liberano in 36 ore gli ultimi enclavi dell'Estado da Índia portoghese (Goa/Panaji, Damão e Diu), ponendo fine a 451 anni di sovranità del Portogallo nel subcontinente indiano. Il 100% di Goa, Daman e Diu viene integrato nella Repubblica dell'India come Territorio dell'Unione.",
+        'Neutrale',
+        "Repubblica dell'India — Territorio dell'Unione di Goa, Daman e Diu (Operazione Vijay, Dic 1961)"
+      );
+    }
     if (s >= 33) {
       return makeResult(
         'POR',
@@ -2616,6 +2783,15 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
 
   // 5. European Enclaves: French India (Pondicherry, Karikal, Yanaon, Mahé, Chandernagore)
   if (fid === 'IN_PON') {
+    if (s >= 39) {
+      return makeResult(
+        'IND',
+        "Pondichéry, Karikal, Mahé & Yanam — Ratifica de jure Integrazione in India (16 Agosto 1962)",
+        "16 Agosto – 31 Dicembre 1962 (Repubblica dell'India — Puducherry): il 16 agosto 1962 Francia e India si scambiano gli strumenti di ratifica del Trattato di Cessione del 1956, perfezionando sul piano giuridico internazionale de jure la piena integrazione di Pondichéry, Karikal, Mahé e Yanam nella Repubblica dell'India (futura Unione Territoriale nel 1963).",
+        'Neutrale',
+        'Republic of India — Puducherry (Ratifica de jure Trattato Franco-Indiano, 16 Ago 1962)'
+      );
+    }
     if (s >= 33) {
       return makeResult(
         'IND',
@@ -2663,6 +2839,226 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
 
   // 6. Pakistan — West Pakistan (PK_) and East Pakistan / East Bengal (BD_)
   if (fid.startsWith('PK_') || fid.startsWith('BD_') || (meta && (meta.cntrCode === 'PK' || meta.cntrCode === 'BD'))) {
+    if (s >= 50) {
+      const divName = (meta && meta.nutsName) || rawName || fid;
+      if (fid.startsWith('BD_')) {
+        const isDhaka = fid === 'BD_DHA';
+        return makeResult(
+          'BGD',
+          isDhaka
+            ? `Repubblica Popolare del Bangladesh — Capitale Dacca / Dhaka (Elezioni 1973 · PM Sheikh Mujibur Rahman)`
+            : `Repubblica Popolare del Bangladesh — ${divName} (Costituzione Repubblicana & Elezioni Mar 1973 · BGD_1972)`,
+          `31 Dicembre 1973 (Repubblica Popolare del Bangladesh — ${divName}): dopo l'entrata in vigore della Costituzione e la netta vittoria della Lega Awami di Sheikh Mujibur Rahman alle prime elezioni parlamentari (7 marzo 1973), il Bangladesh consolida la ricostruzione nazionale (bandiera BGD_1972 senza mappa; non ancora membro ONU al 31 dic 1973 per veto cinese fino al 1974).`,
+          'Neutrale',
+          isDhaka
+            ? "People's Republic of Bangladesh · Capital Dhaka (PM Sheikh Mujibur Rahman · 1973 Parliament · Pre-UN 1974)"
+            : `People's Republic of Bangladesh · ${divName} (Sovereign · BGD_1972 · Non-UN until 1974)`
+        );
+      }
+      if (fid === 'PK_BAL') {
+        return makeResult(
+          'PAK',
+          `Repubblica Islamica del Pakistan — Belucistan (Insurrezione Armata del Belucistan Feb 1973+ · Quetta)`,
+          "Febbraio – 31 Dicembre 1973 (Belucistan — Insurrezione Armata & Intervento Militare): dopo lo scioglimento del governo provinciale NAP di Ataullah Mengal da parte di Bhutto (12–15 feb 1973) e la scoperta del deposito d'armi iracheno a Islamabad, esplode un'estesa insurrezione autonomista beluca (Marri, Mengal, Bugti) repressa dall'Esercito Pakistano con supporto aereo iraniano fino al 1977.",
+          'Alleati',
+          'Islamic Republic of Pakistan · Balochistan (Armed Insurgency Feb 1973+ · PM Z.A. Bhutto)'
+        );
+      }
+      return makeResult(
+        'PAK',
+        `Repubblica Islamica del Pakistan — ${divName} (Costituzione del 14 Agosto 1973 · PM Zulfikar Ali Bhutto)`,
+        `14 Agosto – 31 Dicembre 1973 (Repubblica Islamica del Pakistan — ${divName}): il 14 agosto 1973 entra in vigore la nuova Costituzione federale parlamentare: Zulfikar Ali Bhutto diviene Primo Ministro esecutivo (Fazal Ilahi Chaudhry Presidente). Nel novembre 1973 diviene definitivo il ritiro dalla SEATO, mentre in Belucistan prosegue il conflitto interno.`,
+        'Alleati',
+        'Islamic Republic of Pakistan (Constitution 14 Aug 1973 · PM Z.A. Bhutto · Pres. Fazal Ilahi Chaudhry)'
+      );
+    }
+    if (s >= 49) {
+      const divName = (meta && meta.nutsName) || rawName || fid;
+      if (fid.startsWith('BD_')) {
+        const isDhaka = fid === 'BD_DHA';
+        return makeResult(
+          'BGD',
+          isDhaka
+            ? `Repubblica Popolare del Bangladesh — Capitale Dacca / Dhaka (PM Sheikh Mujibur Rahman · Ritiro Indiano Mar & Bandiera Senza Mappa 1972)`
+            : `Repubblica Popolare del Bangladesh — ${divName} (Ritiro Esercito Indiano Mar 1972 · Costituzione 16 Dic 1972)`,
+          `8 Gennaio / Marzo – 16 Dicembre 1972 (Repubblica Popolare del Bangladesh — ${divName}): rilasciato da Islamabad l'8 gennaio e rientrato a Dacca il 10 gennaio 1972, Sheikh Mujibur Rahman assume la guida del governo quale Primo Ministro; il 13 gennaio viene adottata la bandiera nazionale senza mappa dorata (BGD_1972), entro marzo le truppe indiane completano il ritiro dal Paese e il 16 dicembre 1972 entra in vigore la prima Costituzione repubblicana (il Bangladesh entra nel Commonwealth il 18 aprile 1972; non è ancora membro ONU).`,
+          'Neutrale',
+          isDhaka
+            ? "People's Republic of Bangladesh · Capital Dhaka (PM Sheikh Mujibur Rahman · Indian Withdrawal Mar 1972 · Constitution 16 Dec 1972)"
+            : `People's Republic of Bangladesh · ${divName} (100% Sovereign · BGD_1972 Mapless Flag · Indian Troops Withdrawn Mar 1972)`
+        );
+      }
+      if (fid === 'PK_SIN') {
+        return makeResult(
+          'PAK',
+          `Repubblica Islamica del Pakistan — Sindh (Ritiro Indiano da Tharparkar / Chachro Completato il 20 Dic 1972 · Simla)`,
+          "2 Luglio – 20 Dicembre 1972 (Accordo di Simla — Fronte del Sindh): in attuazione dell'Accordo di Simla firmato da Zulfikar Ali Bhutto e Indira Gandhi (2 lug), il 20 dicembre 1972 le forze armate indiane completano lo sgombero dei ~13.000 kmq occupati nel deserto del Sindh (Tharparkar/Chachro e Umerkot), restaurando il confine internazionale del Sindh.",
+          'Alleati',
+          'Islamic Republic of Pakistan · Sindh (Simla Troop Withdrawal Complete 20 Dec 1972 · Pres. Z.A. Bhutto)'
+        );
+      }
+      if (fid === 'PK_PUN') {
+        return makeResult(
+          'PAK',
+          `Repubblica Islamica del Pakistan — Punjab Occidentale (Ritiro Indiano da Shakargarh 20 Dic 1972 · Accordo di Simla)`,
+          "2 Luglio – 20 Dicembre 1972 (Accordo di Simla — Settore Punjab / Shakargarh): completato il 20 dicembre 1972 il reciproco ritiro militare lungo il confine internazionale indo-pakistano, l'India evacua il saliente di Shakargarh (Narowal/Sialkot) restaurando la sovranità pakistana sulle province occidentali.",
+          'Alleati',
+          'Islamic Republic of Pakistan · West Punjab (Shakargarh Restored under Simla Agreement 20 Dec 1972 · Pres. Z.A. Bhutto)'
+        );
+      }
+      return makeResult(
+        'PAK',
+        `Repubblica Islamica del Pakistan — ${divName} (Accordo di Simla 2 Lug · Uscita dal Commonwealth & SEATO 1972)`,
+        "31 Dicembre 1972 (Repubblica Islamica del Pakistan — Presidente Zulfikar Ali Bhutto): dopo la firma dell'Accordo di Simla con l'India (2 lug) e il completamento del reciproco ritiro lungo il confine occidentale (20 dic), il Pakistan consolida le proprie istituzioni a Islamabad, esce dal Commonwealth (30 gen) e notifica il ritiro dalla SEATO (8 nov 1972).",
+        'Alleati',
+        'Islamic Republic of Pakistan (Post-Simla · Pres. Z.A. Bhutto · Left Commonwealth & SEATO 1972)'
+      );
+    }
+    if (s >= 48) {
+      const divName = (meta && meta.nutsName) || rawName || fid;
+      if (fid.startsWith('BD_')) {
+        const isDhaka = fid === 'BD_DHA';
+        return makeResult(
+          'BGD',
+          isDhaka
+            ? `Repubblica Popolare del Bangladesh — Capitale Dacca / Dhaka (Resa Pakistana 16 Dic 1971 · Bandiera BGD_1971)`
+            : `Repubblica Popolare del Bangladesh — ${divName} (Indipendenza 26 Mar / Resa di Dacca 16 Dic 1971)`,
+          `26 Marzo / 16–31 Dicembre 1971 (Repubblica Popolare del Bangladesh — ${divName}): dopo l'Operazione Searchlight (25 mar), la guerra d'indipendenza del Mukti Bahini e l'intervento militare indiano del 3–16 dicembre, il 16 dicembre 1971 il Gen. pakistano A.A.K. Niazi firma a Dacca la resa incondizionata al Gen. Jagjit Singh Aurora. L'ex Pakistan Orientale cessa di esistere e il 100% della divisione appartiene al sovrano Bangladesh (bandiera verde-rossa con mappa dorata BGD_1971, rimossa solo il 13 gennaio 1972). Truppe dell'Esercito Indiano restano temporaneamente presenti a supporto del governo provvisorio fino al marzo 1972; il leader Sheikh Mujibur Rahman è ancora detenuto nel Pakistan Occidentale al 31 dicembre 1971 (rilasciato l'8 gennaio 1972), sotto la guida ad interim del Presidente Syed Nazrul Islam e del Primo Ministro Tajuddin Ahmad.`,
+          'Neutrale',
+          isDhaka
+            ? "People's Republic of Bangladesh · Capital Dhaka (16 Dec 1971 Surrender · Acting Pres. Syed Nazrul Islam · PM Tajuddin Ahmad · Mujib Detained until 8 Jan 1972)"
+            : `People's Republic of Bangladesh · ${divName} (Ex East Pakistan · BGD_1971 Golden Map · Temporary Indian Army Presence)`
+        );
+      }
+      if (fid === 'PK_SIN') {
+        return makeResult(
+          'PAK',
+          `Repubblica Islamica del Pakistan — Sindh (Settori Tharparkar / Chachro & Umerkot Occupati dall'India al 31 Dic 1971 · Pre-Simla)`,
+          "3–31 Dicembre 1971 (Terza Guerra Indo-Pakistana — Fronte del Sindh): al cessate il fuoco del 17 dicembre 1971, l'Esercito Indiano occupa militarmente circa 13.000 kmq nel deserto del Sindh (settori di Tharparkar / Chachro e Umerkot dopo la battaglia di Longewala) che resteranno sotto occupazione indiana al 31 dicembre 1971 fino al reciproco ritiro post-Simla del dicembre 1972. Il 20 dicembre Zulfikar Ali Bhutto succede al Gen. Yahya Khan alla Presidenza.",
+          'Alleati',
+          'Islamic Republic of Pakistan · Sindh (Tharparkar/Chachro & Umerkot Occupied by India Dec 1971 · Pres. Z.A. Bhutto)'
+        );
+      }
+      if (fid === 'PK_PUN') {
+        return makeResult(
+          'PAK',
+          `Repubblica Islamica del Pakistan — Punjab Occidentale (Saliente di Shakargarh Occupato dall'India al 31 Dic 1971 · Bhutto 20 Dic)`,
+          "3–31 Dicembre 1971 (Terza Guerra Indo-Pakistana — Fronte del Punjab / Narowal–Sialkot): dopo i violenti scontri corazzati di Basantar, al cessate il fuoco del 17 dicembre 1971 l'Esercito Indiano mantiene l'occupazione militare del saliente di Shakargarh (distretto di Narowal/Sialkot) in attesa dei negoziati di Simla e del ritiro del dicembre 1972. Il 20 dicembre Zulfikar Ali Bhutto diviene Presidente del Pakistan dopo le dimissioni di Yahya Khan.",
+          'Alleati',
+          'Islamic Republic of Pakistan · West Punjab (Shakargarh Salient Occupied by India · Pres. Z.A. Bhutto 20 Dec 1971)'
+        );
+      }
+      return makeResult(
+        'PAK',
+        `Repubblica Islamica del Pakistan — ${divName} (Post-Perdita del Bangladesh 16 Dic · Presidente Zulfikar Ali Bhutto 20 Dic 1971)`,
+        "16–31 Dicembre 1971 (Repubblica Islamica del Pakistan): dopo la resa di Dacca (16 dicembre) e la separazione definitiva dell'ex Pakistan Orientale divenuto Bangladesh, il Generale Yahya Khan si dimette il 20 dicembre 1971 cedendo la Presidenza al leader civile del PPP Zulfikar Ali Bhutto (capitale Islamabad).",
+        'Alleati',
+        'Islamic Republic of Pakistan (Post-1971 West Pakistan · Pres. Zulfikar Ali Bhutto 20 Dec 1971 · Islamabad)'
+      );
+    }
+    if (s >= 47) {
+      const divName = (meta && meta.nutsName) || rawName || fid;
+      if (fid.startsWith('BD_')) {
+        return makeResult(
+          'PAK',
+          `Repubblica Islamica del Pakistan — Pakistan Orientale: ${divName} (Trionfo Lega Awami 7 Dic 1970 · Ancora PAK Pre-1971)`,
+          "7–31 Dicembre 1970 (Pakistan Orientale / East Pakistan — Elezioni Generali del 7 Dicembre 1970): nelle prime elezioni a suffragio universale del Pakistan, la Lega Awami guidata da Sheikh Mujibur Rahman ottiene 160 seggi su 162 nel Pakistan Orientale conquistando la maggioranza assoluta all'Assemblea Nazionale (innescando la crisi costituzionale con Islamabad). Al 31 dicembre 1970 il territorio resta ancora parte della Repubblica Islamica del Pakistan sotto legge marziale del Gen. Yahya Khan (la guerra di liberazione del Bangladesh scoppierà solo nel marzo 1971).",
+          'Alleati',
+          'Islamic Republic of Pakistan · East Pakistan (Dacca · Legge Marziale Gen. Yahya Khan · Lega Awami 7 Dic 1970 · Pre-1971)'
+        );
+      }
+      return makeResult(
+        'PAK',
+        `Repubblica Islamica del Pakistan — Pakistan Occidentale: ${divName} (Elezioni 7 Dic 1970 · Vittoria PPP Zulfikar Ali Bhutto)`,
+        "7–31 Dicembre 1970 (Pakistan Occidentale — Elezioni Generali 7 Dicembre 1970): il Partito Popolare Pakistano (PPP) di Zulfikar Ali Bhutto trionfa nei seggi occidentali (81 seggi, maggioranza relativa nel West) mentre la Lega Awami di Sheikh Mujibur Rahman vince la maggioranza assoluta nazionale grazie al Pakistan Orientale, aprendo il braccio di ferro costituzionale sotto il regime militare del Gen. Yahya Khan.",
+        'Alleati',
+        'Islamic Republic of Pakistan · West Pakistan (Gen. Yahya Khan · PPP Bhutto · Crisi Post-Elezioni 7 Dic 1970)'
+      );
+    }
+    if (s >= 43) {
+      const divName = (meta && meta.nutsName) || rawName || fid;
+      if (fid === 'PK_PUN') {
+        return makeResult(
+          'PAK',
+          `Repubblica Islamica del Pakistan — Punjab Occidentale: ${divName} (Ritiro Post-Tashkent · Confini Ante-Bellum Ripristinati 25 Feb 1966)`,
+          "10 Gennaio – 25 Febbraio – 31 Dicembre 1966 (Dichiarazione di Tashkent — Settore Lahore/Sialkot): in attuazione della Dichiarazione di Tashkent (10 gennaio 1966), le forze armate indiane completano entro il 25 febbraio 1966 l'evacuazione dalle fasce lungo il Canale Ichogil (Dograi–Barki) e il saliente di Sialkot–Phillaura/Chawinda, ripristinando il confine internazionale del 5 agosto 1965 sotto il governo del Presidente Muhammad Ayub Khan.",
+          'Alleati',
+          'Islamic Republic of Pakistan · West Pakistan / Punjab (Post-Tashkent Withdrawal 25 Feb 1966 · Pres. Ayub Khan)'
+        );
+      }
+      if (fid.startsWith('BD_')) {
+        return makeResult(
+          'PAK',
+          `Repubblica Islamica del Pakistan — Pakistan Orientale: ${divName} (Pres. Ayub Khan · Movimento dei Sei Punti di Mujibur Rahman, Feb 1966)`,
+          "Febbraio – 31 Dicembre 1966 (Pakistan Orientale — Dacca): mentre il governo militare-presidenziale di Muhammad Ayub Khan consolida il dopoguerra dopo Tashkent, nel febbraio 1966 il leader bengalese della Lega Awami Sheikh Mujibur Rahman presenta lo storico programma autonomista dei 'Sei Punti' a Lahore, alimentando la mobilitazione politica nel Pakistan Orientale.",
+          'Alleati',
+          'Islamic Republic of Pakistan · East Pakistan (Dacca · Pres. Ayub Khan · Six Points Movement 1966)'
+        );
+      }
+      return makeResult(
+        'PAK',
+        `Repubblica Islamica del Pakistan — Pakistan Occidentale: ${divName} (Pres. Ayub Khan · Post-Tashkent 1966)`,
+        "25 Febbraio – 31 Dicembre 1966 (Pakistan Occidentale): completato il ritiro militare con l'India secondo la Dichiarazione di Tashkent, il regime presidenziale del Feldmaresciallo Muhammad Ayub Khan affronta la crisi politica interna e le dimissioni del ministro degli Esteri Zulfikar Ali Bhutto.",
+        'Alleati',
+        'Islamic Republic of Pakistan · West Pakistan (Pres. Ayub Khan · Post-Tashkent 1966)'
+      );
+    }
+    if (s >= 42) {
+      const divName = (meta && meta.nutsName) || rawName || fid;
+      if (fid === 'PK_PUN') {
+        return makeResult(
+          'PAK',
+          `Repubblica Islamica del Pakistan — Punjab Occidentale: ${divName} (Settori Lahore/Ichogil e Sialkot/Chawinda Contesi al 23 Set 1965 · Pre-Tashkent)`,
+          "6–23 Settembre – 31 Dicembre 1965 (Seconda Guerra Indo-Pakistana — Fronte del Punjab): lungo la linea del cessate il fuoco ONU del 23 settembre 1965 (Risoluzione 211), forze dell'Esercito Indiano mantengono ancora sul terreno fasce occupate lungo il Canale Ichogil / Dograi–Barki alle porte di Lahore e nel settore di Sialkot–Phillaura dopo la grande battaglia corazzata di Chawinda (il ritiro sulle posizioni anteriori al 5 agosto avverrà solo con la Dichiarazione di Tashkent di gennaio–febbraio 1966).",
+          'Alleati',
+          'Islamic Republic of Pakistan · West Pakistan / Punjab (Cessate il Fuoco 23 Set 1965 · Pres. Ayub Khan · Pre-Tashkent)'
+        );
+      }
+      if (fid.startsWith('BD_')) {
+        return makeResult(
+          'PAK',
+          `Repubblica Islamica del Pakistan — Pakistan Orientale: ${divName} (Pres. Gen. Ayub Khan · Post-Guerra Set 1965)`,
+          "31 Dicembre 1965 (Pakistan Orientale — Dacca): il Bengala Orientale resta sotto il governo presidenziale del Feldmaresciallo Muhammad Ayub Khan all'indomani della Seconda Guerra Indo-Pakistana di settembre 1965.",
+          'Alleati',
+          'Islamic Republic of Pakistan · East Pakistan (Dacca · Pres. Ayub Khan · Dic 1965)'
+        );
+      }
+      return makeResult(
+        'PAK',
+        `Repubblica Islamica del Pakistan — Pakistan Occidentale: ${divName} (Pres. Ayub Khan · Cessate il Fuoco Set 1965 · Pre-Tashkent)`,
+        "31 Dicembre 1965 (Pakistan Occidentale): all'indomani della Seconda Guerra Indo-Pakistana e del cessate il fuoco ONU del 23 settembre 1965 (Risoluzione 211), il governo di Muhammad Ayub Khan prepara i negoziati di Tashkent di gennaio 1966.",
+        'Alleati',
+        'Islamic Republic of Pakistan · West Pakistan (Pres. Ayub Khan · Cessate il Fuoco 23 Set 1965)'
+      );
+    }
+    if (s >= 35) {
+      const divName = (meta && meta.nutsName) || rawName || fid;
+      if (fid.startsWith('BD_')) {
+        return makeResult(
+          'PAK',
+          `Repubblica Islamica del Pakistan — Pakistan Orientale: ${divName} (Colpo di Stato Gen. Ayub Khan, 27 Ott 1958)`,
+          "7–27 Ottobre – 31 Dicembre 1958 (Legge Marziale in Pakistan): il 7 ottobre 1958 il Presidente Iskander Mirza abroga la Costituzione del 1956 e instaura la legge marziale nominando il Comandante in Capo Gen. Muhammad Ayub Khan, che il 27 ottobre 1958 esilia Mirza assumendo la Presidenza e pieni poteri militari anche su tutto il Pakistan Orientale (Dacca).",
+          'Alleati',
+          'Islamic Republic of Pakistan · East Pakistan under Martial Law (Pres. Gen. Ayub Khan · 27 Ott 1958)'
+        );
+      }
+      if (fid === 'PK_SIN') {
+        return makeResult(
+          'PAK',
+          'Repubblica Islamica del Pakistan — Karachi Capitale Federale & Sindh (Colpo Militare Gen. Ayub Khan, 27 Ott 1958)',
+          "7–27 Ottobre – 31 Dicembre 1958 (Colpo di Stato d'Ottobre a Karachi): dopo mesi di instabilità parlamentare, il 7 ottobre 1958 vengono sciolti parlamento e partiti politici con la proclamazione della legge marziale; il 27 ottobre il Generale Muhammad Ayub Khan depone Iskander Mirza e assume direttamente la Presidenza della Repubblica del Pakistan.",
+          'Alleati',
+          'Islamic Republic of Pakistan · Federal Capital Karachi under Martial Law (Pres. Gen. Muhammad Ayub Khan · 27 Ott 1958)'
+        );
+      }
+      return makeResult(
+        'PAK',
+        `Repubblica Islamica del Pakistan — Pakistan Occidentale: ${divName} (Regime Militare Gen. Ayub Khan · Ott 1958)`,
+        "7–27 Ottobre – 31 Dicembre 1958: con il colpo di Stato militare d'ottobre 1958 vengono sospese le istituzioni parlamentari, abrogata la Costituzione del 1956 e concentrato il potere esecutivo e militare nelle mani del Presidente Generale Muhammad Ayub Khan (membro di SEATO e Patto di Baghdad).",
+        'Alleati',
+        'Islamic Republic of Pakistan · West Pakistan under Martial Law (Pres. Gen. Muhammad Ayub Khan · 27 Ott 1958)'
+      );
+    }
     if (isDec1956) {
       const divName = (meta && meta.nutsName) || rawName || fid;
       if (fid.startsWith('BD_')) {
@@ -2769,6 +3165,102 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
 
   // 7b. Repubblica dell'India — States Reorganisation Act (1° Novembre 1956: 14 Stati Linguistici & 6 Territori dell'Unione; Abolite Cat. A/B/C/D)
   if (isDec1956) {
+    if (s >= 50 && (fid === 'IN_MYS' || fid === 'IN_LAK')) {
+      if (fid === 'IN_MYS') {
+        return makeResult(
+          'IND',
+          "Repubblica dell'India — Stato del Karnataka (Ex Mysore Ridenominato il 1° Novembre 1973 · Bangalore)",
+          "1° Novembre – 31 Dicembre 1973 (Stato del Karnataka): il 1° novembre 1973 lo Stato federato di Mysore (nato dallo States Reorganisation Act del 1956 su base linguistica kannada) assume ufficialmente la nuova denominazione storica di Karnataka sotto il governo statale di D. Devaraj Urs (Governo centrale PM Indira Gandhi).",
+          'Neutrale',
+          'Republic of India · State of Karnataka (Renamed from Mysore 1 Nov 1973 · Bangalore)'
+        );
+      }
+      return makeResult(
+        'IND',
+        "Repubblica dell'India — Territorio dell'Unione di Lakshadweep (Ex Laccadive Ridenominato il 1° Nov 1973)",
+        "1° Novembre – 31 Dicembre 1973 (Territorio dell'Unione di Lakshadweep): il 1° novembre 1973 il Territorio dell'Unione delle Laccadive, Minicoy e Amindivi (istituito nel 1956) assume la denominazione unificata ufficiale di Lakshadweep.",
+        'Neutrale',
+        'Republic of India · Union Territory of Lakshadweep (Renamed 1 Nov 1973 · Kavaratti)'
+      );
+    }
+    if (s >= 49 && (fid === 'IN_MAN' || fid === 'IN_TRI' || fid === 'IN_MEG' || fid === 'IN_MIZ' || fid === 'IN_ARU' || fid === 'IN_ASS' || fid === 'IN_PUN' || fid === 'IN_RAJ')) {
+      if (fid === 'IN_MAN' || fid === 'IN_TRI' || fid === 'IN_MEG') {
+        const stName = fid === 'IN_MAN' ? 'Manipur' : fid === 'IN_TRI' ? 'Tripura' : 'Meghalaya';
+        const capName = fid === 'IN_MAN' ? 'Imphal' : fid === 'IN_TRI' ? 'Agartala' : 'Shillong';
+        const stOrder = fid === 'IN_MAN' ? '19°' : fid === 'IN_TRI' ? '20°' : '21°';
+        return makeResult(
+          'IND',
+          `Repubblica dell'India — Nuovo Stato del ${stName} (${stOrder} Stato Federato dal 21 Gennaio 1972 · ${capName})`,
+          `21 Gennaio – 31 Dicembre 1972 (North-Eastern Areas (Reorganisation) Act): con la grande riforma amministrativa del Nord-Est entrata in vigore il 21 gennaio 1972 sotto il governo di Indira Gandhi, il ${stName} diventa il ${stOrder} Stato federato a pieno titolo dell'Unione dell'India con capitale ${capName}.`,
+          'Neutrale',
+          `Republic of India · State of ${stName} (${stOrder} Federal State · Est. 21 Jan 1972 · ${capName})`
+        );
+      }
+      if (fid === 'IN_MIZ' || fid === 'IN_ARU') {
+        const utName = fid === 'IN_MIZ' ? 'Mizoram' : 'Arunachal Pradesh (ex NEFA)';
+        return makeResult(
+          'IND',
+          `Repubblica dell'India — Nuovo Territorio dell'Unione di ${utName} (Istituito il 21 Gennaio 1972)`,
+          fid === 'IN_MIZ'
+            ? "21 Gennaio – 31 Dicembre 1972 (North-Eastern Areas (Reorganisation) Act): il 21 gennaio 1972 il distretto delle Mizo Hills viene formalmente staccato dallo Stato dell'Assam ed eretto in Territorio dell'Unione del Mizoram (capitale Aizawl; diverrà Stato federato nel 1987)."
+            : "21 Gennaio – 31 Dicembre 1972 (North-Eastern Areas (Reorganisation) Act): il 21 gennaio 1972 l'ex North-East Frontier Agency (NEFA) viene separata amministrativamente dall'Assam, ridenominata Arunachal Pradesh ed eretta in Territorio dell'Unione lungo la Linea McMahon (Stato federato nel 1987).",
+          'Neutrale',
+          `Republic of India · Union Territory of ${fid === 'IN_MIZ' ? 'Mizoram' : 'Arunachal Pradesh'} (Est. 21 Jan 1972)`
+        );
+      }
+      if (fid === 'IN_ASS') {
+        return makeResult(
+          'IND',
+          "Repubblica dell'India — Stato dell'Assam Ristrutturato (Riforma del Nord-Est 21 Gennaio 1972)",
+          "21 Gennaio – 31 Dicembre 1972 (North-Eastern Areas (Reorganisation) Act): in seguito alla riforma del 21 gennaio 1972, l'Assam cede Meghalaya, Mizoram e Arunachal Pradesh (ex NEFA) ridisegnando i confini della valle del Brahmaputra e preparando il trasferimento della capitale statale da Shillong a Dispur (1973).",
+          'Neutrale',
+          "Republic of India · State of Assam (Reorganized 21 Jan 1972 · Northeast Act)"
+        );
+      }
+      if (fid === 'IN_PUN') {
+        return makeResult(
+          'IND',
+          "Repubblica dell'India — Stato del Punjab (Ritiro Pakistano da Hussainiwala Completato il 20 Dic 1972 · Simla)",
+          "2 Luglio – 20 Dicembre 1972 (Accordo di Simla — Settore Ferozepur / Hussainiwala): con il completamento del reciproco ritiro militare lungo la frontiera internazionale il 20 dicembre 1972, il Pakistan evacua la testa di ponte di Hussainiwala presso Ferozepur restaurando l'integrità territoriale del Punjab indiano.",
+          'Neutrale',
+          'Republic of India · State of Punjab (Hussainiwala Restored under Simla Withdrawal 20 Dec 1972)'
+        );
+      }
+      return makeResult(
+        'IND',
+        "Repubblica dell'India — Stato del Rajasthan (Confine Restaurato · Ritiro dal Sindh il 20 Dic 1972 · Accordo di Simla)",
+        "2 Luglio – 20 Dicembre 1972 (Accordo di Simla — Settore Rajasthan/Sindh): in esecuzione dell'Accordo di Simla (2 lug), entro il 20 dicembre 1972 le truppe indiane completano il ritiro dai settori occupati del Sindh pakistano lungo il confine del Rajasthan.",
+        'Neutrale',
+        'Republic of India · State of Rajasthan (Post-Simla Mutual Withdrawal 20 Dec 1972)'
+      );
+    }
+    if (s >= 39 && fid === 'IN_ARU') {
+      return makeResult(
+        'IND',
+        "Repubblica dell'India — Assam · NEFA (Guerra Sino-Indiana Ott–Nov & Ritiro Cinese a Nord Linea McMahon, Dic 1962)",
+        "20 Ottobre – 31 Dicembre 1962 (Guerra Sino-Indiana — Settore Orientale NEFA): dopo lo sfondamento cinese oltre la Linea McMahon verso Tawang, Walong e Bomdila (ottobre–novembre 1962), in attuazione del cessate il fuoco unilaterale del 21 novembre 1962 le forze della RPC si ritirano a nord della Linea McMahon entro dicembre, restituendo all'amministrazione della Repubblica dell'India il territorio della NEFA (attuale Arunachal Pradesh, eccetto Longju/Khenzemane sul crinale).",
+        'Neutrale',
+        'Republic of India · Assam / NEFA — Post-Ritiro Cinese sulla Linea McMahon (Dic 1962)'
+      );
+    }
+    if (s >= 36 && fid === 'IN_ARU') {
+      return makeResult(
+        'IND',
+        "Repubblica dell'India — Assam · North-East Frontier Agency / NEFA (Disputa Confinaria Attiva Linea McMahon · Incidente di Longju, 25 Ago 1959)",
+        "25 Agosto – 31 Dicembre 1959 (North-East Frontier Agency / NEFA — Scontri sulla Linea McMahon): dopo la fuga del XIV Dalai Lama dal Tibet attraverso Tawang (31 marzo 1959) e l'inasprimento della tensione diplomatica tra Pechino e Nuova Delhi, il 25 agosto 1959 scoppia il primo scontro armato di frontiera lungo la Linea McMahon presso l'avamposto di Longju, attivando lo stato di disputa confinaria sino-indiana ad alta tensione sulla frontiera himalayana orientale.",
+        'Neutrale',
+        'Republic of India · Assam / NEFA — McMahon Line Border Sector (Scontri di Longju, Ago 1959)'
+      );
+    }
+    if (s >= 40 && fid === 'IN_NAG') {
+      return makeResult(
+        'IND',
+        "Repubblica dell'India — Stato del Nagaland (16° Stato Federato dal 1° Dicembre 1963 · Capitale Kohima)",
+        "1° – 31 Dicembre 1963 (Stato del Nagaland): il 1° dicembre 1963 il Presidente Sarvepalli Radhakrishnan inaugura a Kohima il nuovo Stato del Nagaland (elevando l'ex Naga Hills–Tuensang Area — NHTA), che diviene il sedicesimo Stato federato dell'Unione dell'India.",
+        'Neutrale',
+        'Republic of India · State of Nagaland (16° Stato Federato · 1° Dic 1963 · Kohima)'
+      );
+    }
     if (s >= 34 && fid === 'IN_NAG') {
       return makeResult(
         'IND',
@@ -2776,6 +3268,106 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
         "1° – 31 Dicembre 1957 (Naga Hills–Tuensang Area Act, 1° Dicembre 1957): il Parlamento di Nuova Delhi stacca il distretto delle Naga Hills dallo Stato dell'Assam e la Tuensang Frontier Division dalla NEFA, riunendoli nella nuova unità amministrativa centrale della Naga Hills–Tuensang Area (NHTA, capoluogo Kohima) sotto il Governatore dell'Assam quale agente del Presidente e del Ministero degli Esteri (precursore dello Stato del Nagaland nel 1963).",
         'Neutrale',
         "Republic of India · Naga Hills–Tuensang Area (NHTA — Est. 1 Dec 1957 · Centrally Administered)"
+      );
+    }
+    if (s >= 48 && (fid === 'IN_HP' || fid === 'IN_PUN' || fid === 'IN_RAJ')) {
+      if (fid === 'IN_HP') {
+        return makeResult(
+          'IND',
+          "Repubblica dell'India — Nuovo Stato dell'Himachal Pradesh (18° Stato Federato dal 25 Gennaio 1971 · Shimla)",
+          "25 Gennaio – 31 Dicembre 1971 (State of Himachal Pradesh Act): il 25 gennaio 1971 l'ex Territorio dell'Unione dell'Himachal Pradesh viene formalmente elevato a 18° Stato federato a pieno titolo dell'Unione dell'India (Primo Ministro Indira Gandhi, Chief Minister Yashwant Singh Parmar, capitale Shimla).",
+          'Neutrale',
+          'Republic of India · State of Himachal Pradesh (18th Federal State · Est. 25 Jan 1971 · Shimla)'
+        );
+      }
+      if (fid === 'IN_PUN') {
+        return makeResult(
+          'IND',
+          "Repubblica dell'India — Stato del Punjab (Enclave di Hussainiwala Occupata dal Pakistan al 31 Dic 1971 · Pre-Simla)",
+          "3–31 Dicembre 1971 (Terza Guerra Indo-Pakistana — Settore Ferozepur / Hussainiwala): al cessate il fuoco del 17 dicembre 1971 truppe dell'Esercito Pakistano mantengono l'occupazione militare della testa di ponte / enclave confinaria di Hussainiwala presso Ferozepur nel Punjab indiano (il reciproco sgombero insieme a Sindh e Shakargarh avverrà solo nel dicembre 1972).",
+          'Neutrale',
+          'Republic of India · State of Punjab (Hussainiwala Enclave Occupied by Pakistan Dec 1971 · Pre-Simla 1972)'
+        );
+      }
+      return makeResult(
+        'IND',
+        "Repubblica dell'India — Stato del Rajasthan (Vittoria di Longewala 4–7 Dic & Avanzata nel Sindh al 31 Dic 1971)",
+        "4–31 Dicembre 1971 (Terza Guerra Indo-Pakistana — Settore Rajasthan/Sindh): respinta la puntata corazzata pakistana nella battaglia di Longewala (4–7 dicembre), le forze indiane avanzano oltre frontiera occupando circa 13.000 kmq nel deserto del Sindh pakistano (Tharparkar/Chachro e Umerkot) al 31 dicembre 1971.",
+        'Neutrale',
+        'Republic of India · State of Rajasthan (Longewala Victory Dec 1971 · Sindh Desert Advance)'
+      );
+    }
+    if (s >= 43 && (fid === 'IN_PUN' || fid === 'IN_HAR' || fid === 'IN_CHA' || fid === 'IN_HP' || fid === 'IN_RAJ')) {
+      if (fid === 'IN_RAJ') {
+        return makeResult(
+          'IND',
+          "Repubblica dell'India — Stato del Rajasthan (Ritiro Post-Tashkent Munabao/Gadra · 25 Feb 1966)",
+          "10 Gennaio – 25 Febbraio – 31 Dicembre 1966 (Dichiarazione di Tashkent — Settore Sindh–Rajasthan): con il completamento del ritiro bilaterale del 25 febbraio 1966, i reparti pakistani evacuano i settori occupati di Munabao e Gadra nel Rajasthan occidentale ripristinando la frontiera internazionale ante-bellum.",
+          'Neutrale',
+          'Republic of India · State of Rajasthan (Post-Tashkent Border Restored 25 Feb 1966)'
+        );
+      }
+      if (fid === 'IN_HAR') {
+        return makeResult(
+          'IND',
+          "Repubblica dell'India — Nuovo Stato dell'Haryana (17° Stato Federato · Punjab Reorganisation Act 1° Nov 1966)",
+          "1° Novembre – 31 Dicembre 1966 (Punjab Reorganisation Act, 1° Novembre 1966): i distretti meridionali di lingua hindi (Ambala, Rohtak, Hisar, Karnal, Gurgaon, Mahendragarh, Jind) vengono staccati dal Punjab unificato per costituire l'Haryana quale 17° Stato federato della Repubblica dell'India (Primo Ministro Indira Gandhi, Chief Minister Bhagwat Dayal Sharma; capitale condivisa a Chandigarh).",
+          'Neutrale',
+          'Republic of India · State of Haryana (17th Federal State · Est. 1 Nov 1966)'
+        );
+      }
+      if (fid === 'IN_CHA') {
+        return makeResult(
+          'IND',
+          "Repubblica dell'India — Territorio dell'Unione di Chandigarh (Istituito 1° Nov 1966 · Capitale Condivisa Punjab & Haryana)",
+          "1° Novembre – 31 Dicembre 1966 (Punjab Reorganisation Act, 1° Novembre 1966): con la scissione linguistica del Punjab e dell'Haryana, la città di Chandigarh viene costituita in Territorio dell'Unione amministrato dal governo centrale di Nuova Delhi e designata capitale condivisa di entrambi gli Stati.",
+          'Neutrale',
+          'Republic of India · Union Territory of Chandigarh (Est. 1 Nov 1966 · Shared Capital of Punjab & Haryana)'
+        );
+      }
+      if (fid === 'IN_HP') {
+        return makeResult(
+          'IND',
+          "Repubblica dell'India — Territorio dell'Unione dell'Himachal Pradesh (Ampliato il 1° Nov 1966 · Kangra, Kullu, Lahaul-Spiti & Shimla)",
+          "1° Novembre – 31 Dicembre 1966 (Punjab Reorganisation Act, 1° Novembre 1966): il Territorio dell'Unione dell'Himachal Pradesh viene sostanzialmente ampliato incorporando i distretti montani punjabi di Kangra, Kullu, Lahaul–Spiti, Shimla e settori di Hoshiarpur–Ambala (diverrà Stato federato solo nel 1971).",
+          'Neutrale',
+          'Republic of India · Union Territory of Himachal Pradesh (Enlarged 1 Nov 1966 · Pre-1971 Statehood)'
+        );
+      }
+      return makeResult(
+        'IND',
+        "Repubblica dell'India — Stato Ristrutturato del Punjab (Scissione Linguistica 1° Nov 1966 · Ritiro Khem Karan Post-Tashkent)",
+        "25 Febbraio & 1° Novembre – 31 Dicembre 1966 (Punjab Reorganisation Act & Post-Tashkent): evacuata la sacca di Khem Karan entro il 25 febbraio 1966 dopo Tashkent, dal 1° novembre 1966 lo Stato del Punjab (Punjabi Suba) è riorganizzato su base linguistica cedendo Haryana (17° Stato), il nuovo Territorio dell'Unione di Chandigarh e i distretti montani all'Himachal Pradesh.",
+        'Neutrale',
+        'Republic of India · State of Punjab (Post-Tashkent & 1 Nov 1966 Linguistic Reorganization)'
+      );
+    }
+    if (s >= 42 && (fid === 'IN_PUN' || fid === 'IN_HAR' || fid === 'IN_CHA' || fid === 'IN_RAJ')) {
+      if (fid === 'IN_RAJ') {
+        return makeResult(
+          'IND',
+          "Repubblica dell'India — Stato del Rajasthan (Settori di Frontiera Munabao/Gadra Occupati dal Pakistan al 23 Set 1965 · Pre-Tashkent)",
+          "Settembre – 31 Dicembre 1965 (Seconda Guerra Indo-Pakistana — Settore Sindh–Rajasthan): al cessate il fuoco ONU del 23 settembre 1965 (Risoluzione 211), avamposti desertici lungo la frontiera occidentale di Barmer/Munabao e Gadra risultano ancora contesi e occupati da reparti pakistani prima del reciproco ritiro concordato a Tashkent nel gennaio–febbraio 1966.",
+          'Neutrale',
+          'Republic of India · State of Rajasthan (Cessate il Fuoco 23 Set 1965 · Frontiera Munabao · Pre-Tashkent)'
+        );
+      }
+      const isPun = fid === 'IN_PUN';
+      const isHar = fid === 'IN_HAR';
+      return makeResult(
+        'IND',
+        isPun
+          ? "Repubblica dell'India — Stato Unificato del Punjab (Battaglia di Asal Uttar & Sacca di Khem Karan 1965 · Pre-Divisione Nov 1966)"
+          : isHar
+          ? "Repubblica dell'India — Stato Unificato del Punjab · Divisione di Ambala/Haryana (Ancora Unito Pre-Nov 1966 · Cessate il Fuoco 23 Set 1965)"
+          : "Repubblica dell'India — Chandigarh, Capitale dello Stato Unificato del Punjab (Ancora Unito Pre-Nov 1966)",
+        isPun
+          ? "8–23 Settembre – 31 Dicembre 1965 (Stato Unificato del Punjab — Settore Khem Karan / Asal Uttar): nella Seconda Guerra Indo-Pakistana (PM Lal Bahadur Shastri), la 1ª Divisione Corazzata pakistana conquista Khem Karan prima di essere fermata e respinta nella battaglia carrista di Asal Uttar (8–10 set). Al 31 dicembre 1965 truppe pakistane occupano ancora la sacca confinaria di Khem Karan fino al ritiro post-Tashkent (feb 1966), mentre lo Stato del Punjab resta ancora unificato (la scissione di Haryana avrà luogo solo il 1° novembre 1966)."
+          : "31 Dicembre 1965 (Stato Unificato del Punjab — Governo PM Lal Bahadur Shastri): i distretti meridionali di Ambala/Haryana e la capitale Chandigarh fanno parte integrante dell'unico Stato del Punjab al 31 dicembre 1965 (lo Stato separato dell'Haryana nascerà solo il 1° novembre 1966 con il Punjab Reorganisation Act).",
+        'Neutrale',
+        isPun
+          ? 'Republic of India · Undivided State of Punjab (Asal Uttar / Sacca Khem Karan 23 Set 1965 · Pre-Tashkent & Pre-1966 Split)'
+          : 'Republic of India · Undivided State of Punjab (Ambala/Chandigarh ancora nel Punjab · Pre-Nov 1966)'
       );
     }
 

@@ -1352,7 +1352,7 @@ export function resolveJapanProvince(ft: any, s: number): ResolvedTerritory {
         s >= 19 ? 'Sachalinskij Oblispolkom & Flotta del Pacifico — RSFSR (URSS)' : 'SSSR — Flotta del Pacifico / 2° Fronte dell\'Estremo Oriente'
       );
     }
-    // Port Arthur e Dalian (Kantō-shū): Base Navale Sovietica e Distretto Speciale (Accordi di Yalta e Trattato Sino-Sovietico 1945)
+    // Port Arthur e Dalian (Kantō-shū): Base Navale Sovietica (1945–Mag 1955) -> Restituzione integrale alla RPC (24–26 Maggio 1955, Step 32+)
     if (
       fidClean === 'JP_KANTO_SHU' ||
       fidClean.includes('KANTO_SHU') ||
@@ -1364,16 +1364,39 @@ export function resolveJapanProvince(ft: any, s: number): ResolvedTerritory {
       nrm.includes('dairen') ||
       nrm.includes('kwantung')
     ) {
+      if (s >= 32) {
+        return makeResult(
+          'CCP_CHI',
+          'Lüda / Dalian & Port Arthur (Lüshunkou — 100% Repubblica Popolare Cinese)',
+          "24–26 Maggio 1955 – 1961 (100% Repubblica Popolare Cinese): in attuazione dell'accordo sino-sovietico di Pechino del 12 ottobre 1954, tra il 24 e il 26 maggio 1955 le forze armate sovietiche completano l'evacuazione e trasferiscono gratuitamente tutte le installazioni militari della base navale di Port Arthur (Lüshunkou) e del porto di Dalian alla Repubblica Popolare Cinese (municipalità di Lüda nel Liaoning; base della Flotta del Mare del Nord della Marina EPL).",
+          'Comintern',
+          'Repubblica Popolare Cinese — Municipalità di Lüda (Dalian & Lüshunkou / Liaoning)'
+        );
+      }
       return makeResult(
         'SOV',
-        s >= 20
+        s >= 31
+          ? 'Port Arthur e Dalian (Base Navale URSS — Accordo Ritiro 12 Ott 1954, Presidio fino a Maggio 1955)'
+          : s >= 26
+          ? 'Port Arthur e Dalian (Base Navale URSS — Prolungamento Difesa Guerra di Corea, 1950–1953)'
+          : s >= 24
+          ? 'Port Arthur e Dalian (Base Navale Congiunta Sino-Sovietica — Trattato 14 Feb 1950 / Dalian in Transizione)'
+          : s >= 20
           ? 'Port Arthur e Dalian (Base Navale Sovietica — Lüshun / Dalny, Dic. 1947)'
           : 'Port Arthur e Dalian (Base Navale e Distretto Militare Sovietico — Lüshun / Dalny)',
-        s >= 20
+        s >= 31
+          ? "12 Ottobre – 31 Dicembre 1954 (Base Navale Sovietica di Port Arthur / Dalian): il comunicato congiunto sino-sovietico firmato a Pechino il 12 ottobre 1954 sancisce il ritiro completo delle truppe URSS e la restituzione gratuita della base di Port Arthur alla RPC entro il 31 maggio 1955; al 31 dicembre 1954 la guarnigione sovietica è ancora attiva."
+          : s >= 26
+          ? "1950 – 1953 (Guerra di Corea — Port Arthur / Dalian): mentre l'amministrazione civile di Dalian passa progressivamente alle autorità cinesi (Lüda) e la Ferrovia di Changchun viene restituita il 31 dicembre 1952, su richiesta di Pechino (scambio di note di Mosca del 15 settembre 1952) la Flotta del Pacifico dell'URSS mantiene il presidio difensivo della base aeronavale di Port Arthur (Lüshun) a protezione del Golfo di Bohai."
+          : s >= 24
+          ? "Dicembre 1949 – Giugno 1950 (Port Arthur / Dalian): dopo la nascita della Repubblica Popolare Cinese (1° ottobre 1949), il Trattato Sino-Sovietico di Amicizia, Alleanza e Mutua Assistenza del 14 febbraio 1950 rivede le clausole del 1945 prevedendo il ritiro sovietico entro la fine del 1952, mantenendo nel frattempo il controllo navale congiunto su Port Arthur e Dalian."
+          : s >= 20
           ? "Dicembre 1947: nella Manciuria sconvolta dall'Offensiva d'Inverno del PCC, la penisola del Liaodong meridionale resta sotto salda occupazione militare e navale sovietica a Port Arthur (Lüshun) e nel porto libero di Dalian (Dalny), escludendo di fatto il Kuomintang."
           : "In attuazione degli Accordi di Yalta e del Trattato Sino-Sovietico del 14 agosto 1945, la rada fortificata di Port Arthur (Lüshunkou) viene affittata per 30 anni all'Unione Sovietica come base navale chiusa della Flotta del Pacifico dell'Armata Rossa, mentre il porto di Dalian (Dalny) è posto sotto amministrazione e controllo navale sovietico. Il presidio militare dell'URSS rimarrà attivo fino al maggio 1955.",
         'Comintern',
-        'Voenno-Morskoj Flot SSSR — Distretto Navale Speciale di Port-Artur'
+        s >= 24
+          ? 'Voenno-Morskoj Flot SSSR — Base Navale di Port-Artur (Accordo Sino-Sovietico)'
+          : 'Voenno-Morskoj Flot SSSR — Distretto Navale Speciale di Port-Artur'
       );
     }
     if (fidClean === 'JP_TAIWAN' || nrm.includes('taiwan') || nrm.includes('formosa')) {
@@ -1386,13 +1409,49 @@ export function resolveJapanProvince(ft: any, s: number): ResolvedTerritory {
       );
     }
     if (fidClean === 'JP47' || fidClean.includes('OKINAWA') || nrm.includes('okinawa') || nrm.includes('ryukyu')) {
+      if (s >= 49) {
+        return makeResult(
+          'JAP',
+          'Okinawa / Prefettura di Okinawa (Restituita al Giappone dal 15 Maggio 1972 · Trattato di Reversione di Okinawa)',
+          "15 Maggio – 31 Dicembre 1972 (100% Sovranità Giapponese — Prefettura di Okinawa): il 15 maggio 1972 entra in vigore l'Accordo di Reversione di Okinawa firmato tra Stati Uniti e Giappone il 17 giugno 1971. Cessa l'amministrazione civile statunitense (USCAR) e l'arcipelago delle Ryūkyū rientra sotto piena sovranità giapponese come 47ª Prefettura del Giappone, pur mantenendo le basi militari USA (Kadena AFB, Futenma, Camp Hansen) sotto il Trattato di Sicurezza USA–Giappone senza armamenti nucleari.",
+          'Alleati',
+          'Prefettura di Okinawa — Governo del Giappone (Reintegrata il 15 Maggio 1972 · Basi USA Denuclearizzate)'
+        );
+      }
+      if (s >= 45) {
+        return makeResult(
+          'USA',
+          'Okinawa / Isole Ryūkyū (Amministrazione USA USCAR — Restituzione USA delle Isole Ogasawara/Bonin a Tokyo il 26 Giu 1968)',
+          "26 Giugno – 31 Dicembre 1968 (Amministrazione Civile Statunitense delle Ryūkyū — USCAR): mentre il 26 giugno 1968 gli Stati Uniti restituiscono al Giappone le isole Ogasawara/Bonin e Iwo Jima (reintegrate nella Prefettura di Tokyo), Okinawa e l'arcipelago delle Ryūkyū a sud del 27° parallelo restano ancora sotto amministrazione USA (USCAR · base aeronavale di Kadena per le operazioni in Vietnam) fino al trattato di restituzione del 1972.",
+          'Alleati',
+          'United States Civil Administration of the Ryukyu Islands (USCAR · Okinawa USA · Bonin Restituite al Giappone 26 Giu 1968)'
+        );
+      }
+      if (s >= 38) {
+        return makeResult(
+          'USA',
+          'Okinawa / Isole Ryūkyū & Bonin (Amministrazione USA USCAR — "Keystone of the Pacific" & Missili Nucleari Kadena)',
+          `1961–${1923 + s} (Amministrazione Civile Statunitense delle Ryūkyū — USCAR): sotto gli Alti Commissari militari USA (Gen. Paul W. Caraway dal feb 1961), Okinawa ospita grandi basi aeronavali (Kadena AFB, Futenma, missili Mace-B) ed è snodo vitale della 7ª Flotta e delle prime operazioni verso il Sud-Est Asiatico, mentre cresce a Naha la pressione per il ritorno al Giappone.`,
+          'Alleati',
+          `United States Civil Administration of the Ryukyu Islands (USCAR · High Commissioner USA — ${1923 + s})`
+        );
+      }
+      if (s >= 34) {
+        return makeResult(
+          'USA',
+          'Okinawa / Isole Ryūkyū & Bonin (Alto Commissario USA USCAR — Introduzione Dollaro USA 1958 & Basi Pacifico)',
+          `1957–${1923 + s} (Amministrazione USA delle Ryūkyū — USCAR): con l'Ordine Esecutivo 10713 (giu 1957) Washington istituisce l'Alto Commissario delle Ryūkyū; nel settembre 1958 l'arcipelago adotta il dollaro statunitense come valuta mentre Kadena e Camp Butler consolidano le difese USA nel Pacifico occidentale (Amami tornata al Giappone dal dic 1953).`,
+          'Alleati',
+          `United States Civil Administration of the Ryukyu Islands (USCAR · Ordine Esecutivo 10713)`
+        );
+      }
       if (s >= 30) {
         return makeResult(
           'USA',
           'Okinawa / Isole Ryūkyū a Sud del 27° Parallelo & Isole Bonin (100% Amministrazione Militare degli Stati Uniti — USCAR · Isole Amami Restituite al Giappone il 25 Dic 1953)',
-          "31 Dicembre 1953 (100% Amministrazione Militare Statunitense USCAR): mentre il 25 dicembre 1953 gli Stati Uniti restituiscono al Giappone le isole Amami (tra 27°N e 29°N, reintegrate nella prefettura di Kagoshima), l'arcipelago di Okinawa/Ryūkyū a sud del 27° parallelo Nord e le Isole Bonin/Ogasawara restano al 100% sotto amministrazione militare diretta USA (USCAR) ai sensi dell'Art. 3 del Trattato di San Francisco.",
+          "31 Dicembre 1953 – 1956 (100% Amministrazione Militare Statunitense USCAR): mentre il 25 dicembre 1953 gli Stati Uniti restituiscono al Giappone le isole Amami (tra 27°N e 29°N, reintegrate nella prefettura di Kagoshima), l'arcipelago di Okinawa/Ryūkyū a sud del 27° parallelo Nord e le Isole Bonin/Ogasawara restano al 100% sotto amministrazione militare diretta USA (USCAR) ai sensi dell'Art. 3 del Trattato di San Francisco.",
           'Alleati',
-          'United States Civil Administration of the Ryukyu Islands (USCAR — Ryūkyū a Sud del 27°N & Bonin, Dic 1953)'
+          'United States Civil Administration of the Ryukyu Islands (USCAR — Ryūkyū a Sud del 27°N & Bonin)'
         );
       }
       if (s >= 29) {
@@ -1422,6 +1481,33 @@ export function resolveJapanProvince(ft: any, s: number): ResolvedTerritory {
       );
     }
     if (fidClean === 'JP_NANYO' || nrm.includes('nanyo') || nrm.includes('south seas') || nrm.includes('micronesia')) {
+      if (s >= 31) {
+        return makeResult(
+          'USA',
+          `Trust Territory of the Pacific Islands (TTPI — Micronesia ONU/USA · Castle Bravo Bikini & Kwajalein)`,
+          `1954–${1923 + s} (Amministrazione Fiduciaria USA del Pacifico — Dipartimento degli Interni): il TTPI amministra Marianne, Caroline e Marshall sotto mandato strategico ONU; dopo i test termonucleari alle Marshall (Castle Bravo a Bikini nel marzo 1954), nel 1962 la sede amministrativa viene trasferita a Saipan mentre l'atollo di Kwajalein diviene poligono chiave della difesa antimissile USA.`,
+          'Alleati',
+          `United States Dept. of the Interior — Trust Territory of the Pacific Islands (${s >= 39 ? 'HQ Saipan dal 1962' : 'TTPI'})`
+        );
+      }
+      if (s >= 28) {
+        return makeResult(
+          'USA',
+          'Trust Territory of the Pacific Islands (TTPI — Dipartimento degli Interni USA · Test Enewetak 1952)',
+          "1951–1953 (Trust Territory of the Pacific Islands): dal 1° luglio 1951 l'amministrazione fiduciaria ONU delle Marianne, Caroline e Marshall passa dalla Marina al Dipartimento degli Interni USA; nel novembre 1952 l'atollo di Enewetak (Marshall) ospita 'Ivy Mike', la prima detonazione termonucleare (bomba H) della storia.",
+          'Alleati',
+          'United States Dept. of the Interior — Trust Territory of the Pacific Islands (TTPI)'
+        );
+      }
+      if (s >= 19) {
+        return makeResult(
+          'USA',
+          'Trust Territory of the Pacific Islands (Amministrazione Fiduciaria ONU/USA — U.S. Navy, 1947–1950)',
+          "1947–1950 (Trust Territory of the Pacific Islands): con la Risoluzione ONU 21 (18 luglio 1947) gli ex possedimenti del Mandato dei Mari del Sud divengono l'unico 'Strategic Trust Territory' ONU affidato agli Stati Uniti (gestione iniziale U.S. Navy; test nucleari Operations Sandstone a Enewetak nel 1948).",
+          'Alleati',
+          'United States Navy — Trust Territory of the Pacific Islands (ONU Ris. 21)'
+        );
+      }
       return makeResult(
         'USA',
         'Isole del Pacifico (Governo Militare Statunitense — Amministrazione Fiduciaria)',
@@ -1441,6 +1527,23 @@ export function resolveJapanProvince(ft: any, s: number): ResolvedTerritory {
     }
     // Tutte le prefetture metropolitane (Naichi): Occupazione Alleata unitaria SCAP (Step 18-28) -> Piena Sovranità del Giappone (Step 29+)
     const basePrefName = meta ? meta.historicalName : rawName;
+    if (s >= 45) {
+      const post1953Name = basePrefName.replace(/^Dai Nippon Teikoku\s*[—-]\s*/i, 'Nihon-koku (Giappone) — ');
+      const isTokyo = fidClean === 'JP13' || (meta && meta.id === 'JP13') || nrm.includes('tokyo');
+      return makeResult(
+        'JAP',
+        isTokyo
+          ? `${post1953Name} (100% Sovranità del Giappone — Restituzione USA delle Isole Ogasawara/Bonin & Iwo Jima a Tokyo il 26 Giu 1968)`
+          : `${post1953Name} (100% Sovranità Nazionale del Giappone — Restituzione delle Isole Ogasawara/Bonin, 26 Giu 1968)`,
+        isTokyo
+          ? "26 Giugno – 31 Dicembre 1968 (100% Giappone — Tokyo & Isole Ogasawara/Bonin): in virtù dell'accordo nippo-statunitense del 5 aprile 1968 (firmato tra il ministro degli Esteri Takeo Miki e l'ambasciatore U. Alexis Johnson), il 26 giugno 1968 gli Stati Uniti restituiscono formalmente al Giappone la sovranità sull'arcipelago delle Ogasawara (Bonin) e sulle Isole dei Vulcani (Iwo Jima), subito reintegrate nella Metropoli di Tokyo; Okinawa e le Ryūkyū restano sotto USCAR."
+          : "31 Dicembre 1968 (100% Giappone — Governo Eisaku Satō): nell'anno del centenario della Restaurazione Meiji il Giappone consolida la sovranità nazionale ottenendo il 26 giugno 1968 dagli Stati Uniti la restituzione delle isole Ogasawara/Bonin e Iwo Jima (Prefettura di Tokyo), mentre prosegue la campagna diplomatica per la restituzione di Okinawa (ancora USCAR 'USA').",
+        'Alleati',
+        isTokyo
+          ? 'Nihon-koku — Tōkyō-to (Reintegrazione Ogasawara / Bonin & Iwo Jima, 26 Giu 1968)'
+          : 'Nihon-koku (Giappone — PM Eisaku Satō · Ritorno Isole Ogasawara 26 Giu 1968)'
+      );
+    }
     if (s >= 30) {
       const post1953Name = basePrefName.replace(/^Dai Nippon Teikoku\s*[—-]\s*/i, 'Nihon-koku (Giappone) — ');
       const isKagoshima = fidClean === 'JP46' || (meta && meta.id === 'JP46') || nrm.includes('kagoshima');
@@ -1555,6 +1658,15 @@ export function resolveJapanProvince(ft: any, s: number): ResolvedTerritory {
 
   // 4. Se trovata nel catalogo canonico, restituisci il risultato coerente
   if (meta) {
+    if (s >= 49 && (meta.id === 'JP47' || meta.id === 'JP_RYUKYU' || meta.id === 'JP_OKINAWA')) {
+      return makeResult(
+        'JAP',
+        'Okinawa / Prefettura di Okinawa (Restituita al Giappone dal 15 Maggio 1972)',
+        "15 Maggio – 31 Dicembre 1972 (100% Sovranità Giapponese): con la fine dell'USCAR il 15 maggio 1972, Okinawa torna al Giappone come prefettura sovrana (con permanenza delle basi USA sotto Trattato di Sicurezza).",
+        'Alleati',
+        'Prefettura di Okinawa — Giappone (Reversione 15 Mag 1972)'
+      );
+    }
     if (s >= 17 && (meta.id === 'JP47' || meta.id === 'JP_RYUKYU' || meta.id === 'JP_OKINAWA')) {
       return makeResult(
         'USA',

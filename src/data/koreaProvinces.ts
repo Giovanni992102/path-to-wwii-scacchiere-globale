@@ -913,6 +913,66 @@ export function resolveKoreaProvince(ft: any, s: number): ResolvedTerritory {
     }
   }
 
+  // STEP 38 (31 Dicembre 1961): Colpo di Stato Militare di Park Chung-hee (16 Maggio 1961 · SCNR)
+  if (s >= 38) {
+    const kid = (meta ? meta.id : fidClean).toUpperCase();
+    const provLabel = meta ? meta.name : (p.NAME_LATN || p.NAME || p.name || fidClean || 'Corea');
+    const isOtherNorth38 =
+      kid === 'KP05_S' ||
+      kid === 'KP06_S' ||
+      kid === 'KP07' ||
+      meta?.cntrCode === 'KP' ||
+      kid.startsWith('KP') ||
+      p.CNTR_CODE === 'KP' ||
+      p.cntrCode === 'KP';
+    if (isOtherNorth38) {
+      return makeResult(
+        'PRK',
+        `${provLabel} (Repubblica Popolare Democratica di Corea — Governo Kim Il-sung, Dicembre 1961)`,
+        "31 Dicembre 1961 (RPDC / Corea del Nord): Kim Il-sung firma nel luglio 1961 i trattati di alleanza militare con URSS e RPC mentre prosegue il Primo Piano Settennale a nord della DMZ.",
+        'Comintern',
+        'Repubblica Popolare Democratica di Corea (Pyongyang · Premier Kim Il-sung · Dic 1961)'
+      );
+    }
+    return makeResult(
+      'ROK',
+      `${provLabel} (Repubblica di Corea — Giunta Militare SCNR del Gen. Park Chung-hee · 16 Maggio 1961)`,
+      "16 Maggio – 31 Dicembre 1961 (Repubblica di Corea — Colpo di Stato del 16 Maggio): il maggior generale Park Chung-hee guida il golpe militare che rovescia la Seconda Repubblica di Chang Myon e istituisce il Consiglio Supremo per la Ricostruzione Nazionale (SCNR) assumendone la presidenza a luglio (mentre Yun Bo-seon resta capo di Stato formale).",
+      'Alleati',
+      'Repubblica di Corea — Consiglio Supremo Ricostruzione Nazionale SCNR (Magg. Gen. Park Chung-hee · 16 Mag 1961)'
+    );
+  }
+
+  // STEP 37 (31 Dicembre 1960): Rivoluzione d'Aprile in Corea del Sud & Seconda Repubblica di Corea
+  if (s >= 37) {
+    const kid = (meta ? meta.id : fidClean).toUpperCase();
+    const provLabel = meta ? meta.name : (p.NAME_LATN || p.NAME || p.name || fidClean || 'Corea');
+    const isOtherNorth38 =
+      kid === 'KP05_S' ||
+      kid === 'KP06_S' ||
+      kid === 'KP07' ||
+      meta?.cntrCode === 'KP' ||
+      kid.startsWith('KP') ||
+      p.CNTR_CODE === 'KP' ||
+      p.cntrCode === 'KP';
+    if (isOtherNorth38) {
+      return makeResult(
+        'PRK',
+        `${provLabel} (Repubblica Popolare Democratica di Corea — Governo Kim Il-sung, Dicembre 1960)`,
+        "31 Dicembre 1960 (RPDC / Corea del Nord): a nord della DMZ di Panmunjom prosegue la ricostruzione economica pianificata sotto la guida di Kim Il-sung (Partito del Lavoro di Corea).",
+        'Comintern',
+        'Repubblica Popolare Democratica di Corea (Pyongyang · Premier Kim Il-sung · Dic 1960)'
+      );
+    }
+    return makeResult(
+      'ROK',
+      `${provLabel} (Seconda Repubblica di Corea — Post Rivoluzione d'Aprile 1960 · PM Chang Myon / Pres. Yun Posun)`,
+      "Aprile – 31 Dicembre 1960 (Repubblica di Corea — Seconda Repubblica): in seguito ai brogli elettorali di marzo e alle massicce proteste studentesche della Rivoluzione d'Aprile (19–26 aprile 1960), il Presidente autoritario Syngman Rhee si dimette il 26 aprile ed esilia alle Hawaii. Ad agosto 1960 nasce la Seconda Repubblica parlamentare con Presidente Yun Posun e Primo Ministro Chang Myon (al 31 dic 1960 la Corea del Sud è un governo civile democratico; il golpe militare di Park Chung-hee avverrà solo il 16 maggio 1961).",
+      'Alleati',
+      'Seconda Repubblica di Corea — Pres. Yun Posun · PM Chang Myon (Post Rivoluzione d\'Aprile 1960)'
+    );
+  }
+
   // STEP 30 (31 Dicembre 1953): Armistizio di Panmunjom (27 Luglio 1953) & Zona Demilitarizzata (DMZ) di 4 km Permanente
   if (s >= 30) {
     const kid = (meta ? meta.id : fidClean).toUpperCase();
@@ -1462,6 +1522,32 @@ export function resolveKoreaProvince(ft: any, s: number): ResolvedTerritory {
       'Alleati',
       'Repubblica di Corea — Daehan Minguk (Governo Provvisorio a Daejeon · Supporto ONU/USA)'
     );
+  }
+
+  // STEP 49+ (31 Dicembre 1972): Costituzione Yushin in Corea del Sud (17 Ott / 27 Dic) & Costituzione Socialista RPDC (27 Dic 1972)
+  if (s >= 49) {
+    const isNorth38 =
+      fidClean === 'KR41_N' ||
+      fidClean === 'KR42_N' ||
+      ((meta?.cntrCode === 'KP' || fidClean.startsWith('KP') || fidClean.includes('KP') || p.CNTR_CODE === 'KP' || p.cntrCode === 'KP') && fidClean !== 'KP05_S' && fidClean !== 'KP06_S');
+
+    if (isNorth38) {
+      return makeResult(
+        'PRK',
+        `${meta ? meta.name : (p.NAME_LATN || p.NAME || p.name || 'Corea del Nord')} (RPDC — Costituzione Socialista & Pres. Kim Il-sung 27 Dic 1972)`,
+        "27 Dicembre 1972 (Corea del Nord — Costituzione Juche del 1972): dopo lo storico Comunicato Congiunto Nord–Sud del 4 luglio, il 27 dicembre 1972 l'Assemblea Suprema Popolare adotta la nuova Costituzione Socialista della RPDC che istituisce la Presidenza dello Stato assunta da Kim Il-sung e sancisce ufficialmente Pyongyang come capitale costituzionale (sostituendo Seul).",
+        'Comintern',
+        'Repubblica Popolare Democratica di Corea — Presidente Kim Il-sung (Costituzione 27 Dic 1972 · Capitale Pyongyang)'
+      );
+    } else {
+      return makeResult(
+        'ROK',
+        `${meta ? meta.name : (p.NAME_LATN || p.NAME || p.name || 'Corea del Sud')} (Quarta Repubblica — Legge Marziale & Costituzione Yushin Ott–Dic 1972)`,
+        "17 Ottobre / 27 Dicembre 1972 (Corea del Sud — Regime Yushin di Park Chung-hee): il 17 ottobre 1972 il Presidente Park Chung-hee proclama la legge marziale di emergenza, scioglie l'Assemblea Nazionale e sospende la Costituzione; dopo il referendum del 21 novembre, il 27 dicembre 1972 entra in vigore la Costituzione Yushin (Quarta Repubblica) che conferisce pieni poteri autocratici a vita al Presidente.",
+        'Alleati',
+        'Repubblica di Corea — Quarta Repubblica Yushin (Presidente Park Chung-hee · Legge Marziale 17 Ott / Costituzione 27 Dic 1972)'
+      );
+    }
   }
 
   // STEP 22+ (31 Dicembre 1948): Proclamazione delle due Repubbliche Sovrane Coreane (ROK 15 Ago 1948 · RPDC 9 Set 1948)

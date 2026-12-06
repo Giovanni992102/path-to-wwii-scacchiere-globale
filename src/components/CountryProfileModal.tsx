@@ -23,6 +23,7 @@ import {
 import { StatsStep } from '../types';
 import { STEPS } from '../data/historySteps';
 import { FACTION_COLORS } from '../data/owners';
+import { renderRichHistoricalText, stripHistoricalMarkdown } from '../utils/formatHistoricalText';
 import { CountryFlag, getSecondaryCoFlag } from '../data/historicalFlags';
 import { FlagLightboxModal } from './FlagLightboxModal';
 import { buildCountryProfile, CountryProfileData } from '../data/countryInsights';
@@ -344,13 +345,13 @@ export const CountryProfileModal: React.FC<CountryProfileModalProps> = ({
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <h2 className="font-oswald text-xl sm:text-2xl font-bold text-[#f4ebd0] tracking-[0.6px] leading-tight">
-                    {profile.officialName}
+                    {renderRichHistoricalText(profile.officialName)}
                   </h2>
                 </div>
                 {profile.meta.shortName && (
                   <div className="text-[11px] font-mono-tech text-[#8b9298] mt-0.5">
                     Entità canonica: <span className="text-[#cfd3d6]">{profile.meta.shortName}</span> · Situazione al{' '}
-                    <span className="text-[#e8c979]">{stepInfo.d}</span> ({stepInfo.t})
+                    <span className="text-[#e8c979]">{stepInfo.d}</span> ({stripHistoricalMarkdown(stepInfo.t)})
                   </div>
                 )}
               </div>
@@ -381,7 +382,7 @@ export const CountryProfileModal: React.FC<CountryProfileModalProps> = ({
                   <User className="h-3.5 w-3.5 text-[#c9a557] flex-none mt-0.5" />
                   <span className="leading-snug">
                     <b className="text-[#8b9298] font-normal mr-1">Governo/Leadership:</b>
-                    {profile.meta.leader || 'Amministrazione ordinaria d’epoca'}
+                    {profile.meta.leader ? stripHistoricalMarkdown(profile.meta.leader) : 'Amministrazione ordinaria d’epoca'}
                   </span>
                 </div>
                 <div className="flex items-start gap-1.5 text-[#cfd3d6] min-w-0">
@@ -568,7 +569,7 @@ export const CountryProfileModal: React.FC<CountryProfileModalProps> = ({
                     </dd>
 
                     <dt className="text-[#8b9298] font-mono-tech text-[10.5px]">Leadership:</dt>
-                    <dd className="text-[#cfd3d6]">{profile.meta.leader || '—'}</dd>
+                    <dd className="text-[#cfd3d6]">{profile.meta.leader ? stripHistoricalMarkdown(profile.meta.leader) : '—'}</dd>
 
                     <dt className="text-[#8b9298] font-mono-tech text-[10.5px]">Capitale:</dt>
                     <dd className="text-[#cfd3d6]">
@@ -636,7 +637,7 @@ export const CountryProfileModal: React.FC<CountryProfileModalProps> = ({
                         </span>
                       </div>
                       <p className="text-[#c8b98a] italic leading-snug">
-                        {profile.flagMeta.historical_rationale}
+                        {renderRichHistoricalText(profile.flagMeta.historical_rationale)}
                       </p>
                       <div className="text-[10px] font-mono-tech text-[#8b9298] pt-1 border-t border-[#3a3420]/50 flex flex-wrap items-center justify-between gap-2">
                         <span>
@@ -672,7 +673,7 @@ export const CountryProfileModal: React.FC<CountryProfileModalProps> = ({
                           onOpenOrg(org.id);
                         }}
                         className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-[#473c22] bg-black/50 hover:bg-[#c9a557]/20 hover:border-[#c9a557] text-[#f0e6c8] transition-colors rounded-[2px]"
-                        title={`${org.officialName} — ${state.phaseTitle}`}
+                        title={stripHistoricalMarkdown(`${org.officialName} — ${state.phaseTitle}`)}
                       >
                         <span
                           className="w-2 h-2 rounded-full flex-none"
@@ -680,7 +681,7 @@ export const CountryProfileModal: React.FC<CountryProfileModalProps> = ({
                         />
                         <span className="font-oswald font-bold text-[11.5px]">{org.acronym}</span>
                         <span className="text-[10px] text-[#8b9298] font-mono-tech">· {role}</span>
-                        <span className="text-[9.5px] text-[#c9a557]">({state.statusLabel})</span>
+                        <span className="text-[9.5px] text-[#c9a557]">({stripHistoricalMarkdown(state.statusLabel)})</span>
                       </button>
                     ))}
                   </div>
@@ -701,7 +702,7 @@ export const CountryProfileModal: React.FC<CountryProfileModalProps> = ({
                         className="border border-[#5a2826] bg-black/40 p-2 space-y-0.5 text-[11px]"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-semibold text-[#e8c979]">{b.name}</span>
+                          <span className="font-semibold text-[#e8c979]">{renderRichHistoricalText(b.name)}</span>
                           {onZoomToCoords && (
                             <button
                               onClick={() => {
@@ -716,7 +717,7 @@ export const CountryProfileModal: React.FC<CountryProfileModalProps> = ({
                           )}
                         </div>
                         <div className="text-[10px] text-[#8b9298] font-mono-tech">{b.historicalDate}</div>
-                        <div className="text-[#cfd3d6] leading-snug">{b.result}</div>
+                        <div className="text-[#cfd3d6] leading-snug">{renderRichHistoricalText(b.result)}</div>
                       </div>
                     ))}
                   </div>
@@ -1000,7 +1001,7 @@ export const CountryProfileModal: React.FC<CountryProfileModalProps> = ({
                         </span>
                         <div className="min-w-0 flex-1">
                           <div className="text-[11.5px] font-semibold text-[#f0e6c8] truncate">
-                            {tr.label}
+                            {stripHistoricalMarkdown(tr.label)}
                           </div>
                           <div className="text-[10px] font-mono-tech text-[#8b9298] flex flex-wrap gap-2">
                             <span className="text-[#c9a557]">{tr.reason}</span>

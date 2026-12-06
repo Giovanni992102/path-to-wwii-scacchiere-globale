@@ -410,6 +410,15 @@ export function resolveAEFProvince(
   const cntrCode = String(props?.CNTR_CODE || props?.shapeISO || '').toUpperCase().trim();
   const provName = rawName || props?.shapeName || props?.NAME || props?.HISTORICAL_NAME || '';
 
+  if (
+    cleanId === 'UK_NORTHERN_CAMEROONS' ||
+    cleanId === 'UK_SOUTHERN_CAMEROONS' ||
+    cntrCode === 'CM_UK' ||
+    props?.REGION_KIND === 'BRITISH_CAMEROONS'
+  ) {
+    return null;
+  }
+
   let meta: AEFProvinceInfo | undefined =
     AEF_PROVINCES_META[cleanId] ||
     AEF_PROVINCES_META[cntrCode] ||
@@ -447,6 +456,183 @@ export function resolveAEFProvince(
     (provName.includes('(France)') || provName.includes('Vichy') || props?.SUBJECTO === 'Vichy');
 
   const ctx = { rawName: provName, isVichyGabon };
+  if (s >= 49 && meta.id === 'AEF_CM') {
+    return makeResult(
+      'CMR',
+      'Repubblica Unita del Camerun (Stato Unitario — Referendum 20 Mag / 2 Giu 1972 · Pres. Ahmadou Ahidjo)',
+      "20 Maggio / 2 Giugno – 31 Dicembre 1972 (Repubblica Unita del Camerun — Abolizione del Sistema Federale): a seguito del referendum costituzionale del 20 maggio 1972, il 2 giugno il Presidente Ahmadou Ahidjo abolisce la struttura federale tra Camerun Orientale francofono e Camerun Occidentale anglofono, istituendo lo Stato unitario della Repubblica Unita del Camerun (République unie du Cameroun · capitale Yaoundé).",
+      'Neutrale',
+      'République Unie du Cameroun — Presidente Ahmadou Ahidjo (Yaoundé · Stato Unitario dal 2 Giu 1972)'
+    );
+  }
+  if (s >= 37) {
+    if (meta.id === 'AEF_CM') {
+      return makeResult(
+        'CMR',
+        'Repubblica del Camerun (Indipendenza 1° Gennaio 1960 · Pres. Ahmadou Ahidjo · Guerriglia UPC)',
+        "1° Gennaio – 31 Dicembre 1960 (Repubblica del Camerun Sovrana): cessa l'Amministrazione Fiduciaria ONU della Francia sull'ex Camerun Francese (il Camerun Britannico rimane separato sotto il Regno Unito fino al plebiscito dell'11–12 febbraio 1961). Sotto il Presidente Ahmadou Ahidjo (eletto il 5 maggio; ONU 20 settembre 1960), l'esercito e truppe francesi combattono la guerriglia dell'UPC nel Paese Bamiléké (Ouakam/Ouest/Littoral) mentre Félix-Roland Moumié viene assassinato a Ginevra (novembre 1960). Sventola il tricolore verde-rosso-giallo senza stelle (CMR_1957).",
+        'Neutrale',
+        'République du Cameroun — Presidente Ahmadou Ahidjo · Bandiera Senza Stelle CMR_1957 (Yaoundé)'
+      );
+    }
+    if (meta.id === 'AEF_TD') {
+      return makeResult(
+        'TCD',
+        'Repubblica del Ciad (Indipendenza 11 Agosto 1960 · Pres. François Tombalbaye — Fort-Lamy)',
+        "11 Agosto – 31 Dicembre 1960 (Repubblica del Ciad Sovrana): l'11 agosto 1960 il Ciad conquista la piena indipendenza dalla Francia sotto il Presidente François Tombalbaye (capitale Fort-Lamy) ed è ammesso all'ONU il 20 settembre 1960 (tricolore TCD_1959).",
+        'Neutrale',
+        'République du Tchad — Presidente François Tombalbaye (Fort-Lamy · Indipendenza 11 Ago 1960)'
+      );
+    }
+    if (meta.id === 'AEF_CF') {
+      if (s >= 43) {
+        return makeResult(
+          'CAF',
+          'Repubblica Centrafricana (Consolidamento Regime Militare di Jean-Bédel Bokassa · dal 1° Gennaio 1966)',
+          "1° Gennaio – 31 Dicembre 1966 (Repubblica Centrafricana — Regime Bokassa): completato il golpe di San Silvestro contro David Dacko, il Col. (poi Gen.) Jean-Bédel Bokassa consolida la dittatura militare a Bangui sciogliendo l'Assemblea Nazionale e governando tramite decreti costituzionali.",
+          'Neutrale',
+          'République Centrafricaine — Pres. Col. Jean-Bédel Bokassa (Bangui · Regime Militare dal 1° Gen 1966)'
+        );
+      }
+      if (s >= 42) {
+        return makeResult(
+          'CAF',
+          'Repubblica Centrafricana (Colpo di Stato di San Silvestro · Col. Jean-Bédel Bokassa, 31 Dicembre 1965)',
+          "31 Dicembre 1965 (Colpo di Stato di San Silvestro — Bangui): nella notte tra il 31 dicembre 1965 e il 1° gennaio 1966 il Capo di Stato Maggiore dell'esercito Col. Jean-Bédel Bokassa rovescia il Presidente David Dacko, abolisce la Costituzione e instaura il regime militare nella Repubblica Centrafricana (`CAF`).",
+          'Neutrale',
+          'République Centrafricaine — Col. Jean-Bédel Bokassa (Bangui · Golpe 31 Dic 1965)'
+        );
+      }
+      return makeResult(
+        'CAF',
+        'Repubblica Centrafricana (Indipendenza 13 Agosto 1960 · Pres. David Dacko — Bangui)',
+        "13 Agosto – 31 Dicembre 1960 (Repubblica Centrafricana Sovrana): il 13 agosto 1960 nasce lo Stato sovrano della Repubblica Centrafricana sotto il Presidente David Dacko (erede di Barthélemy Boganda; ONU 20 settembre 1960; bandiera CAF_1958).",
+        'Neutrale',
+        'République Centrafricaine — Presidente David Dacko (Bangui · Indipendenza 13 Ago 1960)'
+      );
+    }
+    if (meta.id === 'AEF_CG') {
+      if (s >= 47) {
+        return makeResult(
+          'COG',
+          'Repubblica Popolare del Congo (Congo-Brazzaville — Costituzione Socialista & Bandiera Rossa COG_1970, 2 Gen 1970)',
+          "2 Gennaio – 31 Dicembre 1970 (Repubblica Popolare del Congo): entrata in vigore la prima costituzione marxista-leninista d'Africa sotto il Presidente Cap. Marien Ngouabi (Partito Congolese del Lavoro), il 2 gennaio 1970 il Congo-Brazzaville adotta ufficialmente la bandiera rossa socialista con stella d'oro, martello e zappa (`COG_1970`).",
+          'Comintern',
+          'République Populaire du Congo — Pres. Marien Ngouabi (Brazzaville · Bandiera COG_1970 2 Gen 1970)'
+        );
+      }
+      if (s >= 46) {
+        return makeResult(
+          'COG',
+          'Repubblica Popolare del Congo (Congo-Brazzaville — Proclamata 31 Dic 1969 · Marien Ngouabi · Bandiera COG_1958)',
+          "31 Dicembre 1969 (Congo-Brazzaville): al congresso del Partito Congolese del Lavoro il 31 dicembre 1969 il Cap. Marien Ngouabi proclama la Repubblica Popolare del Congo, primo Stato marxista-leninista d'Africa. La nuova bandiera rossa con falce/zappa e stella d'oro entrerà in vigore solo il 1°–2 gennaio 1970: al 31 dicembre 1969 resta ancora attiva l'insegna tricolore diagonale `COG_1958`.",
+          'Comintern',
+          'République Populaire du Congo (Proclamata 31 Dic 1969 · Pres. Marien Ngouabi · COG_1958 fino a Gen 1970)'
+        );
+      }
+      if (s >= 45) {
+        return makeResult(
+          'COG',
+          'Repubblica del Congo (Congo-Brazzaville — Golpe CNR Cap. Marien Ngouabi, 31 Dic 1968)',
+          "31 Dicembre 1968 (Repubblica del Congo-Brazzaville): dopo le dimissioni di Alphonse Massamba-Débat nell'agosto-settembre e il movimento rivoluzionario guidato dal Consiglio Nazionale della Rivoluzione, il 31 dicembre 1968 il Cap. Marien Ngouabi assume formalmente la carica di Capo di Stato a Brazzaville (prima della proclamazione della Repubblica Popolare del Congo nel dic 1969).",
+          'Neutrale',
+          'République du Congo (Brazzaville) — Pres. Cap. Marien Ngouabi · CNR (31 Dic 1968)'
+        );
+      }
+      return makeResult(
+        'COG',
+        'Repubblica del Congo (Congo-Brazzaville · Indipendenza 15 Agosto 1960 · Pres. Fulbert Youlou)',
+        "15 Agosto – 31 Dicembre 1960 (Repubblica del Congo-Brazzaville Sovrana): il 15 agosto 1960 l'ex Medio Congo ottiene la piena indipendenza dalla Francia sotto il Presidente Abbé Fulbert Youlou (ONU 20 settembre 1960; tricolore diagonale COG_1958).",
+        'Neutrale',
+        'République du Congo (Brazzaville) — Presidente Abbé Fulbert Youlou (Indipendenza 15 Ago 1960)'
+      );
+    }
+    if (meta.id === 'AEF_GA') {
+      return makeResult(
+        'GAB',
+        "Repubblica Gabonese (Indipendenza 17 Agosto 1960 · Pres. Léon M'ba · Bandiera Senza Cantone GAB_1960)",
+        "17 Agosto – 31 Dicembre 1960 (Repubblica Gabonese Sovrana): il 9 agosto 1960 viene eliminato il cantone francese adottando il nuovo tricolore orizzontale verde-giallo-blu a bande uguali (GAB_1960), seguito il 17 agosto dalla piena indipendenza dalla Francia sotto Léon M'ba (ONU 20 settembre 1960).",
+        'Neutrale',
+        "République Gabonaise — Presidente Léon M'ba (Libreville · Bandiera GAB_1960 · Indipendenza 17 Ago 1960)"
+      );
+    }
+  }
+  if (s >= 36) {
+    if (meta.id === 'AEF_CM') {
+      return makeResult(
+        'FRA',
+        'Stato Autonomo del Camerun (Tutelle ONU · Vigilia Indipendenza 1° Gennaio 1960 & Guerriglia UPC Bamiléké/Bassa · PM Ahmadou Ahidjo)',
+        "1° Gennaio – 31 Dicembre 1959 (Camerun Francese — Ultimo Giorno Prima dell'Indipendenza): dal 1° gennaio 1959 gode di piena autonomia interna come Stato sotto tutela ONU guidato dal Primo Ministro Ahmadou Ahidjo; al 31 dicembre 1959 vive le ultime ore sotto tutela francese alla vigilia immediata dell'indipendenza fissata per la mezzanotte del 1° gennaio 1960, mentre prosegue la guerriglia nazionalista dell'UPC nelle regioni Bamiléké e Bassa (Littoral, Ouest).",
+        'Alleati',
+        'État du Cameroun (Tutelle ONU / Comunità Francese · PM Ahmadou Ahidjo · Indipendenza 1° Gen 1960 · Guerriglia UPC)'
+      );
+    }
+    if (meta.id === 'AEF_GA') {
+      return makeResult(
+        'FRA',
+        "Repubblica Gabonese (Comunità Francese · Bandiera Orizzontale con Cantone Francese del 29 Giu 1959 · PM Léon M'ba)",
+        "29 Giugno – 31 Dicembre 1959 (Comunità Francese): la Repubblica Gabonese adotta il 29 giugno 1959 il tricolore orizzontale verde–giallo stretto–blu con il Tricolore Francese nel cantone (`GAB_1959`, rimosso solo il 9 agosto 1960), restando Repubblica autonoma nella Comunità Francese sotto Léon M'ba fino al 17 agosto 1960.",
+        'Alleati',
+        "Communauté française — République Gabonaise (PM Léon M'ba · Bandiera GAB_1959 con Cantone Francese · Indip. solo Ago 1960)"
+      );
+    }
+    if (meta.id === 'AEF_TD') {
+      return makeResult(
+        'FRA',
+        'Repubblica del Ciad (Comunità Francese · Bandiera Blu-Giallo-Rosso del 6 Novembre 1959 · PM François Tombalbaye)',
+        "6 Novembre – 31 Dicembre 1959 (Comunità Francese): la Repubblica autonoma del Ciad (PM François Tombalbaye dal giugno 1959, Fort-Lamy) adotta il 6 novembre 1959 il tricolore verticale blu-giallo-rosso (`TCD_1959`), restando membro della Comunità Francese fino all'11 agosto 1960.",
+        'Alleati',
+        'Communauté française — République du Tchad (PM François Tombalbaye · Bandiera TCD_1959 · Indip. solo Ago 1960)'
+      );
+    }
+  }
+  if (s >= 35) {
+    if (meta.id === 'AEF_CM') {
+      return makeResult(
+        'FRA',
+        "Stato sotto Tutela del Camerun (État sous Tutelle du Cameroun — Tutelle ONU · PM Ahmadou Ahidjo, 18 Feb 1958)",
+        "18 Febbraio – 31 Dicembre 1958 (Cameroun Fiduciario ONU): insediato Ahmadou Ahidjo quale Primo Ministro del governo autonomo interno (18 febbraio 1958), prosegue la lotta contro l'insurrezione nazionalista dell'UPC (uccisione di Ruben Um Nyobè il 13 settembre 1958) lungo il cammino verso l'indipendenza del 1960.",
+        'Alleati',
+        'État sous Tutelle du Cameroun (Tutelle ONU / Quinta Repubblica Francese — PM Ahmadou Ahidjo · Yaoundé)'
+      );
+    }
+    if (meta.id === 'AEF_CF') {
+      return makeResult(
+        'FRA',
+        'Repubblica Centrafricana (République Centrafricaine — Stato Autonomo della Comunità Francese, 1° Dicembre 1958 · Barthélemy Boganda)',
+        "1° – 31 Dicembre 1958: l'ex Ubangi-Shari proclama il 1° dicembre 1958 la République Centrafricaine quale Repubblica autonoma nella Comunità Francese sotto la leadership di Barthélemy Boganda, adottando ufficialmente il 1° dicembre 1958 la bandiera nazionale a bande blu-bianco-verde-giallo attraversata dal palo rosso.",
+        'Alleati',
+        'Communauté française — République Centrafricaine (Pres. del Consiglio Barthélemy Boganda · Bangui)'
+      );
+    }
+    if (meta.id === 'AEF_CG') {
+      return makeResult(
+        'FRA',
+        'Repubblica del Congo (République du Congo — Stato Autonomo della Comunità Francese, 28 Novembre 1958 · Fulbert Youlou)',
+        "28 Novembre – 31 Dicembre 1958: l'ex Medio Congo proclama il 28 novembre 1958 la République du Congo quale Stato autonomo della Comunità Francese sotto il PM Fulbert Youlou (con capitale trasferita da Pointe-Noire a Brazzaville), issando il tricolore diagonale panafricano verde-giallo-rosso adottato il 18 agosto 1958.",
+        'Alleati',
+        'Communauté française — République du Congo (PM Abbé Fulbert Youlou · Brazzaville · 28 Nov 1958)'
+      );
+    }
+    if (meta.id === 'AEF_TD') {
+      return makeResult(
+        'FRA',
+        'Repubblica del Ciad (République du Tchad — Stato Autonomo della Comunità Francese, 28 Novembre 1958 · Fort-Lamy)',
+        '28 Novembre – 31 Dicembre 1958: dopo il sì referendario della Quinta Repubblica, il 28 novembre 1958 è proclamata la République du Tchad quale Repubblica autonoma membro della Comunità Francese (Gabriel Lisette · Fort-Lamy; la bandiera ciadiana sarà adottata solo nel 1959).',
+        'Alleati',
+        'Communauté française — République du Tchad (Gabriel Lisette · Fort-Lamy · 28 Nov 1958)'
+      );
+    }
+    if (meta.id === 'AEF_GA') {
+      return makeResult(
+        'FRA',
+        'Repubblica Gabonese (République Gabonaise — Stato Autonomo della Comunità Francese, 28 Novembre 1958 · Léon M\'ba)',
+        "28 Novembre – 31 Dicembre 1958: dopo il 'Sì' plebiscitario alla Quinta Repubblica, il 28 novembre 1958 è proclamata a Libreville la République Gabonaise quale Repubblica autonoma nella Comunità Francese sotto Léon M'ba (la bandiera gabonese sarà adottata solo nel 1959).",
+        'Alleati',
+        "Communauté française — République Gabonaise (PM Léon M'ba · Libreville · 28 Nov 1958)"
+      );
+    }
+  }
   if (s >= 19) {
     if (meta.id === 'AEF_CM') {
       return makeResult(
@@ -467,10 +653,26 @@ export function resolveAEFProvince(
   }
   const sov = meta.getSovereign(s, ctx);
   const fac = meta.getFaction(s, ctx);
-  const histName = isVichyGabon ? 'Colonie du Gabon (Vichy — Libreville)' : meta.getHistoricalName(s);
-  const adm = isVichyGabon ? 'Gouverneur Georges Masson (Régime de Vichy — Libreville)' : meta.getAdminTitle(s);
+  const histName = isVichyGabon
+    ? 'Colonie du Gabon (Vichy — Libreville)'
+    : s >= 14
+    ? `${meta.name} (AEF — GPRF)`
+    : s >= 12
+    ? `${meta.name} (AEF — CFLN Unificato)`
+    : meta.getHistoricalName(s);
+  const adm = isVichyGabon
+    ? 'Gouverneur Georges Masson (Régime de Vichy — Libreville)'
+    : s >= 14
+    ? `Gouvernement Provisoire de la République Française (GPRF) — ${meta.id === 'AEF_CM' ? 'Cameroun Français' : "Gouvernement Général de l'AEF"}`
+    : s >= 12
+    ? `Comité Français de Libération Nationale (CFLN) — ${meta.id === 'AEF_CM' ? 'Cameroun Français' : "Gouvernement Général de l'AEF"}`
+    : meta.getAdminTitle(s);
   const note = isVichyGabon
     ? "Il governatore Georges Masson rifiuta il ralliement all'AEF e mantiene il Gabon fedele al regime di Vichy fino alla campagna militare condotta da Leclerc e Koenig."
+    : s >= 14
+    ? `${meta.getNote(s)} Dal 1944-1945 il territorio partecipa al Governo Provvisorio della Repubblica Francese (GPRF) sotto Charles de Gaulle.`
+    : s >= 12
+    ? `${meta.getNote(s)} Dal 3 giugno 1943 l'AEF e il Camerun confluiscono insieme al Nordafrica e all'AOF nell'autorità unitaria del Comitato Francese di Liberazione Nazionale (CFLN) ad Algeri.`
     : meta.getNote(s);
 
   return makeResult(sov, histName, note, fac, adm);

@@ -1,10 +1,10 @@
 @echo off
 chcp 65001 >nul
-title Ricompilazione e Avvio - PATH TO WWII
+title Ricompilazione e Avvio - SCACCHIERE GLOBALE
 cd /d "%~dp0"
 
 echo ========================================================
-echo   RICOMPILAZIONE APPLICAZIONE - PATH TO WWII
+echo   RICOMPILAZIONE APPLICAZIONE - SCACCHIERE GLOBALE
 echo ========================================================
 echo.
 
@@ -23,11 +23,10 @@ if %errorlevel% neq 0 (
 )
 
 echo [INFO] Arresto di eventuali server attivi sulla porta 3000...
-for /f "tokens=5" %%a in ('netstat -aon ^| findstr /R /C:":3000 .*LISTENING"') do (
-    taskkill /F /PID %%a >nul 2>&1
-)
+powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }"
 
 echo [INFO] Compilazione in corso con Vite (generazione nuovo dist/)...
+set "NODE_OPTIONS=--max-old-space-size=4096"
 call node node_modules\vite\bin\vite.js build
 
 if %errorlevel% neq 0 (
