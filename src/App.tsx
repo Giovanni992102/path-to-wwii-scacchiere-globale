@@ -14812,14 +14812,15 @@ export default function App() {
       },
 
       {
-        name: '136. Etiopia ADM1 (12 Divisioni da et.json — Topologia Watertight & Approfondimento Storico-Militare Steps 0-22)',
+        name: '136. Etiopia ADM1 (14 Divisioni da et.json con Salienti Guerra 1936 — Topologia Watertight & Steps 0-22)',
         run: () => {
           const fail = (tag: string) => { console.error('[TEST 136 FAIL]', tag); return false; };
-          const ethIds = ['ETAA', 'ETAF', 'ETAM', 'ETBE', 'ETDD', 'ETGA', 'ETHA', 'ETOR', 'ETSI', 'ETSN', 'ETSO', 'ETTI'];
+          const ethIds = ['ETAA', 'ETAF', 'ETAM', 'ETBE', 'ETDD', 'ETGA', 'ETHA', 'ETOR', 'ETSI', 'ETSN', 'ETSO', 'ETSO_SOUTH_IT', 'ETTI', 'ETTI_NORTH_IT'];
+          const itaStep0 = new Set(['ETTI_NORTH_IT', 'ETSO_SOUTH_IT']);
           const redoubtsStep8 = new Set(['ETAM', 'ETSN', 'ETSI']);
           if (loadedProvs && loadedProvs.length > 0) {
             const ethProvs = loadedProvs.filter((f: any) => f?.properties?.REGION_KIND === 'ETHIOPIA_PROVINCE');
-            if (ethProvs.length !== 12) return fail(`loaded_eth_count_${ethProvs.length}`);
+            if (ethProvs.length !== 14) return fail(`loaded_eth_count_${ethProvs.length}`);
             const totalArea = ethProvs.reduce((acc: number, f: any) => acc + Number(f?.properties?.area_deg2 || 0), 0);
             if (Math.abs(totalArea - 92.996363) > 0.01) return fail(`eth_total_area_${totalArea}`);
           }
@@ -14841,7 +14842,9 @@ export default function App() {
             const r19 = resolveFeature(ft, 19);
             const r21 = resolveFeature(ft, 21);
             const r22 = resolveFeature(ft, 22);
-            if (r0.o !== 'ETH' || r0.fac !== 'Neutrale') return fail(`eth_${id}_s0`);
+            const exp0 = itaStep0.has(id) ? 'ITA' : 'ETH';
+            const expFac0 = itaStep0.has(id) ? 'Asse' : 'Neutrale';
+            if (r0.o !== exp0 || r0.fac !== expFac0) return fail(`eth_${id}_s0_${r0.o}`);
             if (r1.o !== 'ITA' || r1.fac !== 'Asse') return fail(`eth_${id}_s1`);
             if (r3.o !== 'ITA' || r3.fac !== 'Asse') return fail(`eth_${id}_s3`);
             if (r6.o !== 'ITA' || r6.fac !== 'Asse') return fail(`eth_${id}_s6`);
@@ -25077,6 +25080,101 @@ export default function App() {
             resolveHistoricalTruth(dubai, 50).o !== 'ARE'
           ) {
             return fail('trucial_dubai_48_49_50_mismatch');
+          }
+
+          return true;
+        },
+      },
+      {
+        name: "216. Guerra d'Etiopia (GEN 1936 — Step 0): Salienti ETTI_NORTH_IT & ETSO_SOUTH_IT, Fronti Nord/Sud, Tembien/Ganale Doria, Macallè & Harar",
+        run: () => {
+          const fail = (msg: string) => {
+            console.error('[Self-Test #216 FAIL]', msg);
+            return false;
+          };
+          const allFeats = [...loadedProvs, ...loadedHbs];
+          const findF = (id: string) =>
+            allFeats.find(
+              (f) =>
+                String(f.id || f.properties?.NUTS_ID || f.properties?.id || '').toUpperCase() === id.toUpperCase()
+            );
+
+          const ettiN = findF('ETTI_NORTH_IT');
+          const ettiS = findF('ETTI');
+          const etsoS = findF('ETSO_SOUTH_IT');
+          const etsoN = findF('ETSO');
+          if (!ettiN || !ettiS || !etsoS || !etsoN) {
+            return fail(`missing_eth_split_${!!ettiN}_${!!ettiS}_${!!etsoS}_${!!etsoN}`);
+          }
+
+          if (
+            resolveHistoricalTruth(ettiN, 0).o !== 'ITA' ||
+            !/Macallè|Adua/i.test(resolveHistoricalTruth(ettiN, 0).name) ||
+            resolveHistoricalTruth(ettiS, 0).o !== 'ETH' ||
+            !/Tembien|Mai Ceu|Amba Aradam/i.test(resolveHistoricalTruth(ettiS, 0).name) ||
+            resolveHistoricalTruth(etsoS, 0).o !== 'ITA' ||
+            !/Gorrahei|Ual-Ual/i.test(resolveHistoricalTruth(etsoS, 0).name) ||
+            resolveHistoricalTruth(etsoN, 0).o !== 'ETH' ||
+            !/Gabredarre|Giggiga/i.test(resolveHistoricalTruth(etsoN, 0).name)
+          ) {
+            return fail('eth_step0_split_mismatch');
+          }
+
+          // Convergence into AOI (Steps 1..7 -> ITA) and restored Empire (Step 8+ & 50 -> ETH)
+          if (
+            resolveHistoricalTruth(ettiN, 1).o !== 'ITA' ||
+            resolveHistoricalTruth(ettiN, 8).o !== 'ETH' ||
+            resolveHistoricalTruth(ettiN, 50).o !== 'ETH' ||
+            resolveHistoricalTruth(etsoS, 1).o !== 'ITA' ||
+            resolveHistoricalTruth(etsoS, 8).o !== 'ETH' ||
+            resolveHistoricalTruth(etsoS, 50).o !== 'ETH'
+          ) {
+            return fail('eth_split_convergence_mismatch');
+          }
+
+          // Frontlines active at Step 0 only (inactive at Step 1)
+          const forts0 = HISTORICAL_FORTIFICATION_LINES.filter((f) => f.activeSteps.includes(0)).map((f) => f.id);
+          const forts1 = HISTORICAL_FORTIFICATION_LINES.filter((f) => f.activeSteps.includes(1)).map((f) => f.id);
+          if (
+            !forts0.includes('etiopia_guerra_fronte_nord_1936') ||
+            !forts0.includes('etiopia_guerra_fronte_sud_1936') ||
+            forts1.includes('etiopia_guerra_fronte_nord_1936') ||
+            forts1.includes('etiopia_guerra_fronte_sud_1936')
+          ) {
+            return fail('eth_forts_step0_mismatch');
+          }
+
+          // Battles at Step 0
+          const bat0Ids = new Set(HISTORICAL_BATTLES.filter((b) => b.step === 0).map((b) => b.id));
+          if (
+            !bat0Ids.has('prima_battaglia_tembien_1936') ||
+            !bat0Ids.has('battaglia_ganale_doria_neghelli_1936') ||
+            !bat0Ids.has('maychew_1936')
+          ) {
+            return fail('eth_battles_step0_missing');
+          }
+
+          // Cities Mekelle & Harar + Flags
+          const cMekelle = HISTORICAL_CITIES.find((c) => c.id === 'mekelle');
+          const cHarar = HISTORICAL_CITIES.find((c) => c.id === 'harar');
+          if (
+            !cMekelle ||
+            !cHarar ||
+            getCityOwner(cMekelle, 0) !== 'ITA' ||
+            getCityOwner(cMekelle, 8) !== 'ETH' ||
+            getCityOwner(cHarar, 0) !== 'ETH' ||
+            getCityOwner(cHarar, 1) !== 'ITA' ||
+            getCityOwner(cHarar, 8) !== 'ETH'
+          ) {
+            return fail('eth_cities_mekelle_harar_mismatch');
+          }
+
+          if (
+            resolveHistoricalFlag('ETH', 0)?.entity_id !== 'ETH' ||
+            resolveHistoricalFlag('ITA', 0)?.entity_id !== 'ITA_MONARCHY' ||
+            resolveHistoricalFlag('ETH', 50)?.entity_id !== 'ETH'
+          ) {
+            return fail('eth_flags_0_50_mismatch');
           }
 
           return true;

@@ -343,6 +343,8 @@ export const HISTORICAL_CITIES: HistoricalCity[] = [
   { id: 'gondar', name: 'Gondar', coords: [37.47, 12.60], isCapital: false, ownerKey: 'ETH', owners: { default: 'ETH', step1: 'ITA', step9: 'ETH', step19: 'ETH' }, historicalNames: { default: 'ጎንደር - Gondar (Capitale Storica del Begemder)', step1: 'Gondar (Capoluogo del Governatorato dell\'Amara — AOI)', step8: 'Gondar (Ultimo Ridotto dell\'AOI Assediato — Gen. Guglielmo Nasi)', step9: 'ጎንደር - Gondar (Resa del 27 Nov 1941 — Rientro nell\'Impero d\'Etiopia)', step19: 'ጎንደር - Gondar (Provincia del Begemder-Semien — Impero d\'Etiopia)' } },
   { id: 'asmara', name: 'Asmara', coords: [38.92, 15.33], isCapital: false, ownerKey: 'ITA', owners: { default: 'ITA', step8: 'UK', step19: 'UK', step29: 'ETH' }, historicalNames: { default: 'Asmara (Capoluogo della Colonia Eritrea — Base Nord Campagna d\'Etiopia)', step1: 'Asmara (Governatorato dell\'Eritrea — AOI, "Piccola Roma")', step7: 'Asmara (Comando AOI Eritrea — Fronte di Cassala & Base Aerea)', step8: 'Asmara (Occupazione Militare Britannica — OETA)', step19: 'Asmara (British Military Administration of Eritrea — BMA)', step26: 'Asmara (BMA Eritrea — Risoluzione ONU 390 A(V) del 2 Dic 1950 per Futura Federazione con l\'Etiopia entro Set 1952)', step27: 'Asmara (BMA Eritrea Britannica — Federazione Etiopica Rimandata al Set 1952)', step28: 'Asmara (BMA Eritrea Britannica in Transizione Costituente — Federazione con l\'Etiopia solo dal 15 Settembre 1952)', step29: 'Asmara (Capitale della Regione Autonoma Federata dell\'Eritrea — Federazione con l\'Etiopia dal 15 Set 1952)', step39: 'Asmara (Capoluogo della 14ª Provincia Ordinaria dell\'Impero d\'Etiopia — Annessione del 15 Nov 1962 · Guerriglia ELF nel Bassopiano)' } },
   { id: 'mogadishu', name: 'Mogadiscio', coords: [45.34, 2.04], isCapital: (s: number) => s >= 25, ownerKey: 'ITA', owners: { default: 'ITA', step8: 'UK', step19: 'UK', step25: 'AFIS', step37: 'SOM' }, historicalNames: { default: 'Mogadiscio (Capoluogo Colonia della Somalia Italiana — Fronte Sud)', step1: 'Mogadiscio (Governatorato della Somalia — AOI)', step8: 'Mogadishu (Occupazione Militare Britannica — OETA)', step19: 'Mogadishu (British Military Administration of Somalia — BMA)', step25: 'Mogadiscio (Capitale dell\'Amministrazione Fiduciaria Italiana della Somalia — AFIS, 1° Aprile 1950)', step30: 'Mogadiscio (Capitale AFIS — Amministratore Enrico Martino, 1953)', step31: 'Mogadiscio (Capitale AFIS — Elezioni Municipali Mar 1954 & Bandiera Somala 12 Ott 1954)', step37: 'Mogadiscio (Capitale Repubblica Somala Unificata — 1° Luglio 1960 · Pres. Aden Abdullah Osman Daar)', step46: 'Mogadiscio (Capitale Repubblica Democratica Somala — Golpe Gen. Siad Barre 21 Ott 1969)' } },
+  { id: 'mekelle', name: 'Macallè (Mekelle)', coords: [39.47, 13.50], isCapital: false, ownerKey: 'ITA', owners: { default: 'ITA', step8: 'ETH' }, historicalNames: { default: "Macallè (Tigrè Settentrionale Occupato dall'Italia dall'8 Nov 1935 — Fronte Nord)", step1: "Macallè (Commissariato del Tigrè — Governo dell'Eritrea AOI)", step8: "Mekelle (Liberata da Truppe Etiopiche e Britanniche nell'Apr 1941 — Impero d'Etiopia)" } },
+  { id: 'harar', name: 'Harar', coords: [42.12, 9.31], isCapital: false, ownerKey: 'ETH', owners: { default: 'ETH', step1: 'ITA', step8: 'ETH' }, historicalNames: { default: "Harar (Impero d'Etiopia — Cardine Difensivo Orientale verso l'Ogaden, Gen 1936)", step1: "Harar (Capoluogo Governatorato dello Harar — AOI)", step8: "Harar (Liberata dalla 1st South African Brigade il 25 Mar 1941 — Impero d'Etiopia)" } },
   { id: 'nairobi', name: 'Nairobi', coords: [36.82, -1.29], isCapital: true, ownerKey: 'UK', owners: { default: 'UK', step40: 'KEN' }, historicalNames: { default: 'Nairobi (Colonia del Kenya / King\'s African Rifles)', step29: 'Nairobi (Colonia del Kenya — Stato di Emergenza Mau Mau dal 20 Ottobre 1952 · Gov. Evelyn Baring)', step30: 'Nairobi (Colonia del Kenya — Emergenza Mau Mau · Condanna di Jomo Kenyatta 1953)', step40: 'Nairobi (Capitale del Kenya Indipendente — 12 Dicembre 1963 · PM Jomo Kenyatta)', step41: 'Nairobi (Capitale della Repubblica del Kenya — 12 Dicembre 1964 · 1° Pres. Jomo Kenyatta)' } },
   { id: 'pretoria', name: 'Pretoria', coords: [28.18, -25.74], isCapital: true, ownerKey: 'SAF', historicalNames: { default: 'Pretoria (Unione Sudafricana — Union Buildings)' } },
   { id: 'cape_town', name: 'Città del Capo', coords: [18.42, -33.92], isCapital: false, ownerKey: 'SAF', historicalNames: { default: 'Cape Town (Rotta del Capo / Simon\'s Town Naval Yard)' } },
@@ -2073,19 +2075,19 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
       <div
         id="zoomctl"
         style={{ position: 'absolute' }}
-        className="absolute right-3.5 bottom-[160px] sm:bottom-[180px] z-30 flex flex-col gap-1.5 pointer-events-auto"
+        className="absolute right-3.5 bottom-[148px] sm:bottom-[156px] z-30 flex flex-col gap-1 pointer-events-auto"
       >
         <button
           onClick={zoomIn}
           title="Ingrandisci mappa (+)"
-          className="w-10 h-10 font-oswald text-base text-[#e8c979] bg-gradient-to-b from-[#1b1f23] to-[#101316] border border-[#6a5a2f] hover:border-[#c9a557] hover:text-white transition-all shadow-md active:scale-95"
+          className="w-9 h-9 font-oswald text-base text-[#e8c979] bg-gradient-to-b from-[#1b1f23] to-[#101316] border border-[#6a5a2f] hover:border-[#c9a557] hover:text-white transition-all shadow-md active:scale-95"
         >
           +
         </button>
         <button
           onClick={zoomOut}
           title="Riduci mappa (−)"
-          className="w-10 h-10 font-oswald text-base text-[#e8c979] bg-gradient-to-b from-[#1b1f23] to-[#101316] border border-[#6a5a2f] hover:border-[#c9a557] hover:text-white transition-all shadow-md active:scale-95"
+          className="w-9 h-9 font-oswald text-base text-[#e8c979] bg-gradient-to-b from-[#1b1f23] to-[#101316] border border-[#6a5a2f] hover:border-[#c9a557] hover:text-white transition-all shadow-md active:scale-95"
         >
           −
         </button>
@@ -2105,7 +2107,7 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
             )
           }
           title="Teatro Europa Centrale (Maginot, Sigfrido, Polonia)"
-          className="w-10 h-10 font-oswald text-[11px] tracking-wider text-[#e8c979] bg-gradient-to-b from-[#1b1f23] to-[#101316] border border-[#6a5a2f] hover:border-[#c9a557] hover:text-white transition-all shadow-md"
+          className="w-9 h-9 font-oswald text-[11px] tracking-wider text-[#e8c979] bg-gradient-to-b from-[#1b1f23] to-[#101316] border border-[#6a5a2f] hover:border-[#c9a557] hover:text-white transition-all shadow-md"
         >
           EUR
         </button>
@@ -2124,7 +2126,7 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
             )
           }
           title="Teatro Asia & Fronte Pacifico (Cina, Giappone, Manciukuò)"
-          className="w-10 h-10 font-oswald text-[10px] tracking-wider text-[#e8c979] bg-gradient-to-b from-[#1b1f23] to-[#101316] border border-[#6a5a2f] hover:border-[#c9a557] hover:text-white transition-all shadow-md"
+          className="w-9 h-9 font-oswald text-[10px] tracking-wider text-[#e8c979] bg-gradient-to-b from-[#1b1f23] to-[#101316] border border-[#6a5a2f] hover:border-[#c9a557] hover:text-white transition-all shadow-md"
         >
           ASIA
         </button>
@@ -2132,7 +2134,7 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
         <button
           onClick={() => zoomToBox([-157, 10], 1.75, 1)}
           title="Teatro Pacifico & Hawaii (Pearl Harbor, Hawaii, Polinesia Francese)"
-          className="w-10 h-10 font-oswald text-[10px] tracking-wider text-[#e8c979] bg-gradient-to-b from-[#1b1f23] to-[#101316] border border-[#6a5a2f] hover:border-[#c9a557] hover:text-white transition-all shadow-md"
+          className="w-9 h-9 font-oswald text-[10px] tracking-wider text-[#e8c979] bg-gradient-to-b from-[#1b1f23] to-[#101316] border border-[#6a5a2f] hover:border-[#c9a557] hover:text-white transition-all shadow-md"
         >
           PAC
         </button>
@@ -2140,7 +2142,7 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
         <button
           onClick={() => zoomToBox([70, -2], 1.85, 0)}
           title="Teatro Oceano Indiano & Isole (Maldive, Seychelles, Mauritius)"
-          className="w-10 h-10 font-oswald text-[10px] tracking-wider text-[#e8c979] bg-gradient-to-b from-[#1b1f23] to-[#101316] border border-[#6a5a2f] hover:border-[#c9a557] hover:text-white transition-all shadow-md"
+          className="w-9 h-9 font-oswald text-[10px] tracking-wider text-[#e8c979] bg-gradient-to-b from-[#1b1f23] to-[#101316] border border-[#6a5a2f] hover:border-[#c9a557] hover:text-white transition-all shadow-md"
         >
           IND
         </button>
@@ -2159,7 +2161,7 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
             )
           }
           title="Teatro Mediterraneo & AOI (Italia, Grecia, Egitto, Corno d'Africa)"
-          className="w-10 h-10 font-oswald text-[11px] tracking-wider text-[#e8c979] bg-gradient-to-b from-[#1b1f23] to-[#101316] border border-[#6a5a2f] hover:border-[#c9a557] hover:text-white transition-all shadow-md"
+          className="w-9 h-9 font-oswald text-[11px] tracking-wider text-[#e8c979] bg-gradient-to-b from-[#1b1f23] to-[#101316] border border-[#6a5a2f] hover:border-[#c9a557] hover:text-white transition-all shadow-md"
         >
           MED
         </button>
@@ -2178,7 +2180,7 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
             )
           }
           title="Teatro Guerra Civile Spagnola & Marocco"
-          className="w-10 h-10 font-oswald text-[11px] tracking-wider text-[#e8c979] bg-gradient-to-b from-[#1b1f23] to-[#101316] border border-[#6a5a2f] hover:border-[#c9a557] hover:text-white transition-all shadow-md"
+          className="w-9 h-9 font-oswald text-[11px] tracking-wider text-[#e8c979] bg-gradient-to-b from-[#1b1f23] to-[#101316] border border-[#6a5a2f] hover:border-[#c9a557] hover:text-white transition-all shadow-md"
         >
           ESP
         </button>
@@ -2186,7 +2188,7 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
         <button
           onClick={resetView}
           title="Vista Globale (Reset)"
-          className="w-10 h-10 font-oswald text-base text-[#e8c979] bg-gradient-to-b from-[#1b1f23] to-[#101316] border border-[#6a5a2f] hover:border-[#c9a557] hover:text-white transition-all shadow-md"
+          className="w-9 h-9 font-oswald text-base text-[#e8c979] bg-gradient-to-b from-[#1b1f23] to-[#101316] border border-[#6a5a2f] hover:border-[#c9a557] hover:text-white transition-all shadow-md"
         >
           ⌂
         </button>

@@ -3473,6 +3473,52 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     activeSteps: [50],
   },
   {
+    id: 'etiopia_guerra_fronte_nord_1936',
+    name: "Guerra d'Etiopia: Fronte Settentrionale del Tigrè (Adua · Axum · Tembien · Macallè, Ott 1935–Gen 1936)",
+    nation: "Regno d'Italia (ITA) vs. Impero d'Etiopia (ETH)",
+    builder: 'Linea di Contatto Mareb–Takkazé–Scelicòt (Mar. Pietro Badoglio vs Ras Kassa, Ras Seyoum & Ras Mulugeta)',
+    description:
+      "Dopo l'avanzata dall'Eritrea dell'ottobre–novembre 1935 con la presa di Adigrat, Adua, Axum e Macallè (8 novembre 1935), nel gennaio 1936 il fronte settentrionale si attesta tra lo Scirè (Passo Dembeguina), il Tembien (Passo Uarieu / Abbi Addi) e i bastioni dell'Endertà a sud di Macallè.",
+    type: 'field',
+    color: '#c2410c',
+    coordinates: [
+      [38.45, 14.32], // Valle Mareb / Dembeguina
+      [38.66, 13.98], // A sud di Axum
+      [39.02, 13.84], // Passo Uarieu / Tembien
+      [39.28, 13.42], // Scelicòt / a sud di Macallè
+      [39.95, 13.44], // Margine Dancalia / Afar
+    ],
+    keyForts: [
+      { name: 'Macallè / Mekelle (Occupata l’8 Nov 1935)', coords: [39.47, 13.50], desc: 'Capoluogo del Tigrè orientale tenuto dalle divisioni italiane come cardine del fronte nord.' },
+      { name: 'Passo Uarieu / Abbi Addi (Tembien, 20–24 Gen 1936)', coords: [39.00, 13.62], desc: 'Settore della Prima Battaglia del Tembien tra le armate di Ras Kassa/Ras Seyoum e i reparti italiani.' },
+      { name: 'Adua & Axum (Occupate il 6–15 Ott 1935)', coords: [38.90, 14.16], desc: 'Prime piazze occupate oltre il Mareb nella prima fase dell’offensiva dall’Eritrea.' },
+    ],
+    activeSteps: [0],
+  },
+  {
+    id: 'etiopia_guerra_fronte_sud_1936',
+    name: "Guerra d'Etiopia: Fronte Meridionale dell'Ogaden & Ganale Doria (Ual-Ual · Gorrahei · Dolo, Gen 1936)",
+    nation: "Regno d'Italia (ITA · Gen. Rodolfo Graziani) vs. Impero d'Etiopia (ETH · Ras Desta & Degiacc Nasibu)",
+    builder: 'Linea Avanzata della Somalia Italiana lungo Fafan, Uebi Scebeli e Ganale Doria',
+    description:
+      "Sul fronte meridionale le colonne motorizzate del Gen. Rodolfo Graziani tengono da novembre 1935 il basso Ogaden da Ual-Ual e Gorrahei fino a Mustahil e Dolo, sfondando lungo il Ganale Doria verso Neghelli (20 gennaio 1936) mentre l'armata etiopica di Degiacc Nasibu presidia Gabredarre e Degahbur.",
+    type: 'field',
+    color: '#ea580c',
+    coordinates: [
+      [45.55, 7.22], // Ual-Ual / Uarder
+      [44.24, 6.68], // Gorrahei (fronte vs Gabredarre)
+      [43.95, 5.55], // Basso Uebi Scebeli / Callafo
+      [42.30, 4.42], // Dolo / Giuba
+      [41.20, 4.55], // Asse Ganale Doria verso Neghelli
+    ],
+    keyForts: [
+      { name: 'Ual-Ual / Warder (Caposaldo Fronte Ogaden)', coords: [45.34, 6.97], desc: 'Perno orientale dello schieramento italiano nell’Ogaden dopo l’incidente del dicembre 1934.' },
+      { name: 'Gorrahei (Occupata il 5 Nov 1935)', coords: [44.33, 6.60], desc: 'Caposaldo centrale sull’asse del Fafan di fronte alle difese etiopiche di Gabredarre.' },
+      { name: 'Dolo – Ganale Doria (Offensiva su Neghelli, Gen 1936)', coords: [42.08, 4.18], desc: 'Base di partenza della colonna motorizzata di Graziani verso Neghelli (20 gennaio 1936).' },
+    ],
+    activeSteps: [0],
+  },
+  {
     id: 'pakistan_balochistan_insurgency_1973',
     name: 'Pakistan: Fronte dell’Insurrezione Armata del Belucistan (Quetta · Kalat · Marri–Mengal, 1973)',
     nation: 'Repubblica Islamica del Pakistan (PAK · Esercito Pakistano) vs. Ribelli Nazionalisti Beluci',

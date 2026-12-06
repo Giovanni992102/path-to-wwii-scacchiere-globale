@@ -282,10 +282,10 @@ export const IntelligencePanel: React.FC<IntelligencePanelProps> = ({
   return (
     <aside
       style={{ position: 'absolute' }}
-      className={`hidden lg:flex tactical-panel absolute top-3.5 right-3.5 w-[305px] sm:w-[332px] z-30 flex-col shadow-2xl transition-all duration-200 pointer-events-auto ${
+      className={`hidden lg:flex tactical-panel absolute top-3.5 right-3.5 w-[305px] sm:w-[336px] z-30 flex-col shadow-2xl transition-all duration-200 pointer-events-auto ${
         isCollapsed
           ? 'max-h-[42px] overflow-hidden'
-          : 'max-h-[min(580px,calc(100vh-520px))] min-h-[240px]'
+          : 'max-h-[min(560px,calc(100vh-535px))] min-h-[210px]'
       }`}
     >
       {/* Header bar with title, badge and collapse toggle */}
@@ -432,12 +432,12 @@ export const IntelligencePanel: React.FC<IntelligencePanelProps> = ({
                 const isSelected = selectedFaction === f;
                 const spanFull = visibleFactions.length % 2 === 1 && idx === visibleFactions.length - 1;
 
-                const displayVal =
+                const primaryVal =
                   metric === 'area'
-                    ? `${pct}%`
+                    ? formatArea(facVal)
                     : metric === 'pop'
-                    ? `${Math.round(facVal)}M · ${pct}%`
-                    : `${facVal} (${pct}%)`;
+                    ? formatPop(facVal)
+                    : `${facVal} ${facVal === 1 ? 'centro' : 'centri'}`;
 
                 const tooltipDesc =
                   metric === 'area'
@@ -455,8 +455,10 @@ export const IntelligencePanel: React.FC<IntelligencePanelProps> = ({
                       setSelectedFaction((prev) => (prev === f ? null : f));
                     }}
                     title={tooltipDesc}
-                    className={`flex items-center justify-between gap-1 text-left text-[10.5px] px-1.5 py-1 border transition-colors ${
-                      spanFull ? 'col-span-2' : ''
+                    className={`text-left text-[10.5px] px-2 py-1 border transition-colors min-w-0 overflow-hidden ${
+                      spanFull
+                        ? 'col-span-2 flex flex-row items-center justify-between gap-2'
+                        : 'flex flex-col items-stretch justify-center gap-0.5'
                     } ${
                       isSelected
                         ? 'bg-[#c9a557]/20 border-[#e8c979] text-white'
@@ -465,18 +467,27 @@ export const IntelligencePanel: React.FC<IntelligencePanelProps> = ({
                         : 'bg-black/45 border-[#2c2a20] hover:border-[#6a5a2f]'
                     }`}
                   >
-                    <span className="flex items-center gap-1.5 min-w-0">
+                    <span className="flex items-center gap-1.5 min-w-0 w-full">
                       <span
                         className="w-2 h-2 border border-black flex-none"
                         style={{ background: FACTION_COLORS[f] }}
                       />
-                      <span className="text-[#cfd3d6] font-medium leading-tight whitespace-nowrap">
+                      <span className="text-[#cfd3d6] font-medium leading-tight truncate">
                         {lbl.short}
                       </span>
                     </span>
-                    <b className="font-oswald text-[11.5px] text-[#e8c979] flex-none ml-1">
-                      {displayVal}
-                    </b>
+                    <span
+                      className={`flex items-baseline gap-1.5 flex-none ${
+                        spanFull ? 'ml-1' : 'justify-between pl-3.5 w-full'
+                      }`}
+                    >
+                      <b className="font-oswald text-[11.5px] font-semibold text-[#e8c979] leading-none whitespace-nowrap">
+                        {primaryVal}
+                      </b>
+                      <span className="font-mono-tech text-[9.5px] text-[#8b9298] leading-none whitespace-nowrap">
+                        {pct}%
+                      </span>
+                    </span>
                   </button>
                 );
               })}

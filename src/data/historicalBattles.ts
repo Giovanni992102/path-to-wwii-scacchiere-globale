@@ -21,6 +21,32 @@ export interface HistoricalBattle {
 export const HISTORICAL_BATTLES: HistoricalBattle[] = [
   // ---------------- STEP 0: GEN 1936 ----------------
   {
+    id: 'prima_battaglia_tembien_1936',
+    name: "Prima Battaglia del Tembien (Guerra d'Etiopia — Fronte Nord)",
+    historicalDate: '20–24 gennaio 1936',
+    step: 0,
+    theater: 'Africa',
+    coords: [39.00, 13.62], // Abbi Addi / Passo Uarieu (Tembien)
+    belligerents: "Regno d'Italia (Corpo d'Armata Eritreo & Camicie Nere) vs Impero d'Etiopia (Ras Kassa & Ras Seyoum)",
+    result: "Scontro sanguinoso al Passo Uarieu; arresto temporaneo della controffensiva etiopica verso Macallè e Adua.",
+    significance: "Nel gennaio 1936 l'offensiva di Ras Kassa e Ras Seyoum minaccia di isolare il saliente italiano tra Macallè e Adua prima della ripresa dell'iniziativa di Badoglio nel febbraio 1936.",
+    commanderA: 'Maresciallo Pietro Badoglio / Gen. Alessandro Pirzio Biroli',
+    commanderB: 'Ras Kassa Haile Darge / Ras Seyoum Mengesha',
+  },
+  {
+    id: 'battaglia_ganale_doria_neghelli_1936',
+    name: "Battaglia del Ganale Doria & Presa di Neghelli (Fronte Sud)",
+    historicalDate: '12–20 gennaio 1936',
+    step: 0,
+    theater: 'Africa',
+    coords: [39.58, 5.33], // Neghelli (Negele Borana)
+    belligerents: "Regno d'Italia (Armata della Somalia) vs Impero d'Etiopia (Armata del Sidamo-Borana)",
+    result: "Sfondamento motorizzato italiano lungo il fiume Ganale Doria e conquista di Neghelli il 20 gennaio 1936.",
+    significance: "Neutralizza la minaccia etiopica sul fianco della Somalia Italiana lungo il confine keniano e consolida il saliente meridionale italiano da Dolo al Borana.",
+    commanderA: 'Gen. Rodolfo Graziani',
+    commanderB: 'Ras Desta Damtew',
+  },
+  {
     id: 'maychew_1936',
     name: 'Battaglia di Mai Ceu (Guerra d\'Etiopia)',
     historicalDate: '31 marzo 1936',

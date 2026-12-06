@@ -27,6 +27,10 @@ export interface EthiopiaProvinceInfo {
   sourceName: string;
   labelIt: string;
   modernName: string;
+  step0Owner?: 'ETH' | 'ITA';
+  step0Fac?: 'Neutrale' | 'Asse';
+  step0Title?: string;
+  step0Admin?: string;
   step0Note: string;
   step1_2Gov: string;
   step3_5Gov: string;
@@ -327,10 +331,11 @@ export const ETHIOPIA_PROVINCES_META: Record<string, EthiopiaProvinceInfo> = {
   ETSO: {
     id: 'ETSO',
     sourceName: 'Somali',
-    labelIt: 'Regione Somala / Ogaden',
+    labelIt: 'Regione Somala / Alto Ogaden (Gabredarre & Giggiga)',
     modernName: 'Somali Regional State',
+    step0Title: "Impero d'Etiopia — Alto Ogaden (Fronte Sud · Gabredarre, Degahbur & Giggiga)",
     step0Note:
-      "Ogaden (Fronte Meridionale — Dopo l'Incidente di Ual-Ual) · Teatro di duri scontri tra l'avanzata delle divisioni del Gen. Rodolfo Graziani (provenienti dalla Somalia Italiana attraverso Gorrahei e Gabredarre) e l'armata meridionale etiopica sul Fafan e sul Ganale Doria (gennaio 1936).",
+      "Alto Ogaden (Fronte Meridionale — Gennaio 1936) · Mentre le colonne motorizzate del Gen. Rodolfo Graziani occupano il Basso Ogaden da Ual-Ual fino a Gorrahei, Mustahil e Dolo (novembre 1935), l'armata meridionale etiopica di Degiacc Nasibu Emmanuèl difende il sistema fortificato di Gabredarre (Kebri Dahar), Sassabeneh, Degahbur e Giggiga a protezione di Harar.",
     step1_2Gov:
       "Governo della Somalia (AOI · Incorporazione dell'Ogaden) · Con la Legge Organica dell'AOI del 1° giugno 1936 l'intero bassopiano dell'Ogaden (da Ual-Ual e Warder fino a Mustahil) è amministrativamente annesso al Governo della Somalia Italiana (Mogadiscio), mentre Giggiga resta in ambito Harar.",
     step3_5Gov:
@@ -355,10 +360,11 @@ export const ETHIOPIA_PROVINCES_META: Record<string, EthiopiaProvinceInfo> = {
   ETTI: {
     id: 'ETTI',
     sourceName: 'Tigray',
-    labelIt: 'Tigrè',
+    labelIt: 'Tigrè Meridionale & Tembien (Mai Ceu / Amba Aradam)',
     modernName: 'Tigray Regional State',
+    step0Title: "Impero d'Etiopia — Tigrè Meridionale & Tembien (Amba Aradam / Mai Ceu)",
     step0Note:
-      "Tigrè (Fronte Settentrionale · Adua, Axum, Macallè, Tembien) · Regione epicentro della Guerra d'Etiopia al gennaio 1936: le armate di De Bono e poi del Maresciallo Badoglio occupano Adigrat, Adua, Axum e Macallè (caduta 8 novembre 1935), mentre le forze di Ras Kassa e Ras Seyoum contrattaccano sul Passo Dembeguina e nella Prima Battaglia del Tembien (20–24 gennaio 1936).",
+      "Tigrè Meridionale & Occidentale (Fronte Settentrionale · Gennaio 1936) · Mentre le truppe italiane presidiano il Tigrè settentrionale (Adigrat, Adua, Axum e Macallè, caduta l'8 novembre 1935), le armate imperiali etiopiche di Ras Mulugeta (sull'Amba Aradam), Ras Kassa e Ras Seyoum (nel Tembien) e Ras Imru (nello Scirè dopo il passo Dembeguina) difendono le catene meridionali e combattono la Prima Battaglia del Tembien (20–24 gennaio 1936).",
     step1_2Gov:
       "Governo dell'Eritrea (AOI · Commissariati del Tigrè) · Nel giugno 1936 l'intero Tigrè storico (Adua, Axum, Macallè, Adigrat) è staccato dall'Etiopia e incorporato nella Grande Eritrea dell'AOI; nel 1937 la stele storica di Axum viene smontata e trasportata a Roma.",
     step3_5Gov:
@@ -380,6 +386,32 @@ export const ETHIOPIA_PROVINCES_META: Record<string, EthiopiaProvinceInfo> = {
     step22Note:
       "Tigrè (31 dicembre 1948 · Dossier Eritrea alle Nazioni Unite) · Frontiera settentrionale chiave al confine con l'Eritrea BMA al momento dell'iscrizione del futuro eritreo all'ordine del giorno dell'Assemblea Generale dell'ONU.",
   },
+};
+
+ETHIOPIA_PROVINCES_META.ETTI_NORTH_IT = {
+  ...ETHIOPIA_PROVINCES_META.ETTI,
+  id: 'ETTI_NORTH_IT',
+  sourceName: 'Tigray North (Italian Occupied 1935-36)',
+  labelIt: 'Tigrè Settentrionale (Adua, Axum, Adigrat & Macallè)',
+  step0Owner: 'ITA',
+  step0Fac: 'Asse',
+  step0Title: 'Tigrè Settentrionale (Occupazione Militare Italiana · Adua, Axum, Adigrat & Macallè)',
+  step0Admin: "Regno d'Italia — Corpo di Spedizione in Africa Orientale (Mar. Pietro Badoglio · Fronte Nord)",
+  step0Note:
+    "3 Ottobre 1935 – Gennaio 1936 (Fronte Settentrionale della Guerra d'Etiopia — Saliente Occupato dall'Italia): varcato il fiume Mareb dall'Eritrea il 3 ottobre 1935, le truppe italiane del Gen. Emilio De Bono conquistano Adigrat, Adua (6 ottobre), Axum (15 ottobre) e Macallè (8 novembre 1935). Sotto il Maresciallo Pietro Badoglio (dal 28 novembre), il fronte presidia il Tigrè nord-orientale fronteggiando gli attacchi etiopici sul Passo Dembeguina e nel Tembien (20–24 gennaio 1936).",
+};
+
+ETHIOPIA_PROVINCES_META.ETSO_SOUTH_IT = {
+  ...ETHIOPIA_PROVINCES_META.ETSO,
+  id: 'ETSO_SOUTH_IT',
+  sourceName: 'Ogaden South (Italian Occupied 1935-36)',
+  labelIt: 'Basso Ogaden (Ual-Ual, Gorrahei, Mustahil & Dolo)',
+  step0Owner: 'ITA',
+  step0Fac: 'Asse',
+  step0Title: 'Basso Ogaden (Occupazione Militare Italiana · Ual-Ual, Gorrahei, Mustahil & Dolo)',
+  step0Admin: "Regno d'Italia — Corpo d'Operazioni della Somalia (Gen. Rodolfo Graziani · Fronte Sud)",
+  step0Note:
+    "Ottobre 1935 – Gennaio 1936 (Fronte Meridionale della Guerra d'Etiopia — Settore Occupato dall'Italia): partendo da Ual-Ual e dalla Somalia Italiana, le colonne motorizzate del Gen. Rodolfo Graziani occupano Dolo, Mustahil, Callafo, Scillave e Gorrahei (5 novembre 1935), spingendosi lungo il fiume Ganale Doria fino alla conquista di Neghelli (20 gennaio 1936) contro l'armata di Ras Desta Damtew.",
 };
 
 export const ETHIOPIA_ADM1_IDS = new Set<string>(Object.keys(ETHIOPIA_PROVINCES_META));
@@ -414,15 +446,15 @@ export function resolveEthiopiaProvince(ft: any, s: number): ResolvedTerritory |
 
   if (!meta) return null;
 
-  // Step 0 (GEN 1936): Impero d'Etiopia sovrano durante la Guerra d'Etiopia
+  // Step 0 (GEN 1936): Impero d'Etiopia sovrano vs salienti nord/sud occupati dall'Italia nella Guerra d'Etiopia
   if (s === 0) {
-    return makeResult(
-      'ETH',
-      `Impero d'Etiopia — ${meta.labelIt}`,
-      meta.step0Note,
-      'Neutrale',
-      `Ye’Ityōṗṗyā Nigūsa Negest Mengist — ${meta.labelIt} (Negus Hailé Selassié I)`
-    );
+    const owner0 = meta.step0Owner || 'ETH';
+    const fac0 = meta.step0Fac || 'Neutrale';
+    const title0 = meta.step0Title || `Impero d'Etiopia — ${meta.labelIt}`;
+    const admin0 =
+      meta.step0Admin ||
+      `Ye’Ityōṗṗyā Nigūsa Negest Mengist — ${meta.labelIt} (Negus Hailé Selassié I)`;
+    return makeResult(owner0, title0, meta.step0Note, fac0, admin0);
   }
 
   // Steps 1–2 (MAR–OTT 1938): AOI — prima del cambio di Addis Abeba in Governatorato dello Scioa (11 Nov 1938)
@@ -506,7 +538,31 @@ export function resolveEthiopiaProvince(ft: any, s: number): ResolvedTerritory |
     );
   }
 
-  // Step 22 (DIC 1948): Restituzione Ogaden Sett 1948 & Dibattito ONU Eritrea
+  // Steps 29+ (1952–1973): Federazione Etiopia–Eritrea (1952), Annessione 1962, Fondazione OUA (1963) & Tardo Impero Pre-Derg (1973)
+  if (s >= 40) {
+    return makeResult(
+      'ETH',
+      `Impero d'Etiopia — ${meta.labelIt}`,
+      s >= 50
+        ? `Impero d'Etiopia (${meta.labelIt} · 31 Dicembre 1973): ultima fase del regno dell'Imperatore Hailé Selassié I (prima della rivoluzione del Derg del settembre 1974), segnata dalla crisi economica e dalla grave carestia nel Wollo e nel Tigrè e dalla guerriglia ELF/shifta ai confini.`
+        : `Impero d'Etiopia (${meta.labelIt} · Era OUA 1963+): dopo l'annessione dell'Eritrea come 14ª provincia (15 novembre 1962) e la fondazione dell'Organizzazione dell'Unità Africana ad Addis Abeba (25 maggio 1963), Hailé Selassié I esercita la piena sovranità imperiale su tutta l'Etiopia.`,
+      'Neutrale',
+      `Ye’Ityōṗṗyā Nigūsa Negest Mengist — ${meta.labelIt} (Impero d'Etiopia · Pre-Derg 1974)`
+    );
+  }
+  if (s >= 29) {
+    return makeResult(
+      'ETH',
+      `Federazione di Etiopia ed Eritrea — ${meta.labelIt}`,
+      s >= 39
+        ? `Impero d'Etiopia (${meta.labelIt} · Post-Annessione Eritrea 15 Nov 1962): sciolto lo statuto federale del 1952, l'Impero amministra direttamente tutte le province dall'altopiano abissino al Mar Rosso.`
+        : `Federazione di Etiopia ed Eritrea (${meta.labelIt} · 15 Settembre 1952+): in attuazione della Risoluzione ONU 390 A(V), l'Eritrea è federata sotto la corona di Hailé Selassié I mentre le regioni dell'Impero consolidano l'ordinamento centrale.`,
+      'Neutrale',
+      `Federazione di Etiopia ed Eritrea (Negus Hailé Selassié I) — ${meta.labelIt}`
+    );
+  }
+
+  // Steps 22–28 (DIC 1948 – GIU 1952): Restituzione Ogaden Sett 1948 & Dibattito ONU Eritrea
   return makeResult(
     'ETH',
     `Impero d'Etiopia — ${meta.labelIt}`,
