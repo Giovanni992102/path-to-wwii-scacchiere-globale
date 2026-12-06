@@ -4213,7 +4213,10 @@ export function getSecondaryCoFlag(
     step >= 29 &&
     step <= 38 &&
     code === 'ETH' &&
-    (fidUpper === 'HIST_XX_ERITREA_ITALY' || fidUpper.startsWith('ER') || resNameLower.includes('eritrea'))
+    !fidUpper.startsWith('ET') &&
+    (fidUpper === 'HIST_XX_ERITREA_ITALY' ||
+      fidUpper.startsWith('ER') ||
+      (resNameLower.includes('eritrea') && !resNameLower.includes('etiopia ed eritrea')))
   ) {
     return {
       code: 'ERI_1952',

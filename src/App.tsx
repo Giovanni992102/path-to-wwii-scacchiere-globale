@@ -25177,6 +25177,83 @@ export default function App() {
             return fail('eth_flags_0_50_mismatch');
           }
 
+          // Full 0..50 historical milestones, anti-anachronism, & ERI_1952 co-flag scope for ETTI_NORTH_IT & ETSO_SOUTH_IT
+          for (const f of [ettiN, ettiS, etsoS, etsoN]) {
+            const rings = f.geometry?.type === 'MultiPolygon'
+              ? f.geometry.coordinates.flat(1)
+              : f.geometry?.coordinates || [];
+            if (!rings.length || !rings[0] || rings[0].length < 4) {
+              return fail(`eth_split_empty_geometry_${f.id}`);
+            }
+          }
+
+          for (let st = 0; st <= 50; st++) {
+            for (const f of [ettiN, ettiS, etsoS, etsoN]) {
+              const rt = resolveHistoricalTruth(f, st);
+              if (!rt.o || !rt.name || !rt.note) {
+                return fail(`eth_empty_truth_s${st}_${f.id}`);
+              }
+              if (rt.note.includes('*') || rt.note.includes('`')) {
+                return fail(`eth_raw_markdown_s${st}_${f.id}`);
+              }
+            }
+          }
+
+          const ettiN1 = resolveHistoricalTruth(ettiN, 1);
+          const ettiN8 = resolveHistoricalTruth(ettiN, 8);
+          const ettiS8 = resolveHistoricalTruth(ettiS, 8);
+          const ettiN13 = resolveHistoricalTruth(ettiN, 13);
+          const ettiN19 = resolveHistoricalTruth(ettiN, 19);
+          const etsoS22 = resolveHistoricalTruth(etsoS, 22);
+          const etsoN31 = resolveHistoricalTruth(etsoN, 31);
+          const etsoS31 = resolveHistoricalTruth(etsoS, 31);
+          const ettiN29 = resolveHistoricalTruth(ettiN, 29);
+          const etsoS29 = resolveHistoricalTruth(etsoS, 29);
+          const ettiN39 = resolveHistoricalTruth(ettiN, 39);
+          const etsoS39 = resolveHistoricalTruth(etsoS, 39);
+          const etsoS40 = resolveHistoricalTruth(etsoS, 40);
+          const ettiN50 = resolveHistoricalTruth(ettiN, 50);
+          const etsoS50 = resolveHistoricalTruth(etsoS, 50);
+
+          if (
+            !/Stele di Axum/i.test(ettiN1.note || '') ||
+            !/Liberato.*Adua.*Axum.*Macallè/i.test(ettiN8.name) ||
+            /Amba Alagi/i.test(ettiN8.name) ||
+            !/Amba Alagi/i.test(ettiS8.name) ||
+            !/Weyane/i.test(ettiN13.note || '') ||
+            !/Art\. 37.*Axum|Axum.*Art\. 37/i.test(ettiN19.note || '') ||
+            !/Sett(?:embre)?\s*1948/i.test(etsoS22.note || '') ||
+            !/Haud.*29\s*Nov(?:embre)?\s*1954/i.test(etsoN31.note || '') ||
+            !/1954|OGADEN MERIDIONALE|BASSO OGADEN/i.test(etsoS31.note || '') ||
+            /Federazione/i.test(ettiN39.name) ||
+            /Federazione/i.test(etsoS39.name) ||
+            !/1963|1964|Ogaden/i.test(etsoS40.note || '') ||
+            !/1973/i.test(ettiN50.note || '') ||
+            !/1973/i.test(etsoS50.note || '')
+          ) {
+            return fail('eth_split_0_50_milestones_mismatch');
+          }
+
+          // ERI_1952 co-flag must only apply to Eritrea (HIST_XX_ERITREA_ITALY), never to Ethiopian provinces at Steps 29..38
+          const eritreaFeat = findF('HIST_XX_ERITREA_ITALY');
+          if (!eritreaFeat) return fail('missing_eritrea_for_coflag_check');
+          const eri29 = resolveHistoricalTruth(eritreaFeat, 29);
+          const coEri29 = getSecondaryCoFlag(eri29.o, 29, {
+            fidUpper: 'HIST_XX_ERITREA_ITALY',
+            resNameLower: eri29.name.toLowerCase(),
+          });
+          const coEttiN29 = getSecondaryCoFlag(ettiN29.o, 29, {
+            fidUpper: 'ETTI_NORTH_IT',
+            resNameLower: ettiN29.name.toLowerCase(),
+          });
+          const coEtsoS29 = getSecondaryCoFlag(etsoS29.o, 29, {
+            fidUpper: 'ETSO_SOUTH_IT',
+            resNameLower: etsoS29.name.toLowerCase(),
+          });
+          if (coEri29?.code !== 'ERI_1952' || coEttiN29 !== null || coEtsoS29 !== null) {
+            return fail(`eth_eri_1952_coflag_scope_${coEri29?.code}_${coEttiN29?.code}_${coEtsoS29?.code}`);
+          }
+
           return true;
         },
       },

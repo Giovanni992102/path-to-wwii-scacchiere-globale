@@ -45,6 +45,9 @@ export interface EthiopiaProvinceInfo {
   step14_18Note: string;
   step19_21Note: string;
   step22Note: string;
+  step31_38Note?: string;
+  step40_49Note?: string;
+  step50Note?: string;
 }
 
 export const ETHIOPIA_PROVINCES_META: Record<string, EthiopiaProvinceInfo> = {
@@ -399,6 +402,32 @@ ETHIOPIA_PROVINCES_META.ETTI_NORTH_IT = {
   step0Admin: "Regno d'Italia — Corpo di Spedizione in Africa Orientale (Mar. Pietro Badoglio · Fronte Nord)",
   step0Note:
     "3 Ottobre 1935 – Gennaio 1936 (Fronte Settentrionale della Guerra d'Etiopia — Saliente Occupato dall'Italia): varcato il fiume Mareb dall'Eritrea il 3 ottobre 1935, le truppe italiane del Gen. Emilio De Bono conquistano Adigrat, Adua (6 ottobre), Axum (15 ottobre) e Macallè (8 novembre 1935). Sotto il Maresciallo Pietro Badoglio (dal 28 novembre), il fronte presidia il Tigrè nord-orientale fronteggiando gli attacchi etiopici sul Passo Dembeguina e nel Tembien (20–24 gennaio 1936).",
+  step1_2Gov:
+    "Governo dell'Eritrea (AOI · Commissariati di Adua, Axum, Adigrat & Macallè) · Incorporato nella Grande Eritrea dal 1° giugno 1936; nel 1937 la grande stele di Axum viene smontata ad Axum e trasportata a Roma mentre avanzano i cantieri stradali su Asmara–Adigrat–Macallè.",
+  step3_5Gov:
+    "Governo dell'Eritrea (AOI · Asse Asmara–Adigrat–Macallè) · Completata la grande autocamionale asfaltata dal Mar Rosso attraverso Adigrat e Macallè, i centri di Adua, Axum ed Enda Selassiè ospitano presidi eritreo-italiani alla vigilia del conflitto mondiale.",
+  step6_7War:
+    "Tigrè Settentrionale (Governo dell'Eritrea AOI · Retrovia Nord) · Da giugno a dicembre 1940 gli aeroporti e i depositi di Macallè, Adua e Adigrat sostengono i rifornimenti e le unità dirette al fronte sudanese di Cassala e alla difesa dell'Eritrea.",
+  step8Status: {
+    owner: 'ETH',
+    fac: 'Alleati',
+    title: "Impero d'Etiopia Restaurato — Tigrè Settentrionale Liberato (Adua, Axum & Macallè · Apr 1941)",
+    note: "Aprile 1941: dopo la caduta di Cheren (27 marzo) e di Asmara (1° aprile), le colonne indo-britanniche e i patrioti etiopici oltrepassano il Mareb liberando Adigrat, Adua, Axum e Macallè mentre l'avanzata prosegue a sud verso le posizioni vicereali sull'Amba Alagi.",
+  },
+  step9_13Note:
+    "Tigrè Settentrionale (Macallè / Adua / Axum · Rivolta Weyane del 1943) · Rientrato sotto sovranità etiopica, nel settembre 1943 la guarnigione di Macallè e l'Endertà settentrionale sono investite dalla rivolta autonomista Weyane di Blatta Haile Mariam Redda, repressa nell'ottobre 1943 con supporto aereo RAF su Macallè.",
+  step14_18Note:
+    "Tigrè Settentrionale (Macallè / Adua / Axum) · Consolidata l'autorità imperiale dopo la crisi del 1943, l'asse stradale di Adigrat e Adua assicura i traffici tra Addis Abeba e l'Eritrea amministrata dagli inglesi alla fine della WWII (1944–1945).",
+  step19_21Note:
+    "Tigrè Settentrionale (1947–giugno 1948 · Art. 37 di Parigi & Obelisco di Axum) · L'entrata in vigore del Trattato di Pace di Parigi (15 settembre 1947) sancisce l'obbligo di restituzione della Stele di Axum sottratta nel 1937, mentre le élite tigrine di Macallè e Adua premono per l'unione con l'Eritrea.",
+  step22Note:
+    "Tigrè Settentrionale (31 dicembre 1948) · Fascia di cerniera storica attorno ad Axum, Adua e Macallè lungo il fiume Mareb mentre la questione eritrea approda all'Assemblea Generale dell'ONU.",
+  step31_38Note:
+    "Tigrè Settentrionale (Macallè / Adua / Axum · 1954–1961) · Con l'Eritrea federata all'Impero (dal 15 settembre 1952), la strada Adigrat–Macallè riacquista unità economica diretta verso i porti di Massaua e Assab.",
+  step40_49Note:
+    "Tigrè Settentrionale (1963–1972) · Sotto il governatorato di Ras Mengesha Seyoum a Macallè (dopo lo scioglimento della federazione eritrea nel nov 1962), il Tigrè settentrionale consolida collegamenti stradali e funge da retrovia verso il confine eritreo.",
+  step50Note:
+    "Tigrè Settentrionale (Macallè / Adua / Axum · 31 Dicembre 1973) · Grave crisi alimentare e siccità del 1973 nel Tigrè e nel Wollo che logorano il prestigio del governo imperiale di Hailé Selassié I alla vigilia dei moti militari del 1974.",
 };
 
 ETHIOPIA_PROVINCES_META.ETSO_SOUTH_IT = {
@@ -412,7 +441,44 @@ ETHIOPIA_PROVINCES_META.ETSO_SOUTH_IT = {
   step0Admin: "Regno d'Italia — Corpo d'Operazioni della Somalia (Gen. Rodolfo Graziani · Fronte Sud)",
   step0Note:
     "Ottobre 1935 – Gennaio 1936 (Fronte Meridionale della Guerra d'Etiopia — Settore Occupato dall'Italia): partendo da Ual-Ual e dalla Somalia Italiana, le colonne motorizzate del Gen. Rodolfo Graziani occupano Dolo, Mustahil, Callafo, Scillave e Gorrahei (5 novembre 1935), spingendosi lungo il fiume Ganale Doria fino alla conquista di Neghelli (20 gennaio 1936) contro l'armata di Ras Desta Damtew.",
+  step1_2Gov:
+    "Governo della Somalia (AOI · Basso Ogaden: Ual-Ual, Warder & Gorrahei) · Con la Legge Organica del 1° giugno 1936 le aree occupate da Graziani tra Ual-Ual, Mustahil, Gorrahei e Dolo sono annesse direttamente al Governo della Somalia Italiana amministrato da Mogadiscio.",
+  step3_5Gov:
+    "Governo della Somalia (AOI · Asse Ferfer–Ual-Ual–Gorrahei–Dolo) · Potenziamento delle piste camionabili e dei pozzi militari tra il basso Uebi Scebeli, Gorrahei e il Giuba a ridosso della frontiera con il Kenya.",
+  step6_7War:
+    "Basso Ogaden (Governo della Somalia AOI · Retrovia Meridionale 1940) · Dal giugno 1940 i presidi di Dolo, Mustahil, Gorrahei e Warder sorvegliano le piste verso il Kenya settentrionale (Mandera/Wajir) e riforniscono l'offensiva di agosto sul Somaliland.",
+  step8Status: {
+    owner: 'ETH',
+    fac: 'Alleati',
+    title: "Impero d'Etiopia — Basso Ogaden Liberato (Feb–Mar 1941 · Dolo, Gorrahei & Ual-Ual · BMA)",
+    note: "Febbraio–Marzo 1941: risalendo da Mogadiscio e dal Giuba lungo Ferfer–Mustahil–Gorrahei e Dolo, le divisioni africane del Gen. Cunningham travolgono per primi i capisaldi del Basso Ogaden aprendo la via su Dagabur e Harar.",
+  },
+  step9_13Note:
+    "Basso Ogaden (Sovranità Etiopica · BMA di Mogadiscio, 1942–1943) · Sotto il Primo Accordo Anglo-Etiopico del 31 gennaio 1942, Ual-Ual, Warder, Gorrahei, Mustahil e Dolo restano provvisoriamente amministrati dalla BMA britannica collegata a Mogadiscio.",
+  step14_18Note:
+    "Basso Ogaden (Secondo Accordo Anglo-Etiopico, 19 Dic 1944 · BMA) · Pur restaurando l'amministrazione imperiale sulle valli centrali e sulla ferrovia, Londra mantiene la gestione militare BMA sul Basso Ogaden (Ual-Ual / Gorrahei) fino ai negoziati postbellici.",
+  step19_21Note:
+    "Basso Ogaden (1947–giugno 1948 · Negoziati per il Ritiro BMA) · Fallito il Bevin Plan per una Grande Somalia e riaffermati i confini dal Trattato di Parigi (sett 1947), il governo di Addis Abeba ottiene l'impegno britannico alla restituzione civile dell'Ogaden.",
+  step22Note:
+    "Basso Ogaden (31 dicembre 1948 · Restituzione Civile all'Etiopia nel Settembre 1948) · Nel settembre 1948 la BMA cede interamente l'amministrazione civile di Gorrahei, Mustahil, Dolo e Warder/Ual-Ual alle autorità imperiali etiopiche al confine con la Somalia.",
+  step31_38Note:
+    "Basso Ogaden (1954–1961 · Frontiera con AFIS / Repubblica Somala 1960) · Con il confine provvisorio italo-etiopico lungo la linea amministrativa del 1950 e poi la nascita della Repubblica Somala (1° luglio 1960), l'area Ual-Ual–Mustahil–Dolo diviene zona di frizione diplomatica e pastorale.",
+  step40_49Note:
+    "Basso Ogaden (1963–1972 · Guerra di Confine Etiopia–Somalia 1964) · Tra il giugno 1963 e il marzo 1964 il Basso Ogaden (Ual-Ual, Warder, Ferfer, Dolo e Gorrahei) è teatro di insurrezione locale (Nasrullah) e pesanti scontri di frontiera tra esercito etiopico e forze somale fino al cessate il fuoco di Khartoum (30 marzo 1964).",
+  step50Note:
+    "Basso Ogaden (Ual-Ual / Gorrahei / Dolo · 31 Dicembre 1973) · Prospezioni petrolifere statunitensi e rinascita delle rivendicazioni irredentiste somale sull'Ogaden sotto il regime di Siad Barre alimentano forti tensioni al confine sud-orientale.",
 };
+
+ETHIOPIA_PROVINCES_META.ETSO.step31_38Note =
+  "Alto Ogaden (1954–1961 · Restituzione dello Haud & Reserved Area 1954–55) · Con l'Accordo Anglo-Etiopico del 29 novembre 1954 (attuato nel febbraio–marzo 1955), la Gran Bretagna restituisce infine ad Addis Abeba anche la fascia dello Haud e della Reserved Area attorno a Giggiga e Degahbur.";
+ETHIOPIA_PROVINCES_META.ETSO.step40_49Note =
+  "Alto Ogaden (Giggiga / Degahbur / Gabredarre · 1963–1972) · Sotto la III Divisione dell'Esercito Etiopico di base a Harar–Giggiga, il settore di Togochale, Degahbur e Kebri Dahar regge gli scontri della Guerra Etiopia–Somalia del febbraio–marzo 1964 prima della tregua di Khartoum.";
+ETHIOPIA_PROVINCES_META.ETSO.step50Note =
+  "Alto Ogaden (Gabredarre / Degahbur / Giggiga · 31 Dicembre 1973) · Riorganizzazione difensiva etiopica su Giggiga e Kebri Dahar davanti alla pressione diplomatica e militare somala al Vertice OUA di Addis Abeba del maggio 1973.";
+ETHIOPIA_PROVINCES_META.ETTI.step40_49Note =
+  "Tigrè Meridionale & Tembien (1963–1972) · Dopo lo scioglimento della federazione eritrea (nov 1962), i distretti di Tembien, Endertà meridionale e Raya Azebo restano integrati nella provincia imperiale del Tigrè sotto amministrazione centrale etiopica.";
+ETHIOPIA_PROVINCES_META.ETTI.step50Note =
+  "Tigrè Meridionale & Tembien (31 Dicembre 1973) · La grave siccità e carestia del 1973 colpisce duramente le zone rurali di Raya Azebo, Mai Ceu ed Endertà, preludendo alla crisi del regime imperiale del 1974.";
 
 export const ETHIOPIA_ADM1_IDS = new Set<string>(Object.keys(ETHIOPIA_PROVINCES_META));
 
@@ -538,27 +604,47 @@ export function resolveEthiopiaProvince(ft: any, s: number): ResolvedTerritory |
     );
   }
 
-  // Steps 29+ (1952–1973): Federazione Etiopia–Eritrea (1952), Annessione 1962, Fondazione OUA (1963) & Tardo Impero Pre-Derg (1973)
-  if (s >= 40) {
+  // Steps 29+ (1952–1973): Federazione Etiopia–Eritrea (1952–1962), Annessione Nov 1962, Era OUA (1963+) & Tardo Impero Pre-Derg (1973)
+  if (s >= 50) {
     return makeResult(
       'ETH',
       `Impero d'Etiopia — ${meta.labelIt}`,
-      s >= 50
-        ? `Impero d'Etiopia (${meta.labelIt} · 31 Dicembre 1973): ultima fase del regno dell'Imperatore Hailé Selassié I (prima della rivoluzione del Derg del settembre 1974), segnata dalla crisi economica e dalla grave carestia nel Wollo e nel Tigrè e dalla guerriglia ELF/shifta ai confini.`
-        : `Impero d'Etiopia (${meta.labelIt} · Era OUA 1963+): dopo l'annessione dell'Eritrea come 14ª provincia (15 novembre 1962) e la fondazione dell'Organizzazione dell'Unità Africana ad Addis Abeba (25 maggio 1963), Hailé Selassié I esercita la piena sovranità imperiale su tutta l'Etiopia.`,
+      meta.step50Note ||
+        `Impero d'Etiopia (${meta.labelIt} · 31 Dicembre 1973): ultima fase del regno dell'Imperatore Hailé Selassié I (prima della rivoluzione del Derg del settembre 1974), segnata dalla crisi economica e dalla grave carestia nel Wollo e nel Tigrè e dalla guerriglia ELF/shifta ai confini.`,
       'Neutrale',
       `Ye’Ityōṗṗyā Nigūsa Negest Mengist — ${meta.labelIt} (Impero d'Etiopia · Pre-Derg 1974)`
     );
   }
-  if (s >= 29) {
+  if (s >= 40) {
     return makeResult(
       'ETH',
-      `Federazione di Etiopia ed Eritrea — ${meta.labelIt}`,
-      s >= 39
-        ? `Impero d'Etiopia (${meta.labelIt} · Post-Annessione Eritrea 15 Nov 1962): sciolto lo statuto federale del 1952, l'Impero amministra direttamente tutte le province dall'altopiano abissino al Mar Rosso.`
-        : `Federazione di Etiopia ed Eritrea (${meta.labelIt} · 15 Settembre 1952+): in attuazione della Risoluzione ONU 390 A(V), l'Eritrea è federata sotto la corona di Hailé Selassié I mentre le regioni dell'Impero consolidano l'ordinamento centrale.`,
+      `Impero d'Etiopia — ${meta.labelIt}`,
+      meta.step40_49Note ||
+        `Impero d'Etiopia (${meta.labelIt} · Era OUA 1963+): dopo l'annessione dell'Eritrea come 14ª provincia (15 novembre 1962) e la fondazione dell'Organizzazione dell'Unità Africana ad Addis Abeba (25 maggio 1963), Hailé Selassié I esercita la piena sovranità imperiale su tutta l'Etiopia.`,
       'Neutrale',
-      `Federazione di Etiopia ed Eritrea (Negus Hailé Selassié I) — ${meta.labelIt}`
+      `Ye’Ityōṗṗyā Nigūsa Negest Mengist — ${meta.labelIt} (Impero d'Etiopia · Era OUA 1963–1972)`
+    );
+  }
+  if (s >= 39) {
+    return makeResult(
+      'ETH',
+      `Impero d'Etiopia — ${meta.labelIt}`,
+      `Impero d'Etiopia (${meta.labelIt} · Post-Annessione Eritrea 15 Nov 1962): sciolto lo statuto federale del 1952, l'Impero amministra direttamente tutte le province dall'altopiano abissino al Mar Rosso.`,
+      'Neutrale',
+      `Ye’Ityōṗṗyā Nigūsa Negest Mengist — ${meta.labelIt} (Stato Unitario · 15 Nov 1962)`
+    );
+  }
+  if (s >= 29) {
+    const fedNote =
+      s >= 31 && meta.step31_38Note
+        ? meta.step31_38Note
+        : `Impero d'Etiopia (${meta.labelIt} · 15 Settembre 1952+): in attuazione della Risoluzione ONU 390 A(V), l'Eritrea è federata sotto la corona di Hailé Selassié I mentre le regioni dell'Impero consolidano l'ordinamento centrale.`;
+    return makeResult(
+      'ETH',
+      `Impero d'Etiopia — ${meta.labelIt}`,
+      fedNote,
+      'Neutrale',
+      `Impero d'Etiopia (Federazione Etiopia–Eritrea 1952–1962) — ${meta.labelIt}`
     );
   }
 
