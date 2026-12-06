@@ -27,7 +27,7 @@ export interface EthiopiaProvinceInfo {
   sourceName: string;
   labelIt: string;
   modernName: string;
-  step0Owner?: 'ETH' | 'ITA';
+  step0Owner?: 'ETH' | 'ITA' | 'AUSSA';
   step0Fac?: 'Neutrale' | 'Asse';
   step0Title?: string;
   step0Admin?: string;
@@ -46,6 +46,7 @@ export interface EthiopiaProvinceInfo {
   step19_21Note: string;
   step22Note: string;
   step31_38Note?: string;
+  step39Note?: string;
   step40_49Note?: string;
   step50Note?: string;
 }
@@ -81,31 +82,31 @@ export const ETHIOPIA_PROVINCES_META: Record<string, EthiopiaProvinceInfo> = {
   },
   ETAF: {
     id: 'ETAF',
-    sourceName: 'Afar',
-    labelIt: 'Afar (Dancalia / Aussa)',
-    modernName: 'Afar Regional State',
+    sourceName: 'Afar (Dancalia & Alto Auasc)',
+    labelIt: 'Afar (Dancalia Settentrionale & Alto Auasc)',
+    modernName: 'Afar Regional State (Kilbet, Fantena, Gabi & Hari Rasu)',
     step0Note:
-      "Dancalia e Sultanato dell'Aussa (Afar) · Vasta depressione arida tra il Mar Rosso eritreo e l'altopiano dello Scioa; il Sultano di Aussa Mahammad Yayyo mantiene una posizione guardinga lungo la frontiera eritrea mentre le colonne motorizzate italiane preparano l'asse di penetrazione Assab–Sardò.",
+      "Dancalia Settentrionale e Alto Auasc (Dallol, Berahle, Chifra, Gewane & Awash) · Fascia arida tra le pendici del Tigrè/Scioa e il vicino Sultanato tributario dell'Aussa: le carovaniere del sale di Dallol e il corridoio ferroviario dell'Auasc restano sotto l'Impero d'Etiopia mentre la Colonna Dancala italiana muove da Beilul/Assab (19 gennaio 1936).",
     step1_2Gov:
-      "Governo dell'Eritrea (AOI · Settore Dancalia ed Aussa) · Integrata nell'Eritrea vicereale dal 1° giugno 1936, la regione vede l'apertura della strada militare e logistica dell'Aussa tra il porto di Assab, Sardò e Dessiè attraverso il deserto dancalo.",
+      "Governo dell'Eritrea & Harar (AOI · Dancalia Settentrionale e Alto Auasc) · Incorporate nell'AOI dal 1° giugno 1936 insieme al soppresso Sultanato dell'Aussa, le piste dancale vengono collegate alle basi militari di Assab e al corridoio ferroviario di Awash.",
     step3_5Gov:
-      "Governo dell'Eritrea (AOI · Dancalia Meridionale e Sardò) · Completata nel 1939, la grande arteria asfaltata Assab–Sardò–Combolcia–Addis Abeba trasforma l'Afar nell'asse di rifornimento diretto fra il Mar Rosso e l'altopiano etiopico.",
+      "AOI (Dancalia Settentrionale & Valle dell'Auasc) · Completata nel 1939 l'arteria Assab–Sardò–Combolcia, le autorità coloniali sorvegliano il margine orientale del Tigrè, l'Uollo e la ferrovia Franco-Etiopica verso Gibuti.",
     step6_7War:
-      "Settore Dancalia–Aussa (AOI) · Isolata dalla chiusura del Mar Rosso dal giugno 1940, la Strada della Dancalia vede transitare convogli razionati tra Assab e l'altopiano; pattuglie camelate controllano la frontiera della Somalia Francese (Gibuti) schierata con Vichy.",
+      "Settore Dancalia–Alto Auasc (AOI in Guerra) · Dal giugno 1940 presidi coloniali e bande irregolari controllano i confini verso Gibuti (Vichy) e le piste dancale di rifornimento.",
     step8Status: {
       owner: 'ETH',
       fac: 'Alleati',
       title: "Impero d'Etiopia Restaurato — Dancalia & Corridoio Auasc (Aprile 1941)",
-      note: "Aprile 1941: con la caduta di Addis Abeba e di Dessiè (26 aprile, Battaglia di Combolcia), il corridoio stradale dell'Auasc–Sardò cade in mano alleata isolando il presidio italiano costiero di Assab fino allo sbarco britannico dell'Operazione Chronometer (giugno 1941).",
+      note: "Aprile 1941: con la caduta di Addis Abeba e di Dessiè (26 aprile, Battaglia di Combolcia), il corridoio dell'Auasc e le piste dancale interne tornano all'Etiopia isolando il porto italiano di Assab fino all'Operazione Chronometer (giugno 1941).",
     },
     step9_13Note:
-      "Dancalia e Aussa (Impero d'Etiopia) · Ripristinato il protettorato imperiale sul Sultanato di Aussa (1941–1943); il governo di Addis Abeba integra l'Afar meridionale nell'ordinamento provinciale dello Scioa orientale e dell'Uollo, pacificando le carovaniere del sale.",
+      "Dancalia Settentrionale e Alto Auasc (Impero d'Etiopia) · Ripristinata l'autorità imperiale su Tigrè orientale, Uollo e valle dell'Auasc, mentre nell'adiacente Aussa una spedizione del 1943 depone Mahammad Yayyo.",
     step14_18Note:
-      "Afar / Dancalia · Il riassetto stradale verso Assab diviene vitale nel 1944–1945 per il disegno geopolitico di Addis Abeba volto a ottenere uno sbocco sovrano sul Mar Rosso al Consiglio dei Ministri degli Esteri di Londra (settembre 1945).",
+      "Afar / Dancalia e Alto Auasc · Le vie di transito verso Assab tornano al centro dei piani etiopici per uno sbocco al Mar Rosso (Consiglio dei Ministri degli Esteri di Londra, sett 1945).",
     step19_21Note:
-      "Afar (1947–giugno 1948) · La regione funge da corridoio di collegamento diretto tra l'Etiopia centrale e il porto di Assab (tuttora sotto Amministrazione Militare Britannica eritrea), al centro delle audizioni della Commissione delle Quattro Potenze.",
+      "Afar / Dancalia (1947–giugno 1948) · Fascia di collegamento strategico tra l'altopiano abissino e il porto eritreo di Assab (tuttora sotto BMA britannica).",
     step22Note:
-      "Afar / Dancalia (31 dicembre 1948) · Fascia strategica prioritaria per la delegazione etiopica all'ONU mentre la questione dell'Eritrea e dello sbocco marittimo ad Assab viene deferita all'Assemblea Generale delle Nazioni Unite.",
+      "Afar / Dancalia e Alto Auasc (31 dicembre 1948) · Settore nord-orientale e meridionale dell'Afar diviso amministrativamente tra le province imperiali di Tigrè, Uollo, Scioa e Hararghe.",
   },
   ETAM: {
     id: 'ETAM',
@@ -469,6 +470,47 @@ ETHIOPIA_PROVINCES_META.ETSO_SOUTH_IT = {
     "Basso Ogaden (Ual-Ual / Gorrahei / Dolo · 31 Dicembre 1973) · Prospezioni petrolifere statunitensi e rinascita delle rivendicazioni irredentiste somale sull'Ogaden sotto il regime di Siad Barre alimentano forti tensioni al confine sud-orientale.",
 };
 
+ETHIOPIA_PROVINCES_META.ETAF_AUSSA = {
+  id: 'ETAF_AUSSA',
+  sourceName: "Sultanato dell'Aussa (Awsa)",
+  labelIt: "Sultanato dell'Aussa (Awsa — Asaita & Sardò)",
+  modernName: 'Awsi Rasu (Zone 1 · Afar Region)',
+  step0Owner: 'AUSSA',
+  step0Fac: 'Neutrale',
+  step0Title: "Sultanato dell'Aussa (Awsa — Asaita & Sardò · Tributario d'Etiopia)",
+  step0Admin: "Sultanato dell'Aussa — Sultano Mahammad Yayyo (Dinastia Mudaito · Tributario dell'Impero d'Etiopia dal 1896)",
+  step0Note:
+    "Gennaio 1936 (Sultanato Semi-Indipendente dell'Aussa / Awsa): centrato sull'oasi fertile del basso fiume Auasc ad Asaita (Aussa) fino al Lago Abbe e a Sardò, il sultanato della dinastia Mudaito — tributario dell'Impero d'Etiopia dalla battaglia di Arraddó (1896) ma di fatto autogovernato dal Sultano Mahammad Yayyo (r. 1927–1944) — non è ancora occupato dall'Italia al 31 gennaio 1936. La colonna dancala italiana (Col. Vittorio Ruggero e Francesco De Martini) lascia Beilul/Assab solo il 19 gennaio 1936, raggiungerà Sardò l'11 marzo e completerà l'occupazione dell'Aussa il 1° aprile 1936.",
+  step1_2Gov:
+    "Africa Orientale Italiana (Ex Sultanato dell'Aussa · Eritrea / Harar) · Dopo l'occupazione di Sardò (11 marzo 1936) e dell'intero sultanato (1° aprile 1936), l'Italia sopprime la sovranità autonoma dell'Aussa (1° giugno 1936) spartendone il territorio tra i governatorati dell'Eritrea e dello Harar; Mahammad Yayyo si reca a Roma a giurare fedeltà all'Impero italiano.",
+  step3_5Gov:
+    "AOI (Settore Sardò–Asaita · Strada Imperiale Assab–Combolcia) · Completata nel 1939 la grande arteria asfaltata Assab–Sardò–Combolcia–Addis Abeba attraverso il cuore dell'ex sultanato lungo il basso Auasc.",
+  step6_7War:
+    "AOI in Guerra (Sardò & Asaita · Retrovia Dancala 1940) · Dal giugno 1940 i presidi italiani di Sardò ed Eli Dar controllano le comunicazioni interne tra Assab e l'altopiano e fronteggiano la frontiera della Somalia Francese (Gibuti).",
+  step8Status: {
+    owner: 'ETH',
+    fac: 'Alleati',
+    title: "Impero d'Etiopia Restaurato — Aussa / Sardò & Basso Auasc (Apr 1941)",
+    note: "Aprile 1941: il crollo del fronte vicereale su Addis Abeba (6 aprile) e Combolcia–Dessiè (26 aprile) riporta il bacino dell'Aussa sotto sovranità etiopica isolando il presidio italiano costiero di Assab fino all'Operazione Chronometer (giugno 1941).",
+  },
+  step9_13Note:
+    "Aussa / Asaita (Impero d'Etiopia · Spedizione Imperiale del 1943) · Rientrata nell'Impero restaurato, la corte di Asaita resta in bilico fino alla spedizione militare inviata da Hailé Selassié I nel 1943 che cattura il Sultano Mahammad Yayyo per la collaborazione bellica con l'Italia, preparando l'ascesa di Alimirah Hanfare (1944).",
+  step14_18Note:
+    "Aussa / Awsa (Sultano Alimirah Hanfare dal 1944 · Impero d'Etiopia) · Investito nel 1944 (incoronazione 1945, titolo imperiale di Dejazmach), Sultan Alimirah Hanfare governa l'awrajja dell'Aussa come entità formalmente integrata nell'Uollo imperiale ma dotata di eccezionale autonomia interna tradizionale centrata ad Asaita.",
+  step19_21Note:
+    "Aussa / Asaita (1947–giugno 1948 · Autonomia Feudale nell'Impero) · Alimirah Hanfare consolida il controllo locale delle terre del basso Auasc mantenendo le istituzioni consuetudinarie Mudaito, mentre il governatore nominato da Addis Abeba per l'awrajja di Aussa risiede fuori distretto, a Bati.",
+  step22Note:
+    "Aussa / Asaita (31 dicembre 1948) · Cuore politico del popolo Afar dentro l'Impero d'Etiopia: pur formalmente inquadrato nell'amministrazione dell'Uollo, il Sultanato d'Aussa opera con ampio autogoverno interno ad Asaita mentre si acuiscono i primi attriti fiscali con Addis Abeba (che porteranno alla protesta del 1950).",
+  step31_38Note:
+    "Aussa / Asaita (1954–1961 · Vertice dei Capi Afar in Eritrea 1961) · Rientrato ad Asaita dopo il ritiro di protesta del 1950–1952 mediato da Fitawrari Yayyo, Alimirah Hanfare difende l'autonomia del basso Auasc; nel 1961 55 capi Afar in Eritrea sostengono l'unificazione amministrativa autonoma degli Afar dentro l'Impero.",
+  step39Note:
+    "Aussa / Asaita (31 dicembre 1962 · Post-Scioglimento Federazione Eritrea) · Dopo l'annessione dell'Eritrea (15 nov 1962), i leader Afar guidati dal Sultanato d'Aussa si mobilitano verso i congressi di Assab (1963) e Addis Abeba (1964) per una provincia autonoma Afar dentro l'Impero.",
+  step40_49Note:
+    "Aussa / Asaita (1963–1972 · Petizioni Autonomiste 1963–64 & Concessioni dell'Auasc) · Respinte da Hailé Selassié I le proposte autonomiste dei congressi di Assab (1963) e Addis Abeba (1964), Alimirah Hanfare conserva comunque una singolare autonomia di fatto ad Asaita (con il governatore imperiale confinato a Bati), pur tra tensioni sui progetti agricoli dell'Awash Valley Authority.",
+  step50Note:
+    "Aussa / Asaita (31 Dicembre 1973 · Crisi Pre-Derg nel Basso Auasc) · La siccità e la grave carestia del 1973 nel Wollo e nell'Afar, unite alle tensioni agrarie nell'Auasc, precedono il crollo della monarchia imperiale (1974) e la rottura con il regime del Derg che nel 1975 costringerà il Sultano Alimirah Hanfare all'esilio.",
+};
+
 ETHIOPIA_PROVINCES_META.ETSO.step31_38Note =
   "Alto Ogaden (1954–1961 · Restituzione dello Haud & Reserved Area 1954–55) · Con l'Accordo Anglo-Etiopico del 29 novembre 1954 (attuato nel febbraio–marzo 1955), la Gran Bretagna restituisce infine ad Addis Abeba anche la fascia dello Haud e della Reserved Area attorno a Giggiga e Degahbur.";
 ETHIOPIA_PROVINCES_META.ETSO.step40_49Note =
@@ -629,7 +671,8 @@ export function resolveEthiopiaProvince(ft: any, s: number): ResolvedTerritory |
     return makeResult(
       'ETH',
       `Impero d'Etiopia — ${meta.labelIt}`,
-      `Impero d'Etiopia (${meta.labelIt} · Post-Annessione Eritrea 15 Nov 1962): sciolto lo statuto federale del 1952, l'Impero amministra direttamente tutte le province dall'altopiano abissino al Mar Rosso.`,
+      meta.step39Note ||
+        `Impero d'Etiopia (${meta.labelIt} · Post-Annessione Eritrea 15 Nov 1962): sciolto lo statuto federale del 1952, l'Impero amministra direttamente tutte le province dall'altopiano abissino al Mar Rosso.`,
       'Neutrale',
       `Ye’Ityōṗṗyā Nigūsa Negest Mengist — ${meta.labelIt} (Stato Unitario · 15 Nov 1962)`
     );

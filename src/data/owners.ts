@@ -1663,6 +1663,27 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     aliases: ['ET', 'ETH', 'ETHIOPIA', 'ABYSSINIA', 'ABISSINIA', 'ETIOPIA', 'IMPERO D\'ETIOPIA'],
     isSubject: false,
   },
+  AUSSA: {
+    id: 'AUSSA',
+    c: '#4e8a5c',
+    f: 'Neutrale',
+    l: () => "Sultanato dell'Aussa (Awsa — Tributario Semi-Indipendente dell'Impero d'Etiopia)",
+    shortName: "Sultanato dell'Aussa",
+    leader: 'Sultano Mahammad Yayyo (Dinastia Mudaito)',
+    capital: 'Asaita (Awsa)',
+    tier: 'autonomous',
+    overlordCode: 'ETH',
+    aliases: [
+      'AUSSA',
+      'AWSA',
+      'AWSI_RASU',
+      'SULTANATO_DELL_AUSSA',
+      "SULTANATO DELL'AUSSA",
+      'SULTANATE_OF_AUSSA',
+      'SULTANATE OF AUSSA',
+    ],
+    isSubject: true,
+  },
   LBR: {
     id: 'LBR',
     c: '#547299',
@@ -5745,6 +5766,10 @@ export function getOverlord(o: string, step: number = 0): OwnerConfig | null {
   const canon = meta.id || canonicalizeOwnerCode(o, step);
 
   // Casi dinamici dipendenti dal tempo
+  if (canon === 'AUSSA') {
+    // Tributario autonomo dell'Impero d'Etiopia fino alla conquista italiana del 1° aprile 1936 (step 0)
+    return step === 0 ? getOwnerMeta('ETH', step) : null;
+  }
   if (canon === 'ETH') {
     // Prima dell'occupazione (maggio 1936 / step 1) e dopo la liberazione di Addis Abeba (6 aprile 1941 / step 8), l'Etiopia è impero sovrano indipendente
     return step >= 1 && step < 8 ? getOwnerMeta('ITA', step) : null;

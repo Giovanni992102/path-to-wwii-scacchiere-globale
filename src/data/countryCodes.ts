@@ -690,6 +690,10 @@ export const CANONICAL_COUNTRY_CODES: Record<string, string> = {
   ABYSSINIA: 'ETH',
   '231': 'ETH',
   XET: 'ETH',
+  AUSSA: 'AUSSA',
+  AWSA: 'AUSSA',
+  SULTANATE_OF_AUSSA: 'AUSSA',
+  SULTANATO_DELL_AUSSA: 'AUSSA',
 
   // Algeria (solo DZA)
   DZ: 'DZA',

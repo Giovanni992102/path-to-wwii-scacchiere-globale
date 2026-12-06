@@ -14812,15 +14812,15 @@ export default function App() {
       },
 
       {
-        name: '136. Etiopia ADM1 (14 Divisioni da et.json con Salienti Guerra 1936 — Topologia Watertight & Steps 0-22)',
+        name: '136. Etiopia ADM1 (15 Divisioni da et.json con Salienti Guerra 1936 & Aussa — Topologia Watertight & Steps 0-22)',
         run: () => {
           const fail = (tag: string) => { console.error('[TEST 136 FAIL]', tag); return false; };
-          const ethIds = ['ETAA', 'ETAF', 'ETAM', 'ETBE', 'ETDD', 'ETGA', 'ETHA', 'ETOR', 'ETSI', 'ETSN', 'ETSO', 'ETSO_SOUTH_IT', 'ETTI', 'ETTI_NORTH_IT'];
+          const ethIds = ['ETAA', 'ETAF', 'ETAF_AUSSA', 'ETAM', 'ETBE', 'ETDD', 'ETGA', 'ETHA', 'ETOR', 'ETSI', 'ETSN', 'ETSO', 'ETSO_SOUTH_IT', 'ETTI', 'ETTI_NORTH_IT'];
           const itaStep0 = new Set(['ETTI_NORTH_IT', 'ETSO_SOUTH_IT']);
           const redoubtsStep8 = new Set(['ETAM', 'ETSN', 'ETSI']);
           if (loadedProvs && loadedProvs.length > 0) {
             const ethProvs = loadedProvs.filter((f: any) => f?.properties?.REGION_KIND === 'ETHIOPIA_PROVINCE');
-            if (ethProvs.length !== 14) return fail(`loaded_eth_count_${ethProvs.length}`);
+            if (ethProvs.length !== 15) return fail(`loaded_eth_count_${ethProvs.length}`);
             const totalArea = ethProvs.reduce((acc: number, f: any) => acc + Number(f?.properties?.area_deg2 || 0), 0);
             if (Math.abs(totalArea - 92.996363) > 0.01) return fail(`eth_total_area_${totalArea}`);
           }
@@ -14842,7 +14842,7 @@ export default function App() {
             const r19 = resolveFeature(ft, 19);
             const r21 = resolveFeature(ft, 21);
             const r22 = resolveFeature(ft, 22);
-            const exp0 = itaStep0.has(id) ? 'ITA' : 'ETH';
+            const exp0 = itaStep0.has(id) ? 'ITA' : id === 'ETAF_AUSSA' ? 'AUSSA' : 'ETH';
             const expFac0 = itaStep0.has(id) ? 'Asse' : 'Neutrale';
             if (r0.o !== exp0 || r0.fac !== expFac0) return fail(`eth_${id}_s0_${r0.o}`);
             if (r1.o !== 'ITA' || r1.fac !== 'Asse') return fail(`eth_${id}_s1`);
@@ -25252,6 +25252,115 @@ export default function App() {
           });
           if (coEri29?.code !== 'ERI_1952' || coEttiN29 !== null || coEtsoS29 !== null) {
             return fail(`eth_eri_1952_coflag_scope_${coEri29?.code}_${coEttiN29?.code}_${coEtsoS29?.code}`);
+          }
+
+          return true;
+        },
+      },
+      {
+        name: "217. Sultanato dell'Aussa (ETAF_AUSSA / AUSSA — Steps 0..50): Tributario ETH Gen 1936, Conquista AOI 1 Apr 1936, Alimirah Hanfare 1944–1973, Asaita & Bandiera Q791787",
+        run: () => {
+          const fail = (msg: string) => {
+            console.error('[Self-Test #217 FAIL]', msg);
+            return false;
+          };
+          const allFeats = [...loadedProvs, ...loadedHbs];
+          const findF = (id: string) =>
+            allFeats.find(
+              (f) =>
+                String(f.id || f.properties?.NUTS_ID || f.properties?.id || '').toUpperCase() === id.toUpperCase()
+            );
+
+          const aussaFt = findF('ETAF_AUSSA');
+          const afarFt = findF('ETAF');
+          if (!aussaFt || !afarFt) return fail(`missing_aussa_or_afar_${!!aussaFt}_${!!afarFt}`);
+
+          // Area conservation: ETAF + ETAF_AUSSA == original ETAF (~7.337708 deg^2)
+          const areaSum = Number(aussaFt.properties?.area_deg2 || 0) + Number(afarFt.properties?.area_deg2 || 0);
+          if (Math.abs(areaSum - 7.337708) > 0.001) {
+            return fail(`etaf_aussa_area_sum_${areaSum}`);
+          }
+
+          // Step 0 (GEN 1936): AUSSA semi-independent tributary under ETH overlord
+          const a0 = resolveHistoricalTruth(aussaFt, 0);
+          const af0 = resolveHistoricalTruth(afarFt, 0);
+          if (
+            a0.o !== 'AUSSA' ||
+            a0.fac !== 'Neutrale' ||
+            !/Mahammad Yayyo/i.test(a0.note || '') ||
+            !/1° aprile 1936/i.test(a0.note || '') ||
+            af0.o !== 'ETH'
+          ) {
+            return fail(`aussa_step0_${a0.o}_${a0.fac}_${af0.o}`);
+          }
+
+          // Overlord hierarchy & owner meta
+          const ov0 = getOverlord('AUSSA', 0);
+          const ov1 = getOverlord('AUSSA', 1);
+          const metaAussa = getOwnerMeta('AUSSA', 0);
+          if (ov0?.id !== 'ETH' || ov1 !== null || metaAussa.tier !== 'autonomous' || !metaAussa.isSubject) {
+            return fail(`aussa_overlord_${ov0?.id}_${ov1?.id}_${metaAussa.tier}`);
+          }
+
+          // Flags: verbatim Red_flag.svg (Q791787) + ETH suzerain co-flag at Step 0
+          const fMeta = resolveHistoricalFlag('AUSSA', 0);
+          const fSvg = getCountryFlagSvg('AUSSA', 0);
+          const co0 = getSecondaryCoFlag('AUSSA', 0, {
+            fidUpper: 'ETAF_AUSSA',
+            resNameLower: a0.name.toLowerCase(),
+          });
+          if (
+            fMeta?.entity_id !== 'AUSSA_1734' ||
+            fMeta?.wikidata_item_id !== 'Q791787' ||
+            !fSvg.includes('data:image/svg+xml;base64') ||
+            co0?.code !== 'ETH'
+          ) {
+            return fail(`aussa_flag_${fMeta?.entity_id}_${co0?.code}`);
+          }
+
+          // Full 0..50 timeline progression
+          for (let st = 0; st <= 50; st++) {
+            const rt = resolveHistoricalTruth(aussaFt, st);
+            const expectedOwner = st === 0 ? 'AUSSA' : st <= 7 ? 'ITA' : 'ETH';
+            if (rt.o !== expectedOwner || !rt.name || !rt.note || rt.note.includes('*') || rt.note.includes('`')) {
+              return fail(`aussa_s${st}_owner_${rt.o}_exp_${expectedOwner}`);
+            }
+          }
+
+          const a1 = resolveHistoricalTruth(aussaFt, 1);
+          const a8 = resolveHistoricalTruth(aussaFt, 8);
+          const a13 = resolveHistoricalTruth(aussaFt, 13);
+          const a14 = resolveHistoricalTruth(aussaFt, 14);
+          const a19 = resolveHistoricalTruth(aussaFt, 19);
+          const a31 = resolveHistoricalTruth(aussaFt, 31);
+          const a39 = resolveHistoricalTruth(aussaFt, 39);
+          const a40 = resolveHistoricalTruth(aussaFt, 40);
+          const a50 = resolveHistoricalTruth(aussaFt, 50);
+          if (
+            !/Sardò.*11 marzo 1936/i.test(a1.note || '') ||
+            !/Combolcia/i.test(a8.note || '') ||
+            !/1943.*Mahammad Yayyo/i.test(a13.note || '') ||
+            !/Alimirah Hanfare.*1944/i.test(a14.note || '') ||
+            !/Bati/i.test(a19.note || '') ||
+            !/1961/i.test(a31.note || '') ||
+            /Federazione/i.test(a39.name) ||
+            !/Assab.*1963/i.test(a40.note || '') ||
+            !/1973.*Derg.*1975/i.test(a50.note || '')
+          ) {
+            return fail('aussa_0_50_milestones_mismatch');
+          }
+
+          // Asaita city marker check
+          const cAsaita = HISTORICAL_CITIES.find((c) => c.id === 'asaita');
+          if (
+            !cAsaita ||
+            getCityOwner(cAsaita, 0) !== 'AUSSA' ||
+            !getCityIsCapital(cAsaita, 0) ||
+            getCityOwner(cAsaita, 1) !== 'ITA' ||
+            getCityOwner(cAsaita, 8) !== 'ETH' ||
+            getCityIsCapital(cAsaita, 8)
+          ) {
+            return fail('aussa_city_asaita_mismatch');
           }
 
           return true;

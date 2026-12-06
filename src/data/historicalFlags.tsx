@@ -2941,6 +2941,10 @@ HISTORICAL_FLAGS['BLR_SSR_1927'] = () =>
   officialSvgFlag('BLR_SSR_1927', 'RSS Bielorussa — Bandiera Costituzione 1927 (1927–1937)');
 HISTORICAL_FLAGS['OMN_1856'] = () =>
   officialSvgFlag('OMN_1856', 'Sultanato di Mascate e Oman — Stendardo del Sultanato (1856–1970)');
+HISTORICAL_FLAGS['AUSSA_1734'] = () =>
+  officialSvgFlag('AUSSA_1734', "Sultanato dell'Aussa (Awsa) — Tradizionale Drappo Rosso (Wikidata Q791787 · fino al 1° Apr 1936)");
+HISTORICAL_FLAGS['AUSSA'] = HISTORICAL_FLAGS['AUSSA_1734'];
+HISTORICAL_FLAGS['AWSA'] = HISTORICAL_FLAGS['AUSSA_1734'];
 HISTORICAL_FLAGS['MLT_1923'] = () =>
   officialSvgFlag('MLT_1923', 'Colonia della Corona di Malta (1923–1943)');
 HISTORICAL_FLAGS['HKG_1876'] = () =>
@@ -4209,6 +4213,13 @@ export function getSecondaryCoFlag(
   }
 
   // Entità autonome/repubblicane contestuali al territorio selezionato
+  if (step === 0 && code === 'AUSSA') {
+    return {
+      code: 'ETH',
+      title: "Impero d'Etiopia — Sovranità Tributaria Nominale sull'Aussa (dal 1896 · Negus Hailé Selassié I)",
+      openTarget: 'ETH',
+    };
+  }
   if (
     step >= 29 &&
     step <= 38 &&

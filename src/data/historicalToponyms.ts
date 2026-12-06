@@ -2784,6 +2784,13 @@ export const HISTORICAL_TOPONYM_DICT: Record<string, Record<string, ToponymMatch
     tigray: { historicalName: 'Tigray (Mek\'ele / Adwa)', adminTitle: 'Tigray Teklay Gizat' },
     amhara: { historicalName: 'Amhara', adminTitle: 'Ye-Ityop\'ya Teklay Gizat' },
     ogaden: { historicalName: 'Ogaden', adminTitle: 'Hararghe Teklay Gizat' },
+    aussa: { historicalName: 'Awsa (Asaita)', adminTitle: 'Awrajja di Aussa (Wollo · Sultano Alimirah Hanfare)' },
+    awsa: { historicalName: 'Awsa (Asaita)', adminTitle: 'Awrajja di Aussa (Wollo · Sultano Alimirah Hanfare)' },
+  },
+  AUSSA: {
+    aussa: { historicalName: "Awsa / Asaita (Sultanato dell'Aussa)", adminTitle: "Sultanato dell'Aussa — Sultano Mahammad Yayyo (Tributario d'Etiopia dal 1896)", historicalNote: 'Oasi sul basso Auasc semi-indipendente fino alla conquista italiana del 1° aprile 1936.' },
+    awsa: { historicalName: "Awsa / Asaita (Sultanato dell'Aussa)", adminTitle: "Sultanato dell'Aussa — Sultano Mahammad Yayyo" },
+    afar: { historicalName: "Awsa / Asaita (Sultanato dell'Aussa)", adminTitle: "Sultanato dell'Aussa — Sultano Mahammad Yayyo" },
   },
 
   // ================= SEGUNDA REPÚBLICA ESPAÑOLA (1931-1939) =================
