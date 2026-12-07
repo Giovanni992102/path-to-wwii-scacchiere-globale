@@ -41,7 +41,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [-3.00, 53.40],  // Liverpool
     ],
     description: 'La fondamentale linea di rifornimento vitale per la sopravvivenza della Gran Bretagna (armi, petrolio, cibo) e successiva arteria postbellica.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52],
   },
   {
     id: 'mediterranean_suez_lifeline',
@@ -63,7 +63,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [45.00, 12.80],  // Aden (Oceano Indiano)
     ],
     description: 'Il corridoio imperiale britannico più rapido per collegare la madrepatria con l\'India Britannica, il Medio Oriente e l\'Estremo Oriente.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 52],
   },
   {
     id: 'cape_route',
@@ -85,7 +85,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [72.85, 18.95],  // Bombay (India)
     ],
     description: 'Rotta strategica oceanica dell\'Atlantico meridionale e dell\'Oceano Indiano lungo il Capo di Buona Speranza.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52],
   },
   {
     id: 'pacific_singapore_tokyo',
@@ -128,7 +128,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       ],
     ],
     description: 'La fondamentale linea di comunicazione aeronavale e mercantile che unisce la costa pacifica statunitense a Pearl Harbor, Guam e alle Filippine attraverso l\'Oceano Pacifico.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52],
   },
 
   // Nuove rotte strategiche per il conflitto bellico (1940-1945)
@@ -200,7 +200,7 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
   switch (lane.id) {
     case 'north_atlantic_convoy':
       if (step >= 47) {
-        status = 'Dorsale Marittima NATO & Rifornimento Occidentale (1970)';
+        statusNote = 'Dorsale Marittima NATO & Rifornimento Occidentale (1970)';
         color = '#5f87c0';
         description = 'Nel 1970, nell’anno della Ostpolitik (Trattati di Mosca e Varsavia) e sotto il nuovo governo conservatore britannico di Edward Heath, la dorsale atlantica sostiene gli scambi euro-americani e i rischieramenti strategici NATO.';
       } else if (step >= 46) {
@@ -338,8 +338,13 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'mediterranean_suez_lifeline':
-      if (step >= 47) {
-        status = 'Canale di Suez Chiuso — Cessate il Fuoco Rogers (Ago 1970) & Allerta VI Flotta USA';
+      if (step >= 52) {
+        statusNote = 'CANALE DI SUEZ RIAPERTO (5 Giu 1975) · Accordo Sinai II (4 Set · Abu Rudeis a EGY) & Libano in Guerra Civile';
+        isContested = false;
+        color = '#5aa0c2';
+        description = 'Dopo 8 anni di blocco dalla Guerra dei Sei Giorni (1967), il 5 giugno 1975 l’Egitto riapre ufficialmente il Canale di Suez al traffico marittimo mondiale; il 4 settembre l’Accordo Sinai II restituisce a Il Cairo i pozzi costieri di Ras Sudr e Abu Rudeis arretrando l’IDF oltre Mitla e Gidi (UNEF II), mentre a Beirut scoppia la Guerra Civile Libanese.';
+      } else if (step >= 47) {
+        statusNote = 'Canale di Suez Chiuso — Cessate il Fuoco Rogers (Ago 1970) & Allerta VI Flotta USA';
         color = '#d9534f';
         description = 'Il Canale di Suez resta bloccato al traffico commerciale dalla Guerra dei Sei Giorni (1967) nonostante il cessate il fuoco del Piano Rogers (7–8 agosto 1970); nel settembre 1970 la VI Flotta USA e la 5ª Eskadra sovietica incrociano nel Mediterraneo orientale durante la crisi di Settembre Nero in Giordania.';
       } else if (step >= 46) {
@@ -461,8 +466,13 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'cape_route':
-      if (step >= 47) {
-        status = 'Arteria Petrolifera Principale Golfo Persico–Europa (Suez Chiuso · 1970)';
+      if (step >= 52) {
+        statusNote = 'ROTTA DEL CAPO 1975 — Indip. Mozambico (25 Giu), Capo Verde (5 Lug), Comore (6 Lug · No Mayotte FRA), São Tomé (12 Lug) & Angola (11 Nov)';
+        isContested = true;
+        color = '#ad7e64';
+        description = 'Nonostante la riapertura del Canale di Suez (5 giu 1975), le superpetroliere VLCC continuano a doppiare il Capo di Buona Speranza tra la nuova Repubblica Popolare del Mozambico (25 giu), Capo Verde (5 lug), São Tomé (12 lug) e la Repubblica Popolare d’Angola (11 nov, guerra civile MPLA+Cuba vs FNLA/Zaire & UNITA/SAF).';
+      } else if (step >= 47) {
+        statusNote = 'Arteria Petrolifera Principale Golfo Persico–Europa (Suez Chiuso · 1970)';
         color = '#d98a4a';
         description = 'Con il Canale di Suez ancora chiuso nel 1970, la Rotta del Capo resta il corridoio obbligato delle superpetroliere dal Golfo Persico (Oman di Qaboos e protettorati britannici del Golfo) verso l’Europa occidentale e il Nord America.';
       } else if (step >= 46) {
@@ -574,7 +584,7 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
 
     case 'transpacific_us_hawaii':
       if (step >= 47) {
-        status = 'Ponte Aeronavale USA–Indocina (Vietnamizzazione 334.600) & Pacifico Sud Sovrano (1970)';
+        statusNote = 'Ponte Aeronavale USA–Indocina (Vietnamizzazione 334.600) & Pacifico Sud Sovrano (1970)';
         color = '#3d6c96';
         description = 'Nel dicembre 1970 la linea transpacifica supporta il ripiegamento graduale del contingente USA nel Vietnam del Sud (~334.600 militari), l’incursione di primavera in Cambogia e l’ingresso nella sovranità dei nuovi Stati pacifici di Tonga (4 giu) e Figi (10 ott).';
       } else if (step >= 46) {

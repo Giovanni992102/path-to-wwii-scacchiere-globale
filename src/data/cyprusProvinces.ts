@@ -499,6 +499,35 @@ export function getCyprusStep32Dossier(cleanId: string, fallbackName?: string, s
   const dossier = CYPRUS_PROVINCES_META[up];
   const baseName = dossier?.districtName || dossier?.modernName || fallbackName || (up === 'CY000' ? 'Cyprus' : up);
   const isMilEnclave = up === 'UK_AKROTIRI' || up === 'UK_DHEKELIA';
+  if (step >= 52) {
+    if (isMilEnclave) {
+      return {
+        name: `${baseName} (Sovereign Base Areas Britanniche — Basi Sovrane UK Invariate · Cipro Divisa Dic 1975)`,
+        adminTitle: 'British Sovereign Base Areas of Akrotiri and Dhekelia (Sovranità UK Invariata · Supporto UNFICYP · Dic 1975)',
+        note: `31 Dicembre 1975 (Akrotiri e Dhekelia — Regno Unito): le basi sovrane britanniche restano sotto piena sovranità del Regno Unito in appoggio alla missione UNFICYP sull'isola divisa.`,
+      };
+    }
+    const isOccupiedNorth = up === 'CY_KYRENIA' || up === 'CY_NICOSIA_N' || up === 'CY_FAMAGUSTA_N';
+    if (isOccupiedNorth) {
+      return {
+        name: `${baseName} — Stato Federato Turco di Cipro (Proclamato 13 Feb 1975 · Occupazione Militare Turchia)`,
+        adminTitle: 'Repubblica di Turchia / Stato Federato Turco di Cipro (Rauf Denktaş · Proclamato 13 Feb 1975 · Non Riconosciuto)',
+        note: `13 Febbraio – 31 Dicembre 1975 (${baseName} — Stato Federato Turco di Cipro): nella zona settentrionale (36% dell'isola) occupata militarmente dalla Turchia, il 13 febbraio 1975 Rauf Denktaş proclama lo Stato Federato Turco di Cipro (riconosciuto solo da Ankara; Linea Verde UNFICYP a sud).`,
+      };
+    }
+    if (up === 'CY_UN_BUFFER') {
+      return {
+        name: `Linea Verde / Linea Attila — Zona Cuscinetto ONU (UNFICYP · Cipro Divisa Dic 1975)`,
+        adminTitle: 'Zona Cuscinetto delle Nazioni Unite a Cipro (UNFICYP Green Line · Dic 1975)',
+        note: `31 Dicembre 1975 (Linea Verde UNFICYP): la forza ONU continua a presidiare la fascia smilitarizzata tra lo Stato Federato Turco di Cipro a nord e la Repubblica di Cipro a sud.`,
+      };
+    }
+    return {
+      name: `${baseName} — Repubblica di Cipro (Governo Costituzionale Makarios III · Accordi di Vienna 1975)`,
+      adminTitle: 'Repubblica di Cipro — Governo Costituzionale (Pres. Arcivescovo Makarios III · Sud Linea Verde 1975)',
+      note: `31 Dicembre 1975 (Repubblica di Cipro — ${baseName}): il governo costituzionale guidato da Makarios III controlla il settore meridionale oltre la Linea Verde e i negoziati intercomunitari di Vienna sullo scambio di popolazioni.`,
+    };
+  }
   if (step >= 51) {
     if (isMilEnclave) {
       return {

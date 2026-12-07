@@ -306,6 +306,62 @@ const AUTONOMOUS_DISPLAY_ALIASES: Record<string, { sovereign: string; title: str
     sovereign: 'ETH',
     title: 'Etiopia (Derg Militare Socialista) — Leone Senza Corona con Punta di Lancia (12 Set 1974 – Set 1975)',
   },
+  ETH_1975: {
+    sovereign: 'ETH',
+    title: 'Etiopia (Derg Militare Socialista) — Tricolore Orizzontale Senza Leone (Set 1975 – 1987)',
+  },
+  MOZ_1975: {
+    sovereign: 'MOZ',
+    title: 'Repubblica Popolare del Mozambico — Bandiera a Raggi Diagonali (25 Giu 1975 – 1983)',
+  },
+  CPV_1975: {
+    sovereign: 'CPV',
+    title: 'Repubblica di Capo Verde — Modello PAIGC con Spighe e Conchiglia (5 Lug 1975 – 1992)',
+  },
+  COM_1975: {
+    sovereign: 'COM',
+    title: 'Stato Comoriano (Comore) — Regime Ali Soilih (12 Nov 1975 – 1978)',
+  },
+  STP_1975: {
+    sovereign: 'STP',
+    title: 'Repubblica Democratica di São Tomé e Príncipe — 5 Novembre 1975+',
+  },
+  PNG_1975: {
+    sovereign: 'PNG',
+    title: 'Stato Indipendente di Papua Nuova Guinea — 16 Settembre 1975+',
+  },
+  AGO_1975: {
+    sovereign: 'AGO',
+    title: "Repubblica Popolare d'Angola — MPLA (11 Novembre 1975+)",
+  },
+  AGO_FNLA_1975: {
+    sovereign: 'AGO_FNLA',
+    title: 'FNLA — Fronte Nazionale di Liberazione dell’Angola (1975)',
+  },
+  AGO_UNITA_1975: {
+    sovereign: 'AGO_UNITA',
+    title: 'UNITA — Governo Rivale di Huambo (1975)',
+  },
+  SUR_1975: {
+    sovereign: 'SUR',
+    title: 'Repubblica del Suriname — Indipendenza 25 Novembre 1975+',
+  },
+  LAO_1975: {
+    sovereign: 'LAO',
+    title: 'Repubblica Democratica Popolare del Laos — Pathet Lao (2 Dicembre 1975+)',
+  },
+  SVN_1975: {
+    sovereign: 'SVN',
+    title: 'Vietnam del Sud — Governo Rivoluzionario Provvisorio (GRP · 30 Apr 1975 – 1° Lug 1976)',
+  },
+  CAM_1975: {
+    sovereign: 'CAM',
+    title: 'Kampuchea — Regime dei Khmer Rossi / Angkar (17 Aprile 1975 – 1979)',
+  },
+  TLS_1975: {
+    sovereign: 'TLS',
+    title: 'Repubblica Democratica di Timor Est — FRETILIN (UDI 28 Novembre 1975)',
+  },
   GRD_1974: {
     sovereign: 'GRD',
     title: 'Grenada — Bandiera Sovrana alla Noce Moscata e 7 Stelle (Indipendenza 7 Febbraio 1974+)',

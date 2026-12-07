@@ -89,6 +89,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   49: '1972-12-31', // DIC 1972: Zero nuovi Stati sovrani indipendenti; Adesione Ras al-Khaimah agli EAU (10 feb); Restituzione USA di Okinawa al Giappone (`JP47` -> `JAP`, 15 mag); Repubblica dello Sri Lanka (`LKA_1972`, 22 mag); Repubblica Unita del Camerun (`CMR`, 20 mag/2 giu); Visita Nixon Cina & Comunicato di Shanghai (21-28 feb); SALT I & ABM Mosca (26 mag); Grundlagenvertrag RFT-RDT (21 dic); Accordo di Simla & Linea di Controllo LoC Kashmir + Riorganizzazione Nord-Est India (`Manipur`/`Tripura`/`Meghalaya`/`Mizoram`/`Arunachal Pradesh`, 21 gen); Accordo di Addis Abeba Sud Sudan Autonomo (27 feb); Offensiva di Pasqua Vietnam (`VN25_S` -> `VIE`, Linebacker II 18-29 dic, ~24.2k USA); Governo Diretto UK in Irlanda del Nord (24-30 mar); Bandiere FAR Falco di Quraysh (`EGY_1972`/`SYR_1972`/`LBY_1972`, 1° gen), Bangladesh senza mappa (`BGD_1972`, 13/17 gen), Bahrein 8 punte standardizzate (`BHR_1972`, 17 feb); Anti-1973 guardrails (NO Accordi di Parigi Vietnam, NO Bahamas/Guinea-Bissau, NO RFT/RDT all'ONU, NO Repubbliche Grecia/Afghanistan, NO golpe Pinochet Cile, NO Guerra del Kippur)
   50: '1973-12-31', // DIC 1973: Bahamas indipendenti (`BHS_1973` 10 lug), Guinea-Bissau UDI PAIGC (`GNB_1973` 24 set) vs Portogallo a Bissau/costa/Bolama, Papua Nuova Guinea autogoverno (1° dic); Abolizioni monarchiche Grecia (1° giu / Ioannidis 25 nov, mantiene `GRE_1970`) & Afghanistan (`AFG_1973` 17 lug, senza aquila 1974); Golpe Uruguay (27 giu), Ruanda (5 lug), Cile (Pinochet 11 set) & rivolta studenti Thailandia (14 ott); CEE 9 (UK/IRE/DEN 1° gen), BRD+DDR+BHS all'ONU (18 set -> 135 membri), OUA `GNB` (19 nov), OPEC `ECU` + embargo ott; Guerra del Kippur congelata (Egitto km 101/Adabiya su West Bank & Sinai `ISR` con 2 teste ponte; Siria Golan + Bashan `ISR`); Accordi di Parigi Vietnam (ritiro USA 29 mar, pelle di leopardo) & stop bombardamenti Cambogia (15 ago); India `Karnataka`/`Lakshadweep` (1° nov) & `GNQ_1973` (12 lug); Anti-1974 guardrails (NO disimpegni Sinai/Golan 1974, NO Rivoluzione Garofani POR, NO crisi Cipro lug 1974, NO dimissioni Nixon, NO Derg Etiopia, NO Grenada, NO AFG_1974)
   51: '1974-12-31', // DIC 1974: Grenada indipendente (`GRD_1974` 7 feb), Guinea-Bissau riconosciuta da Lisbona ed unificata 100% (`GNB_1973` 10 set/ott), Niue autogoverno con NZL (19 ott); Rivoluzione dei Garofani in Portogallo (25 apr) & Governo di Transizione FRELIMO in Mozambico (20 set); Fine Giunta & Terza Repubblica Ellenica in Grecia (lug/8 dic, mantiene `GRE_1970`); Fine Impero d'Etiopia & Derg (12 set, bandiera transitoria senza corona `ETH_1974`); Bandiera socialista Birmania (`BUR_1974` 3 gen) & Aquila Repubblica dell'Afghanistan (`AFG_1974` 9 mag); Invasione turca e partizione di Cipro (`TUR` + Amm. Autonoma Turco-Cipriota `CYP_TCA` su Kyrenia, Nicosia N, Famagosta N · Linea Verde UNFICYP); Disimpegno Sinai I (evacuazione IDF Suez ovest `EGIS`/`EGSUZ` & UNEF II) & Golan (`SYR_GHT` Bashan & Quneitra UNDOF); Guerra curdo-irachena, Assam/Pokhran Smiling Buddha & Sikkim Stato Associato (4 set); Offensiva NVA/GRP su Phước Long; Dimissioni Nixon -> Gerald Ford (9 ago), Isabelita Perón (1° lug), Niger Kountché (15 apr), Malta Repubblica (13 dic); Anti-1975 guardrails (NO caduta Phnom Penh/Saigon apr 1975, NO indip. Mozambico/Angola/Capo Verde/PNG/Comore/Suriname 1975)
+  52: '1975-12-31', // DIC 1975: 7 Nuovi Stati Sovrani (Mozambico `MOZ_1975` 25 giu, Capo Verde `CPV_1975` 5 lug, Comore `COM_1975` 6 lug / 12 nov senza Mayotte FRA, São Tomé e Príncipe `STP_1975` 12 lug / 5 nov, Papua Nuova Guinea `PNG_1975` 16 set, Angola `AGO_1975` 11 nov con Guerra Civile MPLA+Cuba / FNLA+Zaire / UNITA+SAF, Suriname `SUR_1975` 25 nov); Indocina (Phnom Penh 17 apr `CAM_1975`, Saigon 30 apr GRP `SVN_1975`, Laos 2 dic RDP `LAO_1975`); Etiopia `ETH_1975` senza Leone (set); Timor Est FRETILIN `TLS_1975` (28 nov) vs Operasi Seroja `IDN` (7 dic); Marcia Verde Sahara Occ. (MAR/MRT); Sikkim 22° Stato IND; Libano Guerra Civile; Sinai II & Canale Suez riaperto (5 giu); Algeri & Iraq curdi; Helsinki CSCE; Franco->Juan Carlos I; Anti-1976 guardrails (NO riunificazione Vietnam 2 lug 1976, NO RASD 27 feb 1976, NO annessione Timor 17 lug 1976, NO Seychelles indip. 29 giu 1976, NO Siria in Libano giu 1976, NO golpe Argentina 24 mar 1976, Mao & Zhou Enlai vivi)
 };
 
 /**
@@ -3173,7 +3174,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     common_name: 'Stato del Vietnam / Repubblica del Vietnam',
     historical_name: 'Quốc gia Việt Nam (1949–1955) -> Việt Nam Cộng hòa (Repubblica del Vietnam, 26 Ottobre 1955)',
     valid_from: '1949-06-02',
-    valid_to: '1975-04-30',
+    valid_to: '1975-04-29',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_South_Vietnam.svg',
@@ -3404,7 +3405,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     common_name: 'Regno del Laos',
     historical_name: 'Kingdom of Laos (Stato Associato nell\'Unione Francese — Convenzione 19 Luglio 1949)',
     valid_from: '1949-07-19',
-    valid_to: '1975-12-02',
+    valid_to: '1975-12-01',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Laos_(1952–1975).svg',
@@ -6986,7 +6987,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     common_name: 'Repubblica Khmer (9 Ott 1970 – 1975)',
     historical_name: 'République khmère / Cambogia (Adottata il 9 Ottobre 1970)',
     valid_from: '1970-10-09',
-    valid_to: '1975-04-17',
+    valid_to: '1975-04-16',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_the_Khmer_Republic.svg',
@@ -7464,6 +7465,219 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: "Versione transitoria adottata dal Derg dopo la deposizione di Hailé Selassié I il 12 settembre 1974 (2:3): conserva il tricolore verde-giallo-rosso ma rimuove la corona imperiale dalla testa del Leone di Giuda e sostituisce la croce sull'asta con una punta di lancia fino al 12 settembre 1975.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/et-derg.html',
+  },
+  // ==========================================
+  // BANDIERE 1975 (Step 52 — 14 Vessilli Verbatim Wikimedia Commons)
+  // ==========================================
+  {
+    entity_id: 'ETH_1975',
+    match_codes: ['ETH', 'ET', 'ETHIOPIA', 'ETIOPIA', 'ETH_1975'],
+    common_name: 'Etiopia (Derg Militare Socialista · 1975–1987)',
+    historical_name: 'Etiopia Socialista Provvisoria — Tricolore Orizzontale Senza Leone (12 Set 1975 – 11 Set 1987)',
+    valid_from: '1975-09-12',
+    valid_to: '1987-09-11',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Ethiopia_(1975–1987).svg',
+    wikidata_item_id: 'Q207521',
+    license: 'Public Domain',
+    historical_rationale: "Nel settembre 1975 il Derg abolisce definitivamente il Leone di Giuda monarchico dal centro del tricolore verde-giallo-rosso (2:3), lasciando il drappo semplice per l'uso civile e nazionale fino al 1987.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/et-1975.html',
+  },
+  {
+    entity_id: 'MOZ_1975',
+    match_codes: ['MOZ', 'MZ', 'MOZAMBIQUE', 'MOZAMBICO', 'MOZ_1975'],
+    common_name: 'Repubblica Popolare del Mozambico',
+    historical_name: 'República Popular de Moçambique (25 Giugno 1975 – 30 Aprile 1983)',
+    valid_from: '1975-06-25',
+    valid_to: '1983-04-30',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Mozambique_(1975–1983).svg',
+    wikidata_item_id: 'Q1029140',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera originale a quattro raggi diagonali (verde, rosso, nero, giallo separati da raggi bianchi) con ruota dentata, zappa, AK-47, libro aperto e stella rossa nel cantone superiore sinistro, adottata all'indipendenza del 25 giugno 1975 e in vigore fino al maggio 1983.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/mz-1975.html',
+  },
+  {
+    entity_id: 'CPV_1975',
+    match_codes: ['CPV', 'CV', 'CAPE_VERDE', 'CAPO_VERDE', 'CPV_1975'],
+    common_name: 'Repubblica di Capo Verde',
+    historical_name: 'República de Cabo Verde — Modello PAIGC (5 Luglio 1975 – 21 Settembre 1992)',
+    valid_from: '1975-07-05',
+    valid_to: '1992-09-21',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Cape_Verde_(1975–1992).svg',
+    wikidata_item_id: 'Q102993',
+    license: 'Public Domain',
+    historical_rationale: "Modello storico PAIGC adottato all'indipendenza del 5 luglio 1975 (2:3): banda verticale rossa all'asta (1/3) con stella nera incorniciata da due spighe di mais dorate e conchiglia gialla, e bande orizzontali giallo-verde al battente.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cv-1975.html',
+  },
+  {
+    entity_id: 'COM_1975',
+    match_codes: ['COM', 'KM', 'COMOROS', 'COMORE', 'COM_1975'],
+    common_name: 'Stato Comoriano (Comore)',
+    historical_name: 'État Comorien — Regime Ali Soilih (12 Novembre 1975 – 30 Settembre 1978)',
+    valid_from: '1975-11-12',
+    valid_to: '1978-09-30',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Comoros_(1975–1978).svg',
+    wikidata_item_id: 'Q103064',
+    license: 'Public Domain',
+    historical_rationale: "Adottata il 12 novembre 1975 sotto il regime di Ali Soilih dopo la proclamazione d'indipendenza del 6 luglio 1975: drappo rosso e verde con crescente bianco e quattro stelle a cinque punte nell'angolo superiore sinistro.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/km-1975.html',
+  },
+  {
+    entity_id: 'STP_1975',
+    match_codes: ['STP', 'ST', 'SAO_TOME', 'SAO_TOME_AND_PRINCIPE', 'STP_1975'],
+    common_name: 'Repubblica Democratica di São Tomé e Príncipe',
+    historical_name: 'República Democrática de São Tomé e Príncipe (Adottata 5 Novembre 1975)',
+    valid_from: '1975-11-05',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_São_Tomé_and_Príncipe.svg',
+    wikidata_item_id: 'Q103069',
+    license: 'Public Domain',
+    historical_rationale: "Adottata il 5 novembre 1975 dopo l'indipendenza del 12 luglio 1975 (1:2): bande orizzontali verde-giallo-verde (2:3:2), triangolo isoscele rosso all'asta e due stelle nere sulla fascia centrale.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/st.html',
+  },
+  {
+    entity_id: 'PNG_1975',
+    match_codes: ['PNG', 'PG', 'PAPUA_NEW_GUINEA', 'PAPUA_NUOVA_GUINEA', 'PNG_1975'],
+    common_name: 'Stato Indipendente di Papua Nuova Guinea',
+    historical_name: 'Independent State of Papua New Guinea (1° Luglio / 16 Settembre 1975+)',
+    valid_from: '1975-07-01',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Papua_New_Guinea.svg',
+    wikidata_item_id: 'Q105495',
+    license: 'Public Domain',
+    historical_rationale: "Divisa diagonalmente in nero (Croce del Sud bianca a cinque stelle) e rosso (uccello del paradiso di Raggiana dorato in volo, 3:4), adottata ufficialmente il 1° luglio 1975 per l'indipendenza del 16 settembre 1975.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/pg.html',
+  },
+  {
+    entity_id: 'AGO_1975',
+    match_codes: ['AGO', 'AO', 'ANGOLA', 'MPLA', 'AGO_1975'],
+    common_name: "Repubblica Popolare d'Angola (MPLA)",
+    historical_name: 'República Popular de Angola — Indipendenza 11 Novembre 1975+',
+    valid_from: '1975-11-11',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Angola.svg',
+    wikidata_item_id: 'Q103063',
+    license: 'Public Domain',
+    historical_rationale: "Bicolore orizzontale rosso e nero con mezza ruota dentata, machete e stella giallo oro al centro, issata a Luanda dall'MPLA l'11 novembre 1975 alla proclamazione della Repubblica Popolare d'Angola.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ao.html',
+  },
+  {
+    entity_id: 'AGO_FNLA_1975',
+    match_codes: ['AGO_FNLA', 'FNLA', 'AGO_FNLA_1975'],
+    common_name: "FNLA (Fronte Nazionale di Liberazione dell'Angola)",
+    historical_name: 'Frente Nacional de Libertação de Angola — Controllo Nord Uíge/Zaire (1975)',
+    valid_from: '1975-11-11',
+    valid_to: '1976-02-29',
+    flag_status: 'official',
+    flag_category: 'state_war',
+    file_name: 'Bandeira_da_FNLA.svg',
+    wikidata_item_id: 'Q1464964',
+    license: 'Public Domain',
+    historical_rationale: "Vessillo del Fronte Nazionale di Liberazione dell'Angola (Holden Roberto) sostenuto dallo Zaire nelle province settentrionali di Uíge e Zaire durante la guerra civile angolana del 1975.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ao%7Dfnla.html',
+  },
+  {
+    entity_id: 'AGO_UNITA_1975',
+    match_codes: ['AGO_UNITA', 'UNITA', 'AGO_UNITA_1975'],
+    common_name: 'UNITA (Governo Rivale di Huambo & Operazione Savannah)',
+    historical_name: 'União Nacional para a Independência Total de Angola — Huambo & Sud Angola (1975)',
+    valid_from: '1975-11-11',
+    valid_to: '1976-02-29',
+    flag_status: 'official',
+    flag_category: 'state_war',
+    file_name: 'Flag_of_UNITA.svg',
+    wikidata_item_id: 'Q1155059',
+    license: 'Public Domain',
+    historical_rationale: "Vessillo rosso-verde con il galletto nero dell'UNITA di Jonas Savimbi, forza al governo rivale di Huambo assieme alle colonne sudafricane dell'Operazione Savannah nell'autunno-inverno 1975.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ao%7Dunita.html',
+  },
+  {
+    entity_id: 'SUR_1975',
+    match_codes: ['SUR', 'SR', 'SURINAME', 'SUR_1975'],
+    common_name: 'Repubblica del Suriname',
+    historical_name: 'Republiek Suriname — Indipendenza 25 Novembre 1975+',
+    valid_from: '1975-11-25',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Suriname.svg',
+    wikidata_item_id: 'Q102975',
+    license: 'Public Domain',
+    historical_rationale: "Cinque bande orizzontali verde-bianco-rosso-bianco-verde (2:1:4:1:2) con grande stella gialla a cinque punte al centro, adottata all'indipendenza dai Paesi Bassi il 25 novembre 1975.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/sr.html',
+  },
+  {
+    entity_id: 'LAO_1975',
+    match_codes: ['LAO', 'LAOS', 'LA', 'LPDR', 'LAO_1975'],
+    common_name: 'Repubblica Democratica Popolare del Laos',
+    historical_name: 'Sathalanalat Paxathipatai Paxaxon Lao — Pathet Lao (2 Dicembre 1975+)',
+    valid_from: '1975-12-02',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Laos.svg',
+    wikidata_item_id: 'Q131227',
+    license: 'Public Domain',
+    historical_rationale: "Tre bande orizzontali rosso-blu scuro-rosso (1:2:1) con disco bianco pieno centrale (2:3), adottata il 2 dicembre 1975 alla proclamazione della Repubblica Democratica Popolare del Laos in sostituzione dello stendardo reale dell'elefante bianco.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/la.html',
+  },
+  {
+    entity_id: 'SVN_1975',
+    match_codes: ['SVN', 'GRP', 'PRG', 'VIET_CONG', 'SOUTH_VIETNAM', 'SVN_1975'],
+    common_name: 'Vietnam del Sud — Governo Rivoluzionario Provvisorio (GRP)',
+    historical_name: 'Chính phủ Cách mạng lâm thời Cộng hòa miền Nam Việt Nam (30 Apr 1975 – 1° Lug 1976)',
+    valid_from: '1975-04-30',
+    valid_to: '1976-07-01',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_National_Liberation_Front_of_South_Vietnam,_Flag_of_South_Vietnam_(1975–1976).svg',
+    wikidata_item_id: 'Q215616',
+    license: 'Public Domain',
+    historical_rationale: "Bicolore orizzontale rosso e azzurro chiaro con stella gialla a cinque punte centrale, vessillo del Governo Rivoluzionario Provvisorio (GRP / FNL) insediato a Saigon / Città di Ho Chi Minh dal 30 aprile 1975 fino alla riunificazione del 2 luglio 1976.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/vn-prgrs.html',
+  },
+  {
+    entity_id: 'CAM_1975',
+    match_codes: ['CAM', 'KHM', 'KH', 'CAMBODIA', 'KAMPUCHEA', 'KHMER_ROUGE', 'CAM_1975'],
+    common_name: 'Kampuchea — Regime dei Khmer Rossi',
+    historical_name: 'Kampuchea (Khmer Rossi / Angkar · 17 Aprile 1975 – 7 Gennaio 1979)',
+    valid_from: '1975-04-17',
+    valid_to: '1979-01-07',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Democratic_Kampuchea.svg',
+    wikidata_item_id: 'Q236194',
+    license: 'Public Domain',
+    historical_rationale: "Campo interamente rosso con sagoma gialla stilizzata di Angkor Wat a tre torri, vessillo del regime dei Khmer Rossi dopo la caduta di Phnom Penh (17 aprile 1975) poi sancito dalla Costituzione della Kampuchea Democratica (5 gennaio 1976).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/kh-dk.html',
+  },
+  {
+    entity_id: 'TLS_1975',
+    match_codes: ['TLS', 'TL', 'EAST_TIMOR', 'TIMOR_LESTE', 'FRETILIN', 'TLS_1975'],
+    common_name: 'Repubblica Democratica di Timor Est (FRETILIN)',
+    historical_name: 'República Democrática de Timor-Leste — UDI FRETILIN (28 Novembre 1975)',
+    valid_from: '1975-11-28',
+    valid_to: '1976-07-16',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_East_Timor.svg',
+    wikidata_item_id: 'Q103066',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera rossa (1:2) con doppio triangolo nero e giallo all'asta caricato di una stella bianca a cinque punte, issata a Dili dal FRETILIN alla proclamazione unilaterale d'indipendenza del 28 novembre 1975.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/tl.html',
   },
 ];
 
@@ -9223,6 +9437,55 @@ export function validateFlagAgainstAnachronism(
   }
   if (metadata.entity_id === 'SLO_1939' && (targetDate < '1939-03-14' || targetDate > '1945-05-08')) {
     return { isValid: false, reason: 'First Slovak Republic flag applies strictly between March 14, 1939 and May 8, 1945' };
+  }
+  // Guardrail 46: Transizioni Vessillologiche & Nuovi Stati 1975 (MOZ, CPV, COM, STP, PNG, AGO/FNLA/UNITA, SUR, LAO, SVN GRP, CAM DK, TLS)
+  if (metadata.entity_id === 'MOZ_1975' && (targetDate < '1975-06-25' || targetDate >= '1983-05-01')) {
+    return { isValid: false, reason: 'People’s Republic of Mozambique 1975 diagonal-ray flag applies strictly June 25, 1975 – April 30, 1983 (not colonial era nor post-1983 horizontal flag)' };
+  }
+  if (metadata.entity_id === 'CPV_1975' && (targetDate < '1975-07-05' || targetDate >= '1992-09-22')) {
+    return { isValid: false, reason: 'Cape Verde 1975–1992 PAIGC flag applies strictly July 5, 1975 – September 21, 1992 (not post-1992 blue circle-of-stars flag)' };
+  }
+  if (metadata.entity_id === 'COM_1975' && (targetDate < '1975-11-12' || targetDate >= '1978-10-01')) {
+    return { isValid: false, reason: 'Comoros 1975–1978 Ali Soilih flag applies strictly November 12, 1975 – September 30, 1978' };
+  }
+  if (metadata.entity_id === 'STP_1975' && targetDate < '1975-11-05') {
+    return { isValid: false, reason: 'São Tomé and Príncipe national flag was officially adopted on November 5, 1975' };
+  }
+  if (metadata.entity_id === 'PNG_1975' && targetDate < '1975-07-01') {
+    return { isValid: false, reason: 'Papua New Guinea sovereign flag took effect on July 1 / September 16, 1975' };
+  }
+  if (metadata.entity_id === 'AGO_1975' && targetDate < '1975-11-11') {
+    return { isValid: false, reason: 'People’s Republic of Angola flag took effect on Independence Day, November 11, 1975' };
+  }
+  if (metadata.entity_id === 'AGO_FNLA_1975' && targetDate < '1975-11-11') {
+    return { isValid: false, reason: 'FNLA Angolan civil war rival control flag applies from November 11, 1975' };
+  }
+  if (metadata.entity_id === 'AGO_UNITA_1975' && targetDate < '1975-11-11') {
+    return { isValid: false, reason: 'UNITA Huambo rival control flag applies from November 11, 1975' };
+  }
+  if (metadata.entity_id === 'SUR_1975' && targetDate < '1975-11-25') {
+    return { isValid: false, reason: 'Republic of Suriname independence flag took effect on November 25, 1975' };
+  }
+  if (metadata.entity_id === 'LAO_1949' && targetDate >= '1975-12-02') {
+    return { isValid: false, reason: 'Kingdom of Laos royal white-elephant flag ended on December 2, 1975 with Lao PDR proclamation' };
+  }
+  if (metadata.entity_id === 'LAO_1975' && targetDate < '1975-12-02') {
+    return { isValid: false, reason: 'Lao People’s Democratic Republic flag took effect only on December 2, 1975' };
+  }
+  if (metadata.entity_id === 'SVN_1949' && targetDate >= '1975-04-30') {
+    return { isValid: false, reason: 'Republic of Vietnam (Saigon) yellow three-stripe flag ended on April 30, 1975' };
+  }
+  if (metadata.entity_id === 'SVN_1975' && (targetDate < '1975-04-30' || targetDate >= '1976-07-02')) {
+    return { isValid: false, reason: 'PRG South Vietnam flag applies strictly April 30, 1975 – July 1, 1976 (prior to formal SRV unification)' };
+  }
+  if (metadata.entity_id === 'CAM_1970' && targetDate >= '1975-04-17') {
+    return { isValid: false, reason: 'Khmer Republic flag ended upon fall of Phnom Penh on April 17, 1975' };
+  }
+  if (metadata.entity_id === 'CAM_1975' && targetDate < '1975-04-17') {
+    return { isValid: false, reason: 'Khmer Rouge Democratic Kampuchea red-and-gold Angkor flag applies only from April 17, 1975' };
+  }
+  if (metadata.entity_id === 'TLS_1975' && targetDate < '1975-11-28') {
+    return { isValid: false, reason: 'FRETILIN East Timor flag was first hoisted upon UDI on November 28, 1975' };
   }
 
   return { isValid: true };

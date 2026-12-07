@@ -141,6 +141,17 @@ export function resolveNigeriaProvince(ft: any, step: number): ResolvedTerritory
   const regLabel = getHistoricalRegionLabel(meta.region, s);
   const unitTag = s >= 44 ? meta.state1967 : meta.colonialUnit;
 
+  // Step 52 (DIC 1975): Colpo di Stato militare incruento di Murtala Muhammed (29 Lug 1975)
+  if (s >= 52) {
+    return makeResult(
+      'NGA',
+      `${meta.name} (${meta.state1967}) — Repubblica Federale della Nigeria (Regime Murtala Muhammed · 29 Lug 1975)`,
+      `29 Luglio – 31 Dicembre 1975 (${meta.hub} · ${meta.state1967}): il 29 luglio 1975 il brigadiere Murtala Muhammed rovescia il generale Yakubu Gowon con un colpo di Stato incruento, avviando la ristrutturazione amministrativa e una politica estera africana attiva (riconoscimento dell'MPLA in Angola). ${meta.eraDetail}`,
+      'Neutrale',
+      `Federal Military Government of Nigeria — Brig. Murtala Muhammed (29 Lug 1975 · ${meta.state1967})`
+    );
+  }
+
   // Step 47 (DIC 1970): Resa definitiva del Biafra (12–15 Gen 1970) & Riunificazione 100% Repubblica Federale della Nigeria
   if (s >= 47) {
     const reunifDetail =

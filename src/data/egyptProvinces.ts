@@ -79,6 +79,15 @@ export const EGYPT_DISTRICTS_META: Record<string, {
     "region": "FRONTIERA_SINAITICA",
     "note": "Settore montuoso e litoraneo della penisola sinaitica proteso verso il Mar Rosso; custode del venerato Monte Sinai (Gebel Musa) e del millenario Monastero fortificato di Santa Caterina; controlla la costa orientale del Golfo di Suez (porto petrolifero di El-Tor), il promontorio strategico di Ras Muhammad e lo Stretto di Tiran all'imbocco del Golfo di Aqaba."
   },
+  "EGJS_WEST_OIL": {
+    "nameLatn": "Ras Sudr & Abu Rudeis",
+    "nameArabic": "أبو رديس ورأس سدر",
+    "historicalName": "Fascia Petrolifera del Golfo di Suez (Ras Sudr, Abu Zenima & Abu Rudeis)",
+    "adminTitle": "Egitto — Giacimenti del Sinai Occidentale (Ras Sudr & Abu Rudeis)",
+    "nameEngl": "Western South Sinai Oilfields (Ras Sudr & Abu Rudeis)",
+    "region": "FRONTIERA_SINAITICA",
+    "note": "Corridoio litoraneo lungo la sponda orientale del Golfo di Suez comprendente i giacimenti petroliferi di Ras Sudr, Abu Zenima e Abu Rudeis, restituito da Israele all'amministrazione civile dell'Egitto entro fine 1975 con l'Accordo Sinai II del 4 settembre 1975."
+  },
   "EGPTS": {
     "nameLatn": "Porto Said",
     "nameArabic": "بورسعيد",

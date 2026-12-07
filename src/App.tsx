@@ -3860,7 +3860,7 @@ export default function App() {
 
             (egProvs.length === 0 || (
 
-              egProvs.length === 27 &&
+              egProvs.length === 28 &&
 
               cairo0?.o === 'EGY' && (cairo0?.name || '').includes('Cairo') &&
 
@@ -25452,7 +25452,7 @@ export default function App() {
             );
 
           // 1. Timeline & zero raw markdown
-          if (STEPS.length !== 52) return fail(`steps_len_${STEPS.length}`);
+          if (STEPS.length < 52) return fail(`steps_len_${STEPS.length}`);
           const s51 = STEPS[51];
           if (!s51 || s51.d !== 'DIC 1974') return fail(`step51_d_${s51?.d}`);
           if (STEP_YEARS[51] !== 1974.98 || STEP_CHRONOLOGICAL_DATES[51] !== '1974-12-31') {
@@ -25467,7 +25467,7 @@ export default function App() {
           const gnbPor = findF('HIST_XX_GUINEA_BISSAU');
           const niue = findF('HIST_XX_NIUE');
           const moz = findF('HIST_XX_MOZAMBIQUE_PORTUGAL');
-          const ang = findF('HIST_XX_ANGOLA_PORTUGAL');
+          const ang = findF('AOLUA');
           if (!grd || !gnbPaigc || !gnbPor || !niue || !moz || !ang) {
             return fail(`missing_1974_core_${!!grd}_${!!gnbPaigc}_${!!gnbPor}_${!!niue}_${!!moz}_${!!ang}`);
           }
@@ -25657,6 +25657,229 @@ export default function App() {
           if (hydro?.aralStages) {
             const hits51 = hydro.aralStages.filter((sg: any) => 51 >= sg.minStepInclusive && 51 <= sg.maxStepInclusive);
             if (hits51.length !== 1 || hits51[0].areaKm2 < 55000) return fail(`aral51_${hits51.length}`);
+          }
+
+          return true;
+        },
+      },
+      {
+        id: 220,
+        name: "220. Scenario Geopolitico 1975 (Step 52 · 31 DIC 1975): 7 Nuovi Stati, Angola 18 ADM1 & Guerra Civile, Indocina (GRP/KH/LAO), Sahara MAR/MRT, Timor Seroja, Sinai II & Suez Riaperto, Libano, Iraq, Sikkim, CSCE & 14 Bandiere SVG",
+        run: () => {
+          const fail = (msg: string) => {
+            console.error('[Self-Test #220 FAIL]', msg);
+            return false;
+          };
+
+          // 1. Timeline Step 52 & Population years
+          if (STEPS.length < 53 || !STEPS[52] || STEPS[52].d !== 'DIC 1975') {
+            return fail(`step52_timeline_${STEPS.length}_${STEPS[52]?.d}`);
+          }
+          if (STEP_YEARS.length !== STEPS.length || STEP_YEARS[52] !== 1975.98) {
+            return fail(`step_years_52_${STEP_YEARS.length}_${STEP_YEARS[52]}`);
+          }
+
+          const allFeats = [...loadedProvs, ...loadedHbs];
+          const findF = (id: string) =>
+            allFeats.find(
+              (f: any) =>
+                String(f?.id || '').toUpperCase() === id.toUpperCase() ||
+                String(f?.properties?.id || '').toUpperCase() === id.toUpperCase() ||
+                String(f?.properties?.NUTS_ID || '').toUpperCase() === id.toUpperCase()
+            );
+
+          // 2. 7 New Sovereign States + Mayotte (FRA) & Bougainville (PNG)
+          for (const [id, exp51, exp52, re52] of [
+            ['HIST_XX_MOZAMBIQUE_PORTUGAL', 'POR', 'MOZ', /FRELIMO|Samora Machel|Lourenço Marques/i],
+            ['CV_CAPEVERDE', 'POR', 'CPV', /PAIGC|Aristides Pereira|Praia/i],
+            ['KM_COMOROS', 'FRA', 'COM', /Comor|Ali Soilih|Mayotte/i],
+            ['ST_SAOTOME', 'POR', 'STP', /MLSTP|Pinto da Costa|São Tomé/i],
+            ['PGNCD', 'AST', 'PNG', /Port Moresby|Michael Somare|Papua Nuova Guinea/i],
+            ['PGNSB', 'AST', 'PNG', /Bougainville|Non Riconosciuta|Michael Somare/i],
+            ['HIST_XX_SURINAME', 'HOL', 'SUR', /Paramaribo|Ferrier|Suriname/i],
+          ] as const) {
+            const ft = findF(id);
+            if (!ft) return fail(`missing_ft_${id}`);
+            const r51 = resolveHistoricalTruth(ft, 51);
+            const r52 = resolveHistoricalTruth(ft, 52);
+            if (r51.o !== exp51 || r52.o !== exp52 || !re52.test(`${r52.name} ${r52.note || ''}`)) {
+              return fail(`new_state_${id}_51=${r51.o}_52=${r52.o}_${r52.name}`);
+            }
+          }
+          const fry50Feat =
+            findF('FRY50') ||
+            ({ id: 'FRY50', properties: { id: 'FRY50', NUTS_ID: 'FRY50', CNTR_CODE: 'FR', NAME_LATN: 'Mayotte' } } as any);
+          const fry50_51 = resolveHistoricalTruth(fry50Feat, 51);
+          const fry50_52 = resolveHistoricalTruth(fry50Feat, 52);
+          if (
+            fry50_51.o !== 'FRA' ||
+            fry50_52.o !== 'FRA' ||
+            !/Mayotte|Sovranità della Repubblica Francese|Comore/i.test(`${fry50_52.name} ${fry50_52.note || ''}`)
+          ) {
+            return fail(`fry50_${fry50_51.o}_${fry50_52.o}_${fry50_52.name}`);
+          }
+
+          // 3. Angola 18 ADM1 provinces (all POR at Step 51 -> 3-way split at Step 52)
+          const angolaExpected: Array<[string, 'AGO' | 'AGO_FNLA' | 'AGO_UNITA']> = [
+            ['AOLUA', 'AGO'],
+            ['AOCAB', 'AGO'],
+            ['AOBGO', 'AGO'],
+            ['AOCNO', 'AGO'],
+            ['AOMAL', 'AGO'],
+            ['AOLNO', 'AGO'],
+            ['AOLSU', 'AGO'],
+            ['AOCUS', 'AGO'],
+            ['AOUIG', 'AGO_FNLA'],
+            ['AOZAI', 'AGO_FNLA'],
+            ['AOHUA', 'AGO_UNITA'],
+            ['AOBGU', 'AGO_UNITA'],
+            ['AOBIE', 'AGO_UNITA'],
+            ['AOHUI', 'AGO_UNITA'],
+            ['AONAM', 'AGO_UNITA'],
+            ['AOCNN', 'AGO_UNITA'],
+            ['AOCCU', 'AGO_UNITA'],
+            ['AOMOX', 'AGO_UNITA'],
+          ];
+          for (const [aid, expOwner] of angolaExpected) {
+            const aft = findF(aid);
+            if (!aft) return fail(`missing_angola_${aid}`);
+            if (resolveHistoricalTruth(aft, 51).o !== 'POR') return fail(`angola51_${aid}`);
+            const r52 = resolveHistoricalTruth(aft, 52);
+            if (r52.o !== expOwner) return fail(`angola52_${aid}_got_${r52.o}_exp_${expOwner}`);
+          }
+
+          // 4. Indochina (GRP SVN distinct from VIE at 17th parallel, 100% CAM, 100% LAO), Timor Seroja, Western Sahara, Sikkim, Sinai II, Iraq Kurdistan, Lebanon, Cyprus
+          for (const [id, expOwner, re] of [
+            ['VNSG', 'SVN', /Città di Ho Chi Minh|GRP|Governo Rivoluzionario Provvisorio/i],
+            ['VN58', 'SVN', /GRP|Vietnam del Sud/i],
+            ['VN25_S', 'SVN', /GRP|Vietnam del Sud/i],
+            ['VNHN', 'VIE', /Hà Nội|17° parallelo|Pre-Riunificazione/i],
+            ['KH12', 'CAM', /Phnom Penh|Khmer Rossi|Pol Pot/i],
+            ['KH18', 'CAM', /Khmer Rossi|100%/i],
+            ['LAVT', 'LAO', /Vientiane|Repubblica Democratica Popolare del Laos|Pathet Lao/i],
+            ['TLS_COAST_IDN', 'IDN', /Operasi Seroja|Díli|Oecusse/i],
+            ['TLS', 'TLS', /FRETILIN|Entroterra|TLS_1975/i],
+            ['HIST_XX_SPANISH_SAHARA', 'MAR', /Saguia el-Hamra|Marcia Verde|Madrid/i],
+            ['HIST_XX_RIO_DE_ORO', 'MRT', /Río de Oro|Dakhla|Mauritania/i],
+            ['IN_SIK', 'IND', /22° Stato|16 Maggio 1975|36° Emendamento/i],
+            ['EGJS_WEST_OIL', 'EGY', /Ras Sudr|Abu Rudeis|Sinai II/i],
+            ['EGJS', 'ISR', /Mitla|Gidi|Sinai II|2\/3/i],
+            ['EGPTS', 'EGY', /Riaperto|5 Giugno 1975/i],
+            ['IQDA', 'IRQ', /Algeri|Controllo Militare Totale/i],
+            ['IQAR', 'IRQ', /Algeri|Controllo Militare Totale/i],
+            ['IQSU', 'IRQ', /Algeri|Controllo Militare Totale/i],
+            ['LBBA', 'LEB', /Guerra Civile Libanese|Linea Verde/i],
+            ['CY_KYRENIA', 'TUR', /Stato Federato Turco di Cipro|13 Febbraio 1975/i],
+            ['ES300', 'SPA', /Juan Carlos I|Franco/i],
+            ['SC_SEYCHELLES', 'UK', /Colonia della Corona|Pre-Indipendenza/i],
+          ] as const) {
+            const ft = findF(id);
+            if (!ft) return fail(`missing_shift_ft_${id}`);
+            const r = resolveHistoricalTruth(ft, 52);
+            if (r.o !== expOwner || !re.test(`${r.name} ${r.note || ''}`)) {
+              return fail(`shift52_${id}_got_${r.o}_name_${r.name}`);
+            }
+          }
+
+          // 5. All 14 1975 Verbatim Wikimedia Commons SVG Flags + Anti-Anachronism Guardrails
+          const expectedFlags52: Array<[string, string, string]> = [
+            ['MOZ', 'MOZ_1975', 'Flag_of_Mozambique_(1975–1983).svg'],
+            ['CPV', 'CPV_1975', 'Flag_of_Cape_Verde_(1975–1992).svg'],
+            ['COM', 'COM_1975', 'Flag_of_the_Comoros_(1975–1978).svg'],
+            ['STP', 'STP_1975', 'Flag_of_São_Tomé_and_Príncipe.svg'],
+            ['PNG', 'PNG_1975', 'Flag_of_Papua_New_Guinea.svg'],
+            ['AGO', 'AGO_1975', 'Flag_of_Angola.svg'],
+            ['AGO_FNLA', 'AGO_FNLA_1975', 'Bandeira_da_FNLA.svg'],
+            ['AGO_UNITA', 'AGO_UNITA_1975', 'Flag_of_UNITA.svg'],
+            ['SUR', 'SUR_1975', 'Flag_of_Suriname.svg'],
+            ['LAO', 'LAO_1975', 'Flag_of_Laos.svg'],
+            ['SVN', 'SVN_1975', 'Flag_of_the_National_Liberation_Front_of_South_Vietnam,_Flag_of_South_Vietnam_(1975–1976).svg'],
+            ['CAM', 'CAM_1975', 'Flag_of_Democratic_Kampuchea.svg'],
+            ['ETH', 'ETH_1975', 'Flag_of_Ethiopia_(1975–1987).svg'],
+            ['TLS', 'TLS_1975', 'Flag_of_East_Timor.svg'],
+          ];
+          for (const [code, expEntity, expFile] of expectedFlags52) {
+            const flg = resolveHistoricalFlag(code, 52);
+            if (!flg || flg.entity_id !== expEntity || flg.asset.file_name !== expFile) {
+              return fail(`flag52_${code}_got_${flg?.entity_id}_${flg?.asset?.file_name}`);
+            }
+            if (!validateFlagAgainstAnachronism(flg, '1975-12-31').isValid) {
+              return fail(`flag52_valid_${code}`);
+            }
+            if (validateFlagAgainstAnachronism(flg, '1974-12-31').isValid) {
+              return fail(`flag52_pre1975_leak_${code}`);
+            }
+            const svg = getCountryFlagSvg(code, 52);
+            if (!svg.includes('data:image/svg+xml;base64,')) {
+              return fail(`flag52_svg_embed_${code}`);
+            }
+          }
+          // Pre-1975 flags rejected in late 1975 + 1983/1992 future flags prevented
+          for (const [eid, dt] of [
+            ['MOZ_1975', '1983-06-01'],
+            ['CPV_1975', '1993-01-01'],
+            ['SVN_1949', '1975-12-31'],
+            ['CAM_1970', '1975-12-31'],
+            ['LAO_1949', '1975-12-31'],
+            ['ETH_1974', '1975-12-31'],
+          ] as const) {
+            if (
+              validateFlagAgainstAnachronism(
+                { entity_id: eid, validity_window: { valid_from: '1900-01-01', valid_to: '9999-12-31' }, asset: { file_name: eid } } as any,
+                dt
+              ).isValid
+            ) {
+              return fail(`anti_anachronism_1975_${eid}_${dt}`);
+            }
+          }
+
+          // 6. Suez Canal reopened Sea Lane, Organizations (CSCE Helsinki 35, UN 144, OUA 46, CW +PNG), Aral Sea & Anti-1976 Guardrails
+          const suezLane = HISTORICAL_SEA_LANES.find((l) => l.id === 'mediterranean_suez_lifeline');
+          if (!suezLane || !suezLane.activeSteps?.includes(52)) {
+            return fail('suez_reopened_52');
+          }
+          const suezDyn52 = getDynamicSeaLaneStatus(suezLane, 52);
+          if (!/Riaperto|5 Giu 1975/i.test(`${suezDyn52.statusNote || ''} ${suezDyn52.description}`)) {
+            return fail(`suez_dyn52_${suezDyn52.statusNote}`);
+          }
+
+          const csce = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'csce');
+          const unOrg = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'onu');
+          const cwOrg = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'commonwealth');
+          const ouaOrg = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'oua');
+          if (!csce || !unOrg || !cwOrg || !ouaOrg) return fail('orgs52_missing');
+          const csce52 = getOrgStateAtStep(csce, 52);
+          const un52 = getOrgStateAtStep(unOrg, 52);
+          const cw52 = getOrgStateAtStep(cwOrg, 52);
+          const oua52 = getOrgStateAtStep(ouaOrg, 52);
+          if (
+            csce52.activeMembers.length !== 35 ||
+            csce52.activeMembers.some((m) => m.code === 'ALB') ||
+            !un52.statusLabel.includes('144') ||
+            un52.activeMembers.some((m) => m.code === 'AGO') ||
+            !['MOZ', 'CPV', 'COM', 'STP', 'PNG', 'SUR'].every((c) => un52.activeMembers.some((m) => m.code === c)) ||
+            !cw52.activeMembers.some((m) => m.code === 'PNG') ||
+            !['MOZ', 'CPV', 'COM', 'STP'].every((c) => oua52.activeMembers.some((m) => m.code === c))
+          ) {
+            return fail(`orgs52_check_csce=${csce52.activeMembers.length}_un=${un52.statusLabel}`);
+          }
+
+          // Anti-1976 negative guardrails: no Maputo rename yet, no RASD, no Syrian intervention in Lebanon, Mao/Zhou alive
+          const prc52 = getOwnerMeta('CCP_CHI', 52);
+          const moz52Meta = getOwnerMeta('MOZ', 52);
+          if (
+            !/Mao Zedong/i.test(prc52.leader || '') ||
+            !/Zhou Enlai/i.test(prc52.leader || '') ||
+            moz52Meta.capital !== 'Lourenço Marques' ||
+            getOwnerMeta('AGO', 52).capital !== 'Luanda'
+          ) {
+            return fail(`anti1976_meta_${prc52.leader}_${moz52Meta.capital}`);
+          }
+
+          const hydro = (globalThis as any).__loadedHydrography;
+          if (hydro?.aralStages) {
+            const hits52 = hydro.aralStages.filter((sg: any) => 52 >= sg.minStepInclusive && 52 <= sg.maxStepInclusive);
+            if (hits52.length !== 1 || hits52[0].areaKm2 < 55000) return fail(`aral52_${hits52.length}`);
           }
 
           return true;

@@ -3496,10 +3496,10 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Varosha / Famagosta (Quartiere Recintato Ago 1974)', coords: [33.95, 35.11], desc: 'Limite sud-orientale dell’avanzata turca nell’Operazione Attila II.' },
       { name: 'Kyrenia / Passo del Pentadaktylos (Sbarco 20 Lug)', coords: [33.32, 35.34], desc: 'Testa di sbarco iniziale dell’Operazione Attila sulla costa settentrionale.' },
     ],
-    activeSteps: [51],
+    activeSteps: [51, 52],
   },
   {
-    id: 'sinai_one_unef_buffer_1974',
+    id: 'sinai_i_unef_ii_disengagement_1974',
     name: 'Sinai I: Zona Cuscinetto UNEF II a Est di Suez (Post-Disimpegno 4 Mar 1974)',
     nation: 'Egitto (EGY · Entrambe le Sponde di Suez & Fascia Est 10–15 km) vs. Israele (IDF · ~85% Sinai & Mitla/Gidi)',
     builder: 'Accordo di Disimpegno Sinai I (18 Gen – 4 Mar 1974 · Caschi Blu ONU UNEF II)',
@@ -3536,7 +3536,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Quneitra (Restituita alla Siria · UNDOF 26 Giu 1974)', coords: [35.83, 33.12], desc: 'Città restituita all’amministrazione civile siriana nella zona smilitarizzata ONU.' },
     ],
-    activeSteps: [51],
+    activeSteps: [51, 52],
   },
   {
     id: 'kurdish_iraqi_war_front_1974',
@@ -3645,6 +3645,132 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Kalat & Khuzdar (Settore Mengal)', coords: [66.60, 28.40], desc: 'Zona di operazioni nell’altopiano del Belucistan centrale.' },
     ],
     activeSteps: [50],
+  },
+  // ============================================================================
+  // LINEE DIFENSIVE & FRONTI ATTIVI NEL 1975 (STEP 52 — DIC 1975)
+  // ============================================================================
+  {
+    id: 'angola_queve_north_civil_war_front_1975',
+    name: 'Angola: Fronte del Fiume Queve (MPLA/Cuba vs UNITA/Operazione Savannah) & Nord Quifangondo',
+    nation: 'Repubblica Popolare d’Angola MPLA + Cuba (AGO) vs. UNITA/Sudafrica (AGO_UNITA) & FNLA/Zaire (AGO_FNLA)',
+    builder: 'Difesa MPLA/Cuba sul Fiume Queve (Ebo) & Linea Settentrionale Dande/Uíge (Nov–Dic 1975)',
+    description:
+      'Al 31 dicembre 1975 le truppe MPLA e cubane (Operazione Carlota) bloccano le colonne corazzate sudafricane/UNITA lungo la linea del fiume Queve a Ebo–Cela (a sud di Luanda) e tengono l’FNLA/Zaire a nord di Quifangondo tra Bengo, Zaire e Uíge.',
+    type: 'field',
+    color: '#dc2626',
+    coordinates: [
+      [13.45, -8.35], // Settore Nord Dande / Quifangondo (vs FNLA)
+      [14.70, -8.65], // Uíge Sud / Camabatela
+      [13.85, -10.85], // Foce e medio corso del Queve (Cuanza Sul)
+      [14.70, -11.05], // Ebo / Cela (Sbarramento vs Operazione Savannah)
+      [15.80, -11.40], // Altopiano verso Bié/Malanje
+    ],
+    keyForts: [
+      { name: 'Quifangondo / Rio Bengo (10 Nov 1975)', coords: [13.38, -8.76], desc: 'Vittoria decisiva MPLA/Cuba alle porte di Luanda contro FNLA e Zaire.' },
+      { name: 'Fiume Queve / Ebo (23 Nov 1975)', coords: [14.70, -11.05], desc: 'Linea d’arresto delle colonne corazzate sudafricane dell’Operazione Savannah.' },
+    ],
+    activeSteps: [52],
+  },
+  {
+    id: 'sinai_two_unef_buffer_1975',
+    name: 'Sinai II: Ritiro IDF a Est di Mitla/Gidi & Restituzione Pozzi Abu Rudeis all’Egitto (4 Set 1975)',
+    nation: 'Egitto (EGY · Canale Riaperto & Ras Sudr/Abu Rudeis) vs. Israele (IDF · 2/3 Est Sinai) & UNEF II',
+    builder: 'Accordo di Disimpegno Sinai II (4 Settembre 1975 · UNEF II sui Passi di Mitla & Gidi)',
+    description:
+      'Con il Sinai II (4 set 1975), Israele evacua i passi strategici di Mitla e Gidi (affidati alla zona cuscinetto ampliata UNEF II) e restituisce entro fine 1975 i giacimenti di Ras Sudr, Abu Zenima e Abu Rudeis sul Golfo di Suez all’amministrazione civile egiziana.',
+    type: 'field',
+    color: '#2563eb',
+    coordinates: [
+      [32.65, 31.12], // Baluza / Settore UNEF II Nord
+      [33.12, 30.25], // Passo di Gidi (Zona UNEF II)
+      [33.05, 29.92], // Passo di Mitla (Zona UNEF II)
+      [33.25, 29.25], // Limite orientale corridoio Ras Sudr – Abu Rudeis
+      [33.22, 28.88], // Abu Rudeis (Restituito a EGY)
+    ],
+    keyForts: [
+      { name: 'Abu Rudeis & Ras Sudr (Restituiti a EGY)', coords: [33.20, 28.90], desc: 'Campi petroliferi sul Golfo di Suez tornati all’Egitto nell’autunno 1975.' },
+      { name: 'Passi di Mitla & Gidi (UNEF II)', coords: [33.08, 30.08], desc: 'Passi strategici presidiati dai Caschi Blu ONU fra le linee egiziane e l’IDF.' },
+    ],
+    activeSteps: [52],
+  },
+  {
+    id: 'beirut_green_line_civil_war_1975',
+    name: 'Libano: Linea Verde di Beirut — Partizione Urbana della Guerra Civile (Apr–Dic 1975)',
+    nation: 'Fronte Libanese Cristiano (Beirut Est) vs. Movimento Nazionale Libanese & OLP (Beirut Ovest)',
+    builder: 'Linea di Demarcazione Via Damasco / Piazza dei Martiri – Ain el-Rammaneh (13 Apr 1975+)',
+    description:
+      'Dall’aprile 1975 la Guerra Civile Libanese divide fisicamente la capitale Beirut lungo l’asse nord-sud della Linea Verde (Porto / Piazza dei Martiri – Chiah / Ain el-Rammaneh), separando i settori cristiano e musulmano-palestinese.',
+    type: 'field',
+    color: '#f59e0b',
+    coordinates: [
+      [35.51, 33.90], // Porto di Beirut / Zona degli Hotel
+      [35.51, 33.89], // Piazza dei Martiri / Via Damasco
+      [35.52, 33.87], // Museo / Tayouneh
+      [35.53, 33.85], // Ain el-Rammaneh / Chiah
+    ],
+    keyForts: [
+      { name: 'Beirut — Linea Verde (1975)', coords: [35.51, 33.89], desc: 'Fronte urbano tra Beirut Est (Fronte Libanese) e Beirut Ovest (LNM/OLP).' },
+    ],
+    activeSteps: [52],
+  },
+  {
+    id: 'east_timor_operasi_seroja_line_1975',
+    name: 'Timor Est: Linea d’Avanzata Indonesiana «Operasi Seroja» vs Entroterra FRETILIN (Dic 1975)',
+    nation: 'Indonesia (IDN · Díli, Baucau, Oecusse) vs. FRETILIN / FALINTIL (TLS · Entroterra Montuoso)',
+    builder: 'Operazione Seroja (Sbarchi su Díli 7 Dic & Baucau 10 Dic 1975)',
+    description:
+      'Al 31 dicembre 1975 le forze indonesiane controllano la fascia costiera settentrionale (Díli, Baucau, Liquiçá, Atauro), la frontiera di Balibo e l’enclave di Oecusse, mentre il FRETILIN resiste nelle montagne interne prima dell’annessione formale del luglio 1976.',
+    type: 'field',
+    color: '#991b1b',
+    coordinates: [
+      [125.04, -8.98], // Balibo / Bobonaro
+      [125.34, -8.62], // Liquiçá sud
+      [125.58, -8.64], // Cresta sud di Díli
+      [126.46, -8.54], // Settore Baucau
+    ],
+    keyForts: [
+      { name: 'Díli (Occupata IDN · 7 Dic 1975)', coords: [125.57, -8.56], desc: 'Testa di ponte principale dell’invasione indonesiana Operasi Seroja.' },
+    ],
+    activeSteps: [52],
+  },
+  {
+    id: 'western_sahara_madrid_partition_1975',
+    name: 'Sahara Occidentale: Linea di Spartizione Saguia el-Hamra (MAR) / Río de Oro (MRT) (Dic 1975)',
+    nation: 'Marocco (MAR · El Aaiún) & Mauritania (MRT · Dakhla) vs. Guerriglia Fronte Polisario',
+    builder: 'Accordi Tripartiti di Madrid (14 Novembre 1975 · Sgombero Spagna fino Feb 1976)',
+    description:
+      'Confine di spartizione amministrativa concordato a Madrid il 14 novembre 1975 vicino al 24° parallelo (a nord di Dakhla/Argoub), che assegna Saguia el-Hamra al Marocco e Tiris al-Gharbiyya (Río de Oro) alla Mauritania contro il Fronte Polisario.',
+    type: 'field',
+    color: '#d97706',
+    coordinates: [
+      [-15.95, 24.00], // Costa atlantica a nord di Dakhla
+      [-14.20, 24.00], // Interno Tiris / Awsard nord
+      [-12.00, 24.50], // Confine verso Zouérat / Mauritania
+    ],
+    keyForts: [
+      { name: 'El Aaiún (MAR · Dic 1975)', coords: [-13.20, 27.15], desc: 'Capoluogo della Saguia el-Hamra occupato dalle forze marocchine dopo la Marcia Verde.' },
+      { name: 'Dakhla / Villa Cisneros (MRT · Dic 1975)', coords: [-15.93, 23.70], desc: 'Centro principale del Río de Oro occupato dalla Mauritania nel dicembre 1975.' },
+    ],
+    activeSteps: [52],
+  },
+  {
+    id: 'vietnam_17th_parallel_admin_border_1975',
+    name: 'Vietnam: Confine Amministrativo al 17° Parallelo tra RDV (Nord) e GRP (Sud · Pre-Lug 1976)',
+    nation: 'Repubblica Democratica del Vietnam (VIE) & Governo Rivoluzionario Provvisorio (SVN)',
+    builder: 'Amministrazione Comunista Distinta fino alla Riunificazione Formale del 2 Luglio 1976',
+    description:
+      'Nonostante la vittoria militare totale del 30 aprile 1975 a Saigon, al 31 dicembre 1975 il Vietnam del Nord (VIE) e il Governo Rivoluzionario Provvisorio del Vietnam del Sud (GRP / SVN) mantengono formalmente distinte le due amministrazioni al 17° parallelo fino al 2 luglio 1976.',
+    type: 'field',
+    color: '#16a34a',
+    coordinates: [
+      [106.56, 17.02], // Confine Laos / Lao Bảo nord
+      [107.05, 17.00], // Fiume Bến Hải (17° Parallelo)
+      [107.11, 17.01], // Cửa Tùng (Mar Cinese Meridionale)
+    ],
+    keyForts: [
+      { name: '17° Parallelo — Bến Hải (Pre-Riunificazione Lug 1976)', coords: [107.05, 17.00], desc: 'Linea amministrativa ancora esistente al 31 dicembre 1975 tra Nord (VIE) e Sud (GRP).' },
+    ],
+    activeSteps: [52],
   },
 ];
 

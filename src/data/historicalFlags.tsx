@@ -133,6 +133,40 @@ import { ACC_FLAG_DATA_URL } from './flags/accFlag';
 
 import { POSTWAR_OFFICIAL_FLAGS } from './flags/postwarFlags';
 
+import {
+  MOZ_1975_DATA_URL,
+  CPV_1975_DATA_URL,
+  COM_1975_DATA_URL,
+  STP_1975_DATA_URL,
+  PNG_1975_DATA_URL,
+  AGO_1975_DATA_URL,
+  AGO_FNLA_1975_DATA_URL,
+  AGO_UNITA_1975_DATA_URL,
+  SUR_1975_DATA_URL,
+  LAO_1975_DATA_URL,
+  SVN_1975_DATA_URL,
+  CAM_1975_DATA_URL,
+  ETH_1975_DATA_URL,
+  TLS_1975_DATA_URL,
+} from './flags/flags1975';
+
+const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: number }> = {
+  MOZ_1975: { dataUrl: MOZ_1975_DATA_URL, width: 1023, height: 614 },
+  CPV_1975: { dataUrl: CPV_1975_DATA_URL, width: 900, height: 600 },
+  COM_1975: { dataUrl: COM_1975_DATA_URL, width: 840, height: 600 },
+  STP_1975: { dataUrl: STP_1975_DATA_URL, width: 1200, height: 600 },
+  PNG_1975: { dataUrl: PNG_1975_DATA_URL, width: 800, height: 600 },
+  AGO_1975: { dataUrl: AGO_1975_DATA_URL, width: 900, height: 600 },
+  AGO_FNLA_1975: { dataUrl: AGO_FNLA_1975_DATA_URL, width: 900, height: 600 },
+  AGO_UNITA_1975: { dataUrl: AGO_UNITA_1975_DATA_URL, width: 1318, height: 791 },
+  SUR_1975: { dataUrl: SUR_1975_DATA_URL, width: 900, height: 600 },
+  LAO_1975: { dataUrl: LAO_1975_DATA_URL, width: 900, height: 600 },
+  SVN_1975: { dataUrl: SVN_1975_DATA_URL, width: 900, height: 600 },
+  CAM_1975: { dataUrl: CAM_1975_DATA_URL, width: 900, height: 600 },
+  ETH_1975: { dataUrl: ETH_1975_DATA_URL, width: 900, height: 600 },
+  TLS_1975: { dataUrl: TLS_1975_DATA_URL, width: 1200, height: 600 },
+};
+
 import { FLAGS_1936 } from './flags/flags1936';
 
 import { canonicalizeOwnerCode } from './owners';
@@ -196,7 +230,7 @@ function svgWrap(content: string, vb = '0 0 600 400', par = 'none'): string {
 
 function officialSvgFlag(key: string, extraTitle = '', par = 'none'): string {
 
-  const asset = POSTWAR_OFFICIAL_FLAGS[key] || FLAGS_1936[key];
+  const asset = POSTWAR_OFFICIAL_FLAGS[key] || FLAGS_1975_SVG[key] || FLAGS_1936[key];
 
   if (!asset) return '';
 
@@ -1055,16 +1089,24 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   GERMANIA_OVEST: () => HISTORICAL_FLAGS['BRD'](),
   BUNDESREPUBLIK_DEUTSCHLAND: () => HISTORICAL_FLAGS['BRD'](),
 
-  // STATO DEL VIETNAM — QUỐC GIA VIỆT NAM (14 giugno 1949: Accordi dell'Eliseo / Bảo Đại — file ufficiale Wikimedia Commons Flag_of_South_Vietnam.svg)
-  SVN: () => officialSvgFlag('SVN_1949'),
-  QGVN: () => HISTORICAL_FLAGS['SVN'](),
-  STATE_OF_VIETNAM: () => HISTORICAL_FLAGS['SVN'](),
-  STATO_DEL_VIETNAM: () => HISTORICAL_FLAGS['SVN'](),
-  QUOC_GIA_VIET_NAM: () => HISTORICAL_FLAGS['SVN'](),
-  BAO_DAI_VIETNAM: () => HISTORICAL_FLAGS['SVN'](),
-  RVN: () => HISTORICAL_FLAGS['SVN'](),
-  REPUBLIC_OF_VIETNAM: () => HISTORICAL_FLAGS['SVN'](),
-  VNCH: () => HISTORICAL_FLAGS['SVN'](),
+  // STATO DEL VIETNAM — QUỐC GIA VIỆT NAM (1949–1975) -> GOVERNO RIVOLUZIONARIO PROVVISORIO GRP (dal 30 Apr 1975)
+  SVN_1975: () =>
+    officialSvgFlag(
+      'SVN_1975',
+      'Repubblica del Vietnam del Sud — Governo Rivoluzionario Provvisorio (GRP / FNL, 30 Apr 1975 – 2 Lug 1976)'
+    ),
+  SVN: (step?: number) =>
+    typeof step === 'number' && step >= 52
+      ? HISTORICAL_FLAGS['SVN_1975']()
+      : officialSvgFlag('SVN_1949'),
+  QGVN: (step?: number) => HISTORICAL_FLAGS['SVN'](step),
+  STATE_OF_VIETNAM: (step?: number) => HISTORICAL_FLAGS['SVN'](step),
+  STATO_DEL_VIETNAM: (step?: number) => HISTORICAL_FLAGS['SVN'](step),
+  QUOC_GIA_VIET_NAM: (step?: number) => HISTORICAL_FLAGS['SVN'](step),
+  BAO_DAI_VIETNAM: (step?: number) => HISTORICAL_FLAGS['SVN'](step),
+  RVN: (step?: number) => HISTORICAL_FLAGS['SVN'](step),
+  REPUBLIC_OF_VIETNAM: (step?: number) => HISTORICAL_FLAGS['SVN'](step),
+  VNCH: (step?: number) => HISTORICAL_FLAGS['SVN'](step),
   VIE_1955: () => officialSvgFlag('VIE_1955', 'Repubblica Democratica del Vietnam (Riforma Stella 30 Novembre 1955)'),
   DRV_1955: () => HISTORICAL_FLAGS['VIE_1955'](),
 
@@ -1092,19 +1134,28 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   GERMANIA_EST: (step?: number) => HISTORICAL_FLAGS['DDR'](step),
   DEUTSCHE_DEMOKRATISCHE_REPUBLIK: (step?: number) => HISTORICAL_FLAGS['DDR'](step),
 
-  // REGNO DEL LAOS — STATO ASSOCIATO NELL'UNIONE FRANCESE (19 luglio 1949: file ufficiale Wikimedia Commons Flag_of_Laos_(1952–1975).svg)
-  LAO: () => officialSvgFlag('LAO_1949'),
-  LAOS: () => HISTORICAL_FLAGS['LAO'](),
-  KINGDOM_OF_LAOS: () => HISTORICAL_FLAGS['LAO'](),
-  REGNO_DEL_LAOS: () => HISTORICAL_FLAGS['LAO'](),
+  // REGNO DEL LAOS (1949–1975) -> REPUBBLICA DEMOCRATICA POPOLARE DEL LAOS (dal 2 Dicembre 1975)
+  LAO_1975: () =>
+    officialSvgFlag('LAO_1975', 'Repubblica Democratica Popolare del Laos — Pathet Lao (dal 2 Dicembre 1975)'),
+  LAO: (step?: number) =>
+    typeof step === 'number' && step >= 52
+      ? HISTORICAL_FLAGS['LAO_1975']()
+      : officialSvgFlag('LAO_1949'),
+  LAOS: (step?: number) => HISTORICAL_FLAGS['LAO'](step),
+  KINGDOM_OF_LAOS: (step?: number) => HISTORICAL_FLAGS['LAO'](step),
+  REGNO_DEL_LAOS: (step?: number) => HISTORICAL_FLAGS['LAO'](step),
 
-  // REGNO DI CAMBOGIA (1949–1970) -> REPUBBLICA KHMER (dal 9 Ottobre 1970: Flag_of_the_Khmer_Republic.svg)
+  // REGNO DI CAMBOGIA (1949–1970) -> REPUBBLICA KHMER (1970–Apr 1975) -> KAMPUCHEA KHMER ROSSI (dal 17 Apr 1975)
+  CAM_1975: () =>
+    officialSvgFlag('CAM_1975', 'Kampuchea — Regime dei Khmer Rossi (Dal 17 Aprile 1975 · Angkor Wat a 3 Torri)'),
   CAM_1970: () =>
-    officialSvgFlag('CAM_1970', 'Repubblica Khmer — Cambogia (9 Ottobre 1970 – 1975 · Cantone Rosso & Tre Stelle)'),
+    officialSvgFlag('CAM_1970', 'Repubblica Khmer — Cambogia (9 Ottobre 1970 – 17 Aprile 1975 · Cantone Rosso & Tre Stelle)'),
   CAM: (step?: number) =>
-    step !== undefined && step >= 47
-      ? officialSvgFlag('CAM_1970', 'Repubblica Khmer — Cambogia (9 Ottobre 1970 – 1975)')
-      : officialSvgFlag('CAM_1949'),
+    step !== undefined && step >= 52
+      ? HISTORICAL_FLAGS['CAM_1975']()
+      : step !== undefined && step >= 47
+        ? officialSvgFlag('CAM_1970', 'Repubblica Khmer — Cambogia (9 Ottobre 1970 – 1975)')
+        : officialSvgFlag('CAM_1949'),
   KHM: (step?: number) => HISTORICAL_FLAGS['CAM'](step),
   CAMBODIA: (step?: number) => HISTORICAL_FLAGS['CAM'](step),
   CAMBOGIA: (step?: number) => HISTORICAL_FLAGS['CAM'](step),
@@ -2438,13 +2489,18 @@ HISTORICAL_FLAGS['YE'] = HISTORICAL_FLAGS['YEM'];
 HISTORICAL_FLAGS['ETH_1974'] = () =>
   officialSvgFlag('ETH_1974', 'Etiopia (Giunta Militare del Derg) — Leone di Giuda Senza Corona con Punta di Lancia (12 Set 1974 – Set 1975)');
 
+HISTORICAL_FLAGS['ETH_1975'] = () =>
+  officialSvgFlag('ETH_1975', 'Etiopia (Derg Militare Socialista) — Tricolore Orizzontale Senza Leone (Set 1975 – 1987)');
+
 HISTORICAL_FLAGS['ETH'] = (step?: number) =>
-  step !== undefined && step >= 51
-    ? HISTORICAL_FLAGS['ETH_1974']()
-    : svgWrap(
-        `<image href="${ETH_FLAG_DATA_URL}" xlink:href="${ETH_FLAG_DATA_URL}" width="678" height="452" preserveAspectRatio="none" />`,
-        '0 0 678 452'
-      );
+  step !== undefined && step >= 52
+    ? HISTORICAL_FLAGS['ETH_1975']()
+    : step !== undefined && step >= 51
+      ? HISTORICAL_FLAGS['ETH_1974']()
+      : svgWrap(
+          `<image href="${ETH_FLAG_DATA_URL}" xlink:href="${ETH_FLAG_DATA_URL}" width="678" height="452" preserveAspectRatio="none" />`,
+          '0 0 678 452'
+        );
 
 HISTORICAL_FLAGS['ETHIOPIA'] = HISTORICAL_FLAGS['ETH'];
 
@@ -3637,6 +3693,64 @@ HISTORICAL_FLAGS['GRD'] = (step?: number) =>
   step !== undefined && step < 51 ? HISTORICAL_FLAGS['UK'](step) : HISTORICAL_FLAGS['GRD_1974']();
 HISTORICAL_FLAGS['GD'] = HISTORICAL_FLAGS['GRD'];
 HISTORICAL_FLAGS['GRENADA'] = HISTORICAL_FLAGS['GRD'];
+
+// BANDIERE 1975 (Mozambico 1975–1983, Capo Verde 1975–1992, Comore 1975–1978, São Tomé, PNG, Angola MPLA/FNLA/UNITA, Suriname, Timor Est FRETILIN)
+HISTORICAL_FLAGS['MOZ_1975'] = () =>
+  officialSvgFlag('MOZ_1975', 'Repubblica Popolare del Mozambico — Bandiera a Raggi Diagonali (25 Giu 1975 – 1983)');
+HISTORICAL_FLAGS['MOZ'] = (step?: number) =>
+  step !== undefined && step < 52 ? HISTORICAL_FLAGS['POR'](step) : HISTORICAL_FLAGS['MOZ_1975']();
+HISTORICAL_FLAGS['MOZAMBIQUE'] = HISTORICAL_FLAGS['MOZ'];
+
+HISTORICAL_FLAGS['CPV_1975'] = () =>
+  officialSvgFlag('CPV_1975', 'Repubblica di Capo Verde — Modello PAIGC con Spighe di Mais e Conchiglia (5 Lug 1975 – 1992)');
+HISTORICAL_FLAGS['CPV'] = (step?: number) =>
+  step !== undefined && step < 52 ? HISTORICAL_FLAGS['POR'](step) : HISTORICAL_FLAGS['CPV_1975']();
+HISTORICAL_FLAGS['CAPE_VERDE'] = HISTORICAL_FLAGS['CPV'];
+
+HISTORICAL_FLAGS['COM_1975'] = () =>
+  officialSvgFlag('COM_1975', 'Stato Comoriano — Bandiera Regime Ali Soilih (12 Nov 1975 – 1978)');
+HISTORICAL_FLAGS['COM'] = (step?: number) =>
+  step !== undefined && step < 52 ? HISTORICAL_FLAGS['FRA'](step) : HISTORICAL_FLAGS['COM_1975']();
+HISTORICAL_FLAGS['COMOROS'] = HISTORICAL_FLAGS['COM'];
+
+HISTORICAL_FLAGS['STP_1975'] = () =>
+  officialSvgFlag('STP_1975', 'Repubblica Democratica di São Tomé e Príncipe — 5 Nov 1975+');
+HISTORICAL_FLAGS['STP'] = (step?: number) =>
+  step !== undefined && step < 52 ? HISTORICAL_FLAGS['POR'](step) : HISTORICAL_FLAGS['STP_1975']();
+
+HISTORICAL_FLAGS['PNG_1975'] = () =>
+  officialSvgFlag('PNG_1975', 'Stato Indipendente di Papua Nuova Guinea (1° Lug / 16 Set 1975+)');
+HISTORICAL_FLAGS['PNG'] = (step?: number) =>
+  step !== undefined && step < 52 ? HISTORICAL_FLAGS['AST'](step) : HISTORICAL_FLAGS['PNG_1975']();
+HISTORICAL_FLAGS['PAPUA_NEW_GUINEA'] = HISTORICAL_FLAGS['PNG'];
+
+HISTORICAL_FLAGS['AGO_1975'] = () =>
+  officialSvgFlag('AGO_1975', "Repubblica Popolare d'Angola — MPLA (11 Nov 1975+)");
+HISTORICAL_FLAGS['AGO'] = (step?: number) =>
+  step !== undefined && step < 52 ? HISTORICAL_FLAGS['POR'](step) : HISTORICAL_FLAGS['AGO_1975']();
+HISTORICAL_FLAGS['ANGOLA'] = HISTORICAL_FLAGS['AGO'];
+
+HISTORICAL_FLAGS['AGO_FNLA_1975'] = () =>
+  officialSvgFlag('AGO_FNLA_1975', 'FNLA — Fronte Nazionale di Liberazione dell’Angola (1975)');
+HISTORICAL_FLAGS['AGO_FNLA'] = () => HISTORICAL_FLAGS['AGO_FNLA_1975']();
+HISTORICAL_FLAGS['FNLA'] = HISTORICAL_FLAGS['AGO_FNLA'];
+
+HISTORICAL_FLAGS['AGO_UNITA_1975'] = () =>
+  officialSvgFlag('AGO_UNITA_1975', 'UNITA — Governo Rivale di Huambo (1975)');
+HISTORICAL_FLAGS['AGO_UNITA'] = () => HISTORICAL_FLAGS['AGO_UNITA_1975']();
+HISTORICAL_FLAGS['UNITA'] = HISTORICAL_FLAGS['AGO_UNITA'];
+
+HISTORICAL_FLAGS['SUR_1975'] = () =>
+  officialSvgFlag('SUR_1975', 'Repubblica del Suriname (Indipendenza 25 Nov 1975+)');
+HISTORICAL_FLAGS['SUR'] = (step?: number) =>
+  step !== undefined && step < 52 ? HISTORICAL_FLAGS['HOL'](step) : HISTORICAL_FLAGS['SUR_1975']();
+HISTORICAL_FLAGS['SURINAME'] = HISTORICAL_FLAGS['SUR'];
+
+HISTORICAL_FLAGS['TLS_1975'] = () =>
+  officialSvgFlag('TLS_1975', 'Repubblica Democratica di Timor Est — FRETILIN (UDI 28 Nov 1975)');
+HISTORICAL_FLAGS['TLS'] = (step?: number) =>
+  step !== undefined && step < 52 ? HISTORICAL_FLAGS['POR'](step) : HISTORICAL_FLAGS['TLS_1975']();
+HISTORICAL_FLAGS['EAST_TIMOR'] = HISTORICAL_FLAGS['TLS'];
 
 
 

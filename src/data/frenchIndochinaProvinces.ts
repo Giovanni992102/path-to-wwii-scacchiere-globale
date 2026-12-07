@@ -4835,6 +4835,21 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
     const isLaos = meta?.cntrCode === 'LA' || rawId.startsWith('LA') || cleanId.startsWith('LA');
 
     if (isCambodia) {
+      if (s >= 52) {
+        const upCam = cleanId.toUpperCase();
+        const isPhnomPenh = upCam === 'KH12' || rawId.toUpperCase() === 'KH12';
+        return makeResult(
+          'CAM',
+          isPhnomPenh
+            ? `Phnom Penh — Kampuchea / Khmer Rossi (Caduta 17 Apr 1975 · Pol Pot / Angkar)`
+            : `${getIndochinaLocalName(meta, 'Cambodge')} — Kampuchea (Khmer Rossi · 100% Territorio Dic 1975)`,
+          isPhnomPenh
+            ? "17 Aprile – 31 Dicembre 1975 (Phnom Penh — Kampuchea / Khmer Rossi): il 17 aprile 1975 i Khmer Rossi guidati da Pol Pot (Angkar) espugnano Phnom Penh abbattendo la Repubblica Khmer di Lon Nol, svuotando forzatamente la capitale e avviando la collettivizzazione totale (pre-Costituzione della Kampuchea Democratica del 5 gennaio 1976; bandiera CAM_1975)."
+            : `17 Aprile – 31 Dicembre 1975 (${meta ? meta.name : upCam} — Kampuchea / Khmer Rossi): dopo la caduta di Phnom Penh (17 aprile 1975), l'intero territorio cambogiano (tutte le 20 province ADM1, eliminate tutte le enclave della Repubblica Khmer) è unificato sotto il regime dei Khmer Rossi guidato da Pol Pot (pre-Costituzione del 5 gennaio 1976; bandiera CAM_1975).`,
+          'Comintern',
+          `Kampuchea (Khmer Rossi / Angkar — Pol Pot · 17 Apr 1975 · CAM_1975)`
+        );
+      }
       if (s >= 51) {
         const upCam = cleanId.toUpperCase();
         const CAM_1974_ENCLAVES = new Set(['KH12', 'KH8', 'KH2', 'KH3', 'KH18']);
@@ -5039,6 +5054,18 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
         : rawId === 'LAXA' || cleanId === 'LAXA'
           ? ' La provincia di Sayaboury (ex Changwat Lan Chang) è stata retrocessa dalla Thailandia con il Trattato di Washington del 17 novembre 1946 e pienamente reintegrata nel Regno del Laos a ovest del Mekong.'
           : '';
+      if (s >= 52) {
+        const isVientiane = cleanId.toUpperCase() === 'LAVT' || rawId.toUpperCase() === 'LAVT';
+        return makeResult(
+          'LAO',
+          isVientiane
+            ? `Vientiane — Repubblica Democratica Popolare del Laos (Pathet Lao · 2 Dic 1975)`
+            : `${laoProvLabel} — Repubblica Democratica Popolare del Laos (Pathet Lao · 100% Unificato Dic 1975)`,
+          `2 – 31 Dicembre 1975 (${laoProvLabel} — Repubblica Democratica Popolare del Laos): il 2 dicembre 1975 il movimento comunista Pathet Lao costringe all'abdicazione Re Savang Vatthana, abolisce la monarchia secolare del Regno del Laos e proclama la Repubblica Democratica Popolare del Laos (Pres. Souphanouvong, PM Kaysone Phomvihane; bandiera LAO_1975).${washingtonContext}`,
+          'Comintern',
+          `Sathalanalat Paxathipatai Paxaxon Lao (RDP del Laos · 2 Dic 1975 · LAO_1975)`
+        );
+      }
       if (s >= 50) {
         const upId = cleanId.toUpperCase();
         if (upId === 'LASV' || upId === 'LAHO' || upId === 'LAPH' || upId === 'LAXI' || upId === 'LAKH' || upId === 'LAAT' || upId === 'LASE') {
@@ -5641,6 +5668,32 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
           'VN14', 'VN18', 'VN20', 'VN21', 'VN22', 'VN23', 'VN24', 'VN53', 'VN54', 'VN56',
           'VN61', 'VN63', 'VN66', 'VN67', 'VN68', 'VN69', 'VN70',
         ]);
+        if (s >= 52) {
+          if (NORTH_ALL_IDS.has(upRaw) || NORTH_ALL_IDS.has(upClean)) {
+            const isHanoi = upRaw === 'VNHN' || upClean === 'VNHN' || upRaw === 'VN17' || upClean === 'VN17';
+            return makeResult(
+              'VIE',
+              isHanoi
+                ? 'Hà Nội — Repubblica Democratica del Vietnam (Vietnam del Nord · Controllo Effettivo su Tutto il Paese Dic 1975)'
+                : `${getIndochinaLocalName(meta, rawId)} — Repubblica Democratica del Vietnam (Nord 17° Parallelo · Dic 1975)`,
+              "30 Aprile – 31 Dicembre 1975 (Repubblica Democratica del Vietnam — Vietnam del Nord): dopo la vittoria totale del 30 aprile 1975 a Saigon, Hanoi guida di fatto l'intero Paese mantenendo ancora formalmente distinto il confine amministrativo al 17° parallelo con il Governo Rivoluzionario Provvisorio del Sud (GRP) fino alla riunificazione ufficiale nella Repubblica Socialista del Vietnam del 2 luglio 1976.",
+              'Comintern',
+              `Việt Nam Dân chủ Cộng hòa (Vietnam del Nord — Lê Duẩn / Tôn Đức Thắng · Pre-Riunificazione Lug 1976)`
+            );
+          }
+          const isSaigon = upRaw === 'VNSG' || upClean === 'VNSG';
+          return makeResult(
+            'SVN',
+            isSaigon
+              ? 'Città di Ho Chi Minh (ex Saigon) — Governo Rivoluzionario Provvisorio del Vietnam del Sud (GRP · 30 Apr 1975)'
+              : `${getIndochinaLocalName(meta, rawId)} — Governo Rivoluzionario Provvisorio del Vietnam del Sud (GRP · 100% Sud 17° Parallelo)`,
+            isSaigon
+              ? "30 Aprile – 31 Dicembre 1975 (Città di Ho Chi Minh / Saigon — GRP): il 30 aprile 1975 le forze dell'Esercito Popolare Nordvietnamita (NVA) e del Viet Cong conquistano Saigon ponendo fine alla Repubblica del Vietnam; la città viene ridenominata Città di Ho Chi Minh sotto il Governo Rivoluzionario Provvisorio (GRP · bandiera SVN_1975, controllo effettivo di Hanoi; riunificazione formale solo il 2 luglio 1976)."
+              : `30 Aprile – 31 Dicembre 1975 (${getIndochinaLocalName(meta, rawId)} — GRP del Vietnam del Sud): rimossa al 100% la ex Repubblica del Vietnam dal 30 aprile 1975; tutta la metà meridionale a sud del 17° parallelo è amministrata dal Governo Rivoluzionario Provvisorio (GRP · bandiera SVN_1975) sotto controllo di Hanoi fino alla riunificazione formale del 2 luglio 1976.`,
+            'Comintern',
+            `Cộng hòa Miền Nam Việt Nam (GRP / PRG · Pres. Huỳnh Tấn Phát · Sotto Controllo RDV · SVN_1975)`
+          );
+        }
         if (s >= 50 && (NORTH_ALL_IDS.has(upRaw) || NORTH_ALL_IDS.has(upClean) || upRaw === 'VN25_S' || upClean === 'VN25S' || upRaw === 'VN25' || upClean === 'VN25')) {
           const isHanoi = upRaw === 'VNHN' || upClean === 'VNHN' || upRaw === 'VN17' || upClean === 'VN17';
           const isHaiphong = upRaw === 'VNHP' || upClean === 'VNHP' || upRaw === 'VN16' || upClean === 'VN16';

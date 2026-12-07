@@ -11,7 +11,8 @@ export type MemberRole =
   | 'Osservatore'
   | 'Uscito'
   | 'Espulso'
-  | 'Sospeso / Occupato';
+  | 'Sospeso / Occupato'
+  | 'Firmatario';
 
 export interface OrgMemberEntry {
   code: string;
@@ -506,12 +507,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 51,
-        toStep: 99,
+        toStep: 51,
         status: 'active',
         statusLabel: 'Attiva · 138 Stati (+BGD, +GRD, +GNB 17 Set 1974 · UNEF II Sinai, UNDOF Golan & UNFICYP Cipro)',
         phaseTitle: 'Ammissione di Bangladesh (BGD), Grenada (GRD) & Guinea-Bissau (GNB, 17 Set 1974 · 138 Membri) · UNDOF & UNFICYP',
         summary:
           'Il 17 settembre 1974 l’Assemblea Generale ammette simultaneamente Repubblica Popolare del Bangladesh (BGD), Grenada (GRD) e Repubblica di Guinea-Bissau (GNB), portando gli Stati membri a 138. Sul terreno i caschi blu ONU presidiano le tre grandi zone cuscinetto: UNEF II nel Sinai (Sinai I), UNDOF sul Golan/Quneitra (istituita con Ris. 350 del 31 mag) e UNFICYP lungo la Linea Verde a Cipro dopo l’Operazione Attila di luglio–agosto.',
+      },
+      {
+        fromStep: 52,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 144 Stati (+CPV, +STP, +MOZ 16 Set · +PNG 10 Ott · +COM 12 Nov · +SUR 4 Dic 1975 · UNEF II Sinai II)',
+        phaseTitle: 'Decolonizzazione 1975 all’ONU (144 Membri: +CPV, +STP, +MOZ, +PNG, +COM, +SUR) · Sinai II UNEF II',
+        summary:
+          "Nel 1975 entrano all'ONU 6 nuovi Stati sovrani: Capo Verde (CPV), São Tomé e Príncipe (STP) e Mozambico (MOZ) il 16 settembre, Papua Nuova Guinea (PNG) il 10 ottobre, Comore (COM) il 12 novembre e Suriname (SUR) il 4 dicembre, portando i membri a 144 (l'Angola AGO entrerà solo nel dicembre 1976 a causa della guerra civile). L'UNEF II presidia i passi di Mitla e Gidi dopo il Sinai II (4 set 1975).",
       },
     ],
     milestones: [
@@ -667,6 +677,12 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'BGD', label: 'Bangladesh (17 Set 1974)', role: 'Membro', joinStep: 51 },
       { code: 'GRD', label: 'Grenada (17 Set 1974)', role: 'Membro', joinStep: 51 },
       { code: 'GNB', label: 'Guinea-Bissau (17 Set 1974)', role: 'Membro', joinStep: 51 },
+      { code: 'CPV', label: 'Capo Verde (16 Set 1975)', role: 'Membro', joinStep: 52 },
+      { code: 'STP', label: 'São Tomé e Príncipe (16 Set 1975)', role: 'Membro', joinStep: 52 },
+      { code: 'MOZ', label: 'Mozambico (16 Set 1975)', role: 'Membro', joinStep: 52 },
+      { code: 'PNG', label: 'Papua Nuova Guinea (10 Ott 1975)', role: 'Membro', joinStep: 52 },
+      { code: 'COM', label: 'Comore (12 Nov 1975)', role: 'Membro', joinStep: 52 },
+      { code: 'SUR', label: 'Suriname (4 Dic 1975)', role: 'Membro', joinStep: 52 },
     ],
   },
 
@@ -2305,12 +2321,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 51,
-        toStep: 99,
+        toStep: 51,
         status: 'active',
         statusLabel: 'Attiva · +Grenada (7 Feb 1974) · Malta Repubblica nel Commonwealth (13 Dic 1974) · Crisi Cipro',
         phaseTitle: 'Ingresso di Grenada (7 Feb 1974) · Malta Repubblica nel Commonwealth (13 Dic 1974) & Partizione di Cipro',
         summary:
           'Il 7 febbraio 1974 aderisce al Commonwealth la neosovrana Grenada (GRD, Reame del Commonwealth). Il 13 dicembre 1974 la Repubblica di Malta (MLT, Pres. Sir Anthony Mamo, PM Dom Mintoff) adotta l’ordinamento repubblicano restando membro a pieno titolo. Il membro Cipro (CYP) subisce l’Operazione Attila turca di luglio–agosto.',
+      },
+      {
+        fromStep: 52,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · +Papua Nuova Guinea (PNG · 16 Set 1975) · 35 Membri Sovrani',
+        phaseTitle: 'Ingresso di Papua Nuova Guinea (16 Set 1975) & Dichiarazione di Kingston',
+        summary:
+          'Il 16 settembre 1975 lo Stato indipendente di Papua Nuova Guinea (PNG, PM Michael Somare) entra nel Commonwealth come Reame sovrano.',
       },
     ],
     milestones: [
@@ -2365,6 +2390,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'BGD', label: 'Bangladesh (18 Apr 1972)', role: 'Membro', joinStep: 49 },
       { code: 'BHS', label: 'Commonwealth delle Bahamas (10 Lug 1973)', role: 'Membro', joinStep: 50 },
       { code: 'GRD', label: 'Grenada (7 Feb 1974)', role: 'Membro', joinStep: 51 },
+      { code: 'PNG', label: 'Papua Nuova Guinea (16 Set 1975)', role: 'Membro', joinStep: 52 },
     ],
   },
 
@@ -3015,12 +3041,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 51,
-        toStep: 99,
+        toStep: 51,
         status: 'active',
         statusLabel: 'Attiva · 42 Stati (Riconoscimento POR Guinea-Bissau 10 Set · Lusaka Mozambico · Derg Etiopia & Golpe Niger)',
         phaseTitle: 'Decolonizzazione Portoghese (Guinea-Bissau & Mozambico Lusaka), Derg ad Addis Abeba & Golpe in Niger',
         summary:
           'Nel 1974 l’OUA registra il riconoscimento portoghese e l’unificazione piena del membro Guinea-Bissau (GNB, 10 set / ott) e gli Accordi di Lusaka per la transizione FRELIMO in Mozambico (7–20 set). Ad Addis Abeba, sede dell’organizzazione, il Derg depone Hailé Selassié I (12 set), mentre il Ten. Col. Seyni Kountché rovescia Hamani Diori in Niger (15 apr).',
+      },
+      {
+        fromStep: 52,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 46 Stati (+MOZ, +CPV, +COM, +STP · Angola Divisa pre-Ammissione 1976)',
+        phaseTitle: 'Ammissione di Mozambico, Capo Verde, Comore & São Tomé e Príncipe (1975 · 46 Membri) · Crisi Angola',
+        summary:
+          "Nel luglio 1975 (Vertice di Kampala) l'OUA ammette i neosovrani Mozambico (MOZ), Capo Verde (CPV), Comore (COM) e São Tomé e Príncipe (STP). L'OUA è profondamente spaccata sulla Guerra Civile Angolana (MPLA riconosciuto da Nigeria e blocco progressista vs richiesta di governo d'unità FNLA/UNITA; ammissione AGO rinviata al feb 1976).",
       },
     ],
     milestones: [
@@ -3079,6 +3114,10 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'ZAI', label: 'Repubblica dello Zaire', role: 'Fondatore', joinStep: 48 },
       { code: 'EGY', label: "Repubblica Araba d'Egitto", role: 'Fondatore', joinStep: 48 },
       { code: 'GNB', label: 'Repubblica di Guinea-Bissau (19 Nov 1973 · UDI PAIGC)', role: 'Membro', joinStep: 50 },
+      { code: 'MOZ', label: 'Repubblica Popolare del Mozambico (25 Giu 1975)', role: 'Membro', joinStep: 52 },
+      { code: 'CPV', label: 'Repubblica di Capo Verde (5 Lug 1975)', role: 'Membro', joinStep: 52 },
+      { code: 'COM', label: 'Stato Comoriano (6 Lug 1975 · No Mayotte)', role: 'Membro', joinStep: 52 },
+      { code: 'STP', label: 'São Tomé e Príncipe (12 Lug 1975)', role: 'Membro', joinStep: 52 },
     ],
   },
 
@@ -3133,6 +3172,95 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'PHL', label: 'Filippine', role: 'Fondatore', joinStep: 44 },
       { code: 'SGP', label: 'Singapore', role: 'Fondatore', joinStep: 44 },
       { code: 'SIA', label: 'Thailandia', role: 'Fondatore', joinStep: 44 },
+    ],
+  },
+
+  // 21. CSCE — CONFERENZA SULLA SICUREZZA E LA COOPERAZIONE IN EUROPA · ATTO FINALE DI HELSINKI (1° Agosto 1975)
+  {
+    id: 'csce',
+    acronym: 'CSCE · HELSINKI',
+    name: 'Conferenza sulla Sicurezza e la Cooperazione in Europa',
+    officialName: 'Conference on Security and Co-operation in Europe — Atto Finale di Helsinki (1° Agosto 1975)',
+    category: 'security',
+    categoryLabel: 'Distensione Est-Ovest & Inviolabilità Frontiere Europee',
+    accentColor: '#38bdf8',
+    headquarters: 'Helsinki (Vertice 30 Lug – 1° Ago 1975)',
+    foundedDate: '1° Agosto 1975',
+    treaty: 'Atto Finale di Helsinki (1° Agosto 1975 · 35 Stati Firmatari)',
+    keyFigures: 'Gerald Ford (USA) · Leonid Brežnev (URSS) · Helmut Schmidt (RFT) · Erich Honecker (RDT) · Valéry Giscard d’Estaing (FRA) · Aldo Moro (ITA · Pres. CEE)',
+    mission:
+      "Garantire la sicurezza collettiva, l'inviolabilità dei confini europei post-bellici, la cooperazione economica e il rispetto dei diritti umani tra Blocco Occidentale, Patto di Varsavia e Stati neutrali/non allineati (tutti gli Stati europei eccetto l'Albania).",
+    keyArticles: [
+      'Decalogo di Helsinki (Principi I–X): uguaglianza sovrana, astensione dall’uso della forza, inviolabilità delle frontiere e integrità territoriale degli Stati.',
+      'Tre Cesti: I) Sicurezza in Europa e misure di fiducia; II) Cooperazione economica, scientifica e ambientale; III) Cooperazione umanitaria e diritti umani.',
+    ],
+    organs: [
+      { name: 'Vertice dei Capi di Stato e di Governo (Helsinki 1975)', role: 'Sede della firma solenne dell’Atto Finale tra i 35 Stati partecipanti.' },
+    ],
+    phases: [
+      {
+        fromStep: 0,
+        toStep: 51,
+        status: 'inactive',
+        statusLabel: 'Non Ancora Sottoscritta (Consultazioni Dipoli 1972–73 · Ginevra 1973–75)',
+        phaseTitle: 'Negoziati Preparatori pre-Atto Finale di Helsinki',
+        summary:
+          'Prima del 1° agosto 1975 sono in corso i negoziati preparatori di Helsinki e Ginevra senza ancora la firma dell’Atto Finale dei 35 Paesi.',
+      },
+      {
+        fromStep: 52,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 35 Stati Firmatari (USA, URSS, Canada & Tutta Europa eccetto Albania)',
+        phaseTitle: 'Atto Finale di Helsinki (1° Agosto 1975) — 35 Firmatari (Esclusa l’Albania)',
+        summary:
+          "Il 1° agosto 1975 ad Helsinki 35 Stati (Stati Uniti, URSS, Canada, tutti i membri NATO, tutti i membri del Patto di Varsavia e gli Stati neutrali/non allineati d'Europa inclusi Santa Sede, San Marino, Liechtenstein, Monaco e Jugoslavia — unica assente l'Albania di Enver Hoxha) firmano l'Atto Finale della CSCE.",
+      },
+    ],
+    milestones: [
+      {
+        step: 52,
+        dateLabel: '1° Ago 1975',
+        title: 'Firma dell’Atto Finale della CSCE ad Helsinki (35 Paesi)',
+        detail: 'Ratificata la distensione Est-Ovest, il riconoscimento dei confini post-1945 e il Decalogo sui diritti umani e la sicurezza.',
+      },
+    ],
+    members: [
+      { code: 'USA', label: 'Stati Uniti', role: 'Firmatario', joinStep: 52 },
+      { code: 'SOV', label: 'Unione Sovietica (URSS)', role: 'Firmatario', joinStep: 52 },
+      { code: 'CAN', label: 'Canada', role: 'Firmatario', joinStep: 52 },
+      { code: 'UK', label: 'Regno Unito', role: 'Firmatario', joinStep: 52 },
+      { code: 'FRA', label: 'Francia', role: 'Firmatario', joinStep: 52 },
+      { code: 'BRD', label: 'Germania Ovest (RFT)', role: 'Firmatario', joinStep: 52 },
+      { code: 'DDR', label: 'Germania Est (RDT)', role: 'Firmatario', joinStep: 52 },
+      { code: 'ITA', label: 'Italia', role: 'Firmatario', joinStep: 52 },
+      { code: 'POL', label: 'Polonia', role: 'Firmatario', joinStep: 52 },
+      { code: 'SPA', label: 'Spagna', role: 'Firmatario', joinStep: 52 },
+      { code: 'POR', label: 'Portogallo', role: 'Firmatario', joinStep: 52 },
+      { code: 'BEL', label: 'Belgio', role: 'Firmatario', joinStep: 52 },
+      { code: 'HOL', label: 'Paesi Bassi', role: 'Firmatario', joinStep: 52 },
+      { code: 'LUX', label: 'Lussemburgo', role: 'Firmatario', joinStep: 52 },
+      { code: 'DEN', label: 'Danimarca', role: 'Firmatario', joinStep: 52 },
+      { code: 'NOR', label: 'Norvegia', role: 'Firmatario', joinStep: 52 },
+      { code: 'SWE', label: 'Svezia', role: 'Firmatario', joinStep: 52 },
+      { code: 'FIN', label: 'Finlandia (Ospitante)', role: 'Firmatario', joinStep: 52 },
+      { code: 'ICE', label: 'Islanda', role: 'Firmatario', joinStep: 52 },
+      { code: 'IRE', label: 'Irlanda', role: 'Firmatario', joinStep: 52 },
+      { code: 'SWI', label: 'Svizzera', role: 'Firmatario', joinStep: 52 },
+      { code: 'AUS', label: 'Austria', role: 'Firmatario', joinStep: 52 },
+      { code: 'CZE', label: 'Cecoslovacchia', role: 'Firmatario', joinStep: 52 },
+      { code: 'HUN', label: 'Ungheria', role: 'Firmatario', joinStep: 52 },
+      { code: 'ROM', label: 'Romania', role: 'Firmatario', joinStep: 52 },
+      { code: 'BUL', label: 'Bulgaria', role: 'Firmatario', joinStep: 52 },
+      { code: 'DFJ', label: 'Jugoslavia (RSFJ)', role: 'Firmatario', joinStep: 52 },
+      { code: 'GRE', label: 'Grecia', role: 'Firmatario', joinStep: 52 },
+      { code: 'TUR', label: 'Turchia', role: 'Firmatario', joinStep: 52 },
+      { code: 'CYP', label: 'Cipro', role: 'Firmatario', joinStep: 52 },
+      { code: 'MLT', label: 'Malta', role: 'Firmatario', joinStep: 52 },
+      { code: 'MCO', label: 'Monaco', role: 'Firmatario', joinStep: 52 },
+      { code: 'SMR', label: 'San Marino', role: 'Firmatario', joinStep: 52 },
+      { code: 'LIE', label: 'Liechtenstein', role: 'Firmatario', joinStep: 52 },
+      { code: 'VAT', label: 'Santa Sede (Città del Vaticano)', role: 'Firmatario', joinStep: 52 },
     ],
   },
 ];

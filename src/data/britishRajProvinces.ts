@@ -2853,6 +2853,19 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
       const divName = (meta && meta.nutsName) || rawName || fid;
       if (fid.startsWith('BD_')) {
         const isDhaka = fid === 'BD_DHA';
+        if (s >= 52) {
+          return makeResult(
+            'BGD',
+            isDhaka
+              ? `Repubblica Popolare del Bangladesh — Capitale Dacca (Golpe Ago/Nov 1975 · Gen. Ziaur Rahman)`
+              : `Repubblica Popolare del Bangladesh — ${divName} (Post-Mujibur Rahman 15 Ago · Gen. Ziaur Rahman Nov 1975)`,
+            `15 Agosto – 31 Dicembre 1975 (Repubblica Popolare del Bangladesh — ${divName}): il 15 agosto 1975 il Presidente Sheikh Mujibur Rahman viene assassinato in un colpo di Stato militare a Dacca; dopo i contro-golpe del 3–7 novembre emerge alla guida de facto del Paese il Generale Ziaur Rahman (bandiera BGD_1972).`,
+            'Neutrale',
+            isDhaka
+              ? "People's Republic of Bangladesh · Capital Dhaka (Post-15 Aug Coup · Gen. Ziaur Rahman Nov 1975)"
+              : `People's Republic of Bangladesh · ${divName} (Gen. Ziaur Rahman · Nov–Dic 1975)`
+          );
+        }
         return makeResult(
           'BGD',
           isDhaka
@@ -2886,6 +2899,19 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
       const divName = (meta && meta.nutsName) || rawName || fid;
       if (fid.startsWith('BD_')) {
         const isDhaka = fid === 'BD_DHA';
+        if (s >= 52) {
+          return makeResult(
+            'BGD',
+            isDhaka
+              ? `Repubblica Popolare del Bangladesh — Capitale Dacca (Golpe Ago/Nov 1975 · Gen. Ziaur Rahman)`
+              : `Repubblica Popolare del Bangladesh — ${divName} (Post-Mujibur Rahman 15 Ago · Gen. Ziaur Rahman Nov 1975)`,
+            `15 Agosto – 31 Dicembre 1975 (Repubblica Popolare del Bangladesh — ${divName}): il 15 agosto 1975 il Presidente Sheikh Mujibur Rahman viene assassinato in un colpo di Stato militare a Dacca; dopo i contro-golpe del 3–7 novembre emerge alla guida de facto del Paese il Generale Ziaur Rahman (bandiera BGD_1972).`,
+            'Neutrale',
+            isDhaka
+              ? "People's Republic of Bangladesh · Capital Dhaka (Post-15 Aug Coup · Gen. Ziaur Rahman Nov 1975)"
+              : `People's Republic of Bangladesh · ${divName} (Gen. Ziaur Rahman · Nov–Dic 1975)`
+          );
+        }
         return makeResult(
           'BGD',
           isDhaka
@@ -2928,6 +2954,19 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
       const divName = (meta && meta.nutsName) || rawName || fid;
       if (fid.startsWith('BD_')) {
         const isDhaka = fid === 'BD_DHA';
+        if (s >= 52) {
+          return makeResult(
+            'BGD',
+            isDhaka
+              ? `Repubblica Popolare del Bangladesh — Capitale Dacca (Golpe Ago/Nov 1975 · Gen. Ziaur Rahman)`
+              : `Repubblica Popolare del Bangladesh — ${divName} (Post-Mujibur Rahman 15 Ago · Gen. Ziaur Rahman Nov 1975)`,
+            `15 Agosto – 31 Dicembre 1975 (Repubblica Popolare del Bangladesh — ${divName}): il 15 agosto 1975 il Presidente Sheikh Mujibur Rahman viene assassinato in un colpo di Stato militare a Dacca; dopo i contro-golpe del 3–7 novembre emerge alla guida de facto del Paese il Generale Ziaur Rahman (bandiera BGD_1972).`,
+            'Neutrale',
+            isDhaka
+              ? "People's Republic of Bangladesh · Capital Dhaka (Post-15 Aug Coup · Gen. Ziaur Rahman Nov 1975)"
+              : `People's Republic of Bangladesh · ${divName} (Gen. Ziaur Rahman · Nov–Dic 1975)`
+          );
+        }
         return makeResult(
           'BGD',
           isDhaka
@@ -3175,6 +3214,15 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
 
   // 7b. Repubblica dell'India — States Reorganisation Act (1° Novembre 1956: 14 Stati Linguistici & 6 Territori dell'Unione; Abolite Cat. A/B/C/D)
   if (isDec1956) {
+    if (s >= 52 && fid === 'IN_SIK') {
+      return makeResult(
+        'IND',
+        "Stato del Sikkim — 22° Stato Federato della Repubblica dell'India (Annessione 16 Maggio 1975)",
+        "16 Maggio – 31 Dicembre 1975 (Sikkim — 22° Stato Federato dell'Unione dell'India): a seguito del referendum del 14 aprile 1975 che abolisce la monarchia del Chogyal Palden Thondup Namgyal, con il 36° Emendamento Costituzionale del 16 maggio 1975 il Sikkim cessa di essere Stato Associato ed è incorporato a pieno titolo come 22° Stato federato della Repubblica dell'India.",
+        'Neutrale',
+        'Republic of India · State of Sikkim (22nd Federated State · 36th Amendment 16 May 1975)'
+      );
+    }
     if (s >= 51 && (fid === 'IN_SIK' || fid === 'IN_RAJ')) {
       if (fid === 'IN_SIK') {
         return makeResult(

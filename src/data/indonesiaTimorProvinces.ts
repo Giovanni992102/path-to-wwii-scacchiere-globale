@@ -2230,19 +2230,46 @@ export function resolveIndonesiaProvince(ft: any, s: number): ResolvedTerritory 
  * Risolutore geocartografico per Timor-Leste (Timor Português)
  */
 export function resolveTimorLeste(ft: any, s: number): ResolvedTerritory {
+  const p = ft?.properties || {};
+  const fid = String(ft?.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
+  const isCoastOccupied = fid === 'TLS_COAST_IDN';
   const meta = TIMOR_LESTE_META;
+
+  if (s >= 52) {
+    if (isCoastOccupied) {
+      return makeResult(
+        'IDN',
+        'Timor Est Costiero — Díli, Baucau & Oecusse (Invasione Indonesiana «Operasi Seroja» · 7 Dic 1975)',
+        "7 – 31 Dicembre 1975 (Timor Est Costiero — Occupazione Militare dell'Indonesia): dopo la dichiarazione unilaterale d'indipendenza del FRETILIN (28 novembre 1975), il 7 dicembre 1975 l'Indonesia lancia l'invasione anfibia e paracadutata su vasta scala (Operasi Seroja), occupando entro fine anno Díli, Baucau, Liquiçá, Atauro e l'enclave di Oecusse (l'annessione formale come 27ª provincia Timor Timur avverrà solo il 17 luglio 1976).",
+        'Neutrale',
+        'Republik Indonesia (TNI — Occupazione Militare Operasi Seroja · Díli/Baucau/Oecusse · Pre-Annessione Lug 1976)'
+      );
+    }
+    return makeResult(
+      'TLS',
+      'Repubblica Democratica di Timor Est — Entroterra Montuoso (FRETILIN · UDI 28 Nov 1975)',
+      "28 Novembre – 31 Dicembre 1975 (Timor Est — Resistenza FRETILIN nell'Entroterra): ritiratasi l'amministrazione portoghese nell'agosto 1975 e proclamata l'indipendenza unilaterale il 28 novembre 1975 (bandiera TLS_1975), le forze del FRETILIN (Pres. Francisco Xavier do Amaral) conservano il controllo dell'entroterra montuoso (Ermera, Aileu, Ainaro, Manufahi, Viqueque, Lautém) resistendo all'invasione indonesiana Operasi Seroja del 7 dicembre.",
+      'Neutrale',
+      'República Democrática de Timor-Leste — FRETILIN (Resistenza Entroterra Montuoso · TLS_1975)'
+    );
+  }
+
   if (s >= 18) {
+    const portSuffix =
+      s === 51
+        ? 'Timor Português (Amministrazione Portoghese Pre-Ritiro 1975)'
+        : s >= 19
+          ? 'Timor Português (Província Ultramarina de Timor — Sovranità Portoghese)'
+          : 'Timor Português (Restaurazione della Sovranità Portoghese — Settembre 1945)';
     return makeResult(
       'POR',
+      isCoastOccupied ? `${portSuffix} — Settore Díli / Baucau / Oe-Cusse` : portSuffix,
       s >= 19
-        ? 'Timor Português (Província Ultramarina de Timor — Sovranità Portoghese)'
-        : 'Timor Português (Restaurazione della Sovranità Portoghese — Settembre 1945)',
-      s >= 19
-        ? "Al 30 settembre 1947 Timor Est è amministrata dal Portogallo come Província Ultramarina de Timor sotto il Governatore Óscar Freire de Vasconcelos Ruas, impegnata nella ricostruzione di Díli dopo l'occupazione bellica giapponese."
+        ? "Amministrazione portoghese su Timor Est (Província Ultramarina de Timor) con capoluogo Díli ed enclave di Oe-Cusse."
         : "Il 5 settembre 1945 le forze giapponesi a Timor firmano la resa a Kupang dinanzi alle truppe australiane del brigadiere Lewis Dyke; le unità alleate sbarcano a Díli per disarmare la guarnigione nipponica del colonnello Kaida. A fine settembre 1945 l'amministrazione coloniale dell'Império Colonial Português viene formalmente ripristinata sotto il Governatore Manuel de Abreu Ferreira de Carvalho, riaffermando la sovranità di Lisbona.",
       'Neutrale',
       s >= 19
-        ? 'República Portuguesa — Província Ultramarina de Timor (Governador Óscar Ruas)'
+        ? 'República Portuguesa — Província Ultramarina de Timor'
         : 'República Portuguesa — Província Ultramarina de Timor (Governador Ferreira de Carvalho)'
     );
   }

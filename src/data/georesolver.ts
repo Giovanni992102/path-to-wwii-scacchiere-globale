@@ -22,6 +22,7 @@ import { resolveKoreaProvince, KOREA_PROVINCES_META } from './koreaProvinces';
 import { resolveJapanProvince, JAPAN_PROVINCES_META } from './japanProvinces';
 import { resolveMalaysiaProvince, MALAYSIA_PROVINCES_META } from './malaysiaProvinces';
 import { resolvePapuaNewGuineaProvince, PNG_PROVINCES_META } from './papuaNewGuineaProvinces';
+import { resolveAngolaProvince } from './angolaProvinces';
 import {
   resolveIndonesiaProvince,
   resolveTimorLeste,
@@ -6973,6 +6974,38 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     nrm_hb.includes('sao tome') ||
     nrm_hb.includes('sao tome and principe')
   ) {
+    if (s >= 52) {
+      if (nrm_hb.includes('mozambique')) {
+        return makeResult(
+          'MOZ',
+          'Repubblica Popolare del Mozambico (Indipendenza 25 Giugno 1975 · FRELIMO · Samora Machel)',
+          "25 Giugno – 31 Dicembre 1975 (Repubblica Popolare del Mozambico): cessa il dominio coloniale portoghese e nasce lo Stato sovrano socialista del Mozambico guidato dal FRELIMO e dal Presidente Samora Machel con capitale Lourenço Marques (ridenominata Maputo solo nel febbraio 1976; bandiera MOZ_1975 a raggi diagonali).",
+          'Comintern',
+          'República Popular de Moçambique — Pres. Samora Machel (Lourenço Marques · 25 Giu 1975 · MOZ_1975)'
+        );
+      }
+      if (nrm_hb.includes('cape verde') || nrm_hb.includes('cabo verde')) {
+        return makeResult(
+          'CPV',
+          'Repubblica di Capo Verde (Indipendenza 5 Luglio 1975 · PAIGC · Aristides Pereira)',
+          "5 Luglio – 31 Dicembre 1975 (Repubblica di Capo Verde): cessa il dominio coloniale portoghese e nasce la Repubblica sovrana di Capo Verde guidata dal PAIGC con Presidente Aristides Pereira, capitale Praia e bandiera originale modello PAIGC con spighe di mais e conchiglia (CPV_1975).",
+          'Neutrale',
+          'República de Cabo Verde — Pres. Aristides Pereira (Praia · Indipendenza 5 Lug 1975 · CPV_1975)'
+        );
+      }
+      if (nrm_hb.includes('sao tome')) {
+        return makeResult(
+          'STP',
+          'Repubblica Democratica di São Tomé e Príncipe (Indipendenza 12 Luglio 1975 · MLSTP · Pinto da Costa)',
+          "12 Luglio – 31 Dicembre 1975 (Repubblica Democratica di São Tomé e Príncipe): cessa la colonia portoghese e nasce lo Stato sovrano guidato dall'MLSTP con Presidente Manuel Pinto da Costa (nuova bandiera STP_1975 adottata il 5 novembre 1975).",
+          'Neutrale',
+          'República Democrática de São Tomé e Príncipe — Pres. Manuel Pinto da Costa (12 Lug 1975 · STP_1975)'
+        );
+      }
+      if (nrm_hb.includes('angola')) {
+        return resolveAngolaProvince(f, s);
+      }
+    }
     if (s >= 51 && nrm_hb.includes('mozambique')) {
       return makeResult(
         'POR',
@@ -7551,6 +7584,24 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
   }
   if (nrm_hb.includes('ifni')) {
     return resolveSpanishAfricanTerritory('ES_IFNI', s);
+  }
+  if (s >= 52 && (nid === 'HIST_XX_SURINAME' || nrm_hb.includes('surinam') || subj === 'Suriname')) {
+    return makeResult(
+      'SUR',
+      'Repubblica del Suriname (Indipendenza dai Paesi Bassi — 25 Novembre 1975 · Paramaribo)',
+      "25 Novembre – 31 Dicembre 1975 (Repubblica del Suriname): cessa lo status di Paese costitutivo del Regno dei Paesi Bassi (Guyana Olandese) e nasce la Repubblica sovrana del Suriname con capitale Paramaribo, Presidente Johan Ferrier, Primo Ministro Henck Arron e bandiera SUR_1975.",
+      'Neutrale',
+      'Republiek Suriname — Pres. Johan Ferrier · PM Henck Arron (Paramaribo · 25 Nov 1975 · SUR_1975)'
+    );
+  }
+  if (s >= 52 && (nid === 'SC_SEYCHELLES' || nrm_hb.includes('seychelles'))) {
+    return makeResult(
+      'UK',
+      'Seychelles — Colonia della Corona Britannica (Autogoverno Interno Ott 1975 · Pre-Indipendenza Giu 1976)',
+      "31 Dicembre 1975 (Seychelles — Regno Unito): nonostante la concessione dell'autogoverno interno nell'ottobre 1975 (James Mancham), al 31 dicembre 1975 le Seychelles restano ancora Colonia della Corona britannica (l'indipendenza sovrana avverrà solo il 29 giugno 1976).",
+      'Alleati',
+      'British Crown Colony of Seychelles — Pre-Independence (29 Jun 1976)'
+    );
   }
   if (nrm_hb.includes('canary islands') || nrm_hb.includes('canarias')) {
     return s === 0
@@ -8568,6 +8619,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
         }
         if (vicKey === 'VIC_MAD' && s >= 11) {
           const isComoros = nid === 'KM' || nid === 'COM' || nid === 'KM_COMOROS' || nrm_hb.includes('comor');
+          if (s >= 52 && isComoros) {
+            return makeResult(
+              'COM',
+              'Stato Comoriano — Comore (Indipendenza 6 Luglio 1975 · Ali Soilih · Mayotte Resta Francese)',
+              "6 Luglio – 31 Dicembre 1975 (Stato Comoriano — Moroni): l'Assemblea delle Comore proclama unilateralmente l'indipendenza dalla Francia il 6 luglio 1975 con Ahmed Abdallah (deposto il 3 agosto da Ali Soilih; bandiera COM_1975 del 12 novembre). Parigi riconosce l'indipendenza di Grande Comore, Anjouan e Mohéli mentre l'isola orientale di Mayotte vota per restare sotto sovranità francese.",
+              'Neutrale',
+              'État Comorien — Ali Soilih (Moroni · Indipendenza 6 Lug 1975 · Senza Mayotte FRA · COM_1975)'
+            );
+          }
           if (s >= 19) {
             if (isComoros) {
               if (s >= 38) {
@@ -9936,6 +9996,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
         'República de Cuba — Governo Militare del Gen. Fulgencio Batista (dal 10 Marzo 1952)'
       );
     }
+    if (ov.o === 'ARG' && s >= 52) {
+      return makeResult(
+        'ARG',
+        `${top.name || 'República Argentina'} (Presidenza Isabelita Perón · Crisi Pre-Golpe 1975)`,
+        "31 Dicembre 1975 (Repubblica Argentina): la Presidente María Estela Martínez de Perón (Isabelita, in carica dal 1° luglio 1974) resta ancora formalmente alla guida del Paese in un clima di forte crisi economica e violenza politica (il colpo di Stato militare avverrà solo il 24 marzo 1976).",
+        'Neutrale',
+        'República Argentina — Pres. María Estela Martínez de Perón (Pre-Golpe 24 Mar 1976)'
+      );
+    }
     if (ov.o === 'ARG' && s >= 43) {
       return makeResult(
         'ARG',
@@ -11014,6 +11083,19 @@ export function resolveLevantMandateProvince(ft: any, s: number): ResolvedTerrit
   if (s >= 35) {
     const rawTitle = props.HISTORICAL_NAME || props.NAME || props.name || (isLeb ? 'Beirut' : 'Damasco');
     if (isLeb) {
+      if (s >= 52) {
+        const beirutTag =
+          pOrig === 'LBBA' || pNid === 'LBBA' || pName.includes('beirut') || pName.includes('beyrouth')
+            ? 'Beirut Divisa lungo la Linea Verde (Est Cristiano vs Ovest Musulmano/OLP)'
+            : `${rawTitle} — Combattimenti Fronte Libanese vs LNM/OLP`;
+        return makeResult(
+          'LEB',
+          `Repubblica Libanese — Guerra Civile Libanese (Dal 13 Apr 1975 · ${beirutTag})`,
+          `13 Aprile – 31 Dicembre 1975 (${rawTitle} — Guerra Civile Libanese): dopo il massacro di Ain el-Rammaneh del 13 aprile 1975 esplode la guerra civile aperta tra il Fronte Libanese cristiano-maronita (Falangi/NLP) e il Movimento Nazionale Libanese (LNM) alleato all'OLP di Yasser Arafat. Beirut è fisicamente spaccata dalla Linea Verde (Est cristiana / Ovest musulmana) con aspri scontri a Tripoli e Zahle (nessun intervento militare siriano prima del giugno 1976).`,
+          'Neutrale',
+          `Repubblica Libanese — Guerra Civile Aperta (13 Apr 1975 · Linea Verde Beirut · Pre-Siria 1976)`
+        );
+      }
       if (s >= 46) {
         return makeResult(
           'LEB',
@@ -12680,11 +12762,23 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     return resolvePapuaNewGuineaProvince(ft, s);
   }
 
-  // Timor Português / Timor-Leste (1936-1941)
+  // Angola (18 Province ADM1 da ao.json + fallback legacy)
+  const isAngolaProv =
+    p.REGION_KIND === 'ANGOLA_PROVINCE' ||
+    /^AO[A-Z]{2,3}$/.test(fidClean) ||
+    /^AO[A-Z]{2,3}$/.test(nid);
+
+  if (isAngolaProv) {
+    return resolveAngolaProvince(ft, s);
+  }
+
+  // Timor Português / Timor-Leste (1936-1975: TLS interior + TLS_COAST_IDN costa/Dili/Baucau/Oecusse)
   const isTimorLeste =
     p.REGION_KIND === 'TIMOR_LESTE' ||
     fidClean === 'TLS' ||
+    fidClean === 'TLS_COAST_IDN' ||
     nid === 'TLS' ||
+    nid === 'TLS_COAST_IDN' ||
     cntr === 'TL' ||
     cntr === 'TLS' ||
     nrm === 'timor-leste' ||
@@ -13278,6 +13372,7 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     const egMeta = (EGYPT_DISTRICTS_META as any)?.[cleanId];
     const egTop = getTop('EGY');
     const isCanalZone = cleanId === 'EGIS' || cleanId === 'EGSUZ' || cleanId === 'EGPTS';
+    const isWestOil = cleanId === 'EGJS_WEST_OIL';
     const isSinai = cleanId === 'EGSIN' || cleanId === 'EGJS';
     const egDisplayBase =
       s >= 19
@@ -13289,6 +13384,42 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         .replace(/della Capitale Reale del Cairo/i, 'del Cairo')
         .replace(/\/\s*Base Navale della Royal Navy/i, '')
         .replace(/\s*\((?:Zona|Comando)\s+Militare\s+Britannic[ao]\s+del\s+Canale\)/i, ' (Sponda Ovest Canale di Suez)');
+    if (s >= 52) {
+      if (isWestOil) {
+        return makeResult(
+          'EGY',
+          `${egDisplayBase || rawName} — Giacimenti di Ras Sudr & Abu Rudeis Restituiti all'Egitto (Sinai II · 4 Set 1975)`,
+          "4 Settembre – 31 Dicembre 1975 (Sinai Meridionale Occidentale — Accordo Sinai II): con l'Accordo Sinai II del 4 settembre 1975, Israele evacua i giacimenti petroliferi di Abu Rudeis, Abu Zenima e Ras Sudr lungo la costa del Golfo di Suez restituendoli all'amministrazione civile dell'Egitto entro fine 1975 davanti alla fascia ampliata UNEF II.",
+          'Neutrale',
+          `Repubblica Araba d'Egitto — Giacimenti Sinai Occidentale Ras Sudr & Abu Rudeis (Sinai II 4 Set 1975)`
+        );
+      }
+      if (isSinai) {
+        return makeResult(
+          'ISR',
+          `${egDisplayBase || rawName} — Sinai Orientale (~2/3 Occupazione IDF a Est dei Passi Mitla & Gidi · Sinai II 1975)`,
+          `${egMeta?.nameLatn || rawName} · 4 Settembre – 31 Dicembre 1975 (Penisola del Sinai — Post-Sinai II): in attuazione dell'Accordo Sinai II (4 set 1975), Israele si ritira a est dei passi strategici di Mitla e Gidi (affidati alla zona cuscinetto ampliata UNEF II) e restituisce all'Egitto la fascia petrolifera di Abu Rudeis/Ras Sudr, mantenendo l'occupazione militare su circa i due terzi orientali della penisola.`,
+          'Alleati',
+          `Penisola del Sinai (~2/3 Orientali — Occupazione IDF ad Est di Mitla/Gidi · Zona UNEF II · Sinai II 4 Set 1975)`
+        );
+      }
+      if (cleanId === 'EGSUZ' || cleanId === 'EGIS' || isCanalZone) {
+        return makeResult(
+          'EGY',
+          `${egDisplayBase || rawName} — Canale di Suez Riaperto alla Navigazione Mondiale (5 Giu 1975 · Sinai II)`,
+          `${egMeta?.nameLatn || rawName} · 5 Giugno – 31 Dicembre 1975 (Canale di Suez — Repubblica Araba d'Egitto): dopo 8 anni di blocco dal giugno 1967, il 5 giugno 1975 l'Egitto riapre ufficialmente il Canale di Suez al traffico marittimo internazionale; con l'Accordo Sinai II (4 set) l'UNEF II arretra oltre Mitla e Gidi.`,
+          'Neutrale',
+          `${(egMeta?.adminTitle || "Repubblica Araba d'Egitto").replace(/^Regno d'Egitto\s*—\s*/i, "Repubblica Araba d'Egitto — ").replace(/della Capitale Reale del Cairo/i, 'del Cairo').replace(/\/\s*Base Navale della Royal Navy/i, '')} — Canale Riaperto 5 Giu 1975 (Pres. Sadat)`
+        );
+      }
+      return makeResult(
+        'EGY',
+        egDisplayBase ? `${egDisplayBase} (Repubblica Araba d'Egitto — Riapertura Suez 5 Giu & Sinai II 4 Set 1975)` : `${egTop.name || rawName} (Repubblica Araba d'Egitto · Dic 1975)`,
+        `${egMeta?.nameLatn || rawName} · 31 Dicembre 1975 (Repubblica Araba d'Egitto — Pres. Anwar al-Sadat): riaperto il Canale di Suez il 5 giugno e recuperati con Sinai II (4 set) i pozzi di Abu Rudeis e Ras Sudr sul Golfo di Suez; bandiera FAR EGY_1972.`,
+        'Neutrale',
+        `Repubblica Araba d'Egitto — Pres. Anwar al-Sadat (Suez Riaperto 5 Giu & Sinai II 4 Set 1975 · EGY_1972)`
+      );
+    }
     if (s >= 51) {
       if (isSinai) {
         return makeResult(
@@ -17995,6 +18126,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             );
           }
           if (nid === 'FRY50' || nrm.includes('mayotte')) {
+            if (s >= 52) {
+              return makeResult(
+                'FRA',
+                'Mayotte — Sovranità della Repubblica Francese (Voto di Permanenza con Parigi · Comore Indip. 6 Lug 1975)',
+                "6 Luglio – 31 Dicembre 1975 (Mayotte — Francia): mentre le tre isole occidentali delle Comore proclamano unilateralmente l'indipendenza (Grande Comore, Anjouan, Mohéli), Mayotte vota per restare legata alla Francia; Parigi mantiene pienamente l'isola di Mayotte sotto sovranità francese (TOM / futura collettività territoriale).",
+                'Alleati',
+                'Cinquième République Française — Mayotte (Dzaoudzi · Eccezione Territoriale Indipendenza Comore 1975)'
+              );
+            }
             if (s >= 35) {
               return makeResult(
                 'FRA',
@@ -19157,6 +19297,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'ARG':
     case '032':
     case 'XAR':
+      if (s >= 52) {
+        return makeResult(
+          'ARG',
+          `${getTop('ARG').name || rawName} (Presidenza Isabelita Perón ancora in Carica al 31 Dic 1975 · Pre-Golpe 1976)`,
+          "31 Dicembre 1975 (Repubblica Argentina): la Presidente María Estela Martínez de Perón (Isabelita) resta ancora in carica alla guida del Paese fino al colpo di Stato militare del 24 marzo 1976.",
+          'Neutrale',
+          'República Argentina — Pres. Isabelita Perón (Pre-Golpe 24 Mar 1976)'
+        );
+      }
       if (s >= 43) {
         return makeResult(
           'ARG',
@@ -19747,6 +19896,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'NTZ':
     case '536':
     case 'XNT':
+      if (s >= 52) {
+        return makeResult(
+          'SAU',
+          "Regno dell'Arabia Saudita — Ascesa al Trono di Re Khalid (25 Marzo 1975)",
+          "25 Marzo – 31 Dicembre 1975 (Arabia Saudita — Riad): il 25 marzo 1975 Re Faisal viene assassinato a Riad dal nipote Faisal bin Musaid; gli succede al trono il fratellastro Re Khalid bin Abd al-Aziz Al Sa'ud con il Principe ereditario Fahd.",
+          'Alleati',
+          "Al-Mamlakah al-‘Arabiyyah as-Su‘ūdiyyah — Re Khalid bin Abd al-Aziz (dal 25 Mar 1975)"
+        );
+      }
       if (s >= 41) {
         return makeResult(
           'SAU',
@@ -19893,6 +20051,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'TW':
     case 'TWN':
     case '158': {
+      if (s >= 52) {
+        return makeResult(
+          'CHI',
+          'Taiwan / Repubblica di Cina (Morte di Chiang Kai-shek 5 Apr 1975 · Yen Chia-kan & Chiang Ching-kuo)',
+          "5 Aprile – 31 Dicembre 1975 (Repubblica di Cina — Taipei): il 5 aprile 1975 muore il Presidente Chiang Kai-shek; gli succede formalmente alla presidenza il Vicepresidente Yen Chia-kan mentre il figlio, Primo Ministro Chiang Ching-kuo, assume la guida effettiva del Kuomintang e del Paese.",
+          'Alleati',
+          'Zhōnghuá Mínguó — Taipei (Pres. Yen Chia-kan · Premier Chiang Ching-kuo dopo 5 Apr 1975)'
+        );
+      }
       if (s >= 18) {
         return makeResult(
           'CHI',
@@ -20211,6 +20378,26 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'IRQ':
     case '368':
     case 'XIQ':
+      if (s >= 52) {
+        const irqIdUpper = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
+        const isKurdistan = irqIdUpper === 'IQDA' || irqIdUpper === 'IQAR' || irqIdUpper === 'IQSU';
+        if (isKurdistan) {
+          return makeResult(
+            'IRQ',
+            `${rawName || irqIdUpper} — Controllo Militare Totale Iraq Post-Accordo di Algeri (6–31 Mar 1975)`,
+            `6 Marzo – 31 Dicembre 1975 (${rawName || irqIdUpper} — Kurdistan Iracheno): il 6 marzo 1975 Iraq e Iran firmano ad Algeri l'Accordo di Algeri fissando il confine fluviale sullo Shatt al-Arab lungo il thalweg in cambio dell'immediata cessazione di ogni aiuto iraniano ai curdi. Entro fine marzo 1975 i Peshmerga del KDP collassano e l'esercito dell'Iraq riprende il controllo militare totale di Dohuk, Erbil e Sulaymaniyah.`,
+            'Neutrale',
+            `Repubblica dell'Iraq — Controllo Militare Totale Kurdistan (${irqIdUpper} · Accordo di Algeri 6 Mar 1975)`
+          );
+        }
+        return makeResult(
+          'IRQ',
+          `Al-Jumhūriyyah al-‘Irāqiyyah (Repubblica dell'Iraq — Accordo di Algeri 6 Mar & Controllo Totale Kurdistan 1975) — ${rawName || 'Iraq'}`,
+          "6 Marzo – 31 Dicembre 1975 (Repubblica dell'Iraq — Pres. Al-Bakr & Saddam Hussein): firmato con lo Scià d'Iran l'Accordo di Algeri sul confine fluviale dello Shatt al-Arab (6 marzo 1975), Baghdad stronca la Seconda Guerra Curdo-Irachena riprendendo entro marzo il controllo totale su Erbil, Sulaymaniyah e Dohuk.",
+          'Neutrale',
+          `Al-Jumhūriyyah al-'Irāqiyyah — Accordo di Algeri (6 Mar 1975) & Controllo Totale Kurdistan`
+        );
+      }
       if (s >= 51) {
         const irqIdUpper = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
         const isKurdistan = irqIdUpper === 'IQDA' || irqIdUpper === 'IQAR' || irqIdUpper === 'IQSU';
@@ -20726,6 +20913,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       }
       return makeResult('UK', 'Guiana Britannica');
     case 'SR':
+      if (s >= 52) {
+        return makeResult(
+          'SUR',
+          'Repubblica del Suriname (Indipendenza dai Paesi Bassi — 25 Novembre 1975 · Paramaribo)',
+          "25 Novembre – 31 Dicembre 1975 (Repubblica del Suriname): cessa lo status nel Regno dei Paesi Bassi e nasce lo Stato sovrano del Suriname (Pres. Johan Ferrier, PM Henck Arron, bandiera SUR_1975).",
+          'Neutrale',
+          'Republiek Suriname — Paramaribo (Indipendenza 25 Nov 1975 · SUR_1975)'
+        );
+      }
       return makeResult('HOL', 'Guiana Olandese (Suriname)', undefined, s >= 6 ? 'Alleati' : 'Neutrale');
     case 'GF':
       if (s >= 12) {
@@ -21288,6 +21484,26 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         !nrm.includes('syria') &&
         !nrm.includes('iran')
       ) {
+        if (s >= 52) {
+          const irqIdUpper = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
+          const isKurdistan = irqIdUpper === 'IQDA' || irqIdUpper === 'IQAR' || irqIdUpper === 'IQSU';
+          if (isKurdistan) {
+            return makeResult(
+              'IRQ',
+              `${rawName || irqIdUpper} — Controllo Militare Totale Iraq Post-Accordo di Algeri (6–31 Mar 1975)`,
+              `6 Marzo – 31 Dicembre 1975 (${rawName || irqIdUpper} — Kurdistan Iracheno): l'Accordo di Algeri tra Iraq e Iran (6 marzo 1975) sul thalweg dello Shatt al-Arab priva il KDP del sostegno iraniano; entro fine marzo 1975 i Peshmerga collassano e Baghdad riprende il controllo militare totale su Dohuk, Erbil e Sulaymaniyah.`,
+              'Neutrale',
+              `Repubblica dell'Iraq — Controllo Militare Totale Kurdistan (${irqIdUpper} · Accordo di Algeri 1975)`
+            );
+          }
+          return makeResult(
+            'IRQ',
+            `Al-Jumhūriyyah al-‘Irāqiyyah (Repubblica dell'Iraq — Accordo di Algeri 6 Mar 1975)`,
+            "31 Dicembre 1975 (Iraq): dopo l'Accordo di Algeri con l'Iran (6 marzo 1975) sullo Shatt al-Arab, l'esercito iracheno chiude la Seconda Guerra Curdo-Irachena riprendendo il 100% del Kurdistan settentrionale.",
+            'Neutrale',
+            "Al-Jumhūriyyah al-'Irāqiyyah — Accordo di Algeri (6 Mar 1975)"
+          );
+        }
         if (s >= 51) {
           const irqIdUpper = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
           const isKurdistan = irqIdUpper === 'IQDA' || irqIdUpper === 'IQAR' || irqIdUpper === 'IQSU';
@@ -21570,6 +21786,38 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nrm.includes('cape verde') ||
         nrm.includes('sao tome')
       ) {
+        if (s >= 52) {
+          if (nrm.includes('mozambique')) {
+            return makeResult(
+              'MOZ',
+              'Repubblica Popolare del Mozambico (Indipendenza 25 Giugno 1975 · FRELIMO · Samora Machel)',
+              "25 Giugno – 31 Dicembre 1975 (Mozambico): nasce la Repubblica Popolare del Mozambico (Samora Machel, capitale Lourenço Marques pre-Maputo feb 1976, bandiera MOZ_1975).",
+              'Comintern',
+              'República Popular de Moçambique — Samora Machel (25 Giu 1975 · MOZ_1975)'
+            );
+          }
+          if (nrm.includes('cabo verde') || nrm.includes('cape verde')) {
+            return makeResult(
+              'CPV',
+              'Repubblica di Capo Verde (Indipendenza 5 Luglio 1975 · PAIGC · Aristides Pereira)',
+              "5 Luglio – 31 Dicembre 1975 (Capo Verde): nasce la Repubblica di Capo Verde (Aristides Pereira, Praia, bandiera CPV_1975).",
+              'Neutrale',
+              'República de Cabo Verde — Aristides Pereira (5 Lug 1975 · CPV_1975)'
+            );
+          }
+          if (nrm.includes('sao tome')) {
+            return makeResult(
+              'STP',
+              'Repubblica Democratica di São Tomé e Príncipe (Indipendenza 12 Luglio 1975 · MLSTP)',
+              "12 Luglio – 31 Dicembre 1975 (São Tomé e Príncipe): nasce lo Stato sovrano guidato dall'MLSTP (Manuel Pinto da Costa, bandiera STP_1975 5 nov 1975).",
+              'Neutrale',
+              'República Democrática de São Tomé e Príncipe — Pinto da Costa (12 Lug 1975 · STP_1975)'
+            );
+          }
+          if (nrm.includes('angola')) {
+            return resolveAngolaProvince(ft, s);
+          }
+        }
         if (s >= 51 && nrm.includes('mozambique')) {
           return makeResult(
             'POR',
@@ -22662,6 +22910,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nrm.includes('comores')
       ) {
         const isComoros = nrm.includes('comor') || nid === 'KM' || nid === 'COM' || nid === 'KM_COMOROS';
+        if (s >= 52 && isComoros) {
+          return makeResult(
+            'COM',
+            'Stato Comoriano — Comore (Indipendenza 6 Luglio 1975 · Ali Soilih · Mayotte Resta Francese)',
+            "6 Luglio – 31 Dicembre 1975 (Comore): proclamazione unilaterale d'indipendenza (6 lug, Ahmed Abdallah poi Ali Soilih dal 3 ago); la Francia riconosce l'indipendenza di Grande Comore, Anjouan e Mohéli ma mantiene Mayotte sotto sovranità francese.",
+            'Neutrale',
+            'État Comorien — Ali Soilih (Moroni · Indipendenza 6 Lug 1975 · COM_1975)'
+          );
+        }
         if (s >= 19) {
           if (isComoros) {
             if (s >= 38) {
@@ -23580,6 +23837,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             'Dai Nippon Teikoku — Gunseikanbu (16ª e 25ª Armata Imperiale & Marina Imperiale)'
           );
         }
+        if (s >= 52 && (cntr === 'SR' || cntr === 'SUR')) {
+          return makeResult(
+            'SUR',
+            'Repubblica del Suriname (Indipendenza 25 Novembre 1975 · Paramaribo)',
+            "25 Novembre – 31 Dicembre 1975 (Suriname): cessa la Guyana Olandese e nasce la Repubblica del Suriname (SUR_1975).",
+            'Neutrale',
+            'Republiek Suriname — Paramaribo (25 Nov 1975 · SUR_1975)'
+          );
+        }
         return makeResult(
           'HOL',
           getTop('HOL').name || HOL_COL[cntr],
@@ -23588,6 +23854,20 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         );
       }
       if (POR_COL[cntr]) {
+        if (s >= 52) {
+          if (cntr === 'MZ' || cntr === 'MOZ') {
+            return makeResult('MOZ', 'Repubblica Popolare del Mozambico (25 Giu 1975)', undefined, 'Comintern');
+          }
+          if (cntr === 'CV' || cntr === 'CPV') {
+            return makeResult('CPV', 'Repubblica di Capo Verde (5 Lug 1975)', undefined, 'Neutrale');
+          }
+          if (cntr === 'ST' || cntr === 'STP') {
+            return makeResult('STP', 'Repubblica Democratica di São Tomé e Príncipe (12 Lug 1975)', undefined, 'Neutrale');
+          }
+          if (cntr === 'AO' || cntr === 'AGO') {
+            return resolveAngolaProvince(ft, s);
+          }
+        }
         if (s >= 18 && (cntr === 'TL' || cntr === 'TLS')) {
           return makeResult(
             'POR',

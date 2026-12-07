@@ -71,6 +71,7 @@ export const STEP_YEARS: readonly number[] = [
   1972.98, // 49: DIC 1972
   1973.98, // 50: DIC 1973
   1974.98, // 51: DIC 1974
+  1975.98, // 52: DIC 1975
 ];
 
 type AnchorSeries = readonly [number, number][];
@@ -985,7 +986,7 @@ export function classifyFeatureDemographics(
   if (id === 'HIST_XX_NORTHERN_RHODESIA') return { region: 'ZMB_N_RHOD', weight: a };
   if (id === 'HIST_XX_SOUTHERN_RHODESIA') return { region: 'ZWE_S_RHOD', weight: a };
   if (id === 'HIST_XX_MALAWI') return { region: 'MWI_NYASA', weight: a };
-  if (id === 'HIST_XX_ANGOLA_PORTUGAL') return { region: 'ANG', weight: a };
+  if (cntr === 'AO' || id.startsWith('AO') || id === 'HIST_XX_ANGOLA_PORTUGAL') return { region: 'ANG', weight: a };
   if (id === 'HIST_XX_MOZAMBIQUE_PORTUGAL') return { region: 'MOZ', weight: a };
   if (cntr === 'ZA') return { region: 'SAF', weight: a };
   if (cntr === 'NA') return { region: 'SWA_NAM', weight: a };

@@ -977,6 +977,20 @@ export function resolvePapuaNewGuineaProvince(ft: any, s: number): ResolvedTerri
   if (meta) {
     const sov = meta.getSovereign ? meta.getSovereign(s) : meta.sovereign;
     const fac = meta.getFaction ? meta.getFaction(s) : meta.faction;
+    if (s >= 52) {
+      const isBougainville = meta.id === 'PGNSB';
+      return makeResult(
+        'PNG',
+        isBougainville
+          ? `${meta.modernName} — Papua Nuova Guinea Indipendente (Secessione Bougainville Non Riconosciuta 1° Set 1975)`
+          : `${meta.modernName} — Stato Indipendente di Papua Nuova Guinea (16 Set 1975)`,
+        isBougainville
+          ? `${meta.modernName} · 16 Settembre – 31 Dicembre 1975 (Stato Indipendente di Papua Nuova Guinea — Bougainville): nonostante una dichiarazione secessionista unilaterale e non riconosciuta proclamata sull'isola di Bougainville il 1° settembre 1975 ("Repubblica delle Salomone Settentrionali"), il 16 settembre termina la tutela australiana e l'intero territorio entra nello Stato sovrano della Papua Nuova Guinea (Reame del Commonwealth, PM Michael Somare, capitale Port Moresby, bandiera PNG_1975).`
+          : `${meta.modernName} (${meta.territoryGroup}) · 16 Settembre – 31 Dicembre 1975 (Stato Indipendente di Papua Nuova Guinea): il 16 settembre 1975 termina l'amministrazione fiduciaria dell'Australia (AST) e nasce lo Stato sovrano della Papua Nuova Guinea (PNG) come Reame del Commonwealth guidato dal Primo Ministro Michael Somare con capitale Port Moresby.`,
+        'Alleati',
+        `Independent State of Papua New Guinea — PM Michael Somare (${meta.id === 'PGNCD' ? 'Port Moresby · ' : ''}16 Set 1975 · PNG_1975)`
+      );
+    }
     if (s >= 50) {
       return makeResult(
         sov,

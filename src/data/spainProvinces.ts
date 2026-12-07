@@ -477,6 +477,15 @@ export function resolveSpanishAfricanTerritory(
   }
 
   if (zone === 'ES_SAHARA_NORTE') {
+    if (s >= 52) {
+      return makeResult(
+        'MAR',
+        'Sahara Occidentale Settentrionale — Saguia el-Hamra / El Aaiún (Occupazione Marocco · Marcia Verde 1975)',
+        "Novembre – 31 Dicembre 1975 (Saguia el-Hamra — Amministrazione Provvisoria del Marocco): a seguito della Marcia Verde marocchina (6 novembre 1975) e degli Accordi di Madrid (14 novembre 1975), la Spagna avvia l'evacuazione amministrativa (completata il 26 febbraio 1976) e il Marocco occupa i due terzi settentrionali entrando a El Aaiún e Smara contro la guerriglia del Fronte Polisario (la RASD verrà proclamata solo il 27 febbraio 1976).",
+        'Neutrale',
+        'Regno del Marocco — Saguia el-Hamra (El Aaiún · Accordi di Madrid 14 Nov 1975 · Pre-RASD 1976)'
+      );
+    }
     const histName =
       s >= 35
         ? 'Provincia del Sahara Español — Saguia el-Hamra (El Aaiún)'
@@ -546,6 +555,15 @@ export function resolveSpanishAfricanTerritory(
   }
 
   // zone === 'ES_RIO_DE_ORO'
+  if (s >= 52) {
+    return makeResult(
+      'MRT',
+      'Sahara Occidentale Meridionale — Río de Oro / Tiris al-Gharbiyya / Dakhla (Occupazione Mauritania · Dic 1975)',
+      "Novembre – 31 Dicembre 1975 (Tiris al-Gharbiyya / Río de Oro — Amministrazione Provvisoria della Mauritania): dopo gli Accordi di Madrid (14 novembre 1975) e il ritiro spagnolo in corso, la Mauritania occupa il terzo meridionale del Sahara Occidentale entrando a Villa Cisneros (Dakhla) e La Güera nel dicembre 1975, fronteggiando la guerriglia del Fronte Polisario (pre-proclamazione RASD del 27 febbraio 1976).",
+      'Neutrale',
+      'Repubblica Islamica di Mauritania — Tiris al-Gharbiyya / Dakhla (Accordi di Madrid 14 Nov 1975)'
+    );
+  }
   const histName =
     s >= 35
       ? 'Provincia del Sahara Español — Río de Oro (Villa Cisneros / La Güera)'
@@ -3538,6 +3556,16 @@ export function resolveSpainProvince(
   }
 
   const owner = meta.getOwner(s);
+  if (step >= 52) {
+    const provLabel = meta.modernName || meta.name;
+    return makeResult(
+      'SPA',
+      `${provLabel} — Regno di Spagna (Morte di Franco 20 Nov · Re Juan Carlos I 22 Nov 1975)`,
+      `20–22 Novembre – 31 Dicembre 1975 (Spagna — ${provLabel}): il 20 novembre 1975 muore a Madrid Francisco Franco; il 22 novembre Juan Carlos I è proclamato Re di Spagna avviando la Transizione democratica mentre Madrid sigla gli Accordi di Madrid sul Sahara Occidentale (14 nov).`,
+      'Neutrale',
+      `Reino de España — Re Juan Carlos I (dal 22 Nov 1975 · ${provLabel})`
+    );
+  }
   if (step >= 18) {
     let histName = meta.getHistoricalName(s);
     let adminTitle = 'Estado Español (Francisco Franco — Neutralità e Isolamento Postbellico)';

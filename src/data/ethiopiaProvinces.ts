@@ -646,7 +646,16 @@ export function resolveEthiopiaProvince(ft: any, s: number): ResolvedTerritory |
     );
   }
 
-  // Steps 29+ (1952–1974): Federazione (1952–1962), Annessione Nov 1962, Era OUA (1963+), Tardo Impero (1973) & Derg (1974)
+  // Steps 29+ (1952–1975): Federazione (1952–1962), Annessione Nov 1962, Era OUA (1963+), Tardo Impero (1973) & Derg (1974–1975)
+  if (s >= 52) {
+    return makeResult(
+      'ETH',
+      `Etiopia (Giunta Militare del Derg · Tricolore Senza Leone) — ${meta.labelIt}`,
+      `Settembre – 31 Dicembre 1975 (Etiopia — Derg / ${meta.labelIt}): il regime militare socialista guidato dal Gen. Tafari Benti e dal Magg. Mengistu Haile Mariam consolida le riforme agrarie e dal settembre 1975 rimuove definitivamente l'emblema del Leone di Giuda dal tricolore verde-giallo-rosso (bandiera ETH_1975).`,
+      'Neutrale',
+      `Etiopia (Derg Militare Socialista · Tafari Benti / Mengistu · Bandiera ETH_1975) — ${meta.labelIt}`
+    );
+  }
   if (s >= 51) {
     return makeResult(
       'ETH',
