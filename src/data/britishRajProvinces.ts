@@ -2294,6 +2294,16 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
 
   // 1. Burma / Birmania (MM_) — Independent Union of Burma from 4 January 1948 (s >= 21)
   if (fid.startsWith('MM_') || (meta && meta.cntrCode === 'MM')) {
+    if (s >= 51) {
+      const provLabel = (meta && (meta.nutsName || meta.name)) || rawName || 'Birmania';
+      return makeResult(
+        'BUR',
+        `Repubblica Socialista dell'Unione della Birmania — ${provLabel} (Costituzione 3 Gen / 2 Mar 1974 · BUR_1974)`,
+        `3 Gennaio / 2 Marzo – 31 Dicembre 1974 (Repubblica Socialista dell'Unione della Birmania — ${provLabel}): entra in vigore la nuova Costituzione monopartitica socialista (BSPP) di U Ne Win che rinomina lo Stato e adotta la bandiera BUR_1974 con ruota dentata, spiga di riso e 14 stelle (i 14 Stati e Divisioni dell'Unione).`,
+        'Neutrale',
+        "Socialist Republic of the Union of Burma · Pres. U Ne Win (3 Jan / 2 Mar 1974 · BUR_1974)"
+      );
+    }
     if (s >= 39) {
       const provLabel = (meta && (meta.nutsName || meta.name)) || rawName || 'Birmania';
       return makeResult(
@@ -3165,6 +3175,24 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
 
   // 7b. Repubblica dell'India — States Reorganisation Act (1° Novembre 1956: 14 Stati Linguistici & 6 Territori dell'Unione; Abolite Cat. A/B/C/D)
   if (isDec1956) {
+    if (s >= 51 && (fid === 'IN_SIK' || fid === 'IN_RAJ')) {
+      if (fid === 'IN_SIK') {
+        return makeResult(
+          'IND',
+          "Stato Associato del Sikkim (35° Emendamento Costituzionale dell'India · 4 Set 1974 · Pre-Annessione 1975)",
+          "4 Settembre – 31 Dicembre 1974 (Sikkim — Stato Associato dell'Unione dell'India): il 4 settembre 1974 il Parlamento indiano approva il 35° Emendamento Costituzionale che trasforma il protettorato monarchico himalayano del Sikkim (Gangtok) in «Stato Associato» dell'India, ridimensionando i poteri del Chogyal Palden Thondup Namgyal (l'abolizione definitiva della monarchia e l'annessione come 22° Stato avverranno solo il 16 maggio 1975).",
+          'Neutrale',
+          'Republic of India · Associate State of Sikkim (35th Amendment 4 Sep 1974 · Chogyal Transitional)'
+        );
+      }
+      return makeResult(
+        'IND',
+        "Repubblica dell'India — Stato del Rajasthan (Primo Test Nucleare «Smiling Buddha» a Pokhran · 18 Mag 1974)",
+        "18 Maggio – 31 Dicembre 1974 (Rajasthan — Pokhran / Sesto Stato Nucleare Mondiale): il 18 maggio 1974 nel poligono desertico di Pokhran (Rajasthan) l'India fa esplodere con successo il proprio primo ordigno nucleare (operazione «Smiling Buddha» / Pokhran-I), diventando la sesta potenza nucleare al mondo sotto il governo di Indira Gandhi.",
+        'Neutrale',
+        'Republic of India · State of Rajasthan (Pokhran-I Nuclear Test «Smiling Buddha» 18 May 1974)'
+      );
+    }
     if (s >= 50 && (fid === 'IN_MYS' || fid === 'IN_LAK')) {
       if (fid === 'IN_MYS') {
         return makeResult(

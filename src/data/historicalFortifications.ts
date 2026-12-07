@@ -3472,6 +3472,113 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     ],
     activeSteps: [50],
   },
+  // ============================================================================
+  // LINEE DIFENSIVE & FRONTI ATTIVI NEL 1974 (STEP 51 — DIC 1974)
+  // ============================================================================
+  {
+    id: 'cyprus_attila_green_line_1974',
+    name: 'Cipro: Linea Verde / Linea Attila (UNFICYP) & Partizione Settentrionale Turca (Ago–Dic 1974)',
+    nation: 'Turchia / Amm. Autonoma Turco-Cipriota (TUR) vs. Repubblica di Cipro (CYP) & Caschi Blu UNFICYP',
+    builder: 'Operazione Attila (20 Lug / 14–16 Ago 1974) · Cessate il Fuoco ONU & Zona Cuscinetto UNFICYP',
+    description:
+      'Al 31 dicembre 1974 l’isola di Cipro è divisa lungo la Linea Verde / Linea Attila presidiata dai caschi blu ONU (UNFICYP) da Morphou/Kato Pyrgos attraverso Nicosia fino a Famagosta-Dhekelia: il 36,2% settentrionale (Kyrenia, Nicosia Nord, ~85% Famagosta inclusa Varosha) è sotto controllo turco.',
+    type: 'heavy',
+    color: '#b91c1c',
+    coordinates: [
+      [32.73, 35.16], // Enclave Kokkina / Kato Pyrgos
+      [32.92, 35.15], // Settore Morphou / Lefka
+      [33.36, 35.18], // Nicosia (Linea Verde)
+      [33.65, 35.09], // Piana della Mesaoria (Pyla / Dhekelia nord)
+      [33.95, 35.11], // Varosha / Famagosta sud
+    ],
+    keyForts: [
+      { name: 'Nicosia (Linea Verde UNFICYP · Città Divisa)', coords: [33.36, 35.18], desc: 'Settore centrale della Zona Cuscinetto ONU tra Nicosia Nord occupata e Nicosia Sud costituzionale.' },
+      { name: 'Varosha / Famagosta (Quartiere Recintato Ago 1974)', coords: [33.95, 35.11], desc: 'Limite sud-orientale dell’avanzata turca nell’Operazione Attila II.' },
+      { name: 'Kyrenia / Passo del Pentadaktylos (Sbarco 20 Lug)', coords: [33.32, 35.34], desc: 'Testa di sbarco iniziale dell’Operazione Attila sulla costa settentrionale.' },
+    ],
+    activeSteps: [51],
+  },
+  {
+    id: 'sinai_one_unef_buffer_1974',
+    name: 'Sinai I: Zona Cuscinetto UNEF II a Est di Suez (Post-Disimpegno 4 Mar 1974)',
+    nation: 'Egitto (EGY · Entrambe le Sponde di Suez & Fascia Est 10–15 km) vs. Israele (IDF · ~85% Sinai & Mitla/Gidi)',
+    builder: 'Accordo di Disimpegno Sinai I (18 Gen – 4 Mar 1974 · Caschi Blu ONU UNEF II)',
+    description:
+      'Completato il disimpegno Sinai I il 4 marzo 1974, Israele ha evacuato l’intera sponda occidentale di Suez arretrando a circa 20 km dal Canale; i caschi blu UNEF II presidiano la fascia cuscinetto tra la riva orientale egiziana e le linee IDF sui passi di Mitla e Gidi.',
+    type: 'field',
+    color: '#2563eb',
+    coordinates: [
+      [32.48, 31.02], // Settore settentrionale Qantara / Pelusio
+      [32.55, 30.60], // Fascia UNEF II a est di Ismailia
+      [32.72, 30.20], // Approccio passi Gidi & Mitla
+      [32.80, 29.88], // Golfo di Suez (Sud Sinai I)
+    ],
+    keyForts: [
+      { name: 'Zona Cuscinetto UNEF II (Est di Ismailia)', coords: [32.55, 30.60], desc: 'Fascia presidiata dalle Nazioni Unite tra la riva egiziana e i passi israeliani.' },
+      { name: 'Passi di Mitla & Gidi (Linea IDF 1974)', coords: [32.88, 30.08], desc: 'Posizioni difensive israeliane nel Sinai mantenute dopo il disimpegno Sinai I.' },
+    ],
+    activeSteps: [51],
+  },
+  {
+    id: 'golan_undof_disengagement_zone_1974',
+    name: 'Golan: Zona Smilitarizzata UNDOF & Quneitra Restituita alla Siria (26 Giu 1974)',
+    nation: 'Siria (SYR · Rif Dimashq & Quneitra) vs. Israele (IDF · Alture del Golan 1967) & ONU UNDOF',
+    builder: 'Accordo di Disimpegno Siriano-Israeliano (31 Mag – 26 Giu 1974 · Ris. ONU 350)',
+    description:
+      'Con il ritiro IDF dal saliente del Bashan completato il 26 giugno 1974, i caschi blu ONU UNDOF presidiano la fascia smilitarizzata da Quneitra al Monte Hermon separando Siria e forze israeliane sul Golan del 1967.',
+    type: 'field',
+    color: '#0284c7',
+    coordinates: [
+      [35.84, 33.40], // Monte Hermon (Settore UNDOF Nord)
+      [35.83, 33.12], // Quneitra (Restituita alla Siria in fascia UNDOF)
+      [35.86, 32.85], // Al-Rafid (Settore UNDOF Sud)
+    ],
+    keyForts: [
+      { name: 'Quneitra (Restituita alla Siria · UNDOF 26 Giu 1974)', coords: [35.83, 33.12], desc: 'Città restituita all’amministrazione civile siriana nella zona smilitarizzata ONU.' },
+    ],
+    activeSteps: [51],
+  },
+  {
+    id: 'kurdish_iraqi_war_front_1974',
+    name: 'Kurdistan Iracheno: Fronte della Seconda Guerra Curdo-Irachena (Mar–Dic 1974)',
+    nation: 'Repubblica dell’Iraq (IRQ) vs. Peshmerga KDP (Mustafa Barzani · Supporto Iran)',
+    builder: 'Offensiva Irachena 1974 lungo Assi Amadiya–Rawanduz–Qaladiza',
+    description:
+      'Dalla primavera al dicembre 1974 l’esercito iracheno avanza nei governatorati di Dohuk, Erbil e Sulaymaniyah riconquistando i principali centri vallivi e respingendo i Peshmerga del KDP verso le creste degli Zagros lungo la frontiera iraniana.',
+    type: 'field',
+    color: '#eab308',
+    coordinates: [
+      [43.48, 37.09], // Amadiya (Dohuk)
+      [44.52, 36.61], // Rawanduz / Corridoio Hamilton (Erbil)
+      [45.13, 36.18], // Qaladiza (Sulaymaniyah)
+      [45.82, 35.62], // Penjwin / Confine Iraniano
+    ],
+    keyForts: [
+      { name: 'Rawanduz / Asse Montano KDP (1974)', coords: [44.52, 36.61], desc: 'Settore montano riconquistato dall’offensiva meccanizzata irachena nell’estate 1974.' },
+    ],
+    activeSteps: [51],
+  },
+  {
+    id: 'vietnam_phuoc_long_siege_1974',
+    name: 'Vietnam del Sud: Offensiva NVA/VC su Phước Long & Assedio di Phước Bình (13–31 Dic 1974)',
+    nation: 'NVA / Viet Cong (VIE · Lộc Ninh) vs. Vietnam del Sud ARVN (SVN)',
+    builder: 'Campagna di Phước Long (Đồng Xoài 26 Dic · Assedio Phước Bình al 31 Dic 1974)',
+    description:
+      'Il 13 dicembre 1974 NVA e Viet Cong attaccano da Lộc Ninh nella provincia di Bình Phước conquistando Đồng Xoài (26 dic) e stringendo d’assedio Phước Bình (ancora contesa al 31 dic prima della caduta del 6 gennaio 1975).',
+    type: 'field',
+    color: '#ea580c',
+    coordinates: [
+      [107.18, 16.82], // Đông Hà (GRP)
+      [107.80, 14.40], // Altopiani Centrali
+      [106.59, 11.83], // Lộc Ninh (GRP)
+      [106.98, 11.83], // Phước Bình (Assediata al 31 Dic 1974)
+      [106.89, 11.53], // Đồng Xoài (Presa 26 Dic 1974)
+    ],
+    keyForts: [
+      { name: 'Phước Bình / Phước Long (Assedio NVA Dic 1974)', coords: [106.98, 11.83], desc: 'Capoluogo provinciale circondato a fine dicembre 1974 (cadrà il 6 gen 1975).' },
+    ],
+    activeSteps: [51],
+  },
   {
     id: 'etiopia_guerra_fronte_nord_1936',
     name: "Guerra d'Etiopia: Fronte Settentrionale del Tigrè (Adua · Axum · Tembien · Macallè, Ott 1935–Gen 1936)",

@@ -930,13 +930,18 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   YUG_MNE_SRB_1947: () => officialSvgFlag('YUG_MNE_SRB_1947', 'NR Crna Gora / NR Srbija — Repubblica Popolare (1946/47)'),
   YUG_MKD_1946: () => officialSvgFlag('YUG_MKD_1946', 'NR Makedonija — Repubblica Popolare di Macedonia (dal 31 Dic 1946)'),
 
-  // UNIONE DELLA BIRMANIA (4 gennaio 1948 – 1974: file ufficiale Wikimedia Commons Flag_of_Burma_(1948–1974).svg)
-  BUR: () => officialSvgFlag('BUR_1948'),
-  BURMA: () => HISTORICAL_FLAGS['BUR'](),
-  BIRMANIA: () => HISTORICAL_FLAGS['BUR'](),
-  UNIONE_DELLA_BIRMANIA: () => HISTORICAL_FLAGS['BUR'](),
-  UNION_OF_BURMA: () => HISTORICAL_FLAGS['BUR'](),
-  MYANMAR: () => HISTORICAL_FLAGS['BUR'](),
+  // UNIONE DELLA BIRMANIA (4 gennaio 1948 – 2 gen 1974: BUR_1948) -> REPUBBLICA SOCIALISTA DELL'UNIONE DELLA BIRMANIA (dal 3 gen 1974: BUR_1974)
+  BUR_1974: () =>
+    officialSvgFlag('BUR_1974', 'Repubblica Socialista dell’Unione della Birmania — Ruota Dentata, Spiga di Riso & 14 Stelle (3 Gen 1974 – 2010)'),
+  BUR: (step?: number) =>
+    step !== undefined && step >= 51
+      ? officialSvgFlag('BUR_1974', 'Repubblica Socialista dell’Unione della Birmania — Ruota Dentata, Spiga di Riso & 14 Stelle (3 Gen 1974 – 2010)')
+      : officialSvgFlag('BUR_1948'),
+  BURMA: (step?: number) => HISTORICAL_FLAGS['BUR'](step),
+  BIRMANIA: (step?: number) => HISTORICAL_FLAGS['BUR'](step),
+  UNIONE_DELLA_BIRMANIA: (step?: number) => HISTORICAL_FLAGS['BUR'](step),
+  UNION_OF_BURMA: (step?: number) => HISTORICAL_FLAGS['BUR'](step),
+  MYANMAR: (step?: number) => HISTORICAL_FLAGS['BUR'](step),
 
   // DOMINION DI CEYLON -> REPUBBLICA DELLO SRI LANKA (4 feb 1948 – 1 mar 1951: CEY_1948; 2 mar 1951 – 21 mag 1972: CEY_1951; dal 22 mag 1972: LKA_1972 con 4 foglie Bo)
   CEY: (s) =>
@@ -1648,7 +1653,12 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
     ),
   AFG_1973: () =>
     officialSvgFlag('AFG_1973', 'Repubblica dell’Afghanistan — Bandiera Repubblicana Transitoria Senza Corona (17 Lug 1973 – 8 Mag 1974)'),
+  AFG_1974: () =>
+    officialSvgFlag('AFG_1974', 'Repubblica dell’Afghanistan — Bandiera Orizzontale con Aquila Repubblicana di Daoud Khan (9 Mag 1974 – 1978)'),
   AFG: (step?: number) => {
+    if (step !== undefined && step >= 51) {
+      return officialSvgFlag('AFG_1974', 'Repubblica dell’Afghanistan — Bandiera Orizzontale con Aquila Repubblicana di Daoud Khan (9 Mag 1974 – 1978)');
+    }
     if (step !== undefined && step >= 50) {
       return officialSvgFlag('AFG_1973', 'Repubblica dell’Afghanistan — Bandiera Repubblicana Transitoria Senza Corona (17 Lug 1973 – 8 Mag 1974)');
     }
@@ -2425,15 +2435,16 @@ HISTORICAL_FLAGS['MUTAWAKKILITE KINGDOM OF YEMEN'] = HISTORICAL_FLAGS['YEM'];
 
 HISTORICAL_FLAGS['YE'] = HISTORICAL_FLAGS['YEM'];
 
-HISTORICAL_FLAGS['ETH'] = () =>
+HISTORICAL_FLAGS['ETH_1974'] = () =>
+  officialSvgFlag('ETH_1974', 'Etiopia (Giunta Militare del Derg) — Leone di Giuda Senza Corona con Punta di Lancia (12 Set 1974 – Set 1975)');
 
-  svgWrap(
-
-    `<image href="${ETH_FLAG_DATA_URL}" xlink:href="${ETH_FLAG_DATA_URL}" width="678" height="452" preserveAspectRatio="none" />`,
-
-    '0 0 678 452'
-
-  );
+HISTORICAL_FLAGS['ETH'] = (step?: number) =>
+  step !== undefined && step >= 51
+    ? HISTORICAL_FLAGS['ETH_1974']()
+    : svgWrap(
+        `<image href="${ETH_FLAG_DATA_URL}" xlink:href="${ETH_FLAG_DATA_URL}" width="678" height="452" preserveAspectRatio="none" />`,
+        '0 0 678 452'
+      );
 
 HISTORICAL_FLAGS['ETHIOPIA'] = HISTORICAL_FLAGS['ETH'];
 
@@ -3619,6 +3630,14 @@ HISTORICAL_FLAGS['GW'] = HISTORICAL_FLAGS['GNB'];
 HISTORICAL_FLAGS['GUINEA_BISSAU'] = HISTORICAL_FLAGS['GNB'];
 HISTORICAL_FLAGS['GUINEA-BISSAU'] = HISTORICAL_FLAGS['GNB'];
 
+// BANDIERE 1974 (Grenada GRD_1974, Repubblica dell'Afghanistan AFG_1974, Birmania Socialista BUR_1974, Etiopia Derg ETH_1974)
+HISTORICAL_FLAGS['GRD_1974'] = () =>
+  officialSvgFlag('GRD_1974', 'Grenada — Bandiera Sovrana con Noce Moscata & 7 Stelle (Indipendenza 7 Febbraio 1974)');
+HISTORICAL_FLAGS['GRD'] = (step?: number) =>
+  step !== undefined && step < 51 ? HISTORICAL_FLAGS['UK'](step) : HISTORICAL_FLAGS['GRD_1974']();
+HISTORICAL_FLAGS['GD'] = HISTORICAL_FLAGS['GRD'];
+HISTORICAL_FLAGS['GRENADA'] = HISTORICAL_FLAGS['GRD'];
+
 
 
 
@@ -4470,6 +4489,15 @@ export function getSecondaryCoFlag(
     }
   }
 
+  // Zona cuscinetto ONU UNFICYP lungo la Linea Verde a Cipro dal 1974 (coadiuva CYP)
+  if (step >= 51 && code === 'CYP' && fidUpper === 'CY_UN_BUFFER') {
+    return {
+      code: 'UN',
+      title: 'Forza di Mantenimento della Pace ONU UNFICYP (Zona Cuscinetto / Linea Verde · 1974)',
+      openTarget: 'UN',
+    };
+  }
+
   // Mandati, Protettorati e Colonie della Corona Britannica (1936+) — Union Jack + Insegna Coloniale Blue/Red Ensign
   if (code === 'UK') {
     if (step < 21 && fidUpper.startsWith('PAL_')) {
@@ -4949,7 +4977,7 @@ export function getSecondaryCoFlag(
         openTarget: 'LCA_1967',
       };
     }
-    if (step >= 44 && (fidUpper === 'HIST_XX_GRENADA' || resNameLower.includes('grenada'))) {
+    if (step >= 44 && step < 51 && (fidUpper === 'HIST_XX_GRENADA' || resNameLower.includes('grenada'))) {
       return {
         code: 'GRD_1967',
         title: 'Stato Associato di Grenada — Noce Moscata 1967–1974 (3 Marzo 1967 — Autogoverno Interno UK)',

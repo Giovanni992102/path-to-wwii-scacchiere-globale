@@ -798,6 +798,19 @@ export const CANONICAL_COUNTRY_CODES: Record<string, string> = {
   'REPUBLIC OF ZAMBIA': 'ZMB',
   'REPUBBLICA DELLO ZAMBIA': 'ZMB',
 
+  // Indipendenze 1973–1974
+  GRD: 'GRD',
+  GD: 'GRD',
+  GRENADA: 'GRD',
+  '308': 'GRD',
+  GNB: 'GNB',
+  GW: 'GNB',
+  'GUINEA-BISSAU': 'GNB',
+  GUINEA_BISSAU: 'GNB',
+  BHS: 'BHS',
+  BS: 'BHS',
+  BAHAMAS: 'BHS',
+
   // Indipendenze, Secessioni & UDI 1965
   GMB: 'GMB',
   GM: 'GMB',

@@ -499,6 +499,49 @@ export function getCyprusStep32Dossier(cleanId: string, fallbackName?: string, s
   const dossier = CYPRUS_PROVINCES_META[up];
   const baseName = dossier?.districtName || dossier?.modernName || fallbackName || (up === 'CY000' ? 'Cyprus' : up);
   const isMilEnclave = up === 'UK_AKROTIRI' || up === 'UK_DHEKELIA';
+  if (step >= 51) {
+    if (isMilEnclave) {
+      return {
+        name: `${baseName} (Sovereign Base Areas Britanniche — Basi Sovrane UK Invariate · Cipro Divisa Dic 1974)`,
+        adminTitle: 'British Sovereign Base Areas of Akrotiri and Dhekelia (Sovranità UK Invariata · Supporto UNFICYP · Dic 1974)',
+        note: `31 Dicembre 1974 (Akrotiri e Dhekelia — Regno Unito): le due basi sovrane britanniche (WSBA Akrotiri ed ESBA Dhekelia) restano invariate sotto piena sovranità del Regno Unito e accolgono migliaia di sfollati e truppe ONU UNFICYP dopo la partizione di Cipro (Operazione Attila, lug–ago 1974).`,
+      };
+    }
+    const isOccupiedNorth = up === 'CY_KYRENIA' || up === 'CY_NICOSIA_N' || up === 'CY_FAMAGUSTA_N';
+    if (isOccupiedNorth) {
+      const district1974 =
+        up === 'CY_KYRENIA'
+          ? '100% del distretto di Kyrenia (Girne · sbarco Pentemili 20 Lug 1974)'
+          : up === 'CY_NICOSIA_N'
+          ? 'metà settentrionale del distretto di Nicosia (Nicosia Nord, aeroporto di Tymbou/Ercan, Morphou/Güzelyurt & Lefka)'
+          : 'circa l’85% del distretto di Famagosta (penisola del Karpas e città di Famagosta con il quartiere di Varosha recintato e disabitato)';
+      return {
+        name: `${baseName} — Cipro Settentrionale Occupata (Turchia · Operazione Attila / Amm. Autonoma Turco-Cipriota Ott 1974)`,
+        adminTitle: 'Repubblica di Turchia — Occupazione Militare & Amministrazione Autonoma Turco-Cipriota (1° Ott 1974 · Linea Attila)',
+        note: `Luglio – 31 Dicembre 1974 (Cipro Settentrionale Occupata — ${baseName}): dopo il golpe greco-cipriota di Nikos Sampson (15 lug), le due offensive turche dell'Operazione Attila (20 lug e 14–16 ago) occupano il 36,2% settentrionale dell'isola includendo ${district1974}. Dal 1° ottobre opera l'Amministrazione Autonoma Turco-Cipriota sotto protezione militare turca (bandiera della Repubblica di Turchia; la bandiera bianca della TRNC sarà adottata solo nel 1984; nessun Stato Federato prima del feb 1975).`,
+      };
+    }
+    if (up === 'CY_UN_BUFFER') {
+      return {
+        name: `Linea Verde / Linea Attila — Zona Cuscinetto ONU (UNFICYP · Partizione di Cipro Dic 1974)`,
+        adminTitle: 'Zona Cuscinetto delle Nazioni Unite a Cipro (UNFICYP Green Line — Cessate il Fuoco 16 Ago 1974)',
+        note: `16 Agosto – 31 Dicembre 1974 (Linea Verde / Linea Attila — UNFICYP): fascia smilitarizzata estesa da Kato Pyrgos/Morphou attraverso il centro storico di Nicosia fino a Famagosta-Dhekelia, presidiata dai caschi blu ONU (UNFICYP) a separazione delle linee turche a nord e della Guardia Nazionale della Repubblica di Cipro a sud.`,
+      };
+    }
+    const southDetail =
+      up === 'CY_FAMAGUSTA_S'
+        ? 'fascia meridionale di Famagosta rimasta libera (Ayia Napa / Paralimni, c.ca 15% del distretto) mentre la città di Famagosta e Varosha a nord sono occupate dalla Turchia'
+        : up === 'CY_NICOSIA_S'
+        ? 'metà meridionale del distretto di Nicosia (inclusa Nicosia Sud capitale costituzionale)'
+        : up === 'CY_LARNACA'
+        ? 'circa il 95% del distretto di Larnaca sotto governo costituzionale di Nicosia (adiacente a Dhekelia UK e alla Linea Verde)'
+        : `100% del distretto di ${baseName} sotto governo costituzionale della Repubblica di Cipro`;
+    return {
+      name: `${baseName} — Repubblica di Cipro (Governo Costituzionale Makarios III · Post-Attila Dic 1974)`,
+      adminTitle: 'Repubblica di Cipro — Governo Costituzionale (Pres. Makarios III rientrato 7 Dic 1974 · Sud Linea Verde)',
+      note: `Luglio – 31 Dicembre 1974 (Repubblica di Cipro — ${baseName}): dopo il fallito golpe di Nikos Sampson (15–23 lug) e l'invasione turca dell'Operazione Attila (20 lug – 16 ago, oltre 160.000 sfollati greco-ciprioti verso sud), l'Arcivescovo Makarios III rientra il 7 dicembre guidando ${southDetail}.`,
+    };
+  }
   if (step >= 44) {
     if (isMilEnclave) {
       return {
@@ -585,6 +628,18 @@ export function resolveCyprusProvince(ft: any, s: number): ResolvedTerritory {
   const dossier = CYPRUS_PROVINCES_META[cleanId];
 
   const fac: FactionType = s >= 4 ? 'Alleati' : 'Neutrale';
+
+  if (s >= 51) {
+    const info = getCyprusStep32Dossier(cleanId, p.NAME || p.shapeName, s);
+    const upId = cleanId.toUpperCase().trim();
+    if (upId === 'UK_AKROTIRI' || upId === 'UK_DHEKELIA') {
+      return makeResult('UK', info.name, info.note, 'Alleati', info.adminTitle);
+    }
+    if (upId === 'CY_KYRENIA' || upId === 'CY_NICOSIA_N' || upId === 'CY_FAMAGUSTA_N') {
+      return makeResult('TUR', info.name, info.note, 'Alleati', info.adminTitle);
+    }
+    return makeResult('CYP', info.name, info.note, 'Neutrale', info.adminTitle);
+  }
 
   if (s >= 37) {
     const info = getCyprusStep32Dossier(cleanId, p.NAME || p.shapeName, s);

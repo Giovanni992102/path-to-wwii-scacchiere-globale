@@ -3262,6 +3262,23 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
   },
 
   // ==========================================
+  // NUOVI STATI DEL 1974 (GRD)
+  // ==========================================
+  GRD: {
+    id: 'GRD',
+    c: '#16a34a',
+    f: 'Alleati',
+    l: () => "Grenada (Indipendenza Sovrana dal Regno Unito — 7 Febbraio 1974 · Reame del Commonwealth)",
+    shortName: 'Grenada',
+    leader: "Regina Elisabetta II · Gov. Gen. Sir Leo de Gale · PM Eric Gairy (Saint George's · Indipendenza 7 Feb 1974)",
+    capital: "Saint George's",
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['GD', 'GRD', 'GRENADA', '308'],
+    isSubject: false,
+  },
+
+  // ==========================================
   // FALLBACK NEUTRALE GENERALE
   // ==========================================
   NEU: {
@@ -3775,6 +3792,9 @@ export const OWNER_ALIASES: Record<string, string> = {
   GW: 'GNB',
   GNB: 'GNB',
   GUINEA_BISSAU: 'GNB',
+  GD: 'GRD',
+  GRD: 'GRD',
+  GRENADA: 'GRD',
 };
 
 /**

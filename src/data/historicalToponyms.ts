@@ -6403,6 +6403,13 @@ export function resolveAfricanToponym(
     normKey.includes('paigc') ||
     normKey.includes('madina_do_boe')
   ) {
+    if (step !== undefined && step >= 51) {
+      return {
+        name: "Repubblica di Guinea-Bissau — Entroterra & Madina do Boé (Unificazione Totale 1974 · Pres. Luís Cabral)",
+        adminTitle: "República da Guiné-Bissau — 100% Sovrana Unificata (Bissau · Riconoscimento POR 10 Set 1974)",
+        note: "Dopo la Rivoluzione dei Garofani a Lisbona, il Portogallo riconosce formalmente il 10 settembre 1974 la sovranità della Repubblica di Guinea-Bissau completando l'evacuazione entro ottobre 1974.",
+      };
+    }
     if (step !== undefined && step >= 50) {
       return {
         name: "Repubblica di Guinea-Bissau — Zone Liberate PAIGC / Madina do Boé (UDI 24 Set 1973 · Pres. Luís Cabral)",
@@ -6423,6 +6430,13 @@ export function resolveAfricanToponym(
     normKey.includes('guine_portuguesa') ||
     normKey.includes('bissau')
   ) {
+    if (step !== undefined && step >= 51) {
+      return {
+        name: "Bissau & Costa — Repubblica di Guinea-Bissau (Riconoscimento Portoghese 10 Set · Evacuazione Totale Ott 1974)",
+        adminTitle: "República da Guiné-Bissau — Capitale Bissau (100% Sovrana · GNB_1973)",
+        note: "Con il riconoscimento portoghese del 10 settembre 1974 e l'evacuazione finale di ottobre, cessa ogni enclave portoghese e tutta la Guinea-Bissau è unificata sotto la bandiera del PAIGC.",
+      };
+    }
     if (step !== undefined && step >= 50) {
       return {
         name: "Bissau, Cacheu & Presidi Costieri — Guiné Portuguesa (Controllo Portoghese · Dic 1973)",
@@ -11808,6 +11822,13 @@ export function resolveBritishColonialToponym(
     n.includes('birmania') ||
     n.includes('myanmar')
   ) {
+    if (step >= 51) {
+      return {
+        name: "Repubblica Socialista dell'Unione della Birmania (Costituzione 3 Gen / 2 Mar 1974 · BUR_1974)",
+        adminTitle: "Socialist Republic of the Union of Burma — Presidente U Ne Win (3 Jan / 2 Mar 1974)",
+        note: "Il 3 gennaio / 2 marzo 1974 entra in vigore la Costituzione monopartitica socialista (BSPP) che rinomina lo Stato e adotta la bandiera BUR_1974 con ruota dentata, spiga di riso e 14 stelle.",
+      };
+    }
     if (step >= 19) {
       return {
         name: 'Birmania Britannica (Governo Provvisorio di U Nu verso l\'Indipendenza)',
@@ -12813,6 +12834,27 @@ export function resolveBritishColonialToponym(
     };
   }
 
+  // Grenada
+  if (
+    nid === 'GD' ||
+    nid === 'GRD' ||
+    nid === '308' ||
+    n.includes('grenada')
+  ) {
+    if (step !== undefined && step >= 51) {
+      return {
+        name: "Grenada (Indipendenza Sovrana — 7 Febbraio 1974 · Reame del Commonwealth · Saint George's)",
+        adminTitle: "Grenada — PM Eric Gairy (Membro ONU 17 Set 1974 · GRD_1974)",
+        note: "Il 7 febbraio 1974 cessa lo Stato Associato britannico e nasce lo Stato sovrano di Grenada con capitale Saint George's, PM Eric Gairy e bandiera alla noce moscata (GRD_1974).",
+      };
+    }
+    return {
+      name: step !== undefined && step >= 44 ? 'Stato Associato di Grenada (UK · 1967–1974)' : 'Grenada (British Windward Islands Colony)',
+      adminTitle: step !== undefined && step >= 44 ? 'West Indies Associated State of Grenada (UK)' : 'British Crown Colony',
+      note: 'Isola delle Spezie nei Caraibi sud-orientali; Stato Associato britannico dal 3 marzo 1967 fino all’indipendenza del 7 febbraio 1974.',
+    };
+  }
+
   // Bahamas
   if (
     nid === 'BS' ||
@@ -13181,6 +13223,13 @@ export function resolveBritishColonialToponym(
     nid === '570' ||
     n.includes('niue')
   ) {
+    if (step !== undefined && step >= 51) {
+      return {
+        name: 'Niue (Autogoverno Interno in Libera Associazione con la Nuova Zelanda — 19 Ott 1974 · Alofi)',
+        adminTitle: 'Niue — Self-Government in Free Association with New Zealand (19 Oct 1974)',
+        note: 'Il 19 ottobre 1974 Niue ottiene il pieno autogoverno interno in libera associazione con la Nuova Zelanda (difesa ed esteri affidati a Wellington).',
+      };
+    }
     return {
       name: 'Niue (Territory of the Dominion of New Zealand — Alofi)',
       adminTitle: 'Territory of New Zealand',

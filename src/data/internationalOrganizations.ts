@@ -160,7 +160,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 19,
-        toStep: 50,
+        toStep: 99,
         status: 'dissolved',
         statusLabel: 'Sciolta (Apr 1946)',
         phaseTitle: 'Ultima Assemblea di Ginevra & Passaggio dei Mandati all’ONU',
@@ -497,12 +497,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 50,
-        toStep: 99,
+        toStep: 50,
         status: 'active',
         statusLabel: 'Attiva · 135 Stati (+BRD, +DDR, +BHS 18 Set 1973 · UNEF II Kippur · GNB & BGD Non Ancora Membri)',
         phaseTitle: 'Ammissione Simultanea di RFT, RDT & Bahamas (18 Set 1973 · 135 Membri) & Forza UNEF II nel Sinai',
         summary:
           'Il 18 settembre 1973 l’Assemblea Generale ammette simultaneamente Repubblica Federale Tedesca (BRD), Repubblica Democratica Tedesca (DDR) e Commonwealth delle Bahamas (BHS), portando i membri ONU a 135. Durante la Guerra del Kippur il Consiglio di Sicurezza approva le Risoluzioni 338, 339 e 340 istituendo i Caschi Blu UNEF II tra Egitto e Israele (25 ott); Guinea-Bissau (GNB, UDI del 24 set) e Bangladesh (BGD, veto cinese fino al 1974) non sono ancora membri ONU al 31 dicembre 1973.',
+      },
+      {
+        fromStep: 51,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 138 Stati (+BGD, +GRD, +GNB 17 Set 1974 · UNEF II Sinai, UNDOF Golan & UNFICYP Cipro)',
+        phaseTitle: 'Ammissione di Bangladesh (BGD), Grenada (GRD) & Guinea-Bissau (GNB, 17 Set 1974 · 138 Membri) · UNDOF & UNFICYP',
+        summary:
+          'Il 17 settembre 1974 l’Assemblea Generale ammette simultaneamente Repubblica Popolare del Bangladesh (BGD), Grenada (GRD) e Repubblica di Guinea-Bissau (GNB), portando gli Stati membri a 138. Sul terreno i caschi blu ONU presidiano le tre grandi zone cuscinetto: UNEF II nel Sinai (Sinai I), UNDOF sul Golan/Quneitra (istituita con Ris. 350 del 31 mag) e UNFICYP lungo la Linea Verde a Cipro dopo l’Operazione Attila di luglio–agosto.',
       },
     ],
     milestones: [
@@ -655,6 +664,9 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'BRD', label: 'Germania Ovest · RFT (18 Set 1973)', role: 'Membro', joinStep: 50 },
       { code: 'DDR', label: 'Germania Est · RDT (18 Set 1973)', role: 'Membro', joinStep: 50 },
       { code: 'BHS', label: 'Bahamas (18 Set 1973)', role: 'Membro', joinStep: 50 },
+      { code: 'BGD', label: 'Bangladesh (17 Set 1974)', role: 'Membro', joinStep: 51 },
+      { code: 'GRD', label: 'Grenada (17 Set 1974)', role: 'Membro', joinStep: 51 },
+      { code: 'GNB', label: 'Guinea-Bissau (17 Set 1974)', role: 'Membro', joinStep: 51 },
     ],
   },
 
@@ -812,12 +824,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 50,
-        toStep: 99,
+        toStep: 50,
         status: 'active',
         statusLabel: 'Attive · CEE a 9 Membri (1° Gen 1973: +UK, +IRE, +DEN incl. Groenlandia, escl. Fær Øer · Commissione Ortoli)',
         phaseTitle: 'Primo Allargamento delle Comunità Europee (1° Gennaio 1973) — L’Europa dei Nove (+UK, +IRE, +DEN)',
         summary:
           'Il 1° gennaio 1973 entrano ufficialmente nella CEE, CECA ed Euratom il Regno Unito (UK), l’Irlanda (IRE) e la Danimarca (DEN, inclusa la Groenlandia ma escluse le Isole Fær Øer), portando i Paesi membri da sei a nove sotto la nuova Commissione guidata da François-Xavier Ortoli (la Norvegia resta fuori dopo il referendum del 1972).',
+      },
+      {
+        fromStep: 51,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attive · CEE a 9 Membri · Vertice di Parigi & Consiglio Europeo (9–10 Dic 1974 · Rinegoziazione UK Wilson)',
+        phaseTitle: 'Istituzione del Consiglio Europeo al Vertice di Parigi (Dic 1974 · Giscard & Schmidt) & Rinegoziazione UK',
+        summary:
+          'Nel 1974 la CEE a Nove affronta lo shock petrolifero e la richiesta laburista di rinegoziazione britannica avviata da Harold Wilson (apr–dic). Al Vertice di Parigi del 9–10 dicembre 1974, Valéry Giscard d’Estaing ed Helmut Schmidt istituiscono formalmente i vertici periodici del Consiglio Europeo e il Fondo Europeo di Sviluppo Regionale (FESR), mentre Grecia democratica e Portogallo post-Garofani guardano all’avvicinamento europeo.',
       },
     ],
     milestones: [
@@ -883,7 +904,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 23,
-        toStep: 50,
+        toStep: 99,
         status: 'active',
         statusLabel: 'Attivo (Strasburgo · Bandiera 12 Stelle)',
         phaseTitle: '10 Fondatori → RFT (1951), Austria (16 Apr 1956) & Bandiera Europea (8 Dic 1955)',
@@ -982,7 +1003,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 38,
-        toStep: 50,
+        toStep: 99,
         status: 'active',
         statusLabel: 'Attiva · Trasformazione in OCSE (30 Set 1961)',
         phaseTitle: 'Entrata in Vigore dell’OCSE / OECD (30 Settembre 1961 · 20 Membri incl. USA & Canada)',
@@ -1073,7 +1094,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 32,
-        toStep: 50,
+        toStep: 99,
         status: 'active',
         statusLabel: 'Attiva · UEO a Sette (BRD & ITA)',
         phaseTitle: 'Unione Europea Occidentale — UEO a Sette Membri (6 Mag 1955) & Trattato del Lussemburgo sulla Saar (27 Ott 1956)',
@@ -1296,12 +1317,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 50,
-        toStep: 99,
+        toStep: 50,
         status: 'active',
         statusLabel: 'Attiva · 15 Membri (Anno dell’Europa · Allarme Kippur Ott 1973 · Repubblica in Grecia · BRD all’ONU)',
         phaseTitle: 'Tensioni Transatlantiche sulla Guerra del Kippur (Ott 1973), Repubblica Militare in Grecia & Accordo di Sunningdale UK',
         summary:
           'Nel 1973 i 15 membri NATO attraversano forti attriti durante la Guerra del Kippur (ott), quando gli alleati europei — tranne il Portogallo con le Azzorre/Lajes — negano il transito al ponte aereo USA Nickel Grass e Washington dichiara l’allarme nucleare DEFCON 3 (24–25 ott). La Germania Ovest entra all’ONU (18 set), Regno Unito e Danimarca entrano nella CEE (1° gen), mentre in Grecia la giunta abolisce la monarchia (1° giu) passando poi al Brig. Gen. Ioannidis (25 nov).',
+      },
+      {
+        fromStep: 51,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 15 Membri (Uscita GRE dal Comando Militare Integrato 14 Ago 1974 · Crisi Cipro TUR/GRE & Garofani POR)',
+        phaseTitle: 'Crisi di Cipro (Turchia TUR vs Grecia GRE), Ritiro Greco dal Comando Militare NATO (14 Ago 1974) & Portogallo MFA',
+        summary:
+          'Nel 1974 l’Alleanza affronta una grave crisi sul fianco sud-orientale: dopo l’Operazione Attila turca a Cipro (lug–ago) e il ritorno della democrazia ad Atene (Karamanlis), il 14 agosto 1974 la Grecia ritira le proprie forze dal comando militare integrato NATO pur restando membro politico. Intanto la Rivoluzione dei Garofani del 25 aprile trasforma il Portogallo (membro fondatore) verso la democrazia e negli USA Gerald Ford succede a Nixon firmando la Dichiarazione di Ottawa (giu).',
       },
     ],
     milestones: [
@@ -1397,7 +1427,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 32,
-        toStep: 50,
+        toStep: 99,
         status: 'active',
         statusLabel: 'Attivo · Blocco Orientale Integrato',
         phaseTitle: 'Coordinamento Piani Quinquennali (1955–58), Commissioni Permanenti & Sviluppo Blocco Socialista',
@@ -1513,7 +1543,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 33,
-        toStep: 50,
+        toStep: 99,
         status: 'dissolved',
         statusLabel: 'Sciolto (17 Apr 1956)',
         phaseTitle: 'Scioglimento Ufficiale del Cominform (17 Aprile 1956 — Dopo il XX Congresso PCUS)',
@@ -1588,7 +1618,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 19,
-        toStep: 50,
+        toStep: 99,
         status: 'active',
         statusLabel: 'Attivo (FMI · BIRS · GATT)',
         phaseTitle: 'Operatività FMI/BIRS, GATT, Crisi di Suez (1956) & Convertibilità Esterna Valute Europee (Dic 1958)',
@@ -2266,12 +2296,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 50,
-        toStep: 99,
+        toStep: 50,
         status: 'active',
         statusLabel: 'Attiva · +Bahamas (10 Lug 1973) · Vertice CHOGM di Ottawa (Ago 1973) · Regno Unito nella CEE',
         phaseTitle: 'Indipendenza e Adesione delle Bahamas (10 Lug 1973) & Vertice CHOGM di Ottawa (2–10 Ago 1973)',
         summary:
           'Il 10 luglio 1973 entra nel Commonwealth come Reame sovrano il Commonwealth delle Bahamas (BHS, PM Lynden Pindling), accolto con gli altri membri al Vertice CHOGM di Ottawa (2–10 ago 1973) dominato dall’ingresso del Regno Unito nella CEE (1° gen) e dall’opposizione all’apartheid e alla Rhodesia; il Pakistan resta fuori dal blocco.',
+      },
+      {
+        fromStep: 51,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · +Grenada (7 Feb 1974) · Malta Repubblica nel Commonwealth (13 Dic 1974) · Crisi Cipro',
+        phaseTitle: 'Ingresso di Grenada (7 Feb 1974) · Malta Repubblica nel Commonwealth (13 Dic 1974) & Partizione di Cipro',
+        summary:
+          'Il 7 febbraio 1974 aderisce al Commonwealth la neosovrana Grenada (GRD, Reame del Commonwealth). Il 13 dicembre 1974 la Repubblica di Malta (MLT, Pres. Sir Anthony Mamo, PM Dom Mintoff) adotta l’ordinamento repubblicano restando membro a pieno titolo. Il membro Cipro (CYP) subisce l’Operazione Attila turca di luglio–agosto.',
       },
     ],
     milestones: [
@@ -2325,6 +2364,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'FJI', label: 'Figi (10 Ott 1970)', role: 'Membro', joinStep: 47 },
       { code: 'BGD', label: 'Bangladesh (18 Apr 1972)', role: 'Membro', joinStep: 49 },
       { code: 'BHS', label: 'Commonwealth delle Bahamas (10 Lug 1973)', role: 'Membro', joinStep: 50 },
+      { code: 'GRD', label: 'Grenada (7 Feb 1974)', role: 'Membro', joinStep: 51 },
     ],
   },
 
@@ -2390,7 +2430,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 18,
-        toStep: 50,
+        toStep: 99,
         status: 'dissolved',
         statusLabel: 'Sciolto (1945)',
         phaseTitle: 'Capitolazione Totale dell’Asse (Mag–Set 1945)',
@@ -2708,7 +2748,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 36,
-        toStep: 50,
+        toStep: 99,
         status: 'active',
         statusLabel: 'Attiva · CENTO (4 Membri + Supporto USA · Sede Ankara)',
         phaseTitle: 'Uscita Formale Iraq (24 Mar 1959) · CENTO (Central Treaty Organization — Ankara)',
@@ -2966,12 +3006,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 50,
-        toStep: 99,
+        toStep: 50,
         status: 'active',
         statusLabel: 'Attiva · 42 Stati (+Guinea-Bissau UDI 19 Nov 1973 · Rottura con Israele Ott · Golpe Habyarimana RWA)',
         phaseTitle: 'Ammissione della Guinea-Bissau (19 Nov 1973 · 42° Membro) & Compattezza OUA nella Guerra del Kippur',
         summary:
           'Dopo la dichiarazione unilaterale d’indipendenza della Repubblica di Guinea-Bissau (24 set), il 19 novembre 1973 il Consiglio dei Ministri straordinario OUA di Addis Abeba ammette la Guinea-Bissau (GNB) come 42° Stato membro. Durante la Guerra del Kippur d’ottobre quasi tutti gli Stati africani membri rompono le relazioni diplomatiche con Israele in solidarietà con l’Egitto; il 5 luglio il Gen. Juvénal Habyarimana prende il potere in Ruanda.',
+      },
+      {
+        fromStep: 51,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 42 Stati (Riconoscimento POR Guinea-Bissau 10 Set · Lusaka Mozambico · Derg Etiopia & Golpe Niger)',
+        phaseTitle: 'Decolonizzazione Portoghese (Guinea-Bissau & Mozambico Lusaka), Derg ad Addis Abeba & Golpe in Niger',
+        summary:
+          'Nel 1974 l’OUA registra il riconoscimento portoghese e l’unificazione piena del membro Guinea-Bissau (GNB, 10 set / ott) e gli Accordi di Lusaka per la transizione FRELIMO in Mozambico (7–20 set). Ad Addis Abeba, sede dell’organizzazione, il Derg depone Hailé Selassié I (12 set), mentre il Ten. Col. Seyni Kountché rovescia Hamani Diori in Niger (15 apr).',
       },
     ],
     milestones: [
@@ -3067,7 +3116,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 44,
-        toStep: 50,
+        toStep: 99,
         status: 'active',
         statusLabel: 'Attiva · 5 Stati Fondatori (Dichiarazione di Bangkok 8 Ago 1967 · ZOPFAN 27 Nov 1971 · Vertice Singapore Apr 1972)',
         phaseTitle: 'Dichiarazione di Bangkok (8 Agosto 1967) — Nascita dell’ASEAN a Cinque (`IDN`, `MAL`, `PHL`, `SGP`, `SIA`)',

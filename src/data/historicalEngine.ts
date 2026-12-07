@@ -1078,6 +1078,57 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         p.CNTR_CODE === 'HN' ||
         p.CNTR_CODE === 'BI' ||
         p.CNTR_CODE === 'NI')) ||
+    (step >= 51 &&
+      (cleanId === 'HIST_XX_GRENADA' ||
+        cleanId === 'HIST_XX_NIUE' ||
+        cleanId === 'HIST_XX_GUINEA_BISSAU' ||
+        cleanId === 'HIST_XX_GUINEA_BISSAU_PAIGC' ||
+        cleanId === 'HIST_XX_MOZAMBIQUE_PORTUGAL' ||
+        cleanId === 'HIST_XX_ANGOLA_PORTUGAL' ||
+        cleanId === 'HIST_XX_ARGENTINA' ||
+        cleanId === 'HIST_XX_MALTA' ||
+        cleanId === 'MT001' ||
+        cleanId === 'MT002' ||
+        cleanId === 'IN_SIK' ||
+        cleanId === 'IN_RAJ' ||
+        cleanId === 'AOF_NER' ||
+        cleanId === 'UK_AKROTIRI' ||
+        cleanId === 'UK_DHEKELIA' ||
+        cleanId.startsWith('CY_') ||
+        cleanId.startsWith('EG') ||
+        cleanId.startsWith('SYR') ||
+        cleanId.startsWith('IQ') ||
+        cleanId.startsWith('ET') ||
+        cleanId.startsWith('MM_') ||
+        cleanId.startsWith('AF_') ||
+        cleanId.startsWith('EL') ||
+        cleanId.startsWith('GR') ||
+        cleanId.startsWith('PT') ||
+        cleanId.startsWith('UKN0') ||
+        cleanId.startsWith('VN') ||
+        cleanId.startsWith('KH') ||
+        p.CNTR_CODE === 'GD' ||
+        p.CNTR_CODE === 'NU' ||
+        p.CNTR_CODE === 'GW' ||
+        p.CNTR_CODE === 'MZ' ||
+        p.CNTR_CODE === 'AO' ||
+        p.CNTR_CODE === 'AR' ||
+        p.CNTR_CODE === 'MT' ||
+        p.CNTR_CODE === 'NE' ||
+        p.CNTR_CODE === 'CY' ||
+        p.CNTR_CODE === 'TR' ||
+        p.CNTR_CODE === 'EG' ||
+        p.CNTR_CODE === 'SY' ||
+        p.CNTR_CODE === 'IQ' ||
+        p.CNTR_CODE === 'ET' ||
+        p.CNTR_CODE === 'MM' ||
+        p.CNTR_CODE === 'AF' ||
+        p.CNTR_CODE === 'GR' ||
+        p.CNTR_CODE === 'PT' ||
+        p.CNTR_CODE === 'IN' ||
+        p.CNTR_CODE === 'VN' ||
+        p.CNTR_CODE === 'KH' ||
+        p.CNTR_CODE === 'US')) ||
     nid.startsWith('SUD_') ||
     cleanId.startsWith('SUD_') ||
     p.REGION_KIND === 'SUDAN_PROVINCE' ||

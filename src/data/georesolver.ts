@@ -5048,6 +5048,20 @@ function resolveBiafraCoreHistory(s: number, isRiversCoast = false): ResolvedTer
 function resolveGuineaBissauTerritory(s: number, isPaigcInterior: boolean): ResolvedTerritory {
   const porFac: FactionType = s >= 24 ? 'Alleati' : 'Neutrale';
 
+  if (s >= 51) {
+    return makeResult(
+      'GNB',
+      isPaigcInterior
+        ? 'Repubblica di Guinea-Bissau — Entroterra & Madina do Boé (Unificazione Totale 1974 · Pres. Luís Cabral)'
+        : 'Bissau & Costa — Repubblica di Guinea-Bissau (Riconoscimento Portoghese 10 Set · Evacuazione Totale Ott 1974)',
+      isPaigcInterior
+        ? "10 Settembre – 31 Dicembre 1974 (Repubblica di Guinea-Bissau Unificata — 100% GNB): dopo la Rivoluzione dei Garofani a Lisbona, il Portogallo riconosce formalmente l'indipendenza della Repubblica di Guinea-Bissau il 10 settembre 1974 ed evacua l'intero Paese entro ottobre. Unificato al 100% sotto il PAIGC (Pres. Luís Cabral, bandiera GNB_1973, membro ONU dal 17 settembre 1974)."
+        : "10 Settembre – 31 Dicembre 1974 (Bissau, Cacheu & Isole Bijagós — 100% Repubblica di Guinea-Bissau): in attuazione dell'accordo di Algeri (26 ago) e del riconoscimento formale di Lisbona del 10 settembre 1974, le ultime guarnigioni portoghesi evacuano Bissau e le enclavi costiere entro ottobre 1974; sventola sull'intero Paese la bandiera PAIGC (GNB_1973).",
+      'Neutrale',
+      'República da Guiné-Bissau — 100% Sovrana Unificata (Bissau · Riconoscimento POR 10 Set 1974 · ONU 17 Set · GNB_1973)'
+    );
+  }
+
   if (s >= 50) {
     if (isPaigcInterior) {
       return makeResult(
@@ -6959,6 +6973,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     nrm_hb.includes('sao tome') ||
     nrm_hb.includes('sao tome and principe')
   ) {
+    if (s >= 51 && nrm_hb.includes('mozambique')) {
+      return makeResult(
+        'POR',
+        'Mozambico Portoghese — Governo di Transizione FRELIMO (Accordi di Lusaka 7 Set · 20 Set 1974 · Pre-1975)',
+        "7–20 Settembre – 31 Dicembre 1974 (Moçambique — Governo di Transizione FRELIMO–Portogallo): con gli Accordi di Lusaka del 7 settembre 1974 cessa la guerra coloniale e il 20 settembre si insedia a Lourenço Marques (Maputo) il Governo di Transizione guidato dal Primo Ministro Joaquim Chissano (FRELIMO) affiancato da un Alto Commissario portoghese in attesa della piena indipendenza fissata per il 25 giugno 1975.",
+        'Alleati',
+        'República Portuguesa / FRELIMO — Governo di Transizione del Mozambico (Accordi di Lusaka 7 Set 1974 · Indip. 25 Giu 1975)'
+      );
+    }
     if (s >= 41 && nrm_hb.includes('mozambique')) {
       return makeResult(
         'POR',
@@ -6986,6 +7009,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
         nrm_hb.includes('paigc') ||
         nrm_hb.includes('madina do boe');
       return resolveGuineaBissauTerritory(s, isPaigcInterior);
+    }
+    if (s >= 51 && nrm_hb.includes('angola')) {
+      return makeResult(
+        'POR',
+        'Angola Portoghese — Cessate il Fuoco con UNITA/FNLA/MPLA (Ott 1974 · Amministrazione Portoghese Pre-1975)',
+        "Ottobre – 31 Dicembre 1974 (Angola — Post-Rivoluzione dei Garofani & Tregue Bilaterali): nell'ottobre 1974 il nuovo governo democratico portoghese sigla cessate il fuoco bilaterali con UNITA, FNLA e MPLA; al 31 dicembre 1974 l'Angola resta ancora territorio amministrato dal Portogallo in attesa del vertice quadripartito di Alvor (gennaio 1975) e dell'indipendenza dell'11 novembre 1975.",
+        'Alleati',
+        'República Portuguesa — Stato dell’Angola (Cessate il Fuoco Ott 1974 · Pre-Alvor 1975)'
+      );
     }
     if (s >= 38 && nrm_hb.includes('angola')) {
       return makeResult(
@@ -9270,6 +9302,18 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
         );
       }
       if (
+        s >= 51 &&
+        (nrm_hb.includes('malta') || nid === 'MT001' || nid === 'MT002' || nid === 'HIST_XX_MALTA')
+      ) {
+        return makeResult(
+          'MLT',
+          'Repubblica di Malta (Proclamata il 13 Dicembre 1974 nel Commonwealth · Pres. Sir Anthony Mamo · PM Dom Mintoff)',
+          "13 – 31 Dicembre 1974 (Repubblica di Malta): con riforma costituzionale entrata in vigore il 13 dicembre 1974, Malta cessa di essere un Reame del Commonwealth sotto la corona britannica diventando la Repubblica di Malta (1° Presidente Sir Anthony Mamo, Primo Ministro Dom Mintoff), restando membro del Commonwealth e mantenendo la bandiera MLT_1964 (basi navali UK fino al 1979).",
+          'Alleati',
+          'Republic of Malta — Pres. Sir Anthony Mamo · PM Dom Mintoff (La Valletta · 13 Dic 1974)'
+        );
+      }
+      if (
         s >= 41 &&
         (nrm_hb.includes('malta') || nid === 'MT001' || nid === 'MT002' || nid === 'HIST_XX_MALTA')
       ) {
@@ -9303,6 +9347,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
           "26 Luglio – 31 Dicembre 1965 (Sultanato delle Maldive): con l'accordo firmato a Colombo il 26 luglio 1965 termina il protettorato britannico instaurato nel 1887 e nasce lo Stato sovrano del Sultanato delle Maldive sotto il Sultano Muhammad Fareed Didi e il Primo Ministro Ibrahim Nasir (nuova bandiera senza banda a strisce all'asta `MDV_1965`; 116° membro ONU dal 21 settembre 1965; repubblica solo nel nov 1968). Il Regno Unito conserva in affitto fino al 1976 la base strategica della RAF sull'atollo di Gan (Addu Atoll).",
           'Neutrale',
           'Sultanate of the Maldives — Sultano Muhammad Fareed Didi & PM Ibrahim Nasir (Malé · RAF Gan UK · Indip. 26 Lug 1965)'
+        );
+      }
+      if (s >= 51 && (nid === 'HIST_XX_GRENADA' || nrm_hb.includes('grenada'))) {
+        return makeResult(
+          'GRD',
+          "Grenada (Indipendenza Sovrana — 7 Febbraio 1974 · Reame del Commonwealth · Saint George's)",
+          "7 Febbraio – 31 Dicembre 1974 (Grenada Sovrana): termina lo status di Stato Associato del Regno Unito e nasce lo Stato sovrano e indipendente di Grenada come Reame del Commonwealth con capitale Saint George's, Primo Ministro Eric Gairy, bandiera nazionale alla noce moscata (`GRD_1974`) ed ingresso all'ONU il 17 settembre 1974.",
+          'Alleati',
+          "Grenada — Commonwealth Realm · PM Eric Gairy (Saint George's · Indipendenza 7 Feb 1974 · GRD_1974)"
         );
       }
       if (s >= 39 && isWifTerritory) {
@@ -9646,6 +9699,19 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
           "1° Gennaio – 31 Dicembre 1962 (Samoa Occidentali): cessa l'amministrazione fiduciaria della Nuova Zelanda sotto egida ONU e nasce lo Stato sovrano e indipendente delle Samoa Occidentali (primo Stato insulare polinesiano indipendente nel XX secolo, capitale Apia; non ancora membro ONU nel 1962).",
           'Neutrale',
           'Independent State of Western Samoa — Apia (Indipendenza 1° Gen 1962)'
+        );
+      }
+      if (
+        ov.o === 'NZL' &&
+        s >= 51 &&
+        (nid === 'HIST_XX_NIUE' || nrm_hb.includes('niue'))
+      ) {
+        return makeResult(
+          'NZL',
+          'Niue — Pieno Autogoverno Interno in Libera Associazione con la Nuova Zelanda (19 Ott 1974 · Alofi)',
+          "19 Ottobre – 31 Dicembre 1974 (Niue — Libera Associazione con la Nuova Zelanda): con l'entrata in vigore del Niue Constitution Act il 19 ottobre 1974, l'isola ottiene il pieno autogoverno interno in libera associazione con la Nuova Zelanda (`NZL`), che conserva esteri e difesa (bandiera propria adottata solo nell'ott 1975).",
+          'Alleati',
+          'Niue — Self-Government in Free Association with New Zealand (19 Oct 1974 · Alofi · NZL)'
         );
       }
       if (
@@ -10963,6 +11029,33 @@ export function resolveLevantMandateProvince(ft: any, s: number): ResolvedTerrit
         `${rawTitle} · 31 Dicembre 1958 (Repubblica Libanese): dopo la guerra civile di maggio–settembre e lo sbarco dei Marines statunitensi dell'Operazione Blue Bat (15 luglio – 25 ottobre 1958, interamente evacuati entro fine ottobre), il Generale Fuad Chehab assume la Presidenza della Repubblica (23 settembre 1958) garantendo l'equilibrio politico del Patto Nazionale con il Primo Ministro di unità Rashid Karami.`,
         'Neutrale',
         'Repubblica Libanese (Presidente Gen. Fuad Chehab · PM Rashid Karami — Beirut, Dic 1958)'
+      );
+    }
+    if (s >= 51) {
+      if (pNid === 'SYR_GOL' || pName.includes('quneitra') || pName.includes('golan')) {
+        return makeResult(
+          'ISR',
+          `Alture del Golan del 1967 (Occupazione IDF) & Quneitra Restituita alla Siria (UNDOF · 26 Giu 1974)`,
+          `${rawTitle} · 31 Maggio – 31 Dicembre 1974 (Alture del Golan & Quneitra — Accordo di Disimpegno): in attuazione dell'accordo mediato da Henry Kissinger il 31 maggio (eseguito entro il 26 giugno 1974), Israele evacua l'intero saliente del 1973 e restituisce all'amministrazione civile siriana la città distrutta di Quneitra (inserita nella zona cuscinetto smilitarizzata UNDOF presidiata dai caschi blu ONU), mantenendo l'occupazione militare sul resto delle Alture del Golan del 1967.`,
+          'Alleati',
+          `Golan Heights (Occupazione IDF 1967) · Fascia Smilitarizzata UNDOF & Quneitra Restituita alla Siria (26 Giu 1974)`
+        );
+      }
+      if (pNid === 'SYR_GHT' || pName.includes('ghouta') || pName.includes('rif dimashq')) {
+        return makeResult(
+          'SYR',
+          `Repubblica Araba Siriana — ${rawTitle} (Evacuazione Totale IDF dal Saliente Bashan · 26 Giu 1974)`,
+          `${rawTitle} · 26 Giugno – 31 Dicembre 1974 (Rif Dimashq / Ex Saliente del Bashan — 100% Siria): con l'Accordo di Disimpegno siriano-israeliano (31 maggio – 26 giugno 1974), Israele evacua integralmente il saliente di 400–500 km² occupato nell'ottobre 1973 in Rif Dimashq e lungo le pendici del Monte Hermon, restituendo il territorio alla Repubblica Araba Siriana davanti alla fascia ONU UNDOF.`,
+          'Neutrale',
+          `Repubblica Araba Siriana (Rif Dimashq Evacuata dall'IDF 26 Giu 1974 · Pres. Hafez al-Assad) — ${rawTitle}`
+        );
+      }
+      return makeResult(
+        'SYR',
+        `Repubblica Araba Siriana (Disimpegno sul Golan 31 Mag–26 Giu 1974 · Bandiera FAR SYR_1972) — ${rawTitle}`,
+        `${rawTitle} · 31 Dicembre 1974 (Siria — Pres. Hafez al-Assad): l'accordo di disimpegno del 31 maggio 1974 restituisce alla Siria il saliente del Bashan e Quneitra nella fascia UNDOF; sventola la bandiera FAR (SYR_1972).`,
+        'Neutrale',
+        `Repubblica Araba Siriana (Damasco · Pres. Hafez al-Assad · Post-Disimpegno Golan Dic 1974 · SYR_1972) — ${rawTitle}`
       );
     }
     if (s >= 50) {
@@ -13196,6 +13289,39 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         .replace(/della Capitale Reale del Cairo/i, 'del Cairo')
         .replace(/\/\s*Base Navale della Royal Navy/i, '')
         .replace(/\s*\((?:Zona|Comando)\s+Militare\s+Britannic[ao]\s+del\s+Canale\)/i, ' (Sponda Ovest Canale di Suez)');
+    if (s >= 51) {
+      if (isSinai) {
+        return makeResult(
+          'ISR',
+          `${egDisplayBase || rawName} — Penisola del Sinai (~85% Occupazione IDF & Fascia Orientale EGY / UNEF II · Sinai I 1974)`,
+          `${egMeta?.nameLatn || rawName} · 4 Marzo – 31 Dicembre 1974 (Penisola del Sinai — Accordo Sinai I): con il disimpegno completato il 4 marzo 1974, Israele arretra a circa 20 km a est del Canale di Suez lasciando all'Egitto una fascia continua profonda 10–15 km sulla riva orientale e la zona cuscinetto ONU UNEF II, ma mantiene l'occupazione militare su circa l'85% della penisola (inclusi i passi di Mitla e Gidi e Sharm el-Sheikh).`,
+          'Alleati',
+          `Penisola del Sinai (${egMeta?.nameLatn || 'Sinai'}) — ~85% Occupazione IDF (Mitla/Gidi) vs Fascia Est EGY & UNEF II (Sinai I 1974)`
+        );
+      }
+      if (cleanId === 'EGSUZ' || cleanId === 'EGIS' || isCanalZone) {
+        const canalFocus =
+          cleanId === 'EGSUZ'
+            ? "Suez — Evacuazione Totale IDF da Sponda Occidentale & Adabiya (Accordo Sinai I 4 Mar 1974 · Sblocco III Armata)"
+            : cleanId === 'EGIS'
+            ? "Ismailia — Sgombero Totale IDF dal Deversoir & Controllo Egiziano su Entrambe le Sponde del Canale (Sinai I 1974)"
+            : "Porto Said — Canale di Suez (Controllo Egiziano Pieno & Sminamento Post-Sinai I 1974)";
+        return makeResult(
+          'EGY',
+          `${egDisplayBase || rawName} — ${canalFocus}`,
+          `${egMeta?.nameLatn || rawName} · 18 Gennaio – 31 Dicembre 1974 (Canale di Suez — Repubblica Araba d'Egitto): in attuazione dell'Accordo Sinai I (18 gen – 4 mar 1974), Israele evacua al 100% la sponda occidentale africana del Canale liberando Suez e la III Armata egiziana. L'Egitto controlla entrambe le sponde del Canale (più una fascia est di 10–15 km separata dall'UNEF II) avviando i lavori internazionali di sminamento.`,
+          'Neutrale',
+          `${(egMeta?.adminTitle || "Repubblica Araba d'Egitto").replace(/^Regno d'Egitto\s*—\s*/i, "Repubblica Araba d'Egitto — ").replace(/della Capitale Reale del Cairo/i, 'del Cairo').replace(/\/\s*Base Navale della Royal Navy/i, '')} — 100% EGY Sponda Ovest & Est Canale (Sinai I 1974)`
+        );
+      }
+      return makeResult(
+        'EGY',
+        egDisplayBase ? `${egDisplayBase} (Repubblica Araba d'Egitto — Accordo Sinai I & Sminamento Suez 1974)` : `${egTop.name || rawName} (Repubblica Araba d'Egitto — Dic 1974)`,
+        `${egMeta?.nameLatn || rawName} · 31 Dicembre 1974 (Repubblica Araba d'Egitto — Anwar al-Sadat): dopo il disimpegno Sinai I (18 gen – 4 mar 1974), l'Egitto controlla pienamente entrambe le sponde del Canale di Suez e avvia lo sminamento per la riapertura alla navigazione; bandiera FAR (EGY_1972).`,
+        'Neutrale',
+        `Repubblica Araba d'Egitto — Pres. Anwar al-Sadat (Post-Sinai I · Bandiera FAR EGY_1972 · Dic 1974)`
+      );
+    }
     if (s >= 50) {
       if (isSinai) {
         return makeResult(
@@ -17488,6 +17614,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         const greOwner = bTop?.owner || 'GRE';
         const greCivilFac: FactionType =
           greOwner === 'GER' ? 'Asse' : greOwner === 'DSE' ? 'Comintern' : 'Alleati';
+        if (s >= 51 && greOwner === 'GRE') {
+          return makeResult(
+            'GRE',
+            `${bTop?.name || `${rawName || 'Ellas'}`} (Terza Repubblica Ellenica — Fine Giunta 24 Lug & Referendum 8 Dic 1974)`,
+            `24 Luglio / 8 Dicembre – 31 Dicembre 1974 (Terza Repubblica Ellenica — Metapolitefsi): travolta dal fallimento del golpe a Cipro, la giunta militare di Dimitrios Ioannidis crolla il 23–24 luglio 1974; Konstantinos Karamanlis rientra dall'esilio restaurando la democrazia e nel referendum costituzionale dell'8 dicembre (69,2% per la repubblica) nasce definitivamente la Terza Repubblica Ellenica (mantiene la bandiera blu scuro 7:12 GRE_1970 fino al giugno 1975).`,
+            'Alleati',
+            'Elliniki Dimokratia — Terza Repubblica Ellenica (PM Konstantinos Karamanlis · Referendum 8 Dic 1974)'
+          );
+        }
         if (s >= 50 && greOwner === 'GRE') {
           return makeResult(
             'GRE',
@@ -18864,6 +18999,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'POR':
     case 'PRT':
     case 'PT':
+      if (s >= 51) {
+        return makeResult(
+          'POR',
+          rawName,
+          "Repubblica Portoghese — Rivoluzione dei Garofani (25 Aprile 1974 · MFA / Pres. Costa Gomes)",
+          'Alleati',
+          "República Portuguesa — Giunta di Salvezza Nazionale & MFA (Post-25 Aprile 1974 · Decolonizzazione)"
+        );
+      }
       return makeResult('POR', rawName, 'Portogallo (Estado Novo)');
 
     case 'SWE':
@@ -19879,6 +20023,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
           'Independent State of Western Samoa (Apia · 1° Gen 1962)'
         );
       }
+      if (s >= 51 && (nid === 'HIST_XX_NIUE' || nrm.includes('niue'))) {
+        return makeResult(
+          'NZL',
+          'Niue — Autogoverno Interno in Libera Associazione con la Nuova Zelanda (19 Ott 1974 · Alofi)',
+          "19 Ottobre – 31 Dicembre 1974 (Niue — Nuova Zelanda): il 19 ottobre 1974 entra in vigore la Costituzione di pieno autogoverno interno in libera associazione con la Nuova Zelanda (`NZL`).",
+          'Alleati',
+          'Niue — Free Association with New Zealand (19 Oct 1974 · Alofi · NZL)'
+        );
+      }
       if (s >= 42 && (nid === 'CK_COOK' || nrm.includes('cook island') || nrm.includes('isole cook'))) {
         return makeResult(
           'NZL',
@@ -20058,6 +20211,32 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'IRQ':
     case '368':
     case 'XIQ':
+      if (s >= 51) {
+        const irqIdUpper = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
+        const isKurdistan = irqIdUpper === 'IQDA' || irqIdUpper === 'IQAR' || irqIdUpper === 'IQSU';
+        if (isKurdistan) {
+          const kDetail =
+            irqIdUpper === 'IQDA'
+              ? 'Dohuk (Amadiya & Monti della Frontiera Turco-Iraniana — Offensiva Irachena 1974)'
+              : irqIdUpper === 'IQAR'
+              ? 'Erbil / Arbil (Asse di Rawanduz — Scontri tra Esercito Iracheno e Peshmerga KDP 1974)'
+              : 'Sulaymaniyah (Qaladiza & Monti del Confine Iraniano — Seconda Guerra Curdo-Irachena 1974)';
+          return makeResult(
+            'IRQ',
+            `${rawName || kDetail} — Seconda Guerra Curdo-Irachena (Mar–Dic 1974 · Offensiva Baghdad vs KDP Barzani)`,
+            `Marzo – 31 Dicembre 1974 (${kDetail}): dopo il rigetto dello statuto unilaterale di autonomia dell'11 marzo 1974, divampa la Seconda Guerra Curdo-Irachena tra l'esercito di Baghdad e i Peshmerga del KDP guidati da Mustafa Barzani (sostenuti dall'Iran). Entro dicembre 1974 le forze irachene riprendono i principali centri vallivi (Qaladiza, Rawanduz, Amadiya) respingendo i ribelli curdi sulle fasce montane di frontiera con l'Iran.`,
+            'Neutrale',
+            `Repubblica dell'Iraq — Teatro Kurdistan (${irqIdUpper} · Seconda Guerra Curdo-Irachena 1974)`
+          );
+        }
+        return makeResult(
+          'IRQ',
+          `Al-Jumhūriyyah al-‘Irāqiyyah (Repubblica dell'Iraq — Seconda Guerra Curdo-Irachena Mar–Dic 1974 · Al-Bakr) — ${rawName || 'Iraq'}`,
+          `31 Dicembre 1974 (Repubblica dell'Iraq — Pres. Gen. Ahmed Hassan al-Bakr & Vice Pres. Saddam Hussein): da marzo–aprile 1974 Baghdad conduce una vasta offensiva militare nel Kurdistan iracheno (Erbil, Sulaymaniyah, Dohuk) contro i Peshmerga del KDP di Mustafa Barzani appoggiati da Teheran.`,
+          'Neutrale',
+          `Al-Jumhūriyyah al-'Irāqiyyah — Pres. Ahmed Hassan al-Bakr (Guerra Curdo-Irachena · Dic 1974)`
+        );
+      }
       if (s >= 45) {
         return makeResult(
           'IRQ',
@@ -21109,6 +21288,26 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         !nrm.includes('syria') &&
         !nrm.includes('iran')
       ) {
+        if (s >= 51) {
+          const irqIdUpper = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
+          const isKurdistan = irqIdUpper === 'IQDA' || irqIdUpper === 'IQAR' || irqIdUpper === 'IQSU';
+          if (isKurdistan) {
+            return makeResult(
+              'IRQ',
+              `${rawName || irqIdUpper} — Seconda Guerra Curdo-Irachena (Mar–Dic 1974 · Offensiva Baghdad vs Peshmerga KDP)`,
+              `Marzo – 31 Dicembre 1974 (Kurdistan Iracheno — ${rawName || irqIdUpper}): fallito lo statuto d'autonomia dell'11 marzo, l'esercito iracheno attacca i Peshmerga del KDP (Mustafa Barzani, appoggiati dall'Iran), riconquistando i capoluoghi vallivi di Qaladiza, Rawanduz e Amadiya e respingendo i curdi lungo la frontiera montana.`,
+              'Neutrale',
+              `Repubblica dell'Iraq — Seconda Guerra Curdo-Irachena (${irqIdUpper} · 1974)`
+            );
+          }
+          return makeResult(
+            'IRQ',
+            `Al-Jumhūriyyah al-‘Irāqiyyah (Repubblica dell'Iraq — Guerra Curdo-Irachena 1974 · Pres. Al-Bakr)`,
+            "31 Dicembre 1974 (Iraq): governo Ba'ath di Ahmed Hassan al-Bakr e Saddam Hussein impegnato nella Seconda Guerra Curdo-Irachena contro i Peshmerga KDP sostenuti dall'Iran.",
+            'Neutrale',
+            "Al-Jumhūriyyah al-'Irāqiyyah — Pres. Ahmed Hassan al-Bakr (Dic 1974)"
+          );
+        }
         if (s >= 40) {
           return makeResult(
             'IRQ',
@@ -21371,6 +21570,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nrm.includes('cape verde') ||
         nrm.includes('sao tome')
       ) {
+        if (s >= 51 && nrm.includes('mozambique')) {
+          return makeResult(
+            'POR',
+            'Mozambico Portoghese — Governo di Transizione FRELIMO (Accordi di Lusaka 7 Set · 20 Set 1974 · Pre-1975)',
+            "7–20 Settembre – 31 Dicembre 1974 (Moçambique): con gli Accordi di Lusaka (7 set) il 20 settembre 1974 entra in carica a Lourenço Marques il Governo di Transizione a guida FRELIMO (PM Joaquim Chissano) con Alto Commissario portoghese fino all'indipendenza del 25 giugno 1975.",
+            'Alleati',
+            'República Portuguesa / FRELIMO — Governo di Transizione del Mozambico (20 Set 1974 · Indip. 25 Giu 1975)'
+          );
+        }
         if (s >= 41 && nrm.includes('mozambique')) {
           return makeResult(
             'POR',
@@ -21397,6 +21605,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             nrm.includes('paigc') ||
             nrm.includes('madina do boe');
           return resolveGuineaBissauTerritory(s, isPaigcInterior);
+        }
+        if (s >= 51 && nrm.includes('angola')) {
+          return makeResult(
+            'POR',
+            'Angola Portoghese — Cessate il Fuoco con UNITA/FNLA/MPLA (Ott 1974 · Amministrazione Portoghese Pre-1975)',
+            "Ottobre – 31 Dicembre 1974 (Angola): dopo la Rivoluzione dei Garofani Lisbona firma cessate il fuoco con UNITA, FNLA e MPLA; al 31 dicembre l'Angola resta amministrata dal Portogallo verso il vertice di Alvor (gen 1975) e l'indipendenza dell'11 nov 1975.",
+            'Alleati',
+            'República Portuguesa — Angola (Cessate il Fuoco Ott 1974 · Pre-1975)'
+          );
         }
         if (s >= 38 && nrm.includes('angola')) {
           return makeResult(
@@ -23507,6 +23724,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             'Sultanate of the Maldives — Sultano Muhammad Fareed Didi & PM Ibrahim Nasir (Malé · RAF Gan UK · Indip. 26 Lug 1965)'
           );
         }
+        if (s >= 51 && (cntr === 'MT' || cntr === 'MLT' || nrm.includes('malta'))) {
+          return makeResult(
+            'MLT',
+            'Repubblica di Malta (Proclamata il 13 Dicembre 1974 nel Commonwealth · Pres. Sir Anthony Mamo · PM Dom Mintoff)',
+            "13 – 31 Dicembre 1974 (Repubblica di Malta): Malta diventa Repubblica nel Commonwealth (1° Presidente Sir Anthony Mamo, PM Dom Mintoff, bandiera `MLT_1964`, basi UK fino al 1979).",
+            'Alleati',
+            'Republic of Malta — Pres. Sir Anthony Mamo · PM Dom Mintoff (La Valletta · 13 Dic 1974)'
+          );
+        }
         if (s >= 41 && (cntr === 'MT' || cntr === 'MLT' || nrm.includes('malta'))) {
           return makeResult(
             'MLT',
@@ -23514,6 +23740,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             "21 Settembre – 31 Dicembre 1964 (Stato di Malta): cessa la Colonia della Corona britannica e nasce lo Stato sovrano di Malta nel Commonwealth (La Valletta, PM George Borg Olivier, bandiera `MLT_1964` con George Cross); le basi militari britanniche restano sull'isola per l'accordo di difesa.",
             'Alleati',
             'State of Malta — PM George Borg Olivier (La Valletta · Basi UK · Indipendenza 21 Set 1964)'
+          );
+        }
+        if (s >= 51 && (cntr === 'MM' || cntr === 'MMR' || nrm.includes('burma') || nrm.includes('birmania'))) {
+          return makeResult(
+            'BUR',
+            "Repubblica Socialista dell'Unione della Birmania (Costituzione 3 Gen / 2 Mar 1974 · U Ne Win · BUR_1974)",
+            "3 Gennaio / 2 Marzo – 31 Dicembre 1974 (Repubblica Socialista dell'Unione della Birmania): entra in vigore la Costituzione socialista monopartitica con U Ne Win Presidente e la nuova bandiera BUR_1974 con ruota dentata, spiga di riso e 14 stelle.",
+            'Neutrale',
+            'Socialist Republic of the Union of Burma · Pres. U Ne Win (3 Jan / 2 Mar 1974 · BUR_1974)'
           );
         }
         if (s >= 21 && (cntr === 'MM' || cntr === 'MMR' || nrm.includes('burma') || nrm.includes('birmania'))) {

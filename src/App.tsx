@@ -24789,7 +24789,7 @@ export default function App() {
             );
 
           // 1. Timeline, date & zero markdown
-          if (STEPS.length !== 51) return fail(`steps_len_${STEPS.length}`);
+          if (STEPS.length < 51) return fail(`steps_len_${STEPS.length}`);
           const s50 = STEPS[50];
           if (!s50 || s50.d !== 'DIC 1973') return fail(`step50_d_${s50?.d}`);
           if (STEP_YEARS[50] !== 1973.98 || STEP_CHRONOLOGICAL_DATES[50] !== '1973-12-31') {
@@ -25432,6 +25432,231 @@ export default function App() {
                 return fail(`aral_missing_islands_${sg.id}_holes_${totalHoles}`);
               }
             }
+          }
+
+          return true;
+        },
+      },
+      {
+        name: '219. Scenario Geopolitico 1974 (Step 51 · 31 DIC 1974): Partizione Cipro (Attila), Disimpegni Sinai I/Golan, Garofani POR, Terza Rep. GRE, Derg ETH, Grenada, Guinea-Bissau 100%, Bandiere 1974 & Guardrail Anti-1975',
+        run: () => {
+          const fail = (msg: string) => {
+            console.error('[Self-Test #219 FAIL]', msg);
+            return false;
+          };
+          const allFeats = [...loadedProvs, ...loadedHbs];
+          const findF = (id: string) =>
+            allFeats.find(
+              (f) =>
+                String(f.id || f.properties?.NUTS_ID || f.properties?.id || '').toUpperCase() === id.toUpperCase()
+            );
+
+          // 1. Timeline & zero raw markdown
+          if (STEPS.length !== 52) return fail(`steps_len_${STEPS.length}`);
+          const s51 = STEPS[51];
+          if (!s51 || s51.d !== 'DIC 1974') return fail(`step51_d_${s51?.d}`);
+          if (STEP_YEARS[51] !== 1974.98 || STEP_CHRONOLOGICAL_DATES[51] !== '1974-12-31') {
+            return fail(`step51_dates_${STEP_YEARS[51]}_${STEP_CHRONOLOGICAL_DATES[51]}`);
+          }
+          const s51Text = `${s51.t} ${s51.desc} ${s51.headline || ''} ${JSON.stringify(s51.theaterEvents || {})}`;
+          if (/[*`]/.test(s51Text)) return fail('step51_raw_markdown');
+
+          // 2. Sovereign flips & anti-1975 colonial holdouts
+          const grd = findF('HIST_XX_GRENADA');
+          const gnbPaigc = findF('HIST_XX_GUINEA_BISSAU_PAIGC');
+          const gnbPor = findF('HIST_XX_GUINEA_BISSAU');
+          const niue = findF('HIST_XX_NIUE');
+          const moz = findF('HIST_XX_MOZAMBIQUE_PORTUGAL');
+          const ang = findF('HIST_XX_ANGOLA_PORTUGAL');
+          if (!grd || !gnbPaigc || !gnbPor || !niue || !moz || !ang) {
+            return fail(`missing_1974_core_${!!grd}_${!!gnbPaigc}_${!!gnbPor}_${!!niue}_${!!moz}_${!!ang}`);
+          }
+          if (
+            resolveHistoricalTruth(grd, 50).o !== 'UK' ||
+            resolveHistoricalTruth(grd, 51).o !== 'GRD' ||
+            isSubjectOf('GRD', 'UK', 51) ||
+            getOwnerMeta('GRD', 51).tier !== 'sovereign'
+          ) {
+            return fail(`grd_flip_${resolveHistoricalTruth(grd, 50).o}_${resolveHistoricalTruth(grd, 51).o}`);
+          }
+          if (
+            resolveHistoricalTruth(gnbPaigc, 51).o !== 'GNB' ||
+            resolveHistoricalTruth(gnbPor, 50).o !== 'POR' ||
+            resolveHistoricalTruth(gnbPor, 51).o !== 'GNB'
+          ) {
+            return fail(`gnb_unify_${resolveHistoricalTruth(gnbPor, 50).o}_${resolveHistoricalTruth(gnbPor, 51).o}`);
+          }
+          const niue51 = resolveHistoricalTruth(niue, 51);
+          const moz51 = resolveHistoricalTruth(moz, 51);
+          const ang51 = resolveHistoricalTruth(ang, 51);
+          if (niue51.o !== 'NZL' || !/Libera Associazione|Autogoverno/i.test(`${niue51.name} ${niue51.note || ''}`)) {
+            return fail(`niue51_${niue51.o}_${niue51.name}`);
+          }
+          if (moz51.o !== 'POR' || !/Lusaka|FRELIMO|Transizione/i.test(`${moz51.name} ${moz51.note || ''}`)) {
+            return fail(`moz51_${moz51.o}_${moz51.name}`);
+          }
+          if (ang51.o !== 'POR' || !/Cessate il Fuoco|Portoghese/i.test(`${ang51.name} ${ang51.note || ''}`)) {
+            return fail(`ang51_${ang51.o}_${ang51.name}`);
+          }
+
+          // 3. ADM1 Territorial shifts: Cyprus Attila, Sinai I, Golan UNDOF, Iraq Kurdistan, Europe, Ethiopia Derg, India, Indochina
+          for (const [id, expOwner, re] of [
+            ['CY_KYRENIA', 'TUR', /Attila|Turco-Cipriota|Occupata/i],
+            ['CY_NICOSIA_N', 'TUR', /Attila|Turco-Cipriota|Morphou|Ercan/i],
+            ['CY_FAMAGUSTA_N', 'TUR', /Attila|Varosha|Karpas/i],
+            ['CY_UN_BUFFER', 'CYP', /Linea Verde|UNFICYP/i],
+            ['CY_NICOSIA_S', 'CYP', /Makarios|Nicosia Sud/i],
+            ['CY_FAMAGUSTA_S', 'CYP', /Makarios|Paralimni|Ayia Napa/i],
+            ['CY_LARNACA', 'CYP', /Makarios|95%/i],
+            ['CY_LIMASSOL', 'CYP', /Makarios|Limassol/i],
+            ['CY_PAPHOS', 'CYP', /Makarios|Paphos/i],
+            ['UK_AKROTIRI', 'UK', /Akrotiri|UK/i],
+            ['UK_DHEKELIA', 'UK', /Dhekelia|UK/i],
+            ['EGSUZ', 'EGY', /Sinai I|Evacuazione|Adabiya/i],
+            ['EGIS', 'EGY', /Sinai I|Deversoir|Entrambe/i],
+            ['EGPTS', 'EGY', /Sinai I|Sminamento/i],
+            ['EGSIN', 'ISR', /85%|UNEF II|Sinai I/i],
+            ['EGJS', 'ISR', /85%|UNEF II|Mitla|Sinai I/i],
+            ['SYR_GHT', 'SYR', /Bashan|Evacuazione|UNDOF/i],
+            ['SYR_GOL', 'ISR', /Quneitra|UNDOF|Golan/i],
+            ['IQDA', 'IRQ', /Curdo-Irachena|KDP|Amadiya/i],
+            ['IQAR', 'IRQ', /Curdo-Irachena|KDP|Rawanduz/i],
+            ['IQSU', 'IRQ', /Curdo-Irachena|KDP|Qaladiza/i],
+            ['PT170', 'POR', /Garofani|MFA|Costa Gomes/i],
+            ['EL301', 'GRE', /Terza Repubblica|Karamanlis|Metapolitefsi/i],
+            ['UKN06', 'UK', /Direct Rule|UWC|Sunningdale/i],
+            ['MT001', 'MLT', /Repubblica di Malta|Mamo|13 Dicembre/i],
+            ['ETAA', 'ETH', /Derg|Hailé Selassié|ETH_1974/i],
+            ['AOF_NER', 'NER', /Kountché|15 Aprile 1974/i],
+            ['MM_RAN', 'BUR', /Socialista|BUR_1974|Ne Win/i],
+            ['AF_KAB', 'AFG', /Aquila|AFG_1974|Daoud/i],
+            ['IN_SIK', 'IND', /Associato|35° Emendamento|Chogyal/i],
+            ['IN_RAJ', 'IND', /Pokhran|Smiling Buddha|Nucleare/i],
+            ['VN58', 'VIE', /Phước Long|Đồng Xoài|Phước Bình/i],
+            ['VNSG', 'SVN', /Saigon|Phước Bình/i],
+            ['KH12', 'CAM', /Lon Nol|Mekong|pre-Apr 1975/i],
+            ['KH1', 'GRUNK', /Khmer Rossi|80%|Mekong/i],
+          ] as const) {
+            const ft = findF(id);
+            if (!ft) return fail(`missing_51_${id}`);
+            const r = resolveHistoricalTruth(ft, 51);
+            if (r.o !== expOwner || !re.test(`${r.name} ${r.note || ''}`)) {
+              return fail(`adm1_51_${id}_got_${r.o}_${r.name}`);
+            }
+          }
+
+          // Cyprus buffer UN co-flag
+          if (getSecondaryCoFlag('CYP', 51, { fidUpper: 'CY_UN_BUFFER' })?.code !== 'UN') {
+            return fail('cy_buffer_missing_un_coflag');
+          }
+
+          // 4. Owner metadata & leaders at Step 51
+          const usa51 = getOwnerMeta('USA', 51);
+          const arg51 = getOwnerMeta('ARG', 51);
+          const por51 = getOwnerMeta('POR', 51);
+          const gre51 = getOwnerMeta('GRE', 51);
+          const eth51 = getOwnerMeta('ETH', 51);
+          const isr51 = getOwnerMeta('ISR', 51);
+          const grd51 = getOwnerMeta('GRD', 51);
+          const gnb51 = getOwnerMeta('GNB', 51);
+          if (
+            !/Gerald.*Ford/i.test(usa51.leader || '') ||
+            !/Isabelita/i.test(arg51.leader || '') ||
+            !/Costa Gomes/i.test(por51.leader || '') ||
+            !/Karamanlis/i.test(gre51.leader || '') ||
+            !/Tafari Benti/i.test(eth51.leader || '') ||
+            !/Yitzhak Rabin/i.test(isr51.leader || '') ||
+            !/Eric Gairy/i.test(grd51.leader || '') ||
+            grd51.capital !== "Saint George's" ||
+            gnb51.capital !== 'Bissau'
+          ) {
+            return fail(`leaders51_mismatch_${usa51.leader}_${eth51.leader}_${grd51.capital}_${gnb51.capital}`);
+          }
+
+          // 5. 1974 Flags, Country Profile & Anti-Anachronism Guardrails
+          const expected51: Record<string, string> = {
+            GRD: 'GRD_1974',
+            AFG: 'AFG_1974',
+            BUR: 'BUR_1974',
+            ETH: 'ETH_1974',
+            GNB: 'GNB_1973',
+            MLT: 'MLT_1964',
+            TUR: 'TUR',
+          };
+          for (const [code, f51] of Object.entries(expected51)) {
+            const meta51 = resolveHistoricalFlag(code, 51);
+            if (!meta51 || meta51.entity_id !== f51) {
+              return fail(`flag51_${code}_got_${meta51?.entity_id}_exp_${f51}`);
+            }
+            const prof = buildCountryProfile(code, 51, [], allFeats);
+            if (!prof || !prof.flagMeta || prof.flagMeta.entity_id !== f51) {
+              return fail(`insight51_${code}_${prof?.flagMeta?.entity_id}`);
+            }
+          }
+          // Step-sensitivity check in getCountryFlagSvg SVG wrappers
+          if (!getCountryFlagSvg('AFG', 51).includes('Aquila') || !getCountryFlagSvg('BUR', 51).includes('Birmania') || !getCountryFlagSvg('ETH', 51).includes('Derg') || !getCountryFlagSvg('GRD', 51).includes('Grenada')) {
+            return fail('svg_wrappers_step51');
+          }
+          if (
+            resolveHistoricalFlag('AFG', 50)?.entity_id !== 'AFG_1973' ||
+            resolveHistoricalFlag('BUR', 50)?.entity_id !== 'BUR_1948' ||
+            resolveHistoricalFlag('ETH', 50)?.entity_id !== 'ETH'
+          ) {
+            return fail('step50_flag_regression');
+          }
+
+          const anti1974_75Flags: [string, string][] = [
+            ['GRD_1974', '1974-02-06'],
+            ['GRD_1967', '1974-02-07'],
+            ['BUR_1974', '1974-01-02'],
+            ['BUR_1948', '1974-01-03'],
+            ['AFG_1974', '1974-05-08'],
+            ['AFG_1973', '1974-05-09'],
+            ['ETH_1974', '1974-09-11'],
+            ['ETH', '1974-09-12'],
+            ['ETH_1974', '1975-09-12'],
+            ['ETH_1975', '1974-12-31'],
+            ['TRNC_1984', '1974-12-31'],
+          ];
+          for (const [eid, dt] of anti1974_75Flags) {
+            if (
+              validateFlagAgainstAnachronism(
+                { entity_id: eid, validity_window: { valid_from: '1900-01-01', valid_to: '9999-12-31' }, asset: { file_name: eid } } as any,
+                dt
+              ).isValid
+            ) {
+              return fail(`anti1974_75_guard_${eid}_${dt}`);
+            }
+          }
+
+          // 6. Organizations & Aral Sea at Step 51
+          const unOrg = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'onu');
+          const cwOrg = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'commonwealth');
+          const natoOrg = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'nato');
+          const ceeOrg = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'ceca');
+          const ouaOrg = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'oua');
+          if (!unOrg || !cwOrg || !natoOrg || !ceeOrg || !ouaOrg) return fail('orgs51_missing');
+          const un51 = getOrgStateAtStep(unOrg, 51);
+          const cw51 = getOrgStateAtStep(cwOrg, 51);
+          const nato51 = getOrgStateAtStep(natoOrg, 51);
+          const cee51 = getOrgStateAtStep(ceeOrg, 51);
+          const oua51 = getOrgStateAtStep(ouaOrg, 51);
+          if (
+            !un51.statusLabel.includes('138') ||
+            !['BGD', 'GRD', 'GNB'].every((c) => un51.activeMembers.some((m) => m.code === c)) ||
+            !cw51.activeMembers.some((m) => m.code === 'GRD') ||
+            !/Malta Repubblica/i.test(cw51.statusLabel) ||
+            !/14 Ago 1974|Uscita GRE/i.test(nato51.statusLabel) ||
+            !/Consiglio Europeo|Parigi/i.test(cee51.statusLabel) ||
+            !/Lusaka|Derg/i.test(oua51.statusLabel)
+          ) {
+            return fail(`orgs51_state_${un51.statusLabel}_${cw51.statusLabel}_${nato51.statusLabel}`);
+          }
+
+          const hydro = (globalThis as any).__loadedHydrography;
+          if (hydro?.aralStages) {
+            const hits51 = hydro.aralStages.filter((sg: any) => 51 >= sg.minStepInclusive && 51 <= sg.maxStepInclusive);
+            if (hits51.length !== 1 || hits51[0].areaKm2 < 55000) return fail(`aral51_${hits51.length}`);
           }
 
           return true;

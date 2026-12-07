@@ -88,6 +88,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   48: '1971-12-31', // DIC 1971: 4 Nuovi Stati Sovrani (Bahrein `BHR_1971` 15 ago, Qatar `QAT_1971` 3 set, Emirati Arabi Uniti `ARE_1971` 2 dic senza Ras al-Khaimah `RAK_1820`, Bangladesh `BGD_1971` con mappa dorata 16 dic); Terza Guerra Indo-Pakistana (occupazioni occidentali Turtuk/Kargil, Tharparkar/Sindh, Shakargarh vs Chumb/Hussainiwala al 31 dic) & Bhutto (20 dic); Himachal Pradesh 18° Stato India (25 gen); Occupazione iraniana Abu Musa & Tunb (30 nov); Espulsione OLP da Ajloun-Jerash in Giordania (13-19 lug); Repubblica Araba d'Egitto (`EGY` dal 2 set, ancora bandiera `UAR_1958` 2 stelle); Repubblica dello Zaire (`ZAI_1971` 27 ott/21 nov); Ris. ONU 2758 (`CCP_CHI` sostituisce `CHI` 25 ott, morte Lin Biao 13 set); Golpe Idi Amin Uganda (25 gen), Memorandum Turchia (12 mar), Assad eletto Siria (mar), Sudan contro-golpe Nimeiry lug & guerra Anyanya, Hugo Banzer Bolivia (21 ago), auto-golpe Thanom Thailandia (17 nov), Lam Son 719 Laos & ~156.8k USA Vietnam Sud; Anti-1972 guardrails (NO Falco Quraysh FAR, NO Bangladesh senza mappa, NO RAK negli EAU, NO Nixon Cina, NO pace Addis Abeba, NO Okinawa JAP, NO Sri Lanka)
   49: '1972-12-31', // DIC 1972: Zero nuovi Stati sovrani indipendenti; Adesione Ras al-Khaimah agli EAU (10 feb); Restituzione USA di Okinawa al Giappone (`JP47` -> `JAP`, 15 mag); Repubblica dello Sri Lanka (`LKA_1972`, 22 mag); Repubblica Unita del Camerun (`CMR`, 20 mag/2 giu); Visita Nixon Cina & Comunicato di Shanghai (21-28 feb); SALT I & ABM Mosca (26 mag); Grundlagenvertrag RFT-RDT (21 dic); Accordo di Simla & Linea di Controllo LoC Kashmir + Riorganizzazione Nord-Est India (`Manipur`/`Tripura`/`Meghalaya`/`Mizoram`/`Arunachal Pradesh`, 21 gen); Accordo di Addis Abeba Sud Sudan Autonomo (27 feb); Offensiva di Pasqua Vietnam (`VN25_S` -> `VIE`, Linebacker II 18-29 dic, ~24.2k USA); Governo Diretto UK in Irlanda del Nord (24-30 mar); Bandiere FAR Falco di Quraysh (`EGY_1972`/`SYR_1972`/`LBY_1972`, 1° gen), Bangladesh senza mappa (`BGD_1972`, 13/17 gen), Bahrein 8 punte standardizzate (`BHR_1972`, 17 feb); Anti-1973 guardrails (NO Accordi di Parigi Vietnam, NO Bahamas/Guinea-Bissau, NO RFT/RDT all'ONU, NO Repubbliche Grecia/Afghanistan, NO golpe Pinochet Cile, NO Guerra del Kippur)
   50: '1973-12-31', // DIC 1973: Bahamas indipendenti (`BHS_1973` 10 lug), Guinea-Bissau UDI PAIGC (`GNB_1973` 24 set) vs Portogallo a Bissau/costa/Bolama, Papua Nuova Guinea autogoverno (1° dic); Abolizioni monarchiche Grecia (1° giu / Ioannidis 25 nov, mantiene `GRE_1970`) & Afghanistan (`AFG_1973` 17 lug, senza aquila 1974); Golpe Uruguay (27 giu), Ruanda (5 lug), Cile (Pinochet 11 set) & rivolta studenti Thailandia (14 ott); CEE 9 (UK/IRE/DEN 1° gen), BRD+DDR+BHS all'ONU (18 set -> 135 membri), OUA `GNB` (19 nov), OPEC `ECU` + embargo ott; Guerra del Kippur congelata (Egitto km 101/Adabiya su West Bank & Sinai `ISR` con 2 teste ponte; Siria Golan + Bashan `ISR`); Accordi di Parigi Vietnam (ritiro USA 29 mar, pelle di leopardo) & stop bombardamenti Cambogia (15 ago); India `Karnataka`/`Lakshadweep` (1° nov) & `GNQ_1973` (12 lug); Anti-1974 guardrails (NO disimpegni Sinai/Golan 1974, NO Rivoluzione Garofani POR, NO crisi Cipro lug 1974, NO dimissioni Nixon, NO Derg Etiopia, NO Grenada, NO AFG_1974)
+  51: '1974-12-31', // DIC 1974: Grenada indipendente (`GRD_1974` 7 feb), Guinea-Bissau riconosciuta da Lisbona ed unificata 100% (`GNB_1973` 10 set/ott), Niue autogoverno con NZL (19 ott); Rivoluzione dei Garofani in Portogallo (25 apr) & Governo di Transizione FRELIMO in Mozambico (20 set); Fine Giunta & Terza Repubblica Ellenica in Grecia (lug/8 dic, mantiene `GRE_1970`); Fine Impero d'Etiopia & Derg (12 set, bandiera transitoria senza corona `ETH_1974`); Bandiera socialista Birmania (`BUR_1974` 3 gen) & Aquila Repubblica dell'Afghanistan (`AFG_1974` 9 mag); Invasione turca e partizione di Cipro (`TUR` + Amm. Autonoma Turco-Cipriota `CYP_TCA` su Kyrenia, Nicosia N, Famagosta N · Linea Verde UNFICYP); Disimpegno Sinai I (evacuazione IDF Suez ovest `EGIS`/`EGSUZ` & UNEF II) & Golan (`SYR_GHT` Bashan & Quneitra UNDOF); Guerra curdo-irachena, Assam/Pokhran Smiling Buddha & Sikkim Stato Associato (4 set); Offensiva NVA/GRP su Phước Long; Dimissioni Nixon -> Gerald Ford (9 ago), Isabelita Perón (1° lug), Niger Kountché (15 apr), Malta Repubblica (13 dic); Anti-1975 guardrails (NO caduta Phnom Penh/Saigon apr 1975, NO indip. Mozambico/Angola/Capo Verde/PNG/Comore/Suriname 1975)
 };
 
 /**
@@ -1063,7 +1064,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     common_name: "Impero d'Etiopia",
     historical_name: "Impero d'Etiopia (Negus Hailé Selassié I)",
     valid_from: '1897-10-06',
-    valid_to: '1974-09-12',
+    valid_to: '1974-09-11',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Ethiopia_(1897–1974).svg',
@@ -7403,6 +7404,67 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     historical_rationale: "Adottata il 12 luglio 1973 sotto il regime di Francisco Macías Nguema (PUNT): sostituisce lo stemma dell'indipendenza del 1968 con l'emblema di regime raffigurante l'ascia, il gallo e gli strumenti agricoli con il motto «Trabajo, Unidad, Paz, Justicia» fino al rovesciamento del 1979.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/gq-1973.html',
   },
+  // BANDIERE UFFICIALI 1974 (Grenada, Afghanistan Daoud Khan, Birmania Socialista, Etiopia Derg)
+  {
+    entity_id: 'GRD_1974',
+    match_codes: ['GRD', 'GD', 'GRENADA', 'GRD_1974'],
+    common_name: 'Grenada (Indipendenza 7 Febbraio 1974)',
+    historical_name: 'Grenada (Commonwealth Realm · PM Eric Gairy · Dal 7 Febbraio 1974)',
+    valid_from: '1974-02-07',
+    valid_to: '2026-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Grenada.svg',
+    wikidata_item_id: 'Q769',
+    license: 'Public Domain',
+    historical_rationale: "Adottata all'indipendenza dal Regno Unito il 7 febbraio 1974 (3:5): cornice rossa (#CE1126) con sei stelle gialle (#FCD116) per le sei parrocchie, campo interno diviso diagonalmente in giallo e verde (#007A5E) con disco rosso centrale caricato di una settima stella (Saint George) e noce moscata sul triangolo verde sinistro.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gd.html',
+  },
+  {
+    entity_id: 'AFG_1974',
+    match_codes: ['AFG', 'AF', 'AFGHANISTAN', 'REPUBLIC_OF_AFGHANISTAN', 'AFG_1974'],
+    common_name: 'Repubblica dell’Afghanistan (Aquila Daoud Khan 1974–1978)',
+    historical_name: 'Da Afghānistān Jamhūriyat (Bandiera Orizzontale Repubblicana · 9 Mag 1974 – 27 Apr 1978)',
+    valid_from: '1974-05-09',
+    valid_to: '1978-04-27',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Afghanistan_(1974–1978).svg',
+    wikidata_item_id: 'Q1145764',
+    license: 'Public Domain',
+    historical_rationale: "Adottata ufficialmente il 9 maggio 1974 dalla Repubblica dell'Afghanistan di Mohammed Daoud Khan (2:3): tricolore orizzontale nero (1/4), rosso (1/4) e verde (1/2) caricato nel cantone dall'emblema dorato dell'aquila repubblicana con spighe di grano, raggi solari e data 26 Saratan 1352.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/af-1974.html',
+  },
+  {
+    entity_id: 'BUR_1974',
+    match_codes: ['BUR', 'MM', 'MMR', 'BURMA', 'BIRMANIA', 'MYANMAR', 'BUR_1974'],
+    common_name: 'Repubblica Socialista dell’Unione della Birmania (1974–2010)',
+    historical_name: 'Pyidaungzu Socialist Thamada Myanma Naingngandaw (3 Gennaio 1974 – 20 Ottobre 2010)',
+    valid_from: '1974-01-03',
+    valid_to: '2010-10-20',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Myanmar_(1974–2010).svg',
+    wikidata_item_id: 'Q836',
+    license: 'Public Domain',
+    historical_rationale: "Adottata il 3 gennaio 1974 con la Costituzione socialista di U Ne Win (5:9): campo rosso (#DA251D) con cantone blu scuro (#002B7F) raffigurante una ruota dentata bianca sovrapposta a una spiga di riso e circondata da 14 stelle bianche a cinque punte (i 14 Stati e Divisioni).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/mm-1974.html',
+  },
+  {
+    entity_id: 'ETH_1974',
+    match_codes: ['ETH', 'ET', 'ETHIOPIA', 'ETIOPIA', 'ETH_1974'],
+    common_name: 'Etiopia (Giunta Militare del Derg 1974–1975)',
+    historical_name: 'Etiopia Post-Imperiale — Leone di Giuda Senza Corona con Punta di Lancia (12 Set 1974 – 11 Set 1975)',
+    valid_from: '1974-09-12',
+    valid_to: '1975-09-11',
+    flag_status: 'official',
+    flag_category: 'transitional',
+    file_name: 'Flag_of_Ethiopia_(1974–1975).svg',
+    wikidata_item_id: 'Q207521',
+    license: 'Public Domain',
+    historical_rationale: "Versione transitoria adottata dal Derg dopo la deposizione di Hailé Selassié I il 12 settembre 1974 (2:3): conserva il tricolore verde-giallo-rosso ma rimuove la corona imperiale dalla testa del Leone di Giuda e sostituisce la croce sull'asta con una punta di lancia fino al 12 settembre 1975.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/et-derg.html',
+  },
 ];
 
 /**
@@ -9065,6 +9127,31 @@ export function validateFlagAgainstAnachronism(
   }
   if (metadata.entity_id === 'BHS_1964' && targetDate >= '1973-07-10') {
     return { isValid: false, reason: 'Bahamas 1964 colonial Blue Ensign ended at independence on July 10, 1973' };
+  }
+  // Guardrail 45: Transizioni Vessillologiche 1974 & Anti-1975/1984 (GRD_1974, BUR_1974, AFG_1974, ETH_1974, NO TRNC 1984 / ETH 1975)
+  if (metadata.entity_id === 'GRD_1967' && targetDate >= '1974-02-07') {
+    return { isValid: false, reason: 'Associated State of Grenada nutmeg flag ended upon independence on February 7, 1974' };
+  }
+  if (metadata.entity_id === 'GRD_1974' && targetDate < '1974-02-07') {
+    return { isValid: false, reason: 'Anti-1974 Guardrail: Sovereign Grenada 1974 flag took effect only on February 7, 1974' };
+  }
+  if (metadata.entity_id === 'BUR_1948' && targetDate >= '1974-01-03') {
+    return { isValid: false, reason: 'Union of Burma 1948 star-canton flag was replaced on January 3, 1974 by the Socialist Republic flag (BUR_1974)' };
+  }
+  if (metadata.entity_id === 'BUR_1974' && (targetDate < '1974-01-03' || targetDate >= '2010-10-21')) {
+    return { isValid: false, reason: 'Anti-1974 Guardrail: Socialist Republic of Burma cogwheel-rice-14-star flag took effect on January 3, 1974' };
+  }
+  if (metadata.entity_id === 'ETH' && targetDate >= '1974-09-12') {
+    return { isValid: false, reason: 'Imperial Ethiopia crowned Lion of Judah flag ended with the Derg deposition of Haile Selassie on September 12, 1974' };
+  }
+  if (metadata.entity_id === 'ETH_1974' && (targetDate < '1974-09-12' || targetDate >= '1975-09-12')) {
+    return { isValid: false, reason: 'Derg transitional Ethiopia crownless-lion spear flag applies strictly September 12, 1974 – September 11, 1975' };
+  }
+  if (metadata.entity_id === 'ETH_1975' && targetDate < '1975-09-12') {
+    return { isValid: false, reason: 'Anti-1975 Guardrail: Ethiopia lionless flag (1975–1987) took effect only on September 12, 1975' };
+  }
+  if (metadata.entity_id === 'TRNC_1984' && targetDate < '1984-03-07') {
+    return { isValid: false, reason: 'Anti-1984 Guardrail: Modern white TRNC flag was adopted only on March 7, 1984 (Turkish flag applies in occupied Northern Cyprus in 1974)' };
   }
   // Guardrail 39: Brasile 21 -> 22 stelle (21 Apr 1960 · Guanabara/Brasília) -> 23 stelle (28 Mag 1968 · Lei 5.443 Acre)
   if (metadata.entity_id === 'BRA_1889' && targetDate >= '1960-04-21') {

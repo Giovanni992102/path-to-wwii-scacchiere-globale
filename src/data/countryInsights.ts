@@ -294,6 +294,22 @@ const AUTONOMOUS_DISPLAY_ALIASES: Record<string, { sovereign: string; title: str
     sovereign: 'AFG',
     title: 'Repubblica dell’Afghanistan — Tricolore Repubblicano Transitorio Senza Corona (17 Lug 1973 – 8 Mag 1974)',
   },
+  AFG_1974: {
+    sovereign: 'AFG',
+    title: 'Repubblica dell’Afghanistan — Bandiera Orizzontale con l’Aquila Repubblicana di Daoud Khan (9 Mag 1974 – 1978)',
+  },
+  BUR_1974: {
+    sovereign: 'BUR',
+    title: 'Repubblica Socialista dell’Unione della Birmania — Ruota Dentata, Spiga di Riso & 14 Stelle (3 Gen 1974 – 2010)',
+  },
+  ETH_1974: {
+    sovereign: 'ETH',
+    title: 'Etiopia (Derg Militare Socialista) — Leone Senza Corona con Punta di Lancia (12 Set 1974 – Set 1975)',
+  },
+  GRD_1974: {
+    sovereign: 'GRD',
+    title: 'Grenada — Bandiera Sovrana alla Noce Moscata e 7 Stelle (Indipendenza 7 Febbraio 1974+)',
+  },
   GNQ_1973: {
     sovereign: 'GNQ',
     title: 'Repubblica della Guinea Equatoriale — Stemma PUNT di Francisco Macías Nguema (12 Lug 1973 – 1979)',

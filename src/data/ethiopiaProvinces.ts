@@ -646,7 +646,16 @@ export function resolveEthiopiaProvince(ft: any, s: number): ResolvedTerritory |
     );
   }
 
-  // Steps 29+ (1952–1973): Federazione Etiopia–Eritrea (1952–1962), Annessione Nov 1962, Era OUA (1963+) & Tardo Impero Pre-Derg (1973)
+  // Steps 29+ (1952–1974): Federazione (1952–1962), Annessione Nov 1962, Era OUA (1963+), Tardo Impero (1973) & Derg (1974)
+  if (s >= 51) {
+    return makeResult(
+      'ETH',
+      `Etiopia (Giunta Militare del Derg) — ${meta.labelIt}`,
+      `Etiopia — Rivoluzione del Derg (${meta.labelIt} · 12 Settembre – 31 Dicembre 1974): il 12 settembre 1974 il Comitato Militare Coordinatore (Derg) depone l'Imperatore Hailé Selassié I abolendo la monarchia salomonica e avviando la trasformazione socialista (Gen. Aman Andom fino al «Sabato di Sangue» del 23 novembre, poi Brig. Gen. Tafari Benti e Magg. Mengistu Haile Mariam; bandiera ETH_1974 privata della corona imperiale).`,
+      'Neutrale',
+      `Etiopia (Derg Militare Socialista · Tafari Benti / Mengistu · Dal 12 Set 1974) — ${meta.labelIt}`
+    );
+  }
   if (s >= 50) {
     return makeResult(
       'ETH',

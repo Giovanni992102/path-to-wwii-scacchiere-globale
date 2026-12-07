@@ -7218,6 +7218,28 @@ export function resolveUKProvince(
 
   if (!meta) return null;
 
+  if (s >= 51 && meta.country === 'Northern Ireland') {
+    const isDerry = meta.nuts === 'UKN0A';
+    const isBelfast = meta.nuts === 'UKN06';
+    const niName = isDerry
+      ? `${meta.name} (Derry — Crollo Sunningdale Mag 1974 & Ritorno al Direct Rule UK)`
+      : isBelfast
+      ? `${meta.name} (Irlanda del Nord — Sciopero Lealista UWC 28 Mag & Direct Rule UK 1974)`
+      : `${meta.name} (Irlanda del Nord — Governo Diretto da Westminster · Post-Sunningdale 1974)`;
+    const niNote = isDerry
+      ? "28 Maggio – 31 Dicembre 1974 (Derry / Londonderry — Ritorno al Direct Rule): dopo la caduta dell'Esecutivo condiviso di Stormont il 28 maggio 1974 sotto lo sciopero generale lealista dell'Ulster Workers' Council (UWC), Londra reintroduce il Governo Diretto e mantiene l'Operazione Banner."
+      : isBelfast
+      ? "28 Maggio – 31 Dicembre 1974 (Belfast — Fine Accordo di Sunningdale & Direct Rule): lo sciopero generale lealista dell'Ulster Workers' Council (15–28 mag 1974) costringe alle dimissioni Brian Faulkner facendo crollare l'Esecutivo di condivisione del potere; il governo laburista di Harold Wilson reintroduce il Governo Diretto da Westminster (Segretario Merlyn Rees)."
+      : "28 Maggio – 31 Dicembre 1974 (Irlanda del Nord — Reintroduzione Direct Rule UK): dopo il fallimento dell'Accordo di Sunningdale (28 mag 1974), tutta l'Irlanda del Nord torna sotto Governo Diretto britannico da Londra (Merlyn Rees, governo Wilson).";
+    return makeResult(
+      'UK',
+      niName,
+      niNote,
+      'Alleati',
+      'United Kingdom — Northern Ireland (Direct Rule Reintroduced 28 May 1974 · PM Harold Wilson)'
+    );
+  }
+
   if (s >= 50 && meta.country === 'Northern Ireland') {
     const isDerry = meta.nuts === 'UKN0A';
     const isBelfast = meta.nuts === 'UKN06';

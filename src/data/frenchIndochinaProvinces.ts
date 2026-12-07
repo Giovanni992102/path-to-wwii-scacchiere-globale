@@ -4835,6 +4835,28 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
     const isLaos = meta?.cntrCode === 'LA' || rawId.startsWith('LA') || cleanId.startsWith('LA');
 
     if (isCambodia) {
+      if (s >= 51) {
+        const upCam = cleanId.toUpperCase();
+        const CAM_1974_ENCLAVES = new Set(['KH12', 'KH8', 'KH2', 'KH3', 'KH18']);
+        const isCamEnclave = CAM_1974_ENCLAVES.has(upCam);
+        if (!isCamEnclave) {
+          return makeResult(
+            'GRUNK',
+            `${getIndochinaLocalName(meta, 'Cambodge')} (Zone Liberate Khmer Rossi / GRUNK · >80% Territorio & Assedio Mekong, Dic 1974)`,
+            `31 Dicembre 1974 (${meta ? meta.name : upCam} — Controllo Khmer Rossi / GRUNK): i Khmer Rossi controllano oltre l'80% del territorio cambogiano e minano le rotte fluviali sul Mekong verso Phnom Penh, stringendo la Repubblica Khmer fino alla vigilia della campagna finale del 1975.`,
+            'Comintern',
+            `GRUNK / Khmer Rossi — >80% Territorio Cambogiano (${meta ? meta.name : upCam} · Dic 1974)`
+          );
+        }
+        const camRepName = getIndochinaLocalName(meta, 'Cambodge').replace(/^Capitale Royale de /i, 'Capitale de ');
+        return makeResult(
+          'CAM',
+          `${camRepName} (Repubblica Khmer — Enclave Assediata & Blocco Fluviale Mekong 1974 · Pre-Apr 1975)`,
+          `31 Dicembre 1974 (Repubblica Khmer — Enclave Urbana Rifornita per Via Aerea): tagliate le vie d'accesso fluviali sul Mekong dai Khmer Rossi (>80% del Paese in mano ribelle), la Repubblica Khmer del Maresciallo Lon Nol sopravvive ancora a Phnom Penh, Battambang e pochi capisaldi grazie al ponte aereo USA (fino al 17 aprile 1975).`,
+          'Alleati',
+          `République khmère — Pres. Mar. Lon Nol (${meta ? meta.name : upCam} · Assedio & Blocco Mekong Dic 1974 · CAM_1970)`
+        );
+      }
       if (s >= 50) {
         const upCam = cleanId.toUpperCase();
         // Al 31 Dic 1973 (post-stop bombardamenti USA 15 ago 1973), i Khmer Rossi/GRUNK controllano ~75-80% delle campagne cambogiane;
@@ -5839,6 +5861,47 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
             'Việt Nam Dân chủ Cộng hòa (Vietnam del Nord — Pres. Hồ Chí Minh · PM Phạm Văn Đồng · Nuova Bandiera 30 Nov 1955)'
           );
         }
+      if (s >= 51) {
+          const isHue = upRaw === 'VN26' || upClean === 'VN26';
+          const isSaigon = upRaw === 'VNSG' || upClean === 'VNSG';
+          const isKonTum = upRaw === 'VN28' || upClean === 'VN28';
+          const isBinhDinh = upRaw === 'VN31' || upClean === 'VN31';
+          const isBinhPhuoc = upRaw === 'VN58' || upClean === 'VN58';
+          if (isBinhPhuoc) {
+            return makeResult(
+              'VIE',
+              'Bình Phước / Lộc Ninh & Offensiva su Phước Long (Đồng Xoài 26 Dic · Assedio Phước Bình Dic 1974)',
+              "13 – 31 Dicembre 1974 (Campagna di Phước Long — NVA & Viet Cong vs ARVN): il 13 dicembre l'esercito nordvietnamita (NVA) e il Viet Cong lanciano l'offensiva nella provincia di Phước Long / Bình Phước partendo da Lộc Ninh; espugnano Đồng Xoài il 26 dicembre e stringono d'assedio il capoluogo Phước Bình (che cadrà il 6 gennaio 1975 confermando l'inazione militare statunitense).",
+              'Comintern',
+              'NVA / GRP — Campagna di Phước Long (Đồng Xoài 26 Dic · Assedio Phước Bình · Dic 1974)'
+            );
+          }
+          if (isSaigon) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Saigon — Crisi dell'ARVN & Assedio NVA di Phước Long Dic 1974 · Pre-Apr 1975)`,
+              "31 Dicembre 1974 (Vietnam del Sud · Saigon — Repubblica del Vietnam ancora in piedi prima del 1975): priva di supporto aereo e terrestre americano e con aiuti dimezzati dopo le dimissioni di Nixon, la Repubblica del Vietnam di Nguyễn Văn Thiệu conserva Saigon e i centri principali mentre l'offensiva NVA stringe d'assedio Phước Bình.",
+              'Alleati',
+              'Việt Nam Cộng hòa (Saigon · Pres. Nguyễn Văn Thiệu · Vigilia Caduta Phước Bình · Dic 1974)'
+            );
+          }
+          if (isKonTum || isBinhDinh || isHue) {
+            return makeResult(
+              'SVN',
+              `${getIndochinaLocalName(meta, rawId)} (Repubblica del Vietnam — Fronte Assediato sugli Altopiani & Costa · Dic 1974)`,
+              "31 Dicembre 1974 (Repubblica del Vietnam): l'ARVN difende i capoluoghi provinciali contro le divisioni NVA/GRP consolidate negli Altopiani Centrali e lungo la costa, senza alcuna reazione militare USA nonostante l'offensiva di Phước Long.",
+              'Alleati',
+              'Việt Nam Cộng hòa (RVN — Fronte Pelle di Leopardo & Pressione NVA Dic 1974)'
+            );
+          }
+          return makeResult(
+            'SVN',
+            `${getIndochinaLocalName(meta, rawId)} (Repubblica del Vietnam — Capoluoghi & Delta sotto Pressione GRP/NVA · Dic 1974)`,
+            "31 Dicembre 1974 (Repubblica del Vietnam): Saigon controlla ancora le principali città, la fascia costiera e gran parte del Delta (inclusa Phước Bình assediata fino al 6 gen 1975) nel mosaico a pelle di leopardo contro il GRP/NVA.",
+            'Alleati',
+            'Việt Nam Cộng hòa (RVN — Pres. Nguyễn Văn Thiệu · Dic 1974)'
+          );
+      }
       if (s >= 50) {
           const isHue = upRaw === 'VN26' || upClean === 'VN26';
           const isSaigon = upRaw === 'VNSG' || upClean === 'VNSG';

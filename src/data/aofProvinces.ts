@@ -658,6 +658,9 @@ for (const item of new Set(Object.values(AOF_PROVINCES_META))) {
       : origFac(s);
   const histBase = item.historicalName || item.historicalToponym || item.name;
   item.getHistoricalName = (s: number) => {
+    if (s >= 51 && item.id === 'AOF_NER') {
+      return 'Repubblica del Niger (Golpe Militare Ten. Col. Seyni Kountché · 15 Aprile 1974)';
+    }
     if (s >= 49 && item.id === 'AOF_BJ') {
       return 'Repubblica del Dahomey (Colpo di Stato Militare Magg. Mathieu Kérékou · 26 Ottobre 1972)';
     }
@@ -693,6 +696,9 @@ for (const item of new Set(Object.values(AOF_PROVINCES_META))) {
       : origHist(s);
   };
   item.getAdminTitle = (s: number) => {
+    if (s >= 51 && item.id === 'AOF_NER') {
+      return 'République du Niger — Conseil Militaire Suprême (Ten. Col. Seyni Kountché · 15 Apr 1974)';
+    }
     if (s >= 49 && item.id === 'AOF_BJ') {
       return 'République du Dahomey — Presidente Magg. Mathieu Kérékou (Governo Militare Rivoluzionario · 26 Ott 1972)';
     }
@@ -728,6 +734,9 @@ for (const item of new Set(Object.values(AOF_PROVINCES_META))) {
       : origAdmin(s);
   };
   item.getNote = (s: number) => {
+    if (s >= 51 && item.id === 'AOF_NER') {
+      return "15 Aprile – 31 Dicembre 1974 (Repubblica del Niger — Golpe di Seyni Kountché): il 15 aprile 1974 il Ten. Col. Seyni Kountché depone con un colpo di Stato militare il Presidente Hamani Diori (al potere dal 1960) durante la gravissima siccità del Sahel, instaurando il Consiglio Militare Supremo a Niamey.";
+    }
     if (s >= 49 && item.id === 'AOF_BJ') {
       return "26 Ottobre – 31 Dicembre 1972 (Repubblica del Dahomey — Golpe di Mathieu Kérékou): il 26 ottobre 1972 il Maggiore Mathieu Kérékou guida un colpo di Stato militare a Cotonou rovesciando il Consiglio Presidenziale civile di Justin Ahomadégbé e instaurando un governo militare nazionalista (il Paese assumerà il nome Benin solo nel 1975).";
     }

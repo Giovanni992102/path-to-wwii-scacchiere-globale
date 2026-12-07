@@ -1547,6 +1547,15 @@ export function resolveAfghanistanProvince(
   }
 
   const formatAfghanistan = (item: AfghanistanProvinceInfo): ResolvedTerritory => {
+    if (s >= 51) {
+      return makeResult(
+        item.getSovereign(s, ctx),
+        `${item.name} (${item.capital}) — Repubblica dell'Afghanistan (Aquila Daoud Khan · 9 Mag 1974)`,
+        `${item.name} (${item.modernName}) · 9 Maggio – 31 Dicembre 1974 (Repubblica dell'Afghanistan — Mohammed Daoud Khan): consolidato il regime repubblicano, il 9 maggio 1974 viene adottata la nuova bandiera orizzontale nero-rosso-verde con l'emblema dorato dell'aquila repubblicana (AFG_1974).`,
+        item.getFaction(s, ctx),
+        `Da Afghānistān Jamhūriyat — Pres. & PM Mohammed Daoud Khan (${item.capital} · AFG_1974)`
+      );
+    }
     if (s >= 50) {
       return makeResult(
         item.getSovereign(s, ctx),
