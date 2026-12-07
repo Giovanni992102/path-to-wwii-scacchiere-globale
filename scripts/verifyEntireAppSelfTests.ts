@@ -51,6 +51,9 @@ async function verifyAll() {
   const pipeline = processHistoricalCartographyPipeline(provs, hbs, [], true);
   const loadedProvs = pipeline.provFeatures;
   const loadedHbs = pipeline.hbFeatures;
+  (globalThis as any).__loadedHydrography = JSON.parse(
+    fs.readFileSync('public/data/historical_hydrography.json', 'utf-8')
+  );
 
   const appSrc = fs.readFileSync('src/App.tsx', 'utf-8');
   const startIdx = appSrc.indexOf('const tests = [');

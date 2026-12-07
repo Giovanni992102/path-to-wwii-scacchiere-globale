@@ -25366,6 +25366,77 @@ export default function App() {
           return true;
         },
       },
+      {
+        name: "218. Mare d'Aral (1936–1973 · Steps 0..50): Batimetria Progressiva 66.171->55.968 km², Isole Vozroždenija/Barsakelmes/Kokaral, Aralsk/Muynak & Anti-Anacronismo 2020",
+        run: () => {
+          const fail = (msg: string) => {
+            console.error('[Self-Test #218 FAIL]', msg);
+            return false;
+          };
+
+          // Aralsk & Muynak cities + Karakalpakstan 1972-73 Aral note
+          const cAralsk = HISTORICAL_CITIES.find((c) => c.id === 'aralsk');
+          const cMuynak = HISTORICAL_CITIES.find((c) => c.id === 'muynak');
+          if (
+            !cAralsk ||
+            !cMuynak ||
+            getCityOwner(cAralsk, 0) !== 'SOV' ||
+            getCityOwner(cAralsk, 50) !== 'SOV' ||
+            getCityOwner(cMuynak, 0) !== 'SOV' ||
+            getCityOwner(cMuynak, 50) !== 'SOV'
+          ) {
+            return fail('aral_cities_missing_or_wrong_owner');
+          }
+
+          const karaFt = (loadedProvs || []).find((f: any) => f.id === 'SOV_ADM1_UZB_149_Republic_of_Karakalpakstan');
+          if (karaFt) {
+            const k50 = resolveHistoricalTruth(karaFt, 50);
+            if (k50.o !== 'SOV' || !/Muynak/i.test(k50.name) || !/50,2 m/i.test(k50.note || '')) {
+              return fail(`karakalpakstan_s50_aral_${k50.name}`);
+            }
+          }
+
+          const hydro = (globalThis as any).__loadedHydrography;
+          if (hydro) {
+            const stages = hydro.aralStages;
+            if (!Array.isArray(stages) || stages.length !== 6) {
+              return fail(`aral_stages_count_${stages?.length}`);
+            }
+
+            // Every single step 0..50 must match exactly one stage (never collapsing to 5,351 km² post-2000 puddles!)
+            for (let st = 0; st <= 50; st++) {
+              const hits = stages.filter((sg: any) => st >= sg.minStepInclusive && st <= sg.maxStepInclusive);
+              if (hits.length !== 1) {
+                return fail(`aral_stage_coverage_s${st}_hits_${hits.length}`);
+              }
+              if (hits[0].areaKm2 < 55000 || hits[0].areaKm2 > 69000) {
+                return fail(`aral_stage_area_s${st}_${hits[0].areaKm2}`);
+              }
+            }
+
+            // Monotonic hydrological shrinkage 1960 -> 1973
+            for (let i = 1; i < stages.length; i++) {
+              if (
+                stages[i].areaKm2 >= stages[i - 1].areaKm2 ||
+                stages[i].levelMeters >= stages[i - 1].levelMeters
+              ) {
+                return fail(`aral_non_monotonic_stage_${i}`);
+              }
+            }
+
+            // Stage 0 (1936-1960) and Stage 5 (1972-1973) must include interior island holes (Kokaral, Barsakelmes, Vozrozhdeniya)
+            for (const sg of [stages[0], stages[stages.length - 1]]) {
+              const polys = sg.geometry?.type === 'MultiPolygon' ? sg.geometry.coordinates : [sg.geometry?.coordinates];
+              const totalHoles = polys.reduce((acc: number, poly: any) => acc + Math.max(0, (poly?.length || 1) - 1), 0);
+              if (totalHoles < 3) {
+                return fail(`aral_missing_islands_${sg.id}_holes_${totalHoles}`);
+              }
+            }
+          }
+
+          return true;
+        },
+      },
 
     ];
 

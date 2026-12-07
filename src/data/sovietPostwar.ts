@@ -905,6 +905,13 @@ export function getSovietPostwarData(
         note: "22–30 Maggio – 31 Dicembre 1972 (Mosca — Cremlino): il Segretario Generale Leonid Brežnev e il Presidente USA Richard Nixon firmano il 26 maggio 1972 al Cremlino lo storico Trattato SALT I di limitazione degli armamenti strategici offensivi e il Trattato ABM sui sistemi anti-missile balistico, coronando la prima grande distensione nucleare bipolare.",
       };
     }
+    if (pid === 'SOV_ADM1_UZB_149_Republic_of_Karakalpakstan') {
+      return {
+        adminTitle: "Sovet Ministrov Karakalpakskoj ASSR — RSS Uzbeka (URSS · Basso Amu Darya & Aral)",
+        historicalName: "Nukus & Muynak (RSSA del Karakalpakstan — Arretramento Mare d'Aral ~50,2 m, 1972–73)",
+        note: "1972–1973 (RSSA del Karakalpakstan — Delta dell'Amu Darya): le massicce derivazioni irrigue per la cotonicoltura centroasiatica (incluso il Canale del Karakum) abbassano il Mare d'Aral a circa +50,2 m s.l.m. (-3,2 m dal 1960; ~56.000 km²), lasciando il porto peschereccio di Muynak progressivamente separato dalle acque aperte e ampliando l'isola di Vozroždenija.",
+      };
+    }
     if (pid === 'SOV_ADM1_RUS_78_Primorsky_Krai') {
       return {
         adminTitle: "Primorskij Kraiispolkom — RSFSR (URSS · Decreto De-Sinicizzazione Toponimi 26 Dic 1972)",

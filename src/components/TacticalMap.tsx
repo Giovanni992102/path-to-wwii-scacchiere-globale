@@ -189,6 +189,8 @@ export const HISTORICAL_CITIES: HistoricalCity[] = [
   { id: 'vichy', name: 'Vichy', coords: [3.42, 46.12], isCapital: (s: number) => s >= 6 && s < 15, ownerKey: 'VIC', owners: { default: 'FRA', step6: 'VIC', step11: 'GER', step15: 'FRA' }, historicalNames: { default: 'Vichy (Station thermale — France)', step6: 'Vichy (Capitale de l\'État Français — Pétain)', step11: 'Vichy (Occupazione Wehrmacht — Op. Anton)', step15: 'Vichy (Liberata — Fine de facto del Regime di Vichy, Agosto 1944)' } },
   { id: 'moscow', name: 'Москва - Moskva', coords: [37.61, 55.75], isCapital: true, ownerKey: 'SOV', historicalNames: { default: 'Москва - Moskva (Capitale dell\'URSS — Cremlino)', step9: 'Москва - Moskva (Stato d\'Assedio / Controffensiva Invernale dell\'Armata Rossa)', step12: 'Москва - Moskva (Capitale dell\'URSS / Sede della Stavka — Ordine di Controffensiva Generale)', step18: 'Москва - Moskva (Capitale dell\'Unione Sovietica — Potenza Vincitrice)', step29: 'Москва - Moskva (Capitale dell\'URSS — Iosif Stalin ancora alla guida · XIX Congresso PCUS Ott 1952)', step30: 'Москва - Moskva (URSS — Post-Stalin †5 Mar 1953 · Direzione Malenkov–Chruščëv & Caduta di Berija)', step33: 'Москва - Moskva (Capitale URSS · XX Congresso PCUS 25 Feb · Scioglimento Cominform 17 Apr · 15 Repubbliche 16 Lug 1956)', step41: 'Москва - Moskva (Capitale URSS · Destituzione Chruščëv 14 Ott 1964 -> Leonid Brežnev & Aleksej Kosygin)', step49: 'Москва - Moskva (Capitale URSS — Vertice Brežnev–Nixon & Trattati SALT I / ABM, 26 Mag 1972)' } },
   { id: 'leningrad', name: 'Ленинград - Leningrad', coords: [30.33, 59.93], isCapital: false, ownerKey: 'SOV', historicalNames: { default: 'Ленинград - Leningrad (Polo Navale Baltico — URSS)', step9: 'Ленинград - Leningrad (Città Assediata / Strada della Vita sul Lago Ladoga)', step12: 'Ленинград - Leningrad (Blocco Terrestre Infranto — Operazione Iskra & Corridoio della Vittoria)', step18: 'Ленинград - Leningrad (Città Eroe — Ricostruzione Postbellica URSS)' } },
+  { id: 'aralsk', name: 'Аральск - Aralsk', coords: [61.67, 46.80], isCapital: false, ownerKey: 'SOV', historicalNames: { default: "Аральск - Aralsk (Porto Settentrionale sul Mare d'Aral — RSS Kazaka)", step21: "Аральск - Aralsk (Base Logistica d'Aral & Rifornimento Isola Vozroždenija / Aralsk-7, 1948+)", step38: "Аральск - Aralsk (Porto Pesco-Marittimo sul Piccolo Aral · Inizio Ritiro Idrico Post-1960)", step47: "Аральск - Aralsk (Banchine in Abbassamento · Quota Aral +50,8 m s.l.m., 1970–1971)", step50: "Аральск - Aralsk (Porto dell'Aral Settentrionale · Riduzione Flotta Peschereccia a Quota +50,2 m, Dic 1973)" } },
+  { id: 'muynak', name: 'Муйнак - Muynak', coords: [59.03, 43.77], isCapital: false, ownerKey: 'SOV', historicalNames: { default: "Муйнак - Muynak (Porto Peschereccio sul Delta dell'Amu Darya — RSSA Karakalpakstan)", step38: "Муйнак - Muynak (Conservificio & Flotta dell'Aral · Prime Secche dalle Derivazioni del Karakum)", step47: "Муйнак - Muynak (Baia Meridionale in Ritiro · Canale Dragato verso il Mare d'Aral, 1970–1971)", step50: "Муйнак - Muynak (Costa in Arretramento dal Porto · Avvio della Crisi Ittica ed Ecologica d'Aral, Dic 1973)" } },
   { id: 'tokyo', name: '東京 - Tokyo', coords: [139.69, 35.68], isCapital: true, ownerKey: 'JAP', historicalNames: { default: '東京 - Tokyo (Dai Nippon Teikoku)', step9: '東京 - Tokyo (Dichiarazione di Guerra USA & UK — Grande Asia Orientale)', step18: '東京 - Tokyo (Occupazione Alleata SCAP — Firma della Resa su USS Missouri, 2 Settembre 1945)', step19: '東京 - Tokyo (Nihon-koku — Costituzione del 1947 & Comando Supremo SCAP)', step27: '東京 - Tokyo (Occupazione SCAP — Gen. Matthew Ridgway · Nessun Trattato di San Francisco fino a Set 1951)', step28: '東京 - Tokyo (Firma Trattato di San Francisco 8 Set 1951 — Ancora Sotto Occupazione Alleata SCAP fino al 28 Apr 1952)', step29: '東京 - Tokyo (Giappone Pienamente Sovrano — Fine Occupazione SCAP & Entrata in Vigore Trattato di San Francisco 28 Apr 1952)', step30: '東京 - Tokyo (Giappone Sovrano — Governo Yoshida · Restituzione delle Isole Amami il 25 Dic 1953)' } },
   { id: 'washington', name: 'Washington', coords: [-77.03, 38.9], isCapital: true, ownerKey: 'USA', historicalNames: { default: 'Washington, D.C. (United States of America)', step9: 'Washington, D.C. (Discorso dell\'Infamia / Arsenal of Democracy)', step19: 'Washington, D.C. (Presidenza Truman — Dottrina Truman & Piano Marshall, 1947)', step22: 'Washington, D.C. (Vittoria Elettorale Truman 2 Nov 1948 & Vigilia Patto Atlantico)', step23: 'Washington, D.C. (Firma del Patto Atlantico NATO — 4 Aprile 1949)', step25: 'Washington, D.C. (Presidenza Truman · Mobilitazione Guerra di Corea & NSC-68, 1950)', step30: 'Washington, D.C. (Presidenza Dwight D. Eisenhower dal 20 Gen 1953 · Armistizio di Corea & Operazione Ajax)', step35: 'Washington, D.C. (Amm. Eisenhower · Istituzione della NASA, 29 Luglio 1958)', step37: 'Washington, D.C. (Bandiera 50★ dal 4 Lug 1960 · Elezione John F. Kennedy 8 Nov 1960)', step38: 'Washington, D.C. (Presidenza John F. Kennedy dal 20 Gen 1961 · Nuova Frontiera & Muro di Berlino)', step39: 'Washington, D.C. (Presidenza J.F. Kennedy · EXCOMM & Crisi dei Missili di Cuba, Ott 1962)', step40: 'Washington, D.C. (Marcia su Washington 28 Ago 1963 · Assassinio JFK → 36° Pres. Lyndon B. Johnson 22 Nov 1963)', step41: 'Washington, D.C. (Presidenza Lyndon B. Johnson · Civil Rights Act 2 Lug · Risoluzione Tonchino 7 Ago · Rielezione 3 Nov 1964)', step45: 'Washington, D.C. (36° Pres. Lyndon B. Johnson Ancora in Carica al 31 Dic 1968 · Stop Rolling Thunder 1° Nov · Nixon Eletto)', step46: 'Washington, D.C. (37° Pres. Richard M. Nixon dal 20 Gen 1969 · Apollo 11 20 Lug & Vietnamizzazione)' } },
   { id: 'nanjing', name: '南京 - Nanjing', coords: [118.79, 32.06], isCapital: (s: number) => s < 2 || (s >= 6 && s < 18) || (s >= 19 && s < 23), ownerKey: 'CHI', owners: { default: 'CHI', step1: 'JAP', step6: 'WJ_CHI', step18: 'CHI', step23: 'CCP_CHI' }, historicalNames: { default: '南京 - Nanjing (Capitale della Repubblica di Cina)', step1: '南京 - Nanjing (Occupazione dell\'Armata Giapponese)', step6: '南京 - Nanjing (Capitale Governo Riorganizzato di Wang Jingwei)', step18: '南京 - Nanjing (Resa Giapponese di Okamura — Ritorno alla Repubblica di Cina)', step19: '南京 - Nanjing (Capitale Restaurata della Repubblica di Cina — Guerra Civile)', step21: '南京 - Nanjing (Capitale della Repubblica di Cina — Assemblea Nazionale 1948)', step22: '南京 - Nanjing (Capitale ROC Sotto Minaccia di Huaihai al Nord dello Yangtze — 31 Dic 1948)', step23: '南京 - Nanjing (Conquistata dall\'EPL / PCC il 23 Aprile 1949 — Governo ROC Spostato a Guangzhou)', step24: '南京 - Nanjing (Provincia di Jiangsu — Repubblica Popolare Cinese)' } },
@@ -537,7 +539,19 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
   const tooltipDimensionsRef = useRef<{ w: number; h: number }>({ w: 260, h: 180 });
   const rawBorderArcsRef = useRef<{ arcs: Array<{ a: string; b: string; l: number[][][] }>; coast?: number[][][] } | null>(null);
   const projectedBorderArcsRef = useRef<Array<{ featA: any; featB: any; idA: string; idB: string; d: string; sector: number }> | null>(null);
-  const rawHydrographyRef = useRef<{ aral_1936_1961?: { maxStepInclusive?: number; geometry?: any } } | null>(null);
+  const rawHydrographyRef = useRef<{
+    aral_1936_1961?: { maxStepInclusive?: number; geometry?: any };
+    aralStages?: Array<{
+      id: string;
+      minStepInclusive: number;
+      maxStepInclusive: number;
+      levelMeters: number;
+      areaKm2: number;
+      label: string;
+      note: string;
+      geometry: any;
+    }>;
+  } | null>(null);
   const lastZoomTierRef = useRef<string>('');
 
   // Sync currentStepRef and interactive callbacks so D3 listeners always access latest state
@@ -973,8 +987,7 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
       // 5a. Spatially Bucketed Coastlines, Administrative Internal Borders & Sovereign International Borders Layers
       const gCoastBorders = gCopy.append('g').attr('class', 'coastline-borders-layer pointer-events-none');
       const gInternalBorders = gCopy.append('g').attr('class', 'internal-borders-layer pointer-events-none');
-      const gHydrography = gCopy.append('g').attr('class', 'historical-hydrography-layer pointer-events-none');
-      gHydrography.append('path').attr('class', 'hydrography-water-path hydrography-aral-1936-1961').attr('display', 'none');
+      const gHydrography = gCopy.append('g').attr('class', 'historical-hydrography-layer');
       const gStateBorders = gCopy.append('g').attr('class', 'state-borders-layer pointer-events-none');
       for (let s = 0; s < BORDER_SECTORS; s++) {
         gCoastBorders.append('path').attr('class', `coastline-borders-path coastline-borders-sec-${s}`).attr('fill', 'none');
@@ -1466,15 +1479,78 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
       }
     };
 
-    const bindHydrography = (hydro: { aral_1936_1961?: { maxStepInclusive?: number; geometry?: any } }) => {
-      if (borderCancelled || !hydro.aral_1936_1961?.geometry) return;
-      const d = path({ type: 'Feature', properties: {}, geometry: hydro.aral_1936_1961.geometry } as any);
-      if (!d) return;
-      const maxStep = hydro.aral_1936_1961.maxStepInclusive ?? 39;
-      svg
-        .selectAll('.hydrography-aral-1936-1961')
-        .attr('d', d)
-        .attr('display', currentStepRef.current <= maxStep ? 'inline' : 'none');
+    const bindHydrography = (hydro: {
+      aral_1936_1961?: { maxStepInclusive?: number; geometry?: any };
+      aralStages?: Array<{
+        id: string;
+        minStepInclusive: number;
+        maxStepInclusive: number;
+        levelMeters: number;
+        areaKm2: number;
+        label: string;
+        note: string;
+        geometry: any;
+      }>;
+    }) => {
+      if (borderCancelled) return;
+      const stages =
+        hydro.aralStages && hydro.aralStages.length > 0
+          ? hydro.aralStages
+          : hydro.aral_1936_1961?.geometry
+          ? [
+              {
+                id: 'aral_1936_1961',
+                minStepInclusive: 0,
+                maxStepInclusive: hydro.aral_1936_1961.maxStepInclusive ?? 39,
+                levelMeters: 53.4,
+                areaKm2: 67644,
+                label: "Mare d'Aral (1936–1960 · +53,4 m)",
+                note: 'Massimo storico pre-deviazioni sovietiche.',
+                geometry: hydro.aral_1936_1961.geometry,
+              },
+            ]
+          : [];
+      const projectedStages = stages
+        .map((st) => ({
+          ...st,
+          pathD: path({ type: 'Feature', properties: {}, geometry: st.geometry } as any) || '',
+        }))
+        .filter((st) => Boolean(st.pathD));
+      if (!projectedStages.length) return;
+
+      const renderAralTooltip = (st: (typeof projectedStages)[number]) =>
+        `<div class="font-oswald text-[13px] font-bold text-[#67b7dc] uppercase border-b border-[#3a3420] pb-1 mb-1 flex items-center justify-between gap-2">
+          <span>${st.label}</span>
+          <span class="text-[9.5px] font-mono-tech px-1.5 py-0.2 bg-[#122437] text-[#93c5fd] border border-[#2c4e72] rounded shrink-0">${st.areaKm2.toLocaleString('it-IT')} km²</span>
+        </div>
+        <div class="text-[11px] font-mono-tech text-[#c9a557] mb-0.5">URSS · RSS Kazaka &amp; RSS Uzbeka · Livello +${st.levelMeters.toFixed(1).replace('.', ',')} m s.l.m.</div>
+        <div class="text-[11px] text-[#cfd3d6] leading-tight">${st.note}</div>`;
+
+      svg.selectAll<SVGGElement, any>('.historical-hydrography-layer').each(function () {
+        d3.select(this)
+          .selectAll<SVGPathElement, (typeof projectedStages)[number]>('path.hydrography-aral-stage')
+          .data(projectedStages, (d: any) => d.id)
+          .join('path')
+          .attr('class', 'hydrography-water-path hydrography-aral-stage')
+          .attr('fill-rule', 'evenodd')
+          .attr('pointer-events', 'visibleFill')
+          .attr('d', (d) => d.pathD)
+          .attr('display', (d) =>
+            currentStepRef.current >= d.minStepInclusive && currentStepRef.current <= d.maxStepInclusive ? 'inline' : 'none'
+          )
+          .on('pointerenter', function (event, d) {
+            if (isZoomingRef.current) return;
+            clearAllHover();
+            showTooltip(event, renderAralTooltip(d));
+          })
+          .on('pointermove', function (event) {
+            if (isZoomingRef.current) return;
+            moveTooltip(event.clientX, event.clientY);
+          })
+          .on('pointerleave', function () {
+            hideTooltip();
+          });
+      });
     };
 
     const buildTag = typeof __APP_BUILD_ID__ !== 'undefined' ? `?v=${__APP_BUILD_ID__}` : '';
@@ -1485,7 +1561,7 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
       fetch(`./data/historical_hydrography.json${buildTag}`, { cache: 'no-store' })
         .then((res) => (res.ok ? res.json() : null))
         .then((json) => {
-          if (json && json.aral_1936_1961?.geometry) {
+          if (json && (json.aralStages?.length || json.aral_1936_1961?.geometry)) {
             rawHydrographyRef.current = json;
             bindHydrography(json);
           }
@@ -1765,8 +1841,10 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
 
     // Update sovereign vs internal borders immediately for the new timeline step
     updateStateBordersPath(currentStep);
-    const aralMaxStep = rawHydrographyRef.current?.aral_1936_1961?.maxStepInclusive ?? 39;
-    svg.selectAll('.hydrography-aral-1936-1961').attr('display', currentStep <= aralMaxStep ? 'inline' : 'none');
+    // Update multi-stage Aral Sea hydrography dynamically across all Steps 0..50
+    svg.selectAll<SVGPathElement, any>('.hydrography-aral-stage').attr('display', function (d) {
+      return d && currentStep >= d.minStepInclusive && currentStep <= d.maxStepInclusive ? 'inline' : 'none';
+    });
 
     // Audio chime on step transition
     tacticalAudio.playRadarPing();
