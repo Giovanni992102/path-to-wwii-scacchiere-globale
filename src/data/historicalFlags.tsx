@@ -1307,9 +1307,9 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
     svgWrap(
 
-      `<image href="${POR_FLAG_DATA_URL}" xlink:href="${POR_FLAG_DATA_URL}" width="330" height="220" preserveAspectRatio="none" />`,
+      `<image href="${POR_FLAG_DATA_URL}" xlink:href="${POR_FLAG_DATA_URL}" width="600" height="400" preserveAspectRatio="none" />`,
 
-      '0 0 330 220'
+      '0 0 600 400'
 
     ),
 
