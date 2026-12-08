@@ -90,6 +90,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   50: '1973-12-31', // DIC 1973: Bahamas indipendenti (`BHS_1973` 10 lug), Guinea-Bissau UDI PAIGC (`GNB_1973` 24 set) vs Portogallo a Bissau/costa/Bolama, Papua Nuova Guinea autogoverno (1° dic); Abolizioni monarchiche Grecia (1° giu / Ioannidis 25 nov, mantiene `GRE_1970`) & Afghanistan (`AFG_1973` 17 lug, senza aquila 1974); Golpe Uruguay (27 giu), Ruanda (5 lug), Cile (Pinochet 11 set) & rivolta studenti Thailandia (14 ott); CEE 9 (UK/IRE/DEN 1° gen), BRD+DDR+BHS all'ONU (18 set -> 135 membri), OUA `GNB` (19 nov), OPEC `ECU` + embargo ott; Guerra del Kippur congelata (Egitto km 101/Adabiya su West Bank & Sinai `ISR` con 2 teste ponte; Siria Golan + Bashan `ISR`); Accordi di Parigi Vietnam (ritiro USA 29 mar, pelle di leopardo) & stop bombardamenti Cambogia (15 ago); India `Karnataka`/`Lakshadweep` (1° nov) & `GNQ_1973` (12 lug); Anti-1974 guardrails (NO disimpegni Sinai/Golan 1974, NO Rivoluzione Garofani POR, NO crisi Cipro lug 1974, NO dimissioni Nixon, NO Derg Etiopia, NO Grenada, NO AFG_1974)
   51: '1974-12-31', // DIC 1974: Grenada indipendente (`GRD_1974` 7 feb), Guinea-Bissau riconosciuta da Lisbona ed unificata 100% (`GNB_1973` 10 set/ott), Niue autogoverno con NZL (19 ott); Rivoluzione dei Garofani in Portogallo (25 apr) & Governo di Transizione FRELIMO in Mozambico (20 set); Fine Giunta & Terza Repubblica Ellenica in Grecia (lug/8 dic, mantiene `GRE_1970`); Fine Impero d'Etiopia & Derg (12 set, bandiera transitoria senza corona `ETH_1974`); Bandiera socialista Birmania (`BUR_1974` 3 gen) & Aquila Repubblica dell'Afghanistan (`AFG_1974` 9 mag); Invasione turca e partizione di Cipro (`TUR` + Amm. Autonoma Turco-Cipriota `CYP_TCA` su Kyrenia, Nicosia N, Famagosta N · Linea Verde UNFICYP); Disimpegno Sinai I (evacuazione IDF Suez ovest `EGIS`/`EGSUZ` & UNEF II) & Golan (`SYR_GHT` Bashan & Quneitra UNDOF); Guerra curdo-irachena, Assam/Pokhran Smiling Buddha & Sikkim Stato Associato (4 set); Offensiva NVA/GRP su Phước Long; Dimissioni Nixon -> Gerald Ford (9 ago), Isabelita Perón (1° lug), Niger Kountché (15 apr), Malta Repubblica (13 dic); Anti-1975 guardrails (NO caduta Phnom Penh/Saigon apr 1975, NO indip. Mozambico/Angola/Capo Verde/PNG/Comore/Suriname 1975)
   52: '1975-12-31', // DIC 1975: 7 Nuovi Stati Sovrani (Mozambico `MOZ_1975` 25 giu, Capo Verde `CPV_1975` 5 lug, Comore `COM_1975` 6 lug / 12 nov senza Mayotte FRA, São Tomé e Príncipe `STP_1975` 12 lug / 5 nov, Papua Nuova Guinea `PNG_1975` 16 set, Angola `AGO_1975` 11 nov con Guerra Civile MPLA+Cuba / FNLA+Zaire / UNITA+SAF, Suriname `SUR_1975` 25 nov); Indocina (Phnom Penh 17 apr `CAM_1975`, Saigon 30 apr GRP `SVN_1975`, Laos 2 dic RDP `LAO_1975`); Etiopia `ETH_1975` senza Leone (set); Timor Est FRETILIN `TLS_1975` (28 nov) vs Operasi Seroja `IDN` (7 dic); Marcia Verde Sahara Occ. (MAR/MRT); Sikkim 22° Stato IND; Libano Guerra Civile; Sinai II & Canale Suez riaperto (5 giu); Algeri & Iraq curdi; Helsinki CSCE; Franco->Juan Carlos I; Anti-1976 guardrails (NO riunificazione Vietnam 2 lug 1976, NO RASD 27 feb 1976, NO annessione Timor 17 lug 1976, NO Seychelles indip. 29 giu 1976, NO Siria in Libano giu 1976, NO golpe Argentina 24 mar 1976, Mao & Zhou Enlai vivi)
+  53: '1976-12-31', // DIC 1976: Indipendenza Seychelles (`SYC_1976` 29 giu, +Aldabra/Farquhar/Desroches dal BIOT); Proclamazione RASD / Fronte Polisario (`RASD_1976` 27 feb, ritiro spagnolo 26 feb, Convenzione Rabat 14 apr MAR 2/3 & MRT 1/3); Riunificazione Formale Vietnam (`VIE_1955` 2 lug, fine `SVN_1975`, Città di Ho Chi Minh, rimosso 17° parallelo); Kampuchea Democratica (5 gen, `CAM_1975`); Annessione Timor Timur (`IDN` 17 lug vs `TLS_1975` FRETILIN); Angola 100% MPLA (`AGO_1975`, ritiro SAF 27 mar, guerriglia UNITA); Nigeria 19 Stati (3 feb); Libano Intervento Siriano FAD (giu-ott, arresto Linea Rossa Litani); Trinidad e Tobago Repubblica (1° ago); Impero Centrafricano Bokassa I (4 dic); Transkei non riconosciuto (26 ott, `SAF`) & Soweto (16 giu); Cina fine Rivoluzione Culturale (+Zhou 8 gen, +Mao 9 set, Hua Guofeng, arresto Banda dei Quattro 6 ott); Golpe Argentina Videla (24 mar) & Thailandia (6 ott); Anti-1977 guardrails (Gerald Ford ancora Pres. USA fino 20 gen 1977, Gibuti ancora FRA fino 27 giu 1977, Tafari Benti ETH & no Ogaden, Bhutto PAK, `SYC_1976` pre-golpe giu 1977, Libia `LBY_1972` prima bandiera verde nov 1977)
 };
 
 /**
@@ -7670,14 +7671,44 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     common_name: 'Repubblica Democratica di Timor Est (FRETILIN)',
     historical_name: 'República Democrática de Timor-Leste — UDI FRETILIN (28 Novembre 1975)',
     valid_from: '1975-11-28',
-    valid_to: '1976-07-16',
+    valid_to: '9999-12-31',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_East_Timor.svg',
     wikidata_item_id: 'Q103066',
     license: 'Public Domain',
-    historical_rationale: "Bandiera rossa (1:2) con doppio triangolo nero e giallo all'asta caricato di una stella bianca a cinque punte, issata a Dili dal FRETILIN alla proclamazione unilaterale d'indipendenza del 28 novembre 1975.",
+    historical_rationale: "Bandiera rossa (1:2) con doppio triangolo nero e giallo all'asta caricato di una stella bianca a cinque punte, issata a Dili dal FRETILIN alla proclamazione unilaterale d'indipendenza del 28 novembre 1975 e mantenuta dalla resistenza nelle zone montuose interne anche dopo l'annessione indonesiana non riconosciuta del 17 luglio 1976.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/tl.html',
+  },
+  {
+    entity_id: 'SYC_1976',
+    match_codes: ['SYC', 'SEY', 'SC', 'SEYCHELLES', 'SYC_1976'],
+    common_name: 'Repubblica delle Seychelles',
+    historical_name: 'Republic of Seychelles — Croce di Sant’Andrea Originale (29 Giu 1976 – 28 Giu 1977)',
+    valid_from: '1976-06-29',
+    valid_to: '1977-06-28',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Seychelles_(1976–1977).svg',
+    wikidata_item_id: 'Q102977',
+    license: 'Public Domain',
+    historical_rationale: "Prima bandiera sovrana delle Seychelles (proporzioni 1:2) divisa diagonalmente da una decusse bianca in triangoli blu (alto/basso) e rossi (destra/sinistra), in vigore dall'indipendenza del 29 giugno 1976 fino al colpo di Stato del giugno 1977 (sostituita nel 1977 dalla bandiera ondulata e nel 1996 dai cinque raggi).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/sc-1976.html',
+  },
+  {
+    entity_id: 'RASD_1976',
+    match_codes: ['RASD', 'SADR', 'SAHRAWI', 'WESTERN_SAHARA', 'POLISARIO', 'RASD_1976'],
+    common_name: 'Repubblica Araba Sahrawi Democratica (RASD)',
+    historical_name: 'República Árabe Saharaui Democrática — Fronte Polisario (27 Febbraio 1976+)',
+    valid_from: '1976-02-27',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Sahrawi_Arab_Democratic_Republic.svg',
+    wikidata_item_id: 'Q131231',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore orizzontale panarabo nero-bianco-verde (1:2) con triangolo rosso isoscele all'asta e mezzaluna/stella rosse al centro, adottata alla proclamazione della RASD da parte del Fronte Polisario a Bir Lehlou il 27 febbraio 1976 dopo il ritiro spagnolo.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/eh.html',
   },
 ];
 
@@ -9486,6 +9517,19 @@ export function validateFlagAgainstAnachronism(
   }
   if (metadata.entity_id === 'TLS_1975' && targetDate < '1975-11-28') {
     return { isValid: false, reason: 'FRETILIN East Timor flag was first hoisted upon UDI on November 28, 1975' };
+  }
+  // Guardrail 47: Transizioni Vessillologiche & Anti-Anacronismi 1976/1977 (SYC_1976, RASD_1976, SVN_1975 fine 2 Lug 1976, Anti-LBY_1977/SYC_1977)
+  if (metadata.entity_id === 'SYC_1976' && (targetDate < '1976-06-29' || targetDate >= '1977-06-29')) {
+    return { isValid: false, reason: 'Seychelles 1976–1977 St. Andrew’s cross flag applies strictly June 29, 1976 – June 28, 1977 (colonial prior to Jun 1976; René wave flag from Jun 1977)' };
+  }
+  if ((metadata.entity_id === 'SYC_1977' || metadata.entity_id === 'SYC_1996') && targetDate < '1977-06-29') {
+    return { isValid: false, reason: 'Seychelles 1977 wave and 1996 five-ray flags are anachronistic at or before DIC 1976 (1976 St. Andrew’s cross applies)' };
+  }
+  if (metadata.entity_id === 'RASD_1976' && targetDate < '1976-02-27') {
+    return { isValid: false, reason: 'Sahrawi Arab Democratic Republic (RASD) flag was adopted only on February 27, 1976 at Bir Lehlou' };
+  }
+  if ((metadata.entity_id === 'LBY_1977' || metadata.entity_id === 'LBY_GREEN') && targetDate < '1977-11-11') {
+    return { isValid: false, reason: 'Libya all-green Jamahiriya flag was adopted only in November 1977 (FAR Hawk of Quraish LBY_1972 still applies at DIC 1976)' };
   }
 
   return { isValid: true };

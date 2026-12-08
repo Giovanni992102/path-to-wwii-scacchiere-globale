@@ -32,6 +32,18 @@ export function getUSAPresidentialPhaseLabel(s: number): {
   shortPeriod: string;
   adminBanner: string;
 } {
+  if (s >= 53) {
+    return {
+      shortPeriod: 'Dic 1976 · Pres. Gerald R. Ford (Carter Eletto 2 Nov)',
+      adminBanner: '38° Pres. Gerald R. Ford (in carica al 31 Dic 1976 · Jimmy Carter eletto il 2 Nov 1976, giura 20 Gen 1977)',
+    };
+  }
+  if (s >= 51) {
+    return {
+      shortPeriod: 'Dic 1974–75 · Pres. Gerald R. Ford',
+      adminBanner: '38° Pres. Gerald R. Ford (dal 9 Ago 1974 dopo dimissioni Nixon · Atto di Helsinki)',
+    };
+  }
   if (s >= 46) {
     return {
       shortPeriod: 'Dic 1969 · Pres. Richard Nixon · Apollo 11',
@@ -313,9 +325,23 @@ export const USA_POSTWAR_EXTENSIONS: Record<string, USAPostwarEraEntry> = {
       },
       {
         minStep: 45,
+        maxStep: 50,
         histTitle: 'District of Columbia — Washington D.C. (Pres. Lyndon B. Johnson in Carica · Stop Bombardamenti Vietnam 1° Nov · Nixon Eletto)',
         adminTitle: 'United States of America — 36° Pres. Lyndon B. Johnson (in carica fino al 20 Gen 1969)',
         note: '31 Dicembre 1968 (Washington D.C.): il 31 marzo LBJ rinuncia alla ricandidatura dopo l\'Offensiva del Têt e sospende parzialmente i bombardamenti sul Vietnam del Nord (cessazione totale dal 1° novembre 1968); alle elezioni del 5 novembre Richard Nixon sconfigge Hubert Humphrey ma al 31 dicembre 1968 Lyndon B. Johnson è ancora pienamente in carica fino all\'insediamento del 20 gennaio 1969.',
+      },
+      {
+        minStep: 51,
+        maxStep: 52,
+        histTitle: 'District of Columbia — Washington D.C. (Presidenza Gerald R. Ford dal 9 Ago 1974 · Accordo di Helsinki)',
+        adminTitle: 'United States of America — 38° Pres. Gerald R. Ford (9 Ago 1974 – 1975)',
+        note: '9 Agosto 1974 – 31 Dicembre 1975 (Washington D.C.): dopo le dimissioni di Richard Nixon per il caso Watergate (9 ago 1974), il 38° Presidente Gerald R. Ford guida gli Stati Uniti con il Segretario di Stato Henry Kissinger (Vertice di Vladivostok nov 1974, Atto Finale CSCE di Helsinki 1° ago 1975 e disimpegno Sinai II).',
+      },
+      {
+        minStep: 53,
+        histTitle: 'District of Columbia — Washington D.C. (Pres. Gerald Ford in Carica · Jimmy Carter Eletto 2 Nov 1976)',
+        adminTitle: 'United States of America — 38° Pres. Gerald R. Ford (In carica al 31 Dic 1976 · Insediamento Carter 20 Gen 1977)',
+        note: '2 Novembre – 31 Dicembre 1976 (Washington D.C.): nelle elezioni presidenziali del 2 novembre 1976 il democratico Jimmy Carter sconfigge Gerald Ford, ma al 31 dicembre 1976 il 38° Presidente Gerald R. Ford è ancora pienamente in carica alla Casa Bianca fino all\'insediamento del 20 gennaio 1977 (nessun Trattato Torrijos–Carter fino al set 1977).',
       },
     ],
   },

@@ -114,7 +114,11 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     c: '#233f69',
     f: 'Alleati',
     l: (s) =>
-      s >= 46
+      s >= 53
+        ? "Stati Uniti d'America (Presidenza Gerald Ford in carica · Jimmy Carter eletto 2 Nov 1976, insediamento 20 Gen 1977)"
+        : s >= 51
+        ? "Stati Uniti d'America (Presidenza Gerald R. Ford dal 9 Ago 1974 · Accordo di Helsinki)"
+        : s >= 46
         ? "Stati Uniti d'America (Presidenza Richard M. Nixon dal 20 Gen 1969 · Apollo 11 & Vietnamizzazione)"
         : s >= 40
         ? "Stati Uniti d'America (Presidenza Johnson dal 22 Nov 1963 · Assassinio JFK)"
@@ -207,7 +211,10 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     id: 'CCP_CHI',
     c: '#9e2d2b',
     f: 'Comintern',
-    l: () => 'Partito Comunista Cinese (Regione di Frontiera Shaan-Gan-Ning / Yan\'an)',
+    l: (s) =>
+      s !== undefined && s >= 53
+        ? "Repubblica Popolare Cinese (Hua Guofeng · Post-Mao & Fine Rivoluzione Culturale, 6 Ott 1976)"
+        : "Partito Comunista Cinese (Regione di Frontiera Shaan-Gan-Ning / Yan'an)",
     shortName: 'Base Rossa (PCC)',
     leader: 'Mao Zedong / Zhu De (8ª Armata di Strada)',
     capital: 'Yan\'an',
@@ -912,7 +919,9 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     c: '#da251d',
     f: 'Alleati',
     l: (s) =>
-      s !== undefined && s >= 46
+      s !== undefined && s >= 53
+        ? 'Repubblica Socialista del Vietnam (Riunificata dal 2 Luglio 1976 · Capitale Hà Nội)'
+        : s !== undefined && s >= 46
         ? 'Repubblica Democratica del Vietnam (RDV Post-Hồ Chí Minh · Lê Duẩn / Tôn Đức Thắng, Dic 1969)'
         : 'Repubblica Democratica del Vietnam (Việt Nam Dân chủ Cộng hòa — Hồ Chí Minh)',
     shortName: 'Vietnam (DRV)',
@@ -1629,7 +1638,12 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     id: 'SIA',
     c: '#9e7b57',
     f: 'Neutrale',
-    l: (s) => (s >= 9 ? 'Regno di Thailandia (Alleanza Militare con il Giappone del 21 Dicembre 1941 — Phibunsongkhram)' : 'Regno del Siam (Thailandia)'),
+    l: (s) =>
+      s >= 53
+        ? 'Regno di Thailandia (Giunta Militare Amm. Sangad Chaloryu — Golpe 6 Ott 1976)'
+        : s >= 9
+        ? 'Regno di Thailandia (Alleanza Militare con il Giappone del 21 Dicembre 1941 — Phibunsongkhram)'
+        : 'Regno del Siam (Thailandia)',
     shortName: 'Siam / Thailandia',
     leader: 'Plaek Phibunsongkhram',
     capital: 'Bangkok',
@@ -1723,7 +1737,10 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     id: 'ARG',
     c: '#5b94b5',
     f: 'Neutrale',
-    l: () => 'Repubblica Argentina (Decennio Infame)',
+    l: (s) =>
+      s !== undefined && s >= 53
+        ? 'Repubblica Argentina (Giunta Militare Gen. Jorge Rafael Videla · Golpe 24 Mar 1976)'
+        : 'Repubblica Argentina (Decennio Infame)',
     shortName: 'Argentina',
     leader: 'Agustín Pedro Justo / Roberto Marcelino Ortiz',
     capital: 'Buenos Aires',
@@ -2241,7 +2258,9 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     c: '#4e6fa8',
     f: 'Alleati',
     l: (s) =>
-      s >= 52
+      s >= 53
+        ? 'Kampuchea Democratica (Costituzione 5 Gennaio 1976 · Khmer Rossi / Pol Pot)'
+        : s >= 52
         ? 'Kampuchea — Regime dei Khmer Rossi / Angkar (Dal 17 Aprile 1975)'
         : "Regno di Cambogia (Stato Associato nell'Unione Francese — Trattato dell'8 Novembre 1949)",
     shortName: 'Cambogia / Kampuchea',
@@ -2557,7 +2576,10 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     id: 'CAF',
     c: '#15803d',
     f: 'Neutrale',
-    l: () => 'Repubblica Centrafricana (Indipendenza 13 Agosto 1960)',
+    l: (s) =>
+      s !== undefined && s >= 53
+        ? 'Impero Centrafricano (Proclamato il 4 Dicembre 1976 — Imperatore Bokassa I)'
+        : 'Repubblica Centrafricana (Indipendenza 13 Agosto 1960)',
     shortName: 'Centrafrica',
     leader: 'Presidente David Dacko',
     capital: 'Bangui',
@@ -2765,7 +2787,10 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     id: 'TTO',
     c: '#b91c1c',
     f: 'Alleati',
-    l: () => 'Trinidad e Tobago (Reame del Commonwealth — Indipendenza 31 Agosto 1962)',
+    l: (s) =>
+      s !== undefined && s >= 53
+        ? 'Repubblica di Trinidad e Tobago (Dal 1° Agosto 1976 · Commonwealth)'
+        : 'Trinidad e Tobago (Reame del Commonwealth — Indipendenza 31 Agosto 1962)',
     shortName: 'Trinidad e Tobago',
     leader: 'Regina Elisabetta II · Primo Ministro Eric Williams',
     capital: 'Port of Spain',
@@ -3425,6 +3450,32 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     aliases: ['TL', 'TLS', 'EAST_TIMOR', 'TIMOR_LESTE', 'FRETILIN', '626'],
     isSubject: false,
   },
+  SYC: {
+    id: 'SYC',
+    c: '#0284c7',
+    f: 'Neutrale',
+    l: () => 'Repubblica delle Seychelles (Indipendenza 29 Giugno 1976 · Commonwealth · Aldabra/Farquhar/Desroches dal BIOT)',
+    shortName: 'Seychelles',
+    leader: 'Presidente James Mancham · PM France-Albert René (Pre-Golpe 1977)',
+    capital: 'Victoria (Mahé)',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['SC', 'SYC', 'SEY', 'SEYCHELLES', '690'],
+    isSubject: false,
+  },
+  RASD: {
+    id: 'RASD',
+    c: '#15803d',
+    f: 'Neutrale',
+    l: () => 'Repubblica Araba Sahrawi Democratica — Fronte Polisario (Proclamata a Bir Lehlou il 27 Febbraio 1976)',
+    shortName: 'RASD / Sahara Occ.',
+    leader: 'Segretario Gen. Mohamed Abdelaziz (dal Ago 1976 · dopo El-Ouali Mustapha Sayed)',
+    capital: 'El Aaiún (occupata MAR) / Bir Lehlou (Sede Provvisoria)',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['EH', 'RASD', 'SADR', 'SAHRAWI', 'POLISARIO', 'WESTERN_SAHARA'],
+    isSubject: false,
+  },
 
   // ==========================================
   // FALLBACK NEUTRALE GENERALE
@@ -3971,6 +4022,15 @@ export const OWNER_ALIASES: Record<string, string> = {
   TL: 'TLS',
   TLS: 'TLS',
   EAST_TIMOR: 'TLS',
+  SC: 'SYC',
+  SYC: 'SYC',
+  SEY: 'SYC',
+  SEYCHELLES: 'SYC',
+  EH: 'RASD',
+  RASD: 'RASD',
+  SADR: 'RASD',
+  POLISARIO: 'RASD',
+  WESTERN_SAHARA: 'RASD',
 };
 
 /**

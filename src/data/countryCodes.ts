@@ -844,6 +844,20 @@ export const CANONICAL_COUNTRY_CODES: Record<string, string> = {
   EAST_TIMOR: 'TLS',
   '626': 'TLS',
 
+  // Indipendenze & Proclamazioni 1976
+  SYC: 'SYC',
+  SC: 'SYC',
+  SEY: 'SYC',
+  SEYCHELLES: 'SYC',
+  '690': 'SYC',
+  RASD: 'RASD',
+  SADR: 'RASD',
+  EH: 'RASD',
+  POLISARIO: 'RASD',
+  'WESTERN SAHARA': 'RASD',
+  WESTERN_SAHARA: 'RASD',
+  '732': 'RASD',
+
   // Indipendenze 1973–1974
   GRD: 'GRD',
   GD: 'GRD',

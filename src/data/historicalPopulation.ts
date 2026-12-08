@@ -72,6 +72,7 @@ export const STEP_YEARS: readonly number[] = [
   1973.98, // 50: DIC 1973
   1974.98, // 51: DIC 1974
   1975.98, // 52: DIC 1975
+  1976.98, // 53: DIC 1976
 ];
 
 type AnchorSeries = readonly [number, number][];
@@ -939,7 +940,8 @@ export function classifyFeatureDemographics(
     id === 'ES_TARFAYA' ||
     id === 'ES_SAHARA_NORTE' ||
     id.includes('SPANISH_SAHARA') ||
-    id.includes('RIO_DE_ORO')
+    id.includes('RIO_DE_ORO') ||
+    id.includes('BIR_LEHLOU')
   ) {
     return { region: 'ES_SAHARA_IFNI', weight: a };
   }

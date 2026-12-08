@@ -141,6 +141,58 @@ export function resolveNigeriaProvince(ft: any, step: number): ResolvedTerritory
   const regLabel = getHistoricalRegionLabel(meta.region, s);
   const unitTag = s >= 44 ? meta.state1967 : meta.colonialUnit;
 
+const STATE_1976_BY_ID: Record<string, string> = {
+  NG_FC: 'Territorio della Capitale Federale (Abuja)',
+  NG_AN: 'Anambra State (19 Stati)',
+  NG_EB: 'Anambra State (19 Stati)',
+  NG_EN: 'Anambra State (19 Stati)',
+  NG_BA: 'Bauchi State (19 Stati)',
+  NG_GO: 'Bauchi State (19 Stati)',
+  NG_DE: 'Bendel State (19 Stati)',
+  NG_ED: 'Bendel State (19 Stati)',
+  NG_BE: 'Benue State (19 Stati)',
+  NG_PL: 'Plateau State (19 Stati)',
+  NG_NA: 'Plateau State (19 Stati)',
+  NG_BO: 'Borno State (19 Stati)',
+  NG_YO: 'Borno State (19 Stati)',
+  NG_CR: 'Cross River State (19 Stati)',
+  NG_AK: 'Cross River State (19 Stati)',
+  NG_AD: 'Gongola State (19 Stati)',
+  NG_TA: 'Gongola State (19 Stati)',
+  NG_IM: 'Imo State (19 Stati)',
+  NG_AB: 'Imo State (19 Stati)',
+  NG_KD: 'Kaduna State (19 Stati)',
+  NG_KT: 'Kaduna State (19 Stati)',
+  NG_KN: 'Kano State (19 Stati)',
+  NG_JI: 'Kano State (19 Stati)',
+  NG_KW: 'Kwara State (19 Stati)',
+  NG_KO: 'Kwara State (19 Stati)',
+  NG_LA: 'Lagos State (19 Stati)',
+  NG_NI: 'Niger State (19 Stati)',
+  NG_OG: 'Ogun State (19 Stati)',
+  NG_ON: 'Ondo State (19 Stati)',
+  NG_EK: 'Ondo State (19 Stati)',
+  NG_OY: 'Oyo State (19 Stati)',
+  NG_OS: 'Oyo State (19 Stati)',
+  NG_RI: 'Rivers State (19 Stati)',
+  NG_BY: 'Rivers State (19 Stati)',
+  NG_SO: 'Sokoto State (19 Stati)',
+  NG_KE: 'Sokoto State (19 Stati)',
+  NG_ZA: 'Sokoto State (19 Stati)',
+};
+
+  // Step 53 (DIC 1976): Riorganizzazione Federale in 19 Stati + Abuja FCT (3 Feb 1976) & Gen. Olusegun Obasanjo (13 Feb 1976)
+  if (s >= 53) {
+    const state1976 = STATE_1976_BY_ID[meta.id] || meta.state1967;
+    return makeResult(
+      'NGA',
+      `${meta.name} (${state1976}) — Repubblica Federale della Nigeria (Riforma 19 Stati · 3 Feb 1976)`,
+      `3 Febbraio – 31 Dicembre 1976 (${meta.hub} · ${state1976}): il 3 febbraio 1976 il governo federale militare riorganizza la Nigeria da 12 a 19 Stati più il nuovo Territorio della Capitale Federale di Abuja; dal 13 febbraio 1976, dopo l'assassinio di Murtala Muhammed, assume la guida il Gen. Olusegun Obasanjo. ${meta.eraDetail}`,
+      'Neutrale',
+      `Federal Military Government of Nigeria — Gen. Olusegun Obasanjo (${state1976} · Riforma 3 Feb 1976)`
+    );
+  }
+
   // Step 52 (DIC 1975): Colpo di Stato militare incruento di Murtala Muhammed (29 Lug 1975)
   if (s >= 52) {
     return makeResult(

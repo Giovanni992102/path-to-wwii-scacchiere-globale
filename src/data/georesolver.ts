@@ -2475,6 +2475,15 @@ export function resolveChinaProvince(
         case 'CHN_MACAU':
           return makeResult('POR', 'Macau Português (Província Ultramarina)', "31 Dicembre 1958: Provincia d'oltremare portoghese sulla costa del Guangdong.", 'Neutrale', 'República Portuguesa — Macau');
         default:
+          if (s >= 53) {
+            return makeResult(
+              'CCP_CHI',
+              `${histName} (100% RPC — Morte Zhou Enlai & Mao Zedong · Hua Guofeng & Arresto Banda dei Quattro 6 Ott 1976)`,
+              `${histName} · Gennaio – Dicembre 1976 (Repubblica Popolare Cinese — Fine della Rivoluzione Culturale): dopo la morte del Premier Zhou Enlai (8 gennaio 1976) e del Presidente Mao Zedong (9 settembre 1976), il nuovo leader Hua Guofeng fa arrestare il 6 ottobre 1976 la «Banda dei Quattro» (Jiang Qing, Zhang Chunqiao, Yao Wenyuan, Wang Hongwen), ponendo formalmente termine al decennio della Grande Rivoluzione Culturale Proletaria.`,
+              'Comintern',
+              `Repubblica Popolare Cinese — Hua Guofeng (Post-Mao · Fine Rivoluzione Culturale 6 Ott 1976) — ${histName}`
+            );
+          }
           if (s >= 48) {
             return makeResult(
               'CCP_CHI',
@@ -6974,6 +6983,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     nrm_hb.includes('sao tome') ||
     nrm_hb.includes('sao tome and principe')
   ) {
+    if (s >= 53 && nrm_hb.includes('mozambique')) {
+      return makeResult(
+        'MOZ',
+        'Repubblica Popolare del Mozambico (Maputo dal Feb 1976 · FRELIMO · Pres. Samora Machel)',
+        "Febbraio – 31 Dicembre 1976 (Repubblica Popolare del Mozambico): nel febbraio 1976 la capitale Lourenço Marques viene ridenominata ufficialmente Maputo sotto il governo socialista del FRELIMO (Presidente Samora Machel, bandiera MOZ_1975); il Paese sostiene attivamente i movimenti di liberazione dell'Africa australe.",
+        'Comintern',
+        'República Popular de Moçambique — Pres. Samora Machel (Capitale Maputo dal Feb 1976 · MOZ_1975)'
+      );
+    }
     if (s >= 52) {
       if (nrm_hb.includes('mozambique')) {
         return makeResult(
@@ -7540,6 +7558,12 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
   if (nrm_hb.includes('melilla')) {
     return resolveSpanishAfricanTerritory('ES640', s);
   }
+  if (nid === 'HIST_XX_SAHARA_BIR_LEHLOU' || nrm_hb.includes('bir lehlou')) {
+    return resolveSpanishAfricanTerritory('ES_SAHARA_BIR_LEHLOU', s);
+  }
+  if (nid === 'HIST_XX_RIO_DE_ORO_NORTH' || nrm_hb.includes('boujdour') || nrm_hb.includes('rio de oro north')) {
+    return resolveSpanishAfricanTerritory('ES_RIO_DE_ORO_NORTH', s);
+  }
   if (nrm_hb.includes('rio de oro')) {
     return resolveSpanishAfricanTerritory('ES_RIO_DE_ORO', s);
   }
@@ -7592,6 +7616,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       "25 Novembre – 31 Dicembre 1975 (Repubblica del Suriname): cessa lo status di Paese costitutivo del Regno dei Paesi Bassi (Guyana Olandese) e nasce la Repubblica sovrana del Suriname con capitale Paramaribo, Presidente Johan Ferrier, Primo Ministro Henck Arron e bandiera SUR_1975.",
       'Neutrale',
       'Republiek Suriname — Pres. Johan Ferrier · PM Henck Arron (Paramaribo · 25 Nov 1975 · SUR_1975)'
+    );
+  }
+  if (s >= 53 && (nid === 'SC_SEYCHELLES' || nrm_hb.includes('seychelles'))) {
+    return makeResult(
+      'SYC',
+      'Repubblica delle Seychelles (Indipendenza 29 Giugno 1976 · Victoria · +Aldabra/Farquhar/Desroches dal BIOT)',
+      "29 Giugno – 31 Dicembre 1976 (Repubblica delle Seychelles — Commonwealth): cessa la Colonia della Corona britannica e nasce la Repubblica sovrana delle Seychelles (Pres. James Mancham, PM France-Albert René, capitale Victoria/Mahé; bandiera a croce di Sant'Andrea bianca SYC_1976 pre-golpe giu 1977), integrando i gruppi insulari di Aldabra, Farquhar e Desroches scorporati dal BIOT britannico (che conserva le sole Chagos).",
+      'Neutrale',
+      'Republic of Seychelles — Pres. James Mancham · PM France-Albert René (29 Giu 1976 · SYC_1976)'
     );
   }
   if (s >= 52 && (nid === 'SC_SEYCHELLES' || nrm_hb.includes('seychelles'))) {
@@ -9265,6 +9298,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     }
     if (ov.o === 'SAF') {
       const isSwAfrica = nrm_hb.includes('south west') || nrm_hb.includes('namibia');
+      if (s >= 53 && !isSwAfrica) {
+        return makeResult(
+          'SAF',
+          'Repubblica del Sudafrica (Rivolta di Soweto 16 Giu 1976 · Bantustan Transkei 26 Ott Non Riconosciuto ONU)',
+          "16 Giugno – 31 Dicembre 1976 (Repubblica del Sudafrica): dopo la rivolta studentesca di Soweto (Johannesburg, 16 giugno 1976) il Paese affronta gravi agitazioni anti-apartheid e il ritiro dall'Angola (27 mar); il 26 ottobre Pretoria proclama la pseudo-indipendenza del bantustan del Transkei, condannata come nulla dalla Risoluzione ONU 31/6 A.",
+          'Neutrale',
+          'Republic of South Africa — Apartheid · Soweto 16 Giu & Transkei Non Riconosciuto ONU (26 Ott 1976)'
+        );
+      }
       if (s >= 38 && !isSwAfrica) {
         return makeResult(
           'SAF',
@@ -9433,6 +9475,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
           );
         }
         if (isTrinidad) {
+          if (s >= 53) {
+            return makeResult(
+              'TTO',
+              'Repubblica di Trinidad e Tobago (Dal 1° Agosto 1976 · Commonwealth · Port of Spain)',
+              "1° Agosto – 31 Dicembre 1976 (Repubblica di Trinidad e Tobago): cessa lo status di Reame del Commonwealth e nasce la Repubblica di Trinidad e Tobago (1° Presidente Sir Ellis Clarke, PM Eric Williams, capitale Port of Spain), restando membro del Commonwealth.",
+              'Alleati',
+              'Republic of Trinidad and Tobago — Pres. Sir Ellis Clarke · PM Eric Williams (1° Ago 1976)'
+            );
+          }
           return makeResult(
             'TTO',
             'Trinidad e Tobago (Indipendenza Sovrana — 31 Agosto 1962 · Reame del Commonwealth · Port of Spain)',
@@ -9994,6 +10045,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
         '10 Marzo – 31 Dicembre 1952: con un colpo di Stato militare a Camp Columbia (L\'Avana) il generale Fulgencio Batista depone il presidente costituzionale Carlos Prío Socarrás, sospende la Costituzione del 1940 e assume la guida del governo provvisorio.',
         'Alleati',
         'República de Cuba — Governo Militare del Gen. Fulgencio Batista (dal 10 Marzo 1952)'
+      );
+    }
+    if (ov.o === 'ARG' && s >= 53) {
+      return makeResult(
+        'ARG',
+        `${top.name || 'República Argentina'} (Giunta Militare Gen. Jorge Rafael Videla · Golpe 24 Mar 1976)`,
+        "24 Marzo – 31 Dicembre 1976 (Repubblica Argentina — Processo di Riorganizzazione Nazionale): il 24 marzo 1976 la giunta militare guidata dal Gen. Jorge Rafael Videla depone la Presidente Isabel Perón instaurando il regime militare a Buenos Aires.",
+        'Neutrale',
+        'República Argentina — Giunta Militare Gen. Jorge Rafael Videla (Golpe 24 Mar 1976)'
       );
     }
     if (ov.o === 'ARG' && s >= 52) {
@@ -11083,6 +11143,53 @@ export function resolveLevantMandateProvince(ft: any, s: number): ResolvedTerrit
   if (s >= 35) {
     const rawTitle = props.HISTORICAL_NAME || props.NAME || props.name || (isLeb ? 'Beirut' : 'Damasco');
     if (isLeb) {
+      if (s >= 53) {
+        const isSyrianAdf =
+          pOrig === 'LBBI' ||
+          pNid === 'LBBI' ||
+          pOrig === 'LBBH' ||
+          pNid === 'LBBH' ||
+          pOrig === 'LBAS' ||
+          pNid === 'LBAS' ||
+          pOrig === 'LBAK' ||
+          pNid === 'LBAK' ||
+          pOrig === 'LBJL' ||
+          pNid === 'LBJL' ||
+          pName.includes('beqaa') ||
+          pName.includes('zahle') ||
+          pName.includes('baalbek') ||
+          pName.includes('hermel') ||
+          pName.includes('tripoli') ||
+          pName.includes('akkar') ||
+          pName.includes('monte libano') ||
+          pName.includes('mont-liban');
+        if (isSyrianAdf) {
+          return makeResult(
+            'SYR',
+            `${rawTitle} — Occupazione Militare Siriana / Forza Araba di Dissuasione (FAD · 1° Giu – Ott 1976)`,
+            `31 Maggio / 1° Giugno – 31 Dicembre 1976 (${rawTitle} — Intervento Siriano & FAD): l'esercito regolare della Siria entra in Libano a sostegno del fronte cristiano (espugnazione di Tel al-Zaatar il 12 agosto); i vertici arabi di Riyad e del Cairo (ottobre 1976) legittimano il controllo siriano come Forza Araba di Dissuasione (FAD) nella Beqaa, Libano Nord, Akkar e Monte Libano arrestandosi alla «Linea Rossa» sul fiume Litani.`,
+            'Neutrale',
+            `Repubblica Araba Siriana / Forza Araba di Dissuasione (FAD — Occupazione 1976 · ${rawTitle})`
+          );
+        }
+        const isBeirut = pOrig === 'LBBA' || pNid === 'LBBA' || pName.includes('beirut') || pName.includes('beyrouth');
+        if (isBeirut) {
+          return makeResult(
+            'LEB',
+            `Beirut — Repubblica Libanese (Linea Verde Divisa · Varchi Presidiati dalla FAD Siriana, Ott–Dic 1976)`,
+            `1976 (Beirut — Guerra Civile & Forza Araba di Dissuasione): dopo la caduta di Tel al-Zaatar a Beirut Est (12 ago) e gli accordi di Riyad/Il Cairo (ott 1976), Beirut resta divisa in due settori lungo la Linea Verde con posti di blocco siriani della FAD sui varchi.`,
+            'Neutrale',
+            'Repubblica Libanese — Beirut Divisa (Linea Verde · Presidio FAD Siriana Ott 1976)'
+          );
+        }
+        return makeResult(
+          'LEB',
+          `${rawTitle} — Repubblica Libanese (A Sud della «Linea Rossa» del Litani · Fuori dal Dispiegamento Siriano FAD)`,
+          `1976 (${rawTitle} — Libano Meridionale & Nabatieh): per evitare uno scontro militare diretto con Israele, l'esercito siriano / FAD arresta la propria avanzata lungo la «Linea Rossa» del fiume Litani, lasciando il Libano Meridionale al di fuori dell'occupazione siriana al 31 dicembre 1976.`,
+          'Neutrale',
+          `Repubblica Libanese — Sud del Litani (Fuori Occupazione Siriana FAD · Linea Rossa 1976)`
+        );
+      }
       if (s >= 52) {
         const beirutTag =
           pOrig === 'LBBA' || pNid === 'LBBA' || pName.includes('beirut') || pName.includes('beyrouth')
@@ -19297,6 +19404,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'ARG':
     case '032':
     case 'XAR':
+      if (s >= 53) {
+        return makeResult(
+          'ARG',
+          `${getTop('ARG').name || rawName} (Giunta Militare Gen. Jorge Rafael Videla · Golpe 24 Mar 1976)`,
+          "24 Marzo – 31 Dicembre 1976 (Repubblica Argentina): golpe militare del Gen. Jorge Rafael Videla contro Isabel Perón (Processo di Riorganizzazione Nazionale).",
+          'Neutrale',
+          'República Argentina — Giunta Militare Gen. Jorge Rafael Videla (24 Mar 1976)'
+        );
+      }
       if (s >= 52) {
         return makeResult(
           'ARG',
@@ -20223,6 +20339,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       );
     case 'SAF':
     case 'ZA':
+      if (s >= 53) {
+        return makeResult(
+          'SAF',
+          'Repubblica del Sudafrica (Soweto 16 Giu 1976 · Bantustan Transkei 26 Ott Non Riconosciuto ONU)',
+          "16 Giugno – 31 Dicembre 1976 (Repubblica del Sudafrica): rivolta anti-apartheid di Soweto (16 giugno), ritiro dall'Angola (27 marzo) e proclamazione del bantustan del Transkei (26 ottobre) non riconosciuto dalle Nazioni Unite (Ris. ONU 31/6 A).",
+          'Neutrale',
+          'Republic of South Africa — Apartheid · Soweto 16 Giu & Transkei Non Riconosciuto (26 Ott 1976)'
+        );
+      }
       if (s >= 38) {
         return makeResult(
           'SAF',
@@ -21318,6 +21443,9 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
           return makeResult('JAM', 'Giamaica (Indipendenza 6 Agosto 1962 · Kingston)', 'Stato sovrano nel Commonwealth (PM Sir Alexander Bustamante).', 'Alleati', 'Jamaica (6 Ago 1962)');
         }
         if (nrm.includes('trinidad') || nid.startsWith('TT')) {
+          if (s >= 53) {
+            return makeResult('TTO', 'Repubblica di Trinidad e Tobago (1° Agosto 1976 · Commonwealth · Port of Spain)', 'Repubblica di Trinidad e Tobago dal 1° agosto 1976 (Pres. Sir Ellis Clarke, PM Eric Williams).', 'Alleati', 'Republic of Trinidad and Tobago (1° Ago 1976)');
+          }
           return makeResult('TTO', 'Trinidad e Tobago (Indipendenza 31 Agosto 1962 · Port of Spain)', 'Stato sovrano nel Commonwealth (PM Eric Williams).', 'Alleati', 'Trinidad and Tobago (31 Ago 1962)');
         }
         if (s >= 44 && (nrm.includes('antigua') || nrm.includes('saint kitts') || nrm.includes('st. kitts') || (nrm.includes('dominica') && !nrm.includes('dominican')) || nrm.includes('saint lucia') || nrm.includes('st. lucia') || nrm.includes('grenada') || ['AG', 'DM', 'GD', 'KN', 'LC'].some((k) => nid.startsWith(k)))) {
@@ -21786,6 +21914,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nrm.includes('cape verde') ||
         nrm.includes('sao tome')
       ) {
+        if (s >= 53 && nrm.includes('mozambique')) {
+          return makeResult(
+            'MOZ',
+            'Repubblica Popolare del Mozambico (Maputo dal Feb 1976 · FRELIMO · Samora Machel)',
+            "Febbraio – 31 Dicembre 1976 (Mozambico): capitale Lourenço Marques ridenominata ufficialmente Maputo dal febbraio 1976 (Samora Machel, bandiera MOZ_1975).",
+            'Comintern',
+            'República Popular de Moçambique — Samora Machel (Maputo dal Feb 1976 · MOZ_1975)'
+          );
+        }
         if (s >= 52) {
           if (nrm.includes('mozambique')) {
             return makeResult(
@@ -23854,6 +23991,9 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         );
       }
       if (POR_COL[cntr]) {
+        if (s >= 53 && (cntr === 'MZ' || cntr === 'MOZ')) {
+          return makeResult('MOZ', 'Repubblica Popolare del Mozambico (Maputo dal Feb 1976)', undefined, 'Comintern');
+        }
         if (s >= 52) {
           if (cntr === 'MZ' || cntr === 'MOZ') {
             return makeResult('MOZ', 'Repubblica Popolare del Mozambico (25 Giu 1975)', undefined, 'Comintern');

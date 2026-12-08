@@ -3496,7 +3496,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Varosha / Famagosta (Quartiere Recintato Ago 1974)', coords: [33.95, 35.11], desc: 'Limite sud-orientale dell’avanzata turca nell’Operazione Attila II.' },
       { name: 'Kyrenia / Passo del Pentadaktylos (Sbarco 20 Lug)', coords: [33.32, 35.34], desc: 'Testa di sbarco iniziale dell’Operazione Attila sulla costa settentrionale.' },
     ],
-    activeSteps: [51, 52],
+    activeSteps: [51, 52, 53],
   },
   {
     id: 'sinai_i_unef_ii_disengagement_1974',
@@ -3536,7 +3536,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Quneitra (Restituita alla Siria · UNDOF 26 Giu 1974)', coords: [35.83, 33.12], desc: 'Città restituita all’amministrazione civile siriana nella zona smilitarizzata ONU.' },
     ],
-    activeSteps: [51, 52],
+    activeSteps: [51, 52, 53],
   },
   {
     id: 'kurdish_iraqi_war_front_1974',
@@ -3691,7 +3691,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Abu Rudeis & Ras Sudr (Restituiti a EGY)', coords: [33.20, 28.90], desc: 'Campi petroliferi sul Golfo di Suez tornati all’Egitto nell’autunno 1975.' },
       { name: 'Passi di Mitla & Gidi (UNEF II)', coords: [33.08, 30.08], desc: 'Passi strategici presidiati dai Caschi Blu ONU fra le linee egiziane e l’IDF.' },
     ],
-    activeSteps: [52],
+    activeSteps: [52, 53],
   },
   {
     id: 'beirut_green_line_civil_war_1975',
@@ -3711,7 +3711,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Beirut — Linea Verde (1975)', coords: [35.51, 33.89], desc: 'Fronte urbano tra Beirut Est (Fronte Libanese) e Beirut Ovest (LNM/OLP).' },
     ],
-    activeSteps: [52],
+    activeSteps: [52, 53],
   },
   {
     id: 'east_timor_operasi_seroja_line_1975',
@@ -3731,7 +3731,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Díli (Occupata IDN · 7 Dic 1975)', coords: [125.57, -8.56], desc: 'Testa di ponte principale dell’invasione indonesiana Operasi Seroja.' },
     ],
-    activeSteps: [52],
+    activeSteps: [52, 53],
   },
   {
     id: 'western_sahara_madrid_partition_1975',
@@ -3771,6 +3771,73 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: '17° Parallelo — Bến Hải (Pre-Riunificazione Lug 1976)', coords: [107.05, 17.00], desc: 'Linea amministrativa ancora esistente al 31 dicembre 1975 tra Nord (VIE) e Sud (GRP).' },
     ],
     activeSteps: [52],
+  },
+  // ============================================================================
+  // LINEE DIFENSIVE & FRONTI ATTIVI NEL 1976 (STEP 53 — DIC 1976)
+  // ============================================================================
+  {
+    id: 'western_sahara_rabat_partition_1976',
+    name: 'Sahara Occidentale: Spartizione di Rabat (14 Apr 1976 · MAR 2/3 Nord / MRT 1/3 Sud) & Enclave RASD',
+    nation: 'Marocco (MAR) & Mauritania (MRT) vs. Repubblica Araba Sahrawi Democratica (RASD · Fronte Polisario)',
+    builder: 'Convenzione di Rabat (14 Aprile 1976 · Linea da nord di Dakhla al 24°N verso Zouérat) & ZONA LIBERA POLISARIO',
+    description:
+      'Dopo il ritiro spagnolo (26 feb) e la proclamazione della RASD (27 feb 1976), la Convenzione di Rabat (14 apr 1976) assegna al Marocco i due terzi settentrionali inclusa Villa Cisneros/Dakhla e Argoub (HIST_XX_RIO_DE_ORO_NORTH), lasciando alla Mauritania Tiris al-Gharbiyya a sud mentre il Polisario controlla il settore interno orientale (Bir Lehlou / Tifariti).',
+    type: 'field',
+    color: '#d97706',
+    coordinates: [
+      [-16.25, 22.85], // Costa atlantica a sud di Dakhla / Argoub (Confine Rabat 14 Apr 1976)
+      [-14.30, 23.80], // Interno Tiris (Linea Marocco–Mauritania)
+      [-11.80, 24.40], // Confine mauritano verso Fderîck / Zouérat
+      [-10.40, 25.55], // Fascia orientale contesa dal Polisario
+      [-9.30, 26.80],  // Settore Bir Lehlou / Tifariti (RASD)
+    ],
+    keyForts: [
+      { name: 'Bir Lehlou (Proclamazione RASD · 27 Feb 1976)', coords: [-9.65, 26.10], desc: 'Località del Sahara Occidentale orientale dove il Polisario proclama la RASD il 27 febbraio 1976.' },
+      { name: 'Dakhla / El Argoub (Convenzione Rabat · MAR 14 Apr 1976)', coords: [-15.93, 23.70], desc: 'Passata al Marocco nella rettifica di confine di Rabat dell’aprile 1976.' },
+    ],
+    activeSteps: [53],
+  },
+  {
+    id: 'lebanon_syrian_adf_litani_red_line_1976',
+    name: 'Libano: Linea Rossa del Fiume Litani & Dispiegamento Forza Araba di Dissuasione Siriana (FAD, Ott 1976)',
+    nation: 'Forza Araba di Dissuasione a Guida Siriana (SYR · Beqa‘, Nord, Monte Libano) vs. Libano del Sud pre-Litani',
+    builder: 'Vertici di Riad & Il Cairo (18–25 Ott 1976) · Intesa «Red Line» sul Fiume Litani',
+    description:
+      'Con il dispiegamento della Forza Araba di Dissuasione (FAD) nell’autunno 1976, la Siria presidia la Valle della Beqa‘, il Nord Libano e il Monte Libano intorno a Beirut divisa dalla Linea Verde, arrestandosi lungo la «Linea Rossa» sul fiume Litani rispetto alla fascia meridionale (`LBJA`/`LBNA`).',
+    type: 'heavy',
+    color: '#991b1b',
+    coordinates: [
+      [35.24, 33.33], // Foce del Litani / Qasmiyeh (Costa Sud Libano)
+      [35.50, 33.31], // Ansa del Litani / Beaufort
+      [35.65, 33.42], // Marjayoun / Hasbaya (Verso Monte Hermon)
+      [35.85, 33.52], // Limite meridionale Beqa‘ Siriana / FAD
+    ],
+    keyForts: [
+      { name: 'Fiume Litani (Linea Rossa · Ott 1976)', coords: [35.48, 33.32], desc: 'Limite meridionale concordato per il dispiegamento militare siriano della FAD in Libano.' },
+      { name: 'Chtaura / Valle della Beqa‘ (Comando FAD Siriana)', coords: [35.85, 33.82], desc: 'Asse logistico principale delle truppe siriane in Libano dal giugno 1976.' },
+    ],
+    activeSteps: [53],
+  },
+  {
+    id: 'angola_unita_bush_insurgency_1976',
+    name: 'Angola: Ritiro Sudafricano al Cunene (27 Mar 1976) & Sacca Guerrigliera UNITA nel Sud-Est',
+    nation: 'Repubblica Popolare d’Angola MPLA + Cuba (AGO · Tutte le 18 Province) vs. Guerriglia UNITA nel Cuando-Cubango',
+    builder: 'Offensiva Finale FAPLA–Cuba (Feb–Mar 1976) & Ripiegamento UNITA nella Boscaglia Sud-Orientale',
+    description:
+      'Dopo la riconquista governativa di Huambo (8 feb 1976) e l’evacuazione delle forze sudafricane oltre il confine della Namibia (27 mar 1976), l’MPLA controlla tutte le 18 province ADM1 dell’Angola mentre l’UNITA conduce la guerriglia mobile dalle foreste di Cuando-Cubango e Moxico.',
+    type: 'field',
+    color: '#ea580c',
+    coordinates: [
+      [14.20, -17.35], // Frontiera del Cunene / Ruacaná (Ritiro SAF 27 Mar)
+      [17.70, -14.66], // Menongue (Cuando-Cubango)
+      [19.91, -11.79], // Luena / corridoio Benguela-Moxico
+      [21.10, -15.50], // Savana sud-orientale / Boscaglia UNITA
+    ],
+    keyForts: [
+      { name: 'Huambo (Riconquistata dall’MPLA · 8 Feb 1976)', coords: [15.74, -12.78], desc: 'Ex roccaforte UNITA passata al governo MPLA durante l’offensiva invernale.' },
+      { name: 'Ruacaná / Fiume Cunene (Ritiro SAF · 27 Mar 1976)', coords: [14.22, -17.39], desc: 'Punto finale del ritiro sudafricano al termine dell’Operazione Savannah.' },
+    ],
+    activeSteps: [53],
   },
 ];
 

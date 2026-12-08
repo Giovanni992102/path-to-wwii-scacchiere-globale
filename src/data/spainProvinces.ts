@@ -59,7 +59,9 @@ export type SpanishAfricanZone =
   | 'ES_IFNI'
   | 'ES_SAHARA_NORTE'
   | 'ES_TARFAYA'
-  | 'ES_RIO_DE_ORO';
+  | 'ES_RIO_DE_ORO'
+  | 'ES_SAHARA_BIR_LEHLOU'
+  | 'ES_RIO_DE_ORO_NORTH';
 
 /**
  * Risolutore cronologico unificato (Steps 0..25: Gen 1936 -> Giu 1950)
@@ -476,7 +478,60 @@ export function resolveSpanishAfricanTerritory(
     return makeResult(owner, jubyName, jubyNote, faction, jubyAdmin);
   }
 
+  if (zone === 'ES_SAHARA_BIR_LEHLOU') {
+    if (s >= 53) {
+      return makeResult(
+        'RASD',
+        'Bir Lehlou / Sahara Occidentale Orientale — Repubblica Araba Sahrawi Democratica (RASD · 27 Feb 1976)',
+        "27 Febbraio – 31 Dicembre 1976 (Bir Lehlou — Repubblica Araba Sahrawi Democratica / Fronte Polisario): il giorno dopo il ritiro definitivo della Spagna dal Sahara Occidentale (26 febbraio 1976), il Fronte Polisario proclama a Bir Lehlou il 27 febbraio la Repubblica Araba Sahrawi Democratica (RASD, guidata dall'agosto 1976 da Mohamed Abdelaziz dopo la caduta di El-Ouali Mustapha Sayed), conducendo la guerriglia contro Marocco e Mauritania dai settori orientali (bandiera RASD_1976).",
+        'Neutrale',
+        'República Árabe Saharaui Democrática — Fronte Polisario (Bir Lehlou · 27 Feb 1976 · RASD_1976)'
+      );
+    }
+    if (s >= 52) {
+      return makeResult(
+        'MAR',
+        'Sahara Occidentale Orientale (Bir Lehlou / Saguia el-Hamra · Accordi di Madrid 1975 · Pre-RASD Feb 1976)',
+        "Novembre – 31 Dicembre 1975 (Saguia el-Hamra Orientale): fascia desertica rivendicata dagli Accordi di Madrid (14 nov 1975) sotto amministrazione provvisoria marocchina prima del ritiro definitivo spagnolo (26 feb 1976) e della proclamazione della RASD a Bir Lehlou (27 feb 1976).",
+        'Neutrale',
+        'Regno del Marocco — Saguia el-Hamra (Accordi di Madrid 14 Nov 1975 · Pre-RASD 27 Feb 1976)'
+      );
+    }
+    zone = 'ES_SAHARA_NORTE';
+  }
+
+  if (zone === 'ES_RIO_DE_ORO_NORTH') {
+    if (s >= 53) {
+      return makeResult(
+        'MAR',
+        'Sahara Occidentale Centrale — Boujdour / Río de Oro Settentrionale (Convenzione di Rabat 14 Apr 1976 · Marocco)',
+        "26 Febbraio / 14 Aprile – 31 Dicembre 1976 (Boujdour / Settore Settentrionale del Río de Oro — Marocco): completato il ritiro definitivo della Spagna (26 febbraio), la Convenzione di Rabat del 14 aprile 1976 fra Marocco e Mauritania assegna a Rabat i due terzi settentrionali dell'ex Sahara Spagnolo incluse El Aaiún, Smara e Boujdour a nord della linea ~24°–23° N contro la guerriglia della RASD/Polisario.",
+        'Neutrale',
+        'Regno del Marocco — Province Sahariane Settentrionali / Boujdour (Convenzione di Rabat 14 Apr 1976)'
+      );
+    }
+    if (s >= 52) {
+      return makeResult(
+        'MAR',
+        'Sahara Occidentale Settentrionale — Boujdour / Nord 24° N (Accordi di Madrid 1975)',
+        "Novembre – 31 Dicembre 1975 (Settore Settentrionale Boujdour): area compresa nella fascia marocchina dagli Accordi di Madrid (14 novembre 1975) prima della formalizzazione della Convenzione di Rabat del 14 aprile 1976.",
+        'Neutrale',
+        'Regno del Marocco — Boujdour (Accordi di Madrid 14 Nov 1975)'
+      );
+    }
+    zone = 'ES_RIO_DE_ORO';
+  }
+
   if (zone === 'ES_SAHARA_NORTE') {
+    if (s >= 53) {
+      return makeResult(
+        'MAR',
+        'Sahara Occidentale Settentrionale — Saguia el-Hamra (El Aaiún & Smara · Ritiro Spagna & Convenzione di Rabat 1976)',
+        "26 Febbraio / 14 Aprile – 31 Dicembre 1976 (Saguia el-Hamra — Occupazione del Marocco): il 26 febbraio 1976 la Spagna completa l'evacuazione amministrativa e militare dal Sahara Occidentale; con la Convenzione di Rabat del 14 aprile 1976 il Marocco occupa e amministra i due terzi settentrionali (El Aaiún, Smara, Boujdour) fronteggiando la guerriglia del Fronte Polisario / RASD (proclamata il 27 feb 1976).",
+        'Neutrale',
+        'Regno del Marocco — Saguia el-Hamra (El Aaiún & Smara · Convenzione di Rabat 14 Apr 1976)'
+      );
+    }
     if (s >= 52) {
       return makeResult(
         'MAR',
@@ -555,6 +610,15 @@ export function resolveSpanishAfricanTerritory(
   }
 
   // zone === 'ES_RIO_DE_ORO'
+  if (s >= 53) {
+    return makeResult(
+      'MRT',
+      'Sahara Occidentale Meridionale — Tiris al-Gharbiyya / Dakhla & La Güera (Convenzione di Rabat 14 Apr 1976 · Mauritania)',
+      "26 Febbraio / 14 Aprile – 31 Dicembre 1976 (Tiris al-Gharbiyya — Occupazione della Mauritania): completato il ritiro spagnolo il 26 febbraio 1976, la Convenzione di Rabat del 14 aprile 1976 assegna alla Mauritania il terzo meridionale del Sahara Occidentale (Dakhla / Villa Cisneros e La Güera), esposto alle offensive mobili del Fronte Polisario/RASD (incursioni fino a Nouakchott nel giugno 1976 e Zouérate).",
+      'Neutrale',
+      'Repubblica Islamica di Mauritania — Tiris al-Gharbiyya / Dakhla (Convenzione di Rabat 14 Apr 1976)'
+    );
+  }
   if (s >= 52) {
     return makeResult(
       'MRT',
@@ -3539,6 +3603,14 @@ export function resolveSpainProvince(
     return resolveSpanishAfricanTerritory(meta.nuts, step);
   }
   if (meta.nuts === 'ES_SAHARA') {
+    const isBirLehlou =
+      normId === 'hist_xx_sahara_bir_lehlou' ||
+      normId.includes('bir_lehlou') ||
+      normRaw.includes('bir_lehlou');
+    const isRioNorth =
+      normId === 'hist_xx_rio_de_oro_north' ||
+      normId.includes('rio_de_oro_north') ||
+      normRaw.includes('rio_de_oro_north');
     const isTarfaya =
       normId === 'es_sahara_norte' ||
       normId.includes('tarfaya') ||
@@ -3546,16 +3618,29 @@ export function resolveSpainProvince(
       normRaw.includes('cabo_juby') ||
       normRaw.includes('tarfaya') ||
       normRaw.includes('villa_bens');
-    const zone =
-      normId.includes('rio_de_oro') || normRaw.includes('rio_de_oro')
-        ? 'ES_RIO_DE_ORO'
-        : isTarfaya
-        ? 'ES_TARFAYA'
-        : 'ES_SAHARA_NORTE';
+    const zone = isBirLehlou
+      ? 'ES_SAHARA_BIR_LEHLOU'
+      : isRioNorth
+      ? 'ES_RIO_DE_ORO_NORTH'
+      : normId.includes('rio_de_oro') || normRaw.includes('rio_de_oro')
+      ? 'ES_RIO_DE_ORO'
+      : isTarfaya
+      ? 'ES_TARFAYA'
+      : 'ES_SAHARA_NORTE';
     return resolveSpanishAfricanTerritory(zone, step);
   }
 
   const owner = meta.getOwner(s);
+  if (step >= 53) {
+    const provLabel = meta.modernName || meta.name;
+    return makeResult(
+      'SPA',
+      `${provLabel} — Regno di Spagna (Transizione Democratica · Re Juan Carlos I & PM Adolfo Suárez 1976)`,
+      `1976 (Spagna — ${provLabel}): sotto Re Juan Carlos I il nuovo Primo Ministro Adolfo Suárez (dal luglio 1976) fa approvare la Legge per la Riforma Politica (nov–dic 1976) aprendo la transizione democratica dopo il ritiro definitivo dal Sahara Occidentale (26 feb 1976; prime elezioni democratiche solo il 15 giugno 1977).`,
+      'Neutrale',
+      `Reino de España — Re Juan Carlos I · PM Adolfo Suárez (Pre-Elezioni Giu 1977 · ${provLabel})`
+    );
+  }
   if (step >= 52) {
     const provLabel = meta.modernName || meta.name;
     return makeResult(

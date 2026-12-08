@@ -1189,6 +1189,57 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         p.CNTR_CODE === 'SC' ||
         p.CNTR_CODE === 'CN' ||
         p.CNTR_CODE === 'AR')) ||
+    (step >= 53 &&
+      (cleanId === 'SC_SEYCHELLES' ||
+        cleanId === 'HIST_XX_RIO_DE_ORO_NORTH' ||
+        cleanId === 'HIST_XX_SAHARA_BIR_LEHLOU' ||
+        cleanId === 'HIST_XX_SPANISH_SAHARA' ||
+        cleanId === 'HIST_XX_RIO_DE_ORO' ||
+        cleanId === 'HIST_XX_TRINIDAD' ||
+        cleanId === 'HIST_XX_MOZAMBIQUE_PORTUGAL' ||
+        cleanId === 'HIST_XX_FRENCH_SOMALILAND' ||
+        cleanId === 'HIST_XX_ARGENTINA' ||
+        cleanId === 'AEF_CF' ||
+        cleanId === 'SAF' ||
+        cleanId === 'TLS' ||
+        cleanId === 'TLS_COAST_IDN' ||
+        cleanId.startsWith('VN') ||
+        cleanId.startsWith('KH') ||
+        cleanId.startsWith('AO') ||
+        cleanId.startsWith('NG_') ||
+        cleanId.startsWith('LB') ||
+        cleanId.startsWith('TH') ||
+        cleanId.startsWith('CN') ||
+        cleanId.startsWith('AR') ||
+        cleanId.startsWith('ES') ||
+        cleanId.startsWith('ET') ||
+        cleanId.startsWith('PK') ||
+        cleanId.startsWith('LY') ||
+        cleanId.startsWith('US') ||
+        cleanId.startsWith('ZA') ||
+        p.REGION_KIND === 'ANGOLA_PROVINCE' ||
+        p.REGION_KIND === 'TIMOR_LESTE' ||
+        p.CNTR_CODE === 'SC' ||
+        p.CNTR_CODE === 'ES' ||
+        p.CNTR_CODE === 'VN' ||
+        p.CNTR_CODE === 'KH' ||
+        p.CNTR_CODE === 'AO' ||
+        p.CNTR_CODE === 'NG' ||
+        p.CNTR_CODE === 'LB' ||
+        p.CNTR_CODE === 'LEB' ||
+        p.CNTR_CODE === 'TH' ||
+        p.CNTR_CODE === 'CN' ||
+        p.CNTR_CODE === 'AR' ||
+        p.CNTR_CODE === 'ET' ||
+        p.CNTR_CODE === 'PK' ||
+        p.CNTR_CODE === 'LY' ||
+        p.CNTR_CODE === 'US' ||
+        p.CNTR_CODE === 'ZA' ||
+        p.CNTR_CODE === 'TT' ||
+        p.CNTR_CODE === 'MZ' ||
+        p.CNTR_CODE === 'TL' ||
+        p.CNTR_CODE === 'CF' ||
+        p.CNTR_CODE === 'CAF')) ||
     nid.startsWith('SUD_') ||
     cleanId.startsWith('SUD_') ||
     p.REGION_KIND === 'SUDAN_PROVINCE' ||

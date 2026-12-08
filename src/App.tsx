@@ -25885,6 +25885,210 @@ export default function App() {
           return true;
         },
       },
+      {
+        name: '1976 Geopolitical & Cartographic Parity (Step 53 — DIC 1976: Seychelles+BIOT, Sahara 3-Way/RASD, Unified Vietnam, Timor Timur, Angola 18/18 MPLA, Nigeria 19 States, Lebanon FAD, Aral & Anti-1977)',
+        run: () => {
+          const fail = (msg: string) => {
+            console.error('[Self-Test #221 FAIL]', msg);
+            return false;
+          };
+
+          // 1. Timeline Step 53 & Population years
+          if (STEPS.length !== 54 || !STEPS[53] || STEPS[53].d !== 'DIC 1976') {
+            return fail(`step53_timeline_${STEPS.length}_${STEPS[53]?.d}`);
+          }
+          if (STEP_YEARS.length !== STEPS.length || STEP_YEARS[53] !== 1976.98) {
+            return fail(`step_years_53_${STEP_YEARS.length}_${STEP_YEARS[53]}`);
+          }
+
+          const allFeats = [...loadedProvs, ...loadedHbs];
+          const findF = (id: string) =>
+            allFeats.find(
+              (f: any) =>
+                String(f?.id || '').toUpperCase() === id.toUpperCase() ||
+                String(f?.properties?.id || '').toUpperCase() === id.toUpperCase() ||
+                String(f?.properties?.NUTS_ID || '').toUpperCase() === id.toUpperCase()
+            );
+
+          // 2. Seychelles independence (29 Jun 1976 + BIOT Aldabra/Farquhar/Desroches) & SYC_1976 pre-1977 flag
+          const sycFt = findF('SC_SEYCHELLES');
+          if (!sycFt) return fail('missing_SC_SEYCHELLES');
+          const syc52 = resolveHistoricalTruth(sycFt, 52);
+          const syc53 = resolveHistoricalTruth(sycFt, 53);
+          if (
+            syc52.o !== 'UK' ||
+            syc53.o !== 'SYC' ||
+            !/Aldabra|Farquhar|Desroches|BIOT/i.test(`${syc53.name} ${syc53.note || ''}`)
+          ) {
+            return fail(`syc_${syc52.o}_${syc53.o}_${syc53.name}`);
+          }
+          const sycFlg = resolveHistoricalFlag('SYC', 53);
+          if (!sycFlg || sycFlg.entity_id !== 'SYC_1976' || sycFlg.asset.file_name !== 'Flag_of_Seychelles_(1976–1977).svg') {
+            return fail(`flag53_SYC_${sycFlg?.entity_id}_${sycFlg?.asset?.file_name}`);
+          }
+          if (
+            !validateFlagAgainstAnachronism(sycFlg, '1976-12-31').isValid ||
+            validateFlagAgainstAnachronism(sycFlg, '1977-07-01').isValid ||
+            validateFlagAgainstAnachronism(
+              { entity_id: 'SYC_1977', validity_window: { valid_from: '1977-06-29', valid_to: '1996-06-17' }, asset: { file_name: 'SYC_1977' } } as any,
+              '1976-12-31'
+            ).isValid
+          ) {
+            return fail('syc_flag_anachronism_check');
+          }
+          if (!getCountryFlagSvg('SYC', 53).includes('data:image/svg+xml;base64,')) {
+            return fail('flag53_SYC_svg_embed');
+          }
+
+          // 3. Western Sahara 3-Way Split (MAR 2/3, MRT 1/3, RASD Bir Lehlou) + RASD_1976 flag
+          for (const [id, exp52, exp53, re53] of [
+            ['HIST_XX_SPANISH_SAHARA', 'MAR', 'MAR', /Saguia el-Hamra|Rabat|Marocco/i],
+            ['HIST_XX_RIO_DE_ORO_NORTH', 'MAR', 'MAR', /Dakhla|Rabat|Marocco/i],
+            ['HIST_XX_RIO_DE_ORO', 'MRT', 'MRT', /Tiris|Mauritania/i],
+            ['HIST_XX_SAHARA_BIR_LEHLOU', 'MAR', 'RASD', /Bir Lehlou|Polisario|RASD/i],
+          ] as const) {
+            const ft = findF(id);
+            if (!ft) return fail(`missing_sahara_${id}`);
+            const r52 = resolveHistoricalTruth(ft, 52);
+            const r53 = resolveHistoricalTruth(ft, 53);
+            if (r52.o !== exp52 || r53.o !== exp53 || !re53.test(`${r53.name} ${r53.note || ''}`)) {
+              return fail(`sahara_${id}_52=${r52.o}_53=${r53.o}_${r53.name}`);
+            }
+          }
+          const rasdFlg = resolveHistoricalFlag('RASD', 53);
+          if (!rasdFlg || rasdFlg.entity_id !== 'RASD_1976' || rasdFlg.asset.file_name !== 'Flag_of_the_Sahrawi_Arab_Democratic_Republic.svg') {
+            return fail(`flag53_RASD_${rasdFlg?.entity_id}_${rasdFlg?.asset?.file_name}`);
+          }
+          if (!getCountryFlagSvg('RASD', 53).includes('data:image/svg+xml;base64,')) {
+            return fail('flag53_RASD_svg_embed');
+          }
+
+          // 4. Unified Vietnam (VIE across North & South, Città di Ho Chi Minh, 17th parallel removed) & Kampuchea (CAM)
+          for (const id of ['VNSG', 'VN58', 'VN25_S', 'VNHN']) {
+            const ft = findF(id);
+            if (!ft) return fail(`missing_vn_${id}`);
+            const r53 = resolveHistoricalTruth(ft, 53);
+            if (r53.o !== 'VIE') return fail(`vn53_${id}_got_${r53.o}`);
+            if (id === 'VNSG' && !/Ho Chi Minh/i.test(`${r53.name} ${r53.note || ''}`)) {
+              return fail(`vn53_hcmc_${r53.name}`);
+            }
+          }
+          if (resolveHistoricalFlag('VIE', 53)?.entity_id !== 'VIE_1955') {
+            return fail(`flag53_VIE_${resolveHistoricalFlag('VIE', 53)?.entity_id}`);
+          }
+          const vn17 = HISTORICAL_FORTIFICATION_LINES.find((f) => f.id === 'vietnam_17th_parallel_admin_border_1975');
+          if (vn17 && vn17.activeSteps?.includes(53)) return fail('vn_17th_parallel_not_removed_53');
+
+          // 5. Timor Timur (IDN 27th province) vs FRETILIN (TLS), Angola 18/18 MPLA, Lebanon Syrian FAD, Nigeria 19 States, 1976 regimes
+          const angola18 = [
+            'AOLUA', 'AOCAB', 'AOBGO', 'AOCNO', 'AOMAL', 'AOLNO', 'AOLSU', 'AOCUS', 'AOUIG',
+            'AOZAI', 'AOHUA', 'AOBGU', 'AOBIE', 'AOHUI', 'AONAM', 'AOCNN', 'AOCCU', 'AOMOX',
+          ];
+          for (const aid of angola18) {
+            const aft = findF(aid);
+            if (!aft) return fail(`missing_angola_${aid}`);
+            const r53 = resolveHistoricalTruth(aft, 53);
+            if (r53.o !== 'AGO') return fail(`angola53_${aid}_got_${r53.o}`);
+          }
+
+          for (const [id, expOwner, re] of [
+            ['KH12', 'CAM', /Kampuchea Democratica|Pol Pot|1976/i],
+            ['KH18', 'CAM', /Kampuchea Democratica|Khmer Rossi/i],
+            ['TLS_COAST_IDN', 'IDN', /Timor Timur|27ª|17 Luglio 1976/i],
+            ['TLS', 'TLS', /FRETILIN|Montuos|TLS_1975/i],
+            ['LBBI', 'SYR', /FAD|Siriana|Beqa/i],
+            ['LBBH', 'SYR', /FAD|Siriana|Baalbek/i],
+            ['LBAS', 'SYR', /FAD|Siriana|Tripoli/i],
+            ['LBAK', 'SYR', /FAD|Siriana|Akkar/i],
+            ['LBJL', 'SYR', /FAD|Siriana|Monte Libano/i],
+            ['LBBA', 'LEB', /Linea Verde|Beirut/i],
+            ['LBJA', 'LEB', /Litani|Linea Rossa|Sud/i],
+            ['LBNA', 'LEB', /Litani|Linea Rossa|Nabatieh/i],
+            ['HIST_XX_TRINIDAD', 'TTO', /Repubblica di Trinidad e Tobago|1° Agosto 1976|Ellis Clarke/i],
+            ['AEF_CF', 'CAF', /Impero Centrafricano|Bokassa I|4 Dicembre 1976/i],
+            ['HIST_XX_MOZAMBIQUE_PORTUGAL', 'MOZ', /Maputo|FRELIMO|Samora Machel/i],
+            ['SAF', 'SAF', /Soweto|Transkei|Vorster/i],
+            ['ES300', 'SPA', /Suárez|Reforma Política|Pre-Elezioni/i],
+          ] as const) {
+            const ft = findF(id);
+            if (!ft) return fail(`missing_ft53_${id}`);
+            const r53 = resolveHistoricalTruth(ft, 53);
+            if (r53.o !== expOwner || !re.test(`${r53.name} ${r53.note || ''}`)) {
+              return fail(`shift53_${id}_got_${r53.o}_name_${r53.name}`);
+            }
+          }
+
+          // Nigeria 19 States + Abuja FCT check
+          const ngProbe = findF('NG_25_NIGER') || allFeats.find((f: any) => String(f?.id || '').startsWith('NG_'));
+          if (!ngProbe) return fail('missing_nigeria_probe');
+          const ngRes53 = resolveHistoricalTruth(ngProbe, 53);
+          if (ngRes53.o !== 'NGA' || !/19 Stati|Obasanjo/i.test(`${ngRes53.name} ${ngRes53.note || ''}`)) {
+            return fail(`ng53_${ngRes53.o}_${ngRes53.name}`);
+          }
+
+          // China, Argentina, Thailand checks via canonical feature IDs
+          const cnFt = findF('CHN_BEIJING') || findF('CHN_SHANGHAI') || allFeats.find((f: any) => String(f?.id || '').startsWith('CHN_') && String(f?.id || '') !== 'CHN_TAIWAN');
+          const arFt = findF('HIST_XX_ARGENTINA');
+          const thFt = findF('TH10');
+          if (!cnFt || resolveHistoricalTruth(cnFt, 53).o !== 'CCP_CHI') return fail(`cn53_owner_${cnFt?.id}_${cnFt ? resolveHistoricalTruth(cnFt, 53).o : 'none'}`);
+          if (!arFt || resolveHistoricalTruth(arFt, 53).o !== 'ARG') return fail(`ar53_owner_${arFt?.id}_${arFt ? resolveHistoricalTruth(arFt, 53).o : 'none'}`);
+          if (!thFt || resolveHistoricalTruth(thFt, 53).o !== 'SIA') return fail(`th53_owner_${thFt?.id}_${thFt ? resolveHistoricalTruth(thFt, 53).o : 'none'}`);
+
+          // 6. Organizations (ONU 147, CW +SYC/TTO, OUA 48, ASEAN Bali TAC) & Aral Stage 6
+          const unOrg = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'onu');
+          const cwOrg = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'commonwealth');
+          const ouaOrg = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'oua');
+          const aseanOrg = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'asean');
+          if (!unOrg || !cwOrg || !ouaOrg || !aseanOrg) return fail('orgs53_missing');
+          const un53 = getOrgStateAtStep(unOrg, 53);
+          const cw53 = getOrgStateAtStep(cwOrg, 53);
+          const oua53 = getOrgStateAtStep(ouaOrg, 53);
+          const asean53 = getOrgStateAtStep(aseanOrg, 53);
+          if (
+            !un53.statusLabel.includes('147') ||
+            !['SYC', 'AGO', 'WSM'].every((c) => un53.activeMembers.some((m) => m.code === c)) ||
+            !cw53.activeMembers.some((m) => m.code === 'SYC') ||
+            !oua53.statusLabel.includes('48') ||
+            !['AGO', 'SYC'].every((c) => oua53.activeMembers.some((m) => m.code === c)) ||
+            !/Bali|TAC/i.test(`${asean53.statusLabel} ${asean53.phaseTitle}`)
+          ) {
+            return fail(`orgs53_un=${un53.statusLabel}_oua=${oua53.statusLabel}_asean=${asean53.phaseTitle}`);
+          }
+
+          const hydro = (globalThis as any).__loadedHydrography;
+          if (hydro?.aralStages) {
+            const hits53 = hydro.aralStages.filter((sg: any) => 53 >= sg.minStepInclusive && 53 <= sg.maxStepInclusive);
+            if (hits53.length !== 1 || hits53[0].areaKm2 < 55000) return fail(`aral53_${hits53.length}`);
+          }
+
+          // 7. Anti-1977 Guardrails (Ford still USA Pres, Djibouti FRA, ETH Tafari Benti, PAK Bhutto, LBY_1972, CCP_CHI Hua Guofeng)
+          const usa53 = getOwnerMeta('USA', 53);
+          const eth53 = getOwnerMeta('ETH', 53);
+          const pak53 = getOwnerMeta('PAK', 53);
+          const prc53 = getOwnerMeta('CCP_CHI', 53);
+          const moz53 = getOwnerMeta('MOZ', 53);
+          const djFt = findF('HIST_XX_FRENCH_SOMALILAND');
+          const lbyFlg53 = resolveHistoricalFlag('LBY', 53);
+          if (
+            !/Ford/i.test(usa53.leader || '') ||
+            !djFt ||
+            resolveHistoricalTruth(djFt, 53).o !== 'FRA' ||
+            !/Tafari Benti/i.test(eth53.leader || '') ||
+            !/Bhutto/i.test(pak53.leader || '') ||
+            !/Hua Guofeng/i.test(prc53.leader || '') ||
+            moz53.capital !== 'Maputo' ||
+            lbyFlg53?.entity_id !== 'LBY_1972' ||
+            validateFlagAgainstAnachronism(
+              { entity_id: 'LBY_1977', validity_window: { valid_from: '1977-11-11', valid_to: '2011-02-27' }, asset: { file_name: 'LBY_1977' } } as any,
+              '1976-12-31'
+            ).isValid
+          ) {
+            return fail(`anti1977_${usa53.leader}_${eth53.leader}_${pak53.leader}_${lbyFlg53?.entity_id}`);
+          }
+
+          return true;
+        },
+      },
 
     ];
 

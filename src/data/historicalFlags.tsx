@@ -149,6 +149,7 @@ import {
   ETH_1975_DATA_URL,
   TLS_1975_DATA_URL,
 } from './flags/flags1975';
+import { SYC_1976_DATA_URL, RASD_1976_DATA_URL } from './flags/flags1976';
 
 const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: number }> = {
   MOZ_1975: { dataUrl: MOZ_1975_DATA_URL, width: 1023, height: 614 },
@@ -165,6 +166,8 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   CAM_1975: { dataUrl: CAM_1975_DATA_URL, width: 900, height: 600 },
   ETH_1975: { dataUrl: ETH_1975_DATA_URL, width: 900, height: 600 },
   TLS_1975: { dataUrl: TLS_1975_DATA_URL, width: 1200, height: 600 },
+  SYC_1976: { dataUrl: SYC_1976_DATA_URL, width: 120, height: 60 },
+  RASD_1976: { dataUrl: RASD_1976_DATA_URL, width: 600, height: 300 },
 };
 
 import { FLAGS_1936 } from './flags/flags1936';
@@ -3751,6 +3754,23 @@ HISTORICAL_FLAGS['TLS_1975'] = () =>
 HISTORICAL_FLAGS['TLS'] = (step?: number) =>
   step !== undefined && step < 52 ? HISTORICAL_FLAGS['POR'](step) : HISTORICAL_FLAGS['TLS_1975']();
 HISTORICAL_FLAGS['EAST_TIMOR'] = HISTORICAL_FLAGS['TLS'];
+
+// BANDIERE 1976 (Seychelles Decusse 1976–1977 & RASD / Sahara Occidentale 27 Feb 1976+)
+HISTORICAL_FLAGS['SYC_1976'] = () =>
+  officialSvgFlag('SYC_1976', 'Repubblica delle Seychelles — Croce di Sant\'Andrea (29 Giu 1976 – 28 Giu 1977)');
+HISTORICAL_FLAGS['SYC'] = (step?: number) =>
+  step !== undefined && step < 53 ? HISTORICAL_FLAGS['UK'](step) : HISTORICAL_FLAGS['SYC_1976']();
+HISTORICAL_FLAGS['SEY'] = HISTORICAL_FLAGS['SYC'];
+HISTORICAL_FLAGS['SC'] = HISTORICAL_FLAGS['SYC'];
+HISTORICAL_FLAGS['SEYCHELLES'] = HISTORICAL_FLAGS['SYC'];
+
+HISTORICAL_FLAGS['RASD_1976'] = () =>
+  officialSvgFlag('RASD_1976', 'Repubblica Araba Sahrawi Democratica — Fronte Polisario (27 Feb 1976+)');
+HISTORICAL_FLAGS['RASD'] = (step?: number) =>
+  step !== undefined && step < 53 ? HISTORICAL_FLAGS['SPA'](step) : HISTORICAL_FLAGS['RASD_1976']();
+HISTORICAL_FLAGS['SADR'] = HISTORICAL_FLAGS['RASD'];
+HISTORICAL_FLAGS['POLISARIO'] = HISTORICAL_FLAGS['RASD'];
+HISTORICAL_FLAGS['WESTERN_SAHARA'] = HISTORICAL_FLAGS['RASD'];
 
 
 

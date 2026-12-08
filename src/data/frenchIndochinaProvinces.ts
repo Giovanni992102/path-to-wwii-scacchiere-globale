@@ -4835,6 +4835,19 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
     const isLaos = meta?.cntrCode === 'LA' || rawId.startsWith('LA') || cleanId.startsWith('LA');
 
     if (isCambodia) {
+      if (s >= 53) {
+        const upCam = cleanId.toUpperCase();
+        const isPhnomPenh = upCam === 'KH12' || rawId.toUpperCase() === 'KH12';
+        return makeResult(
+          'CAM',
+          isPhnomPenh
+            ? `Phnom Penh — Kampuchea Democratica (Costituzione 5 Gen 1976 · Pol Pot / Angkar)`
+            : `${getIndochinaLocalName(meta, 'Cambodge')} — Kampuchea Democratica (Khmer Rossi · Dic 1976)`,
+          `5 Gennaio – 31 Dicembre 1976 (${meta ? meta.name : upCam} — Kampuchea Democratica): con la Costituzione promulgata il 5 gennaio 1976 il regime dei Khmer Rossi (Pol Pot / Khieu Samphan) formalizza la Kampuchea Democratica e la bandiera rossa con il tempio stilizzato d'Angkor Wat a tre torri (CAM_1975).`,
+          'Comintern',
+          `Kampuchea Democratica (Costituzione 5 Gen 1976 · Pol Pot / Khieu Samphan · CAM_1975)`
+        );
+      }
       if (s >= 52) {
         const upCam = cleanId.toUpperCase();
         const isPhnomPenh = upCam === 'KH12' || rawId.toUpperCase() === 'KH12';
@@ -5668,6 +5681,24 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
           'VN14', 'VN18', 'VN20', 'VN21', 'VN22', 'VN23', 'VN24', 'VN53', 'VN54', 'VN56',
           'VN61', 'VN63', 'VN66', 'VN67', 'VN68', 'VN69', 'VN70',
         ]);
+        if (s >= 53) {
+          const isHanoi = upRaw === 'VNHN' || upClean === 'VNHN' || upRaw === 'VN17' || upClean === 'VN17';
+          const isSaigon = upRaw === 'VNSG' || upClean === 'VNSG';
+          const locName = getIndochinaLocalName(meta, rawId);
+          return makeResult(
+            'VIE',
+            isHanoi
+              ? 'Hà Nội — Capitale della Repubblica Socialista del Vietnam (Riunificata 2 Lug 1976)'
+              : isSaigon
+              ? 'Città di Ho Chi Minh (Thành phố Hồ Chí Minh, ex Saigon) — Repubblica Socialista del Vietnam (2 Lug 1976)'
+              : `${locName} — Repubblica Socialista del Vietnam (100% Riunificata · 2 Lug 1976)`,
+            isSaigon
+              ? "2 Luglio – 31 Dicembre 1976 (Città di Ho Chi Minh — Repubblica Socialista del Vietnam): dopo le elezioni dell'Assemblea Nazionale del 25 aprile 1976, il 2 luglio 1976 il Nord e il Sud si fondono nella Repubblica Socialista del Vietnam abolendo il confine amministrativo al 17° parallelo e la bandiera del GRP (SVN_1975). Saigon è ridenominata ufficialmente Città di Ho Chi Minh sotto l'unica bandiera rossa con stella d'oro (VIE_1955)."
+              : `2 Luglio – 31 Dicembre 1976 (${locName} — Repubblica Socialista del Vietnam): abolita il 2 luglio 1976 la linea di demarcazione al 17° parallelo tra RDV e GRP; l'intero Paese è unificato sotto Hanoi (Pres. Tôn Đức Thắng, Segretario Gen. Lê Duẩn, PM Phạm Văn Đồng) con l'unica bandiera nazionale VIE_1955.`,
+            'Comintern',
+            `Cộng hòa Xã hội chủ nghĩa Việt Nam (Repubblica Socialista del Vietnam · 2 Lug 1976 · VIE_1955)`
+          );
+        }
         if (s >= 52) {
           if (NORTH_ALL_IDS.has(upRaw) || NORTH_ALL_IDS.has(upClean)) {
             const isHanoi = upRaw === 'VNHN' || upClean === 'VNHN' || upRaw === 'VN17' || upClean === 'VN17';

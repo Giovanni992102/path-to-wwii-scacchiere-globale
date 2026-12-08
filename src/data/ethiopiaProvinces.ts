@@ -646,7 +646,16 @@ export function resolveEthiopiaProvince(ft: any, s: number): ResolvedTerritory |
     );
   }
 
-  // Steps 29+ (1952–1975): Federazione (1952–1962), Annessione Nov 1962, Era OUA (1963+), Tardo Impero (1973) & Derg (1974–1975)
+  // Steps 29+ (1952–1976): Federazione (1952–1962), Annessione Nov 1962, Era OUA (1963+), Tardo Impero (1973) & Derg (1974–1976)
+  if (s >= 53) {
+    return makeResult(
+      'ETH',
+      `Etiopia (Giunta Militare del Derg · Tafari Benti / Mengistu) — ${meta.labelIt}`,
+      `31 Dicembre 1976 (Etiopia — Derg / ${meta.labelIt}): il Consiglio Militare Amministrativo Provvisorio (Derg) guidato ancora dal Gen. Tafari Benti e da Mengistu Haile Mariam mantiene la bandiera tricolore senza Leone (ETH_1975) affrontando le tensioni interne ed eritree (prima dell'epurazione di Tafari Benti del 3 febbraio 1977 e della Guerra dell'Ogaden del luglio 1977).`,
+      'Neutrale',
+      `Etiopia (Derg Militare Socialista · Tafari Benti ancora Capo di Stato · Pre-Feb 1977) — ${meta.labelIt}`
+    );
+  }
   if (s >= 52) {
     return makeResult(
       'ETH',

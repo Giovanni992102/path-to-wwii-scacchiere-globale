@@ -333,6 +333,17 @@ export function resolveThailandProvince(ft: any, s: number): ResolvedTerritory |
     );
   }
 
+  // Step 53: Golpe Militare del 6 Ottobre 1976 dopo il Massacro dell'Università Thammasat (Amm. Sangad Chaloryu)
+  if (s >= 53) {
+    return makeResult(
+      'SIA',
+      `${meta.name} — Regno di Thailandia (Golpe Militare 6 Ott 1976 · Amm. Sangad Chaloryu)`,
+      `${meta.name} (${meta.role}) · 6 Ottobre – 31 Dicembre 1976: in seguito al massacro degli studenti dell'Università Thammasat a Bangkok (6 ottobre 1976), il Consiglio Nazionale per la Riforma Amministrativa guidato dall'Amm. Sangad Chaloryu rovescia il governo civile chiudendo la parentesi democratica del 1973–1976 (PM Tanin Kraivixien sotto Re Rama IX).`,
+      'Alleati',
+      'Ratcha-anachak Thai — Giunta Amm. Sangad Chaloryu / PM Tanin Kraivixien (Golpe 6 Ott 1976)'
+    );
+  }
+
   // Step 50: Rivolta Studentesca del 14-16 Ottobre 1973 & Governo Civile di Sanya Dharmasakti
   if (s >= 50) {
     return makeResult(

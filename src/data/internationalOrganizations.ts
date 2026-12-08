@@ -516,12 +516,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 52,
-        toStep: 99,
+        toStep: 52,
         status: 'active',
         statusLabel: 'Attiva · 144 Stati (+CPV, +STP, +MOZ 16 Set · +PNG 10 Ott · +COM 12 Nov · +SUR 4 Dic 1975 · UNEF II Sinai II)',
         phaseTitle: 'Decolonizzazione 1975 all’ONU (144 Membri: +CPV, +STP, +MOZ, +PNG, +COM, +SUR) · Sinai II UNEF II',
         summary:
           "Nel 1975 entrano all'ONU 6 nuovi Stati sovrani: Capo Verde (CPV), São Tomé e Príncipe (STP) e Mozambico (MOZ) il 16 settembre, Papua Nuova Guinea (PNG) il 10 ottobre, Comore (COM) il 12 novembre e Suriname (SUR) il 4 dicembre, portando i membri a 144 (l'Angola AGO entrerà solo nel dicembre 1976 a causa della guerra civile). L'UNEF II presidia i passi di Mitla e Gidi dopo il Sinai II (4 set 1975).",
+      },
+      {
+        fromStep: 53,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 147 Stati (+SYC 21 Set · +AGO 1° Dic · +WSM 15 Dic 1976 · Ris. 31/6 A Transkei & Non-Riconoscimento Timor Timur)',
+        phaseTitle: 'Ammissioni 1976 all’ONU (+SYC, +AGO, +WSM · 147 Membri) · Condanna Transkei & Timor Timur',
+        summary:
+          "Nel 1976 entrano all'ONU tre nuovi membri: Repubblica delle Seychelles (SYC, 21 settembre), Repubblica Popolare d'Angola (AGO, 1° dicembre dopo il ritiro sudafricano e il consolidamento MPLA) e Samoa Occidentali (WSM, 15 dicembre), portando gli Stati membri a 147. Il Vietnam riunificato ottiene il seggio unico ma la domanda d'adesione della RSV resta bloccata dal veto USA nel 1976; l'Assemblea Generale condanna l'indipendenza fittizia del Transkei (Ris. 31/6 A, 26 ott) e respinge l'annessione indonesiana di Timor Est (Ris. 31/53, 1° dic).",
       },
     ],
     milestones: [
@@ -543,6 +552,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 42, dateLabel: '20 Gen & 21 Set – Nov 1965', title: 'Ritiro Indonesia · +GMB, MDV, SGP (117) · Ris. 211 & 216/217', detail: 'L’Indonesia esce temporaneamente dall’ONU; ammessi Gambia, Maldive e Singapore; risoluzioni CdS su Kashmir/Punjab e Rhodesia UDI.' },
       { step: 44, dateLabel: '22 Nov & 14 Dic 1967', title: 'Risoluzione CdS 242 & Ammissione `YMD` (123 Membri)', detail: 'Formula «terra in cambio di pace» dopo la Guerra dei Sei Giorni; ammesso lo Yemen del Sud (123° membro).' },
       { step: 48, dateLabel: '21 Set – 9 Dic 1971', title: 'Risoluzione AG 2758 (Seggio P5 alla RPC) & 132 Membri ONU', detail: 'La Repubblica Popolare Cinese (CCP_CHI) sostituisce la ROC (CHI) all\'ONU e al Consiglio di Sicurezza (25 ott); entrano Bhutan, Bahrein, Qatar, Oman ed EAU.' },
+      { step: 53, dateLabel: '21 Set – 15 Dic 1976', title: 'Ammissione +SYC, +AGO, +WSM (147 Membri) · Ris. 31/6 A & 31/53', detail: 'Entrano Seychelles (21 set), Angola (1° dic) e Samoa Occidentali (15 dic); Ris. 31/6 A non riconosce il Bantustan Transkei e Ris. 31/53 respinge l\'annessione indonesiana di Timor Est.' },
     ],
     members: [
       { code: 'USA', role: 'P5 · Veto', joinStep: 10 },
@@ -683,6 +693,9 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'PNG', label: 'Papua Nuova Guinea (10 Ott 1975)', role: 'Membro', joinStep: 52 },
       { code: 'COM', label: 'Comore (12 Nov 1975)', role: 'Membro', joinStep: 52 },
       { code: 'SUR', label: 'Suriname (4 Dic 1975)', role: 'Membro', joinStep: 52 },
+      { code: 'SYC', label: 'Seychelles (21 Set 1976)', role: 'Membro', joinStep: 53 },
+      { code: 'AGO', label: 'Angola (1° Dic 1976)', role: 'Membro', joinStep: 53 },
+      { code: 'WSM', label: 'Samoa Occidentali (15 Dic 1976)', role: 'Membro', joinStep: 53 },
     ],
   },
 
@@ -2330,12 +2343,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 52,
-        toStep: 99,
+        toStep: 52,
         status: 'active',
         statusLabel: 'Attiva · +Papua Nuova Guinea (PNG · 16 Set 1975) · 35 Membri Sovrani',
         phaseTitle: 'Ingresso di Papua Nuova Guinea (16 Set 1975) & Dichiarazione di Kingston',
         summary:
           'Il 16 settembre 1975 lo Stato indipendente di Papua Nuova Guinea (PNG, PM Michael Somare) entra nel Commonwealth come Reame sovrano.',
+      },
+      {
+        fromStep: 53,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · +Seychelles (SYC · 29 Giu 1976) & Repubblica di Trinidad e Tobago (TTO · 1° Ago) · 36 Membri',
+        phaseTitle: 'Ingresso della Repubblica delle Seychelles (29 Giu 1976) & Trinidad e Tobago Repubblica (1° Ago)',
+        summary:
+          'Il 29 giugno 1976 le Seychelles indipendenti (SYC, Pres. James Mancham) diventano il 36° membro sovrano del Commonwealth recuperando Aldabra, Farquhar e Desroches dal BIOT; il 1° agosto Trinidad e Tobago (TTO) adotta la forma repubblicana restando nel Commonwealth.',
       },
     ],
     milestones: [
@@ -2350,6 +2372,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 34, dateLabel: '6 Mar & 31 Ago 1957', title: 'Indipendenza di Ghana e Federazione della Malesia', detail: 'Il Ghana (6 mar) e la Federazione della Malesia (31 ago) diventano nuovi membri sovrani del Commonwealth; Red Ensign canadese con foglie rosse (8 ott).' },
       { step: 35, dateLabel: '3 Gen & 27 Ott 1958', title: 'Federazione Indie Occidentali (WIF) & Regime Ayub Khan in Pakistan', detail: 'Avviata la Federazione autonoma delle Indie Occidentali sotto la Corona UK; colpo di Stato militare del Gen. Ayub Khan a Karachi.' },
       { step: 37, dateLabel: '1° Lug & 1° Ott 1960', title: 'Ghana Repubblica & Ingresso della Nigeria Sovrana', detail: 'Il Ghana adotta la Costituzione repubblicana restando nel Commonwealth; il 1° ottobre la Nigeria ottiene l’indipendenza aderendo al Commonwealth.' },
+      { step: 53, dateLabel: '29 Giu & 1° Ago 1976', title: 'Adesione Seychelles (`SYC`) & Repubblica Trinidad e Tobago (`TTO`)', detail: 'Le Seychelles entrano nel Commonwealth recuperando Aldabra, Farquhar e Desroches; Trinidad e Tobago diviene repubblica nel Commonwealth.' },
     ],
     members: [
       { code: 'UK', role: 'Fondatore', joinStep: 0 },
@@ -2391,6 +2414,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'BHS', label: 'Commonwealth delle Bahamas (10 Lug 1973)', role: 'Membro', joinStep: 50 },
       { code: 'GRD', label: 'Grenada (7 Feb 1974)', role: 'Membro', joinStep: 51 },
       { code: 'PNG', label: 'Papua Nuova Guinea (16 Set 1975)', role: 'Membro', joinStep: 52 },
+      { code: 'SYC', label: 'Repubblica delle Seychelles (29 Giu 1976)', role: 'Membro', joinStep: 53 },
     ],
   },
 
@@ -3050,12 +3074,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 52,
-        toStep: 99,
+        toStep: 52,
         status: 'active',
         statusLabel: 'Attiva · 46 Stati (+MOZ, +CPV, +COM, +STP · Angola Divisa pre-Ammissione 1976)',
         phaseTitle: 'Ammissione di Mozambico, Capo Verde, Comore & São Tomé e Príncipe (1975 · 46 Membri) · Crisi Angola',
         summary:
           "Nel luglio 1975 (Vertice di Kampala) l'OUA ammette i neosovrani Mozambico (MOZ), Capo Verde (CPV), Comore (COM) e São Tomé e Príncipe (STP). L'OUA è profondamente spaccata sulla Guerra Civile Angolana (MPLA riconosciuto da Nigeria e blocco progressista vs richiesta di governo d'unità FNLA/UNITA; ammissione AGO rinviata al feb 1976).",
+      },
+      {
+        fromStep: 53,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 48 Stati (+Angola AGO Feb 1976 · +Seychelles SYC Giu 1976 · Crisi Sahara Occidentale)',
+        phaseTitle: 'Ammissione di Angola (Feb 1976) & Seychelles (Giu 1976 · 48 Membri) · Dossier Sahara & Soweto',
+        summary:
+          "L'11 febbraio 1976 la Repubblica Popolare d'Angola (AGO) diviene il 47° Stato membro dell'OUA dopo la maggioranza raggiunta dal governo MPLA; nel giugno 1976 seguono le Seychelles indipendenti (SYC, 48° membro). Al Vertice di Port Louis (luglio 1976) l'OUA affronta la crisi del Sahara Occidentale dopo la proclamazione della RASD (27 feb) e condanna il massacro di Soweto e il fittizio Transkei.",
       },
     ],
     milestones: [
@@ -3066,6 +3099,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 43, dateLabel: 'Nov 1966', title: 'Vertice di Addis Abeba & Adesione `BWA` e `LSO` (38 Membri)', detail: 'Entrano Botswana e Lesotho; mozione su revoca mandato Namibia e sanzioni vs Rhodesia.' },
       { step: 44, dateLabel: '11–14 Set 1967', title: 'IV Vertice OUA di Kinshasa · Risoluzione su Nigeria & Biafra', detail: 'L’OUA riconosce l’integrità della Repubblica Federale della Nigeria contro la secessione del Biafra e condanna i mercenari in Congo.' },
       { step: 45, dateLabel: '13–16 Set 1968', title: 'V Vertice OUA di Algeri · +`MUS`, `SWZ`, `GNQ` (41 Membri)', detail: 'Confermato il principio di integrità territoriale contro il Biafra; aderiscono Mauritius, Swaziland e Guinea Equatoriale.' },
+      { step: 53, dateLabel: '11 Feb & 29 Giu 1976', title: 'Ingresso Angola (`AGO` · 47°) & Seychelles (`SYC` · 48° Membri OUA)', detail: 'L’OUA ammette la Repubblica Popolare d’Angola a febbraio e la Repubblica delle Seychelles a giugno; Vertice di Port Louis (lug 1976) su Soweto e Sahara Occidentale.' },
     ],
     members: [
       { code: 'DZA', role: 'Fondatore', joinStep: 40 },
@@ -3118,6 +3152,8 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'CPV', label: 'Repubblica di Capo Verde (5 Lug 1975)', role: 'Membro', joinStep: 52 },
       { code: 'COM', label: 'Stato Comoriano (6 Lug 1975 · No Mayotte)', role: 'Membro', joinStep: 52 },
       { code: 'STP', label: 'São Tomé e Príncipe (12 Lug 1975)', role: 'Membro', joinStep: 52 },
+      { code: 'AGO', label: "Repubblica Popolare d'Angola (11 Feb 1976)", role: 'Membro', joinStep: 53 },
+      { code: 'SYC', label: 'Repubblica delle Seychelles (29 Giu 1976)', role: 'Membro', joinStep: 53 },
     ],
   },
 
@@ -3155,16 +3191,26 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 44,
-        toStep: 99,
+        toStep: 52,
         status: 'active',
         statusLabel: 'Attiva · 5 Stati Fondatori (Dichiarazione di Bangkok 8 Ago 1967 · ZOPFAN 27 Nov 1971 · Vertice Singapore Apr 1972)',
         phaseTitle: 'Dichiarazione di Bangkok (8 Agosto 1967) — Nascita dell’ASEAN a Cinque (`IDN`, `MAL`, `PHL`, `SGP`, `SIA`)',
         summary:
           "L'8 agosto 1967 a Bangkok i ministri degli Esteri di Indonesia (`IDN`), Malaysia (`MAL`), Filippine (`PHL`), Singapore (`SGP`) e Thailandia (`SIA`) firmano la Dichiarazione istitutiva dell'ASEAN, suggellando la riconciliazione post-Konfrontasi tra Giacarta e Kuala Lumpur e creando un blocco regionale di cooperazione economica e stabilità nel Sud-Est asiatico.",
       },
+      {
+        fromStep: 53,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 5 Stati · Primo Vertice di Bali (23–24 Feb 1976 · Trattato TAC & Segretariato a Giacarta)',
+        phaseTitle: 'Primo Vertice di Bali (23–24 Feb 1976) — Trattato di Amicizia e Cooperazione (TAC) & Segretariato Permanente',
+        summary:
+          'Al primo Vertice dei Capi di Stato e di Governo ASEAN a Denpasar (Bali, 23–24 febbraio 1976), i cinque membri (`IDN`, `MAL`, `PHL`, `SGP`, `SIA`) firmano la Dichiarazione di Concordia ASEAN e il Trattato di Amicizia e Cooperazione nel Sud-Est Asiatico (TAC), istituendo il Segretariato Permanente a Giacarta nel nuovo contesto della riunificazione vietnamita e del golpe thailandese d’ottobre.',
+      },
     ],
     milestones: [
       { step: 44, dateLabel: '8 Ago 1967', title: 'Firma della Dichiarazione di Bangkok', detail: 'I cinque ministri degli Esteri fondano l’ASEAN a Bangkok come organizzazione di cooperazione del Sud-Est asiatico.' },
+      { step: 53, dateLabel: '23–24 Feb 1976', title: 'Vertice di Bali · Trattato TAC & Segretariato Permanente', detail: 'Primo vertice dei leader ASEAN a Bali: firmato il Trattato di Amicizia e Cooperazione (TAC) e istituito il Segretariato Permanente a Giacarta.' },
     ],
     members: [
       { code: 'IDN', label: 'Indonesia (Nuovo Ordine Suharto)', role: 'Fondatore', joinStep: 44 },

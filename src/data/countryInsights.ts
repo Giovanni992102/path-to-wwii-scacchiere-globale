@@ -362,6 +362,14 @@ const AUTONOMOUS_DISPLAY_ALIASES: Record<string, { sovereign: string; title: str
     sovereign: 'TLS',
     title: 'Repubblica Democratica di Timor Est — FRETILIN (UDI 28 Novembre 1975)',
   },
+  SYC_1976: {
+    sovereign: 'SYC',
+    title: 'Repubblica delle Seychelles — Croce di Sant’Andrea (29 Giugno 1976 – Giugno 1977)',
+  },
+  RASD_1976: {
+    sovereign: 'RASD',
+    title: 'Repubblica Araba Sahrawi Democratica (RASD) — Fronte Polisario (27 Febbraio 1976+)',
+  },
   GRD_1974: {
     sovereign: 'GRD',
     title: 'Grenada — Bandiera Sovrana alla Noce Moscata e 7 Stelle (Indipendenza 7 Febbraio 1974+)',

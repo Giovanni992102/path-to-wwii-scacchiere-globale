@@ -2235,6 +2235,25 @@ export function resolveTimorLeste(ft: any, s: number): ResolvedTerritory {
   const isCoastOccupied = fid === 'TLS_COAST_IDN';
   const meta = TIMOR_LESTE_META;
 
+  if (s >= 53) {
+    if (isCoastOccupied) {
+      return makeResult(
+        'IDN',
+        'Timor Timur (Dili, Baucau & Oecusse) — 27ª Provincia Annessa dall’Indonesia (17 Lug 1976 · Non Riconosciuta ONU)',
+        "17 Luglio – 31 Dicembre 1976 (Timor Timur — Annessione Formale Indonesiana): il 17 luglio 1976 il Presidente Suharto promulga la legge che incorpora formalmente Timor Est come 27ª provincia della Repubblica d'Indonesia (non riconosciuta dalle Nazioni Unite); l'esercito TNI controlla Dili, Baucau, Oecusse, i capoluoghi distrettuali e le vie principali mentre il FRETILIN combatte nell'entroterra.",
+        'Neutrale',
+        'Republik Indonesia — Propinsi Timor Timur (27ª Provincia · Annessione 17 Lug 1976 · Non Riconosciuta ONU)'
+      );
+    }
+    return makeResult(
+      'TLS',
+      'Timor Est Interno — Resistenza Montuosa FRETILIN/FALINTIL (Contro l’Annessione Indonesiana del 17 Lug 1976)',
+      "17 Luglio – 31 Dicembre 1976 (Timor Est — Resistenza FRETILIN): malgrado la legge indonesiana del 17 luglio 1976 che dichiara l'annessione di Timor Timur, la guerriglia indipendentista del FRETILIN (Nicolau Lobato) mantiene il controllo di ampie aree montuose e rurali interne issando il vessillo TLS_1975.",
+      'Neutrale',
+      'República Democrática de Timor-Leste — FRETILIN/FALINTIL (Zone Liberate Interne · TLS_1975)'
+    );
+  }
+
   if (s >= 52) {
     if (isCoastOccupied) {
       return makeResult(

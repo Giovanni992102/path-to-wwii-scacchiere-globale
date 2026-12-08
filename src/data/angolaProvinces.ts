@@ -197,6 +197,30 @@ export function resolveAngolaProvince(ft: any, s: number): ResolvedTerritory {
     adminEntity: adminTitle,
   });
 
+  if (s >= 53) {
+    const isUnitaBush = rawId === 'AOCCU' || rawId === 'AOMOX' || rawId === 'AOBIE';
+    return makeRes(
+      'AGO',
+      `${label} — Repubblica Popolare d'Angola (MPLA · ${
+        isUnitaBush
+          ? 'Capoluoghi & Vie MPLA / Guerriglia Rurale UNITA'
+          : rawId === 'AOHUA' || rawId === 'AOBGU'
+            ? 'Riconquistata dall’MPLA/Cuba (Feb–Mar 1976 · Ritiro SAF 27 Mar)'
+            : rawId === 'AOUIG' || rawId === 'AOZAI'
+              ? 'Riconquistata all’FNLA dall’MPLA/Cuba (Gen–Feb 1976)'
+              : 'Consolidamento MPLA & Cuba'
+      })`,
+      `Gennaio – 31 Dicembre 1976 (Repubblica Popolare d'Angola — ${modName}): tra gennaio e marzo 1976 le forze MPLA e cubane (Operazione Carlota) sconfiggono l'FNLA a nord (Uíge e M'banza-Kongo), conquistano Huambo (8 feb) e Benguela e respingono interamente il Sudafrica oltre il confine della Namibia entro il 27 marzo 1976. Al 31 dicembre 1976 Luanda controlla il 100% delle città, dei porti e dei capoluoghi provinciali${
+        isUnitaBush
+          ? ', mentre nelle aree boschive e rurali remote persiste la guerriglia dell’UNITA (Jonas Savimbi)'
+          : ''
+      }.`,
+      'Comintern',
+      `República Popular de Angola (MPLA — Pres. Agostinho Neto · 100% Capoluoghi 1976 · ${label})`,
+      'AGO_1975'
+    );
+  }
+
   if (s >= 52) {
     const f1975 = meta?.faction1975 || 'AGO';
     if (f1975 === 'AGO_FNLA') {

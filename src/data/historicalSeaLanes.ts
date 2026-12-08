@@ -41,7 +41,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [-3.00, 53.40],  // Liverpool
     ],
     description: 'La fondamentale linea di rifornimento vitale per la sopravvivenza della Gran Bretagna (armi, petrolio, cibo) e successiva arteria postbellica.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53],
   },
   {
     id: 'mediterranean_suez_lifeline',
@@ -63,7 +63,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [45.00, 12.80],  // Aden (Oceano Indiano)
     ],
     description: 'Il corridoio imperiale britannico più rapido per collegare la madrepatria con l\'India Britannica, il Medio Oriente e l\'Estremo Oriente.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 52],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 52, 53],
   },
   {
     id: 'cape_route',
@@ -85,7 +85,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [72.85, 18.95],  // Bombay (India)
     ],
     description: 'Rotta strategica oceanica dell\'Atlantico meridionale e dell\'Oceano Indiano lungo il Capo di Buona Speranza.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53],
   },
   {
     id: 'pacific_singapore_tokyo',
@@ -128,7 +128,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       ],
     ],
     description: 'La fondamentale linea di comunicazione aeronavale e mercantile che unisce la costa pacifica statunitense a Pearl Harbor, Guam e alle Filippine attraverso l\'Oceano Pacifico.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53],
   },
 
   // Nuove rotte strategiche per il conflitto bellico (1940-1945)
@@ -338,7 +338,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'mediterranean_suez_lifeline':
-      if (step >= 52) {
+      if (step >= 53) {
+        statusNote = 'CANALE DI SUEZ ATTIVO (Sinai II) · Libano: Intervento Siriano / FAD & Linea Rossa del Litani · Sahara 3-Way';
+        isContested = true;
+        color = '#5aa0c2';
+        description = 'Il Canale di Suez opera regolarmente nel 1976 dopo il disimpegno Sinai II sotto vigilanza UNEF II. Nel Levante la Siria interviene in Libano (giu 1976) assumendo il mandato della Forza Araba di Dissuasione (FAD, Vertici Riad/Cairo ott 1976) tra Beirut e la Linea Rossa sul fiume Litani, mentre il Libano del Sud (`LBJA`/`LBNA`) resta zona di frizione pre-Litani.';
+      } else if (step >= 52) {
         statusNote = 'CANALE DI SUEZ RIAPERTO (5 Giu 1975) · Accordo Sinai II (4 Set · Abu Rudeis a EGY) & Libano in Guerra Civile';
         isContested = false;
         color = '#5aa0c2';
@@ -466,7 +471,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'cape_route':
-      if (step >= 52) {
+      if (step >= 53) {
+        statusNote = 'ROTTA DEL CAPO 1976 — Angola 100% MPLA (`AGO`), Mozambico (`MOZ` · Maputo), Seychelles (`SYC` · +BIOT) & Crisi Soweto/Transkei (`SAF`)';
+        isContested = true;
+        color = '#ad7e64';
+        description = 'Lungo l’Oceano Indiano le neo-indipendenti Seychelles (29 giu 1976, `SYC_1976`) recuperano Aldabra, Farquhar e Desroches dal BIOT. Sull’Atlantico l’MPLA consolida tutte le 18 province dell’Angola (`AGO`) dopo il ritiro sudafricano del 27 marzo 1976, mentre la Nigeria vara i 19 Stati (3 feb) e il Sudafrica è scosso da Soweto (16 giu) e dal non riconoscimento ONU del Transkei (26 ott).';
+      } else if (step >= 52) {
         statusNote = 'ROTTA DEL CAPO 1975 — Indip. Mozambico (25 Giu), Capo Verde (5 Lug), Comore (6 Lug · No Mayotte FRA), São Tomé (12 Lug) & Angola (11 Nov)';
         isContested = true;
         color = '#ad7e64';
@@ -583,7 +593,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'transpacific_us_hawaii':
-      if (step >= 47) {
+      if (step >= 53) {
+        statusNote = 'Rotta Pacifica 1976 — Vietnam Riunificato (`VIE` · Città di Ho Chi Minh), Timor Timur (`IDN`) vs FRETILIN (`TLS`), Post-Mao (`CCP_CHI`) & Golpe Thai';
+        isContested = true;
+        color = '#3d6c96';
+        description = 'Nel Pacifico occidentale il 2 luglio 1976 nasce la Repubblica Socialista del Vietnam riunificata (`VIE`, Saigon ridenominata Città di Ho Chi Minh) e in Cina la morte di Zhou Enlai e Mao Zedong porta Hua Guofeng al potere con l’arresto della Banda dei Quattro (6 ott); in Indonesia Giakarta annette Timor Est come 27ª provincia Timor Timur (17 lug, contrastata dal FRETILIN nei monti) e in Thailandia un golpe militare abbatte il governo civile (6 ott).';
+      } else if (step >= 47) {
         statusNote = 'Ponte Aeronavale USA–Indocina (Vietnamizzazione 334.600) & Pacifico Sud Sovrano (1970)';
         color = '#3d6c96';
         description = 'Nel dicembre 1970 la linea transpacifica supporta il ripiegamento graduale del contingente USA nel Vietnam del Sud (~334.600 militari), l’incursione di primavera in Cambogia e l’ingresso nella sovranità dei nuovi Stati pacifici di Tonga (4 giu) e Figi (10 ott).';

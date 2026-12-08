@@ -485,6 +485,15 @@ export function resolveAEFProvince(
       );
     }
     if (meta.id === 'AEF_CF') {
+      if (s >= 53) {
+        return makeResult(
+          'CAF',
+          'Impero Centrafricano (Proclamato il 4 Dicembre 1976 — Imperatore Bokassa I · Pre-Incoronazione 1977)',
+          "4 – 31 Dicembre 1976 (Impero Centrafricano — Bangui): il Presidente a vita Jean-Bédel Bokassa abolisce la Repubblica Centrafricana il 4 dicembre 1976, si autoproclama Imperatore Bokassa I e rinomina lo Stato Impero Centrafricano (la cerimonia d'incoronazione avrà luogo solo il 4 dicembre 1977).",
+          'Neutrale',
+          'Empire Centrafricain — Imperatore Bokassa I (Bangui · Proclamato 4 Dic 1976)'
+        );
+      }
       if (s >= 43) {
         return makeResult(
           'CAF',
