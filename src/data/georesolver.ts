@@ -2475,6 +2475,15 @@ export function resolveChinaProvince(
         case 'CHN_MACAU':
           return makeResult('POR', 'Macau Português (Província Ultramarina)', "31 Dicembre 1958: Provincia d'oltremare portoghese sulla costa del Guangdong.", 'Neutrale', 'República Portuguesa — Macau');
         default:
+          if (s >= 54) {
+            return makeResult(
+              'CCP_CHI',
+              `${histName} (100% RPC — Hua Guofeng & Riabilitazione di Deng Xiaoping, Lug 1977)`,
+              `${histName} · Luglio – 31 Dicembre 1977 (Repubblica Popolare Cinese): al Plenum del Comitato Centrale del PCC del luglio 1977 Deng Xiaoping viene pienamente riabilitato al fianco di Hua Guofeng, avviando lo smantellamento dell'ortodossia maoista radicale.`,
+              'Comintern',
+              `Repubblica Popolare Cinese — Hua Guofeng & Deng Xiaoping (Riabilitato Lug 1977) — ${histName}`
+            );
+          }
           if (s >= 53) {
             return makeResult(
               'CCP_CHI',
@@ -6338,6 +6347,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       );
     }
     if (isSRhod) {
+      if (s >= 54) {
+        return makeResult(
+          'RHO',
+          'Repubblica di Rhodesia (Guerra della Boscaglia & Raid su Chimoio/Tembue in Mozambico · Nov 1977)',
+          "Novembre – 31 Dicembre 1977 (Repubblica di Rhodesia — Regime UDI di Ian Smith · RHO_1968): mentre prosegue la Guerra della Boscaglia, nel novembre 1977 le forze armate rhodesiane lanciano profonde incursioni aeree ed eliportate in Mozambico contro le basi dello ZANLA a Chimoio (Manica) e Tembue (Tete).",
+          'Alleati',
+          'Republic of Rhodesia — Pres. John Wrathall · PM Ian Smith (Salisbury · Operazioni Chimoio/Tembue Nov 1977)'
+        );
+      }
       if (s >= 47) {
         return makeResult(
           'RHO',
@@ -6794,6 +6812,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     return makeResult('UK', top.name, top.note, s >= 4 ? 'Alleati' : 'Neutrale', top.adminTitle || 'British Crown Colony');
   }
   if (nrm_hb.includes('british somaliland') || nrm_hb.includes('somalia britannica')) {
+    if (s >= 54) {
+      return makeResult(
+        'SOM',
+        'Repubblica Democratica Somala — Regioni Settentrionali (Guerra dell\'Ogaden & Rottura con l\'URSS · 13 Nov 1977 · Hargeisa / Berbera)',
+        "31 Dicembre 1977 (Somalia Settentrionale — Fronte Nord dell'Ogaden): mentre l'Esercito Nazionale Somalo del Gen. Siad Barre occupa Jijiga e l'Ogaden, il 13 novembre 1977 Mogadiscio espelle i consiglieri militari sovietici e cubani rompendo il Trattato d'Amicizia con l'URSS; le basi strategiche di Berbera ed Hargeisa cessano l'uso navale sovietico (`SOM_1960` confermata).",
+        'Neutrale',
+        'Jamhuuriyadda Dimuqraadiga Soomaaliya (Regione Settentrionale · Guerra dell\'Ogaden · Rottura URSS Nov 1977)'
+      );
+    }
     if (s >= 46) {
       return makeResult(
         'SOM',
@@ -6983,6 +7010,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     nrm_hb.includes('sao tome') ||
     nrm_hb.includes('sao tome and principe')
   ) {
+    if (s >= 54 && nrm_hb.includes('mozambique')) {
+      return makeResult(
+        'MOZ',
+        'Repubblica Popolare del Mozambico (Maputo · Raid Rhodesiani su Chimoio & Tembue Nov 1977)',
+        "Novembre – 31 Dicembre 1977 (Repubblica Popolare del Mozambico — FRELIMO): sotto la guida di Samora Machel (capitale Maputo, bandiera MOZ_1975), il Mozambico funge da retrovia per la guerriglia ZANLA contro la Rhodesia subendo nel novembre 1977 pesanti raid aerei ed eliportati rhodesiani su Chimoio (Manica) e Tembue (Tete).",
+        'Comintern',
+        'República Popular de Moçambique — Pres. Samora Machel (Maputo · Raid Chimoio/Tembue Nov 1977)'
+      );
+    }
     if (s >= 53 && nrm_hb.includes('mozambique')) {
       return makeResult(
         'MOZ',
@@ -7254,6 +7290,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     return makeResult('ITA', 'Africa Orientale Italiana (AOI — Etiopia)', 'Impero proclamato il 9 maggio 1936');
   }
   if (nrm_hb.includes('libya') || nrm_hb.includes('cyrenaica') || nrm_hb.includes('tripolitania')) {
+    if (s >= 54) {
+      return makeResult(
+        'LBY',
+        'Gran Jamahiriya Araba Libica Popolare Socialista (Sebha 2 Mar · Bandiera Verde Nov 1977 · LBY_1977)',
+        "2 Marzo / Novembre – 31 Dicembre 1977 (Gran Jamahiriya Araba Libica): il 2 marzo 1977 a Sebha Muʿammar Gheddafi proclama la Gran Jamahiriya Araba Libica Popolare Socialista (Congressi Popolari di Base e Comitati Rivoluzionari). Dopo la guerra di confine di 4 giorni con l'Egitto a Sallum/Musaid (21–24 lug, senza cambi territoriali), a novembre 1977 la Libia sostituisce il tricolore FAR con la bandiera verde monocromatica (LBY_1977).",
+        'Neutrale',
+        'Gran Jamahiriya Araba Libica Popolare Socialista — Guida Muʿammar Gheddafi (Sebha 2 Mar · LBY_1977 Nov 1977)'
+      );
+    }
     if (s >= 47) {
       return makeResult(
         'LBY',
@@ -7354,6 +7399,33 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     }
   }
   if (nrm_hb.includes('eritrea')) {
+    if (s >= 54) {
+      if (cleanId === 'HIST_XX_ERITREA_ASMARA_ENCLAVE' || nrm_hb.includes('asmara')) {
+        return makeResult(
+          'ETH',
+          "Asmara / Maekel & Settore Massaua — Enclave Etiope Assediata da EPLF/ELF (Derg Mengistu · 31 Dic 1977)",
+          "31 Dicembre 1977 (Eritrea — Enclave di Asmara & Massaua): dopo la caduta di Nakfa (mar) e Keren (lug 1977) in mano ai ribelli eritrei, le forze etiopiche del Derg di Mengistu Haile Mariam resistono assediate e rifornite per via aerea nella sola capitale Asmara, nella base navale parzialmente accerchiata di Massaua (e nella guarnigione isolata di Barentu) fino alla controffensiva del 1978.",
+          'Neutrale',
+          "Etiopia (Derg · Mengistu Haile Mariam) — Enclave Assediata di Asmara & Massaua (Dic 1977)"
+        );
+      }
+      if (cleanId === 'HIST_XX_ERITREA_ASSAB_ENCLAVE' || nrm_hb.includes('assab')) {
+        return makeResult(
+          'ETH',
+          "Assab (Debubawi Keyih Bahri) — Porto Etiope Assediato sul Mar Rosso (Derg Mengistu · 31 Dic 1977)",
+          "31 Dicembre 1977 (Eritrea — Porto Assediato di Assab): principale scalo etiopico sul Mar Rosso rimasto sotto il controllo delle truppe di Addis Abeba lungo la costa meridionale della Dancalia mentre l'85–90% dell'Eritrea è controllato da EPLF ed ELF.",
+          'Neutrale',
+          "Etiopia (Derg · Mengistu Haile Mariam) — Porto Strategico di Assab Assediato (Dic 1977)"
+        );
+      }
+      return makeResult(
+        'ERI_EPLF',
+        "Eritrea Liberata — Fronti Indipendentisti EPLF / ELF (~85–90% del Territorio al 31 Dic 1977 · Nakfa & Keren)",
+        "Marzo – 31 Dicembre 1977 (Offensiva Indipendentista in Eritrea): approfittando dello sfondamento somalo nell'Ogaden, i fronti indipendentisti EPLF ed ELF espugnano Nakfa (marzo), Keren (luglio), Decamhare e Agordat controllando circa l'85–90% dell'Eritrea e stringendo d'assedio Asmara, Massaua e Assab (EPLF_1977 · pre-controffensiva etiopica estate 1978).",
+        'Neutrale',
+        "Eritrean People's Liberation Front (EPLF) & ELF — ~85–90% Territorio Eritreo (Nakfa / Keren · EPLF_1977)"
+      );
+    }
     if (s >= 39) {
       return makeResult(
         'ETH',
@@ -7483,6 +7555,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       : makeResult('ITA', 'Regno d\'Albania', 'Unione Personale con la Corona d\'Italia (aprile 1939)');
   }
   if (nrm_hb.includes('somali') && (nrm_hb.includes('ital') || subj === 'Italy' || name.includes('(Italy)'))) {
+    if (s >= 54) {
+      return makeResult(
+        'SOM',
+        'Repubblica Democratica Somala — Mogadiscio (Guerra dell\'Ogaden 13 Lug · Rottura URSS Nov 1977)',
+        "13 Luglio – 31 Dicembre 1977 (Repubblica Democratica Somala — Siad Barre): il 13 luglio 1977 la Somalia e il WSLF invadono l'Etiopia conquistando il 90% dell'Ogaden (Gode lug, Jijiga 12–14 set) fino alle porte di Harar e Dire Dawa; a novembre Mogadiscio rompe il trattato di amicizia ed espelle i consiglieri sovietici passati a sostenere Addis Abeba.",
+        'Neutrale',
+        'Jamhuuriyadda Dimuqraadiga Soomaaliya — Pres. Mohamed Siad Barre (Guerra dell\'Ogaden & Rottura URSS Nov 1977)'
+      );
+    }
     if (s >= 46) {
       return makeResult(
         'SOM',
@@ -7616,6 +7697,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       "25 Novembre – 31 Dicembre 1975 (Repubblica del Suriname): cessa lo status di Paese costitutivo del Regno dei Paesi Bassi (Guyana Olandese) e nasce la Repubblica sovrana del Suriname con capitale Paramaribo, Presidente Johan Ferrier, Primo Ministro Henck Arron e bandiera SUR_1975.",
       'Neutrale',
       'Republiek Suriname — Pres. Johan Ferrier · PM Henck Arron (Paramaribo · 25 Nov 1975 · SUR_1975)'
+    );
+  }
+  if (s >= 54 && (nid === 'SC_SEYCHELLES' || nrm_hb.includes('seychelles'))) {
+    return makeResult(
+      'SYC',
+      'Repubblica delle Seychelles (Golpe Socialista France-Albert René 5 Giu · Bandiera SYC_1977 29 Giu 1977)',
+      "5 – 29 Giugno – 31 Dicembre 1977 (Repubblica delle Seychelles): mentre il Presidente James Mancham si trova a Londra, il 5 giugno 1977 il PM France-Albert René prende il potere con un colpo di Stato instaurando un regime socialista monopartitico (SPUP/SPPF). Il 29 giugno 1977 la croce di Sant'Andrea del 1976 viene abolita e sostituita dalla bandiera rosso-verde con fascia ondulata bianca (SYC_1977); Aldabra, Farquhar e Desroches restano alle Seychelles dal 1976.",
+      'Neutrale',
+      'Republic of Seychelles — Pres. France-Albert René (Golpe 5 Giu · Bandiera Onda Bianca SYC_1977)'
     );
   }
   if (s >= 53 && (nid === 'SC_SEYCHELLES' || nrm_hb.includes('seychelles'))) {
@@ -7906,6 +7996,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     return makeResult('UK', 'Emirate of Transjordan (Amman)', 'League of Nations Mandate');
   }
   if (nrm_hb.includes('palestine')) {
+    if (s >= 54) {
+      return makeResult(
+        'ISR',
+        'Stato di Israele — PM Menachem Begin & Visita di Sadat a Gerusalemme (19–21 Nov 1977 · Pre-Camp David 1978)',
+        "Maggio / 19–21 Novembre – 31 Dicembre 1977 (Stato di Israele — Governo Menachem Begin): eletto Primo Ministro nel maggio 1977, Menachem Begin accoglie il Presidente egiziano Anwar Sadat nella storica visita alla Knesset di Gerusalemme (19–21 nov 1977) che apre i negoziati diretti di pace. Al 31 dicembre 1977 non è avvenuto alcun ritiro rispetto a Sinai II: Israele mantiene i 2/3 est del Sinai, Gaza, la Cisgiordania, il Golan e Gerusalemme Est (pre-Camp David Set 1978 & pre-Op. Litani Mar 1978).",
+        'Alleati',
+        'Medinat Yisrael — PM Menachem Begin (Visita Sadat Gerusalemme 19–21 Nov 1977 · Pre-Camp David 1978)'
+      );
+    }
     if (s >= 22) {
       return makeResult(
         'ISR',
@@ -8632,6 +8731,21 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
             : 'VIC';
         const vicTop = getExtendedToponym(name, vicKey, nid, c, s);
         if (vicKey === 'VIC' && s >= 14) {
+          if (
+            s >= 54 &&
+            (nid === 'HIST_XX_FRENCH_SOMALILAND' ||
+              nrm_hb.includes('french somaliland') ||
+              nrm_hb.includes('somalia francese') ||
+              nrm_hb.includes('djibouti'))
+          ) {
+            return makeResult(
+              'DJI',
+              'Repubblica di Gibuti (Indipendenza 27 Giugno 1977 · Pres. Hassan Gouled Aptidon · DJI_1977)',
+              "27 Giugno – 31 Dicembre 1977 (Repubblica di Gibuti — Indipendenza dalla Francia): cessa il Territorio Francese degli Afar e degli Issa (TFAI), ultimo possedimento coloniale europeo continentale in Africa, e nasce la sovrana Repubblica di Gibuti (Djibouti, Ali Sabieh, Dikhil, Tadjourah, Obock) guidata dal Presidente Hassan Gouled Aptidon (bandiera DJI_1977, ammessa ONU il 20 set 1977; la Francia mantiene una rilevante base militare permanente tramite accordi bilaterali di difesa).",
+              'Neutrale',
+              'République de Djibouti — Presidente Hassan Gouled Aptidon (27 Giu 1977 · Base Militare FRA · DJI_1977)'
+            );
+          }
           const fraTop = getExtendedToponym(name, 'FRA', nid, c, s);
           return makeResult(
             'FRA',
@@ -8742,6 +8856,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
           );
         }
         if ((vicKey === 'VIC_SOM' || nrm_hb.includes('french somaliland') || nrm_hb.includes('somalia francese') || nrm_hb.includes('djibouti')) && s >= 6) {
+          if (s >= 54) {
+            return makeResult(
+              'DJI',
+              'Repubblica di Gibuti (Indipendenza 27 Giugno 1977 · Pres. Hassan Gouled Aptidon · DJI_1977)',
+              "27 Giugno – 31 Dicembre 1977 (Repubblica di Gibuti — Indipendenza dalla Francia): cessa il Territorio Francese degli Afar e degli Issa (TFAI), ultimo possedimento coloniale europeo continentale in Africa, e nasce la sovrana Repubblica di Gibuti (Djibouti, Ali Sabieh, Dikhil, Tadjourah, Obock) guidata dal Presidente Hassan Gouled Aptidon (bandiera DJI_1977, ammessa ONU il 20 set 1977; la Francia mantiene una rilevante base militare permanente tramite accordi bilaterali di difesa).",
+              'Neutrale',
+              'République de Djibouti — Presidente Hassan Gouled Aptidon (27 Giu 1977 · Base Militare FRA · DJI_1977)'
+            );
+          }
           if (s >= 44) {
             return makeResult(
               'FRA',
@@ -9298,6 +9421,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     }
     if (ov.o === 'SAF') {
       const isSwAfrica = nrm_hb.includes('south west') || nrm_hb.includes('namibia');
+      if (s >= 54 && !isSwAfrica) {
+        return makeResult(
+          'SAF',
+          'Repubblica del Sudafrica (Bantustan Bophuthatswana Non Riconosciuto 6 Dic · Embargo Armi ONU Ris. 418 · 1977)',
+          "6 Dicembre – 31 Dicembre 1977 (Repubblica del Sudafrica): dopo la morte in carcere di Steve Biko (12 set) e la Risoluzione ONU 418 sull'embargo obbligatorio di armi (4 nov), il governo sudafricano dell'Apartheid concede il 6 dicembre una fittizia «indipendenza» al bantustan frammentato del Bophuthatswana (North West): privo di riconoscimento internazionale, resta cartograficamente parte della Repubblica del Sudafrica.",
+          'Neutrale',
+          'Republic of South Africa — Apartheid · Bophuthatswana Non Riconosciuto (6 Dic 1977) & Ris. ONU 418'
+        );
+      }
       if (s >= 53 && !isSwAfrica) {
         return makeResult(
           'SAF',
@@ -11185,12 +11317,16 @@ export function resolveLevantMandateProvince(ft: any, s: number): ResolvedTerrit
         return makeResult(
           'LEB',
           `${rawTitle} — Repubblica Libanese (A Sud della «Linea Rossa» del Litani · Fuori dal Dispiegamento Siriano FAD)`,
-          `1976 (${rawTitle} — Libano Meridionale & Nabatieh): per evitare uno scontro militare diretto con Israele, l'esercito siriano / FAD arresta la propria avanzata lungo la «Linea Rossa» del fiume Litani, lasciando il Libano Meridionale al di fuori dell'occupazione siriana al 31 dicembre 1976.`,
+          s >= 54
+            ? `1977 (${rawTitle} — Libano Meridionale & Nabatieh · Pre-Operazione Litani): al 31 dicembre 1977 l'area a sud del fiume Litani resta fuori dallo schieramento siriano della FAD ma ancora sotto sovranità libanese formalmente priva di invasione israeliana e senza UNIFIL (l'Operazione Litani scatterà solo il 14 marzo 1978 e l'UNIFIL il 19 marzo 1978).`
+            : `1976 (${rawTitle} — Libano Meridionale & Nabatieh): per evitare uno scontro militare diretto con Israele, l'esercito siriano / FAD arresta la propria avanzata lungo la «Linea Rossa» del fiume Litani, lasciando il Libano Meridionale al di fuori dell'occupazione siriana al 31 dicembre 1976.`,
           'Neutrale',
-          `Repubblica Libanese — Sud del Litani (Fuori Occupazione Siriana FAD · Linea Rossa 1976)`
+          s >= 54
+            ? 'Repubblica Libanese — Sud del Litani (Pre-Operazione Litani Mar 1978 & Pre-UNIFIL · Dic 1977)'
+            : 'Repubblica Libanese — Sud del Litani (Fuori Occupazione Siriana FAD · Linea Rossa 1976)'
         );
       }
-      if (s >= 52) {
+    if (s >= 52) {
         const beirutTag =
           pOrig === 'LBBA' || pNid === 'LBBA' || pName.includes('beirut') || pName.includes('beyrouth')
             ? 'Beirut Divisa lungo la Linea Verde (Est Cristiano vs Ovest Musulmano/OLP)'
@@ -13491,6 +13627,43 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         .replace(/della Capitale Reale del Cairo/i, 'del Cairo')
         .replace(/\/\s*Base Navale della Royal Navy/i, '')
         .replace(/\s*\((?:Zona|Comando)\s+Militare\s+Britannic[ao]\s+del\s+Canale\)/i, ' (Sponda Ovest Canale di Suez)');
+    if (s >= 54) {
+      const isMatrouh = cleanId === 'EGMT' || (egMeta?.nameLatn || rawName).toLowerCase().includes('matruh');
+      if (isWestOil) {
+        return makeResult(
+          'EGY',
+          `${egDisplayBase || rawName} — Giacimenti Ras Sudr & Abu Rudeis (Egitto · Post-Sinai II · Dic 1977)`,
+          "31 Dicembre 1977 (Sinai Occidentale — Ras Sudr & Abu Rudeis): dopo il viaggio di Anwar Sadat a Gerusalemme (19–21 nov 1977), i giacimenti occidentali restano all'Egitto in attesa degli accordi di pace (nessun Accordo di Camp David prima del 17 settembre 1978).",
+          'Neutrale',
+          `Repubblica Araba d'Egitto — Sinai Occidentale (Ras Sudr & Abu Rudeis · Pre-Camp David 1978)`
+        );
+      }
+      if (isSinai) {
+        return makeResult(
+          'ISR',
+          `${egDisplayBase || rawName} — Sinai Orientale (~2/3 Occupazione IDF · Pre-Camp David 1978)`,
+          `${egMeta?.nameLatn || rawName} · 31 Dicembre 1977 (Penisola del Sinai — Occupazione IDF Invariata): nonostante la storica visita di Anwar Sadat a Gerusalemme (19–21 nov 1977), al 31 dicembre 1977 nessuna nuova cessione territoriale è ancora avvenuta rispetto al Sinai II del 1975 (Camp David solo nel set 1978).`,
+          'Alleati',
+          `Penisola del Sinai (~2/3 Orientali — Occupazione IDF Invariata Dic 1977 · Pre-Camp David Set 1978)`
+        );
+      }
+      if (isMatrouh) {
+        return makeResult(
+          'EGY',
+          `${egDisplayBase || rawName} — Guerra di Confine Egiziano-Libica di Sallum (21–24 Lug 1977 · EGY)`,
+          "21–24 Luglio – 31 Dicembre 1977 (Matrouh / Sallum — Frontiera Egiziano-Libica): scontri corazzati e aerei di quattro giorni tra Egitto e Libia lungo l'asse Sallum–Musaid, conclusi con il cessate il fuoco del 24 luglio mediato da Algeria e OLP senza alcuna variazione territoriale.",
+          'Neutrale',
+          `Repubblica Araba d'Egitto — Matrouh / Sallum (Tregua Confine Libia 24 Lug 1977 · EGY_1972)`
+        );
+      }
+      return makeResult(
+        'EGY',
+        egDisplayBase ? `${egDisplayBase} (Repubblica Araba d'Egitto — Visita di Sadat a Gerusalemme Nov 1977 · EGY_1972)` : `${egTop.name || rawName} (Repubblica Araba d'Egitto · Dic 1977)`,
+        `${egMeta?.nameLatn || rawName} · 19–21 Novembre – 31 Dicembre 1977 (Repubblica Araba d'Egitto): il Presidente Anwar al-Sadat parla alla Knesset di Gerusalemme (19–21 nov) avviando i negoziati di pace col PM israeliano Begin, dopo i 4 giorni di scontri con la Libia a Sallum (lug); l'Egitto conserva ancora la bandiera con il Falco di Quraysh (EGY_1972) fino al 1984 (nessun Camp David prima del 17 set 1978).`,
+        'Neutrale',
+        `Repubblica Araba d'Egitto — Pres. Anwar al-Sadat (Visita Gerusalemme Nov 1977 · EGY_1972 · Pre-Camp David)`
+      );
+    }
     if (s >= 52) {
       if (isWestOil) {
         return makeResult(
@@ -14259,6 +14432,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     nrm === 'holy see';
 
   if (isVatican) {
+    if (s >= 54) {
+      return makeResult(
+        'VAT',
+        'Stato della Città del Vaticano (Papa Paolo VI · Pre-1978)',
+        '31 Dicembre 1977 (Santa Sede — Stato della Città del Vaticano): al termine del 1977 Papa Paolo VI (Giovanni Battista Montini, eletto nel 1963) resta Pontefice regnante della Chiesa cattolica (l\'«anno dei tre papi» con Giovanni Paolo I e Giovanni Paolo II inizierà solo nell\'agosto–ottobre 1978).',
+        'Neutrale',
+        'Stato della Città del Vaticano (Papa Paolo VI · 31 Dic 1977)'
+      );
+    }
     if (s >= 21) {
       return makeResult(
         'VAT',
@@ -14685,6 +14867,8 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       p.country === 'United States' ||
       nid.startsWith('US_') ||
       fidClean.startsWith('US_') ||
+      fidClean === 'HIST_US_PCZ_PANAMA_CANAL_ZONE' ||
+      nid === 'HIST_US_PCZ_PANAMA_CANAL_ZONE' ||
       Boolean((p.shapeISO && String(p.shapeISO).startsWith('US-'))) ||
       Boolean((USA_PROVINCES_META as any)?.[fidClean]) ||
       Boolean((USA_PROVINCES_META as any)?.[nid])
@@ -18233,7 +18417,7 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             );
           }
           if (nid === 'FRY50' || nrm.includes('mayotte')) {
-            if (s >= 52) {
+    if (s >= 52) {
               return makeResult(
                 'FRA',
                 'Mayotte — Sovranità della Repubblica Francese (Voto di Permanenza con Parigi · Comore Indip. 6 Lug 1975)',
@@ -19413,7 +19597,7 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
           'República Argentina — Giunta Militare Gen. Jorge Rafael Videla (24 Mar 1976)'
         );
       }
-      if (s >= 52) {
+    if (s >= 52) {
         return makeResult(
           'ARG',
           `${getTop('ARG').name || rawName} (Presidenza Isabelita Perón ancora in Carica al 31 Dic 1975 · Pre-Golpe 1976)`,
@@ -20012,7 +20196,7 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'NTZ':
     case '536':
     case 'XNT':
-      if (s >= 52) {
+    if (s >= 52) {
         return makeResult(
           'SAU',
           "Regno dell'Arabia Saudita — Ascesa al Trono di Re Khalid (25 Marzo 1975)",
@@ -20167,7 +20351,7 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'TW':
     case 'TWN':
     case '158': {
-      if (s >= 52) {
+    if (s >= 52) {
         return makeResult(
           'CHI',
           'Taiwan / Repubblica di Cina (Morte di Chiang Kai-shek 5 Apr 1975 · Yen Chia-kan & Chiang Ching-kuo)',
@@ -20503,7 +20687,7 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'IRQ':
     case '368':
     case 'XIQ':
-      if (s >= 52) {
+    if (s >= 52) {
         const irqIdUpper = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
         const isKurdistan = irqIdUpper === 'IQDA' || irqIdUpper === 'IQAR' || irqIdUpper === 'IQSU';
         if (isKurdistan) {
@@ -21038,7 +21222,7 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       }
       return makeResult('UK', 'Guiana Britannica');
     case 'SR':
-      if (s >= 52) {
+    if (s >= 52) {
         return makeResult(
           'SUR',
           'Repubblica del Suriname (Indipendenza dai Paesi Bassi — 25 Novembre 1975 · Paramaribo)',
@@ -21612,7 +21796,7 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         !nrm.includes('syria') &&
         !nrm.includes('iran')
       ) {
-        if (s >= 52) {
+    if (s >= 52) {
           const irqIdUpper = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
           const isKurdistan = irqIdUpper === 'IQDA' || irqIdUpper === 'IQAR' || irqIdUpper === 'IQSU';
           if (isKurdistan) {
@@ -21923,7 +22107,7 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             'República Popular de Moçambique — Samora Machel (Maputo dal Feb 1976 · MOZ_1975)'
           );
         }
-        if (s >= 52) {
+    if (s >= 52) {
           if (nrm.includes('mozambique')) {
             return makeResult(
               'MOZ',
@@ -22323,6 +22507,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             'Al 31 dicembre 1961 Zanzibar rimane protettorato britannico separato (indipendenza solo nel dicembre 1963).',
             'Alleati',
             'Sultanate of Zanzibar — British Protectorate'
+          );
+        }
+        if (nrm.includes('british somaliland') && s >= 54) {
+          return makeResult(
+            'SOM',
+            'Repubblica Democratica Somala — Regioni Settentrionali (Guerra dell\'Ogaden & Espulsione Consiglieri URSS Nov 1977 · Hargeisa / Berbera)',
+            "31 Dicembre 1977 (Somalia Settentrionale): sotto il Presidente Mohamed Siad Barre, il 13 novembre 1977 la Somalia denuncia il Trattato d'Amicizia con l'URSS e chiude le strutture sovietiche di Berbera nel pieno della Guerra dell'Ogaden (`SOM_1960`).",
+            'Neutrale',
+            'Jamhuuriyadda Dimuqraadiga Soomaaliya (Regione Settentrionale Hargeisa — Guerra dell\'Ogaden & Rottura URSS Nov 1977)'
           );
         }
         if (nrm.includes('british somaliland') && s >= 37) {
@@ -23162,6 +23355,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nrm.includes('french somaliland') ||
         nrm.includes('gibuti')
       ) {
+        if (s >= 54) {
+          return makeResult(
+            'DJI',
+            'Repubblica di Gibuti (Indipendenza 27 Giugno 1977 · Pres. Hassan Gouled Aptidon · Base Francese)',
+            "27 Giugno – 31 Dicembre 1977 (Repubblica di Gibuti — Indipendenza dalla Francia): cessa il Territorio Francese degli Afar e degli Issa (TFAI), ultimo possedimento coloniale europeo continentale in Africa, e nasce la sovrana Repubblica di Gibuti (Djibouti, Ali Sabieh, Dikhil, Tadjourah, Obock) guidata dal Presidente Hassan Gouled Aptidon (bandiera DJI_1977, ammessa ONU il 20 set 1977; la Francia mantiene una rilevante base militare permanente tramite accordi bilaterali di difesa).",
+            'Neutrale',
+            "République de Djibouti — Pres. Hassan Gouled Aptidon (Indipendenza 27 Giu 1977 · DJI_1977 · Base Militare FRA)"
+          );
+        }
         if (s >= 44) {
           return makeResult(
             'FRA',
@@ -23299,6 +23501,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
           const isFezzan = nid === 'LYSB' || nid === 'LYGT' || nid === 'LYMQ' || nid === 'LYWS' || nid === 'LYWD' || nrm.includes('fezzan') || nrm.includes('ghadames') || nrm.includes('gadames') || nrm.includes('sebha') || nrm.includes('murzuch') || nrm.includes('murzuk') || nrm.includes('ghat') || nrm.includes('uadi sciati') || nrm.includes('uadi el-agial');
           const isCyrenaica = nid === 'LYBA' || nid === 'LYBU' || nid === 'LYDR' || nid === 'LYJA' || nid === 'LYMJ' || nid === 'LYWA' || nid === 'LYKF' || nrm.includes('cyrenaic') || nrm.includes('cirenaic') || nrm.includes('bengasi') || nrm.includes('benghazi') || nrm.includes('tobruk') || nrm.includes('derna') || nrm.includes('bardia') || nrm.includes('cufra') || nrm.includes('barce');
 
+          if (s >= 54) {
+            return makeResult(
+              'LBY',
+              `Gran Jamahiriya Araba Libica — ${rawName || nid} (Sebha 2 Mar · Bandiera Verde Nov 1977 · LBY_1977)`,
+              "2 Marzo / Novembre – 31 Dicembre 1977 (Gran Jamahiriya Araba Libica Popolare Socialista): proclamata da Gheddafi a Sebha (2 mar 1977), la Libia combatte la breve guerra di confine di 4 giorni con l'Egitto a Musaid/Sallum (21–24 lug, nessuna variazione territoriale) e adotta a novembre la bandiera verde monocromatica (LBY_1977).",
+              'Neutrale',
+              'Gran Jamahiriya Araba Libica — Guida Muʿammar Gheddafi (LBY_1977 · Nov 1977)'
+            );
+          }
           if (s >= 28) {
             if (isFezzan) {
               return makeResult(
@@ -23991,10 +24202,13 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         );
       }
       if (POR_COL[cntr]) {
+        if (s >= 54 && (cntr === 'MZ' || cntr === 'MOZ')) {
+          return makeResult('MOZ', 'Repubblica Popolare del Mozambico (Maputo · Raid Rhodesiani Chimoio & Tembue Nov 1977)', undefined, 'Comintern');
+        }
         if (s >= 53 && (cntr === 'MZ' || cntr === 'MOZ')) {
           return makeResult('MOZ', 'Repubblica Popolare del Mozambico (Maputo dal Feb 1976)', undefined, 'Comintern');
         }
-        if (s >= 52) {
+    if (s >= 52) {
           if (cntr === 'MZ' || cntr === 'MOZ') {
             return makeResult('MOZ', 'Repubblica Popolare del Mozambico (25 Giu 1975)', undefined, 'Comintern');
           }

@@ -3496,7 +3496,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Varosha / Famagosta (Quartiere Recintato Ago 1974)', coords: [33.95, 35.11], desc: 'Limite sud-orientale dell’avanzata turca nell’Operazione Attila II.' },
       { name: 'Kyrenia / Passo del Pentadaktylos (Sbarco 20 Lug)', coords: [33.32, 35.34], desc: 'Testa di sbarco iniziale dell’Operazione Attila sulla costa settentrionale.' },
     ],
-    activeSteps: [51, 52, 53],
+    activeSteps: [51, 52, 53, 54],
   },
   {
     id: 'sinai_i_unef_ii_disengagement_1974',
@@ -3536,7 +3536,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Quneitra (Restituita alla Siria · UNDOF 26 Giu 1974)', coords: [35.83, 33.12], desc: 'Città restituita all’amministrazione civile siriana nella zona smilitarizzata ONU.' },
     ],
-    activeSteps: [51, 52, 53],
+    activeSteps: [51, 52, 53, 54],
   },
   {
     id: 'kurdish_iraqi_war_front_1974',
@@ -3691,7 +3691,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Abu Rudeis & Ras Sudr (Restituiti a EGY)', coords: [33.20, 28.90], desc: 'Campi petroliferi sul Golfo di Suez tornati all’Egitto nell’autunno 1975.' },
       { name: 'Passi di Mitla & Gidi (UNEF II)', coords: [33.08, 30.08], desc: 'Passi strategici presidiati dai Caschi Blu ONU fra le linee egiziane e l’IDF.' },
     ],
-    activeSteps: [52, 53],
+    activeSteps: [52, 53, 54],
   },
   {
     id: 'beirut_green_line_civil_war_1975',
@@ -3711,7 +3711,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Beirut — Linea Verde (1975)', coords: [35.51, 33.89], desc: 'Fronte urbano tra Beirut Est (Fronte Libanese) e Beirut Ovest (LNM/OLP).' },
     ],
-    activeSteps: [52, 53],
+    activeSteps: [52, 53, 54],
   },
   {
     id: 'east_timor_operasi_seroja_line_1975',
@@ -3731,7 +3731,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Díli (Occupata IDN · 7 Dic 1975)', coords: [125.57, -8.56], desc: 'Testa di ponte principale dell’invasione indonesiana Operasi Seroja.' },
     ],
-    activeSteps: [52, 53],
+    activeSteps: [52, 53, 54],
   },
   {
     id: 'western_sahara_madrid_partition_1975',
@@ -3795,7 +3795,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Bir Lehlou (Proclamazione RASD · 27 Feb 1976)', coords: [-9.65, 26.10], desc: 'Località del Sahara Occidentale orientale dove il Polisario proclama la RASD il 27 febbraio 1976.' },
       { name: 'Dakhla / El Argoub (Convenzione Rabat · MAR 14 Apr 1976)', coords: [-15.93, 23.70], desc: 'Passata al Marocco nella rettifica di confine di Rabat dell’aprile 1976.' },
     ],
-    activeSteps: [53],
+    activeSteps: [53, 54],
   },
   {
     id: 'lebanon_syrian_adf_litani_red_line_1976',
@@ -3816,7 +3816,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Fiume Litani (Linea Rossa · Ott 1976)', coords: [35.48, 33.32], desc: 'Limite meridionale concordato per il dispiegamento militare siriano della FAD in Libano.' },
       { name: 'Chtaura / Valle della Beqa‘ (Comando FAD Siriana)', coords: [35.85, 33.82], desc: 'Asse logistico principale delle truppe siriane in Libano dal giugno 1976.' },
     ],
-    activeSteps: [53],
+    activeSteps: [53, 54],
   },
   {
     id: 'angola_unita_bush_insurgency_1976',
@@ -3837,7 +3837,74 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Huambo (Riconquistata dall’MPLA · 8 Feb 1976)', coords: [15.74, -12.78], desc: 'Ex roccaforte UNITA passata al governo MPLA durante l’offensiva invernale.' },
       { name: 'Ruacaná / Fiume Cunene (Ritiro SAF · 27 Mar 1976)', coords: [14.22, -17.39], desc: 'Punto finale del ritiro sudafricano al termine dell’Operazione Savannah.' },
     ],
-    activeSteps: [53],
+    activeSteps: [53, 54],
+  },
+  // ============================================================================
+  // LINEE DIFENSIVE & FRONTI ATTIVI NEL 1977 (STEP 54 — DIC 1977)
+  // ============================================================================
+  {
+    id: 'ogaden_war_harar_diredawa_front_1977',
+    name: 'Ogaden: Massima Avanzata Somala a Jijiga & Assedio di Harar e Dire Dawa (Dic 1977)',
+    nation: 'Somalia (SOM · ETSO, ETSO_SOUTH_IT, ETOR_EAST_OGADEN) vs. Etiopia Derg (ETH · Harar ETHA & Dire Dawa ETDD)',
+    builder: 'Offensiva Esercito Nazionale Somalo & WSLF (Lug–Nov 1977) · Difesa Etiopica ad Harar & Dire Dawa',
+    description:
+      'Al 31 dicembre 1977 le forze somale presidiano l’Ogaden fino al Passo di Marda e Jijiga (`ETSO`, `ETSO_SOUTH_IT`, `ETOR_EAST_OGADEN`), arrestate davanti alle piazzeforti assediate di Harar (`ETHA`) e Dire Dawa (`ETDD`) mentre prende avvio il ponte aereo sovietico-cubano (prima della controffensiva del feb–mar 1978).',
+    type: 'heavy',
+    color: '#0284c7',
+    coordinates: [
+      [41.80, 9.65], // Dire Dawa / Ferrovia Gibuti (Difesa ETH)
+      [42.12, 9.35], // Alle porte di Harar (Linea Passo Marda / Babile)
+      [42.45, 8.95], // Confine Harar–Ogaden orientale
+      [41.40, 6.80], // Bacino dell'Uebi Scebeli / Bale-Sidamo meridionale
+      [39.80, 4.90], // Settore Dolo / Fronte meridionale dell'Ogaden
+    ],
+    keyForts: [
+      { name: 'Jijiga & Passo di Marda (Occupati SOM · Set 1977)', coords: [42.80, 9.35], desc: 'Cardine somalo dell’Ogaden catturato nel settembre 1977 prima della spinta su Harar.' },
+      { name: 'Harar & Dire Dawa (Enclavi Assediate ETH · Dic 1977)', coords: [42.12, 9.31], desc: 'Ultime roccaforti orientali etiopiche che resistono all’assedio somalo al 31 dicembre 1977.' },
+    ],
+    activeSteps: [54],
+  },
+  {
+    id: 'eritrea_eplf_asmara_massawa_siege_1977',
+    name: 'Eritrea: Perimetro d’Assedio EPLF attorno ad Asmara, Massawa & Assab (Dic 1977)',
+    nation: 'EPLF Eritrea (ERI_EPLF · ~92,8% Territorio) vs. Enclavi Assediate Etiopia Derg (ETH · Asmara & Assab)',
+    builder: 'Offensiva Eritreana 1977 (Liberazione Cheren & Nacfa) · Ridotti Costieri e d’Altopiano ETH',
+    description:
+      'Dopo la caduta di Nacfa, Afabet, Cheren e Decamhare nel 1977, l’EPLF (`ERI_EPLF`, `EPLF_1977`) controlla circa il 93% dell’Eritrea cingendo d’assedio la capitale eritrea Asmara–Massawa (`HIST_XX_ERITREA_ASMARA_ENCLAVE`) e il porto di Assab sul Mar Rosso (`HIST_XX_ERITREA_ASSAB_ENCLAVE`).',
+    type: 'heavy',
+    color: '#d97706',
+    coordinates: [
+      [38.68, 15.22], // Arco ovest-sud di Asmara (verso Adi Quala / Mendefera)
+      [38.98, 15.18], // Settore sud Decamhare (EPLF)
+      [39.38, 15.48], // Cinture d'assedio attorno al porto di Massawa
+      [39.15, 15.65], // Arco nord-est verso la costa / Asmara
+    ],
+    keyForts: [
+      { name: 'Cheren (Liberata EPLF · 8 Lug 1977)', coords: [38.45, 15.78], desc: 'Principale nodo montano conquistato dall’EPLF prima della stretta su Asmara.' },
+      { name: 'Asmara & Massawa (Enclave ETH Assediata · Dic 1977)', coords: [38.92, 15.33], desc: 'Caposaldo eritreo tenuto da Etiopia sotto assedio e rifornito dal ponte aereo.' },
+      { name: 'Assab (Porto Strategico ETH · Dic 1977)', coords: [42.73, 13.01], desc: 'Principale scalo marittimo del Derg sul Mar Rosso meridionale.' },
+    ],
+    activeSteps: [54],
+  },
+  {
+    id: 'cambodia_vietnam_parrots_beak_border_1977',
+    name: 'Fronte Cambogia–Vietnam: Becco del Pappagallo (Svay Rieng) & Rottura del 31 Dicembre 1977',
+    nation: 'Kampuchea Democratica (CAM · Sovranità Ancora Mantenuta) vs. Repubblica Socialista del Vietnam (VIE)',
+    builder: 'Scontri di Frontiera del 1977 · Incursioni Limitate PAVN a Svay Rieng (KH20) Pre-Ritiro Gen 1978',
+    description:
+      'Al 31 dicembre 1977 le tensioni tra Kampuchea Democratica e Vietnam culminano nei combattimenti intorno al saliente del «Becco del Pappagallo» (`KH20` Svay Rieng vs `VN44`/`VN45`/`VN37`/`VN47`) e nella rottura diplomatica ufficiale di Phnom Penh (l’invasione su larga scala avverrà solo a fine 1978).',
+    type: 'field',
+    color: '#dc2626',
+    coordinates: [
+      [104.48, 10.42], // Confine Hà Tiên / Kiên Giang (VN47 - Kampot)
+      [105.12, 10.90], // Settore An Giang / Châu Đốc (VN44 - Takéo/Kandal)
+      [106.05, 11.08], // Saliente del Becco del Pappagallo (Svay Rieng KH20 / Long An)
+      [106.15, 11.55], // Settore Tây Ninh / Konpong Cham (VN37)
+    ],
+    keyForts: [
+      { name: 'Svay Rieng / Becco del Pappagallo (CAM · KH20)', coords: [105.80, 11.08], desc: 'Saliente di frontiera teatro dei principali scontri del nov–dic 1977 prima della rottura diplomatica.' },
+    ],
+    activeSteps: [54],
   },
 ];
 

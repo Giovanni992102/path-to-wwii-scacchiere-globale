@@ -32,6 +32,12 @@ export function getUSAPresidentialPhaseLabel(s: number): {
   shortPeriod: string;
   adminBanner: string;
 } {
+  if (s >= 54) {
+    return {
+      shortPeriod: 'Dic 1977 · Pres. Jimmy Carter · Trattati Torrijos–Carter',
+      adminBanner: '39° Pres. Jimmy Carter (insediato 20 Gen 1977 · Trattati Torrijos–Carter 7 Set 1977 · Zona Canale ancora USA)',
+    };
+  }
   if (s >= 53) {
     return {
       shortPeriod: 'Dic 1976 · Pres. Gerald R. Ford (Carter Eletto 2 Nov)',
@@ -1421,9 +1427,16 @@ export const USA_POSTWAR_EXTENSIONS: Record<string, USAPostwarEraEntry> = {
     milestones: [
       {
         minStep: 41,
+        maxStep: 53,
         histTitle: 'Panama Canal Zone (Balboa · Scontri «Giornata dei Martiri» 9 Gen 1964 · Presidio USA)',
         adminTitle: 'Panama Canal Zone (USA — SOUTHCOM · Post-Crisi 9 Gennaio 1964)',
         note: '9 Gennaio – 31 Dicembre 1964 (Zona del Canale di Panama): il 9 gennaio 1964 esplodono i sanguinosi scontri per la bandiera tra studenti panamensi e forze USA della Zona ("Día de los Mártires"), provocando la rottura diplomatica con Panama fino ad aprile 1964 e l\'impegno a negoziare futuri accordi, restando la Zona al 100% sotto amministrazione USA.',
+      },
+      {
+        minStep: 54,
+        histTitle: 'Zona del Canale di Panama (Amministrazione USA · Trattati Torrijos–Carter 7 Set 1977)',
+        adminTitle: 'United States of America — Panama Canal Zone (Pres. Jimmy Carter · Trattati Torrijos–Carter 7 Set 1977)',
+        note: '7 Settembre – 31 Dicembre 1977 (Trattati Torrijos–Carter sul Canale di Panama): firmati a Washington dal Presidente USA Jimmy Carter e dal leader panamense Gen. Omar Torrijos, i trattati stabiliscono la futura abolizione della Zona del Canale (1979) e il passaggio completo a Panama nel 1999; al 31 dicembre 1977 la Zona del Canale rimane ancora interamente sotto controllo e giurisdizione statunitense.',
       },
     ],
   },

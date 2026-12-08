@@ -370,6 +370,26 @@ const AUTONOMOUS_DISPLAY_ALIASES: Record<string, { sovereign: string; title: str
     sovereign: 'RASD',
     title: 'Repubblica Araba Sahrawi Democratica (RASD) — Fronte Polisario (27 Febbraio 1976+)',
   },
+  DJI_1977: {
+    sovereign: 'DJI',
+    title: 'Repubblica di Gibuti — Bandiera Nazionale (Indipendenza 27 Giugno 1977+)',
+  },
+  LBY_1977: {
+    sovereign: 'LBY',
+    title: 'Gran Jamahiriya Araba Libica Popolare Socialista — Campo Verde (Novembre 1977 – 2011)',
+  },
+  SYC_1977: {
+    sovereign: 'SYC',
+    title: 'Repubblica delle Seychelles — Fascia Ondulata Bianca (29 Giugno 1977 – 1996)',
+  },
+  SPA_1977: {
+    sovereign: 'SPA',
+    title: 'Regno di Spagna — Stemma Transitorio Aquila di San Giovanni (21 Gennaio 1977 – 1981)',
+  },
+  EPLF_1977: {
+    sovereign: 'ERI_EPLF',
+    title: 'Fronti Indipendentisti Eritrei (EPLF / ELF) — Controllo dell’Eritrea al 1977',
+  },
   GRD_1974: {
     sovereign: 'GRD',
     title: 'Grenada — Bandiera Sovrana alla Noce Moscata e 7 Stelle (Indipendenza 7 Febbraio 1974+)',

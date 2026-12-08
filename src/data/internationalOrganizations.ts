@@ -525,12 +525,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 53,
-        toStep: 99,
+        toStep: 53,
         status: 'active',
         statusLabel: 'Attiva · 147 Stati (+SYC 21 Set · +AGO 1° Dic · +WSM 15 Dic 1976 · Ris. 31/6 A Transkei & Non-Riconoscimento Timor Timur)',
         phaseTitle: 'Ammissioni 1976 all’ONU (+SYC, +AGO, +WSM · 147 Membri) · Condanna Transkei & Timor Timur',
         summary:
           "Nel 1976 entrano all'ONU tre nuovi membri: Repubblica delle Seychelles (SYC, 21 settembre), Repubblica Popolare d'Angola (AGO, 1° dicembre dopo il ritiro sudafricano e il consolidamento MPLA) e Samoa Occidentali (WSM, 15 dicembre), portando gli Stati membri a 147. Il Vietnam riunificato ottiene il seggio unico ma la domanda d'adesione della RSV resta bloccata dal veto USA nel 1976; l'Assemblea Generale condanna l'indipendenza fittizia del Transkei (Ris. 31/6 A, 26 ott) e respinge l'annessione indonesiana di Timor Est (Ris. 31/53, 1° dic).",
+      },
+      {
+        fromStep: 54,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 149 Stati (+DJI & +VIE 20 Set 1977 · Ris. CdS 418 Embargo Armi SAF)',
+        phaseTitle: 'Ammissioni 1977 all’ONU (+DJI, +VIE · 149 Membri) · Embargo Obbligatorio al Sudafrica (Ris. 418)',
+        summary:
+          "Il 20 settembre 1977 l'Assemblea Generale ammette contemporaneamente la neo-indipendente Repubblica di Gibuti (DJI) e la Repubblica Socialista del Vietnam riunificata (VIE), portando i membri ONU a 149. Il 4 novembre 1977 il Consiglio di Sicurezza approva all'unanimità la Risoluzione 418, imponendo il primo embargo obbligatorio sulle armi contro il Sudafrica (senza riconoscere i bantustan di Transkei e Bophuthatswana).",
       },
     ],
     milestones: [
@@ -553,6 +562,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 44, dateLabel: '22 Nov & 14 Dic 1967', title: 'Risoluzione CdS 242 & Ammissione `YMD` (123 Membri)', detail: 'Formula «terra in cambio di pace» dopo la Guerra dei Sei Giorni; ammesso lo Yemen del Sud (123° membro).' },
       { step: 48, dateLabel: '21 Set – 9 Dic 1971', title: 'Risoluzione AG 2758 (Seggio P5 alla RPC) & 132 Membri ONU', detail: 'La Repubblica Popolare Cinese (CCP_CHI) sostituisce la ROC (CHI) all\'ONU e al Consiglio di Sicurezza (25 ott); entrano Bhutan, Bahrein, Qatar, Oman ed EAU.' },
       { step: 53, dateLabel: '21 Set – 15 Dic 1976', title: 'Ammissione +SYC, +AGO, +WSM (147 Membri) · Ris. 31/6 A & 31/53', detail: 'Entrano Seychelles (21 set), Angola (1° dic) e Samoa Occidentali (15 dic); Ris. 31/6 A non riconosce il Bantustan Transkei e Ris. 31/53 respinge l\'annessione indonesiana di Timor Est.' },
+      { step: 54, dateLabel: '20 Set & 4 Nov 1977', title: 'Ammissione +DJI e +VIE (149 Membri) · Ris. CdS 418 (Embargo SAF)', detail: 'Il 20 settembre entrano Gibuti (DJI) e Vietnam (VIE); il 4 novembre la Risoluzione CdS 418 decreta l\'embargo obbligatorio sulle armi verso il Sudafrica.' },
     ],
     members: [
       { code: 'USA', role: 'P5 · Veto', joinStep: 10 },
@@ -696,6 +706,8 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'SYC', label: 'Seychelles (21 Set 1976)', role: 'Membro', joinStep: 53 },
       { code: 'AGO', label: 'Angola (1° Dic 1976)', role: 'Membro', joinStep: 53 },
       { code: 'WSM', label: 'Samoa Occidentali (15 Dic 1976)', role: 'Membro', joinStep: 53 },
+      { code: 'DJI', label: 'Gibuti (20 Set 1977)', role: 'Membro', joinStep: 54 },
+      { code: 'VIE', label: 'Vietnam (20 Set 1977)', role: 'Membro', joinStep: 54 },
     ],
   },
 
@@ -1870,12 +1882,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 50,
-        toStep: 99,
+        toStep: 53,
         status: 'active',
         statusLabel: 'Attiva · 19 Stati (+Mauritania 26 Nov 1973 · Guerra del Kippur Ott 1973 & Vertice Algeri OLP)',
         phaseTitle: 'Guerra del Kippur (6–25 Ott 1973), Vertice di Algeri (OLP Unico Rappresentante) & Ingresso Mauritania (26 Nov)',
         summary:
           'Durante la Guerra del Kippur (6–25 ott 1973) la Lega Araba coordina il sostegno politico ed economico a Egitto e Siria e l’arma petrolifera OAPEC. Al VI Vertice di Algeri (26–28 nov 1973) i leader arabi riconoscono l’OLP come unico rappresentante legittimo del popolo palestinese e ammettono la Mauritania (MRT, 26 nov) come 19° Stato membro.',
+      },
+      {
+        fromStep: 54,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · Ingresso Gibuti (4 Set 1977) · Frattura Vertice di Tripoli dopo Visita Sadat a Gerusalemme (Nov–Dic 1977)',
+        phaseTitle: 'Adesione di Gibuti (4 Set 1977) & Crisi Interaraba dopo il Viaggio di Sadat a Gerusalemme',
+        summary:
+          "Il 4 settembre 1977 la neo-indipendente Repubblica di Gibuti (`DJI`) aderisce alla Lega Araba. In novembre–dicembre 1977 lo storico viaggio di Anwar al-Sadat a Gerusalemme (19–21 nov) spacca il mondo arabo: al Vertice di Tripoli (2–5 dic 1977) Libia, Siria, Iraq, Algeria, Yemen del Sud e OLP formano il Fronte della Fermezza, portando alla rottura diplomatica con Il Cairo.",
       },
     ],
     milestones: [
@@ -1913,6 +1934,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'OMN', label: 'Oman (29 Set 1971)', role: 'Membro', joinStep: 48 },
       { code: 'ARE', label: 'Emirati Arabi Uniti (6 Dic 1971)', role: 'Membro', joinStep: 48 },
       { code: 'MRT', label: 'Mauritania (26 Nov 1973)', role: 'Membro', joinStep: 50 },
+      { code: 'DJI', label: 'Gibuti (4 Set 1977)', role: 'Membro', joinStep: 54 },
       { code: 'APG', label: 'Tutto-Palestina', role: 'Osservatore', joinStep: 22, leaveStep: 35, exitReason: 'Assorbita dall’amministrazione RAU a Gaza (1958)' },
     ],
   },
@@ -2579,17 +2601,27 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 50,
-        toStep: 99,
+        toStep: 53,
         status: 'crisis',
         statusLabel: 'In Crisi · Ritiro Effettivo Pakistan (8 Nov 1973) · Ritiro USA dal Vietnam & Caduta Giunta Bangkok (Ott)',
         phaseTitle: 'Ritiro Definitivo del Pakistan (8 Nov 1973) · Post-Accordi di Parigi in Indocina & Governo Civile in Thailandia',
         summary:
           'L’8 novembre 1973 diventa definitivo dopo un anno di preavviso il ritiro del Pakistan dalla SEATO (ridotta a 7 membri). Con il ritiro militare USA dal Vietnam del Sud (29 mar), lo stop ai bombardamenti in Cambogia (15 ago) e la caduta della giunta militare a Bangkok dopo la rivolta studentesca del 14–16 ottobre 1973, l’architettura militare SEATO entra in declino irreversibile.',
       },
+      {
+        fromStep: 54,
+        toStep: 99,
+        status: 'dissolved',
+        statusLabel: 'Sciolta (30 Giugno 1977)',
+        phaseTitle: 'Scioglimento Formale della SEATO (30 Giugno 1977)',
+        summary:
+          "Dopo la caduta di Saigon, Phnom Penh e Vientiane nel 1975 e la decisione di smantellamento graduale, il 30 giugno 1977 l'Organizzazione del Trattato del Sud-Est Asiatico (SEATO) cessa formalmente di esistere a Bangkok dopo 22 anni di attività (il Trattato di Manila del 1954 rimane un impegno giuridico residuo tra singoli firmatari).",
+      },
     ],
     milestones: [
       { step: 31, dateLabel: '8 Set 1954', title: 'Firma del Patto di Manila (SEATO)', detail: '8 nazioni firmano il Trattato di Difesa Collettiva del Sud-Est Asiatico a Manila con protocollo protettivo per SVN, LAO e CAM.' },
       { step: 32, dateLabel: '19–25 Feb 1955', title: 'Entrata in Vigore & Consiglio di Bangkok', detail: 'Ratificato il Patto di Manila; il 26 ott 1955 la neonata Repubblica del Vietnam (SVN) resta sotto il protocollo di sicurezza SEATO.' },
+      { step: 54, dateLabel: '30 Giu 1977', title: 'Scioglimento Formale della SEATO', detail: 'Chiusura ufficiale del quartier generale e delle strutture permanenti della SEATO a Bangkok il 30 giugno 1977.' },
     ],
     members: [
       { code: 'USA', role: 'Fondatore', joinStep: 31 },
@@ -3083,12 +3115,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 53,
-        toStep: 99,
+        toStep: 53,
         status: 'active',
         statusLabel: 'Attiva · 48 Stati (+Angola AGO Feb 1976 · +Seychelles SYC Giu 1976 · Crisi Sahara Occidentale)',
         phaseTitle: 'Ammissione di Angola (Feb 1976) & Seychelles (Giu 1976 · 48 Membri) · Dossier Sahara & Soweto',
         summary:
           "L'11 febbraio 1976 la Repubblica Popolare d'Angola (AGO) diviene il 47° Stato membro dell'OUA dopo la maggioranza raggiunta dal governo MPLA; nel giugno 1976 seguono le Seychelles indipendenti (SYC, 48° membro). Al Vertice di Port Louis (luglio 1976) l'OUA affronta la crisi del Sahara Occidentale dopo la proclamazione della RASD (27 feb) e condanna il massacro di Soweto e il fittizio Transkei.",
+      },
+      {
+        fromStep: 54,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 49 Stati (+Gibuti DJI 27 Giu 1977 · Vertice Libreville · Mediazione Ogaden & Shaba I)',
+        phaseTitle: 'Adesione di Gibuti (DJI · 49° Membro OUA) · Vertice di Libreville & Crisi Ogaden / Shaba I',
+        summary:
+          "Dopo l'indipendenza del 27 giugno 1977 la Repubblica di Gibuti (DJI) diviene il 49° Stato membro dell'OUA al XIV Vertice di Libreville (2–5 luglio 1977). L'OUA ribadisce il principio dell'intangibilità delle frontiere coloniali condannando l'avanzata somala nell'Ogaden, media sulla crisi dello Shaba I nello Zaire e respinge il bantustan del Bophuthatswana (dic 1977).",
       },
     ],
     milestones: [
@@ -3100,6 +3141,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 44, dateLabel: '11–14 Set 1967', title: 'IV Vertice OUA di Kinshasa · Risoluzione su Nigeria & Biafra', detail: 'L’OUA riconosce l’integrità della Repubblica Federale della Nigeria contro la secessione del Biafra e condanna i mercenari in Congo.' },
       { step: 45, dateLabel: '13–16 Set 1968', title: 'V Vertice OUA di Algeri · +`MUS`, `SWZ`, `GNQ` (41 Membri)', detail: 'Confermato il principio di integrità territoriale contro il Biafra; aderiscono Mauritius, Swaziland e Guinea Equatoriale.' },
       { step: 53, dateLabel: '11 Feb & 29 Giu 1976', title: 'Ingresso Angola (`AGO` · 47°) & Seychelles (`SYC` · 48° Membri OUA)', detail: 'L’OUA ammette la Repubblica Popolare d’Angola a febbraio e la Repubblica delle Seychelles a giugno; Vertice di Port Louis (lug 1976) su Soweto e Sahara Occidentale.' },
+      { step: 54, dateLabel: '27 Giu – 5 Lug 1977', title: 'Ingresso Gibuti (`DJI` · 49° Membro OUA) & XIV Vertice di Libreville', detail: "Ammessa la neo-indipendente Repubblica di Gibuti (49° membro); l'OUA riafferma i confini del 1964 durante la crisi dell'Ogaden e dello Shaba I." },
     ],
     members: [
       { code: 'DZA', role: 'Fondatore', joinStep: 40 },
@@ -3154,6 +3196,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'STP', label: 'São Tomé e Príncipe (12 Lug 1975)', role: 'Membro', joinStep: 52 },
       { code: 'AGO', label: "Repubblica Popolare d'Angola (11 Feb 1976)", role: 'Membro', joinStep: 53 },
       { code: 'SYC', label: 'Repubblica delle Seychelles (29 Giu 1976)', role: 'Membro', joinStep: 53 },
+      { code: 'DJI', label: 'Repubblica di Gibuti (27 Giu 1977)', role: 'Membro', joinStep: 54 },
     ],
   },
 

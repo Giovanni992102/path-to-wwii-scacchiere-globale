@@ -2361,6 +2361,21 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
     if (isDec1956) {
       if (fid === 'IN_JK' || fid === 'IN_LAD') {
         const isLadakh = fid === 'IN_LAD';
+        if (s >= 54) {
+          return makeResult(
+            'IND',
+            isLadakh
+              ? "Repubblica dell'India — Jammu e Kashmir · Settore Ladakh (Governo Janata · PM Morarji Desai · 1977)"
+              : "Repubblica dell'India — Stato di Jammu e Kashmir (Fine Emergenza & Governo Janata · PM Morarji Desai · 1977)",
+            isLadakh
+              ? "24 Marzo – 31 Dicembre 1977 (Jammu e Kashmir — Settore Ladakh / LoC di Simla): con la fine dello Stato di Emergenza (21 marzo 1977) e lo storico insediamento del governo non-Congress del Janata Party guidato dal PM Morarji Desai (24 marzo 1977), l'India mantiene la Linea di Controllo (LoC) di Simla con il settore di Turtuk e Kargil (mentre l'Aksai Chin resta sotto controllo RPC)."
+              : "24 Marzo – 31 Dicembre 1977 (Jammu e Kashmir — Fronte Kashmir & Elezioni 1977): dopo la vittoria del Janata Party alle elezioni di marzo e l'insediamento di Morarji Desai a Nuova Delhi (24 marzo 1977), in Jammu e Kashmir Sheikh Abdullah torna alla guida dello Stato lungo la Linea di Controllo di Simla (Kargil IND / Chumb PAK).",
+            'Neutrale',
+            isLadakh
+              ? 'Republic of India · Jammu & Kashmir — Ladakh Sector (PM Morarji Desai · Janata Party · Simla LoC · Dec 1977)'
+              : 'Republic of India · State of Jammu & Kashmir (PM Morarji Desai · Janata Party · Simla LoC · Dec 1977)'
+          );
+        }
         if (s >= 49) {
           return makeResult(
             'IND',
@@ -2442,6 +2457,21 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
         );
       }
       const isGilgit = fid === 'PK_GB';
+      if (s >= 54) {
+        return makeResult(
+          'PAK',
+          isGilgit
+            ? 'Repubblica Islamica del Pakistan — Territori del Nord / Gilgit-Baltistan (Legge Marziale Gen. Zia-ul-Haq · 5 Lug 1977)'
+            : 'Repubblica Islamica del Pakistan — Azad Jammu e Kashmir (Legge Marziale Gen. Zia-ul-Haq · 5 Lug 1977)',
+          isGilgit
+            ? "5 Luglio – 31 Dicembre 1977 (Gilgit-Baltistan — Legge Marziale CMLA Gen. Zia-ul-Haq): dopo il colpo di Stato militare del 5 luglio 1977 (Operazione Fair Play) con cui il Gen. Muhammad Zia-ul-Haq depone il PM Zulfikar Ali Bhutto proclamando la legge marziale, Islamabad mantiene l'amministrazione dei Territori del Nord lungo la Linea di Controllo di Simla (Turtuk resta all'India)."
+            : "5 Luglio – 31 Dicembre 1977 (Azad Kashmir — Legge Marziale CMLA Gen. Zia-ul-Haq): in seguito al golpe militare del 5 luglio 1977 (Operazione Fair Play) guidato dal Capo di Stato Maggiore Gen. Muhammad Zia-ul-Haq, l'Azad Jammu e Kashmir rimane presidiato dall'esercito pakistano lungo la Linea di Controllo di Simla (incluso il saliente di Chumb).",
+          'Alleati',
+          isGilgit
+            ? 'Islamic Republic of Pakistan · Northern Areas / Gilgit-Baltistan (CMLA Gen. Zia-ul-Haq · Martial Law 5 Jul 1977)'
+            : 'Islamic Republic of Pakistan · Azad Jammu & Kashmir (CMLA Gen. Zia-ul-Haq · Martial Law 5 Jul 1977)'
+        );
+      }
       if (s >= 49) {
         return makeResult(
           'PAK',
@@ -2878,6 +2908,22 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
             : `People's Republic of Bangladesh · ${divName} (Sovereign · BGD_1972 · Non-UN until 1974)`
         );
       }
+      if (s >= 54) {
+        const isBaloch = fid === 'PK_BAL';
+        return makeResult(
+          'PAK',
+          isBaloch
+            ? `Repubblica Islamica del Pakistan — Belucistan (Legge Marziale Gen. Zia-ul-Haq & Fine Operazioni Militari · 1977)`
+            : `Repubblica Islamica del Pakistan — ${divName} (Golpe Militare Gen. Zia-ul-Haq · Operazione Fair Play 5 Lug 1977)`,
+          isBaloch
+            ? "5 Luglio – 31 Dicembre 1977 (Belucistan — CMLA Gen. Muhammad Zia-ul-Haq): dopo il colpo di Stato del 5 luglio 1977 (Operazione Fair Play) che depone e poi arresta Zulfikar Ali Bhutto, il nuovo regime militare del Gen. Zia-ul-Haq scioglie il Tribunale di Hyderabad e avvia il disimpegno dell'esercito dai combattimenti in Belucistan, pur mantenendo la legge marziale federale."
+            : `5 Luglio – 31 Dicembre 1977 (Repubblica Islamica del Pakistan — ${divName}): il 5 luglio 1977 il Capo di Stato Maggiore Gen. Muhammad Zia-ul-Haq attua il colpo di Stato incruento noto come «Operazione Fair Play», deponendo il Primo Ministro Zulfikar Ali Bhutto dopo le contestate elezioni di marzo, sospendendo la Costituzione e assumendo il potere come Amministratore Capo della Legge Marziale (CMLA · Pres. formale Fazal Ilahi Chaudhry).`,
+          'Alleati',
+          isBaloch
+            ? 'Islamic Republic of Pakistan · Balochistan (CMLA Gen. Zia-ul-Haq · Martial Law 5 Jul 1977 · De-escalation)'
+            : `Islamic Republic of Pakistan · ${divName} (CMLA Gen. Zia-ul-Haq · Operation Fair Play 5 Jul 1977)`
+        );
+      }
       if (fid === 'PK_BAL') {
         return makeResult(
           'PAK',
@@ -3217,10 +3263,16 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
     if (s >= 52 && fid === 'IN_SIK') {
       return makeResult(
         'IND',
-        "Stato del Sikkim — 22° Stato Federato della Repubblica dell'India (Annessione 16 Maggio 1975)",
-        "16 Maggio – 31 Dicembre 1975 (Sikkim — 22° Stato Federato dell'Unione dell'India): a seguito del referendum del 14 aprile 1975 che abolisce la monarchia del Chogyal Palden Thondup Namgyal, con il 36° Emendamento Costituzionale del 16 maggio 1975 il Sikkim cessa di essere Stato Associato ed è incorporato a pieno titolo come 22° Stato federato della Repubblica dell'India.",
+        s >= 54
+          ? "Stato del Sikkim — 22° Stato Federato della Repubblica dell'India (Governo Janata · PM Morarji Desai · 1977)"
+          : "Stato del Sikkim — 22° Stato Federato della Repubblica dell'India (Annessione 16 Maggio 1975)",
+        s >= 54
+          ? "31 Dicembre 1977 (Sikkim — 22° Stato Federato dell'Unione dell'India): confermata l'integrazione costituzionale del Sikkim (36° Emendamento 1975) sotto il nuovo governo federale del Janata Party guidato dal PM Morarji Desai dopo la fine dell'Emergenza (21 marzo 1977)."
+          : "16 Maggio – 31 Dicembre 1975 (Sikkim — 22° Stato Federato dell'Unione dell'India): a seguito del referendum del 14 aprile 1975 che abolisce la monarchia del Chogyal Palden Thondup Namgyal, con il 36° Emendamento Costituzionale del 16 maggio 1975 il Sikkim cessa di essere Stato Associato ed è incorporato a pieno titolo come 22° Stato federato della Repubblica dell'India.",
         'Neutrale',
-        'Republic of India · State of Sikkim (22nd Federated State · 36th Amendment 16 May 1975)'
+        s >= 54
+          ? 'Republic of India · State of Sikkim (22nd State · PM Morarji Desai · Janata Party · Dec 1977)'
+          : 'Republic of India · State of Sikkim (22nd Federated State · 36th Amendment 16 May 1975)'
       );
     }
     if (s >= 51 && (fid === 'IN_SIK' || fid === 'IN_RAJ')) {
@@ -3235,28 +3287,46 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
       }
       return makeResult(
         'IND',
-        "Repubblica dell'India — Stato del Rajasthan (Primo Test Nucleare «Smiling Buddha» a Pokhran · 18 Mag 1974)",
-        "18 Maggio – 31 Dicembre 1974 (Rajasthan — Pokhran / Sesto Stato Nucleare Mondiale): il 18 maggio 1974 nel poligono desertico di Pokhran (Rajasthan) l'India fa esplodere con successo il proprio primo ordigno nucleare (operazione «Smiling Buddha» / Pokhran-I), diventando la sesta potenza nucleare al mondo sotto il governo di Indira Gandhi.",
+        s >= 54
+          ? "Repubblica dell'India — Stato del Rajasthan (Jaipur · Fine Emergenza & Governo Janata PM Morarji Desai · 1977)"
+          : "Repubblica dell'India — Stato del Rajasthan (Primo Test Nucleare «Smiling Buddha» a Pokhran · 18 Mag 1974)",
+        s >= 54
+          ? "24 Marzo – 31 Dicembre 1977 (Stato del Rajasthan): dopo la revoca dello Stato di Emergenza (21 marzo 1977) e la sconfitta del Congresso di Indira Gandhi alle elezioni generali, il 24 marzo 1977 Morarji Desai presta giuramento come primo Capo di Governo non-Congress guidando la coalizione Janata Party anche attraverso il nuovo governo statale del Rajasthan."
+          : "18 Maggio – 31 Dicembre 1974 (Rajasthan — Pokhran / Sesto Stato Nucleare Mondiale): il 18 maggio 1974 nel poligono desertico di Pokhran (Rajasthan) l'India fa esplodere con successo il proprio primo ordigno nucleare (operazione «Smiling Buddha» / Pokhran-I), diventando la sesta potenza nucleare al mondo sotto il governo di Indira Gandhi.",
         'Neutrale',
-        'Republic of India · State of Rajasthan (Pokhran-I Nuclear Test «Smiling Buddha» 18 May 1974)'
+        s >= 54
+          ? 'Republic of India · State of Rajasthan (PM Morarji Desai · Janata Party · Post-Emergency 1977)'
+          : 'Republic of India · State of Rajasthan (Pokhran-I Nuclear Test «Smiling Buddha» 18 May 1974)'
       );
     }
     if (s >= 50 && (fid === 'IN_MYS' || fid === 'IN_LAK')) {
       if (fid === 'IN_MYS') {
         return makeResult(
           'IND',
-          "Repubblica dell'India — Stato del Karnataka (Ex Mysore Ridenominato il 1° Novembre 1973 · Bangalore)",
-          "1° Novembre – 31 Dicembre 1973 (Stato del Karnataka): il 1° novembre 1973 lo Stato federato di Mysore (nato dallo States Reorganisation Act del 1956 su base linguistica kannada) assume ufficialmente la nuova denominazione storica di Karnataka sotto il governo statale di D. Devaraj Urs (Governo centrale PM Indira Gandhi).",
+          s >= 54
+            ? "Repubblica dell'India — Stato del Karnataka (Ex Mysore · Governo Janata PM Morarji Desai · 1977)"
+            : "Repubblica dell'India — Stato del Karnataka (Ex Mysore Ridenominato il 1° Novembre 1973 · Bangalore)",
+          s >= 54
+            ? "31 Dicembre 1977 (Stato del Karnataka — Bangalore): lo Stato del Karnataka (ridenominato da Mysore nel 1973) rimane governato a livello federale dal nuovo esecutivo del Janata Party guidato dal PM Morarji Desai dopo la fine dello Stato di Emergenza (21 marzo 1977)."
+            : "1° Novembre – 31 Dicembre 1973 (Stato del Karnataka): il 1° novembre 1973 lo Stato federato di Mysore (nato dallo States Reorganisation Act del 1956 su base linguistica kannada) assume ufficialmente la nuova denominazione storica di Karnataka sotto il governo statale di D. Devaraj Urs (Governo centrale PM Indira Gandhi).",
           'Neutrale',
-          'Republic of India · State of Karnataka (Renamed from Mysore 1 Nov 1973 · Bangalore)'
+          s >= 54
+            ? 'Republic of India · State of Karnataka (PM Morarji Desai · Janata Party · Dec 1977)'
+            : 'Republic of India · State of Karnataka (Renamed from Mysore 1 Nov 1973 · Bangalore)'
         );
       }
       return makeResult(
         'IND',
-        "Repubblica dell'India — Territorio dell'Unione di Lakshadweep (Ex Laccadive Ridenominato il 1° Nov 1973)",
-        "1° Novembre – 31 Dicembre 1973 (Territorio dell'Unione di Lakshadweep): il 1° novembre 1973 il Territorio dell'Unione delle Laccadive, Minicoy e Amindivi (istituito nel 1956) assume la denominazione unificata ufficiale di Lakshadweep.",
+        s >= 54
+          ? "Repubblica dell'India — Territorio dell'Unione di Lakshadweep (Governo Janata PM Morarji Desai · 1977)"
+          : "Repubblica dell'India — Territorio dell'Unione di Lakshadweep (Ex Laccadive Ridenominato il 1° Nov 1973)",
+        s >= 54
+          ? "31 Dicembre 1977 (Territorio dell'Unione di Lakshadweep): l'arcipelago federale (già Laccadive fino al 1973) è amministrato da Nuova Delhi sotto il nuovo governo Janata Party di Morarji Desai."
+          : "1° Novembre – 31 Dicembre 1973 (Territorio dell'Unione di Lakshadweep): il 1° novembre 1973 il Territorio dell'Unione delle Laccadive, Minicoy e Amindivi (istituito nel 1956) assume la denominazione unificata ufficiale di Lakshadweep.",
         'Neutrale',
-        'Republic of India · Union Territory of Lakshadweep (Renamed 1 Nov 1973 · Kavaratti)'
+        s >= 54
+          ? 'Republic of India · Union Territory of Lakshadweep (PM Morarji Desai · Dec 1977)'
+          : 'Republic of India · Union Territory of Lakshadweep (Renamed 1 Nov 1973 · Kavaratti)'
       );
     }
     if (s >= 49 && (fid === 'IN_MAN' || fid === 'IN_TRI' || fid === 'IN_MEG' || fid === 'IN_MIZ' || fid === 'IN_ARU' || fid === 'IN_ASS' || fid === 'IN_PUN' || fid === 'IN_RAJ')) {
@@ -3266,48 +3336,78 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
         const stOrder = fid === 'IN_MAN' ? '19°' : fid === 'IN_TRI' ? '20°' : '21°';
         return makeResult(
           'IND',
-          `Repubblica dell'India — Nuovo Stato del ${stName} (${stOrder} Stato Federato dal 21 Gennaio 1972 · ${capName})`,
-          `21 Gennaio – 31 Dicembre 1972 (North-Eastern Areas (Reorganisation) Act): con la grande riforma amministrativa del Nord-Est entrata in vigore il 21 gennaio 1972 sotto il governo di Indira Gandhi, il ${stName} diventa il ${stOrder} Stato federato a pieno titolo dell'Unione dell'India con capitale ${capName}.`,
+          s >= 54
+            ? `Repubblica dell'India — Stato del ${stName} (${stOrder} Stato Federato · Governo Janata PM Morarji Desai · 1977)`
+            : `Repubblica dell'India — Nuovo Stato del ${stName} (${stOrder} Stato Federato dal 21 Gennaio 1972 · ${capName})`,
+          s >= 54
+            ? `31 Dicembre 1977 (Stato del ${stName} — ${capName}): ${stOrder} Stato federato della Repubblica dell'India (dal 1972) nell'assetto post-Emergenza del nuovo governo federale Janata Party (PM Morarji Desai, in carica dal 24 marzo 1977).`
+            : `21 Gennaio – 31 Dicembre 1972 (North-Eastern Areas (Reorganisation) Act): con la grande riforma amministrativa del Nord-Est entrata in vigore il 21 gennaio 1972 sotto il governo di Indira Gandhi, il ${stName} diventa il ${stOrder} Stato federato a pieno titolo dell'Unione dell'India con capitale ${capName}.`,
           'Neutrale',
-          `Republic of India · State of ${stName} (${stOrder} Federal State · Est. 21 Jan 1972 · ${capName})`
+          s >= 54
+            ? `Republic of India · State of ${stName} (${stOrder} State · PM Morarji Desai · Janata Party · Dec 1977)`
+            : `Republic of India · State of ${stName} (${stOrder} Federal State · Est. 21 Jan 1972 · ${capName})`
         );
       }
       if (fid === 'IN_MIZ' || fid === 'IN_ARU') {
         const utName = fid === 'IN_MIZ' ? 'Mizoram' : 'Arunachal Pradesh (ex NEFA)';
         return makeResult(
           'IND',
-          `Repubblica dell'India — Nuovo Territorio dell'Unione di ${utName} (Istituito il 21 Gennaio 1972)`,
-          fid === 'IN_MIZ'
+          s >= 54
+            ? `Repubblica dell'India — Territorio dell'Unione di ${utName} (Governo Janata PM Morarji Desai · 1977)`
+            : `Repubblica dell'India — Nuovo Territorio dell'Unione di ${utName} (Istituito il 21 Gennaio 1972)`,
+          s >= 54
+            ? `31 Dicembre 1977 (Territorio dell'Unione di ${utName}): amministrato dall'Unione dell'India sotto il nuovo esecutivo del Janata Party (PM Morarji Desai dal 24 marzo 1977).`
+            : fid === 'IN_MIZ'
             ? "21 Gennaio – 31 Dicembre 1972 (North-Eastern Areas (Reorganisation) Act): il 21 gennaio 1972 il distretto delle Mizo Hills viene formalmente staccato dallo Stato dell'Assam ed eretto in Territorio dell'Unione del Mizoram (capitale Aizawl; diverrà Stato federato nel 1987)."
             : "21 Gennaio – 31 Dicembre 1972 (North-Eastern Areas (Reorganisation) Act): il 21 gennaio 1972 l'ex North-East Frontier Agency (NEFA) viene separata amministrativamente dall'Assam, ridenominata Arunachal Pradesh ed eretta in Territorio dell'Unione lungo la Linea McMahon (Stato federato nel 1987).",
           'Neutrale',
-          `Republic of India · Union Territory of ${fid === 'IN_MIZ' ? 'Mizoram' : 'Arunachal Pradesh'} (Est. 21 Jan 1972)`
+          s >= 54
+            ? `Republic of India · Union Territory of ${fid === 'IN_MIZ' ? 'Mizoram' : 'Arunachal Pradesh'} (PM Morarji Desai · Dec 1977)`
+            : `Republic of India · Union Territory of ${fid === 'IN_MIZ' ? 'Mizoram' : 'Arunachal Pradesh'} (Est. 21 Jan 1972)`
         );
       }
       if (fid === 'IN_ASS') {
         return makeResult(
           'IND',
-          "Repubblica dell'India — Stato dell'Assam Ristrutturato (Riforma del Nord-Est 21 Gennaio 1972)",
-          "21 Gennaio – 31 Dicembre 1972 (North-Eastern Areas (Reorganisation) Act): in seguito alla riforma del 21 gennaio 1972, l'Assam cede Meghalaya, Mizoram e Arunachal Pradesh (ex NEFA) ridisegnando i confini della valle del Brahmaputra e preparando il trasferimento della capitale statale da Shillong a Dispur (1973).",
+          s >= 54
+            ? "Repubblica dell'India — Stato dell'Assam (Dispur · Governo Janata PM Morarji Desai · 1977)"
+            : "Repubblica dell'India — Stato dell'Assam Ristrutturato (Riforma del Nord-Est 21 Gennaio 1972)",
+          s >= 54
+            ? "31 Dicembre 1977 (Stato dell'Assam — Capitale Dispur): Stato federato della Repubblica dell'India nell'assetto post-1972, sotto il nuovo governo federale Janata Party guidato dal PM Morarji Desai."
+            : "21 Gennaio – 31 Dicembre 1972 (North-Eastern Areas (Reorganisation) Act): in seguito alla riforma del 21 gennaio 1972, l'Assam cede Meghalaya, Mizoram e Arunachal Pradesh (ex NEFA) ridisegnando i confini della valle del Brahmaputra e preparando il trasferimento della capitale statale da Shillong a Dispur (1973).",
           'Neutrale',
-          "Republic of India · State of Assam (Reorganized 21 Jan 1972 · Northeast Act)"
+          s >= 54
+            ? "Republic of India · State of Assam (Dispur · PM Morarji Desai · Janata Party · Dec 1977)"
+            : "Republic of India · State of Assam (Reorganized 21 Jan 1972 · Northeast Act)"
         );
       }
       if (fid === 'IN_PUN') {
         return makeResult(
           'IND',
-          "Repubblica dell'India — Stato del Punjab (Ritiro Pakistano da Hussainiwala Completato il 20 Dic 1972 · Simla)",
-          "2 Luglio – 20 Dicembre 1972 (Accordo di Simla — Settore Ferozepur / Hussainiwala): con il completamento del reciproco ritiro militare lungo la frontiera internazionale il 20 dicembre 1972, il Pakistan evacua la testa di ponte di Hussainiwala presso Ferozepur restaurando l'integrità territoriale del Punjab indiano.",
+          s >= 54
+            ? "Repubblica dell'India — Stato del Punjab (Fine Emergenza & Governo Janata PM Morarji Desai · 1977)"
+            : "Repubblica dell'India — Stato del Punjab (Ritiro Pakistano da Hussainiwala Completato il 20 Dic 1972 · Simla)",
+          s >= 54
+            ? "24 Marzo – 31 Dicembre 1977 (Stato del Punjab): dopo la vittoria della coalizione Janata/Akali Dal nelle elezioni del 1977 e la fine dello Stato di Emergenza (21 marzo 1977), Nuova Delhi è retta dal primo governo non-Congress (PM Morarji Desai)."
+            : "2 Luglio – 20 Dicembre 1972 (Accordo di Simla — Settore Ferozepur / Hussainiwala): con il completamento del reciproco ritiro militare lungo la frontiera internazionale il 20 dicembre 1972, il Pakistan evacua la testa di ponte di Hussainiwala presso Ferozepur restaurando l'integrità territoriale del Punjab indiano.",
           'Neutrale',
-          'Republic of India · State of Punjab (Hussainiwala Restored under Simla Withdrawal 20 Dec 1972)'
+          s >= 54
+            ? 'Republic of India · State of Punjab (PM Morarji Desai · Janata Party · Post-Emergency 1977)'
+            : 'Republic of India · State of Punjab (Hussainiwala Restored under Simla Withdrawal 20 Dec 1972)'
         );
       }
       return makeResult(
         'IND',
-        "Repubblica dell'India — Stato del Rajasthan (Confine Restaurato · Ritiro dal Sindh il 20 Dic 1972 · Accordo di Simla)",
-        "2 Luglio – 20 Dicembre 1972 (Accordo di Simla — Settore Rajasthan/Sindh): in esecuzione dell'Accordo di Simla (2 lug), entro il 20 dicembre 1972 le truppe indiane completano il ritiro dai settori occupati del Sindh pakistano lungo il confine del Rajasthan.",
+        s >= 54
+          ? "Repubblica dell'India — Stato del Rajasthan (Jaipur · Governo Janata PM Morarji Desai · 1977)"
+          : "Repubblica dell'India — Stato del Rajasthan (Confine Restaurato · Ritiro dal Sindh il 20 Dic 1972 · Accordo di Simla)",
+        s >= 54
+          ? "24 Marzo – 31 Dicembre 1977 (Stato del Rajasthan): consolidamento del primo governo federale non-Congress nella storia dell'India indipendente (PM Morarji Desai, Janata Party, dal 24 marzo 1977)."
+          : "2 Luglio – 20 Dicembre 1972 (Accordo di Simla — Settore Rajasthan/Sindh): in esecuzione dell'Accordo di Simla (2 lug), entro il 20 dicembre 1972 le truppe indiane completano il ritiro dai settori occupati del Sindh pakistano lungo il confine del Rajasthan.",
         'Neutrale',
-        'Republic of India · State of Rajasthan (Post-Simla Mutual Withdrawal 20 Dec 1972)'
+        s >= 54
+          ? 'Republic of India · State of Rajasthan (PM Morarji Desai · Janata Party · Dec 1977)'
+          : 'Republic of India · State of Rajasthan (Post-Simla Mutual Withdrawal 20 Dec 1972)'
       );
     }
     if (s >= 39 && fid === 'IN_ARU') {
@@ -3485,6 +3585,25 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
       title: (meta && meta.nutsName) || (meta && meta.name) || rawName || fid,
       note: "31 Dicembre 1956 (States Reorganisation Act, 1° Novembre 1956): entità territoriale della Repubblica dell'India nel nuovo assetto federale a 14 Stati linguistici e 6 Territori dell'Unione.",
     };
+    if (s >= 54) {
+      const modernTitleMap: Record<string, string> = {
+        IN_BOM: 'Maharashtra (Bombay · Creato 1960)',
+        IN_GUJ: 'Gujarat (Gandhinagar · Creato 1960)',
+        IN_MAD: 'Tamil Nadu (Ex Madras Ridenominato 1969 · Chennai)',
+        IN_NAG: 'Nagaland (16° Stato · Kohima · Dal 1963)',
+        IN_HP: 'Himachal Pradesh (18° Stato · Shimla · Dal 1971)',
+        IN_HAR: 'Haryana (17° Stato · Chandigarh · Dal 1966)',
+        IN_CHA: "Territorio dell'Unione di Chandigarh (Dal 1966)",
+      };
+      const baseTitle = modernTitleMap[fid] || `${sraEntry.kind} di ${sraEntry.title}`;
+      return makeResult(
+        'IND',
+        `Repubblica dell'India — ${baseTitle} (Governo Janata · PM Morarji Desai · 1977)`,
+        `24 Marzo – 31 Dicembre 1977 (${baseTitle}): dopo la revoca dello Stato di Emergenza (21 marzo 1977) e la storica sconfitta del Congresso di Indira Gandhi alle elezioni politiche di marzo, il 24 marzo 1977 si insedia a Nuova Delhi il primo governo non-Congress dell'India indipendente guidato dal Primo Ministro Morarji Desai (coalizione Janata Party; Presidente facente funzione B.D. Jatti poi Neelam Sanjiva Reddy da luglio 1977).`,
+        'Neutrale',
+        `Republic of India · ${baseTitle} (PM Morarji Desai · Janata Party · End of Emergency 21 Mar 1977)`
+      );
+    }
     const isUT = sraEntry.kind === 'Territorio dell’Unione';
     return makeResult(
       'IND',

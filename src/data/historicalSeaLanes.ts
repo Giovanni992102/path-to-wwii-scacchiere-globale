@@ -41,7 +41,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [-3.00, 53.40],  // Liverpool
     ],
     description: 'La fondamentale linea di rifornimento vitale per la sopravvivenza della Gran Bretagna (armi, petrolio, cibo) e successiva arteria postbellica.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54],
   },
   {
     id: 'mediterranean_suez_lifeline',
@@ -63,7 +63,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [45.00, 12.80],  // Aden (Oceano Indiano)
     ],
     description: 'Il corridoio imperiale britannico più rapido per collegare la madrepatria con l\'India Britannica, il Medio Oriente e l\'Estremo Oriente.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 52, 53],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 52, 53, 54],
   },
   {
     id: 'cape_route',
@@ -85,7 +85,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [72.85, 18.95],  // Bombay (India)
     ],
     description: 'Rotta strategica oceanica dell\'Atlantico meridionale e dell\'Oceano Indiano lungo il Capo di Buona Speranza.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54],
   },
   {
     id: 'pacific_singapore_tokyo',
@@ -128,7 +128,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       ],
     ],
     description: 'La fondamentale linea di comunicazione aeronavale e mercantile che unisce la costa pacifica statunitense a Pearl Harbor, Guam e alle Filippine attraverso l\'Oceano Pacifico.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54],
   },
 
   // Nuove rotte strategiche per il conflitto bellico (1940-1945)
@@ -338,7 +338,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'mediterranean_suez_lifeline':
-      if (step >= 53) {
+      if (step >= 54) {
+        statusNote = 'CANALE DI SUEZ ATTIVO · Visita Sadat a Gerusalemme (Nov 1977) · Indip. Gibuti (`DJI`) · Guerra dell\'Ogaden & Assedi Eritrea (`ERI_EPLF`)';
+        isContested = true;
+        color = '#5aa0c2';
+        description = 'Nel dicembre 1977 il Canale di Suez opera sotto controllo egiziano mentre Anwar Sadat compie la storica visita a Gerusalemme (19–21 nov) e scopppia la crisi libico-egiziana di luglio (`LBY_1977`). All\'imbocco del Mar Rosso nasce la Repubblica di Gibuti (27 giu, `DJI_1977`, base militare francese) tra la guerra dell\'Ogaden (`SOM` fino a Harar/Dire Dawa `ETH`) e l\'avanzata dell\'EPLF in Eritrea (`ERI_EPLF` assedia Asmara e Massawa `ETH`). Nel Libano del Sud (`LBJA`/`LBNA`) nessuna invasione israeliana fino al mar 1978.';
+      } else if (step >= 53) {
         statusNote = 'CANALE DI SUEZ ATTIVO (Sinai II) · Libano: Intervento Siriano / FAD & Linea Rossa del Litani · Sahara 3-Way';
         isContested = true;
         color = '#5aa0c2';
@@ -471,7 +476,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'cape_route':
-      if (step >= 53) {
+      if (step >= 54) {
+        statusNote = 'ROTTA DEL CAPO 1977 — Guerra dell\'Ogaden (`SOM`), Gibuti (`DJI`), Golpe Seychelles (`SYC_1977`), Shaba I (`ZAI`), Embargo `SAF` Ris. 418';
+        isContested = true;
+        color = '#ad7e64';
+        description = 'Lungo l\'Oceano Indiano e il Capo nel 1977: la Somalia (`SOM`) espelle i consiglieri sovietici (13 nov, abbandono di Berbera) mentre il ponte aereo URSS/Cuba rifornisce Etiopia (`ETH`); alle Seychelles France-Albert René instaura la bandiera `SYC_1977` (5 giu). In Africa australe/centrale lo Zaire respinge Shaba I nel Katanga (`ZAI`, mag), la Rhodesia effettua raid in Mozambico (nov) e l\'ONU impone al Sudafrica (`SAF`, Bophuthatswana fittizio non riconosciuto) l\'embargo obbligatorio sulle armi (Ris. 418, 4 nov).';
+      } else if (step >= 53) {
         statusNote = 'ROTTA DEL CAPO 1976 — Angola 100% MPLA (`AGO`), Mozambico (`MOZ` · Maputo), Seychelles (`SYC` · +BIOT) & Crisi Soweto/Transkei (`SAF`)';
         isContested = true;
         color = '#ad7e64';
@@ -593,7 +603,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'transpacific_us_hawaii':
-      if (step >= 53) {
+      if (step >= 54) {
+        statusNote = 'Rotta Pacifica 1977 — Carter & Trattati Torrijos–Carter (`US_PCZ`), Scontri Cambogia–Vietnam (`CAM`/`VIE` 31 Dic), Deng Riabilitato (`CCP_CHI`), Sciolta SEATO';
+        isContested = true;
+        color = '#3d6c96';
+        description = 'Nel 1977 il Presidente USA Jimmy Carter firma i Trattati Torrijos–Carter sul Canale di Panama (7 set; `US_PCZ` ancora sotto controllo statunitense fino al 1979) e la SEATO si scioglie formalmente (30 giu). In Asia il Vietnam (`VIE`) entra all\'ONU (20 set) ma rompe le relazioni diplomatiche con la Kampuchea Democratica (`CAM`) il 31 dicembre dopo duri scontri al Becco del Pappagallo; in Cina Deng Xiaoping è riabilitato (lug), in India Morarji Desai guida il Janata Party e in Pakistan il Gen. Zia-ul-Haq prende il potere (5 lug).';
+      } else if (step >= 53) {
         statusNote = 'Rotta Pacifica 1976 — Vietnam Riunificato (`VIE` · Città di Ho Chi Minh), Timor Timur (`IDN`) vs FRETILIN (`TLS`), Post-Mao (`CCP_CHI`) & Golpe Thai';
         isContested = true;
         color = '#3d6c96';

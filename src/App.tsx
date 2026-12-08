@@ -14812,15 +14812,15 @@ export default function App() {
       },
 
       {
-        name: '136. Etiopia ADM1 (15 Divisioni da et.json con Salienti Guerra 1936 & Aussa — Topologia Watertight & Steps 0-22)',
+        name: '136. Etiopia ADM1 (16 Divisioni da et.json con Salienti Guerra 1936, Aussa & Ogaden Orientale — Topologia Watertight & Steps 0-22)',
         run: () => {
           const fail = (tag: string) => { console.error('[TEST 136 FAIL]', tag); return false; };
-          const ethIds = ['ETAA', 'ETAF', 'ETAF_AUSSA', 'ETAM', 'ETBE', 'ETDD', 'ETGA', 'ETHA', 'ETOR', 'ETSI', 'ETSN', 'ETSO', 'ETSO_SOUTH_IT', 'ETTI', 'ETTI_NORTH_IT'];
+          const ethIds = ['ETAA', 'ETAF', 'ETAF_AUSSA', 'ETAM', 'ETBE', 'ETDD', 'ETGA', 'ETHA', 'ETOR', 'ETOR_EAST_OGADEN', 'ETSI', 'ETSN', 'ETSO', 'ETSO_SOUTH_IT', 'ETTI', 'ETTI_NORTH_IT'];
           const itaStep0 = new Set(['ETTI_NORTH_IT', 'ETSO_SOUTH_IT']);
           const redoubtsStep8 = new Set(['ETAM', 'ETSN', 'ETSI']);
           if (loadedProvs && loadedProvs.length > 0) {
             const ethProvs = loadedProvs.filter((f: any) => f?.properties?.REGION_KIND === 'ETHIOPIA_PROVINCE');
-            if (ethProvs.length !== 15) return fail(`loaded_eth_count_${ethProvs.length}`);
+            if (ethProvs.length !== 16) return fail(`loaded_eth_count_${ethProvs.length}`);
             const totalArea = ethProvs.reduce((acc: number, f: any) => acc + Number(f?.properties?.area_deg2 || 0), 0);
             if (Math.abs(totalArea - 92.996363) > 0.01) return fail(`eth_total_area_${totalArea}`);
           }
@@ -25894,7 +25894,7 @@ export default function App() {
           };
 
           // 1. Timeline Step 53 & Population years
-          if (STEPS.length !== 54 || !STEPS[53] || STEPS[53].d !== 'DIC 1976') {
+          if (STEPS.length < 54 || !STEPS[53] || STEPS[53].d !== 'DIC 1976') {
             return fail(`step53_timeline_${STEPS.length}_${STEPS[53]?.d}`);
           }
           if (STEP_YEARS.length !== STEPS.length || STEP_YEARS[53] !== 1976.98) {
@@ -26084,6 +26084,170 @@ export default function App() {
             ).isValid
           ) {
             return fail(`anti1977_${usa53.leader}_${eth53.leader}_${pak53.leader}_${lbyFlg53?.entity_id}`);
+          }
+
+          return true;
+        },
+      },
+      {
+        name: '1977 Geopolitical & Cartographic Parity (Step 54 — DIC 1977: Djibouti, Ogaden Peak, Eritrea EPLF vs Asmara/Assab, 5 Flags, Shaba I, Torrijos-Carter, Janata/Zia, Cambodia-Vietnam Rupture & Anti-1978)',
+        run: () => {
+          const fail = (msg: string) => {
+            console.error('[Self-Test #222 FAIL]', msg);
+            return false;
+          };
+
+          // 1. Timeline Step 54 & Population years
+          if (STEPS.length < 55 || !STEPS[54] || STEPS[54].d !== 'DIC 1977') {
+            return fail(`step54_timeline_${STEPS.length}_${STEPS[54]?.d}`);
+          }
+          if (STEP_YEARS.length !== STEPS.length || STEP_YEARS[54] !== 1977.98) {
+            return fail(`step_years_54_${STEP_YEARS.length}_${STEP_YEARS[54]}`);
+          }
+
+          const allFeats = [...loadedProvs, ...loadedHbs];
+          const findF = (id: string) =>
+            allFeats.find(
+              (f: any) =>
+                String(f?.id || '').toUpperCase() === id.toUpperCase() ||
+                String(f?.properties?.id || '').toUpperCase() === id.toUpperCase() ||
+                String(f?.properties?.NUTS_ID || '').toUpperCase() === id.toUpperCase()
+            );
+
+          // 2. Sovereign Djibouti (27 Jun 1977) & Horn of Africa (Ogaden peak + Eritrea EPLF vs Asmara/Assab)
+          for (const [id, exp53, exp54, re54] of [
+            ['HIST_XX_FRENCH_SOMALILAND', 'FRA', 'DJI', /Gibuti|Aptidon|27 Giu/i],
+            ['ETSO', 'ETH', 'SOM', /Ogaden|Somala|Siad Barre/i],
+            ['ETSO_SOUTH_IT', 'ETH', 'SOM', /Ogaden|Gode|Dolo/i],
+            ['ETOR_EAST_OGADEN', 'ETH', 'SOM', /Ogaden|Bale|Hararghe/i],
+            ['ETHA', 'ETH', 'ETH', /Harar|Assediat|Mengistu/i],
+            ['ETDD', 'ETH', 'ETH', /Dire Dawa|Assediat|Mengistu/i],
+            ['ETOR', 'ETH', 'ETH', /Mengistu|Derg|Terrore Rosso/i],
+            ['HIST_XX_ERITREA_ITALY', 'ETH', 'ERI_EPLF', /EPLF|Nacfa|Cheren/i],
+            ['HIST_XX_ERITREA_ASMARA_ENCLAVE', 'ETH', 'ETH', /Asmara|Massawa|Assedi/i],
+            ['HIST_XX_ERITREA_ASSAB_ENCLAVE', 'ETH', 'ETH', /Assab|Assedi/i],
+          ] as const) {
+            const ft = findF(id);
+            if (!ft) return fail(`missing_horn54_${id}`);
+            const r53 = resolveHistoricalTruth(ft, 53);
+            const r54 = resolveHistoricalTruth(ft, 54);
+            if (r53.o !== exp53 || r54.o !== exp54 || !re54.test(`${r54.name} ${r54.note || ''}`)) {
+              return fail(`horn_${id}_53=${r53.o}_54=${r54.o}_${r54.name}`);
+            }
+          }
+
+          // 3. All 5 1977 SVG Flags + Anti-Anachronism + Arab League Hawk of Quraish separation
+          const expectedFlags54: Array<[string, string, string]> = [
+            ['DJI', 'DJI_1977', 'Flag_of_Djibouti.svg'],
+            ['LBY', 'LBY_1977', 'Flag_of_Libya_(1977–2011).svg'],
+            ['SYC', 'SYC_1977', 'Flag_of_Seychelles_(1977–1996).svg'],
+            ['SPA', 'SPA_1977', 'Flag_of_Spain_(1977–1981).svg'],
+            ['ERI_EPLF', 'EPLF_1977', 'Flag_of_the_EPLF.svg'],
+          ];
+          for (const [owner, expId, expFile] of expectedFlags54) {
+            const flg = resolveHistoricalFlag(owner, 54);
+            if (!flg || flg.entity_id !== expId || flg.asset.file_name !== expFile) {
+              return fail(`flag54_${owner}_got_${flg?.entity_id}_${flg?.asset?.file_name}`);
+            }
+            if (!validateFlagAgainstAnachronism(flg, '1977-12-31').isValid) {
+              return fail(`flag54_${owner}_anachronism_invalid_1977`);
+            }
+            if (!getCountryFlagSvg(owner, 54).includes('data:image/svg+xml;base64,')) {
+              return fail(`flag54_${owner}_svg_embed`);
+            }
+          }
+          if (
+            resolveHistoricalFlag('LBY', 53)?.entity_id !== 'LBY_1972' ||
+            resolveHistoricalFlag('SYC', 53)?.entity_id !== 'SYC_1976' ||
+            resolveHistoricalFlag('SPA', 53)?.entity_id !== 'SPA_1945' ||
+            resolveHistoricalFlag('EGY', 54)?.entity_id !== 'EGY_1972' ||
+            resolveHistoricalFlag('SYR', 54)?.entity_id !== 'SYR_1972'
+          ) {
+            return fail('flag54_step53_or_far_separation_failed');
+          }
+
+          // 4. Regional 1977 Shifts (Shaba I, Torrijos-Carter, Janata Desai, Zia Fair Play, Spain Elections, Bokassa I, Sadat/Begin, Cambodia-Vietnam)
+          for (const [id, expOwner, re] of [
+            ['CD_KATANGA', 'ZAI', /Shaba I|Mobutu|FNLC/i],
+            ['HIST_US_PCZ_PANAMA_CANAL_ZONE', 'USA', /Torrijos|Carter|Zona del Canale/i],
+            ['IN_DEL', 'IND', /Morarji Desai|Janata|Emergenza/i],
+            ['PK_PUN', 'PAK', /Zia-ul-Haq|Fair Play|Marziale/i],
+            ['PK_BAL', 'PAK', /Zia-ul-Haq|Belucistan|Marziale/i],
+            ['ES300', 'SPA', /Elezioni|Suárez|Moncloa|SPA_1977/i],
+            ['AEF_CF', 'CAF', /Bokassa I|Incoronazione|4 Dic/i],
+            ['LYTB', 'LBY', /Jamahiriya|Luglio|LBY_1977/i],
+            ['EGMT', 'EGY', /Libia|Sallum|Sadat|Gerusalemme/i],
+            ['SC_SEYCHELLES', 'SYC', /René|5 Giugno 1977|SYC_1977/i],
+            ['VNSG', 'VIE', /Vietnam|ONU|Cambogia/i],
+            ['SAF', 'SAF', /Bophuthatswana|418|Apartheid/i],
+          ] as const) {
+            const ft = findF(id);
+            if (!ft) return fail(`missing_ft54_${id}`);
+            const r54 = resolveHistoricalTruth(ft, 54);
+            if (r54.o !== expOwner || !re.test(`${r54.name} ${r54.note || ''}`)) {
+              return fail(`shift54_${id}_got_${r54.o}_name_${r54.name}`);
+            }
+          }
+          const usa54 = getOwnerMeta('USA', 54);
+          const prc54 = getOwnerMeta('CCP_CHI', 54);
+          const sov54 = getOwnerMeta('SOV', 54);
+          if (
+            !/Carter/i.test(usa54.leader || '') ||
+            !/Deng Xiaoping/i.test(`${prc54.leader || ''} ${prc54.l(54)}`) ||
+            !/Brežnev/i.test(`${sov54.leader || ''} ${sov54.l(54)}`)
+          ) {
+            return fail(`leaders54_usa=${usa54.leader}_prc=${prc54.leader}_sov=${sov54.leader}`);
+          }
+
+          // 5. Organizations (ONU 149 +DJI/+VIE, OUA 49 +DJI, SEATO dissolved 30 Jun 1977, Arab League +DJI), Aral Stage 6 & Sea Lanes
+          const unOrg = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'onu');
+          const ouaOrg = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'oua');
+          const seatoOrg = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'seato');
+          const arabOrg = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'lega_araba');
+          if (!unOrg || !ouaOrg || !seatoOrg || !arabOrg) return fail('orgs54_missing');
+          const un54 = getOrgStateAtStep(unOrg, 54);
+          const oua54 = getOrgStateAtStep(ouaOrg, 54);
+          const seato54 = getOrgStateAtStep(seatoOrg, 54);
+          const arab54 = getOrgStateAtStep(arabOrg, 54);
+          if (
+            !un54.statusLabel.includes('149') ||
+            !['DJI', 'VIE'].every((c) => un54.activeMembers.some((m) => m.code === c)) ||
+            !oua54.statusLabel.includes('49') ||
+            !oua54.activeMembers.some((m) => m.code === 'DJI') ||
+            seato54.status !== 'dissolved' ||
+            !arab54.activeMembers.some((m) => m.code === 'DJI')
+          ) {
+            return fail(`orgs54_un=${un54.statusLabel}_oua=${oua54.statusLabel}_seato=${seato54.status}`);
+          }
+
+          const hydro = (globalThis as any).__loadedHydrography;
+          if (hydro?.aralStages) {
+            const hits54 = hydro.aralStages.filter((sg: any) => 54 >= sg.minStepInclusive && 54 <= sg.maxStepInclusive);
+            if (hits54.length !== 1 || hits54[0].areaKm2 < 55000) return fail(`aral54_${hits54.length}`);
+          }
+
+          // 6. Anti-1978 Guardrails (South Lebanon LEB pre-Litani, Sinai EGJS ISR pre-Camp David, AFG Daoud Khan pre-Saur, Cambodia KH12/KH20 CAM, UK Solomon/Tuvalu/Dominica, VAT Paolo VI)
+          for (const [id, expOwner, re] of [
+            ['LBJA', 'LEB', /Libano|Litani/i],
+            ['LBNA', 'LEB', /Libano|Litani/i],
+            ['EGJS', 'ISR', /Sinai|Gerusalemme|Sadat/i],
+            ['AF_BDS', 'AFG', /Daoud Khan|Pre-Rivoluzione|1977/i],
+            ['KH12', 'CAM', /Kampuchea|Pol Pot|1977/i],
+            ['KH20', 'CAM', /Svay Rieng|Becco del Pappagallo|Rottura/i],
+            ['HIST_XX_SOLOMON_ISLANDS_UK', 'UK', /Solomon/i],
+            ['TV_ELLICE', 'UK', /Ellice|Tuvalu/i],
+            ['HIST_XX_DOMINICA', 'UK', /Dominica|Associated State|Colonia/i],
+            ['VAT_HIST', 'VAT', /Paolo VI|Pre-1978/i],
+          ] as const) {
+            const ft = findF(id);
+            if (!ft) return fail(`missing_anti1978_${id}`);
+            const r54 = resolveHistoricalTruth(ft, 54);
+            if (r54.o !== expOwner || !re.test(`${r54.name} ${r54.note || ''}`)) {
+              return fail(`anti1978_${id}_got_${r54.o}_${r54.name}`);
+            }
+          }
+          if (resolveHistoricalFlag('AFG', 54)?.entity_id !== 'AFG_1974') {
+            return fail(`anti1978_afg_flag_${resolveHistoricalFlag('AFG', 54)?.entity_id}`);
           }
 
           return true;

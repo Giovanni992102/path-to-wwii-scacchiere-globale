@@ -9237,6 +9237,16 @@ export function resolveSovietProvince(
 
   if (!meta) return null;
 
+  if (step >= 54) {
+    return makeResult(
+      meta.getOwner(step),
+      meta.getHistoricalName(step),
+      `${meta.getNote(step)} — [DIC 1977: Nuova Costituzione Brežnev promulgata il 7 Ott 1977 · Massiccio ponte aereo militare sovietico-cubano verso l'Etiopia di Mengistu dal Nov 1977]`,
+      meta.getFaction(step),
+      `${meta.getAdminTitle(step)} · Costituzione URSS 7 Ott 1977`
+    );
+  }
+
   return makeResult(
     meta.getOwner(step),
     meta.getHistoricalName(step),

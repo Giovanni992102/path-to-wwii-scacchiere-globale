@@ -1547,6 +1547,15 @@ export function resolveAfghanistanProvince(
   }
 
   const formatAfghanistan = (item: AfghanistanProvinceInfo): ResolvedTerritory => {
+    if (s >= 54) {
+      return makeResult(
+        item.getSovereign(s, ctx),
+        `${item.name} (${item.capital}) — Repubblica dell'Afghanistan (Pres. Mohammed Daoud Khan · Pre-Saur 1978)`,
+        `${item.name} (${item.modernName}) · 31 Dicembre 1977 (Repubblica dell'Afghanistan): il Presidente Mohammed Daoud Khan è ancora saldamente al potere con la bandiera repubblicana AFG_1974 (pre-Rivoluzione di Saur del 27–28 aprile 1978 e pre-bandiera comunista PDPA).`,
+        item.getFaction(s, ctx),
+        `Da Afghānistān Jamhūriyat — Pres. Mohammed Daoud Khan (Pre-Apr 1978 · ${item.capital} · AFG_1974)`
+      );
+    }
     if (s >= 51) {
       return makeResult(
         item.getSovereign(s, ctx),

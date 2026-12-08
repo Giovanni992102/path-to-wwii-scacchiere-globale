@@ -858,6 +858,18 @@ export const CANONICAL_COUNTRY_CODES: Record<string, string> = {
   WESTERN_SAHARA: 'RASD',
   '732': 'RASD',
 
+  // Indipendenza & Fronti 1977
+  DJI: 'DJI',
+  DJ: 'DJI',
+  DJIBOUTI: 'DJI',
+  GIBUTI: 'DJI',
+  '262': 'DJI',
+  ERI_EPLF: 'ERI_EPLF',
+  EPLF: 'ERI_EPLF',
+  ELF: 'ERI_EPLF',
+  ERITREA_EPLF: 'ERI_EPLF',
+  ERITREA_REBELS: 'ERI_EPLF',
+
   // Indipendenze 1973–1974
   GRD: 'GRD',
   GD: 'GRD',

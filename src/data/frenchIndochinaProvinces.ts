@@ -4835,6 +4835,24 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
     const isLaos = meta?.cntrCode === 'LA' || rawId.startsWith('LA') || cleanId.startsWith('LA');
 
     if (isCambodia) {
+      if (s >= 54) {
+        const upCam = cleanId.toUpperCase();
+        const isPhnomPenh = upCam === 'KH12' || rawId.toUpperCase() === 'KH12';
+        const isSvayRieng = upCam === 'KH20' || rawId.toUpperCase() === 'KH20';
+        return makeResult(
+          'CAM',
+          isPhnomPenh
+            ? `Phnom Penh — Kampuchea Democratica (Rottura Diplomatica con Hanoi · 31 Dic 1977)`
+            : isSvayRieng
+            ? `Svay Rieng («Becco di Pappagallo») — Kampuchea Democratica (Incursione Vietnamita Dic 1977 · Resta CAM)`
+            : `${getIndochinaLocalName(meta, 'Cambodge')} — Kampuchea Democratica (Khmer Rossi · Dic 1977)`,
+          isSvayRieng
+            ? `Dicembre 1977 (${meta ? meta.name : upCam} — Kampuchea Democratica): dopo ripetute incursioni Khmer Rossi nel Vietnam meridionale, a dicembre l'esercito vietnamita conduce un'offensiva punitiva nel saliente del «Becco di Pappagallo» (Svay Rieng); il 31 dicembre 1977 Phnom Penh rompe ufficialmente le relazioni diplomatiche con Hanoi (pre-invasione totale del dic 1978).`
+            : `1977 (${meta ? meta.name : upCam} — Kampuchea Democratica): il regime dei Khmer Rossi (Pol Pot / Khieu Samphan · bandiera CAM_1975) intensifica gli scontri di frontiera contro il Vietnam (An Giang, Tây Ninh, Đồng Tháp) rompendo ufficialmente le relazioni diplomatiche con Hanoi il 31 dicembre 1977 (nessuna invasione totale vietnamita prima del dic 1978).`,
+          'Comintern',
+          `Kampuchea Democratica (Pol Pot · Rottura Diplomatica con Vietnam 31 Dic 1977 · CAM_1975)`
+        );
+      }
       if (s >= 53) {
         const upCam = cleanId.toUpperCase();
         const isPhnomPenh = upCam === 'KH12' || rawId.toUpperCase() === 'KH12';
@@ -5681,6 +5699,32 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
           'VN14', 'VN18', 'VN20', 'VN21', 'VN22', 'VN23', 'VN24', 'VN53', 'VN54', 'VN56',
           'VN61', 'VN63', 'VN66', 'VN67', 'VN68', 'VN69', 'VN70',
         ]);
+        if (s >= 54) {
+          const isHanoi = upRaw === 'VNHN' || upClean === 'VNHN' || upRaw === 'VN17' || upClean === 'VN17';
+          const isSaigon = upRaw === 'VNSG' || upClean === 'VNSG';
+          const isBorderClash =
+            upRaw === 'VN44' || upClean === 'VN44' ||
+            upRaw === 'VN45' || upClean === 'VN45' ||
+            upRaw === 'VN37' || upClean === 'VN37' ||
+            upRaw === 'VN47' || upClean === 'VN47' ||
+            upRaw === 'VN58' || upClean === 'VN58';
+          const locName = getIndochinaLocalName(meta, rawId);
+          return makeResult(
+            'VIE',
+            isHanoi
+              ? 'Hà Nội — Capitale della Repubblica Socialista del Vietnam (ONU 20 Set · Scontri Cambogia Dic 1977)'
+              : isSaigon
+              ? 'Città di Ho Chi Minh (Thành phố Hồ Chí Minh) — Repubblica Socialista del Vietnam (Dic 1977)'
+              : isBorderClash
+              ? `${locName} — Confine Vietnam–Cambogia (Incursioni Khmer Rossi Apr–Dic 1977 · VIE)`
+              : `${locName} — Repubblica Socialista del Vietnam (ONU 20 Set 1977 · VIE_1955)`,
+            isBorderClash
+              ? `Aprile – 31 Dicembre 1977 (${locName} — Frontiera Cambogiana): la provincia subisce ripetuti attacchi e massacri di civili da parte dei Khmer Rossi; a dicembre 1977 l'Esercito Popolare Vietnamita lancia un'offensiva punitiva verso Svay Rieng e il 31 dicembre la Kampuchea Democratica rompe le relazioni con Hanoi (pre-invasione totale del dic 1978).`
+              : `1977 (${locName} — Repubblica Socialista del Vietnam): ammessa alle Nazioni Unite il 20 settembre 1977 (148°–149° membro), la RSV di Tôn Đức Thắng, Lê Duẩn e Phạm Văn Đồng fronteggia le incursioni di confine della Kampuchea Democratica fino alla rottura diplomatica del 31 dicembre 1977 (VIE_1955).`,
+            'Comintern',
+            `Cộng hòa Xã hội chủ nghĩa Việt Nam (Repubblica Socialista del Vietnam · ONU 20 Set 1977 · VIE_1955)`
+          );
+        }
         if (s >= 53) {
           const isHanoi = upRaw === 'VNHN' || upClean === 'VNHN' || upRaw === 'VN17' || upClean === 'VN17';
           const isSaigon = upRaw === 'VNSG' || upClean === 'VNSG';

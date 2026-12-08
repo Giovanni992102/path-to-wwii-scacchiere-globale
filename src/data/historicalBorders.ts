@@ -675,6 +675,15 @@ export const PANAMA_CANAL_ZONE_FEATURE: any = {
   __layer: 'prov',
   __kind: 'PANAMA_CANAL_ZONE',
   __resolve: (s: number): ResolvedTerritory => {
+    if (s >= 54) {
+      return makeResult(
+        'USA',
+        'Zona del Canale di Panama (Amministrazione USA · Trattati Torrijos–Carter 7 Set 1977)',
+        '7 Settembre – 31 Dicembre 1977 (Trattati Torrijos–Carter sul Canale di Panama): firmati a Washington da Jimmy Carter e Omar Torrijos, prevedono la fine della Zona del Canale nel 1979 e il trasferimento completo a Panama nel 1999; al 31 dicembre 1977 la Zona rimane sotto piena giurisdizione USA.',
+        'Alleati',
+        'United States of America — Panama Canal Zone (Pres. Jimmy Carter · Trattati Torrijos–Carter 7 Set 1977)'
+      );
+    }
     return makeResult(
       'USA',
       'Panama Canal Zone',

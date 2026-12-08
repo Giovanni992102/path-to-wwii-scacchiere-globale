@@ -6799,6 +6799,13 @@ export function resolveAfricanToponym(
   }
 
   if (normKey.includes('french_somaliland') || normKey.includes('cote_francaise_des_somalis') || normKey.includes('djibouti') || normKey.includes('gibuti')) {
+    if (step !== undefined && step >= 54) {
+      return {
+        name: "Repubblica di Gibuti (Indipendenza 27 Giugno 1977 · Pres. Hassan Gouled Aptidon · DJI_1977)",
+        adminTitle: "République de Djibouti — Presidente Hassan Gouled Aptidon (27 Giu 1977 · Base Militare FRA · DJI_1977)",
+        note: "27 Giugno – 31 Dicembre 1977 (Repubblica di Gibuti — Indipendenza dalla Francia): cessa il Territorio Francese degli Afar e degli Issa (TFAI), ultimo possedimento coloniale europeo continentale in Africa, e nasce la sovrana Repubblica di Gibuti (DJI_1977, ONU 20 set 1977; la Francia mantiene una base militare permanente in base agli accordi bilaterali di difesa).",
+      };
+    }
     if (step !== undefined && step >= 44) {
       return {
         name: "Territoire français des Afars et des Issas / TFAI (Gibuti — Cinquième République · Lug 1967+)",

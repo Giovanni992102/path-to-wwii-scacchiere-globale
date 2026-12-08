@@ -485,6 +485,15 @@ export function resolveAEFProvince(
       );
     }
     if (meta.id === 'AEF_CF') {
+      if (s >= 54) {
+        return makeResult(
+          'CAF',
+          'Impero Centrafricano (Incoronazione Solenne di Bokassa I · 4 Dicembre 1977)',
+          "4 – 31 Dicembre 1977 (Impero Centrafricano — Bangui): a un anno dalla proclamazione imperiale, il 4 dicembre 1977 si svolge a Bangui la sfarzosa cerimonia di incoronazione dell'Imperatore Bokassa I (Jean-Bédel Bokassa).",
+          'Neutrale',
+          'Empire Centrafricain — S.M.I. Bokassa I (Incoronazione 4 Dic 1977 · Bangui)'
+        );
+      }
       if (s >= 53) {
         return makeResult(
           'CAF',

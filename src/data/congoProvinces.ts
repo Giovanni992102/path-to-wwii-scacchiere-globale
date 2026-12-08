@@ -115,6 +115,17 @@ export function resolveCongoProvince(
 
   const belFaction: 'Neutrale' | 'Alleati' = step >= 6 ? 'Alleati' : 'Neutrale';
 
+  // --- STEP 54: DIC 1977 (Crisi di Shaba I nello Shaba/Katanga, Mar–Mag 1977 · Controffensiva Zaire + Marocco/Francia) ---
+  if (step >= 54 && pid === 'CD_KATANGA') {
+    return {
+      owner: 'ZAI',
+      faction: 'Alleati',
+      name: 'Provincia dello Shaba (Kolwezi / Mutshatsha / Lubumbashi — Vittoria Shaba I · Zaire 1977)',
+      adminTitle: 'République du Zaïre — Pres. Mobutu Sese Seko (Shaba Riconquistato 26 Mag 1977 · Supporto Marocco & Francia)',
+      note: "8 Marzo – 26 Maggio – 31 Dicembre 1977 (Crisi di Shaba I — Shaba / ex Katanga): gli ex gendarmi katanghesi del FNLC (Nathaniel Mbumba) invadono dall'Angola occupando Mutshatsha e minacciando il polo cuprifero di Kolwezi. Grazie all'invio di 1.500 militari marocchini elitrasportati da aerei francesi, il regime di Mobutu respinge l'offensiva entro il 26 maggio 1977 ripristinando al 100% la sovranità dello Zaire su tutto lo Shaba.",
+    };
+  }
+
   // --- STEP 48: DIC 1971 (Repubblica dello Zaire — Authenticité Mobutu 27 Ott 1971 & Bandiera ZAI_1971 21 Nov 1971) ---
   if (step >= 48) {
     const provLabel =

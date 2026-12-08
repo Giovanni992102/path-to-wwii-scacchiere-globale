@@ -470,6 +470,14 @@ ETHIOPIA_PROVINCES_META.ETSO_SOUTH_IT = {
     "Basso Ogaden (Ual-Ual / Gorrahei / Dolo · 31 Dicembre 1973) · Prospezioni petrolifere statunitensi e rinascita delle rivendicazioni irredentiste somale sull'Ogaden sotto il regime di Siad Barre alimentano forti tensioni al confine sud-orientale.",
 };
 
+ETHIOPIA_PROVINCES_META.ETOR_EAST_OGADEN = {
+  ...ETHIOPIA_PROVINCES_META.ETOR,
+  id: 'ETOR_EAST_OGADEN',
+  sourceName: 'Oromia Orientale (Bale & Hararghe)',
+  labelIt: 'Oromia Orientale (Bale & Hararghe Orientale)',
+  modernName: 'Oromia Regional State (Bale & East Hararghe)',
+};
+
 ETHIOPIA_PROVINCES_META.ETAF_AUSSA = {
   id: 'ETAF_AUSSA',
   sourceName: "Sultanato dell'Aussa (Awsa)",
@@ -646,7 +654,34 @@ export function resolveEthiopiaProvince(ft: any, s: number): ResolvedTerritory |
     );
   }
 
-  // Steps 29+ (1952–1976): Federazione (1952–1962), Annessione Nov 1962, Era OUA (1963+), Tardo Impero (1973) & Derg (1974–1976)
+  // Steps 29+ (1952–1977): Federazione (1952–1962), Annessione Nov 1962, Era OUA (1963+), Derg (1974–1976) & Guerra dell'Ogaden / Terrore Rosso (1977)
+  if (s >= 54) {
+    if (meta.id === 'ETSO' || meta.id === 'ETSO_SOUTH_IT' || meta.id === 'ETOR_EAST_OGADEN') {
+      return makeResult(
+        'SOM',
+        `Ogaden & Bale Occupati (Somalia / WSLF — Picco Guerra dell'Ogaden, 31 Dic 1977) · ${meta.labelIt}`,
+        `13 Luglio – 31 Dicembre 1977 (${meta.labelIt} — Picco Avanzata Somala / WSLF): l'esercito regolare somalo di Siad Barre e il Fronte di Liberazione della Somalia Occidentale (WSLF) conquistano Gode (luglio) e la base corazzata di Jijiga (12–14 set) sfondando il Passo di Marda. Al 31 dicembre 1977 la Somalia controlla ~90% dell'Ogaden e il Bale/Hararghe orientale assediando Harar e Dire Dawa (pre-controffensiva sovietico-cubana del gen–mar 1978; rottura Somalia–URSS nov 1977).`,
+        'Neutrale',
+        `Repubblica Democratica Somala / WSLF — Occupazione Militare dell'Ogaden (Siad Barre · Dic 1977) — ${meta.labelIt}`
+      );
+    }
+    if (meta.id === 'ETHA' || meta.id === 'ETDD') {
+      return makeResult(
+        'ETH',
+        `${meta.labelIt} — Guarnigione Etiope Assediata da Somalia/WSLF (Derg Mengistu · 31 Dic 1977)`,
+        `Settembre – 31 Dicembre 1977 (${meta.labelIt} — Assedio di Harar & Dire Dawa): dopo la caduta di Jijiga (14 set) e del Passo di Marda, le truppe etiopiche resistono sotto stretto assedio somalo/WSLF difendendo Harar e Dire Dawa mentre il ponte aereo URSS–Cuba inizia a rafforzare Addis Abeba (pre-controffensiva 1978).`,
+        'Neutrale',
+        `Etiopia (Derg · Mengistu Haile Mariam · Caposaldo Assediato Dic 1977) — ${meta.labelIt}`
+      );
+    }
+    return makeResult(
+      'ETH',
+      `Etiopia (Derg · Mengistu Haile Mariam · Terrore Rosso) — ${meta.labelIt}`,
+      `3 Febbraio – 31 Dicembre 1977 (Etiopia — Presa del Potere di Mengistu Haile Mariam / ${meta.labelIt}): il 3 febbraio 1977 il ten. col. Mengistu Haile Mariam elimina il gen. Tafari Benti assumendo la presidenza del Derg e scatenando il «Terrore Rosso» (Qey Shibir). Attaccata dalla Somalia nell'Ogaden (lug) e assediata in Eritrea (EPLF/ELF), Addis Abeba riceve da novembre un massiccio ponte aereo militare dall'URSS e da Cuba (pre-controffensiva gen–mar 1978).`,
+      'Neutrale',
+      `Etiopia (Derg Militare Socialista · Presidente Mengistu Haile Mariam · 3 Feb 1977+) — ${meta.labelIt}`
+    );
+  }
   if (s >= 53) {
     return makeResult(
       'ETH',

@@ -1942,6 +1942,9 @@ export const USA_PROVINCES_META: Record<string, USAProvinceInfo> = {
     s7: "Zona del Canale di Panama (ottobre 1940). Con l'approvazione del Two-Ocean Navy Act e l'inizio del Terzo Mandato di Roosevelt, il Canale è l'arteria vitale attraverso cui transitano corazzate, incrociatori e convogli bellici tra i due oceani; pattugliamento aereo esteso fino alle Isole Galápagos e Cocos.",
     s8: "Zona del Canale di Panama (aprile 1941). Sotto il Lend-Lease, il Canale gestisce il passaggio di milioni di tonnellate di materiale bellico diretto ai fronti atlantico e pacifico; la guarnigione militare statunitense supera i 40.000 effettivi rendendolo una delle piazzeforti più impenetrabili della Terra.",
     getNote: (s: number) => {
+      if (s >= 54) {
+        return "7 Settembre – 31 Dicembre 1977 (Trattati Torrijos–Carter sul Canale di Panama): il 7 settembre 1977 il Presidente USA Jimmy Carter e il leader panamense Omar Torrijos firmano a Washington i trattati che prevedono la soppressione della Zona del Canale il 1° ottobre 1979 e la restituzione integrale del Canale a Panama il 31 dicembre 1999 (al 31 dicembre 1977 la Zona del Canale resta ancora sotto sovranità statunitense).";
+      }
       if (s >= 8) return USA_PROVINCES_META["US_PCZ"].s8;
       if (s >= 7) return USA_PROVINCES_META["US_PCZ"].s7;
       if (s >= 5) return USA_PROVINCES_META["US_PCZ"].s5_6;
@@ -1950,12 +1953,14 @@ export const USA_PROVINCES_META: Record<string, USAProvinceInfo> = {
     },
     getHistoricalName: (s: number) => {
       const base = "Panama Canal Zone (Balboa Heights / Quarry Heights — USA)";
+      if (s >= 54) return "Zona del Canale di Panama (Amministrazione USA · Trattati Torrijos–Carter 7 Set 1977 · Transizione 1979/1999)";
       if (s >= 7) return base + " (Arsenale della Democrazia)";
       if (s >= 5) return base + " (Two-Ocean Navy & Cash and Carry)";
       if (s >= 2) return base + " (Riarmo Navale)";
       return base;
     },
     getAdminTitle: (s: number) => {
+      if (s >= 54) return "United States of America — Panama Canal Zone (Pres. Jimmy Carter · Trattati Torrijos–Carter 7 Set 1977)";
       return "United States of America — Panama Canal Zone (Strategic Military Outpost — Gov. Clarence S. Ridley / Glen E. Edgerton)";
     },
     getSovereign: () => "USA",

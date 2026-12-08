@@ -2496,7 +2496,9 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     c: '#38bdf8',
     f: 'Neutrale',
     l: (s) =>
-      s !== undefined && s >= 46
+      s !== undefined && s >= 54
+        ? "Repubblica Democratica Somala (Guerra dell'Ogaden · 90% Ogaden/Bale · Rottura URSS Nov 1977)"
+        : s !== undefined && s >= 46
         ? 'Repubblica Democratica Somala (Golpe Gen. Siad Barre · Consiglio Supremo Rivoluzionario 21 Ott 1969)'
         : 'Repubblica Somala (Unificazione Somaliland Britannico & AFIS — 1° Luglio 1960)',
     shortName: 'Somalia',
@@ -3454,9 +3456,12 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     id: 'SYC',
     c: '#0284c7',
     f: 'Neutrale',
-    l: () => 'Repubblica delle Seychelles (Indipendenza 29 Giugno 1976 · Commonwealth · Aldabra/Farquhar/Desroches dal BIOT)',
+    l: (s) =>
+      s !== undefined && s >= 54
+        ? 'Repubblica delle Seychelles (Golpe Socialista France-Albert René 5 Giu 1977 · Bandiera Onda Bianca SYC_1977)'
+        : 'Repubblica delle Seychelles (Indipendenza 29 Giugno 1976 · Commonwealth · Aldabra/Farquhar/Desroches dal BIOT)',
     shortName: 'Seychelles',
-    leader: 'Presidente James Mancham · PM France-Albert René (Pre-Golpe 1977)',
+    leader: 'Presidente James Mancham (1976–Giu 1977) · France-Albert René (dal 5 Giu 1977)',
     capital: 'Victoria (Mahé)',
     tier: 'sovereign',
     overlordCode: null,
@@ -3474,6 +3479,32 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     tier: 'sovereign',
     overlordCode: null,
     aliases: ['EH', 'RASD', 'SADR', 'SAHRAWI', 'POLISARIO', 'WESTERN_SAHARA'],
+    isSubject: false,
+  },
+  DJI: {
+    id: 'DJI',
+    c: '#2dd4bf',
+    f: 'Neutrale',
+    l: () => 'Repubblica di Gibuti (Indipendenza dalla Francia 27 Giugno 1977 · Base Militare Permanente Francese)',
+    shortName: 'Gibuti',
+    leader: 'Presidente Hassan Gouled Aptidon (dal 27 Giu 1977 · Governo LPAI)',
+    capital: 'Gibuti',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['DJ', 'DJI', 'DJIBOUTI', 'GIBUTI', '262'],
+    isSubject: false,
+  },
+  ERI_EPLF: {
+    id: 'ERI_EPLF',
+    c: '#d97706',
+    f: 'Neutrale',
+    l: () => 'Eritrea Liberata — Fronti Indipendentisti EPLF / ELF (~85–90% del Territorio al 31 Dic 1977 · Assedio di Asmara & Massaua)',
+    shortName: 'Eritrea (EPLF/ELF)',
+    leader: 'Ramadan Mohammed Nur & Isaias Afwerki (EPLF) · Ahmed Nasser (ELF) · Zona di Nakfa / Keren',
+    capital: 'Nakfa / Keren (Basi Liberate)',
+    tier: 'autonomous',
+    overlordCode: null,
+    aliases: ['ERI_EPLF', 'EPLF', 'ELF', 'ERITREA_EPLF', 'ERITREA_REBELS'],
     isSubject: false,
   },
 
@@ -4031,6 +4062,15 @@ export const OWNER_ALIASES: Record<string, string> = {
   SADR: 'RASD',
   POLISARIO: 'RASD',
   WESTERN_SAHARA: 'RASD',
+  DJI: 'DJI',
+  DJ: 'DJI',
+  DJIBOUTI: 'DJI',
+  GIBUTI: 'DJI',
+  ERI_EPLF: 'ERI_EPLF',
+  EPLF: 'ERI_EPLF',
+  ELF: 'ERI_EPLF',
+  ERITREA_EPLF: 'ERI_EPLF',
+  ERITREA_REBELS: 'ERI_EPLF',
 };
 
 /**

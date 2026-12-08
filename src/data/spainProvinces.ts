@@ -3631,6 +3631,16 @@ export function resolveSpainProvince(
   }
 
   const owner = meta.getOwner(s);
+  if (step >= 54) {
+    const provLabel = meta.modernName || meta.name;
+    return makeResult(
+      'SPA',
+      `${provLabel} — Regno di Spagna (Elezioni Democratiche 15 Giu 1977 · PM Adolfo Suárez · SPA_1977)`,
+      `1977 (Spagna — ${provLabel}): adottata il 21 gennaio la bandiera con stemma transitorio dell'Aquila di San Giovanni (SPA_1977) e legalizzato il PCE ad aprile, il 15 giugno 1977 si svolgono le prime elezioni generali democratiche dal 1936 vinte dall'UCD del Primo Ministro Adolfo Suárez sotto Re Juan Carlos I.`,
+      'Neutrale',
+      `Reino de España — Re Juan Carlos I · PM Adolfo Suárez (Elezioni 15 Giu 1977 · SPA_1977 · ${provLabel})`
+    );
+  }
   if (step >= 53) {
     const provLabel = meta.modernName || meta.name;
     return makeResult(

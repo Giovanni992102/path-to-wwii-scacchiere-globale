@@ -150,6 +150,13 @@ import {
   TLS_1975_DATA_URL,
 } from './flags/flags1975';
 import { SYC_1976_DATA_URL, RASD_1976_DATA_URL } from './flags/flags1976';
+import {
+  DJI_1977_DATA_URL,
+  LBY_1977_DATA_URL,
+  SYC_1977_DATA_URL,
+  SPA_1977_DATA_URL,
+  EPLF_1977_DATA_URL,
+} from './flags/flags1977';
 
 const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: number }> = {
   MOZ_1975: { dataUrl: MOZ_1975_DATA_URL, width: 1023, height: 614 },
@@ -168,6 +175,11 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   TLS_1975: { dataUrl: TLS_1975_DATA_URL, width: 1200, height: 600 },
   SYC_1976: { dataUrl: SYC_1976_DATA_URL, width: 120, height: 60 },
   RASD_1976: { dataUrl: RASD_1976_DATA_URL, width: 600, height: 300 },
+  DJI_1977: { dataUrl: DJI_1977_DATA_URL, width: 900, height: 600 },
+  LBY_1977: { dataUrl: LBY_1977_DATA_URL, width: 1000, height: 500 },
+  SYC_1977: { dataUrl: SYC_1977_DATA_URL, width: 600, height: 300 },
+  SPA_1977: { dataUrl: SPA_1977_DATA_URL, width: 900, height: 600 },
+  EPLF_1977: { dataUrl: EPLF_1977_DATA_URL, width: 1200, height: 800 },
 };
 
 import { FLAGS_1936 } from './flags/flags1936';
@@ -722,6 +734,12 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
     const s = typeof step === 'number' ? step : 0;
 
+    if (s >= 54) {
+
+      return officialSvgFlag('SPA_1977', 'Regno di Spagna — Aquila di San Giovanni Transitoria (21 Gennaio 1977 – 1981)');
+
+    }
+
     if (s >= 19) {
 
       return officialSvgFlag('SPA_1945');
@@ -1189,8 +1207,12 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   LBY_1951: () => officialSvgFlag('LBY_1951', 'Regno Unito di Libia (24 Dicembre 1951 – 6 Novembre 1969)'),
   LBY_1969: () => officialSvgFlag('LBY_1969', 'Repubblica Araba Libica — Tricolore Panarabo Senza Stemmi (7 Novembre 1969 – 1971)'),
   LBY_1972: () => officialSvgFlag('LBY_1972', 'Repubblica Araba Libica — Bandiera Federazione delle Repubbliche Arabe con Falco di Quraysh (1° Gennaio 1972)'),
+  LBY_1977: () => officialSvgFlag('LBY_1977', 'Gran Jamahiriya Araba Libica Popolare Socialista — Bandiera Verde (Novembre 1977 – 2011)'),
   LBY: (step?: number) => {
     const s = typeof step === 'number' ? step : 28;
+    if (s >= 54) {
+      return officialSvgFlag('LBY_1977', 'Gran Jamahiriya Araba Libica Popolare Socialista — Campo Verde Monocromatico (Nov 1977 – 2011)');
+    }
     if (s >= 49) {
       return officialSvgFlag('LBY_1972', 'Repubblica Araba Libica — Bandiera FAR con Falco di Quraysh (1° Gennaio 1972 – 1977)');
     }
@@ -3755,14 +3777,36 @@ HISTORICAL_FLAGS['TLS'] = (step?: number) =>
   step !== undefined && step < 52 ? HISTORICAL_FLAGS['POR'](step) : HISTORICAL_FLAGS['TLS_1975']();
 HISTORICAL_FLAGS['EAST_TIMOR'] = HISTORICAL_FLAGS['TLS'];
 
-// BANDIERE 1976 (Seychelles Decusse 1976–1977 & RASD / Sahara Occidentale 27 Feb 1976+)
+// BANDIERE 1976–1977 (Seychelles 1976 vs 1977, RASD 1976+, Gibuti DJI_1977, Libia LBY_1977, Spagna SPA_1977, Eritrea EPLF_1977)
 HISTORICAL_FLAGS['SYC_1976'] = () =>
   officialSvgFlag('SYC_1976', 'Repubblica delle Seychelles — Croce di Sant\'Andrea (29 Giu 1976 – 28 Giu 1977)');
-HISTORICAL_FLAGS['SYC'] = (step?: number) =>
-  step !== undefined && step < 53 ? HISTORICAL_FLAGS['UK'](step) : HISTORICAL_FLAGS['SYC_1976']();
+HISTORICAL_FLAGS['SYC_1977'] = () =>
+  officialSvgFlag('SYC_1977', 'Repubblica delle Seychelles — Fascia Ondulata Bianca su Rosso e Verde (29 Giu 1977 – 1996)');
+HISTORICAL_FLAGS['SYC'] = (step?: number) => {
+  if (step !== undefined && step < 53) return HISTORICAL_FLAGS['UK'](step);
+  if (step !== undefined && step >= 54) return HISTORICAL_FLAGS['SYC_1977']();
+  return HISTORICAL_FLAGS['SYC_1976']();
+};
 HISTORICAL_FLAGS['SEY'] = HISTORICAL_FLAGS['SYC'];
 HISTORICAL_FLAGS['SC'] = HISTORICAL_FLAGS['SYC'];
 HISTORICAL_FLAGS['SEYCHELLES'] = HISTORICAL_FLAGS['SYC'];
+
+HISTORICAL_FLAGS['SPA_1977'] = () =>
+  officialSvgFlag('SPA_1977', 'Regno di Spagna — Stemma Transitorio dell\'Aquila di San Giovanni (21 Gen 1977 – 1981)');
+
+HISTORICAL_FLAGS['DJI_1977'] = () =>
+  officialSvgFlag('DJI_1977', 'Repubblica di Gibuti — Bandiera Nazionale (Indipendenza 27 Giu 1977+)');
+HISTORICAL_FLAGS['DJI'] = (step?: number) =>
+  step !== undefined && step < 54 ? HISTORICAL_FLAGS['F_SOM'](step) : HISTORICAL_FLAGS['DJI_1977']();
+HISTORICAL_FLAGS['DJ'] = HISTORICAL_FLAGS['DJI'];
+HISTORICAL_FLAGS['DJIBOUTI'] = HISTORICAL_FLAGS['DJI'];
+HISTORICAL_FLAGS['GIBUTI'] = HISTORICAL_FLAGS['DJI'];
+
+HISTORICAL_FLAGS['EPLF_1977'] = () =>
+  officialSvgFlag('EPLF_1977', 'Fronte di Liberazione del Popolo Eritreo — EPLF (Offensiva Indipendentista Eritrea 1977+)');
+HISTORICAL_FLAGS['ERI_EPLF'] = () => HISTORICAL_FLAGS['EPLF_1977']();
+HISTORICAL_FLAGS['EPLF'] = HISTORICAL_FLAGS['ERI_EPLF'];
+HISTORICAL_FLAGS['ELF'] = HISTORICAL_FLAGS['ERI_EPLF'];
 
 HISTORICAL_FLAGS['RASD_1976'] = () =>
   officialSvgFlag('RASD_1976', 'Repubblica Araba Sahrawi Democratica — Fronte Polisario (27 Feb 1976+)');

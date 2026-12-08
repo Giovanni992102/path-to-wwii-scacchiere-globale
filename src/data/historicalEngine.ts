@@ -1240,6 +1240,58 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         p.CNTR_CODE === 'TL' ||
         p.CNTR_CODE === 'CF' ||
         p.CNTR_CODE === 'CAF')) ||
+    (step >= 54 &&
+      (cleanId === 'HIST_XX_FRENCH_SOMALILAND' ||
+        cleanId === 'HIST_XX_ERITREA_ITALY' ||
+        cleanId === 'HIST_XX_ERITREA_ASMARA_ENCLAVE' ||
+        cleanId === 'HIST_XX_ERITREA_ASSAB_ENCLAVE' ||
+        cleanId === 'HIST_XX_ITALIAN_SOMALILAND' ||
+        cleanId === 'HIST_XX_BRITISH_SOMALILAND' ||
+        cleanId === 'ETOR_EAST_OGADEN' ||
+        cleanId === 'SC_SEYCHELLES' ||
+        cleanId === 'HIST_US_PCZ_PANAMA_CANAL_ZONE' ||
+        cleanId === 'HIST_XX_SOUTHERN_RHODESIA' ||
+        cleanId === 'HIST_XX_MOZAMBIQUE_PORTUGAL' ||
+        cleanId === 'AEF_CF' ||
+        cleanId === 'SAF' ||
+        cleanId === 'CD_KATANGA' ||
+        cleanId.startsWith('ET') ||
+        cleanId.startsWith('LY') ||
+        cleanId.startsWith('EG') ||
+        cleanId.startsWith('ES') ||
+        cleanId.startsWith('IN') ||
+        cleanId.startsWith('PK') ||
+        cleanId.startsWith('AF') ||
+        cleanId.startsWith('KH') ||
+        cleanId.startsWith('VN') ||
+        cleanId.startsWith('US') ||
+        cleanId.startsWith('SU') ||
+        cleanId.startsWith('SOV_') ||
+        cleanId.startsWith('CHN_') ||
+        cleanId.startsWith('IL') ||
+        cleanId.startsWith('PS') ||
+        cleanId.startsWith('VA') ||
+        p.CNTR_CODE === 'ET' ||
+        p.CNTR_CODE === 'ER' ||
+        p.CNTR_CODE === 'DJ' ||
+        p.CNTR_CODE === 'LY' ||
+        p.CNTR_CODE === 'EG' ||
+        p.CNTR_CODE === 'ES' ||
+        p.CNTR_CODE === 'IN' ||
+        p.CNTR_CODE === 'PK' ||
+        p.CNTR_CODE === 'AF' ||
+        p.CNTR_CODE === 'KH' ||
+        p.CNTR_CODE === 'VN' ||
+        p.CNTR_CODE === 'US' ||
+        p.CNTR_CODE === 'SU' ||
+        p.CNTR_CODE === 'SC' ||
+        p.CNTR_CODE === 'MZ' ||
+        p.CNTR_CODE === 'CF' ||
+        p.CNTR_CODE === 'CAF' ||
+        p.CNTR_CODE === 'IL' ||
+        p.CNTR_CODE === 'PS' ||
+        p.CNTR_CODE === 'VA' ||
+        p.CNTR_CODE === 'VAT')) ||
     nid.startsWith('SUD_') ||
     cleanId.startsWith('SUD_') ||
     p.REGION_KIND === 'SUDAN_PROVINCE' ||
@@ -1301,6 +1353,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     cleanId === 'HIST_XX_SAINT_BARTHELEMY' ||
     cleanId === 'HIST_XX_SPANISH_SAHARA' ||
     cleanId === 'HIST_XX_RIO_DE_ORO' ||
+    cleanId === 'HIST_US_PCZ_PANAMA_CANAL_ZONE' ||
     cleanId.startsWith('FR_HIST_POCHE_') ||
     Boolean(p.HISTORICAL_NOTE);
 

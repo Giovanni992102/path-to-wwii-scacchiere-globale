@@ -73,6 +73,7 @@ export const STEP_YEARS: readonly number[] = [
   1974.98, // 51: DIC 1974
   1975.98, // 52: DIC 1975
   1976.98, // 53: DIC 1976
+  1977.98, // 54: DIC 1977
 ];
 
 type AnchorSeries = readonly [number, number][];
@@ -949,7 +950,9 @@ export function classifyFeatureDemographics(
   if (cntr === 'SD') return { region: 'SUD', weight: a };
   if (cntr === 'SS') return { region: 'SSD', weight: a };
   if (cntr === 'ET') return { region: 'ETH', weight: a };
-  if (id === 'HIST_XX_ERITREA_ITALY') return { region: 'ERI', weight: a };
+  if (id === 'HIST_XX_ERITREA_ITALY' || id === 'HIST_XX_ERITREA_ASMARA_ENCLAVE' || id === 'HIST_XX_ERITREA_ASSAB_ENCLAVE') {
+    return { region: 'ERI', weight: a };
+  }
   if (id === 'HIST_XX_ITALIAN_SOMALILAND') return { region: 'SOM_ITA', weight: a };
   if (id === 'HIST_XX_BRITISH_SOMALILAND') return { region: 'SOM_BRIT', weight: a };
   if (id === 'HIST_XX_FRENCH_SOMALILAND') return { region: 'DJI', weight: a };

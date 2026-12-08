@@ -91,6 +91,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   51: '1974-12-31', // DIC 1974: Grenada indipendente (`GRD_1974` 7 feb), Guinea-Bissau riconosciuta da Lisbona ed unificata 100% (`GNB_1973` 10 set/ott), Niue autogoverno con NZL (19 ott); Rivoluzione dei Garofani in Portogallo (25 apr) & Governo di Transizione FRELIMO in Mozambico (20 set); Fine Giunta & Terza Repubblica Ellenica in Grecia (lug/8 dic, mantiene `GRE_1970`); Fine Impero d'Etiopia & Derg (12 set, bandiera transitoria senza corona `ETH_1974`); Bandiera socialista Birmania (`BUR_1974` 3 gen) & Aquila Repubblica dell'Afghanistan (`AFG_1974` 9 mag); Invasione turca e partizione di Cipro (`TUR` + Amm. Autonoma Turco-Cipriota `CYP_TCA` su Kyrenia, Nicosia N, Famagosta N · Linea Verde UNFICYP); Disimpegno Sinai I (evacuazione IDF Suez ovest `EGIS`/`EGSUZ` & UNEF II) & Golan (`SYR_GHT` Bashan & Quneitra UNDOF); Guerra curdo-irachena, Assam/Pokhran Smiling Buddha & Sikkim Stato Associato (4 set); Offensiva NVA/GRP su Phước Long; Dimissioni Nixon -> Gerald Ford (9 ago), Isabelita Perón (1° lug), Niger Kountché (15 apr), Malta Repubblica (13 dic); Anti-1975 guardrails (NO caduta Phnom Penh/Saigon apr 1975, NO indip. Mozambico/Angola/Capo Verde/PNG/Comore/Suriname 1975)
   52: '1975-12-31', // DIC 1975: 7 Nuovi Stati Sovrani (Mozambico `MOZ_1975` 25 giu, Capo Verde `CPV_1975` 5 lug, Comore `COM_1975` 6 lug / 12 nov senza Mayotte FRA, São Tomé e Príncipe `STP_1975` 12 lug / 5 nov, Papua Nuova Guinea `PNG_1975` 16 set, Angola `AGO_1975` 11 nov con Guerra Civile MPLA+Cuba / FNLA+Zaire / UNITA+SAF, Suriname `SUR_1975` 25 nov); Indocina (Phnom Penh 17 apr `CAM_1975`, Saigon 30 apr GRP `SVN_1975`, Laos 2 dic RDP `LAO_1975`); Etiopia `ETH_1975` senza Leone (set); Timor Est FRETILIN `TLS_1975` (28 nov) vs Operasi Seroja `IDN` (7 dic); Marcia Verde Sahara Occ. (MAR/MRT); Sikkim 22° Stato IND; Libano Guerra Civile; Sinai II & Canale Suez riaperto (5 giu); Algeri & Iraq curdi; Helsinki CSCE; Franco->Juan Carlos I; Anti-1976 guardrails (NO riunificazione Vietnam 2 lug 1976, NO RASD 27 feb 1976, NO annessione Timor 17 lug 1976, NO Seychelles indip. 29 giu 1976, NO Siria in Libano giu 1976, NO golpe Argentina 24 mar 1976, Mao & Zhou Enlai vivi)
   53: '1976-12-31', // DIC 1976: Indipendenza Seychelles (`SYC_1976` 29 giu, +Aldabra/Farquhar/Desroches dal BIOT); Proclamazione RASD / Fronte Polisario (`RASD_1976` 27 feb, ritiro spagnolo 26 feb, Convenzione Rabat 14 apr MAR 2/3 & MRT 1/3); Riunificazione Formale Vietnam (`VIE_1955` 2 lug, fine `SVN_1975`, Città di Ho Chi Minh, rimosso 17° parallelo); Kampuchea Democratica (5 gen, `CAM_1975`); Annessione Timor Timur (`IDN` 17 lug vs `TLS_1975` FRETILIN); Angola 100% MPLA (`AGO_1975`, ritiro SAF 27 mar, guerriglia UNITA); Nigeria 19 Stati (3 feb); Libano Intervento Siriano FAD (giu-ott, arresto Linea Rossa Litani); Trinidad e Tobago Repubblica (1° ago); Impero Centrafricano Bokassa I (4 dic); Transkei non riconosciuto (26 ott, `SAF`) & Soweto (16 giu); Cina fine Rivoluzione Culturale (+Zhou 8 gen, +Mao 9 set, Hua Guofeng, arresto Banda dei Quattro 6 ott); Golpe Argentina Videla (24 mar) & Thailandia (6 ott); Anti-1977 guardrails (Gerald Ford ancora Pres. USA fino 20 gen 1977, Gibuti ancora FRA fino 27 giu 1977, Tafari Benti ETH & no Ogaden, Bhutto PAK, `SYC_1976` pre-golpe giu 1977, Libia `LBY_1972` prima bandiera verde nov 1977)
+  54: '1977-12-31', // DIC 1977: Indipendenza Gibuti (`DJI_1977` 27 giu, Pres. Hassan Gouled Aptidon); Guerra dell'Ogaden (13 lug, caduta Gode & Jijiga 12-14 set -> 90% Ogaden/Bale alla Somalia, assedio Harar/Dire Dawa ETH); Eritrea (`ERI_EPLF`, `EPLF_1977`: Nakfa & Keren -> 85-90% EPLF/ELF vs enclavi assediate Asmara/Massaua & Assab ETH); Mengistu Pres. Derg & Terrore Rosso (3 feb); Libia Gran Jamahiriya (2 mar) & bandiera verde (`LBY_1977` nov); Seychelles golpe socialista René (5 giu) & bandiera ondulata (`SYC_1977` 29 giu); Spagna stemma transitorio (`SPA_1977` 21 gen) & elezioni Suárez (15 giu); Pakistan golpe Zia-ul-Haq (5 lug); India fine Emergenza & PM Desai (24 mar); USA Pres. Carter (20 gen) & Trattati Torrijos-Carter (7 set, Zona Canale ancora USA); Incoronazione Bokassa I (`CAF` 4 dic); Costituzione URSS Brežnev (7 ott); Shaba I respinta in Zaire (mag); Scontri Cambogia-Vietnam & rottura 31 dic (`CAM`); Sadat a Gerusalemme (19-21 nov, pre-Camp David 1978); Bophuthatswana non riconosciuto (`SAF` 6 dic); Anti-1978 guardrails (no controffensiva Ogaden/Eritrea 1978, no Op. Litani / UNIFIL mar 1978, no Camp David set 1978, no Rivoluzione Saur AFG apr 1978, no invasione totale Cambogia dic 1978, no Salomone/Tuvalu/Dominica, Papa Paolo VI ancora vivo)
 };
 
 /**
@@ -7201,7 +7202,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     common_name: 'Repubblica Araba Libica — Federazione delle Repubbliche Arabe (1972–1977)',
     historical_name: 'Al-Jumhūriyyah al-ʻArabiyyah al-Lībiyyah — Bandiera con Falco di Quraysh (1° Gennaio 1972)',
     valid_from: '1972-01-01',
-    valid_to: '1977-11-18',
+    valid_to: '1977-11-10',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Libya_(1972–1977).svg',
@@ -7709,6 +7710,82 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: "Tricolore orizzontale panarabo nero-bianco-verde (1:2) con triangolo rosso isoscele all'asta e mezzaluna/stella rosse al centro, adottata alla proclamazione della RASD da parte del Fronte Polisario a Bir Lehlou il 27 febbraio 1976 dopo il ritiro spagnolo.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/eh.html',
+  },
+  // --- 1977 FLAG RESOLVER ENTRIES (Step 54: DJI_1977, LBY_1977, SYC_1977, SPA_1977, EPLF_1977) ---
+  {
+    entity_id: 'DJI_1977',
+    match_codes: ['DJI', 'DJ', 'DJIBOUTI', 'GIBUTI', 'REPUBLIC_OF_DJIBOUTI', 'DJI_1977'],
+    common_name: 'Repubblica di Gibuti',
+    historical_name: 'République de Djibouti / Jumhūrīyat Jībūtī (Indipendenza 27 Giugno 1977+)',
+    valid_from: '1977-06-27',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Djibouti.svg',
+    wikidata_item_id: 'Q102975',
+    license: 'Public Domain',
+    historical_rationale: "Adottata all'indipendenza del 27 giugno 1977 (proporzioni 21:38): bicolore orizzontale azzurro cielo (Issa/somali) e verde (Afar) con triangolo isoscele bianco all'asta caricato della stella rossa a cinque punte dell'unità.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/dj.html',
+  },
+  {
+    entity_id: 'LBY_1977',
+    match_codes: ['LBY', 'LY', 'LIBYA', 'LIBIA', 'JAMAHIRIYA', 'LBY_1977', 'LBY_GREEN'],
+    common_name: 'Gran Jamahiriya Araba Libica Popolare Socialista',
+    historical_name: 'Al-Jamāhīriyyah al-ʻArabiyyah al-Lībiyyah ash-Shaʻbiyyah al-Ishtirākiyyah (Nov 1977 – 2011)',
+    valid_from: '1977-11-11',
+    valid_to: '2011-02-27',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Libya_(1977–2011).svg',
+    wikidata_item_id: 'Q189763',
+    license: 'Public Domain',
+    historical_rationale: "Campo rettangolare interamente verde (#239E46, 1:2) adottato nel novembre 1977 in seguito alla rottura con l'Egitto di Sadat e alla proclamazione della Jamahiriya a Sebha (2 marzo 1977). Egitto e Siria conservano invece il tricolore con il Falco di Quraysh.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ly-1977.html',
+  },
+  {
+    entity_id: 'SYC_1977',
+    match_codes: ['SYC', 'SEY', 'SC', 'SEYCHELLES', 'SYC_1977'],
+    common_name: 'Repubblica delle Seychelles (Regime René 1977–1996)',
+    historical_name: 'Republic of Seychelles — Bandiera a Onda Bianca di France-Albert René (29 Giu 1977 – 1996)',
+    valid_from: '1977-06-29',
+    valid_to: '1996-06-17',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Seychelles_(1977–1996).svg',
+    wikidata_item_id: 'Q102977',
+    license: 'Public Domain',
+    historical_rationale: "Adottata il 29 giugno 1977 dopo il golpe socialista di France-Albert René (5 giugno): fascia orizzontale ondulata bianca tra banda superiore rossa e banda inferiore verde in proporzioni 1:2, ispirata al vessillo dello SPUP.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/sc-1977.html',
+  },
+  {
+    entity_id: 'SPA_1977',
+    match_codes: ['SPA', 'ESP', 'ES', 'SPAIN', 'SPAGNA', 'REINO_DE_ESPANA', 'SPA_1977'],
+    common_name: 'Regno di Spagna (Transizione Democratica 1977–1981)',
+    historical_name: 'Reino de España — Stemma Transitorio dell\'Aquila di San Giovanni (21 Gen 1977 – 18 Dic 1981)',
+    valid_from: '1977-01-21',
+    valid_to: '1981-12-18',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Spain_(1977–1981).svg',
+    wikidata_item_id: 'Q121688',
+    license: 'Public Domain',
+    historical_rationale: "Regolamento sulle bandiere del 21 gennaio 1977 (RD 1511/1977): aggiorna lo stemma sulla Rojigualda ridisegnando l'Aquila di San Giovanni ad ali aperte con il cartiglio 'Una, Grande, Libre' spostato sopra la testa fino al dicembre 1981.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/es1977.html',
+  },
+  {
+    entity_id: 'EPLF_1977',
+    match_codes: ['ERI_EPLF', 'EPLF', 'ELF', 'EPLF_1977', 'ERITREA_EPLF', 'ERITREA_REBELS'],
+    common_name: 'Fronti Indipendentisti Eritrei (EPLF / ELF)',
+    historical_name: 'Eritrean People\'s Liberation Front — Vessillo dell\'Offensiva Indipendentista Eritrea (1977)',
+    valid_from: '1977-01-01',
+    valid_to: '1993-05-24',
+    flag_status: 'official',
+    flag_category: 'state_war',
+    file_name: 'Flag_of_the_EPLF.svg',
+    wikidata_item_id: 'Q102985',
+    license: 'Public Domain',
+    historical_rationale: "Drappo dell'EPLF (precursore diretto della bandiera eritrea del 1993–1995): triangolo rosso isoscele all'asta con corona d'ulivo e stella dorate, triangolo superiore verde e inferiore azzurro chiaro.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/er-eplf.html',
   },
 ];
 
@@ -9530,6 +9607,22 @@ export function validateFlagAgainstAnachronism(
   }
   if ((metadata.entity_id === 'LBY_1977' || metadata.entity_id === 'LBY_GREEN') && targetDate < '1977-11-11') {
     return { isValid: false, reason: 'Libya all-green Jamahiriya flag was adopted only in November 1977 (FAR Hawk of Quraish LBY_1972 still applies at DIC 1976)' };
+  }
+  // Guardrail 48: Transizioni Vessillologiche & Anti-Anacronismi 1977/1978 (DJI_1977, LBY_1977, SYC_1977, SPA_1977, EPLF_1977)
+  if (metadata.entity_id === 'LBY_1972' && targetDate >= '1977-11-11') {
+    return { isValid: false, reason: 'Libya abandoned the FAR Hawk of Quraish flag in November 1977 for the all-green Jamahiriya flag (LBY_1977)' };
+  }
+  if (metadata.entity_id === 'SPA_1945' && targetDate >= '1977-01-21') {
+    return { isValid: false, reason: 'Spain 1945 Francoist coat-of-arms flag was superseded by the January 21, 1977 transitional design (SPA_1977)' };
+  }
+  if (metadata.entity_id === 'SPA_1977' && (targetDate < '1977-01-21' || targetDate >= '1981-12-19')) {
+    return { isValid: false, reason: 'Spain 1977–1981 transitional eagle flag applies strictly Jan 21, 1977 – Dec 18, 1981' };
+  }
+  if (metadata.entity_id === 'DJI_1977' && targetDate < '1977-06-27') {
+    return { isValid: false, reason: 'Djibouti independence flag applies only from June 27, 1977 (TFAI French colonial territory prior)' };
+  }
+  if ((metadata.entity_id === 'AFG_1978' || metadata.entity_id === 'SLB_1978' || metadata.entity_id === 'TUV_1978' || metadata.entity_id === 'DMA_1978') && targetDate < '1978-04-27') {
+    return { isValid: false, reason: '1978 flags (Saur Revolution AFG, Solomon Islands, Tuvalu, Dominica) are strictly anachronistic at DIC 1977' };
   }
 
   return { isValid: true };
