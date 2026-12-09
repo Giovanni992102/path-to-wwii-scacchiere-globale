@@ -1547,6 +1547,15 @@ export function resolveAfghanistanProvince(
   }
 
   const formatAfghanistan = (item: AfghanistanProvinceInfo): ResolvedTerritory => {
+    if (s >= 55) {
+      return makeResult(
+        item.getSovereign(s, ctx),
+        `${item.name} (${item.capital}) — Repubblica Democratica dell'Afghanistan (Rivoluzione di Saur · PDPA/Khalq 1978)`,
+        `${item.name} (${item.modernName}) · 27 Aprile – 31 Dicembre 1978 (Repubblica Democratica dell'Afghanistan): con la sanguinosa Rivoluzione di Saur (27–28 aprile 1978) il PDPA (ala Khalq di Nur Muhammad Taraki e Hafizullah Amin) rovescia e uccide Mohammed Daoud Khan, adotta il 19 ottobre la bandiera rossa comunista (AFG_1978) e firma il Trattato di Amicizia con l'URSS (5 dicembre 1978 · nessuna invasione sovietica prima del dic 1979).`,
+        'Comintern',
+        `Repubblica Democratica dell'Afghanistan — PDPA / Khalq (Taraki & Amin · Rivoluzione di Saur 27–28 Apr 1978 · AFG_1978)`
+      );
+    }
     if (s >= 54) {
       return makeResult(
         item.getSovereign(s, ctx),

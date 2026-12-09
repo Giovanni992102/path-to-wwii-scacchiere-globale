@@ -41,7 +41,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [-3.00, 53.40],  // Liverpool
     ],
     description: 'La fondamentale linea di rifornimento vitale per la sopravvivenza della Gran Bretagna (armi, petrolio, cibo) e successiva arteria postbellica.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55],
   },
   {
     id: 'mediterranean_suez_lifeline',
@@ -63,7 +63,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [45.00, 12.80],  // Aden (Oceano Indiano)
     ],
     description: 'Il corridoio imperiale britannico più rapido per collegare la madrepatria con l\'India Britannica, il Medio Oriente e l\'Estremo Oriente.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 52, 53, 54],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 52, 53, 54, 55],
   },
   {
     id: 'cape_route',
@@ -85,7 +85,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [72.85, 18.95],  // Bombay (India)
     ],
     description: 'Rotta strategica oceanica dell\'Atlantico meridionale e dell\'Oceano Indiano lungo il Capo di Buona Speranza.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55],
   },
   {
     id: 'pacific_singapore_tokyo',
@@ -128,7 +128,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       ],
     ],
     description: 'La fondamentale linea di comunicazione aeronavale e mercantile che unisce la costa pacifica statunitense a Pearl Harbor, Guam e alle Filippine attraverso l\'Oceano Pacifico.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55],
   },
 
   // Nuove rotte strategiche per il conflitto bellico (1940-1945)
@@ -199,7 +199,11 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
 
   switch (lane.id) {
     case 'north_atlantic_convoy':
-      if (step >= 47) {
+      if (step >= 55) {
+        statusNote = 'Corridoio Atlantico NATO 1978 — Costituzione Spagnola (`SPA`), Legge 851 (`GRE_1978`), Indip. Dominica (`DMA`) & Guerra Civile Nicaragua (`NIC`)';
+        color = '#5f87c0';
+        description = 'Nel dicembre 1978 l\'asse euro-atlantico collega l\'America di Jimmy Carter (Zona Canale ancora USA) e l\'Europa della Grecia a nove strisce (`GRE_1978`), della Costituzione democratica spagnola (29 dic) e dell\'Italia di Sandro Pertini dopo il delitto Moro; nei Caraibi nasce il Commonwealth di Dominica (`DMA`, 3 nov) mentre il Nicaragua (`NIC`) è in guerra civile FSLN.';
+      } else if (step >= 47) {
         statusNote = 'Dorsale Marittima NATO & Rifornimento Occidentale (1970)';
         color = '#5f87c0';
         description = 'Nel 1970, nell’anno della Ostpolitik (Trattati di Mosca e Varsavia) e sotto il nuovo governo conservatore britannico di Edward Heath, la dorsale atlantica sostiene gli scambi euro-americani e i rischieramenti strategici NATO.';
@@ -338,7 +342,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'mediterranean_suez_lifeline':
-      if (step >= 54) {
+      if (step >= 55) {
+        statusNote = 'CANALE DI SUEZ ATTIVO · Camp David (17 Set 1978), Op. Litani & UNIFIL/SLA (`LEB`), Vittoria `ETH` Ogaden/Eritrea (Nakfa `ERI_EPLF`)';
+        isContested = true;
+        color = '#5aa0c2';
+        description = 'Nel dicembre 1978 il Canale di Suez opera sotto controllo egiziano mentre gli Accordi di Camp David (17 set) preparano la pace (Sinai ancora `ISR` fino al 1979); in Libano l\'UNIFIL e la Fascia di Sicurezza SLA segnano il confine dopo l\'Operazione Litani. Nel Mar Rosso l\'Etiopia (`ETH`) riconquista Jijiga e le città eritree respingendo l\'EPLF (`ERI_EPLF`) su Nakfa, mentre in Yemen salgono al potere Saleh (`YAR`) e Ismail (`YMD`).';
+      } else if (step >= 54) {
         statusNote = 'CANALE DI SUEZ ATTIVO · Visita Sadat a Gerusalemme (Nov 1977) · Indip. Gibuti (`DJI`) · Guerra dell\'Ogaden & Assedi Eritrea (`ERI_EPLF`)';
         isContested = true;
         color = '#5aa0c2';
@@ -476,7 +485,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'cape_route':
-      if (step >= 54) {
+      if (step >= 55) {
+        statusNote = 'ROTTA DEL CAPO & HORMUZ 1978 — Scioperi Petroliferi & Insurrezione `IRN`, Vittoria Ogaden `ETH`, Shaba II Kolwezi (`ZAI`) & `COM_1978`';
+        isContested = true;
+        color = '#ad7e64';
+        description = 'Lungo il Golfo Persico e l\'Oceano Indiano nel 1978 gli scioperi petroliferi della Rivoluzione Iraniana (`IRN`, Scià ancora a Teheran) scuotono le forniture greggio; alle Comore (`COM_1978`) il golpe Denard riporta Ahmed Abdallah (Mayotte resta `FRA`). In Africa australe/centrale l\'Etiopia riconquista l\'Ogaden (`ETH`), mentre Legione Straniera francese e paracadutisti belgi liberano Kolwezi nella crisi Shaba II (`ZAI`, mag).';
+      } else if (step >= 54) {
         statusNote = 'ROTTA DEL CAPO 1977 — Guerra dell\'Ogaden (`SOM`), Gibuti (`DJI`), Golpe Seychelles (`SYC_1977`), Shaba I (`ZAI`), Embargo `SAF` Ris. 418';
         isContested = true;
         color = '#ad7e64';
@@ -603,7 +617,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'transpacific_us_hawaii':
-      if (step >= 54) {
+      if (step >= 55) {
+        statusNote = 'Rotta Pacifica 1978 — Invasione Vietnam Cambogia (25–31 Dic · `VIE` vs `CAM`), Indip. `SLB` & `TVL`, III Plenum Deng (`CCP_CHI`)';
+        isContested = true;
+        color = '#3d6c96';
+        description = 'Nel Pacifico meridionale diventano indipendenti le Isole Salomone (`SLB`, 7 lug, Honiara) e Tuvalu (`TVL`, 1° ott, Funafuti). In Asia orientale Deng Xiaoping vara «Riforma e Apertura» al III Plenum (`CCP_CHI`, 18–22 dic, riconoscimento USA a Taipei fino al 31 dic), mentre dal 25 dicembre il Vietnam (`VIE`) invade la Kampuchea Democratica conquistando Kratié e le province orientali (Phnom Penh ancora `CAM` al 31 dic prima del 7 gen 1979).';
+      } else if (step >= 54) {
         statusNote = 'Rotta Pacifica 1977 — Carter & Trattati Torrijos–Carter (`US_PCZ`), Scontri Cambogia–Vietnam (`CAM`/`VIE` 31 Dic), Deng Riabilitato (`CCP_CHI`), Sciolta SEATO';
         isContested = true;
         color = '#3d6c96';

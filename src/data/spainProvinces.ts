@@ -3631,6 +3631,16 @@ export function resolveSpainProvince(
   }
 
   const owner = meta.getOwner(s);
+  if (step >= 55) {
+    const provLabel = meta.modernName || meta.name;
+    return makeResult(
+      'SPA',
+      `${provLabel} — Regno di Spagna (Costituzione Democratica 29 Dic 1978 · Stato delle Autonomie · SPA_1977)`,
+      `6 – 29 Dicembre 1978 (Spagna — ${provLabel}): approvata dal referendum del 6 dicembre, il 29 dicembre 1978 entra in vigore la nuova Costituzione democratica spagnola che istituisce lo Stato delle Autonomie (Comunidades Autónomas) sotto Re Juan Carlos I e il Primo Ministro Adolfo Suárez (bandiera SPA_1977 fino al 1981).`,
+      'Neutrale',
+      `Reino de España — Costituzione Democratica 29 Dic 1978 · Re Juan Carlos I · PM Adolfo Suárez (${provLabel})`
+    );
+  }
   if (step >= 54) {
     const provLabel = meta.modernName || meta.name;
     return makeResult(

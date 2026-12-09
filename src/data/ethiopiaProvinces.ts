@@ -654,7 +654,34 @@ export function resolveEthiopiaProvince(ft: any, s: number): ResolvedTerritory |
     );
   }
 
-  // Steps 29+ (1952–1977): Federazione (1952–1962), Annessione Nov 1962, Era OUA (1963+), Derg (1974–1976) & Guerra dell'Ogaden / Terrore Rosso (1977)
+  // Steps 29+ (1952–1978): Federazione (1952–1962), Annessione Nov 1962, Era OUA (1963+), Derg (1974–1976), Guerra dell'Ogaden (1977) & Vittoria Etiope-Cubana (1978)
+  if (s >= 55) {
+    if (meta.id === 'ETSO' || meta.id === 'ETSO_SOUTH_IT' || meta.id === 'ETOR_EAST_OGADEN') {
+      return makeResult(
+        'ETH',
+        `${meta.labelIt} — Ogaden & Bale Riconquistati dall'Etiopia (Vittoria Jijiga 5 Mar · Ritiro Somalia 15 Mar 1978)`,
+        `Gennaio – 31 Dicembre 1978 (${meta.labelIt} — Fine della Guerra dell'Ogaden): grazie al ponte aereo sovietico e a 15.000–17.000 soldati cubani, l'esercito etiopico spezza l'assedio di Harar e Dire Dawa (fine gennaio) e riconquista Jijiga il 5 marzo 1978. La Somalia ritira le truppe regolari oltre confine entro il 15 marzo 1978: al 31 dicembre 1978 il 100% dell'Ogaden e dell'Oromia orientale torna sotto sovranità dell'Etiopia (guerriglia residua WSLF nelle aree desertiche remote).`,
+        'Neutrale',
+        `Etiopia (Derg · Mengistu Haile Mariam · Ogaden Riconquistato Mar 1978) — ${meta.labelIt}`
+      );
+    }
+    if (meta.id === 'ETHA' || meta.id === 'ETDD') {
+      return makeResult(
+        'ETH',
+        `${meta.labelIt} — Assedio Somalo Spezzato (Controffensiva Etiope-Cubana Gen–Mar 1978)`,
+        `Gennaio – 31 Dicembre 1978 (${meta.labelIt} — Liberazione di Harar & Dire Dawa): la controffensiva congiunta etiope-cubana sostenuta dai rifornimenti URSS rompe a fine gennaio 1978 l'assedio somalo/WSLF su Harar e Dire Dawa prima della riconquista di Jijiga (5 marzo 1978).`,
+        'Neutrale',
+        `Etiopia (Derg · Mengistu Haile Mariam · Fronte Orientale Liberato 1978) — ${meta.labelIt}`
+      );
+    }
+    return makeResult(
+      'ETH',
+      `Etiopia (Derg · Vittoria nell'Ogaden & Controffensiva in Eritrea 1978) — ${meta.labelIt}`,
+      `31 Dicembre 1978 (Etiopia — Derg di Mengistu Haile Mariam / ${meta.labelIt}): riconquistato al 100% l'Ogaden dopo il ritiro somalo del marzo 1978 (supporto URSS e Cuba) e riprese le principali città eritree (Asmara, Massaua, Keren 26–27 nov), il regime socialista militare consolida il potere ad Addis Abeba.`,
+      'Neutrale',
+      `Etiopia (Derg Militare Socialista · Presidente Mengistu Haile Mariam · 1978) — ${meta.labelIt}`
+    );
+  }
   if (s >= 54) {
     if (meta.id === 'ETSO' || meta.id === 'ETSO_SOUTH_IT' || meta.id === 'ETOR_EAST_OGADEN') {
       return makeResult(

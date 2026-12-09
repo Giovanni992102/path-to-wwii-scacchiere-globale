@@ -4835,6 +4835,40 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
     const isLaos = meta?.cntrCode === 'LA' || rawId.startsWith('LA') || cleanId.startsWith('LA');
 
     if (isCambodia) {
+      if (s >= 55) {
+        const upCam = cleanId.toUpperCase();
+        const upRawCam = rawId.toUpperCase();
+        // Al 31 Dicembre 1978 (invasione vietnamita avviata il 25 dic, Phnom Penh cadrà solo il 7 gen 1979):
+        // le forze del Vietnam + FUNSK hanno già conquistato Ratanakiri (KH16), Mondulkiri (KH11), Stung Treng (KH19),
+        // Kratié (KH10, caduta il 30 dic), Svay Rieng (KH20, Becco di Pappagallo) e Tboung Khmum (KH25).
+        const VIE_OCC_DEC78 = new Set(['KH16', 'KH11', 'KH19', 'KH10', 'KH20', 'KH25']);
+        const isVieOccupied = VIE_OCC_DEC78.has(upCam) || VIE_OCC_DEC78.has(upRawCam);
+        const locName = getIndochinaLocalName(meta, 'Cambodge');
+        if (isVieOccupied) {
+          const isKratie = upCam === 'KH10' || upRawCam === 'KH10';
+          return makeResult(
+            'VIE',
+            isKratie
+              ? `Kratié — Avanzata Vietnamita & FUNSK (Espugnata 30 Dic 1978 · Invasione Cambogia)`
+              : `${locName} — Occupazione Vietnamita & FUNSK (Offensiva 25–31 Dic 1978)`,
+            `25 – 31 Dicembre 1978 (${meta ? meta.name : upCam} — Invasione della Kampuchea Democratica): dopo la costituzione del FUNSK (2 dicembre), il 25 dicembre 1978 l'esercito regolare del Vietnam sfonda il fronte orientale occupando Ratanakiri, Mondulkiri, Stung Treng, Svay Rieng e conquistando Kratié il 30 dicembre mentre avanza verso Kampong Cham e il Mekong (Phnom Penh cadrà il 7 gennaio 1979).`,
+            'Comintern',
+            `Esercito Popolare del Vietnam (VIE) & FUNSK — Settori Orientali Occupati al 31 Dic 1978 (${meta ? meta.name : upCam})`
+          );
+        }
+        const isPhnomPenh = upCam === 'KH12' || upRawCam === 'KH12';
+        return makeResult(
+          'CAM',
+          isPhnomPenh
+            ? `Phnom Penh — Kampuchea Democratica (Assediata · Vigilia Caduta 7 Gen 1979)`
+            : `${locName} — Kampuchea Democratica (Khmer Rossi · Bacino Tonlé Sap & Ovest al 31 Dic 1978)`,
+          isPhnomPenh
+            ? `31 Dicembre 1978 (Phnom Penh — Kampuchea Democratica): mentre l'invasione vietnamita e del FUNSK è in corso da sei giorni sulle province orientali oltre il Mekong (Kratié caduta il 30 dic), al 31 dicembre 1978 il regime dei Khmer Rossi (Pol Pot) controlla ancora Phnom Penh fino alla caduta della capitale il 7 gennaio 1979.`
+            : `31 Dicembre 1978 (${meta ? meta.name : upCam} — Kampuchea Democratica): mentre il Vietnam occupa le province orientali, i Khmer Rossi mantengono ancora il controllo del bacino del Tonlé Sap, di Kampong Cham e delle province occidentali/meridionali al 31 dicembre 1978 (bandiera CAM_1975).`,
+          'Comintern',
+          `Kampuchea Democratica (Pol Pot / Khmer Rossi — Ancora al Potere al 31 Dic 1978 · Pre-7 Gen 1979 · CAM_1975)`
+        );
+      }
       if (s >= 54) {
         const upCam = cleanId.toUpperCase();
         const isPhnomPenh = upCam === 'KH12' || rawId.toUpperCase() === 'KH12';
@@ -5699,6 +5733,22 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
           'VN14', 'VN18', 'VN20', 'VN21', 'VN22', 'VN23', 'VN24', 'VN53', 'VN54', 'VN56',
           'VN61', 'VN63', 'VN66', 'VN67', 'VN68', 'VN69', 'VN70',
         ]);
+        if (s >= 55) {
+          const isHanoi = upRaw === 'VNHN' || upClean === 'VNHN' || upRaw === 'VN17' || upClean === 'VN17';
+          const isSaigon = upRaw === 'VNSG' || upClean === 'VNSG';
+          const locName = getIndochinaLocalName(meta, rawId);
+          return makeResult(
+            'VIE',
+            isHanoi
+              ? 'Hà Nội — Capitale della Repubblica Socialista del Vietnam (Invasione Cambogia 25 Dic 1978)'
+              : isSaigon
+              ? 'Città di Ho Chi Minh (Thành phố Hồ Chí Minh) — Repubblica Socialista del Vietnam (Dic 1978)'
+              : `${locName} — Repubblica Socialista del Vietnam (Offensiva in Cambogia · Pre-Guerra con Pechino 1979)`,
+            `25 – 31 Dicembre 1978 (${locName} — Repubblica Socialista del Vietnam): dopo il Trattato d'Amicizia con l'URSS (3 nov 1978) e la nascita del FUNSK, il 25 dicembre il Vietnam lancia l'invasione su vasta scala della Kampuchea Democratica occupando Kratié (30 dic) e le province orientali alla vigilia della presa di Phnom Penh del 7 gennaio 1979 (la Guerra Sino-Vietnamita scoppierà solo il 17 febbraio 1979).`,
+            'Comintern',
+            `Cộng hòa Xã hội chủ nghĩa Việt Nam (Repubblica Socialista del Vietnam · Offensiva Cambogia Dic 1978 · VIE_1955)`
+          );
+        }
         if (s >= 54) {
           const isHanoi = upRaw === 'VNHN' || upClean === 'VNHN' || upRaw === 'VN17' || upClean === 'VN17';
           const isSaigon = upRaw === 'VNSG' || upClean === 'VNSG';

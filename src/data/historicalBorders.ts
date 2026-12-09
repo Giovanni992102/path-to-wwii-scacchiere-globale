@@ -675,6 +675,15 @@ export const PANAMA_CANAL_ZONE_FEATURE: any = {
   __layer: 'prov',
   __kind: 'PANAMA_CANAL_ZONE',
   __resolve: (s: number): ResolvedTerritory => {
+    if (s >= 55) {
+      return makeResult(
+        'USA',
+        'Zona del Canale di Panama (Amministrazione USA · Ultimo Anno Pre-Trasferimento 1° Ott 1979)',
+        '31 Dicembre 1978 (Zona del Canale di Panama): in base ai Trattati Torrijos–Carter (1977), la Zona del Canale rimane ancora sotto giurisdizione degli Stati Uniti al 31 dicembre 1978 fino alla soppressione programmata per il 1° ottobre 1979.',
+        'Alleati',
+        'United States of America — Panama Canal Zone (Pres. Jimmy Carter · Soppressione 1° Ott 1979)'
+      );
+    }
     if (s >= 54) {
       return makeResult(
         'USA',

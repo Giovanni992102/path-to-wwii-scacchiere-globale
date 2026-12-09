@@ -553,6 +553,30 @@ const IRAN_UK_SOUTH_ZONE = new Set([
 ]);
 
 function resolveIranMetaAtStep(meta: IranProvinceInfo, s: number): ResolvedTerritory {
+  if (s >= 55) {
+    const isTehran = meta.id === 'IRN_TEH';
+    const isHotspot =
+      meta.id === 'IRN_QOM' ||
+      meta.id === 'IRN_EAZ' ||
+      meta.id === 'IRN_ESF' ||
+      meta.id === 'IRN_KHZ' ||
+      meta.id === 'IRN_KRN' ||
+      meta.id === 'IRN_KRM';
+    const statusLabel = isTehran
+      ? `Tehran — Impero d'Iran (Insurrezione Rivoluzionaria & Legge Marziale · Venerdì Nero 8 Set 1978 · Scià ancora al Trono)`
+      : isHotspot
+      ? `${meta.name} — Impero d'Iran (Insurrezione Rivoluzionaria / Scioperi Petroliferi & Legge Marziale Dic 1978)`
+      : `${meta.historicalName} (Impero d'Iran — Crisi Rivoluzionaria & Legge Marziale Dic 1978)`;
+    const note1978 =
+      `Gennaio – 31 Dicembre 1978 (${meta.name} — Impero d'Iran / Rivoluzione Iraniana in Corso): dalle rivolte di Qom (gennaio) e Tabriz (febbraio) al «Venerdì Nero» di Teheran (8 settembre 1978), dagli scioperi generali del settore petrolifero alle imponenti manifestazioni dell'Ashura (10–11 dicembre 1978), vige lo stato di insurrezione rivoluzionaria diffusa e legge marziale. Al 31 dicembre 1978 lo Scià Mohammad Reza Pahlavi è ancora formalmente sul trono (partirà in esilio solo il 16 gennaio 1979; rientro Khomeini 1° febbraio; Repubblica Islamica 1° aprile 1979).`;
+    return makeResult(
+      'IRN',
+      statusLabel,
+      note1978,
+      'Alleati',
+      `Keshvar-e Shāhanshāhi-ye Irān — Scià Mohammad Reza Pahlavi (Insurrezione Rivoluzionaria & Legge Marziale Dic 1978)`
+    );
+  }
   if (s >= 42) {
     const cleanAdmin = meta.id === 'IRN_BSH'
       ? 'Ostān-e Būshehr (Porto di Bushehr & Terminale Petrolifero dell\'Isola di Kharg)'

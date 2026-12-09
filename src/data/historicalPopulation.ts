@@ -74,6 +74,7 @@ export const STEP_YEARS: readonly number[] = [
   1975.98, // 52: DIC 1975
   1976.98, // 53: DIC 1976
   1977.98, // 54: DIC 1977
+  1978.98, // 55: DIC 1978
 ];
 
 type AnchorSeries = readonly [number, number][];
@@ -671,7 +672,7 @@ const PACIFIC_ISLAND_PREFIXES = [
   'HIST_XX_FIJI', 'HIST_XX_SOLOMON', 'HIST_XX_SOUTH_SEAS_MANDATE', 'HIST_XX_GUAM',
   'HIST_XX_GILBERT', 'HIST_XX_SAIPAN', 'HIST_XX_AMERICAN_SAMOA', 'HIST_XX_NIUE',
   'HIST_XX_TONGA', 'HIST_XX_SAMOA', 'HIST_XX_RAPA_NUI', 'HIST_XX_TERRITORIO_INSULARE',
-  'NH_HEBRIDES', 'NC_CALEDONIA', 'WF_WALLIS_FUTUNA', 'PF_POLYNESIA',
+  'NH_HEBRIDES', 'NC_CALEDONIA', 'WF_WALLIS_FUTUNA', 'PF_POLYNESIA', 'TV_ELLICE',
 ];
 
 function getNigeriaWeight(id: string, a: number): number {
@@ -950,7 +951,7 @@ export function classifyFeatureDemographics(
   if (cntr === 'SD') return { region: 'SUD', weight: a };
   if (cntr === 'SS') return { region: 'SSD', weight: a };
   if (cntr === 'ET') return { region: 'ETH', weight: a };
-  if (id === 'HIST_XX_ERITREA_ITALY' || id === 'HIST_XX_ERITREA_ASMARA_ENCLAVE' || id === 'HIST_XX_ERITREA_ASSAB_ENCLAVE') {
+  if (id === 'HIST_XX_ERITREA_ITALY' || id === 'HIST_XX_ERITREA_NAKFA_SAHEL' || id === 'HIST_XX_ERITREA_ASMARA_ENCLAVE' || id === 'HIST_XX_ERITREA_ASSAB_ENCLAVE') {
     return { region: 'ERI', weight: a };
   }
   if (id === 'HIST_XX_ITALIAN_SOMALILAND') return { region: 'SOM_ITA', weight: a };

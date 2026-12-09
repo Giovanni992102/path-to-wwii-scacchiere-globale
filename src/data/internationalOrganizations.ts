@@ -534,12 +534,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 54,
-        toStep: 99,
+        toStep: 54,
         status: 'active',
         statusLabel: 'Attiva · 149 Stati (+DJI & +VIE 20 Set 1977 · Ris. CdS 418 Embargo Armi SAF)',
         phaseTitle: 'Ammissioni 1977 all’ONU (+DJI, +VIE · 149 Membri) · Embargo Obbligatorio al Sudafrica (Ris. 418)',
         summary:
           "Il 20 settembre 1977 l'Assemblea Generale ammette contemporaneamente la neo-indipendente Repubblica di Gibuti (DJI) e la Repubblica Socialista del Vietnam riunificata (VIE), portando i membri ONU a 149. Il 4 novembre 1977 il Consiglio di Sicurezza approva all'unanimità la Risoluzione 418, imponendo il primo embargo obbligatorio sulle armi contro il Sudafrica (senza riconoscere i bantustan di Transkei e Bophuthatswana).",
+      },
+      {
+        fromStep: 55,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 151 Stati (+SLB 19 Set & +DMA 18 Dic 1978 · UNIFIL Libano Ris. 425)',
+        phaseTitle: 'Ammissioni 1978 (+SLB, +DMA · 151 Membri · TVL Non Ancora ONU) & Caschi Blu UNIFIL in Libano',
+        summary:
+          "Il 19 settembre 1978 entrano le Isole Salomone (SLB, 150°) e il 18 dicembre il Commonwealth di Dominica (DMA, 151° membro ONU; Tuvalu TVL aderirà solo nel 2000). Il 19 marzo 1978 il Consiglio di Sicurezza approva le Risoluzioni 425 e 426 istituendo la forza di pace UNIFIL nel Libano meridionale dopo l'Operazione Litani.",
       },
     ],
     milestones: [
@@ -563,6 +572,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 48, dateLabel: '21 Set – 9 Dic 1971', title: 'Risoluzione AG 2758 (Seggio P5 alla RPC) & 132 Membri ONU', detail: 'La Repubblica Popolare Cinese (CCP_CHI) sostituisce la ROC (CHI) all\'ONU e al Consiglio di Sicurezza (25 ott); entrano Bhutan, Bahrein, Qatar, Oman ed EAU.' },
       { step: 53, dateLabel: '21 Set – 15 Dic 1976', title: 'Ammissione +SYC, +AGO, +WSM (147 Membri) · Ris. 31/6 A & 31/53', detail: 'Entrano Seychelles (21 set), Angola (1° dic) e Samoa Occidentali (15 dic); Ris. 31/6 A non riconosce il Bantustan Transkei e Ris. 31/53 respinge l\'annessione indonesiana di Timor Est.' },
       { step: 54, dateLabel: '20 Set & 4 Nov 1977', title: 'Ammissione +DJI e +VIE (149 Membri) · Ris. CdS 418 (Embargo SAF)', detail: 'Il 20 settembre entrano Gibuti (DJI) e Vietnam (VIE); il 4 novembre la Risoluzione CdS 418 decreta l\'embargo obbligatorio sulle armi verso il Sudafrica.' },
+      { step: 55, dateLabel: '19 Mar, 19 Set & 18 Dic 1978', title: 'Istituzione UNIFIL (Ris. 425) · Ingresso +SLB & +DMA (151 Membri)', detail: 'UNIFIL dispiegata nel Libano meridionale; ammissione delle Isole Salomone (19 set) e Dominica (18 dic), mentre Tuvalu entra solo nel 2000.' },
     ],
     members: [
       { code: 'USA', role: 'P5 · Veto', joinStep: 10 },
@@ -708,6 +718,8 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'WSM', label: 'Samoa Occidentali (15 Dic 1976)', role: 'Membro', joinStep: 53 },
       { code: 'DJI', label: 'Gibuti (20 Set 1977)', role: 'Membro', joinStep: 54 },
       { code: 'VIE', label: 'Vietnam (20 Set 1977)', role: 'Membro', joinStep: 54 },
+      { code: 'SLB', label: 'Isole Salomone (19 Set 1978)', role: 'Membro', joinStep: 55 },
+      { code: 'DMA', label: 'Dominica (18 Dic 1978)', role: 'Membro', joinStep: 55 },
     ],
   },
 
@@ -1891,12 +1903,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 54,
-        toStep: 99,
+        toStep: 54,
         status: 'active',
         statusLabel: 'Attiva · Ingresso Gibuti (4 Set 1977) · Frattura Vertice di Tripoli dopo Visita Sadat a Gerusalemme (Nov–Dic 1977)',
         phaseTitle: 'Adesione di Gibuti (4 Set 1977) & Crisi Interaraba dopo il Viaggio di Sadat a Gerusalemme',
         summary:
           "Il 4 settembre 1977 la neo-indipendente Repubblica di Gibuti (`DJI`) aderisce alla Lega Araba. In novembre–dicembre 1977 lo storico viaggio di Anwar al-Sadat a Gerusalemme (19–21 nov) spacca il mondo arabo: al Vertice di Tripoli (2–5 dic 1977) Libia, Siria, Iraq, Algeria, Yemen del Sud e OLP formano il Fronte della Fermezza, portando alla rottura diplomatica con Il Cairo.",
+      },
+      {
+        fromStep: 55,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · Vertice di Baghdad contro Camp David (2–5 Nov 1978 · Egitto Ancora Membro Fino al Mar 1979)',
+        phaseTitle: 'IX Vertice di Baghdad contro gli Accordi di Camp David (Novembre 1978 · Pre-Sospensione EGY Mar 1979)',
+        summary:
+          "Al IX Vertice della Lega Araba tenutosi a Baghdad (2–5 novembre 1978) dopo gli Accordi di Camp David del 17 settembre, gli Stati arabi condannano duramente l'accordo separato egiziano-israeliano e preparano le sanzioni e il trasferimento della sede da Il Cairo a Tunisi (la sospensione formale dell'Egitto scatterà però solo il 31 marzo 1979 dopo il Trattato di pace).",
       },
     ],
     milestones: [
@@ -2374,12 +2395,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 53,
-        toStep: 99,
+        toStep: 54,
         status: 'active',
         statusLabel: 'Attiva · +Seychelles (SYC · 29 Giu 1976) & Repubblica di Trinidad e Tobago (TTO · 1° Ago) · 36 Membri',
         phaseTitle: 'Ingresso della Repubblica delle Seychelles (29 Giu 1976) & Trinidad e Tobago Repubblica (1° Ago)',
         summary:
           'Il 29 giugno 1976 le Seychelles indipendenti (SYC, Pres. James Mancham) diventano il 36° membro sovrano del Commonwealth recuperando Aldabra, Farquhar e Desroches dal BIOT; il 1° agosto Trinidad e Tobago (TTO) adotta la forma repubblicana restando nel Commonwealth.',
+      },
+      {
+        fromStep: 55,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · +Isole Salomone (SLB), +Tuvalu (TVL Membro Speciale) & +Dominica (DMA) · 39 Membri',
+        phaseTitle: 'Espansione Pacifico-Caraibica 1978 (+SLB 7 Lug, +TVL 1° Ott Membro Speciale, +DMA 3 Nov)',
+        summary:
+          'Nel 1978 aderiscono al Commonwealth i tre nuovi Stati sovrani: le Isole Salomone (7 luglio, Reame), Tuvalu (1° ottobre, Reame · Membro Speciale nel Commonwealth) e la Repubblica del Commonwealth di Dominica (3 novembre).',
       },
     ],
     milestones: [
@@ -2437,6 +2467,9 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'GRD', label: 'Grenada (7 Feb 1974)', role: 'Membro', joinStep: 51 },
       { code: 'PNG', label: 'Papua Nuova Guinea (16 Set 1975)', role: 'Membro', joinStep: 52 },
       { code: 'SYC', label: 'Repubblica delle Seychelles (29 Giu 1976)', role: 'Membro', joinStep: 53 },
+      { code: 'SLB', label: 'Isole Salomone (7 Lug 1978)', role: 'Membro', joinStep: 55 },
+      { code: 'TVL', label: 'Tuvalu (1° Ott 1978 · Membro Speciale)', role: 'Associato', joinStep: 55 },
+      { code: 'DMA', label: 'Dominica (3 Nov 1978)', role: 'Membro', joinStep: 55 },
     ],
   },
 

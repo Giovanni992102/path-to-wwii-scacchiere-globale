@@ -92,6 +92,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   52: '1975-12-31', // DIC 1975: 7 Nuovi Stati Sovrani (Mozambico `MOZ_1975` 25 giu, Capo Verde `CPV_1975` 5 lug, Comore `COM_1975` 6 lug / 12 nov senza Mayotte FRA, São Tomé e Príncipe `STP_1975` 12 lug / 5 nov, Papua Nuova Guinea `PNG_1975` 16 set, Angola `AGO_1975` 11 nov con Guerra Civile MPLA+Cuba / FNLA+Zaire / UNITA+SAF, Suriname `SUR_1975` 25 nov); Indocina (Phnom Penh 17 apr `CAM_1975`, Saigon 30 apr GRP `SVN_1975`, Laos 2 dic RDP `LAO_1975`); Etiopia `ETH_1975` senza Leone (set); Timor Est FRETILIN `TLS_1975` (28 nov) vs Operasi Seroja `IDN` (7 dic); Marcia Verde Sahara Occ. (MAR/MRT); Sikkim 22° Stato IND; Libano Guerra Civile; Sinai II & Canale Suez riaperto (5 giu); Algeri & Iraq curdi; Helsinki CSCE; Franco->Juan Carlos I; Anti-1976 guardrails (NO riunificazione Vietnam 2 lug 1976, NO RASD 27 feb 1976, NO annessione Timor 17 lug 1976, NO Seychelles indip. 29 giu 1976, NO Siria in Libano giu 1976, NO golpe Argentina 24 mar 1976, Mao & Zhou Enlai vivi)
   53: '1976-12-31', // DIC 1976: Indipendenza Seychelles (`SYC_1976` 29 giu, +Aldabra/Farquhar/Desroches dal BIOT); Proclamazione RASD / Fronte Polisario (`RASD_1976` 27 feb, ritiro spagnolo 26 feb, Convenzione Rabat 14 apr MAR 2/3 & MRT 1/3); Riunificazione Formale Vietnam (`VIE_1955` 2 lug, fine `SVN_1975`, Città di Ho Chi Minh, rimosso 17° parallelo); Kampuchea Democratica (5 gen, `CAM_1975`); Annessione Timor Timur (`IDN` 17 lug vs `TLS_1975` FRETILIN); Angola 100% MPLA (`AGO_1975`, ritiro SAF 27 mar, guerriglia UNITA); Nigeria 19 Stati (3 feb); Libano Intervento Siriano FAD (giu-ott, arresto Linea Rossa Litani); Trinidad e Tobago Repubblica (1° ago); Impero Centrafricano Bokassa I (4 dic); Transkei non riconosciuto (26 ott, `SAF`) & Soweto (16 giu); Cina fine Rivoluzione Culturale (+Zhou 8 gen, +Mao 9 set, Hua Guofeng, arresto Banda dei Quattro 6 ott); Golpe Argentina Videla (24 mar) & Thailandia (6 ott); Anti-1977 guardrails (Gerald Ford ancora Pres. USA fino 20 gen 1977, Gibuti ancora FRA fino 27 giu 1977, Tafari Benti ETH & no Ogaden, Bhutto PAK, `SYC_1976` pre-golpe giu 1977, Libia `LBY_1972` prima bandiera verde nov 1977)
   54: '1977-12-31', // DIC 1977: Indipendenza Gibuti (`DJI_1977` 27 giu, Pres. Hassan Gouled Aptidon); Guerra dell'Ogaden (13 lug, caduta Gode & Jijiga 12-14 set -> 90% Ogaden/Bale alla Somalia, assedio Harar/Dire Dawa ETH); Eritrea (`ERI_EPLF`, `EPLF_1977`: Nakfa & Keren -> 85-90% EPLF/ELF vs enclavi assediate Asmara/Massaua & Assab ETH); Mengistu Pres. Derg & Terrore Rosso (3 feb); Libia Gran Jamahiriya (2 mar) & bandiera verde (`LBY_1977` nov); Seychelles golpe socialista René (5 giu) & bandiera ondulata (`SYC_1977` 29 giu); Spagna stemma transitorio (`SPA_1977` 21 gen) & elezioni Suárez (15 giu); Pakistan golpe Zia-ul-Haq (5 lug); India fine Emergenza & PM Desai (24 mar); USA Pres. Carter (20 gen) & Trattati Torrijos-Carter (7 set, Zona Canale ancora USA); Incoronazione Bokassa I (`CAF` 4 dic); Costituzione URSS Brežnev (7 ott); Shaba I respinta in Zaire (mag); Scontri Cambogia-Vietnam & rottura 31 dic (`CAM`); Sadat a Gerusalemme (19-21 nov, pre-Camp David 1978); Bophuthatswana non riconosciuto (`SAF` 6 dic); Anti-1978 guardrails (no controffensiva Ogaden/Eritrea 1978, no Op. Litani / UNIFIL mar 1978, no Camp David set 1978, no Rivoluzione Saur AFG apr 1978, no invasione totale Cambogia dic 1978, no Salomone/Tuvalu/Dominica, Papa Paolo VI ancora vivo)
+  55: '1978-12-31', // DIC 1978: 3 Nuovi Stati Indipendenti (Isole Salomone `SLB_1978` 7 lug, Tuvalu `TVL_1978` 1 ott, Dominica `DMA_1978` 3 nov); Rivoluzione di Saur Afghanistan & bandiera rossa Khalq (`AFG_1978` 19 ott); Comore golpe Denard & bandiera verde (`COM_1978` 1 ott); Grecia Legge 851 ripristina 9 strisce (`GRE_1978` 22 dic); Vittoria etiope-cubana nell'Ogaden (Jijiga 5 mar, ritiro Somalia 15 mar) & controffensiva Eritrea (Asmara/Massaua/Keren riprese -> EPLF arroccato su `HIST_XX_ERITREA_NAKFA_SAHEL`); Invasione Vietnam della Cambogia (25-31 dic: Kratié & province orientali a `VIE`, Phnom Penh ancora `CAM`); Libano Op. Litani, UNIFIL & SLA Fascia di Sicurezza; Accordi di Camp David (17 set, Sinai ancora `ISR`); Shaba II Kolwezi respinta (`ZAI`); Rivoluzione Iraniana & legge marziale; Guerra civile FSLN Nicaragua; Pertini Italia, Papa Giovanni Paolo II (16 ott), Deng Xiaoping III Plenum (dic), Costituzione Spagnola (29 dic); Anti-1979 guardrails (no caduta Phnom Penh 7 gen 1979, no partenza Scià 16 gen / Khomeini / Rep. Islamica, no Switch USA->RPC 1 gen 1979, no Guerra Sino-Vietnamita feb 1979, no Pace Egitto-Israele mar 1979, no caduta Idi Amin apr 1979, no vittoria FSLN lug 1979, no invasione URSS AFG dic 1979, no indipendenza Saint Lucia/Kiribati/Saint Vincent, no Thatcher/Saddam Pres.)
 };
 
 /**
@@ -7046,10 +7047,10 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   {
     entity_id: 'GRE_1970',
     match_codes: ['GRE', 'GRC', 'GR', 'GREECE', 'GRECIA', 'KINGDOM_OF_GREECE', 'HELLENIC_REPUBLIC', 'GRE_1970'],
-    common_name: 'Grecia — Giunta Militare (1970–1975)',
-    historical_name: 'Regno di Grecia / Repubblica Ellenica (Decreto Legislativo 48/1970 · in vigore dal 18 Ago 1970 al 7 Giu 1975)',
+    common_name: 'Grecia — Insegna 7:12 Blu Scuro (1970–1978)',
+    historical_name: 'Regno di Grecia / Repubblica Ellenica (Decreto Legislativo 48/1970 · in uso fino alla Legge 851/1978)',
     valid_from: '1970-08-18',
-    valid_to: '1975-06-07',
+    valid_to: '1978-12-21',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Greece_(1970–1975).svg',
@@ -7786,6 +7787,97 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: "Drappo dell'EPLF (precursore diretto della bandiera eritrea del 1993–1995): triangolo rosso isoscele all'asta con corona d'ulivo e stella dorate, triangolo superiore verde e inferiore azzurro chiaro.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/er-eplf.html',
+  },
+  // ── 1978: NUOVI STATI SOVRANI & AGGIORNAMENTI ARALDICI ──────────────────────────────────────
+  {
+    entity_id: 'SLB_1978',
+    match_codes: ['SLB', 'SB', 'SOLOMON_ISLANDS', 'ISOLE_SALOMONE', 'SLB_1978'],
+    common_name: 'Isole Salomone (1978+)',
+    historical_name: 'Solomon Islands — Bandiera Sovrana Nazionale (Indipendenza 7 Luglio 1978)',
+    valid_from: '1978-07-07',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Solomon_Islands.svg',
+    wikidata_item_id: 'Q102993',
+    license: 'Public Domain',
+    historical_rationale: "Adottata all'indipendenza dal Regno Unito (7 luglio 1978): banda diagonale gialla dal battente inferiore all'angolo superiore destro, triangolo blu con cinque stelle bianche (Croce del Sud / cinque province originarie) e triangolo verde.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/sb.html',
+  },
+  {
+    entity_id: 'TVL_1978',
+    match_codes: ['TVL', 'TV', 'TUVALU', 'TVL_1978'],
+    common_name: 'Tuvalu (1978–1995)',
+    historical_name: 'Tuvalu — Blue Ensign Azzurro Cielo a Nove Stelle d’Oro (1° Ottobre 1978 – 1995)',
+    valid_from: '1978-10-01',
+    valid_to: '1995-09-30',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Tuvalu_(1978–1995).svg',
+    wikidata_item_id: 'Q103000',
+    license: 'Public Domain',
+    historical_rationale: "Adottata all'indipendenza dal Regno Unito (1° ottobre 1978): campo azzurro chiaro con Union Jack nel cantone e nove stelle gialle disposte geograficamente come gli atolli dell'arcipelago (precedentemente unite alle Isole Gilbert). Nota anti-anacronismo: codice canonico TVL, distinto da TUV (Tannu Tuva).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/tv-1978.html',
+  },
+  {
+    entity_id: 'DMA_1978',
+    match_codes: ['DMA', 'DM', 'DOMINICA', 'COMMONWEALTH_OF_DOMINICA', 'DMA_1978'],
+    common_name: 'Dominica (1978–1981)',
+    historical_name: 'Commonwealth of Dominica — Bandiera Originale 1978–1981 (Croce Giallo-Bianco-Nera)',
+    valid_from: '1978-11-03',
+    valid_to: '1981-11-02',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Dominica_(1978–1981).svg',
+    wikidata_item_id: 'Q131280',
+    license: 'Public Domain',
+    historical_rationale: "Versione originale dell'indipendenza (3 novembre 1978 – 2 novembre 1981): campo verde scuro attraversato da croce tricolore nell'ordine giallo-bianco-nero (invertito nel 1981) con disco rosso centrale, pappagallo Sisserou e dieci stelle verdi prive di bordo giallo.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/dm-1978.html',
+  },
+  {
+    entity_id: 'AFG_1978',
+    match_codes: ['AFG', 'AF', 'AFGHANISTAN', 'DRA', 'AFG_1978'],
+    common_name: 'Repubblica Democratica dell’Afghanistan (1978–1980)',
+    historical_name: 'Democratic Republic of Afghanistan — Bandiera Rossa del Regime Khalq (19 Ott 1978 – 21 Apr 1980)',
+    valid_from: '1978-04-27',
+    valid_to: '1980-04-21',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Afghanistan_(1978–1980).svg',
+    wikidata_item_id: 'Q840209',
+    license: 'Public Domain',
+    historical_rationale: "Adottata dal regime marxista del PDPA (ala Khalq) dopo la Rivoluzione di Saur (27–28 aprile 1978, ufficializzata il 19 ottobre 1978): campo interamente rosso con emblema dorato nel cantone (corona di spighe, stella a cinque punte, scritta araba 'Khalq' e nastro commemorativo).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/af1978.html',
+  },
+  {
+    entity_id: 'COM_1978',
+    match_codes: ['COM', 'KM', 'COMOROS', 'COMORE', 'COM_1978'],
+    common_name: 'Repubblica Federale Islamica delle Comore (1978–1992)',
+    historical_name: 'République fédérale islamique des Comores — Bandiera Verde con Mezzaluna Diagonale (1° Ott 1978 – 1992)',
+    valid_from: '1978-10-01',
+    valid_to: '1992-06-06',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Comoros_(1978–1992).svg',
+    wikidata_item_id: 'Q209333',
+    license: 'Public Domain',
+    historical_rationale: "Adottata dopo il colpo di Stato di Ahmed Abdallah e l'entrata in vigore della Costituzione federale islamica (1° ottobre 1978): campo verde con grande mezzaluna bianca inclinata diagonalmente verso il battente superiore e quattro stelle bianche allineate.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/km-1978.html',
+  },
+  {
+    entity_id: 'GRE_1978',
+    match_codes: ['GRE', 'GRC', 'GR', 'GREECE', 'GRECIA', 'HELLENIC_REPUBLIC', 'GRE_1978'],
+    common_name: 'Repubblica Ellenica (1978+)',
+    historical_name: 'Ελληνική Δημοκρατία — Unica Bandiera Nazionale a 9 Strisce (Legge 851 · 22 Dic 1978)',
+    valid_from: '1978-12-22',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Greece.svg',
+    wikidata_item_id: 'Q129152',
+    license: 'Public Domain',
+    historical_rationale: "Con la Legge n. 851 del 22 dicembre 1978 la Terza Repubblica Ellenica ripristina in via esclusiva la tradizionale bandiera azzurro-chiara (proporzioni 2:3) a nove strisce bianco-azzurre con croce greca bianca nel cantone, abolendo definitivamente l'insegna della giunta.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gr.html',
   },
 ];
 
@@ -9621,8 +9713,36 @@ export function validateFlagAgainstAnachronism(
   if (metadata.entity_id === 'DJI_1977' && targetDate < '1977-06-27') {
     return { isValid: false, reason: 'Djibouti independence flag applies only from June 27, 1977 (TFAI French colonial territory prior)' };
   }
-  if ((metadata.entity_id === 'AFG_1978' || metadata.entity_id === 'SLB_1978' || metadata.entity_id === 'TUV_1978' || metadata.entity_id === 'DMA_1978') && targetDate < '1978-04-27') {
+  if ((metadata.entity_id === 'AFG_1978' || metadata.entity_id === 'SLB_1978' || metadata.entity_id === 'TVL_1978' || metadata.entity_id === 'DMA_1978') && targetDate < '1978-04-27') {
     return { isValid: false, reason: '1978 flags (Saur Revolution AFG, Solomon Islands, Tuvalu, Dominica) are strictly anachronistic at DIC 1977' };
+  }
+  // Guardrail 49: Transizioni Vessillologiche & Anti-Anacronismi 1978/1979 (SLB_1978, TVL_1978, DMA_1978, AFG_1978, COM_1978, GRE_1978)
+  if (metadata.entity_id === 'SLB_1978' && targetDate < '1978-07-07') {
+    return { isValid: false, reason: 'Solomon Islands sovereign flag applies only from independence on July 7, 1978' };
+  }
+  if (metadata.entity_id === 'TVL_1978' && (targetDate < '1978-10-01' || targetDate >= '1995-10-01')) {
+    return { isValid: false, reason: 'Tuvalu 1978–1995 9-star light blue flag applies strictly Oct 1, 1978 – Sep 30, 1995' };
+  }
+  if (metadata.entity_id === 'DMA_1978' && (targetDate < '1978-11-03' || targetDate >= '1981-11-03')) {
+    return { isValid: false, reason: 'Dominica 1978–1981 original yellow-white-black cross flag applies strictly Nov 3, 1978 – Nov 2, 1981' };
+  }
+  if (metadata.entity_id === 'AFG_1978' && (targetDate < '1978-04-27' || targetDate >= '1980-04-21')) {
+    return { isValid: false, reason: 'Afghanistan Khalq red flag applies strictly Apr 27, 1978 – Apr 21, 1980 (Saur Revolution)' };
+  }
+  if (metadata.entity_id === 'COM_1978' && (targetDate < '1978-10-01' || targetDate >= '1992-06-07')) {
+    return { isValid: false, reason: 'Comoros green diagonal-crescent Federal Islamic Republic flag applies strictly Oct 1, 1978 – Jun 6, 1992' };
+  }
+  if (metadata.entity_id === 'GRE_1978' && targetDate < '1978-12-22') {
+    return { isValid: false, reason: 'Greece Law 851 restored 9-stripe national flag applies strictly from December 22, 1978' };
+  }
+  if (metadata.entity_id === 'AFG_1974' && targetDate >= '1978-04-28') {
+    return { isValid: false, reason: 'Daoud Khan eagle flag (AFG_1974) was abolished by the Saur Revolution on April 27–28, 1978' };
+  }
+  if (metadata.entity_id === 'COM_1975' && targetDate >= '1978-10-01') {
+    return { isValid: false, reason: 'Ali Soilih Comoros flag (COM_1975) was replaced on October 1, 1978 (COM_1978)' };
+  }
+  if (metadata.entity_id === 'GRE_1970' && targetDate >= '1978-12-22') {
+    return { isValid: false, reason: 'Greece 1970 dark-blue ensign was replaced on December 22, 1978 by Law 851 (GRE_1978)' };
   }
 
   return { isValid: true };

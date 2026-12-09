@@ -3496,7 +3496,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Varosha / Famagosta (Quartiere Recintato Ago 1974)', coords: [33.95, 35.11], desc: 'Limite sud-orientale dell’avanzata turca nell’Operazione Attila II.' },
       { name: 'Kyrenia / Passo del Pentadaktylos (Sbarco 20 Lug)', coords: [33.32, 35.34], desc: 'Testa di sbarco iniziale dell’Operazione Attila sulla costa settentrionale.' },
     ],
-    activeSteps: [51, 52, 53, 54],
+    activeSteps: [51, 52, 53, 54, 55],
   },
   {
     id: 'sinai_i_unef_ii_disengagement_1974',
@@ -3536,7 +3536,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Quneitra (Restituita alla Siria · UNDOF 26 Giu 1974)', coords: [35.83, 33.12], desc: 'Città restituita all’amministrazione civile siriana nella zona smilitarizzata ONU.' },
     ],
-    activeSteps: [51, 52, 53, 54],
+    activeSteps: [51, 52, 53, 54, 55],
   },
   {
     id: 'kurdish_iraqi_war_front_1974',
@@ -3691,7 +3691,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Abu Rudeis & Ras Sudr (Restituiti a EGY)', coords: [33.20, 28.90], desc: 'Campi petroliferi sul Golfo di Suez tornati all’Egitto nell’autunno 1975.' },
       { name: 'Passi di Mitla & Gidi (UNEF II)', coords: [33.08, 30.08], desc: 'Passi strategici presidiati dai Caschi Blu ONU fra le linee egiziane e l’IDF.' },
     ],
-    activeSteps: [52, 53, 54],
+    activeSteps: [52, 53, 54, 55],
   },
   {
     id: 'beirut_green_line_civil_war_1975',
@@ -3711,7 +3711,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Beirut — Linea Verde (1975)', coords: [35.51, 33.89], desc: 'Fronte urbano tra Beirut Est (Fronte Libanese) e Beirut Ovest (LNM/OLP).' },
     ],
-    activeSteps: [52, 53, 54],
+    activeSteps: [52, 53, 54, 55],
   },
   {
     id: 'east_timor_operasi_seroja_line_1975',
@@ -3731,7 +3731,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Díli (Occupata IDN · 7 Dic 1975)', coords: [125.57, -8.56], desc: 'Testa di ponte principale dell’invasione indonesiana Operasi Seroja.' },
     ],
-    activeSteps: [52, 53, 54],
+    activeSteps: [52, 53, 54, 55],
   },
   {
     id: 'western_sahara_madrid_partition_1975',
@@ -3795,7 +3795,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Bir Lehlou (Proclamazione RASD · 27 Feb 1976)', coords: [-9.65, 26.10], desc: 'Località del Sahara Occidentale orientale dove il Polisario proclama la RASD il 27 febbraio 1976.' },
       { name: 'Dakhla / El Argoub (Convenzione Rabat · MAR 14 Apr 1976)', coords: [-15.93, 23.70], desc: 'Passata al Marocco nella rettifica di confine di Rabat dell’aprile 1976.' },
     ],
-    activeSteps: [53, 54],
+    activeSteps: [53, 54, 55],
   },
   {
     id: 'lebanon_syrian_adf_litani_red_line_1976',
@@ -3816,7 +3816,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Fiume Litani (Linea Rossa · Ott 1976)', coords: [35.48, 33.32], desc: 'Limite meridionale concordato per il dispiegamento militare siriano della FAD in Libano.' },
       { name: 'Chtaura / Valle della Beqa‘ (Comando FAD Siriana)', coords: [35.85, 33.82], desc: 'Asse logistico principale delle truppe siriane in Libano dal giugno 1976.' },
     ],
-    activeSteps: [53, 54],
+    activeSteps: [53, 54, 55],
   },
   {
     id: 'angola_unita_bush_insurgency_1976',
@@ -3837,7 +3837,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Huambo (Riconquistata dall’MPLA · 8 Feb 1976)', coords: [15.74, -12.78], desc: 'Ex roccaforte UNITA passata al governo MPLA durante l’offensiva invernale.' },
       { name: 'Ruacaná / Fiume Cunene (Ritiro SAF · 27 Mar 1976)', coords: [14.22, -17.39], desc: 'Punto finale del ritiro sudafricano al termine dell’Operazione Savannah.' },
     ],
-    activeSteps: [53, 54],
+    activeSteps: [53, 54, 55],
   },
   // ============================================================================
   // LINEE DIFENSIVE & FRONTI ATTIVI NEL 1977 (STEP 54 — DIC 1977)
@@ -3905,6 +3905,67 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Svay Rieng / Becco del Pappagallo (CAM · KH20)', coords: [105.80, 11.08], desc: 'Saliente di frontiera teatro dei principali scontri del nov–dic 1977 prima della rottura diplomatica.' },
     ],
     activeSteps: [54],
+  },
+  // ══ DIC 1978 (Step 55) ══
+  {
+    id: 'eritrea_nakfa_sahel_eplf_redoubt_1978',
+    name: 'Fronte del Sahel Eritreo: Roccaforte EPLF di Nakfa (Post-Controffensiva Etiope 1978)',
+    nation: 'EPLF (`ERI_EPLF` · Roccaforte Nakfa/Sahel) vs. Etiopia Derg (`ETH` · Asmara, Massaua & Keren Riconquistate)',
+    builder: 'Trincee & Complesso Montuoso di Nakfa (`HIST_XX_ERITREA_NAKFA_SAHEL` · Dopo Keren 27 Nov 1978)',
+    description:
+      'Dopo la controffensiva etiopica del maggio–novembre 1978 che libera Asmara, Massaua e riconquista Keren (26–27 nov), l’EPLF compie una ritirata strategica arroccandosi lungo le creste fortificate del Sahel settentrionale attorno a Nakfa.',
+    type: 'field',
+    color: '#d97706',
+    coordinates: [
+      [37.90, 16.35], // Barka settentrionale / Confine Sudan
+      [38.35, 16.55], // Passo / Altopiano di Afabet-Nakfa
+      [38.70, 16.75], // Settore di Nakfa
+      [39.05, 16.95], // Verso Karora / Mar Rosso
+    ],
+    keyForts: [
+      { name: 'Nakfa (Roccaforte EPLF · Sahel Dic 1978)', coords: [38.48, 16.66], desc: 'Quartier generale sotterraneo e sistema trincerato dell’EPLF nel Sahel settentrionale.' },
+    ],
+    activeSteps: [55],
+  },
+  {
+    id: 'cambodia_vietnam_mekong_offensive_dec1978',
+    name: 'Fronte d’Invasione Vietnamita della Cambogia (25–31 Dicembre 1978 · Asse Kratié–Mekong)',
+    nation: 'Repubblica Socialista del Vietnam (`VIE`) & FUNSK vs. Kampuchea Democratica (`CAM` · Pre-Caduta Phnom Penh 7 Gen 1979)',
+    builder: 'Offensiva PAVN & FUNSK (25–31 Dic 1978) — Kratié Presa 30 Dic, Phnom Penh Ancora `CAM`',
+    description:
+      'Tra il 25 e il 31 dicembre 1978 le colonne meccanizzate vietnamite sfondano nel nord-est e nel Becco di Pappagallo occupando Ratanakiri (`KH16`), Mondulkiri (`KH11`), Stung Treng (`KH19`), Kratié (`KH10`, 30 dic), Svay Rieng (`KH20`) e Tboung Khmum (`KH25`) lungo il Mekong, a una settimana dalla caduta di Phnom Penh (7 gen 1979).',
+    type: 'field',
+    color: '#dc2626',
+    coordinates: [
+      [105.97, 13.52], // Stung Treng / Mekong (KH19)
+      [106.02, 12.49], // Kratié (KH10 - espugnata 30 dic 1978)
+      [105.66, 11.91], // Tboung Khmum / Chup verso Kampong Cham (KH25)
+      [105.80, 11.08], // Svay Rieng / Becco di Pappagallo (KH20)
+    ],
+    keyForts: [
+      { name: 'Kratié (Caduta al PAVN il 30 Dic 1978 · KH10)', coords: [106.02, 12.49], desc: 'Capoluogo sul Mekong espugnato dalle divisioni vietnamite alla vigilia della spinta finale su Kampong Cham.' },
+    ],
+    activeSteps: [55],
+  },
+  {
+    id: 'lebanon_litani_unifil_sla_security_belt_1978',
+    name: 'Libano Meridionale: Fascia di Sicurezza SLA (Saad Haddad) & Linea UNIFIL (Post-Op. Litani 1978)',
+    nation: 'Fascia di Confine SLA Filo-Israeliana / Caschi Blu ONU UNIFIL (Ris. 425) a Sud del Litani (`LBJA`/`LBNA` -> `LEB`)',
+    builder: 'Operazione Litani (14 Mar – 13 Giu 1978) · UNIFIL (19 Mar) & Enclave SLA di Marjeyoun/Bint Jbeil',
+    description:
+      'Al termine dell’Operazione Litani (13 giugno 1978), Israele cede la fascia confinaria meridionale larga 5–10 km alla milizia SLA di Saad Haddad, separata dalle basi OLP (Tiro) e dalla FAD siriana a nord del Litani mediante la zona d’interposizione ONU UNIFIL.',
+    type: 'field',
+    color: '#38bdf8',
+    coordinates: [
+      [35.13, 33.10], // Ras al-Naqoura (Costa Sud Libano)
+      [35.43, 33.12], // Bint Jbeil
+      [35.59, 33.36], // Marjeyoun / Castello di Beaufort (Litani)
+      [35.69, 33.39], // Settore Hasbaya / Monte Hermon
+    ],
+    keyForts: [
+      { name: 'Marjeyoun / Fascia SLA & HQ UNIFIL Naqoura (1978)', coords: [35.59, 33.36], desc: 'Asse tra la zona di interposizione UNIFIL e il settore meridionale controllato dalla milizia SLA di Saad Haddad.' },
+    ],
+    activeSteps: [55],
   },
 ];
 

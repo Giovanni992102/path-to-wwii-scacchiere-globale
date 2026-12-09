@@ -658,6 +658,9 @@ for (const item of new Set(Object.values(AOF_PROVINCES_META))) {
       : origFac(s);
   const histBase = item.historicalName || item.historicalToponym || item.name;
   item.getHistoricalName = (s: number) => {
+    if (s >= 55 && item.id === 'AOF_MR') {
+      return 'Repubblica Islamica di Mauritania (Golpe Col. Ould Salek 10 Lug · Tregua Polisario 12 Lug 1978)';
+    }
     if (s >= 51 && item.id === 'AOF_NER') {
       return 'Repubblica del Niger (Golpe Militare Ten. Col. Seyni Kountché · 15 Aprile 1974)';
     }
@@ -696,6 +699,9 @@ for (const item of new Set(Object.values(AOF_PROVINCES_META))) {
       : origHist(s);
   };
   item.getAdminTitle = (s: number) => {
+    if (s >= 55 && item.id === 'AOF_MR') {
+      return 'République Islamique de Mauritanie — CMRN Col. Mustafa Ould Salek (Golpe 10 Lug 1978 · Nouakchott)';
+    }
     if (s >= 51 && item.id === 'AOF_NER') {
       return 'République du Niger — Conseil Militaire Suprême (Ten. Col. Seyni Kountché · 15 Apr 1974)';
     }
@@ -734,6 +740,9 @@ for (const item of new Set(Object.values(AOF_PROVINCES_META))) {
       : origAdmin(s);
   };
   item.getNote = (s: number) => {
+    if (s >= 55 && item.id === 'AOF_MR') {
+      return "10 Luglio – 31 Dicembre 1978 (Repubblica Islamica di Mauritania — Golpe Ould Salek & Tregua Polisario): logorato dal conflitto nel Sahara Occidentale, il Presidente Moktar Ould Daddah viene deposto il 10 luglio 1978 da un golpe militare incruento guidato dal col. Mustafa Ould Salek (seguito il 12 luglio dalla tregua unilaterale del Fronte Polisario verso la sola Mauritania).";
+    }
     if (s >= 51 && item.id === 'AOF_NER') {
       return "15 Aprile – 31 Dicembre 1974 (Repubblica del Niger — Golpe di Seyni Kountché): il 15 aprile 1974 il Ten. Col. Seyni Kountché depone con un colpo di Stato militare il Presidente Hamani Diori (al potere dal 1960) durante la gravissima siccità del Sahel, instaurando il Consiglio Militare Supremo a Niamey.";
     }

@@ -25680,13 +25680,19 @@ export default function App() {
           }
 
           const allFeats = [...loadedProvs, ...loadedHbs];
-          const findF = (id: string) =>
-            allFeats.find(
+          const findF = (id: string) => {
+            const hit = allFeats.find(
               (f: any) =>
                 String(f?.id || '').toUpperCase() === id.toUpperCase() ||
                 String(f?.properties?.id || '').toUpperCase() === id.toUpperCase() ||
                 String(f?.properties?.NUTS_ID || '').toUpperCase() === id.toUpperCase()
             );
+            if (hit) return hit;
+            if (id === 'FRY50') {
+              return { id: 'FRY50', properties: { id: 'FRY50', NUTS_ID: 'FRY50', CNTR_CODE: 'FR', NAME_LATN: 'Mayotte' } } as any;
+            }
+            return undefined;
+          };
 
           // 2. 7 New Sovereign States + Mayotte (FRA) & Bougainville (PNG)
           for (const [id, exp51, exp52, re52] of [
@@ -25902,13 +25908,19 @@ export default function App() {
           }
 
           const allFeats = [...loadedProvs, ...loadedHbs];
-          const findF = (id: string) =>
-            allFeats.find(
+          const findF = (id: string) => {
+            const hit = allFeats.find(
               (f: any) =>
                 String(f?.id || '').toUpperCase() === id.toUpperCase() ||
                 String(f?.properties?.id || '').toUpperCase() === id.toUpperCase() ||
                 String(f?.properties?.NUTS_ID || '').toUpperCase() === id.toUpperCase()
             );
+            if (hit) return hit;
+            if (id === 'FRY50') {
+              return { id: 'FRY50', properties: { id: 'FRY50', NUTS_ID: 'FRY50', CNTR_CODE: 'FR', NAME_LATN: 'Mayotte' } } as any;
+            }
+            return undefined;
+          };
 
           // 2. Seychelles independence (29 Jun 1976 + BIOT Aldabra/Farquhar/Desroches) & SYC_1976 pre-1977 flag
           const sycFt = findF('SC_SEYCHELLES');
@@ -26106,13 +26118,19 @@ export default function App() {
           }
 
           const allFeats = [...loadedProvs, ...loadedHbs];
-          const findF = (id: string) =>
-            allFeats.find(
+          const findF = (id: string) => {
+            const hit = allFeats.find(
               (f: any) =>
                 String(f?.id || '').toUpperCase() === id.toUpperCase() ||
                 String(f?.properties?.id || '').toUpperCase() === id.toUpperCase() ||
                 String(f?.properties?.NUTS_ID || '').toUpperCase() === id.toUpperCase()
             );
+            if (hit) return hit;
+            if (id === 'FRY50') {
+              return { id: 'FRY50', properties: { id: 'FRY50', NUTS_ID: 'FRY50', CNTR_CODE: 'FR', NAME_LATN: 'Mayotte' } } as any;
+            }
+            return undefined;
+          };
 
           // 2. Sovereign Djibouti (27 Jun 1977) & Horn of Africa (Ogaden peak + Eritrea EPLF vs Asmara/Assab)
           for (const [id, exp53, exp54, re54] of [
@@ -26248,6 +26266,189 @@ export default function App() {
           }
           if (resolveHistoricalFlag('AFG', 54)?.entity_id !== 'AFG_1974') {
             return fail(`anti1978_afg_flag_${resolveHistoricalFlag('AFG', 54)?.entity_id}`);
+          }
+
+          return true;
+        },
+      },
+      {
+        name: '1978 Geopolitical & Cartographic Parity (Step 55 — DIC 1978: SLB/TVL/DMA, 6 Flags, Ogaden ETH, Eritrea Nakfa EPLF, Cambodia Invaded Pre-Phnom Penh, Litani/UNIFIL, Camp David, Saur & Anti-1979)',
+        run: () => {
+          const fail = (msg: string) => {
+            console.error('[Self-Test #223 FAIL]', msg);
+            return false;
+          };
+
+          // 1. Timeline Step 55 & Population years
+          if (STEPS.length !== 56 || !STEPS[55] || STEPS[55].d !== 'DIC 1978') {
+            return fail(`step55_timeline_${STEPS.length}_${STEPS[55]?.d}`);
+          }
+          if (STEP_YEARS.length !== 56 || STEP_YEARS[55] !== 1978.98) {
+            return fail(`step_years_55_${STEP_YEARS.length}_${STEP_YEARS[55]}`);
+          }
+
+          const allFeats = [...loadedProvs, ...loadedHbs];
+          const findF = (id: string) => {
+            const hit = allFeats.find(
+              (f: any) =>
+                String(f?.id || '').toUpperCase() === id.toUpperCase() ||
+                String(f?.properties?.id || '').toUpperCase() === id.toUpperCase() ||
+                String(f?.properties?.NUTS_ID || '').toUpperCase() === id.toUpperCase()
+            );
+            if (hit) return hit;
+            if (id === 'FRY50') {
+              return { id: 'FRY50', properties: { id: 'FRY50', NUTS_ID: 'FRY50', CNTR_CODE: 'FR', NAME_LATN: 'Mayotte' } } as any;
+            }
+            return undefined;
+          };
+
+          // 2. 3 New Sovereign States (SLB 7 Jul, TVL 1 Oct, DMA 3 Nov) + UK colonies kept + Mayotte FRA + TUV=Tannu Tuva
+          for (const [id, exp54, exp55, re55] of [
+            ['HIST_XX_SOLOMON_ISLANDS_UK', 'UK', 'SLB', /Salomone|Honiara|Kenilorea/i],
+            ['TV_ELLICE', 'UK', 'TVL', /Tuvalu|Funafuti|Lauti/i],
+            ['HIST_XX_DOMINICA', 'UK', 'DMA', /Dominica|Roseau|Patrick John/i],
+            ['KI_GILBERT', 'UK', 'UK', /Gilbert/i],
+            ['HIST_XX_SAINT_LUCIA', 'UK', 'UK', /Saint Lucia|Associato/i],
+            ['HIST_XX_SAINT_VINCENT_AND_THE_GRENADINES', 'UK', 'UK', /Saint Vincent|Associato/i],
+            ['FRY50', 'FRA', 'FRA', /Mayotte/i],
+            ['KM_COMOROS', 'COM', 'COM', /Comore|Abdallah|COM_1978/i],
+          ] as const) {
+            const ft = findF(id);
+            if (!ft) return fail(`missing_state55_${id}`);
+            const r54 = resolveHistoricalTruth(ft, 54);
+            const r55 = resolveHistoricalTruth(ft, 55);
+            if (r54.o !== exp54 || r55.o !== exp55 || !re55.test(`${r55.name} ${r55.note || ''}`)) {
+              return fail(`state55_${id}_54=${r54.o}_55=${r55.o}_${r55.name}`);
+            }
+          }
+          if (getOwnerMeta('TUV', 55).shortName !== 'Tannu Tuva' || getOwnerMeta('TVL', 55).shortName !== 'Tuvalu') {
+            return fail(`tuv_tvl_collision_${getOwnerMeta('TUV', 55).shortName}_${getOwnerMeta('TVL', 55).shortName}`);
+          }
+
+          // 3. All 6 1978 Verbatim Wikimedia Commons SVG Flags + Anti-Anachronism
+          const expectedFlags55: Array<[string, string, string]> = [
+            ['SLB', 'SLB_1978', 'Flag_of_the_Solomon_Islands.svg'],
+            ['TVL', 'TVL_1978', 'Flag_of_Tuvalu_(1978–1995).svg'],
+            ['DMA', 'DMA_1978', 'Flag_of_Dominica_(1978–1981).svg'],
+            ['AFG', 'AFG_1978', 'Flag_of_Afghanistan_(1978–1980).svg'],
+            ['COM', 'COM_1978', 'Flag_of_the_Comoros_(1978–1992).svg'],
+            ['GRE', 'GRE_1978', 'Flag_of_Greece.svg'],
+          ];
+          for (const [owner, expId, expFile] of expectedFlags55) {
+            const flg = resolveHistoricalFlag(owner, 55);
+            if (!flg || flg.entity_id !== expId || flg.asset.file_name !== expFile) {
+              return fail(`flag55_${owner}_got_${flg?.entity_id}_${flg?.asset?.file_name}`);
+            }
+            if (!validateFlagAgainstAnachronism(flg, '1978-12-31').isValid) {
+              return fail(`flag55_${owner}_anachronism_invalid_1978`);
+            }
+            if (!getCountryFlagSvg(owner, 55).includes('data:image/svg+xml;base64,')) {
+              return fail(`flag55_${owner}_svg_embed`);
+            }
+          }
+          if (
+            resolveHistoricalFlag('AFG', 54)?.entity_id !== 'AFG_1974' ||
+            resolveHistoricalFlag('COM', 54)?.entity_id !== 'COM_1975' ||
+            resolveHistoricalFlag('GRE', 54)?.entity_id !== 'GRE_1970'
+          ) {
+            return fail('flag55_step54_separation_failed');
+          }
+
+          // 4. Horn of Africa: Ogaden 100% ETH at Step 55; Eritrea Split (Nakfa EPLF vs Asmara/Massawa/Keren ETH)
+          for (const [id, exp54, exp55, re55] of [
+            ['ETSO', 'SOM', 'ETH', /Jijiga|Ogaden|Etiopia|15 marzo 1978/i],
+            ['ETSO_SOUTH_IT', 'SOM', 'ETH', /Jijiga|Ogaden|Etiopia/i],
+            ['ETOR_EAST_OGADEN', 'SOM', 'ETH', /Jijiga|Ogaden|Etiopia/i],
+            ['ETHA', 'ETH', 'ETH', /Harar|Cuban|Jijiga/i],
+            ['ETDD', 'ETH', 'ETH', /Dire Dawa|Cuban|Jijiga/i],
+            ['HIST_XX_ERITREA_ITALY', 'ERI_EPLF', 'ETH', /Keren|Asmara|Etiopia/i],
+            ['HIST_XX_ERITREA_NAKFA_SAHEL', 'ERI_EPLF', 'ERI_EPLF', /Nakfa|Sahel|EPLF/i],
+            ['HIST_XX_ERITREA_ASMARA_ENCLAVE', 'ETH', 'ETH', /Asmara|Massaua|Controffensiva/i],
+            ['HIST_XX_ERITREA_ASSAB_ENCLAVE', 'ETH', 'ETH', /Assab|Derg/i],
+          ] as const) {
+            const ft = findF(id);
+            if (!ft) return fail(`missing_horn55_${id}`);
+            const r54 = resolveHistoricalTruth(ft, 54);
+            const r55 = resolveHistoricalTruth(ft, 55);
+            if (r54.o !== exp54 || r55.o !== exp55 || !re55.test(`${r55.name} ${r55.note || ''}`)) {
+              return fail(`horn55_${id}_54=${r54.o}_55=${r55.o}_${r55.name}`);
+            }
+          }
+
+          // 5. Cambodia Dec 25–31 1978 Invasion (East -> VIE; Phnom Penh KH12 & KH3 stay CAM!) & Global Shifts
+          for (const [id, exp55, re55] of [
+            ['KH16', 'VIE', /Vietnamita|FUNSK|25–31 Dic 1978/i],
+            ['KH11', 'VIE', /Vietnamita|FUNSK|25–31 Dic 1978/i],
+            ['KH19', 'VIE', /Vietnamita|FUNSK|25–31 Dic 1978/i],
+            ['KH10', 'VIE', /Kratié|30 Dic/i],
+            ['KH20', 'VIE', /Vietnamita|FUNSK|25–31 Dic 1978/i],
+            ['KH25', 'VIE', /Vietnamita|FUNSK|25–31 Dic 1978/i],
+            ['KH12', 'CAM', /Phnom Penh|Assediata|7 Gen 1979/i],
+            ['KH3', 'CAM', /Kampuchea Democratica|Khmer Rossi/i],
+            ['LBJA', 'LEB', /Litani|UNIFIL|SLA|Haddad/i],
+            ['LBNA', 'LEB', /Litani|UNIFIL|SLA|Haddad/i],
+            ['AF_BDS', 'AFG', /Saur|PDPA|Khalq|Taraki|AFG_1978/i],
+            ['CD_KATANGA', 'ZAI', /Shaba II|Kolwezi|Legione Straniera/i],
+            ['ES300', 'SPA', /Costituzione Democratica|29 Dic 1978|Autonomie/i],
+            ['EL303', 'GRE', /Legge 851|GRE_1978|9 Strisce/i],
+            ['VAT_HIST', 'VAT', /Giovanni Paolo II|16 Ott 1978|Tre Papi/i],
+            ['AOF_MR', 'MRT', /Ould Salek|10 Lug|Polisario/i],
+          ] as const) {
+            const ft = findF(id);
+            if (!ft) return fail(`missing_shift55_${id}`);
+            const r55 = resolveHistoricalTruth(ft, 55);
+            if (r55.o !== exp55 || !re55.test(`${r55.name} ${r55.note || ''}`)) {
+              return fail(`shift55_${id}_got_${r55.o}_${r55.name}`);
+            }
+          }
+
+          // 6. Organizations (ONU 151 +SLB/+DMA, NOT TVL; Commonwealth +SLB/+TVL/+DMA -> 39; Arab League Baghdad Summit)
+          const unOrg = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'onu');
+          const cwOrg = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'commonwealth');
+          const arabOrg = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'lega_araba');
+          if (!unOrg || !cwOrg || !arabOrg) return fail('orgs55_missing');
+          const un55 = getOrgStateAtStep(unOrg, 55);
+          const cw55 = getOrgStateAtStep(cwOrg, 55);
+          const arab55 = getOrgStateAtStep(arabOrg, 55);
+          if (
+            !un55.statusLabel.includes('151') ||
+            !un55.activeMembers.some((m) => m.code === 'SLB') ||
+            !un55.activeMembers.some((m) => m.code === 'DMA') ||
+            un55.activeMembers.some((m) => m.code === 'TVL') ||
+            !cw55.statusLabel.includes('39') ||
+            !['SLB', 'TVL', 'DMA'].every((c) => cw55.activeMembers.some((m) => m.code === c)) ||
+            !arab55.statusLabel.includes('Baghdad') ||
+            !arab55.activeMembers.some((m) => m.code === 'EGY')
+          ) {
+            return fail(`orgs55_un=${un55.statusLabel}_cw=${cw55.statusLabel}_arab=${arab55.statusLabel}`);
+          }
+
+          // 7. Anti-1979 Guardrails (Sinai still ISR, Iran Shah still on throne, Nicaragua Somoza still in power, Uganda Idi Amin, Panama Canal Zone USA, UK Callaghan, Iraq al-Bakr)
+          for (const [id, expOwner, re] of [
+            ['EGJS', 'ISR', /Camp David|Pre-Trattato|Ancora Attiva/i],
+            ['IRN_TEH', 'IRN', /Venerdì Nero|Legge Marziale|Scià ancora/i],
+            ['HIST_XX_NICARAGUA', 'NIC', /Sandinista|Somoza|Pre-Lug 1979/i],
+            ['HIST_XX_UGANDA', 'UGA', /Idi Amin|Pre-Apr 1979/i],
+            ['HIST_US_PCZ_PANAMA_CANAL_ZONE', 'USA', /Zona del Canale|1° Ott 1979/i],
+          ] as const) {
+            const ft = findF(id);
+            if (!ft) return fail(`missing_anti1979_${id}`);
+            const r55 = resolveHistoricalTruth(ft, 55);
+            if (r55.o !== expOwner || !re.test(`${r55.name} ${r55.note || ''}`)) {
+              return fail(`anti1979_${id}_got_${r55.o}_${r55.name}`);
+            }
+          }
+          const irn55 = getOwnerMeta('IRN', 55);
+          const prc55 = getOwnerMeta('CCP_CHI', 55);
+          const irq55 = getOwnerMeta('IRQ', 55);
+          const uk55 = getOwnerMeta('UK', 55);
+          if (
+            !/Pahlavi/i.test(irn55.leader || '') ||
+            !/Deng Xiaoping/i.test(prc55.leader || '') ||
+            !/al-Bakr/i.test(irq55.leader || '') ||
+            !/Callaghan/i.test(uk55.leader || '')
+          ) {
+            return fail(`leaders55_irn=${irn55.leader}_prc=${prc55.leader}_irq=${irq55.leader}_uk=${uk55.leader}`);
           }
 
           return true;

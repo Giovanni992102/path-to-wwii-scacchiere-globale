@@ -264,6 +264,13 @@ export function resolveItalyPostwarStep(
   s: number
 ): ItalyPostwarResolved {
   const effectiveTitle = getItalyCanonicalPostwarTitle(canonId, baseTitle, s);
+  if (s >= 55) {
+    return {
+      name: `${effectiveTitle} (Repubblica Italiana — Presidenza Sandro Pertini · 8 Lug 1978)`,
+      note: `16 Marzo – 8 Luglio / 31 Dicembre 1978 (${effectiveTitle} — Repubblica Italiana): anno drammatico del sequestro e dell'uccisione di Aldo Moro da parte delle Brigate Rosse (16 marzo – 9 maggio 1978). Dopo le dimissioni di Giovanni Leone (15 giugno), l'8 luglio 1978 il socialista e partigiano Sandro Pertini viene eletto Presidente della Repubblica Italiana.`,
+      adminEntity: `Repubblica Italiana — Presidente Sandro Pertini (8 Lug 1978+) · Prefettura di ${effectiveTitle}`,
+    };
+  }
   const provPost47 = profile?.post45_47 || `Ricostruzione democratica in ${effectiveTitle}.`;
 
   // Admin entity e suffisso storico evolutivo

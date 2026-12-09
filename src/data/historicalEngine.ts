@@ -1243,6 +1243,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     (step >= 54 &&
       (cleanId === 'HIST_XX_FRENCH_SOMALILAND' ||
         cleanId === 'HIST_XX_ERITREA_ITALY' ||
+        cleanId === 'HIST_XX_ERITREA_NAKFA_SAHEL' ||
         cleanId === 'HIST_XX_ERITREA_ASMARA_ENCLAVE' ||
         cleanId === 'HIST_XX_ERITREA_ASSAB_ENCLAVE' ||
         cleanId === 'HIST_XX_ITALIAN_SOMALILAND' ||
@@ -1255,10 +1256,23 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         cleanId === 'AEF_CF' ||
         cleanId === 'SAF' ||
         cleanId === 'CD_KATANGA' ||
+        cleanId === 'TV_ELLICE' ||
+        cleanId === 'HIST_XX_DOMINICA' ||
+        cleanId === 'KM_COMOROS' ||
+        cleanId === 'HIST_XX_NICARAGUA' ||
+        cleanId === 'HIST_XX_UGANDA' ||
+        cleanId === 'HIST_XX_RIO_DE_ORO' ||
+        cleanId === 'HB_YEMEN' ||
+        cleanId === 'HB_ADEN' ||
+        cleanId.startsWith('HIST_XX_SOLOMON_ISLANDS') ||
         cleanId.startsWith('ET') ||
+        cleanId.startsWith('IRN_') ||
+        cleanId.startsWith('LB') ||
+        cleanId.startsWith('YE') ||
+        cleanId.startsWith('GR') ||
+        cleanId.startsWith('ES') ||
         cleanId.startsWith('LY') ||
         cleanId.startsWith('EG') ||
-        cleanId.startsWith('ES') ||
         cleanId.startsWith('IN') ||
         cleanId.startsWith('PK') ||
         cleanId.startsWith('AF') ||
@@ -1273,10 +1287,14 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         cleanId.startsWith('VA') ||
         p.CNTR_CODE === 'ET' ||
         p.CNTR_CODE === 'ER' ||
+        p.CNTR_CODE === 'IR' ||
+        p.CNTR_CODE === 'IRN' ||
+        p.CNTR_CODE === 'GR' ||
+        p.CNTR_CODE === 'GRE' ||
+        p.CNTR_CODE === 'ES' ||
         p.CNTR_CODE === 'DJ' ||
         p.CNTR_CODE === 'LY' ||
         p.CNTR_CODE === 'EG' ||
-        p.CNTR_CODE === 'ES' ||
         p.CNTR_CODE === 'IN' ||
         p.CNTR_CODE === 'PK' ||
         p.CNTR_CODE === 'AF' ||

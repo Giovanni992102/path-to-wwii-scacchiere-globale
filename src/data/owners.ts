@@ -3498,13 +3498,59 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     id: 'ERI_EPLF',
     c: '#d97706',
     f: 'Neutrale',
-    l: () => 'Eritrea Liberata — Fronti Indipendentisti EPLF / ELF (~85–90% del Territorio al 31 Dic 1977 · Assedio di Asmara & Massaua)',
+    l: (step?: number) =>
+      step !== undefined && step >= 55
+        ? 'Eritrea Liberata — Roccaforte EPLF del Sahel settentrionale (Nakfa · post-controffensiva etiope 1978)'
+        : 'Eritrea Liberata — Fronti Indipendentisti EPLF / ELF (~85–90% del Territorio al 31 Dic 1977 · Assedio di Asmara & Massaua)',
     shortName: 'Eritrea (EPLF/ELF)',
-    leader: 'Ramadan Mohammed Nur & Isaias Afwerki (EPLF) · Ahmed Nasser (ELF) · Zona di Nakfa / Keren',
-    capital: 'Nakfa / Keren (Basi Liberate)',
+    leader: 'Ramadan Mohammed Nur & Isaias Afwerki (EPLF) · Ahmed Nasser (ELF) · Roccaforte di Nakfa',
+    capital: 'Nakfa (Sahel)',
     tier: 'autonomous',
     overlordCode: null,
     aliases: ['ERI_EPLF', 'EPLF', 'ELF', 'ERITREA_EPLF', 'ERITREA_REBELS'],
+    isSubject: false,
+  },
+
+  // ==========================================
+  // NUOVI STATI DEL 1978 (SLB, TVL, DMA)
+  // ==========================================
+  SLB: {
+    id: 'SLB',
+    c: '#0284c7',
+    f: 'Alleati',
+    l: () => 'Isole Salomone (Indipendenza Sovrana dal Regno Unito — 7 Luglio 1978 · Reame del Commonwealth)',
+    shortName: 'Isole Salomone',
+    leader: 'Regina Elisabetta II · Gov. Gen. Baddeley Devesi · PM Peter Kenilorea (Honiara · Indipendenza 7 Lug 1978)',
+    capital: 'Honiara',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['SB', 'SLB', 'SOLOMON_ISLANDS', 'ISOLE_SALOMONE', '090'],
+    isSubject: false,
+  },
+  TVL: {
+    id: 'TVL',
+    c: '#38bdf8',
+    f: 'Alleati',
+    l: () => 'Tuvalu (Indipendenza Sovrana dal Regno Unito — 1° Ottobre 1978 · ex Isole Ellice · Reame del Commonwealth)',
+    shortName: 'Tuvalu',
+    leader: 'Regina Elisabetta II · Gov. Gen. Sir Fiatau Penitala Teo · PM Toaripi Lauti (Funafuti · Indipendenza 1° Ott 1978)',
+    capital: 'Funafuti',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['TV', 'TVL', 'TUVALU', '798'],
+    isSubject: false,
+  },
+  DMA: {
+    id: 'DMA',
+    c: '#15803d',
+    f: 'Neutrale',
+    l: () => 'Commonwealth di Dominica (Repubblica Sovrana indipendente dal Regno Unito — 3 Novembre 1978)',
+    shortName: 'Dominica',
+    leader: 'Presidente ad interim Sir Louis Cools-Lartigue · PM Patrick John (Roseau · Indipendenza 3 Nov 1978)',
+    capital: 'Roseau',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['DM', 'DMA', 'DOMINICA', 'COMMONWEALTH_OF_DOMINICA', '212'],
     isSubject: false,
   },
 
@@ -4071,6 +4117,17 @@ export const OWNER_ALIASES: Record<string, string> = {
   ELF: 'ERI_EPLF',
   ERITREA_EPLF: 'ERI_EPLF',
   ERITREA_REBELS: 'ERI_EPLF',
+  SLB: 'SLB',
+  SB: 'SLB',
+  SOLOMON_ISLANDS: 'SLB',
+  ISOLE_SALOMONE: 'SLB',
+  TVL: 'TVL',
+  TV: 'TVL',
+  TUVALU: 'TVL',
+  DMA: 'DMA',
+  DM: 'DMA',
+  DOMINICA: 'DMA',
+  COMMONWEALTH_OF_DOMINICA: 'DMA',
 };
 
 /**

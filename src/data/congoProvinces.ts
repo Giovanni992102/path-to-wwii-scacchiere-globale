@@ -115,6 +115,17 @@ export function resolveCongoProvince(
 
   const belFaction: 'Neutrale' | 'Alleati' = step >= 6 ? 'Alleati' : 'Neutrale';
 
+  // --- STEP 55: DIC 1978 (Invasione di Shaba II & Battaglia di Kolwezi 11–20 Mag 1978 · Intervento Francia & Belgio · 100% Zaire) ---
+  if (step >= 55 && pid === 'CD_KATANGA') {
+    return {
+      owner: 'ZAI',
+      faction: 'Alleati',
+      name: 'Provincia dello Shaba (Kolwezi Riconquistata · Crisi di Shaba II Mag–Giu 1978 · Zaire)',
+      adminTitle: 'République du Zaïre — Pres. Mobutu Sese Seko (Shaba II Respinta 20 Mag 1978 · Supporto Francia, Belgio & Forza Interafricana)',
+      note: "11 Maggio – Giugno / 31 Dicembre 1978 (Shaba II & Battaglia di Kolwezi): l'11 maggio 1978 i ribelli katanghesi del FNLC occupano Kolwezi; il 19–20 maggio paracadutisti della Legione Straniera francese e truppe belghe riconquistano la città respingendo gli invasori oltre confine. Al 31 dicembre 1978 lo Zaire, affiancato dalla Forza Interafricana a guida marocchina, controlla al 100% tutto lo Shaba.",
+    };
+  }
+
   // --- STEP 54: DIC 1977 (Crisi di Shaba I nello Shaba/Katanga, Mar–Mag 1977 · Controffensiva Zaire + Marocco/Francia) ---
   if (step >= 54 && pid === 'CD_KATANGA') {
     return {

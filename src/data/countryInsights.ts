@@ -388,7 +388,31 @@ const AUTONOMOUS_DISPLAY_ALIASES: Record<string, { sovereign: string; title: str
   },
   EPLF_1977: {
     sovereign: 'ERI_EPLF',
-    title: 'Fronti Indipendentisti Eritrei (EPLF / ELF) — Controllo dell’Eritrea al 1977',
+    title: 'Fronti Indipendentisti Eritrei (EPLF / ELF) — Controllo dell’Eritrea al 1977–1978',
+  },
+  SLB_1978: {
+    sovereign: 'SLB',
+    title: 'Isole Salomone — Bandiera Sovrana Nazionale (Indipendenza 7 Luglio 1978+)',
+  },
+  TVL_1978: {
+    sovereign: 'TVL',
+    title: 'Tuvalu — Blue Ensign Azzurro Cielo a Nove Stelle (1° Ottobre 1978 – 1995)',
+  },
+  DMA_1978: {
+    sovereign: 'DMA',
+    title: 'Commonwealth di Dominica — Croce Giallo-Bianco-Nera e Pappagallo Sisserou (3 Nov 1978 – 1981)',
+  },
+  AFG_1978: {
+    sovereign: 'AFG',
+    title: 'Repubblica Democratica dell’Afghanistan — Bandiera Rossa del Regime Khalq (19 Ott 1978 – 1980)',
+  },
+  COM_1978: {
+    sovereign: 'COM',
+    title: 'Repubblica Federale Islamica delle Comore — Bandiera Verde con Mezzaluna e 4 Stelle (1° Ott 1978 – 1992)',
+  },
+  GRE_1978: {
+    sovereign: 'GRE',
+    title: 'Repubblica Ellenica — Unica Bandiera Nazionale a 9 Strisce (Legge 851 · 22 Dicembre 1978+)',
   },
   GRD_1974: {
     sovereign: 'GRD',
@@ -687,6 +711,8 @@ export function deriveStateFormSummary(
       : 'Repubblica Costituzionale / Parlamentare';
   } else if (official.includes('impero')) {
     regimeType = 'Impero / Monarchia Imperiale';
+  } else if (official.includes('jamahiriya')) {
+    regimeType = 'Jamahiriya Socialista (Democrazia Diretta dei Comitati)';
   } else if (official.includes('regno') || official.includes('granducato') || official.includes('principato') || official.includes('re ')) {
     regimeType = official.includes('zarato') || official.includes('scià') || official.includes('sultano')
       ? 'Monarchia / Corona Regnante'

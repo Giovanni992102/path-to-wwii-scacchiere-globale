@@ -2475,6 +2475,15 @@ export function resolveChinaProvince(
         case 'CHN_MACAU':
           return makeResult('POR', 'Macau Português (Província Ultramarina)', "31 Dicembre 1958: Provincia d'oltremare portoghese sulla costa del Guangdong.", 'Neutrale', 'República Portuguesa — Macau');
         default:
+          if (s >= 55) {
+            return makeResult(
+              'CCP_CHI',
+              `${histName} (100% RPC — III Plenum PCC & «Riforma e Apertura» di Deng Xiaoping, Dic 1978)`,
+              `${histName} · 18–22 Dicembre – 31 Dicembre 1978 (Repubblica Popolare Cinese): al III Plenum dell'XI Comitato Centrale del PCC (18–22 dicembre 1978) Deng Xiaoping afferma la propria leadership politica avviando la svolta storica di «Riforma e Apertura» (Gaige Kaifang). Al 31 dicembre 1978 gli Stati Uniti riconoscono ancora formalmente Taipei (il passaggio diplomatico a Pechino entrerà in vigore il 1° gennaio 1979; nessuna guerra sino-vietnamita prima del febbraio 1979).`,
+              'Comintern',
+              `Repubblica Popolare Cinese — Deng Xiaoping (III Plenum Dic 1978 · Riforma e Apertura) — ${histName}`
+            );
+          }
           if (s >= 54) {
             return makeResult(
               'CCP_CHI',
@@ -5774,6 +5783,9 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       !nrm_hb.includes('palestine') &&
       !nrm_hb.includes('sinai') &&
       !nrm_hb.includes('egypt') &&
+      !nrm_hb.includes('eritrea') &&
+      !nrm_hb.includes('sudan') &&
+      !nid.includes('ERITREA') &&
       !nrm_subj.includes('yemen') &&
       !nrm_subj.includes('oman') &&
       !nrm_subj.includes('kuwait') &&
@@ -7398,7 +7410,36 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       return makeResult('ITA', lib.name, lib.note, undefined, lib.adminTitle);
     }
   }
-  if (nrm_hb.includes('eritrea')) {
+  if (nrm_hb.includes('eritrea') || cleanId === 'HIST_XX_ERITREA_NAKFA_SAHEL') {
+    if (s >= 55) {
+      if (cleanId === 'HIST_XX_ERITREA_NAKFA_SAHEL' || nrm_hb.includes('nakfa')) {
+        return makeResult(
+          'ERI_EPLF',
+          "Sahel Settentrionale & Roccaforte di Nakfa — EPLF (Controffensiva Etiope 1978 · EPLF_1977)",
+          "Maggio – 31 Dicembre 1978 (Eritrea Settentrionale — Roccaforte di Nakfa / Sahel): dopo la grande controffensiva etiopica-sovietica che riconquista Asmara, Massaua, Agordat, Barentu e Keren (26–27 novembre 1978), i guerriglieri indipendentisti dell'EPLF attuano una ritirata strategica arroccandosi nella roccaforte fortificata di Nakfa tra le montagne del Sahel settentrionale.",
+          'Neutrale',
+          "Eritrean People's Liberation Front (EPLF) — Roccaforte Montuosa di Nakfa / Sahel (Dic 1978 · EPLF_1977)"
+        );
+      }
+      if (cleanId === 'HIST_XX_ERITREA_ASSAB_ENCLAVE' || nrm_hb.includes('assab')) {
+        return makeResult(
+          'ETH',
+          "Assab (Debubawi Keyih Bahri) — Porto Etiope sul Mar Rosso (Controffensiva 1978 · ETH)",
+          "31 Dicembre 1978 (Eritrea — Porto di Assab): principale sbocco marittimo etiopico sul Mar Rosso consolidato dal Derg di Mengistu Haile Mariam dopo la vittoria nell'Ogaden e l'offensiva del 1978.",
+          'Neutrale',
+          "Etiopia (Derg · Mengistu Haile Mariam) — Porto Strategico di Assab (Dic 1978)"
+        );
+      }
+      return makeResult(
+        'ETH',
+        cleanId === 'HIST_XX_ERITREA_ASMARA_ENCLAVE' || nrm_hb.includes('asmara')
+          ? "Asmara / Maekel & Massaua — Liberate dall'Assedio (Controffensiva Etiope 1978 · ETH)"
+          : "Eritrea — Città & Arterie Principali Riconquistate dall'Etiopia (Keren 26–27 Nov 1978 · ETH)",
+        "Maggio – 31 Dicembre 1978 (Eritrea — Controffensiva Etiopica): conclusa la campagna nell'Ogaden, l'esercito dell'Etiopia rompe gli assedi di Asmara e del porto di Massaua e riconquista Barentu, Agordat, Tessenei, Decamhare e Keren (26–27 novembre 1978). Tutte le città, i porti e le arterie stradali eritree tornano a ETH mentre l'EPLF si attesta a Nakfa nel Sahel settentrionale.",
+        'Neutrale',
+        "Etiopia (Derg · Mengistu Haile Mariam) — Controllo Urbano & Costiero dell'Eritrea (Dic 1978)"
+      );
+    }
     if (s >= 54) {
       if (cleanId === 'HIST_XX_ERITREA_ASMARA_ENCLAVE' || nrm_hb.includes('asmara')) {
         return makeResult(
@@ -7763,6 +7804,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
 
   // Medio Oriente
   if (cleanId === 'HB_YEMEN' || (nrm_hb.includes('yemen') && !nrm_hb.includes('aden') && !nrm_hb.includes('uk'))) {
+    if (s >= 55) {
+      return makeResult(
+        'YAR',
+        "Repubblica Araba dello Yemen — YAR (Presidenza Ten. Col. Ali Abdullah Saleh · 17 Lug 1978)",
+        "24 Giugno / 17 Luglio – 31 Dicembre 1978 (Yemen del Nord): dopo l'assassinio del Presidente Ahmad al-Ghashmi a Sana'a (24 giugno), il 17 luglio 1978 il ten. col. Ali Abdullah Saleh viene eletto Presidente della Repubblica Araba dello Yemen.",
+        'Neutrale',
+        "Al-Jumhūriyya al-ʿArabiyya al-Yamaniyya — Pres. Ali Abdullah Saleh (17 Lug 1978+)"
+      );
+    }
     if (s >= 47) {
       return makeResult(
         'YAR',
@@ -7836,6 +7886,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     );
   }
   if (cleanId === 'HB_ADEN' || nrm_hb.includes('aden') || nrm_hb.includes('yemen (uk)')) {
+    if (s >= 55) {
+      return makeResult(
+        'YMD',
+        'Repubblica Democratica Popolare dello Yemen — PDRY (Svolta Filo-Sovietica Ismail 26 Giu 1978 · Aden)',
+        "26 Giugno – 31 Dicembre 1978 (Yemen del Sud — Aden): il 26 giugno 1978 l'ala marxista filo-sovietica guidata da Abdul Fattah Ismail depone e giustizia il Presidente Salim Rubai Ali, consolidando l'alleanza militare e politica di Aden con Mosca.",
+        'Comintern',
+        "People's Democratic Republic of Yemen (PDRY) — Abdul Fattah Ismail (Aden · 26 Giu 1978)"
+      );
+    }
     if (s >= 44) {
       return makeResult(
         'YMD',
@@ -7882,6 +7941,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     );
   }
   if (nrm_hb.includes('iraq')) {
+    if (s >= 55) {
+      return makeResult(
+        'IRQ',
+        "Al-Jumhūriyyah al-‘Irāqiyyah (Repubblica dell'Iraq — Pres. Ahmed Hassan al-Bakr · Pre-Lug 1979)",
+        "31 Dicembre 1978 (Iraq — Baghdad): al termine del 1978 il Gen. Ahmed Hassan al-Bakr è ancora formalmente Presidente della Repubblica dell'Iraq (Saddam Hussein gli succederà solo il 16 luglio 1979); Baghdad ospita a novembre il Vertice della Lega Araba contro gli Accordi di Camp David.",
+        'Neutrale',
+        "Al-Jumhūriyyah al-'Irāqiyyah — Pres. Gen. Ahmed Hassan al-Bakr (Pre-Saddam Lug 1979 · Dic 1978)"
+      );
+    }
     if (s >= 45) {
       return makeResult(
         'IRQ',
@@ -7996,6 +8064,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     return makeResult('UK', 'Emirate of Transjordan (Amman)', 'League of Nations Mandate');
   }
   if (nrm_hb.includes('palestine')) {
+    if (s >= 55) {
+      return makeResult(
+        'ISR',
+        'Stato di Israele — PM Menachem Begin · Operazione Litani (Mar–Giu) & Accordi di Camp David (17 Set 1978)',
+        "Marzo – Settembre / 31 Dicembre 1978 (Stato di Israele): dopo l'Operazione Litani nel Libano meridionale (14 mar – 13 giu 1978, affidando poi la Fascia di Sicurezza di confine all'SLA di Saad Haddad oltre i caschi blu UNIFIL), il 17 settembre 1978 Menachem Begin e Anwar Sadat firmano gli Accordi di Camp David mediati da Jimmy Carter. Al 31 dicembre 1978 non è ancora scattato il trattato di pace né alcuna nuova evacuazione del Sinai (2/3 Est del Sinai, Gaza, Cisgiordania, Golan e Gerusalemme Est restano sotto controllo IDF).",
+        'Alleati',
+        'Medinat Yisrael — PM Menachem Begin (Camp David 17 Set 1978 · Pre-Trattato di Pace Mar 1979)'
+      );
+    }
     if (s >= 54) {
       return makeResult(
         'ISR',
@@ -8766,6 +8843,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
         }
         if (vicKey === 'VIC_MAD' && s >= 11) {
           const isComoros = nid === 'KM' || nid === 'COM' || nid === 'KM_COMOROS' || nrm_hb.includes('comor');
+          if (s >= 55 && isComoros) {
+            return makeResult(
+              'COM',
+              'Repubblica Federale Islamica delle Comore (Golpe Denard · Ahmed Abdallah · Bandiera Verde COM_1978 · Mayotte FRA)',
+              "13 Maggio / 1° Ottobre – 31 Dicembre 1978 (Comore — Moroni): un golpe guidato da Bob Denard rovescia Ali Soilih (13 maggio) riportando al potere Ahmed Abdallah e trasformando il Paese nella Repubblica Federale Islamica delle Comore con la nuova bandiera verde a mezzaluna e quattro stelle (COM_1978, 1° ottobre). L'isola di Mayotte (FRY50) resta sotto sovranità della Francia.",
+              'Neutrale',
+              'République fédérale islamique des Comores — Pres. Ahmed Abdallah (1° Ott 1978 · COM_1978 · Mayotte FRA)'
+            );
+          }
           if (s >= 52 && isComoros) {
             return makeResult(
               'COM',
@@ -9469,6 +9555,27 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       );
     }
     if (ov.o === 'UK') {
+      if (
+        s >= 55 &&
+        (nid === 'TV_ELLICE' || nrm_hb === 'ellice islands' || (nrm_hb.includes('ellice') && !nrm_hb.includes('gilbert')))
+      ) {
+        return makeResult(
+          'TVL',
+          'Tuvalu (Indipendenza Sovrana — 1° Ottobre 1978 · Ex Isole Ellice · Reame del Commonwealth · Funafuti)',
+          "1° Ottobre – 31 Dicembre 1978 (Tuvalu): separate amministrativamente dalle Isole Gilbert, le ex Isole Ellice ottengono l'indipendenza dal Regno Unito il 1° ottobre 1978 come Reame del Commonwealth con capitale Funafuti, PM Toaripi Lauti e bandiera azzurra a nove stelle (TVL_1978). Le Isole Gilbert (KI_GILBERT) restano colonia britannica fino all'indipendenza di Kiribati nel luglio 1979.",
+          'Alleati',
+          'Tuvalu — Commonwealth Realm · PM Toaripi Lauti (Funafuti · 1° Ott 1978 · TVL_1978)'
+        );
+      }
+      if (s >= 55 && (nrm_hb.includes('solomon') || nrm_hb.includes('salomone') || nid.startsWith('HIST_XX_SOLOMON_ISLANDS'))) {
+        return makeResult(
+          'SLB',
+          'Isole Salomone (Indipendenza Sovrana — 7 Luglio 1978 · Reame del Commonwealth · Honiara)',
+          "7 Luglio – 31 Dicembre 1978 (Isole Salomone): cessa il protettorato britannico e nasce lo Stato sovrano delle Isole Salomone come Reame del Commonwealth con capitale Honiara, Primo Ministro Peter Kenilorea, bandiera sovrana SLB_1978 e ingresso all'ONU il 19 settembre 1978.",
+          'Alleati',
+          'Solomon Islands — Commonwealth Realm · PM Peter Kenilorea (Honiara · Indip. 7 Lug 1978 · SLB_1978)'
+        );
+      }
       const wifIds = new Set([
         'HIST_XX_JAMAICA',
         'HIST_XX_TRINIDAD',
@@ -9631,6 +9738,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
             "30 Novembre – 31 Dicembre 1966 (Barbados Sovrana): cessa la Colonia della Corona britannica (dopo lo scioglimento della WIF nel 1962) e nasce lo Stato sovrano e indipendente di Barbados come Reame del Commonwealth (capitale Bridgetown, Primo Ministro Errol Barrow, Governatore Generale Sir John Stow; bandiera al Tridente Spezzato `BRB_1966`; 122° membro ONU dal 9 dicembre 1966).",
             'Alleati',
             'Barbados — Commonwealth Realm · PM Errol Barrow (Bridgetown · Indipendenza 30 Nov 1966 · BRB_1966)'
+          );
+        }
+        if (s >= 55 && (nid === 'HIST_XX_DOMINICA' || (nrm_hb.includes('dominica') && !nrm_hb.includes('dominican')))) {
+          return makeResult(
+            'DMA',
+            'Commonwealth di Dominica (Repubblica Sovrana — 3 Novembre 1978 · Roseau · DMA_1978)',
+            "3 Novembre – 31 Dicembre 1978 (Commonwealth di Dominica): cessa lo status di Stato Associato del Regno Unito e nasce la repubblica sovrana del Commonwealth di Dominica (primo Stato dei Caraibi anglofoni ad adottare la forma repubblicana all'indipendenza) con capitale Roseau, PM Patrick John, ingresso ONU il 18 dicembre 1978 e bandiera originale 1978–1981 (croce giallo-bianco-nera, DMA_1978). Saint Lucia e Saint Vincent restano ancora britanniche fino al 1979.",
+            'Neutrale',
+            'Commonwealth of Dominica — PM Patrick John (Roseau · Indipendenza 3 Nov 1978 · DMA_1978)'
           );
         }
         if (s >= 44) {
@@ -11275,6 +11391,53 @@ export function resolveLevantMandateProvince(ft: any, s: number): ResolvedTerrit
   if (s >= 35) {
     const rawTitle = props.HISTORICAL_NAME || props.NAME || props.name || (isLeb ? 'Beirut' : 'Damasco');
     if (isLeb) {
+      if (s >= 55) {
+        const isSyrianAdf =
+          pOrig === 'LBBI' ||
+          pNid === 'LBBI' ||
+          pOrig === 'LBBH' ||
+          pNid === 'LBBH' ||
+          pOrig === 'LBAS' ||
+          pNid === 'LBAS' ||
+          pOrig === 'LBAK' ||
+          pNid === 'LBAK' ||
+          pOrig === 'LBJL' ||
+          pNid === 'LBJL' ||
+          pName.includes('beqaa') ||
+          pName.includes('zahle') ||
+          pName.includes('baalbek') ||
+          pName.includes('hermel') ||
+          pName.includes('tripoli') ||
+          pName.includes('akkar') ||
+          pName.includes('monte libano') ||
+          pName.includes('mont-liban');
+        if (isSyrianAdf) {
+          return makeResult(
+            'SYR',
+            `${rawTitle} — Forza Araba di Dissuasione Siriana (FAD · A Nord del Litani, Dic 1978)`,
+            `31 Dicembre 1978 (${rawTitle} — Presidio Siriano FAD): la Siria (FAD) mantiene il controllo militare della Beqaa, Libano Nord, Akkar e gran parte del Monte Libano, arrestandosi lungo la «Linea Rossa» del fiume Litani (oltre i settori UNIFIL e la Fascia di Sicurezza SLA al confine meridionale).`,
+            'Neutrale',
+            `Repubblica Araba Siriana / Forza Araba di Dissuasione (FAD — Dic 1978 · ${rawTitle})`
+          );
+        }
+        const isBeirut = pOrig === 'LBBA' || pNid === 'LBBA' || pName.includes('beirut') || pName.includes('beyrouth');
+        if (isBeirut) {
+          return makeResult(
+            'LEB',
+            `Beirut — Repubblica Libanese (Linea Verde Divisa · Scontri Est–Ovest & FAD Siriana, Dic 1978)`,
+            `1978 (Beirut — Guerra Civile Libanese): proseguono gli aspri scontri tra milizie cristiane (Fronte Libanese / Falangi) a Beirut Est e Siria/FAD & LNM/OLP a Beirut Ovest lungo la Linea Verde.`,
+            'Neutrale',
+            'Repubblica Libanese — Beirut Divisa (Linea Verde · Guerra Civile 1978)'
+          );
+        }
+        return makeResult(
+          'LEB',
+          `${rawTitle} — Libano Meridionale: UNIFIL & Fascia di Sicurezza SLA di Saad Haddad (Post-Operazione Litani 1978)`,
+          `14 Marzo – 31 Dicembre 1978 (${rawTitle} — Operazione Litani, UNIFIL & Fascia di Sicurezza SLA): tra il 14 marzo e il 13 giugno 1978 Israele invade il Libano fino al fiume Litani (esclusa Tiro); il 19 marzo l'ONU istituisce i caschi blu UNIFIL. Al ritiro delle truppe regolari IDF (13 giugno), la striscia di confine larga 5–10 km viene consegnata alla milizia cristiana filo-israeliana dell'Esercito del Libano del Sud (SLA) di Saad Haddad, con l'UNIFIL interposta a nord e OLP/FAD a Tiro e a nord del Litani.`,
+          'Neutrale',
+          `Repubblica Libanese — Sud del Litani: Fascia di Sicurezza SLA (Saad Haddad) & UNIFIL (Post-Op. Litani 1978)`
+        );
+      }
       if (s >= 53) {
         const isSyrianAdf =
           pOrig === 'LBBI' ||
@@ -13627,6 +13790,43 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         .replace(/della Capitale Reale del Cairo/i, 'del Cairo')
         .replace(/\/\s*Base Navale della Royal Navy/i, '')
         .replace(/\s*\((?:Zona|Comando)\s+Militare\s+Britannic[ao]\s+del\s+Canale\)/i, ' (Sponda Ovest Canale di Suez)');
+    if (s >= 55) {
+      const isMatrouh = cleanId === 'EGMT' || (egMeta?.nameLatn || rawName).toLowerCase().includes('matruh');
+      if (isWestOil) {
+        return makeResult(
+          'EGY',
+          `${egDisplayBase || rawName} — Giacimenti Ras Sudr & Abu Rudeis (Egitto · Post-Camp David Set 1978)`,
+          "31 Dicembre 1978 (Sinai Occidentale): i campi petroliferi di Ras Sudr e Abu Rudeis restano sotto amministrazione civile egiziana in base a Sinai II mentre gli Accordi di Camp David (17 settembre 1978) preparano il trattato di pace del marzo 1979.",
+          'Neutrale',
+          `Repubblica Araba d'Egitto — Sinai Occidentale (Post-Camp David 17 Set 1978)`
+        );
+      }
+      if (isSinai) {
+        return makeResult(
+          'ISR',
+          `${egDisplayBase || rawName} — Sinai Orientale (~2/3 Occupazione IDF · Accordi di Camp David 17 Set 1978)`,
+          `${egMeta?.nameLatn || rawName} · 17 Settembre – 31 Dicembre 1978 (Penisola del Sinai — Occupazione IDF Ancora Attiva): gli Accordi di Camp David firmati da Sadat e Begin il 17 settembre 1978 fissano il quadro per il ritiro completo dal Sinai, ma al 31 dicembre 1978 nessuna nuova evacuazione territoriale è ancora avvenuta (il Trattato di Pace sarà firmato il 26 marzo 1979).`,
+          'Alleati',
+          `Penisola del Sinai (~2/3 Orientali — Occupazione IDF Ancora Attiva al 31 Dic 1978 · Pre-Trattato Mar 1979)`
+        );
+      }
+      if (isMatrouh) {
+        return makeResult(
+          'EGY',
+          `${egDisplayBase || rawName} (Repubblica Araba d'Egitto — Confine Libico & Accordi di Camp David 1978)`,
+          "31 Dicembre 1978 (Matrouh — Egitto): frontiera occidentale egiziana presidiata dopo gli accordi di Camp David (17 set 1978).",
+          'Neutrale',
+          `Repubblica Araba d'Egitto — Matrouh (Pres. Anwar al-Sadat · Dic 1978)`
+        );
+      }
+      return makeResult(
+        'EGY',
+        egDisplayBase ? `${egDisplayBase} (Repubblica Araba d'Egitto — Accordi di Camp David 17 Set 1978 · EGY_1972)` : `${egTop.name || rawName} (Repubblica Araba d'Egitto · Dic 1978)`,
+        `${egMeta?.nameLatn || rawName} · 17 Settembre – 31 Dicembre 1978 (Repubblica Araba d'Egitto): con gli Accordi di Camp David mediati da Jimmy Carter, Anwar al-Sadat e Menachem Begin fissano le basi della pace (Premio Nobel per la Pace 1978); al 31 dicembre 1978 l'Egitto mantiene la bandiera EGY_1972 e non è ancora stato sospeso dalla Lega Araba (mar 1979).`,
+        'Neutrale',
+        `Repubblica Araba d'Egitto — Pres. Anwar al-Sadat (Accordi di Camp David 17 Set 1978 · EGY_1972)`
+      );
+    }
     if (s >= 54) {
       const isMatrouh = cleanId === 'EGMT' || (egMeta?.nameLatn || rawName).toLowerCase().includes('matruh');
       if (isWestOil) {
@@ -14151,6 +14351,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
 
     // Caso 1: Porto e Insediamento di Aden (YEAD) - Porto del Raj (1936) vs Colonia della Corona (1937-1947)
     if (cleanId === 'YEAD' || yeMeta?.entityKind === 'ADEN_PORT') {
+      if (s >= 55) {
+        return makeResult(
+          'YMD',
+          'Aden — Capitale PDRY (Svolta Marxista Filo-Sovietica Abdul Fattah Ismail · 26 Giu 1978)',
+          "26 Giugno – 31 Dicembre 1978 (Aden — Repubblica Democratica Popolare dello Yemen): il 26 giugno 1978 l'ala marxista filo-sovietica di Abdul Fattah Ismail depone e giustizia il Presidente Salim Rubai Ali rafforzando l'asse con Mosca (`YMD_1967`).",
+          'Comintern',
+          "People's Democratic Republic of Yemen (PDRY) — Aden · Abdul Fattah Ismail (26 Giu 1978+)"
+        );
+      }
       if (s >= 47) {
         return makeResult(
           'YMD',
@@ -14225,6 +14434,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
 
     // Caso 2: Protettorato di Aden (7 Governatorati — WAP / EAP)
     if (yeMeta?.entityKind === 'ADEN_PROTECTORATE') {
+      if (s >= 55) {
+        return makeResult(
+          'YMD',
+          `${yeMeta?.historicalName || p.HISTORICAL_NAME || rawName} — PDRY (Regime Abdul Fattah Ismail · 26 Giu 1978)`,
+          `${yeMeta?.name || rawName} · 26 Giugno – 31 Dicembre 1978 (Yemen del Sud — PDRY \`YMD\`): dopo la deposizione ed esecuzione di Salim Rubai Ali (26 giugno 1978), Abdul Fattah Ismail guida lo Yemen del Sud rafforzando i legami strategici con l'Unione Sovietica e Cuba.`,
+          'Comintern',
+          `People's Democratic Republic of Yemen (PDRY) — ${yeMeta?.name || rawName} (26 Giu 1978+)`
+        );
+      }
       if (s >= 47) {
         return makeResult(
           'YMD',
@@ -14282,6 +14500,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     }
 
     // Caso 3: Regno Mutawakkilita dello Yemen / Guerra Civile YAR vs Realisti (14 Governatorati)
+    if (s >= 55) {
+      return makeResult(
+        'YAR',
+        `${yeMeta?.historicalName || p.HISTORICAL_NAME || rawName} — Repubblica Araba dello Yemen (Pres. Ali Abdullah Saleh · 17 Lug 1978)`,
+        `${yeMeta?.name || rawName} · 17 Luglio – 31 Dicembre 1978 (Yemen del Nord — YAR): dopo l'assassinio del Presidente Ahmad al-Ghashmi (24 giugno), il ten. col. Ali Abdullah Saleh assume la Presidenza della Repubblica Araba dello Yemen il 17 luglio 1978.`,
+        'Neutrale',
+        `Al-Jumhūriyya al-ʿArabiyya al-Yamaniyya (YAR — Pres. Ali Abdullah Saleh · 17 Lug 1978+)`
+      );
+    }
     if (s >= 47) {
       return makeResult(
         'YAR',
@@ -14432,6 +14659,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     nrm === 'holy see';
 
   if (isVatican) {
+    if (s >= 55) {
+      return makeResult(
+        'VAT',
+        'Stato della Città del Vaticano (Anno dei Tre Papi · Elezione di Papa Giovanni Paolo II, 16 Ott 1978)',
+        "Agosto – 16 Ottobre / 31 Dicembre 1978 (Santa Sede — Stato della Città del Vaticano): nell'«Anno dei Tre Papi», dopo la morte di Paolo VI (6 agosto) e il breve pontificato di 33 giorni di Giovanni Paolo I (26 agosto – 28 settembre 1978), il 16 ottobre 1978 il cardinale polacco Karol Wojtyła è eletto Papa con il nome di Giovanni Paolo II.",
+        'Neutrale',
+        'Stato della Città del Vaticano — Papa Giovanni Paolo II (Eletto 16 Ott 1978)'
+      );
+    }
     if (s >= 54) {
       return makeResult(
         'VAT',
@@ -18036,6 +18272,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         const greOwner = bTop?.owner || 'GRE';
         const greCivilFac: FactionType =
           greOwner === 'GER' ? 'Asse' : greOwner === 'DSE' ? 'Comintern' : 'Alleati';
+        if (s >= 55 && greOwner === 'GRE') {
+          return makeResult(
+            'GRE',
+            `${bTop?.name || `${rawName || 'Ellas'}`} (Terza Repubblica Ellenica — Legge 851 · Bandiera a 9 Strisce 22 Dic 1978)`,
+            `22 – 31 Dicembre 1978 (Terza Repubblica Ellenica): sotto il governo di Konstantinos Karamanlis, la Legge n. 851 del 22 dicembre 1978 ripristina ufficialmente come unica bandiera nazionale le nove strisce bianco-azzurre con croce greca bianca (GRE_1978), abrogando definitivamente l'insegna blu scuro della giunta (GRE_1970).`,
+            'Alleati',
+            'Elliniki Dimokratia — Terza Repubblica Ellenica (PM Konstantinos Karamanlis · Legge 851 / GRE_1978)'
+          );
+        }
         if (s >= 51 && greOwner === 'GRE') {
           return makeResult(
             'GRE',
@@ -19857,6 +20102,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'NIC':
     case '558':
     case 'XNI':
+      if (s >= 55) {
+        return makeResult(
+          'NIC',
+          'Repubblica del Nicaragua — Guerra Civile Sandinista (Presa Palazzo Nazionale Ago · Insurrezioni Set 1978)',
+          "Gennaio – Settembre / 31 Dicembre 1978 (Nicaragua — Guerra Civile Aperta FSLN): dopo l'assassinio di Pedro Joaquín Chamorro (10 gennaio), la spettacolare presa del Palazzo Nazionale a Managua da parte del FSLN (22 agosto) e l'insurrezione generale di settembre a León, Masaya, Estelí, Matagalpa e Chinandega, il Nicaragua è in stato di guerra civile aperta tra la Guardia Nacional del regime di Anastasio Somoza Debayle e i guerriglieri sandinisti (il trionfo rivoluzionario sandinista avverrà solo il 19 luglio 1979).",
+          'Alleati',
+          'República de Nicaragua — Gen. Anastasio Somoza Debayle vs. FSLN (Guerra Civile Aperta 1978 · Pre-Lug 1979)'
+        );
+      }
       if (s >= 49) {
         return makeResult(
           'NIC',
@@ -22509,6 +22763,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             'Sultanate of Zanzibar — British Protectorate'
           );
         }
+        if (nrm.includes('british somaliland') && s >= 55) {
+          return makeResult(
+            'SOM',
+            'Repubblica Democratica Somala — Regioni Settentrionali (Ritiro dall\'Ogaden Mar 1978 · Siad Barre)',
+            "15 Marzo – 31 Dicembre 1978 (Somalia): dopo la riconquista etiope-cubana di Jijiga (5 marzo), la Somalia ordina il ritiro generale delle proprie truppe oltre confine il 9–15 marzo 1978; sconfitto nell'Ogaden, Siad Barre reprime un tentativo di golpe ad aprile e consolida il regime a Mogadiscio.",
+            'Neutrale',
+            "Jamhuuriyadda Dimuqraadiga Soomaaliya (Regione Settentrionale Hargeisa — Post-Ritiro Ogaden Mar 1978)"
+          );
+        }
         if (nrm.includes('british somaliland') && s >= 54) {
           return makeResult(
             'SOM',
@@ -22671,6 +22934,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             "31 Dicembre 1956 (Colonia della Costa d'Oro & Togoland Britannico): con il plebiscito del 9 maggio e la Risoluzione ONU 1044 (13 dicembre 1956) viene sancita l'unione del Togoland Britannico con la Gold Coast (PM Kwame Nkrumah) ancora sotto sovranità britannica fino all'indipendenza del Ghana (6 marzo 1957).",
             'Alleati',
             'British Crown Colony of the Gold Coast & Trust Territory of British Togoland (Gov. Sir Charles Arden-Clarke · PM Kwame Nkrumah)'
+          );
+        }
+        if (s >= 55 && nrm.includes('uganda')) {
+          return makeResult(
+            'UGA',
+            "Repubblica dell'Uganda (Regime Militare Gen. Idi Amin Dada · Guerra con la Tanzania Ott 1978 · Pre-Apr 1979)",
+            "Ottobre – 31 Dicembre 1978 (Uganda — Kampala): nell'ottobre 1978 truppe ugandesi sconfinano nel saliente tanzaniano del Kagera scatenando la guerra con la Tanzania; al 31 dicembre 1978 Idi Amin Dada è ancora saldamente al potere a Kampala (cadrà solo l'11 aprile 1979).",
+            'Neutrale',
+            'Republic of Uganda — Presidente Idi Amin Dada (Kampala · Pre-Apr 1979)'
           );
         }
         if (s >= 49 && nrm.includes('uganda')) {
@@ -24279,6 +24551,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
           'Dai Nippon Teikoku Kaigun — 67ª Unità di Guardia (Nauru)'
         );
       }
+      if (s >= 55 && (nid === 'TV_ELLICE' || cntr === 'TV' || (nrm.includes('ellice') && !nrm.includes('gilbert')))) {
+        return makeResult(
+          'TVL',
+          'Tuvalu (Indipendenza Sovrana — 1° Ottobre 1978 · Ex Isole Ellice · Funafuti · TVL_1978)',
+          "1° Ottobre – 31 Dicembre 1978 (Tuvalu): le ex Isole Ellice ottengono l'indipendenza dal Regno Unito come Reame del Commonwealth con capitale Funafuti e bandiera TVL_1978.",
+          'Alleati',
+          'Tuvalu — Commonwealth Realm · PM Toaripi Lauti (Funafuti · 1° Ott 1978)'
+        );
+      }
       if (s >= 13 && (nid === 'KI_GILBERT' || cntr === 'KI' || cntr === 'KIR')) {
         return makeResult(
           s === 13 ? 'USA' : 'UK',
@@ -24530,6 +24811,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             'Occupazione giapponese delle Isole Salomone (Shortland, Tulagi, Guadalcanal — marzo-maggio 1942): nonostante lo sbarco della 1ª Divisione Marines USA a Guadalcanal e Tulagi il 7 agosto 1942 (Operazione Watchtower) per catturare l\'aeroporto in costruzione (Henderson Field), la vittoria navale giapponese a Savo Island (8-9 agosto) e gli sbarchi del Tokyo Express mantengono l\'arcipelago delle Salomone al centro dell\'aspra battaglia aeronavale e terrestre dell\'agosto 1942.',
             'Asse',
             'Dai Nippon Teikoku — 8ª Flotta (Rabaul, Viceamm. Gunichi Mikawa) & 17ª Armata (Ten. Gen. Harukichi Hyakutake)'
+          );
+        }
+        if (s >= 55 && (cntr === 'SB' || cntr === 'SLB' || nrm.includes('solomon') || nrm.includes('salomone'))) {
+          return makeResult(
+            'SLB',
+            'Isole Salomone (Indipendenza Sovrana — 7 Luglio 1978 · Reame del Commonwealth · Honiara · SLB_1978)',
+            "7 Luglio – 31 Dicembre 1978 (Isole Salomone): cessa il protettorato britannico e nasce lo Stato sovrano delle Isole Salomone (Honiara · PM Peter Kenilorea · ONU 19 set 1978 · bandiera SLB_1978).",
+            'Alleati',
+            'Solomon Islands — Commonwealth Realm · PM Peter Kenilorea (Honiara · 7 Lug 1978)'
           );
         }
         if (s >= 18 && (cntr === 'SB' || cntr === 'SLB' || nrm.includes('solomon') || nrm.includes('salomone'))) {

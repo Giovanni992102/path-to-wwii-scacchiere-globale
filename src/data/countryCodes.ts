@@ -960,6 +960,23 @@ export const CANONICAL_COUNTRY_CODES: Record<string, string> = {
   'GUINEA EQUATORIALE': 'GNQ',
   'REPUBLIC OF EQUATORIAL GUINEA': 'GNQ',
   'REPUBBLICA DELLA GUINEA EQUATORIALE': 'GNQ',
+
+  // Indipendenze 1978 (Nota: Tuvalu usa TVL, mai TUV che identifica Tannu Tuva)
+  SLB: 'SLB',
+  SB: 'SLB',
+  'SOLOMON ISLANDS': 'SLB',
+  'ISOLE SALOMONE': 'SLB',
+  '090': 'SLB',
+  TVL: 'TVL',
+  TV: 'TVL',
+  TUVALU: 'TVL',
+  '798': 'TVL',
+  DMA: 'DMA',
+  DM: 'DMA',
+  DOMINICA: 'DMA',
+  'COMMONWEALTH OF DOMINICA': 'DMA',
+  'COMMONWEALTH DI DOMINICA': 'DMA',
+  '212': 'DMA',
 };
 
 /**

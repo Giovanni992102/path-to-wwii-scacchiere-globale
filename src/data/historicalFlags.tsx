@@ -157,6 +157,14 @@ import {
   SPA_1977_DATA_URL,
   EPLF_1977_DATA_URL,
 } from './flags/flags1977';
+import {
+  SLB_1978_DATA_URL,
+  TVL_1978_DATA_URL,
+  DMA_1978_DATA_URL,
+  AFG_1978_DATA_URL,
+  COM_1978_DATA_URL,
+  GRE_1978_DATA_URL,
+} from './flags/flags1978';
 
 const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: number }> = {
   MOZ_1975: { dataUrl: MOZ_1975_DATA_URL, width: 1023, height: 614 },
@@ -180,6 +188,12 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   SYC_1977: { dataUrl: SYC_1977_DATA_URL, width: 600, height: 300 },
   SPA_1977: { dataUrl: SPA_1977_DATA_URL, width: 900, height: 600 },
   EPLF_1977: { dataUrl: EPLF_1977_DATA_URL, width: 1200, height: 800 },
+  SLB_1978: { dataUrl: SLB_1978_DATA_URL, width: 1200, height: 600 },
+  TVL_1978: { dataUrl: TVL_1978_DATA_URL, width: 1200, height: 600 },
+  DMA_1978: { dataUrl: DMA_1978_DATA_URL, width: 1200, height: 600 },
+  AFG_1978: { dataUrl: AFG_1978_DATA_URL, width: 1000, height: 500 },
+  COM_1978: { dataUrl: COM_1978_DATA_URL, width: 1000, height: 600 },
+  GRE_1978: { dataUrl: GRE_1978_DATA_URL, width: 600, height: 400 },
 };
 
 import { FLAGS_1936 } from './flags/flags1936';
@@ -914,17 +928,21 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   // REGNO DI GRECIA — Croce bianca su campo blu con corona reale ellenica dorata (1935–1970) & Bandiera Giunta dei Colonnelli (dal 18 Ago 1970)
   GRE: (step?: number) => {
+    if (step !== undefined && step >= 55) {
+      return officialSvgFlag('GRE_1978', 'Repubblica Ellenica — Bandiera Nazionale Ripristinata (Legge 851 · 22 Dic 1978+)');
+    }
     if (step !== undefined && step >= 50) {
-      return officialSvgFlag('GRE_1970', 'Repubblica Ellenica — Giunta Militare (Decreto 48/1970 · 1° Giu 1973 – 7 Giu 1975)');
+      return officialSvgFlag('GRE_1970', 'Repubblica Ellenica — Giunta Militare (Decreto 48/1970 · 1° Giu 1973 – 1978)');
     }
     if (step !== undefined && step >= 47) {
-      return officialSvgFlag('GRE_1970', 'Regno di Grecia — Giunta dei Colonnelli (18 Ago 1970 – 1975)');
+      return officialSvgFlag('GRE_1970', 'Regno di Grecia — Giunta dei Colonnelli (18 Ago 1970 – 1978)');
     }
     return svgWrap(
       `<image href="${GRE_FLAG_DATA_URL}" xlink:href="${GRE_FLAG_DATA_URL}" width="1024" height="682" preserveAspectRatio="none" />`,
       '0 0 1024 682'
     );
   },
+  GRE_1978: () => officialSvgFlag('GRE_1978', 'Repubblica Ellenica — Bandiera Nazionale Ripristinata (Legge 851 · 22 Dic 1978+)'),
   GRE_1970: () => officialSvgFlag('GRE_1970', 'Grecia — Giunta Militare (Decreto 48/1970 · 18 Ago 1970 – 7 Giu 1975)'),
   // ESERCITO DEMOCRATICO DI GRECIA (DSE 1946–49) & EAM-ELAS (1942–45)
   DSE: (step?: number) => {
@@ -1732,6 +1750,9 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   AFG_1974: () =>
     officialSvgFlag('AFG_1974', 'Repubblica dell’Afghanistan — Bandiera Orizzontale con Aquila Repubblicana di Daoud Khan (9 Mag 1974 – 1978)'),
   AFG: (step?: number) => {
+    if (step !== undefined && step >= 55) {
+      return officialSvgFlag('AFG_1978', 'Repubblica Democratica dell’Afghanistan — Bandiera Rossa del Regime PDPA/Khalq (19 Ott 1978 – Apr 1980)');
+    }
     if (step !== undefined && step >= 51) {
       return officialSvgFlag('AFG_1974', 'Repubblica dell’Afghanistan — Bandiera Orizzontale con Aquila Repubblicana di Daoud Khan (9 Mag 1974 – 1978)');
     }
@@ -3734,8 +3755,13 @@ HISTORICAL_FLAGS['CAPE_VERDE'] = HISTORICAL_FLAGS['CPV'];
 
 HISTORICAL_FLAGS['COM_1975'] = () =>
   officialSvgFlag('COM_1975', 'Stato Comoriano — Bandiera Regime Ali Soilih (12 Nov 1975 – 1978)');
-HISTORICAL_FLAGS['COM'] = (step?: number) =>
-  step !== undefined && step < 52 ? HISTORICAL_FLAGS['FRA'](step) : HISTORICAL_FLAGS['COM_1975']();
+HISTORICAL_FLAGS['COM_1978'] = () =>
+  officialSvgFlag('COM_1978', 'Repubblica Federale Islamica delle Comore — Bandiera Verde con Mezzaluna e 4 Stelle (1° Ott 1978 – 1992)');
+HISTORICAL_FLAGS['COM'] = (step?: number) => {
+  if (step !== undefined && step < 52) return HISTORICAL_FLAGS['FRA'](step);
+  if (step !== undefined && step >= 55) return HISTORICAL_FLAGS['COM_1978']();
+  return HISTORICAL_FLAGS['COM_1975']();
+};
 HISTORICAL_FLAGS['COMOROS'] = HISTORICAL_FLAGS['COM'];
 
 HISTORICAL_FLAGS['STP_1975'] = () =>
@@ -3815,6 +3841,27 @@ HISTORICAL_FLAGS['RASD'] = (step?: number) =>
 HISTORICAL_FLAGS['SADR'] = HISTORICAL_FLAGS['RASD'];
 HISTORICAL_FLAGS['POLISARIO'] = HISTORICAL_FLAGS['RASD'];
 HISTORICAL_FLAGS['WESTERN_SAHARA'] = HISTORICAL_FLAGS['RASD'];
+
+HISTORICAL_FLAGS['AFG_1978'] = () =>
+  officialSvgFlag('AFG_1978', 'Repubblica Democratica dell’Afghanistan — Bandiera Rossa Khalq (19 Ott 1978 – 1980)');
+
+HISTORICAL_FLAGS['SLB_1978'] = () =>
+  officialSvgFlag('SLB_1978', 'Isole Salomone — Bandiera Sovrana Nazionale (Indipendenza 7 Lug 1978+)');
+HISTORICAL_FLAGS['SLB'] = (step?: number) =>
+  step !== undefined && step < 55 ? HISTORICAL_FLAGS['UK'](step) : HISTORICAL_FLAGS['SLB_1978']();
+HISTORICAL_FLAGS['SOLOMON_ISLANDS'] = HISTORICAL_FLAGS['SLB'];
+
+HISTORICAL_FLAGS['TVL_1978'] = () =>
+  officialSvgFlag('TVL_1978', 'Tuvalu — Bandiera Nazionale a 9 Stelle d’Oro (Indipendenza 1° Ott 1978 – 1995)');
+HISTORICAL_FLAGS['TVL'] = (step?: number) =>
+  step !== undefined && step < 55 ? HISTORICAL_FLAGS['UK'](step) : HISTORICAL_FLAGS['TVL_1978']();
+HISTORICAL_FLAGS['TUVALU'] = HISTORICAL_FLAGS['TVL'];
+
+HISTORICAL_FLAGS['DMA_1978'] = () =>
+  officialSvgFlag('DMA_1978', 'Commonwealth di Dominica — Bandiera Originale 1978–1981 (Croce Giallo-Bianco-Nera · Indipendenza 3 Nov 1978)');
+HISTORICAL_FLAGS['DMA'] = (step?: number) =>
+  step !== undefined && step < 55 ? HISTORICAL_FLAGS['UK'](step) : HISTORICAL_FLAGS['DMA_1978']();
+HISTORICAL_FLAGS['DOMINICA'] = HISTORICAL_FLAGS['DMA'];
 
 
 

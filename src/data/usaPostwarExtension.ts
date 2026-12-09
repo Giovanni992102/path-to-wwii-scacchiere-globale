@@ -32,6 +32,12 @@ export function getUSAPresidentialPhaseLabel(s: number): {
   shortPeriod: string;
   adminBanner: string;
 } {
+  if (s >= 55) {
+    return {
+      shortPeriod: 'Dic 1978 · Pres. Jimmy Carter · Accordi di Camp David (17 Set)',
+      adminBanner: '39° Pres. Jimmy Carter (Accordi di Camp David 17 Set 1978 · Riconoscimento Taipei fino al 31 Dic · Zona Canale USA)',
+    };
+  }
   if (s >= 54) {
     return {
       shortPeriod: 'Dic 1977 · Pres. Jimmy Carter · Trattati Torrijos–Carter',
