@@ -9036,7 +9036,7 @@ export function resolveItalyToponym(
       note: "Trattato di Rapallo (1920): Capodistria, Isola d'Istria, Pirano e Sesana.",
     };
   }
-  if (id === 'SI038' || normKey.includes('postumia') || normKey.includes('postojna')) {
+  if (id === 'SI_HIST_POSTUMIA' || normKey.includes('postumia') || normKey.includes('postojna')) {
     return {
       name: 'Postumia e Bivio San Pietro (Venezia Giulia)',
       adminTitle: "Regno d'Italia — Provincia di Trieste",
@@ -18806,7 +18806,7 @@ function computeExtendedToponym(
     if (id === 'SI043') return { name: 'Gorizia (Venezia Giulia)', adminTitle: 'Provincia di Gorizia' };
     if (id === 'SI_HIST_KOPER') return { name: 'Capodistria (Istria)', adminTitle: 'Provincia di Pola' };
     if (id === 'SI044') return { name: 'Sesana e Carso (Venezia Giulia)', adminTitle: 'Provincia di Trieste' };
-    if (id === 'SI038') return { name: 'Postumia (Carnaro)', adminTitle: 'Provincia di Trieste' };
+    if (id === 'SI_HIST_POSTUMIA') return { name: 'Postumia & Villa del Nevoso (Venezia Giulia)', adminTitle: 'Provincia di Trieste / Carnaro' };
     if (id === 'HR035') return { name: 'Spalato (Dalmazia)', adminTitle: 'Dalmazia' };
     if (id === 'SI041') return { name: 'Lubiana (Provincia di Lubiana)', adminTitle: 'Provincia di Lubiana' };
     if (id === 'EL421') return { name: 'Rodi (Isole Italiane dell\'Egeo)', adminTitle: 'Provincia di Rodi' };

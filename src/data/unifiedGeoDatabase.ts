@@ -15,7 +15,7 @@
  * Totale: 2.208 entità geocartografiche interamente raccordate con 0 buchi neri e 0 sovrapposizioni.
  */
 
-import { METRO_FRAG, resolveGreenland, resolveSvalbard, resolveJanMayen, resolveEcuadorOriente, resolveEcuador, resolvePeru, resolveReunion, resolveKoperZoneB, resolveBuieZoneB } from './georesolver';
+import { METRO_FRAG, resolveGreenland, resolveSvalbard, resolveJanMayen, resolveEcuadorOriente, resolveEcuador, resolvePeru, resolveReunion, resolvePostumiaRapallo, resolveKoperZoneB, resolveBuieZoneB } from './georesolver';
 import {
   PRECISION_HISTORICAL_FEATURES,
   DANZIG_FREE_CITY_FEATURE,
@@ -167,7 +167,8 @@ RESOLVER_REGISTRY['Reunion'] = (s) => resolveReunion(s);
 RESOLVER_REGISTRY['Colonie de La Réunion'] = (s) => resolveReunion(s);
 RESOLVER_REGISTRY['La Réunion (Colonie Française)'] = (s) => resolveReunion(s);
 
-// 8. Risolutori dedicati Territorio Libero di Trieste (Zone B Nord: Capodistria; Zone B Sud: Buie e Umago)
+// 8. Risolutori dedicati Venezia Giulia & Territorio Libero di Trieste (Postumia Rapallo; Zone B Nord: Capodistria; Zone B Sud: Buie)
+RESOLVER_REGISTRY['SI_HIST_POSTUMIA'] = (s) => resolvePostumiaRapallo(s);
 RESOLVER_REGISTRY['SI_HIST_KOPER'] = (s) => resolveKoperZoneB(s);
 RESOLVER_REGISTRY['HR_HIST_BUIE'] = (s) => resolveBuieZoneB(s);
 

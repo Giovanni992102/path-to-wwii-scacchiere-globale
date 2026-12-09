@@ -26564,6 +26564,109 @@ export default function App() {
           return true;
         },
       },
+      {
+        name: '225. Confine Orientale Italiano al 1936 (Rapallo 1920 & Roma 1924): Postumia / Villa del Nevoso (SI_HIST_POSTUMIA), Clana vs Castua (IT_FIUME / HR_HIST_PRIMORJE), Veglia Insulare & Lagosta/Pelagosa senza Overlap',
+        run: () => {
+          const fail = (msg: string) => {
+            console.error('[Test225 FAIL]', msg);
+            return false;
+          };
+          const allF = [...loadedProvs, ...loadedHbs];
+          const findF = (id: string) =>
+            allF.find(
+              (f: any) =>
+                String(f?.id || '').toUpperCase() === id.toUpperCase() ||
+                String(f?.properties?.id || '').toUpperCase() === id.toUpperCase()
+            );
+
+          const pointInRing = (pt: [number, number], ring: number[][]): boolean => {
+            let inside = false;
+            for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+              const xi = ring[i][0], yi = ring[i][1];
+              const xj = ring[j][0], yj = ring[j][1];
+              const intersect = ((yi > pt[1]) !== (yj > pt[1])) && (pt[0] < (xj - xi) * (pt[1] - yi) / ((yj - yi) || 1e-12) + xi);
+              if (intersect) inside = !inside;
+            }
+            return inside;
+          };
+          const hitsPt = (ft: any, lon: number, lat: number): boolean => {
+            const polys = ft.geometry.type === 'MultiPolygon' ? ft.geometry.coordinates : [ft.geometry.coordinates];
+            return polys.some((poly: any) => {
+              if (!pointInRing([lon, lat], poly[0])) return false;
+              for (let h = 1; h < poly.length; h++) if (pointInRing([lon, lat], poly[h])) return false;
+              return true;
+            });
+          };
+
+          const ftPostumia = findF('SI_HIST_POSTUMIA');
+          const ftSi038 = findF('SI038');
+          const ftFiume = findF('IT_FIUME');
+          const ftPrimorje = findF('HR_HIST_PRIMORJE');
+          const ftZara = findF('HIST_IT_ZARA_ZARA');
+          const ftHr037 = findF('HR037');
+          const ftHr035 = findF('HR035');
+          if (!ftPostumia || !ftSi038 || !ftFiume || !ftPrimorje || !ftZara || !ftHr037 || !ftHr035) {
+            return fail('missing_1936_border_features');
+          }
+
+          // 1. Point-in-polygon precision along Rapallo 1920 & Rome 1924 border
+          const checks: Array<[string, number, number, any, any[]]> = [
+            ['Postojna (Postumia)', 14.213, 45.776, ftPostumia, [ftSi038]],
+            ['Pivka (S. Pietro Carso)', 14.196, 45.683, ftPostumia, [ftSi038]],
+            ['Ilirska Bistrica (Villa del Nevoso)', 14.245, 45.567, ftPostumia, [ftSi038]],
+            ['Podgrad (Castelnuovo)', 14.145, 45.521, ftPostumia, [ftSi038]],
+            ['Planina pri Rakeku', 14.253, 45.834, ftSi038, [ftPostumia]],
+            ['Cerknica', 14.362, 45.796, ftSi038, [ftPostumia]],
+            ['Klana (Clana)', 14.376, 45.447, ftFiume, [ftPrimorje]],
+            ['Opatija (Abbazia)', 14.307, 45.335, ftFiume, [ftPrimorje]],
+            ['Rijeka (Fiume)', 14.438, 45.329, ftFiume, [ftPrimorje]],
+            ['Kastav (Castua)', 14.349, 45.373, ftPrimorje, [ftFiume]],
+            ['Sušak', 14.455, 45.324, ftPrimorje, [ftFiume]],
+            ['Krk (Veglia)', 14.575, 45.026, ftPrimorje, [ftFiume]],
+            ['Cres (Cherso)', 14.408, 44.960, ftFiume, [ftPrimorje]],
+            ['Lastovo (Lagosta)', 16.899, 42.768, ftZara, [ftHr037]],
+          ];
+          for (const [label, lon, lat, expIn, negList] of checks) {
+            if (!hitsPt(expIn, lon, lat) || negList.some((nf) => hitsPt(nf, lon, lat))) {
+              return fail(`pip_mismatch_${label}`);
+            }
+          }
+          // Pelagosa center [16.304, 42.382] must live only in HIST_IT_ZARA_ZARA (deduped from HR035)
+          if (!hitsPt(ftZara, 16.304, 42.382) || hitsPt(ftHr035, 16.304, 42.382)) {
+            return fail('pelagosa_overlap_or_missing');
+          }
+          // Krk island must be a distinct island part of HR_HIST_PRIMORJE (parts >= 5)
+          if (!Array.isArray(ftPrimorje.geometry?.coordinates) || ftPrimorje.geometry.coordinates.length < 5) {
+            return fail(`primorje_krk_not_separated_${ftPrimorje.geometry?.coordinates?.length}`);
+          }
+
+          // 2. Full timeline evolution for SI_HIST_POSTUMIA (ITA 0..12 -> OZAK 13..17 -> DFJ 18+) & SI038 (YUG 0..7 -> ITA 8..12 -> OZAK 13..17 -> DFJ 18+)
+          for (const [st, expP, expS38] of [
+            [0, 'ITA', 'YUG'],
+            [7, 'ITA', 'YUG'],
+            [8, 'ITA', 'ITA'],
+            [13, 'OZAK', 'OZAK'],
+            [18, 'DFJ', 'DFJ'],
+            [19, 'DFJ', 'DFJ'],
+            [55, 'DFJ', 'DFJ'],
+          ] as const) {
+            const rp = resolveHistoricalTruth(ftPostumia, st);
+            const r38 = resolveHistoricalTruth(ftSi038, st);
+            if (rp.o !== expP || r38.o !== expS38) {
+              return fail(`step_${st}_postumia=${rp.o}_exp=${expP}_si038=${r38.o}_exp=${expS38}`);
+            }
+          }
+          // SI_HIST_POSTUMIA is directly OZAK (not SLO_LAIBACH_1943 co-flag), whereas SI038 gets SLO_LAIBACH_1943 in OZAK
+          if (
+            getSecondaryCoFlag('OZAK', 13, { fidUpper: 'SI_HIST_POSTUMIA', resNameLower: 'postumia' }) !== null ||
+            getSecondaryCoFlag('OZAK', 13, { fidUpper: 'SI038', resNameLower: 'lubiana' })?.code !== 'SLO_LAIBACH_1943'
+          ) {
+            return fail('ozak_coflag_scope_postumia_vs_si038');
+          }
+
+          return true;
+        },
+      },
 
     ];
 

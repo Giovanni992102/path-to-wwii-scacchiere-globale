@@ -1676,6 +1676,60 @@ export function resolveReunion(s: number): ResolvedTerritory {
   );
 }
 
+export function resolvePostumiaRapallo(s: number): ResolvedTerritory {
+  if (s >= 40) {
+    return makeResult(
+      'DFJ',
+      'Postojna & Ilirska Bistrica (ex Postumia & Villa del Nevoso) — RS di Slovenia, RSFJ / SFRJ (Costituzione 7 Aprile 1963)',
+      "Repubblica Socialista di Slovenia nella Repubblica Socialista Federativa di Jugoslavia (SFRJ — ex FNRJ fino all'aprile 1963): bacino di Postumia (Postojna), San Pietro del Carso (Pivka) e Villa del Nevoso (Ilirska Bistrica).",
+      'Neutrale',
+      'Repubblica Socialista Federativa di Jugoslavia (SFRJ) — Socijalistička Republika Slovenija (Postojna)'
+    );
+  }
+  if (s >= 19) {
+    const fac: FactionType = s >= 21 ? 'Neutrale' : 'Comintern';
+    return makeResult(
+      'DFJ',
+      s >= 29
+        ? 'Postojna & Ilirska Bistrica — RS di Slovenia (RFP di Jugoslavia, 1952–54)'
+        : 'Postojna & Ilirska Bistrica (ex Postumia) — RS di Slovenia (Trattato di Parigi 1947)',
+      s >= 21
+        ? "1948–1954: ratificata dal Trattato di Pace di Parigi (1947) la cessione della Carniola occidentale dall'Italia alla FNRJ (RS di Slovenia), Postojna e Ilirska Bistrica (ex Postumia e Villa del Nevoso) sono stabilmente amministrate da Lubiana."
+        : "Trattato di Pace di Parigi (10 febbraio / 15 settembre 1947): il Circondario di Postumia (Postojna / San Pietro del Carso) e il Mandamento di Villa del Nevoso (Ilirska Bistrica), situati ad est della Linea Morgan, vengono ceduti dall'Italia alla Repubblica Federativa Popolare di Jugoslavia (RS di Slovenia).",
+      fac,
+      'Repubblica Federativa Popolare di Jugoslavia (FNRJ) — Ljudska Republika Slovenija (Postojna)'
+    );
+  }
+  if (s >= 18) {
+    return makeResult(
+      'DFJ',
+      'Postumia & Villa del Nevoso (Est della Linea Morgan — Amministrazione Militare Jugoslava VUJA · Accordo di Duino 1945)',
+      'Fine aprile – settembre 1945: la 4ª Armata jugoslava sfonda attraverso la soglia di Postumia; con l\'Accordo di Belgrado / Linea Morgan (giugno 1945), l\'intero comprensorio carsico di Postumia, Pivka e Villa del Nevoso resta sotto amministrazione militare jugoslava ad est della Linea Morgan.',
+      'Alleati',
+      'Demokratska Federativna Jugoslavija — Ljudska Republika Slovenija (VUJA)'
+    );
+  }
+  if (s >= 13) {
+    return makeResult(
+      'OZAK',
+      'Postumia & Villa del Nevoso (Operationszone Adriatisches Küstenland — OZAK)',
+      "10 settembre 1943 – aprile 1945: la soglia strategica di Postumia, San Pietro del Carso e Villa del Nevoso è incorporata nell'Operationszone Adriatisches Küstenland (OZAK — Gauleiter Friedrich Rainer); nell'aprile 1944 i partigiani sloveni compiono lo spettacolare sabotaggio dei depositi tedeschi nelle Grotte di Postumia.",
+      'Asse',
+      'Operationszone Adriatisches Küstenland (OZAK — Provinz Triest / Fiume)'
+    );
+  }
+  const s8_12 = s >= 8;
+  return makeResult(
+    'ITA',
+    'Circondario di Postumia & Mandamento di Villa del Nevoso (Venezia Giulia — Regno d\'Italia)',
+    s8_12
+      ? "Aprile 1941 – Luglio 1943 (Regno d'Italia — Venezia Giulia): dal varco confinario e dalle opere del Vallo Alpino di Postumia le colonne della 2ª Armata italiana (Gen. Ambrosio) muovono l'11 aprile 1941 alla conquista di Lubiana; cresce l'attività partigiana dell'OF slovena sulla ferrovia Trieste–Lubiana e sul Monte Nevoso."
+      : "Trattato di Rapallo (12 novembre 1920) e Trattato di Roma (1924): territorio della Carniola occidentale annesso al Regno d'Italia tra la Provincia di Trieste (Circondario di Postumia e San Pietro del Carso / Pivka) e la Provincia del Carnaro (Mandamento di Villa del Nevoso / Ilirska Bistrica ed Elsane). Cardine fortificato del Vallo Alpino Orientale sullo spartiacque adriatico-danubiano.",
+    s >= 6 ? 'Asse' : 'Neutrale',
+    "Regno d'Italia — Venezia Giulia (Province di Trieste e del Carnaro · Postumia / Villa del Nevoso)"
+  );
+}
+
 export function resolveKoperZoneB(s: number): ResolvedTerritory {
   if (s >= 40) {
     return makeResult(
@@ -12885,6 +12939,9 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
   if (cleanId === 'RE_REUNION' || cleanId === 'FRY40' || nid === 'RE_REUNION' || nid === 'FRY40' || (p.NAME && p.NAME.includes('Réunion')) || (p.NAME && p.NAME.includes('Reunion'))) {
     return resolveReunion(s);
   }
+  if (cleanId === 'SI_HIST_POSTUMIA' || nid === 'SI_HIST_POSTUMIA' || (p.NAME_LATN && p.NAME_LATN.includes('Postumia / Ilirska Bistrica'))) {
+    return resolvePostumiaRapallo(s);
+  }
   if (cleanId === 'SI_HIST_KOPER' || nid === 'SI_HIST_KOPER' || (p.NAME_LATN && p.NAME_LATN.includes('Koper'))) {
     return resolveKoperZoneB(s);
   }
@@ -17591,15 +17648,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         );
       }
 
-      // 3. Primorsko-notranjska (Carniola Interna / Notranjska -> Jugoslavia con confine di frontiera a Postumia)
-      if (nid === 'SI038' || nrm.includes('notranjska') || nrm.includes('postojna') || nrm.includes('postumia')) {
+      // 3. Notranjska Orientale (Cerknica, Lož, Bloke -> Regno di Jugoslavia a est del confine di Rapallo / Monte Nevoso)
+      if (nid === 'SI038' || nrm.includes('notranjska') || nrm.includes('cerknica')) {
         const bTop = resolveBalkansToponym(nid, rawName, nrm, 'YUG', s);
         return makeResult(
           'YUG',
-          bTop?.name || 'Carniola Interna e Notranjska (Dravska Banovina)',
-          bTop?.note || 'Regno di Jugoslavia — Dravska Banovina (la fascia confinaria con le Grotte di Postumia, San Pietro del Carso e Villa del Nevoso era presidiata dal Regno d\'Italia)',
+          bTop?.name || 'Carniola Interna Orientale — Cerknica, Lož & Bloke (Dravska Banovina)',
+          bTop?.note || "Regno di Jugoslavia — Dravska Banovina: settore orientale di Notranjska (Circonio/Cerknica, Rakek, Loška Dolina e Bloke) rimasto alla Jugoslavia in virtù del Trattato di Rapallo (1920), immediatamente ad est della frontiera italiana di Postumia e Monte Nevoso.",
           undefined,
-          bTop?.adminTitle || 'Kraljevina Jugoslavija — Dravska Banovina'
+          bTop?.adminTitle || 'Kraljevina Jugoslavija — Dravska Banovina (Cerknica / Notranjska)'
         );
       }
 

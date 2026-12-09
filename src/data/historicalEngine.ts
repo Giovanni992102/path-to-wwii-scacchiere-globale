@@ -423,6 +423,8 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     cleanId === 'HIST_XX_RAS_AL_KHAIMAH' ||
     cleanId === 'HIST_XX_MUSCAT_AND_OMAN' ||
     cleanId.startsWith('HIST_XX_OMAN_') ||
+    cleanId === 'SI_HIST_POSTUMIA' ||
+    cleanId === 'SI038' ||
     (step >= 12 && (nid.startsWith('LY') || cleanId.startsWith('LY') || p.CNTR_CODE === 'LY' || p.CNTR_CODE === 'LBY')) ||
     (step >= 26 && (nid.startsWith('BE') || cleanId.startsWith('BE') || p.CNTR_CODE === 'BE')) ||
     (step >= 29 &&
@@ -449,6 +451,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         cleanId === 'HIST_XX_COLOMBIA' ||
         cleanId === 'HIST_XX_EGYPT' ||
         cleanId === 'ITH44' ||
+        cleanId === 'SI_HIST_POSTUMIA' ||
         cleanId === 'SI_HIST_KOPER' ||
         cleanId === 'HR_HIST_BUIE' ||
         cleanId === 'HB_ALGERIA')) ||
@@ -1357,6 +1360,8 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     cleanId === 'HIST_XX_RAS_AL_KHAIMAH' ||
     cleanId === 'HIST_XX_MUSCAT_AND_OMAN' ||
     cleanId.startsWith('HIST_XX_OMAN_') ||
+    cleanId === 'SI_HIST_POSTUMIA' ||
+    cleanId === 'SI038' ||
     cleanId === 'HIST_XX_GUINEA_BISSAU' ||
     cleanId === 'HIST_XX_GUINEA_BISSAU_PAIGC' ||
     cleanId === 'HIST_XX_BAHAMAS' ||

@@ -266,7 +266,7 @@ export const ITALY_TIMELINE_ISLANDS_SPECIALS: Record<string, ItalyTimelineProfil
     apr45: "Presidio dell'Esercito Popolare Albanese a guardia della baia di Valona e del Canale d'Otranto.",
     post45_47: "Con il Trattato di Pace di Parigi (1947, Art. 14) l'Italia riconosce la piena sovranità della Repubblica Popolare d'Albania sull'isola di Saseno (Sazan).",
   },
-  SI038: {
+  SI_HIST_POSTUMIA: {
     w41_42: "Circondario carsico di Postumia (Provincia di Trieste dal 1923): le Grotte di Postumia e il Vallo Alpino Orientale perdono l'immediata funzione di confine dopo l'annessione di Lubiana nell'aprile 1941.",
     l43: "Luglio 1943: attacchi sempre più frequenti dell'OF slovena ai convogli ferroviari italiani e alle linee elettriche tra Postumia e San Pietro del Carso.",
     sep43: "Dall'armistizio di settembre la soglia di Postumia passa sotto controllo diretto dell'Operationszone Adriatisches Küstenland (OZAK — Friedrich Rainer); nell'aprile 1944 spettacolare sabotaggio partigiano dei depositi tedeschi nelle Grotte di Postumia.",

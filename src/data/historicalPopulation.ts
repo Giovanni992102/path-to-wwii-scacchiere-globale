@@ -825,7 +825,7 @@ export function classifyFeatureDemographics(
       cntr === 'SI' || cntr === 'HR' ||
       id.startsWith('SI') || id.startsWith('HR')
     ) {
-      if (id === 'SI044' || id === 'SI043' || id === 'SI_HIST_KOPER' || id === 'HR036' || id === 'HR_HIST_BUIE' || cntr === 'IT_FIUME' || cntr === 'IT_ZARA') {
+      if (id === 'SI044' || id === 'SI043' || id === 'SI_HIST_POSTUMIA' || id === 'SI_HIST_KOPER' || id === 'HR036' || id === 'HR_HIST_BUIE' || cntr === 'IT_FIUME' || cntr === 'IT_ZARA') {
         return { region: 'ITA_METRO', weight: a };
       }
       return { region: 'YUG_METRO', weight: a };

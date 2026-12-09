@@ -3006,13 +3006,13 @@ export const IT_PROVINCES_META: Record<string, ItalyProvinceInfo> = {
     getSovereign: (_step: number) => "Regno d'Italia",
     getFaction: (_step: number): FactionType => "Asse"
   },
-  "SI038": {
-    nuts: "SI038",
-    name: "Circondario di Postumia (Provincia di Trieste)",
-    modernName: "Primorsko-notranjska / Postumia",
-    historicalName: "Circondario di Postumia (Provincia di Trieste)",
+  "SI_HIST_POSTUMIA": {
+    nuts: "SI_HIST_POSTUMIA",
+    name: "Circondario di Postumia & Villa del Nevoso (Venezia Giulia)",
+    modernName: "Postojna & Ilirska Bistrica / Venezia Giulia",
+    historicalName: "Circondario di Postumia & Mandamento di Villa del Nevoso",
     region: "Venezia Giulia",
-    keys: ["circondario_di_postumia_provincia_di_trieste", "postumia", "postumia_trieste", "primorsko_notranjska", "primorsko_notranjska__postumia", "si038"],
+    keys: ["circondario_di_postumia_provincia_di_trieste", "postumia", "postumia_trieste", "si_hist_postumia", "villa_del_nevoso"],
     s0_1: "Territorio carsico di confine annesso all'Italia con il Trattato di Rapallo del 1920 (compreso nella provincia di Trieste); celebre per le Grotte di Postumia (all'epoca visitate da centinaia di migliaia di turisti e dotate di trenino elettrico) e per la stazione ferroviaria internazionale di frontiera di Postumia Grotte.",
     s2_4: "1938-1939: cardine del Vallo Alpino Orientale, con una fitta rete di fortificazioni sotterranee scavate nelle doline e nelle caverne carsiche; la ferrovia Trieste-Lubiana funge da arteria diplomatica e commerciale con l'Europa centrale.",
     s5: "Settembre 1939 - maggio 1940: durante la non belligeranza, le opere corazzate del Vallo Alpino a Postumia e San Pietro del Carso sono presidiate giorno e notte dai battaglioni della Guardia alla Frontiera.",

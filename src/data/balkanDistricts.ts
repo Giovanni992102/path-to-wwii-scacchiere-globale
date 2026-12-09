@@ -4084,20 +4084,17 @@ export const BALKAN_DISTRICTS_CATALOG: BalkanDistrictDef[] = [
     "nuts": "SI038",
     "country": "SI",
     "defaultOwner": "YUG",
-    "name": "Primorsko-notranjska (Postumia Jugoslava / Cerknica)",
-    "capitalOrChefLieu": "Postojna / Ilirska Bistrica",
+    "name": "Notranjska Orientale (Cerknica / Lož / Bloke)",
+    "capitalOrChefLieu": "Cerknica / Stari trg pri Ložu",
     "historicalRegion": "Notranjska",
     "keys": [
       "primorsko_notranjska",
-      "postojna_yug",
       "cerknica",
-      "ilirska_bistrica_yug",
-      "pivka",
       "notranjska",
       "si038"
     ],
-    "preAdminTitle": "Kraljevina Jugoslavija — Dravska Banovina (Notranjska)",
-    "preNote": "Carniola Interna carsica col lago intermittente di Cerknica; settore di confine italo-jugoslavo dove la linea di frontiera di Rapallo lasciava Postumia, Villa del Nevoso e San Pietro del Carso al Regno d'Italia."
+    "preAdminTitle": "Kraljevina Jugoslavija — Dravska Banovina (Cerknica / Notranjska)",
+    "preNote": "Carniola Interna orientale col lago carsico intermittente di Cerknica (Circonio), Rakek, Lož e Bloke: settore rimasto al Regno di Jugoslavia lungo il confine di Rapallo immediatamente ad est di Postumia e Villa del Nevoso (SI_HIST_POSTUMIA)."
   },
   {
     "nuts": "SI043",
