@@ -825,12 +825,27 @@ export function classifyFeatureDemographics(
       cntr === 'SI' || cntr === 'HR' ||
       id.startsWith('SI') || id.startsWith('HR')
     ) {
-      if (id === 'SI044' || id === 'SI043' || id === 'SI_HIST_POSTUMIA' || id === 'SI_HIST_KOPER' || id === 'HR036' || id === 'HR_HIST_BUIE' || cntr === 'IT_FIUME' || cntr === 'IT_ZARA') {
-        return { region: 'ITA_METRO', weight: a };
+      const itYuBorderWeights: Record<string, number> = {
+        SI044: 0.45,
+        SI043: 0.50,
+        SI_HIST_POSTUMIA: 0.45,
+        SI_HIST_KOPER: 1.65,
+        HR036: 0.65,
+        HR_HIST_BUIE: 0.90,
+      };
+      if (itYuBorderWeights[id] !== undefined || cntr === 'IT_FIUME' || cntr === 'IT_ZARA') {
+        const w = a * (itYuBorderWeights[id] ?? 1.0);
+        return { region: 'ITA_METRO', weight: w };
       }
+      if (id === 'SI038') return { region: 'YUG_METRO', weight: a * 0.70 };
       return { region: 'YUG_METRO', weight: a };
     }
-    const itW = id === 'ITI43' || id === 'ITC4C' || id === 'ITF33' ? a * 3.5 : a;
+    const itW =
+      id === 'ITH44'
+        ? a * 10.5 // Trieste: area metropolitana ad alta densità (~280k–300k ab.)
+        : id === 'ITI43' || id === 'ITC4C' || id === 'ITF33'
+        ? a * 3.5
+        : a;
     return { region: 'ITA_METRO', weight: itW };
   }
   if (cntr === 'HU' || id.startsWith('HU')) return { region: 'HUN_METRO', weight: a };

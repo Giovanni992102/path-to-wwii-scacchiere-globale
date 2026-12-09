@@ -5835,17 +5835,22 @@ export function getSecondaryCoFlag(
     };
   }
   if ((code === 'YUG' || code === 'DFJ') && step >= 19) {
+    const isSfrjEra = step >= 40;
     if (fidUpper.startsWith('SI') || resNameLower.includes('slovenia') || resNameLower.includes('slovenija')) {
       return {
         code: 'YUG_SLO_1947',
-        title: 'Repubblica Popolare di Slovenia (NR Slovenija — FNRJ, adottata il 16 Gen 1947)',
+        title: isSfrjEra
+          ? 'Repubblica Socialista di Slovenia (SR Slovenija — SFRJ · Costituzione 7 Apr 1963)'
+          : 'Repubblica Popolare di Slovenia (NR Slovenija — FNRJ, adottata il 16 Gen 1947)',
         openTarget: 'YUG_SLO_1947',
       };
     }
     if (fidUpper.startsWith('HR') || resNameLower.includes('croazia') || resNameLower.includes('hrvatska')) {
       return {
         code: 'YUG_CRO_1947',
-        title: 'Repubblica Popolare di Croazia (NR Hrvatska — FNRJ, adottata il 18 Gen 1947)',
+        title: isSfrjEra
+          ? 'Repubblica Socialista di Croazia (SR Hrvatska — SFRJ · Costituzione 7 Apr 1963)'
+          : 'Repubblica Popolare di Croazia (NR Hrvatska — FNRJ, adottata il 18 Gen 1947)',
         openTarget: 'YUG_CRO_1947',
       };
     }

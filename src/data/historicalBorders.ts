@@ -28,6 +28,61 @@ import { ResolvedTerritory } from '../types';
 function resolveWithoutHook(ft: any, s: number): ResolvedTerritory {
   return resolveFeature({ ...ft, __resolve: undefined }, s);
 }
+
+interface CroatianAdriaticOpts {
+  minPostwarStep: number;
+  liberationTitle: string;
+  liberationNote: string;
+  liberationAdmin: string;
+  titleParigi: string;
+  titleMid50s: string;
+  titleSfrj: string;
+  titleOsimo: string;
+  titleOsimoInForce: string;
+  noteParigi: string;
+  note1948: string;
+  noteMid50s: string;
+  noteSfrj: string;
+  noteOsimo: string;
+  noteOsimoInForce: string;
+  adminLocation: string;
+}
+
+function resolveCroatianAdriaticPostwar(s: number, o: CroatianAdriaticOpts): ResolvedTerritory | null {
+  if (s >= 52) {
+    const inForce = s >= 54;
+    return makeResult(
+      'DFJ',
+      inForce ? o.titleOsimoInForce : o.titleOsimo,
+      inForce ? o.noteOsimoInForce : o.noteOsimo,
+      'Neutrale',
+      `Repubblica Socialista Federativa di Jugoslavia (SFRJ) — Socijalistička Republika Hrvatska (${o.adminLocation})`
+    );
+  }
+  if (s >= 40) {
+    return makeResult(
+      'DFJ',
+      o.titleSfrj,
+      o.noteSfrj,
+      'Neutrale',
+      `Repubblica Socialista Federativa di Jugoslavia (SFRJ) — Socijalistička Republika Hrvatska (${o.adminLocation})`
+    );
+  }
+  if (s >= 19) {
+    const fac = s >= 21 ? ('Neutrale' as const) : ('Comintern' as const);
+    return makeResult(
+      'DFJ',
+      s >= 29 ? o.titleMid50s : o.titleParigi,
+      s >= 29 ? o.noteMid50s : s >= 21 ? o.note1948 : o.noteParigi,
+      fac,
+      `FNRJ / RFP di Jugoslavia — Narodna Republika Hrvatska (${o.adminLocation})`
+    );
+  }
+  if (s >= o.minPostwarStep) {
+    return makeResult('DFJ', o.liberationTitle, o.liberationNote, 'Alleati', o.liberationAdmin);
+  }
+  return null;
+}
 import {
   BOSNIA_FEDERATION_FEATURE,
   BOSNIA_SRPSKA_FEATURE,
@@ -468,29 +523,32 @@ export const ZARA_ENCLAVE_FEATURE: any = {
   __layer: 'prov',
   __kind: 'ZARA_ENCLAVE',
   __resolve: (s: number): ResolvedTerritory => {
-    if (s >= 19) {
-      const fac = s >= 21 ? ('Neutrale' as const) : ('Comintern' as const);
-      return makeResult(
-        'DFJ',
-        s >= 29
-          ? 'Zadar / Zara — RS di Croazia (RFP di Jugoslavia, 1952–54)'
-          : 'Zadar / Zara — RS di Croazia (Trattato di Parigi 1947)',
-        s >= 21
-          ? '1948–1954: ratificata dal Trattato di Parigi (1947) la cessione alla Jugoslavia federale (RS di Croazia), Zadar ricostruisce il centro bombardato nel 1943–44 mentre si compie l\'esodo quasi integrale della comunità italiana zaratina.'
-          : 'Trattato di Pace di Parigi (10 febbraio / 15 settembre 1947): l\'enclave dalmata di Zara e le isole di Lagosta e Pelagosa sono cedute de jure alla Repubblica Federativa Popolare di Jugoslavia (RS di Croazia).',
-        fac,
-        'FNRJ / RFP di Jugoslavia — Narodna Republika Hrvatska (Zadar)'
-      );
-    }
-    if (s >= 16) {
-      return makeResult(
-        'DFJ',
-        'Zadar / Zara (Liberata dalla NOVJ — 31 Ottobre 1944)',
-        'Il 31 ottobre 1944 i partigiani dell\'8° Corpo della NOVJ liberano Zara ponendo fine all\'amministrazione militare tedesca e integrando la città nella Jugoslavia federale.',
-        'Alleati',
-        'DFJ — Demokratska Federativna Jugoslavija (ZAVNOH)'
-      );
-    }
+    const pw = resolveCroatianAdriaticPostwar(s, {
+      minPostwarStep: 16,
+      liberationTitle: 'Zadar / Zara (Liberata dalla NOVJ — 31 Ottobre 1944)',
+      liberationNote:
+        "Il 31 ottobre 1944 i partigiani dell'8° Corpo della NOVJ liberano Zara ponendo fine all'amministrazione militare tedesca e integrando la città nella Jugoslavia federale.",
+      liberationAdmin: 'DFJ — Demokratska Federativna Jugoslavija (ZAVNOH)',
+      titleParigi: 'Zadar / Zara — RS di Croazia (Trattato di Parigi 1947)',
+      titleMid50s: 'Zadar / Zara — RS di Croazia (RFP di Jugoslavia, 1952–62)',
+      titleSfrj: 'Zadar / Zara — RS di Croazia, SFRJ (Costituzione 7 Aprile 1963)',
+      titleOsimo: 'Zadar / Zara — RS di Croazia, SFRJ (Trattato di Osimo 1975)',
+      titleOsimoInForce: 'Zadar / Zara — RS di Croazia, SFRJ (Post-Osimo 1977–78)',
+      noteParigi:
+        "Trattato di Pace di Parigi (10 febbraio / 15 settembre 1947): l'enclave dalmata di Zara e le isole di Lagosta e Pelagosa sono cedute de jure alla Repubblica Federativa Popolare di Jugoslavia (RS di Croazia).",
+      note1948:
+        "1948–1951: ratificata dal Trattato di Parigi (1947) la cessione alla Jugoslavia federale (FNRJ non allineata dopo la rottura Tito–Stalin), Zadar avvia la ricostruzione postbellica del centro urbano.",
+      noteMid50s:
+        "1952–1962: consolidata nella Repubblica Popolare di Croazia (FNRJ) dopo l'esodo quasi integrale della comunità italiana zaratina, Zadar ristruttura il porto adriatico.",
+      noteSfrj:
+        'Costituzione del 7 aprile 1963: Zara (Zadar) e le isole di Lagosta e Pelagosa appartengono stabilmente alla Repubblica Socialista di Croazia nella Repubblica Socialista Federativa di Jugoslavia (SFRJ).',
+      noteOsimo:
+        '1975–1976: nella SFRJ post-Costituzione 1974 e dopo il Trattato italo-jugoslavo di Osimo (10 novembre 1975), Zadar è stabilmente integrata nella RS di Croazia.',
+      noteOsimoInForce:
+        '1977–1978 (Post-Ratifica di Osimo, 3 aprile 1977): piena normalizzazione adriatica italo-jugoslava; Zadar è uno dei principali porti e centri culturali dalmati della RS di Croazia (SFRJ).',
+      adminLocation: 'Zadar',
+    });
+    if (pw) return pw;
     if (s >= 13) {
       return makeResult(
         'GER',
@@ -531,35 +589,36 @@ export const FIUME_CARNARO_FEATURE: any = {
     HISTORICAL_NOTE:
       "Trattato di Roma (27 gennaio 1924) — Assegnazione della città di Fiume all'Italia. La Provincia del Carnaro comprendeva il capoluogo Fiume (a ovest della Fiumara/Rječina), Abbazia, Laurana, Mattuglie, Clana, Elsane, Villa del Nevoso (dal mandamento carnico) e le isole quarnarine di Cherso (Cres), Lussino (Lošinj), Unie e Sansego; Castua (Kastav) rimase jugoslava.",
   },
-  geometry: {"type":"MultiPolygon","coordinates":[[[[14.518945879440558,44.474718557496345],[14.456652700794514,44.5268797085334],[14.463387098485974,44.54461449988601],[14.512211481749098,44.52166359342969],[14.54251627136069,44.47576178051709],[14.574504660395142,44.45176765104003],[14.532414674823492,44.43298963666669],[14.518945879440558,44.474718557496345]]],[[[14.278,44.492],[14.285,44.512],[14.322,44.508],[14.318,44.485],[14.278,44.492]]],[[[14.40782831753139,44.61451044227566],[14.42971511002866,44.5696518523838],[14.36573833195974,44.56130606821786],[14.390992323302733,44.6155536652964],[14.40782831753139,44.61451044227566]]],[[[14.256304369473433,44.64372068685641],[14.269773164856367,44.631202010607524],[14.256304369473433,44.612423996234185],[14.2377847758219,44.63015878758678],[14.256304369473433,44.64372068685641]]],[[[14.276507562547827,44.687536053727555],[14.288292758507886,44.66667159331273],[14.256304369473433,44.646850355918644],[14.251253571204835,44.66667159331273],[14.276507562547827,44.687536053727555]]],[[[14.530731075400631,44.628072341545305],[14.495375487520441,44.610337550192696],[14.419613513491463,44.66667159331273],[14.397726720994193,44.66667159331273],[14.397726720994193,44.63015878758678],[14.387625124456996,44.619726557379366],[14.355636735422543,44.646850355918644],[14.345535138885346,44.66667159331273],[14.390992323302733,44.729264974557196],[14.318597548119477,44.88887809673061],[14.30176155389082,44.9139154492284],[14.305128752736557,44.935823132663955],[14.318597548119477,44.945212139850625],[14.364054732536879,44.90974255714542],[14.392675922725594,44.91808834131136],[14.350585937153944,45.04014543473808],[14.318597548119477,45.06309634119438],[14.279874761393565,45.104825262024036],[14.276507562547827,45.12047360733516],[14.296710755622222,45.1444677368122],[14.303445153313682,45.164288974206286],[14.318597548119477,45.173677981392956],[14.353953135999667,45.15489996701962],[14.40109391983993,45.0130216361988],[14.473488695023171,44.962946931203234],[14.451601902525915,44.86175429819133],[14.5071606834805,44.66667159331273],[14.530731075400631,44.628072341545305]]],[[[14.405,45.45],[14.395,45.415],[14.335,45.39],[14.333,45.373],[14.342,45.353],[14.385,45.358],[14.426,45.36],[14.442,45.34],[14.444,45.326],[14.4398,45.3139],[14.439797715530286,45.31388386593264],[14.43977220081268,45.313893120509036],[14.348902337731069,45.346853002836],[14.311863150428017,45.33120465752488],[14.225999579861842,45.15385674399887],[14.18896039255879,45.286346067633005],[14.204112787364586,45.35415556398118],[14.111514819106937,45.48247199553235],[14.11824921679841,45.481428772511606],[14.290097130651274,45.476954672362744],[14.318597548119477,45.4762126574079],[14.385,45.50010360199044],[14.385,45.5],[14.405,45.45]]]]},
+  geometry: {"type":"MultiPolygon","coordinates":[[[[14.518945879440558,44.474718557496345],[14.456652700794514,44.5268797085334],[14.463387098485974,44.54461449988601],[14.512211481749098,44.52166359342969],[14.54251627136069,44.47576178051709],[14.574504660395142,44.45176765104003],[14.532414674823492,44.43298963666669],[14.518945879440558,44.474718557496345]]],[[[14.278,44.492],[14.285,44.512],[14.322,44.508],[14.318,44.485],[14.278,44.492]]],[[[14.40782831753139,44.61451044227566],[14.42971511002866,44.5696518523838],[14.36573833195974,44.56130606821786],[14.390992323302733,44.6155536652964],[14.40782831753139,44.61451044227566]]],[[[14.256304369473433,44.64372068685641],[14.269773164856367,44.631202010607524],[14.256304369473433,44.612423996234185],[14.2377847758219,44.63015878758678],[14.256304369473433,44.64372068685641]]],[[[14.276507562547827,44.687536053727555],[14.288292758507886,44.66667159331273],[14.256304369473433,44.646850355918644],[14.251253571204835,44.66667159331273],[14.276507562547827,44.687536053727555]]],[[[14.530731075400631,44.628072341545305],[14.495375487520441,44.610337550192696],[14.419613513491463,44.66667159331273],[14.397726720994193,44.66667159331273],[14.397726720994193,44.63015878758678],[14.387625124456996,44.619726557379366],[14.355636735422543,44.646850355918644],[14.345535138885346,44.66667159331273],[14.390992323302733,44.729264974557196],[14.318597548119477,44.88887809673061],[14.30176155389082,44.9139154492284],[14.305128752736557,44.935823132663955],[14.318597548119477,44.945212139850625],[14.364054732536879,44.90974255714542],[14.392675922725594,44.91808834131136],[14.350585937153944,45.04014543473808],[14.318597548119477,45.06309634119438],[14.279874761393565,45.104825262024036],[14.276507562547827,45.12047360733516],[14.296710755622222,45.1444677368122],[14.303445153313682,45.164288974206286],[14.318597548119477,45.173677981392956],[14.353953135999667,45.15489996701962],[14.40109391983993,45.0130216361988],[14.473488695023171,44.962946931203234],[14.451601902525915,44.86175429819133],[14.5071606834805,44.66667159331273],[14.530731075400631,44.628072341545305]]],[[[14.405,45.45],[14.395,45.415],[14.335,45.39],[14.333,45.373],[14.342,45.353],[14.385,45.358],[14.426,45.36],[14.442,45.34],[14.444,45.326],[14.4398,45.3139],[14.439797715530286,45.31388386593264],[14.43977220081268,45.313893120509036],[14.348902337731069,45.346853002836],[14.311863150428017,45.33120465752488],[14.225999579861842,45.15385674399887],[14.18896039255879,45.286346067633005],[14.204112787364586,45.35415556398118],[14.111514819106937,45.48247199553235],[14.11824921679841,45.481428772511606],[14.290097130651274,45.476954672362744],[14.318597548119477,45.4762126574079],[14.385191780990692,45.500172602891624],[14.405,45.45]]]]},
   __layer: 'prov',
   __kind: 'FIUME_CARNARO',
   __resolve: (s: number): ResolvedTerritory => {
-    if (s >= 19) {
-      const fac = s >= 21 ? ('Neutrale' as const) : ('Comintern' as const);
-      return makeResult(
-        'DFJ',
-        s >= 29
-          ? 'Rijeka (ex Fiume), Cherso & Lussino — RS di Croazia (RFP di Jugoslavia, 1952–54)'
-          : 'Rijeka (ex Fiume) & Isole Quarnarine — RS di Croazia (Trattato di Parigi 1947)',
-        s >= 29
-          ? '1952–1954: porto industriale e cantieristico ("3. Maj") di punta della Repubblica Socialista di Croazia nella Jugoslavia titina non allineata; dopo la cessione del 1947 quasi tutta la storica comunità italiana fiumana lascia la città nell\'Esodo giuliano-dalmata.'
-          : s >= 21
-          ? '1948–1951: unificata amministrativamente con Sušak nella città di Rijeka (RS di Croazia) dopo il Trattato di Parigi e la rottura Tito–Stalin (1948), mentre prosegue l\'esodo degli italiani di Fiume e del Quarnero.'
-          : 'Trattato di Pace di Parigi (10 febbraio / 15 settembre 1947): l\'intera Provincia italiana del Carnaro (Fiume, Abbazia, Laurana, Cherso e Lussino) è ceduta de jure alla Repubblica Federativa Popolare di Jugoslavia (RS di Croazia).',
-        fac,
-        'FNRJ / RFP di Jugoslavia — Narodna Republika Hrvatska (Rijeka)'
-      );
-    }
-    if (s >= 17) {
-      return makeResult(
-        'DFJ',
-        'Fiume e Carnaro (Liberata dalla 4ª Armata Jugoslava — Maggio 1945)',
-        'Nell\'aprile-maggio 1945 le truppe della 4ª Armata jugoslava della NOVJ (generale Petar Drapšin) sfondano le linee difensive tedesche dell\'OZAK e liberano la città di Fiume e le isole di Cherso e Lussino, integrandole nella nuova Jugoslavia federale.',
-        'Alleati',
-        'Demokratska Federativna Jugoslavija — Rijeka'
-      );
-    }
+    const pw = resolveCroatianAdriaticPostwar(s, {
+      minPostwarStep: 17,
+      liberationTitle: 'Fiume e Carnaro (Liberata dalla 4ª Armata Jugoslava — Maggio 1945)',
+      liberationNote:
+        "Nell'aprile-maggio 1945 le truppe della 4ª Armata jugoslava della NOVJ (generale Petar Drapšin) sfondano le linee difensive tedesche dell'OZAK e liberano la città di Fiume e le isole di Cherso e Lussino, integrandole nella nuova Jugoslavia federale.",
+      liberationAdmin: 'Demokratska Federativna Jugoslavija — Rijeka',
+      titleParigi: 'Rijeka (ex Fiume) & Isole Quarnarine — RS di Croazia (Trattato di Parigi 1947)',
+      titleMid50s: 'Rijeka (ex Fiume), Cherso & Lussino — RS di Croazia (RFP di Jugoslavia, 1952–62)',
+      titleSfrj: 'Rijeka (ex Fiume) & Quarnero — RS di Croazia, SFRJ (Costituzione 7 Aprile 1963)',
+      titleOsimo: 'Rijeka (ex Fiume) & Quarnero — RS di Croazia, SFRJ (Trattato di Osimo 1975)',
+      titleOsimoInForce: 'Rijeka (ex Fiume) & Quarnero — RS di Croazia, SFRJ (Post-Osimo 1977–78)',
+      noteParigi:
+        "Trattato di Pace di Parigi (10 febbraio / 15 settembre 1947): l'intera Provincia italiana del Carnaro (Fiume, Abbazia, Laurana, Cherso e Lussino) è ceduta de jure alla Repubblica Federativa Popolare di Jugoslavia (RS di Croazia).",
+      note1948:
+        "1948–1951: unificata amministrativamente con Sušak nella città di Rijeka (RS di Croazia) dopo il Trattato di Parigi e la rottura Tito–Stalin (1948), mentre prosegue l'esodo degli italiani di Fiume e del Quarnero.",
+      noteMid50s:
+        '1952–1962: porto industriale e cantieristico ("3. Maj") di punta della Repubblica Popolare di Croazia nella Jugoslavia non allineata; dopo l\'esodo giuliano-dalmata, Rijeka si sviluppa come primo scalo marittimo federale.',
+      noteSfrj:
+        'Costituzione del 7 aprile 1963: Rijeka (ex Fiume), Abbazia (Opatija), Cherso (Cres) e Lussino (Lošinj) costituiscono il polo portuale, petrolchimico e turistico settentrionale della RS di Croazia nella SFRJ.',
+      noteOsimo:
+        'Trattato di Osimo (10 novembre 1975): chiusura definitiva dei contenziosi confinari dell\'Adriatico settentrionale tra Italia e SFRJ; Rijeka è pienamente integrata nella RS di Croazia.',
+      noteOsimoInForce:
+        '1977–1978 (Trattato di Osimo in Vigore dal 3 aprile 1977): consolidamento della cooperazione portuale e confinaria Alto Adriatico tra l\'Italia e la RS di Croazia (SFRJ) su Rijeka e il Quarnero.',
+      adminLocation: 'Rijeka',
+    });
+    if (pw) return pw;
     if (s >= 13) {
       return makeResult(
         'OZAK',
@@ -1093,15 +1152,32 @@ export const CROATIAN_LITTORAL_FEATURE: any = {
   __kind: 'CROATIAN_LITTORAL',
 };
 CROATIAN_LITTORAL_FEATURE.__resolve = (s: number): ResolvedTerritory => {
-  if (s >= 17) {
-    return makeResult(
-      'DFJ',
-      'Litorale Quarnarino e Gorski Kotar (Liberato dalla 4ª Armata — Aprile 1945)',
-      'Nell\'aprile 1945 la 4ª Armata della NOVJ (generale Petar Drapšin) risale la costa adriatica e libera Sušak, Senj e le isole di Veglia (Krk) e Arbe (Rab), ricongiungendosi alle forze che avanzano verso Fiume, l\'Istria e Trieste.',
-      'Alleati',
-      'Demokratska Federativna Jugoslavija — ZAVNOH'
-    );
-  }
+  const pw = resolveCroatianAdriaticPostwar(s, {
+    minPostwarStep: 17,
+    liberationTitle: 'Litorale Quarnarino e Gorski Kotar (Liberato dalla 4ª Armata — Aprile 1945)',
+    liberationNote:
+      "Nell'aprile 1945 la 4ª Armata della NOVJ (generale Petar Drapšin) risale la costa adriatica e libera Sušak, Senj e le isole di Veglia (Krk) e Arbe (Rab), ricongiungendosi alle forze che avanzano verso Fiume, l'Istria e Trieste.",
+    liberationAdmin: 'Demokratska Federativna Jugoslavija — ZAVNOH',
+    titleParigi: 'Sušak, Gorski Kotar & Isole del Quarnaro — RP di Croazia (FNRJ, 1947)',
+    titleMid50s: 'Hrvatsko Primorje e Gorski Kotar (Sušak / Krk / Rab) — RP di Croazia (FNRJ, 1952–62)',
+    titleSfrj: 'Hrvatsko Primorje e Gorski Kotar (Krk / Rab) — RS di Croazia, SFRJ (Costituzione 7 Apr 1963)',
+    titleOsimo: 'Hrvatsko Primorje e Gorski Kotar — RS di Croazia, SFRJ (Trattato di Osimo 1975)',
+    titleOsimoInForce: 'Hrvatsko Primorje e Gorski Kotar — RS di Croazia, SFRJ (Post-Osimo 1977–78)',
+    noteParigi:
+      'Settembre 1947: con l\'entrata in vigore del Trattato di Pace di Parigi e il ricongiungimento della vicina Fiume alla Jugoslavia, il distretto di Sušak (sulla sponda orientale dell\'Eneo/Rječina), il Gorski Kotar e le isole di Veglia (Krk) e Arbe (Rab) fanno parte della Repubblica Popolare di Croazia (FNRJ).',
+    note1948:
+      'Giugno 1948 (Rottura Tito–Stalin, 28 giugno 1948): unificata amministrativamente Sušak con Fiume nel comune di Rijeka, il Litorale Croato e il Gorski Kotar appartengono alla Jugoslavia socialista non allineata (FNRJ).',
+    noteMid50s:
+      '1952–1962: sviluppo portuale, forestale e turistico della fascia costiera di Crikvenica, Senj e delle isole di Krk e Rab nella Repubblica Popolare di Croazia (FNRJ).',
+    noteSfrj:
+      'Costituzione del 7 aprile 1963: il Litorale Croato (Hrvatsko Primorje), il Gorski Kotar, Veglia (Krk) e Arbe (Rab) fanno parte della Repubblica Socialista di Croazia nella Repubblica Socialista Federativa di Jugoslavia (SFRJ).',
+    noteOsimo:
+      '1975–1976: sotto la Costituzione SFRJ del 1974 e il Trattato italo-jugoslavo di Osimo (10 novembre 1975), il comprensorio quarnarino orientale consolida le infrastrutture industriali e il collegamento dell\'isola di Krk nella RS di Croazia.',
+    noteOsimoInForce:
+      '1977–1978 (Post-Ratifica di Osimo 1977): piena normalizzazione adriatica italo-jugoslava; il Litorale Croato e Gorski Kotar sono stabilmente parte della RS di Croazia (SFRJ).',
+    adminLocation: 'Hrvatsko Primorje / Sušak',
+  });
+  if (pw) return pw;
   if (s >= 13) {
     return makeResult(
       'OZAK',
@@ -1155,15 +1231,32 @@ export const ZADAR_DALMATIA_FEATURE: any = {
   __kind: 'ZADAR_DALMATIA',
 };
 ZADAR_DALMATIA_FEATURE.__resolve = (s: number): ResolvedTerritory => {
-  if (s >= 16) {
-    return makeResult(
-      'DFJ',
-      'Dalmazia Settentrionale (Liberata dall\'8° Corpo della NOVJ — 31 Ottobre 1944)',
-      'Autunno 1944: con la campagna di Dalmazia dell\'8° Corpo d\'Armata della NOVJ (generale Drapšin), le formazioni partigiane liberano Dubrovnik, Spalato, Zara, Sebenico e l\'entroterra di Benkovac e Knin, cacciando le forze dell\'Asse.',
-      'Alleati',
-      'Demokratska Federativna Jugoslavija — Dalmacija'
-    );
-  }
+  const pw = resolveCroatianAdriaticPostwar(s, {
+    minPostwarStep: 16,
+    liberationTitle: "Dalmazia Settentrionale (Liberata dall'8° Corpo della NOVJ — 31 Ottobre 1944)",
+    liberationNote:
+      "Autunno 1944: con la campagna di Dalmazia dell'8° Corpo d'Armata della NOVJ (generale Drapšin), le formazioni partigiane liberano Dubrovnik, Spalato, Zara, Sebenico e l'entroterra di Benkovac e Knin, cacciando le forze dell'Asse.",
+    liberationAdmin: 'Demokratska Federativna Jugoslavija — Dalmacija',
+    titleParigi: 'Dalmazia Settentrionale (Benkovac / Nin / Pag) — RP di Croazia (FNRJ, 1947)',
+    titleMid50s: 'Dalmazia Settentrionale (Benkovac / Pag / Zadar) — RP di Croazia (FNRJ, 1952–62)',
+    titleSfrj: 'Dalmazia Settentrionale (Benkovac / Nin / Pag) — RS di Croazia, SFRJ (Costituzione 7 Apr 1963)',
+    titleOsimo: 'Dalmazia Settentrionale (Benkovac / Nin / Pag) — RS di Croazia, SFRJ (Trattato di Osimo 1975)',
+    titleOsimoInForce: 'Dalmazia Settentrionale (Benkovac / Nin / Pag) — RS di Croazia, SFRJ (Post-Osimo 1977–78)',
+    noteParigi:
+      'Settembre 1947: il comprensorio dalmata di Benkovac, Nin, Biograd e delle isole di Pag e Dugi Otok, riunificato con la contigua enclave di Zadar ceduta dal Trattato di Parigi, fa parte della Repubblica Popolare di Croazia (FNRJ).',
+    note1948:
+      'Giugno 1948 (Rottura Tito–Stalin, 28 giugno 1948): la Dalmazia settentrionale integra il retroterra dei Ravni Kotari e le isole nella Repubblica Popolare di Croazia (FNRJ non allineata a Mosca).',
+    noteMid50s:
+      '1952–1962: consolidamento amministrativo nella regione zaratina e ravnokotarska della Repubblica Popolare di Croazia (FNRJ).',
+    noteSfrj:
+      'Costituzione del 7 aprile 1963: la Dalmazia settentrionale (Benkovac, Nin, Biograd, Pag e arcipelago zaratino) è parte della Repubblica Socialista di Croazia nella SFRJ.',
+    noteOsimo:
+      '1975–1976: sotto la Costituzione SFRJ del 1974 e dopo il Trattato italo-jugoslavo di Osimo (10 novembre 1975), i distretti della Dalmazia settentrionale permangono nella RS di Croazia (SFRJ).',
+    noteOsimoInForce:
+      '1977–1978 (Post-Ratifica di Osimo 1977): piena stabilità adriatica italo-jugoslava; Benkovac, Nin e Pag sono stabilmente nella RS di Croazia (SFRJ).',
+    adminLocation: 'Severna Dalmacija / Benkovac',
+  });
+  if (pw) return pw;
   if (s >= 13) {
     return makeResult(
       'CRO',

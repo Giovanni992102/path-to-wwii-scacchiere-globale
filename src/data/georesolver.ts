@@ -1677,6 +1677,20 @@ export function resolveReunion(s: number): ResolvedTerritory {
 }
 
 export function resolvePostumiaRapallo(s: number): ResolvedTerritory {
+  if (s >= 52) {
+    const inForce = s >= 54;
+    return makeResult(
+      'DFJ',
+      inForce
+        ? 'Postojna & Ilirska Bistrica — RS di Slovenia, SFRJ (Trattato di Osimo in Vigore)'
+        : 'Postojna & Ilirska Bistrica — RS di Slovenia, SFRJ (Trattato di Osimo 1975)',
+      inForce
+        ? '3 Aprile 1977 (Entrata in Vigore del Trattato di Osimo): scambiate a Belgrado le ratifiche del Trattato di Osimo tra Italia e SFRJ; i confini sloveno-italiani di Postojna e del Carso sono definitivamente ratificati sul piano internazionale.'
+        : '10 Novembre 1975 (Trattato di Osimo): Italia e SFRJ confermano in via definitiva la frontiera orientale postbellica; Postojna, Pivka e Ilirska Bistrica appartengono stabilmente alla Repubblica Socialista di Slovenia (SFRJ).',
+      'Neutrale',
+      'Repubblica Socialista Federativa di Jugoslavia (SFRJ) — Socijalistička Republika Slovenija (Postojna)'
+    );
+  }
   if (s >= 40) {
     return makeResult(
       'DFJ',
@@ -1691,7 +1705,7 @@ export function resolvePostumiaRapallo(s: number): ResolvedTerritory {
     return makeResult(
       'DFJ',
       s >= 29
-        ? 'Postojna & Ilirska Bistrica — RS di Slovenia (RFP di Jugoslavia, 1952–54)'
+        ? 'Postojna & Ilirska Bistrica — RS di Slovenia (RFP di Jugoslavia, 1952–62)'
         : 'Postojna & Ilirska Bistrica (ex Postumia) — RS di Slovenia (Trattato di Parigi 1947)',
       s >= 21
         ? "1948–1954: ratificata dal Trattato di Pace di Parigi (1947) la cessione della Carniola occidentale dall'Italia alla FNRJ (RS di Slovenia), Postojna e Ilirska Bistrica (ex Postumia e Villa del Nevoso) sono stabilmente amministrate da Lubiana."
@@ -1725,12 +1739,26 @@ export function resolvePostumiaRapallo(s: number): ResolvedTerritory {
     s8_12
       ? "Aprile 1941 – Luglio 1943 (Regno d'Italia — Venezia Giulia): dal varco confinario e dalle opere del Vallo Alpino di Postumia le colonne della 2ª Armata italiana (Gen. Ambrosio) muovono l'11 aprile 1941 alla conquista di Lubiana; cresce l'attività partigiana dell'OF slovena sulla ferrovia Trieste–Lubiana e sul Monte Nevoso."
       : "Trattato di Rapallo (12 novembre 1920) e Trattato di Roma (1924): territorio della Carniola occidentale annesso al Regno d'Italia tra la Provincia di Trieste (Circondario di Postumia e San Pietro del Carso / Pivka) e la Provincia del Carnaro (Mandamento di Villa del Nevoso / Ilirska Bistrica ed Elsane). Cardine fortificato del Vallo Alpino Orientale sullo spartiacque adriatico-danubiano.",
-    s >= 6 ? 'Asse' : 'Neutrale',
+    'Asse',
     "Regno d'Italia — Venezia Giulia (Province di Trieste e del Carnaro · Postumia / Villa del Nevoso)"
   );
 }
 
 export function resolveKoperZoneB(s: number): ResolvedTerritory {
+  if (s >= 52) {
+    const inForce = s >= 54;
+    return makeResult(
+      'DFJ',
+      inForce
+        ? 'Capodistria / Koper — RS di Slovenia, SFRJ (Trattato di Osimo in Vigore)'
+        : 'Capodistria / Koper — RS di Slovenia, SFRJ (Trattato di Osimo 10 Nov 1975)',
+      inForce
+        ? '3 Aprile 1977 (Entrata in Vigore del Trattato di Osimo): scambiate le ratifiche tra Italia e SFRJ; l\'ex Zona B settentrionale del TLT (Capodistria/Koper, Isola/Izola, Pirano/Piran) è riconosciuta definitivamente de jure parte della RS di Slovenia.'
+        : '10 Novembre 1975 (Trattato di Osimo): l\'Italia rinuncia definitivamente ad ogni rivendicazione sull\'ex Zona B del Territorio Libero di Trieste, sancendo de jure la sovranità della SFRJ (RS di Slovenia) su Capodistria (Koper), Isola e Pirano.',
+      'Neutrale',
+      'Repubblica Socialista Federativa di Jugoslavia (SFRJ) — Socijalistička Republika Slovenija (Koper)'
+    );
+  }
   if (s >= 40) {
     return makeResult(
       'DFJ',
@@ -1790,12 +1818,26 @@ export function resolveKoperZoneB(s: number): ResolvedTerritory {
     'ITA',
     'Provincia di Pola / Trieste — Circondario di Capodistria',
     'Regno d\'Italia — Trattato di Rapallo (1920). Territorio italiano della Venezia Giulia (Capodistria, Isola d\'Istria, Pirano).',
-    s >= 7 ? 'Asse' : 'Neutrale',
+    'Asse',
     'Regno d\'Italia — Prefettura di Pola / Trieste'
   );
 }
 
 export function resolveBuieZoneB(s: number): ResolvedTerritory {
+  if (s >= 52) {
+    const inForce = s >= 54;
+    return makeResult(
+      'DFJ',
+      inForce
+        ? 'Buie e Umago / Buiese — RS di Croazia, SFRJ (Trattato di Osimo in Vigore)'
+        : 'Buie e Umago / Buiese — RS di Croazia, SFRJ (Trattato di Osimo 10 Nov 1975)',
+      inForce
+        ? '3 Aprile 1977 (Entrata in Vigore del Trattato di Osimo): definitiva consacrazione de jure del confine italo-jugoslavo sull\'Adriatico e sull\'ex Zona B; Buie (Buje), Umago (Umag) e Cittanova (Novigrad) appartengono stabilmente alla RS di Croazia (SFRJ).'
+        : '10 Novembre 1975 (Trattato di Osimo): l\'Italia riconosce definitivamente la sovranità jugoslava (RS di Croazia nella SFRJ) sul settore meridionale dell\'ex Zona B (Buie, Umago, Cittanova d\'Istria a sud del fiume Dragogna).',
+      'Neutrale',
+      'Repubblica Socialista Federativa di Jugoslavia (SFRJ) — Socijalistička Republika Hrvatska (Buie/Umago)'
+    );
+  }
   if (s >= 40) {
     return makeResult(
       'DFJ',
@@ -1855,7 +1897,7 @@ export function resolveBuieZoneB(s: number): ResolvedTerritory {
     'ITA',
     'Provincia di Pola — Distretto di Buie',
     'Regno d\'Italia — Trattato di Rapallo (1920). Mandamento di Buie d\'Istria, Umago e Cittanova.',
-    s >= 7 ? 'Asse' : 'Neutrale',
+    'Asse',
     'Regno d\'Italia — Prefettura di Pola'
   );
 }
@@ -17333,6 +17375,29 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
 
       // 1. Provincia di Pola (Istria Italiana - Trattato di Rapallo 1920: 100% sovranità italiana / OZAK a Step 13-17 / AMG Step 18 / FNRJ Step 19+)
       if (nid === 'HR036' || nrm.includes('istarska') || nrm.includes('pula') || nrm.includes('pola')) {
+        if (s >= 52) {
+          const inForce = s >= 54;
+          return makeResult(
+            'DFJ',
+            inForce
+              ? 'Pola / Istarska županija — RS di Croazia, SFRJ (Trattato di Osimo in Vigore)'
+              : 'Pola / Istarska županija — RS di Croazia, SFRJ (Trattato di Osimo 1975)',
+            inForce
+              ? 'Entrata in vigore del Trattato di Osimo (3 aprile 1977): chiusura definitiva del contenzioso confinario alto-adriatico; Pola (Pula) e l\'Istria appartengono stabilmente alla RS di Croazia nella SFRJ.'
+              : 'Trattato di Osimo (10 novembre 1975): l\'accordo definitivo italo-jugoslavo sui confini dell\'ex TLT consolida la cooperazione adriatica con la RS di Croazia (Istria e Pola, SFRJ).',
+            'Neutrale',
+            'Repubblica Socialista Federativa di Jugoslavia (SFRJ) — Socijalistička Republika Hrvatska (Kotar Pula)'
+          );
+        }
+        if (s >= 40) {
+          return makeResult(
+            'DFJ',
+            'Pola / Pula (Repubblica Socialista di Croazia — SFRJ)',
+            'Costituzione del 7 aprile 1963: Pola e l\'Istria croata appartengono alla Repubblica Socialista di Croazia nella Repubblica Socialista Federativa di Jugoslavia (SFRJ).',
+            'Neutrale',
+            'Repubblica Socialista Federativa di Jugoslavia (SFRJ) — Socijalistička Republika Hrvatska (Kotar Pula)'
+          );
+        }
         if (s >= 18) {
           const bTop = resolveBalkansToponym('HR036', rawName, nrm, 'DFJ', s);
           return makeResult(
@@ -17357,7 +17422,7 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
           'ITA',
           top.name || 'Provincia di Pola (Istria Italiana)',
           top.note || 'Regno d\'Italia — Provincia di Pola (Trattato di Rapallo 1920: Pola, Parenzo, Rovigno, Pisino, Albona)',
-          undefined,
+          'Asse',
           top.adminTitle || 'Provincia di Pola'
         );
       }
@@ -17496,6 +17561,20 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'SI': {
       // 1. Gorizia / Goriška (SI043): Isonzo/Tolmino OZAK (13-17) -> DFJ/FNRJ (18-19+)
       if (nid === 'SI043' || nrm.includes('goriska') || nrm.includes('gorizia')) {
+        if (s >= 52) {
+          const inForce = s >= 54;
+          return makeResult(
+            'DFJ',
+            inForce
+              ? 'Goriška / Nova Gorica — RS di Slovenia, SFRJ (Trattato di Osimo in Vigore)'
+              : 'Goriška / Nova Gorica — RS di Slovenia, SFRJ (Trattato di Osimo 1975)',
+            inForce
+              ? 'Entrata in vigore del Trattato di Osimo (3 aprile 1977): ratificata la normalizzazione frontaliera su Gorizia–Nova Gorica, l\'avvio della strada di collegamento sul Monte Sabotino e le convenzioni idriche sull\'Isonzo.'
+              : 'Trattato di Osimo (10 novembre 1975): conferma la frontiera isontina fissata a Parigi nel 1947 e programma l\'arteria transfrontaliera sul Monte Sabotino tra il Collio e Nova Gorica (RS di Slovenia, SFRJ).',
+            'Neutrale',
+            'Repubblica Socialista Federativa di Jugoslavia (SFRJ) — Socijalistička Republika Slovenija (SRS)'
+          );
+        }
         if (s >= 19) {
           return makeResult(
             'DFJ',
@@ -17535,13 +17614,36 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
           'ITA',
           top.name || 'Gorizia (Venezia Giulia Orientale)',
           top.note || 'Regno d\'Italia — Provincia di Gorizia (Trattato di Rapallo 1920: Caporetto, Tolmino, Idria, Aidussina e Canale d\'Isonzo)',
-          undefined,
+          'Asse',
           top.adminTitle || 'Provincia di Gorizia'
         );
       }
 
       // 2. Obalno-kraška (SI044): Capodistria/Sesana/Carso OZAK (13-17) -> DFJ/VUJA Zona B (18-19+)
       if (nid === 'SI044' || nrm.includes('obalno') || nrm.includes('koper') || nrm.includes('capodistria')) {
+        if (s >= 52) {
+          const inForce = s >= 54;
+          return makeResult(
+            'DFJ',
+            inForce
+              ? 'Carso & Sesana (Obalno-kraška) — RS di Slovenia, SFRJ (Trattato di Osimo in Vigore)'
+              : 'Carso & Sesana (Obalno-kraška) — RS di Slovenia, SFRJ (Trattato di Osimo 1975)',
+            inForce
+              ? '3 Aprile 1977 (Trattato di Osimo in Vigore): ratificate le rettifiche locali del Carso triestino-sloveno (Fernetti/Sežana) e la disciplina della prevista Zona Franca industriale transfrontaliera sul Carso nella RS di Slovenia (SFRJ).'
+              : '10 Novembre 1975 (Trattato di Osimo): Italia e SFRJ definiscono le minori rettifiche confinarie carsiche presso Sesana (Sežana) e il protocollo sulla Zona Franca del Carso nella RS di Slovenia.',
+            'Neutrale',
+            'Repubblica Socialista Federativa di Jugoslavia (SFRJ) — Socijalistička Republika Slovenija (Sežana)'
+          );
+        }
+        if (s >= 40) {
+          return makeResult(
+            'DFJ',
+            'Carso & Sesana (Obalno-kraška) — RS di Slovenia, SFRJ (Costituzione 7 Aprile 1963)',
+            'Costituzione del 7 aprile 1963: il Carso sloveno di Sesana (Sežana) e Divaccia fa parte della Repubblica Socialista di Slovenia nella Repubblica Socialista Federativa di Jugoslavia (SFRJ).',
+            'Neutrale',
+            'Repubblica Socialista Federativa di Jugoslavia (SFRJ) — Socijalistička Republika Slovenija (Sežana)'
+          );
+        }
         if (s >= 18) {
           const bTop = resolveBalkansToponym('SI044', rawName, nrm, 'DFJ', s);
           return makeResult(
@@ -17566,7 +17668,7 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
           'ITA',
           top.name || 'Capodistria e Carso (Venezia Giulia)',
           top.note || 'Regno d\'Italia — Province di Trieste e Pola (Trattato di Rapallo 1920: Capodistria, Isola d\'Istria, Pirano e Sesana)',
-          undefined,
+          'Asse',
           top.adminTitle || 'Provincia di Pola / Trieste'
         );
       }

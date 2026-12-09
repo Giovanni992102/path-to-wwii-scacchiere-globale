@@ -26668,6 +26668,110 @@ export default function App() {
         },
       },
 
+      {
+        name: '226. Audit Completo Timeline 1936–1978 Province Confine Italo-Jugoslavo (SI038 Laibach Continua, Zero Freeze PRIMORJE/ZADAR/FIUME/ZARA, FVG 1963/64 & Osimo 1975/77)',
+        run: () => {
+          const fail = (why: string) => {
+            console.error('[Test #226 FALLITO]:', why);
+            return false;
+          };
+
+          const resolveId = (id: string, cntr: string, name: string, s: number) =>
+            resolveFeature({ id, properties: { id, NUTS_ID: id, CNTR_CODE: cntr, NAME: name, NAME_LATN: name } }, s);
+
+          // 1. Allineamento fazione prebellica ITA (Asse a s=0..5) su tutte le province della Venezia Giulia
+          for (const [id, cntr, name] of [
+            ['SI_HIST_POSTUMIA', 'SI', 'Postumia'],
+            ['SI_HIST_KOPER', 'SI', 'Koper (Capodistria)'],
+            ['HR_HIST_BUIE', 'HR', 'Buje (Buiese)'],
+            ['ITH44', 'IT', 'Trieste'],
+            ['SI044', 'SI', 'Obalno-kraška'],
+            ['SI043', 'SI', 'Goriška'],
+            ['HR036', 'HR', 'Istarska'],
+          ] as const) {
+            const r0 = resolveId(id, cntr, name, 0);
+            if (r0.o !== 'ITA' || r0.fac !== 'Asse') return fail(`ita_prewar_fac_${id}`);
+          }
+
+          // 2. Continuità SI038 su OZAK Provinz Laibach + SLO_LAIBACH_1943 co-flag lungo Step 13..17 (zero regressione 16-17)
+          for (const sOz of [13, 14, 15, 16, 17]) {
+            const r38 = resolveId('SI038', 'SI', 'Primorsko-notranjska', sOz);
+            const co38 = getSecondaryCoFlag('OZAK', sOz, { fidUpper: 'SI038', resNameLower: r38.name.toLowerCase() });
+            if (r38.o !== 'OZAK' || r38.fac !== 'Asse' || !r38.adminEntity?.includes('Provinz Laibach') || co38?.code !== 'SLO_LAIBACH_1943') {
+              return fail(`si038_ozak_laibach_s${sOz}`);
+            }
+          }
+
+          // 3. Zero congelamenti postbellici su HR_HIST_PRIMORJE, HR_HIST_ZADAR, IT_FIUME, HIST_IT_ZARA_ZARA
+          const findF = (id: string) =>
+            loadedProvs.find((f: any) => f.id === id || f.properties?.id === id || f.properties?.NUTS_ID === id);
+          if (loadedProvs && loadedProvs.length > 0) {
+            for (const eid of ['HR_HIST_PRIMORJE', 'HR_HIST_ZADAR', 'IT_FIUME', 'HIST_IT_ZARA_ZARA']) {
+              const feat = findF(eid);
+              if (!feat || !feat.__resolve) return fail(`missing_${eid}`);
+              const r18 = feat.__resolve(18);
+              const r19 = feat.__resolve(19);
+              const r21 = feat.__resolve(21);
+              const r40 = feat.__resolve(40);
+              const r52 = feat.__resolve(52);
+              const r55 = feat.__resolve(55);
+              if (r18.o !== 'DFJ' || r18.fac !== 'Alleati') return fail(`${eid}_s18`);
+              if (r19.o !== 'DFJ' || r19.fac !== 'Comintern' || !r19.name.includes('1947')) return fail(`${eid}_s19`);
+              if (r21.o !== 'DFJ' || r21.fac !== 'Neutrale') return fail(`${eid}_s21`);
+              if (r40.o !== 'DFJ' || r40.fac !== 'Neutrale' || !r40.name.includes('SFRJ') || r40.name.includes('1952–54')) {
+                return fail(`${eid}_s40_sfrj`);
+              }
+              if (r52.o !== 'DFJ' || r52.fac !== 'Neutrale' || !r52.name.includes('Osimo')) return fail(`${eid}_s52_osimo`);
+              if (r55.o !== 'DFJ' || r55.fac !== 'Neutrale' || !r55.name.includes('Osimo') || r55.name.includes('ZAVNOH')) {
+                return fail(`${eid}_s55_osimo`);
+              }
+              const coCro40 = getSecondaryCoFlag('DFJ', 40, { fidUpper: eid, resNameLower: r40.name.toLowerCase() });
+              if (coCro40?.code !== 'YUG_CRO_1947' || !coCro40.title.includes('SFRJ')) return fail(`${eid}_coflag_sfrj`);
+            }
+
+            // Verifica calibratura demografica realistica (Trieste ITH44 vs Carso SI_HIST_POSTUMIA)
+            const popCtx = buildFeaturePopulationContext(loadedProvs);
+            const fTri = findF('ITH44');
+            const fPost = findF('SI_HIST_POSTUMIA');
+            if (fTri && fPost) {
+              const pTri0 = popCtx.getPopAtStep(fTri, 0);
+              const pPost0 = popCtx.getPopAtStep(fPost, 0);
+              if (pTri0 < 0.22 || pTri0 > 0.36 || pPost0 < 0.03 || pPost0 > 0.075) return fail(`pop_cal_${pTri0}_${pPost0}`);
+            }
+          }
+
+          // 4. Trieste (ITH44) & Gorizia (ITH43): FVG 1963/64 & Osimo 1975/1977 (nessun stallo Commissariato Generale)
+          const ts40 = resolveId('ITH44', 'IT', 'Trieste', 40);
+          const ts52 = resolveId('ITH44', 'IT', 'Trieste', 52);
+          const ts54 = resolveId('ITH44', 'IT', 'Trieste', 54);
+          if (ts40.o !== 'ITA' || !ts40.name.includes('Friuli-Venezia Giulia') || ts40.adminEntity?.includes('Commissariato Generale')) {
+            return fail('ith44_fvg_s40');
+          }
+          if (ts52.o !== 'ITA' || !ts52.name.includes('Osimo') || !ts54.note?.includes('3 Aprile 1977')) return fail('ith44_osimo_s52_54');
+          const go54 = resolveId('ITH43', 'IT', 'Gorizia', 54);
+          if (go54.o !== 'ITA' || !go54.name.includes('Osimo')) return fail('ith43_osimo_s54');
+
+          // 5. Ex Zona B / Carso / Isonzo / Pola (SFRJ 1963 -> Osimo 1975/1977)
+          for (const [id, cntr, name] of [
+            ['SI_HIST_POSTUMIA', 'SI', 'Postumia'],
+            ['SI_HIST_KOPER', 'SI', 'Koper (Capodistria)'],
+            ['HR_HIST_BUIE', 'HR', 'Buje (Buiese)'],
+            ['SI044', 'SI', 'Obalno-kraška'],
+            ['SI043', 'SI', 'Goriška'],
+            ['HR036', 'HR', 'Istarska'],
+          ] as const) {
+            const r40 = resolveId(id, cntr, name, 40);
+            const r52 = resolveId(id, cntr, name, 52);
+            const r55 = resolveId(id, cntr, name, 55);
+            if (r40.o !== 'DFJ' || !r40.name.includes('SFRJ')) return fail(`${id}_s40`);
+            if (r52.o !== 'DFJ' || !r52.name.includes('Osimo')) return fail(`${id}_s52`);
+            if (r55.o !== 'DFJ' || !r55.name.includes('Osimo in Vigore')) return fail(`${id}_s55`);
+          }
+
+          return true;
+        },
+      },
+
     ];
 
 

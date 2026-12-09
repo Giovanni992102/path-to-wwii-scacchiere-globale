@@ -5023,11 +5023,14 @@ export function resolveBalkansToponym(
           owner: 'ITA',
         };
       }
-      if (d.nuts === 'SI041' || d.nuts === 'SI037') {
+      if (d.nuts === 'SI041' || d.nuts === 'SI037' || d.nuts === 'SI038') {
+        const isNotranjskaEast = d.nuts === 'SI038';
         if (step >= 13) {
           return {
             name: d.nuts === 'SI041'
               ? 'Provincia di Lubiana (Operationszone Adriatisches Küstenland — Provinz Laibach)'
+              : isNotranjskaEast
+              ? 'Notranjska Orientale / Cerknica (OZAK — Provinz Laibach)'
               : 'Novo Mesto e Bassa Carniola (OZAK — Provinz Laibach)',
             adminTitle: 'Operationszone Adriatisches Küstenland — Provinz Laibach (Gauleiter Friedrich Rainer & Leon Rupnik)',
             note: 'Settembre 1943: a seguito dell\'armistizio italiano la Provincia di Lubiana viene annessa de facto al Terzo Reich nell\'OZAK sotto il Gauleiter Friedrich Rainer, con il concorso delle formazioni collaborazioniste dei Domobranci.',
@@ -5037,13 +5040,15 @@ export function resolveBalkansToponym(
         return {
           name: d.nuts === 'SI041'
             ? 'Provincia di Lubiana (Ljubljana — Annessione Italiana 1941)'
+            : isNotranjskaEast
+            ? 'Notranjska Orientale / Cerknica (Provincia Italiana di Lubiana)'
             : 'Novo Mesto e Bassa Carniola (Provincia Italiana di Lubiana)',
           adminTitle: "Regno d'Italia — Provincia Autonoma di Lubiana (Alto Commissario Emilio Grazioli)",
           note: 'Occupata dall\'11ª e 2ª Armata italiana l\'11 aprile 1941 durante l\'Operazione 25 e formalmente annessa al Regno d\'Italia come Provincia di Lubiana (R.D.L. 3 maggio 1941) sotto l\'Alto Commissario Emilio Grazioli.',
           owner: 'ITA',
         };
       }
-      if (d.nuts === 'SI038' || d.nuts === 'SI043' || d.nuts === 'SI044' || d.nuts === 'HR036' || d.nuts === 'SI_HIST_KOPER' || d.nuts === 'HR_HIST_BUIE') {
+      if (d.nuts === 'SI043' || d.nuts === 'SI044' || d.nuts === 'HR036' || d.nuts === 'SI_HIST_KOPER' || d.nuts === 'HR_HIST_BUIE') {
         if (step >= 13) {
           return {
             name: d.nuts === 'HR036'

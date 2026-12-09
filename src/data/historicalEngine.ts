@@ -425,6 +425,15 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     cleanId.startsWith('HIST_XX_OMAN_') ||
     cleanId === 'SI_HIST_POSTUMIA' ||
     cleanId === 'SI038' ||
+    cleanId === 'HR_HIST_PRIMORJE' ||
+    cleanId === 'HR_HIST_ZADAR' ||
+    cleanId === 'IT_FIUME' ||
+    cleanId === 'HIST_IT_ZARA_ZARA' ||
+    cleanId === 'HIST_IT_ZARA' ||
+    cleanId === 'ITH43' ||
+    cleanId === 'SI043' ||
+    cleanId === 'SI044' ||
+    cleanId === 'HR036' ||
     (step >= 12 && (nid.startsWith('LY') || cleanId.startsWith('LY') || p.CNTR_CODE === 'LY' || p.CNTR_CODE === 'LBY')) ||
     (step >= 26 && (nid.startsWith('BE') || cleanId.startsWith('BE') || p.CNTR_CODE === 'BE')) ||
     (step >= 29 &&
@@ -1362,6 +1371,15 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     cleanId.startsWith('HIST_XX_OMAN_') ||
     cleanId === 'SI_HIST_POSTUMIA' ||
     cleanId === 'SI038' ||
+    cleanId === 'HR_HIST_PRIMORJE' ||
+    cleanId === 'HR_HIST_ZADAR' ||
+    cleanId === 'IT_FIUME' ||
+    cleanId === 'HIST_IT_ZARA_ZARA' ||
+    cleanId === 'HIST_IT_ZARA' ||
+    cleanId === 'ITH43' ||
+    cleanId === 'SI043' ||
+    cleanId === 'SI044' ||
+    cleanId === 'HR036' ||
     cleanId === 'HIST_XX_GUINEA_BISSAU' ||
     cleanId === 'HIST_XX_GUINEA_BISSAU_PAIGC' ||
     cleanId === 'HIST_XX_BAHAMAS' ||

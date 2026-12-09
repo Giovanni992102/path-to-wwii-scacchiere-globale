@@ -199,6 +199,31 @@ export function resolveItalyExtendedStep(
 
   if (s >= 19) {
     if (canonId === 'ITH44' || normName.includes('trieste')) {
+      if (s >= 52) {
+        const inForce = s >= 54;
+        return makeItResult(
+          'ITA',
+          inForce
+            ? 'Trieste — Repubblica Italiana (Trattato di Osimo in Vigore · Regione FVG)'
+            : 'Trieste — Repubblica Italiana (Trattato di Osimo 10 Nov 1975 · Regione FVG)',
+          inForce
+            ? '3 Aprile 1977 (Entrata in Vigore del Trattato di Osimo): scambiate a Belgrado le ratifiche del Trattato di Osimo del 10 novembre 1975 tra Italia e SFRJ, che chiude definitivamente la questione di Trieste estinguendo ogni residuo titolo sul TLT e istituendo la prevista zona franca industriale sul Carso.'
+            : '10 Novembre 1975 (Trattato di Osimo — Vigente al 31 Dicembre 1975/1976 in attesa di ratifica): Italia e Jugoslavia (SFRJ) siglano ad Osimo l\'accordo definitivo sui confini dell\'ex Territorio Libero di Trieste, confermando la piena sovranità italiana sulla città e provincia di Trieste nella Regione Autonoma Friuli-Venezia Giulia.',
+          'Alleati',
+          inForce
+            ? 'Repubblica Italiana — Regione Autonoma Friuli-Venezia Giulia (Trattato di Osimo in Vigore)'
+            : 'Repubblica Italiana — Regione Autonoma Friuli-Venezia Giulia (Trattato di Osimo, 10 Nov 1975)'
+        );
+      }
+      if (s >= 40) {
+        return makeItResult(
+          'ITA',
+          'Trieste — Repubblica Italiana (Regione Autonoma Friuli-Venezia Giulia · Statuto 1963/64)',
+          'Legge Costituzionale 31 gennaio 1963 n. 1 ed elezioni regionali del maggio 1964: Trieste diviene capoluogo della nuova Regione Autonoma a Statuto Speciale Friuli-Venezia Giulia, superando l\'amministrazione transitoria del Commissariato Generale del Governo istituito nel 1954.',
+          'Alleati',
+          'Repubblica Italiana — Regione Autonoma Friuli-Venezia Giulia (dal 1963/64)'
+        );
+      }
       if (s >= 31) {
         return makeItResult(
           'ITA',
@@ -240,6 +265,29 @@ export function resolveItalyExtendedStep(
       );
     }
     if (canonId === 'ITH43' || normName.includes('gorizia')) {
+      if (s >= 52) {
+        const inForce = s >= 54;
+        return makeItResult(
+          'ITA',
+          inForce
+            ? 'Gorizia — Repubblica Italiana (Trattato di Osimo in Vigore · Regione FVG)'
+            : 'Gorizia — Repubblica Italiana (Trattato di Osimo 1975 · Regione FVG)',
+          inForce
+            ? 'Entrata in vigore del Trattato di Osimo (3 aprile 1977): conferma definitiva dei confini orientali e avvio dei lavori per il corridoio stradale transfrontaliero sul Monte Sabotino tra Gorizia e il Collio sloveno.'
+            : 'Trattato di Osimo (10 novembre 1975): conferma il tracciato confinario italo-jugoslavo di Gorizia–Nova Gorica e disciplina le servitù idriche sull\'Isonzo e i collegamenti viari sul Monte Sabotino.',
+          'Alleati',
+          'Repubblica Italiana — Regione Autonoma Friuli-Venezia Giulia (Gorizia)'
+        );
+      }
+      if (s >= 40) {
+        return makeItResult(
+          'ITA',
+          'Gorizia — Repubblica Italiana (Regione Autonoma Friuli-Venezia Giulia)',
+          'Costituzione della Regione Autonoma Friuli-Venezia Giulia (L. Cost. 1/1963, attuata nel 1964): Gorizia integra la propria zona franca industriale nella cooperazione frontaliera con la RS di Slovenia (SFRJ).',
+          'Alleati',
+          'Repubblica Italiana — Regione Autonoma Friuli-Venezia Giulia (Gorizia)'
+        );
+      }
       return makeItResult(
         'ITA',
         s >= 29
