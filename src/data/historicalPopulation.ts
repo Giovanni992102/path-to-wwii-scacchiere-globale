@@ -951,7 +951,16 @@ export function classifyFeatureDemographics(
   if (cntr === 'SD') return { region: 'SUD', weight: a };
   if (cntr === 'SS') return { region: 'SSD', weight: a };
   if (cntr === 'ET') return { region: 'ETH', weight: a };
-  if (id === 'HIST_XX_ERITREA_ITALY' || id === 'HIST_XX_ERITREA_NAKFA_SAHEL' || id === 'HIST_XX_ERITREA_ASMARA_ENCLAVE' || id === 'HIST_XX_ERITREA_ASSAB_ENCLAVE') {
+  if (id === 'HIST_XX_ERITREA_ASMARA_ENCLAVE') {
+    return { region: 'ERI', weight: a * 12.0 };
+  }
+  if (id === 'HIST_XX_ERITREA_ASSAB_ENCLAVE') {
+    return { region: 'ERI', weight: a * 0.6 };
+  }
+  if (id === 'HIST_XX_ERITREA_NAKFA_SAHEL') {
+    return { region: 'ERI', weight: a * 0.7 };
+  }
+  if (id === 'HIST_XX_ERITREA_ITALY') {
     return { region: 'ERI', weight: a };
   }
   if (id === 'HIST_XX_ITALIAN_SOMALILAND') return { region: 'SOM_ITA', weight: a };

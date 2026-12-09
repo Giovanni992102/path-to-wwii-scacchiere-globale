@@ -26454,6 +26454,116 @@ export default function App() {
           return true;
         },
       },
+      {
+        name: '224. Timeline Integrale 1936–1978 delle Nuove Province 1977–1978 (ETOR_EAST_OGADEN & 4 Settori Eritrea: Derg 1974–76, Assab Giu 1941, ERI_1952 & Anti-Anacronismo)',
+        run: () => {
+          const fail = (msg: string) => {
+            console.error('[Test224 FAIL]', msg);
+            return false;
+          };
+          const allF = [...loadedProvs, ...loadedHbs];
+          const findF = (id: string) =>
+            allF.find(
+              (f: any) =>
+                String(f?.id || '').toUpperCase() === id.toUpperCase() ||
+                String(f?.properties?.id || '').toUpperCase() === id.toUpperCase()
+            );
+
+          // 1. Eritrea 4 sectors across Steps 0, 8, 9, 29, 38, 39, 51, 52, 53, 54, 55
+          const eriIds = [
+            'HIST_XX_ERITREA_ASMARA_ENCLAVE',
+            'HIST_XX_ERITREA_ASSAB_ENCLAVE',
+            'HIST_XX_ERITREA_NAKFA_SAHEL',
+            'HIST_XX_ERITREA_ITALY',
+          ] as const;
+
+          for (const id of eriIds) {
+            const ft = findF(id);
+            if (!ft) return fail(`missing_eri_${id}`);
+            const r0 = resolveHistoricalTruth(ft, 0);
+            const r8 = resolveHistoricalTruth(ft, 8);
+            const r9 = resolveHistoricalTruth(ft, 9);
+            const r29 = resolveHistoricalTruth(ft, 29);
+            const r38 = resolveHistoricalTruth(ft, 38);
+            const r39 = resolveHistoricalTruth(ft, 39);
+            const r51 = resolveHistoricalTruth(ft, 51);
+            const r52 = resolveHistoricalTruth(ft, 52);
+            const r53 = resolveHistoricalTruth(ft, 53);
+
+            // Step 0 & pre-1977 must NEVER leak 1977 siege phrasing "Assediata/Assediato"
+            if (/Assediata|Assediato/i.test(`${r0.name} ${r29.name} ${r51.name} ${r52.name}`)) {
+              return fail(`eri_siege_leak_${id}`);
+            }
+
+            // Step 8 (30 Apr 1941): Assab still ITA/Asse (Operation Chronometer Jun 1941); others UK/Alleati
+            if (id === 'HIST_XX_ERITREA_ASSAB_ENCLAVE') {
+              if (r8.o !== 'ITA' || r8.fac !== 'Asse' || !/Chronometer/i.test(`${r8.name} ${r8.note || ''}`)) {
+                return fail(`assab8_${r8.o}_${r8.fac}_${r8.name}`);
+              }
+            } else if (r8.o !== 'UK' || r8.fac !== 'Alleati') {
+              return fail(`eri8_${id}_${r8.o}_${r8.fac}`);
+            }
+            if (r9.o !== 'UK' || r9.fac !== 'Alleati') return fail(`eri9_${id}_${r9.o}`);
+
+            // Step 29..38: ERI_1952 co-flag must apply to all 4 Eritrean sectors; ELF begins only at step 38 (Sep 1961)
+            for (const st of [29, 38]) {
+              const rs = st === 29 ? r29 : r38;
+              const co = getSecondaryCoFlag(rs.o, st, { fidUpper: id, resNameLower: rs.name.toLowerCase() });
+              if (rs.o !== 'ETH' || co?.code !== 'ERI_1952') {
+                return fail(`eri_coflag_${id}_s${st}_got_${co?.code}`);
+              }
+            }
+            if (/\bELF\b|Awate/i.test(`${r29.name} ${r29.note || ''}`)) {
+              return fail(`eri29_premature_elf_${id}`);
+            }
+            if (r39.o !== 'ETH' || getSecondaryCoFlag(r39.o, 39, { fidUpper: id, resNameLower: r39.name.toLowerCase() }) !== null) {
+              return fail(`eri39_annex_${id}`);
+            }
+
+            // Steps 51..53 (1974–1976): Derg regime (Neutrale), NO Haile Selassie / Impero d'Etiopia anachronism!
+            for (const [st, rs] of [[51, r51], [52, r52], [53, r53]] as const) {
+              const txt = `${rs.name} ${rs.note || ''} ${rs.adminEntity || ''}`;
+              if (rs.o !== 'ETH' || rs.fac !== 'Neutrale' || /Impero d'Etiopia|Imperatore Hailé Selassié/i.test(rs.name + ' ' + (rs.adminEntity || ''))) {
+                return fail(`eri_derg_${id}_s${st}_${rs.o}_${rs.fac}_${rs.adminEntity}`);
+              }
+              if (!/Derg/i.test(txt)) return fail(`eri_missing_derg_${id}_s${st}`);
+            }
+            if (!/Aman Andom|12 Set/i.test(`${r51.name} ${r51.note || ''}`)) return fail(`eri51_text_${id}`);
+            if (!/ETH_1975/i.test(`${r52.name} ${r52.note || ''}`)) return fail(`eri52_text_${id}`);
+            if (!/Marcia Rossa|1976/i.test(`${r53.name} ${r53.note || ''}`)) return fail(`eri53_text_${id}`);
+          }
+
+          // 2. Sector-specific milestones check (Asmara Kagnew, Assab Chronometer/Refinery, Nakfa EPLF 1978, Barka/Keren)
+          const rAsm0 = resolveHistoricalTruth(findF('HIST_XX_ERITREA_ASMARA_ENCLAVE')!, 0);
+          const rAsm29 = resolveHistoricalTruth(findF('HIST_XX_ERITREA_ASMARA_ENCLAVE')!, 29);
+          const rAssab39 = resolveHistoricalTruth(findF('HIST_XX_ERITREA_ASSAB_ENCLAVE')!, 44);
+          const rNakfa55 = resolveHistoricalTruth(findF('HIST_XX_ERITREA_NAKFA_SAHEL')!, 55);
+          if (!/Badoglio|Massaua/i.test(rAsm0.name + ' ' + (rAsm0.note || '')) || !/Kagnew/i.test(rAsm29.name + ' ' + (rAsm29.note || ''))) {
+            return fail(`asmara_sector_notes`);
+          }
+          if (!/raffineria|porto/i.test(rAssab39.name + ' ' + (rAssab39.note || ''))) return fail(`assab_sector_notes`);
+          if (rNakfa55.o !== 'ERI_EPLF' || !/Nakfa|Sahel/i.test(rNakfa55.name)) return fail(`nakfa55_${rNakfa55.o}`);
+
+          // 3. ETOR_EAST_OGADEN dedicated Bale & East Hararghe identity across Steps 0..55 (zero Uollega/Neghelli/Dembidollo copy-paste)
+          const ftEtorE = findF('ETOR_EAST_OGADEN');
+          if (!ftEtorE) return fail('missing_etor_east');
+          for (const st of [0, 1, 8, 9, 19, 29, 39, 44, 50, 51, 52, 53, 54, 55]) {
+            const rs = resolveHistoricalTruth(ftEtorE, st);
+            const txt = `${rs.name} ${rs.note || ''}`;
+            if (/Uollega|Neghelli|Dembidollo|Confederazione Oromo Occidentale/i.test(txt)) {
+              return fail(`etor_east_copy_leak_s${st}`);
+            }
+          }
+          if (!/Bale|Hararghe/i.test(resolveHistoricalTruth(ftEtorE, 0).note || '')) return fail('etor_east_s0');
+          if (!/Waako Gutu|Rivolta del Bale/i.test(resolveHistoricalTruth(ftEtorE, 44).note || '')) return fail('etor_east_s44_bale');
+          if (!/SALF|WSLF/i.test(resolveHistoricalTruth(ftEtorE, 53).note || '')) return fail('etor_east_s53_wslf');
+          if (resolveHistoricalTruth(ftEtorE, 54).o !== 'SOM' || resolveHistoricalTruth(ftEtorE, 55).o !== 'ETH') {
+            return fail('etor_east_s54_s55');
+          }
+
+          return true;
+        },
+      },
 
     ];
 

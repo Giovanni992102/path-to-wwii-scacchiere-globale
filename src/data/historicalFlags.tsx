@@ -4470,6 +4470,7 @@ export function getSecondaryCoFlag(
     code === 'ETH' &&
     !fidUpper.startsWith('ET') &&
     (fidUpper === 'HIST_XX_ERITREA_ITALY' ||
+      fidUpper.startsWith('HIST_XX_ERITREA_') ||
       fidUpper.startsWith('ER') ||
       (resNameLower.includes('eritrea') && !resNameLower.includes('etiopia ed eritrea')))
   ) {

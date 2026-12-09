@@ -49,6 +49,9 @@ export interface EthiopiaProvinceInfo {
   step39Note?: string;
   step40_49Note?: string;
   step50Note?: string;
+  step51Note?: string;
+  step52Note?: string;
+  step53Note?: string;
 }
 
 export const ETHIOPIA_PROVINCES_META: Record<string, EthiopiaProvinceInfo> = {
@@ -471,11 +474,46 @@ ETHIOPIA_PROVINCES_META.ETSO_SOUTH_IT = {
 };
 
 ETHIOPIA_PROVINCES_META.ETOR_EAST_OGADEN = {
-  ...ETHIOPIA_PROVINCES_META.ETOR,
   id: 'ETOR_EAST_OGADEN',
   sourceName: 'Oromia Orientale (Bale & Hararghe)',
   labelIt: 'Oromia Orientale (Bale & Hararghe Orientale)',
   modernName: 'Oromia Regional State (Bale & East Hararghe)',
+  step0Note:
+    "Bale & Hararghe Orientale (Babile, Gursum, Ginir & Goba — Fronte Sud-Orientale, Gennaio 1936) · Fascia strategica compresa tra le alte valli del Ganale Doria e dell'Uebi Scebeli e la linea fortificata di Harar–Marda (difesa dal Degiac Nasibù Emmanual e da Ras Desta Damtew) lungo i margini dell'Ogaden contro l'avanzata del Gen. Rodolfo Graziani.",
+  step1_2Gov:
+    "Governatorato di Harar & Galla e Sidama (AOI · Bale & Hararghe Orientale) · Con la riorganizzazione del 1° giugno 1936, l'Hararghe orientale (Babile, Gursum, passo di Marda) e il Bale nord-orientale (Goba, Ginir) fanno da raccordo stradale e logistico verso Giggiga e l'Ogaden incorporato nel Governatorato della Somalia.",
+  step3_5Gov:
+    "Governatorato di Harar (AOI · Corridoio Babile–Passo di Marda–Bale) · Completamento dei collegamenti camionabili tra Harar, Babile, El Kere e Giggiga e sorveglianza delle vie pastorali fra gli altipiani oromo e l'Ogaden.",
+  step6_7War:
+    "Retrovia Orientale AOI (Babile, Marda & Bale — Estate/Autunno 1940) · Dal giugno 1940 le piste dell'Hararghe orientale sostengono la colonna del Gen. Guglielmo Nasi lanciata da Harar attraverso il Passo di Marda nella conquista della Somalia Britannica (agosto 1940).",
+  step8Status: {
+    owner: 'ETH',
+    fac: 'Alleati',
+    title: "Impero d'Etiopia Restaurato — Bale & Hararghe Orientale (Marzo–Aprile 1941)",
+    note: "Aprile 1941: risalite dall'Ogaden le forze sudafricane, nigeriane e dell'11ª/12ª Divisione Africana del Gen. Alan Cunningham sfondano il Passo di Marda (21–24 marzo) e liberano Babile, l'Hararghe orientale e il Bale avanzando su Harar (26 marzo) e Dire Dawa (29 marzo).",
+  },
+  step9_13Note:
+    "Bale & Hararghe Orientale (Impero d'Etiopia · Confine BMA dell'Ogaden 1942–1943) · Rientrati nell'amministrazione civile dei Teklay Gizat imperiali dopo il Primo Accordo Anglo-Etiopico (31 gen 1942), mentre la fascia limitrofa di Giggiga e la Reserved Area restano temporaneamente presidiate dalla BMA britannica.",
+  step14_18Note:
+    "Bale & Hararghe Orientale · Sotto il Secondo Accordo Anglo-Etiopico (19 dic 1944), Addis Abeba consolida l'autorità sui distretti orientali dell'Hararghe e del Bale affacciati sulla linea provvisoria della BMA nell'Ogaden.",
+  step19_21Note:
+    "Bale & Hararghe Orientale (1947 – Giugno 1948) · Fascia agricola e pastorale strategica dell'Impero d'Etiopia a immediato ridosso dell'Ogaden ancora amministrato dal Regno Unito prima del ritiro del settembre 1948.",
+  step22Note:
+    "Bale & Hararghe Orientale (31 Dicembre 1948) · Dopo la restituzione britannica dell'Ogaden all'Etiopia (sett 1948), l'asse Babile–Gursum–Ginir si ricollega direttamente alle piste commerciali e pastorali di Giggiga e dell'Uebi Scebeli.",
+  step31_38Note:
+    "Bale & Hararghe Orientale (1954–1961) · Evacuate dal Regno Unito anche la Reserved Area e lo Haud (1954–1955) e nata la Repubblica Somala (1960), crescono le tensioni confinarie, fiscali e pastorali tra le autorità imperiali di Goba/Harar e i clan oromo e somali lungo la frontiera dell'Ogaden.",
+  step39Note:
+    "Bale & Hararghe Orientale (31 Dicembre 1962) · Istituzione della nuova provincia imperiale autonoma del Bale (staccata dall'Hararghe): i nuovi catasti e le tassazioni amhara innescano il malcontento rurale che sfocerà nella Rivolta del Bale.",
+  step40_49Note:
+    "Bale & Hararghe Orientale (1963–1972 · Rivolta del Bale di Waako Gutu) · Tra il 1963 e il 1970 le alture del Bale (Ginir, El Kere, Dello, Goba) sono epicentro della prolungata insurrezione armata guidata da Waako Gutu contro il fisco imperiale e le espropriazioni terriere, sostenuta logisticamente dalla Somalia fino alla pacificazione militare del Gen. Jagama Kello (1970).",
+  step50Note:
+    "Bale & Hararghe Orientale (31 Dicembre 1973) · Al confine con l'Ogaden, la crisi alimentare del 1973 e il riemergere dell'irredentismo somalo sotto Siad Barre riaccendono la mobilitazione lungo le valli di Babile e del Bale orientale.",
+  step51Note:
+    "Bale & Hararghe Orientale (12 Settembre – 31 Dicembre 1974 · Rivoluzione del Derg) · Dopo la deposizione di Hailé Selassié I (12 set 1974), le giunte militari provinciali del Derg avviano epurazioni nell'Hararghe e nel Bale mentre crescono gli attriti lungo la frontiera dell'Ogaden (bandiera ETH_1974 priva di corona).",
+  step52Note:
+    "Bale & Hararghe Orientale (Settembre – 31 Dicembre 1975 · Riforma Agraria del Derg) · La riforma agraria del marzo 1975 abolisce il latifondo feudale amhara nel Bale e nell'Hararghe orientale, ma le requisizioni militari e la crescente attività guerrigliera anti-Derg alimentano la mobilitazione armata filosomala alla frontiera (bandiera ETH_1975 senza Leone di Giuda).",
+  step53Note:
+    "Bale & Hararghe Orientale (31 Dicembre 1976 · Mobilitazione WSLF & SALF) · Alla vigilia della Guerra dell'Ogaden, il riorganizzato WSLF (gennaio 1976) e i guerriglieri del Somali Abo Liberation Front (SALF) intensificano le infiltrazioni da Mogadiscio nelle province orientali di Bale ed Hararghe contro i presidi etiopici del Derg di Tafari Benti / Mengistu.",
 };
 
 ETHIOPIA_PROVINCES_META.ETAF_AUSSA = {
@@ -713,7 +751,8 @@ export function resolveEthiopiaProvince(ft: any, s: number): ResolvedTerritory |
     return makeResult(
       'ETH',
       `Etiopia (Giunta Militare del Derg · Tafari Benti / Mengistu) — ${meta.labelIt}`,
-      `31 Dicembre 1976 (Etiopia — Derg / ${meta.labelIt}): il Consiglio Militare Amministrativo Provvisorio (Derg) guidato ancora dal Gen. Tafari Benti e da Mengistu Haile Mariam mantiene la bandiera tricolore senza Leone (ETH_1975) affrontando le tensioni interne ed eritree (prima dell'epurazione di Tafari Benti del 3 febbraio 1977 e della Guerra dell'Ogaden del luglio 1977).`,
+      meta.step53Note ||
+        `31 Dicembre 1976 (Etiopia — Derg / ${meta.labelIt}): il Consiglio Militare Amministrativo Provvisorio (Derg) guidato ancora dal Gen. Tafari Benti e da Mengistu Haile Mariam mantiene la bandiera tricolore senza Leone (ETH_1975) affrontando le tensioni interne ed eritree (prima dell'epurazione di Tafari Benti del 3 febbraio 1977 e della Guerra dell'Ogaden del luglio 1977).`,
       'Neutrale',
       `Etiopia (Derg Militare Socialista · Tafari Benti ancora Capo di Stato · Pre-Feb 1977) — ${meta.labelIt}`
     );
@@ -722,7 +761,8 @@ export function resolveEthiopiaProvince(ft: any, s: number): ResolvedTerritory |
     return makeResult(
       'ETH',
       `Etiopia (Giunta Militare del Derg · Tricolore Senza Leone) — ${meta.labelIt}`,
-      `Settembre – 31 Dicembre 1975 (Etiopia — Derg / ${meta.labelIt}): il regime militare socialista guidato dal Gen. Tafari Benti e dal Magg. Mengistu Haile Mariam consolida le riforme agrarie e dal settembre 1975 rimuove definitivamente l'emblema del Leone di Giuda dal tricolore verde-giallo-rosso (bandiera ETH_1975).`,
+      meta.step52Note ||
+        `Settembre – 31 Dicembre 1975 (Etiopia — Derg / ${meta.labelIt}): il regime militare socialista guidato dal Gen. Tafari Benti e dal Magg. Mengistu Haile Mariam consolida le riforme agrarie e dal settembre 1975 rimuove definitivamente l'emblema del Leone di Giuda dal tricolore verde-giallo-rosso (bandiera ETH_1975).`,
       'Neutrale',
       `Etiopia (Derg Militare Socialista · Tafari Benti / Mengistu · Bandiera ETH_1975) — ${meta.labelIt}`
     );
@@ -731,7 +771,8 @@ export function resolveEthiopiaProvince(ft: any, s: number): ResolvedTerritory |
     return makeResult(
       'ETH',
       `Etiopia (Giunta Militare del Derg) — ${meta.labelIt}`,
-      `Etiopia — Rivoluzione del Derg (${meta.labelIt} · 12 Settembre – 31 Dicembre 1974): il 12 settembre 1974 il Comitato Militare Coordinatore (Derg) depone l'Imperatore Hailé Selassié I abolendo la monarchia salomonica e avviando la trasformazione socialista (Gen. Aman Andom fino al «Sabato di Sangue» del 23 novembre, poi Brig. Gen. Tafari Benti e Magg. Mengistu Haile Mariam; bandiera ETH_1974 privata della corona imperiale).`,
+      meta.step51Note ||
+        `Etiopia — Rivoluzione del Derg (${meta.labelIt} · 12 Settembre – 31 Dicembre 1974): il 12 settembre 1974 il Comitato Militare Coordinatore (Derg) depone l'Imperatore Hailé Selassié I abolendo la monarchia salomonica e avviando la trasformazione socialista (Gen. Aman Andom fino al «Sabato di Sangue» del 23 novembre, poi Brig. Gen. Tafari Benti e Magg. Mengistu Haile Mariam; bandiera ETH_1974 privata della corona imperiale).`,
       'Neutrale',
       `Etiopia (Derg Militare Socialista · Tafari Benti / Mengistu · Dal 12 Set 1974) — ${meta.labelIt}`
     );

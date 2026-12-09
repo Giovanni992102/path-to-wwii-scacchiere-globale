@@ -4,7 +4,7 @@ import { resolveNigeriaProvince } from './nigeriaProvinces';
 import { resolveCongoProvince } from './congoProvinces';
 import { resolveFaroeIslands } from './faroeIslands';
 import { resolveLibyaColonyToponym } from './libyaTimeline';
-import { resolveEritreaItalianPhase, resolveSomaliaItalianAndAfisPhase } from './italianEastAfricaTimeline';
+import { resolveEritreaTerritory, resolveSomaliaItalianAndAfisPhase } from './italianEastAfricaTimeline';
 import { resolveFinlandProvince } from './finlandProvinces';
 import {
   resolveSlovakia,
@@ -7410,128 +7410,9 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       return makeResult('ITA', lib.name, lib.note, undefined, lib.adminTitle);
     }
   }
-  if (nrm_hb.includes('eritrea') || cleanId === 'HIST_XX_ERITREA_NAKFA_SAHEL') {
-    if (s >= 55) {
-      if (cleanId === 'HIST_XX_ERITREA_NAKFA_SAHEL' || nrm_hb.includes('nakfa')) {
-        return makeResult(
-          'ERI_EPLF',
-          "Sahel Settentrionale & Roccaforte di Nakfa — EPLF (Controffensiva Etiope 1978 · EPLF_1977)",
-          "Maggio – 31 Dicembre 1978 (Eritrea Settentrionale — Roccaforte di Nakfa / Sahel): dopo la grande controffensiva etiopica-sovietica che riconquista Asmara, Massaua, Agordat, Barentu e Keren (26–27 novembre 1978), i guerriglieri indipendentisti dell'EPLF attuano una ritirata strategica arroccandosi nella roccaforte fortificata di Nakfa tra le montagne del Sahel settentrionale.",
-          'Neutrale',
-          "Eritrean People's Liberation Front (EPLF) — Roccaforte Montuosa di Nakfa / Sahel (Dic 1978 · EPLF_1977)"
-        );
-      }
-      if (cleanId === 'HIST_XX_ERITREA_ASSAB_ENCLAVE' || nrm_hb.includes('assab')) {
-        return makeResult(
-          'ETH',
-          "Assab (Debubawi Keyih Bahri) — Porto Etiope sul Mar Rosso (Controffensiva 1978 · ETH)",
-          "31 Dicembre 1978 (Eritrea — Porto di Assab): principale sbocco marittimo etiopico sul Mar Rosso consolidato dal Derg di Mengistu Haile Mariam dopo la vittoria nell'Ogaden e l'offensiva del 1978.",
-          'Neutrale',
-          "Etiopia (Derg · Mengistu Haile Mariam) — Porto Strategico di Assab (Dic 1978)"
-        );
-      }
-      return makeResult(
-        'ETH',
-        cleanId === 'HIST_XX_ERITREA_ASMARA_ENCLAVE' || nrm_hb.includes('asmara')
-          ? "Asmara / Maekel & Massaua — Liberate dall'Assedio (Controffensiva Etiope 1978 · ETH)"
-          : "Eritrea — Città & Arterie Principali Riconquistate dall'Etiopia (Keren 26–27 Nov 1978 · ETH)",
-        "Maggio – 31 Dicembre 1978 (Eritrea — Controffensiva Etiopica): conclusa la campagna nell'Ogaden, l'esercito dell'Etiopia rompe gli assedi di Asmara e del porto di Massaua e riconquista Barentu, Agordat, Tessenei, Decamhare e Keren (26–27 novembre 1978). Tutte le città, i porti e le arterie stradali eritree tornano a ETH mentre l'EPLF si attesta a Nakfa nel Sahel settentrionale.",
-        'Neutrale',
-        "Etiopia (Derg · Mengistu Haile Mariam) — Controllo Urbano & Costiero dell'Eritrea (Dic 1978)"
-      );
-    }
-    if (s >= 54) {
-      if (cleanId === 'HIST_XX_ERITREA_ASMARA_ENCLAVE' || nrm_hb.includes('asmara')) {
-        return makeResult(
-          'ETH',
-          "Asmara / Maekel & Settore Massaua — Enclave Etiope Assediata da EPLF/ELF (Derg Mengistu · 31 Dic 1977)",
-          "31 Dicembre 1977 (Eritrea — Enclave di Asmara & Massaua): dopo la caduta di Nakfa (mar) e Keren (lug 1977) in mano ai ribelli eritrei, le forze etiopiche del Derg di Mengistu Haile Mariam resistono assediate e rifornite per via aerea nella sola capitale Asmara, nella base navale parzialmente accerchiata di Massaua (e nella guarnigione isolata di Barentu) fino alla controffensiva del 1978.",
-          'Neutrale',
-          "Etiopia (Derg · Mengistu Haile Mariam) — Enclave Assediata di Asmara & Massaua (Dic 1977)"
-        );
-      }
-      if (cleanId === 'HIST_XX_ERITREA_ASSAB_ENCLAVE' || nrm_hb.includes('assab')) {
-        return makeResult(
-          'ETH',
-          "Assab (Debubawi Keyih Bahri) — Porto Etiope Assediato sul Mar Rosso (Derg Mengistu · 31 Dic 1977)",
-          "31 Dicembre 1977 (Eritrea — Porto Assediato di Assab): principale scalo etiopico sul Mar Rosso rimasto sotto il controllo delle truppe di Addis Abeba lungo la costa meridionale della Dancalia mentre l'85–90% dell'Eritrea è controllato da EPLF ed ELF.",
-          'Neutrale',
-          "Etiopia (Derg · Mengistu Haile Mariam) — Porto Strategico di Assab Assediato (Dic 1977)"
-        );
-      }
-      return makeResult(
-        'ERI_EPLF',
-        "Eritrea Liberata — Fronti Indipendentisti EPLF / ELF (~85–90% del Territorio al 31 Dic 1977 · Nakfa & Keren)",
-        "Marzo – 31 Dicembre 1977 (Offensiva Indipendentista in Eritrea): approfittando dello sfondamento somalo nell'Ogaden, i fronti indipendentisti EPLF ed ELF espugnano Nakfa (marzo), Keren (luglio), Decamhare e Agordat controllando circa l'85–90% dell'Eritrea e stringendo d'assedio Asmara, Massaua e Assab (EPLF_1977 · pre-controffensiva etiopica estate 1978).",
-        'Neutrale',
-        "Eritrean People's Liberation Front (EPLF) & ELF — ~85–90% Territorio Eritreo (Nakfa / Keren · EPLF_1977)"
-      );
-    }
-    if (s >= 39) {
-      return makeResult(
-        'ETH',
-        "Eritrea — 14ª Provincia Ordinaria dell'Impero d'Etiopia (Annessione 15 Novembre 1962 · Guerriglia ELF)",
-        "15 Novembre – 31 Dicembre 1962 (Annessione dell'Eritrea all'Etiopia): sotto pressione politico-militare di Addis Abeba l'Assemblea Eritrea scioglie la federazione e il 15 novembre 1962 l'Imperatore Hailé Selassié annette il 100% del territorio come quattordicesima provincia ordinaria dell'Impero d'Etiopia, abolendo autonomia e bandiera federata (ERI_1952) mentre nel bassopiano occidentale (Gash-Barka / Anseba) prosegue la guerriglia indipendentista dell'ELF.",
-        'Alleati',
-        "Impero d'Etiopia — 14ª Provincia dell'Eritrea (Imperatore Hailé Selassié I · Fine Federazione 15 Nov 1962)"
-      );
-    }
-    if (s >= 29) {
-      return makeResult(
-        'ETH',
-        "Regione Autonoma Federata dell'Eritrea — Federazione di Etiopia ed Eritrea (Entrata in Vigore della Risoluzione ONU 390 A(V) il 15 Settembre 1952: Anseba, Debub, Debubawi Keyih Bahri, Gash-Barka, Maekel, Semenawi Keyih Bahri)",
-        "15 Settembre – 31 Dicembre 1952 (100% Federazione di Etiopia ed Eritrea): cessa l'Amministrazione Militare Britannica (BMA) sull'ex colonia italiana dell'Eritrea. In attuazione della Risoluzione ONU 390 A(V), tutte le regioni dell'Eritrea (Anseba, Debub, Debubawi Keyih Bahri, Gash-Barka, Maekel, Semenawi Keyih Bahri) vengono federate al 100% come unità autonoma dotata di proprio parlamento, governo (Capo Esecutivo Tedla Bairu) e bandiera ufficiale (azzurro ONU con ghirlanda d'ulivo verde) sotto la sovranità della corona dell'Impero d'Etiopia (Hailé Selassié I).",
-        'Neutrale',
-        "Federazione di Etiopia ed Eritrea — Regione Autonoma dell'Eritrea (Imperatore Hailé Selassié I · Capo Esecutivo Tedla Bairu, Asmara — dal 15 Set 1952)"
-      );
-    }
-    if (s >= 28) {
-      return makeResult(
-        'UK',
-        'Eritrea (BMA Britannica in Transizione Costituente — Federazione con l\'Etiopia solo dal 15 Settembre 1952)',
-        '31 Dicembre 1951 (100% Amministrazione Militare Britannica BMA): sotto la supervisione del Commissario ONU Eduardo Anze Matienzo prosegue la redazione della Costituzione eritrea in attuazione della Risoluzione ONU 390 A(V), ma al 31 dicembre 1951 l\'Eritrea resta sotto piena Amministrazione Militare Britannica (la federazione con l\'Etiopia diverrà effettiva solo il 15 settembre 1952).',
-        'Alleati',
-        'British Military Administration of Eritrea (BMA — Transizione ONU pre-Federazione Set 1952)'
-      );
-    }
-    if (s >= 27) {
-      return makeResult(
-        'UK',
-        'Eritrea (BMA Britannica — Transizione pre-Federazione Etiopica 1952)',
-        '30 Giugno 1951 (Amministrazione Militare Britannica BMA): prosegue il regime provvisorio britannico (British Military Administration) ad Asmara e Massaua in attuazione della Risoluzione ONU 390 A(V); la federazione con l\'Etiopia non entrerà in vigore prima del 15 settembre 1952.',
-        'Alleati',
-        'British Military Administration of Eritrea (BMA — Federazione Rimandata al Set 1952)'
-      );
-    }
-    if (s >= 26) {
-      return makeResult(
-        'UK',
-        'Eritrea (BMA Britannica — Risoluzione ONU 390 A(V) del 2 Dicembre 1950)',
-        '31 Dicembre 1950 (Amministrazione Militare Britannica): il 2 dicembre 1950 l\'Assemblea Generale ONU approva la Risoluzione 390 A(V) che predispone la futura federazione dell\'Eritrea con l\'Etiopia entro settembre 1952. Al 31 dicembre 1950 il territorio resta ancora amministrato dalla British Military Administration (BMA Eritrea).',
-        'Alleati',
-        'British Military Administration of Eritrea (BMA — In Attesa Federazione Ris. ONU 390 A(V))'
-      );
-    }
-    if (s >= 8) {
-      if (s >= 19) {
-        return makeResult(
-          'UK',
-          'Eritrea (Amministrazione Militare Britannica — Asmara)',
-          'Trattato di Pace di Parigi (in vigore dal 15 settembre 1947, Articolo 23): l\'Italia rinuncia a ogni diritto e titolo sull\'Eritrea. Il territorio rimane retto dalla British Military Administration (BMA Eritrea) con sede ad Asmara sotto l\'egida alleata provvisoria in attesa delle decisioni delle Nazioni Unite.',
-          'Alleati',
-          'British Military Administration of Eritrea (BMA — Brigadier F.G. Drew, Asmara)'
-        );
-      }
-      return makeResult(
-        'UK',
-        'Eritrea (Occupazione Militare Alleata — Cheren, Asmara e Massaua)',
-        'Campagna dell\'Africa Orientale (marzo-aprile 1941): dopo i 53 giorni della sanguinosa battaglia di Cheren (caduta il 27 marzo), la 4ª e 5ª Divisione Indiana del Gen. William Platt occupano Asmara (1° aprile) e la base navale di Massaua (8 aprile), ponendo fine al dominio coloniale italiano in Eritrea.',
-        'Alleati',
-        'Occupied Enemy Territory Administration (OETA — British Military Administration of Eritrea, Asmara)'
-      );
-    }
-    const eri = resolveEritreaItalianPhase(s);
-    return makeResult('ITA', eri.name, eri.note, undefined, eri.adminTitle);
+  if (nrm_hb.includes('eritrea') || cleanId.startsWith('HIST_XX_ERITREA_')) {
+    const er = resolveEritreaTerritory(cleanId, nrm_hb, s);
+    return makeResult(er.o, er.name, er.note, er.faction, er.adminTitle);
   }
   if (nrm_hb === 'nepal' || nrm_hb.includes('kingdom of nepal')) {
     if (s >= 27) {
@@ -23694,49 +23575,8 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
 
       if (ITA_COL[cntr] || cntr === 'LY' || cntr === 'LBY' || nid.startsWith('LY') || nrm.includes('italian somaliland')) {
         if (s >= 8 && (cntr === 'ER' || cntr === 'ERI' || nrm.includes('eritrea') || nid.startsWith('ER'))) {
-          if (s >= 39) {
-            return makeResult(
-              'ETH',
-              "Eritrea — 14ª Provincia Ordinaria dell'Impero d'Etiopia (Annessione 15 Novembre 1962 · Guerriglia ELF)",
-              "15 Novembre – 31 Dicembre 1962: l'Imperatore Hailé Selassié scioglie lo statuto federale ed annette il 100% dell'Eritrea come 14ª provincia ordinaria dell'Impero d'Etiopia, mantenendo attiva la guerriglia ELF nel bassopiano occidentale.",
-              'Alleati',
-              "Impero d'Etiopia — Provincia dell'Eritrea (Annessione 15 Nov 1962)"
-            );
-          }
-          if (s >= 29) {
-            return makeResult(
-              'ETH',
-              "Regione Autonoma Federata dell'Eritrea — Federazione di Etiopia ed Eritrea (Entrata in Vigore della Risoluzione ONU 390 A(V) il 15 Settembre 1952: Anseba, Debub, Debubawi Keyih Bahri, Gash-Barka, Maekel, Semenawi Keyih Bahri)",
-              "15 Settembre – 31 Dicembre 1952 (100% Federazione di Etiopia ed Eritrea): cessa l'Amministrazione Militare Britannica (BMA) sull'ex colonia italiana dell'Eritrea. In attuazione della Risoluzione ONU 390 A(V), tutte le regioni dell'Eritrea (Anseba, Debub, Debubawi Keyih Bahri, Gash-Barka, Maekel, Semenawi Keyih Bahri) vengono federate al 100% come unità autonoma dotata di proprio parlamento, governo (Capo Esecutivo Tedla Bairu) e bandiera ufficiale (azzurro ONU con ghirlanda d'ulivo verde) sotto la sovranità della corona dell'Impero d'Etiopia (Hailé Selassié I).",
-              'Neutrale',
-              "Federazione di Etiopia ed Eritrea — Regione Autonoma dell'Eritrea (Imperatore Hailé Selassié I · Capo Esecutivo Tedla Bairu, Asmara — dal 15 Set 1952)"
-            );
-          }
-          if (s >= 28) {
-            return makeResult(
-              'UK',
-              'Eritrea (Amministrazione Militare Britannica BMA in Transizione Costituente — Federazione con l\'Etiopia solo nel Settembre 1952)',
-              '31 Dicembre 1951 (100% Amministrazione Militare Britannica BMA): prosegue ad Asmara il lavoro del Commissario ONU Eduardo Anze Matienzo per l\'attuazione della Risoluzione ONU 390 A(V), ma al 31 dicembre 1951 l\'Eritrea rimane ancora sotto l\'Amministrazione Militare Britannica (la federazione con l\'Etiopia entrerà in vigore solo il 15 settembre 1952).',
-              'Alleati',
-              'British Military Administration of Eritrea (BMA — Asmara, Transizione ONU pre-Set 1952)'
-            );
-          }
-          if (s >= 19) {
-            return makeResult(
-              'UK',
-              'Eritrea (Amministrazione Militare Britannica — BMA, Asmara)',
-              'Trattato di Pace di Parigi (in vigore dal 15 settembre 1947, Articolo 23): l\'Italia rinuncia formalmente a ogni diritto sull\'Eritrea. Il territorio rimane retto dalla British Military Administration (BMA Eritrea, Brigadier F.G. Drew ad Asmara) in attesa delle decisioni delle Potenze Alleate e della Commissione d\'inchiesta delle Quattro Potenze.',
-              'Alleati',
-              'British Military Administration of Eritrea (BMA — Brigadier F.G. Drew, Asmara)'
-            );
-          }
-          return makeResult(
-            'UK',
-            'Eritrea Occupata (Asmara / Massaua / Cheren — British Military Administration)',
-            'Campagna dell\'Africa Orientale Italiana (febbraio-aprile 1941): dopo i 53 giorni dell\'aspra battaglia di Cheren (5 febbraio - 27 marzo 1941), le divisioni anglo-indiane del Gen. William Platt occupano Asmara (1° aprile) e la base navale di Massaua (8 aprile 1941).',
-            'Alleati',
-            'Occupied Enemy Territory Administration (OETA) — British Military Administration in Eritrea'
-          );
+          const er = resolveEritreaTerritory(cleanId, nrm, s);
+          return makeResult(er.o, er.name, er.note, er.faction, er.adminTitle);
         }
         if (s >= 8 && (cntr === 'SO' || cntr === 'SOM' || nrm.includes('somal') || nid.startsWith('SO'))) {
           if (s >= 37) {

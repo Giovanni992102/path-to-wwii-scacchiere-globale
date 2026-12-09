@@ -401,7 +401,9 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     cleanId === 'HIST_XX_RIO_DE_ORO' ||
     cleanId === 'HIST_XX_NEPAL' ||
     p.REGION_KIND === 'ETHIOPIA_PROVINCE' ||
-    cleanId === 'HIST_XX_ERITREA_ITALY' ||
+    cleanId.startsWith('HIST_XX_ERITREA_') ||
+    p.CNTR_CODE === 'ER' ||
+    p.CNTR_CODE === 'ERI' ||
     cleanId === 'HIST_XX_LIBYA_ITALY' ||
     cleanId === 'UK_NORTHERN_CAMEROONS' ||
     cleanId === 'UK_SOUTHERN_CAMEROONS' ||
@@ -645,7 +647,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         cleanId === 'HIST_XX_RWANDA_BELGIUM' ||
         cleanId === 'HIST_XX_BURUNDI' ||
         cleanId === 'HIST_XX_UGANDA' ||
-        cleanId === 'HIST_XX_ERITREA_ITALY' ||
+        cleanId.startsWith('HIST_XX_ERITREA_') ||
         cleanId === 'HIST_XX_BRUNEI' ||
         cleanId === 'HIST_XX_ALGERIA' ||
         cleanId === 'HB_ALGERIA' ||
