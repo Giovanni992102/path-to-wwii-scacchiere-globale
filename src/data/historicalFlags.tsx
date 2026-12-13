@@ -107,7 +107,7 @@ import { GIB_FLAG_DATA_URL } from './flags/gibFlag';
 
 import { ALB_FLAG_DATA_URL } from './flags/albFlag';
 
-import { SAU_FLAG_DATA_URL } from './flags/sauFlag';
+import { SAU_FLAG_DATA_URL, SAU_1973_DATA_URL } from './flags/sauFlag';
 
 import { YEM_FLAG_DATA_URL } from './flags/yemFlag';
 
@@ -148,6 +148,8 @@ import {
   CAM_1975_DATA_URL,
   ETH_1975_DATA_URL,
   TLS_1975_DATA_URL,
+  CMR_1975_DATA_URL,
+  BEN_1975_DATA_URL,
 } from './flags/flags1975';
 import { SYC_1976_DATA_URL, RASD_1976_DATA_URL } from './flags/flags1976';
 import {
@@ -206,6 +208,9 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   VCT_1979: { dataUrl: VCT_1979_DATA_URL, width: 1050, height: 600 },
   CAM_1979: { dataUrl: CAM_1979_DATA_URL, width: 900, height: 600 },
   IRN_1979: { dataUrl: IRN_1979_DATA_URL, width: 1050, height: 600 },
+  SAU_1973: { dataUrl: SAU_1973_DATA_URL, width: 900, height: 600 },
+  CMR_1975: { dataUrl: CMR_1975_DATA_URL, width: 900, height: 600 },
+  BEN_1975: { dataUrl: BEN_1975_DATA_URL, width: 1500, height: 1000 },
 };
 
 import { FLAGS_1936 } from './flags/flags1936';
@@ -2503,18 +2508,17 @@ HISTORICAL_FLAGS['AL'] = HISTORICAL_FLAGS['ALB'];
 
 
 
+HISTORICAL_FLAGS['SAU_1973'] = () =>
+  officialSvgFlag('SAU_1973', "Regno dell'Arabia Saudita — Bandiera Verde Standardizzata senza Banda Bianca (dal 15 Mar 1973)");
+
 HISTORICAL_FLAGS['SAU'] = (step?: number) =>
-
-  typeof step === 'number' && step === 0
-
+  typeof step === 'number' && step >= 50
+    ? HISTORICAL_FLAGS['SAU_1973']()
+    : typeof step === 'number' && step === 0
     ? officialSvgFlag('SAU_1934', "Regno dell'Arabia Saudita (Versione 1934–1938 con bordo bianco)")
-
     : svgWrap(
-
         `<image href="${SAU_FLAG_DATA_URL}" xlink:href="${SAU_FLAG_DATA_URL}" width="1024" height="792" preserveAspectRatio="none" />`,
-
         '0 0 1024 792'
-
       );
 
 HISTORICAL_FLAGS['SAU_1934'] = () =>
@@ -3335,8 +3339,14 @@ HISTORICAL_FLAGS['CMR_1957'] = () =>
   officialSvgFlag('CMR_1957', 'Repubblica del Camerun — Tricolore senza stelle (1957–30 Set 1961)');
 HISTORICAL_FLAGS['CMR_1961'] = () =>
   officialSvgFlag('CMR_1961', 'Repubblica Federale del Camerun — Bandiera a 2 Stelle Gialle (1° Ott 1961–1975)');
+HISTORICAL_FLAGS['CMR_1975'] = () =>
+  officialSvgFlag('CMR_1975', 'Repubblica Unita del Camerun — Bandiera a 1 Stella Centrale (dal 20 Mag 1975)');
 HISTORICAL_FLAGS['CMR'] = (step?: number) =>
-  (step ?? 38) >= 38 ? HISTORICAL_FLAGS['CMR_1961']() : HISTORICAL_FLAGS['CMR_1957']();
+  typeof step === 'number' && step >= 52
+    ? HISTORICAL_FLAGS['CMR_1975']()
+    : (step ?? 38) >= 38
+    ? HISTORICAL_FLAGS['CMR_1961']()
+    : HISTORICAL_FLAGS['CMR_1957']();
 HISTORICAL_FLAGS['GAB_1960'] = () =>
   officialSvgFlag('GAB_1960', 'Repubblica Gabonese — Tricolore senza cantone francese (dal 9 Ago 1960)');
 HISTORICAL_FLAGS['GAB'] = (step?: number) =>
@@ -3374,7 +3384,10 @@ HISTORICAL_FLAGS['TANGANYIKA'] = HISTORICAL_FLAGS['TGN'];
 HISTORICAL_FLAGS['TANGANICA'] = HISTORICAL_FLAGS['TGN'];
 HISTORICAL_FLAGS['MRT'] = () => HISTORICAL_FLAGS['MRT_1959']();
 HISTORICAL_FLAGS['TCD'] = () => HISTORICAL_FLAGS['TCD_1959']();
-HISTORICAL_FLAGS['BEN'] = () => HISTORICAL_FLAGS['BEN_1959']();
+HISTORICAL_FLAGS['BEN_1975'] = () =>
+  officialSvgFlag('BEN_1975', 'Repubblica Popolare del Benin — Bandiera Verde con Stella Rossa (1° Dic 1975 – 1990)');
+HISTORICAL_FLAGS['BEN'] = (step?: number) =>
+  typeof step === 'number' && step >= 52 ? HISTORICAL_FLAGS['BEN_1975']() : HISTORICAL_FLAGS['BEN_1959']();
 HISTORICAL_FLAGS['NER'] = () => HISTORICAL_FLAGS['NER_1959']();
 HISTORICAL_FLAGS['CIV'] = () => HISTORICAL_FLAGS['CIV_1959']();
 HISTORICAL_FLAGS['HVO'] = () => HISTORICAL_FLAGS['HVO_1959']();
@@ -4618,6 +4631,13 @@ export function getSecondaryCoFlag(
       };
     }
     if (fidUpper === 'AOF_BJ' || resNameLower.includes('dahomey') || resNameLower.includes('benin')) {
+      if (step !== undefined && step >= 52) {
+        return {
+          code: 'BEN_1975',
+          title: 'Repubblica Popolare del Benin — Bandiera Socialista Verde con Stella Rossa (dal 1° Dic 1975)',
+          openTarget: 'BEN',
+        };
+      }
       return {
         code: 'BEN_1959',
         title: 'Repubblica del Dahomey — Comunità Francese (adottata il 16 Nov 1959)',

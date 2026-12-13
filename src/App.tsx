@@ -27025,6 +27025,87 @@ export default function App() {
           return true;
         },
       },
+      {
+        name: '229. Audit Vessillologico Completo 1936–1979 (SAU_1973, CMR_1975, BEN_1975, FIN_1978, F_SOM, SPR 1936 & Zero Null flagMeta)',
+        run: () => {
+          const fail = (tag: string) => {
+            console.error('[TEST 229 FAIL]', tag);
+            return false;
+          };
+
+          // 1. Arabia Saudita: 1934 (s=0) -> 1938-73 (s=1..49) -> 1973 senza banda bianca (s=50..56)
+          if (resolveHistoricalFlag('SAU', 0)?.entity_id !== 'SAU_1934') return fail('sau_0');
+          if (resolveHistoricalFlag('SAU', 49)?.entity_id !== 'SAU') return fail('sau_49');
+          const sau50 = resolveHistoricalFlag('SAU', 50);
+          const sau56 = resolveHistoricalFlag('SAU', 56);
+          if (sau50?.entity_id !== 'SAU_1973' || sau56?.entity_id !== 'SAU_1973') return fail('sau_1973_meta');
+          if (!sau56.asset.file_name.includes('Flag_of_Saudi_Arabia.svg') || !sau56.historical_rationale.includes('1973')) {
+            return fail('sau_1973_rationale');
+          }
+          const sauSvg56 = getCountryFlagSvg('SAU', 56);
+          if (!sauSvg56.includes('0 0 900 600') || !sauSvg56.includes('data:image/svg+xml;base64,')) return fail('sau_svg_56');
+
+          // 2. Camerun (CMR_1957 -> CMR_1961 -> CMR_1975 1 stella), Benin (BEN_1959 -> BEN_1975 stella rossa), Finlandia 1978, F_SOM 1936-39 & Guinea Spagnola 1936
+          if (resolveHistoricalFlag('CMR', 51)?.entity_id !== 'CMR_1961') return fail('cmr_51');
+          if (resolveHistoricalFlag('CMR', 52)?.entity_id !== 'CMR_1975' || resolveHistoricalFlag('CMR', 56)?.entity_id !== 'CMR_1975') {
+            return fail('cmr_1975_meta');
+          }
+          if (!getCountryFlagSvg('CMR', 56).includes('1 Stella Centrale')) return fail('cmr_svg_56');
+
+          if (resolveHistoricalFlag('BEN', 51)?.entity_id !== 'BEN_1959') return fail('ben_51');
+          if (resolveHistoricalFlag('BEN', 52)?.entity_id !== 'BEN_1975' || resolveHistoricalFlag('BEN', 56)?.entity_id !== 'BEN_1975') {
+            return fail('ben_1975_meta');
+          }
+          if (!getCountryFlagSvg('BEN', 56).includes('Stella Rossa')) return fail('ben_svg_56');
+
+          if (resolveHistoricalFlag('FIN', 54)?.entity_id !== 'FIN_STATE') return fail('fin_54');
+          if (resolveHistoricalFlag('FIN', 55)?.entity_id !== 'FIN_STATE_1978' || resolveHistoricalFlag('FIN', 56)?.entity_id !== 'FIN_STATE_1978') {
+            return fail('fin_1978_meta');
+          }
+          if (resolveHistoricalFlag('F_SOM', 0)?.entity_id !== 'FRA_THIRD_REP' || resolveHistoricalFlag('F_SOM', 5)?.entity_id !== 'FRA_THIRD_REP') {
+            return fail('fsom_36_39');
+          }
+          const gnq0 = resolveFeature({ id: 'HIST_XX_EQUATORIAL_GUINEA', properties: { id: 'HIST_XX_EQUATORIAL_GUINEA', NAME: 'Equatorial Guinea' } }, 0);
+          if (gnq0.o !== 'SPR') return fail(`gnq_0_${gnq0.o}`);
+
+          // 3. Guardrail anti-anacronismo 1973/1975/1978
+          const mkMeta = (entity_id: string, valid_from: string, file_name: string): any => ({
+            entity_id,
+            common_name: entity_id,
+            historical_name_at_date: entity_id,
+            query_date: '1979-12-31',
+            flag_status: 'official',
+            flag_category: 'state_and_national',
+            validity_window: { valid_from, valid_to: '9999-12-31' },
+            asset: { file_name },
+          });
+          if (validateFlagAgainstAnachronism(mkMeta('SAU_1973', '1973-03-15', 'Flag_of_Saudi_Arabia.svg'), '1972-12-31').isValid) {
+            return fail('guard_sau_1973');
+          }
+          if (validateFlagAgainstAnachronism(mkMeta('BEN_1975', '1975-12-01', 'Flag_of_Benin_(1975–1990).svg'), '1974-12-31').isValid) {
+            return fail('guard_ben_1975');
+          }
+          if (validateFlagAgainstAnachronism(mkMeta('FIN_STATE_1978', '1978-06-01', 'Flag_of_Finland_(state).svg'), '1977-12-31').isValid) {
+            return fail('guard_fin_1978');
+          }
+
+          // 4. Audit integrale: zero codice proprietario attivo sulla mappa privo di Scheda Vessillologica Storica (Steps 0..56)
+          const allLoaded = [...(loadedProvs || []), ...(loadedHbs || [])];
+          if (allLoaded.length > 0) {
+            for (const s of [0, 6, 12, 19, 22, 33, 38, 44, 50, 52, 55, 56]) {
+              const seenOwners = new Set<string>();
+              for (const ft of allLoaded) {
+                const o = resolveFeature(ft, s).o;
+                if (!o || o === 'NEU' || seenOwners.has(o)) continue;
+                seenOwners.add(o);
+                if (!resolveHistoricalFlag(o, s)) return fail(`null_flag_meta_${o}_s${s}`);
+              }
+            }
+          }
+
+          return true;
+        },
+      },
 
     ];
 

@@ -380,7 +380,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   // FRANCIA
   {
     entity_id: 'FRA_THIRD_REP',
-    match_codes: ['FRA', 'FR', 'FRANCE', 'TROISIEME_REPUBLIQUE'],
+    match_codes: ['FRA', 'FR', 'FRANCE', 'TROISIEME_REPUBLIQUE', 'F_SOM', 'COTE_FRANCAISE_DES_SOMALIS'],
     common_name: 'Repubblica Francese',
     historical_name: 'Troisième République Française',
     valid_from: '1870-09-04',
@@ -425,7 +425,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   },
   {
     entity_id: 'FRA_FIGHTING_CFLN',
-    match_codes: ['FRA', 'FR', 'FRANCE', 'F_NAF', 'F_AOF', 'FFL_FRANCE'],
+    match_codes: ['FRA', 'FR', 'FRANCE', 'F_NAF', 'F_AOF', 'F_SOM', 'FFL_FRANCE'],
     common_name: 'Francia Combattente / CFLN (Algeri)',
     historical_name: 'France Combattante / Comité Français de Libération Nationale (Nov 1942 – Ago 1944)',
     valid_from: '1942-11-08',
@@ -440,7 +440,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   },
   {
     entity_id: 'FRA_FOURTH_REP',
-    match_codes: ['FRA', 'FR', 'FRANCE', 'GPRF', 'QUATRIEME_REPUBLIQUE', 'FOURTH_REPUBLIC', 'F_NAF', 'F_AOF', 'FFL_AEF'],
+    match_codes: ['FRA', 'FR', 'FRANCE', 'GPRF', 'QUATRIEME_REPUBLIQUE', 'FOURTH_REPUBLIC', 'F_NAF', 'F_AOF', 'F_SOM', 'FFL_AEF'],
     common_name: 'Repubblica Francese',
     historical_name: 'GPRF / Quatrième République Française (Union Française)',
     valid_from: '1944-08-26',
@@ -1047,6 +1047,21 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: "Drappo verde con la Shahada bianca in calligrafia Thuluth e la spada ricurva sottostante nella versione codificata nel 1938 e in uso fino al 1973.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/sa1938.html',
+  },
+  {
+    entity_id: 'SAU_1973',
+    match_codes: ['SAU', 'SA', 'SAUDI_ARABIA', 'ARABIA_SAUDITA', 'SAU_1973'],
+    common_name: 'Arabia Saudita (dal 15 Mar 1973)',
+    historical_name: "Regno dell'Arabia Saudita — Standardizzazione 1973 (Shahada Thuluth senza banda bianca)",
+    valid_from: '1973-03-15',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Saudi_Arabia.svg',
+    wikidata_item_id: 'Q132831',
+    license: 'Public Domain',
+    historical_rationale: "Decreto reale saudita del 15 marzo 1973 (10 Safar 1393 H) sotto Re Faysal: abolisce la banda verticale bianca all'asta della versione 1938–1973 e codifica proporzioni 2:3, campo verde uniforme, Shahada in calligrafia Thuluth bianca centrata e spada dritta orizzontale con impugnatura rivolta al battente.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/sa.html',
   },
   {
     entity_id: 'YEM',
@@ -2232,6 +2247,21 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     wikidata_item_id: 'Q33',
     license: 'Public Domain',
     historical_rationale: "Croce scandinava blu mare su campo bianco con lo stemma del Leone finlandese al centro, in uso come bandiera di Stato dal 1920 al 1978.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/fi.html',
+  },
+  {
+    entity_id: 'FIN_STATE_1978',
+    match_codes: ['FIN', 'FI', 'FINLAND', 'FINLANDIA', 'FIN_STATE_1978'],
+    common_name: 'Repubblica di Finlandia (Legge Bandiera 380/1978)',
+    historical_name: 'Suomen tasavalta — Valtiollipu (Legge 380/1978, dal 1° Giugno 1978)',
+    valid_from: '1978-06-01',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Finland_(state).svg',
+    wikidata_item_id: 'Q33',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera di Stato della Repubblica di Finlandia rinnovata dalla Legge sulla Bandiera 380/1978 (promulgata il 26 maggio 1978, in vigore dal 1° giugno 1978): croce nordica blu su campo bianco caricata dello scudo quadrato semplificato con il leone coronato privo della corona ducale esterna.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/fi.html',
   },
   {
@@ -5983,6 +6013,21 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     fotw_url: 'https://www.crwflags.com/fotw/flags/bj.html',
   },
   {
+    entity_id: 'BEN_1975',
+    match_codes: ['BEN_1975', 'BEN', 'BENIN', 'PEOPLES_REPUBLIC_OF_BENIN'],
+    common_name: 'Repubblica Popolare del Benin (1975–1990)',
+    historical_name: 'République Populaire du Bénin (1° Dicembre 1975 – 31 Luglio 1990)',
+    valid_from: '1975-12-01',
+    valid_to: '1990-07-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Benin_(1975–1990).svg',
+    wikidata_item_id: 'Q102935',
+    license: 'Public Domain',
+    historical_rationale: "Drappo verde con stella rossa a cinque punte nel cantone superiore sinistro adottato il 1° dicembre 1975 alla proclamazione della Repubblica Popolare del Benin da parte di Mathieu Kérékou in sostituzione del tricolore del Dahomey.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bj_1975.html',
+  },
+  {
     entity_id: 'NER_1959',
     match_codes: ['NER_1959', 'NER', 'NIGER'],
     common_name: 'Repubblica del Niger (dal 23 Nov 1959)',
@@ -6283,6 +6328,21 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: "Tricolore verde-rosso-giallo con due stelle d'oro sul verde adottato il 1° ottobre 1961 per rappresentare l'unione federale tra Camerun Orientale e Camerun Meridionale ex britannico (sostituito da una sola stella nel 1975).",
     fotw_url: 'https://www.crwflags.com/fotw/flags/cm-1961.html',
+  },
+  {
+    entity_id: 'CMR_1975',
+    match_codes: ['CMR_1975', 'CMR', 'CAMEROON', 'CAMERUN'],
+    common_name: 'Repubblica Unita del Camerun (dal 20 Mag 1975)',
+    historical_name: 'République Unie du Cameroun (dal 20 Maggio 1975 · Stella d’Oro Centrale)',
+    valid_from: '1975-05-20',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Cameroon.svg',
+    wikidata_item_id: 'Q102993',
+    license: 'Public Domain',
+    historical_rationale: "Nel terzo anniversario dello Stato unitario (20 maggio 1975), il Camerun adotta il tricolore verticale verde-rosso-giallo caricato al centro del rosso da un'unica stella d'oro a cinque punte simbolo dell'unità nazionale, in sostituzione delle due stelle federali.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cm.html',
   },
   {
     entity_id: 'MLI_1961',
@@ -9881,6 +9941,15 @@ export function validateFlagAgainstAnachronism(
   }
   if ((metadata.entity_id === 'IRN_1980' || metadata.entity_id === 'AFG_1980' || metadata.entity_id === 'ZWE_1980') && targetDate <= '1979-12-31') {
     return { isValid: false, reason: '1980 flags (Islamic Republic Iran emblem Jul 1980, AFG tricolor Apr 1980, Zimbabwe Apr 1980) are anachronistic at Dec 31, 1979' };
+  }
+  if (metadata.entity_id === 'SAU_1973' && targetDate < '1973-03-15') {
+    return { isValid: false, reason: 'Saudi Arabia standardized 1973 flag without white hoist stripe took effect on March 15, 1973' };
+  }
+  if (metadata.entity_id === 'BEN_1975' && (targetDate < '1975-12-01' || targetDate >= '1990-08-01')) {
+    return { isValid: false, reason: "People's Republic of Benin green red-star flag applies strictly Dec 1, 1975 – Jul 31, 1990" };
+  }
+  if (metadata.entity_id === 'FIN_STATE_1978' && targetDate < '1978-06-01') {
+    return { isValid: false, reason: 'Finland Flag Act 380/1978 simplified state coat of arms applies from June 1, 1978' };
   }
 
   return { isValid: true };

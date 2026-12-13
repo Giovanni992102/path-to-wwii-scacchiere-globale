@@ -25389,7 +25389,7 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             'República de Guinea Ecuatorial — Pres. Francisco Macías Nguema (12 Ott 1968 · GNQ_1968)'
           );
         }
-        return makeResult('SPA', 'Territorios Españoles del Golfo de Guinea (Santa Isabel / Bata)', 'Guinea Spagnola (Spagna)');
+        return makeResult(s >= 1 ? 'SPA' : 'SPR', 'Territorios Españoles del Golfo de Guinea (Santa Isabel / Bata)', 'Guinea Spagnola (Spagna)');
       }
 
       return makeResult('NEU', ITNAMES[cntr] || cntr);
