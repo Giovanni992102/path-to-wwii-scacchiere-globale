@@ -26930,6 +26930,101 @@ export default function App() {
           return true;
         },
       },
+      {
+        name: '228. Timeline Integrale 1936–1979 Province del Sinai (EGSIN, EGJS, EGSIN_EAST, EGJS_EAST & EGJS_WEST_OIL)',
+        run: () => {
+          const fail = (tag: string) => {
+            console.error('[TEST 228 FAIL]', tag);
+            return false;
+          };
+          const allLoaded = [...(loadedProvs || []), ...(loadedHbs || [])];
+          const getFt = (id: string) =>
+            allLoaded.find((f: any) => (f.id || f.properties?.id || f.properties?.NUTS_ID) === id);
+          const mkSinaiFallback = (id: string) => ({
+            id,
+            properties: {
+              id,
+              NUTS_ID: id,
+              CNTR_CODE: 'EG',
+              SOVEREIGN: 'EGY',
+              REGION_KIND: 'EGYPT_PROVINCE',
+              NAME: id,
+            },
+          });
+          const ids = ['EGSIN', 'EGSIN_EAST', 'EGJS', 'EGJS_EAST', 'EGJS_WEST_OIL'] as const;
+          const feats: Record<string, any> = {};
+          for (const id of ids) {
+            feats[id] = getFt(id) || mkSinaiFallback(id);
+          }
+
+          // Centroid distinti e coerenti quando le geometrie sono caricate
+          if (loadedProvs && loadedProvs.length > 0) {
+            const cN = getFt('EGSIN')?.properties?.centroid;
+            const cNE = getFt('EGSIN_EAST')?.properties?.centroid;
+            const cS = getFt('EGJS')?.properties?.centroid;
+            const cSE = getFt('EGJS_EAST')?.properties?.centroid;
+            if (!cN || !cNE || (cN[0] === cNE[0] && cN[1] === cNE[1])) return fail('sinai_north_centroid_dup');
+            if (!cS || !cSE || (cS[0] === cSE[0] && cS[1] === cSE[1])) return fail('sinai_south_centroid_dup');
+            if (cNE[0] <= cN[0] || cSE[0] <= cS[0]) return fail('sinai_east_centroid_lon');
+            const popCtx = buildFeaturePopulationContext(loadedProvs);
+            for (const id of ids) {
+              if (popCtx.getPopAtStep(feats[id], 0) <= 0 || popCtx.getPopAtStep(feats[id], 56) <= 0) {
+                return fail(`sinai_pop_zero_${id}`);
+              }
+            }
+          }
+
+          // Audit di tutti i 57 step (0..56) su tutte e 5 le province del Sinai
+          for (let s = 0; s < STEPS.length; s++) {
+            for (const id of ids) {
+              const r = resolveFeature(feats[id], s);
+              const expOwner =
+                s === 33
+                  ? 'ISR'
+                  : s >= 35 && s <= 43
+                  ? 'UAR'
+                  : s >= 44 && s <= 51
+                  ? 'ISR'
+                  : s >= 52 && s <= 55
+                  ? id === 'EGJS_WEST_OIL'
+                    ? 'EGY'
+                    : 'ISR'
+                  : s >= 56
+                  ? id === 'EGSIN_EAST' || id === 'EGJS_EAST'
+                    ? 'ISR'
+                    : 'EGY'
+                  : 'EGY';
+              if (r.o !== expOwner) return fail(`sinai_owner_${id}_s${s}_got_${r.o}_exp_${expOwner}`);
+
+              // Anti-anacronismi toponomastici e temporali
+              const fullText = `${r.name} | ${r.note || ''}`;
+              if (s <= 51 && id === 'EGSIN_EAST' && fullText.includes('Yamit')) {
+                return fail(`sinai_anachronism_yamit_s${s}`);
+              }
+              if (s >= 21 && fullText.includes('Dicembre 1947')) {
+                return fail(`sinai_anachronism_1947_s${s}_${id}`);
+              }
+              if ((s === 45 || s === 46) && fullText.includes('pre-1968')) {
+                return fail(`sinai_anachronism_pre1968_s${s}_${id}`);
+              }
+            }
+          }
+
+          // Coerenza specifica snodi chiave & engine cache
+          if (!resolveFeature(feats.EGSIN_EAST, 22).note?.includes('Horev')) return fail('sinai_horev_22');
+          if (!resolveFeature(feats.EGJS_EAST, 23).note?.includes('Ras Nasrani')) return fail('sinai_tiran_23');
+          if (!resolveFeature(feats.EGSIN_EAST, 56).name.includes('El Arish')) return fail('sinai_el_arish_line_56');
+          for (const ks of [0, 22, 33, 35, 45, 51, 52, 55, 56]) {
+            for (const id of ids) {
+              const direct = resolveFeature(feats[id], ks);
+              const eng = resolveHistoricalTruth(feats[id], ks);
+              if (direct.o !== eng.o || direct.name !== eng.name) return fail(`sinai_cache_drift_${id}_s${ks}`);
+            }
+          }
+
+          return true;
+        },
+      },
 
     ];
 

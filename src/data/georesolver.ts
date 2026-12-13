@@ -13913,11 +13913,18 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     const isWestOil = cleanId === 'EGJS_WEST_OIL';
     const isSinaiEast = cleanId === 'EGSIN_EAST' || cleanId === 'EGJS_EAST';
     const isSinai = cleanId === 'EGSIN' || cleanId === 'EGJS' || isSinaiEast;
+    const isSinaiAll = isSinai || isWestOil;
     const egDisplayBase =
       cleanId === 'EGSIN_EAST'
-        ? (s >= 19 ? 'Sinai Settentrionale Orientale (Yamit / Rafah Est)' : 'Sinai Settentrionale Orientale (Frontiera del Sinai)')
+        ? s >= 52
+          ? 'Sinai Settentrionale Orientale (Yamit / Rafah Est)'
+          : s >= 19
+          ? 'Sinai Nord-Orientale (Abu Ageila, Quseima & Rafah)'
+          : 'Sinai Nord-Orientale (Abu Ageila, Quseima & Frontiera della Palestina)'
         : cleanId === 'EGJS_EAST'
-        ? (s >= 19 ? 'Sinai Meridionale Orientale (Nuweiba, Dahab & Sharm el-Sheikh)' : 'Sinai Meridionale Orientale (Golfo di Aqaba)')
+        ? s >= 44
+          ? 'Sinai Meridionale Orientale (Nuweiba, Dahab & Sharm el-Sheikh)'
+          : 'Sinai Sud-Orientale (Ras Nasrani, Sharm el-Sheikh & Golfo di Aqaba)'
         : s >= 19
         ? (egMeta?.nameLatn || p.NAME_LATN || rawName || '')
         : (egMeta?.historicalName || p.HISTORICAL_NAME || rawName || '');
@@ -13985,10 +13992,12 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       if (isSinai) {
         return makeResult(
           'ISR',
-          `${egDisplayBase || rawName} — Sinai Orientale (~2/3 Occupazione IDF · Accordi di Camp David 17 Set 1978)`,
-          `${egMeta?.nameLatn || rawName} · 17 Settembre – 31 Dicembre 1978 (Penisola del Sinai — Occupazione IDF Ancora Attiva): gli Accordi di Camp David firmati da Sadat e Begin il 17 settembre 1978 fissano il quadro per il ritiro completo dal Sinai, ma al 31 dicembre 1978 nessuna nuova evacuazione territoriale è ancora avvenuta (il Trattato di Pace sarà firmato il 26 marzo 1979).`,
+          `${egDisplayBase || rawName} — Penisola del Sinai (~2/3 Occupazione IDF · Accordi di Camp David 17 Set 1978)`,
+          `${egDisplayBase || rawName} · 17 Settembre – 31 Dicembre 1978 (Penisola del Sinai — Occupazione IDF Ancora Attiva): gli Accordi di Camp David firmati da Sadat e Begin il 17 settembre 1978 fissano il quadro per il ritiro completo dal Sinai, ma al 31 dicembre 1978 nessuna nuova evacuazione territoriale è ancora avvenuta rispetto al Sinai II (il Trattato di Pace sarà firmato il 26 marzo 1979).`,
           'Alleati',
-          `Penisola del Sinai (~2/3 Orientali — Occupazione IDF Ancora Attiva al 31 Dic 1978 · Pre-Trattato Mar 1979)`
+          isSinaiEast
+            ? `Sinai Orientale (Yamit / Sharm el-Sheikh — Occupazione IDF Ancora Attiva al 31 Dic 1978 · Pre-Trattato Mar 1979)`
+            : `Penisola del Sinai (~2/3 Orientali — Occupazione IDF Ancora Attiva al 31 Dic 1978 · Pre-Trattato Mar 1979)`
         );
       }
       if (isMatrouh) {
@@ -14022,10 +14031,12 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       if (isSinai) {
         return makeResult(
           'ISR',
-          `${egDisplayBase || rawName} — Sinai Orientale (~2/3 Occupazione IDF · Pre-Camp David 1978)`,
-          `${egMeta?.nameLatn || rawName} · 31 Dicembre 1977 (Penisola del Sinai — Occupazione IDF Invariata): nonostante la storica visita di Anwar Sadat a Gerusalemme (19–21 nov 1977), al 31 dicembre 1977 nessuna nuova cessione territoriale è ancora avvenuta rispetto al Sinai II del 1975 (Camp David solo nel set 1978).`,
+          `${egDisplayBase || rawName} — Penisola del Sinai (~2/3 Occupazione IDF · Pre-Camp David 1978)`,
+          `${egDisplayBase || rawName} · 31 Dicembre 1977 (Penisola del Sinai — Occupazione IDF Invariata): nonostante la storica visita di Anwar Sadat a Gerusalemme (19–21 nov 1977), al 31 dicembre 1977 nessuna nuova cessione territoriale è ancora avvenuta rispetto al Sinai II del 1975 (Camp David solo nel set 1978).`,
           'Alleati',
-          `Penisola del Sinai (~2/3 Orientali — Occupazione IDF Invariata Dic 1977 · Pre-Camp David Set 1978)`
+          isSinaiEast
+            ? `Sinai Orientale (Yamit / Sharm el-Sheikh — Occupazione IDF Invariata Dic 1977 · Pre-Camp David Set 1978)`
+            : `Penisola del Sinai (~2/3 Orientali — Occupazione IDF Invariata Dic 1977 · Pre-Camp David Set 1978)`
         );
       }
       if (isMatrouh) {
@@ -14058,10 +14069,12 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       if (isSinai) {
         return makeResult(
           'ISR',
-          `${egDisplayBase || rawName} — Sinai Orientale (~2/3 Occupazione IDF a Est dei Passi Mitla & Gidi · Sinai II 1975)`,
-          `${egMeta?.nameLatn || rawName} · 4 Settembre – 31 Dicembre 1975 (Penisola del Sinai — Post-Sinai II): in attuazione dell'Accordo Sinai II (4 set 1975), Israele si ritira a est dei passi strategici di Mitla e Gidi (affidati alla zona cuscinetto ampliata UNEF II) e restituisce all'Egitto la fascia petrolifera di Abu Rudeis/Ras Sudr, mantenendo l'occupazione militare su circa i due terzi orientali della penisola.`,
+          `${egDisplayBase || rawName} — Penisola del Sinai (~2/3 Occupazione IDF a Est dei Passi Mitla & Gidi · Sinai II 1975)`,
+          `${egDisplayBase || rawName} · 4 Settembre – 31 Dicembre 1975 (Penisola del Sinai — Post-Sinai II): in attuazione dell'Accordo Sinai II (4 set 1975), Israele si ritira a est dei passi strategici di Mitla e Gidi (affidati alla zona cuscinetto ampliata UNEF II) e restituisce all'Egitto la fascia petrolifera di Abu Rudeis/Ras Sudr, mantenendo l'occupazione militare su circa i due terzi orientali della penisola.`,
           'Alleati',
-          `Penisola del Sinai (~2/3 Orientali — Occupazione IDF ad Est di Mitla/Gidi · Zona UNEF II · Sinai II 4 Set 1975)`
+          isSinaiEast
+            ? `Sinai Orientale (Yamit / Sharm el-Sheikh — Occupazione IDF Post-Sinai II · 4 Set 1975)`
+            : `Penisola del Sinai (~2/3 Orientali — Occupazione IDF ad Est di Mitla/Gidi · Zona UNEF II · Sinai II 4 Set 1975)`
         );
       }
       if (cleanId === 'EGSUZ' || cleanId === 'EGIS' || isCanalZone) {
@@ -14082,13 +14095,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       );
     }
     if (s >= 51) {
-      if (isSinai) {
+      if (isSinaiAll) {
         return makeResult(
           'ISR',
           `${egDisplayBase || rawName} — Penisola del Sinai (~85% Occupazione IDF & Fascia Orientale EGY / UNEF II · Sinai I 1974)`,
-          `${egMeta?.nameLatn || rawName} · 4 Marzo – 31 Dicembre 1974 (Penisola del Sinai — Accordo Sinai I): con il disimpegno completato il 4 marzo 1974, Israele arretra a circa 20 km a est del Canale di Suez lasciando all'Egitto una fascia continua profonda 10–15 km sulla riva orientale e la zona cuscinetto ONU UNEF II, ma mantiene l'occupazione militare su circa l'85% della penisola (inclusi i passi di Mitla e Gidi e Sharm el-Sheikh).`,
+          isWestOil
+            ? "4 Marzo – 31 Dicembre 1974 (Sinai Meridionale Occidentale — Ras Sudr & Abu Rudeis sotto IDF): con l'Accordo Sinai I, Israele arretra a circa 20 km dal Canale di Suez ma conserva al 31 dicembre 1974 il pieno controllo dei giacimenti petroliferi di Ras Sudr e Abu Rudeis (restituiti solo con Sinai II nel 1975)."
+            : `${egDisplayBase || rawName} · 4 Marzo – 31 Dicembre 1974 (Penisola del Sinai — Accordo Sinai I): con il disimpegno completato il 4 marzo 1974, Israele arretra a circa 20 km a est del Canale di Suez lasciando all'Egitto una fascia continua profonda 10–15 km sulla riva orientale e la zona cuscinetto ONU UNEF II, ma mantiene l'occupazione militare su circa l'85% della penisola (inclusi i passi di Mitla e Gidi, Abu Rudeis e Sharm el-Sheikh).`,
           'Alleati',
-          `Penisola del Sinai (${egMeta?.nameLatn || 'Sinai'}) — ~85% Occupazione IDF (Mitla/Gidi) vs Fascia Est EGY & UNEF II (Sinai I 1974)`
+          `Penisola del Sinai (${egDisplayBase || egMeta?.nameLatn || 'Sinai'}) — ~85% Occupazione IDF (Mitla/Gidi) vs Fascia Est EGY & UNEF II (Sinai I 1974)`
         );
       }
       if (cleanId === 'EGSUZ' || cleanId === 'EGIS' || isCanalZone) {
@@ -14115,13 +14130,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       );
     }
     if (s >= 50) {
-      if (isSinai) {
+      if (isSinaiAll) {
         return makeResult(
           'ISR',
           `${egDisplayBase || rawName} — Penisola del Sinai (>90% Occupazione IDF & Due Teste di Ponte Egiziane · Dic 1973)`,
-          `${egMeta?.nameLatn || rawName} · 31 Dicembre 1973 (Sinai — Guerra del Kippur Congelata pre-Sinai I): l'esercito egiziano presidia due strette teste di ponte della II e III Armata lungo la riva orientale del Canale di Suez dopo l'offensiva del 6 ottobre, ma oltre il 90% del Sinai resta sotto controllo IDF in attesa del primo Accordo di Disimpegno Sinai I (18 gennaio 1974).`,
+          isWestOil
+            ? "31 Dicembre 1973 (Sinai Occidentale — Ras Sudr & Abu Rudeis): la III Armata egiziana tiene una testa di ponte a nord presso Ayun Musa/Suez, ma i giacimenti costieri di Ras Sudr e Abu Rudeis restano sotto salda occupazione militare israeliana (ISR)."
+            : `${egDisplayBase || rawName} · 31 Dicembre 1973 (Sinai — Guerra del Kippur Congelata pre-Sinai I): l'esercito egiziano presidia due strette teste di ponte della II e III Armata lungo la riva orientale del Canale di Suez dopo l'offensiva del 6 ottobre, ma oltre il 90% del Sinai resta sotto controllo IDF in attesa del primo Accordo di Disimpegno Sinai I (18 gennaio 1974).`,
           'Alleati',
-          `Penisola del Sinai (${egMeta?.nameLatn || 'Sinai'}) — Fronte Congelato Kippur IDF / Teste di Ponte EGY (Dic 1973)`
+          `Penisola del Sinai (${egDisplayBase || egMeta?.nameLatn || 'Sinai'}) — Fronte Congelato Kippur IDF / Teste di Ponte EGY (Dic 1973)`
         );
       }
       if (cleanId === 'EGSUZ' || cleanId === 'EGIS') {
@@ -14151,13 +14168,13 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       );
     }
     if (s >= 49) {
-      if (isSinai) {
+      if (isSinaiAll) {
         return makeResult(
           'ISR',
           `${egDisplayBase || rawName} — Penisola del Sinai (Occupazione Militare Israeliana · Linea Bar-Lev 1972)`,
-          `${egMeta?.nameLatn || rawName} · 31 Dicembre 1972 (Sinai — Occupazione Militare Israeliana 100%): prosegue la tregua sul Canale di Suez chiuso lungo la Linea Bar-Lev davanti alla Repubblica Araba d'Egitto (bandiera FAR EGY_1972, espulsione consiglieri sovietici lug 1972).`,
+          `${egDisplayBase || rawName} · 31 Dicembre 1972 (Sinai — Occupazione Militare Israeliana 100%): prosegue la tregua sul Canale di Suez chiuso lungo la Linea Bar-Lev davanti alla Repubblica Araba d'Egitto (bandiera FAR EGY_1972, espulsione consiglieri sovietici lug 1972).`,
           'Alleati',
-          `Penisola del Sinai (${egMeta?.nameLatn || 'Sinai'}) — Occupazione Militare Israeliana (Linea Bar-Lev · Dic 1972)`
+          `Penisola del Sinai (${egDisplayBase || egMeta?.nameLatn || 'Sinai'}) — Occupazione Militare Israeliana (Linea Bar-Lev · Dic 1972)`
         );
       }
       if (isCanalZone) {
@@ -14178,13 +14195,13 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       );
     }
     if (s >= 48) {
-      if (isSinai) {
+      if (isSinaiAll) {
         return makeResult(
           'ISR',
           `${egDisplayBase || rawName} — Penisola del Sinai (Occupazione Militare Israeliana · Linea Bar-Lev 1971)`,
-          `${egMeta?.nameLatn || rawName} · 31 Dicembre 1971 (Sinai — Occupazione Militare Israeliana 100%): prosegue la tregua sul Canale di Suez chiuso mentre l'esercito israeliano presidia integralmente il Sinai lungo la Linea Bar-Lev davanti alla neonata Repubblica Araba d'Egitto.`,
+          `${egDisplayBase || rawName} · 31 Dicembre 1971 (Sinai — Occupazione Militare Israeliana 100%): prosegue la tregua sul Canale di Suez chiuso mentre l'esercito israeliano presidia integralmente il Sinai lungo la Linea Bar-Lev davanti alla neonata Repubblica Araba d'Egitto.`,
           'Alleati',
-          `Penisola del Sinai (${egMeta?.nameLatn || 'Sinai'}) — Occupazione Militare Israeliana (Linea Bar-Lev · Dic 1971)`
+          `Penisola del Sinai (${egDisplayBase || egMeta?.nameLatn || 'Sinai'}) — Occupazione Militare Israeliana (Linea Bar-Lev · Dic 1971)`
         );
       }
       if (isCanalZone) {
@@ -14205,13 +14222,13 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       );
     }
     if (s >= 47) {
-      if (isSinai) {
+      if (isSinaiAll) {
         return makeResult(
           'ISR',
           `${egDisplayBase || rawName} — Penisola del Sinai (Occupazione Israeliana 100% · Cessate il Fuoco Piano Rogers Ago 1970)`,
-          `${egMeta?.nameLatn || rawName} · 7 Agosto – 31 Dicembre 1970 (Sinai — Occupazione Militare Israeliana): nonostante l'entrata in vigore del Piano Rogers di cessate il fuoco lungo il Canale di Suez (7–8 agosto 1970) che chiude la Guerra d'Attrito, nessuna modifica territoriale interviene: Israele mantiene l'occupazione militare del 100% della Penisola del Sinai lungo la Linea Bar-Lev.`,
+          `${egDisplayBase || rawName} · 7 Agosto – 31 Dicembre 1970 (Sinai — Occupazione Militare Israeliana): nonostante l'entrata in vigore del Piano Rogers di cessate il fuoco lungo il Canale di Suez (7–8 agosto 1970) che chiude la Guerra d'Attrito, nessuna modifica territoriale interviene: Israele mantiene l'occupazione militare del 100% della Penisola del Sinai lungo la Linea Bar-Lev.`,
           'Alleati',
-          `Penisola del Sinai (${egMeta?.nameLatn || 'Sinai'}) — Occupazione Militare Israeliana (Piano Rogers 7–8 Ago 1970 · Status Quo)`
+          `Penisola del Sinai (${egDisplayBase || egMeta?.nameLatn || 'Sinai'}) — Occupazione Militare Israeliana (Piano Rogers 7–8 Ago 1970 · Status Quo)`
         );
       }
       if (isCanalZone) {
@@ -14231,14 +14248,32 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         `${cleanEgAdmin(egMeta?.adminTitle || egTop.adminTitle)} — Pres. Anwar Sadat (dal 15 Ott 1970 · UAR_1958)`
       );
     }
+    if (s >= 45) {
+      if (isSinaiAll) {
+        const is1969 = s >= 46;
+        return makeResult(
+          'ISR',
+          is1969
+            ? `${egDisplayBase || rawName} — Penisola del Sinai (Occupazione IDF · Guerra d'Attrito & Linea Bar-Lev Attiva 1969)`
+            : `${egDisplayBase || rawName} — Penisola del Sinai (Occupazione IDF · Costruzione Linea Bar-Lev 1968)`,
+          is1969
+            ? `${egDisplayBase || rawName} · Marzo – 31 Dicembre 1969 (Sinai — Guerra d'Attrito al Culmine): la Linea Bar-Lev lungo la sponda est del Canale di Suez è completata mentre l'8 marzo 1969 l'Egitto proclama la Guerra d'Attrito; raid israeliani nel Golfo di Suez (Operazione Raviv lungo la fascia di Ras Sudr/Abu Rudeis) e intensi duelli aerei e d'artiglieria lasciano il 100% del Sinai sotto occupazione IDF.`
+            : `${egDisplayBase || rawName} · 31 Dicembre 1968 (Sinai — Occupazione IDF & Linea Bar-Lev): nel corso del 1968 l'IDF inizia l'edificazione dei fortini (ma'ozim) della Linea Bar-Lev lungo il Canale di Suez e consolida l'occupazione del 100% della Penisola del Sinai, inclusi i giacimenti petroliferi di Ras Sudr/Abu Rudeis e Sharm el-Sheikh.`,
+          'Alleati',
+          is1969
+            ? `Penisola del Sinai (${egDisplayBase || egMeta?.nameLatn || 'Sinai'}) — Occupazione IDF (Linea Bar-Lev & Guerra d'Attrito Dic 1969)`
+            : `Penisola del Sinai (${egDisplayBase || egMeta?.nameLatn || 'Sinai'}) — Occupazione IDF (Linea Bar-Lev Dic 1968)`
+        );
+      }
+    }
     if (s >= 44) {
-      if (isSinai) {
+      if (isSinaiAll) {
         return makeResult(
           'ISR',
           `${egDisplayBase || rawName} — Penisola del Sinai (Occupazione Militare Israeliana · 5–9 Giu 1967)`,
-          `${egMeta?.nameLatn || rawName} · 5 Giugno – 31 Dicembre 1967 (Sinai — Occupazione Israeliana 100%): nella Guerra dei Sei Giorni l'esercito israeliano conquista l'intera Penisola del Sinai (inclusi al-Arish, Bir Gifgafa, Passo di Mitla, Sharm el-Sheikh) attestandosi lungo la sponda orientale del Canale di Suez chiuso al traffico (Linea Bar-Lev pre-1968 · Ris. ONU 242).`,
+          `${egDisplayBase || rawName} · 5 Giugno – 31 Dicembre 1967 (Sinai — Occupazione Israeliana 100%): nella Guerra dei Sei Giorni l'esercito israeliano conquista l'intera Penisola del Sinai (al-Arish, Abu Ageila, Bir Gifgafa, Mitla, Ras Sudr/Abu Rudeis, Sharm el-Sheikh) attestandosi lungo la sponda orientale del Canale di Suez chiuso al traffico (Ris. ONU 242).`,
           'Alleati',
-          `Penisola del Sinai (${egMeta?.nameLatn || 'Sinai'}) — Occupazione Militare Israeliana (Sponda Est Suez · Dal 9 Giu 1967)`
+          `Penisola del Sinai (${egDisplayBase || egMeta?.nameLatn || 'Sinai'}) — Occupazione Militare Israeliana (Sponda Est Suez · Dal 9 Giu 1967)`
         );
       }
       if (isCanalZone) {
@@ -14259,15 +14294,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       );
     }
     if (s >= 35) {
-      if (isSinai) {
+      if (isSinaiAll) {
         return makeResult(
           'UAR',
           s >= 38
             ? `${egDisplayBase || p.NAME_LATN || rawName} (Repubblica Araba Unita — RAU / Solo Egitto · Sinai, Dic 1961)`
             : `${egDisplayBase || p.NAME_LATN || rawName} (Repubblica Araba Unita — RAU · Regione Meridionale / Sinai, Dic 1958)`,
           s >= 38
-            ? `31 Dicembre 1961 (${egMeta?.nameLatn || rawName} — RAU / Egitto): dopo la secessione della Siria dalla RAU (28 settembre 1961), l'Egitto conserva nome e bandiera della RAU e presidia il Sinai con i Caschi Blu UNEF lungo il confine israeliano e gli Stretti di Tiran.`
-            : `1°/22 Febbraio – 31 Dicembre 1958 (${egMeta?.nameLatn || rawName} — RAU / UAR): con la fusione unitaria tra Egitto e Siria nella Repubblica Araba Unita (bandiera tricolore rosso-bianco-nero con due stelle verdi), il Sinai fa parte della Regione Meridionale della RAU sotto Gamal Abdel Nasser, con i Caschi Blu UNEF al confine e agli Stretti di Tiran.`,
+            ? `31 Dicembre 1961 (${egDisplayBase || egMeta?.nameLatn || rawName} — RAU / Egitto): dopo la secessione della Siria dalla RAU (28 settembre 1961), l'Egitto conserva nome e bandiera della RAU e presidia il Sinai con i Caschi Blu UNEF lungo il confine israeliano e gli Stretti di Tiran.`
+            : `1°/22 Febbraio – 31 Dicembre 1958 (${egDisplayBase || egMeta?.nameLatn || rawName} — RAU / UAR): con la fusione unitaria tra Egitto e Siria nella Repubblica Araba Unita (bandiera tricolore rosso-bianco-nero con due stelle verdi), il Sinai fa parte della Regione Meridionale della RAU sotto Gamal Abdel Nasser, con i Caschi Blu UNEF al confine e agli Stretti di Tiran.`,
           'Neutrale',
           s >= 38
             ? "Repubblica Araba Unita (RAU / Solo Egitto · Pres. Gamal Abdel Nasser · Sinai & UNEF, Dic 1961)"
@@ -14304,11 +14339,11 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       );
     }
     if (s >= 34) {
-      if (isSinai) {
+      if (isSinaiAll) {
         return makeResult(
           'EGY',
           `${egDisplayBase || p.NAME_LATN || rawName} (Sinai Restituito all'Egitto · Ritiro Israeliano Completato il 7–8 Mar 1957 & Caschi Blu UNEF)`,
-          `7–8 Marzo – 31 Dicembre 1957 (${egMeta?.nameLatn || rawName} — 100% Repubblica d'Egitto): in seguito al ritiro progressivo israeliano da El Arish (gennaio 1957) fino a Sharm el-Sheikh e Ras Nasrani completato il 7–8 marzo 1957, l'intera Penisola del Sinai torna al 100% sotto sovranità della Repubblica d'Egitto, con il dispiegamento della Forza di Emergenza ONU (UNEF) lungo il confine internazionale e a Sharm el-Sheikh/Stretti di Tiran.`,
+          `7–8 Marzo – 31 Dicembre 1957 (${egDisplayBase || egMeta?.nameLatn || rawName} — 100% Repubblica d'Egitto): in seguito al ritiro progressivo israeliano da El Arish (gennaio 1957) fino a Ras Sudr, El-Tor, Sharm el-Sheikh e Ras Nasrani completato il 7–8 marzo 1957, l'intera Penisola del Sinai torna al 100% sotto sovranità della Repubblica d'Egitto, con il dispiegamento della Forza di Emergenza ONU (UNEF) lungo il confine internazionale e agli Stretti di Tiran.`,
           'Neutrale',
           "Jumhūriyyat Miṣr (Repubblica d'Egitto — Sinai Restituito Mar 1957 · Caschi Blu UNEF agli Stretti di Tiran)"
         );
@@ -14331,11 +14366,11 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       );
     }
     if (s >= 33) {
-      if (isSinai) {
+      if (isSinaiAll) {
         return makeResult(
           'ISR',
-          `${egMeta?.historicalName || p.HISTORICAL_NAME || rawName} (Penisola del Sinai — Occupazione Militare Israeliana · Guerra del Sinai, Dic 1956)`,
-          `29 Ottobre – 31 Dicembre 1956 (${egMeta?.name || rawName} — Occupazione Israeliana del Sinai): con l'Operazione Kadesh (29 ottobre – 5 novembre 1956) le forze israeliane conquistano la Striscia di Gaza e l'intera Penisola del Sinai fino a Sharm el-Sheikh (Stretto di Tiran). Nonostante il cessate il fuoco e il dispiegamento UNEF lungo il Canale, al 31 dicembre 1956 Israele occupa ancora oltre l'80% del Sinai (evacuazione completata solo tra gennaio e marzo 1957).`,
+          `${egDisplayBase || egMeta?.historicalName || p.HISTORICAL_NAME || rawName} (Penisola del Sinai — Occupazione Militare Israeliana · Guerra del Sinai, Dic 1956)`,
+          `29 Ottobre – 31 Dicembre 1956 (${egDisplayBase || egMeta?.nameLatn || rawName} — Occupazione Israeliana del Sinai): con l'Operazione Kadesh (29 ottobre – 5 novembre 1956) le forze israeliane conquistano la Striscia di Gaza e l'intera Penisola del Sinai da Abu Ageila e El-Arish fino ai giacimenti di Ras Sudr/Abu Rudeis e a Sharm el-Sheikh (Stretto di Tiran). Nonostante il cessate il fuoco e l'avvio del dispiegamento UNEF presso il Canale, al 31 dicembre 1956 Israele occupa ancora oltre l'80% del Sinai (evacuazione completata tra gennaio e marzo 1957).`,
           'Neutrale',
           `Occupazione Militare Israeliana del Sinai (IDF — Post-Operazione Kadesh · Evacuazione Gen–Mar 1957)`
         );
@@ -14423,8 +14458,8 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       }
       return makeResult(
         'EGY',
-        `${egMeta?.historicalName || p.HISTORICAL_NAME || rawName || "Regno d'Egitto"} (Rivoluzione degli Ufficiali Liberi del 23–26 Luglio 1952 — Re Fuad II sotto Consiglio di Reggenza & Governo Naguib/Nasser; ancora Regno d'Egitto)`,
-        `31 Dicembre 1952 (${egMeta?.name || rawName} — ${egMeta?.capital || 'Egitto'}): il 23–26 luglio 1952 il colpo di Stato del Movimento degli Ufficiali Liberi (guidato da Muhammad Naguib e Gamal Abdel Nasser) costringe Re Farouk ad abdicare in favore del figlio neonato Re Fuad II sotto Consiglio di Reggenza. Al 31 dicembre 1952 l'Egitto resta formalmente una monarchia (Regno d'Egitto con la bandiera verde a mezzaluna e tre stelle bianche) pur essendo governato de facto dal Consiglio del Comando della Rivoluzione (la Repubblica sarà proclamata solo il 18 giugno 1953).`,
+        `${(isSinaiAll ? egDisplayBase : undefined) || egMeta?.historicalName || p.HISTORICAL_NAME || rawName || "Regno d'Egitto"} (Rivoluzione degli Ufficiali Liberi del 23–26 Luglio 1952 — Re Fuad II sotto Consiglio di Reggenza & Governo Naguib/Nasser; ancora Regno d'Egitto)`,
+        `31 Dicembre 1952 (${egDisplayBase || egMeta?.name || rawName} — ${egMeta?.capital || 'Egitto'}): il 23–26 luglio 1952 il colpo di Stato del Movimento degli Ufficiali Liberi (guidato da Muhammad Naguib e Gamal Abdel Nasser) costringe Re Farouk ad abdicare in favore del figlio neonato Re Fuad II sotto Consiglio di Reggenza. Al 31 dicembre 1952 l'Egitto resta formalmente una monarchia (Regno d'Egitto con la bandiera verde a mezzaluna e tre stelle bianche) pur essendo governato de facto dal Consiglio del Comando della Rivoluzione (la Repubblica sarà proclamata solo il 18 giugno 1953).`,
         'Neutrale',
         "Al-Mamlakah al-Miṣriyyah (Regno d'Egitto — Re Fuad II · Gen. Muhammad Naguib & Ten. Col. Gamal Abdel Nasser, Dic. 1952)"
       );
@@ -14441,10 +14476,68 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       }
       return makeResult(
         'EGY',
-        `${egMeta?.historicalName || p.HISTORICAL_NAME || rawName || "Regno d'Egitto"} (Abrogazione Trattato Anglo-Egiziano del 1936 & Crisi del Canale di Suez, Ott–Dic 1951)`,
-        `31 Dicembre 1951 (${egMeta?.name || rawName} — ${egMeta?.capital || 'Egitto'}): nell'ottobre 1951 l'Egitto abroga unilateralmente il Trattato Anglo-Egiziano del 1936 e il condominio sul Sudan, proclamando Re Faruq I "Re d'Egitto e del Sudan" (titolo non riconosciuto dal Regno Unito, che mantiene l'amministrazione effettiva sul Sudan Anglo-Egiziano) e sostenendo la guerriglia armata nella Zona del Canale di Suez (Ismailia, Suez, Port Said). Re Faruq è ancora regnante (nessun Incendio del Cairo prima del 26 gennaio 1952).`,
+        `${(isSinaiAll ? egDisplayBase : undefined) || egMeta?.historicalName || p.HISTORICAL_NAME || rawName || "Regno d'Egitto"} (Abrogazione Trattato Anglo-Egiziano del 1936 & Crisi del Canale di Suez, Ott–Dic 1951)`,
+        `31 Dicembre 1951 (${egDisplayBase || egMeta?.name || rawName} — ${egMeta?.capital || 'Egitto'}): nell'ottobre 1951 l'Egitto abroga unilateralmente il Trattato Anglo-Egiziano del 1936 e il condominio sul Sudan, proclamando Re Faruq I "Re d'Egitto e del Sudan" (titolo non riconosciuto dal Regno Unito, che mantiene l'amministrazione effettiva sul Sudan Anglo-Egiziano) e sostenendo la guerriglia armata nella Zona del Canale di Suez (Ismailia, Suez, Port Said). Re Faruq è ancora regnante (nessun Incendio del Cairo prima del 26 gennaio 1952).`,
         'Neutrale',
         "Al-Mamlakah al-Miṣriyyah (Regno d'Egitto — Re Faruq I · P.M. Mustafa el-Nahhas Pasha, Dic. 1951)"
+      );
+    }
+    if (s >= 23) {
+      if (isSinaiAll) {
+        const isArm49 = s <= 24;
+        const sector49Note =
+          cleanId === 'EGSIN_EAST'
+            ? "Settore di frontiera tra Rafah e la Zona Smilitarizzata di Al-Auja/Nizzana istituita dall'Armistizio di Rodi (24 feb 1949) al confine tra Gaza egiziana e il Negev israeliano."
+            : cleanId === 'EGJS_EAST'
+            ? "Dal 1949–1950 l'Egitto fortifica i capisaldi costieri di Ras Nasrani e Sharm el-Sheikh sullo Stretto di Tiran interdicendo l'accesso marittimo israeliano a Eilat."
+            : "Dopo la fine della Prima Guerra Arabo-Israeliana (Armistizio di Rodi, 24 feb 1949), il Sinai resta interamente sotto sovranità del Regno d'Egitto fungendo da retrovia logistica per l'amministrazione egiziana di Gaza.";
+        return makeResult(
+          'EGY',
+          isArm49
+            ? `${egDisplayBase || p.NAME_LATN || rawName} (Armistizio di Rodi 24 Feb 1949 · Frontiera del Sinai & Tiran)`
+            : `${egDisplayBase || p.NAME_LATN || rawName} (Regno d'Egitto — Presidio di Frontiera Sinai / Stretto di Tiran 1950–1951)`,
+          `${egDisplayBase || egMeta?.nameLatn || rawName} · ${isArm49 ? 'Febbraio – Dicembre 1949' : '1950 – Giugno 1951'} (Regno d'Egitto — Sinai): ${sector49Note}`,
+          'Neutrale',
+          `Al-Mamlakah al-Miṣriyyah (Regno d'Egitto — Frontiera del Sinai · Re Faruq I · ${isArm49 ? 'Armistizio di Rodi 1949' : '1950–1951'})`
+        );
+      }
+      return makeResult(
+        'EGY',
+        `${egDisplayBase || p.NAME_LATN || rawName || "Regno d'Egitto"} (${s <= 24 ? 'Post-Armistizio di Rodi 1949' : "Regno d'Egitto 1950–1951"})`,
+        `${egMeta?.nameLatn || rawName} (${egMeta?.capital || 'Egitto'}) · Regno d'Egitto sotto Re Faruq I dopo l'Armistizio di Rodi con Israele (24 febbraio 1949) e le elezioni wafdiste del gennaio 1950 con Mustafa el-Nahhas Pasha.`,
+        'Neutrale',
+        `Al-Mamlakah al-Miṣriyyah (Regno d'Egitto — Re Faruq I · ${s <= 24 ? '1949' : 'P.M. Mustafa el-Nahhas Pasha 1950–51'})`
+      );
+    }
+    if (s >= 22) {
+      if (isSinaiAll) {
+        return makeResult(
+          'EGY',
+          `${egDisplayBase || p.NAME_LATN || rawName} (Guerra Arabo-Israeliana — Operazione Horev Dic 1948)`,
+          cleanId === 'EGSIN_EAST'
+            ? "28–31 Dicembre 1948 (Sinai Nord-Orientale — Operazione Horev): nel quadro della controffensiva israeliana nel Negev, colonne IDF varcano temporaneamente la frontiera egiziana presso Al-Auja occupando Abu Ageila e minacciando El-Arish al 31 dicembre 1948 (ritiro forzato sotto pressione britannica e tregua ONU il 7 gennaio 1949)."
+            : `${egDisplayBase || egMeta?.nameLatn || rawName} · Dicembre 1948 (Regno d'Egitto — Retrovia del Sinai): mentre una brigata egiziana resiste assediata nella sacca di Faluja e l'offensiva israeliana Horev investe il confine di Abu Ageila/Rafah, il resto della penisola resta sotto sovranità militare egiziana.`,
+          'Neutrale',
+          "Al-Mamlakah al-Miṣriyyah (Regno d'Egitto — Fronte del Sinai · Operazione Horev, Dic 1948)"
+        );
+      }
+      return makeResult(
+        'EGY',
+        `${egDisplayBase || p.NAME_LATN || rawName || "Regno d'Egitto"} (Prima Guerra Arabo-Israeliana · Dicembre 1948)`,
+        `${egMeta?.nameLatn || rawName} (${egMeta?.capital || 'Egitto'}) · Dicembre 1948: il Regno d'Egitto patrocina il Governo di Tutto-Palestina a Gaza mentre resiste nella sacca di Faluja nel Negev e subisce la crisi politica culminata nell'assassinio del premier Mahmoud an-Nukrashi Pasha (28 dicembre 1948).`,
+        'Neutrale',
+        "Al-Mamlakah al-Miṣriyyah (Regno d'Egitto — Re Faruq I · Dic. 1948)"
+      );
+    }
+    if (s >= 21) {
+      return makeResult(
+        'EGY',
+        `${egDisplayBase || p.NAME_LATN || rawName || "Regno d'Egitto"} (Prima Guerra Arabo-Israeliana · Giugno 1948)`,
+        isSinaiAll
+          ? `${egDisplayBase || egMeta?.nameLatn || rawName} · Maggio–Giugno 1948: principale corridoio ferroviario e logistico (El-Qantara–El-Arish–Rafah) del corpo di spedizione egiziano intervenuto nella Prima Guerra Arabo-Israeliana verso Gaza e Beersheba (Prima Tregua ONU dall'11 giugno 1948).`
+          : `${egMeta?.nameLatn || rawName} (${egMeta?.capital || 'Egitto'}) · Giugno 1948: dopo la fine del Mandato britannico in Palestina (14 maggio), l'esercito egiziano entra nella Prima Guerra Arabo-Israeliana schierandosi lungo la fascia Gaza–Majdal–Beersheba (Prima Tregua ONU dall'11 giugno).`,
+        'Neutrale',
+        "Al-Mamlakah al-Miṣriyyah (Regno d'Egitto — Re Faruq I · P.M. Mahmoud an-Nukrashi Pasha, Giu. 1948)"
       );
     }
     if (s >= 20) {
@@ -14508,6 +14601,18 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         'Operazione Sonnenblume (marzo-aprile 1941): dopo aver riconquistato la Cirenaica ed aggirato la piazzaforte assediata di Tobruk, le colonne corazzate del Deutsches Afrikakorps (Gen. Erwin Rommel) raggiungono il confine egiziano occupando Sollum, Forte Capuzzo e il Passo di Halfaya (13-26 aprile 1941), dove si attesta il fronte contro la Western Desert Force britannica.',
         'Alleati',
         'Western Desert Governorate — Frontline of Sollum & Halfaya Pass (British Middle East Command)'
+      );
+    }
+    if (isSinaiAll && s >= 6) {
+      const isPeakAxis = s >= 6 && s <= 10;
+      return makeResult(
+        'EGY',
+        `${egDisplayBase || p.HISTORICAL_NAME || rawName} (${isPeakAxis ? 'Retrovia Strategica Alleata & Ferrovia del Sinai 1940–1942' : 'Corso Post-El Alamein · Retrovia Alleata del Medio Oriente 1942–1945'})`,
+        isPeakAxis
+          ? `${egDisplayBase || egMeta?.nameLatn || rawName} · Seconda Guerra Mondiale (1940–1942): sotto il Trattato Anglo-Egiziano del 1936 il Sinai è cardine logistico del British Middle East Command (ferrovia militare El-Qantara–El-Arish–Haifa, aeroporti RAF e difesa degli accessi orientali a Suez contro i raid aerei dell'Asse e l'avanzata verso El Alamein).`
+          : `${egDisplayBase || egMeta?.nameLatn || rawName} · Seconda Guerra Mondiale (1942–1945): dopo la vittoria alleata di El Alamein, il Governatorato della Frontiera del Sinai resta vitale corridoio ferroviario, stradale e petrolifero del Middle East Supply Centre tra Egitto e Levante sotto sovranità del Regno d'Egitto.`,
+        'Alleati',
+        egMeta?.adminTitle || p.ADMIN_TITLE || "Regno d'Egitto — Governatorato della Frontiera del Sinai (Allied Middle East Command)"
       );
     }
     return makeResult(

@@ -19,11 +19,20 @@ export const EGYPT_DISTRICTS_META: Record<string, {
   "EGSIN": {
     "nameLatn": "Sinai Settentrionale",
     "nameArabic": "شمال سيناء",
-    "historicalName": "Sinai Settentrionale (Al-Arish e Frontiera della Palestina)",
+    "historicalName": "Sinai Settentrionale (Al-Arish, Bir al-Abd & Accessi al Canale)",
     "adminTitle": "Regno d'Egitto — Governatorato della Frontiera del Sinai (Settore Settentrionale)",
     "nameEngl": "North Sinai (Shamal Sina')",
     "region": "FRONTIERA_SINAITICA",
-    "note": "Settore strategico di frontiera nord-orientale dell'Egitto affacciato sul Mediterraneo; capoluogo Al-Arish; perno del valico confinaio di Rafah con il Mandato Britannico di Palestina, attraversato dalla linea ferroviaria militare Kantara-Gaza; snodo vitale per la protezione degli accessi settentrionali al Canale di Suez."
+    "note": "Settore nord-occidentale e costiero del Sinai affacciato sul Mediterraneo da El-Qantara Est a Bir al-Abd fino a El-Arish, attraversato dalla ferrovia militare El-Qantara–Rafah a presidio degli accessi settentrionali al Canale di Suez."
+  },
+  "EGSIN_EAST": {
+    "nameLatn": "Sinai Nord-Orientale (Rafah & Abu Ageila)",
+    "nameArabic": "شمال شرق سيناء (رفح وأبو عجيلة)",
+    "historicalName": "Sinai Nord-Orientale (Abu Ageila, Quseima & Frontiera della Palestina)",
+    "adminTitle": "Regno d'Egitto — Frontiera Orientale del Sinai (Rafah & Abu Ageila)",
+    "nameEngl": "Northeastern Sinai (Abu Ageila, Quseima & Rafah)",
+    "region": "FRONTIERA_SINAITICA",
+    "note": "Settore orientale del Sinai settentrionale lungo il confine con Palestina/Negev e Gaza (valico di Rafah, capisaldi desertici di Abu Ageila, Quseima e Nizzana/Al-Auja), fascia oltre la linea di disimpegno El Arish–Ras Muhammad nel 1979."
   },
   "EGASN": {
     "nameLatn": "Aswan",
@@ -73,11 +82,20 @@ export const EGYPT_DISTRICTS_META: Record<string, {
   "EGJS": {
     "nameLatn": "Sinai Meridionale",
     "nameArabic": "جنوب سيناء",
-    "historicalName": "Sinai Meridionale (Monte Sinai, Sharm el-Sheikh e Golfo di Aqaba)",
+    "historicalName": "Sinai Meridionale (Monte Sinai, Santa Caterina & Wadi El-Tor)",
     "adminTitle": "Regno d'Egitto — Governatorato della Frontiera del Sinai (Settore Meridionale)",
     "nameEngl": "South Sinai (Janub Sina')",
     "region": "FRONTIERA_SINAITICA",
-    "note": "Settore montuoso e litoraneo della penisola sinaitica proteso verso il Mar Rosso; custode del venerato Monte Sinai (Gebel Musa) e del millenario Monastero fortificato di Santa Caterina; controlla la costa orientale del Golfo di Suez (porto petrolifero di El-Tor), il promontorio strategico di Ras Muhammad e lo Stretto di Tiran all'imbocco del Golfo di Aqaba."
+    "note": "Settore centrale e montuoso del Sinai meridionale comprendente l'altopiano di Nekhel, i passi interni, il Monte Sinai (Gebel Musa), il Monastero di Santa Caterina e il porto di Wadi El-Tor sul Golfo di Suez."
+  },
+  "EGJS_EAST": {
+    "nameLatn": "Sinai Sud-Orientale (Taba, Nuweiba & Sharm el-Sheikh)",
+    "nameArabic": "جنوب شرق سيناء (طابا وشرم الشيخ)",
+    "historicalName": "Sinai Sud-Orientale (Golfo di Aqaba, Sharm el-Sheikh & Stretto di Tiran)",
+    "adminTitle": "Regno d'Egitto — Litorale del Golfo di Aqaba & Stretto di Tiran",
+    "nameEngl": "Southeastern Sinai (Gulf of Aqaba & Sharm el-Sheikh)",
+    "region": "FRONTIERA_SINAITICA",
+    "note": "Settore orientale e litoraneo del Sinai meridionale affacciato sul Golfo di Aqaba (Taba, Nuweiba, Dahab) fino al promontorio di Ras Muhammad, Ras Nasrani e Sharm el-Sheikh a controllo strategico dello Stretto di Tiran."
   },
   "EGJS_WEST_OIL": {
     "nameLatn": "Ras Sudr & Abu Rudeis",
