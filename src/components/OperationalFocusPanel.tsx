@@ -58,13 +58,17 @@ export const OperationalFocusPanel: React.FC<OperationalFocusPanelProps> = ({
   const latStr = `${Math.abs(c[1]).toFixed(1)}°${c[1] >= 0 ? 'N' : 'S'}`;
   const lonStr = `${Math.abs(c[0]).toFixed(1)}°${c[0] >= 0 ? 'E' : 'W'}`;
 
-  // Find battles near this feature's centroid for the current step
+  // Find battles near this feature's centroid for the current step (closest first)
   const nearbyBattles = HISTORICAL_BATTLES.filter((b) => {
     if (b.step !== currentStep) return false;
     const dLon = Math.abs(b.coords[0] - c[0]);
     const dLat = Math.abs(b.coords[1] - c[1]);
     return dLon < 6.0 && dLat < 5.0;
-  });
+  }).sort(
+    (a, b) =>
+      Math.hypot(a.coords[0] - c[0], a.coords[1] - c[1]) -
+      Math.hypot(b.coords[0] - c[0], b.coords[1] - c[1])
+  );
 
   return (
     <div

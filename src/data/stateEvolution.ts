@@ -6445,7 +6445,7 @@ const GOVERNANCE_RULES: readonly GovernanceRule[] = [
   {
     ids: ['ETH'],
     minStep: 55,
-    maxStep: 99,
+    maxStep: 55,
     f: 'Comintern',
     shortName: 'Etiopia (Derg)',
     l: 'Etiopia Socialista — Derg Militare (Vittoria nell’Ogaden Jijiga 5 Mar · Ritiro Somalia 15 Mar · Controffensiva Eritrea Keren 27 Nov 1978)',
@@ -6455,7 +6455,7 @@ const GOVERNANCE_RULES: readonly GovernanceRule[] = [
   {
     ids: ['ERI_EPLF'],
     minStep: 55,
-    maxStep: 99,
+    maxStep: 55,
     f: 'Neutrale',
     shortName: 'Eritrea (EPLF · Nakfa)',
     l: 'Eritrea — Roccaforte Montuosa dell’EPLF nel Sahel Settentrionale (Nakfa · Post-Controffensiva Etiope Nov 1978)',
@@ -6942,6 +6942,26 @@ const GOVERNANCE_RULES: readonly GovernanceRule[] = [
     l: 'Repubblica del Sudafrica (Bantustan Fittizio Non Riconosciuto del Venda 13 Set 1979 · Mantenuto in SAF · Embargo ONU)',
     leader: 'Presidente Marais Viljoen · Primo Ministro P. W. Botha (Pretoria)',
     capital: 'Pretoria',
+  },
+  {
+    ids: ['ETH'],
+    minStep: 56,
+    maxStep: 99,
+    f: 'Comintern',
+    shortName: 'Etiopia (Derg)',
+    l: 'Etiopia Socialista — Derg Militare (Controllo Città & Porti Eritrei · 5ª Offensiva su Nakfa Respinta Lug/Dic 1979)',
+    leader: 'Presidente PMAC Derg Ten. Col. Mengistu Haile Mariam (Addis Abeba · Supporto URSS & Cuba)',
+    capital: 'Addis Abeba',
+  },
+  {
+    ids: ['ERI_EPLF'],
+    minStep: 56,
+    maxStep: 99,
+    f: 'Neutrale',
+    shortName: 'Eritrea (EPLF · Nakfa)',
+    l: 'Eritrea — Roccaforte Inespugnata EPLF di Nakfa / Sahel (5ª Offensiva Respinta & Controffensiva su Afabet Dic 1979)',
+    leader: 'Fronte Popolare per la Liberazione dell’Eritrea — EPLF (Ramadan Mohammed Nur & Isaias Afwerki · Nakfa)',
+    capital: 'Nakfa (Sahel)',
   },
 ];
 

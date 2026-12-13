@@ -157,6 +157,37 @@ export function detectEritreaSector(cleanId: string, nrm: string): EritreaSector
 export function resolveEritreaTerritory(cleanId: string, nrm: string, s: number): EritreaResolvedEntry {
   const sector = detectEritreaSector(cleanId, nrm);
 
+  if (s >= 56) {
+    if (sector === 'NAKFA') {
+      return {
+        o: 'ERI_EPLF',
+        name: "Sahel Settentrionale & Roccaforte di Nakfa — EPLF (5ª Offensiva Respinta & Controffensiva Dic 1979 · EPLF_1977)",
+        note: "1° Gennaio – 31 Dicembre 1979 (Eritrea Settentrionale — Fronte di Nakfa / Sahel): l'EPLF respinge la 4ª e la 5ª Offensiva del Derg etiopico (14–26 luglio 1979) e dal 2 al 16 dicembre 1979 lancia una vittoriosa controffensiva lungo il fronte di Nakfa, sfondando le posizioni etiopiche a Ithalbeb e ricacciando l'esercito di Addis Abeba fino al passo di Adi Shrum presso Afabet.",
+        faction: 'Neutrale',
+        adminTitle: "Eritrean People's Liberation Front (EPLF) — Roccaforte Inespugnata di Nakfa / Sahel (Dic 1979 · EPLF_1977)",
+      };
+    }
+    if (sector === 'ASSAB') {
+      return {
+        o: 'ETH',
+        name: "Assab (Debubawi Keyih Bahri) — Porto Strategico Etiope sul Mar Rosso (Derg Mengistu · Dic 1979 · ETH)",
+        note: "31 Dicembre 1979 (Eritrea — Porto di Assab): principale scalo marittimo militare e logistico dell'Etiopia del Derg (Mengistu Haile Mariam) sul Mar Rosso meridionale.",
+        faction: 'Neutrale',
+        adminTitle: "Etiopia (Derg · Mengistu Haile Mariam) — Porto Strategico di Assab (Dic 1979)",
+      };
+    }
+    return {
+      o: 'ETH',
+      name:
+        sector === 'ASMARA'
+          ? "Asmara / Maekel & Massaua — Presidio Etiope (Offensiva su Nakfa Respinta · ETH Dic 1979)"
+          : "Eritrea — Centri Urbani & Bassopiano Occidentale (Derg ETH · Guerriglia ELF/EPLF Dic 1979)",
+      note: "1° Gennaio – 31 Dicembre 1979 (Eritrea — Dopo il fallimento della 5ª Offensiva): le truppe etiopiche del Derg mantengono il controllo delle città principali (Asmara, Massaua, Keren, Agordat, Barentu, Tessenei) e delle vie di comunicazione, ma vengono respinte a luglio e nella controffensiva EPLF del 2–16 dicembre 1979 davanti a Nakfa ripiegando verso Afabet, mentre l'ELF conserva basi mobili nel Barka occidentale al confine sudanese.",
+      faction: 'Neutrale',
+      adminTitle: "Etiopia (Derg · Mengistu Haile Mariam) — Città & Arterie Eritree (Respinta 5ª Offensiva · Dic 1979)",
+    };
+  }
+
   if (s >= 55) {
     if (sector === 'NAKFA') {
       return {

@@ -388,7 +388,7 @@ const AUTONOMOUS_DISPLAY_ALIASES: Record<string, { sovereign: string; title: str
   },
   EPLF_1977: {
     sovereign: 'ERI_EPLF',
-    title: 'Fronti Indipendentisti Eritrei (EPLF / ELF) — Controllo dell’Eritrea al 1977–1978',
+    title: 'Fronte Popolare per la Liberazione dell’Eritrea (EPLF) / ELF — Resistenza Eritrea (1977–1979)',
   },
   SLB_1978: {
     sovereign: 'SLB',

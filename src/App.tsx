@@ -26925,6 +26925,36 @@ export default function App() {
             const popCtx = buildFeaturePopulationContext(loadedProvs);
             const fSinE = findF('EGSIN_EAST');
             if (fSinE && popCtx.getPopAtStep(fSinE, 56) <= 0) return fail('pop_sinai_east_56');
+
+            // 8. Resistenza Eritrea al 1979 (Nakfa / 5ª Offensiva Respinta & Controffensiva Dic 1979 — Zero testo congelato al 1978)
+            const rNakfa56 = resolveHistoricalTruth(findF('HIST_XX_ERITREA_NAKFA_SAHEL')!, 56);
+            const rEriRest56 = resolveHistoricalTruth(findF('HIST_XX_ERITREA_ITALY')!, 56);
+            const rAsm56 = resolveHistoricalTruth(findF('HIST_XX_ERITREA_ASMARA_ENCLAVE')!, 56);
+            const rAssab56 = resolveHistoricalTruth(findF('HIST_XX_ERITREA_ASSAB_ENCLAVE')!, 56);
+            if (
+              rNakfa56.o !== 'ERI_EPLF' ||
+              !rNakfa56.name.includes('1979') ||
+              !rNakfa56.note?.includes('Afabet') ||
+              rNakfa56.adminEntity?.includes('Dic 1978')
+            ) {
+              return fail('eri_nakfa_56_text');
+            }
+            if (
+              rEriRest56.o !== 'ETH' ||
+              rAsm56.o !== 'ETH' ||
+              rAssab56.o !== 'ETH' ||
+              !rEriRest56.name.includes('1979') ||
+              !rAssab56.name.includes('1979') ||
+              rAsm56.adminEntity?.includes('Dic 1978')
+            ) {
+              return fail('eri_eth_56_text');
+            }
+          }
+          if (!HISTORICAL_BATTLES.some((b: any) => b.step === 56 && b.id === 'eritrea_nakfa_fifth_offensive_counterattack_1979')) {
+            return fail('eri_battle_56');
+          }
+          if (!getOwnerMeta('ERI_EPLF', 56).l(56).includes('1979')) {
+            return fail('eri_owner_label_56');
           }
 
           return true;

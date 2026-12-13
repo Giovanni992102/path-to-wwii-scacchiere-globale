@@ -3501,7 +3501,9 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     c: '#d97706',
     f: 'Neutrale',
     l: (step?: number) =>
-      step !== undefined && step >= 55
+      step !== undefined && step >= 56
+        ? 'Eritrea Liberata — Roccaforte EPLF di Nakfa / Sahel (5ª Offensiva Respinta & Controffensiva verso Afabet · Dic 1979)'
+        : step !== undefined && step >= 55
         ? 'Eritrea Liberata — Roccaforte EPLF del Sahel settentrionale (Nakfa · post-controffensiva etiope 1978)'
         : 'Eritrea Liberata — Fronti Indipendentisti EPLF / ELF (~85–90% del Territorio al 31 Dic 1977 · Assedio di Asmara & Massaua)',
     shortName: 'Eritrea (EPLF/ELF)',
