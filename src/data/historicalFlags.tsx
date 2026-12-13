@@ -175,6 +175,15 @@ import {
   CAM_1979_DATA_URL,
   IRN_1979_DATA_URL,
 } from './flags/flags1979';
+import {
+  ZWE_1980_DATA_URL,
+  VUT_1980_DATA_URL,
+  IRN_1980_DATA_URL,
+  AFG_1980_DATA_URL,
+  SYR_1980_DATA_URL,
+  SOV_1980_DATA_URL,
+  POL_1980_DATA_URL,
+} from './flags/flags1980';
 
 const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: number }> = {
   MOZ_1975: { dataUrl: MOZ_1975_DATA_URL, width: 1023, height: 614 },
@@ -213,6 +222,13 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   CMR_1975: { dataUrl: CMR_1975_DATA_URL, width: 900, height: 600 },
   BEN_1975: { dataUrl: BEN_1975_DATA_URL, width: 1500, height: 1000 },
   TKM_SSR_1974: { dataUrl: TKM_SSR_1974_DATA_URL, width: 1200, height: 600 },
+  ZWE_1980: { dataUrl: ZWE_1980_DATA_URL, width: 1200, height: 600 },
+  VUT_1980: { dataUrl: VUT_1980_DATA_URL, width: 600, height: 360 },
+  IRN_1980: { dataUrl: IRN_1980_DATA_URL, width: 630, height: 360 },
+  AFG_1980: { dataUrl: AFG_1980_DATA_URL, width: 1200, height: 600 },
+  SYR_1980: { dataUrl: SYR_1980_DATA_URL, width: 900, height: 600 },
+  SOV_1980: { dataUrl: SOV_1980_DATA_URL, width: 1200, height: 600 },
+  POL_1980: { dataUrl: POL_1980_DATA_URL, width: 1280, height: 800 },
 };
 
 import { FLAGS_1936 } from './flags/flags1936';
@@ -515,6 +531,12 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
     const s = typeof step === 'number' ? step : 0;
 
+    if (s >= 57) {
+
+      return officialSvgFlag('SOV_1980', 'Unione Sovietica (Statuto del 15 agosto 1980)');
+
+    }
+
     if (s >= 32) {
 
       return officialSvgFlag('SOV_1955', 'Unione Sovietica (Statuto del 19 agosto 1955)');
@@ -536,6 +558,8 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   SOV_1936: () => officialSvgFlag('SOV_1936', 'Unione Sovietica (Costituzione 1936)'),
 
   SOV_1955: () => officialSvgFlag('SOV_1955', 'Unione Sovietica (Statuto del 19 agosto 1955)'),
+
+  SOV_1980: () => officialSvgFlag('SOV_1980', 'Unione Sovietica (Statuto del 15 agosto 1980)'),
 
 
 
@@ -637,9 +661,12 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
 
 
-  // POLONIA — Seconda Repubblica (1928-1944 Aquila Incoronata, SVG verbatim 1280x800) vs Dopoguerra / RTRP / TRJN / PRL (1945-1980 Aquila Senza Corona)
+  // POLONIA — Seconda Repubblica (1928-1944 Aquila Incoronata) vs Dopoguerra / PRL (1945-1980 vermiglio vs 31 Gen 1980-1990 cremisi)
   POL: (step?: number) => {
     const s = typeof step === 'number' ? step : 0;
+    if (s >= 57) {
+      return officialSvgFlag('POL_1980', 'Repubblica Popolare Polacca (Legge 31 Gennaio 1980 · Rosso Cremisi)');
+    }
     if (s >= 17) {
       return officialSvgFlag('POL_1945');
     }
@@ -1612,7 +1639,9 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   // REPUBBLICA SIRIANA (1932-1958) -> REPUBBLICA ARABA UNITA / RAU (22 Febbraio 1958+) — file ufficiale Wikimedia Commons
 
   SYR: (step?: number) =>
-    typeof step === 'number' && step >= 49
+    typeof step === 'number' && step >= 57
+      ? officialSvgFlag('SYR_1980', 'Repubblica Araba Siriana — Tricolore RAU a Due Stelle Verdi (Legge N. 26 · 30 Marzo 1980+)')
+      : typeof step === 'number' && step >= 49
       ? officialSvgFlag('SYR_1972', 'Repubblica Araba Siriana — Bandiera FAR con Falco di Quraysh (1° Gennaio 1972 – 1980)')
       : typeof step === 'number' && step >= 40
       ? officialSvgFlag('SYR_1963', 'Repubblica Araba Siriana (Rivoluzione Baath 8 Marzo 1963 — Bandiera a Tre Stelle Verdi)')
@@ -1625,6 +1654,8 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
     officialSvgFlag('SYR_1963', 'Repubblica Araba Siriana (Rivoluzione Baath 8 Marzo 1963 — Bandiera a Tre Stelle Verdi)'),
   SYR_1972: () =>
     officialSvgFlag('SYR_1972', 'Repubblica Araba Siriana — Bandiera FAR con Falco di Quraysh (1° Gennaio 1972)'),
+  SYR_1980: () =>
+    officialSvgFlag('SYR_1980', 'Repubblica Araba Siriana — Tricolore RAU a Due Stelle Verdi (30 Marzo 1980 – 2024)'),
 
   // REPUBBLICA LIBANESE (1943) — file ufficiale Wikimedia Commons
   LEB: () => officialSvgFlag('LEB_1943'),
@@ -1636,6 +1667,9 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   // STATO IMPERIALE DELL'IRAN (1933–1964 / 1964–1979) -> REPUBBLICA ISLAMICA DELL'IRAN (1979–1980 transitoria senza emblema lug 1980)
   IRN: (step?: number) => {
     const s = typeof step === 'number' ? step : 0;
+    if (s >= 57) {
+      return officialSvgFlag('IRN_1980', 'Repubblica Islamica dell’Iran — Emblema Calligrafico Allah & 22 Allahu Akbar (29 Lug 1980+)');
+    }
     if (s >= 56) {
       return officialSvgFlag('IRN_1979', 'Repubblica Islamica dell’Iran — Tricolore Civile/Transitorio Senza Corona né Emblema 1980 (Feb 1979 – Lug 1980)');
     }
@@ -1649,6 +1683,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   },
   IRN_1964: () => officialSvgFlag('IRN_1964', "Stato Imperiale dell'Iran — Standardizzazione Pahlavi 4:7 (1964–1979)"),
   IRN_1979: () => officialSvgFlag('IRN_1979', 'Repubblica Islamica dell’Iran — Tricolore Transitorio Senza Emblema Lug 1980 (1979–1980)'),
+  IRN_1980: () => officialSvgFlag('IRN_1980', 'Repubblica Islamica dell’Iran — Emblema Calligrafico Allah & 22 Allahu Akbar (29 Lug 1980+)'),
 
 
 
@@ -1777,7 +1812,12 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
     officialSvgFlag('AFG_1973', 'Repubblica dell’Afghanistan — Bandiera Repubblicana Transitoria Senza Corona (17 Lug 1973 – 8 Mag 1974)'),
   AFG_1974: () =>
     officialSvgFlag('AFG_1974', 'Repubblica dell’Afghanistan — Bandiera Orizzontale con Aquila Repubblicana di Daoud Khan (9 Mag 1974 – 1978)'),
+  AFG_1980: () =>
+    officialSvgFlag('AFG_1980', 'Repubblica Democratica dell’Afghanistan — Tricolore Regime Parcham con Stemma Socialista (21 Apr 1980 – 1987)'),
   AFG: (step?: number) => {
+    if (step !== undefined && step >= 57) {
+      return officialSvgFlag('AFG_1980', 'Repubblica Democratica dell’Afghanistan — Tricolore Regime Parcham con Stemma Socialista (21 Apr 1980 – 1987)');
+    }
     if (step !== undefined && step >= 55) {
       return officialSvgFlag('AFG_1978', 'Repubblica Democratica dell’Afghanistan — Bandiera Rossa del Regime PDPA/Khalq (19 Ott 1978 – Apr 1980)');
     }
@@ -2756,6 +2796,7 @@ HISTORICAL_FLAGS['POL_1945'] = HISTORICAL_FLAGS['POL_POSTWAR'];
 HISTORICAL_FLAGS['POL_PRL'] = HISTORICAL_FLAGS['POL_POSTWAR'];
 HISTORICAL_FLAGS['PRL'] = HISTORICAL_FLAGS['POL_POSTWAR'];
 HISTORICAL_FLAGS['POLSKA_RZECZPOSPOLITA_LUDOWA'] = HISTORICAL_FLAGS['POL_POSTWAR'];
+HISTORICAL_FLAGS['POL_1980'] = () => officialSvgFlag('POL_1980', 'Repubblica Popolare Polacca (Legge 31 Gennaio 1980 · Rosso Cremisi)');
 
 
 
@@ -3926,6 +3967,18 @@ HISTORICAL_FLAGS['VCT'] = (step?: number) =>
 HISTORICAL_FLAGS['SAINT_VINCENT'] = HISTORICAL_FLAGS['VCT'];
 HISTORICAL_FLAGS['SAINT_VINCENT_AND_THE_GRENADINES'] = HISTORICAL_FLAGS['VCT'];
 
+HISTORICAL_FLAGS['ZWE_1980'] = () =>
+  officialSvgFlag('ZWE_1980', 'Repubblica dello Zimbabwe — Uccello dello Zimbabwe & Stella Rossa (18 Apr 1980+)');
+HISTORICAL_FLAGS['ZWE'] = (step?: number) =>
+  step !== undefined && step < 57 ? HISTORICAL_FLAGS['UK'](step) : HISTORICAL_FLAGS['ZWE_1980']();
+HISTORICAL_FLAGS['ZIMBABWE'] = HISTORICAL_FLAGS['ZWE'];
+
+HISTORICAL_FLAGS['VUT_1980'] = () =>
+  officialSvgFlag('VUT_1980', 'Repubblica di Vanuatu — Y Nero-Gialla, Zanna di Cinghiale & Felce Namele (30 Lug 1980+)');
+HISTORICAL_FLAGS['VUT'] = (step?: number) =>
+  step !== undefined && step < 57 ? HISTORICAL_FLAGS['FRA'](step) : HISTORICAL_FLAGS['VUT_1980']();
+HISTORICAL_FLAGS['VANUATU'] = HISTORICAL_FLAGS['VUT'];
+
 
 
 
@@ -4402,10 +4455,12 @@ export function getSecondaryCoFlag(
 
   // Condomini storici reali a doppia bandiera (Convenzioni 1899/1906)
   if (
-    fidUpper === 'NH_HEBRIDES' ||
-    resNameLower.includes('nouvelles-hébrides') ||
-    resNameLower.includes('nuove ebridi') ||
-    resNameLower.includes('new hebrides')
+    step < 57 &&
+    code !== 'VUT' &&
+    (fidUpper === 'NH_HEBRIDES' ||
+      resNameLower.includes('nouvelles-hébrides') ||
+      resNameLower.includes('nuove ebridi') ||
+      resNameLower.includes('new hebrides'))
   ) {
     return {
       code: 'UK',
@@ -5397,6 +5452,14 @@ export function getSecondaryCoFlag(
       code: 'VIE_1955',
       title: 'Presidio Militare Permanente del Vietnam nella Repubblica Popolare di Kampuchea (dal 7 Gen 1979)',
       openTarget: 'VIE_1955',
+    };
+  }
+
+  if (step >= 57 && code === 'TCD') {
+    return {
+      code: 'LBY',
+      title: 'Intervento Militare Diretto della Gran Jamahiriya Libica a N’Djamena (15 Dicembre 1980)',
+      openTarget: 'LBY',
     };
   }
 

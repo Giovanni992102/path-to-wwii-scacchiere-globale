@@ -913,6 +913,43 @@ export function resolveKoreaProvince(ft: any, s: number): ResolvedTerritory {
     }
   }
 
+  // STEP 57 (31 Dicembre 1980): Rivolta di Gwangju (18–27 Mag), Pres. Chun Doo-hwan (1° Set) & Quinta Repubblica (27 Ott 1980)
+  if (s >= 57) {
+    const kid = (meta ? meta.id : fidClean).toUpperCase();
+    const provLabel = meta ? meta.name : (p.NAME_LATN || p.NAME || p.name || fidClean || 'Corea');
+    const isNorth57 =
+      kid === 'KP05_S' ||
+      kid === 'KP06_S' ||
+      kid === 'KP07' ||
+      kid === 'KR41_N' ||
+      kid === 'KR42_N' ||
+      meta?.cntrCode === 'KP' ||
+      kid.startsWith('KP') ||
+      p.CNTR_CODE === 'KP' ||
+      p.cntrCode === 'KP';
+    if (isNorth57) {
+      return makeResult(
+        'PRK',
+        `${provLabel} (Repubblica Popolare Democratica di Corea — VI Congresso WPK Ott 1980 · Kim Il-sung)`,
+        "Ottobre – 31 Dicembre 1980 (RPDC / Corea del Nord — Pyongyang): al VI Congresso del Partito del Lavoro di Corea (ottobre 1980) Kim Il-sung ufficializza la designazione di Kim Jong-il come successore alla guida della Corea del Nord lungo la DMZ.",
+        'Comintern',
+        'Repubblica Popolare Democratica di Corea (Pyongyang · Pres. Kim Il-sung · VI Congresso WPK 1980)'
+      );
+    }
+    const isGwangjuSector = kid === 'KR46' || kid === 'KR29' || provLabel.toLowerCase().includes('jeolla') || provLabel.toLowerCase().includes('gwangju');
+    return makeResult(
+      'ROK',
+      isGwangjuSector
+        ? `${provLabel} (Rivolta Democratica di Gwangju 18–27 Mag & Quinta Repubblica · Chun Doo-hwan 1980)`
+        : `${provLabel} (Quinta Repubblica di Corea — Pres. Gen. Chun Doo-hwan · 1° Set / 27 Ott 1980)`,
+      isGwangjuSector
+        ? "18–27 Maggio / 27 Ottobre 1980 (Gwangju & Jeolla Meridionale — Corea del Sud): dopo la sanguinosa repressione militare della rivolta democratica di Gwangju (18–27 maggio 1980), il Gen. Chun Doo-hwan assume la presidenza il 1° settembre e promulga il 27 ottobre la Costituzione della Quinta Repubblica."
+        : "Maggio – 27 Ottobre / 31 Dicembre 1980 (Repubblica di Corea — Quinta Repubblica): repressa nel sangue la rivolta di Gwangju (18–27 mag), il Gen. Chun Doo-hwan assume la Presidenza il 1° settembre 1980 e vara il 27 ottobre la Costituzione della Quinta Repubblica.",
+      'Alleati',
+      'Repubblica di Corea — Quinta Repubblica (Pres. Gen. Chun Doo-hwan · 1° Set / 27 Ott 1980)'
+    );
+  }
+
   // STEP 56 (31 Dicembre 1979): Assassinio Park Chung-hee (26 Ott) & Golpe 12.12 Chun Doo-hwan
   if (s >= 56) {
     const kid = (meta ? meta.id : fidClean).toUpperCase();

@@ -41,7 +41,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [-3.00, 53.40],  // Liverpool
     ],
     description: 'La fondamentale linea di rifornimento vitale per la sopravvivenza della Gran Bretagna (armi, petrolio, cibo) e successiva arteria postbellica.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57],
   },
   {
     id: 'mediterranean_suez_lifeline',
@@ -63,7 +63,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [45.00, 12.80],  // Aden (Oceano Indiano)
     ],
     description: 'Il corridoio imperiale britannico più rapido per collegare la madrepatria con l\'India Britannica, il Medio Oriente e l\'Estremo Oriente.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 52, 53, 54, 55, 56],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 52, 53, 54, 55, 56, 57],
   },
   {
     id: 'cape_route',
@@ -85,7 +85,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [72.85, 18.95],  // Bombay (India)
     ],
     description: 'Rotta strategica oceanica dell\'Atlantico meridionale e dell\'Oceano Indiano lungo il Capo di Buona Speranza.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57],
   },
   {
     id: 'pacific_singapore_tokyo',
@@ -128,7 +128,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       ],
     ],
     description: 'La fondamentale linea di comunicazione aeronavale e mercantile che unisce la costa pacifica statunitense a Pearl Harbor, Guam e alle Filippine attraverso l\'Oceano Pacifico.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57],
   },
 
   // Nuove rotte strategiche per il conflitto bellico (1940-1945)
@@ -199,7 +199,11 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
 
   switch (lane.id) {
     case 'north_atlantic_convoy':
-      if (step >= 56) {
+      if (step >= 57) {
+        statusNote = 'Corridoio Atlantico NATO 1980 — Solidarność (`PL63`), Golpe Turchia (`TUR`), Morte Tito (`DFJ`) · Carter ancora Pres. USA';
+        color = '#5f87c0';
+        description = 'Al 31 dicembre 1980 Jimmy Carter resta Presidente USA (Ronald Reagan entrerà in carica il 20 gennaio 1981 insieme al rilascio dei 52 ostaggi di Teheran); in Europa CEE conta ancora 9 membri (Grecia 1° gen 1981), Solidarność nasce a Danzica (`PL63`, 31 ago / 10 nov), in Turchia governa il Gen. Kenan Evren (12 set) e in Jugoslavia subentra la Presidenza Collettiva post-Tito (4 mag). Nelle Americhe dilaga la guerra civile in El Salvador (`SLV`, FMLN 10 ott), in Perù scatta Sendero Luminoso (17 mag), colpi di Stato in Suriname e Bolivia e referendum del Quebec (59,56% NO).';
+      } else if (step >= 56) {
         statusNote = 'Corridoio Atlantico NATO 1979 — PM Margaret Thatcher (`UK`), Euromissili NATO & Indip. `LCA` / `VCT` · Golpe `GRD`';
         color = '#5f87c0';
         description = 'Nel dicembre 1979 la rotta atlantica collega Washington (Pres. Jimmy Carter, Crisi Ostaggi Teheran) al Regno Unito guidato da Margaret Thatcher (dal 4 mag) e all’Europa NATO dopo le prime elezioni dirette del Parlamento Europeo e la Doppia Decisione sugli euromissili (12 dic). Nei Caraibi ottengono l’indipendenza Saint Lucia (`LCA`, 22 feb) e Saint Vincent (`VCT`, 27 ott), Grenada (`GRD`) vira a sinistra con Maurice Bishop (13 mar), il Nicaragua vira ai Sandinisti (19 lug) e Panama assume la sovranità sulla Zona del Canale (1° ott).';
@@ -346,7 +350,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'mediterranean_suez_lifeline':
-      if (step >= 56) {
+      if (step >= 57) {
+        statusNote = 'CANALE DI SUEZ ATTIVO · Bandiera Siria `SYR_1980` vs Egitto `EGY_1972` · Legge Gerusalemme (`PAL_JRS`) · Libia a N’Djamena (`AEF_TD`)';
+        isContested = true;
+        color = '#5aa0c2';
+        description = 'Al 31 dicembre 1980 il Canale di Suez opera sotto controllo egiziano (il Sinai orientale `EGSIN_EAST` resta ancora `ISR` fino al 1982). La Siria adotta la bandiera `SYR_1980` con due stelle verdi (30 mar) mentre l’Egitto conserva `EGY_1972`; Israele approva la Legge di Gerusalemme (30 lug, Ris. ONU 478), in Libano resta l’UNIFIL, in Ciad l’esercito libico (`LBY`) occupa N’Djamena (15 dic) e nel Sahara Occidentale avanza il Berm marocchino Fase I (ago).';
+      } else if (step >= 56) {
         statusNote = 'CANALE DI SUEZ ATTIVO · Pace `EGY`–`ISR` (26 Mar) & Ritiro Sinai El Arish–Ras Muhammad · Cade Idi Amin (`UGA`) · Rivoluzione `IRN`';
         isContested = true;
         color = '#5aa0c2';
@@ -494,7 +503,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'cape_route':
-      if (step >= 56) {
+      if (step >= 57) {
+        statusNote = 'ROTTA DEL CAPO & GOLFO PERSICO 1980 — Guerra Iran–Iraq (`IRQ` Khorramshahr / Assedio Abadan `IRN_1980`) · Indip. Zimbabwe (`ZWE`)';
+        isContested = true;
+        color = '#ad7e64';
+        description = 'Nel Golfo Persico il 22 settembre 1980 scoppia la Guerra Iran–Iraq: l’Iraq occupa Khorramshahr (`IRN_KHZ_WEST`, 10 nov), Mehran e Qasr-e Shirin mentre Abadan (`IRN_KHZ`, bandiera `IRN_1980` del 29 lug) resiste assediata minacciando la navigazione energetica attraverso Hormuz. In Africa nasce la Repubblica dello Zimbabwe (`ZWE_1980`, 18 apr), scoppiano i golpe in Liberia (Samuel Doe, 12 apr), Guinea-Bissau (Vieira, 14 nov) e Alto Volta (Saye Zerbo, 25 nov) e Milton Obote torna al potere in Uganda (17 dic).';
+      } else if (step >= 56) {
         statusNote = 'ROTTA DEL CAPO & HORMUZ 1979 — Repubblica Islamica `IRN_1979`, Fine CENTO, Crisi Mecca & Accordi Lancaster House Rhodesia (`UK`)';
         isContested = true;
         color = '#ad7e64';
@@ -631,7 +645,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'transpacific_us_hawaii':
-      if (step >= 56) {
+      if (step >= 57) {
+        statusNote = 'Rotta Pacifica 1980 — Indip. Vanuatu (`VUT_1980`, 30 Lug) & Guerra del Cocco · Insurrezione Mujaheddin `AFG_1980` · Gwangju (`ROK`)';
+        isContested = true;
+        color = '#3d6c96';
+        description = 'Nel Pacifico meridionale termina il condominio delle Nuove Ebridi e nasce la Repubblica di Vanuatu (`VUT_1980`, 30 lug, con soppressione della secessione di Espiritu Santo da parte della Kumul Force PNG ad agosto). In Asia la Corea del Sud vive la rivolta di Gwangju (18–27 mag) e la Quinta Repubblica di Chun Doo-hwan (27 ott), mentre in Afghanistan la 40ª Armata sovietica fronteggia l’insurrezione rurale dei Mujaheddin (oltre 70–80% delle campagne, `AFG_1980` dal 21 apr).';
+      } else if (step >= 56) {
         statusNote = 'Rotta Pacifica 1979 — Relazioni USA–RPC 1° Gen · Caduta Phnom Penh (`CAM_1979`) · Guerra Sino-Vietnamita · Indip. Kiribati (`KIR`)';
         isContested = true;
         color = '#3d6c96';

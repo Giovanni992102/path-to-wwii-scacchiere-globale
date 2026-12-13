@@ -225,6 +225,24 @@ export const IRAN_PROVINCES_META: Record<string, IranProvinceInfo> = {
     },
   },
 
+  IRN_KMS_WEST: {
+    id: 'IRN_KMS_WEST',
+    name: 'Kermanshah Occidentale (Qasr-e Shirin, Naft-e Shahr & Sumar)',
+    nutsName: 'Kermanshah Occidentale (Qasr-e Shirin)',
+    nameLatn: 'Qaṣr-e Shīrīn / Kermānshāh',
+    nameEngl: 'Western Kermanshah (Qasr-e Shirin)',
+    modernName: 'Kermanshah Occidentale — Qasr-e Shirin, Naft-e Shahr & Sumar (Iran)',
+    historicalName: 'Impero dell\'Iran — Settore di Qasr-e Shirin (Kermanshah)',
+    adminTitle: 'Ostān-e Kermānshāh (Passo di Khosravi, Qasr-e Shirin & Naft-e Shahr)',
+    getNote: (s) => {
+      if (s <= 4) {
+        return 'Qasr-e Shirin · Porta frontaliera occidentale della provincia di Kermanshah verso la Mesopotamia irachena attraverso il Passo di Khosravi e i campi di Naft-e Shahr.';
+      } else {
+        return 'Qasr-e Shirin · Settore confinario di Kermanshah sul confine iraniano-iracheno, presidiato lungo la direttrice verso Baghdad.';
+      }
+    },
+  },
+
   IRN_KRD: {
     id: 'IRN_KRD',
     name: 'Kordestan',
@@ -250,6 +268,34 @@ export const IRAN_PROVINCES_META: Record<string, IranProvinceInfo> = {
     adminTitle: 'Ostān-e Īlām (Pusht-e Kuh & Catena del Kabir Kuh)',
     getNote: (s) => {
       return 'Ilam · Territorio frontaliero storicamente noto come Pusht-e Kuh; integrato con fermezza nell\'amministrazione centralizzata dopo la caduta dell\'ultimo Vali feudale; presidio confinaio della gendarmeria imperiale affacciato sulla piana mesopotamica di Amara e Kut.';
+    },
+  },
+
+  IRN_ILM_WEST: {
+    id: 'IRN_ILM_WEST',
+    name: 'Ilam Occidentale (Mehran & Dehloran)',
+    nutsName: 'Ilam Occidentale (Mehran & Dehloran)',
+    nameLatn: 'Mehrān / Dehlorān (Īlām)',
+    nameEngl: 'Western Ilam (Mehran & Dehloran)',
+    modernName: 'Ilam Occidentale — Mehran & Dehloran (Iran)',
+    historicalName: 'Impero dell\'Iran — Settore di Mehran & Dehloran (Ilam)',
+    adminTitle: 'Ostān-e Īlām (Fascia di Mehran & Dehloran ai piedi dello Zagros)',
+    getNote: (s) => {
+      return 'Mehran e Dehloran · Fascia frontaliera occidentale della provincia di Ilam ai piedi dei Monti Zagros, affacciata sulla piana irachena di Wasit e Maysan.';
+    },
+  },
+
+  IRN_KHZ_WEST: {
+    id: 'IRN_KHZ_WEST',
+    name: 'Khuzestan Occidentale (Khorramshahr, Bostan & Hoveyzeh)',
+    nutsName: 'Khuzestan Occidentale (Khorramshahr)',
+    nameLatn: 'Khorramshahr / Khūzestān Occidentale',
+    nameEngl: 'Western Khuzestan (Khorramshahr)',
+    modernName: 'Khuzestan Occidentale — Khorramshahr, Bostan & Hoveyzeh (Iran)',
+    historicalName: 'Impero dell\'Iran — Porto di Khorramshahr & Khuzestan Occidentale',
+    adminTitle: 'Ostān-e Khūzestān (Porto di Khorramshahr, Shatt al-Arab, Bostan & Hoveyzeh)',
+    getNote: (s) => {
+      return 'Khorramshahr e Khuzestan Occidentale · Porto strategico iraniano sulla confluenza del Karun con lo Shatt al-Arab e fascia occidentale di Bostan, Hoveyzeh e Susangerd.';
     },
   },
 
@@ -547,12 +593,74 @@ const IRAN_SOV_NORTH_ZONE = new Set([
 ]);
 
 const IRAN_UK_SOUTH_ZONE = new Set([
-  'IRN_KHZ', 'IRN_KHU', 'IRN_KMS', 'IRN_KSH', 'IRN_ILM', 'IRN_ILA', 'IRN_LOR',
+  'IRN_KHZ', 'IRN_KHZ_WEST', 'IRN_KHU', 'IRN_KMS', 'IRN_KMS_WEST', 'IRN_KSH',
+  'IRN_ILM', 'IRN_ILM_WEST', 'IRN_ILA', 'IRN_LOR',
   'IRN_FRS', 'IRN_FAR', 'IRN_BSH', 'IRN_BUS', 'IRN_HRZ', 'IRN_HOR', 'IRN_KBD',
   'IRN_CHB', 'IRN_HAM', 'IRN_KRD', 'IRN_KOR'
 ]);
 
 function resolveIranMetaAtStep(meta: IranProvinceInfo, s: number): ResolvedTerritory {
+  if (s >= 57) {
+    if (meta.id === 'IRN_KHZ_WEST') {
+      return makeResult(
+        'IRQ',
+        'Khuzestan Occidentale — Khorramshahr (Occupazione Militare dell\'Iraq, Nov–Dic 1980)',
+        '22 Settembre – 31 Dicembre 1980 (Khuzestan Occidentale — Guerra Iran–Iraq): dopo la denuncia dell\'Accordo di Algeri (17 settembre) e l\'invasione dell\'Iran (22 settembre 1980), le forze armate dell\'Iraq conquistano la città portuale di Khorramshahr il 10 novembre 1980 e occupano una fascia profonda 20–50 km comprendente Bostan, Hoveyzeh e i dintorni di Susangerd, circondando su tre lati Abadan.',
+        'Neutrale',
+        'Repubblica dell\'Iraq — Settore Occupato del Khuzestan Occidentale (Khorramshahr, Bostan & Hoveyzeh · Dic 1980)'
+      );
+    }
+    if (meta.id === 'IRN_ILM_WEST') {
+      return makeResult(
+        'IRQ',
+        'Ilam Occidentale — Mehran & Dehloran (Occupazione Militare dell\'Iraq, Set–Dic 1980)',
+        '22 Settembre – 31 Dicembre 1980 (Ilam Occidentale — Guerra Iran–Iraq): nell\'offensiva iniziale sul fronte centro-meridionale, le truppe dell\'Iraq occupano le città frontaliere di Mehran e Dehloran e le alture confinarie della provincia di Ilam.',
+        'Neutrale',
+        'Repubblica dell\'Iraq — Fascia Occupata di Ilam (Mehran & Dehloran · Guerra Iran–Iraq Dic 1980)'
+      );
+    }
+    if (meta.id === 'IRN_KMS_WEST') {
+      return makeResult(
+        'IRQ',
+        'Kermanshah Occidentale — Qasr-e Shirin (Occupazione Militare dell\'Iraq, Set–Dic 1980)',
+        '22 Settembre – 31 Dicembre 1980 (Kermanshah Occidentale — Guerra Iran–Iraq): lungo l\'asse centrale verso Baghdad, l\'esercito dell\'Iraq occupa la città frontaliera di Qasr-e Shirin e i settori di Naft-e Shahr e Sumar alle porte dello Zagros.',
+        'Neutrale',
+        'Repubblica dell\'Iraq — Settore Occupato di Qasr-e Shirin, Naft-e Shahr & Sumar (Dic 1980)'
+      );
+    }
+    const isTehran = meta.id === 'IRN_TEH';
+    const isKurdish = meta.id === 'IRN_KRD' || meta.id === 'IRN_KOR' || meta.id === 'IRN_WAZ';
+    const isKhuzestanEast = meta.id === 'IRN_KHZ' || meta.id === 'IRN_KHU';
+    const isIlamEast = meta.id === 'IRN_ILM' || meta.id === 'IRN_ILA';
+    const isKermanshahEast = meta.id === 'IRN_KMS' || meta.id === 'IRN_KSH';
+    const statusLabel = isTehran
+      ? `Tehran — Repubblica Islamica dell'Iran (Guerra Iran–Iraq · Crisi Ostaggi USA · Bandiera IRN_1980)`
+      : isKhuzestanEast
+      ? `Khuzestan Orientale & Isola di Abadan — Iran (Assedio Iracheno di Abadan dal 6 Nov 1980 · Difesa di Ahvaz)`
+      : isIlamEast
+      ? `Ilam Orientale — Repubblica Islamica dell'Iran (Fronte Difensivo contro l'Iraq · Dic 1980)`
+      : isKermanshahEast
+      ? `Kermanshah & Sarpol-e Zahab — Repubblica Islamica dell'Iran (Fronte sullo Zagros · Dic 1980)`
+      : isKurdish
+      ? `${meta.name} — Repubblica Islamica dell'Iran (Fronte Iran–Iraq & Insurrezione PDKI Dic 1980)`
+      : `${meta.historicalName} (Repubblica Islamica dell'Iran — Guerra Iran–Iraq & Bandiera IRN_1980)`;
+    const note1980 = isTehran
+      ? `29 Luglio / 22 Settembre – 31 Dicembre 1980 (Tehran — Repubblica Islamica dell'Iran): il 29 luglio 1980 l'Iran adotta la nuova bandiera ufficiale con il simbolo «Allah» al centro e 22 «Allahu Akbar» (IRN_1980). Dal 22 settembre il Paese resiste all'invasione dell'Iraq (Presidente Abolhassan Banisadr, Guida Suprema Khomeini); al 31 dicembre 1980 i 52 ostaggi statunitensi sono ancora detenuti a Teheran fino al 20 gennaio 1981.`
+      : isKhuzestanEast
+      ? `22 Settembre – 31 Dicembre 1980 (Khuzestan Orientale & Isola di Abadan — Guerra Iran–Iraq): mentre l'Iraq occupa Khorramshahr (10 nov) e cinge d'assedio Abadan dal 6 novembre 1980, la guarnigione iraniana e i Pasdaran difendono strenuamente l'Isola e la raffineria di Abadan (rifornita via mare ed elicotteri), Ahvaz e Dezful, respingendo l'avanzata irachena oltre il fiume Karun.`
+      : isIlamEast
+      ? `Settembre – 31 Dicembre 1980 (Ilam Orientale — Fronte Iran–Iraq): mentre l'Iraq occupa i centri confinari di Mehran e Dehloran a ovest, le forze della Repubblica Islamica dell'Iran difendono la città di Ilam e i valichi del Kabir Kuh.`
+      : isKermanshahEast
+      ? `Settembre – 31 Dicembre 1980 (Kermanshah Orientale — Fronte Iran–Iraq): caduta Qasr-e Shirin in mano irachena, le forze iraniane presidiano la linea difensiva tra Sarpol-e Zahab, Gilan-e Gharb e Kermanshah bloccando l'ascesa sull'altopiano dello Zagros.`
+      : `29 Luglio / 22 Settembre – 31 Dicembre 1980 (${meta.name} — Repubblica Islamica dell'Iran): sotto la nuova bandiera ufficiale adottata il 29 luglio 1980 (IRN_1980) e la guida dell'Ayatollah Khomeini e del Presidente Abolhassan Banisadr, l'Iran mobilita le forze regolari (Artesh) e i Pasdaran per contenere l'invasione irachena scattata il 22 settembre 1980.`;
+    return makeResult(
+      'IRN',
+      statusLabel,
+      note1980,
+      'Neutrale',
+      `Jomhuri-ye Eslami-ye Iran — Ayatollah Ruhollah Khomeini & Pres. Abolhassan Banisadr (Bandiera IRN_1980)`
+    );
+  }
   if (s >= 56) {
     const isTehran = meta.id === 'IRN_TEH';
     const isKurdish = meta.id === 'IRN_KRD' || meta.id === 'IRN_KOR' || meta.id === 'IRN_WAZ';

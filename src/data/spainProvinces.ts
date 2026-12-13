@@ -501,6 +501,15 @@ export function resolveSpanishAfricanTerritory(
   }
 
   if (zone === 'ES_RIO_DE_ORO_NORTH') {
+    if (s >= 57) {
+      return makeResult(
+        'MAR',
+        'Sahara Occidentale — Boujdour & Muro Marocchino / Berm Fase I (Ago 1980 · Marocco vs RASD)',
+        "Agosto – 31 Dicembre 1980 (Triangolo Utile di Smara / Bou Craa / El Aaiún & Boujdour — Marocco): nell'agosto 1980 il Marocco avvia la costruzione del primo tratto del Muro Marocchino (Berm) nel triangolo utile per contenere le incursioni del Fronte Polisario/RASD dal deserto orientale.",
+        'Neutrale',
+        'Regno del Marocco — Berm Fase I / Boujdour & Smara (Ago 1980)'
+      );
+    }
     if (s >= 53) {
       return makeResult(
         'MAR',
@@ -523,6 +532,15 @@ export function resolveSpanishAfricanTerritory(
   }
 
   if (zone === 'ES_SAHARA_NORTE') {
+    if (s >= 57) {
+      return makeResult(
+        'MAR',
+        'Sahara Occidentale Settentrionale — El Aaiún, Smara & Muro Marocchino / Berm (Ago 1980 · Marocco)',
+        "Agosto – 31 Dicembre 1980 (Saguia el-Hamra — Berm del Marocco): dall'agosto 1980 l'esercito marocchino erige il primo tratto del Berm difensivo tra Smara, Bou Craa ed El Aaiún per proteggere le miniere di fosfati dagli attacchi del Fronte Polisario / RASD.",
+        'Neutrale',
+        'Regno del Marocco — Saguia el-Hamra & Berm Fase I (El Aaiún / Smara · Ago 1980)'
+      );
+    }
     if (s >= 53) {
       return makeResult(
         'MAR',
@@ -610,6 +628,15 @@ export function resolveSpanishAfricanTerritory(
   }
 
   // zone === 'ES_RIO_DE_ORO'
+  if (s >= 57) {
+    return makeResult(
+      'MAR',
+      'Sahara Occidentale Meridionale — Oued Ed-Dahab / Dakhla (Marocco vs Polisario · Avvio Berm al Nord Ago 1980)',
+      "Agosto – 31 Dicembre 1980 (Oued Ed-Dahab / Dakhla — Amministrazione del Marocco): consolidata l'annessione di Dakhla dopo il ritiro mauritano del 1979, il Marocco avvia nell'agosto 1980 la costruzione del primo tratto del Muro Marocchino (Berm) nel triangolo settentrionale di Smara/Bou Craa/El Aaiún mentre il Fronte Polisario / RASD opera nel deserto orientale.",
+      'Neutrale',
+      'Regno del Marocco — Oued Ed-Dahab / Dakhla (Avvio Berm Fase I Ago 1980)'
+    );
+  }
   if (s >= 56) {
     return makeResult(
       'MAR',

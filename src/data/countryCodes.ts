@@ -1002,6 +1002,20 @@ export const CANONICAL_COUNTRY_CODES: Record<string, string> = {
   CAM_DK: 'CAM_DK',
   'DEMOCRATIC KAMPUCHEA': 'CAM_DK',
   'KHMER ROUGE': 'CAM_DK',
+
+  // Indipendenze 1980
+  ZWE: 'ZWE',
+  ZW: 'ZWE',
+  ZIMBABWE: 'ZWE',
+  'REPUBLIC OF ZIMBABWE': 'ZWE',
+  'REPUBBLICA DELLO ZIMBABWE': 'ZWE',
+  '716': 'ZWE',
+  VUT: 'VUT',
+  VU: 'VUT',
+  VANUATU: 'VUT',
+  'REPUBLIC OF VANUATU': 'VUT',
+  'REPUBBLICA DI VANUATU': 'VUT',
+  '548': 'VUT',
 };
 
 /**

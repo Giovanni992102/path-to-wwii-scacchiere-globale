@@ -1547,6 +1547,29 @@ export function resolveAfghanistanProvince(
   }
 
   const formatAfghanistan = (item: AfghanistanProvinceInfo): ResolvedTerritory => {
+    if (s >= 57) {
+      const isPanjshir = item.id === 'AF_PAN';
+      const isMajorUrban =
+        item.id === 'AF_KAB' ||
+        item.id === 'AF_HER' ||
+        item.id === 'AF_KAN' ||
+        item.id === 'AF_BAL' ||
+        item.id === 'AF_NAN' ||
+        item.id === 'AF_KDZ' ||
+        item.id === 'AF_PAR' ||
+        item.id === 'AF_BGL';
+      return makeResult(
+        item.getSovereign(s, ctx),
+        isPanjshir
+          ? `Panjshir (Bastione Mujaheddin · Offensive Sovietiche 1980 Respinte · Repubblica Democratica dell'Afghanistan)`
+          : `${item.name} (${item.capital}) — Repubblica Democratica dell'Afghanistan (${isMajorUrban ? 'Presidio URSS/DRA' : 'Guerriglia Mujaheddin 70–80% Rurale'} · AFG_1980)`,
+        isPanjshir
+          ? `1980 (Valle del Panjshir — Guerriglia Mujaheddin): nonostante il dispiegamento della 40ª Armata dell'URSS (85–100.000 soldati nei capoluoghi e lungo l'asse del Salang), i guerriglieri Mujaheddin controllano oltre il 70–80% delle aree rurali e montuose e respingono nella Valle del Panjshir le prime offensive sovietico-afghane del 1980 (governo di Kabul: bandiera Parcham AFG_1980 dal 21 apr 1980 · co-bandiera SOV).`
+          : `${item.name} (${item.modernName}) · 21 Aprile – 31 Dicembre 1980 (Guerra Sovietico-Afghana): l'URSS (85–100.000 uomini) e il governo DRA di Babrak Karmal presidiano Kabul, i capoluoghi provinciali (Herat, Kandahar, Mazar-i-Sharif, Jalalabad, Kunduz), gli aeroporti di Bagram/Shindand e l'autostrada del Salang, mentre i Mujaheddin controllano il 70–80% delle zone rurali e montane (incluso il Panjshir). Il 21 aprile 1980 il regime Parcham adotta il tricolore nero-rosso-verde AFG_1980 (co-bandiera SOV).`,
+        'Comintern',
+        `Repubblica Democratica dell'Afghanistan — Pres. Babrak Karmal & 40ª Armata URSS (Bandiera Parcham AFG_1980 dal 21 Apr 1980)`
+      );
+    }
     if (s >= 56) {
       return makeResult(
         item.getSovereign(s, ctx),

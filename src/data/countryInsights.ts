@@ -446,6 +446,34 @@ const AUTONOMOUS_DISPLAY_ALIASES: Record<string, { sovereign: string; title: str
     sovereign: 'IRN',
     title: 'Repubblica Islamica dell’Iran — Tricolore Civile/Transitorio senza Leone né Emblema 1980 (Feb 1979 – Lug 1980)',
   },
+  ZWE_1980: {
+    sovereign: 'ZWE',
+    title: 'Repubblica dello Zimbabwe — Sette Strisce, Triangolo Bianco & Uccello dello Zimbabwe (18 Apr 1980+)',
+  },
+  VUT_1980: {
+    sovereign: 'VUT',
+    title: 'Repubblica di Vanuatu — Y Nero-Gialla, Zanna di Cinghiale e Felce Namele (30 Lug 1980+)',
+  },
+  IRN_1980: {
+    sovereign: 'IRN',
+    title: 'Repubblica Islamica dell’Iran — Emblema Calligrafico Allah & 22 Iscrizioni Allahu Akbar (29 Lug 1980+)',
+  },
+  AFG_1980: {
+    sovereign: 'AFG',
+    title: 'Repubblica Democratica dell’Afghanistan — Tricolore Regime Parcham con Stemma Socialista (21 Apr 1980 – 1987)',
+  },
+  SYR_1980: {
+    sovereign: 'SYR',
+    title: 'Repubblica Araba Siriana — Tricolore RAU a Due Stelle Verdi Ripristinato (Legge N. 26 · 30 Mar 1980+)',
+  },
+  SOV_1980: {
+    sovereign: 'SOV',
+    title: 'Unione delle Repubbliche Socialiste Sovietiche — Statuto della Bandiera di Stato (15 Ago 1980 – 1991)',
+  },
+  POL_1980: {
+    sovereign: 'POL',
+    title: 'Repubblica Popolare Polacca — Bandiera di Stato Rosso Cremisi (Legge 31 Gen 1980 – 1990)',
+  },
   TRUC_1968: {
     sovereign: 'UK',
     title: 'Consiglio degli Stati della Tregua — Trucial States Council (1968–1971)',
@@ -636,6 +664,10 @@ const AUTONOMOUS_DISPLAY_ALIASES: Record<string, { sovereign: string; title: str
   BRU_1906: {
     sovereign: 'UK',
     title: 'Sultanato del Brunei — Protettorato Britannico (1906–1959)',
+  },
+  BRU_1959: {
+    sovereign: 'UK',
+    title: 'Sultanato del Brunei — Costituzione del 29 Settembre 1959 (Protettorato Britannico, 1959–1983)',
   },
   MAL_FED_1948: {
     sovereign: 'UK',
@@ -835,6 +867,30 @@ const AUTONOMOUS_DISPLAY_ALIASES: Record<string, { sovereign: string; title: str
     sovereign: 'UK',
     title: 'Sceiccato del Kuwait — Protettorato Britannico (1940–1961)',
   },
+  BHR_1932: {
+    sovereign: 'UK',
+    title: 'Sceiccato del Bahrein — Protettorato Britannico (1932–1971)',
+  },
+  QAT_1936: {
+    sovereign: 'UK',
+    title: 'Sceiccato del Qatar — Protettorato Britannico (1936–1949)',
+  },
+  QAT_1949: {
+    sovereign: 'UK',
+    title: 'Sceiccato del Qatar — Protettorato Britannico (1949–1971)',
+  },
+  TRUC_1820: {
+    sovereign: 'UK',
+    title: 'Stati della Tregua (Trucial States) — Protettorato Britannico (1820–1968)',
+  },
+  OMN_1856: {
+    sovereign: 'UK',
+    title: 'Sultanato di Mascate e Oman — Sfera di Protezione Britannica (1856–1970)',
+  },
+  OMN_1970: {
+    sovereign: 'UK',
+    title: "Sultanato dell'Oman — Riforma Qaboos (1970–1971)",
+  },
   NRHOD_1939: {
     sovereign: 'UK',
     title: 'Rhodesia Settentrionale — Protettorato Britannico (1939–1964)',
@@ -892,6 +948,14 @@ const AUTONOMOUS_DISPLAY_ALIASES: Record<string, { sovereign: string; title: str
     sovereign: 'FRA',
     title: 'Repubblica del Ciad — Comunità Francese (1959–1960)',
   },
+  BEN_1959: {
+    sovereign: 'FRA',
+    title: 'Repubblica del Dahomey — Comunità Francese (1959–1960)',
+  },
+  HVO_1959: {
+    sovereign: 'FRA',
+    title: "Repubblica dell'Alto Volta — Comunità Francese (1959–1960)",
+  },
   // ── Repubbliche Socialiste Costitutive della Jugoslavia (sovereign: DFJ) ────────
   YUG_BIH_1946: {
     sovereign: 'DFJ',
@@ -925,6 +989,18 @@ const AUTONOMOUS_DISPLAY_ALIASES: Record<string, { sovereign: string; title: str
   US_PCZ_1915: {
     sovereign: 'USA',
     title: 'Zona del Canale di Panama — Territorio USA (1915–1979)',
+  },
+  US_GUAM_1948: {
+    sovereign: 'USA',
+    title: 'Territorio di Guam — Stati Uniti d’America (dal 1948)',
+  },
+  US_AS_1960: {
+    sovereign: 'USA',
+    title: 'Samoa Americane — Territorio Non Incorporato USA (dal 1960)',
+  },
+  US_VI_1921: {
+    sovereign: 'USA',
+    title: 'Isole Vergini Statunitensi — Territorio Non Incorporato USA (dal 1921)',
   },
   // ── Entità & Presenze Militari/Diplomatiche Secondarie ──────────────────────────
   VIE_1955: {

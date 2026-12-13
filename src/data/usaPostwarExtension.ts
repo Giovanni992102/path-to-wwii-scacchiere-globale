@@ -32,6 +32,12 @@ export function getUSAPresidentialPhaseLabel(s: number): {
   shortPeriod: string;
   adminBanner: string;
 } {
+  if (s >= 57) {
+    return {
+      shortPeriod: 'Dic 1980 · Pres. Jimmy Carter in Carica (Reagan Eletto 4 Nov) · 52 Ostaggi a Teheran',
+      adminBanner: '39° Pres. Jimmy Carter (in carica fino al 20 Gen 1981 dopo vittoria elettorale Ronald Reagan 4 Nov 1980 · 52 ostaggi USA ancora detenuti a Teheran)',
+    };
+  }
   if (s >= 56) {
     return {
       shortPeriod: 'Dic 1979 · Pres. Jimmy Carter · Crisi Ostaggi Iran & Normalizzazione Pechino',
@@ -357,9 +363,37 @@ export const USA_POSTWAR_EXTENSIONS: Record<string, USAPostwarEraEntry> = {
       },
       {
         minStep: 53,
+        maxStep: 53,
         histTitle: 'District of Columbia — Washington D.C. (Pres. Gerald Ford in Carica · Jimmy Carter Eletto 2 Nov 1976)',
         adminTitle: 'United States of America — 38° Pres. Gerald R. Ford (In carica al 31 Dic 1976 · Insediamento Carter 20 Gen 1977)',
         note: '2 Novembre – 31 Dicembre 1976 (Washington D.C.): nelle elezioni presidenziali del 2 novembre 1976 il democratico Jimmy Carter sconfigge Gerald Ford, ma al 31 dicembre 1976 il 38° Presidente Gerald R. Ford è ancora pienamente in carica alla Casa Bianca fino all\'insediamento del 20 gennaio 1977 (nessun Trattato Torrijos–Carter fino al set 1977).',
+      },
+      {
+        minStep: 54,
+        maxStep: 54,
+        histTitle: 'District of Columbia — Washington D.C. (39° Pres. Jimmy Carter · Trattati Torrijos–Carter 7 Set 1977)',
+        adminTitle: 'United States of America — 39° Pres. Jimmy Carter (Insediato 20 Gen 1977 · Trattati Canale di Panama)',
+        note: '20 Gennaio / 7 Settembre – 31 Dicembre 1977 (Washington D.C.): Jimmy Carter presta giuramento come 39° Presidente USA e firma con Omar Torrijos i Trattati sul Canale di Panama (7 sett 1977).',
+      },
+      {
+        minStep: 55,
+        maxStep: 55,
+        histTitle: 'District of Columbia — Washington D.C. (39° Pres. Jimmy Carter · Accordi di Camp David 17 Set 1978)',
+        adminTitle: 'United States of America — 39° Pres. Jimmy Carter (Accordi di Camp David · 17 Set 1978)',
+        note: '17 Settembre – 31 Dicembre 1978 (Washington D.C.): il Presidente Jimmy Carter media gli storici Accordi di Camp David tra Egitto e Israele; al 31 dicembre 1978 gli USA riconoscono ancora formalmente Taipei (normalizzazione RPC il 1° gen 1979).',
+      },
+      {
+        minStep: 56,
+        maxStep: 56,
+        histTitle: 'District of Columbia — Washington D.C. (39° Pres. Jimmy Carter · RPC 1° Gen & Crisi Ostaggi Iran 4 Nov 1979)',
+        adminTitle: 'United States of America — 39° Pres. Jimmy Carter (Normalizzazione RPC & Crisi Ostaggi Teheran 1979)',
+        note: '1° Gennaio / 4 Novembre – 31 Dicembre 1979 (Washington D.C.): gli USA stabiliscono relazioni diplomatiche con la RPC (1° gen) approvando il Taiwan Relations Act (10 apr), trasferiscono la sovranità sulla Zona del Canale a Panama (1° ott) e affrontano la Crisi degli Ostaggi all\'Ambasciata USA a Teheran (4 nov 1979).',
+      },
+      {
+        minStep: 57,
+        histTitle: 'District of Columbia — Washington D.C. (39° Pres. Jimmy Carter Ancora in Carica · Reagan Eletto 4 Nov · 52 Ostaggi in Iran)',
+        adminTitle: 'United States of America — 39° Pres. Jimmy Carter (In Carica fino al 20 Gen 1981 · 52 Ostaggi ancora a Teheran)',
+        note: '4 Novembre – 31 Dicembre 1980 (Washington D.C.): pur dopo la vittoria di Ronald Reagan alle elezioni presidenziali del 4 novembre 1980, al 31 dicembre 1980 Jimmy Carter è ancora il 39° Presidente degli Stati Uniti in carica e i 52 ostaggi statunitensi sono tuttora detenuti a Teheran (fino al 20 gennaio 1981).',
       },
     ],
   },

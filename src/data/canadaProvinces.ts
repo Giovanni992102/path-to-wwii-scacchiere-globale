@@ -708,6 +708,16 @@ export function resolveCanadaProvince(
 
   if (!meta) return null;
 
+  if (s >= 57 && meta.id === 'CA_QC') {
+    return makeResult(
+      'CAN',
+      'Québec — Referendum sulla Sovranità Respinto (59,56% NO · 20 Maggio 1980 · Status Invariato)',
+      '20 Maggio – 31 Dicembre 1980 (Provincia del Québec — Canada): il 20 maggio 1980 l’elettorato del Québec respinge con il 59,56% dei voti (contro 40,44% SÌ) la proposta di sovranità-associazione avanzata dal governo provinciale di René Lévesque; nessuna modifica dello status costituzionale all’interno del Canada (PM Pierre Trudeau).',
+      'Alleati',
+      'Dominion of Canada — Provincia del Québec (Referendum 20 Mag 1980 Respinto 59,56% · Status Invariato)'
+    );
+  }
+
   if (s >= 47 && meta.id === 'CA_QC') {
     return makeResult(
       'CAN',

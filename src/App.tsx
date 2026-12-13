@@ -27216,6 +27216,202 @@ export default function App() {
           return true;
         },
       },
+      {
+        name: '231. Scenario DIC 1980 (Step 57): Zimbabwe/Vanuatu, Split Iran-Iraq (Khorramshahr/Abadan/Ilam/Qasr-e Shirin), Bandiere 1980, Ciad LBY, Solidarność, Carter Pre-1981 & Guardrail 51',
+        run: () => {
+          const fail = (why: string) => {
+            console.error('[Test #231 FALLITO]:', why);
+            return false;
+          };
+
+          // 1. Cronologia, Idrografia & Metadati Step 57
+          const s57 = STEPS[57];
+          if (!s57 || !s57.d.includes('DIC 1980') || !s57.t.includes('ZIMBABWE') || !s57.t.includes('IRAN')) {
+            return fail('steps_57_metadata');
+          }
+          if (Math.abs((STEP_YEARS[57] || 0) - 1980.98) > 0.05) return fail(`step_years_57_${STEP_YEARS[57]}`);
+          if (STEP_CHRONOLOGICAL_DATES[57] !== '1980-12-31') return fail('step_chrono_date_57');
+          const hydro: any = (globalThis as any).__loadedHydrography;
+          if (hydro?.aralStages) {
+            const st57 = hydro.aralStages.find((a: any) => a.id === 'aral_1972_1973');
+            if (!st57 || (st57.maxStepInclusive ?? 0) < 57) return fail('aral_maxStep_57');
+          }
+
+          const allF = [...loadedProvs, ...loadedHbs];
+          const findF = (id: string) =>
+            allF.find(
+              (f: any) =>
+                String(f?.id || '').toUpperCase() === id.toUpperCase() ||
+                String(f?.properties?.id || '').toUpperCase() === id.toUpperCase() ||
+                String(f?.properties?.NUTS_ID || '').toUpperCase() === id.toUpperCase()
+            );
+
+          // 2. 2 Nuovi Stati Sovrani 1980: Zimbabwe (ZWE) & Vanuatu (VUT — senza co-bandiera UK)
+          const rZwe = resolveFeature({ id: 'HIST_XX_SOUTHERN_RHODESIA', properties: { id: 'HIST_XX_SOUTHERN_RHODESIA', NAME: 'Southern Rhodesia' } }, 57);
+          const ftVut = findF('NH_HEBRIDES') || { id: 'NH_HEBRIDES', properties: { id: 'NH_HEBRIDES', NAME: 'New Hebrides / Vanuatu', REGION_KIND: 'FRENCH_PACIFIC', SOVEREIGN: 'FRA', SUBJECTO: 'France' } };
+          const rVut = resolveHistoricalTruth(ftVut, 57);
+          if (rZwe.o !== 'ZWE' || !rZwe.name.includes('Salisbury') || rZwe.fac !== 'Neutrale') {
+            return fail(`zwe_57_${rZwe.o}_${rZwe.fac}`);
+          }
+          if (rVut.o !== 'VUT' || rVut.fac !== 'Neutrale') return fail(`vut_57_${rVut.o}_${rVut.fac}`);
+          if (getSecondaryCoFlag('FRA', 56, { fidUpper: 'NH_HEBRIDES' })?.code !== 'UK') return fail('nh_coflag_56');
+          if (getSecondaryCoFlag('VUT', 57, { fidUpper: 'NH_HEBRIDES' }) !== null) return fail('vut_no_uk_coflag_57');
+
+          // 3. Bandiere Verbatim 1980 + Continuità EGY_1972 / DMA_1978
+          const expectedFlags57: [string, string][] = [
+            ['ZWE', 'ZWE_1980'],
+            ['VUT', 'VUT_1980'],
+            ['IRN', 'IRN_1980'],
+            ['AFG', 'AFG_1980'],
+            ['SYR', 'SYR_1980'],
+            ['SOV', 'SOV_1980'],
+            ['POL', 'POL_1980'],
+            ['EGY', 'EGY_1972'],
+            ['DMA', 'DMA_1978'],
+          ];
+          for (const [owner, expId] of expectedFlags57) {
+            const meta = resolveHistoricalFlag(owner, 57);
+            const svg = getCountryFlagSvg(owner, 57);
+            if (!meta || meta.entity_id !== expId) return fail(`flag_id_${owner}_got_${meta?.entity_id}`);
+            if (!svg.includes('data:image/svg+xml;base64,')) return fail(`flag_svg_${owner}`);
+            if (!validateFlagAgainstAnachronism(meta, '1980-12-31').isValid) return fail(`flag_valid_${owner}`);
+          }
+
+          // 4. Split Topologico Iran–Iraq 1980 (6 Province: West IRQ vs East/Abadan IRN + Continuità 0..56 + Pop > 0)
+          const irnPairs: [string, string][] = [
+            ['IRN_KHZ_WEST', 'IRN_KHZ'],
+            ['IRN_ILM_WEST', 'IRN_ILM'],
+            ['IRN_KMS_WEST', 'IRN_KMS'],
+          ];
+          for (const [wId, eId] of irnPairs) {
+            const wFt = findF(wId) || { id: wId, properties: { id: wId, CNTR_CODE: 'IR', REGION_KIND: 'IRAN_PROVINCE', NAME: wId } };
+            const eFt = findF(eId) || { id: eId, properties: { id: eId, CNTR_CODE: 'IR', REGION_KIND: 'IRAN_PROVINCE', NAME: eId } };
+            if (loadedProvs.length > 0 && (!findF(wId) || !findF(eId))) return fail(`irn_split_missing_${wId}_${eId}`);
+            const rw56 = resolveHistoricalTruth(wFt, 56);
+            const re56 = resolveHistoricalTruth(eFt, 56);
+            if (rw56.o !== 'IRN' || re56.o !== 'IRN') return fail(`irn_s56_${wId}_${rw56.o}_${re56.o}`);
+            const rw57 = resolveHistoricalTruth(wFt, 57);
+            const re57 = resolveHistoricalTruth(eFt, 57);
+            if (rw57.o !== 'IRQ' || re57.o !== 'IRN') return fail(`irn_s57_${wId}_${rw57.o}_${re57.o}`);
+            if (eId === 'IRN_KHZ' && !re57.name.includes('Abadan')) return fail('irn_khz_abadan_57');
+          }
+          if (loadedProvs.length > 0) {
+            const popCtx = buildFeaturePopulationContext(loadedProvs);
+            for (const pid of ['IRN_KHZ_WEST', 'IRN_KHZ', 'IRN_ILM_WEST', 'IRN_ILM', 'IRN_KMS_WEST', 'IRN_KMS']) {
+              const ft = findF(pid);
+              if (!ft || popCtx.getPopAtStep(ft, 57) <= 0) return fail(`pop_irn_57_${pid}`);
+            }
+          }
+
+          // 5. Fronti, Crisi, Golpe & Leadership al 31 Dicembre 1980
+          const rAfgPan = resolveFeature({ id: 'AF_PAN', properties: { id: 'AF_PAN', CNTR_CODE: 'AF', NAME: 'Panjshir' } }, 57);
+          const rAfgKab = resolveFeature({ id: 'AF_KAB', properties: { id: 'AF_KAB', CNTR_CODE: 'AF', NAME: 'Kabul' } }, 57);
+          if (rAfgPan.o !== 'AFG' || !rAfgPan.note?.includes('Mujaheddin') || !rAfgKab.note?.includes('85–100.000')) {
+            return fail('afg_57');
+          }
+          if (getSecondaryCoFlag('AFG', 57, { fidUpper: 'AF_KAB' })?.code !== 'SOV') return fail('afg_sov_coflag_57');
+
+          const rTcd = resolveFeature({ id: 'AEF_TD', properties: { id: 'AEF_TD', NAME: 'Chad' } }, 57);
+          if (rTcd.o !== 'TCD' || !rTcd.name.includes('Djamena')) return fail('tcd_57');
+          if (getSecondaryCoFlag('TCD', 57, { fidUpper: 'AEF_TD' })?.code !== 'LBY') return fail('tcd_lby_coflag_57');
+
+          const rPl63 = resolveFeature({ id: 'PL63', properties: { id: 'PL63', CNTR_CODE: 'PL', NAME: 'Pomorskie / Gdańsk' } }, 57);
+          if (rPl63.o !== 'POL' || !rPl63.name.includes('Solidarność')) return fail('pl63_57');
+          const rKr46 = resolveFeature({ id: 'KR46', properties: { id: 'KR46', CNTR_CODE: 'KR', NAME: 'Jeollanam-do / Gwangju' } }, 57);
+          if (rKr46.o !== 'ROK' || !rKr46.name.includes('Gwangju')) return fail('kr46_57');
+          const ftJrs = findF('PAL_JRS') || ({ id: 'PAL_JRS', properties: { id: 'PAL_JRS', CNTR_CODE: 'PAL', REGION_KIND: 'PALESTINE_MANDATE_DISTRICT', NAME: 'Jerusalem' } } as any);
+          const rJrs = resolveHistoricalTruth(ftJrs, 57);
+          if (rJrs.o !== 'ISR' || !rJrs.name.includes('Legge Fondamentale')) return fail('pal_jrs_57');
+          const rUsa = resolveFeature({ id: 'US_DC', properties: { id: 'US_DC', CNTR_CODE: 'US', NAME: 'District of Columbia' } }, 57);
+          const usaTxt = `${rUsa.name} ${rUsa.adminEntity || ''} ${rUsa.note || ''}`;
+          if (rUsa.o !== 'USA' || !usaTxt.includes('Jimmy Carter Ancora in Carica') || !usaTxt.includes('52 Ostaggi') || usaTxt.includes('Insediamento Reagan')) {
+            return fail(`usa_carter_57_${rUsa.name}`);
+          }
+          const checks57: [any, string, string][] = [
+            [{ id: 'TR100', properties: { id: 'TR100', CNTR_CODE: 'TR', NAME: 'İstanbul / Ankara' } }, 'TUR', 'Kenan Evren'],
+            [{ id: 'RS110', properties: { id: 'RS110', CNTR_CODE: 'RS', NAME: 'Beograd / Belgrado' } }, 'DFJ', 'Presidenza Collettiva'],
+            [{ id: 'HIST_XX_PERU', properties: { id: 'HIST_XX_PERU', SUBJECTO: 'Peru', NAME: 'Peru' } }, 'PRU', 'Sendero Luminoso'],
+            [{ id: 'HIST_XX_EL_SALVADOR', properties: { CNTR_CODE: 'SV', NAME: 'El Salvador' } }, 'SLV', 'FMLN'],
+            [{ id: 'HIST_XX_SURINAME', properties: { id: 'HIST_XX_SURINAME', SUBJECTO: 'Suriname', NAME: 'Suriname' } }, 'SUR', 'Bouterse'],
+            [{ id: 'HIST_XX_LIBERIA', properties: { id: 'HIST_XX_LIBERIA', CNTR_CODE: 'LR', NAME: 'Liberia' } }, 'LBR', 'Doe'],
+            [{ id: 'HIST_XX_BOLIVIA', properties: { CNTR_CODE: 'BO', NAME: 'Bolivia' } }, 'BOL', 'García Meza'],
+            [{ id: 'HIST_XX_GUINEA_BISSAU', properties: { id: 'HIST_XX_GUINEA_BISSAU', NAME: 'Guinea-Bissau' } }, 'GNB', 'Vieira'],
+            [{ id: 'AOF_BF', properties: { id: 'AOF_BF', REGION_KIND: 'COLONIAL_TERRITORY', NAME: 'Haute-Volta' } }, 'HVO', 'Zerbo'],
+            [{ id: 'HIST_XX_UGANDA', properties: { NAME: 'Uganda' } }, 'UGA', 'Obote'],
+            [{ id: 'HIST_XX_SPANISH_SAHARA', properties: { id: 'HIST_XX_SPANISH_SAHARA', SUBJECTO: 'Spain', NAME: 'Spanish Sahara' } }, 'MAR', 'Berm'],
+            [{ id: 'CA_QC', properties: { id: 'CA_QC', CNTR_CODE: 'CA', NAME: 'Quebec' } }, 'CAN', '59,56%'],
+          ];
+          for (const [ft, expOwner, kw] of checks57) {
+            const realFt = (ft.id && findF(String(ft.id))) || ft;
+            const res = resolveHistoricalTruth(realFt, 57);
+            if (res.o !== expOwner || !(`${res.name} ${res.note || ''}`).includes(kw)) {
+              return fail(`check57_${expOwner}_${kw}_got_${res.o}`);
+            }
+          }
+
+          // 6. ONU (154: +ZWE +VCT, NO VUT/KIR), CEE (ancora 9: NO GRE), Commonwealth (+ZWE +VUT), OUA (+ZWE), Battaglie & Fortificazioni
+          const onu = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'onu');
+          const cee = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'ceca');
+          const cw = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'commonwealth');
+          const oua = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'oua');
+          if (!onu || !cee || !cw || !oua) return fail('orgs_missing_57');
+          const onuCodes = getOrgStateAtStep(onu, 57).activeMembers.map((m: any) => m.code);
+          if (!onuCodes.includes('ZWE') || !onuCodes.includes('VCT') || onuCodes.includes('VUT') || onuCodes.includes('KIR')) {
+            return fail('onu_members_57');
+          }
+          const ceeCodes = getOrgStateAtStep(cee, 57).activeMembers.map((m: any) => m.code);
+          if (ceeCodes.length !== 9 || ceeCodes.includes('GRE')) return fail(`cee_9_no_gre_57_${ceeCodes.length}`);
+          const cwCodes = getOrgStateAtStep(cw, 57).activeMembers.map((m: any) => m.code);
+          if (!cwCodes.includes('ZWE') || !cwCodes.includes('VUT')) return fail('cw_members_57');
+          const ouaCodes = getOrgStateAtStep(oua, 57).activeMembers.map((m: any) => m.code);
+          if (!ouaCodes.includes('ZWE')) return fail('oua_members_57');
+          if (HISTORICAL_BATTLES.filter((b: any) => b.step === 57).length < 12) return fail('battles_57');
+          if (HISTORICAL_FORTIFICATION_LINES.filter((f: any) => f.activeSteps?.includes(57)).length < 7) return fail('forts_57');
+
+          // 7. Guardrail 51 (Anti-1981) & Sweep Integrità Flag/OpenTarget allo Step 57
+          const mkMeta57 = (entity_id: string, valid_from: string, file_name: string, valid_to: string | null = null): any => ({
+            entity_id,
+            common_name: entity_id,
+            historical_name_at_date: entity_id,
+            query_date: '1980-12-31',
+            flag_status: 'official',
+            flag_category: 'state_and_national',
+            validity_window: { valid_from, valid_to },
+            asset: { file_name },
+          });
+          if (validateFlagAgainstAnachronism(mkMeta57('BLZ_1981', '1981-09-21', 'Flag_of_Belize.svg'), '1980-12-31').isValid) return fail('guardrail_blz_1981');
+          if (validateFlagAgainstAnachronism(mkMeta57('ATG_1981', '1981-11-01', 'Flag_of_Antigua_and_Barbuda.svg'), '1980-12-31').isValid) return fail('guardrail_atg_1981');
+          if (validateFlagAgainstAnachronism(mkMeta57('DMA_1981', '1981-11-03', 'Flag_of_Dominica_(1981–1988).svg'), '1980-12-31').isValid) return fail('guardrail_dma_1981');
+          if (validateFlagAgainstAnachronism(mkMeta57('EGY_1984', '1984-10-04', 'Flag_of_Egypt.svg'), '1980-12-31').isValid) return fail('guardrail_egy_1984');
+          if (validateFlagAgainstAnachronism(mkMeta57('SYR_1972', '1972-01-01', 'Flag_of_the_Federation_of_Arab_Republics.svg', '1980-03-29'), '1980-12-31').isValid) return fail('guardrail_syr_1972');
+
+          if (allF.length > 0) {
+            const pipe57 = processHistoricalCartographyPipeline(loadedProvs || [], loadedHbs || [], [], true);
+            const seen57 = new Set<string>();
+            for (const ft of pipe57.allFeatures) {
+              const res = resolveHistoricalTruth(ft, 57);
+              if (!res.o || res.o === 'NEU') continue;
+              if (!seen57.has(res.o)) {
+                seen57.add(res.o);
+                if (!resolveHistoricalFlag(res.o, 57)) return fail(`sweep57_flagmeta_${res.o}`);
+              }
+              const fidUpper = String(ft.properties?.id || ft.id || '').toUpperCase();
+              const sec = getSecondaryCoFlag(res.o, 57, { fidUpper, resNameLower: (res.name || '').toLowerCase() });
+              if (sec) {
+                const target = sec.openTarget || sec.code;
+                if (!seen57.has(target)) {
+                  seen57.add(target);
+                  if (!resolveHistoricalFlag(target, 57)) return fail(`sweep57_sec_flagmeta_${target}`);
+                  const prof = buildCountryProfile(target, 57, pipe57.stats, allF);
+                  if (prof.kpis.areaKm2 <= 0 && target !== 'UN' && target !== 'TIB') return fail(`sweep57_sec_area_${target}`);
+                }
+              }
+            }
+          }
+
+          return true;
+        },
+      },
 
     ];
 

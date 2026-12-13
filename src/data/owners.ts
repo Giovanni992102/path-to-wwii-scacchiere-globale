@@ -3615,6 +3615,36 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
   },
 
   // ==========================================
+  // NUOVI STATI SOVRANI DEL 1980 (ZWE, VUT)
+  // ==========================================
+  ZWE: {
+    id: 'ZWE',
+    c: '#15803d',
+    f: 'Neutrale',
+    l: () => 'Repubblica dello Zimbabwe (Indipendenza Sovrana dal Regno Unito — 18 Aprile 1980 · Commonwealth)',
+    shortName: 'Zimbabwe',
+    leader: 'Presidente Canaan Banana · Primo Ministro Robert Mugabe (Salisbury · Indipendenza 18 Apr 1980)',
+    capital: 'Salisbury',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['ZW', 'ZWE', 'ZIMBABWE', 'REPUBLIC_OF_ZIMBABWE', '716'],
+    isSubject: false,
+  },
+  VUT: {
+    id: 'VUT',
+    c: '#0d9488',
+    f: 'Neutrale',
+    l: () => 'Repubblica di Vanuatu (Indipendenza Sovrana dal Condominio Franco-Britannico — 30 Luglio 1980 · Commonwealth)',
+    shortName: 'Vanuatu',
+    leader: 'Presidente Ati George Sokomanu · Primo Ministro Walter Lini (Port Vila · Indipendenza 30 Lug 1980)',
+    capital: 'Port Vila',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['VU', 'VUT', 'VANUATU', 'REPUBLIC_OF_VANUATU', '548'],
+    isSubject: false,
+  },
+
+  // ==========================================
   // FALLBACK NEUTRALE GENERALE
   // ==========================================
   NEU: {
@@ -4202,6 +4232,12 @@ export const OWNER_ALIASES: Record<string, string> = {
   CAM_DK: 'CAM_DK',
   DEMOCRATIC_KAMPUCHEA: 'CAM_DK',
   KHMER_ROUGE_DK: 'CAM_DK',
+  ZWE: 'ZWE',
+  ZW: 'ZWE',
+  ZIMBABWE: 'ZWE',
+  VUT: 'VUT',
+  VU: 'VUT',
+  VANUATU: 'VUT',
 };
 
 /**

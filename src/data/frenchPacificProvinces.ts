@@ -170,6 +170,7 @@ export const FRENCH_PACIFIC_META: Record<string, FrenchPacificDossier> = {
       if (s <= 5) return 'F_COL';
       if (s === 6) return 'VIC';
       if (s <= 13) return 'FFL_AEF';
+      if (s >= 57) return 'VUT';
       return 'FRA';
     },
     getHistoricalName: (s: number) => {
@@ -178,6 +179,7 @@ export const FRENCH_PACIFIC_META: Record<string, FrenchPacificDossier> = {
       if (s === 7) return 'Nouvelles-Hébrides (Primo Ralliement alla France Libre)';
       if (s <= 12) return 'Nouvelles-Hébrides (Megabase Navale USA di Espiritu Santo — Buttons)';
       if (s <= 17) return 'Nouvelles-Hébrides (Condominio Franco-Britannico & Base Avanzata)';
+      if (s >= 57) return 'Repubblica di Vanuatu (Indipendenza 30 Luglio 1980 · Crisi Espiritu Santo Sventata)';
       return 'Nouvelles-Hébrides (Condominio Franco-Britannico Postbellico)';
     },
     getAdminTitle: (s: number) => {
@@ -186,6 +188,7 @@ export const FRENCH_PACIFIC_META: Record<string, FrenchPacificDossier> = {
       if (s === 7) return 'Condominium Rallié à la France Libre (20 Luglio 1940 — Henri Sautot)';
       if (s <= 12) return 'US Naval Advance Base Espiritu Santo (Base Buttons) & Port-Vila (Base White)';
       if (s <= 17) return 'GPRF & British Western Pacific High Commission (Port-Vila)';
+      if (s >= 57) return 'Republic of Vanuatu — Pres. Ati George Sokomanu & PM Walter Lini (Port Vila · VUT_1980)';
       return 'Condominium des Nouvelles-Hébrides / New Hebrides (Port-Vila)';
     },
     getNote: (s: number) => {
@@ -203,6 +206,9 @@ export const FRENCH_PACIFIC_META: Record<string, FrenchPacificDossier> = {
       }
       if (s <= 17) {
         return "Consolidamento delle retrovie alleate e cooperazione tra il governo della Francia risorta (GPRF) e l'Alto Commissariato britannico del Pacifico occidentale per il ripristino dell'ordine istituzionale.";
+      }
+      if (s >= 57) {
+        return "30 Luglio – 31 Dicembre 1980 (Repubblica di Vanuatu — Indipendenza & Soppressione della Secessione di Espiritu Santo): termina il condominio franco-britannico delle Nuove Ebridi e nasce la Repubblica di Vanuatu (capitale Port Vila, Pres. Ati George Sokomanu, PM Walter Lini) all'interno del Commonwealth. Nell'agosto 1980 le forze di Papua Nuova Guinea (Kumul Force) reprimono la «Guerra del Cocco» / secessione di Vemarana (Jimmy Stevens) a Espiritu Santo (ammissione ONU solo il 15 settembre 1981).";
       }
       return "Settembre 1945: conclusione della guerra nel Pacifico e graduale smobilitazione della gigantesca installazione navale di Espiritu Santo (con il celebre scarico di materiali a Million Dollar Point). Ritorno al normale regime di condominio franco-britannico.";
     },
@@ -381,7 +387,7 @@ export function resolveFrenchPacificProvince(
 
   if (dossier) {
     const o = dossier.getOwner(s);
-    const fac: FactionType = o === 'VIC' ? 'Fantoccio' : 'Alleati';
+    const fac: FactionType = o === 'VIC' ? 'Fantoccio' : o === 'VUT' ? 'Neutrale' : 'Alleati';
     return makeResult(
       o,
       dossier.getHistoricalName(s),

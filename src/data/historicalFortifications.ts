@@ -3965,7 +3965,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Marjeyoun / Fascia SLA & HQ UNIFIL Naqoura (1978)', coords: [35.59, 33.36], desc: 'Asse tra la zona di interposizione UNIFIL e il settore meridionale controllato dalla milizia SLA di Saad Haddad.' },
     ],
-    activeSteps: [55, 56],
+    activeSteps: [55, 56, 57],
   },
   // ══ DIC 1979 (Step 56) ══
   {
@@ -3988,7 +3988,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Santa Caterina / Monte Sinai (`EGY` · 19 Nov 1979)', coords: [33.97, 28.56], desc: 'Evacuata con sei mesi di anticipo da Israele per la storica visita di Anwar Sadat.' },
       { name: 'Yamit / Settore Orientale `EGSIN_EAST` (`ISR`)', coords: [34.16, 31.26], desc: 'Insediamento israeliano nel terzo orientale del Sinai presidiato dall’IDF fino all’apr 1982.' },
     ],
-    activeSteps: [56],
+    activeSteps: [56, 57],
   },
   {
     id: 'cambodia_thai_border_khmer_rouge_pockets_1979',
@@ -4007,7 +4007,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Pailin (`KH24` — Roccaforte `CAM_DK`)', coords: [102.61, 12.85], desc: 'Caposaldo dei Khmer Rossi nei Cardamomi al confine con la Thailandia.' },
     ],
-    activeSteps: [56],
+    activeSteps: [56, 57],
   },
   {
     id: 'afghanistan_soviet_intervention_corridors_dec1979',
@@ -4027,7 +4027,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Palazzo Tajbeg / Kabul (Op. Storm-333 · 27 Dic 1979)', coords: [69.12, 34.45], desc: 'Residenza assaltata dagli Spetsnaz KGB il 27 dic 1979 con l’uccisione di Hafizullah Amin.' },
     ],
-    activeSteps: [56],
+    activeSteps: [56, 57],
   },
   {
     id: 'sino_vietnamese_northern_border_line_1979',
@@ -4048,7 +4048,50 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Lạng Sơn (`VN09` — Porta Sud Sino-Vietnamita)', coords: [106.76, 21.85], desc: 'Fulcro delle battaglie del marzo 1979 al termine delle quali l’EPL si ritira oltre il Passo dell’Amicizia.' },
     ],
-    activeSteps: [56],
+    activeSteps: [56, 57],
+  },
+  // ══ DIC 1980 (Step 57) ══
+  {
+    id: 'iran_iraq_frontline_khuzestan_zagros_1980',
+    name: 'Fronte della Guerra Iran–Iraq: Khorramshahr (`IRQ`) – Assedio di Abadan (`IRN`) – Qasr-e Shirin',
+    nation: 'Repubblica dell’Iraq (`IRQ` · Settori Occupati Occidentali) vs. Repubblica Islamica dell’Iran (`IRN` · Abadan, Ahvaz, Zagros)',
+    builder: 'Massima Avanzata Irachena dell’Invasione del 22 Settembre 1980 (`IRN_KHZ_WEST`, `IRN_ILM_WEST`, `IRN_KMS_WEST`)',
+    description:
+      'Al 31 dicembre 1980 il fronte della Guerra Iran–Iraq corre da Qasr-e Shirin (`IRN_KMS_WEST`) attraverso Mehran e Dehloran (`IRN_ILM_WEST`) fino al Khuzestan occidentale (`IRN_KHZ_WEST`, Bostan, Hoveyzeh e Khorramshahr caduta il 10 nov), mentre l’Isola di Abadan (`IRN_KHZ`) resiste sotto assedio iracheno dal 6 nov.',
+    type: 'heavy',
+    color: '#ef4444',
+    coordinates: [
+      [45.58, 34.51], // Qasr-e Shirin (IRN_KMS_WEST)
+      [46.16, 33.12], // Mehran (IRN_ILM_WEST)
+      [47.26, 32.69], // Dehloran (IRN_ILM_WEST)
+      [48.03, 31.72], // Bostan / Settore Susangerd (IRN_KHZ_WEST)
+      [48.18, 30.44], // Khorramshahr (IRN_KHZ_WEST) & Fronte Abadan (IRN_KHZ)
+    ],
+    keyForts: [
+      { name: 'Khorramshahr (`IRN_KHZ_WEST` · Caduta a `IRQ` 10 Nov 1980)', coords: [48.18, 30.44], desc: 'Porto sul Karun e Shatt al-Arab espugnato dalle forze irachene dopo aspra battaglia urbana.' },
+      { name: 'Isola di Abadan (`IRN_KHZ` · Assediata ma Difesa da `IRN`)', coords: [48.30, 30.34], desc: 'Raffineria e isola sul Karun sottoposte ad assedio dal 6 nov 1980 ma ancora difese dall’Iran via mare.' },
+    ],
+    activeSteps: [57],
+  },
+  {
+    id: 'western_sahara_moroccan_berm_phase1_1980',
+    name: 'Sahara Occidentale — Primo Muro di Sabbia Marocchino («Berm» Fase I · Triangolo Utile)',
+    nation: 'Regno del Marocco (`MAR` · Forze Armate Reali FAR) vs. Fronte Polisario / RASD (`RASD`)',
+    builder: 'Avvio Costruzione Berm / Vallo Difensivo di Sabbia e Mine (Agosto 1980 — Protezione Bou Craa / Smara / El Aaiún)',
+    description:
+      'Dall’agosto 1980 il Marocco inizia la costruzione del primo sistema fortificato difensivo («Berm» Fase I) tra i monti Ouarkziz, Smara, le miniere di fosfati di Bou Craa ed El Aaiún (`ES_SAHARA_NORTE` / `ES_RIO_DE_ORO_NORTH`) per contenere le incursioni mobili del Fronte Polisario.',
+    type: 'field',
+    color: '#b45309',
+    coordinates: [
+      [-10.20, 28.40], // Valle del Draa / Ouarkziz
+      [-11.67, 26.74], // Settore Smara
+      [-12.85, 26.32], // Miniere di Bou Craa
+      [-13.20, 27.15], // Verso El Aaiún / Costa Atlantica
+    ],
+    keyForts: [
+      { name: 'Bou Craa & Smara (Cintura Berm Fase I · Ago 1980)', coords: [-11.67, 26.74], desc: 'Primo tratto del vallo sabbioso e campominato costruito dalle FAR marocchine attorno al «Triangolo Utile».' },
+    ],
+    activeSteps: [57],
   },
 ];
 

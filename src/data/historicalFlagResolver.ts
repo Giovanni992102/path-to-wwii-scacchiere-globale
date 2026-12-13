@@ -94,6 +94,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   54: '1977-12-31', // DIC 1977: Indipendenza Gibuti (`DJI_1977` 27 giu, Pres. Hassan Gouled Aptidon); Guerra dell'Ogaden (13 lug, caduta Gode & Jijiga 12-14 set -> 90% Ogaden/Bale alla Somalia, assedio Harar/Dire Dawa ETH); Eritrea (`ERI_EPLF`, `EPLF_1977`: Nakfa & Keren -> 85-90% EPLF/ELF vs enclavi assediate Asmara/Massaua & Assab ETH); Mengistu Pres. Derg & Terrore Rosso (3 feb); Libia Gran Jamahiriya (2 mar) & bandiera verde (`LBY_1977` nov); Seychelles golpe socialista René (5 giu) & bandiera ondulata (`SYC_1977` 29 giu); Spagna stemma transitorio (`SPA_1977` 21 gen) & elezioni Suárez (15 giu); Pakistan golpe Zia-ul-Haq (5 lug); India fine Emergenza & PM Desai (24 mar); USA Pres. Carter (20 gen) & Trattati Torrijos-Carter (7 set, Zona Canale ancora USA); Incoronazione Bokassa I (`CAF` 4 dic); Costituzione URSS Brežnev (7 ott); Shaba I respinta in Zaire (mag); Scontri Cambogia-Vietnam & rottura 31 dic (`CAM`); Sadat a Gerusalemme (19-21 nov, pre-Camp David 1978); Bophuthatswana non riconosciuto (`SAF` 6 dic); Anti-1978 guardrails (no controffensiva Ogaden/Eritrea 1978, no Op. Litani / UNIFIL mar 1978, no Camp David set 1978, no Rivoluzione Saur AFG apr 1978, no invasione totale Cambogia dic 1978, no Salomone/Tuvalu/Dominica, Papa Paolo VI ancora vivo)
   55: '1978-12-31', // DIC 1978: 3 Nuovi Stati Indipendenti (Isole Salomone `SLB_1978` 7 lug, Tuvalu `TVL_1978` 1 ott, Dominica `DMA_1978` 3 nov); Rivoluzione di Saur Afghanistan & bandiera rossa Khalq (`AFG_1978` 19 ott); Comore golpe Denard & bandiera verde (`COM_1978` 1 ott); Grecia Legge 851 ripristina 9 strisce (`GRE_1978` 22 dic); Vittoria etiope-cubana nell'Ogaden (Jijiga 5 mar, ritiro Somalia 15 mar) & controffensiva Eritrea (Asmara/Massaua/Keren riprese -> EPLF arroccato su `HIST_XX_ERITREA_NAKFA_SAHEL`); Invasione Vietnam della Cambogia (25-31 dic: Kratié & province orientali a `VIE`, Phnom Penh ancora `CAM`); Libano Op. Litani, UNIFIL & SLA Fascia di Sicurezza; Accordi di Camp David (17 set, Sinai ancora `ISR`); Shaba II Kolwezi respinta (`ZAI`); Rivoluzione Iraniana & legge marziale; Guerra civile FSLN Nicaragua; Pertini Italia, Papa Giovanni Paolo II (16 ott), Deng Xiaoping III Plenum (dic), Costituzione Spagnola (29 dic); Anti-1979 guardrails (no caduta Phnom Penh 7 gen 1979, no partenza Scià 16 gen / Khomeini / Rep. Islamica, no Switch USA->RPC 1 gen 1979, no Guerra Sino-Vietnamita feb 1979, no Pace Egitto-Israele mar 1979, no caduta Idi Amin apr 1979, no vittoria FSLN lug 1979, no invasione URSS AFG dic 1979, no indipendenza Saint Lucia/Kiribati/Saint Vincent, no Thatcher/Saddam Pres.)
   56: '1979-12-31', // DIC 1979: 3 Nuovi Stati Indipendenti (Saint Lucia `LCA_1979` 22 feb, Kiribati `KIR_1979` 12 lug + Trattato Tarawa 20 set, Saint Vincent e Grenadine `VCT_1979` 27 ott con foglia breadfruit pre-1985); Rivoluzione Islamica Iran (16 gen fuga Scià, 1° feb Khomeini, 1° apr Rep. Islamica, 4 nov Ostaggi Teheran, tricolore `IRN_1979` senza emblema lug 1980, insurrezione curda); Invasione URSS Afghanistan (24-27 dic · Storm-333 · Babrak Karmal · ancora rossa `AFG_1978` pre-apr 1980); Caduta Phnom Penh (7 gen · RPK `CAM_1979` 5 torri vs Khmer Rossi `CAM_DK` 3 torri a Pailin/Oddar Meanchey) & Guerra Sino-Vietnamita (17 feb-16 mar); Pace Egitto-Israele (26 mar · sospesa Lega Araba -> Tunisi) & ritiro israeliano Sinai fino El Arish-Ras Muhammad (`EGSIN`/`EGJS` `EGY` vs `EGSIN_EAST`/`EGJS_EAST` `ISR` Sharm el-Sheikh pre-apr 1982); Ritiro Mauritania (5 ago) & annessione Marocco Dakhla (`MAR` vs `RASD`); Accordi Lancaster House (12-21 dic · Lord Soames `UK` Union Jack su Rhodesia pre-Zimbabwe apr 1980); Soppressione Zona Canale Panama (1° ott -> `PAN`); Sandinisti Nicaragua (19 lug `NIC`); Caduta Idi Amin Uganda (11 apr `UGA`); Op. Barracuda CAR (`CAF` `CAF_1958`); Golpe Obiang GNQ (3 ago -> `GNQ_1968`/`GNQ_1979`); Golpe Grenada Bishop (`GRD`), Ghana Rawlings/Limann (`GHA`), Corea Sud Park/Chun 12.12 (`KOR`), El Salvador (`SLV`), Saddam Hussein Iraq (`IRQ`), Margaret Thatcher UK (`UK`), Grande Moschea Mecca (`SAU`), Switch USA->RPC (`USA`/`CCP_CHI`), Venda fittizio (`SAF`); Anti-1980 guardrails (no Zimbabwe 18 apr 1980, no Guerra Iran-Iraq 22 set 1980, no emblema IRN lug 1980, no tricolore AFG apr 1980, no Solidarność/Vanuatu/Reagan, Tito vivo)
+  57: '1980-12-31', // DIC 1980: 2 Nuovi Stati Sovrani (Zimbabwe `ZWE_1980` 18 apr Salisbury, Vanuatu `VUT_1980` 30 lug + soppressione Vemarana Espiritu Santo ago); Scoppio Guerra Iran-Iraq (22 set · caduta Khorramshahr 10 nov, assedio Abadan 6 nov, Qasr-e Shirin/Mehran `IRQ`); Emblema Iran `IRN_1980` (29 lug · 52 ostaggi USA ancora a Teheran); Tricolore AFG `AFG_1980` (21 apr · 85-100k URSS vs 70-80% Mujaheddin & Panjshir); Bandiera 2 stelle Siria `SYR_1980` (30 mar · Egitto mantiene Falco `EGY_1972` fino 1984); Solidarność Polonia (Accordi Danzica 31 ago / 10 nov · Wałęsa); Morte Tito (4 mag · Presidenza Collettiva `DFJ`); Golpe Turchia Kenan Evren (12 set); Gwangju & Quinta Rep. Corea Sud Chun Doo-hwan; Legge Gerusalemme 30 lug / Ris. 478; Intervento Libia a N'Djamena (`TCD`/`LBY` 15 dic); Berm Sahara Occ. (ago); Sendero Luminoso Perù (17 mag); FMLN El Salvador (10 ott); Referendum Quebec NO 59,56% (20 mag); Golpe Suriname/Liberia/Bolivia/Guinea-Bissau/Alto Volta; Obote Uganda (17 dic); Carter ancora Pres. USA & CEE ancora a 9; Anti-1981 guardrails (NO Grecia CEE pre-1° gen 1981, NO Reagan/fine ostaggi pre-20 gen 1981, NO Belize/Antigua indipendenti, NO morte Sadat / Legge marziale Jaruzelski / Golan / fine assedio Abadan, NO `DMA_1981`/`EGY_1984`)
 };
 
 /**
@@ -310,6 +311,21 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     wikidata_item_id: 'Q15180',
     license: 'Public Domain',
     historical_rationale: "Versione codificata dal Decreto del Presidium del Soviet Supremo del 19 agosto 1955 (Statuto della Bandiera di Stato dell'URSS): ridefinisce le proporzioni geometriche esatte di stella rossa bordata d'oro, falce ricurva e manico accorciato del martello nel cantone.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su.html',
+  },
+  {
+    entity_id: 'SOV_1980',
+    match_codes: ['SOV', 'USSR', 'SSSR', 'SOVIET_UNION', 'URSS', 'SOV_1980'],
+    common_name: 'Unione Sovietica',
+    historical_name: 'Unione delle Repubbliche Socialiste Sovietiche (Statuto del 15 agosto 1980)',
+    valid_from: '1980-08-15',
+    valid_to: '1991-12-25',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Soviet_Union.svg',
+    wikidata_item_id: 'Q15180',
+    license: 'Public Domain',
+    historical_rationale: "Versione aggiornata dal Decreto del Presidium del Soviet Supremo del 15 agosto 1980: adotta una tonalità di rosso più brillante e rimuove falce, martello e stella dal retro del drappo (in vigore fino allo scioglimento dell'URSS nel dicembre 1991).",
     fotw_url: 'https://www.crwflags.com/fotw/flags/su.html',
   },
 
@@ -2107,6 +2123,22 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     historical_rationale:
       "Bandiera di Stato bianco-vermiglio della Polonia postbellica (RTRP dal 31 dic 1944 / TRJN / PRL): l'Aquila Bianca viene privata della corona reale dal 1944–1945 sulle insegne governative, formalizzata dalla Costituzione PRL (22 lug 1952) e dal Decreto del 7 dicembre 1955 mantenendo il rosso vermiglio (#e34234) fino al 1980.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/pl-1945.html',
+  },
+  {
+    entity_id: 'POL_1980',
+    match_codes: ['POL', 'PL', 'POLAND', 'POLONIA', 'POL_1980', 'POL_PRL', 'PRL', 'POLSKA_RZECZPOSPOLITA_LUDOWA'],
+    common_name: 'Repubblica Popolare Polacca (PRL)',
+    historical_name: 'Polska Rzeczpospolita Ludowa (Legge sull’Emblema & Bandiera del 31 Gennaio 1980 · 1980–1990)',
+    valid_from: '1980-02-01',
+    valid_to: '1990-02-22',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Poland_(with_coat_of_arms,_1980-1990).svg',
+    wikidata_item_id: 'Q212278',
+    license: 'Public Domain',
+    historical_rationale:
+      "Bandiera di Stato della Repubblica Popolare Polacca aggiornata dalla Legge del 31 gennaio 1980 sugli emblemi e i colori nazionali (Dz.U. 1980 nr 7 poz. 18): sostituisce il rosso vermiglio con la tonalità cremisi normata in coordinate CIELUV mantenendo l'Aquila Bianca senza corona fino al febbraio 1990.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/pl-1980.html',
   },
 
   // ALBANIA — REGNO (1934–1939), PROTETTORATO ITALIANO (1939–1943), GOVERNO DEMOCRATICO (1944–1946) & REPUBBLICA POPOLARE (1946–1992)
@@ -7929,9 +7961,9 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     entity_id: 'AFG_1978',
     match_codes: ['AFG', 'AF', 'AFGHANISTAN', 'DRA', 'AFG_1978'],
     common_name: 'Repubblica Democratica dell’Afghanistan (1978–1980)',
-    historical_name: 'Democratic Republic of Afghanistan — Bandiera Rossa del Regime Khalq (19 Ott 1978 – 21 Apr 1980)',
+    historical_name: 'Democratic Republic of Afghanistan — Bandiera Rossa del Regime Khalq (19 Ott 1978 – 20 Apr 1980)',
     valid_from: '1978-04-27',
-    valid_to: '1980-04-21',
+    valid_to: '1980-04-20',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Afghanistan_(1978–1980).svg',
@@ -8075,6 +8107,81 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: "Il 21 agosto 1979, dopo la deposizione di Macías Nguema (3 ago), il nuovo regime di Teodoro Obiang Nguema abolisce lo stemma con il gallo PUNT (GNQ_1973) e ripristina lo stemma originale del 1968 con l'albero del cotone e sei stelle.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/gq.html',
+  },
+  {
+    entity_id: 'ZWE_1980',
+    match_codes: ['ZWE', 'ZW', 'ZIMBABWE', 'ZWE_1980'],
+    common_name: 'Repubblica dello Zimbabwe (1980+)',
+    historical_name: 'Republic of Zimbabwe — Bandiera Nazionale dell’Indipendenza (18 Aprile 1980+)',
+    valid_from: '1980-04-18',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Zimbabwe.svg',
+    wikidata_item_id: 'Q103064',
+    license: 'Public Domain',
+    historical_rationale: 'Adottata all’indipendenza della Repubblica dello Zimbabwe il 18 aprile 1980: sette bande orizzontali verde-giallo-rosso-nero-rosso-giallo-verde con triangolo bianco bordato di nero al pennone contenente una stella rossa e l’Uccello dello Zimbabwe dorato.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/zw.html',
+  },
+  {
+    entity_id: 'VUT_1980',
+    match_codes: ['VUT', 'VU', 'VANUATU', 'VUT_1980'],
+    common_name: 'Repubblica di Vanuatu (1980+)',
+    historical_name: 'Republic of Vanuatu — Bandiera Nazionale con Zanna di Cinghiale e Felce Namele (18 Feb / 30 Luglio 1980+)',
+    valid_from: '1980-07-30',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Vanuatu.svg',
+    wikidata_item_id: 'Q184276',
+    license: 'Public Domain',
+    historical_rationale: 'Adottata ufficialmente il 18 febbraio 1980 e issata all’indipendenza di Port Vila il 30 luglio 1980: rosso e verde divisi da Y nera bordata d’oro racchiudente zanna di cinghiale e fronde incrociate di felce namele.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/vu.html',
+  },
+  {
+    entity_id: 'IRN_1980',
+    match_codes: ['IRN', 'IR', 'IRAN', 'ISLAMIC_REPUBLIC_OF_IRAN', 'IRN_1980'],
+    common_name: 'Repubblica Islamica dell’Iran (1980+)',
+    historical_name: 'Jomhuri-ye Eslami-ye Iran — Tricolore con Emblema Calligrafico Allah e 22 Allahu Akbar (29 Luglio 1980+)',
+    valid_from: '1980-07-29',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Iran.svg',
+    wikidata_item_id: 'Q134252',
+    license: 'Public Domain',
+    historical_rationale: 'Approvata il 29 luglio 1980 (proporzioni 4:7) in sostituzione del tricolore transitorio: introduce al centro l’emblema rosso a forma di tulipano (parola Allah) e 22 iscrizioni cufiche bianche Allahu Akbar lungo i bordi interni.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ir.html',
+  },
+  {
+    entity_id: 'AFG_1980',
+    match_codes: ['AFG', 'AF', 'AFGHANISTAN', 'DRA', 'AFG_1980'],
+    common_name: 'Repubblica Democratica dell’Afghanistan (1980–1987)',
+    historical_name: 'Democratic Republic of Afghanistan — Tricolore Regime Parcham con Stemma Socialista (21 Apr 1980 – Nov 1987)',
+    valid_from: '1980-04-21',
+    valid_to: '1987-11-29',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Afghanistan_(1980–1987).svg',
+    wikidata_item_id: 'Q105490',
+    license: 'Public Domain',
+    historical_rationale: 'Adottata il 21 aprile 1980 dal governo Parcham di Babrak Karmal per sostituire il drappo rosso Khalq (1978–1980), ripristinando il tricolore nero-rosso-verde con nuovo stemma socialista (libro aperto, ruota dentata, stella rossa, minbar e spighe).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/af_1980.html',
+  },
+  {
+    entity_id: 'SYR_1980',
+    match_codes: ['SYR', 'SY', 'SYRIA', 'SIRIA', 'SYR_1980'],
+    common_name: 'Repubblica Araba Siriana (1980–2024)',
+    historical_name: 'Al-Jumhūriyya al-ʿArabiyya as-Sūriyya — Tricolore RAU a Due Stelle Verdi (Legge N. 26 · 30 Marzo 1980 – 2024)',
+    valid_from: '1980-03-30',
+    valid_to: '2024-12-08',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Syria_(1980–2024).svg',
+    wikidata_item_id: 'Q45136',
+    license: 'Public Domain',
+    historical_rationale: 'Ripristinata in Siria con la Legge N. 26 del 30 marzo 1980 (ex bandiera RAU 1958–1961 rosso-bianco-nero con due stelle verdi) abbandonando il Falco di Quraysh FAR del 1972 (mentre l’Egitto mantiene il Falco di Quraysh EGY_1972 fino all’ottobre 1984).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/sy.html',
   },
 ];
 
@@ -8527,6 +8634,12 @@ export function validateFlagAgainstAnachronism(
       reason: 'Postwar Polish People\'s Republic uncrowned-eagle vermilion flag is anachronistic before 1945 or after the January 31, 1980 heraldic law reform',
     };
   }
+  if (metadata.entity_id === 'POL_1980' && (targetDate < '1980-02-01' || targetDate > '1990-02-22')) {
+    return {
+      isValid: false,
+      reason: 'Poland January 31, 1980 CIELUV-crimson uncrowned-eagle state flag applies from February 1, 1980 to February 22, 1990',
+    };
+  }
   if (metadata.entity_id === 'EGY_LIB_1953' && targetDate < '1953-06-18') {
     return {
       isValid: false,
@@ -8624,6 +8737,12 @@ export function validateFlagAgainstAnachronism(
     return {
       isValid: false,
       reason: 'Soviet August 19, 1955 Statute flag is anachronistic outside August 19, 1955 – August 14, 1980',
+    };
+  }
+  if (metadata.entity_id === 'SOV_1980' && targetDate < '1980-08-15') {
+    return {
+      isValid: false,
+      reason: 'Soviet August 15, 1980 Statute flag is anachronistic before August 15, 1980',
     };
   }
   if (metadata.entity_id === 'PAR_1842' && targetDate >= '1954-07-15') {
@@ -9981,8 +10100,30 @@ export function validateFlagAgainstAnachronism(
   if (metadata.entity_id === 'RHO_1968' && targetDate >= '1979-12-12') {
     return { isValid: false, reason: 'Rhodesia UDI green-white-green flag ended upon Lancaster House British direct rule (Dec 12, 1979)' };
   }
-  if ((metadata.entity_id === 'IRN_1980' || metadata.entity_id === 'AFG_1980' || metadata.entity_id === 'ZWE_1980') && targetDate <= '1979-12-31') {
-    return { isValid: false, reason: '1980 flags (Islamic Republic Iran emblem Jul 1980, AFG tricolor Apr 1980, Zimbabwe Apr 1980) are anachronistic at Dec 31, 1979' };
+  if ((metadata.entity_id === 'IRN_1980' || metadata.entity_id === 'AFG_1980' || metadata.entity_id === 'ZWE_1980' || metadata.entity_id === 'VUT_1980' || metadata.entity_id === 'SYR_1980') && targetDate <= '1979-12-31') {
+    return { isValid: false, reason: '1980 flags (Zimbabwe, Vanuatu, IRN_1980, AFG_1980, SYR_1980) are anachronistic at Dec 31, 1979' };
+  }
+  // Guardrail 51: Transizioni Vessillologiche & Anti-Anacronismi 1980/1981 (ZWE_1980, VUT_1980, IRN_1980, AFG_1980, SYR_1980)
+  if (metadata.entity_id === 'ZWE_1980' && targetDate < '1980-04-18') {
+    return { isValid: false, reason: 'Zimbabwe independence flag applies only from April 18, 1980' };
+  }
+  if (metadata.entity_id === 'VUT_1980' && targetDate < '1980-07-30') {
+    return { isValid: false, reason: 'Vanuatu independence flag applies only from July 30, 1980 (New Hebrides condominium prior)' };
+  }
+  if (metadata.entity_id === 'IRN_1980' && targetDate < '1980-07-29') {
+    return { isValid: false, reason: 'Islamic Republic of Iran emblem + Allahu Akbar script flag took effect only on July 29, 1980' };
+  }
+  if (metadata.entity_id === 'AFG_1980' && (targetDate < '1980-04-21' || targetDate >= '1987-11-30')) {
+    return { isValid: false, reason: 'Afghanistan Parcham 1980–1987 tricolor flag applies strictly Apr 21, 1980 – Nov 29, 1987' };
+  }
+  if (metadata.entity_id === 'SYR_1980' && targetDate < '1980-03-30') {
+    return { isValid: false, reason: 'Syria Law 26 two-green-star flag took effect on March 30, 1980 (SYR_1972 applies prior)' };
+  }
+  if (metadata.entity_id === 'SYR_1972' && targetDate >= '1980-03-30') {
+    return { isValid: false, reason: 'Syria 1972 FAR Hawk flag was replaced on March 30, 1980 by Law No. 26 (two green stars)' };
+  }
+  if ((metadata.entity_id === 'BLZ_1981' || metadata.entity_id === 'ATG_1981' || metadata.entity_id === 'DMA_1981' || metadata.entity_id === 'EGY_1984') && targetDate <= '1980-12-31') {
+    return { isValid: false, reason: 'Post-1980 flags (Belize Sep 1981, Antigua Nov 1981, Dominica Nov 1981 border flip, Egypt Eagle 1984) are anachronistic at Dec 31, 1980' };
   }
   if (metadata.entity_id === 'SAU_1973' && targetDate < '1973-03-15') {
     return { isValid: false, reason: 'Saudi Arabia standardized 1973 flag without white hoist stripe took effect on March 15, 1973' };

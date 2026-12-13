@@ -700,6 +700,16 @@ function resRhodesia1979(): ResolvedTerritory {
   );
 }
 
+function resZimbabwe1980(): ResolvedTerritory {
+  return makeResult(
+    'ZWE',
+    'Repubblica dello Zimbabwe (Indipendenza 18 Apr 1980 · Salisbury · Pres. Canaan Banana · PM Robert Mugabe)',
+    "18 Aprile / 25 Agosto – 31 Dicembre 1980 (Repubblica dello Zimbabwe — Salisbury): dopo la vittoria dello ZANU-PF alle elezioni di febbraio, cessa il governo transitorio britannico della Rhodesia Meridionale e il 18 aprile 1980 nasce lo Stato sovrano dello Zimbabwe nel Commonwealth sotto il Presidente Canaan Banana e il Primo Ministro Robert Mugabe. La capitale resta denominata Salisbury fino all'aprile 1982 (Harare); bandiera nazionale ZWE_1980, ingresso all'ONU il 25 agosto 1980.",
+    'Neutrale',
+    'Republic of Zimbabwe — Pres. Canaan Banana & PM Robert Mugabe (Salisbury · Indipendenza 18 Apr 1980 · ONU 25 Ago · ZWE_1980)'
+  );
+}
+
 function resUganda1979(): ResolvedTerritory {
   return makeResult(
     'UGA',
@@ -707,6 +717,16 @@ function resUganda1979(): ResolvedTerritory {
     "11 Aprile / Giugno – 31 Dicembre 1979 (Repubblica dell'Uganda — Post-Idi Amin): dopo l'invasione ugandese del Kagera (ott 1978), le forze della Tanzania e gli esuli ugandesi dell'UNLA conquistano Kampala l'11 aprile 1979 costringendo all'esilio Idi Amin Dada; al governo provvisorio di Yusuf Lule succede a giugno 1979 il Presidente Godfrey Binaisa con presidio militare tanzaniano.",
     'Neutrale',
     'Republic of Uganda — Pres. Godfrey Binaisa (Kampala · Caduta Idi Amin 11 Apr 1979)'
+  );
+}
+
+function resUganda1980(): ResolvedTerritory {
+  return makeResult(
+    'UGA',
+    "Repubblica dell'Uganda (Ritorno al Potere di Milton Obote — 17 Dicembre 1980 · Kampala)",
+    "12 Maggio / 10–17 Dicembre – 31 Dicembre 1980 (Repubblica dell'Uganda — Secondo Mandato Obote): dopo la deposizione del presidente Godfrey Binaisa (12 maggio, Commissione Militare di Paulo Muwanga) e le contestate elezioni generali del 10–11 dicembre 1980 vinte dall'UPC, il 17 dicembre 1980 Milton Obote torna alla Presidenza della Repubblica dell'Uganda a Kampala.",
+    'Neutrale',
+    'Republic of Uganda — Pres. Apollo Milton Obote (Kampala · Insediamento 17 Dic 1980)'
   );
 }
 
@@ -748,6 +768,17 @@ function resIraq1979(subLabel?: string): ResolvedTerritory {
     "16 – 22 Luglio / 31 Dicembre 1979 (Repubblica dell'Iraq — Baghdad): il 16 luglio 1979 Ahmed Hassan al-Bakr rassegna le dimissioni e Saddam Hussein assume ufficialmente la Presidenza della Repubblica (seguita il 22 luglio dall'epurazione interna al partito Ba'ath alla sala Al-Khuld). Al 31 dicembre 1979 vige ancora la pace lungo lo Shatt al-Arab con la nuova Repubblica Islamica dell'Iran (la guerra Iraq–Iran inizierà solo il 22 settembre 1980).",
     'Neutrale',
     "Al-Jumhūriyyah al-'Irāqiyyah — Pres. Saddam Hussein (Dal 16 Lug 1979 · Baghdad · Pre-Guerra Set 1980)"
+  );
+}
+
+function resIraq1980(subLabel?: string): ResolvedTerritory {
+  const loc = subLabel || "Repubblica dell'Iraq";
+  return makeResult(
+    'IRQ',
+    `Al-Jumhūriyyah al-‘Irāqiyyah (${loc} — Guerra Iran–Iraq dal 22 Set 1980 · Saddam Hussein)`,
+    "17–22 Settembre / 10 Novembre – 31 Dicembre 1980 (Repubblica dell'Iraq — Invasione dell'Iran): dopo aver denunciato l'Accordo di Algeri del 1975 (17 settembre), il 22 settembre 1980 l'esercito dell'Iraq guidato da Saddam Hussein invade l'Iran su un fronte di 600 km. Al 31 dicembre 1980 le forze irachene controllano Khorramshahr (caduta 10 nov), Qasr-e Shirin, Mehran e Dehloran e stringono d'assedio Abadan.",
+    'Neutrale',
+    "Al-Jumhūriyyah al-'Irāqiyyah — Pres. Saddam Hussein (Baghdad · Guerra Iran–Iraq Set–Dic 1980 · IRQ_1963)"
   );
 }
 
@@ -2401,6 +2432,15 @@ function resolveArgentinaStep32(baseName?: string): ResolvedTerritory {
 }
 
 export function resolvePeru(s: number, _rawName?: string): ResolvedTerritory {
+  if (s >= 57) {
+    return makeResult(
+      'PRU',
+      'República del Perú (Pres. Fernando Belaúnde Terry 28 Lug · Insurrezione Sendero Luminoso 17 Mag 1980)',
+      "17 Maggio / 28 Luglio – 31 Dicembre 1980 (Perù — Ritorno alla Democrazia & Sendero Luminoso): il 17 maggio 1980, vigilia delle elezioni generali, il gruppo maoista Sendero Luminoso (Abimael Guzmán) dà il via al conflitto armato interno bruciando le urne elettorali a Chuschi (Ayacucho); il 28 luglio 1980 Fernando Belaúnde Terry assume la Presidenza ristabilendo il governo civile dopo dodici anni di regime militare.",
+      'Neutrale',
+      'República del Perú — Pres. Fernando Belaúnde Terry (Lima · 28 Lug 1980 · Insurrezione Ayacucho)'
+    );
+  }
   if (s >= 45) {
     return makeResult(
       'PRU',
@@ -5272,6 +5312,18 @@ function resolveBiafraCoreHistory(s: number, isRiversCoast = false): ResolvedTer
 function resolveGuineaBissauTerritory(s: number, isPaigcInterior: boolean): ResolvedTerritory {
   const porFac: FactionType = s >= 24 ? 'Alleati' : 'Neutrale';
 
+  if (s >= 57) {
+    return makeResult(
+      'GNB',
+      isPaigcInterior
+        ? 'Repubblica di Guinea-Bissau — Entroterra (Golpe Nino Vieira 14 Nov 1980 · Rottura Unificazione Capo Verde)'
+        : 'Bissau & Costa — Repubblica di Guinea-Bissau (Golpe Militare João Bernardo "Nino" Vieira · 14 Nov 1980)',
+      "14 Novembre – 31 Dicembre 1980 (Repubblica di Guinea-Bissau — Colpo di Stato di Nino Vieira): il 14 novembre 1980 il Primo Ministro João Bernardo «Nino» Vieira guida un golpe militare incruento («Movimento Riadattatore») che depone il Presidente Luís Cabral, istituisce il Consiglio della Rivoluzione a Bissau e interrompe il progetto di unificazione politica PAIGC tra Guinea-Bissau e Capo Verde (bandiera GNB_1973).",
+      'Neutrale',
+      'República da Guiné-Bissau — Pres. Conselho da Revolução João Bernardo "Nino" Vieira (Bissau · 14 Nov 1980 · GNB_1973)'
+    );
+  }
+
   if (s >= 51) {
     return makeResult(
       'GNB',
@@ -6414,6 +6466,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
 
   // Africa: Indipendenti, Colonie, AOI
   if (nrm_hb.includes('liberia') || nrm_hb.includes('monrovia')) {
+    if (s >= 57) {
+      return makeResult(
+        'LBR',
+        'Republic of Liberia (Golpe Militare Sgt. Magg. Samuel K. Doe · 12 Aprile 1980 · Monrovia)',
+        "12 Aprile – 31 Dicembre 1980 (Liberia — Colpo di Stato di Samuel Doe): il 12 aprile 1980 militari guidati dal sergente maggiore Samuel Kanyon Doe assaltano l'Executive Mansion a Monrovia, uccidendo il Presidente William Tolbert, ponendo fine a 133 anni di dominio dell'élite americo-liberiana (True Whig Party) e istituendo il People's Redemption Council (PRC).",
+        'Neutrale',
+        'Republic of Liberia — PRC Chairman Sgt. Samuel K. Doe (Monrovia · Golpe 12 Apr 1980)'
+      );
+    }
     if (s >= 19) {
       return makeResult(
         'LBR',
@@ -6558,6 +6619,9 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       );
     }
     if (isSRhod) {
+      if (s >= 57) {
+        return resZimbabwe1980();
+      }
       if (s >= 56) {
         return resRhodesia1979();
       }
@@ -6697,6 +6761,9 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       'Alleati',
       'Kenya Colony and Protectorate — Emergenza Mau Mau (Gov. Sir Evelyn Baring · Gen. Sir George Erskine, 1953)'
     );
+  }
+  if (s >= 57 && nrm_hb.includes('uganda')) {
+    return resUganda1980();
   }
   if (s >= 56 && nrm_hb.includes('uganda')) {
     return resUganda1979();
@@ -7831,6 +7898,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
   }
   if (nrm_hb.includes('ifni')) {
     return resolveSpanishAfricanTerritory('ES_IFNI', s);
+  }
+  if (s >= 57 && (nid === 'HIST_XX_SURINAME' || nrm_hb.includes('surinam') || subj === 'Suriname')) {
+    return makeResult(
+      'SUR',
+      'Repubblica del Suriname (Golpe dei Sergenti — Dési Bouterse · 25 Febbraio 1980 · Paramaribo)',
+      "25 Febbraio – 31 Dicembre 1980 (Repubblica del Suriname — Golpe dei Sergenti): il 25 febbraio 1980 un gruppo di sottufficiali guidato dal sergente maggiore Dési Bouterse rovescia il governo civile del Primo Ministro Henck Arron a Paramaribo instaurando un regime militare sotto il Consiglio Militare Nazionale (Presidente Chin A Sen dall'agosto 1980).",
+      'Neutrale',
+      'Republiek Suriname — Capo Militare Dési Bouterse (Paramaribo · Golpe dei Sergenti 25 Feb 1980 · SUR_1975)'
+    );
   }
   if (s >= 52 && (nid === 'HIST_XX_SURINAME' || nrm_hb.includes('surinam') || subj === 'Suriname')) {
     return makeResult(
@@ -10508,6 +10584,24 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
         'République d\'Haïti — Président François Duvalier (Port-au-Prince)'
       );
     }
+    if (ov.o === 'SLV' && s >= 57) {
+      return makeResult(
+        'SLV',
+        'Repubblica di El Salvador (Guerra Civile Aperta · Assassinio Mons. Romero 24 Mar & Nascita FMLN 10 Ott 1980)',
+        "24 Marzo / 10 Ottobre – 31 Dicembre 1980 (El Salvador — Escalation Guerra Civile): l'assassinio dell'Arcivescovo Óscar Romero a San Salvador (24 marzo 1980) fa precipitare il Paese nella guerra civile aperta; il 10 ottobre cinque gruppi guerriglieri si unificano nel Frente Farabundo Martí para la Liberación Nacional (FMLN) contro la Giunta di Governo (José Napoleón Duarte Presidente da dicembre 1980, sostenuto dagli USA).",
+        'Alleati',
+        'República de El Salvador — Junta Revolucionaria / Pres. José Napoleón Duarte (Guerra Civile vs FMLN · Dic 1980)'
+      );
+    }
+    if (ov.o === 'SLV' && s >= 56) {
+      return makeResult(
+        'SLV',
+        'Repubblica di El Salvador (Giunta Rivoluzionaria di Governo · Golpe 15 Ott 1979)',
+        "15 Ottobre – 31 Dicembre 1979 (El Salvador — San Salvador): il 15 ottobre 1979 giovani ufficiali rovesciano il generale Carlos Humberto Romero istituendo la Giunta Rivoluzionaria di Governo (JRG, col. Adolfo Arnoldo Majano e Jaime Abdul Gutiérrez) sull'orlo della guerra civile salvadoregna.",
+        'Alleati',
+        'Junta Revolucionaria de Gobierno de El Salvador (Col. Majano & Gutiérrez · 15 Ott 1979)'
+      );
+    }
     if (['GTM', 'SLV', 'HND', 'NIC', 'CRI', 'PAN', 'CUB', 'DOM', 'HAI'].includes(ov.o) && s >= 9) {
       return makeResult(
         ov.o,
@@ -10611,6 +10705,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
         '31 Dicembre 1953 (Colpo di Stato del 13 Giugno 1953): il Gen. Gustavo Rojas Pinilla depone Laureano Gómez assumendo la presidenza e avviando la smobilitazione parziale delle guerriglie liberali dei Llanos Orientales e de La Violencia.',
         'Alleati',
         'República de Colombia — Governo Militare Gen. Gustavo Rojas Pinilla (dal 13 Giu 1953)'
+      );
+    }
+    if (ov.o === 'BOL' && s >= 57) {
+      return makeResult(
+        'BOL',
+        `${getTop('BOL').name || 'República de Bolivia'} (Golpe Militare Gen. Luis García Meza · 17 Luglio 1980)`,
+        "17 Luglio – 31 Dicembre 1980 (Bolivia — Golpe García Meza): il 17 luglio 1980 il Gen. Luis García Meza guida un sanguinoso colpo di Stato militare a La Paz che depone la presidente ad interim Lidia Gueiler Tejada e impedisce l'insediamento del presidente eletto Hernán Siles Zuazo.",
+        'Alleati',
+        'República de Bolivia — Junta Militar Gen. Luis García Meza (La Paz · Golpe 17 Lug 1980)'
       );
     }
     if (ov.o === 'BOL' && s >= 48) {
@@ -11648,7 +11751,8 @@ export function resolveLevantMandateProvince(ft: any, s: number): ResolvedTerrit
         'Repubblica Libanese (Presidente Gen. Fuad Chehab · PM Rashid Karami — Beirut, Dic 1958)'
       );
     }
-    if (s >= 51) {
+
+  if (s >= 51) {
       if (pNid === 'SYR_GOL' || pName.includes('quneitra') || pName.includes('golan')) {
         return makeResult(
           'ISR',
@@ -11669,10 +11773,16 @@ export function resolveLevantMandateProvince(ft: any, s: number): ResolvedTerrit
       }
       return makeResult(
         'SYR',
-        `Repubblica Araba Siriana (Disimpegno sul Golan 31 Mag–26 Giu 1974 · Bandiera FAR SYR_1972) — ${rawTitle}`,
-        `${rawTitle} · 31 Dicembre 1974 (Siria — Pres. Hafez al-Assad): l'accordo di disimpegno del 31 maggio 1974 restituisce alla Siria il saliente del Bashan e Quneitra nella fascia UNDOF; sventola la bandiera FAR (SYR_1972).`,
+        s >= 57
+          ? `Repubblica Araba Siriana (Legge 26 del 30 Mar 1980 · Ripristino Bandiera SYR_1980) — ${rawTitle}`
+          : `Repubblica Araba Siriana (Disimpegno sul Golan 31 Mag–26 Giu 1974 · Bandiera FAR SYR_1972) — ${rawTitle}`,
+        s >= 57
+          ? `${rawTitle} · 30 Marzo – 31 Dicembre 1980 (Siria — Pres. Hafez al-Assad): con la Legge n. 26 del 30 marzo 1980 Damasco abbandona l'emblema FAR del 1972 e ripristina la bandiera con due stelle verdi dell'ex RAU (SYR_1980); al 31 dicembre 1980 le truppe siriane della FAD restano dispiegate in Libano e le Alture del Golan del 1967 restano occupate dall'IDF davanti alla fascia UNDOF (l'annessione israeliana del Golan avverrà solo il 14 dicembre 1981).`
+          : `${rawTitle} · 31 Dicembre 1974 (Siria — Pres. Hafez al-Assad): l'accordo di disimpegno del 31 maggio 1974 restituisce alla Siria il saliente del Bashan e Quneitra nella fascia UNDOF; sventola la bandiera FAR (SYR_1972).`,
         'Neutrale',
-        `Repubblica Araba Siriana (Damasco · Pres. Hafez al-Assad · Post-Disimpegno Golan Dic 1974 · SYR_1972) — ${rawTitle}`
+        s >= 57
+          ? `Repubblica Araba Siriana (Damasco · Pres. Hafez al-Assad · Legge 26 del 30 Mar 1980 · SYR_1980) — ${rawTitle}`
+          : `Repubblica Araba Siriana (Damasco · Pres. Hafez al-Assad · Post-Disimpegno Golan Dic 1974 · SYR_1972) — ${rawTitle}`
       );
     }
     if (s >= 50) {
@@ -12287,6 +12397,15 @@ export function resolvePalestineMandateProvince(ft: any, s: number): ResolvedTer
       );
     }
     if (pNid === 'PAL_JRS' || pOrig === 'ILJM' || pName.includes('jerusalem') || pName.includes('gerusalemme') || pName.includes('al-quds')) {
+      if (s >= 57) {
+        return makeResult(
+          'ISR',
+          "Gerusalemme Unificata (Legge Fondamentale di Gerusalemme 30 Lug 1980 · Ris. CdS ONU 478)",
+          "30 Luglio / 20 Agosto – 31 Dicembre 1980 (Gerusalemme — Legge di Gerusalemme): il 30 luglio 1980 la Knesset approva la Legge Fondamentale che proclama Gerusalemme «completa e unita» capitale dello Stato di Israele (PM Menachem Begin); il 20 agosto 1980 il Consiglio di Sicurezza ONU adotta la Risoluzione 478 dichiarando la legge nulla e invitando gli Stati a ritirare le ambasciate da Gerusalemme (le Alture del Golan restano invece sotto amministrazione militare fino al 14 dic 1981).",
+          'Alleati',
+          'Medinat Yisrael — Legge Fondamentale di Gerusalemme (30 Lug 1980 · Ris. ONU 478 · PM Menachem Begin)'
+        );
+      }
       return makeResult(
         'ISR',
         "Gerusalemme Unificata (Gerusalemme Ovest `ISR` · Gerusalemme Est Annessa Amministrativamente 27–28 Giu 1967)",
@@ -14094,7 +14213,8 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         `Repubblica Araba d'Egitto — Pres. Anwar al-Sadat (Suez Riaperto 5 Giu & Sinai II 4 Set 1975 · EGY_1972)`
       );
     }
-    if (s >= 51) {
+
+  if (s >= 51) {
       if (isSinaiAll) {
         return makeResult(
           'ISR',
@@ -16682,6 +16802,22 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             topGer16?.adminTitle || 'Generalgouvernement / Deutsches Reich'
           );
         }
+        if (s >= 57) {
+          const isGdansk = nid === 'PL63' || nrm.includes('gdansk') || nrm.includes('trojmie') || nrm.includes('pomorskie');
+          return makeResult(
+            'POL',
+            isGdansk
+              ? 'Danzica / Pomorskie (Accordi di Danzica 31 Ago · Nascita di Solidarność 10 Nov 1980)'
+              : `${rawName || 'Polska'} (PRL — Nascita di Solidarność Ago–Nov 1980 · Patto di Varsavia)`,
+            isGdansk
+              ? "14 Agosto – 10 Novembre / 31 Dicembre 1980 (Danzica / Pomerania — Cantieri Navali Lenin & Solidarność): lo sciopero operaio ai Cantieri Navali Lenin di Danzica guidato da Lech Wałęsa porta alla firma degli Accordi di Danzica il 31 agosto 1980 e alla registrazione del primo sindacato indipendente del blocco sovietico, NSZZ «Solidarność», il 10 novembre 1980 (la legge marziale di Jaruzelski sarà proclamata solo il 13 dicembre 1981)."
+              : "31 Agosto – 31 Dicembre 1980 (Repubblica Popolare Polacca — Crisi Operaia & Solidarność): dopo la firma degli Accordi di Danzica (31 agosto) e le dimissioni di Edward Gierek (Stanisław Kania 1° Segretario PZPR, 6 settembre), il sindacato indipendente Solidarność guidato da Lech Wałęsa è ufficialmente registrato il 10 novembre 1980 nella PRL (membro del Patto di Varsavia; legge marziale solo nel dic 1981).",
+            'Comintern',
+            isGdansk
+              ? 'Polska Rzeczpospolita Ludowa (PRL · Accordi di Danzica 31 Ago · NSZZ Solidarność, Lech Wałęsa · 1980)'
+              : 'Polska Rzeczpospolita Ludowa (PRL · 1° Segr. Stanisław Kania · Solidarność Legale Nov 1980 · Patto di Varsavia)'
+          );
+        }
         return makeResult(
           'POL',
           `${rawName || 'Polska'} (${s >= 33 ? 'PRL — Ottobre Polacco 1956 · Władysław Gomułka & Fine Stalinismo' : s >= 29 ? 'Repubblica Popolare Polacca — Polska Rzeczpospolita Ludowa / PRL, Costituzione del 22 Luglio 1952' : s >= 19 ? 'Repubblica di Polonia' : s === 18 ? 'Repubblica di Polonia — Rząd Jedności Narodowej' : 'Polonia Liberata'})`,
@@ -18150,14 +18286,23 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         const rsFac: FactionType =
           owner === 'CRO' ? 'Fantoccio' : owner === 'GER' ? 'Asse' : owner === 'DFJ' ? (s >= 21 ? 'Neutrale' : s >= 19 ? 'Comintern' : 'Alleati') : 'Alleati';
         if (s >= 40) {
+          const isBeograd = nid === 'RS110' || nrm.includes('beograd') || nrm.includes('belgrad');
           return makeResult(
             owner,
-            nid === 'RS110' || nrm.includes('beograd') || nrm.includes('belgrad')
+            s >= 57
+              ? isBeograd
+                ? 'Beograd / Belgrado (Capitale RSFJ / SFRJ — Presidenza Collettiva Post-Tito · 4 Mag 1980)'
+                : `${rawName || 'Srbija'} (Repubblica Socialista di Serbia — SFRJ · Presidenza Collettiva Post-Tito 1980)`
+              : isBeograd
               ? 'Beograd / Belgrado (Capitale RSFJ / SFRJ — Pres. Josip Broz Tito)'
               : bTop?.name || `${rawName || 'Srbija'} (Repubblica Socialista di Serbia — SFRJ)`,
-            bTop?.note || 'Costituzione del 7 aprile 1963: la Repubblica Federativa Popolare di Jugoslavia assume il nome ufficiale di Repubblica Socialista Federativa di Jugoslavia (SFRJ), Stato socialista federale e non allineato.',
+            s >= 57
+              ? '4 Maggio – 31 Dicembre 1980 (SFRJ — Post-Tito): alla morte di Josip Broz Tito (4 maggio 1980 a Lubiana), la guida della Repubblica Socialista Federativa di Jugoslavia passa alla Presidenza Collettiva a rotazione annuale tra le sei repubbliche e due province autonome (presieduta dal maggio 1980 da Cvijetin Mijatović).'
+              : bTop?.note || 'Costituzione del 7 aprile 1963: la Repubblica Federativa Popolare di Jugoslavia assume il nome ufficiale di Repubblica Socialista Federativa di Jugoslavia (SFRJ), Stato socialista federale e non allineato.',
             rsFac,
-            'Socijalistička Federativna Republika Jugoslavija (SFRJ) — Socijalistička Republika Srbija'
+            s >= 57
+              ? 'Socijalistička Federativna Republika Jugoslavija (SFRJ · Presidenza Collettiva Post-Tito · Cvijetin Mijatović · 1980)'
+              : 'Socijalistička Federativna Republika Jugoslavija (SFRJ) — Socijalistička Republika Srbija'
           );
         }
         return makeResult(
@@ -18386,14 +18531,18 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         if (cntr === 'YU' || cntr === 'YUG') {
           return makeResult(
             'DFJ',
-            s >= 40
+            s >= 57
+              ? 'Repubblica Socialista Federativa di Jugoslavia (SFRJ — Morte di Tito 4 Mag · Presidenza Collettiva 1980)'
+              : s >= 40
               ? 'Repubblica Socialista Federativa di Jugoslavia (SFRJ — Pres. Josip Broz Tito)'
               : s >= 21
               ? 'Repubblica Federativa Popolare di Jugoslavia (FNRJ — Rottura Tito-Stalin, 28 Giugno 1948)'
               : s >= 19
               ? 'Repubblica Federativa Popolare di Jugoslavia (FNRJ — Maresciallo Tito)'
               : 'Jugoslavia Federale Democratica (Demokratska Federativna Jugoslavija — Maresciallo Tito)',
-            s >= 40
+            s >= 57
+              ? '4 Maggio – 31 Dicembre 1980 (SFRJ — Post-Tito): alla morte di Josip Broz Tito a Lubiana il 4 maggio 1980, la guida della Repubblica Socialista Federativa di Jugoslavia passa alla Presidenza Collettiva a rotazione annuale tra le sei repubbliche e due province autonome (presieduta dal maggio 1980 da Cvijetin Mijatović).'
+              : s >= 40
               ? 'Costituzione del 7 aprile 1963: ridenominazione ufficiale in Repubblica Socialista Federativa di Jugoslavia (SFRJ) sotto la presidenza a vita di Josip Broz Tito, Paese fondatore del Movimento dei Non Allineati.'
               : s >= 21
               ? '28 Giugno 1948 (Rottura Tito-Stalin): espulsa dal Cominform con la risoluzione di Bucarest, la Repubblica Federativa Popolare di Jugoslavia (FNRJ) guidata da Josip Broz Tito si sgancia dal blocco sovietico divenendo uno Stato socialista sovrano e non allineato.'
@@ -18401,7 +18550,9 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
               ? 'Settembre 1947: Repubblica Federativa Popolare di Jugoslavia (FNRJ) guidata dal Maresciallo Josip Broz Tito.'
               : 'Dicembre 1944 - 1945: liberazione della Jugoslavia ad opera dell\'Armata di Liberazione Nazionale (NOVJ) di Tito.',
             s >= 21 ? 'Neutrale' : s >= 19 ? 'Comintern' : 'Alleati',
-            s >= 40
+            s >= 57
+              ? 'Socijalistička Federativna Republika Jugoslavija (SFRJ · Presidenza Collettiva Post-Tito · Cvijetin Mijatović · 1980)'
+              : s >= 40
               ? 'Socijalistička Federativna Republika Jugoslavija (SFRJ)'
               : s >= 19
               ? 'Federativna Narodna Republika Jugoslavija (FNRJ)'
@@ -20021,7 +20172,8 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'POR':
     case 'PRT':
     case 'PT':
-      if (s >= 51) {
+
+  if (s >= 51) {
         return makeResult(
           'POR',
           rawName,
@@ -20049,6 +20201,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nrm.includes('antakya')
       ) {
         return resolveHatay(s, rawName);
+      }
+      if (s >= 57) {
+        return makeResult(
+          'TUR',
+          `${getTop('TUR').name || rawName || 'Repubblica di Turchia'} (Golpe Militare Gen. Kenan Evren · 12 Settembre 1980 · Legge Marziale)`,
+          "12 Settembre – 31 Dicembre 1980 (Repubblica di Turchia — Giunta del Gen. Kenan Evren): dopo anni di grave violenza politica interna, il 12 settembre 1980 le Forze Armate Turche guidate dal Capo di Stato Maggiore Gen. Kenan Evren depongono il governo di Süleyman Demirel, sciolgono Parlamento e partiti e instaurano la legge marziale sotto il Consiglio di Sicurezza Nazionale (Turchia resta membro NATO).",
+          'Alleati',
+          'Türkiye Cumhuriyeti — Gen. Kenan Evren / Consiglio di Sicurezza Nazionale (Ankara · Golpe 12 Set 1980 · NATO)'
+        );
       }
       if (s >= 48) {
         return makeResult(
@@ -20300,6 +20461,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'BOL':
     case '068':
     case 'XBO':
+      if (s >= 57) {
+        return makeResult(
+          'BOL',
+          `${getTop('BOL').name || 'República de Bolivia'} (Golpe Militare Gen. Luis García Meza · 17 Luglio 1980)`,
+          "17 Luglio – 31 Dicembre 1980 (Bolivia — Golpe García Meza): il 17 luglio 1980 il Gen. Luis García Meza guida un sanguinoso colpo di Stato militare a La Paz che depone Lidia Gueiler Tejada e impedisce l'insediamento del presidente eletto Hernán Siles Zuazo.",
+          'Alleati',
+          'República de Bolivia — Junta Militar Gen. Luis García Meza (La Paz · Golpe 17 Lug 1980)'
+        );
+      }
       if (s >= 48) {
         return makeResult(
           'BOL',
@@ -20400,6 +20570,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'SLV':
     case '222':
     case 'XSV':
+      if (s >= 57) {
+        return makeResult(
+          'SLV',
+          'Repubblica di El Salvador (Guerra Civile Aperta · Assassinio Mons. Romero 24 Mar & Nascita FMLN 10 Ott 1980)',
+          "24 Marzo / 10 Ottobre – 31 Dicembre 1980 (El Salvador — Escalation Guerra Civile): l'assassinio dell'Arcivescovo Óscar Romero a San Salvador (24 marzo 1980) fa precipitare il Paese nella guerra civile aperta; il 10 ottobre cinque gruppi guerriglieri si unificano nel Frente Farabundo Martí para la Liberación Nacional (FMLN) contro la Giunta di Governo (José Napoleón Duarte Presidente da dicembre 1980, sostenuto dagli USA).",
+          'Alleati',
+          'República de El Salvador — Junta Revolucionaria / Pres. José Napoleón Duarte (Guerra Civile vs FMLN · Dic 1980)'
+        );
+      }
       if (s >= 56) {
         return makeResult(
           'SLV',
@@ -21344,6 +21523,9 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'IRQ':
     case '368':
     case 'XIQ':
+    if (s >= 57) {
+        return resIraq1980(rawName || undefined);
+      }
     if (s >= 56) {
         return resIraq1979(rawName || undefined);
       }
@@ -21367,7 +21549,8 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
           `Al-Jumhūriyyah al-'Irāqiyyah — Accordo di Algeri (6 Mar 1975) & Controllo Totale Kurdistan`
         );
       }
-      if (s >= 51) {
+
+  if (s >= 51) {
         const irqIdUpper = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
         const isKurdistan = irqIdUpper === 'IQDA' || irqIdUpper === 'IQAR' || irqIdUpper === 'IQSU';
         if (isKurdistan) {
@@ -21820,6 +22003,9 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'LBR':
     case '430':
     case 'XLR':
+      if (s >= 57) {
+        return makeResult('LBR', 'Repubblica di Liberia (Golpe Militare Sgt. Magg. Samuel K. Doe · 12 Aprile 1980)', "12 Aprile – 31 Dicembre 1980 (Liberia — Samuel Doe): il 12 aprile 1980 il colpo di Stato del sergente maggiore Samuel Doe depone il Presidente William Tolbert a Monrovia ponendo fine a 133 anni di dominio dell'élite americo-liberiana.", 'Neutrale', 'Republic of Liberia — PRC Chairman Samuel K. Doe (Monrovia · 12 Apr 1980)');
+      }
       if (s >= 19) {
         return makeResult('LBR', 'Repubblica di Liberia (Monrovia — Presidenza William V.S. Tubman)', 'Repubblica sovrana dell\'Africa occidentale, membro fondatore dell\'ONU; politica Open Door e Porto Franco di Monrovia.', 'Neutrale', 'Repubblica di Liberia (Presidente William V.S. Tubman)');
       }
@@ -22492,7 +22678,8 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             "Al-Jumhūriyyah al-'Irāqiyyah — Accordo di Algeri (6 Mar 1975)"
           );
         }
-        if (s >= 51) {
+
+  if (s >= 51) {
           const irqIdUpper = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
           const isKurdistan = irqIdUpper === 'IQDA' || irqIdUpper === 'IQAR' || irqIdUpper === 'IQSU';
           if (isKurdistan) {
@@ -22579,6 +22766,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nrm.includes('san miguel') ||
         nid.startsWith('SV')
       ) {
+        if (s >= 57) {
+          return makeResult(
+            'SLV',
+            'Repubblica di El Salvador (Guerra Civile Aperta · Assassinio Mons. Romero 24 Mar & Nascita FMLN 10 Ott 1980)',
+            "24 Marzo / 10 Ottobre – 31 Dicembre 1980 (El Salvador — Escalation Guerra Civile): l'assassinio dell'Arcivescovo Óscar Romero a San Salvador (24 marzo 1980) fa precipitare il Paese nella guerra civile aperta; il 10 ottobre cinque gruppi guerriglieri si unificano nel Frente Farabundo Martí para la Liberación Nacional (FMLN) contro la Giunta di Governo (José Napoleón Duarte Presidente da dicembre 1980, sostenuto dagli USA).",
+            'Alleati',
+            'República de El Salvador — Junta Revolucionaria / Pres. José Napoleón Duarte (Guerra Civile vs FMLN · Dic 1980)'
+          );
+        }
         if (s >= 56) {
           return makeResult(
             'SLV',
@@ -22941,6 +23137,9 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
           );
         }
         if (isSRhod) {
+          if (s >= 57) {
+            return resZimbabwe1980();
+          }
           if (s >= 56) {
             return resRhodesia1979();
           }
@@ -23132,6 +23331,9 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             'Neutrale',
             'Kingdom of Swaziland — Re Sobhuza II & PM Makhosini Dlamini (Mbabane · 6 Set 1968 · SWZ_1968)'
           );
+        }
+        if (s >= 57 && nrm.includes('uganda')) {
+          return resUganda1980();
         }
         if (s >= 56 && nrm.includes('uganda')) {
           return resUganda1979();

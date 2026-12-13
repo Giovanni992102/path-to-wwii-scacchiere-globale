@@ -476,6 +476,15 @@ export function resolveAEFProvince(
       );
     }
     if (meta.id === 'AEF_TD') {
+      if (s >= 57) {
+        return makeResult(
+          'TCD',
+          'Repubblica del Ciad (Guerra Civile di N’Djamena & Intervento Militare della Libia — 15 Dic 1980 · Goukouni Oueddei)',
+          "Marzo – 15 Dicembre 1980 (Ciad — N'Djamena & BET): riprende su vasta scala la guerra civile tra il GUNT del presidente Goukouni Oueddei (sostenuto da un massiccio intervento militare corazzato della Libia, che occupa N'Djamena il 15 dicembre 1980) e le FAN di Hissène Habré costrette a ripiegare verso il confine sudanese (co-bandiera LBY).",
+          'Neutrale',
+          "République du Tchad — GUNT Goukouni Oueddei & Presidio Militare Libico a N’Djamena (15 Dic 1980 · LBY)"
+        );
+      }
       return makeResult(
         'TCD',
         'Repubblica del Ciad (Indipendenza 11 Agosto 1960 · Pres. François Tombalbaye — Fort-Lamy)',

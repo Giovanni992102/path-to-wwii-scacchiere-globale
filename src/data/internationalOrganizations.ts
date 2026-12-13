@@ -552,12 +552,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 56,
-        toStep: 99,
+        toStep: 56,
         status: 'active',
         statusLabel: 'Attiva · 152 Stati (+Saint Lucia LCA 18 Set 1979 · Seggio Cambogia ancora CAM_DK · Ris. 457 Teheran)',
         phaseTitle: 'Ammissione +LCA (152 Membri · KIR & VCT Non Ancora ONU) · Risoluzione CdS 457 su Teheran',
         summary:
           "Il 18 settembre 1979 entra Saint Lucia (`LCA`, 152° Stato membro; Kiribati aderirà solo nel 1999 e Saint Vincent e Grenadine il 16 settembre 1980). L'Assemblea Generale mantiene provvisoriamente il seggio cambogiano alla Kampuchea Democratica (`CAM_DK`) escludendo la RPK di Heng Samrin; il 4 dicembre il Consiglio di Sicurezza (Ris. 457) chiede il rilascio immediato degli ostaggi statunitensi a Teheran.",
+      },
+      {
+        fromStep: 57,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 154 Stati (+Zimbabwe ZWE 25 Ago & Saint Vincent VCT 16 Set 1980 · No Vanuatu fino Set 1981 · Ris. 478)',
+        phaseTitle: 'Ammissioni +ZWE & +VCT (154 Membri · No KIR/VUT) · Ris. CdS 478 su Gerusalemme & Ris. ES-6/2 Afghanistan',
+        summary:
+          "Nel 1980 entrano alle Nazioni Unite la Repubblica dello Zimbabwe (`ZWE`, 25 agosto 1980, 153° Stato membro) e Saint Vincent e Grenadine (`VCT`, 16 settembre 1980, 154° membro), mentre restano esterne Vanuatu (`VUT`, ammessa solo il 15 settembre 1981) e Kiribati (`KIR`, 1999). L'ONU condanna l'invasione sovietica dell'Afghanistan (Ris. AG ES-6/2, 14 gen), approva la Risoluzione CdS 478 (20 ago) contro la Legge di Gerusalemme e la Risoluzione 479 (28 set) sulla guerra Iran–Iraq.",
       },
     ],
     milestones: [
@@ -583,6 +592,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 54, dateLabel: '20 Set & 4 Nov 1977', title: 'Ammissione +DJI e +VIE (149 Membri) · Ris. CdS 418 (Embargo SAF)', detail: 'Il 20 settembre entrano Gibuti (DJI) e Vietnam (VIE); il 4 novembre la Risoluzione CdS 418 decreta l\'embargo obbligatorio sulle armi verso il Sudafrica.' },
       { step: 55, dateLabel: '19 Mar, 19 Set & 18 Dic 1978', title: 'Istituzione UNIFIL (Ris. 425) · Ingresso +SLB & +DMA (151 Membri)', detail: 'UNIFIL dispiegata nel Libano meridionale; ammissione delle Isole Salomone (19 set) e Dominica (18 dic), mentre Tuvalu entra solo nel 2000.' },
       { step: 56, dateLabel: '18 Set & 4 Dic 1979', title: 'Ammissione +LCA (152 Membri) · Risoluzione CdS 457 su Teheran', detail: 'Entra Saint Lucia (152° Stato ONU; non ancora KIR/VCT); il CdS chiede il rilascio degli ostaggi USA a Teheran.' },
+      { step: 57, dateLabel: '25 Ago & 16 Set 1980', title: 'Ammissione +ZWE & +VCT (154 Membri) · Ris. 478 & ES-6/2', detail: 'Entrano Zimbabwe e Saint Vincent (Vanuatu entrerà solo il 15 set 1981); condanna dell\'invasione URSS in Afghanistan e Legge di Gerusalemme.' },
     ],
     members: [
       { code: 'USA', role: 'P5 · Veto', joinStep: 10 },
@@ -731,6 +741,8 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'SLB', label: 'Isole Salomone (19 Set 1978)', role: 'Membro', joinStep: 55 },
       { code: 'DMA', label: 'Dominica (18 Dic 1978)', role: 'Membro', joinStep: 55 },
       { code: 'LCA', label: 'Saint Lucia (18 Set 1979)', role: 'Membro', joinStep: 56 },
+      { code: 'ZWE', label: 'Zimbabwe (25 Ago 1980)', role: 'Membro', joinStep: 57 },
+      { code: 'VCT', label: 'Saint Vincent e Grenadine (16 Set 1980)', role: 'Membro', joinStep: 57 },
     ],
   },
 
@@ -897,12 +909,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 51,
-        toStep: 99,
+        toStep: 56,
         status: 'active',
         statusLabel: 'Attive · CEE a 9 Membri · Vertice di Parigi & Consiglio Europeo (9–10 Dic 1974 · Rinegoziazione UK Wilson)',
         phaseTitle: 'Istituzione del Consiglio Europeo al Vertice di Parigi (Dic 1974 · Giscard & Schmidt) & Rinegoziazione UK',
         summary:
           'Nel 1974 la CEE a Nove affronta lo shock petrolifero e la richiesta laburista di rinegoziazione britannica avviata da Harold Wilson (apr–dic). Al Vertice di Parigi del 9–10 dicembre 1974, Valéry Giscard d’Estaing ed Helmut Schmidt istituiscono formalmente i vertici periodici del Consiglio Europeo e il Fondo Europeo di Sviluppo Regionale (FESR), mentre Grecia democratica e Portogallo post-Garofani guardano all’avvicinamento europeo.',
+      },
+      {
+        fromStep: 57,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attive · CEE ancora a 9 Membri al 31 Dic 1980 (Grecia GRE dal 1° Gen 1981 · Commissione Jenkins)',
+        phaseTitle: 'Europa dei Nove al 31 Dic 1980 (Pre-Allargamento alla Grecia `GRE` 1° Gen 1981)',
+        summary:
+          'Al 31 dicembre 1980 le Comunità Europee (CEE/CECA/Euratom) contano ancora nove Stati membri (BEL, FRA, BRD, ITA, LUX, HOL, UK, IRE, DEN): l’adesione formale della Grecia (`GRE`, 10° membro dopo il Trattato firmato ad Atene il 28 maggio 1979) diverrà operativa solo il 1° gennaio 1981.',
       },
     ],
     milestones: [
@@ -918,6 +939,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 34, dateLabel: '25 Mar 1957', title: 'Firma dei Trattati di Roma (CEE ed Euratom)', detail: 'I Sei (BEL, FRA, BRD, ITA, LUX, HOL) firmano in Campidoglio i trattati istitutivi del Mercato Comune (CEE) e dell’Euratom (in vigore 1° gen 1958); la Saar è già Land della RFT dal 1° gen.' },
       { step: 35, dateLabel: '1° Gen – Mar 1958', title: 'CEE & Euratom in Vigore · Commissione Hallstein', detail: 'Entrano in vigore il Mercato Comune Europeo (CEE) e l’Euratom tra i Sei; Walter Hallstein guida la Commissione CEE e Robert Schuman l’Assemblea Parlamentare Europea.' },
       { step: 44, dateLabel: '1° Lug 1967', title: 'Entrata in Vigore del Trattato di Fusione (CEE/CECA/Euratom)', detail: 'Unificati gli esecutivi delle tre Comunità Europee sotto la Commissione Jean Rey a Bruxelles.' },
+      { step: 57, dateLabel: '31 Dic 1980', title: 'CEE Ancora a 9 Membri (Vigilia Ingresso Grecia)', detail: 'Alla fine del 1980 i membri CEE restano 9 (nessuna adesione di `GRE`, che scatterà solo il 1° gennaio 1981).' },
     ],
     members: [
       { code: 'FRA', role: 'Fondatore', joinStep: 25 },
@@ -2435,12 +2457,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 56,
-        toStep: 99,
+        toStep: 56,
         status: 'active',
         statusLabel: 'Attiva · +Saint Lucia (LCA), +Kiribati (KIR) & +Saint Vincent (VCT) · Vertice di Lusaka Ago 1979',
         phaseTitle: 'Espansione 1979 (+LCA, +KIR, +VCT · 42 Membri) & Dichiarazione di Lusaka su Rhodesia/Lancaster House',
         summary:
           'Nel 1979 aderiscono al Commonwealth Saint Lucia (22 feb), Kiribati (12 lug) e Saint Vincent e Grenadine (27 ott), salendo a 42 membri; al Vertice CHOGM di Lusaka (1–7 ago 1979, con la neo-eletta PM Margaret Thatcher) viene varato l’accordo politico che porta agli Accordi di Lancaster House sulla Rhodesia.',
+      },
+      {
+        fromStep: 57,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · +Zimbabwe (ZWE 18 Apr) & +Vanuatu (VUT 30 Lug 1980) · 44 Membri',
+        phaseTitle: 'Espansione 1980 (+Zimbabwe `ZWE` 18 Apr & +Vanuatu `VUT` 30 Lug · 44 Membri)',
+        summary:
+          'Nel 1980 aderiscono al Commonwealth la Repubblica dello Zimbabwe (`ZWE`, 18 aprile 1980, dopo la vittoria elettorale dello ZANU-PF prevista da Lancaster House) e la Repubblica di Vanuatu (`VUT`, 30 luglio 1980, ex Nuove Ebridi), portando i membri a 44 (Belize e Antigua e Barbuda entreranno nel 1981).',
       },
     ],
     milestones: [
@@ -2457,6 +2488,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 37, dateLabel: '1° Lug & 1° Ott 1960', title: 'Ghana Repubblica & Ingresso della Nigeria Sovrana', detail: 'Il Ghana adotta la Costituzione repubblicana restando nel Commonwealth; il 1° ottobre la Nigeria ottiene l’indipendenza aderendo al Commonwealth.' },
       { step: 53, dateLabel: '29 Giu & 1° Ago 1976', title: 'Adesione Seychelles (`SYC`) & Repubblica Trinidad e Tobago (`TTO`)', detail: 'Le Seychelles entrano nel Commonwealth recuperando Aldabra, Farquhar e Desroches; Trinidad e Tobago diviene repubblica nel Commonwealth.' },
       { step: 56, dateLabel: '1–7 Ago · Ott 1979', title: 'Vertice CHOGM di Lusaka & Adesioni +LCA, +KIR e +VCT', detail: 'Il Commonwealth lancia la conferenza di Lancaster House e accoglie Saint Lucia (22 feb), Kiribati (12 lug) e Saint Vincent (27 ott).' },
+      { step: 57, dateLabel: '18 Apr & 30 Lug 1980', title: 'Adesioni +Zimbabwe (`ZWE`) & +Vanuatu (`VUT`) · 44 Membri', detail: 'Entrano nel Commonwealth i due nuovi Stati indipendenti del 1980: Zimbabwe e Vanuatu (Belize e Antigua aderiranno nel 1981).' },
     ],
     members: [
       { code: 'UK', role: 'Fondatore', joinStep: 0 },
@@ -2505,6 +2537,8 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'LCA', label: 'Saint Lucia (22 Feb 1979)', role: 'Membro', joinStep: 56 },
       { code: 'KIR', label: 'Kiribati (12 Lug 1979)', role: 'Membro', joinStep: 56 },
       { code: 'VCT', label: 'Saint Vincent e Grenadine (27 Ott 1979)', role: 'Membro', joinStep: 56 },
+      { code: 'ZWE', label: 'Repubblica dello Zimbabwe (18 Apr 1980)', role: 'Membro', joinStep: 57 },
+      { code: 'VUT', label: 'Repubblica di Vanuatu (30 Lug 1980)', role: 'Membro', joinStep: 57 },
     ],
   },
 
@@ -3202,12 +3236,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 54,
-        toStep: 99,
+        toStep: 56,
         status: 'active',
         statusLabel: 'Attiva · 49 Stati (+Gibuti DJI 27 Giu 1977 · Vertice Libreville · Mediazione Ogaden & Shaba I)',
         phaseTitle: 'Adesione di Gibuti (DJI · 49° Membro OUA) · Vertice di Libreville & Crisi Ogaden / Shaba I',
         summary:
           "Dopo l'indipendenza del 27 giugno 1977 la Repubblica di Gibuti (DJI) diviene il 49° Stato membro dell'OUA al XIV Vertice di Libreville (2–5 luglio 1977). L'OUA ribadisce il principio dell'intangibilità delle frontiere coloniali condannando l'avanzata somala nell'Ogaden, media sulla crisi dello Shaba I nello Zaire e respinge il bantustan del Bophuthatswana (dic 1977).",
+      },
+      {
+        fromStep: 57,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 50 Stati (+Zimbabwe ZWE 18 Apr 1980 · Piano d’Azione di Lagos · Crisi Ciad)',
+        phaseTitle: 'Adesione Zimbabwe (`ZWE` · 50° Membro OUA), Vertice di Lagos & Occupazione Libica in Ciad (1980)',
+        summary:
+          "Con l'indipendenza del 18 aprile 1980 la Repubblica dello Zimbabwe (`ZWE`) diviene il 50° Stato membro dell'OUA. Nel corso del 1980 l'OUA adotta il Piano d'Azione di Lagos per l'integrazione economica (apr), affronta la crisi sahrawi al Vertice di Freetown (lug) e condanna o media invano l'intervento militare della Libia a N'Djamena (`AEF_TD`, dic 1980).",
       },
     ],
     milestones: [
@@ -3220,6 +3263,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 45, dateLabel: '13–16 Set 1968', title: 'V Vertice OUA di Algeri · +`MUS`, `SWZ`, `GNQ` (41 Membri)', detail: 'Confermato il principio di integrità territoriale contro il Biafra; aderiscono Mauritius, Swaziland e Guinea Equatoriale.' },
       { step: 53, dateLabel: '11 Feb & 29 Giu 1976', title: 'Ingresso Angola (`AGO` · 47°) & Seychelles (`SYC` · 48° Membri OUA)', detail: 'L’OUA ammette la Repubblica Popolare d’Angola a febbraio e la Repubblica delle Seychelles a giugno; Vertice di Port Louis (lug 1976) su Soweto e Sahara Occidentale.' },
       { step: 54, dateLabel: '27 Giu – 5 Lug 1977', title: 'Ingresso Gibuti (`DJI` · 49° Membro OUA) & XIV Vertice di Libreville', detail: "Ammessa la neo-indipendente Repubblica di Gibuti (49° membro); l'OUA riafferma i confini del 1964 durante la crisi dell'Ogaden e dello Shaba I." },
+      { step: 57, dateLabel: '18 Apr – Dic 1980', title: 'Ingresso Zimbabwe (`ZWE` · 50° Membro) · Piano di Lagos & Crisi Ciad', detail: 'Lo Zimbabwe diventa il 50° Stato membro OUA; vertice economico straordinario di Lagos e spaccatura sull\'intervento libico a N\'Djamena.' },
     ],
     members: [
       { code: 'DZA', role: 'Fondatore', joinStep: 40 },
@@ -3275,6 +3319,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'AGO', label: "Repubblica Popolare d'Angola (11 Feb 1976)", role: 'Membro', joinStep: 53 },
       { code: 'SYC', label: 'Repubblica delle Seychelles (29 Giu 1976)', role: 'Membro', joinStep: 53 },
       { code: 'DJI', label: 'Repubblica di Gibuti (27 Giu 1977)', role: 'Membro', joinStep: 54 },
+      { code: 'ZWE', label: 'Repubblica dello Zimbabwe (18 Apr 1980)', role: 'Membro', joinStep: 57 },
     ],
   },
 

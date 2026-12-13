@@ -1367,6 +1367,74 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         p.CNTR_CODE === 'TWN' ||
         p.CNTR_CODE === 'GB' ||
         p.CNTR_CODE === 'UK')) ||
+    (step >= 57 &&
+      (cleanId === 'IRN_KHZ_WEST' ||
+        cleanId === 'IRN_ILM_WEST' ||
+        cleanId === 'IRN_KMS_WEST' ||
+        cleanId === 'IRN_KHZ' ||
+        cleanId === 'IRN_ILM' ||
+        cleanId === 'IRN_KMS' ||
+        cleanId === 'NH_HEBRIDES' ||
+        cleanId === 'HIST_XX_SOUTHERN_RHODESIA' ||
+        cleanId === 'HIST_XX_PERU' ||
+        cleanId === 'HIST_XX_BOLIVIA' ||
+        cleanId === 'HIST_XX_SURINAME' ||
+        cleanId === 'HIST_XX_LIBERIA' ||
+        cleanId === 'HIST_XX_UGANDA' ||
+        cleanId === 'HIST_XX_EL_SALVADOR' ||
+        cleanId === 'HIST_XX_GUINEA_BISSAU' ||
+        cleanId === 'HIST_XX_GUINEA_BISSAU_PAIGC' ||
+        cleanId === 'HIST_XX_RIO_DE_ORO' ||
+        cleanId === 'HIST_XX_RIO_DE_ORO_NORTH' ||
+        cleanId === 'CA_QC' ||
+        cleanId === 'AEF_TD' ||
+        cleanId === 'AOF_BF' ||
+        cleanId === 'PAL_JRS' ||
+        cleanId.startsWith('PL') ||
+        cleanId.startsWith('TR') ||
+        cleanId.startsWith('IQ') ||
+        cleanId.startsWith('SYR_') ||
+        cleanId.startsWith('AF_') ||
+        cleanId.startsWith('KR') ||
+        cleanId.startsWith('IRN_') ||
+        p.CNTR_CODE === 'ZW' ||
+        p.CNTR_CODE === 'ZWE' ||
+        p.CNTR_CODE === 'VU' ||
+        p.CNTR_CODE === 'VUT' ||
+        p.CNTR_CODE === 'PE' ||
+        p.CNTR_CODE === 'PRU' ||
+        p.CNTR_CODE === 'BO' ||
+        p.CNTR_CODE === 'BOL' ||
+        p.CNTR_CODE === 'LR' ||
+        p.CNTR_CODE === 'LBR' ||
+        p.CNTR_CODE === 'SR' ||
+        p.CNTR_CODE === 'SUR' ||
+        p.CNTR_CODE === 'UG' ||
+        p.CNTR_CODE === 'UGA' ||
+        p.CNTR_CODE === 'TD' ||
+        p.CNTR_CODE === 'TCD' ||
+        p.CNTR_CODE === 'BF' ||
+        p.CNTR_CODE === 'BFA' ||
+        p.CNTR_CODE === 'GW' ||
+        p.CNTR_CODE === 'GNB' ||
+        p.CNTR_CODE === 'CA' ||
+        p.CNTR_CODE === 'CAN' ||
+        p.CNTR_CODE === 'PL' ||
+        p.CNTR_CODE === 'POL' ||
+        p.CNTR_CODE === 'TR' ||
+        p.CNTR_CODE === 'TUR' ||
+        p.CNTR_CODE === 'SY' ||
+        p.CNTR_CODE === 'SYR' ||
+        p.CNTR_CODE === 'IL' ||
+        p.CNTR_CODE === 'ISR' ||
+        p.CNTR_CODE === 'AF' ||
+        p.CNTR_CODE === 'AFG' ||
+        p.CNTR_CODE === 'KR' ||
+        p.CNTR_CODE === 'KOR' ||
+        p.CNTR_CODE === 'IR' ||
+        p.CNTR_CODE === 'IRN' ||
+        p.CNTR_CODE === 'YU' ||
+        p.CNTR_CODE === 'YUG')) ||
     nid.startsWith('SUD_') ||
     cleanId.startsWith('SUD_') ||
     p.REGION_KIND === 'SUDAN_PROVINCE' ||
