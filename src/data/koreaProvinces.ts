@@ -913,6 +913,36 @@ export function resolveKoreaProvince(ft: any, s: number): ResolvedTerritory {
     }
   }
 
+  // STEP 56 (31 Dicembre 1979): Assassinio Park Chung-hee (26 Ott) & Golpe 12.12 Chun Doo-hwan
+  if (s >= 56) {
+    const kid = (meta ? meta.id : fidClean).toUpperCase();
+    const provLabel = meta ? meta.name : (p.NAME_LATN || p.NAME || p.name || fidClean || 'Corea');
+    const isOtherNorth56 =
+      kid === 'KP05_S' ||
+      kid === 'KP06_S' ||
+      kid === 'KP07' ||
+      meta?.cntrCode === 'KP' ||
+      kid.startsWith('KP') ||
+      p.CNTR_CODE === 'KP' ||
+      p.cntrCode === 'KP';
+    if (isOtherNorth56) {
+      return makeResult(
+        'PRK',
+        `${provLabel} (Repubblica Popolare Democratica di Corea — Governo Kim Il-sung, Dicembre 1979)`,
+        "31 Dicembre 1979 (RPDC / Corea del Nord): Kim Il-sung mantiene il pieno controllo a nord della DMZ lungo il 38° parallelo osservando la crisi militare a Seul seguita all'uccisione di Park Chung-hee.",
+        'Comintern',
+        'Repubblica Popolare Democratica di Corea (Pyongyang · Pres. Kim Il-sung · Dic 1979)'
+      );
+    }
+    return makeResult(
+      'ROK',
+      `${provLabel} (Repubblica di Corea — Assassinio Park Chung-hee 26 Ott & Golpe 12 Dic 1979 Chun Doo-hwan)`,
+      "26 Ottobre / 12 – 31 Dicembre 1979 (Repubblica di Corea — Legge Marziale & Golpe 12.12): il 26 ottobre 1979 il Presidente Park Chung-hee è assassinato a Seul dal capo della KCIA Kim Jae-gyu; sotto la presidenza ad interim di Choi Kyu-hah e la legge marziale, il 12 dicembre 1979 il Magg. Gen. Chun Doo-hwan attua il colpo di Stato militare 12.12 assumendo il controllo effettivo delle forze armate.",
+      'Alleati',
+      'Repubblica di Corea — Pres. Choi Kyu-hah / Golpe 12.12 Gen. Chun Doo-hwan (Dic 1979)'
+    );
+  }
+
   // STEP 38 (31 Dicembre 1961): Colpo di Stato Militare di Park Chung-hee (16 Maggio 1961 · SCNR)
   if (s >= 38) {
     const kid = (meta ? meta.id : fidClean).toUpperCase();

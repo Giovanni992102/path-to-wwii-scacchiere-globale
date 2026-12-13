@@ -1324,6 +1324,49 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         p.CNTR_CODE === 'PS' ||
         p.CNTR_CODE === 'VA' ||
         p.CNTR_CODE === 'VAT')) ||
+    (step >= 56 &&
+      (cleanId === 'EGSIN_EAST' ||
+        cleanId === 'EGJS_EAST' ||
+        cleanId === 'HIST_XX_SAINT_LUCIA' ||
+        cleanId === 'HIST_XX_SAINT_VINCENT_AND_THE_GRENADINES' ||
+        cleanId === 'HIST_XX_GILBERT_AND_ELICE_ISLANDS' ||
+        cleanId === 'KI_GILBERT' ||
+        cleanId === 'HIST_XX_GRENADA' ||
+        cleanId === 'HIST_XX_GHANA' ||
+        cleanId === 'HIST_XX_EQUATORIAL_GUINEA' ||
+        cleanId === 'HIST_XX_PANAMA' ||
+        cleanId === 'HIST_XX_EL_SALVADOR' ||
+        cleanId.startsWith('KP') ||
+        cleanId.startsWith('KR') ||
+        cleanId.startsWith('TW') ||
+        p.CNTR_CODE === 'LC' ||
+        p.CNTR_CODE === 'LCA' ||
+        p.CNTR_CODE === 'VC' ||
+        p.CNTR_CODE === 'VCT' ||
+        p.CNTR_CODE === 'KI' ||
+        p.CNTR_CODE === 'KIR' ||
+        p.CNTR_CODE === 'GD' ||
+        p.CNTR_CODE === 'GRD' ||
+        p.CNTR_CODE === 'GH' ||
+        p.CNTR_CODE === 'GHA' ||
+        p.CNTR_CODE === 'GQ' ||
+        p.CNTR_CODE === 'GNQ' ||
+        p.CNTR_CODE === 'PA' ||
+        p.CNTR_CODE === 'PAN' ||
+        p.CNTR_CODE === 'SV' ||
+        p.CNTR_CODE === 'SLV' ||
+        p.CNTR_CODE === 'SA' ||
+        p.CNTR_CODE === 'SAU' ||
+        p.CNTR_CODE === 'IQ' ||
+        p.CNTR_CODE === 'IRQ' ||
+        p.CNTR_CODE === 'KR' ||
+        p.CNTR_CODE === 'KOR' ||
+        p.CNTR_CODE === 'KP' ||
+        p.CNTR_CODE === 'PRK' ||
+        p.CNTR_CODE === 'TW' ||
+        p.CNTR_CODE === 'TWN' ||
+        p.CNTR_CODE === 'GB' ||
+        p.CNTR_CODE === 'UK')) ||
     nid.startsWith('SUD_') ||
     cleanId.startsWith('SUD_') ||
     p.REGION_KIND === 'SUDAN_PROVINCE' ||

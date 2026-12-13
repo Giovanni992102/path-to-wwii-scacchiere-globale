@@ -610,6 +610,15 @@ export function resolveSpanishAfricanTerritory(
   }
 
   // zone === 'ES_RIO_DE_ORO'
+  if (s >= 56) {
+    return makeResult(
+      'MAR',
+      'Sahara Occidentale Meridionale — Oued Ed-Dahab / Dakhla (Annessione Marocco · 11–14 Ago 1979)',
+      "5 – 14 Agosto / 31 Dicembre 1979 (Oued Ed-Dahab / Río de Oro — Amministrazione del Marocco): il 5 agosto 1979 la Mauritania firma l'Accordo di Algeri con il Fronte Polisario ritirandosi definitivamente dal Tiris al-Gharbiyya; tra l'11 e il 14 agosto 1979 il Marocco annette il settore meridionale (Dakhla / Villa Cisneros e La Güera) come provincia di Oued Ed-Dahab (annessione non riconosciuta ONU), mentre la RASD/Polisario mantiene le proprie basi orientali oltre i capisaldi costieri.",
+      'Neutrale',
+      'Regno del Marocco — Oued Ed-Dahab / Dakhla (Annessione Post-Ritiro Mauritano Ago 1979)'
+    );
+  }
   if (s >= 53) {
     return makeResult(
       'MRT',

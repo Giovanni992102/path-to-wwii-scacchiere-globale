@@ -422,6 +422,30 @@ const AUTONOMOUS_DISPLAY_ALIASES: Record<string, { sovereign: string; title: str
     sovereign: 'GNQ',
     title: 'Repubblica della Guinea Equatoriale — Stemma PUNT di Francisco Macías Nguema (12 Lug 1973 – 1979)',
   },
+  GNQ_1979: {
+    sovereign: 'GNQ',
+    title: 'Repubblica della Guinea Equatoriale — Stemma Originale Restaurato post-Golpe Obiang (21 Ago 1979+)',
+  },
+  LCA_1979: {
+    sovereign: 'LCA',
+    title: 'Saint Lucia — Bandiera Azzurro Ceruleo (Indipendenza 22 Febbraio 1979 – 2002)',
+  },
+  KIR_1979: {
+    sovereign: 'KIR',
+    title: 'Repubblica di Kiribati — Fregata Dorata, Sole a 17 Raggi e Onde (Indipendenza 12 Luglio 1979+)',
+  },
+  VCT_1979: {
+    sovereign: 'VCT',
+    title: 'Saint Vincent e Grenadine — Filetti Bianchi & Foglia di Albero del Pane (27 Ott 1979 – 1985)',
+  },
+  CAM_1979: {
+    sovereign: 'CAM',
+    title: 'Repubblica Popolare di Kampuchea — Angkor Wat Dorato a Cinque Torri (7 Gennaio 1979 – 1989)',
+  },
+  IRN_1979: {
+    sovereign: 'IRN',
+    title: 'Repubblica Islamica dell’Iran — Tricolore Civile/Transitorio senza Leone né Emblema 1980 (Feb 1979 – Lug 1980)',
+  },
   TRUC_1968: {
     sovereign: 'UK',
     title: 'Consiglio degli Stati della Tregua — Trucial States Council (1968–1971)',

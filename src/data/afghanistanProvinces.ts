@@ -1547,6 +1547,15 @@ export function resolveAfghanistanProvince(
   }
 
   const formatAfghanistan = (item: AfghanistanProvinceInfo): ResolvedTerritory => {
+    if (s >= 56) {
+      return makeResult(
+        item.getSovereign(s, ctx),
+        `${item.name} (${item.capital}) — Repubblica Democratica dell'Afghanistan (Invasione Sovietica 24–27 Dic 1979)`,
+        `${item.name} (${item.modernName}) · 24–27 – 31 Dicembre 1979 (Repubblica Democratica dell'Afghanistan — Intervento Sovietico): dopo l'uccisione di Taraki da parte di Amin, tra il 24 e il 27 dicembre 1979 la 40ª Armata dell'URSS invade l'Afghanistan; le forze speciali sovietiche assaltano il Palazzo Tajbeg (Op. Storm-333, 27 dic), eliminano Hafizullah Amin e insediano Babrak Karmal (Parcham) mentre divampa l'insurrezione dei Mujaheddin nelle campagne (bandiera rossa AFG_1978 ancora in uso fino all'apr 1980; co-bandiera SOV).`,
+        'Comintern',
+        `Repubblica Democratica dell'Afghanistan — Pres. Babrak Karmal & Presidio Militare URSS (27 Dic 1979 · AFG_1978)`
+      );
+    }
     if (s >= 55) {
       return makeResult(
         item.getSovereign(s, ctx),

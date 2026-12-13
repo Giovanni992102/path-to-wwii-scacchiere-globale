@@ -485,6 +485,15 @@ export function resolveAEFProvince(
       );
     }
     if (meta.id === 'AEF_CF') {
+      if (s >= 56) {
+        return makeResult(
+          'CAF',
+          'Repubblica Centrafricana Restaurata (Operazione Barracuda 20–21 Set 1979 · Pres. David Dacko)',
+          "20–21 Settembre – 31 Dicembre 1979 (Repubblica Centrafricana — Bangui): con l'intervento militare francese dell'Operazione Barracuda, l'Imperatore Bokassa I viene deposto il 20–21 settembre 1979; David Dacko abolisce l'Impero Centrafricano e restaura la Repubblica Centrafricana (bandiera CAF_1958).",
+          'Neutrale',
+          'République Centrafricaine — Pres. David Dacko (Restaurata 21 Set 1979 · Op. Barracuda · CAF_1958)'
+        );
+      }
       if (s >= 54) {
         return makeResult(
           'CAF',

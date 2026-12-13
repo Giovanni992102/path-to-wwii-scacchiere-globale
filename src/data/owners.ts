@@ -2579,7 +2579,9 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     c: '#15803d',
     f: 'Neutrale',
     l: (s) =>
-      s !== undefined && s >= 53
+      s !== undefined && s >= 56
+        ? 'Repubblica Centrafricana (Restaurata il 21 Settembre 1979 — Operazione Barracuda · Pres. David Dacko)'
+        : s !== undefined && s >= 53
         ? 'Impero Centrafricano (Proclamato il 4 Dicembre 1976 — Imperatore Bokassa I)'
         : 'Repubblica Centrafricana (Indipendenza 13 Agosto 1960)',
     shortName: 'Centrafrica',
@@ -3555,6 +3557,62 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
   },
 
   // ==========================================
+  // NUOVI STATI & ENTITÀ DEL 1979 (LCA, KIR, VCT, CAM_DK)
+  // ==========================================
+  LCA: {
+    id: 'LCA',
+    c: '#38bdf8',
+    f: 'Alleati',
+    l: () => 'Saint Lucia (Indipendenza Sovrana dal Regno Unito — 22 Febbraio 1979 · Reame del Commonwealth)',
+    shortName: 'Saint Lucia',
+    leader: 'Regina Elisabetta II · Gov. Gen. Sir Allen Montgomery Lewis · PM John Compton (Castries · Indipendenza 22 Feb 1979)',
+    capital: 'Castries',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['LC', 'LCA', 'SAINT_LUCIA', 'SANTA_LUCIA', '662'],
+    isSubject: false,
+  },
+  KIR: {
+    id: 'KIR',
+    c: '#0ea5e9',
+    f: 'Neutrale',
+    l: () => 'Repubblica di Kiribati (Indipendenza Sovrana dal Regno Unito — 12 Luglio 1979 · Ex Isole Gilbert · Commonwealth)',
+    shortName: 'Kiribati',
+    leader: 'Presidente Ieremia Tabai (Tarawa Sud · Indipendenza 12 Lug 1979 · Trattato di Tarawa 20 Set)',
+    capital: 'Tarawa Sud',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['KI', 'KIR', 'KIRIBATI', 'REPUBLIC_OF_KIRIBATI', '296'],
+    isSubject: false,
+  },
+  VCT: {
+    id: 'VCT',
+    c: '#16a34a',
+    f: 'Alleati',
+    l: () => 'Saint Vincent e Grenadine (Indipendenza Sovrana dal Regno Unito — 27 Ottobre 1979 · Reame del Commonwealth)',
+    shortName: 'Saint Vincent e Grenadine',
+    leader: 'Regina Elisabetta II · Gov. Gen. Sir Sydney Gun-Munro · PM Milton Cato (Kingstown · Indipendenza 27 Ott 1979)',
+    capital: 'Kingstown',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['VC', 'VCT', 'SAINT_VINCENT_AND_THE_GRENADINES', 'SAINT_VINCENT', '670'],
+    isSubject: false,
+  },
+  CAM_DK: {
+    id: 'CAM_DK',
+    c: '#991b1b',
+    f: 'Comintern',
+    l: () => 'Kampuchea Democratica — Sacche Khmer Rossi (Confine Thailandese · Pailin / Oddar Meanchey · Seggio ONU Conservato)',
+    shortName: 'Khmer Rossi (CAM_DK)',
+    leader: 'Pol Pot & Khieu Samphan (Guerriglia Confine Thailandese · Riconoscimento ONU Conservato al 31 Dic 1979)',
+    capital: 'Pailin / Confine Thai (Sacche)',
+    tier: 'autonomous',
+    overlordCode: null,
+    aliases: ['CAM_DK', 'DEMOCRATIC_KAMPUCHEA', 'KHMER_ROUGE'],
+    isSubject: false,
+  },
+
+  // ==========================================
   // FALLBACK NEUTRALE GENERALE
   // ==========================================
   NEU: {
@@ -4128,6 +4186,20 @@ export const OWNER_ALIASES: Record<string, string> = {
   DM: 'DMA',
   DOMINICA: 'DMA',
   COMMONWEALTH_OF_DOMINICA: 'DMA',
+  LCA: 'LCA',
+  LC: 'LCA',
+  SAINT_LUCIA: 'LCA',
+  SANTA_LUCIA: 'LCA',
+  KIR: 'KIR',
+  KI: 'KIR',
+  KIRIBATI: 'KIR',
+  VCT: 'VCT',
+  VC: 'VCT',
+  SAINT_VINCENT_AND_THE_GRENADINES: 'VCT',
+  SAINT_VINCENT: 'VCT',
+  CAM_DK: 'CAM_DK',
+  DEMOCRATIC_KAMPUCHEA: 'CAM_DK',
+  KHMER_ROUGE_DK: 'CAM_DK',
 };
 
 /**

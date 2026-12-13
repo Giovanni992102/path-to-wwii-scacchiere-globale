@@ -4835,6 +4835,46 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
     const isLaos = meta?.cntrCode === 'LA' || rawId.startsWith('LA') || cleanId.startsWith('LA');
 
     if (isCambodia) {
+      if (s >= 56) {
+        const upCam = cleanId.toUpperCase();
+        const upRawCam = rawId.toUpperCase();
+        // Al 31 Dicembre 1979: Phnom Penh è caduta il 7 gennaio 1979 -> Repubblica Popolare di Kampuchea (CAM, Heng Samrin, CAM_1979 + VIE_1955).
+        // Sacche residue dei Khmer Rossi (Kampuchea Democratica · CAM_DK, CAM_1975, seggio ONU conservato) arroccate lungo il confine thailandese (Pailin KH24 & Oddar Meanchey KH22).
+        const KR_REMAIN_79 = new Set(['KH24', 'KH22']);
+        const isKhmerRougePocket = KR_REMAIN_79.has(upCam) || KR_REMAIN_79.has(upRawCam);
+        const locName = getIndochinaLocalName(meta, 'Cambodge');
+        if (isKhmerRougePocket) {
+          return makeResult(
+            'CAM_DK',
+            `${locName} — Sacche Khmer Rossi / Kampuchea Democratica (Confine Thailandese · Dic 1979 · CAM_1975)`,
+            `Gennaio – 31 Dicembre 1979 (${meta ? meta.name : upCam} — Roccaforte Khmer Rossi alla Frontiera Thailandese): dopo la caduta di Phnom Penh (7 gennaio 1979), i resti dell'esercito dei Khmer Rossi ripiegano sui Monti Cardamomi (${upCam === 'KH24' ? 'Pailin' : 'Oddar Meanchey / Phnom Malai'}) conducendo la guerriglia contro la RPK/Vietnam pur conservando formalmente il seggio alle Nazioni Unite con la bandiera CAM_1975.`,
+            'Comintern',
+            `Kampuchea Democratica (Khmer Rossi / Pol Pot — Sacca Confine Thai al 31 Dic 1979 · Seggio ONU · CAM_1975)`
+          );
+        }
+        const isPhnomPenh = upCam === 'KH12' || upRawCam === 'KH12';
+        const isBorderGuerrilla =
+          upCam === 'KH1' || upRawCam === 'KH1' ||
+          upCam === 'KH2' || upRawCam === 'KH2' ||
+          upCam === 'KH9' || upRawCam === 'KH9' ||
+          upCam === 'KH13' || upRawCam === 'KH13' ||
+          upCam === 'KH15' || upRawCam === 'KH15';
+        return makeResult(
+          'CAM',
+          isPhnomPenh
+            ? 'Phnom Penh — Repubblica Popolare di Kampuchea (RPK · Pres. Heng Samrin dal 7 Gen 1979 · CAM_1979)'
+            : isBorderGuerrilla
+            ? `${locName} — Repubblica Popolare di Kampuchea (Presidio RPK/Vietnam · Incursioni Confine Thai Dic 1979)`
+            : `${locName} — Repubblica Popolare di Kampuchea (RPK · Amministrazione Heng Samrin & Truppe VIE · CAM_1979)`,
+          isPhnomPenh
+            ? "7 Gennaio – 31 Dicembre 1979 (Phnom Penh — Repubblica Popolare di Kampuchea): le forze armate del Vietnam e il FUNSK conquistano Phnom Penh il 7 gennaio 1979 rovesciando Pol Pot e proclamando la Repubblica Popolare di Kampuchea (RPK, Pres. Heng Samrin, nuova bandiera rossa con Angkor Wat a 5 torri CAM_1979 · co-presenza militare vietnamita VIE_1955)."
+            : isBorderGuerrilla
+            ? `31 Dicembre 1979 (${meta ? meta.name : upCam} — Repubblica Popolare di Kampuchea): il territorio e i capoluoghi sono sotto controllo RPK (Heng Samrin) ed esercito vietnamita, mentre gruppi guerriglieri Khmer Rossi e KPNLF operano lungo i valichi di confine thailandesi.`
+            : `31 Dicembre 1979 (${meta ? meta.name : upCam} — Repubblica Popolare di Kampuchea): dopo il crollo della Kampuchea Democratica il 7 gennaio 1979, la provincia è amministrata dalla RPK di Heng Samrin con presenza delle forze armate del Vietnam (CAM_1979).`,
+          'Comintern',
+          `Repubblica Popolare di Kampuchea (Heng Samrin · Presidio Vietnamita · Dal 7 Gen 1979 · CAM_1979)`
+        );
+      }
       if (s >= 55) {
         const upCam = cleanId.toUpperCase();
         const upRawCam = rawId.toUpperCase();
@@ -5733,6 +5773,33 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
           'VN14', 'VN18', 'VN20', 'VN21', 'VN22', 'VN23', 'VN24', 'VN53', 'VN54', 'VN56',
           'VN61', 'VN63', 'VN66', 'VN67', 'VN68', 'VN69', 'VN70',
         ]);
+        if (s >= 56) {
+          const isHanoi = upRaw === 'VNHN' || upClean === 'VNHN' || upRaw === 'VN17' || upClean === 'VN17';
+          const isSaigon = upRaw === 'VNSG' || upClean === 'VNSG';
+          const isSinoVietFront =
+            upRaw === 'VN01' || upClean === 'VN01' ||
+            upRaw === 'VN02' || upClean === 'VN02' ||
+            upRaw === 'VN03' || upClean === 'VN03' ||
+            upRaw === 'VN04' || upClean === 'VN04' ||
+            upRaw === 'VN09' || upClean === 'VN09' ||
+            upRaw === 'VN13' || upClean === 'VN13';
+          const locName = getIndochinaLocalName(meta, rawId);
+          return makeResult(
+            'VIE',
+            isHanoi
+              ? 'Hà Nội — Capitale Repubblica Socialista del Vietnam (Post-Guerra Sino-Vietnamita Feb–Mar 1979)'
+              : isSaigon
+              ? 'Città di Ho Chi Minh (Thành phố Hồ Chí Minh) — Repubblica Socialista del Vietnam (Dic 1979)'
+              : isSinoVietFront
+              ? `${locName} — Confine Settentrionale Vietnam–Cina (Teatro Guerra Feb–Mar 1979 · Confine Intatto VIE)`
+              : `${locName} — Repubblica Socialista del Vietnam (Controllo RPK in Cambogia · VIE_1955)`,
+            isSinoVietFront
+              ? `17 Febbraio – 16 Marzo / 31 Dicembre 1979 (${locName} — Frontiera Sino-Vietnamita): teatro dell'invasione punitiva della Repubblica Popolare Cinese (17 feb – 16 mar 1979; battaglie di Lạng Sơn, Cao Bằng e Lào Cai) al termine della quale l'EPL si ritira oltre frontiera lasciando il 100% del territorio e il confine internazionale invariati sotto controllo del Vietnam (massima allerta militare al 31 dic 1979).`
+              : `1979 (${locName} — Repubblica Socialista del Vietnam): dopo aver rovesciato i Khmer Rossi a Phnom Penh (7 gen) e respinto l'invasione cinese nel nord (feb–mar 1979), il Vietnam di Lê Duẩn e Phạm Văn Đồng mantiene guarnigioni in Cambogia (RPK) e nel Laos (VIE_1955).`,
+            'Comintern',
+            `Cộng hòa Xã hội chủ nghĩa Việt Nam (Repubblica Socialista del Vietnam · Post-Guerra Sino-Vietnamita 1979 · VIE_1955)`
+          );
+        }
         if (s >= 55) {
           const isHanoi = upRaw === 'VNHN' || upClean === 'VNHN' || upRaw === 'VN17' || upClean === 'VN17';
           const isSaigon = upRaw === 'VNSG' || upClean === 'VNSG';

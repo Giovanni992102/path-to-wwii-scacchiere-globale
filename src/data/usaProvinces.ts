@@ -1942,6 +1942,9 @@ export const USA_PROVINCES_META: Record<string, USAProvinceInfo> = {
     s7: "Zona del Canale di Panama (ottobre 1940). Con l'approvazione del Two-Ocean Navy Act e l'inizio del Terzo Mandato di Roosevelt, il Canale è l'arteria vitale attraverso cui transitano corazzate, incrociatori e convogli bellici tra i due oceani; pattugliamento aereo esteso fino alle Isole Galápagos e Cocos.",
     s8: "Zona del Canale di Panama (aprile 1941). Sotto il Lend-Lease, il Canale gestisce il passaggio di milioni di tonnellate di materiale bellico diretto ai fronti atlantico e pacifico; la guarnigione militare statunitense supera i 40.000 effettivi rendendolo una delle piazzeforti più impenetrabili della Terra.",
     getNote: (s: number) => {
+      if (s >= 56) {
+        return "1° Ottobre – 31 Dicembre 1979 (Ex Zona del Canale di Panama — Sovranità PAN): in attuazione dei Trattati Torrijos–Carter, il 1° ottobre 1979 la Zona del Canale cessa di esistere come territorio statunitense ed è reintegrata nella Repubblica di Panama (gestione binazionale fino al 31 dic 1999).";
+      }
       if (s >= 54) {
         return "7 Settembre – 31 Dicembre 1977 (Trattati Torrijos–Carter sul Canale di Panama): il 7 settembre 1977 il Presidente USA Jimmy Carter e il leader panamense Omar Torrijos firmano a Washington i trattati che prevedono la soppressione della Zona del Canale il 1° ottobre 1979 e la restituzione integrale del Canale a Panama il 31 dicembre 1999 (al 31 dicembre 1977 la Zona del Canale resta ancora sotto sovranità statunitense).";
       }
@@ -1953,6 +1956,7 @@ export const USA_PROVINCES_META: Record<string, USAProvinceInfo> = {
     },
     getHistoricalName: (s: number) => {
       const base = "Panama Canal Zone (Balboa Heights / Quarry Heights — USA)";
+      if (s >= 56) return "Ex Zona del Canale di Panama (Restituita a Panama · 1° Ott 1979)";
       if (s >= 54) return "Zona del Canale di Panama (Amministrazione USA · Trattati Torrijos–Carter 7 Set 1977 · Transizione 1979/1999)";
       if (s >= 7) return base + " (Arsenale della Democrazia)";
       if (s >= 5) return base + " (Two-Ocean Navy & Cash and Carry)";
@@ -1960,10 +1964,11 @@ export const USA_PROVINCES_META: Record<string, USAProvinceInfo> = {
       return base;
     },
     getAdminTitle: (s: number) => {
+      if (s >= 56) return "República de Panamá — Ex Zona del Canale (Sovranità PAN dal 1° Ott 1979)";
       if (s >= 54) return "United States of America — Panama Canal Zone (Pres. Jimmy Carter · Trattati Torrijos–Carter 7 Set 1977)";
       return "United States of America — Panama Canal Zone (Strategic Military Outpost — Gov. Clarence S. Ridley / Glen E. Edgerton)";
     },
-    getSovereign: () => "USA",
+    getSovereign: (s: number = 0) => (s >= 56 ? "PAN" : "USA"),
     getFaction: () => "Alleati",
   },
   PR: {

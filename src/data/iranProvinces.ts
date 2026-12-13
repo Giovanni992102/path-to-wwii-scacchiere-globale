@@ -553,6 +553,32 @@ const IRAN_UK_SOUTH_ZONE = new Set([
 ]);
 
 function resolveIranMetaAtStep(meta: IranProvinceInfo, s: number): ResolvedTerritory {
+  if (s >= 56) {
+    const isTehran = meta.id === 'IRN_TEH';
+    const isKurdish = meta.id === 'IRN_KRD' || meta.id === 'IRN_KOR' || meta.id === 'IRN_WAZ';
+    const isKhuzestan = meta.id === 'IRN_KHZ' || meta.id === 'IRN_KHU';
+    const statusLabel = isTehran
+      ? `Tehran — Repubblica Islamica dell'Iran (Rivoluzione Feb · Crisi Ostaggi Ambasciata USA 4 Nov 1979)`
+      : isKurdish
+      ? `${meta.name} — Repubblica Islamica dell'Iran (Insurrezione Autonomista Curda / PDKI 1979)`
+      : isKhuzestan
+      ? `${meta.name} — Repubblica Islamica dell'Iran (Agitazioni & Frontiera Pacifica pre-Set 1980)`
+      : `${meta.historicalName} (Repubblica Islamica dell'Iran — 1° Apr 1979 · IRN_1979)`;
+    const note1979 = isTehran
+      ? `1° Febbraio / 1° Aprile / 4 Novembre – 31 Dicembre 1979 (Tehran — Repubblica Islamica dell'Iran): caduta la monarchia dell'ultimo Scià (partenza 16 gen, rientro Khomeini 1° feb, crollo 11 feb), il 1° aprile 1979 è proclamata la Repubblica Islamica sotto la Guida Suprema Ayatollah Ruhollah Khomeini. Il 4 novembre 1979 studenti islamici assaltano l'Ambasciata USA dando inizio alla Crisi degli Ostaggi; in uso il tricolore provvisorio senza stemma imperiale (IRN_1979, pre-emblema lug 1980).`
+      : isKurdish
+      ? `1979 (${meta.name} — Kurdistan Iraniano): dopo la Rivoluzione Islamica divampa la ribellione autonomista curda del PDKI e di Komala contro i Pasdaran e l'esercito di Teheran lungo la frontiera occidentale (${meta.name}; bandiera transitoria IRN_1979).`
+      : isKhuzestan
+      ? `1979 (${meta.name} — Khuzestan): tensioni autonomiste arabe e rafforzamento dei Pasdaran nei centri petroliferi di Abadan e Ahvaz, pur restando formalmente in vigore la pace con l'Iraq lungo lo Shatt al-Arab al 31 dicembre 1979 (la guerra Iraq–Iran scoppierà solo il 22 settembre 1980; bandiera transitoria IRN_1979).`
+      : `16 Gennaio – 1° Aprile – 31 Dicembre 1979 (${meta.name} — Repubblica Islamica dell'Iran): crollato il regime imperiale Pahlavi (11 feb), il referendum del 30–31 marzo sancisce dal 1° aprile la nascita della Repubblica Islamica dell'Iran (Ayatollah Khomeini Guida Suprema); uscita dalla CENTO, rottura con USA (4 nov) e bandiera verde-bianco-rossa di transizione senza stemma IRN_1979.`;
+    return makeResult(
+      'IRN',
+      statusLabel,
+      note1979,
+      'Neutrale',
+      `Jomhuri-ye Eslami-ye Iran — Ayatollah Ruhollah Khomeini (Dal 1° Apr 1979 · Neutrale · IRN_1979)`
+    );
+  }
   if (s >= 55) {
     const isTehran = meta.id === 'IRN_TEH';
     const isHotspot =

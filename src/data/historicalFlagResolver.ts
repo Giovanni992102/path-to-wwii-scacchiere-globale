@@ -93,6 +93,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   53: '1976-12-31', // DIC 1976: Indipendenza Seychelles (`SYC_1976` 29 giu, +Aldabra/Farquhar/Desroches dal BIOT); Proclamazione RASD / Fronte Polisario (`RASD_1976` 27 feb, ritiro spagnolo 26 feb, Convenzione Rabat 14 apr MAR 2/3 & MRT 1/3); Riunificazione Formale Vietnam (`VIE_1955` 2 lug, fine `SVN_1975`, Città di Ho Chi Minh, rimosso 17° parallelo); Kampuchea Democratica (5 gen, `CAM_1975`); Annessione Timor Timur (`IDN` 17 lug vs `TLS_1975` FRETILIN); Angola 100% MPLA (`AGO_1975`, ritiro SAF 27 mar, guerriglia UNITA); Nigeria 19 Stati (3 feb); Libano Intervento Siriano FAD (giu-ott, arresto Linea Rossa Litani); Trinidad e Tobago Repubblica (1° ago); Impero Centrafricano Bokassa I (4 dic); Transkei non riconosciuto (26 ott, `SAF`) & Soweto (16 giu); Cina fine Rivoluzione Culturale (+Zhou 8 gen, +Mao 9 set, Hua Guofeng, arresto Banda dei Quattro 6 ott); Golpe Argentina Videla (24 mar) & Thailandia (6 ott); Anti-1977 guardrails (Gerald Ford ancora Pres. USA fino 20 gen 1977, Gibuti ancora FRA fino 27 giu 1977, Tafari Benti ETH & no Ogaden, Bhutto PAK, `SYC_1976` pre-golpe giu 1977, Libia `LBY_1972` prima bandiera verde nov 1977)
   54: '1977-12-31', // DIC 1977: Indipendenza Gibuti (`DJI_1977` 27 giu, Pres. Hassan Gouled Aptidon); Guerra dell'Ogaden (13 lug, caduta Gode & Jijiga 12-14 set -> 90% Ogaden/Bale alla Somalia, assedio Harar/Dire Dawa ETH); Eritrea (`ERI_EPLF`, `EPLF_1977`: Nakfa & Keren -> 85-90% EPLF/ELF vs enclavi assediate Asmara/Massaua & Assab ETH); Mengistu Pres. Derg & Terrore Rosso (3 feb); Libia Gran Jamahiriya (2 mar) & bandiera verde (`LBY_1977` nov); Seychelles golpe socialista René (5 giu) & bandiera ondulata (`SYC_1977` 29 giu); Spagna stemma transitorio (`SPA_1977` 21 gen) & elezioni Suárez (15 giu); Pakistan golpe Zia-ul-Haq (5 lug); India fine Emergenza & PM Desai (24 mar); USA Pres. Carter (20 gen) & Trattati Torrijos-Carter (7 set, Zona Canale ancora USA); Incoronazione Bokassa I (`CAF` 4 dic); Costituzione URSS Brežnev (7 ott); Shaba I respinta in Zaire (mag); Scontri Cambogia-Vietnam & rottura 31 dic (`CAM`); Sadat a Gerusalemme (19-21 nov, pre-Camp David 1978); Bophuthatswana non riconosciuto (`SAF` 6 dic); Anti-1978 guardrails (no controffensiva Ogaden/Eritrea 1978, no Op. Litani / UNIFIL mar 1978, no Camp David set 1978, no Rivoluzione Saur AFG apr 1978, no invasione totale Cambogia dic 1978, no Salomone/Tuvalu/Dominica, Papa Paolo VI ancora vivo)
   55: '1978-12-31', // DIC 1978: 3 Nuovi Stati Indipendenti (Isole Salomone `SLB_1978` 7 lug, Tuvalu `TVL_1978` 1 ott, Dominica `DMA_1978` 3 nov); Rivoluzione di Saur Afghanistan & bandiera rossa Khalq (`AFG_1978` 19 ott); Comore golpe Denard & bandiera verde (`COM_1978` 1 ott); Grecia Legge 851 ripristina 9 strisce (`GRE_1978` 22 dic); Vittoria etiope-cubana nell'Ogaden (Jijiga 5 mar, ritiro Somalia 15 mar) & controffensiva Eritrea (Asmara/Massaua/Keren riprese -> EPLF arroccato su `HIST_XX_ERITREA_NAKFA_SAHEL`); Invasione Vietnam della Cambogia (25-31 dic: Kratié & province orientali a `VIE`, Phnom Penh ancora `CAM`); Libano Op. Litani, UNIFIL & SLA Fascia di Sicurezza; Accordi di Camp David (17 set, Sinai ancora `ISR`); Shaba II Kolwezi respinta (`ZAI`); Rivoluzione Iraniana & legge marziale; Guerra civile FSLN Nicaragua; Pertini Italia, Papa Giovanni Paolo II (16 ott), Deng Xiaoping III Plenum (dic), Costituzione Spagnola (29 dic); Anti-1979 guardrails (no caduta Phnom Penh 7 gen 1979, no partenza Scià 16 gen / Khomeini / Rep. Islamica, no Switch USA->RPC 1 gen 1979, no Guerra Sino-Vietnamita feb 1979, no Pace Egitto-Israele mar 1979, no caduta Idi Amin apr 1979, no vittoria FSLN lug 1979, no invasione URSS AFG dic 1979, no indipendenza Saint Lucia/Kiribati/Saint Vincent, no Thatcher/Saddam Pres.)
+  56: '1979-12-31', // DIC 1979: 3 Nuovi Stati Indipendenti (Saint Lucia `LCA_1979` 22 feb, Kiribati `KIR_1979` 12 lug + Trattato Tarawa 20 set, Saint Vincent e Grenadine `VCT_1979` 27 ott con foglia breadfruit pre-1985); Rivoluzione Islamica Iran (16 gen fuga Scià, 1° feb Khomeini, 1° apr Rep. Islamica, 4 nov Ostaggi Teheran, tricolore `IRN_1979` senza emblema lug 1980, insurrezione curda); Invasione URSS Afghanistan (24-27 dic · Storm-333 · Babrak Karmal · ancora rossa `AFG_1978` pre-apr 1980); Caduta Phnom Penh (7 gen · RPK `CAM_1979` 5 torri vs Khmer Rossi `CAM_DK` 3 torri a Pailin/Oddar Meanchey) & Guerra Sino-Vietnamita (17 feb-16 mar); Pace Egitto-Israele (26 mar · sospesa Lega Araba -> Tunisi) & ritiro israeliano Sinai fino El Arish-Ras Muhammad (`EGSIN`/`EGJS` `EGY` vs `EGSIN_EAST`/`EGJS_EAST` `ISR` Sharm el-Sheikh pre-apr 1982); Ritiro Mauritania (5 ago) & annessione Marocco Dakhla (`MAR` vs `RASD`); Accordi Lancaster House (12-21 dic · Lord Soames `UK` Union Jack su Rhodesia pre-Zimbabwe apr 1980); Soppressione Zona Canale Panama (1° ott -> `PAN`); Sandinisti Nicaragua (19 lug `NIC`); Caduta Idi Amin Uganda (11 apr `UGA`); Op. Barracuda CAR (`CAF` `CAF_1958`); Golpe Obiang GNQ (3 ago -> `GNQ_1968`/`GNQ_1979`); Golpe Grenada Bishop (`GRD`), Ghana Rawlings/Limann (`GHA`), Corea Sud Park/Chun 12.12 (`KOR`), El Salvador (`SLV`), Saddam Hussein Iraq (`IRQ`), Margaret Thatcher UK (`UK`), Grande Moschea Mecca (`SAU`), Switch USA->RPC (`USA`/`CCP_CHI`), Venda fittizio (`SAF`); Anti-1980 guardrails (no Zimbabwe 18 apr 1980, no Guerra Iran-Iraq 22 set 1980, no emblema IRN lug 1980, no tricolore AFG apr 1980, no Solidarność/Vanuatu/Reagan, Tito vivo)
 };
 
 /**
@@ -1008,7 +1009,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     common_name: "Stato Imperiale dell'Iran (1964–1979)",
     historical_name: "Keshvar-e Shāhanshāhi-ye Irān (Standardizzazione Pahlavi 4:7, 1964–1979)",
     valid_from: '1964-08-02',
-    valid_to: '1979-02-11',
+    valid_to: '1979-02-10',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'State_flag_of_Iran_(1964–1980).svg',
@@ -7656,9 +7657,9 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     entity_id: 'CAM_1975',
     match_codes: ['CAM', 'KHM', 'KH', 'CAMBODIA', 'KAMPUCHEA', 'KHMER_ROUGE', 'CAM_1975'],
     common_name: 'Kampuchea — Regime dei Khmer Rossi',
-    historical_name: 'Kampuchea (Khmer Rossi / Angkar · 17 Aprile 1975 – 7 Gennaio 1979)',
+    historical_name: 'Kampuchea (Khmer Rossi / Angkar · 17 Aprile 1975 – 6 Gennaio 1979)',
     valid_from: '1975-04-17',
-    valid_to: '1979-01-07',
+    valid_to: '1979-01-06',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Democratic_Kampuchea.svg',
@@ -7878,6 +7879,112 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: "Con la Legge n. 851 del 22 dicembre 1978 la Terza Repubblica Ellenica ripristina in via esclusiva la tradizionale bandiera azzurro-chiara (proporzioni 2:3) a nove strisce bianco-azzurre con croce greca bianca nel cantone, abolendo definitivamente l'insegna della giunta.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/gr.html',
+  },
+  // ── 1979: NUOVI STATI SOVRANI & AGGIORNAMENTI ARALDICI ──────────────────────────────────────
+  {
+    entity_id: 'LCA_1979',
+    match_codes: ['LCA', 'LC', 'SAINT_LUCIA', 'SANTA_LUCIA', 'LCA_1979'],
+    common_name: 'Saint Lucia (1979–2002)',
+    historical_name: 'Saint Lucia — Bandiera Azzurro Ceruleo (Indipendenza 22 Febbraio 1979 – 2002)',
+    valid_from: '1979-02-22',
+    valid_to: '2002-02-21',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Saint_Lucia_(1979–2002).svg',
+    wikidata_item_id: 'Q165827',
+    license: 'Public Domain',
+    historical_rationale: "Adottata all'indipendenza dal Regno Unito (22 febbraio 1979): campo azzurro ceruleo (#66CCFF) con triangolo isoscele nero bordato di bianco e ampio triangolo equilatero giallo oro.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/lc-1979.html',
+  },
+  {
+    entity_id: 'KIR_1979',
+    match_codes: ['KIR', 'KI', 'KIRIBATI', 'REPUBLIC_OF_KIRIBATI', 'KIR_1979'],
+    common_name: 'Repubblica di Kiribati (1979+)',
+    historical_name: 'Republic of Kiribati — Bandiera Nazionale Sovrana (Indipendenza 12 Luglio 1979+)',
+    valid_from: '1979-07-12',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Kiribati.svg',
+    wikidata_item_id: 'Q102975',
+    license: 'Public Domain',
+    historical_rationale: "Adottata all'indipendenza dal Regno Unito (12 luglio 1979): metà superiore rossa con fregata dorata in volo su sole nascente d'oro a 17 raggi e sei onde alternate bianche e blu.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ki.html',
+  },
+  {
+    entity_id: 'VCT_1979',
+    match_codes: ['VCT', 'VC', 'SAINT_VINCENT', 'SAINT_VINCENT_AND_THE_GRENADINES', 'VCT_1979'],
+    common_name: 'Saint Vincent e Grenadine (1979–1985)',
+    historical_name: 'Saint Vincent and the Grenadines — Bandiera Originale con Foglia Breadfruit (27 Ott 1979 – 1985)',
+    valid_from: '1979-10-27',
+    valid_to: '1985-10-20',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Saint_Vincent_and_the_Grenadines_(1979-1985).svg',
+    wikidata_item_id: 'Q165823',
+    license: 'Public Domain',
+    historical_rationale: "Versione originale dell'indipendenza (27 ottobre 1979 – 20 ottobre 1985): tricolore blu-giallo-verde separato da sottili filetti verticali bianchi con stemma nazionale su grande foglia di albero del pane (pre-bandiera a tre diamanti del 1985).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/vc1979.html',
+  },
+  {
+    entity_id: 'CAM_1979',
+    match_codes: ['CAM', 'KHM', 'KH', 'CAMBODIA', 'KAMPUCHEA', 'CAM_1979'],
+    common_name: 'Repubblica Popolare di Kampuchea (1979–1989)',
+    historical_name: "People's Republic of Kampuchea — Angkor Wat a 5 Torri (7 Gen 1979 – 30 Apr 1989)",
+    valid_from: '1979-01-07',
+    valid_to: '1989-04-30',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: "Flag_of_the_People's_Republic_of_Kampuchea.svg",
+    wikidata_item_id: 'Q628955',
+    license: 'Public Domain',
+    historical_rationale: "Adottata dopo la caduta di Phnom Penh (7 gennaio 1979) dalla Repubblica Popolare di Kampuchea filo-vietnamita: campo rosso con sagoma dorata di Angkor Wat a cinque torri (distinta dalla bandiera a tre torri della deposta Kampuchea Democratica).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/kh-prk.html',
+  },
+  {
+    entity_id: 'CAM_DK_1975',
+    match_codes: ['CAM_DK', 'DEMOCRATIC_KAMPUCHEA', 'CAM_DK_1975'],
+    common_name: 'Kampuchea Democratica — Sacche Khmer Rossi (1975–1993)',
+    historical_name: 'Kampuchea Democratica / Khmer Rossi — Angkor Wat a 3 Torri (17 Apr 1975 – 24 Set 1993)',
+    valid_from: '1975-04-17',
+    valid_to: '1993-09-24',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Democratic_Kampuchea.svg',
+    wikidata_item_id: 'Q236194',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera rossa con Angkor Wat a tre torri mantenuta dalle sacche di guerriglia della Kampuchea Democratica (Khmer Rossi) lungo la frontiera thailandese (seggio ONU conservato al 31 dicembre 1979).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/kh-dk.html',
+  },
+  {
+    entity_id: 'IRN_1979',
+    match_codes: ['IRN', 'IR', 'IRAN', 'ISLAMIC_REPUBLIC_OF_IRAN', 'IRN_1979'],
+    common_name: 'Repubblica Islamica dell’Iran (Transitoria 1979–1980)',
+    historical_name: 'Iran — Tricolore Civile/Transitorio Senza Corona né Emblema 1980 (11 Feb 1979 – 28 Lug 1980)',
+    valid_from: '1979-02-11',
+    valid_to: '1980-07-28',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Civil_flag_of_Iran_(1964–1980).svg',
+    wikidata_item_id: 'Q165656',
+    license: 'Public Domain',
+    historical_rationale: "Al 31 dicembre 1979 la Repubblica Islamica dell'Iran non ha ancora adottato l'emblema rosso di Allah né le 22 scritte Allahu Akbar (approvati il 29 luglio 1980): viene esposto il tricolore verde-bianco-rosso privo del Leone e Sole imperiale.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ir-1979.html',
+  },
+  {
+    entity_id: 'GNQ_1979',
+    match_codes: ['GNQ', 'GQ', 'EQUATORIAL_GUINEA', 'GUINEA_EQUATORIALE', 'GNQ_1979'],
+    common_name: 'Repubblica della Guinea Equatoriale (1979+)',
+    historical_name: 'República de Guinea Ecuatorial — Stemma 1968 Ripristinato (21 Agosto 1979+)',
+    valid_from: '1979-08-21',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Equatorial_Guinea.svg',
+    wikidata_item_id: 'Q983',
+    license: 'Public Domain',
+    historical_rationale: "Il 21 agosto 1979, dopo la deposizione di Macías Nguema (3 ago), il nuovo regime di Teodoro Obiang Nguema abolisce lo stemma con il gallo PUNT (GNQ_1973) e ripristina lo stemma originale del 1968 con l'albero del cotone e sei stelle.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gq.html',
   },
 ];
 
@@ -9743,6 +9850,37 @@ export function validateFlagAgainstAnachronism(
   }
   if (metadata.entity_id === 'GRE_1970' && targetDate >= '1978-12-22') {
     return { isValid: false, reason: 'Greece 1970 dark-blue ensign was replaced on December 22, 1978 by Law 851 (GRE_1978)' };
+  }
+  // Guardrail 50: Transizioni Vessillologiche & Anti-Anacronismi 1979/1980 (LCA_1979, KIR_1979, VCT_1979, CAM_1979, IRN_1979, GNQ_1979)
+  if (metadata.entity_id === 'LCA_1979' && (targetDate < '1979-02-22' || targetDate >= '2002-02-22')) {
+    return { isValid: false, reason: 'Saint Lucia cerulean independence flag (1979–2002) applies only from February 22, 1979' };
+  }
+  if (metadata.entity_id === 'KIR_1979' && targetDate < '1979-07-12') {
+    return { isValid: false, reason: 'Kiribati sovereign flag applies only from independence on July 12, 1979' };
+  }
+  if (metadata.entity_id === 'VCT_1979' && (targetDate < '1979-10-27' || targetDate >= '1985-10-21')) {
+    return { isValid: false, reason: 'Saint Vincent 1979–1985 breadfruit-leaf flag applies strictly Oct 27, 1979 – Oct 20, 1985' };
+  }
+  if (metadata.entity_id === 'CAM_1979' && (targetDate < '1979-01-07' || targetDate >= '1989-05-01')) {
+    return { isValid: false, reason: "People's Republic of Kampuchea 5-tower Angkor Wat flag applies strictly Jan 7, 1979 – Apr 30, 1989" };
+  }
+  if (metadata.entity_id === 'IRN_1979' && (targetDate < '1979-02-11' || targetDate >= '1980-07-29')) {
+    return { isValid: false, reason: 'Iran 1979–1980 transitional tricolor without imperial emblem or July 1980 Allah emblem applies strictly Feb 11, 1979 – Jul 28, 1980' };
+  }
+  if (metadata.entity_id === 'GNQ_1979' && targetDate < '1979-08-21') {
+    return { isValid: false, reason: 'Equatorial Guinea restored 1968 coat-of-arms flag applies from August 21, 1979 post-Nguema coup' };
+  }
+  if (metadata.entity_id === 'IRN_1964' && targetDate >= '1979-02-11') {
+    return { isValid: false, reason: 'Imperial Iran Lion & Sun flag (IRN_1964) fell on February 11, 1979' };
+  }
+  if (metadata.entity_id === 'GNQ_1973' && targetDate >= '1979-08-21') {
+    return { isValid: false, reason: 'Macías Nguema PUNT emblem flag (GNQ_1973) was abolished on August 21, 1979' };
+  }
+  if (metadata.entity_id === 'RHO_1968' && targetDate >= '1979-12-12') {
+    return { isValid: false, reason: 'Rhodesia UDI green-white-green flag ended upon Lancaster House British direct rule (Dec 12, 1979)' };
+  }
+  if ((metadata.entity_id === 'IRN_1980' || metadata.entity_id === 'AFG_1980' || metadata.entity_id === 'ZWE_1980') && targetDate <= '1979-12-31') {
+    return { isValid: false, reason: '1980 flags (Islamic Republic Iran emblem Jul 1980, AFG tricolor Apr 1980, Zimbabwe Apr 1980) are anachronistic at Dec 31, 1979' };
   }
 
   return { isValid: true };

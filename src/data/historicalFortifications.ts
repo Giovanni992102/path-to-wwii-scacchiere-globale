@@ -3965,7 +3965,90 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Marjeyoun / Fascia SLA & HQ UNIFIL Naqoura (1978)', coords: [35.59, 33.36], desc: 'Asse tra la zona di interposizione UNIFIL e il settore meridionale controllato dalla milizia SLA di Saad Haddad.' },
     ],
-    activeSteps: [55],
+    activeSteps: [55, 56],
+  },
+  // ══ DIC 1979 (Step 56) ══
+  {
+    id: 'sinai_interim_line_el_arish_ras_muhammad_1979',
+    name: 'Linea di Ritiro Fase I del Sinai: El Arish – Ras Muhammad (Trattato di Pace 1979)',
+    nation: 'Egitto (`EGY` · 2/3 Ovest & Centro Evacuati Mag–Nov 1979) vs. Israele (`ISR` · 1/3 Est Oltre la Linea)',
+    builder: 'Trattato di Pace Egiziano-Israeliano (26 Mar 1979) — Evacuazioni di El Arish (25 Mag) & Monte Sinai (19 Nov)',
+    description:
+      'In attuazione delle fasi iniziali del Trattato di Pace del 26 marzo 1979, l’IDF arretra dal Sinai occidentale e centrale fino alla linea obliqua El Arish – Ras Muhammad lasciando all’Egitto `EGSIN` e `EGJS` mentre mantiene il settore orientale `EGSIN_EAST` / `EGJS_EAST` (Yamit, Dahab, Sharm el-Sheikh) fino all’aprile 1982.',
+    type: 'field',
+    color: '#22c55e',
+    coordinates: [
+      [33.85, 31.14], // El Arish (Costa Mediterranea)
+      [33.99, 29.85], // Altopiano centrale del Sinai
+      [34.13, 28.75], // Settore orientale Santa Caterina–Dahab
+      [34.25, 27.74], // Ras Muhammad (Estremo Sud Sinai)
+    ],
+    keyForts: [
+      { name: 'El Arish (Restituita a `EGY` · 25 Mag 1979)', coords: [33.80, 31.13], desc: 'Capoluogo nord-sinaitico consegnato all’amministrazione egiziana nella prima tappa di ritiro IDF.' },
+      { name: 'Santa Caterina / Monte Sinai (`EGY` · 19 Nov 1979)', coords: [33.97, 28.56], desc: 'Evacuata con sei mesi di anticipo da Israele per la storica visita di Anwar Sadat.' },
+      { name: 'Yamit / Settore Orientale `EGSIN_EAST` (`ISR`)', coords: [34.16, 31.26], desc: 'Insediamento israeliano nel terzo orientale del Sinai presidiato dall’IDF fino all’apr 1982.' },
+    ],
+    activeSteps: [56],
+  },
+  {
+    id: 'cambodia_thai_border_khmer_rouge_pockets_1979',
+    name: 'Frontiera Cambogiano-Thailandese: Sacche Khmer Rossi a Pailin (`KH24`) & Oddar Meanchey (`KH22`)',
+    nation: 'Repubblica Popolare di Kampuchea (`CAM` + `VIE`) vs. Sacche Kampuchea Democratica (`CAM_DK` · Seggio ONU)',
+    builder: 'Offensiva RPK/PAVN della Stagione Secca (1979) & Basi di Confine Khmer Rossi nei Monti Cardamomi / Dangrek',
+    description:
+      'Dopo la presa di Phnom Penh (7 gennaio 1979), l’esercito vietnamita consolida la Repubblica Popolare di Kampuchea (`CAM`), mentre i resti dei Khmer Rossi (`CAM_DK`, bandiera `CAM_1975`) resistono nelle enclavi montuose lungo il confine thailandese di Pailin (`KH24`) e Oddar Meanchey (`KH22`).',
+    type: 'field',
+    color: '#ef4444',
+    coordinates: [
+      [102.60, 12.85], // Pailin / Monti Cardamomi (KH24)
+      [102.50, 13.70], // Phnom Malai / Poipet sud
+      [103.52, 14.17], // Settore Monti Dangrek / Oddar Meanchey (KH22)
+    ],
+    keyForts: [
+      { name: 'Pailin (`KH24` — Roccaforte `CAM_DK`)', coords: [102.61, 12.85], desc: 'Caposaldo dei Khmer Rossi nei Cardamomi al confine con la Thailandia.' },
+    ],
+    activeSteps: [56],
+  },
+  {
+    id: 'afghanistan_soviet_intervention_corridors_dec1979',
+    name: 'Assi di Intervento Sovietico in Afghanistan: Corridoio Termez–Salang–Kabul & Bagram',
+    nation: 'Unione Sovietica (`SOV` · 40ª Armata & VDV) a sostegno della R.D. dell’Afghanistan (`AFG` · Babrak Karmal)',
+    builder: 'Ponte Aereo su Bagram/Kabul (24–27 Dic 1979) · Passaggio Amu Darya (Termez) & Operazione Storm-333',
+    description:
+      'Tra il 24 e il 27 dicembre 1979 la 103ª Divisione Aviotrasportata sbarca a Kabul e Bagram mentre la 108ª Divisione Motorizzata e la 5ª della Guardia attraversano l’Amu Darya da Termez e Kushka lungo il Tunnel del Salang e la direttrice di Herat.',
+    type: 'field',
+    color: '#dc2626',
+    coordinates: [
+      [67.42, 37.22], // Ponte Termez / Amu Darya
+      [69.04, 35.31], // Tunnel del Salang (Hindu Kush)
+      [69.26, 34.95], // Base Aerea di Bagram
+      [69.12, 34.45], // Palazzo Tajbeg / Kabul (Op. Storm-333)
+    ],
+    keyForts: [
+      { name: 'Palazzo Tajbeg / Kabul (Op. Storm-333 · 27 Dic 1979)', coords: [69.12, 34.45], desc: 'Residenza assaltata dagli Spetsnaz KGB il 27 dic 1979 con l’uccisione di Hafizullah Amin.' },
+    ],
+    activeSteps: [56],
+  },
+  {
+    id: 'sino_vietnamese_northern_border_line_1979',
+    name: 'Frontiera Settentrionale Sino-Vietnamita: Lào Cai – Cao Bằng – Lạng Sơn (Post-Guerra Feb–Mar 1979)',
+    nation: 'Repubblica Socialista del Vietnam (`VIE`) — Massima Allerta Difensiva Confine Settentrionale vs. `CCP_CHI`',
+    builder: 'Linea Fortificata Montuosa del Tonchino Settentrionale (`VN01`–`VN04`, `VN09`, `VN13`) Post-Ritiro EPL 16 Mar 1979',
+    description:
+      'Teatro dei duri scontri della Guerra Sino-Vietnamita (17 febbraio – 16 marzo 1979) a Lạng Sơn (`VN09`), Cao Bằng (`VN04`), Hà Giang (`VN03`) e Lào Cai (`VN02`): dopo il ritiro cinese di marzo, il confine internazionale resta integralmente immutato sotto sorveglianza militare permanente di Hanoi.',
+    type: 'heavy',
+    color: '#b91c1c',
+    coordinates: [
+      [103.97, 22.48], // Lào Cai (VN02)
+      [104.98, 22.82], // Hà Giang (VN03)
+      [106.26, 22.66], // Cao Bằng (VN04)
+      [106.76, 21.85], // Lạng Sơn (VN09)
+      [107.97, 21.52], // Móng Cái / Quảng Ninh (VN13)
+    ],
+    keyForts: [
+      { name: 'Lạng Sơn (`VN09` — Porta Sud Sino-Vietnamita)', coords: [106.76, 21.85], desc: 'Fulcro delle battaglie del marzo 1979 al termine delle quali l’EPL si ritira oltre il Passo dell’Amicizia.' },
+    ],
+    activeSteps: [56],
   },
 ];
 

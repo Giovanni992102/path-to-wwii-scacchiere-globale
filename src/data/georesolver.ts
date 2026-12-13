@@ -690,6 +690,97 @@ export function makeResult(
   return { o, name, note, fac, adminEntity };
 }
 
+function resRhodesia1979(): ResolvedTerritory {
+  return makeResult(
+    'UK',
+    'Rhodesia Meridionale — Governo Diretto Britannico Transitorio (Accordi di Lancaster House · 12–21 Dic 1979)',
+    "1° Giugno / 12–28 Dicembre 1979 (Rhodesia Meridionale — Accordi di Lancaster House): dopo l'effimero governo interno non riconosciuto di «Zimbabwe Rhodesia» (giugno–dicembre, PM Abel Muzorewa), gli Accordi di Lancaster House firmati a Londra il 21 dicembre 1979 pongono fine alla secessione UDI del 1965: dal 12 dicembre il Governatore britannico Lord Soames riassume l'amministrazione diretta del Regno Unito (bandiera UK_UNION_JACK, cessate il fuoco dal 28 dicembre in vista delle elezioni e dell'indipendenza dello Zimbabwe del 18 aprile 1980).",
+    'Alleati',
+    'Colony of Southern Rhodesia — Governatore Britannico Lord Soames (Lancaster House · Dic 1979 · Pre-Zimbabwe Apr 1980)'
+  );
+}
+
+function resUganda1979(): ResolvedTerritory {
+  return makeResult(
+    'UGA',
+    "Repubblica dell'Uganda (Caduta di Idi Amin 11 Apr 1979 · Pres. Godfrey Binaisa · UNLA / Tanzania)",
+    "11 Aprile / Giugno – 31 Dicembre 1979 (Repubblica dell'Uganda — Post-Idi Amin): dopo l'invasione ugandese del Kagera (ott 1978), le forze della Tanzania e gli esuli ugandesi dell'UNLA conquistano Kampala l'11 aprile 1979 costringendo all'esilio Idi Amin Dada; al governo provvisorio di Yusuf Lule succede a giugno 1979 il Presidente Godfrey Binaisa con presidio militare tanzaniano.",
+    'Neutrale',
+    'Republic of Uganda — Pres. Godfrey Binaisa (Kampala · Caduta Idi Amin 11 Apr 1979)'
+  );
+}
+
+function resKiribati1979(): ResolvedTerritory {
+  return makeResult(
+    'KIR',
+    'Repubblica di Kiribati (Indipendenza Sovrana — 12 Luglio 1979 · Tarawa Sud · KIR_1979)',
+    "12 Luglio – 20 Settembre / 31 Dicembre 1979 (Repubblica di Kiribati): cessa la colonia britannica delle Isole Gilbert e nasce la repubblica sovrana di Kiribati nel Commonwealth sotto il Presidente Ieremia Tabai (capitale Tarawa Sud · bandiera KIR_1979 con fregata dorata). Il 20 settembre 1979 gli Stati Uniti firmano il Trattato di Tarawa rinunciando alle rivendicazioni storiche sulle isole della Fenice e della Linea (non membro ONU fino al 1999).",
+    'Neutrale',
+    'Republic of Kiribati — Pres. Ieremia Tabai (Tarawa Sud · Indipendenza 12 Lug 1979 · Trattato di Tarawa 20 Set · KIR_1979)'
+  );
+}
+
+function resEqGuinea1979(): ResolvedTerritory {
+  return makeResult(
+    'GNQ',
+    'Repubblica della Guinea Equatoriale (Golpe di Teodoro Obiang 3 Ago 1979 · Bandiera GNQ_1968/1979 Restaurata)',
+    "3–21 Agosto / 29 Settembre – 31 Dicembre 1979 (Repubblica della Guinea Equatoriale): il 3 agosto 1979 il ten. col. Teodoro Obiang Nguema Mbasogo rovescia lo zio dittatore Francisco Macías Nguema (processato e giustiziato il 29 settembre); il 21 agosto viene abolito l'emblema del PUNT e ripristinata la bandiera costituzionale del 1968 (GNQ_1979 / GNQ_1968).",
+    'Neutrale',
+    'República de Guinea Ecuatorial — Pres. Tte. Cor. Teodoro Obiang Nguema (Malabo · Dal 3 Ago 1979 · GNQ_1979)'
+  );
+}
+
+function resSaudi1979(): ResolvedTerritory {
+  return makeResult(
+    'SAU',
+    "Regno dell'Arabia Saudita — Re Khalid & Assedio della Grande Moschea della Mecca (20 Nov – 4 Dic 1979)",
+    "20 Novembre – 4 Dicembre / 31 Dicembre 1979 (Regno dell'Arabia Saudita — La Mecca & Riad): sotto Re Khalid bin Abd al-Aziz e il Principe ereditario Fahd, dal 20 novembre al 4 dicembre 1979 le forze di sicurezza saudite espugnano la Grande Moschea della Mecca (Masjid al-Haram) occupata dagli insorti armati di Juhayman al-Otaybi.",
+    'Alleati',
+    "Al-Mamlakah al-‘Arabiyyah as-Su‘ūdiyyah — Re Khalid bin Abd al-Aziz (Crisi Grande Moschea Nov–Dic 1979)"
+  );
+}
+
+function resIraq1979(subLabel?: string): ResolvedTerritory {
+  const loc = subLabel || "Repubblica dell'Iraq";
+  return makeResult(
+    'IRQ',
+    `Al-Jumhūriyyah al-‘Irāqiyyah (${loc} — Presidenza Saddam Hussein dal 16 Lug 1979)`,
+    "16 – 22 Luglio / 31 Dicembre 1979 (Repubblica dell'Iraq — Baghdad): il 16 luglio 1979 Ahmed Hassan al-Bakr rassegna le dimissioni e Saddam Hussein assume ufficialmente la Presidenza della Repubblica (seguita il 22 luglio dall'epurazione interna al partito Ba'ath alla sala Al-Khuld). Al 31 dicembre 1979 vige ancora la pace lungo lo Shatt al-Arab con la nuova Repubblica Islamica dell'Iran (la guerra Iraq–Iran inizierà solo il 22 settembre 1980).",
+    'Neutrale',
+    "Al-Jumhūriyyah al-'Irāqiyyah — Pres. Saddam Hussein (Dal 16 Lug 1979 · Baghdad · Pre-Guerra Set 1980)"
+  );
+}
+
+function resGrenada1979(): ResolvedTerritory {
+  return makeResult(
+    'GRD',
+    "Grenada — Governo Rivoluzionario del Popolo (Golpe New Jewel Movement di Maurice Bishop · 13 Mar 1979)",
+    "13 Marzo – 31 Dicembre 1979 (Grenada — Rivoluzione di Maurice Bishop): il movimento marxista New Jewel Movement (NJM) guidato da Maurice Bishop rovescia il primo ministro Eric Gairy il 13 marzo 1979, istituendo il Governo Rivoluzionario del Popolo (PRG) allineato a Cuba e al blocco socialista (mantiene la bandiera nazionale alla noce moscata GRD_1974).",
+    'Comintern',
+    "People's Revolutionary Government of Grenada — PM Maurice Bishop (Saint George's · Golpe 13 Mar 1979 · GRD_1974)"
+  );
+}
+
+function resSaintLucia1979(): ResolvedTerritory {
+  return makeResult(
+    'LCA',
+    "Saint Lucia (Indipendenza Sovrana — 22 Febbraio 1979 · Reame del Commonwealth · Castries)",
+    "22 Febbraio – 31 Dicembre 1979 (Saint Lucia Sovrana): cessa lo status di Stato Associato del Regno Unito e nasce lo Stato sovrano di Saint Lucia come Reame del Commonwealth con capitale Castries, Primo Ministro John Compton, bandiera nazionale originale 1979–2002 (LCA_1979) e ingresso all'ONU il 18 settembre 1979 (152° membro).",
+    'Alleati',
+    'Saint Lucia — Commonwealth Realm · PM John Compton (Castries · Indipendenza 22 Feb 1979 · ONU 18 Set · LCA_1979)'
+  );
+}
+
+function resSaintVincent1979(): ResolvedTerritory {
+  return makeResult(
+    'VCT',
+    'Saint Vincent e Grenadine (Indipendenza Sovrana — 27 Ottobre 1979 · Kingstown · VCT_1979)',
+    "27 Ottobre – 31 Dicembre 1979 (Saint Vincent e Grenadine): cessa lo status di Stato Associato del Regno Unito e nasce lo Stato sovrano di Saint Vincent e Grenadine come Reame del Commonwealth con capitale Kingstown, Primo Ministro Milton Cato e la bandiera originale del 1979–1985 con la foglia dell'albero del pane (VCT_1979 · ingresso ONU nel set 1980).",
+    'Alleati',
+    'Saint Vincent and the Grenadines — Commonwealth Realm · PM Milton Cato (Kingstown · 27 Ott 1979 · VCT_1979)'
+  );
+}
+
 function resolveTangierZone(s: number): ResolvedTerritory {
   if (s >= 38) {
     return makeResult(
@@ -2571,6 +2662,15 @@ export function resolveChinaProvince(
         case 'CHN_MACAU':
           return makeResult('POR', 'Macau Português (Província Ultramarina)', "31 Dicembre 1958: Provincia d'oltremare portoghese sulla costa del Guangdong.", 'Neutrale', 'República Portuguesa — Macau');
         default:
+          if (s >= 56) {
+            return makeResult(
+              'CCP_CHI',
+              `${histName} (100% RPC — Relazioni USA–RPC 1° Gen & Conflitto Sino-Vietnamita Feb–Mar 1979)`,
+              `${histName} · 1° Gennaio / 17 Febbraio – 16 Marzo 1979 (Repubblica Popolare Cinese): il 1° gennaio 1979 gli Stati Uniti stabiliscono piene relazioni diplomatiche con Pechino (dopo la visita di Deng Xiaoping a Washington); tra il 17 febbraio e il 16 marzo 1979 l'EPL conduce la Guerra Sino-Vietnamita nel Vietnam settentrionale ritirandosi poi oltre frontiera senza modifiche territoriali.`,
+              'Comintern',
+              `Repubblica Popolare Cinese — Deng Xiaoping & Hua Guofeng (Relazioni USA 1° Gen · Post-Guerra Sino-Vietnamita 1979)`
+            );
+          }
           if (s >= 55) {
             return makeResult(
               'CCP_CHI',
@@ -5890,6 +5990,9 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     ));
 
   if (isSaudi) {
+    if (s >= 56) {
+      return resSaudi1979();
+    }
     if (s >= 41) {
       return makeResult(
         'SAU',
@@ -6455,6 +6558,9 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       );
     }
     if (isSRhod) {
+      if (s >= 56) {
+        return resRhodesia1979();
+      }
       if (s >= 54) {
         return makeResult(
           'RHO',
@@ -6591,6 +6697,9 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       'Alleati',
       'Kenya Colony and Protectorate — Emergenza Mau Mau (Gov. Sir Evelyn Baring · Gen. Sir George Erskine, 1953)'
     );
+  }
+  if (s >= 56 && nrm_hb.includes('uganda')) {
+    return resUganda1979();
   }
   if (s >= 49 && nrm_hb.includes('uganda')) {
     return makeResult(
@@ -6731,6 +6840,18 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     }
     const top = getExtendedToponym(name, 'UK', nid, c, s);
     return makeResult('UK', top.name, top.note, s >= 4 ? 'Alleati' : 'Neutrale', top.adminTitle || 'British Protectorate');
+  }
+  if (
+    s >= 56 &&
+    (nrm_hb.includes('gold coast') || nrm_hb.includes('ghana'))
+  ) {
+    return makeResult(
+      'GHA',
+      'Terza Repubblica del Ghana (Golpe Jerry Rawlings 4 Giu · Passaggio al Pres. Civile Hilla Limann 24 Set 1979)',
+      "4 Giugno – 24 Settembre / 31 Dicembre 1979 (Ghana — Terza Repubblica): il 4 giugno 1979 il ten. d'aviazione Jerry Rawlings guida il golpe militare dell'AFRC e, indette le elezioni, il 24 settembre 1979 trasferisce il potere al Presidente civile eletto Hilla Limann (GHA_1966).",
+      'Neutrale',
+      'Third Republic of Ghana — Pres. Hilla Limann (Accra · Trasferimento Poteri da Rawlings 24 Set 1979 · GHA_1966)'
+    );
   }
   if (
     s >= 49 &&
@@ -7690,6 +7811,9 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     nrm_hb.includes('equatorial guinea') ||
     (nrm_hb.includes('guinea') && (subj === 'Spain' || subj === 'España'))
   ) {
+    if (s >= 56) {
+      return resEqGuinea1979();
+    }
     if (s >= 45) {
       return makeResult(
         'GNQ',
@@ -7918,6 +8042,9 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     );
   }
   if (nrm_hb.includes('iraq')) {
+    if (s >= 56) {
+      return resIraq1979();
+    }
     if (s >= 55) {
       return makeResult(
         'IRQ',
@@ -8041,6 +8168,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     return makeResult('UK', 'Emirate of Transjordan (Amman)', 'League of Nations Mandate');
   }
   if (nrm_hb.includes('palestine')) {
+    if (s >= 56) {
+      return makeResult(
+        'ISR',
+        'Stato di Israele — Trattato di Pace con l’Egitto (26 Mar 1979) & Ritiro dal Sinai fino a El Arish – Ras Muhammad',
+        "26 Marzo / 25 Maggio – 19 Novembre / 31 Dicembre 1979 (Stato di Israele): il 26 marzo 1979 Begin e Sadat firmano a Washington il Trattato di Pace Egiziano-Israeliano. Entro maggio–novembre l'IDF evacua i due terzi occidentali e centrali del Sinai (El Arish 25 mag, Monte Sinai 19 nov), mantenendo il terzo orientale oltre la linea El Arish – Ras Muhammad (`EGSIN_EAST`, `EGJS_EAST`, incluso Yamit e Sharm el-Sheikh fino all'apr 1982), Gaza, Cisgiordania, Golan e Gerusalemme Est.",
+        'Alleati',
+        'Medinat Yisrael — PM Menachem Begin (Pace con Egitto 26 Mar 1979 · Ritiro Parziale Sinai)'
+      );
+    }
     if (s >= 55) {
       return makeResult(
         'ISR',
@@ -9667,6 +9803,9 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
           'Sultanate of the Maldives — Sultano Muhammad Fareed Didi & PM Ibrahim Nasir (Malé · RAF Gan UK · Indip. 26 Lug 1965)'
         );
       }
+      if (s >= 56 && (nid === 'HIST_XX_GRENADA' || nrm_hb.includes('grenada'))) {
+        return resGrenada1979();
+      }
       if (s >= 51 && (nid === 'HIST_XX_GRENADA' || nrm_hb.includes('grenada'))) {
         return makeResult(
           'GRD',
@@ -9725,6 +9864,16 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
             'Neutrale',
             'Commonwealth of Dominica — PM Patrick John (Roseau · Indipendenza 3 Nov 1978 · DMA_1978)'
           );
+        }
+        if (s >= 56) {
+          const isStLucia56 = nid === 'HIST_XX_SAINT_LUCIA' || nrm_hb.includes('lucia');
+          const isStVincent56 = nid === 'HIST_XX_SAINT_VINCENT_AND_THE_GRENADINES' || nrm_hb.includes('vincent');
+          if (isStLucia56) {
+            return resSaintLucia1979();
+          }
+          if (isStVincent56) {
+            return resSaintVincent1979();
+          }
         }
         if (s >= 44) {
           const isAntigua = nid === 'HIST_XX_ANTIGUA_AND_BARBUDA' || nrm_hb.includes('antigua');
@@ -9796,6 +9945,9 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
           'Asse',
           'Dai Nippon Teikoku — Honkon Senryōchi Sōtokubu'
         );
+      }
+      if (s >= 56 && nrm_hb.includes('gilbert')) {
+        return resKiribati1979();
       }
       if (s >= 13 && nrm_hb.includes('gilbert')) {
         return makeResult(
@@ -13759,9 +13911,14 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     const egTop = getTop('EGY');
     const isCanalZone = cleanId === 'EGIS' || cleanId === 'EGSUZ' || cleanId === 'EGPTS';
     const isWestOil = cleanId === 'EGJS_WEST_OIL';
-    const isSinai = cleanId === 'EGSIN' || cleanId === 'EGJS';
+    const isSinaiEast = cleanId === 'EGSIN_EAST' || cleanId === 'EGJS_EAST';
+    const isSinai = cleanId === 'EGSIN' || cleanId === 'EGJS' || isSinaiEast;
     const egDisplayBase =
-      s >= 19
+      cleanId === 'EGSIN_EAST'
+        ? (s >= 19 ? 'Sinai Settentrionale Orientale (Yamit / Rafah Est)' : 'Sinai Settentrionale Orientale (Frontiera del Sinai)')
+        : cleanId === 'EGJS_EAST'
+        ? (s >= 19 ? 'Sinai Meridionale Orientale (Nuweiba, Dahab & Sharm el-Sheikh)' : 'Sinai Meridionale Orientale (Golfo di Aqaba)')
+        : s >= 19
         ? (egMeta?.nameLatn || p.NAME_LATN || rawName || '')
         : (egMeta?.historicalName || p.HISTORICAL_NAME || rawName || '');
     const cleanEgAdmin = (rawAdmin?: string) =>
@@ -13770,6 +13927,50 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         .replace(/della Capitale Reale del Cairo/i, 'del Cairo')
         .replace(/\/\s*Base Navale della Royal Navy/i, '')
         .replace(/\s*\((?:Zona|Comando)\s+Militare\s+Britannic[ao]\s+del\s+Canale\)/i, ' (Sponda Ovest Canale di Suez)');
+    if (s >= 56) {
+      const isMatrouh = cleanId === 'EGMT' || (egMeta?.nameLatn || rawName).toLowerCase().includes('matruh');
+      if (isSinaiEast) {
+        return makeResult(
+          'ISR',
+          `${egDisplayBase} — Fascia Est Linea El Arish – Ras Muhammad (Occupazione IDF fino all'Apr 1982)`,
+          `${egDisplayBase} · 26 Marzo – 31 Dicembre 1979 (Penisola del Sinai Orientale — Controllo IDF Post-Ritiro Fase I): dopo il Trattato di Pace Egiziano-Israeliano del 26 marzo 1979 e l'evacuazione di El Arish (25 mag) e del Sinai centrale (19 nov), Israele trattiene fino al ritiro finale dell'aprile 1982 il terzo orientale del Sinai a est della linea provvisoria El Arish – Ras Muhammad (insediamenti di Yamit, Nuweiba, Dahab e Sharm el-Sheikh).`,
+          'Alleati',
+          `Territorio Orientale del Sinai — Occupazione IDF oltre Linea El Arish–Ras Muhammad (Pre-Ritiro Apr 1982)`
+        );
+      }
+      if (isSinai || isWestOil) {
+        const isNorthSinai = cleanId === 'EGSIN';
+        return makeResult(
+          'EGY',
+          isWestOil
+            ? `${egDisplayBase || rawName} — Sinai Occidentale Reintegrato (Egitto · Trattato di Pace 1979)`
+            : isNorthSinai
+            ? `${egDisplayBase || rawName} (El Arish — Restituita all'Egitto il 25 Mag 1979 · Pace con Israele)`
+            : `${egDisplayBase || rawName} (Wadi El-Tor & Santa Caterina — Restituiti all'Egitto il 19 Nov 1979)`,
+          isNorthSinai
+            ? "26 Marzo / 25 Maggio – 31 Dicembre 1979 (Sinai Settentrionale — El Arish Restituita a `EGY`): in attuazione della prima fase del Trattato di Pace Egiziano-Israeliano del 26 marzo 1979, Israele evacua la fascia costiera settentrionale fino a El Arish il 25 maggio 1979 trasferendola sotto piena amministrazione dell'Egitto (mentre il settore di Yamit a est resta temporaneamente sotto IDF)."
+            : "26 Marzo / 19 Novembre – 31 Dicembre 1979 (Sinai Centrale & Sud-Occidentale — Restituito a `EGY`): con le evacuazioni israeliane di settembre e del 19 novembre 1979 (Wadi El-Tor e Monte Sinai / Santa Caterina), i due terzi occidentali e centrali del Sinai tornano alla sovranità dell'Egitto mentre Israele trattiene la fascia orientale fino al Golfo di Aqaba e Sharm el-Sheikh fino al 1982.",
+          'Alleati',
+          `Repubblica Araba d'Egitto — Sinai Evacuato Post-Trattato 26 Mar 1979 (EGY_1972)`
+        );
+      }
+      if (isMatrouh) {
+        return makeResult(
+          'EGY',
+          `${egDisplayBase || rawName} (Repubblica Araba d'Egitto — Trattato di Pace 26 Mar 1979 · Confine Libico)`,
+          "26 Marzo – 31 Dicembre 1979 (Matrouh — Egitto): frontiera occidentale egiziana presidiata contro la Jamahiriya libica dopo la firma del Trattato di Pace con Israele (26 mar) e la sospensione dalla Lega Araba (31 mar 1979).",
+          'Alleati',
+          `Repubblica Araba d'Egitto — Matrouh (Pres. Anwar al-Sadat · Alleati · EGY_1972)`
+        );
+      }
+      return makeResult(
+        'EGY',
+        egDisplayBase ? `${egDisplayBase} (Repubblica Araba d'Egitto — Trattato di Pace 26 Mar 1979 · Sospesa Lega Araba)` : `${egTop.name || rawName} (Repubblica Araba d'Egitto · Pace 1979)`,
+        `${egMeta?.nameLatn || rawName} · 26 Marzo – 31 Dicembre 1979 (Repubblica Araba d'Egitto): dopo la firma a Washington del Trattato di Pace con Israele (26 mar) e il recupero di El Arish (25 mag) e Santa Caterina (19 nov), l'Egitto consolida l'allineamento occidentale mentre la Lega Araba ne sospende l'adesione (31 mar) trasferendo la sede a Tunisi.`,
+        'Alleati',
+        `Repubblica Araba d'Egitto — Pres. Anwar al-Sadat (Trattato di Pace 26 Mar 1979 · EGY_1972)`
+      );
+    }
     if (s >= 55) {
       const isMatrouh = cleanId === 'EGMT' || (egMeta?.nameLatn || rawName).toLowerCase().includes('matruh');
       if (isWestOil) {
@@ -20094,6 +20295,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'SLV':
     case '222':
     case 'XSV':
+      if (s >= 56) {
+        return makeResult(
+          'SLV',
+          'Repubblica di El Salvador (Giunta Rivoluzionaria di Governo · Golpe 15 Ott 1979)',
+          "15 Ottobre – 31 Dicembre 1979 (El Salvador — San Salvador): il 15 ottobre 1979 giovani ufficiali rovesciano il generale Carlos Humberto Romero istituendo la Giunta Rivoluzionaria di Governo (JRG, col. Adolfo Arnoldo Majano e Jaime Abdul Gutiérrez) sull'orlo della guerra civile salvadoregna.",
+          'Alleati',
+          'Junta Revolucionaria de Gobierno de El Salvador (Col. Majano & Gutiérrez · 15 Ott 1979)'
+        );
+      }
       if (s >= 46) {
         return makeResult(
           'SLV',
@@ -20142,6 +20352,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'NIC':
     case '558':
     case 'XNI':
+      if (s >= 56) {
+        return makeResult(
+          'NIC',
+          'Repubblica del Nicaragua — Trionfo della Rivoluzione Sandinista (FSLN a Managua · 19 Lug 1979)',
+          "17–19 Luglio – 31 Dicembre 1979 (Nicaragua — Rivoluzione Sandinista): dopo la fuga del dittatore Anastasio Somoza Debayle (17 luglio), il 19 luglio 1979 i guerriglieri del Fronte Sandinista di Liberazione Nazionale (FSLN) entrano vittoriosi a Managua insediando la Giunta di Ricostruzione Nazionale guidata da Daniel Ortega (mantiene la bandiera nazionale tradizionale blu-bianco-blu).",
+          'Neutrale',
+          'República de Nicaragua — Giunta di Ricostruzione Nazionale / FSLN (Daniel Ortega · Dal 19 Lug 1979)'
+        );
+      }
       if (s >= 55) {
         return makeResult(
           'NIC',
@@ -20193,8 +20412,26 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nrm.includes('cristobal') ||
         nrm.includes('quarry');
       if (isCanalZone) {
+        if (s >= 56) {
+          return makeResult(
+            'PAN',
+            'Ex Zona del Canale di Panama — Incorporata da Panama (1° Ott 1979 · Trattati Torrijos–Carter)',
+            "1° Ottobre – 31 Dicembre 1979 (Panama — Soppressione Zona del Canale): in attuazione dei Trattati Torrijos–Carter (1977), dal 1° ottobre 1979 la Zona del Canale di Panama passa sotto piena sovranità civile e territoriale della Repubblica di Panama (gestione congiunta del Canale fino al 1999).",
+            'Alleati',
+            'República de Panamá — Ex Zona del Canale di Panama (1° Ott 1979+)'
+          );
+        }
         const topCanal = getExtendedToponym('Panama Canal Zone', 'USA', nid, c, s);
         return makeResult('USA', topCanal.name || 'Zona del Canale di Panama (USA)', topCanal.note || 'Territorio Strategico USA (Trattato Hay-Bunau-Varilla)', 'Alleati', topCanal.adminTitle);
+      }
+      if (s >= 56) {
+        return makeResult(
+          'PAN',
+          'República de Panamá (Incorporazione Zona del Canale · 1° Ott 1979 · Aristides Royo & Omar Torrijos)',
+          "1° Ottobre – 31 Dicembre 1979 (Repubblica di Panama): con l'entrata in vigore dei Trattati Torrijos–Carter il 1° ottobre 1979, cessa l'enclave giurisdizionale statunitense della Zona del Canale e l'intero territorio è riunificato sotto sovranità della Repubblica di Panama.",
+          'Alleati',
+          'República de Panamá — Pres. Aristides Royo & Gen. Omar Torrijos (Dal 1° Ott 1979)'
+        );
       }
       if (s >= 45) {
         return makeResult(
@@ -20490,6 +20727,9 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'NTZ':
     case '536':
     case 'XNT':
+    if (s >= 56) {
+        return resSaudi1979();
+      }
     if (s >= 52) {
         return makeResult(
           'SAU',
@@ -20645,6 +20885,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'TW':
     case 'TWN':
     case '158': {
+    if (s >= 56) {
+        return makeResult(
+          'CHI',
+          'Taiwan / Repubblica di Cina (Rottura Diplomatica USA 1° Gen · Taiwan Relations Act 10 Apr 1979)',
+          "1° Gennaio / 10 Aprile – 31 Dicembre 1979 (Repubblica di Cina — Taipei): il 1° gennaio 1979 Washington trasferisce il riconoscimento diplomatico formale alla RPC (Pechino), regolando i legami strategici con il Presidente Chiang Ching-kuo attraverso il Taiwan Relations Act (10 aprile); il 10 dicembre esplode a Kaohsiung la protesta democratica pro-diritti.",
+          'Alleati',
+          'Zhōnghuá Mínguó — Pres. Chiang Ching-kuo (Taipei · Taiwan Relations Act 10 Apr 1979)'
+        );
+      }
     if (s >= 52) {
         return makeResult(
           'CHI',
@@ -20817,6 +21066,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       );
     case 'SAF':
     case 'ZA':
+      if (s >= 56) {
+        return makeResult(
+          'SAF',
+          'Repubblica del Sudafrica (PM P.W. Botha · Bantustan Non Riconosciuti Venda 13 Set, Bophuthatswana & Transkei)',
+          "13 Settembre – 31 Dicembre 1979 (Repubblica del Sudafrica — Apartheid · Limpopo/Transvaal & Capo): sotto il Primo Ministro P.W. Botha, il 13 settembre 1979 Pretoria proclama l'«indipendenza» nominale del bantustan del Venda (Limpopo), privo di qualsiasi riconoscimento ONU e mantenuto cartograficamente entro il Sudafrica insieme a Transkei (1976) e Bophuthatswana (1977).",
+          'Neutrale',
+          'Republic of South Africa — PM P.W. Botha (Venda Non Riconosciuto ONU 13 Set 1979 · Apartheid)'
+        );
+      }
       if (s >= 53) {
         return makeResult(
           'SAF',
@@ -20981,6 +21239,9 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'IRQ':
     case '368':
     case 'XIQ':
+    if (s >= 56) {
+        return resIraq1979(rawName || undefined);
+      }
     if (s >= 52) {
         const irqIdUpper = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
         const isKurdistan = irqIdUpper === 'IQDA' || irqIdUpper === 'IQAR' || irqIdUpper === 'IQSU';
@@ -21926,6 +22187,22 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
           }
           return makeResult('TTO', 'Trinidad e Tobago (Indipendenza 31 Agosto 1962 · Port of Spain)', 'Stato sovrano nel Commonwealth (PM Eric Williams).', 'Alleati', 'Trinidad and Tobago (31 Ago 1962)');
         }
+        if (s >= 43 && (nrm.includes('barbados') || nid.startsWith('BB'))) {
+          return makeResult('BRB', 'Barbados (Indipendenza Sovrana — 30 Novembre 1966 · Reame del Commonwealth · Bridgetown)', 'Stato sovrano dal 30 novembre 1966 (PM Errol Barrow · BRB_1966).', 'Alleati', 'Barbados — Commonwealth Realm (30 Nov 1966)');
+        }
+        if (s >= 51 && (nrm.includes('grenada') || nid.startsWith('GD'))) {
+          if (s >= 56) return resGrenada1979();
+          return makeResult('GRD', "Grenada (Indipendenza Sovrana — 7 Febbraio 1974 · Saint George's)", "Stato sovrano dal 7 febbraio 1974 (PM Eric Gairy · GRD_1974).", 'Alleati', 'Grenada — Commonwealth Realm (7 Feb 1974)');
+        }
+        if (s >= 55 && ((nrm.includes('dominica') && !nrm.includes('dominican')) || nid.startsWith('DM'))) {
+          return makeResult('DMA', 'Commonwealth di Dominica (Repubblica Sovrana — 3 Novembre 1978 · Roseau · DMA_1978)', 'Repubblica sovrana dal 3 novembre 1978 (PM Patrick John · DMA_1978).', 'Neutrale', 'Commonwealth of Dominica (3 Nov 1978)');
+        }
+        if (s >= 56 && (nrm.includes('saint lucia') || nrm.includes('st. lucia') || nid.startsWith('LC') || nid === 'HIST_XX_SAINT_LUCIA')) {
+          return resSaintLucia1979();
+        }
+        if (s >= 56 && (nrm.includes('saint vincent') || nrm.includes('st. vincent') || nid.startsWith('VC') || nid === 'HIST_XX_SAINT_VINCENT_AND_THE_GRENADINES')) {
+          return resSaintVincent1979();
+        }
         if (s >= 44 && (nrm.includes('antigua') || nrm.includes('saint kitts') || nrm.includes('st. kitts') || (nrm.includes('dominica') && !nrm.includes('dominican')) || nrm.includes('saint lucia') || nrm.includes('st. lucia') || nrm.includes('grenada') || ['AG', 'DM', 'GD', 'KN', 'LC'].some((k) => nid.startsWith(k)))) {
           return makeResult('UK', `${rawName || 'West Indies'} (Stato Associato delle Indie Occidentali · West Indies Act 1967 · Sovranità Estera UK)`, 'Autogoverno interno dal feb–mar 1967 sotto la Corona britannica (`UK`).', 'Alleati', 'West Indies Associated State (1967 · Sovranità UK)');
         }
@@ -22197,6 +22474,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nrm.includes('san miguel') ||
         nid.startsWith('SV')
       ) {
+        if (s >= 56) {
+          return makeResult(
+            'SLV',
+            'Repubblica di El Salvador (Giunta Rivoluzionaria di Governo · Golpe 15 Ott 1979)',
+            "15 Ottobre – 31 Dicembre 1979 (El Salvador): giunta riformista-militare (JRG) dopo la caduta del gen. Carlos Humberto Romero.",
+            'Alleati',
+            'Junta Revolucionaria de Gobierno de El Salvador (15 Ott 1979)'
+          );
+        }
         return makeResult('SLV', getTop('SLV').name || 'Repubblica di El Salvador', 'Governo del Gen. Maximiliano Hernández Martínez');
       }
 
@@ -22224,6 +22510,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nrm.includes('chinandega') ||
         nid.startsWith('NI')
       ) {
+        if (s >= 56) {
+          return makeResult(
+            'NIC',
+            'Repubblica del Nicaragua — Trionfo Rivoluzione Sandinista (FSLN · 19 Lug 1979)',
+            "19 Luglio – 31 Dicembre 1979 (Nicaragua): dopo la fuga di Somoza (17 lug), il Fronte Sandinista (FSLN) assume il potere a Managua con la Giunta di Ricostruzione Nazionale (Daniel Ortega).",
+            'Neutrale',
+            'República de Nicaragua — Giunta di Ricostruzione Nazionale / FSLN (Dal 19 Lug 1979)'
+          );
+        }
         return makeResult('NIC', getTop('NIC').name || 'Repubblica del Nicaragua', 'Governo del Gen. Anastasio Somoza García');
       }
 
@@ -22541,6 +22836,9 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
           );
         }
         if (isSRhod) {
+          if (s >= 56) {
+            return resRhodesia1979();
+          }
           if (s >= 47) {
             return makeResult(
               'RHO',
@@ -22730,6 +23028,36 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             'Kingdom of Swaziland — Re Sobhuza II & PM Makhosini Dlamini (Mbabane · 6 Set 1968 · SWZ_1968)'
           );
         }
+        if (s >= 56 && nrm.includes('uganda')) {
+          return resUganda1979();
+        }
+        if (s >= 55 && nrm.includes('uganda')) {
+          return makeResult(
+            'UGA',
+            "Repubblica dell'Uganda (Regime Militare Gen. Idi Amin Dada · Guerra con la Tanzania Ott 1978 · Pre-Apr 1979)",
+            "Ottobre – 31 Dicembre 1978 (Uganda — Kampala): nell'ottobre 1978 truppe ugandesi sconfinano nel saliente tanzaniano del Kagera scatenando la guerra con la Tanzania; al 31 dicembre 1978 Idi Amin Dada è ancora saldamente al potere a Kampala (cadrà solo l'11 aprile 1979).",
+            'Neutrale',
+            'Republic of Uganda — Presidente Idi Amin Dada (Kampala · Pre-Apr 1979)'
+          );
+        }
+        if (s >= 49 && nrm.includes('uganda')) {
+          return makeResult(
+            'UGA',
+            "Repubblica dell'Uganda (Regime Idi Amin · Espulsione degli Asiatici Ago–Nov & Scontri Kagera Set 1972)",
+            "Agosto–Novembre – 31 Dicembre 1972 (Uganda): Idi Amin ordina l'espulsione entro 90 giorni di decine di migliaia di residenti indo-asiatici e respinge in settembre un'incursione di esuli pro-Obote sul fiume Kagera.",
+            'Neutrale',
+            'Republic of Uganda — Presidente Idi Amin Dada (Kampala · Espulsione Asiatici 1972)'
+          );
+        }
+        if (s >= 48 && nrm.includes('uganda')) {
+          return makeResult(
+            'UGA',
+            "Repubblica dell'Uganda (Dittatura Militare Gen. Idi Amin Dada — Golpe 25 Gennaio 1971)",
+            "25 Gennaio – 31 Dicembre 1971 (Uganda): il Magg. Gen. Idi Amin Dada rovescia Milton Obote instaurando la dittatura militare a Kampala.",
+            'Neutrale',
+            'Republic of Uganda — Magg. Gen. Idi Amin Dada (Kampala · 25 Gen 1971)'
+          );
+        }
         if (s >= 43 && nrm.includes('uganda')) {
           return makeResult(
             'UGA',
@@ -22877,6 +23205,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             'Kenya Colony and Protectorate — Stato di Emergenza Mau Mau (Gov. Sir Evelyn Baring · 20 Ott 1952)'
           );
         }
+        if (s >= 56 && (nrm.includes('gold coast') || nrm.includes('ghana'))) {
+          return makeResult(
+            'GHA',
+            'Terza Repubblica del Ghana (Golpe Jerry Rawlings 4 Giu · Passaggio al Pres. Civile Hilla Limann 24 Set 1979)',
+            "4 Giugno – 24 Settembre / 31 Dicembre 1979 (Ghana — Terza Repubblica): golpe AFRC di Jerry Rawlings (4 giu) e passaggio al Presidente civile eletto Hilla Limann (24 set 1979 · GHA_1966).",
+            'Neutrale',
+            'Third Republic of Ghana — Pres. Hilla Limann (Accra · 24 Set 1979 · GHA_1966)'
+          );
+        }
         if (s >= 49 && (nrm.includes('gold coast') || nrm.includes('ghana'))) {
           return makeResult(
             'GHA',
@@ -22974,33 +23311,6 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             "31 Dicembre 1956 (Colonia della Costa d'Oro & Togoland Britannico): con il plebiscito del 9 maggio e la Risoluzione ONU 1044 (13 dicembre 1956) viene sancita l'unione del Togoland Britannico con la Gold Coast (PM Kwame Nkrumah) ancora sotto sovranità britannica fino all'indipendenza del Ghana (6 marzo 1957).",
             'Alleati',
             'British Crown Colony of the Gold Coast & Trust Territory of British Togoland (Gov. Sir Charles Arden-Clarke · PM Kwame Nkrumah)'
-          );
-        }
-        if (s >= 55 && nrm.includes('uganda')) {
-          return makeResult(
-            'UGA',
-            "Repubblica dell'Uganda (Regime Militare Gen. Idi Amin Dada · Guerra con la Tanzania Ott 1978 · Pre-Apr 1979)",
-            "Ottobre – 31 Dicembre 1978 (Uganda — Kampala): nell'ottobre 1978 truppe ugandesi sconfinano nel saliente tanzaniano del Kagera scatenando la guerra con la Tanzania; al 31 dicembre 1978 Idi Amin Dada è ancora saldamente al potere a Kampala (cadrà solo l'11 aprile 1979).",
-            'Neutrale',
-            'Republic of Uganda — Presidente Idi Amin Dada (Kampala · Pre-Apr 1979)'
-          );
-        }
-        if (s >= 49 && nrm.includes('uganda')) {
-          return makeResult(
-            'UGA',
-            "Repubblica dell'Uganda (Regime Idi Amin · Espulsione degli Asiatici Ago–Nov & Scontri Kagera Set 1972)",
-            "Agosto–Novembre – 31 Dicembre 1972 (Uganda): Idi Amin ordina l'espulsione entro 90 giorni di decine di migliaia di residenti indo-asiatici e respinge in settembre un'incursione di esuli pro-Obote sul fiume Kagera.",
-            'Neutrale',
-            'Republic of Uganda — Presidente Idi Amin Dada (Kampala · Espulsione Asiatici 1972)'
-          );
-        }
-        if (s >= 48 && nrm.includes('uganda')) {
-          return makeResult(
-            'UGA',
-            "Repubblica dell'Uganda (Dittatura Militare Gen. Idi Amin Dada — Golpe 25 Gennaio 1971)",
-            "25 Gennaio – 31 Dicembre 1971 (Uganda): il Magg. Gen. Idi Amin Dada rovescia Milton Obote instaurando la dittatura militare a Kampala.",
-            'Neutrale',
-            'Republic of Uganda — Magg. Gen. Idi Amin Dada (Kampala · 25 Gen 1971)'
           );
         }
         if (s >= 47 && nrm.includes('gambia')) {
@@ -24559,6 +24869,9 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
           'Tuvalu — Commonwealth Realm · PM Toaripi Lauti (Funafuti · 1° Ott 1978)'
         );
       }
+      if (s >= 56 && (nid === 'KI_GILBERT' || cntr === 'KI' || cntr === 'KIR')) {
+        return resKiribati1979();
+      }
       if (s >= 13 && (nid === 'KI_GILBERT' || cntr === 'KI' || cntr === 'KIR')) {
         return makeResult(
           s === 13 ? 'USA' : 'UK',
@@ -24950,6 +25263,9 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       }
 
       if (nid === 'HIST_XX_EQUATORIAL_GUINEA' || nrm.includes('equatorial guinea')) {
+        if (s >= 56) {
+          return resEqGuinea1979();
+        }
         if (s >= 50) {
           return makeResult(
             'GNQ',

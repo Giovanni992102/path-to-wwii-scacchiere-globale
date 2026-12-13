@@ -165,6 +165,13 @@ import {
   COM_1978_DATA_URL,
   GRE_1978_DATA_URL,
 } from './flags/flags1978';
+import {
+  LCA_1979_DATA_URL,
+  KIR_1979_DATA_URL,
+  VCT_1979_DATA_URL,
+  CAM_1979_DATA_URL,
+  IRN_1979_DATA_URL,
+} from './flags/flags1979';
 
 const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: number }> = {
   MOZ_1975: { dataUrl: MOZ_1975_DATA_URL, width: 1023, height: 614 },
@@ -194,6 +201,11 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   AFG_1978: { dataUrl: AFG_1978_DATA_URL, width: 1000, height: 500 },
   COM_1978: { dataUrl: COM_1978_DATA_URL, width: 1000, height: 600 },
   GRE_1978: { dataUrl: GRE_1978_DATA_URL, width: 600, height: 400 },
+  LCA_1979: { dataUrl: LCA_1979_DATA_URL, width: 1200, height: 600 },
+  KIR_1979: { dataUrl: KIR_1979_DATA_URL, width: 600, height: 300 },
+  VCT_1979: { dataUrl: VCT_1979_DATA_URL, width: 1050, height: 600 },
+  CAM_1979: { dataUrl: CAM_1979_DATA_URL, width: 900, height: 600 },
+  IRN_1979: { dataUrl: IRN_1979_DATA_URL, width: 1050, height: 600 },
 };
 
 import { FLAGS_1936 } from './flags/flags1936';
@@ -1184,13 +1196,18 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   KINGDOM_OF_LAOS: (step?: number) => HISTORICAL_FLAGS['LAO'](step),
   REGNO_DEL_LAOS: (step?: number) => HISTORICAL_FLAGS['LAO'](step),
 
-  // REGNO DI CAMBOGIA (1949–1970) -> REPUBBLICA KHMER (1970–Apr 1975) -> KAMPUCHEA KHMER ROSSI (dal 17 Apr 1975)
+  // REGNO DI CAMBOGIA (1949–1970) -> REPUBBLICA KHMER (1970–Apr 1975) -> KAMPUCHEA KHMER ROSSI (17 Apr 1975 – 6 Gen 1979) -> RPK (dal 7 Gen 1979)
+  CAM_1979: () =>
+    officialSvgFlag('CAM_1979', 'Repubblica Popolare di Kampuchea — RPK (Dal 7 Gennaio 1979 · Angkor Wat a 5 Torri)'),
   CAM_1975: () =>
     officialSvgFlag('CAM_1975', 'Kampuchea — Regime dei Khmer Rossi (Dal 17 Aprile 1975 · Angkor Wat a 3 Torri)'),
+  CAM_DK: () => HISTORICAL_FLAGS['CAM_1975'](),
   CAM_1970: () =>
     officialSvgFlag('CAM_1970', 'Repubblica Khmer — Cambogia (9 Ottobre 1970 – 17 Aprile 1975 · Cantone Rosso & Tre Stelle)'),
   CAM: (step?: number) =>
-    step !== undefined && step >= 52
+    step !== undefined && step >= 56
+      ? HISTORICAL_FLAGS['CAM_1979']()
+      : step !== undefined && step >= 52
       ? HISTORICAL_FLAGS['CAM_1975']()
       : step !== undefined && step >= 47
         ? officialSvgFlag('CAM_1970', 'Repubblica Khmer — Cambogia (9 Ottobre 1970 – 1975)')
@@ -1609,9 +1626,12 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   // STATO IMPERIALE DELL'IRAN (PERSIA) — Dinastia Pahlavi (Bandiera ufficiale fornita dall'utente, 1024x585)
 
-  // STATO IMPERIALE DELL'IRAN (PERSIA) — 1933–1964 (1:3) & Standardizzazione Pahlavi 1964–1979 (4:7 · Step >= 41)
+  // STATO IMPERIALE DELL'IRAN (1933–1964 / 1964–1979) -> REPUBBLICA ISLAMICA DELL'IRAN (1979–1980 transitoria senza emblema lug 1980)
   IRN: (step?: number) => {
     const s = typeof step === 'number' ? step : 0;
+    if (s >= 56) {
+      return officialSvgFlag('IRN_1979', 'Repubblica Islamica dell’Iran — Tricolore Civile/Transitorio Senza Corona né Emblema 1980 (Feb 1979 – Lug 1980)');
+    }
     if (s >= 41) {
       return officialSvgFlag('IRN_1964', "Stato Imperiale dell'Iran — Standardizzazione Pahlavi 4:7 (1964–1979)");
     }
@@ -1621,6 +1641,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
     );
   },
   IRN_1964: () => officialSvgFlag('IRN_1964', "Stato Imperiale dell'Iran — Standardizzazione Pahlavi 4:7 (1964–1979)"),
+  IRN_1979: () => officialSvgFlag('IRN_1979', 'Repubblica Islamica dell’Iran — Tricolore Transitorio Senza Emblema Lug 1980 (1979–1980)'),
 
 
 
@@ -3605,9 +3626,13 @@ HISTORICAL_FLAGS['GNQ_1968'] = () =>
   officialSvgFlag('GNQ_1968', 'Repubblica della Guinea Equatoriale (Indipendenza 12 Ottobre 1968 – 11 Luglio 1973)');
 HISTORICAL_FLAGS['GNQ_1973'] = () =>
   officialSvgFlag('GNQ_1973', 'Repubblica della Guinea Equatoriale — Stemma Regime Macías Nguema (12 Luglio 1973 – 20 Agosto 1979)');
+HISTORICAL_FLAGS['GNQ_1979'] = () =>
+  officialSvgFlag('GNQ_1968', 'Repubblica della Guinea Equatoriale — Stemma Originale Restaurato (21 Agosto 1979+)');
 HISTORICAL_FLAGS['GNQ'] = (step?: number) =>
   step !== undefined && step < 45
     ? HISTORICAL_FLAGS['SPA'](step)
+    : step !== undefined && step >= 56
+    ? HISTORICAL_FLAGS['GNQ_1979']()
     : step !== undefined && step >= 50
     ? HISTORICAL_FLAGS['GNQ_1973']()
     : HISTORICAL_FLAGS['GNQ_1968']();
@@ -3862,6 +3887,25 @@ HISTORICAL_FLAGS['DMA_1978'] = () =>
 HISTORICAL_FLAGS['DMA'] = (step?: number) =>
   step !== undefined && step < 55 ? HISTORICAL_FLAGS['UK'](step) : HISTORICAL_FLAGS['DMA_1978']();
 HISTORICAL_FLAGS['DOMINICA'] = HISTORICAL_FLAGS['DMA'];
+
+HISTORICAL_FLAGS['LCA_1979'] = () =>
+  officialSvgFlag('LCA_1979', 'Saint Lucia — Bandiera Azzurro Ceruleo (Indipendenza 22 Feb 1979 – 2002)');
+HISTORICAL_FLAGS['LCA'] = (step?: number) =>
+  step !== undefined && step < 56 ? HISTORICAL_FLAGS['UK'](step) : HISTORICAL_FLAGS['LCA_1979']();
+HISTORICAL_FLAGS['SAINT_LUCIA'] = HISTORICAL_FLAGS['LCA'];
+
+HISTORICAL_FLAGS['KIR_1979'] = () =>
+  officialSvgFlag('KIR_1979', 'Repubblica di Kiribati — Fregata, Sole Nascente & Onde (Indipendenza 12 Lug 1979+)');
+HISTORICAL_FLAGS['KIR'] = (step?: number) =>
+  step !== undefined && step < 56 ? HISTORICAL_FLAGS['UK'](step) : HISTORICAL_FLAGS['KIR_1979']();
+HISTORICAL_FLAGS['KIRIBATI'] = HISTORICAL_FLAGS['KIR'];
+
+HISTORICAL_FLAGS['VCT_1979'] = () =>
+  officialSvgFlag('VCT_1979', 'Saint Vincent e Grenadine — Filetti Bianchi & Foglia Breadfruit (27 Ott 1979 – 1985)');
+HISTORICAL_FLAGS['VCT'] = (step?: number) =>
+  step !== undefined && step < 56 ? HISTORICAL_FLAGS['UK'](step) : HISTORICAL_FLAGS['VCT_1979']();
+HISTORICAL_FLAGS['SAINT_VINCENT'] = HISTORICAL_FLAGS['VCT'];
+HISTORICAL_FLAGS['SAINT_VINCENT_AND_THE_GRENADINES'] = HISTORICAL_FLAGS['VCT'];
 
 
 
@@ -5306,6 +5350,22 @@ export function getSecondaryCoFlag(
     }
   }
 
+  if (step >= 56 && code === 'AFG') {
+    return {
+      code: 'SOV',
+      title: 'Intervento Militare Diretto dell’Unione Sovietica in Afghanistan (24–27 Dicembre 1979 · Operazione Storm-333)',
+      openTarget: 'SOV',
+    };
+  }
+
+  if (step >= 56 && code === 'CAM') {
+    return {
+      code: 'VIE_1955',
+      title: 'Presidio Militare Permanente del Vietnam nella Repubblica Popolare di Kampuchea (dal 7 Gen 1979)',
+      openTarget: 'VIE_1955',
+    };
+  }
+
   if (
     step < 37 &&
     code === 'BEL' &&
@@ -6034,6 +6094,28 @@ export function getSecondaryCoFlag(
       code: 'SLO_LAIBACH_1943',
       title: 'Provincia di Lubiana — Provinz Laibach / Slovensko Domobranstvo (OZAK, 1943–1945)',
       openTarget: 'SLO_LAIBACH_1943',
+    };
+  }
+
+  if (
+    step >= 56 &&
+    code === 'AFG'
+  ) {
+    return {
+      code: 'SOV',
+      title: 'Intervento Militare Diretto dell’Unione Sovietica in Afghanistan (24–27 Dicembre 1979 · Operazione Storm-333)',
+      openTarget: 'SOV',
+    };
+  }
+
+  if (
+    step >= 56 &&
+    code === 'CAM'
+  ) {
+    return {
+      code: 'VIE_1955',
+      title: 'Presidio Militare Permanente del Vietnam nella Repubblica Popolare di Kampuchea (dal 7 Gen 1979)',
+      openTarget: 'VIE_1955',
     };
   }
 

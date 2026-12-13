@@ -543,12 +543,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 55,
-        toStep: 99,
+        toStep: 55,
         status: 'active',
         statusLabel: 'Attiva · 151 Stati (+SLB 19 Set & +DMA 18 Dic 1978 · UNIFIL Libano Ris. 425)',
         phaseTitle: 'Ammissioni 1978 (+SLB, +DMA · 151 Membri · TVL Non Ancora ONU) & Caschi Blu UNIFIL in Libano',
         summary:
           "Il 19 settembre 1978 entrano le Isole Salomone (SLB, 150°) e il 18 dicembre il Commonwealth di Dominica (DMA, 151° membro ONU; Tuvalu TVL aderirà solo nel 2000). Il 19 marzo 1978 il Consiglio di Sicurezza approva le Risoluzioni 425 e 426 istituendo la forza di pace UNIFIL nel Libano meridionale dopo l'Operazione Litani.",
+      },
+      {
+        fromStep: 56,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 152 Stati (+Saint Lucia LCA 18 Set 1979 · Seggio Cambogia ancora CAM_DK · Ris. 457 Teheran)',
+        phaseTitle: 'Ammissione +LCA (152 Membri · KIR & VCT Non Ancora ONU) · Risoluzione CdS 457 su Teheran',
+        summary:
+          "Il 18 settembre 1979 entra Saint Lucia (`LCA`, 152° Stato membro; Kiribati aderirà solo nel 1999 e Saint Vincent e Grenadine il 16 settembre 1980). L'Assemblea Generale mantiene provvisoriamente il seggio cambogiano alla Kampuchea Democratica (`CAM_DK`) escludendo la RPK di Heng Samrin; il 4 dicembre il Consiglio di Sicurezza (Ris. 457) chiede il rilascio immediato degli ostaggi statunitensi a Teheran.",
       },
     ],
     milestones: [
@@ -573,6 +582,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 53, dateLabel: '21 Set – 15 Dic 1976', title: 'Ammissione +SYC, +AGO, +WSM (147 Membri) · Ris. 31/6 A & 31/53', detail: 'Entrano Seychelles (21 set), Angola (1° dic) e Samoa Occidentali (15 dic); Ris. 31/6 A non riconosce il Bantustan Transkei e Ris. 31/53 respinge l\'annessione indonesiana di Timor Est.' },
       { step: 54, dateLabel: '20 Set & 4 Nov 1977', title: 'Ammissione +DJI e +VIE (149 Membri) · Ris. CdS 418 (Embargo SAF)', detail: 'Il 20 settembre entrano Gibuti (DJI) e Vietnam (VIE); il 4 novembre la Risoluzione CdS 418 decreta l\'embargo obbligatorio sulle armi verso il Sudafrica.' },
       { step: 55, dateLabel: '19 Mar, 19 Set & 18 Dic 1978', title: 'Istituzione UNIFIL (Ris. 425) · Ingresso +SLB & +DMA (151 Membri)', detail: 'UNIFIL dispiegata nel Libano meridionale; ammissione delle Isole Salomone (19 set) e Dominica (18 dic), mentre Tuvalu entra solo nel 2000.' },
+      { step: 56, dateLabel: '18 Set & 4 Dic 1979', title: 'Ammissione +LCA (152 Membri) · Risoluzione CdS 457 su Teheran', detail: 'Entra Saint Lucia (152° Stato ONU; non ancora KIR/VCT); il CdS chiede il rilascio degli ostaggi USA a Teheran.' },
     ],
     members: [
       { code: 'USA', role: 'P5 · Veto', joinStep: 10 },
@@ -720,6 +730,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'VIE', label: 'Vietnam (20 Set 1977)', role: 'Membro', joinStep: 54 },
       { code: 'SLB', label: 'Isole Salomone (19 Set 1978)', role: 'Membro', joinStep: 55 },
       { code: 'DMA', label: 'Dominica (18 Dic 1978)', role: 'Membro', joinStep: 55 },
+      { code: 'LCA', label: 'Saint Lucia (18 Set 1979)', role: 'Membro', joinStep: 56 },
     ],
   },
 
@@ -1912,12 +1923,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 55,
-        toStep: 99,
+        toStep: 55,
         status: 'active',
         statusLabel: 'Attiva · Vertice di Baghdad contro Camp David (2–5 Nov 1978 · Egitto Ancora Membro Fino al Mar 1979)',
         phaseTitle: 'IX Vertice di Baghdad contro gli Accordi di Camp David (Novembre 1978 · Pre-Sospensione EGY Mar 1979)',
         summary:
           "Al IX Vertice della Lega Araba tenutosi a Baghdad (2–5 novembre 1978) dopo gli Accordi di Camp David del 17 settembre, gli Stati arabi condannano duramente l'accordo separato egiziano-israeliano e preparano le sanzioni e il trasferimento della sede da Il Cairo a Tunisi (la sospensione formale dell'Egitto scatterà però solo il 31 marzo 1979 dopo il Trattato di pace).",
+      },
+      {
+        fromStep: 56,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · Egitto Sospeso (31 Mar 1979) · Sede Trasferita da Il Cairo a Tunisi',
+        phaseTitle: 'Sospensione dell’Egitto (31 Mar 1979) & Trasferimento della Sede da Il Cairo a Tunisi',
+        summary:
+          "In risposta al Trattato di Pace Egiziano-Israeliano firmato a Washington il 26 marzo 1979, il 31 marzo 1979 il Consiglio dei Ministri della Lega Araba sospende l'adesione dell'Egitto (`EGY`), decreta il boicottaggio diplomatico del Cairo e trasferisce il quartier generale permanente a Tunisi.",
       },
     ],
     milestones: [
@@ -1931,9 +1951,11 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 33, dateLabel: '19 Gen & Nov 1956', title: 'Ingresso del Sudan & Vertice di Beirut su Suez', detail: 'La Repubblica del Sudan diviene il 9° membro della Lega; solidarietà panaraba con il Cairo durante la Guerra di Suez (Gaza ancora occupata da ISR).' },
       { step: 35, dateLabel: '22 Feb & 1° Ott 1958', title: 'Seggio RAU & Ingresso di Marocco e Tunisia', detail: 'Egitto e Siria fondono i seggi nella Repubblica Araba Unita (UAR); Marocco e Tunisia diventano nuovi Stati membri della Lega Araba.' },
       { step: 44, dateLabel: '29 Ago & 12 Dic 1967', title: 'Vertice di Khartoum & Ingresso Yemen del Sud (`YMD`)', detail: 'Risoluzione dei «Tre No» dopo la Guerra dei Sei Giorni e adesione dello Yemen Meridionale (`YMD`) come 14° membro della Lega.' },
+      { step: 56, dateLabel: '31 Mar 1979', title: 'Sospensione dell’Egitto (`EGY`) & Sede Spostata a Tunisi', detail: 'Dopo il Trattato di Pace del 26 marzo con Israele, la Lega Araba sospende l’Egitto e sposta il quartier generale da Il Cairo a Tunisi (1979–1990).' },
     ],
     members: [
-      { code: 'EGY', role: 'Fondatore', joinStep: 17, leaveStep: 35, rejoinStep: 48, exitReason: 'Fusione nella Repubblica Araba Unita (RAU, 22 feb 1958) · Ridenominata Repubblica Araba d\'Egitto (2 set 1971)' },
+      { code: 'EGY', role: 'Fondatore', joinStep: 17, leaveStep: 35, exitReason: 'Fusione nella Repubblica Araba Unita (RAU, 22 feb 1958)' },
+      { code: 'EGY', label: 'Egitto (Post-RAU · Sospeso 31 Mar 1979)', role: 'Fondatore', joinStep: 48, leaveStep: 56, exitType: 'Sospeso / Occupato', exitReason: 'Sospensione dell’Egitto dalla Lega Araba il 31 marzo 1979 dopo il Trattato di Pace Egiziano-Israeliano (sede trasferita a Tunisi)' },
       { code: 'IRQ', role: 'Fondatore', joinStep: 17 },
       { code: 'SYR', label: 'Siria', role: 'Fondatore', joinStep: 17, leaveStep: 35, exitReason: 'Fusione nella Repubblica Araba Unita (RAU, 22 feb 1958)' },
       { code: 'LEB', label: 'Libano', role: 'Fondatore', joinStep: 17 },
@@ -2404,12 +2426,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 55,
-        toStep: 99,
+        toStep: 55,
         status: 'active',
         statusLabel: 'Attiva · +Isole Salomone (SLB), +Tuvalu (TVL Membro Speciale) & +Dominica (DMA) · 39 Membri',
         phaseTitle: 'Espansione Pacifico-Caraibica 1978 (+SLB 7 Lug, +TVL 1° Ott Membro Speciale, +DMA 3 Nov)',
         summary:
           'Nel 1978 aderiscono al Commonwealth i tre nuovi Stati sovrani: le Isole Salomone (7 luglio, Reame), Tuvalu (1° ottobre, Reame · Membro Speciale nel Commonwealth) e la Repubblica del Commonwealth di Dominica (3 novembre).',
+      },
+      {
+        fromStep: 56,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · +Saint Lucia (LCA), +Kiribati (KIR) & +Saint Vincent (VCT) · Vertice di Lusaka Ago 1979',
+        phaseTitle: 'Espansione 1979 (+LCA, +KIR, +VCT · 42 Membri) & Dichiarazione di Lusaka su Rhodesia/Lancaster House',
+        summary:
+          'Nel 1979 aderiscono al Commonwealth Saint Lucia (22 feb), Kiribati (12 lug) e Saint Vincent e Grenadine (27 ott), salendo a 42 membri; al Vertice CHOGM di Lusaka (1–7 ago 1979, con la neo-eletta PM Margaret Thatcher) viene varato l’accordo politico che porta agli Accordi di Lancaster House sulla Rhodesia.',
       },
     ],
     milestones: [
@@ -2425,6 +2456,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 35, dateLabel: '3 Gen & 27 Ott 1958', title: 'Federazione Indie Occidentali (WIF) & Regime Ayub Khan in Pakistan', detail: 'Avviata la Federazione autonoma delle Indie Occidentali sotto la Corona UK; colpo di Stato militare del Gen. Ayub Khan a Karachi.' },
       { step: 37, dateLabel: '1° Lug & 1° Ott 1960', title: 'Ghana Repubblica & Ingresso della Nigeria Sovrana', detail: 'Il Ghana adotta la Costituzione repubblicana restando nel Commonwealth; il 1° ottobre la Nigeria ottiene l’indipendenza aderendo al Commonwealth.' },
       { step: 53, dateLabel: '29 Giu & 1° Ago 1976', title: 'Adesione Seychelles (`SYC`) & Repubblica Trinidad e Tobago (`TTO`)', detail: 'Le Seychelles entrano nel Commonwealth recuperando Aldabra, Farquhar e Desroches; Trinidad e Tobago diviene repubblica nel Commonwealth.' },
+      { step: 56, dateLabel: '1–7 Ago · Ott 1979', title: 'Vertice CHOGM di Lusaka & Adesioni +LCA, +KIR e +VCT', detail: 'Il Commonwealth lancia la conferenza di Lancaster House e accoglie Saint Lucia (22 feb), Kiribati (12 lug) e Saint Vincent (27 ott).' },
     ],
     members: [
       { code: 'UK', role: 'Fondatore', joinStep: 0 },
@@ -2470,6 +2502,9 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'SLB', label: 'Isole Salomone (7 Lug 1978)', role: 'Membro', joinStep: 55 },
       { code: 'TVL', label: 'Tuvalu (1° Ott 1978 · Membro Speciale)', role: 'Associato', joinStep: 55 },
       { code: 'DMA', label: 'Dominica (3 Nov 1978)', role: 'Membro', joinStep: 55 },
+      { code: 'LCA', label: 'Saint Lucia (22 Feb 1979)', role: 'Membro', joinStep: 56 },
+      { code: 'KIR', label: 'Kiribati (12 Lug 1979)', role: 'Membro', joinStep: 56 },
+      { code: 'VCT', label: 'Saint Vincent e Grenadine (27 Ott 1979)', role: 'Membro', joinStep: 56 },
     ],
   },
 
@@ -2863,12 +2898,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 36,
-        toStep: 99,
+        toStep: 55,
         status: 'active',
         statusLabel: 'Attiva · CENTO (4 Membri + Supporto USA · Sede Ankara)',
         phaseTitle: 'Uscita Formale Iraq (24 Mar 1959) · CENTO (Central Treaty Organization — Ankara)',
         summary:
           'Il 24 marzo 1959 la Repubblica dell’Iraq (`IRQ`) notifica il ritiro formale dal Patto di Baghdad; dal 19 agosto 1959 i restanti quattro membri — Regno Unito (`UK`), Turchia (`TUR`), Iran (`IRN`) e Pakistan (`PAK`), affiancati dagli Stati Uniti — operano come CENTO (Central Treaty Organization) ad Ankara, mantenendo l’alleanza anche dopo il golpe turco del 27 maggio 1960.',
+      },
+      {
+        fromStep: 56,
+        toStep: 99,
+        status: 'dissolved',
+        statusLabel: 'Sciolta (16 Marzo 1979)',
+        phaseTitle: 'Ritiro di Iran & Pakistan e Scioglimento Formale della CENTO (16 Marzo 1979)',
+        summary:
+          'Travolta dalla Rivoluzione Islamica in Iran, l’11–12 marzo 1979 sia la Repubblica Islamica dell’Iran (`IRN`) che il Pakistan (`PAK`) notificano il ritiro dalla CENTO; il 16 marzo 1979 la Turchia dichiara lo scioglimento formale dell’organizzazione difensiva dopo 24 anni.',
       },
     ],
     milestones: [
@@ -2876,6 +2920,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 32, dateLabel: '5 Apr – 3 Nov 1955', title: 'Ingresso di Regno Unito, Pakistan e Iran', detail: 'Con l’adesione britannica (apr), pakistana (set) e iraniana (nov) si chiude la cintura del Northern Tier.' },
       { step: 35, dateLabel: '14 Lug – Ott 1958', title: 'Rivoluzione Irachena · Paralisi di Baghdad & Spostamento ad Ankara', detail: 'Il governo Qasim congela l’adesione irachena al Patto (uscita formale mar 1959) spostando il baricentro politico ad Ankara.' },
       { step: 36, dateLabel: '24 Mar & 19 Ago 1959', title: 'Ritiro Formale Iraq & Nascita della CENTO (Ankara)', detail: 'L’Iraq si ritira formalmente il 24 marzo; dal 19 agosto 1959 l’alleanza assume il nome ufficiale CENTO ad Ankara con UK, TUR, IRN, PAK e sostegno USA.' },
+      { step: 56, dateLabel: '11–16 Mar 1979', title: 'Scioglimento Formale della CENTO', detail: 'Dopo l’uscita di Iran rivoluzionario e Pakistan (11–12 mar), la CENTO viene ufficialmente sciolta ad Ankara il 16 marzo 1979.' },
     ],
     members: [
       { code: 'IRQ', label: 'Iraq', role: 'Fondatore', joinStep: 32, leaveStep: 35, exitType: 'Uscito', exitReason: 'Rivoluzione repubblicana del 14 lug 1958 (ritiro de facto immediato · formale mar 1959)' },

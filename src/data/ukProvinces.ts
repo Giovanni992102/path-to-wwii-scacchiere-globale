@@ -7218,6 +7218,22 @@ export function resolveUKProvince(
 
   if (!meta) return null;
 
+  if (s >= 56 && meta.country === 'Northern Ireland') {
+    const isDerry = meta.nuts === 'UKN0A';
+    const isBelfast = meta.nuts === 'UKN06';
+    return makeResult(
+      'UK',
+      isDerry
+        ? `${meta.name} (Derry — Direct Rule UK · Governo Margaret Thatcher 1979)`
+        : isBelfast
+        ? `${meta.name} (Irlanda del Nord — Governo Margaret Thatcher 4 Mag · Direct Rule UK 1979)`
+        : `${meta.name} (Irlanda del Nord — Direct Rule da Westminster · PM Margaret Thatcher 1979)`,
+      "4 Maggio – 27 Agosto / 31 Dicembre 1979 (Irlanda del Nord — Governo Diretto UK): dopo le elezioni del maggio 1979 che portano a Downing Street la conservatrice Margaret Thatcher, l'Irlanda del Nord resta sotto Direct Rule e Operazione Banner (drammatici attentati IRA il 27 agosto a Mullaghmore/Lord Mountbatten e Warrenpoint).",
+      'Alleati',
+      'United Kingdom — Northern Ireland (Direct Rule · PM Margaret Thatcher dal 4 Mag 1979)'
+    );
+  }
+
   if (s >= 51 && meta.country === 'Northern Ireland') {
     const isDerry = meta.nuts === 'UKN0A';
     const isBelfast = meta.nuts === 'UKN06';

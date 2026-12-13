@@ -41,7 +41,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [-3.00, 53.40],  // Liverpool
     ],
     description: 'La fondamentale linea di rifornimento vitale per la sopravvivenza della Gran Bretagna (armi, petrolio, cibo) e successiva arteria postbellica.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56],
   },
   {
     id: 'mediterranean_suez_lifeline',
@@ -63,7 +63,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [45.00, 12.80],  // Aden (Oceano Indiano)
     ],
     description: 'Il corridoio imperiale britannico più rapido per collegare la madrepatria con l\'India Britannica, il Medio Oriente e l\'Estremo Oriente.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 52, 53, 54, 55],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 52, 53, 54, 55, 56],
   },
   {
     id: 'cape_route',
@@ -85,7 +85,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [72.85, 18.95],  // Bombay (India)
     ],
     description: 'Rotta strategica oceanica dell\'Atlantico meridionale e dell\'Oceano Indiano lungo il Capo di Buona Speranza.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56],
   },
   {
     id: 'pacific_singapore_tokyo',
@@ -128,7 +128,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       ],
     ],
     description: 'La fondamentale linea di comunicazione aeronavale e mercantile che unisce la costa pacifica statunitense a Pearl Harbor, Guam e alle Filippine attraverso l\'Oceano Pacifico.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56],
   },
 
   // Nuove rotte strategiche per il conflitto bellico (1940-1945)
@@ -199,7 +199,11 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
 
   switch (lane.id) {
     case 'north_atlantic_convoy':
-      if (step >= 55) {
+      if (step >= 56) {
+        statusNote = 'Corridoio Atlantico NATO 1979 — PM Margaret Thatcher (`UK`), Euromissili NATO & Indip. `LCA` / `VCT` · Golpe `GRD`';
+        color = '#5f87c0';
+        description = 'Nel dicembre 1979 la rotta atlantica collega Washington (Pres. Jimmy Carter, Crisi Ostaggi Teheran) al Regno Unito guidato da Margaret Thatcher (dal 4 mag) e all’Europa NATO dopo le prime elezioni dirette del Parlamento Europeo e la Doppia Decisione sugli euromissili (12 dic). Nei Caraibi ottengono l’indipendenza Saint Lucia (`LCA`, 22 feb) e Saint Vincent (`VCT`, 27 ott), Grenada (`GRD`) vira a sinistra con Maurice Bishop (13 mar), il Nicaragua vira ai Sandinisti (19 lug) e Panama assume la sovranità sulla Zona del Canale (1° ott).';
+      } else if (step >= 55) {
         statusNote = 'Corridoio Atlantico NATO 1978 — Costituzione Spagnola (`SPA`), Legge 851 (`GRE_1978`), Indip. Dominica (`DMA`) & Guerra Civile Nicaragua (`NIC`)';
         color = '#5f87c0';
         description = 'Nel dicembre 1978 l\'asse euro-atlantico collega l\'America di Jimmy Carter (Zona Canale ancora USA) e l\'Europa della Grecia a nove strisce (`GRE_1978`), della Costituzione democratica spagnola (29 dic) e dell\'Italia di Sandro Pertini dopo il delitto Moro; nei Caraibi nasce il Commonwealth di Dominica (`DMA`, 3 nov) mentre il Nicaragua (`NIC`) è in guerra civile FSLN.';
@@ -342,7 +346,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'mediterranean_suez_lifeline':
-      if (step >= 55) {
+      if (step >= 56) {
+        statusNote = 'CANALE DI SUEZ ATTIVO · Pace `EGY`–`ISR` (26 Mar) & Ritiro Sinai El Arish–Ras Muhammad · Cade Idi Amin (`UGA`) · Rivoluzione `IRN`';
+        isContested = true;
+        color = '#5aa0c2';
+        description = 'Nel dicembre 1979 il Canale di Suez opera in pieno assetto pacifico post-Trattato Egiziano-Israeliano (26 mar): Israele evacua i due terzi occidentali del Sinai (`EGSIN`, `EGJS` a `EGY`) trattenendo la fascia est (`EGSIN_EAST`, `EGJS_EAST`), mentre la Lega Araba sospende l’Egitto spostando la sede a Tunisi. Nel Corno d’Africa e Uganda cade Idi Amin (11 apr), mentre attraverso il Mar Rosso si riverbera la crisi rivoluzionaria iraniana e la presa della Grande Moschea della Mecca (nov–dic).';
+      } else if (step >= 55) {
         statusNote = 'CANALE DI SUEZ ATTIVO · Camp David (17 Set 1978), Op. Litani & UNIFIL/SLA (`LEB`), Vittoria `ETH` Ogaden/Eritrea (Nakfa `ERI_EPLF`)';
         isContested = true;
         color = '#5aa0c2';
@@ -485,7 +494,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'cape_route':
-      if (step >= 55) {
+      if (step >= 56) {
+        statusNote = 'ROTTA DEL CAPO & HORMUZ 1979 — Repubblica Islamica `IRN_1979`, Fine CENTO, Crisi Mecca & Accordi Lancaster House Rhodesia (`UK`)';
+        isContested = true;
+        color = '#ad7e64';
+        description = 'Nel 1979 il Golfo Persico e l’Oceano Indiano vivono la Rivoluzione Islamica iraniana (`IRN` `Neutrale`, `IRN_1979`, Crisi Ostaggi USA 4 nov, scioglimento CENTO) e la crisi della Grande Moschea della Mecca (nov–dic), mentre Saddam Hussein assume la presidenza a Baghdad (16 lug · confine Iran ancora in pace pre-1980). In Africa australe gli Accordi di Lancaster House (21 dic) riportano temporaneamente la Rhodesia sotto governatorato britannico diretto (`UK` Lord Soames).';
+      } else if (step >= 55) {
         statusNote = 'ROTTA DEL CAPO & HORMUZ 1978 — Scioperi Petroliferi & Insurrezione `IRN`, Vittoria Ogaden `ETH`, Shaba II Kolwezi (`ZAI`) & `COM_1978`';
         isContested = true;
         color = '#ad7e64';
@@ -617,7 +631,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'transpacific_us_hawaii':
-      if (step >= 55) {
+      if (step >= 56) {
+        statusNote = 'Rotta Pacifica 1979 — Relazioni USA–RPC 1° Gen · Caduta Phnom Penh (`CAM_1979`) · Guerra Sino-Vietnamita · Indip. Kiribati (`KIR`)';
+        isContested = true;
+        color = '#3d6c96';
+        description = 'Il 1° gennaio 1979 Washington avvia le relazioni diplomatiche con la RPC (`CCP_CHI`, Taiwan Relations Act 10 apr su `CHI`); nel Pacifico centrale nasce la Repubblica di Kiribati (12 lug, `KIR_1979`, Trattato di Tarawa 20 set) e dal 1° ottobre Panama sopprime la Zona del Canale (`US_PCZ` -> `PAN`). Nel Sud-Est Asiatico Phnom Penh cade il 7 gennaio alla RPK (`CAM_1979` vs sacche Khmer Rossi `CAM_DK`) seguita dalla Guerra Sino-Vietnamita di febbraio–marzo e dal golpe militare 12.12 a Seul.';
+      } else if (step >= 55) {
         statusNote = 'Rotta Pacifica 1978 — Invasione Vietnam Cambogia (25–31 Dic · `VIE` vs `CAM`), Indip. `SLB` & `TVL`, III Plenum Deng (`CCP_CHI`)';
         isContested = true;
         color = '#3d6c96';

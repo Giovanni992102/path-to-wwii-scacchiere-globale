@@ -59,6 +59,12 @@ export function getUKAdminTitle(
   country: UKExtendableMeta['country'],
   s: number
 ): string {
+  if (s >= 56) {
+    if (country === 'Northern Ireland') {
+      return 'Regno Unito di Gran Bretagna e Irlanda del Nord (PM Margaret Thatcher dal 4 Mag 1979 · Direct Rule Irlanda del Nord)';
+    }
+    return 'Regno Unito di Gran Bretagna e Irlanda del Nord (PM Margaret Thatcher dal 4 Mag 1979 · Partito Conservatore)';
+  }
   if (country === 'Northern Ireland') {
     if (s >= 46) {
       return 'Regno Unito di Gran Bretagna e Irlanda del Nord (Stormont · Operazione Banner / Esercito Britannico schierato dal 14 Ago 1969)';

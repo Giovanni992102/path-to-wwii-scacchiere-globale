@@ -75,6 +75,7 @@ export const STEP_YEARS: readonly number[] = [
   1976.98, // 53: DIC 1976
   1977.98, // 54: DIC 1977
   1978.98, // 55: DIC 1978
+  1979.98, // 56: DIC 1979
 ];
 
 type AnchorSeries = readonly [number, number][];
@@ -672,7 +673,7 @@ const PACIFIC_ISLAND_PREFIXES = [
   'HIST_XX_FIJI', 'HIST_XX_SOLOMON', 'HIST_XX_SOUTH_SEAS_MANDATE', 'HIST_XX_GUAM',
   'HIST_XX_GILBERT', 'HIST_XX_SAIPAN', 'HIST_XX_AMERICAN_SAMOA', 'HIST_XX_NIUE',
   'HIST_XX_TONGA', 'HIST_XX_SAMOA', 'HIST_XX_RAPA_NUI', 'HIST_XX_TERRITORIO_INSULARE',
-  'NH_HEBRIDES', 'NC_CALEDONIA', 'WF_WALLIS_FUTUNA', 'PF_POLYNESIA', 'TV_ELLICE',
+  'NH_HEBRIDES', 'NC_CALEDONIA', 'WF_WALLIS_FUTUNA', 'PF_POLYNESIA', 'TV_ELLICE', 'KI_GILBERT',
 ];
 
 function getNigeriaWeight(id: string, a: number): number {

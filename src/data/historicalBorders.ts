@@ -734,6 +734,15 @@ export const PANAMA_CANAL_ZONE_FEATURE: any = {
   __layer: 'prov',
   __kind: 'PANAMA_CANAL_ZONE',
   __resolve: (s: number): ResolvedTerritory => {
+    if (s >= 56) {
+      return makeResult(
+        'PAN',
+        'Ex Zona del Canale di Panama — Restituita a Panama (1° Ottobre 1979 · Trattati Torrijos–Carter)',
+        "1° Ottobre – 31 Dicembre 1979 (Ex Zona del Canale di Panama — Repubblica di Panama): in attuazione dei Trattati Torrijos–Carter (1977), il 1° ottobre 1979 la Zona del Canale cessa formalmente di esistere come territorio statunitense e passa sotto sovranità civile e territoriale della Repubblica di Panama (la gestione mista del Canale proseguirà fino al trasferimento finale del 31 dic 1999).",
+        'Alleati',
+        'República de Panamá — Autoridad del Canal / Ex Zona del Canale (Sovranità PAN dal 1° Ott 1979)'
+      );
+    }
     if (s >= 55) {
       return makeResult(
         'USA',

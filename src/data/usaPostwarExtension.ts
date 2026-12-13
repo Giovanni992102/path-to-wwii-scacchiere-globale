@@ -32,6 +32,12 @@ export function getUSAPresidentialPhaseLabel(s: number): {
   shortPeriod: string;
   adminBanner: string;
 } {
+  if (s >= 56) {
+    return {
+      shortPeriod: 'Dic 1979 · Pres. Jimmy Carter · Crisi Ostaggi Iran & Normalizzazione Pechino',
+      adminBanner: '39° Pres. Jimmy Carter (Riconoscimento RPC 1° Gen · Taiwan Relations Act 10 Apr · Cessione Zona Canale 1° Ott · Crisi Ostaggi Teheran 4 Nov 1979)',
+    };
+  }
   if (s >= 55) {
     return {
       shortPeriod: 'Dic 1978 · Pres. Jimmy Carter · Accordi di Camp David (17 Set)',

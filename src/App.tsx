@@ -3856,11 +3856,11 @@ export default function App() {
 
             lib6.o === 'ITA' && (topLib6.adminTitle || '').includes('Graziani') &&
 
-            // Egitto (27 Governatorati se presenti)
+            // Egitto (27 Governatorati base + EGJS_WEST_OIL 1975 + EGSIN_EAST/EGJS_EAST 1979 = 30 Entità)
 
             (egProvs.length === 0 || (
 
-              egProvs.length === 28 &&
+              egProvs.length === 30 &&
 
               cairo0?.o === 'EGY' && (cairo0?.name || '').includes('Cairo') &&
 
@@ -26280,10 +26280,10 @@ export default function App() {
           };
 
           // 1. Timeline Step 55 & Population years
-          if (STEPS.length !== 56 || !STEPS[55] || STEPS[55].d !== 'DIC 1978') {
+          if (STEPS.length < 56 || !STEPS[55] || STEPS[55].d !== 'DIC 1978') {
             return fail(`step55_timeline_${STEPS.length}_${STEPS[55]?.d}`);
           }
-          if (STEP_YEARS.length !== 56 || STEP_YEARS[55] !== 1978.98) {
+          if (STEP_YEARS.length < 56 || STEP_YEARS[55] !== 1978.98) {
             return fail(`step_years_55_${STEP_YEARS.length}_${STEP_YEARS[55]}`);
           }
 
@@ -26766,6 +26766,165 @@ export default function App() {
             if (r40.o !== 'DFJ' || !r40.name.includes('SFRJ')) return fail(`${id}_s40`);
             if (r52.o !== 'DFJ' || !r52.name.includes('Osimo')) return fail(`${id}_s52`);
             if (r55.o !== 'DFJ' || !r55.name.includes('Osimo in Vigore')) return fail(`${id}_s55`);
+          }
+
+          return true;
+        },
+      },
+      {
+        name: '227. Scenario DIC 1979 (Step 56): Nuovi Stati LCA/KIR/VCT, Split Sinai El Arish–Ras Muhammad, Iran IRN_1979, Invasione URSS Afghanistan, RPK vs CAM_DK, Rhodesia UK & Anti-1980 Guardrails',
+        run: () => {
+          const fail = (why: string) => {
+            console.error('[Test #227 FALLITO]:', why);
+            return false;
+          };
+
+          // 1. Metadata & Hydrography & Chronology (Step 56 = DIC 1979)
+          const s56 = STEPS[56];
+          if (!s56 || !s56.d.includes('DIC 1979') || !s56.t.includes('IRAN')) return fail('steps_56_metadata');
+          if (Math.abs((STEP_YEARS[56] || 0) - 1979.98) > 0.05) return fail(`step_years_56_${STEP_YEARS[56]}`);
+          if (STEP_CHRONOLOGICAL_DATES[56] !== '1979-12-31') return fail('step_chrono_date_56');
+          const hydro: any = (globalThis as any).__loadedHydrography;
+          if (hydro?.aralStages) {
+            const st56 = hydro.aralStages.find((a: any) => a.id === 'aral_1972_1973');
+            if (!st56 || (st56.maxStepInclusive ?? 0) < 56) return fail('aral_maxStep_56');
+          }
+
+          const allF = [...loadedProvs, ...loadedHbs];
+          const findF = (id: string) =>
+            allF.find(
+              (f: any) =>
+                String(f?.id || '').toUpperCase() === id.toUpperCase() ||
+                String(f?.properties?.id || '').toUpperCase() === id.toUpperCase() ||
+                String(f?.properties?.NUTS_ID || '').toUpperCase() === id.toUpperCase()
+            );
+
+          // 2. 3 Nuovi Stati Sovrani 1979: LCA, KIR, VCT (+ Bandiere Verbatim 1979 & Co-Flag)
+          const rLca = resolveFeature({ id: 'HIST_XX_SAINT_LUCIA', properties: { id: 'HIST_XX_SAINT_LUCIA', NAME: 'Saint Lucia' } }, 56);
+          const rKir = resolveFeature({ id: 'KI_GILBERT', properties: { id: 'KI_GILBERT', CNTR_CODE: 'KI', NAME: 'Gilbert Islands / Kiribati' } }, 56);
+          const rVct = resolveFeature({ id: 'HIST_XX_SAINT_VINCENT_AND_THE_GRENADINES', properties: { id: 'HIST_XX_SAINT_VINCENT_AND_THE_GRENADINES', NAME: 'Saint Vincent and the Grenadines' } }, 56);
+          if (rLca.o !== 'LCA' || rLca.fac !== 'Alleati') return fail(`lca_56_${rLca.o}_${rLca.fac}`);
+          if (rKir.o !== 'KIR' || rKir.fac !== 'Neutrale') return fail(`kir_56_${rKir.o}_${rKir.fac}`);
+          if (rVct.o !== 'VCT' || rVct.fac !== 'Alleati') return fail(`vct_56_${rVct.o}_${rVct.fac}`);
+          if (resolveHistoricalFlag('LCA', 56)?.entity_id !== 'LCA_1979') return fail('flag_lca_1979');
+          if (resolveHistoricalFlag('KIR', 56)?.entity_id !== 'KIR_1979') return fail('flag_kir_1979');
+          if (resolveHistoricalFlag('VCT', 56)?.entity_id !== 'VCT_1979') return fail('flag_vct_1979');
+          for (const fc of ['LCA_1979', 'KIR_1979', 'VCT_1979', 'CAM_1979', 'IRN_1979', 'GNQ_1979']) {
+            const ownerBase = fc.split('_')[0];
+            const svg = getCountryFlagSvg(ownerBase, 56);
+            const meta = resolveHistoricalFlag(ownerBase, 56);
+            if (!svg.includes('data:image/svg+xml;base64,') || !meta || !validateFlagAgainstAnachronism(meta, '1979-12-31').isValid) {
+              return fail(`flag_svg_or_chrono_${fc}`);
+            }
+          }
+
+          // 3. Sinai Split Geometrico e Storico: s=55 (tutto ISR) vs s=56 (W EGY / E ISR)
+          for (const eid of ['EGSIN', 'EGSIN_EAST', 'EGJS', 'EGJS_EAST']) {
+            const ft = findF(eid);
+            if (!ft) return fail(`sinai_feature_missing_${eid}`);
+            const r55 = resolveHistoricalTruth(ft, 55);
+            const r56 = resolveHistoricalTruth(ft, 56);
+            if (r55.o !== 'ISR') return fail(`sinai_s55_${eid}_${r55.o}`);
+            const exp56 = eid.endsWith('_EAST') ? 'ISR' : 'EGY';
+            if (r56.o !== exp56 || r56.fac !== 'Alleati') return fail(`sinai_s56_${eid}_${r56.o}_${r56.fac}`);
+          }
+
+          // 4. Iran (IRN Neutrale + IRN_1979), Afghanistan (AFG_1978 + SOV Co-Flag), Cambogia (CAM/CAM_1979 + VIE_1955 vs CAM_DK/CAM_1975)
+          const rIrnTeh = resolveFeature({ id: 'IRN_TEH', properties: { id: 'IRN_TEH', CNTR_CODE: 'IR', NAME: 'Tehran' } }, 56);
+          const rIrnKrd = resolveFeature({ id: 'IRN_KRD', properties: { id: 'IRN_KRD', CNTR_CODE: 'IR', NAME: 'Kurdistan' } }, 56);
+          const rIrnKhz = resolveFeature({ id: 'IRN_KHZ', properties: { id: 'IRN_KHZ', CNTR_CODE: 'IR', NAME: 'Khuzestan' } }, 56);
+          if (rIrnTeh.o !== 'IRN' || rIrnTeh.fac !== 'Neutrale') return fail(`irn_teh_${rIrnTeh.o}_${rIrnTeh.fac}`);
+          if (!rIrnKrd.name.includes('Curda') || !rIrnKhz.note?.includes('1980')) return fail('irn_prov_56');
+          if (resolveHistoricalFlag('IRN', 56)?.entity_id !== 'IRN_1979') return fail('flag_irn_1979');
+          if (!getChronologicalFactionLabel('Neutrale', 56).full) return fail('irn_fac_label');
+
+          const rAfg = resolveFeature({ id: 'AF_KAB', properties: { id: 'AF_KAB', CNTR_CODE: 'AF', NAME: 'Kabul' } }, 56);
+          const coAfg = getSecondaryCoFlag('AFG', 56, { fidUpper: 'AF_KAB' });
+          if (rAfg.o !== 'AFG' || rAfg.fac !== 'Comintern' || !rAfg.note?.includes('Storm-333')) return fail('afg_56');
+          if (resolveHistoricalFlag('AFG', 56)?.entity_id !== 'AFG_1978' || coAfg?.code !== 'SOV') return fail('afg_flags_56');
+
+          const rCam12 = resolveFeature({ id: 'KH12', properties: { id: 'KH12', CNTR_CODE: 'KH', NAME: 'Phnom Penh' } }, 56);
+          const rCam24 = resolveFeature({ id: 'KH24', properties: { id: 'KH24', CNTR_CODE: 'KH', NAME: 'Pailin' } }, 56);
+          const rCam22 = resolveFeature({ id: 'KH22', properties: { id: 'KH22', CNTR_CODE: 'KH', NAME: 'Oddar Meanchey' } }, 56);
+          const coCam12 = getSecondaryCoFlag('CAM', 56, { fidUpper: 'KH12' });
+          if (rCam12.o !== 'CAM' || resolveHistoricalFlag('CAM', 56)?.entity_id !== 'CAM_1979' || coCam12?.code !== 'VIE_1955') {
+            return fail(`cam_rpk_${rCam12.o}_${resolveHistoricalFlag('CAM', 56)?.entity_id}_${coCam12?.code}`);
+          }
+          if (rCam24.o !== 'CAM_DK' || rCam22.o !== 'CAM_DK' || resolveHistoricalFlag('CAM_DK', 56)?.entity_id !== 'CAM_DK_1975') {
+            return fail(`cam_dk_${rCam24.o}_${rCam22.o}`);
+          }
+          const rVn09 = resolveFeature({ id: 'VN09', properties: { id: 'VN09', CNTR_CODE: 'VN', NAME: 'Lạng Sơn' } }, 56);
+          if (rVn09.o !== 'VIE' || !rVn09.note?.includes('Sino-Vietnamita')) return fail('vn09_56');
+
+          // 5. Rhodesia (UK Lancaster House), Sahara (MAR + RASD), Panama Canal Zone (PAN), Nicaragua, Uganda, Grenada, Ghana, GNQ_1979, CAR, SLV, KOR, IRQ, SAU, UK, CHI/CCP_CHI, SAF
+          const rRho = resolveFeature({ id: 'HIST_XX_SOUTHERN_RHODESIA', properties: { id: 'HIST_XX_SOUTHERN_RHODESIA', NAME: 'Southern Rhodesia' } }, 56);
+          if (rRho.o !== 'UK' || rRho.fac !== 'Alleati' || !rRho.note?.includes('Lancaster House')) return fail(`rho_56_${rRho.o}`);
+          const ftRio = findF('HIST_XX_RIO_DE_ORO');
+          const rRio = resolveHistoricalTruth(
+            ftRio || ({ id: 'HIST_XX_RIO_DE_ORO', properties: { id: 'HIST_XX_RIO_DE_ORO', HB_NAME: 'Rio de Oro', SUBJECTO: 'Spain', NAME: 'Río de Oro' } } as any),
+            56
+          );
+          if (rRio.o !== 'MAR') return fail(`rio_de_oro_56_${rRio.o}`);
+          const ftPcz = findF('HIST_US_PCZ_PANAMA_CANAL_ZONE');
+          if (ftPcz && resolveHistoricalTruth(ftPcz, 56).o !== 'PAN') return fail('pcz_56_pan');
+          const rNic = resolveFeature({ id: 'HIST_XX_NICARAGUA', properties: { id: 'HIST_XX_NICARAGUA', CNTR_CODE: 'NI', NAME: 'Nicaragua' } }, 56);
+          const rUga = resolveFeature({ id: 'HIST_XX_UGANDA', properties: { id: 'HIST_XX_UGANDA', NAME: 'Uganda' } }, 56);
+          const rGrd = resolveFeature({ id: 'HIST_XX_GRENADA', properties: { id: 'HIST_XX_GRENADA', NAME: 'Grenada' } }, 56);
+          const rGha = resolveFeature({ id: 'HIST_XX_GHANA', properties: { id: 'HIST_XX_GHANA', NAME: 'Ghana' } }, 56);
+          const rGnq = resolveFeature({ id: 'HIST_XX_EQUATORIAL_GUINEA', properties: { id: 'HIST_XX_EQUATORIAL_GUINEA', NAME: 'Equatorial Guinea' } }, 56);
+          const rCaf = resolveFeature({ id: 'AEF_CF', properties: { id: 'AEF_CF', NAME: 'Oubangui-Chari' } }, 56);
+          const rSlv = resolveFeature({ id: 'SV01', properties: { id: 'SV01', CNTR_CODE: 'SV', NAME: 'San Salvador' } }, 56);
+          const rKor = resolveFeature({ id: 'KR11', properties: { id: 'KR11', CNTR_CODE: 'KR', NAME: 'Seoul' } }, 56);
+          const rIrq = resolveFeature({ id: 'IQBG', properties: { id: 'IQBG', CNTR_CODE: 'IQ', NAME: 'Baghdad' } }, 56);
+          const rSau = resolveFeature({ id: 'SA01', properties: { id: 'SA01', CNTR_CODE: 'SA', NAME: 'Riyadh' } }, 56);
+          const rSaf = resolveFeature({ id: 'ZA01', properties: { id: 'ZA01', CNTR_CODE: 'ZA', NAME: 'Limpopo' } }, 56);
+          const rUk = resolveFeature({ id: 'UKI32', properties: { id: 'UKI32', CNTR_CODE: 'UK', NAME: 'Westminster' } }, 56);
+          if (rNic.o !== 'NIC' || rNic.fac !== 'Neutrale') return fail('nic_56');
+          if (rUga.o !== 'UGA' || !rUga.note?.includes('Idi Amin')) return fail('uga_56');
+          if (rGrd.o !== 'GRD' || rGrd.fac !== 'Comintern') return fail('grd_56');
+          if (rGha.o !== 'GHA' || !rGha.note?.includes('Hilla Limann')) return fail('gha_56');
+          if (rGnq.o !== 'GNQ' || resolveHistoricalFlag('GNQ', 56)?.entity_id !== 'GNQ_1979') return fail('gnq_56');
+          if (rCaf.o !== 'CAF' || resolveHistoricalFlag('CAF', 56)?.entity_id !== 'CAF_1958') return fail('caf_56');
+          if (rSlv.o !== 'SLV' || rKor.o !== 'ROK' || rIrq.o !== 'IRQ' || rSau.o !== 'SAU' || rSaf.o !== 'SAF') return fail('latam_kor_me_saf_56');
+          if (!rUk.adminEntity?.includes('Thatcher')) return fail('uk_thatcher_56');
+
+          // 6. Organizzazioni Internazionali & Battaglie / Fronti Step 56
+          const onu = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'onu');
+          const cw = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'commonwealth');
+          const cento = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'patto_baghdad');
+          const arab = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'lega_araba');
+          if (!onu || !cw || !cento || !arab) return fail('orgs_lookup_56');
+          const onuCodes = getOrgStateAtStep(onu, 56).activeMembers.map((m: any) => m.code);
+          const cwCodes = getOrgStateAtStep(cw, 56).activeMembers.map((m: any) => m.code);
+          if (!onuCodes.includes('LCA') || onuCodes.includes('KIR') || onuCodes.includes('VCT')) return fail('onu_members_56');
+          if (!cwCodes.includes('LCA') || !cwCodes.includes('KIR') || !cwCodes.includes('VCT')) return fail('cw_members_56');
+          if (getOrgStateAtStep(cento, 56).status !== 'dissolved') return fail('cento_dissolved_56');
+          const arabState56 = getOrgStateAtStep(arab, 56);
+          if (arabState56.activeMembers.some((m: any) => m.code === 'EGY') || !arabState56.formerMembers.some((m: any) => m.code === 'EGY')) {
+            return fail('arab_league_egy_suspended_56');
+          }
+          if (HISTORICAL_BATTLES.filter((b: any) => b.step === 56).length < 10) return fail('battles_56');
+          if (HISTORICAL_FORTIFICATION_LINES.filter((f: any) => f.activeSteps?.includes(56)).length < 4) return fail('forts_56');
+
+          // 7. Anti-1980 Guardrails (Guardrail 50) & Demografia Sinai East / Kiribati
+          const mkMeta = (entity_id: string, valid_from: string, file_name: string): any => ({
+            entity_id,
+            common_name: entity_id,
+            historical_name_at_date: entity_id,
+            query_date: '1979-12-31',
+            flag_status: 'official',
+            flag_category: 'state_and_national',
+            validity_window: { valid_from, valid_to: null },
+            asset: { file_name },
+          });
+          if (validateFlagAgainstAnachronism(mkMeta('IRN_1980', '1980-07-29', 'Flag_of_Iran.svg'), '1979-12-31').isValid) return fail('guardrail_irn_1980');
+          if (validateFlagAgainstAnachronism(mkMeta('AFG_1980', '1980-04-21', 'Flag_of_Afghanistan_(1980-1987).svg'), '1979-12-31').isValid) return fail('guardrail_afg_1980');
+          if (validateFlagAgainstAnachronism(mkMeta('ZWE_1980', '1980-04-18', 'Flag_of_Zimbabwe.svg'), '1979-12-31').isValid) return fail('guardrail_zwe_1980');
+          if (validateFlagAgainstAnachronism(mkMeta('RHO_1968', '1968-11-11', 'Flag_of_Rhodesia_(1968-1979).svg'), '1979-12-31').isValid) return fail('guardrail_rho_1968');
+          if (loadedProvs && loadedProvs.length > 0) {
+            const popCtx = buildFeaturePopulationContext(loadedProvs);
+            const fSinE = findF('EGSIN_EAST');
+            if (fSinE && popCtx.getPopAtStep(fSinE, 56) <= 0) return fail('pop_sinai_east_56');
           }
 
           return true;

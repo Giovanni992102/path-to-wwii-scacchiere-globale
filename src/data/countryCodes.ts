@@ -977,6 +977,31 @@ export const CANONICAL_COUNTRY_CODES: Record<string, string> = {
   'COMMONWEALTH OF DOMINICA': 'DMA',
   'COMMONWEALTH DI DOMINICA': 'DMA',
   '212': 'DMA',
+
+  // Indipendenze & Entità 1979
+  LCA: 'LCA',
+  LC: 'LCA',
+  'SAINT LUCIA': 'LCA',
+  'SANTA LUCIA': 'LCA',
+  'ST. LUCIA': 'LCA',
+  'ST LUCIA': 'LCA',
+  '662': 'LCA',
+  KIR: 'KIR',
+  KI: 'KIR',
+  KIRIBATI: 'KIR',
+  'REPUBLIC OF KIRIBATI': 'KIR',
+  'REPUBBLICA DI KIRIBATI': 'KIR',
+  '296': 'KIR',
+  VCT: 'VCT',
+  VC: 'VCT',
+  'SAINT VINCENT AND THE GRENADINES': 'VCT',
+  'SAINT VINCENT E GRENADINE': 'VCT',
+  'ST. VINCENT': 'VCT',
+  'ST VINCENT': 'VCT',
+  '670': 'VCT',
+  CAM_DK: 'CAM_DK',
+  'DEMOCRATIC KAMPUCHEA': 'CAM_DK',
+  'KHMER ROUGE': 'CAM_DK',
 };
 
 /**
