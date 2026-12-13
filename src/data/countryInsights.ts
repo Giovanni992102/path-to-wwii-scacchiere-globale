@@ -645,6 +645,296 @@ const AUTONOMOUS_DISPLAY_ALIASES: Record<string, { sovereign: string; title: str
     sovereign: 'UK',
     title: 'Federazione della Malesia — Protettorato Britannico (1950–1957)',
   },
+  // ── RSS Sovietiche e Repubblica Transcaucasica (sovereign: SOV) ───────────────────
+  TSFSR_1922: {
+    sovereign: 'SOV',
+    title: 'RSFS Transcaucasica — Repubblica Federativa Sovietica (1922–1936)',
+  },
+  TKM_SSR_1926: {
+    sovereign: 'SOV',
+    title: 'RSS Turkmena — Repubblica Socialista Sovietica (1926–1937)',
+  },
+  TKM_SSR_1937: {
+    sovereign: 'SOV',
+    title: 'RSS Turkmena — Repubblica Socialista Sovietica (1937–1940)',
+  },
+  TKM_SSR_1940: {
+    sovereign: 'SOV',
+    title: 'RSS Turkmena — Repubblica Socialista Sovietica (1940–1953)',
+  },
+  TKM_SSR_1953: {
+    sovereign: 'SOV',
+    title: 'RSS Turkmena — Repubblica Socialista Sovietica (1953–1974)',
+  },
+  TKM_SSR_1974: {
+    sovereign: 'SOV',
+    title: 'RSS Turkmena — Repubblica Socialista Sovietica (1974–1991)',
+  },
+  TJK_SSR_1935: {
+    sovereign: 'SOV',
+    title: 'RSS Tagika — Repubblica Socialista Sovietica (1935–1936)',
+  },
+  TJK_SSR_1938: {
+    sovereign: 'SOV',
+    title: 'RSS Tagika — Repubblica Socialista Sovietica (1938–1940)',
+  },
+  TJK_SSR_1940: {
+    sovereign: 'SOV',
+    title: 'RSS Tagika — Repubblica Socialista Sovietica (1940–1953)',
+  },
+  TJK_SSR_1953: {
+    sovereign: 'SOV',
+    title: 'RSS Tagika — Repubblica Socialista Sovietica (1953–1991)',
+  },
+  UZB_SSR_1935: {
+    sovereign: 'SOV',
+    title: 'RSS Uzbeka — Repubblica Socialista Sovietica (1935–1937)',
+  },
+  UZB_SSR_1937: {
+    sovereign: 'SOV',
+    title: 'RSS Uzbeka — Repubblica Socialista Sovietica (1937–1941)',
+  },
+  UZB_SSR_1941: {
+    sovereign: 'SOV',
+    title: 'RSS Uzbeka — Repubblica Socialista Sovietica (1941–1952)',
+  },
+  UZB_SSR_1952: {
+    sovereign: 'SOV',
+    title: 'RSS Uzbeka — Repubblica Socialista Sovietica (1952–1991)',
+  },
+  KGZ_SSR_1937: {
+    sovereign: 'SOV',
+    title: 'RSS Kirghisa — Repubblica Socialista Sovietica (1937–1940)',
+  },
+  KGZ_SSR_1940: {
+    sovereign: 'SOV',
+    title: 'RSS Kirghisa — Repubblica Socialista Sovietica (1940–1952)',
+  },
+  KGZ_SSR_1952: {
+    sovereign: 'SOV',
+    title: 'RSS Kirghisa — Repubblica Socialista Sovietica (1952–1991)',
+  },
+  KAZ_SSR_1937: {
+    sovereign: 'SOV',
+    title: 'RSS Kazaka — Repubblica Socialista Sovietica (1937–1940)',
+  },
+  ARM_SSR_1937: {
+    sovereign: 'SOV',
+    title: 'RSS Armena — Repubblica Socialista Sovietica (1937–1940)',
+  },
+  ARM_SSR_1940: {
+    sovereign: 'SOV',
+    title: 'RSS Armena — Repubblica Socialista Sovietica (1940–1952)',
+  },
+  ARM_SSR_1952: {
+    sovereign: 'SOV',
+    title: 'RSS Armena — Repubblica Socialista Sovietica (1952–1990)',
+  },
+  AZE_SSR_1937: {
+    sovereign: 'SOV',
+    title: 'RSS Azera — Repubblica Socialista Sovietica (1937–1940)',
+  },
+  AZE_SSR_1940: {
+    sovereign: 'SOV',
+    title: 'RSS Azera — Repubblica Socialista Sovietica (1940–1952)',
+  },
+  AZE_SSR_1952: {
+    sovereign: 'SOV',
+    title: 'RSS Azera — Repubblica Socialista Sovietica (1952–1991)',
+  },
+  // ── Regno Unito: Nazioni Costitutive, Dipendenze della Corona, Protettorati & Colonie ──
+  UK_ENGLAND: {
+    sovereign: 'UK',
+    title: 'Inghilterra — Nazione Costitutiva del Regno Unito (Croce di San Giorgio)',
+  },
+  UK_SCOTLAND: {
+    sovereign: 'UK',
+    title: 'Scozia — Nazione Costitutiva del Regno Unito (Saltire di Sant’Andrea)',
+  },
+  UK_WALES_1807: {
+    sovereign: 'UK',
+    title: 'Galles — Nazione Costitutiva del Regno Unito (Drago Rosso, 1807–1953)',
+  },
+  UK_WALES_1953: {
+    sovereign: 'UK',
+    title: 'Galles — Nazione Costitutiva del Regno Unito (Stemma Reale Aumentato, 1953–1959)',
+  },
+  UK_WALES_1959: {
+    sovereign: 'UK',
+    title: 'Galles — Nazione Costitutiva del Regno Unito (Y Ddraig Goch, 1959+)',
+  },
+  UK_NI_1924: {
+    sovereign: 'UK',
+    title: 'Irlanda del Nord — Nazione Costitutiva del Regno Unito (Red Ensign, 1924–1953)',
+  },
+  UK_NI_1953: {
+    sovereign: 'UK',
+    title: 'Irlanda del Nord — Nazione Costitutiva del Regno Unito (Ulster Banner, 1953–1972)',
+  },
+  UK_GG_1936: {
+    sovereign: 'UK',
+    title: 'Baliato di Guernsey — Dipendenza della Corona Britannica (1936–1985)',
+  },
+  UK_JE_PRE81: {
+    sovereign: 'UK',
+    title: 'Baliato di Jersey — Dipendenza della Corona Britannica (fino al 1981)',
+  },
+  UK_IOM: {
+    sovereign: 'UK',
+    title: 'Isola di Man — Dipendenza della Corona Britannica (Triskelion)',
+  },
+  ADEN_1937: {
+    sovereign: 'UK',
+    title: 'Colonia di Aden — Dipendenza Britannica (1937–1963)',
+  },
+  ADEN_DHALA: {
+    sovereign: 'UK',
+    title: 'Emirato di Dhala — Protettorato di Aden (UK)',
+  },
+  ADEN_FADHLI: {
+    sovereign: 'UK',
+    title: 'Sultanato di Fadhli — Protettorato di Aden (UK)',
+  },
+  ADEN_LAHEJ: {
+    sovereign: 'UK',
+    title: 'Sultanato di Lahej (Abdali) — Protettorato di Aden (UK)',
+  },
+  ADEN_MAHRA: {
+    sovereign: 'UK',
+    title: 'Sultanato di Mahra (Qishn e Socotra) — Protettorato di Aden (UK)',
+  },
+  ADEN_QUAITI_1880: {
+    sovereign: 'UK',
+    title: 'Sultanato Qu’aiti di Shihr e Mukalla — Protettorato di Aden (1880–1939)',
+  },
+  ADEN_QUAITI_1939: {
+    sovereign: 'UK',
+    title: 'Sultanato Qu’aiti di Hadhramaut — Protettorato di Aden (1939–1967)',
+  },
+  ADEN_WAHIDI: {
+    sovereign: 'UK',
+    title: 'Sultanato Wahidi di Balhaf — Protettorato di Aden (UK)',
+  },
+  ATG_1967: {
+    sovereign: 'UK',
+    title: 'Antigua e Barbuda — Stato Associato del Regno Unito (1967–1981)',
+  },
+  GRD_1967: {
+    sovereign: 'UK',
+    title: 'Grenada — Stato Associato del Regno Unito (1967–1974)',
+  },
+  LCA_1967: {
+    sovereign: 'UK',
+    title: 'Saint Lucia — Stato Associato del Regno Unito (1967–1979)',
+  },
+  KUW_1921: {
+    sovereign: 'UK',
+    title: 'Sceiccato del Kuwait — Protettorato Britannico (1921–1940)',
+  },
+  KUW_1940: {
+    sovereign: 'UK',
+    title: 'Sceiccato del Kuwait — Protettorato Britannico (1940–1961)',
+  },
+  NRHOD_1939: {
+    sovereign: 'UK',
+    title: 'Rhodesia Settentrionale — Protettorato Britannico (1939–1964)',
+  },
+  NYAS_1925: {
+    sovereign: 'UK',
+    title: 'Nyasaland — Protettorato Britannico (1925–1964)',
+  },
+  SRHOD_1963: {
+    sovereign: 'UK',
+    title: 'Rhodesia Meridionale — Colonia Autonoma Britannica (1963–1964)',
+  },
+  RHO_1964: {
+    sovereign: 'UK',
+    title: 'Rhodesia — Colonia Britannica (Blue Ensign chiara 1964–1968)',
+  },
+  SGP_1946: {
+    sovereign: 'UK',
+    title: 'Colonia della Corona di Singapore — Impero Britannico (1946–1959)',
+  },
+  SGP_1959: {
+    sovereign: 'UK',
+    title: 'Stato di Singapore — Autogoverno nel Commonwealth (1959–1963)',
+  },
+  ZAN_PROT: {
+    sovereign: 'UK',
+    title: 'Sultanato di Zanzibar — Protettorato Britannico (1890–1963)',
+  },
+  // ── Comunità Francese (1958–1960) & Indocina (1948–1949) ───────────────────────
+  CAM_1948: {
+    sovereign: 'FRA',
+    title: 'Regno di Cambogia — Protettorato / Stato Associato (1948–1949)',
+  },
+  CIV_1959: {
+    sovereign: 'FRA',
+    title: 'Repubblica della Costa d’Avorio — Comunità Francese (1959–1960)',
+  },
+  GAB_1959: {
+    sovereign: 'FRA',
+    title: 'Repubblica Gabonese — Comunità Francese (1959–1960)',
+  },
+  MLI_FED_1959: {
+    sovereign: 'FRA',
+    title: 'Federazione del Mali (Senegal e Sudan) — Comunità Francese (1959–1960)',
+  },
+  MRT_1959: {
+    sovereign: 'FRA',
+    title: 'Repubblica Islamica di Mauritania — Comunità Francese (1959–1960)',
+  },
+  NER_1959: {
+    sovereign: 'FRA',
+    title: 'Repubblica del Niger — Comunità Francese (1959–1960)',
+  },
+  TCD_1959: {
+    sovereign: 'FRA',
+    title: 'Repubblica del Ciad — Comunità Francese (1959–1960)',
+  },
+  // ── Repubbliche Socialiste Costitutive della Jugoslavia (sovereign: DFJ) ────────
+  YUG_BIH_1946: {
+    sovereign: 'DFJ',
+    title: 'RP / RS di Bosnia ed Erzegovina — Repubblica Costitutiva (Jugoslavia)',
+  },
+  YUG_CRO_1947: {
+    sovereign: 'DFJ',
+    title: 'RP / RS di Croazia — Repubblica Costitutiva (Jugoslavia)',
+  },
+  YUG_MKD_1946: {
+    sovereign: 'DFJ',
+    title: 'RP / RS di Macedonia — Repubblica Costitutiva (Jugoslavia)',
+  },
+  YUG_MNE_SRB_1947: {
+    sovereign: 'DFJ',
+    title: 'RP / RS di Serbia e Montenegro — Repubbliche Costitutive (Jugoslavia)',
+  },
+  YUG_SLO_1947: {
+    sovereign: 'DFJ',
+    title: 'RP / RS di Slovenia — Repubblica Costitutiva (Jugoslavia)',
+  },
+  // ── Territori degli Stati Uniti (sovereign: USA) ────────────────────────────────
+  US_ALASKA_1927: {
+    sovereign: 'USA',
+    title: 'Territorio dell’Alaska — Stati Uniti d’America (1927–1959)',
+  },
+  US_HAWAII: {
+    sovereign: 'USA',
+    title: 'Territorio delle Hawaii — Stati Uniti d’America (1900–1959)',
+  },
+  US_PCZ_1915: {
+    sovereign: 'USA',
+    title: 'Zona del Canale di Panama — Territorio USA (1915–1979)',
+  },
+  // ── Entità & Presenze Militari/Diplomatiche Secondarie ──────────────────────────
+  VIE_1955: {
+    sovereign: 'VIE',
+    title: 'Repubblica Socialista del Vietnam — Amministrazione / Presenza Militare in Kampuchea',
+  },
+  UN: {
+    sovereign: 'CYP',
+    title: 'Forza di Pace delle Nazioni Unite a Cipro (UNFICYP — Linea Verde)',
+  },
 };
 
 function resolveCityHistoricalTitle(city: HistoricalCity, step: number): string {
@@ -787,8 +1077,16 @@ export function resolveCanonicalCountryInput(rawCode: string, step: number): {
   const upper = (rawCode || 'NEU').trim().toUpperCase();
   const alias = AUTONOMOUS_DISPLAY_ALIASES[upper];
   if (alias) {
+    let effSov = alias.sovereign;
+    if (effSov === 'F_IND') {
+      effSov = step >= 7 && step < 19 ? 'VIC_IND' : step >= 19 ? 'FRA' : 'F_IND';
+    } else if (effSov === 'F_NAF') {
+      effSov = step >= 6 && step < 12 ? 'VIC_NAF' : step >= 12 ? 'FRA' : 'F_NAF';
+    } else if (effSov === 'F_SYR') {
+      effSov = step >= 6 && step < 9 ? 'VIC_SYR' : 'F_SYR';
+    }
     return {
-      code: canonicalizeOwnerCode(alias.sovereign, step),
+      code: canonicalizeOwnerCode(effSov, step),
       displayFlagCode: upper,
       autonomousFlagTitle: alias.title,
     };

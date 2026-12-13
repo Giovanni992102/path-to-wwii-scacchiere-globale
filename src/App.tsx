@@ -27106,6 +27106,86 @@ export default function App() {
           return true;
         },
       },
+      {
+        name: '230. Audit Integrale openTarget Secondari & Country Viz (TKM_SSR_1974, CAM_1948 & 164 Target Sub-Nazionali)',
+        run: () => {
+          const fail = (tag: string) => {
+            console.error('[TEST 230 FAIL]', tag);
+            return false;
+          };
+
+          const pipe = processHistoricalCartographyPipeline(loadedProvs || [], loadedHbs || [], [], true);
+          const allF = pipe.allFeatures;
+
+          // 1. Verifica TKM_SSR_1953 (s=50) -> TKM_SSR_1974 (s=51..56) & CAM_1948 (s=22..23)
+          if (getSecondaryCoFlag('SOV', 50, { fidUpper: 'SOV_ADM1_TKM_160_BALKAN' })?.openTarget !== 'TKM_SSR_1953') {
+            return fail('tkm_co_50');
+          }
+          if (getSecondaryCoFlag('SOV', 56, { fidUpper: 'SOV_ADM1_TKM_160_BALKAN' })?.openTarget !== 'TKM_SSR_1974') {
+            return fail('tkm_co_56');
+          }
+          const tkm56 = buildCountryProfile('TKM_SSR_1974', 56, pipe.stats, allF);
+          if (tkm56.code !== 'SOV' || tkm56.kpis.areaKm2 <= 0 || tkm56.flagMeta?.entity_id !== 'TKM_SSR_1974') {
+            return fail('tkm56_profile');
+          }
+          if (!getCountryFlagSvg('TKM_SSR_1974', 56).includes('data:image/svg+xml;base64,')) {
+            return fail('tkm56_svg');
+          }
+
+          if (getSecondaryCoFlag('FRA', 22, { fidUpper: 'KH1' })?.openTarget !== 'CAM_1948') {
+            return fail('cam_co_22');
+          }
+          const cam22 = buildCountryProfile('CAM_1948', 22, pipe.stats, allF);
+          if (!cam22.autonomousFlagTitle || cam22.kpis.areaKm2 <= 0 || cam22.flagMeta?.entity_id !== 'CAM_1948') {
+            return fail('cam22_profile');
+          }
+
+          // 2. Campioni critici: Aden, Jugoslavia costitutiva, UK nazioni/dipendenze, Vietnam in Cambogia, ONU Cipro
+          const sampleTargets: [string, number, string][] = [
+            ['TKM_SSR_1953', 50, 'SOV'],
+            ['ADEN_LAHEJ', 0, 'UK'],
+            ['VIE_1955', 56, 'VIE'],
+            ['UN', 56, 'CYP'],
+            ['YUG_CRO_1947', 30, 'DFJ'],
+            ['UK_SCOTLAND', 56, 'UK'],
+            ['KUW_1940', 20, 'UK'],
+          ];
+          for (const [target, s, expSov] of sampleTargets) {
+            const prof = buildCountryProfile(target, s, pipe.stats, allF);
+            if (prof.code !== expSov || prof.kpis.areaKm2 <= 0 || !prof.autonomousFlagTitle) {
+              return fail(`sample_profile_${target}_s${s}_got_${prof.code}`);
+            }
+            if (!resolveHistoricalFlag(target, s)) {
+              return fail(`sample_flagmeta_${target}_s${s}`);
+            }
+          }
+
+          // 3. Sweep completo su tutti gli openTarget secondari nelle province caricate agli snodi chiave
+          if (allF.length > 0) {
+            for (const s of [0, 6, 19, 22, 30, 36, 40, 44, 51, 56]) {
+              const seen = new Set<string>();
+              for (const ft of allF) {
+                const res = resolveFeature(ft, s);
+                if (!res.o) continue;
+                const fidUpper = String(ft.properties?.id || ft.id || '').toUpperCase();
+                const resNameLower = (res.name || '').toLowerCase();
+                const sec = getSecondaryCoFlag(res.o, s, { fidUpper, resNameLower });
+                if (!sec) continue;
+                const target = sec.openTarget || sec.code;
+                if (seen.has(target)) continue;
+                seen.add(target);
+                if (!resolveHistoricalFlag(target, s)) return fail(`sweep_flagmeta_${target}_s${s}`);
+                const prof = buildCountryProfile(target, s, pipe.stats, allF);
+                const isMapOverlordCoFlag =
+                  target === 'UN' || (target === 'IRQ' && s <= 18) || (target === 'TIB' && s >= 26);
+                if (prof.kpis.areaKm2 <= 0 && !isMapOverlordCoFlag) return fail(`sweep_area_${target}_s${s}`);
+              }
+            }
+          }
+
+          return true;
+        },
+      },
 
     ];
 

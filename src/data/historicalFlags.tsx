@@ -150,6 +150,7 @@ import {
   TLS_1975_DATA_URL,
   CMR_1975_DATA_URL,
   BEN_1975_DATA_URL,
+  TKM_SSR_1974_DATA_URL,
 } from './flags/flags1975';
 import { SYC_1976_DATA_URL, RASD_1976_DATA_URL } from './flags/flags1976';
 import {
@@ -211,6 +212,7 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   SAU_1973: { dataUrl: SAU_1973_DATA_URL, width: 900, height: 600 },
   CMR_1975: { dataUrl: CMR_1975_DATA_URL, width: 900, height: 600 },
   BEN_1975: { dataUrl: BEN_1975_DATA_URL, width: 1500, height: 1000 },
+  TKM_SSR_1974: { dataUrl: TKM_SSR_1974_DATA_URL, width: 1200, height: 600 },
 };
 
 import { FLAGS_1936 } from './flags/flags1936';
@@ -3026,7 +3028,9 @@ HISTORICAL_FLAGS['MAR_1915'] = () =>
 HISTORICAL_FLAGS['TUN_1831'] = () =>
   officialSvgFlag('TUN_1831', 'Reggenza di Tunisi / Protettorato Francese di Tunisia (Beylik)');
 HISTORICAL_FLAGS['CAM_1863'] = () =>
-  officialSvgFlag('CAM_1863', 'Protettorato Francese di Cambogia (1863–1953)');
+  officialSvgFlag('CAM_1863', 'Protettorato Francese di Cambogia (1863–1948)');
+HISTORICAL_FLAGS['CAM_1948'] = () =>
+  officialSvgFlag('CAM_1949', 'Regno di Cambogia — Bandiera Azzurro-Rossa con Angkor Wat (29 Ott 1948 – 1970)');
 HISTORICAL_FLAGS['LAO_1893'] = () =>
   officialSvgFlag('LAO_1893', 'Protettorato Francese del Laos / Regno di Luang Prabang (1893–1953)');
 HISTORICAL_FLAGS['ANNAM_1920'] = () =>
@@ -3214,7 +3218,9 @@ HISTORICAL_FLAGS['TKM_SSR_1937'] = () =>
 HISTORICAL_FLAGS['TKM_SSR_1940'] = () =>
   officialSvgFlag('TKM_SSR_1940', 'RSS Turkmena (URSS — 19 Lug 1940 – Lug 1953)');
 HISTORICAL_FLAGS['TKM_SSR_1953'] = () =>
-  officialSvgFlag('TKM_SSR_1953', 'RSS Turkmena (URSS — Decreto del 1 Ago 1953)');
+  officialSvgFlag('TKM_SSR_1953', 'RSS Turkmena (URSS — 1 Ago 1953 – 22 Set 1974)');
+HISTORICAL_FLAGS['TKM_SSR_1974'] = () =>
+  officialSvgFlag('TKM_SSR_1974', 'RSS Turkmena (URSS — Decreto del 23 Set 1974)');
 HISTORICAL_FLAGS['TJK_SSR_1935'] = () =>
   officialSvgFlag('TJK_SSR_1935', 'RSS Tagika (URSS — 1935 – Mag 1936)');
 HISTORICAL_FLAGS['TJK_SSR_1938'] = () =>
@@ -4058,12 +4064,12 @@ export function getSecondaryCoFlag(
       openTarget: sov,
     };
   }
-  if (display === 'CAM_1863' || display === 'LAO_1893' || display === 'ANNAM_1920') {
-    const sov = step >= 6 && step < 18 ? 'VIC_IND' : 'F_IND';
+  if (display === 'CAM_1863' || display === 'CAM_1948' || display === 'LAO_1893' || display === 'ANNAM_1920') {
+    const sov = step >= 7 && step < 19 ? 'VIC_IND' : step >= 19 ? 'FRA' : 'F_IND';
     return {
       code: sov,
       title:
-        step >= 6 && step < 18
+        step >= 7 && step < 19
           ? "Bandiera dello Stato Francese — Governo Generale dell'Indocina (Amm. Decoux)"
           : "Tricolore Francese — Union Indochinoise",
       openTarget: sov,
@@ -4289,6 +4295,7 @@ export function getSecondaryCoFlag(
     display === 'TKM_SSR_1937' ||
     display === 'TKM_SSR_1940' ||
     display === 'TKM_SSR_1953' ||
+    display === 'TKM_SSR_1974' ||
     display === 'TJK_SSR_1935' ||
     display === 'TJK_SSR_1938' ||
     display === 'TJK_SSR_1940' ||
@@ -4757,9 +4764,16 @@ export function getSecondaryCoFlag(
   }
   if ((code === 'F_IND' || code === 'VIC_IND' || code === 'FRA') && step < 24) {
     if (/^KH\d+$/.test(fidUpper)) {
+      if (step >= 22) {
+        return {
+          code: 'CAM_1948',
+          title: 'Regno di Cambogia (Protettorato / Stato Associato) — Bandiera Azzurro-Rossa (29 Ott 1948 – 1970)',
+          openTarget: 'CAM_1948',
+        };
+      }
       return {
         code: 'CAM_1863',
-        title: 'Protettorato Francese di Cambogia — Insegna Reale di Angkor Wat (1863–1953)',
+        title: 'Protettorato Francese di Cambogia — Insegna Reale di Angkor Wat (1863–1948)',
         openTarget: 'CAM_1863',
       };
     }
@@ -5744,6 +5758,13 @@ export function getSecondaryCoFlag(
           code: 'TKM_SSR_1926',
           title: 'RSS Turkmena — Bandiera statale (1926 – Mar 1937)',
           openTarget: 'TKM_SSR_1926',
+        };
+      }
+      if (step >= 51) {
+        return {
+          code: 'TKM_SSR_1974',
+          title: 'RSS Turkmena — Bandiera repubblicana riformata con doppia fascia azzurra (1974–1991)',
+          openTarget: 'TKM_SSR_1974',
         };
       }
       if (step >= 30) {

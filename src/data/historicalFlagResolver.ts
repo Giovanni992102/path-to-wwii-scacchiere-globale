@@ -4125,6 +4125,21 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     fotw_url: 'https://www.crwflags.com/fotw/flags/kh-hist.html',
   },
   {
+    entity_id: 'CAM_1948',
+    match_codes: ['CAM_1948', 'CAM', 'CAMBODIA', 'CAMBOGIA'],
+    common_name: 'Regno di Cambogia (1948–1970)',
+    historical_name: 'Royaume du Cambodge — Bandiera Nazionale Azzurro-Rossa (29 Ott 1948 – 1970)',
+    valid_from: '1948-10-29',
+    valid_to: '1949-11-07',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Cambodia.svg',
+    wikidata_item_id: 'Q2638486',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera nazionale adottata ufficialmente dal Regno di Cambogia il 29 ottobre 1948 (tre fasce orizzontali blu-rosso-blu con il tempio di Angkor Wat stilizzato al centro), utilizzata nella transizione da Protettorato a Stato Associato dell’Unione Francese.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/kh.html',
+  },
+  {
     entity_id: 'LAO_1893',
     match_codes: ['LAO_1893'],
     common_name: 'Regno di Luang Prabang / Protettorato del Laos (1893–1952)',
@@ -5144,7 +5159,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     match_codes: ['MDA_SSR_1941'],
     common_name: 'RSS Moldava (1940/1941–1952)',
     historical_name: 'Repubblica Socialista Sovietica Moldava (URSS — Annessione Giu/Ago 1940 · Bandiera 1941–1952)',
-    valid_from: '1940-06-28',
+    valid_from: '1940-06-22',
     valid_to: '1952-01-30',
     flag_status: 'official',
     flag_category: 'state_and_national',
@@ -5483,6 +5498,21 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     wikidata_item_id: 'Q199707',
     license: 'Public Domain',
     historical_rationale: 'Bandiera postbellica della RSS Turkmena con doppia fascia azzurra orizzontale adottata il 1° agosto 1953.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-tm.html',
+  },
+  {
+    entity_id: 'TKM_SSR_1974',
+    match_codes: ['TKM_SSR_1974'],
+    common_name: 'RSS Turkmena (1974–1991)',
+    historical_name: 'Repubblica Socialista Sovietica Turkmena (URSS — 23 Set 1974 – 27 Ott 1991)',
+    valid_from: '1974-09-23',
+    valid_to: '1991-10-27',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Turkmen_Soviet_Socialist_Republic_(1974–1991).svg',
+    wikidata_item_id: 'Q199707',
+    license: 'Public Domain',
+    historical_rationale: 'Versione riformata con il decreto del 23 settembre 1974 sullo statuto della bandiera della RSS Turkmena: proporzioni e disegno standardizzati di stella, falce e martello dorati e doppia fascia azzurra centrale fino al 1991.',
     fotw_url: 'https://www.crwflags.com/fotw/flags/su-tm.html',
   },
   {
@@ -9242,10 +9272,16 @@ export function validateFlagAgainstAnachronism(
       reason: 'Turkmen SSR 1940–1953 Cyrillic flag applies only between July 19, 1940 and July 31, 1953',
     };
   }
-  if (metadata.entity_id === 'TKM_SSR_1953' && targetDate < '1953-08-01') {
+  if (metadata.entity_id === 'TKM_SSR_1953' && (targetDate < '1953-08-01' || targetDate >= '1974-09-23')) {
     return {
       isValid: false,
-      reason: 'Turkmen SSR twin-blue-bar flag was adopted only on August 1, 1953',
+      reason: 'Turkmen SSR 1953 twin-blue-bar flag applies strictly between August 1, 1953 and September 22, 1974',
+    };
+  }
+  if (metadata.entity_id === 'TKM_SSR_1974' && targetDate < '1974-09-23') {
+    return {
+      isValid: false,
+      reason: 'Turkmen SSR 1974 refined flag regulation was adopted only on September 23, 1974',
     };
   }
   if (metadata.entity_id === 'TJK_SSR_1935' && targetDate >= '1936-05-26') {
@@ -9290,7 +9326,7 @@ export function validateFlagAgainstAnachronism(
       reason: 'Kirghiz SSR white-fimbriated blue band flag was adopted only on December 22, 1952',
     };
   }
-  if (metadata.entity_id === 'MDA_SSR_1941' && (targetDate < '1940-08-02' || targetDate >= '1952-01-31')) {
+  if (metadata.entity_id === 'MDA_SSR_1941' && (targetDate < '1940-06-22' || targetDate >= '1952-01-31')) {
     return {
       isValid: false,
       reason: 'Moldavian SSR 1941–1952 flag applies only from August 1940 to January 30, 1952',
@@ -9876,6 +9912,12 @@ export function validateFlagAgainstAnachronism(
   }
   if (metadata.entity_id === 'SPA_1977' && (targetDate < '1977-01-21' || targetDate >= '1981-12-19')) {
     return { isValid: false, reason: 'Spain 1977–1981 transitional eagle flag applies strictly Jan 21, 1977 – Dec 18, 1981' };
+  }
+  if (metadata.entity_id === 'CAM_1863' && targetDate >= '1948-10-29') {
+    return { isValid: false, reason: 'Cambodia 1863–1948 royal outline variant was superseded on October 29, 1948' };
+  }
+  if (metadata.entity_id === 'CAM_1948' && (targetDate < '1948-10-29' || targetDate >= '1949-11-08')) {
+    return { isValid: false, reason: 'Cambodia 1948 transitional flag applies strictly Oct 29, 1948 – Nov 7, 1949' };
   }
   if (metadata.entity_id === 'DJI_1977' && targetDate < '1977-06-27') {
     return { isValid: false, reason: 'Djibouti independence flag applies only from June 27, 1977 (TFAI French colonial territory prior)' };
