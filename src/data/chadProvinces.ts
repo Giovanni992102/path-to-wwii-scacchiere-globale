@@ -1,0 +1,415 @@
+/**
+ * Modulo Geostorico Integrale ADM1 del Ciad (24 Entità Watertight `TD_*`, Steps 0–57: GEN 1936 – DIC 1980).
+ *
+ * Fonti ed impalcature costituzionali e belliche storiche applicate con rigore:
+ * - 1936–1940 (Steps 0–5): Territoire du Tchad nell'AEF (`F_AEF`); Governatore Félix Éboué dal Nov 1938; difesa del confine contro la rivendicazione Mussolini–Laval (7 Gen 1935) su `TD_AOUZOU`; mobilitazione RTST.
+ * - Ago 1940–Set 1945 (Steps 6–18): Ralliement del 26 Ago 1940 alla Francia Libera (`FFL_AEF`); colonne sahariane di Leclerc da Fort-Lamy / Largeau (`TD_BO`) e Tibesti (`TD_TI`) verso Kufra e il Fezzan.
+ * - 1946–1959 (Steps 19–36): Territoire d'Outre-Mer (`FRA` · Union Française), Poi Repubblica Autonoma nella Comunità Francese (Steps 35–36, co-bandiera `TCD_1959` dal 6 Nov 1959; BET sotto amministrazione militare francese fino al Gen 1965).
+ * - 1960–1964 (Steps 37–41): Indipendenza della Repubblica del Ciad (`TCD`, 11 Ago 1960 · Pres. François Tombalbaye · capitale Fort-Lamy).
+ * - 1965 (Step 42): Ritiro militare francese dal BET (Gen 1965) e scoppio della Guerra Civile con la rivolta fiscale di Mangalmé nel `Guéra` (`TD_GR`, 1° Nov 1965).
+ * - 1966–1967 (Steps 43–44): Fondazione del FROLINAT a Nyala (22 Giu 1966, Ibrahim Abatcha); guerriglia rurale in Guéra (`TD_GR`), Salamat (`TD_SA`), Ouaddaï (`TD_OD`), Sila (`TD_SI`), Wadi Fira (`TD_WF`) e Batha (`TD_BA`).
+ * - 1968–1972 (Steps 45–49): Ammutinamento di Aouzou (Mar 1968) ed estensione della rivolta al Tibesti (`TD_TI` -> `TCD_FROLINAT`); spedizioni francesi Opération Tchad / Limousin / Bison (1969–71) nelle pianure centrali; nascita della CCFAN (Goukouni Oueddei & Hissène Habré) nel Tibesti.
+ * - 1973–1976 (Steps 50–53): Occupazione militare ed annessione de facto libica della Striscia di Aouzou (`TD_AOUZOU` -> `LBY`, 1973); ridenominazione di Fort-Lamy in N'Djamena (Apr 1973); golpe del CSM di Félix Malloum (13 Apr 1975); rottura Habré–Goukouni (Ott 1976).
+ * - 1977 (Step 54): Caduta di Bardaï (Giu–Lug 1977) e Zouar sotto FAP/FROLINAT (`TD_TI`, `TD_EO` -> `TCD_FROLINAT`); roccaforte FAN di Hissène Habré sul confine est (`TD_EE` -> `TCD_FAN`); `TD_AOUZOU` (`LBY`).
+ * - 1978 (Step 55): Caduta di Faya-Largeau (`TD_BO`, 18 Feb 1978) -> tutto il BET sotto `TCD_FROLINAT`; arresto ribelle ad Ati/Salal/Djedda (`TD_BA`) grazie all'intervento francese Opération Tacaud (`FRA` co-flag su `TCD`, Apr 1978) & Carta Fondamentale Malloum–Habré (29 Ago 1978).
+ * - 1979 (Step 56): Prima Battaglia di N'Djamena (Feb–Mar 1979), Accordi di Kano/Lagos -> Governo GUNT di Goukouni Oueddei (`TCD` + `FRA` Tacaud fino al Mag 1980 su Centro/Nord), bastione orientale `FAN` di Habré (`TCD_FAN` su `TD_WF`, `TD_OD`, `TD_SI`, `TD_EE`, `TD_GR`, `TD_SA`) e autonomia de facto del Sud cotoniero sotto Kamougué (`TCD_FAT`).
+ * - 1980 (Step 57): Evacuazione francese di Maggio; Seconda Battaglia di N'Djamena (21 Mar – 15 Dic 1980): intervento corazzato massiccio della Libia (`LBY` co-flag su `TCD`) che riconquista Faya-Largeau e occupa N'Djamena il 15 Dic 1980, costringendo Habré (`TCD_FAN`) al ripiegamento ad est (`TD_WF`, `TD_OD`, `TD_SI`, `TD_EE`), mentre Kamougué (`TCD_FAT`) mantiene il Sud cotoniero e `TD_AOUZOU` resta a `LBY`.
+ */
+
+import { ResolvedTerritory } from '../types';
+import { makeResult } from './georesolver';
+
+export type ChadZone = 'AOUZOU' | 'BET' | 'EAST_BELT' | 'CENTER_CAPITAL' | 'SOUTH_COTTON';
+
+export interface ChadProvinceSpec {
+  id: string;
+  iso: string;
+  name: string;
+  colonialName: string;
+  hub: string;
+  zone: ChadZone;
+  detail: string;
+}
+
+const RAW_TCD_REGIONS: Array<[string, string, string, string, string, ChadZone, string]> = [
+  ['TD_AOUZOU', 'TD-AOZ', 'Striscia di Aouzou', 'Zone Frontalière Aozou (Revendication 1935)', 'Aozou', 'AOUZOU', 'Corridoio sahariano di circa 105.000 km² tra il 21° e il 23° N delimitato dal trattato non ratificato Mussolini–Laval (1935) e occupato militarmente dalla Libia nel 1973.'],
+  ['TD_TI', 'TD-TI', 'Tibesti', 'Territoire Militaire du BET — Tibesti', 'Bardaï & Zouar', 'BET', 'Massiccio vulcanico sahariano e roccaforte dei Toubou Teda guidati dal Derdeï e poi da Goukouni Oueddei; culmine del fronte settentrionale dal 1968 al 1977.'],
+  ['TD_BO', 'TD-BO', 'Borkou', 'Territoire Militaire du BET — Borkou', 'Faya-Largeau (Largeau)', 'BET', 'Oasi strategica di Faya-Largeau (Largeau), chiave logistica del Sahara centrale e snodo decisivo nella guerra civile del 1978–1980.'],
+  ['TD_EO', 'TD-EO', 'Ennedi Ouest', 'Territoire Militaire du BET — Ennedi Occidentale', 'Fada & Ounianga Kebir', 'BET', 'Altopiani desertici fra i laghi di Ounianga Kebir e la guarnigione di Fada lungo le piste provenienti da Cufra.'],
+  ['TD_EE', 'TD-EE', 'Ennedi Est', 'Territoire Militaire du BET — Ennedi Orientale', 'Amdjarass & Bahaï', 'BET', 'Altopiano orientale al confine con il Darfur sudanese, corridoio logistico storico per le forze FAN di Hissène Habré.'],
+  ['TD_WF', 'TD-WF', 'Wadi Fira (Biltine)', 'Circonscription du Biltine', 'Biltine & Guéréda', 'EAST_BELT', 'Altopiano orientale fra il massiccio dell’Ennedi e l’Ouaddaï, teatro dei primi focolai FROLINAT (1966–70) e roccaforte orientale delle FAN.'],
+  ['TD_OD', 'TD-OD', 'Ouaddaï', 'Département du Ouaddaï', 'Abéché & Adré', 'EAST_BELT', 'Storico Sultanato del Wadai centrato su Abéché, nodo militare e carovaniero orientale verso il confine sudanese del Darfur.'],
+  ['TD_SI', 'TD-SI', 'Sila', 'Subdivision de Goz Beïda (Dar Sila)', 'Goz Beïda', 'EAST_BELT', 'Settore meridionale del Wadai al confine sudanese, attraversato dai corridoi di rifornimento ribelli dal Darfur.'],
+  ['TD_GR', 'TD-GR', 'Guéra', 'Département du Guéra', 'Mongo & Mangalmé', 'EAST_BELT', 'Massiccio centrale del Guéra dove il 1° novembre 1965 scoppiò la rivolta fiscale di Mangalmé, atto d’apertura della Guerra Civile del Ciad.'],
+  ['TD_BA', 'TD-BA', 'Batha', 'Département du Batha', 'Ati & Oum Hadjer', 'EAST_BELT', 'Fascia saheliana centrale lungo l’asse stradale N’Djamena–Abéché; perno difensivo franco-ciadiano ad Ati nella battaglia del maggio 1978 (Opération Tacaud).'],
+  ['TD_SA', 'TD-SA', 'Salamat', 'Département du Salamat', 'Am Timan', 'EAST_BELT', 'Bacino alluvionale sudorientale lungo i confini della Repubblica Centrafricana e del Sudan, attiva area di guerriglia della Prima Armata del FROLINAT.'],
+  ['TD_ND', 'TD-ND', 'N’Djamena', 'Fort-Lamy (Chef-lieu AEF) -> N’Djamena', 'Fort-Lamy / N’Djamena', 'CENTER_CAPITAL', 'Capitale politica alla confluenza di Chari e Logone: bastione della Francia Libera (1940), sede del potere centrale e teatro delle due battaglie urbane del 1979 e 1980.'],
+  ['TD_CB', 'TD-CB', 'Chari-Baguirmi', 'Département du Chari-Baguirmi', 'Massenya & Bousso', 'CENTER_CAPITAL', 'Storico Regno del Baguirmi a sud-est della capitale lungo il corso inferiore del fiume Chari.'],
+  ['TD_HL', 'TD-HL', 'Hadjer-Lamis', 'Circonscription de Massakory / Bokoro', 'Massakory & Bokoro', 'CENTER_CAPITAL', 'Retroterra nord-orientale immediato di N’Djamena e cerniera stradale verso Ati e il Lago Ciad.'],
+  ['TD_KA', 'TD-KA', 'Kanem', 'Département du Kanem', 'Mao & Rig-Rig', 'CENTER_CAPITAL', 'Storico cuore saheliano dell’Impero di Kanem-Bornu a nord-est del Lago Ciad, conteso lungo la direttrice settentrionale verso il BET.'],
+  ['TD_BG', 'TD-BG', 'Bahr el Gazel', 'Subdivision de Moussoro (Bahr el Gazel)', 'Moussoro & Salal', 'CENTER_CAPITAL', 'Asse desertico di Salal–Moussoro fra Faya-Largeau e N’Djamena, teatro dello scontro di Salal (aprile–maggio 1978) all’avvio di Opération Tacaud.'],
+  ['TD_LC', 'TD-LC', 'Lac', 'Département du Lac', 'Bol', 'CENTER_CAPITAL', 'Arcipelago e polder fertili della sponda nord-orientale del Lago Ciad al crocevia con Nigeria, Niger e Camerun.'],
+  ['TD_ME', 'TD-ME', 'Mayo-Kebbi Est', 'Département du Mayo-Kebbi Orientale', 'Bongor', 'SOUTH_COTTON', 'Fascia agricola e pescosa lungo il fiume Logone attorno a Bongor al confine settentrionale del Camerun.'],
+  ['TD_MO', 'TD-MO', 'Mayo-Kebbi Ouest', 'Département du Mayo-Kebbi Occidentale', 'Pala & Léré', 'SOUTH_COTTON', 'Polo cotoniero ed estrattivo sudoccidentale di Pala e Léré integrato nel fronte amministrativo meridionale del Comitato Permanente (FAT).'],
+  ['TD_TA', 'TD-TA', 'Tandjilé', 'Département de la Tandjilé', 'Laï & Kélo', 'SOUTH_COTTON', 'Pianura alluvionale tra Logone Occidentale e Orientale, parte del bacino cotoniero amministrato dal Sud durante la frammentazione del 1979–80.'],
+  ['TD_LO', 'TD-LO', 'Logone Occidental', 'Département du Logone Occidentale', 'Moundou', 'SOUTH_COTTON', 'Cuore industriale ed economico del Sud cotoniero (Moundou) e base principale del Comitato Permanente del Col. Wadel Abdelkader Kamougué (1979–80).'],
+  ['TD_LR', 'TD-LR', 'Logone Oriental', 'Département du Logone Orientale', 'Doba & Goré', 'SOUTH_COTTON', 'Fascia meridionale cotoniera e petrolifera (bacino di Doba) saldamente tenuta dalle forze FAT del Sud nel 1979–80.'],
+  ['TD_MA', 'TD-MA', 'Mandoul', 'Subdivision de Koumra (Mandoul)', 'Koumra & Moïssala', 'SOUTH_COTTON', 'Distretto cotoniero meridionale tra Doba e Sarh inserito nella zona autonoma del Comitato Permanente meridionale.'],
+  ['TD_MC', 'TD-MC', 'Moyen-Chari', 'Département du Moyen-Chari', 'Sarh (Fort-Archambault)', 'SOUTH_COTTON', 'Polo meridionale di Fort-Archambault (Sarh), storica sede cotoniera Cotonfran e bastione del blocco meridionale FAT.'],
+];
+
+export const CHAD_PROVINCES_META: Record<string, ChadProvinceSpec> = Object.fromEntries(
+  RAW_TCD_REGIONS.map(([id, iso, name, colonialName, hub, zone, detail]) => [
+    id,
+    { id, iso, name, colonialName, hub, zone, detail },
+  ])
+);
+
+export const CHAD_ADM1_IDS: ReadonlySet<string> = new Set(Object.keys(CHAD_PROVINCES_META));
+
+const CAPITAL_OR_HUB_LABEL = (meta: ChadProvinceSpec, s: number): string =>
+  meta.id === 'TD_ND' && s < 50 ? 'Fort-Lamy' : meta.id === 'TD_MC' && s < 49 ? 'Fort-Archambault' : meta.hub;
+
+export function resolveChadProvince(feature: any, step: number): ResolvedTerritory {
+  const props = feature?.properties || {};
+  const rawId = String(feature?.id || props.id || props.NUTS_ID || '').toUpperCase().trim().replace('-', '_');
+  const meta = CHAD_PROVINCES_META[rawId] || CHAD_PROVINCES_META['TD_ND'];
+  const s = Math.max(0, step);
+  const isNorth = meta.zone === 'AOUZOU' || meta.zone === 'BET';
+  const isSouth = meta.zone === 'SOUTH_COTTON';
+  const isEast = meta.zone === 'EAST_BELT';
+  const hub = CAPITAL_OR_HUB_LABEL(meta, s);
+
+  // 1936 – Maggio 1940 (AEF)
+  if (s <= 5) {
+    if (s >= 5) {
+      return makeResult(
+        'F_AEF',
+        `${meta.name} — Territoire du Tchad (AEF · Mobilitazione RTST, 1939–40)`,
+        `${meta.detail} Mobilitazione del Régiment de Tirailleurs Sénégalais du Tchad (RTST · Col. Jean-Baptiste Marchand) sotto il Governatore Félix Éboué per sorvegliare il confine sahariano verso la Libia italiana.`,
+        undefined,
+        `Gouvernement Général de l'AEF — ${meta.colonialName} (Gov. Félix Éboué · Fort-Lamy)`
+      );
+    }
+    if (s >= 2) {
+      return makeResult(
+        'F_AEF',
+        `${meta.name} — Territoire du Tchad (AEF · Gov. Félix Éboué, Riarmo Tibesti/Aouzou)`,
+        `${meta.detail} Dal novembre 1938 il Governatore Félix Éboué rafforza i presidi sahariani del Tibesti e dell'Ennedi per respingere le rivendicazioni fasciste sulla Striscia di Aouzou (trattato Mussolini–Laval 1935 mai ratificato dalla Francia).`,
+        undefined,
+        `Gouvernement Général de l'AEF — ${meta.colonialName} (Gov. Félix Éboué · Nov 1938)`
+      );
+    }
+    return makeResult(
+      'F_AEF',
+      `${meta.name} — Territoire du Tchad (AEF · ${hub})`,
+      `${meta.detail} ${isNorth ? 'Territorio militare sahariano del BET presidiato da compagnie mehariste.' : isSouth ? 'Distretto cotoniero sottoposto al monopolio della Cotonfran.' : 'Suddivisione amministrativa saheliana dell’AEF coordinata da Fort-Lamy.'}`,
+      undefined,
+      `Gouvernement Général de l'AEF — ${meta.colonialName} (Fort-Lamy)`
+    );
+  }
+
+  // Agosto 1940 – Settembre 1945 (Francia Libera · Ralliement di Félix Éboué & Colonna Leclerc)
+  if (s <= 18) {
+    const isKufraMoment = s === 8;
+    const isEndWar = s >= 15;
+    return makeResult(
+      'FFL_AEF',
+      isKufraMoment
+        ? `${meta.name} — Ciad Francia Libera (Giuramento di Kufra · Colonna Leclerc, 1941)`
+        : `${meta.name} — Tchad (Afrique Française Libre · Ralliement 26 Ago 1940)`,
+      isKufraMoment
+        ? `${meta.detail} Il 1° marzo 1941 le forze della Colonna Leclerc partite da Fort-Lamy e Largeau (TD_BO) espugnano l'oasi libica di Kufra pronunciando il celebre Giuramento di Kufra («Strasbourg»).`
+        : isEndWar
+        ? `${meta.detail} Base strategica dell'aerovia alleata di Takoradi e trampolino della 2e DB / Colonna Leclerc fino alla vittoria alleata del 1945.`
+        : `${meta.detail} Il 26 agosto 1940 il Governatore Félix Éboué e il Col. Marchand schierano per primi il Ciad con la Francia Libera di De Gaulle (Colonna Leclerc & RTST).`,
+      'Alleati',
+      s === 6
+        ? `Afrique Française Libre — ${meta.colonialName} (Gov. Félix Éboué & Col. Marchand)`
+        : `Afrique Française Libre — ${meta.colonialName} (Gén. Philippe Leclerc / Francia Combattente)`
+    );
+  }
+
+  // 1946 – 1959 (Quarta/Quinta Repubblica · Union Française & Comunità Francese)
+  if (s <= 36) {
+    if (s === 36) {
+      return makeResult(
+        'FRA',
+        `${meta.name} — Repubblica Autonoma del Ciad (Comunità Francese · TCD_1959)`,
+        `${meta.detail} Dal 6 novembre 1959 la Repubblica autonoma del Ciad (PM François Tombalbaye) adotta il tricolore blu-giallo-rosso (TCD_1959) restando membro della Comunità Francese fino all'11 agosto 1960.`,
+        'Alleati',
+        `Communauté Française — République du Tchad (${meta.name} · PM François Tombalbaye · Bandiera TCD_1959)`
+      );
+    }
+    return makeResult(
+      'FRA',
+      `${meta.name} — Territoire du Tchad (${s >= 35 ? 'Ve République · Comunità' : 'Union Française'})`,
+      `${meta.detail} ${isNorth ? 'Il BET (Borkou-Ennedi-Tibesti) rimane sotto diretta amministrazione militare dell’Esercito Francese.' : 'Amministrazione civile d’Oltremare dell’AEF verso l’autonomia del 1958.'}`,
+      'Alleati',
+      `${s >= 35 ? 'Cinquième République' : 'Union Française'} — ${meta.colonialName}`
+    );
+  }
+
+  // 1960 – 1964 (Steps 37–41): Indipendenza, Stato monopartitico PPT, Presidio militare francese ancora nel BET
+  if (s <= 41) {
+    return makeResult(
+      'TCD',
+      `${meta.name} — Repubblica del Ciad (Pres. François Tombalbaye · ${hub})`,
+      `${meta.detail} Repubblica del Ciad indipendente dall'11 agosto 1960 sotto il Presidente François Tombalbaye (regime monopartitico PPT dal 1962). ${isNorth ? 'Le truppe francesi mantengono ancora l’amministrazione militare del BET fino al gennaio 1965.' : ''}`,
+      'Neutrale',
+      `République du Tchad — ${meta.name} (Pres. François Tombalbaye · Fort-Lamy)`
+    );
+  }
+
+  // 1965 (Step 42): Evacuazione BET & Rivolta Fiscale di Mangalmé (1° Nov 1965 — Inizio Guerra Civile)
+  if (s === 42) {
+    if (meta.id === 'TD_GR') {
+      return makeResult(
+        'TCD',
+        'Guéra — Rivolta di Mangalmé (1° Nov 1965 · Inizio della Guerra Civile del Ciad)',
+        "1° Novembre 1965 (Mangalmé / Mongo — Regione del Guéra): le esazioni fiscali del governo meridionale di François Tombalbaye scatenano un'insurrezione armata contadina a Mangalmé (~500 vittime), segnando l'inizio storico della Prima Guerra Civile Ciadiana.",
+        'Neutrale',
+        'République du Tchad — Insurrezione di Mangalmé nel Guéra (1° Nov 1965 · Pre-FROLINAT)'
+      );
+    }
+    return makeResult(
+      'TCD',
+      `${meta.name} — Repubblica del Ciad (${isNorth ? 'Evacuazione Francese del BET Gen 1965' : 'Pres. Tombalbaye'})`,
+      isNorth
+        ? `${meta.detail} Nel gennaio 1965 l'Esercito Francese cede al governo Tombalbaye l'amministrazione diretta del BET, generando gravi tensioni con le popolazioni Toubou del Tibesti.`
+        : `${meta.detail} Stato d'allerta interno dopo la rivolta scoppiata il 1° novembre 1965 a Mangalmé nel vicino Guéra.`,
+      'Neutrale',
+      `République du Tchad — ${meta.name} (Pres. François Tombalbaye · 1965)`
+    );
+  }
+
+  // 1966 – 1967 (Steps 43–44): Nascita del FROLINAT a Nyala (22 Giu 1966) & Guerriglia nel Centro-Est
+  if (s <= 44) {
+    return makeResult(
+      'TCD',
+      `${meta.name} — Repubblica del Ciad (${isEast ? 'Guerriglia Rurale FROLINAT · Abatcha' : 'Pres. François Tombalbaye'})`,
+      isEast
+        ? `${meta.detail} Dopo la fondazione del FROLINAT a Nyala (Sudan) il 22 giugno 1966 da parte di Ibrahim Abatcha, colonne ribelli conducono intensa guerriglia rurale nell'arco centro-orientale (Guéra, Salamat, Ouaddaï, Batha, Wadi Fira) mentre Fort-Lamy tiene i capoluoghi.`
+        : `${meta.detail} Repubblica del Ciad sotto François Tombalbaye mentre nel Centro-Est infuria la guerriglia FROLINAT di Ibrahim Abatcha (fondato il 22 giu 1966).`,
+      'Neutrale',
+      `République du Tchad — ${meta.name} (${isEast ? 'Guerriglia FROLINAT Attiva dal 1966' : 'Pres. Tombalbaye'})`
+    );
+  }
+
+  // 1968 – 1972 (Steps 45–49): Rivolta di Aouzou (1968), FROLINAT / CCFAN nel Tibesti, Opération Limousin / Bison (1969–71)
+  if (s <= 49) {
+    if (meta.id === 'TD_TI') {
+      return makeResult(
+        'TCD_FROLINAT',
+        s >= 48
+          ? 'Tibesti — Roccaforte FROLINAT / CCFAN (Goukouni Oueddei & Hissène Habré · Bardaï)'
+          : 'Tibesti — Seconda Armata del FROLINAT (Rivolta Toubou del BET · dal 1968)',
+        s >= 48
+          ? 'Massiccio montuoso del Tibesti controllato dalle bande armate della Seconda Armata del FROLINAT / CCFAN guidate da Goukouni Oueddei e Hissène Habré fuori dai ristretti presidi urbani di Bardaï e Zouar.'
+          : "Dopo l'ammutinamento di Aouzou del marzo 1968 e l'adesione del Derdeï Toubou, le valli impervie del Tibesti passano sotto controllo della Seconda Armata del FROLINAT (Goukouni Oueddei).",
+        'Neutrale',
+        `FROLINAT / Seconda Armata — Bastione Montuoso del Tibesti (${hub})`
+      );
+    }
+    return makeResult(
+      'TCD',
+      `${meta.name} — Repubblica del Ciad (${s >= 46 && s <= 48 && isEast ? 'Controffensiva Franco-Ciadiana Op. Limousin' : `Pres. Tombalbaye · ${hub}`})`,
+      s >= 46 && s <= 48 && isEast
+        ? `${meta.detail} Con le operazioni militari francesi Limousin e Bison (apr 1969 – giu 1971, Gen. Cortadellas) le forze governative riprendono il controllo amministrativo delle pianure centro-orientali contro il FROLINAT.`
+        : meta.id === 'TD_AOUZOU'
+        ? `${meta.detail} Ammutinamento del presidio ad Aouzou (marzo 1968) represso con intervento aerotrasportato francese; la Striscia resta ancora sotto sovranità e presidio del Ciad (pre-occupazione libica del 1973).`
+        : `${meta.detail} Repubblica del Ciad sotto François Tombalbaye (capitale ancora Fort-Lamy fino al 1973).`,
+      'Neutrale',
+      `République du Tchad — ${meta.name} (Pres. Tombalbaye · ${hub})`
+    );
+  }
+
+  // 1973 – 1976 (Steps 50–53): Libia annette Aouzou (1973), N'Djamena (1973), Golpe Félix Malloum (1975), Affare Claustre nel Tibesti
+  if (s <= 53) {
+    if (meta.id === 'TD_AOUZOU') {
+      return makeResult(
+        'LBY',
+        'Striscia di Aouzou — Occupazione Militare & Annessione de facto della Libia (dal 1973)',
+        "1973–1976 (Striscia di Aouzou / Oasi di Aozou): la Repubblica Araba Libica di Muammar Gheddafi occupa militarmente e amministra de facto la fascia settentrionale ciadiana (~105.000 km²) invocando l'accordo non ratificato Mussolini–Laval del 1935.",
+        'Neutrale',
+        'Repubblica Araba Libica — Occupazione della Striscia di Aouzou (dal 1973 · Pre-Jamahiriya)'
+      );
+    }
+    if (meta.id === 'TD_TI') {
+      return makeResult(
+        'TCD_FROLINAT',
+        s >= 53
+          ? 'Tibesti — Scissione FROLINAT: FAP di Goukouni Oueddei vs. FAN di Hissène Habré (Ott 1976)'
+          : 'Tibesti — Bastione CCFAN / FROLINAT (Bardaï · Affare Claustre 1974–76)',
+        s >= 53
+          ? 'Nell’ottobre 1976 Goukouni Oueddei rompe con Hissène Habré sull’alleanza con Tripoli e assume la guida delle FAP (Forces Armées Populaires) nel Tibesti mentre Habré ripiega con le FAN verso Biltine ed Ennedi.'
+          : 'Roccaforte montuosa del Tibesti controllata dal CCFAN (Hissène Habré & Goukouni Oueddei), al centro della crisi internazionale per il rapimento dell’archeologa Françoise Claustre a Bardaï (apr 1974).',
+        'Neutrale',
+        'FROLINAT / CCFAN–FAP — Massiccio del Tibesti (Bardaï & Zouar)'
+      );
+    }
+    const isMalloum = s >= 52;
+    return makeResult(
+      'TCD',
+      isMalloum
+        ? `${meta.name} — Repubblica del Ciad (Giunta Militare CSM · Gen. Félix Malloum, dal 13 Apr 1975)`
+        : `${meta.name} — Repubblica del Ciad (Authenticité · N’Djamena 1973)`,
+      isMalloum
+        ? `${meta.detail} Il 13 aprile 1975 un colpo di Stato militare uccide François Tombalbaye e insedia il Consiglio Militare Supremo (CSM) guidato dal Gen. Félix Malloum a N'Djamena.`
+        : `${meta.detail} Nel quadro della campagna di «authenticité» di Tombalbaye, Fort-Lamy viene ridenominata N'Djamena e Fort-Archambault diventa Sarh (1973).`,
+      'Neutrale',
+      isMalloum
+        ? `République du Tchad — CSM Gen. Félix Malloum (${hub})`
+        : `République du Tchad — Pres. François Tombalbaye (${hub})`
+    );
+  }
+
+  // 1977 (Step 54): Presa FROLINAT di Bardaï (Giu–Lug 1977) & Tibesti/Ennedi Ovest · Habré sul confine Est · Aouzou LBY
+  if (s === 54) {
+    if (meta.id === 'TD_AOUZOU') {
+      return makeResult(
+        'LBY',
+        'Striscia di Aouzou — Gran Jamahiriya Libica (Base Avanzata vs. Ciad · LBY_1977)',
+        "La Libia (proclamata Gran Jamahiriya il 2 mar 1977, bandiera verde LBY_1977) trasforma Aozou in base militare e aerea per sostenere l'offensiva del FROLINAT/FAP nel nord del Ciad.",
+        'Neutrale',
+        'Gran Jamahiriya Araba Libica — Settore Occupato di Aouzou (LBY_1977)'
+      );
+    }
+    if (meta.id === 'TD_TI' || meta.id === 'TD_EO') {
+      return makeResult(
+        'TCD_FROLINAT',
+        `${meta.name} — FROLINAT / FAP di Goukouni Oueddei (${meta.id === 'TD_TI' ? 'Conquista di Bardaï & Zouar, Lug 1977' : 'Ounianga & Piste del Nord'})`,
+        'Tra giugno e luglio 1977 le FAP/FROLINAT di Goukouni Oueddei, armate da Tripoli, espugnano Bardaï e Zouar assumendo il controllo integrale del Tibesti e dell’Ennedi settentrionale alla vigilia dell’offensiva su Faya-Largeau.',
+        'Neutrale',
+        `FROLINAT / FAP (Goukouni Oueddei) — ${meta.name} (${hub})`
+      );
+    }
+    if (meta.id === 'TD_EE') {
+      return makeResult(
+        'TCD_FAN',
+        'Ennedi Est — Santuario Orientale delle FAN (Hissène Habré · Confine del Sudan)',
+        "Dopo la rottura con Goukouni e la Libia sull'occupazione di Aouzou, le Forces Armées du Nord (FAN) di Hissène Habré presidiano le piste orientali dell'Ennedi al confine con il Darfur conducendo negoziati riservati con N'Djamena (Accordo di Khartoum, set 1977).",
+        'Neutrale',
+        'FAN (Forces Armées du Nord — Hissène Habré) · Ennedi Est / Bahaï'
+      );
+    }
+    return makeResult(
+      'TCD',
+      `${meta.name} — Repubblica del Ciad (CSM Gen. Félix Malloum · N’Djamena & Sud)`,
+      `${meta.detail} Il governo militare del Gen. Félix Malloum conserva Faya-Largeau (Borkou), Abéché, N'Djamena e il Sud prima della grande offensiva FROLINAT del febbraio 1978.`,
+      'Neutrale',
+      `République du Tchad — CSM Gen. Félix Malloum (${hub})`
+    );
+  }
+
+  // 1978 (Step 55): Caduta di Faya-Largeau (18 Feb) -> Tutto il BET al FROLINAT · Battaglia di Ati & Opération Tacaud (FRA co-flag su TCD) · Carta Malloum–Habré
+  if (s === 55) {
+    if (meta.id === 'TD_AOUZOU') {
+      return makeResult(
+        'LBY',
+        'Striscia di Aouzou — Gran Jamahiriya Libica (Retrovia Offensiva BET 1978)',
+        'Settore nord-ciadiano annesso de facto dalla Libia (LBY), retrovia logistica dell’avanzata FROLINAT su Faya-Largeau del febbraio 1978.',
+        'Neutrale',
+        'Gran Jamahiriya Araba Libica — Settore di Aouzou (LBY_1977)'
+      );
+    }
+    if (isNorth) {
+      return makeResult(
+        'TCD_FROLINAT',
+        meta.id === 'TD_BO'
+          ? 'Borkou (Faya-Largeau) — Conquista FROLINAT / FAP (18 Febbraio 1978)'
+          : `${meta.name} — Controllo Integrale FROLINAT / FAP sul BET (1978)`,
+        'Il 18 febbraio 1978 le colonne FROLINAT di Goukouni Oueddei conquistano Faya-Largeau portando tutto il BET (Borkou-Ennedi-Tibesti, metà nord del Ciad) sotto controllo ribelle prima dell’arresto ad Ati e Djedda.',
+        'Neutrale',
+        `FROLINAT / FAP (Goukouni Oueddei) — Settore BET (${hub})`
+      );
+    }
+    return makeResult(
+      'TCD',
+      meta.id === 'TD_BA'
+        ? 'Batha (Ati & Djedda) — Arresto Offensiva FROLINAT · Opération Tacaud (Mag–Giu 1978)'
+        : `${meta.name} — Repubblica del Ciad (Governo Malloum–Habré · Opération Tacaud FRA)`,
+      meta.id === 'TD_BA' || meta.id === 'TD_BG'
+        ? `${meta.detail} Tra aprile e giugno 1978 i paracadutisti e i Jaguar francesi di Opération Tacaud insieme alle truppe FAT fermano l'avanzata FROLINAT a Salal, Ati e Djedda lungo la Linea Rossa del 15° parallelo.`
+        : `${meta.detail} Protetto dall'intervento francese Opération Tacaud (co-bandiera FRA), il 29 agosto 1978 Félix Malloum nomina Hissène Habré Primo Ministro con la Carta Fondamentale.`,
+      'Neutrale',
+      `République du Tchad — Malloum & PM Habré · Opération Tacaud (FRA · ${hub})`
+    );
+  }
+
+  // 1979 (Step 56): Frammentazione Post-Lagos: GUNT Goukouni (Nord/Capitale + FRA Tacaud), FAN Habré (Est), FAT Kamougué (Sud Autonomo)
+  if (s === 56) {
+    if (meta.id === 'TD_AOUZOU') {
+      return makeResult(
+        'LBY',
+        'Striscia di Aouzou — Gran Jamahiriya Libica (Occupazione Permanente)',
+        'La Libia mantiene l’occupazione militare della Striscia di Aouzou lungo tutto il crollo dello Stato centrale ciadiano del 1979.',
+        'Neutrale',
+        'Gran Jamahiriya Araba Libica — Settore di Aouzou (LBY_1977)'
+      );
+    }
+    if (isSouth) {
+      return makeResult(
+        'TCD_FAT',
+        `${meta.name} — Comitato Permanente del Sud / FAT (Col. Kamougué · Autonomia de facto 1979)`,
+        `${meta.detail} Dopo le stragi interetniche del febbraio–marzo 1979 a N'Djamena e nel Sud, il Col. Wadel Abdelkader Kamougué organizza le cinque prefetture meridionali sotto il Comitato Permanente del Sud e le Forces Armées Tchadiennes (FAT) come entità amministrativa autonoma.`,
+        'Neutrale',
+        `Comité Permanent du Sud (FAT — Col. Wadel Abdelkader Kamougué) · ${hub}`
+      );
+    }
+    if (isEast || meta.id === 'TD_EE') {
+      return makeResult(
+        'TCD_FAN',
+        `${meta.name} — Settore FAN di Hissène Habré (${hub} · Equilibrio Armato Post-Lagos)`,
+        `${meta.detail} Pur nominato Ministro della Difesa nel GUNT di novembre 1979, Hissène Habré mantiene un esercito autonomo (FAN) saldamente radicato nell'arco orientale (Wadi Fira, Ouaddaï, Ennedi Est, Guéra, Salamat) in rotta verso il confronto del marzo 1980.`,
+        'Neutrale',
+        `FAN (Forces Armées du Nord — Hissène Habré) · ${meta.name} (${hub})`
+      );
+    }
+    return makeResult(
+      'TCD',
+      `${meta.name} — Ciad GUNT (Pres. Goukouni Oueddei · Accordi di Lagos Nov 1979 · Presidio FRA Tacaud)`,
+      `${meta.detail} Dopo la Prima Battaglia di N'Djamena e gli Accordi di Lagos II (agosto–novembre 1979), Goukouni Oueddei guida il Governo di Unione Nazionale di Transizione (GUNT) mentre il contingente francese Opération Tacaud presidia ancora N'Djamena fino al maggio 1980.`,
+      'Neutrale',
+      `GUNT — Pres. Goukouni Oueddei & Opération Tacaud (FRA · ${hub})`
+    );
+  }
+
+  // 1980 (Step 57): Seconda Battaglia di N'Djamena & Intervento Militare Libico (`LBY` 15 Dic 1980) · FAN ripiegati ad Est · FAT autonomo a Sud · Aouzou `LBY`
+  if (meta.id === 'TD_AOUZOU') {
+    return makeResult(
+      'LBY',
+      'Striscia di Aouzou — Gran Jamahiriya Libica (Base d’Invasione 1980)',
+      'Base militare di partenza delle divisioni corazzate della Libia (LBY) nell’offensiva dell’ottobre–dicembre 1980 verso Faya-Largeau e N’Djamena.',
+      'Neutrale',
+      'Gran Jamahiriya Araba Libica — Settore di Aouzou (LBY_1977)'
+    );
+  }
+  if (isSouth) {
+    return makeResult(
+      'TCD_FAT',
+      `${meta.name} — Comitato Permanente del Sud / FAT (Col. Kamougué · Riparo Meridionale 1980)`,
+      `${meta.detail} Al 31 dicembre 1980 il Sud cotoniero sotto il Col. Wadel Abdelkader Kamougué (FAT, vicepresidente del GUNT) rimane militarmente autonomo ed estraneo all'occupazione diretta delle truppe corazzate libiche a N'Djamena.`,
+      'Neutrale',
+      `Comité Permanent du Sud (FAT — Col. Kamougué) · ${hub}`
+    );
+  }
+  if (meta.id === 'TD_WF' || meta.id === 'TD_OD' || meta.id === 'TD_SI' || meta.id === 'TD_EE') {
+    return makeResult(
+      'TCD_FAN',
+      `${meta.name} — Ritirata Orientale FAN di Hissène Habré (Post-15 Dic 1980 · Confine Sudan)`,
+      `${meta.detail} Sconfitto il 15 dicembre 1980 nella Seconda Battaglia di N'Djamena dall'intervento corazzato libico, Hissène Habré ripiega con le Forces Armées du Nord (FAN) verso le piazzeforti orientali di Abéché, Biltine, Sila ed Ennedi Est al confine con il Darfur sudanese.`,
+      'Neutrale',
+      `FAN (Hissène Habré) — Sacca Orientale di Resistenza (${hub})`
+    );
+  }
+  return makeResult(
+    'TCD',
+    `${meta.name} — Ciad GUNT & Occupazione Militare Libica (15 Dic 1980 · Goukouni Oueddei & LBY)`,
+    meta.id === 'TD_ND'
+      ? "21 Marzo – 15 Dicembre 1980 (Seconda Battaglia di N'Djamena): evacuato il contingente francese a maggio, colonne corazzate della Libia (LBY) espugnano N'Djamena il 15 dicembre a sostegno del GUNT di Goukouni Oueddei costringendo le FAN di Habré alla fuga verso il Sudan (co-bandiera LBY)."
+      : `${meta.detail} Tra ottobre e dicembre 1980 forze corazzate della Jamahiriya Libica (co-bandiera LBY) scendono da Aouzou su Faya-Largeau (nov), Ati e N'Djamena (15 dic) consolidando il controllo militare nord-occidentale per il GUNT di Goukouni Oueddei.`,
+    'Neutrale',
+    `République du Tchad — GUNT Goukouni Oueddei & Presidio Militare Libico (15 Dic 1980 · LBY · ${hub})`
+  );
+}

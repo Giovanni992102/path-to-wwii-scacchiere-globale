@@ -4093,6 +4093,47 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     ],
     activeSteps: [57],
   },
+  {
+    id: 'chad_aouzou_strip_libyan_line_1973_1980',
+    name: 'Striscia di Aouzou (`TD_AOUZOU`) — Linea Occupazione Libica Mussolini–Laval (1973–1980)',
+    nation: 'Gran Jamahiriya / Repubblica Araba Libica (`LBY`) vs. Fazioni Ciadiane (`TCD` / `TCD_FAN`)',
+    builder: 'Occupazione Militare Libica dell’Oasi di Aozou (1973) & Basi Logistiche verso il BET',
+    description:
+      'Confine settentrionale conteso corrispondente alla linea Mussolini–Laval (1935) fra Tummo e 24°E / 18°45′N, presidiato stabilmente dalla Libia (`LBY`) dal 1973 come piattaforma avanzata verso Bardaï e Faya-Largeau.',
+    type: 'field',
+    color: '#16a34a',
+    coordinates: [
+      [14.98, 22.35], // Ingresso occidentale da Tummo sul Tibesti
+      [17.42, 21.40], // A sud di Aozou (21.82N) / nord di Bardaï (21.35N)
+      [20.75, 20.06], // Nord di Ounianga Kebir (Ennedi)
+      [23.95, 18.77], // Vertice sudorientale al confine del Sudan
+    ],
+    keyForts: [
+      { name: 'Oasi di Aozou (`TD_AOUZOU` · Presidio `LBY`)', coords: [17.42, 21.82], desc: 'Caposaldo centrale dell’occupazione libica e pista aerea avanzata dal 1973.' },
+    ],
+    activeSteps: [50, 51, 52, 53, 54, 55, 56, 57],
+  },
+  {
+    id: 'chad_operation_tacaud_red_line_1978_1979',
+    name: 'Ciad — Linea Rossa del 15° Parallelo (Salal – Ati – Abéché · Opération Tacaud)',
+    nation: 'Forze Francesi Opération Tacaud (`FRA`) & `TCD` vs. FROLINAT / FAP (`TCD_FROLINAT`)',
+    builder: 'Schieramento di Contenimento Franco-Ciadiano tra il Lago Ciad, Ati e l’Ouaddaï (Apr 1978 – Mag 1980)',
+    description:
+      'Linea difensiva lungo il 15° parallelo dove i reparti paracadutisti e l’aviazione Jaguar di Opération Tacaud arrestano l’avanzata FROLINAT/FAP proveniente da Faya-Largeau nelle battaglie di Salal (`TD_BG`) e Ati (`TD_BA`) del maggio 1978.',
+    type: 'field',
+    color: '#2563eb',
+    coordinates: [
+      [15.31, 14.12], // Mao (Kanem)
+      [17.20, 14.62], // Salal (Bahr el Gazel)
+      [18.34, 13.21], // Ati (Batha)
+      [20.83, 13.83], // Abéché (Ouaddaï)
+      [20.92, 14.53], // Biltine (Wadi Fira)
+    ],
+    keyForts: [
+      { name: 'Ati (`TD_BA` — Battaglia 19–21 Mag 1978)', coords: [18.34, 13.21], desc: 'Perno centrale dove Opération Tacaud e FAT spezzarono l’offensiva FROLINAT su N’Djamena.' },
+    ],
+    activeSteps: [55, 56],
+  },
 ];
 
 export const HISTORICAL_NAVAL_BASES: NavalBase[] = [

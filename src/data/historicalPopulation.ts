@@ -691,6 +691,15 @@ function getNigeriaWeight(id: string, a: number): number {
   return a;
 }
 
+function getChadWeight(id: string, a: number): number {
+  if (id === 'TD_ND') return a * 45.0; // Capitale urbana Fort-Lamy / N'Djamena
+  if (['TD_LO', 'TD_LR', 'TD_MA', 'TD_MC', 'TD_ME', 'TD_MO', 'TD_TA'].includes(id)) return a * 3.8; // Fascia meridionale cotoniera ad alta densità
+  if (['TD_OD', 'TD_LC', 'TD_HL', 'TD_CB', 'TD_GR', 'TD_BA', 'TD_WF', 'TD_SI'].includes(id)) return a * 1.1; // Sahel centrale e orientale
+  if (['TD_SA', 'TD_KA', 'TD_BG'].includes(id)) return a * 0.5;
+  if (['TD_TI', 'TD_BO', 'TD_EO', 'TD_EE', 'TD_AOUZOU'].includes(id)) return a * 0.06; // Sahara / BET iper-arido
+  return a;
+}
+
 /**
  * Classifica ogni feature geografica nel proprio bacino demografico storico + peso relativo.
  * Garantisce classificazione esplicita per 3.006/3.006 feature.
@@ -1014,7 +1023,10 @@ export function classifyFeatureDemographics(
   ) {
     return { region: 'F_AOF', weight: a };
   }
-  if (['TD', 'CF', 'CM', 'CG', 'GA'].includes(cntr)) return { region: 'F_AEF', weight: a };
+  if (id === 'AEF_TD' || cntr === 'TD' || id.startsWith('TD_')) {
+    return { region: 'F_AEF', weight: getChadWeight(id, a) };
+  }
+  if (['CF', 'CM', 'CG', 'GA'].includes(cntr)) return { region: 'F_AEF', weight: a };
   if (id === 'HIST_XX_NORTHERN_RHODESIA') return { region: 'ZMB_N_RHOD', weight: a };
   if (id === 'HIST_XX_SOUTHERN_RHODESIA') return { region: 'ZWE_S_RHOD', weight: a };
   if (id === 'HIST_XX_MALAWI') return { region: 'MWI_NYASA', weight: a };

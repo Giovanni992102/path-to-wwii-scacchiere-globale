@@ -2565,13 +2565,67 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     id: 'TCD',
     c: '#0284c7',
     f: 'Neutrale',
-    l: () => 'Repubblica del Ciad (Indipendenza 11 Agosto 1960)',
+    l: (s) =>
+      typeof s === 'number' && s >= 57
+        ? 'Repubblica del Ciad (GUNT di Goukouni Oueddei & Intervento Militare Libico — N’Djamena 15 Dic 1980)'
+        : typeof s === 'number' && s >= 56
+        ? 'Repubblica del Ciad — GUNT (Governo di Unione Nazionale di Transizione · Accordi di Lagos)'
+        : typeof s === 'number' && s >= 52
+        ? 'Repubblica del Ciad — Consiglio Militare Supremo / Carta Fondamentale (Gen. Félix Malloum)'
+        : 'Repubblica del Ciad (Indipendenza 11 Agosto 1960 — Pres. François Tombalbaye)',
     shortName: 'Ciad',
-    leader: 'Presidente & Primo Ministro François Tombalbaye',
-    capital: 'Fort-Lamy (N’Djamena)',
+    leader:
+      'Pres. François Tombalbaye (1960–75) · Gen. Félix Malloum (1975–79) · Goukouni Oueddei / GUNT (1979–80)',
+    capital: 'Fort-Lamy / N’Djamena (dal 1973)',
     tier: 'sovereign',
     overlordCode: null,
     aliases: ['TCD', 'CHAD', 'TCHAD', 'CIAD', 'REPUBLIC_OF_CHAD'],
+    isSubject: false,
+  },
+  TCD_FROLINAT: {
+    id: 'TCD_FROLINAT',
+    c: '#047857',
+    f: 'Neutrale',
+    l: (s) =>
+      typeof s === 'number' && s >= 55
+        ? 'FROLINAT / FAP — Offensiva del Nord & Conquista di Faya-Largeau (BET)'
+        : 'FROLINAT — Front de Libération Nationale du Tchad (Ribellione nel Tibesti / Nord)',
+    shortName: 'FROLINAT (Ciad)',
+    leader: 'Ibrahim Abatcha (1966–68) · Abba Siddick · Goukouni Oueddei (FAP) & Hissène Habré (CCFAN 1972–76)',
+    capital: 'Bardaï (Tibesti) / Faya-Largeau (1978)',
+    tier: 'autonomous',
+    overlordCode: null,
+    aliases: ['TCD_FROLINAT', 'FROLINAT', 'FROLINAT_1966', 'FAP_TCHAD'],
+    isSubject: false,
+  },
+  TCD_FAN: {
+    id: 'TCD_FAN',
+    c: '#d97706',
+    f: 'Neutrale',
+    l: (s) =>
+      typeof s === 'number' && s >= 57
+        ? 'FAN — Forces Armées du Nord di Hissène Habré (Ripiegamento su Abéché / Biltine — Confine Sudan)'
+        : 'FAN — Forces Armées du Nord di Hissène Habré (Settore Orientale / Biltine–Ouaddaï)',
+    shortName: 'FAN (Hissène Habré)',
+    leader: 'Hissène Habré (Forces Armées du Nord — FAN)',
+    capital: 'Abéché / Biltine',
+    tier: 'autonomous',
+    overlordCode: null,
+    aliases: ['TCD_FAN', 'FAN_TCHAD', 'HISSENE_HABRE'],
+    isSubject: false,
+  },
+  TCD_FAT: {
+    id: 'TCD_FAT',
+    c: '#0369a1',
+    f: 'Neutrale',
+    l: () =>
+      'FAT / Comitato Permanente del Sud — Settore Autonomo Meridionale (Col. Wadel Abdelkader Kamougué)',
+    shortName: 'Ciad Sud (FAT Kamougué)',
+    leader: 'Col. Wadel Abdelkader Kamougué (Forces Armées Tchadiennes & Comitato Permanente del Sud)',
+    capital: 'Moundou / Sarh',
+    tier: 'autonomous',
+    overlordCode: null,
+    aliases: ['TCD_FAT', 'FAT_SUD', 'KAMOUGUE'],
     isSubject: false,
   },
   CAF: {

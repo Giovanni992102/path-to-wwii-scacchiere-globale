@@ -183,6 +183,7 @@ import {
   SYR_1980_DATA_URL,
   SOV_1980_DATA_URL,
   POL_1980_DATA_URL,
+  FROLINAT_1966_DATA_URL,
 } from './flags/flags1980';
 
 const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: number }> = {
@@ -229,6 +230,7 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   SYR_1980: { dataUrl: SYR_1980_DATA_URL, width: 900, height: 600 },
   SOV_1980: { dataUrl: SOV_1980_DATA_URL, width: 1200, height: 600 },
   POL_1980: { dataUrl: POL_1980_DATA_URL, width: 1280, height: 800 },
+  FROLINAT_1966: { dataUrl: FROLINAT_1966_DATA_URL, width: 1400, height: 1000 },
 };
 
 import { FLAGS_1936 } from './flags/flags1936';
@@ -3431,6 +3433,12 @@ HISTORICAL_FLAGS['TANGANYIKA'] = HISTORICAL_FLAGS['TGN'];
 HISTORICAL_FLAGS['TANGANICA'] = HISTORICAL_FLAGS['TGN'];
 HISTORICAL_FLAGS['MRT'] = () => HISTORICAL_FLAGS['MRT_1959']();
 HISTORICAL_FLAGS['TCD'] = () => HISTORICAL_FLAGS['TCD_1959']();
+HISTORICAL_FLAGS['FROLINAT_1966'] = () =>
+  officialSvgFlag('FROLINAT_1966', 'FROLINAT — Front de Libération Nationale du Tchad (Nyala, 22 Giu 1966)');
+HISTORICAL_FLAGS['TCD_FROLINAT'] = () => HISTORICAL_FLAGS['FROLINAT_1966']();
+HISTORICAL_FLAGS['FROLINAT'] = () => HISTORICAL_FLAGS['FROLINAT_1966']();
+HISTORICAL_FLAGS['TCD_FAN'] = () => HISTORICAL_FLAGS['TCD_1959']();
+HISTORICAL_FLAGS['TCD_FAT'] = () => HISTORICAL_FLAGS['TCD_1959']();
 HISTORICAL_FLAGS['BEN_1975'] = () =>
   officialSvgFlag('BEN_1975', 'Repubblica Popolare del Benin — Bandiera Verde con Stella Rossa (1° Dic 1975 – 1990)');
 HISTORICAL_FLAGS['BEN'] = (step?: number) =>
@@ -4682,6 +4690,7 @@ export function getSecondaryCoFlag(
     }
     if (
       fidUpper === 'AEF_TD' ||
+      fidUpper.startsWith('TD_') ||
       resNameLower.includes('tchad') ||
       resNameLower.includes('chad') ||
       resNameLower.includes('ciad')
@@ -5452,6 +5461,14 @@ export function getSecondaryCoFlag(
       code: 'VIE_1955',
       title: 'Presidio Militare Permanente del Vietnam nella Repubblica Popolare di Kampuchea (dal 7 Gen 1979)',
       openTarget: 'VIE_1955',
+    };
+  }
+
+  if ((step === 55 || step === 56) && code === 'TCD') {
+    return {
+      code: 'FRA',
+      title: 'Opération Tacaud — Intervento Militare Francese in Ciad (Apr 1978 – Mag 1980)',
+      openTarget: 'FRA',
     };
   }
 

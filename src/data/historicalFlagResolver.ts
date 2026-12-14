@@ -6046,7 +6046,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   },
   {
     entity_id: 'TCD_1959',
-    match_codes: ['TCD_1959', 'TCD', 'CHAD', 'CIAD'],
+    match_codes: ['TCD_1959', 'TCD', 'CHAD', 'CIAD', 'TCD_FAN', 'TCD_FAT'],
     common_name: 'Repubblica del Ciad (dal 6 Nov 1959)',
     historical_name: 'République du Tchad (6 Nov 1959 · Indipendenza 11 Ago 1960)',
     valid_from: '1959-11-06',
@@ -6058,6 +6058,21 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: "Tricolore verticale blu-giallo-rosso adottato dalla Repubblica del Ciad il 6 novembre 1959 e confermato all'indipendenza dell'11 agosto 1960.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/td.html',
+  },
+  {
+    entity_id: 'FROLINAT_1966',
+    match_codes: ['FROLINAT_1966', 'TCD_FROLINAT', 'FROLINAT', 'FAP_TCHAD'],
+    common_name: 'FROLINAT — Front de Libération Nationale du Tchad',
+    historical_name: 'Front de Libération Nationale du Tchad (Fondato a Nyala il 22 Giu 1966)',
+    valid_from: '1966-06-22',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_war',
+    file_name: 'Flag_of_Frolinat.svg',
+    wikidata_item_id: 'Q1469702',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera storica bicolore rossa e celeste con scaglione bianco all’asta caricato della mezzaluna e stella verdi adottata dal FROLINAT nella guerra civile ciadiana dal giugno 1966.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/td%7Dfroli.html',
   },
   {
     entity_id: 'BEN_1959',
@@ -10133,6 +10148,9 @@ export function validateFlagAgainstAnachronism(
   }
   if (metadata.entity_id === 'FIN_STATE_1978' && targetDate < '1978-06-01') {
     return { isValid: false, reason: 'Finland Flag Act 380/1978 simplified state coat of arms applies from June 1, 1978' };
+  }
+  if (metadata.entity_id === 'FROLINAT_1966' && targetDate < '1966-06-22') {
+    return { isValid: false, reason: 'FROLINAT was founded only on June 22, 1966 in Nyala (Darfur, Sudan)' };
   }
 
   return { isValid: true };

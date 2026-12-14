@@ -67,6 +67,7 @@ import {
   resolveAEFProvince,
   AEF_PROVINCES_META,
 } from './aefProvinces';
+import { resolveChadProvince, CHAD_PROVINCES_META } from './chadProvinces';
 import {
   resolveNamibiaProvince,
   NAMIBIA_PROVINCES_META,
@@ -7479,6 +7480,14 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       undefined,
       top.adminTitle || 'Gouvernement général de l\'AOF'
     );
+  }
+
+  if (
+    f?.properties?.REGION_KIND === 'CHAD_PROVINCE' ||
+    CHAD_PROVINCES_META[String(f?.id || f?.properties?.id || '').toUpperCase()] ||
+    CHAD_PROVINCES_META[nid]
+  ) {
+    return resolveChadProvince(f, s);
   }
 
   if (
@@ -15608,6 +15617,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
   if (isAOFProv) {
     const resAOF = resolveAOFProvince(ft, s);
     if (resAOF) return resAOF;
+  }
+
+  const isChadProv =
+    p.REGION_KIND === 'CHAD_PROVINCE' ||
+    Boolean(CHAD_PROVINCES_META[fidClean]) ||
+    Boolean(CHAD_PROVINCES_META[nid]);
+
+  if (isChadProv) {
+    return resolveChadProvince(ft, s);
   }
 
   const isAEFProv =
@@ -23938,6 +23956,14 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
           undefined,
           top.adminTitle || 'Gouvernement Général de l\'AOF (Dakar)'
         );
+      }
+
+      if (
+        p.REGION_KIND === 'CHAD_PROVINCE' ||
+        Boolean(CHAD_PROVINCES_META[fidClean]) ||
+        Boolean(CHAD_PROVINCES_META[nid])
+      ) {
+        return resolveChadProvince(ft, s);
       }
 
       if (

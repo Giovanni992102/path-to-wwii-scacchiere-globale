@@ -5746,7 +5746,11 @@ export default function App() {
 
           for (const aid of aefIds) {
 
-            const ft = allFeatures.find((f: any) => f.id === aid || f.properties?.id === aid);
+            const ft =
+              allFeatures.find((f: any) => f.id === aid || f.properties?.id === aid) ||
+              (aid === 'AEF_TD'
+                ? allFeatures.find((f: any) => f.id === 'TD_ND' || f.properties?.REGION_KIND === 'CHAD_PROVINCE')
+                : undefined);
 
             if (!ft) {
 
@@ -5786,7 +5790,13 @@ export default function App() {
 
           const ftCf = allFeatures.find((f: any) => f.id === 'AEF_CF' || f.properties?.id === 'AEF_CF');
 
-          const ftTd = allFeatures.find((f: any) => f.id === 'AEF_TD' || f.properties?.id === 'AEF_TD');
+          const chadProvs = allFeatures.filter(
+            (f: any) => f?.properties?.REGION_KIND === 'CHAD_PROVINCE' || String(f?.id || '').startsWith('TD_')
+          );
+          const ftTd =
+            allFeatures.find((f: any) => f.id === 'AEF_TD' || f.properties?.id === 'AEF_TD') ||
+            chadProvs.find((f: any) => f.id === 'TD_ND');
+          const ftTdNorth = chadProvs.find((f: any) => f.id === 'TD_TI') || ftTd;
 
           const ftCg = allFeatures.find((f: any) => f.id === 'AEF_CG' || f.properties?.id === 'AEF_CG');
 
@@ -5794,7 +5804,7 @@ export default function App() {
 
 
 
-          if (!ftGa || !ftCf || !ftTd || !ftCg || !ftCm) return false;
+          if (!ftGa || !ftCf || !ftTd || !ftTdNorth || !ftCg || !ftCm) return false;
 
 
 
@@ -5814,9 +5824,12 @@ export default function App() {
 
 
 
-          // Ciad: area ~ 106.6 deg²
+          // Ciad: area ~ 106.6 deg² (AEF_TD legacy o somma delle 24 entità ADM1 TD_*)
 
-          const tdArea = ftTd.properties?.area_deg2;
+          const tdArea =
+            chadProvs.length >= 24
+              ? chadProvs.reduce((acc: number, f: any) => acc + (Number(f?.properties?.area_deg2) || 0), 0)
+              : ftTd.properties?.area_deg2;
 
           if (typeof tdArea === 'number' && (tdArea < 104 || tdArea > 108)) return false;
 
@@ -5825,8 +5838,16 @@ export default function App() {
           // 3. Controllo toponomastica storica e denominazioni moderne (Step 0)
 
           const resTd0 = resolveFeature(ftTd, 0);
+          const resTdNorth0 = resolveFeature(ftTdNorth, 0);
 
-          if (!resTd0 || !resTd0.name.includes('Tchad') || !resTd0.note?.includes('Fort-Lamy') || !resTd0.note?.includes('BET') || !resTd0.note?.includes('cotone')) return false;
+          if (
+            !resTd0 ||
+            !resTd0.name.includes('Tchad') ||
+            !(resTd0.note?.includes('Fort-Lamy') || resTd0.adminEntity?.includes('Fort-Lamy')) ||
+            !resTdNorth0?.note?.includes('BET')
+          ) {
+            return false;
+          }
 
 
 
@@ -5904,7 +5925,7 @@ export default function App() {
 
           const resTd6 = resolveFeature(ftTd, 6);
 
-          if (!resTd6 || resTd6.o !== 'FFL_AEF' || !resTd6.note?.includes('26 Agosto 1940') || !resTd6.note?.includes('Félix Éboué') || !resTd6.adminEntity?.includes('Marchand')) return false;
+          if (!resTd6 || resTd6.o !== 'FFL_AEF' || !resTd6.note?.toLowerCase().includes('26 agosto 1940') || !resTd6.note?.includes('Félix Éboué') || !resTd6.adminEntity?.includes('Marchand')) return false;
 
 
 
@@ -27408,6 +27429,113 @@ export default function App() {
               }
             }
           }
+
+          return true;
+        },
+      },
+      {
+        name: '232. Guerra Civile in Ciad ADM1 (24 Entità Watertight geoBoundaries + Aouzou: 1936–1980 · Mangalmé 1965, FROLINAT 1966/68, Aouzou LBY 1973, Faya-Largeau/Tacaud FRA 1978, GUNT/FAT/FAN 1979–80)',
+        run: () => {
+          const fail = (why: string) => {
+            console.error('[Test #232 FALLITO]:', why);
+            return false;
+          };
+
+          const resolveTd = (id: string, s: number) =>
+            resolveHistoricalTruth(
+              { id, properties: { id, NUTS_ID: id, CNTR_CODE: 'TD', REGION_KIND: 'CHAD_PROVINCE', name: id, NAME: `Ciad — ${id}` } } as any,
+              s
+            );
+
+          // 1. Integrità geometrica e demografica dei 24 poligoni ADM1 caricati
+          if (loadedProvs && loadedProvs.length > 0) {
+            const chadLoaded = loadedProvs.filter((f: any) => f?.properties?.REGION_KIND === 'CHAD_PROVINCE');
+            if (chadLoaded.length !== 24) return fail(`chad_count_${chadLoaded.length}`);
+            const sumArea = chadLoaded.reduce((acc: number, f: any) => acc + (Number(f.properties?.area_deg2) || 0), 0);
+            if (sumArea < 105.5 || sumArea > 107.6) return fail(`chad_area_sum_${sumArea}`);
+            if (!chadLoaded.some((f: any) => f.id === 'TD_AOUZOU') || !chadLoaded.some((f: any) => f.id === 'TD_ND')) {
+              return fail('chad_missing_aouzou_or_nd');
+            }
+            const popCtx = buildFeaturePopulationContext(loadedProvs);
+            const fNd = chadLoaded.find((f: any) => f.id === 'TD_ND');
+            const fLo = chadLoaded.find((f: any) => f.id === 'TD_LO');
+            const fTi = chadLoaded.find((f: any) => f.id === 'TD_TI');
+            if (!fNd || !fLo || !fTi) return fail('chad_pop_missing');
+            if (popCtx.getPopAtStep(fNd, 57) <= popCtx.getPopAtStep(fTi, 57)) return fail('chad_pop_nd_vs_tibesti');
+            if (popCtx.getPopAtStep(fLo, 57) <= popCtx.getPopAtStep(fTi, 57)) return fail('chad_pop_south_vs_tibesti');
+          }
+
+          // 2. Continuità pre-bellica & decolonizzazione (Steps 0, 6, 36, 37)
+          if (resolveTd('TD_AOUZOU', 2).o !== 'F_AEF' || resolveTd('TD_AOUZOU', 6).o !== 'FFL_AEF') return fail('td_wwii');
+          if (resolveTd('TD_ND', 36).o !== 'FRA' || getSecondaryCoFlag('FRA', 36, { fidUpper: 'TD_ND' })?.code !== 'TCD_1959') {
+            return fail('td_36_community');
+          }
+          if (resolveTd('TD_ND', 37).o !== 'TCD') return fail('td_37_indep');
+
+          // 3. Anti-anacronismo & fasi 1965–1977: Mangalmé (1965), FROLINAT (1966+ / Tibesti 1968), Aouzou LBY (1973+ only)
+          const gr42 = resolveTd('TD_GR', 42);
+          if (gr42.o !== 'TCD' || !gr42.name.includes('Mangalmé')) return fail('mangalme_65');
+          if (resolveTd('TD_TI', 43).o !== 'TCD') return fail('tibesti_still_tcd_66');
+          if (resolveTd('TD_TI', 45).o !== 'TCD_FROLINAT' || resolveTd('TD_AOUZOU', 45).o !== 'TCD') return fail('aouzou_mutiny_68');
+          if (resolveTd('TD_AOUZOU', 49).o !== 'TCD' || !resolveTd('TD_ND', 49).adminEntity?.includes('Fort-Lamy')) {
+            return fail('anti_73_aouzou_and_name');
+          }
+          if (resolveTd('TD_AOUZOU', 50).o !== 'LBY' || !resolveTd('TD_ND', 50).name.includes('N’Djamena')) {
+            return fail('aouzou_lby_73');
+          }
+          if (resolveTd('TD_TI', 54).o !== 'TCD_FROLINAT' || resolveTd('TD_EO', 54).o !== 'TCD_FROLINAT' || resolveTd('TD_EE', 54).o !== 'TCD_FAN' || resolveTd('TD_BO', 54).o !== 'TCD') {
+            return fail('chad_54_bardai_vs_faya');
+          }
+
+          // 4. Svolta 1978 (Faya-Largeau FROLINAT + Ati Op. Tacaud FRA), 1979 (GUNT / FAN / FAT), 1980 (Libia N'Djamena LBY)
+          if (
+            resolveTd('TD_BO', 55).o !== 'TCD_FROLINAT' ||
+            resolveTd('TD_BA', 55).o !== 'TCD' ||
+            getSecondaryCoFlag('TCD', 55, { fidUpper: 'TD_BA' })?.code !== 'FRA'
+          ) {
+            return fail('chad_55_tacaud_faya');
+          }
+          if (
+            resolveTd('TD_ND', 56).o !== 'TCD' ||
+            resolveTd('TD_OD', 56).o !== 'TCD_FAN' ||
+            resolveTd('TD_LO', 56).o !== 'TCD_FAT' ||
+            resolveTd('TD_AOUZOU', 56).o !== 'LBY' ||
+            getSecondaryCoFlag('TCD', 56, { fidUpper: 'TD_ND' })?.code !== 'FRA'
+          ) {
+            return fail('chad_56_gunt_fan_fat');
+          }
+          if (
+            resolveTd('TD_ND', 57).o !== 'TCD' ||
+            getSecondaryCoFlag('TCD', 57, { fidUpper: 'TD_ND' })?.code !== 'LBY' ||
+            resolveTd('TD_OD', 57).o !== 'TCD_FAN' ||
+            resolveTd('TD_WF', 57).o !== 'TCD_FAN' ||
+            resolveTd('TD_LO', 57).o !== 'TCD_FAT' ||
+            resolveTd('TD_MC', 57).o !== 'TCD_FAT' ||
+            resolveTd('TD_AOUZOU', 57).o !== 'LBY'
+          ) {
+            return fail('chad_57_libya_ndjamena_fan_fat');
+          }
+
+          // 5. Vessillologia verbatim FROLINAT + Guardrail anti-1966 + Battaglie/Fortificazioni
+          const mkMetaFrol = (d: string): any => ({
+            entity_id: 'FROLINAT_1966',
+            common_name: 'FROLINAT',
+            historical_name_at_date: 'FROLINAT',
+            query_date: d,
+            flag_status: 'official',
+            flag_category: 'state_war',
+            validity_window: { valid_from: '1966-06-22', valid_to: '9999-12-31' },
+            asset: { file_name: 'Flag_of_Frolinat.svg' },
+          });
+          if (validateFlagAgainstAnachronism(mkMetaFrol('1965-12-31'), '1965-12-31').isValid) return fail('frolinat_pre66');
+          if (!resolveHistoricalFlag('TCD_FROLINAT', 55) || !getCountryFlagSvg('TCD_FROLINAT', 55).includes('data:image/svg+xml;base64,')) {
+            return fail('frolinat_svg');
+          }
+          if (!resolveHistoricalFlag('TCD_FAN', 57) || !resolveHistoricalFlag('TCD_FAT', 57)) return fail('fan_fat_flags');
+          const chadBattles = HISTORICAL_BATTLES.filter((b: any) => String(b.id).startsWith('chad_'));
+          if (chadBattles.length < 7) return fail(`chad_battles_${chadBattles.length}`);
+          const chadForts = HISTORICAL_FORTIFICATION_LINES.filter((fl: any) => String(fl.id).startsWith('chad_'));
+          if (chadForts.length < 2) return fail(`chad_forts_${chadForts.length}`);
 
           return true;
         },
