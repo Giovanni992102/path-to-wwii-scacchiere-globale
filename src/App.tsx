@@ -27487,6 +27487,53 @@ export default function App() {
             return fail('chad_54_bardai_vs_faya');
           }
 
+          // 3b. Controllo diacronico anti-anacronismo (toponimi Fort-Lamy/N'Djamena, Fort-Archambault/Sarh, Largeau, anti-leak 1965–80) & stateEvolution TCD/LBY
+          const tdNd0 = resolveTd('TD_ND', 0);
+          const tdMc0 = resolveTd('TD_MC', 0);
+          const tdGr0 = resolveTd('TD_GR', 0);
+          const tdBa0 = resolveTd('TD_BA', 0);
+          if (
+            !tdNd0.name.includes('Fort-Lamy') ||
+            /N[’']Djamena/i.test(`${tdNd0.name} ${tdNd0.note}`) ||
+            !tdMc0.name.includes('Fort-Archambault') ||
+            /\bSarh\b/i.test(`${tdMc0.name} ${tdMc0.note}`) ||
+            /1965|FROLINAT/i.test(`${tdGr0.name} ${tdGr0.note}`) ||
+            /Tacaud|N[’']Djamena/i.test(`${tdBa0.name} ${tdBa0.note}`)
+          ) {
+            return fail('chad_zero_anachronism_baseline');
+          }
+          if (!resolveTd('TD_ND', 35).name.includes('Gabriel Lisette')) return fail('chad_35_auton_lisette');
+          if (!resolveTd('TD_MC', 49).name.includes('Sarh') || /N[’']Djamena/i.test(resolveTd('TD_ND', 49).name)) {
+            return fail('chad_49_sarh_before_ndjamena');
+          }
+          if (loadedProvs && loadedProvs.length > 0) {
+            const chadLoaded = loadedProvs.filter((f: any) => f?.properties?.REGION_KIND === 'CHAD_PROVINCE');
+            for (const checkStep of [0, 18, 35, 37, 41, 45, 49]) {
+              for (const ft of chadLoaded) {
+                const res = resolveHistoricalTruth(ft, checkStep);
+                const full = `${res.name} ${res.adminEntity || ''} ${res.note || ''}`;
+                if (checkStep < 50 && /N[’']Djamena/i.test(full)) return fail(`chad_leak_nd_${ft.id}_s${checkStep}`);
+                if (checkStep < 49 && /\bSarh\b/i.test(full)) return fail(`chad_leak_sarh_${ft.id}_s${checkStep}`);
+                if (checkStep <= 41 && /\b(1965|1966|1968|1973|1977|1978|1979|1980|FROLINAT|Tacaud|GUNT)\b/i.test(full)) {
+                  return fail(`chad_leak_war_${ft.id}_s${checkStep}`);
+                }
+              }
+            }
+            const pipeTd = processHistoricalCartographyPipeline(chadLoaded, [], [], true);
+            const profTcd37 = buildCountryProfile('TCD', 37, pipeTd.stats, chadLoaded);
+            const profTcd50 = buildCountryProfile('TCD', 50, pipeTd.stats, chadLoaded);
+            const profTcd52 = buildCountryProfile('TCD', 52, pipeTd.stats, chadLoaded);
+            const profTcd56 = buildCountryProfile('TCD', 56, pipeTd.stats, chadLoaded);
+            const profLby50 = buildCountryProfile('LBY', 50, pipeTd.stats, chadLoaded);
+            if ((profTcd37.meta.leader || '').includes('Malloum')) return fail('chad_prof37_future_leader');
+            if ((profTcd50.meta.leader || '').includes('Claustre')) return fail('chad_prof50_future_claustre');
+            if (!(profTcd52.meta.leader || '').includes('Félix Malloum') || profTcd52.officialName.includes('1977')) {
+              return fail('chad_prof52_malloum');
+            }
+            if (!(profTcd56.meta.leader || '').includes('Goukouni Oueddei')) return fail('chad_prof56_gunt');
+            if (profLby50.kpis.areaKm2 < 90000) return fail(`chad_prof50_lby_aouzou_${profLby50.kpis.areaKm2}`);
+          }
+
           // 4. Svolta 1978 (Faya-Largeau FROLINAT + Ati Op. Tacaud FRA), 1979 (GUNT / FAN / FAT), 1980 (Libia N'Djamena LBY)
           if (
             resolveTd('TD_BO', 55).o !== 'TCD_FROLINAT' ||
