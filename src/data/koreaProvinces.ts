@@ -913,25 +913,24 @@ export function resolveKoreaProvince(ft: any, s: number): ResolvedTerritory {
     }
   }
 
+  const isNorthKoreaPostArmistice = (kid: string, meta?: KoreaProvinceInfo): boolean =>
+    kid === 'KP05_S' ||
+    kid === 'KP06_S' ||
+    kid === 'KP07' ||
+    meta?.cntrCode === 'KP' ||
+    kid.startsWith('KP') ||
+    p.CNTR_CODE === 'KP' ||
+    p.cntrCode === 'KP';
+
   // STEP 57 (31 Dicembre 1980): Rivolta di Gwangju (18–27 Mag), Pres. Chun Doo-hwan (1° Set) & Quinta Repubblica (27 Ott 1980)
   if (s >= 57) {
     const kid = (meta ? meta.id : fidClean).toUpperCase();
     const provLabel = meta ? meta.name : (p.NAME_LATN || p.NAME || p.name || fidClean || 'Corea');
-    const isNorth57 =
-      kid === 'KP05_S' ||
-      kid === 'KP06_S' ||
-      kid === 'KP07' ||
-      kid === 'KR41_N' ||
-      kid === 'KR42_N' ||
-      meta?.cntrCode === 'KP' ||
-      kid.startsWith('KP') ||
-      p.CNTR_CODE === 'KP' ||
-      p.cntrCode === 'KP';
-    if (isNorth57) {
+    if (isNorthKoreaPostArmistice(kid, meta)) {
       return makeResult(
         'PRK',
         `${provLabel} (Repubblica Popolare Democratica di Corea — VI Congresso WPK Ott 1980 · Kim Il-sung)`,
-        "Ottobre – 31 Dicembre 1980 (RPDC / Corea del Nord — Pyongyang): al VI Congresso del Partito del Lavoro di Corea (ottobre 1980) Kim Il-sung ufficializza la designazione di Kim Jong-il come successore alla guida della Corea del Nord lungo la DMZ.",
+        "Ottobre – 31 Dicembre 1980 (RPDC / Corea del Nord — Pyongyang): al VI Congresso del Partito del Lavoro di Corea (ottobre 1980) Kim Il-sung ufficializza la designazione di Kim Jong-il come successore alla guida della Corea del Nord lungo la DMZ del 1953 (inclusi Ongjin e Kaesong).",
         'Comintern',
         'Repubblica Popolare Democratica di Corea (Pyongyang · Pres. Kim Il-sung · VI Congresso WPK 1980)'
       );
@@ -954,19 +953,11 @@ export function resolveKoreaProvince(ft: any, s: number): ResolvedTerritory {
   if (s >= 56) {
     const kid = (meta ? meta.id : fidClean).toUpperCase();
     const provLabel = meta ? meta.name : (p.NAME_LATN || p.NAME || p.name || fidClean || 'Corea');
-    const isOtherNorth56 =
-      kid === 'KP05_S' ||
-      kid === 'KP06_S' ||
-      kid === 'KP07' ||
-      meta?.cntrCode === 'KP' ||
-      kid.startsWith('KP') ||
-      p.CNTR_CODE === 'KP' ||
-      p.cntrCode === 'KP';
-    if (isOtherNorth56) {
+    if (isNorthKoreaPostArmistice(kid, meta)) {
       return makeResult(
         'PRK',
         `${provLabel} (Repubblica Popolare Democratica di Corea — Governo Kim Il-sung, Dicembre 1979)`,
-        "31 Dicembre 1979 (RPDC / Corea del Nord): Kim Il-sung mantiene il pieno controllo a nord della DMZ lungo il 38° parallelo osservando la crisi militare a Seul seguita all'uccisione di Park Chung-hee.",
+        "31 Dicembre 1979 (RPDC / Corea del Nord): Kim Il-sung mantiene il pieno controllo a nord della DMZ permanente lungo la MDL del 1953 osservando la crisi militare a Seul seguita all'uccisione di Park Chung-hee.",
         'Comintern',
         'Repubblica Popolare Democratica di Corea (Pyongyang · Pres. Kim Il-sung · Dic 1979)'
       );
@@ -980,19 +971,33 @@ export function resolveKoreaProvince(ft: any, s: number): ResolvedTerritory {
     );
   }
 
+  // STEP 49+ (31 Dicembre 1972 – 1978): Costituzione Yushin in Corea del Sud (27 Dic 1972) & Costituzione Socialista RPDC (27 Dic 1972)
+  if (s >= 49) {
+    const kid = (meta ? meta.id : fidClean).toUpperCase();
+    const provLabel = meta ? meta.name : (p.NAME_LATN || p.NAME || p.name || fidClean || 'Corea');
+    if (isNorthKoreaPostArmistice(kid, meta)) {
+      return makeResult(
+        'PRK',
+        `${provLabel} (RPDC — Costituzione Socialista & Pres. Kim Il-sung 27 Dic 1972)`,
+        "27 Dicembre 1972 (Corea del Nord — Costituzione Juche del 1972): dopo lo storico Comunicato Congiunto Nord–Sud del 4 luglio, il 27 dicembre 1972 l'Assemblea Suprema Popolare adotta la nuova Costituzione Socialista della RPDC che istituisce la Presidenza dello Stato assunta da Kim Il-sung e sancisce ufficialmente Pyongyang come capitale costituzionale lungo la DMZ del 1953.",
+        'Comintern',
+        'Repubblica Popolare Democratica di Corea — Presidente Kim Il-sung (Costituzione 27 Dic 1972 · Capitale Pyongyang)'
+      );
+    }
+    return makeResult(
+      'ROK',
+      `${provLabel} (Quarta Repubblica — Legge Marziale & Costituzione Yushin Ott–Dic 1972)`,
+      "17 Ottobre / 27 Dicembre 1972 (Corea del Sud — Regime Yushin di Park Chung-hee): il 17 ottobre 1972 il Presidente Park Chung-hee proclama la legge marziale di emergenza, scioglie l'Assemblea Nazionale e sospende la Costituzione; dopo il referendum del 21 novembre, il 27 dicembre 1972 entra in vigore la Costituzione Yushin (Quarta Repubblica) che conferisce pieni poteri al Presidente.",
+      'Alleati',
+      'Repubblica di Corea — Quarta Repubblica Yushin (Presidente Park Chung-hee · Legge Marziale 17 Ott / Costituzione 27 Dic 1972)'
+    );
+  }
+
   // STEP 38 (31 Dicembre 1961): Colpo di Stato Militare di Park Chung-hee (16 Maggio 1961 · SCNR)
   if (s >= 38) {
     const kid = (meta ? meta.id : fidClean).toUpperCase();
     const provLabel = meta ? meta.name : (p.NAME_LATN || p.NAME || p.name || fidClean || 'Corea');
-    const isOtherNorth38 =
-      kid === 'KP05_S' ||
-      kid === 'KP06_S' ||
-      kid === 'KP07' ||
-      meta?.cntrCode === 'KP' ||
-      kid.startsWith('KP') ||
-      p.CNTR_CODE === 'KP' ||
-      p.cntrCode === 'KP';
-    if (isOtherNorth38) {
+    if (isNorthKoreaPostArmistice(kid, meta)) {
       return makeResult(
         'PRK',
         `${provLabel} (Repubblica Popolare Democratica di Corea — Governo Kim Il-sung, Dicembre 1961)`,
@@ -1014,15 +1019,7 @@ export function resolveKoreaProvince(ft: any, s: number): ResolvedTerritory {
   if (s >= 37) {
     const kid = (meta ? meta.id : fidClean).toUpperCase();
     const provLabel = meta ? meta.name : (p.NAME_LATN || p.NAME || p.name || fidClean || 'Corea');
-    const isOtherNorth38 =
-      kid === 'KP05_S' ||
-      kid === 'KP06_S' ||
-      kid === 'KP07' ||
-      meta?.cntrCode === 'KP' ||
-      kid.startsWith('KP') ||
-      p.CNTR_CODE === 'KP' ||
-      p.cntrCode === 'KP';
-    if (isOtherNorth38) {
+    if (isNorthKoreaPostArmistice(kid, meta)) {
       return makeResult(
         'PRK',
         `${provLabel} (Repubblica Popolare Democratica di Corea — Governo Kim Il-sung, Dicembre 1960)`,
@@ -1589,32 +1586,6 @@ export function resolveKoreaProvince(ft: any, s: number): ResolvedTerritory {
       'Alleati',
       'Repubblica di Corea — Daehan Minguk (Governo Provvisorio a Daejeon · Supporto ONU/USA)'
     );
-  }
-
-  // STEP 49+ (31 Dicembre 1972): Costituzione Yushin in Corea del Sud (17 Ott / 27 Dic) & Costituzione Socialista RPDC (27 Dic 1972)
-  if (s >= 49) {
-    const isNorth38 =
-      fidClean === 'KR41_N' ||
-      fidClean === 'KR42_N' ||
-      ((meta?.cntrCode === 'KP' || fidClean.startsWith('KP') || fidClean.includes('KP') || p.CNTR_CODE === 'KP' || p.cntrCode === 'KP') && fidClean !== 'KP05_S' && fidClean !== 'KP06_S');
-
-    if (isNorth38) {
-      return makeResult(
-        'PRK',
-        `${meta ? meta.name : (p.NAME_LATN || p.NAME || p.name || 'Corea del Nord')} (RPDC — Costituzione Socialista & Pres. Kim Il-sung 27 Dic 1972)`,
-        "27 Dicembre 1972 (Corea del Nord — Costituzione Juche del 1972): dopo lo storico Comunicato Congiunto Nord–Sud del 4 luglio, il 27 dicembre 1972 l'Assemblea Suprema Popolare adotta la nuova Costituzione Socialista della RPDC che istituisce la Presidenza dello Stato assunta da Kim Il-sung e sancisce ufficialmente Pyongyang come capitale costituzionale (sostituendo Seul).",
-        'Comintern',
-        'Repubblica Popolare Democratica di Corea — Presidente Kim Il-sung (Costituzione 27 Dic 1972 · Capitale Pyongyang)'
-      );
-    } else {
-      return makeResult(
-        'ROK',
-        `${meta ? meta.name : (p.NAME_LATN || p.NAME || p.name || 'Corea del Sud')} (Quarta Repubblica — Legge Marziale & Costituzione Yushin Ott–Dic 1972)`,
-        "17 Ottobre / 27 Dicembre 1972 (Corea del Sud — Regime Yushin di Park Chung-hee): il 17 ottobre 1972 il Presidente Park Chung-hee proclama la legge marziale di emergenza, scioglie l'Assemblea Nazionale e sospende la Costituzione; dopo il referendum del 21 novembre, il 27 dicembre 1972 entra in vigore la Costituzione Yushin (Quarta Repubblica) che conferisce pieni poteri autocratici a vita al Presidente.",
-        'Alleati',
-        'Repubblica di Corea — Quarta Repubblica Yushin (Presidente Park Chung-hee · Legge Marziale 17 Ott / Costituzione 27 Dic 1972)'
-      );
-    }
   }
 
   // STEP 22+ (31 Dicembre 1948): Proclamazione delle due Repubbliche Sovrane Coreane (ROK 15 Ago 1948 · RPDC 9 Set 1948)

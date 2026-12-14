@@ -874,29 +874,6 @@ export function getSovietPostwarData(
 ): SovietPostwarResolved {
   const custom = SPECIFIC_POSTWAR[pid];
   const repLabel = getRepublicLabel(pid, step);
-  if (step >= 38) {
-    if (pid === 'SOV_ADM1_RUS_13_Volgograd_Oblast') {
-      return {
-        adminTitle: "Volgogradskij Oblispolkom — RSFSR (URSS · Decreto 10 Nov 1961)",
-        historicalName: "Oblast di Volgograd (ex Stalingrado — Ridenominazione 10 Nov 1961 · Fiume Volga)",
-        note: "10 Novembre – 31 Dicembre 1961 (Destalinizzazione / Ridenominazione di Volgograd): a seguito delle risoluzioni del XXII Congresso del PCUS (ottobre 1961), con decreto del Presidium del Soviet Supremo della RSFSR del 10 novembre 1961 la città e l'oblast di Stalingrado assumono ufficialmente la nuova denominazione di Volgograd (Oblast di Volgograd).",
-      };
-    }
-    if (pid === 'SOV_STALINGRAD_KESSEL') {
-      return {
-        adminTitle: "Volgogradskij Gorsovet — Settore Urbano Centrale (RSFSR / URSS)",
-        historicalName: "Volgograd (ex Stalingrado — Settore Centrale, Ridenominazione 10 Nov 1961)",
-        note: "10 Novembre – 31 Dicembre 1961 (Volgograd — Centro Urbano): in attuazione del XXII Congresso del PCUS, il 10 novembre 1961 Stalingrad viene ufficialmente ribattezzata Volgograd.",
-      };
-    }
-    if (pid === 'SOV_ADM1_RUS_42_Moscow') {
-      return {
-        adminTitle: "Moskovskij Gorsovet & Sovet Ministrov SSSR — Capitale dell'URSS (XXII Congresso PCUS · 1961)",
-        historicalName: "Moskva (Capitale dell'URSS — XXII Congresso PCUS Ott 1961 · Vostok 1 & Destalinizzazione)",
-        note: "1961 (Mosca — XXII Congresso del PCUS): dopo lo storico volo orbitale di Jurij Gagarin (Vostok 1, 12 aprile 1961) e il test della Bomba Zar (30 ottobre), al XXII Congresso del PCUS (17–31 ottobre 1961) Nikita Chruščëv lancia la seconda ondata di destalinizzazione: nella notte tra il 31 ottobre e il 1° novembre 1961 la salma di Iosif Stalin viene rimossa dal Mausoleo di Lenin e Stalingrado è ribattezzata Volgograd (10 novembre).",
-      };
-    }
-  }
   if (step >= 49) {
     if (pid === 'SOV_ADM1_RUS_42_Moscow') {
       return {
@@ -953,6 +930,29 @@ export function getSovietPostwarData(
         adminTitle: "Vostočno-Kazachstanskij Oblispolkom — RSS Kazaka (URSS · Žalanaškol 13 Ago 1969)",
         historicalName: "Ust-Kamenogorsk / Kazakistan Orientale (Scontro Sino-Sovietico di Žalanaškol / Tielieketi, 13 Ago 1969)",
         note: "13 Agosto – 31 Dicembre 1969 (Oblast del Kazakistan Orientale — Passo di Žalanaškol / Tielieketi): il 13 agosto 1969 pattuglie di frontiera del KGB e reparti cinesi dell'EPL si scontrano con blindati al confine tra RSS Kazaka e Xinjiang, estendendo la crisi sino-sovietica dall'Ussuri all'Asia Centrale fino al colloquio Kossygin–Zhou Enlai dell'11 settembre.",
+      };
+    }
+  }
+  if (step >= 38) {
+    if (pid === 'SOV_ADM1_RUS_13_Volgograd_Oblast') {
+      return {
+        adminTitle: "Volgogradskij Oblispolkom — RSFSR (URSS · Decreto 10 Nov 1961)",
+        historicalName: "Oblast di Volgograd (ex Stalingrado — Ridenominazione 10 Nov 1961 · Fiume Volga)",
+        note: "10 Novembre – 31 Dicembre 1961 (Destalinizzazione / Ridenominazione di Volgograd): a seguito delle risoluzioni del XXII Congresso del PCUS (ottobre 1961), con decreto del Presidium del Soviet Supremo della RSFSR del 10 novembre 1961 la città e l'oblast di Stalingrado assumono ufficialmente la nuova denominazione di Volgograd (Oblast di Volgograd).",
+      };
+    }
+    if (pid === 'SOV_STALINGRAD_KESSEL') {
+      return {
+        adminTitle: "Volgogradskij Gorsovet — Settore Urbano Centrale (RSFSR / URSS)",
+        historicalName: "Volgograd (ex Stalingrado — Settore Centrale, Ridenominazione 10 Nov 1961)",
+        note: "10 Novembre – 31 Dicembre 1961 (Volgograd — Centro Urbano): in attuazione del XXII Congresso del PCUS, il 10 novembre 1961 Stalingrad viene ufficialmente ribattezzata Volgograd.",
+      };
+    }
+    if (pid === 'SOV_ADM1_RUS_42_Moscow') {
+      return {
+        adminTitle: "Moskovskij Gorsovet & Sovet Ministrov SSSR — Capitale dell'URSS (XXII Congresso PCUS · 1961)",
+        historicalName: "Moskva (Capitale dell'URSS — XXII Congresso PCUS Ott 1961 · Vostok 1 & Destalinizzazione)",
+        note: "1961 (Mosca — XXII Congresso del PCUS): dopo lo storico volo orbitale di Jurij Gagarin (Vostok 1, 12 aprile 1961) e il test della Bomba Zar (30 ottobre), al XXII Congresso del PCUS (17–31 ottobre 1961) Nikita Chruščëv lancia la seconda ondata di destalinizzazione: nella notte tra il 31 ottobre e il 1° novembre 1961 la salma di Iosif Stalin viene rimossa dal Mausoleo di Lenin e Stalingrado è ribattezzata Volgograd (10 novembre).",
       };
     }
   }

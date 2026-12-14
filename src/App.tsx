@@ -27340,6 +27340,20 @@ export default function App() {
           if (rPl63.o !== 'POL' || !rPl63.name.includes('Solidarność')) return fail('pl63_57');
           const rKr46 = resolveFeature({ id: 'KR46', properties: { id: 'KR46', CNTR_CODE: 'KR', NAME: 'Jeollanam-do / Gwangju' } }, 57);
           if (rKr46.o !== 'ROK' || !rKr46.name.includes('Gwangju')) return fail('kr46_57');
+          // Guardia permanente Confine d'Armistizio Coreano (MDL 1953) su Steps 30..57 + Yushin 1972 + Mosca SALT I
+          for (const ks of [30, 38, 49, 50, 56, 57]) {
+            const k41 = resolveFeature({ id: 'KR41_N', properties: { id: 'KR41_N', CNTR_CODE: 'KR', NAME: 'Yeoncheon' } }, ks);
+            const k42 = resolveFeature({ id: 'KR42_N', properties: { id: 'KR42_N', CNTR_CODE: 'KR', NAME: 'Sokcho' } }, ks);
+            const k05 = resolveFeature({ id: 'KP05_S', properties: { id: 'KP05_S', CNTR_CODE: 'KP', NAME: 'Ongjin' } }, ks);
+            const k06 = resolveFeature({ id: 'KP06_S', properties: { id: 'KP06_S', CNTR_CODE: 'KP', NAME: 'Kaesong' } }, ks);
+            if (k41.o !== 'ROK' || k42.o !== 'ROK' || k05.o !== 'PRK' || k06.o !== 'PRK') {
+              return fail(`korea_mdl_s${ks}_${k41.o}_${k42.o}_${k05.o}_${k06.o}`);
+            }
+          }
+          const k49 = resolveFeature({ id: 'KR11', properties: { id: 'KR11', CNTR_CODE: 'KR', NAME: 'Seoul' } }, 49);
+          if (!k49.name.includes('Yushin')) return fail(`korea_yushin_49_${k49.name}`);
+          const rMos49 = resolveFeature({ id: 'SOV_ADM1_RUS_42_Moscow', properties: { id: 'SOV_ADM1_RUS_42_Moscow', CNTR_CODE: 'RU', NAME: 'Moscow' } }, 49);
+          if (rMos49.o !== 'SOV' || !rMos49.name.includes('SALT I')) return fail(`mos49_${rMos49.name}`);
           const ftJrs = findF('PAL_JRS') || ({ id: 'PAL_JRS', properties: { id: 'PAL_JRS', CNTR_CODE: 'PAL', REGION_KIND: 'PALESTINE_MANDATE_DISTRICT', NAME: 'Jerusalem' } } as any);
           const rJrs = resolveHistoricalTruth(ftJrs, 57);
           if (rJrs.o !== 'ISR' || !rJrs.name.includes('Legge Fondamentale')) return fail('pal_jrs_57');
