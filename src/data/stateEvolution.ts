@@ -1375,7 +1375,7 @@ const GOVERNANCE_RULES: readonly GovernanceRule[] = [
   },
   // --- AGGIORNAMENTO SCENARIO STEP 32: 31 DICEMBRE 1955 ---
   {
-    ids: ['AUS', 'AUT'],
+    ids: ['AUS'],
     minStep: 32,
     maxStep: 99,
     f: 'Neutrale',
@@ -3960,7 +3960,7 @@ const GOVERNANCE_RULES: readonly GovernanceRule[] = [
     leader: 'Capo di Stato Cap. Marien Ngouabi (Brazzaville · dal 31 Dic 1968)',
   },
   {
-    ids: ['PER'],
+    ids: ['PRU'],
     minStep: 45,
     maxStep: 99,
     f: 'Neutrale',
@@ -4975,7 +4975,7 @@ const GOVERNANCE_RULES: readonly GovernanceRule[] = [
     capital: 'Mosca',
   },
   {
-    ids: ['FRG', 'BRD', 'GER'],
+    ids: ['BRD', 'GER'],
     minStep: 49,
     maxStep: 99,
     f: 'Alleati',
@@ -5085,7 +5085,7 @@ const GOVERNANCE_RULES: readonly GovernanceRule[] = [
     capital: 'Manila',
   },
   {
-    ids: ['KOR'],
+    ids: ['ROK'],
     minStep: 49,
     maxStep: 99,
     f: 'Alleati',
@@ -6924,7 +6924,7 @@ const GOVERNANCE_RULES: readonly GovernanceRule[] = [
     capital: 'San Salvador',
   },
   {
-    ids: ['KOR'],
+    ids: ['ROK'],
     minStep: 56,
     maxStep: 99,
     f: 'Alleati',
@@ -7168,7 +7168,7 @@ const GOVERNANCE_RULES: readonly GovernanceRule[] = [
     capital: 'Ankara',
   },
   {
-    ids: ['KOR'],
+    ids: ['ROK'],
     minStep: 57,
     maxStep: 99,
     f: 'Alleati',

@@ -27354,6 +27354,12 @@ export default function App() {
           if (!k49.name.includes('Yushin')) return fail(`korea_yushin_49_${k49.name}`);
           const rMos49 = resolveFeature({ id: 'SOV_ADM1_RUS_42_Moscow', properties: { id: 'SOV_ADM1_RUS_42_Moscow', CNTR_CODE: 'RU', NAME: 'Moscow' } }, 49);
           if (rMos49.o !== 'SOV' || !rMos49.name.includes('SALT I')) return fail(`mos49_${rMos49.name}`);
+          const rok49 = getOwnerMeta('ROK', 49);
+          const rok57 = getOwnerMeta('ROK', 57);
+          const pru45 = getOwnerMeta('PRU', 45);
+          if (!rok49.leader?.includes('Park Chung-hee') || !rok49.l(49).includes('Yushin')) return fail(`rok49_evo_${rok49.leader}`);
+          if (!rok57.leader?.includes('Chun Doo-hwan') || rok57.leader?.includes('Park Chung-hee')) return fail(`rok57_evo_${rok57.leader}`);
+          if (!pru45.leader?.includes('Velasco Alvarado')) return fail(`pru45_evo_${pru45.leader}`);
           const ftJrs = findF('PAL_JRS') || ({ id: 'PAL_JRS', properties: { id: 'PAL_JRS', CNTR_CODE: 'PAL', REGION_KIND: 'PALESTINE_MANDATE_DISTRICT', NAME: 'Jerusalem' } } as any);
           const rJrs = resolveHistoricalTruth(ftJrs, 57);
           if (rJrs.o !== 'ISR' || !rJrs.name.includes('Legge Fondamentale')) return fail('pal_jrs_57');
