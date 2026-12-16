@@ -9237,6 +9237,16 @@ export function resolveSovietProvince(
 
   if (!meta) return null;
 
+  if (step >= 59) {
+    return makeResult(
+      meta.getOwner(step),
+      meta.getHistoricalName(step),
+      `${meta.getNote(step)} — [DIC 1982: Morte di Leonid Brežnev il 10 Nov 1982 · Elezione di Jurij Andropov a Segretario Generale del PCUS il 12 Nov 1982]`,
+      meta.getFaction(step),
+      `${meta.getAdminTitle(step)} · Segretario Gen. PCUS Jurij Andropov (12 Nov 1982)`
+    );
+  }
+
   if (step >= 54) {
     return makeResult(
       meta.getOwner(step),

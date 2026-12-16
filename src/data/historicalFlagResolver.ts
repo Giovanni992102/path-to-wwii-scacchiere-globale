@@ -96,6 +96,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   56: '1979-12-31', // DIC 1979: 3 Nuovi Stati Indipendenti (Saint Lucia `LCA_1979` 22 feb, Kiribati `KIR_1979` 12 lug + Trattato Tarawa 20 set, Saint Vincent e Grenadine `VCT_1979` 27 ott con foglia breadfruit pre-1985); Rivoluzione Islamica Iran (16 gen fuga Scià, 1° feb Khomeini, 1° apr Rep. Islamica, 4 nov Ostaggi Teheran, tricolore `IRN_1979` senza emblema lug 1980, insurrezione curda); Invasione URSS Afghanistan (24-27 dic · Storm-333 · Babrak Karmal · ancora rossa `AFG_1978` pre-apr 1980); Caduta Phnom Penh (7 gen · RPK `CAM_1979` 5 torri vs Khmer Rossi `CAM_DK` 3 torri a Pailin/Oddar Meanchey) & Guerra Sino-Vietnamita (17 feb-16 mar); Pace Egitto-Israele (26 mar · sospesa Lega Araba -> Tunisi) & ritiro israeliano Sinai fino El Arish-Ras Muhammad (`EGSIN`/`EGJS` `EGY` vs `EGSIN_EAST`/`EGJS_EAST` `ISR` Sharm el-Sheikh pre-apr 1982); Ritiro Mauritania (5 ago) & annessione Marocco Dakhla (`MAR` vs `RASD`); Accordi Lancaster House (12-21 dic · Lord Soames `UK` Union Jack su Rhodesia pre-Zimbabwe apr 1980); Soppressione Zona Canale Panama (1° ott -> `PAN`); Sandinisti Nicaragua (19 lug `NIC`); Caduta Idi Amin Uganda (11 apr `UGA`); Op. Barracuda CAR (`CAF` `CAF_1958`); Golpe Obiang GNQ (3 ago -> `GNQ_1968`/`GNQ_1979`); Golpe Grenada Bishop (`GRD`), Ghana Rawlings/Limann (`GHA`), Corea Sud Park/Chun 12.12 (`KOR`), El Salvador (`SLV`), Saddam Hussein Iraq (`IRQ`), Margaret Thatcher UK (`UK`), Grande Moschea Mecca (`SAU`), Switch USA->RPC (`USA`/`CCP_CHI`), Venda fittizio (`SAF`); Anti-1980 guardrails (no Zimbabwe 18 apr 1980, no Guerra Iran-Iraq 22 set 1980, no emblema IRN lug 1980, no tricolore AFG apr 1980, no Solidarność/Vanuatu/Reagan, Tito vivo)
   57: '1980-12-31', // DIC 1980: 2 Nuovi Stati Sovrani (Zimbabwe `ZWE_1980` 18 apr Salisbury, Vanuatu `VUT_1980` 30 lug + soppressione Vemarana Espiritu Santo ago); Scoppio Guerra Iran-Iraq (22 set · caduta Khorramshahr 10 nov, assedio Abadan 6 nov, Qasr-e Shirin/Mehran `IRQ`); Emblema Iran `IRN_1980` (29 lug · 52 ostaggi USA ancora a Teheran); Tricolore AFG `AFG_1980` (21 apr · 85-100k URSS vs 70-80% Mujaheddin & Panjshir); Bandiera 2 stelle Siria `SYR_1980` (30 mar · Egitto mantiene Falco `EGY_1972` fino 1984); Solidarność Polonia (Accordi Danzica 31 ago / 10 nov · Wałęsa); Morte Tito (4 mag · Presidenza Collettiva `DFJ`); Golpe Turchia Kenan Evren (12 set); Gwangju & Quinta Rep. Corea Sud Chun Doo-hwan; Legge Gerusalemme 30 lug / Ris. 478; Intervento Libia a N'Djamena (`TCD`/`LBY` 15 dic); Berm Sahara Occ. (ago); Sendero Luminoso Perù (17 mag); FMLN El Salvador (10 ott); Referendum Quebec NO 59,56% (20 mag); Golpe Suriname/Liberia/Bolivia/Guinea-Bissau/Alto Volta; Obote Uganda (17 dic); Carter ancora Pres. USA & CEE ancora a 9; Anti-1981 guardrails (NO Grecia CEE pre-1° gen 1981, NO Reagan/fine ostaggi pre-20 gen 1981, NO Belize/Antigua indipendenti, NO morte Sadat / Legge marziale Jaruzelski / Golan / fine assedio Abadan, NO `DMA_1981`/`EGY_1984`)
   58: '1981-12-31', // DIC 1981: 2 Nuovi Stati Sovrani (Belize `BLZ_1981` 21 set Belmopan, Antigua e Barbuda `ATG_1981` 1° nov Saint John's); Bandiera costituzionale Spagna `SPA_1981` (19 dic · 23-F · Calvo-Sotelo · NO NATO fino mag 1982); Bandiera Dominica `DMA_1981` (3 nov) & Jersey `UK_JE_1981` (7 apr); Grecia 10° Membro CEE (1° gen) & Fondazione CCG/GCC (25 mag · 6 monarchie Golfo); Reagan Pres. USA & liberazione 52 ostaggi Teheran (20 gen); Mitterrand Pres. Francia (21 mag); Legge marziale Polonia Jaruzelski (13 dic · Solidarność sospeso); Assassinio Sadat -> Hosni Mubarak (6/14 ott · `EGY_1972` · Sinai est ancora `ISR`); Guerra Iran-Iraq (Op. Samen-ol-A'emeh 27-29 set Abadan liberata `IRN` · Khorramshahr ancora `IRQ` fino mag 1982); Raid israeliano Osirak (7 giu · `IQBG` · Ris. 487); Legge Golan (14 dic · `SYR_GOL` · Ris. 497); Ritiro Libico dal Ciad -> Forza OUA (nov · nessuna co-bandiera LBY su `TCD`, Aouzou ancora `LBY`); Golpe Kolingba `CAF` (1° set) & Rawlings `GHA` (31 dic); Guerra di Paquisha Ecuador-Perù (gen-feb); Ciskei non riconosciuto (`SAF` 4 dic); Anti-1982 guardrails (NO Guerra Falklands apr 1982, NO ritiro totale Sinai/Sharm el-Sheikh 25 apr 1982, NO liberazione Khorramshahr 24 mag 1982, NO invasione Libano giu 1982, NO Spagna NATO 30 mag 1982, NO morte Brežnev nov 1982, NO Harare, NO `EGY_1984`)
+  59: '1982-12-31', // DIC 1982: Zero nuovi Stati sovrani nel 1982; Guerra delle Falkland/Malvinas (2 apr–20 giu · vittoria UK & Blue Ensign `UK_FK_1948` · Galtieri -> Gen. Reynaldo Bignone 1° lug `ARG`); Evacuazione finale israeliana dal Sinai (25 apr · MFO · eccezione enclave contesa di Taba · ripristino `EGY_1972`); Libano Operazione Pace in Galilea (6 giu · evacuazione OLP a Tunisi 21 ago–1° set · Sabra e Shatila · Amine Gemayel · MNF · Libano Sud/Nabatieh/Shouf `ISR` vs Tripoli/Akkar/Beqaa centro-nord `SYR` vs Beirut `LEB`); Khorramshahr liberata (24 mag · Op. Beit ol-Moqaddas) & Operazione Ramadan in Iraq verso Bassora (`IQBA` 13 lug); Spagna 16° Membro NATO (30 mag) & PM Felipe González (2 dic · `SPA_1981`); Canada Constitution Act (17 apr); Referendum Groenlandia uscita CEE 53% (23 feb · ancora nella CEE fino al 1985); RFT Cancelliere Helmut Kohl (1° ott); URSS morte Leonid Brežnev (10 nov) -> Jurij Andropov (12 nov); Ciad Hissène Habré conquista N'Djamena (7 giu `TCD` senza `LBY`) & GUNT Goukouni nel Tibesti con sostegno `LBY` (`TD_TI` `TCD_FROLINAT`, `TD_AOUZOU` `LBY`); Zimbabwe capitale rinominata Harare (18 apr); Golpe Ríos Montt Guatemala (23 mar) & Ershad Bangladesh (24 mar); Kenya fallito golpe (1° ago); Suriname Omicidi di Dicembre (8 dic); Contras Nicaragua; CGDK Cambogia (22 giu); Anti-1983 guardrails (NO indip. Saint Kitts & Nevis 19 set 1983 / Brunei 1° gen 1984, NO TRNC 15 nov 1983, NO ritiro Shouf set 1983 / attentati Beirut 23 ott 1983, NO Urgent Fury Grenada 25 ott 1983 / KAL 007, NO Sankara/Burkina Faso, NO `MOZ_1983`/`EGY_1984`)
 };
 
 /**
@@ -2663,7 +2664,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     common_name: 'Colonia di Gibilterra',
     historical_name: 'Crown Colony of Gibraltar (Blue Ensign)',
     valid_from: '1875-01-01',
-    valid_to: '1982-11-08',
+    valid_to: '1982-11-07',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_the_Governor_of_Gibraltar.svg',
@@ -8275,6 +8276,67 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     historical_rationale: 'Promulgata con la Legge 33/1981 (5 ott) e regolata dal Regio Decreto 2964/1981 del 18 dicembre 1981 (in vigore dal 19 dic 1981): sostituisce definitivamente lo stemma transitorio con l\'Aquila di San Giovanni (SPA_1977) adottando lo scudo costituzionale coronato affiancato dalle Colonne d\'Ercole con il motto Plus Ultra.',
     fotw_url: 'https://www.crwflags.com/fotw/flags/es.html',
   },
+  // ── 1982: ISOLE FALKLAND (BLUE ENSIGN 1948–1999 · RESTAURAZIONE BRITANNICA 14 GIU 1982) ───────────────────
+  {
+    entity_id: 'UK_FK_1948',
+    match_codes: ['UK_FK_1948', 'FK_FALKLAND', 'FALKLAND', 'FALKLAND_ISLANDS'],
+    common_name: 'Isole Falkland (Dipendenza Britannica · 1948–1999)',
+    historical_name: 'Falkland Islands — Blue Ensign con Stemma Desire e Montone in Disco Bianco (29 Set 1948 – 24 Gen 1999)',
+    valid_from: '1948-09-29',
+    valid_to: '1999-01-24',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Falkland_Islands_(1948–1999).svg',
+    wikidata_item_id: 'Q189779',
+    license: 'Public Domain',
+    historical_rationale: 'Concessa il 29 settembre 1948 e in uso fino al 1999 (restaurata a Port Stanley il 14 giugno 1982 dopo la resa argentina): Blue Ensign britannica con Union Jack nel cantone e disco bianco al battente recante il nuovo stemma coloniale del 1948 (veliero Desire, montone delle Falkland e motto Desire the Right).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/fk-1948.html',
+  },
+  {
+    entity_id: 'GIB_1982',
+    match_codes: ['GIB_1982', 'GIB', 'GI', 'GIBRALTAR', 'GIBILTERRA'],
+    common_name: 'Gibilterra (Bandiera Civica & Ufficiale dal 8 Nov 1982)',
+    historical_name: 'Gibraltar — Stendardo Bianco e Rosso con Castello e Chiave d\'Oro (8 Nov 1982+)',
+    valid_from: '1982-11-08',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Gibraltar.svg',
+    wikidata_item_id: 'Q1410',
+    license: 'Public Domain',
+    historical_rationale: 'Adottata ufficialmente l\'8 novembre 1982 in sostituzione del Blue Ensign coloniale: stendardo araldico derivato dallo stemma concesso da Isabella di Castiglia nel 1502 (banda superiore bianca con castello rosso a tre torri e fascia inferiore rossa con chiave d\'oro pendente).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gi.html',
+  },
+  {
+    entity_id: 'LIE_1982',
+    match_codes: ['LIE_1982', 'LIE', 'LI', 'LIECHTENSTEIN'],
+    common_name: 'Principato del Liechtenstein (Corona Principesca 1982+)',
+    historical_name: 'Fürstentum Liechtenstein — Bandiera Nazionale con Fürstenhut Ridisegrato (Legge 30 Giu 1982)',
+    valid_from: '1982-07-01',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Liechtenstein.svg',
+    wikidata_item_id: 'Q347',
+    license: 'Public Domain',
+    historical_rationale: 'Legge sulla bandiera del 30 giugno 1982: mantiene il bicolore orizzontale blu-rosso del 1937 aggiornando e standardizzando il profilo araldico della corona principesca d\'oro (Fürstenhut) nel cantone superiore sinistro.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/li.html',
+  },
+  {
+    entity_id: 'BDI_1982',
+    match_codes: ['BDI_1982', 'BDI', 'BI', 'BURUNDI'],
+    common_name: 'Repubblica del Burundi (Proporzioni 3:5 dal 27 Set 1982)',
+    historical_name: 'République du Burundi — Tre Stelle Rosse in Proporzione Ufficiale 3:5 (27/28 Set 1982+)',
+    valid_from: '1982-09-28',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Burundi.svg',
+    wikidata_item_id: 'Q967',
+    license: 'Public Domain',
+    historical_rationale: 'Con decreto del 27 settembre 1982, il Burundi modifica la proporzione ufficiale della bandiera nazionale a decusse bianca e tre stelle rosse da 2:3 a 3:5 mantenendo invariata l\'araldica.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bi.html',
+  },
 ];
 
 /**
@@ -10249,7 +10311,29 @@ export function validateFlagAgainstAnachronism(
     return { isValid: false, reason: 'Bailiwick of Jersey plain saltire flag (UK_JE_PRE81) expired on April 6, 1981 when the Plantagenet-crest flag (UK_JE_1981) took effect' };
   }
   if (metadata.entity_id === 'EGY_1984' && targetDate < '1984-10-04') {
-    return { isValid: false, reason: 'Egypt Eagle of Saladin flag was adopted only on October 4, 1984 (EGY_1972 FAR Hawk still applies through 1981)' };
+    return { isValid: false, reason: 'Egypt Eagle of Saladin flag was adopted only on October 4, 1984 (EGY_1972 FAR Hawk still applies through 1981–1982)' };
+  }
+  // Guardrail 53: Transizioni & Anti-Anacronismi 1982 / 1983–84 (UK_FK_1948, MOZ_1983, KN_1983, TRNC_1984, BFA_1984)
+  if (metadata.entity_id === 'UK_FK_1948' && (targetDate < '1948-09-29' || targetDate >= '1999-01-25')) {
+    return { isValid: false, reason: 'Falkland Islands 1948–1999 Blue Ensign applies strictly Sep 29, 1948 – Jan 24, 1999' };
+  }
+  if (metadata.entity_id === 'MOZ_1983' && targetDate < '1983-05-01') {
+    return { isValid: false, reason: 'Mozambique modern AK-47/book emblem flag applies only from May 1, 1983 (MOZ_1975 cogwheel-arch flag applies through 1982)' };
+  }
+  if ((metadata.entity_id === 'KNA_1983' || metadata.entity_id === 'KN_1983') && targetDate < '1983-09-19') {
+    return { isValid: false, reason: 'Saint Kitts and Nevis sovereign independence flag applies only from September 19, 1983' };
+  }
+  if (metadata.entity_id === 'BFA_1984' && targetDate < '1984-08-04') {
+    return { isValid: false, reason: 'Burkina Faso flag applies only from August 4, 1984 (Upper Volta HVO still applies in 1982)' };
+  }
+  if (metadata.entity_id === 'GIB_1982' && targetDate < '1982-11-08') {
+    return { isValid: false, reason: 'Gibraltar castle-and-key white/red banner applies only from November 8, 1982 (GIB Blue Ensign applies prior)' };
+  }
+  if (metadata.entity_id === 'LIE_1982' && targetDate < '1982-07-01') {
+    return { isValid: false, reason: 'Liechtenstein updated 1982 Fürstenhut design applies only from mid-1982 (LIE applies 1937–June 1982)' };
+  }
+  if (metadata.entity_id === 'BDI_1982' && targetDate < '1982-09-28') {
+    return { isValid: false, reason: 'Burundi 3:5 flag aspect-ratio update applies only from September 27–28, 1982 (BDI_1967 2:3 applies prior)' };
   }
 
   return { isValid: true };

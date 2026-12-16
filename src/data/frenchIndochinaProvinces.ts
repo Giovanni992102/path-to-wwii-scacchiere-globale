@@ -4835,6 +4835,32 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
     const isLaos = meta?.cntrCode === 'LA' || rawId.startsWith('LA') || cleanId.startsWith('LA');
 
     if (isCambodia) {
+      if (s >= 59) {
+        const upCam = cleanId.toUpperCase();
+        const upRawCam = rawId.toUpperCase();
+        const KR_REMAIN_79 = new Set(['KH24', 'KH22']);
+        const isCgdkPocket = KR_REMAIN_79.has(upCam) || KR_REMAIN_79.has(upRawCam);
+        const locName = getIndochinaLocalName(meta, 'Cambodge');
+        if (isCgdkPocket) {
+          return makeResult(
+            'CAM_DK',
+            `${locName} — Coalizione CGDK / Kampuchea Democratica (22 Giu 1982 · Seggio ONU · CAM_1975 3 Torri)`,
+            `22 Giugno – 31 Dicembre 1982 (${meta ? meta.name : upCam} — Governo di Coalizione della Kampuchea Democratica CGDK): il 22 giugno 1982 a Kuala Lumpur i Khmer Rossi (Khieu Samphan), il FUNCINPEC di Norodom Sihanouk (Presidente CGDK) e il KPNLF di Son Sann fondano la coalizione in esilio CGDK contro l’occupazione vietnamita. Pur conservando le sole sacche di confine (${upCam === 'KH24' ? 'Pailin' : 'Oddar Meanchey'}), il CGDK detiene il seggio ONU con la bandiera CAM_1975 a tre torri.`,
+            'Neutrale',
+            `Coalition Government of Democratic Kampuchea (CGDK · Sihanouk / Son Sann / Khmer Rossi · Dal 22 Giu 1982 · CAM_1975)`
+          );
+        }
+        const isPhnomPenh = upCam === 'KH12' || upRawCam === 'KH12';
+        return makeResult(
+          'CAM',
+          isPhnomPenh
+            ? 'Phnom Penh — Repubblica Popolare di Kampuchea (RPK Heng Samrin · Bandiera 5 Torri CAM_1979 · 1982)'
+            : `${locName} — Repubblica Popolare di Kampuchea (RPK & Presidio Vietnamita · CAM_1979 5 Torri)`,
+          `Gennaio – 31 Dicembre 1982 (${meta ? meta.name : upCam} — Repubblica Popolare di Kampuchea): a Phnom Penh e nella quasi totalità del Paese il governo RPK di Heng Samrin sostenuto dalle truppe del Vietnam mantiene la bandiera rossa con Angkor Wat a cinque torri (CAM_1979), fronteggiando alle frontiere thailandesi la neonata coalizione CGDK (22 giu 1982, 3 torri all'ONU).`,
+          'Comintern',
+          `Repubblica Popolare di Kampuchea (Heng Samrin · Presidio Vietnamita · CAM_1979 a 5 Torri · Dic 1982)`
+        );
+      }
       if (s >= 56) {
         const upCam = cleanId.toUpperCase();
         const upRawCam = rawId.toUpperCase();

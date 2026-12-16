@@ -708,6 +708,22 @@ export function resolveCanadaProvince(
 
   if (!meta) return null;
 
+  if (s >= 59) {
+    const provTitle = meta.modernName || meta.name;
+    const isQc = meta.id === 'CA_QC';
+    return makeResult(
+      'CAN',
+      isQc
+        ? 'Québec — Canada (Constitution Act, 1982 del 17 Apr · Senza Firma di Assemblée Nationale)'
+        : `${provTitle} — Canada (Constitution Act, 1982 · Rimpatrio Costituzionale 17 Apr 1982)`,
+      isQc
+        ? '17 Aprile – 31 Dicembre 1982 (Québec — Canada): la Regina Elisabetta II firma a Ottawa il Constitution Act, 1982 (comprensivo della Carta Canadese dei Diritti e delle Libertà), perfezionando la piena sovranità costituzionale del Canada da Londra pur senza la firma formale del governo provinciale del Québec (René Lévesque).'
+        : `17 Aprile – 31 Dicembre 1982 (${provTitle} — Canada): la Regina Elisabetta II e il Primo Ministro Pierre Elliott Trudeau promulgano a Ottawa il Constitution Act, 1982 con la Carta dei Diritti e delle Libertà, recidere l’ultima competenza legislativa britannica sul Canada.`,
+      'Alleati',
+      `Canada — ${provTitle} (Constitution Act 17 Apr 1982 · PM Pierre Trudeau)`
+    );
+  }
+
   if (s >= 57 && meta.id === 'CA_QC') {
     return makeResult(
       'CAN',

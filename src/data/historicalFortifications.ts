@@ -4007,7 +4007,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Pailin (`KH24` — Roccaforte `CAM_DK`)', coords: [102.61, 12.85], desc: 'Caposaldo dei Khmer Rossi nei Cardamomi al confine con la Thailandia.' },
     ],
-    activeSteps: [56, 57, 58],
+    activeSteps: [56, 57, 58, 59],
   },
   {
     id: 'afghanistan_soviet_intervention_corridors_dec1979',
@@ -4027,7 +4027,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Palazzo Tajbeg / Kabul (Op. Storm-333 · 27 Dic 1979)', coords: [69.12, 34.45], desc: 'Residenza assaltata dagli Spetsnaz KGB il 27 dic 1979 con l’uccisione di Hafizullah Amin.' },
     ],
-    activeSteps: [56, 57, 58],
+    activeSteps: [56, 57, 58, 59],
   },
   {
     id: 'sino_vietnamese_northern_border_line_1979',
@@ -4048,7 +4048,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Lạng Sơn (`VN09` — Porta Sud Sino-Vietnamita)', coords: [106.76, 21.85], desc: 'Fulcro delle battaglie del marzo 1979 al termine delle quali l’EPL si ritira oltre il Passo dell’Amicizia.' },
     ],
-    activeSteps: [56, 57, 58],
+    activeSteps: [56, 57, 58, 59],
   },
   // ══ DIC 1980 (Step 57) ══
   {
@@ -4091,7 +4091,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Bou Craa & Smara (Cintura Berm Fase I · Ago 1980)', coords: [-11.67, 26.74], desc: 'Primo tratto del vallo sabbioso e campominato costruito dalle FAR marocchine attorno al «Triangolo Utile».' },
     ],
-    activeSteps: [57, 58],
+    activeSteps: [57, 58, 59],
   },
   {
     id: 'chad_aouzou_strip_libyan_line_1973_1980',
@@ -4111,7 +4111,49 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Oasi di Aozou (`TD_AOUZOU` · Presidio `LBY`)', coords: [17.42, 21.82], desc: 'Caposaldo centrale dell’occupazione libica e pista aerea avanzata dal 1973.' },
     ],
-    activeSteps: [50, 51, 52, 53, 54, 55, 56, 57, 58],
+    activeSteps: [50, 51, 52, 53, 54, 55, 56, 57, 58, 59],
+  },
+  // ══ DIC 1982 (Step 59) ══
+  {
+    id: 'lebanon_idf_shouf_qaraoun_line_1982',
+    name: 'Libano — Linea IDF nello Shouf, Autostrada di Damasco (Bhamdoun) & Lago Qaraoun (Pace in Galilea)',
+    nation: 'Israele (`ISR` · IDF & SLA a Sud/Shouf) vs. Siria (`SYR` · Beqaa Centro-Nord) & Libano (`LEB` / MNF Beirut)',
+    builder: 'Fronte Settentrionale dell’Invasione Israeliana del 6 Giugno 1982 (Al 31 Dic 1982, Pre-Ritiro Awali Set 1983)',
+    description:
+      'Al 31 dicembre 1982 le forze armate di Israele (`ISR`) presidiano tutto il Libano meridionale (`LBJA`, `LBNA`), i Monti dello Shouf (`LBJL`), l’autostrada Beirut–Damasco fino a Bhamdoun e la Beqaa meridionale fino al lago Qaraoun, fronteggiando la Siria (`SYR`) nella Beqaa centro-settentrionale e con la MNF schierata a Beirut riunificata.',
+    type: 'heavy',
+    color: '#3b82f6',
+    coordinates: [
+      [35.48, 33.74], // Costa Khalde / Sud di Beirut
+      [35.65, 33.79], // Settore Aley / Bhamdoun (Autostrada Damasco)
+      [35.70, 33.57], // Lago Qaraoun (Beqaa Meridionale)
+      [35.85, 33.44], // Verso Rashaya / Monte Hermon
+    ],
+    keyForts: [
+      { name: 'Bhamdoun & Shouf (`LBJL` · Linea Avanzata IDF · Dic 1982)', coords: [35.65, 33.79], desc: 'Settore avanzato israeliano lungo i Monti dello Shouf e l’autostrada Beirut–Damasco prima del ripiegamento sull’Awali del settembre 1983.' },
+      { name: 'Lago Qaraoun (`LBBI` Sud · Fronte IDF vs. Siria)', coords: [35.70, 33.57], desc: 'Limite settentrionale della fascia israeliana nella valle meridionale della Beqaa.' },
+    ],
+    activeSteps: [59],
+  },
+  {
+    id: 'iran_iraq_basra_shalamcheh_front_1982',
+    name: 'Fronte Iran–Iraq Oltre Confine: Shalamcheh – Lago dei Pesci – Est di Bassora (`IQBA` · Op. Ramadan)',
+    nation: 'Repubblica Islamica dell’Iran (`IRN` · Dopo Khorramshahr 24 Mag) vs. Repubblica dell’Iraq (`IRQ` · Difesa Bassora)',
+    builder: 'Linea Trincerata Irachena a Est di Bassora dopo la Contro-Invasione Iraniana del 13 Luglio 1982',
+    description:
+      'Dopo la liberazione di Khorramshahr (24 mag 1982) e il ritiro iracheno dal Khuzestan, il 13 luglio 1982 l’Iran lancia l’Operazione Ramadan penetrando in territorio iracheno (`IQBA`) lungo lo Shatt al-Arab a est di Bassora (settore di Shalamcheh / Lago dei Pesci), stabilizzando un fronte trincerato fisso.',
+    type: 'heavy',
+    color: '#ef4444',
+    coordinates: [
+      [48.03, 30.82], // Settore Nord-Est Bassora / Isola Majnoon
+      [48.02, 30.52], // Lago dei Pesci / Settore Shalamcheh (Est di Bassora)
+      [48.18, 30.44], // Khorramshahr (Riconquistata da IRN 24 Mag 1982)
+    ],
+    keyForts: [
+      { name: 'Shalamcheh / Lago dei Pesci (`IQBA` · Offensiva `IRN` Lug 1982)', coords: [48.02, 30.52], desc: 'Direttrice della contro-invasione iraniana Operazione Ramadan fermata dalle fortificazioni allagate davanti a Bassora.' },
+      { name: 'Khorramshahr (`IRN_KHZ_WEST` · Liberata da `IRN` 24 Mag 1982)', coords: [48.18, 30.44], desc: 'Porto iraniano riconquistato con l’Operazione Beit ol-Moqaddas ponendo fine all’occupazione irachena del Khuzestan.' },
+    ],
+    activeSteps: [59],
   },
   {
     id: 'chad_operation_tacaud_red_line_1978_1979',

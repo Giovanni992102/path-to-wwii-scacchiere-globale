@@ -1437,6 +1437,39 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         p.CNTR_CODE === 'IRN' ||
         p.CNTR_CODE === 'YU' ||
         p.CNTR_CODE === 'YUG')) ||
+    (step >= 59 &&
+      (cleanId === 'GL_GREENLAND' ||
+        cleanId === 'HIST_XX_ARGENTINA' ||
+        cleanId === 'HIST_XX_SURINAME' ||
+        cleanId === 'HIST_XX_KENYA' ||
+        cleanId === 'HIST_XX_BANGLADESH' ||
+        cleanId === 'HIST_XX_GRENADA' ||
+        cleanId === 'HIST_XX_MOZAMBIQUE' ||
+        cleanId === 'AOF_BF' ||
+        cleanId.startsWith('CA_') ||
+        cleanId.startsWith('DE') ||
+        cleanId.startsWith('BD_') ||
+        cleanId.startsWith('KH') ||
+        cleanId.startsWith('CY_') ||
+        p.CNTR_CODE === 'CA' ||
+        p.CNTR_CODE === 'CAN' ||
+        p.CNTR_CODE === 'AR' ||
+        p.CNTR_CODE === 'ARG' ||
+        p.CNTR_CODE === 'BD' ||
+        p.CNTR_CODE === 'BGD' ||
+        p.CNTR_CODE === 'KE' ||
+        p.CNTR_CODE === 'KEN' ||
+        p.CNTR_CODE === 'SR' ||
+        p.CNTR_CODE === 'SUR' ||
+        p.CNTR_CODE === 'DK' ||
+        p.CNTR_CODE === 'DEN' ||
+        p.CNTR_CODE === 'KH' ||
+        p.CNTR_CODE === 'CAM' ||
+        p.CNTR_CODE === 'GD' ||
+        p.CNTR_CODE === 'GRD' ||
+        p.CNTR_CODE === 'CY' ||
+        p.CNTR_CODE === 'ZW' ||
+        p.CNTR_CODE === 'ZWE')) ||
     (step >= 58 &&
       (cleanId === 'HIST_XX_BELIZE' ||
         cleanId === 'HIST_XX_ANTIGUA_AND_BARBUDA' ||

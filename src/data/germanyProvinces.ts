@@ -8555,6 +8555,7 @@ export function resolveGermanyProvince(feature: any, step: number): ResolvedTerr
     const isStep47 = step >= 47;
     const isStep49 = step >= 49;
     const isStep50 = step >= 50;
+    const isStep59 = step >= 59;
 
     // 1. Königsberg & Gumbinnen / Kaliningrad (annessa all'URSS — RSFSR)
     if (cleanId === 'DE_HIST_KONIGSBERG' || cleanId === 'DE_HIST_GUMBINNEN' || nrm.includes('konigsberg') || nrm.includes('kaliningrad') || nrm.includes('gumbinnen')) {
@@ -8935,7 +8936,9 @@ export function resolveGermanyProvince(feature: any, step: number): ResolvedTerr
     if (cleanId === 'DE501' || cleanId === 'DE502' || cleanId.startsWith('DE5') || nrm.includes('bremen') || nrm.includes('bremerhaven')) {
       return makeResult(
         isStep23 ? 'BRD' : 'USA',
-        isStep32
+        isStep59
+          ? `Brema — ${label} (Land Bremen · Repubblica Federale Tedesca RFT · Cancelliere Helmut Kohl CDU · 1° Ott 1982)`
+          : isStep32
           ? `Brema — ${label} (Land Bremen · Repubblica Federale Tedesca RFT / BRD, Piena Sovranità · Membro NATO)`
           : isStep23
           ? `Brema — ${label} (Land Bremen · Repubblica Federale Tedesca RFT / BRD, 23 Maggio 1949)`
@@ -8973,7 +8976,9 @@ export function resolveGermanyProvince(feature: any, step: number): ResolvedTerr
     if (!isUsBadenWurtt && (cleanId.startsWith('DEB') || cleanId.startsWith('DE1'))) {
       return makeResult(
         isStep23 ? 'BRD' : 'FRA',
-        isStep32
+        isStep59
+          ? `${label} (${landInfo.land} — Repubblica Federale Tedesca RFT · Cancelliere Helmut Kohl CDU · 1° Ott 1982)`
+          : isStep32
           ? `${label} (${landInfo.land} — Repubblica Federale Tedesca RFT Sovrana · NATO & UEO, Maggio 1955)`
           : isStep23
           ? `${label} (${landInfo.land} — Repubblica Federale Tedesca RFT / BRD, 23 Maggio 1949)`
@@ -9022,7 +9027,11 @@ export function resolveGermanyProvince(feature: any, step: number): ResolvedTerr
       const isBonnCapital = cleanId === 'DEA22' || nrm.includes('bonn');
       return makeResult(
         isStep23 ? 'BRD' : 'UK',
-        isStep50
+        isStep59
+          ? isBonnCapital
+            ? `Bonn (${landInfo.land} — Capitale RFT · Cancelliere Helmut Kohl CDU dal 1° Ott 1982)`
+            : `${label} (${landInfo.land} — Repubblica Federale Tedesca RFT · Cancelliere Helmut Kohl CDU 1982)`
+          : isStep50
           ? isBonnCapital
             ? `Bonn (${landInfo.land} — Capitale RFT · Ammissione Simultanea BRD & DDR all’ONU 18 Set 1973)`
             : `${label} (${landInfo.land} — Repubblica Federale Tedesca RFT · Membro ONU dal 18 Set 1973)`
@@ -9101,7 +9110,9 @@ export function resolveGermanyProvince(feature: any, step: number): ResolvedTerr
     if (cleanId === 'DE212' || cleanId.startsWith('DE2') || cleanId.startsWith('DE7') || isUsBadenWurtt) {
       return makeResult(
         isStep23 ? 'BRD' : 'USA',
-        isStep32
+        isStep59
+          ? `${label} (${landInfo.land} — Repubblica Federale Tedesca RFT · Cancelliere Helmut Kohl CDU · 1° Ott 1982)`
+          : isStep32
           ? `${label} (${landInfo.land} — Repubblica Federale Tedesca RFT Sovrana · NATO & UEO, Maggio 1955)`
           : isStep23
           ? `${label} (${landInfo.land} — Repubblica Federale Tedesca RFT / BRD, 23 Maggio 1949)`

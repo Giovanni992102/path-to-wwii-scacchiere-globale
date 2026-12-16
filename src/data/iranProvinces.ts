@@ -600,6 +600,41 @@ const IRAN_UK_SOUTH_ZONE = new Set([
 ]);
 
 function resolveIranMetaAtStep(meta: IranProvinceInfo, s: number): ResolvedTerritory {
+  if (s >= 59) {
+    const isTehran = meta.id === 'IRN_TEH';
+    const isKurdish = meta.id === 'IRN_KRD' || meta.id === 'IRN_KOR' || meta.id === 'IRN_WAZ';
+    const isKhuzestanWest = meta.id === 'IRN_KHZ_WEST';
+    const isIlamWest = meta.id === 'IRN_ILM_WEST';
+    const isKermanshahWest = meta.id === 'IRN_KMS_WEST';
+    const isKhuzestanEast = meta.id === 'IRN_KHZ' || meta.id === 'IRN_KHU';
+    const statusLabel = isTehran
+      ? `Tehran — Repubblica Islamica dell'Iran (Liberazione Khorramshahr 24 Mag & Op. Ramadan Lug 1982 · IRN_1980)`
+      : isKhuzestanWest
+      ? `Khorramshahr / Khuzestan Occidentale — Riconquistata dall'Iran (Op. Beit ol-Moqaddas · 24 Mag 1982)`
+      : isIlamWest
+      ? `Ilam Occidentale — Mehran & Dehloran (Evacuazione Irachena Giu 1982 · Fronte di Confine)`
+      : isKermanshahWest
+      ? `Kermanshah Occidentale — Qasr-e Shirin (Ritiro Iracheno Giu 1982 tranne Alture di Confine Contese)`
+      : isKhuzestanEast
+      ? `Khuzestan Orientale & Abadan — Iran (Base Offensiva Verso Bassora · Op. Ramadan 13 Lug 1982)`
+      : isKurdish
+      ? `${meta.name} — Repubblica Islamica dell'Iran (Fronte Iran–Iraq & Insurrezione Curda 1982)`
+      : `${meta.historicalName} (Repubblica Islamica dell'Iran — Pres. Ali Khamenei · IRN_1980 · 1982)`;
+    const note1982 = isKhuzestanWest
+      ? `24 Maggio – 31 Dicembre 1982 (Khorramshahr — Khuzestan Liberato): con l'Operazione Beit ol-Moqaddas (30 apr – 24 mag 1982) l'esercito e i Pasdaran dell'Iran liberano la città portuale di Khorramshahr catturando oltre 19.000 prigionieri iracheni e respingendo le truppe dell'Iraq oltre lo Shatt al-Arab.`
+      : isIlamWest || isKermanshahWest
+      ? `Giugno – 31 Dicembre 1982 (${meta.name} — Ripristino Territoriale Iraniano): dopo la perdita di Khorramshahr, nel giugno 1982 Saddam Hussein ordina il ritiro unilaterale dell'esercito iracheno verso la frontiera internazionale (pur persistendo limitate alture contese di confine) mentre il fronte principale si sposta in territorio iracheno verso Bassora.`
+      : isKhuzestanEast
+      ? `Maggio – 31 Dicembre 1982 (Khuzestan — Iran): completata la liberazione del Khuzestan con Khorramshahr (24 mag), il 13 luglio 1982 le forze armate iraniane lanciano l'Operazione Ramadan varcando la frontiera verso Bassora in Iraq (settore Shalamcheh / Lago dei Pesci).`
+      : `Gennaio – 31 Dicembre 1982 (${meta.name} — Repubblica Islamica dell'Iran): sotto la Guida Suprema Khomeini e il Presidente Ali Khamenei, l'Iran libera Khorramshahr (24 mag) e porta la guerra di trincea oltre il confine iracheno a est di Bassora (bandiera IRN_1980).`;
+    return makeResult(
+      'IRN',
+      statusLabel,
+      note1982,
+      'Neutrale',
+      `Jomhuri-ye Eslami-ye Iran — Ayatollah Ruhollah Khomeini & Pres. Ali Khamenei (IRN_1980 · Dic 1982)`
+    );
+  }
   if (s >= 58) {
     if (meta.id === 'IRN_KHZ_WEST') {
       return makeResult(

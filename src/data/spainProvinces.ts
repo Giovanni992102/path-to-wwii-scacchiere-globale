@@ -3667,6 +3667,16 @@ export function resolveSpainProvince(
   }
 
   const owner = meta.getOwner(s);
+  if (step >= 59) {
+    const provLabel = meta.modernName || meta.name;
+    return makeResult(
+      'SPA',
+      `${provLabel} — Regno di Spagna (16° Membro NATO 30 Mag · PM Felipe González PSOE 2 Dic 1982)`,
+      `30 Maggio / 2 Dicembre 1982 (Spagna — ${provLabel}): il 30 maggio 1982 il Regno di Spagna entra ufficialmente nella NATO quale 16° Stato membro; dopo la vittoria storica del PSOE alle elezioni del 28 ottobre, il 2 dicembre 1982 Felipe González assume la guida del governo sotto Re Juan Carlos I (bandiera costituzionale SPA_1981).`,
+      'Neutrale',
+      `Reino de España — 16° Membro NATO (30 Mag 1982) · PM Felipe González (2 Dic 1982 · SPA_1981 · ${provLabel})`
+    );
+  }
   if (step >= 58) {
     const provLabel = meta.modernName || meta.name;
     return makeResult(

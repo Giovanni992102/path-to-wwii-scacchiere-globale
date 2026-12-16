@@ -570,12 +570,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 58,
-        toStep: 99,
+        toStep: 58,
         status: 'active',
         statusLabel: 'Attiva · 157 Stati (+Vanuatu VUT 15 Set, +Belize BLZ 25 Set, +Antigua ATG 11 Nov 1981 · Ris. 487 & 497)',
         phaseTitle: 'Ammissioni +VUT, +BLZ & +ATG (157 Membri · No KIR) · Ris. CdS 487 (Osirak) & 497 (Legge Golan)',
         summary:
           "Nel 1981 le Nazioni Unite salgono a 157 Stati membri con l'ammissione di Vanuatu (`VUT`, 15 set), Belize (`BLZ`, 25 set) e Antigua e Barbuda (`ATG`, 11 nov; Kiribati `KIR` aderirà solo nel 1999 e il Ciskei resta condannato/non riconosciuto). Il Consiglio di Sicurezza approva all'unanimità la Risoluzione 487 (19 giu 1981) che condanna il raid israeliano su Osirak e la Risoluzione 497 (17 dic 1981) che dichiara nulla la Legge israeliana sulle Alture del Golan.",
+      },
+      {
+        fromStep: 59,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 157 Stati (Nessun Nuovo Ingresso 1982 · CGDK 22 Giu · Ris. 502 Falkland & 508/509 Libano)',
+        phaseTitle: '157 Membri ONU (Pausa 1982) · Seggio CGDK (`CAM_DK`) · Risoluzioni CdS 502 (Falkland) & 508/509 (Libano)',
+        summary:
+          "Nel 1982 nessun nuovo Stato sovrano viene ammesso alle Nazioni Unite (157 membri invariati tra ATG nov 1981 e KNA set 1983). L'Assemblea Generale conferma il seggio della Cambogia al neocostituito Governo di Coalizione della Kampuchea Democratica (`CAM_DK` · CGDK, 22 giu 1982). Il Consiglio di Sicurezza approva la Risoluzione 502 (3 apr 1982) che intima il ritiro argentino dalle Isole Falkland e le Risoluzioni 508/509 (5–6 giu 1982) sull'invasione israeliana del Libano (oltrepassamento UNIFIL) prima della MFO nel Sinai.",
       },
     ],
     milestones: [
@@ -603,6 +612,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 56, dateLabel: '18 Set & 4 Dic 1979', title: 'Ammissione +LCA (152 Membri) · Risoluzione CdS 457 su Teheran', detail: 'Entra Saint Lucia (152° Stato ONU; non ancora KIR/VCT); il CdS chiede il rilascio degli ostaggi USA a Teheran.' },
       { step: 57, dateLabel: '25 Ago & 16 Set 1980', title: 'Ammissione +ZWE & +VCT (154 Membri) · Ris. 478 & ES-6/2', detail: 'Entrano Zimbabwe e Saint Vincent (Vanuatu entrerà solo il 15 set 1981); condanna dell\'invasione URSS in Afghanistan e Legge di Gerusalemme.' },
       { step: 58, dateLabel: '19 Giu, Set–Nov & 17 Dic 1981', title: 'Ammissioni +VUT, +BLZ & +ATG (157 Membri) · Ris. 487 & 497', detail: 'Entrano Vanuatu (15 set), Belize (25 set) e Antigua e Barbuda (11 nov); Ris. CdS 487 condanna il raid su Osirak e Ris. 497 dichiara nulla la Legge sul Golan.' },
+      { step: 59, dateLabel: '3 Apr, 5–6 Giu & 22 Giu 1982', title: 'Ris. CdS 502 (Falkland), 508/509 (Libano) & Seggio CGDK (`CAM_DK`)', detail: 'Nessuna nuova ammissione nel 1982 (157 Stati); il CdS chiede il ritiro dalle Falkland e dal Libano mentre l’AG mantiene il seggio cambogiano al CGDK.' },
     ],
     members: [
       { code: 'USA', role: 'P5 · Veto', joinStep: 10 },
@@ -940,12 +950,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 58,
-        toStep: 99,
+        toStep: 58,
         status: 'active',
         statusLabel: 'Attive · CEE a 10 Stati Membri (Ingresso Grecia `GRE` 1° Gen 1981 · Commissione Thorn)',
         phaseTitle: 'Secondo Allargamento CEE (1° Gennaio 1981) — L’Europa dei Dieci (+Grecia `GRE`)',
         summary:
           'Il 1° gennaio 1981 la Repubblica Ellenica (`GRE`) aderisce ufficialmente a CEE, CECA ed Euratom diventando il 10° Stato membro della Comunità sotto la nuova Commissione guidata da Gaston Thorn (Portogallo e Spagna aderiranno solo nel gennaio 1986).',
+      },
+      {
+        fromStep: 59,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · CEE a 10 Stati Membri (Referendum Groenlandia 23 Feb 1982 · Ancora Membro fino Feb 1985)',
+        phaseTitle: 'L’Europa dei Dieci (10 Membri CEE) · Referendum Consultivo in Groenlandia (23 Feb 1982)',
+        summary:
+          'Al 31 dicembre 1982 le Comunità Europee restano a 10 Stati membri sotto la Commissione Thorn. Il 23 febbraio 1982 l’elettorato della Groenlandia (`DEN`) vota al 53% per uscire dalla CEE, ma il recesso effettivo tramite Trattato sulla Groenlandia entrerà in vigore solo il 1° febbraio 1985: al 1982 la Groenlandia rimane ancora parte integrante della CEE.',
       },
     ],
     milestones: [
@@ -963,6 +982,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 44, dateLabel: '1° Lug 1967', title: 'Entrata in Vigore del Trattato di Fusione (CEE/CECA/Euratom)', detail: 'Unificati gli esecutivi delle tre Comunità Europee sotto la Commissione Jean Rey a Bruxelles.' },
       { step: 57, dateLabel: '31 Dic 1980', title: 'CEE Ancora a 9 Membri (Vigilia Ingresso Grecia)', detail: 'Alla fine del 1980 i membri CEE restano 9 (nessuna adesione di `GRE`, che scatterà solo il 1° gennaio 1981).' },
       { step: 58, dateLabel: '1° Gen 1981', title: 'Secondo Allargamento: Ingresso della Grecia (`GRE`, 10° Membro)', detail: 'La Repubblica Ellenica aderisce ufficialmente a CEE, CECA ed Euratom portando le Comunità Europee da 9 a 10 Stati membri.' },
+      { step: 59, dateLabel: '23 Feb 1982', title: 'Referendum in Groenlandia sull’Uscita dalla CEE (53% Leave)', detail: 'Voto positivo all’uscita dalla CEE in Groenlandia, ma il territorio resta nella Comunità fino al 1° febbraio 1985 (10 Stati membri al dic 1982).' },
     ],
     members: [
       { code: 'FRA', role: 'Fondatore', joinStep: 25 },
@@ -1445,12 +1465,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 58,
-        toStep: 99,
+        toStep: 58,
         status: 'active',
         statusLabel: 'Attiva · 15 Membri (Protocollo Adesione Spagna Dic 1981 · Ingresso Formale Solo 30 Mag 1982)',
         phaseTitle: '15 Membri NATO al 31 Dic 1981 (Spagna Non Ancora Membro fino al 30 Mag 1982) · Legge Marziale Polonia',
         summary:
           'Al 31 dicembre 1981 l’Alleanza Atlantica conta ancora 15 Stati membri: il 10 dicembre 1981 i ministri degli Esteri firmano il protocollo di adesione della Spagna, ma il Regno di Spagna (`SPA`) diverrà ufficialmente il 16° membro solo il 30 maggio 1982 al completamento delle ratifiche. L’Alleanza condanna la Legge Marziale in Polonia (13 dic) sotto la nuova amministrazione statunitense Reagan.',
+      },
+      {
+        fromStep: 59,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 16 Membri (+Spagna `SPA` 16° Membro NATO · 30 Maggio 1982)',
+        phaseTitle: 'Terzo Allargamento NATO: Adesione Ufficiale della Spagna (`SPA`, 30 Maggio 1982 · 16 Alleati)',
+        summary:
+          'Il 30 maggio 1982, completato il deposito delle ratifiche, il Regno di Spagna (`SPA`) aderisce formalmente al Trattato Nord Atlantico diventando il 16° Stato membro della NATO (congelamento integrazione militare annunciato dal nuovo governo PSOE di Felipe González dal dic 1982). Sul fronte occidentale s’insedia Helmut Kohl in RFT (1° ott) e Londra difende le Falkland.',
       },
     ],
     milestones: [
@@ -1464,6 +1493,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 33, dateLabel: 'Nov–Dic 1956', title: 'Frattura su Suez & Rapporto dei Tre Saggi', detail: 'Lauris Norstad SACEUR (20 nov); il Consiglio Atlantico adotta il Rapporto Martino–Lange–Pearson sulla cooperazione non militare.' },
       { step: 43, dateLabel: '7 Mar 1966', title: 'Ritiro Francese dal Comando Militare Integrato', detail: 'De Gaulle ritira la Francia dalle strutture militari integrate NATO mantenendo il vincolo politico del Trattato.' },
       { step: 44, dateLabel: '31 Mar / 14 Dic 1967', title: 'SHAPE a Casteau/Mons & Rapporto Harmel', detail: 'Completato sgombero dalla Francia; il QG militare SHAPE apre in Belgio e il Consiglio adotta il Rapporto Harmel.' },
+      { step: 59, dateLabel: '30 Mag 1982', title: 'Ingresso del Regno di Spagna (`SPA`, 16° Membro NATO)', detail: 'La Spagna aderisce ufficialmente al Trattato Nord Atlantico diventando il 16° Stato membro dell’Alleanza.' },
     ],
     members: [
       { code: 'USA', role: 'Fondatore', joinStep: 23 },
@@ -1481,6 +1511,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'GRE', role: 'Membro', joinStep: 29 },
       { code: 'TUR', role: 'Membro', joinStep: 29 },
       { code: 'BRD', label: 'Germania Ovest (RFT)', role: 'Membro', joinStep: 32 },
+      { code: 'SPA', label: 'Spagna (30 Mag 1982 · 16° Membro)', role: 'Membro', joinStep: 59 },
     ],
   },
 

@@ -711,6 +711,16 @@ function resZimbabwe1980(): ResolvedTerritory {
   );
 }
 
+function resZimbabwe1982(): ResolvedTerritory {
+  return makeResult(
+    'ZWE',
+    'Repubblica dello Zimbabwe (Capitale Rinominata Harare ex Salisbury — 18 Apr 1982 · PM Robert Mugabe)',
+    "18 Aprile – 31 Dicembre 1982 (Repubblica dello Zimbabwe — Harare): nel secondo anniversario dell'indipendenza, il governo dello Zimbabwe rinomina ufficialmente la capitale nazionale da Salisbury a Harare (insieme ad altri centri: Gwelo -> Gweru, Umtali -> Mutare, Fort Victoria -> Masvingo; Pres. Canaan Banana, PM Robert Mugabe · ZWE_1980).",
+    'Neutrale',
+    'Republic of Zimbabwe — Capitale Harare (ex Salisbury · Dal 18 Apr 1982 · ZWE_1980)'
+  );
+}
+
 function resUganda1979(): ResolvedTerritory {
   return makeResult(
     'UGA',
@@ -795,6 +805,23 @@ function resIraq1981(subLabel?: string, isBaghdad?: boolean): ResolvedTerritory 
       : "Gennaio – 31 Dicembre 1981 (Repubblica dell'Iraq — Guerra Iran–Iraq & Osirak): respinto dalla riva est del Karun presso Abadan dall'Operazione Samen-ol-A'emeh (27–29 settembre), al 31 dicembre 1981 l'Iraq di Saddam Hussein mantiene l'occupazione militare di Khorramshahr, Mehran e Qasr-e Shirin (mentre il reattore Osirak vicino Baghdad è stato distrutto il 7 giugno).",
     'Neutrale',
     "Al-Jumhūriyyah al-'Irāqiyyah — Pres. Saddam Hussein (Baghdad · Osirak 7 Giu & Khorramshahr Dic 1981 · IRQ_1963)"
+  );
+}
+
+function resIraq1982(subLabel?: string, isBasra?: boolean): ResolvedTerritory {
+  const loc = subLabel || "Repubblica dell'Iraq";
+  return makeResult(
+    'IRQ',
+    isBasra
+      ? `Al-Basrah / Bassora — Difesa Irachena vs. Contro-Invasione Iraniana (Operazione Ramadan · 13 Lug 1982)`
+      : `Al-Jumhūriyyah al-‘Irāqiyyah (${loc} — Ritiro dal Khuzestan & Difesa Bassora · 1982)`,
+    isBasra
+      ? "13 Luglio – 31 Dicembre 1982 (Al-Basrah / Bassora — Guerra Iran–Iraq): dopo la sconfitta a Khorramshahr (24 maggio), dal 13 luglio 1982 le forze armate dell'Iran lanciano l'Operazione Ramadan varcando la frontiera internazionale e penetrando a est di Bassora (settore di Shalamcheh / Lago dei Pesci), dando inizio a una logorante guerra di trincea in territorio iracheno."
+      : "Maggio – 31 Dicembre 1982 (Repubblica dell'Iraq — Sconfitta a Khorramshahr & Fronte di Bassora): dopo la perdita di Khorramshahr (24 mag), Saddam Hussein ritira le truppe dai territori occupati in Iran verso il confine internazionale (giu 1982) mentre l'esercito iracheno contiene l'offensiva iraniana Operazione Ramadan davanti a Bassora.",
+    'Neutrale',
+    isBasra
+      ? "Al-Jumhūriyyah al-'Irāqiyyah — Pres. Saddam Hussein (Al-Basrah · Fronte Operazione Ramadan Lug 1982)"
+      : "Al-Jumhūriyyah al-'Irāqiyyah — Pres. Saddam Hussein (Baghdad · Post-Khorramshahr & Fronte Bassora 1982)"
   );
 }
 
@@ -2061,6 +2088,15 @@ export function resolveBuieZoneB(s: number): ResolvedTerritory {
 }
 
 export function resolveGreenland(s: number, rawName?: string): ResolvedTerritory {
+  if (s >= 59) {
+    return makeResult(
+      'DEN',
+      'Grønland / Kalaallit Nunaat (Autogoverno Danimarca · Referendum CEE 23 Feb 1982: 53% Uscita · Effettiva 1985)',
+      "23 Febbraio – 31 Dicembre 1982 (Groenlandia — Regno di Danimarca): il 23 febbraio 1982 l'elettorato della Groenlandia vota al 53% per l'uscita dalla Comunità Economica Europea (CEE); tuttavia, il recesso effettivo tramite Trattato sulla Groenlandia entrerà in vigore solo il 1° febbraio 1985, per cui al 31 dicembre 1982 il territorio autonomo resta ancora nella CEE.",
+      'Alleati',
+      'Kalaallit Nunaat (Home Rule / Kongeriget Danmark · Referendum CEE Feb 1982 · Ancora CEE fino 1985)'
+    );
+  }
   if (s <= 5) {
     return makeResult(
       'DEN',
@@ -6682,6 +6718,9 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       );
     }
     if (isSRhod) {
+      if (s >= 59) {
+        return resZimbabwe1982();
+      }
       if (s >= 57) {
         return resZimbabwe1980();
       }
@@ -6787,6 +6826,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
         : isNRhod
         ? 'Protectorate of Northern Rhodesia (UK — Lusaka · 31 Dic 1963)'
         : 'Nyasaland Protectorate (UK — Zomba · 31 Dic 1963)'
+    );
+  }
+  if (nrm_hb.includes('kenya') && s >= 59) {
+    return makeResult(
+      'KEN',
+      'Repubblica del Kenya (Fallito Colpo di Stato dell’Aeronautica — 1° Agosto 1982 · Pres. Daniel arap Moi)',
+      "1° Agosto – 31 Dicembre 1982 (Repubblica del Kenya — Nairobi): il 1° agosto 1982 reparti ribelli della Kenya Air Force tentano un colpo di Stato contro il Presidente Daniel arap Moi, che viene rapidamente represso dalle truppe lealiste dell'Esercito consolidando lo Stato monopartitico KANU.",
+      'Alleati',
+      'Republic of Kenya — Pres. Daniel arap Moi (Nairobi · Repressione Tentato Golpe 1° Ago 1982)'
     );
   }
   if (nrm_hb.includes('kenya') && s >= 41) {
@@ -7969,6 +8017,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
   }
   if (nrm_hb.includes('ifni')) {
     return resolveSpanishAfricanTerritory('ES_IFNI', s);
+  }
+  if (s >= 59 && (nid === 'HIST_XX_SURINAME' || nrm_hb.includes('surinam') || subj === 'Suriname')) {
+    return makeResult(
+      'SUR',
+      'Repubblica del Suriname (Regime Militare Dési Bouterse · "Omicidi di Dicembre" 8 Dic 1982 · Paramaribo)',
+      "8–31 Dicembre 1982 (Repubblica del Suriname — Paramaribo): il regime militare di Dési Bouterse consolida il potere giustiziando il 7–8 dicembre 1982 quindici leader dell'opposizione democratica a Fort Zeelandia («Omicidi di Dicembre»).",
+      'Neutrale',
+      'Republiek Suriname — Comandante Dési Bouterse (Paramaribo · Omicidi di Dicembre 8 Dic 1982 · SUR_1975)'
+    );
   }
   if (s >= 57 && (nid === 'HIST_XX_SURINAME' || nrm_hb.includes('surinam') || subj === 'Suriname')) {
     return makeResult(
@@ -10338,6 +10395,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       if (s >= 58 && (nid === 'HIST_XX_BELIZE' || nrm_hb.includes('belize') || nrm_hb.includes('british honduras'))) {
         return resBelize1981();
       }
+      if (s >= 59 && (nid === 'FK_FALKLAND' || nrm_hb.includes('falkland'))) {
+        return makeResult(
+          'UK',
+          'Isole Falkland / Malvinas (Vittoria UK Guerra delle Falkland 2 Apr–14 Giu 1982 · Blue Ensign UK_FK_1948)',
+          "2 Aprile – 14–20 Giugno – 31 Dicembre 1982 (Isole Falkland / Malvinas — Port Stanley & Georgia del Sud): il 2–3 aprile 1982 l'Argentina invade le Falkland e la Georgia del Sud (Grytviken), ma la task force aeronavale del Regno Unito riconquista Grytviken (25 apr), sbarca a San Carlos (21 mag) e costringe alla resa la guarnigione argentina a Stanley il 14 giugno 1982 (sgombero finale di Thule Australis il 20 giugno), restaurando al 100% la sovranità britannica con guarnigione permanente, zona protetta 150 mn e bandiera UK_FK_1948.",
+          'Alleati',
+          'Falkland Islands (British Dependent Territory — Vittoria 14 Giu 1982 · UK_FK_1948 · Port Stanley)'
+        );
+      }
       if (s >= 58 && (nid === 'FK_FALKLAND' || nrm_hb.includes('falkland'))) {
         return makeResult(
           'UK',
@@ -10604,6 +10670,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
         'República de Cuba — Governo Militare del Gen. Fulgencio Batista (dal 10 Marzo 1952)'
       );
     }
+    if (ov.o === 'ARG' && s >= 59) {
+      return makeResult(
+        'ARG',
+        `${top.name || 'República Argentina'} (Sconfitta Falkland Giu 1982 · Gen. Reynaldo Bignone dal 1° Lug 1982)`,
+        "17 Giugno / 1° Luglio – 31 Dicembre 1982 (Repubblica Argentina — Transizione Post-Falkland): travolto dalla resa alle Falkland del 14 giugno 1982, il dittatore militare Gen. Leopoldo Galtieri si dimette il 17 giugno; il 1° luglio 1982 assume la presidenza il Gen. Reynaldo Bignone per gestire la transizione alla democrazia (elezioni previste per l'ott 1983).",
+        'Neutrale',
+        'República Argentina — Presidente de facto Gen. Reynaldo Bignone (Dal 1° Lug 1982 · Post-Falkland)'
+      );
+    }
     if (ov.o === 'ARG' && s >= 53) {
       return makeResult(
         'ARG',
@@ -10633,6 +10708,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     }
     if (ov.o === 'ARG' && s >= 32) {
       return resolveArgentinaStep32(top.name);
+    }
+    if (ov.o === 'GTM' && s >= 59) {
+      return makeResult(
+        'GTM',
+        `${top.name || 'República de Guatemala'} (Golpe Militare Gen. Efraín Ríos Montt · 23 Marzo 1982 · Quiché)`,
+        "23 Marzo – 31 Dicembre 1982 (Guatemala): il 23 marzo 1982 il Gen. Efraín Ríos Montt prende il potere con un colpo di Stato militare deponendo Romeo Lucas García e intensificando la controinsurrezione negli altipiani (Quiché, Huehuetenango · permane rivendicazione su Belize).",
+        'Alleati',
+        'República de Guatemala — Capo di Stato Gen. Efraín Ríos Montt (Golpe 23 Mar 1982)'
+      );
     }
     if (ov.o === 'GTM' && s >= 31) {
       return makeResult(
@@ -11736,6 +11820,60 @@ export function resolveLevantMandateProvince(ft: any, s: number): ResolvedTerrit
   if (s >= 35) {
     const rawTitle = props.HISTORICAL_NAME || props.NAME || props.name || (isLeb ? 'Beirut' : 'Damasco');
     if (isLeb) {
+      if (s >= 59) {
+        const isBeirut = pOrig === 'LBBA' || pNid === 'LBBA' || pName.includes('beirut') || pName.includes('beyrouth');
+        if (isBeirut) {
+          return makeResult(
+            'LEB',
+            'Beirut — Repubblica Libanese (Evacuazione OLP Tunisi Ago–Set · Amine Gemayel & MNF · 1982)',
+            "14 Giugno – Settembre / 31 Dicembre 1982 (Beirut — Riunificazione & Forza Multinazionale MNF): dopo l'assedio israeliano di Beirut Ovest, tra il 21 agosto e il 1° settembre 14.000 combattenti OLP e Yasser Arafat evacuano via mare verso Tunisi sotto scorta MNF. Dopo l'assassinio del presidente eletto Bashir Gemayel (14 set) e i massacri di Sabra e Shatila (16–18 set), il nuovo Presidente Amine Gemayel e la MNF (USA, Francia, Italia, poi UK) rimuovono la Linea Verde riunificando Beirut (nessun attentato alle caserme MNF fino all'ott 1983).",
+            'Neutrale',
+            'Repubblica Libanese — Pres. Amine Gemayel & Forza Multinazionale MNF (Beirut Riunificata · Dic 1982)'
+          );
+        }
+        const isIsraeliOcc =
+          pOrig === 'LBJA' ||
+          pNid === 'LBJA' ||
+          pOrig === 'LBNA' ||
+          pNid === 'LBNA' ||
+          pOrig === 'LBJL' ||
+          pNid === 'LBJL' ||
+          pName.includes('meridionale') ||
+          pName.includes('liban-sud') ||
+          pName.includes('sidone') ||
+          pName.includes('tiro') ||
+          pName.includes('nabatieh') ||
+          pName.includes('monte libano') ||
+          pName.includes('mont-liban') ||
+          pName.includes('chouf') ||
+          pName.includes('shouf');
+        if (isIsraeliOcc) {
+          const isMount = pOrig === 'LBJL' || pNid === 'LBJL' || pName.includes('monte libano') || pName.includes('mont-liban');
+          return makeResult(
+            'ISR',
+            isMount
+              ? `${rawTitle} — Occupazione IDF dello Shouf & Bhamdoun (Pace in Galilea · Metn/Keserwan LEB/MNF)`
+              : `${rawTitle} — Occupazione Militare di Israele & SLA (Operazione Pace in Galilea · Giu–Dic 1982)`,
+            isMount
+              ? `6 Giugno – 31 Dicembre 1982 (${rawTitle} — Monti dello Shouf & Costa Settentrionale): nell'Operazione Pace in Galilea le truppe di Israele occupano tutto il settore meridionale del Monte Libano inclusi i Monti dello Shouf e l'autostrada Beirut–Damasco fino a Bhamdoun (il ritiro IDF dallo Shouf verso il fiume Awali avverrà solo nel set 1983), mentre la fascia costiera settentrionale (Metn, Keserwan) resta al governo Amine Gemayel / MNF.`
+              : `6 Giugno – 31 Dicembre 1982 (${rawTitle} — Libano Meridionale & Nabatieh): nell'Operazione Pace in Galilea (6 giu 1982) l'IDF oltrepassa le linee UNIFIL occupando militarmente Tiro, Sidone, Nabatieh e l'intero terzo meridionale del Libano con la milizia alleata SLA.`,
+            'Alleati',
+            `Stato d'Israele (IDF & SLA — Occupazione Militare Operazione Pace in Galilea · ${rawTitle} · Dic 1982)`
+          );
+        }
+        const isBeqaa = pOrig === 'LBBI' || pNid === 'LBBI' || pName.includes('beqaa') || pName.includes('zahl');
+        return makeResult(
+          'SYR',
+          isBeqaa
+            ? `${rawTitle} — Presidio Siriano Beqaa Centro-Nord (Zahlé / Chtaura · Sud Qaraoun ISR · Dic 1982)`
+            : `${rawTitle} — Occupazione Militare Siriana (Tripoli / Akkar / Alta Beqaa · Dic 1982)`,
+          isBeqaa
+            ? `Giugno – 31 Dicembre 1982 (${rawTitle} — Valle della Beqaa): dopo i duri scontri aerei e missilistici siriano-israeliani del 9–11 giugno, la Siria mantiene il controllo militare di Zahlé, Chtaura, Rayak e della Beqaa centro-settentrionale mentre Israele presidia l'estremo settore meridionale della Beqaa fino al lago Qaraoun.`
+            : `Giugno – 31 Dicembre 1982 (${rawTitle} — Libano Settentrionale & Alta Beqaa): la Siria (FAD) conserva saldamente il controllo militare di Tripoli, Akkar e Baalbek–Hermel oltre le linee israeliane nello Shouf e nella Beqaa meridionale.`,
+          'Neutrale',
+          `Repubblica Araba Siriana (Presidio Militare Libano Nord & Beqaa Centro-Nord · Dic 1982 · ${rawTitle})`
+        );
+      }
       if (s >= 58) {
         const isSyrianAdf =
           pOrig === 'LBBI' ||
@@ -14240,6 +14378,52 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         .replace(/della Capitale Reale del Cairo/i, 'del Cairo')
         .replace(/\/\s*Base Navale della Royal Navy/i, '')
         .replace(/\s*\((?:Zona|Comando)\s+Militare\s+Britannic[ao]\s+del\s+Canale\)/i, ' (Sponda Ovest Canale di Suez)');
+    if (s >= 59) {
+      const isMatrouh = cleanId === 'EGMT' || (egMeta?.nameLatn || rawName).toLowerCase().includes('matruh');
+      if (isSinaiEast) {
+        const isSouthEast = cleanId === 'EGJS_EAST';
+        return makeResult(
+          'EGY',
+          isSouthEast
+            ? `${egDisplayBase} — Restituito all'Egitto (25 Apr 1982 · MFO · Eccezione Micro-Enclave Contesa di Taba ISR)`
+            : `${egDisplayBase} — Restituito all'Egitto (25 Apr 1982 · Sgombero Yamit & MFO · EGY_1972)`,
+          isSouthEast
+            ? `${egDisplayBase} · 25 Aprile – 31 Dicembre 1982 (Sinai Sud-Orientale — Evacuazione Finale IDF): il 25 aprile 1982 Israele evacua Nuweiba, Dahab e Sharm el-Sheikh reintegrando il 99,9% del Sinai nella sovranità dell'Egitto (presenza MFO, bandiera EGY_1972); solo una minuscola enclave costiera di ~1 km² a Taba (cippo confinario n. 91 presso Eilat) resta contesa e sotto controllo militare israeliano fino al marzo 1989.`
+            : `${egDisplayBase} · 25 Aprile – 31 Dicembre 1982 (Sinai Nord-Orientale — Sgombero di Yamit & Ritiro Totale IDF): in attuazione del Trattato di Pace del 1979, il 25 aprile 1982 Israele demolisce e sgombera l'insediamento di Yamit restituendo la fascia nord-orientale all'amministrazione civile egiziana sotto monitoraggio internazionale MFO (bandiera EGY_1972).`,
+          'Alleati',
+          isSouthEast
+            ? `Repubblica Araba d'Egitto — Sovranità Ripristinata 25 Apr 1982 (MFO · Taba 1 km² Contesa ISR fino 1989 · EGY_1972)`
+            : `Repubblica Araba d'Egitto — Sovranità Ripristinata sul Sinai Est 25 Apr 1982 (MFO · EGY_1972)`
+        );
+      }
+      if (isSinai || isWestOil) {
+        return makeResult(
+          'EGY',
+          `${egDisplayBase || rawName} — Sinai Pienamente Reintegrato (Egitto · 25 Apr 1982 · MFO · EGY_1972)`,
+          `${egDisplayBase || rawName} · 25 Aprile – 31 Dicembre 1982 (Penisola del Sinai — Egitto): completato il ritiro finale israeliano il 25 aprile 1982 (salvo la micro-enclave contesa di 1 km² a Taba nel South Sinai), il Presidente Hosni Mubarak ristabilisce la piena sovranità egiziana sull'intera penisola con la forza di osservazione MFO e il Falco di Quraysh (EGY_1972 fino all'ott 1984).`,
+          'Alleati',
+          `Repubblica Araba d'Egitto — Pres. Hosni Mubarak (Sinai Riunificato 25 Apr 1982 · EGY_1972)`
+        );
+      }
+      if (isMatrouh) {
+        return makeResult(
+          'EGY',
+          `${egDisplayBase || rawName} (Repubblica Araba d'Egitto · Pres. Hosni Mubarak · 1982 · EGY_1972)`,
+          "31 Dicembre 1982 (Matrouh — Egitto): frontiera occidentale egiziana contro la Libia sotto il Presidente Hosni Mubarak (bandiera Falco EGY_1972 fino all'ottobre 1984).",
+          'Alleati',
+          `Repubblica Araba d'Egitto — Matrouh (Pres. Hosni Mubarak · EGY_1972)`
+        );
+      }
+      return makeResult(
+        'EGY',
+        egDisplayBase
+          ? `${egDisplayBase} (Egitto — Evacuazione Finale del Sinai 25 Apr 1982 · Pres. Hosni Mubarak · EGY_1972)`
+          : `${egTop.name || rawName} (Egitto · Sinai Restituito 25 Apr 1982 · Pres. Hosni Mubarak)`,
+        `${egMeta?.nameLatn || rawName} · 25 Aprile – 31 Dicembre 1982 (Repubblica Araba d'Egitto): sotto il Presidente Hosni Mubarak l'Egitto recupera il terzo orientale del Sinai il 25 aprile 1982 (eccetto la micro-enclave di Taba), confermando la pace con Israele e mantenendo la bandiera EGY_1972 fino al 1984.`,
+        'Alleati',
+        `Repubblica Araba d'Egitto — Pres. Hosni Mubarak (Sinai Restituito 25 Apr 1982 · EGY_1972)`
+      );
+    }
     if (s >= 58) {
       const isMatrouh = cleanId === 'EGMT' || (egMeta?.nameLatn || rawName).toLowerCase().includes('matruh');
       if (isSinaiEast) {
@@ -20600,6 +20784,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'ARG':
     case '032':
     case 'XAR':
+      if (s >= 59) {
+        return makeResult(
+          'ARG',
+          `${getTop('ARG').name || rawName} (Sconfitta Falkland Giu 1982 · Gen. Reynaldo Bignone dal 1° Lug 1982)`,
+          "17 Giugno / 1° Luglio – 31 Dicembre 1982 (Repubblica Argentina): dopo la sconfitta militare alle Falkland/Malvinas (14 giu), il Gen. Galtieri si dimette e dal 1° luglio il Gen. Reynaldo Bignone guida la transizione al ritorno della democrazia.",
+          'Neutrale',
+          'República Argentina — Pres. de facto Gen. Reynaldo Bignone (Dal 1° Lug 1982 · Post-Falkland)'
+        );
+      }
       if (s >= 53) {
         return makeResult(
           'ARG',
@@ -20815,6 +21008,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'GTM':
     case '320':
     case 'XGT':
+      if (s >= 59) {
+        return makeResult(
+          'GTM',
+          `${getTop('GTM').name || 'República de Guatemala'} (Golpe Militare Gen. Efraín Ríos Montt · 23 Mar 1982 · Quiché)`,
+          "23 Marzo – 31 Dicembre 1982 (Guatemala): il 23 marzo 1982 il Gen. Efraín Ríos Montt rovescia Lucas García intensificando la campagna contro-insurrezionale negli altipiani (Quiché, Huehuetenango).",
+          'Alleati',
+          'República de Guatemala — Gen. Efraín Ríos Montt (Golpe 23 Mar 1982)'
+        );
+      }
       if (s >= 31) {
         return makeResult(
           'GTM',
@@ -20896,6 +21098,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'NIC':
     case '558':
     case 'XNI':
+      if (s >= 59) {
+        return makeResult(
+          'NIC',
+          'Repubblica del Nicaragua — FSLN & Escalation Contras (RAAN / Mosquitia, Jinotega & Nueva Segovia · 1982)',
+          "Gennaio – 31 Dicembre 1982 (Nicaragua — Guerra dei Contras): sotto la Giunta FSLN di Daniel Ortega esplode l'escalation armata dei Contras finanziati dagli USA lungo il confine con l'Honduras e nella regione atlantica della Mosquitia (RAAN / Zelaya Norte, Jinotega, Nueva Segovia).",
+          'Comintern',
+          'República de Nicaragua — Giunta FSLN Daniel Ortega (Escalation Contras 1982)'
+        );
+      }
       if (s >= 56) {
         return makeResult(
           'NIC',
@@ -21795,6 +22006,9 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'IRQ':
     case '368':
     case 'XIQ':
+    if (s >= 59) {
+        return resIraq1982(rawName || undefined, nid === 'IQBA' || nrm.includes('basra'));
+      }
     if (s >= 58) {
         return resIraq1981(rawName || undefined, nid === 'IQBG' || nrm.includes('baghdad'));
       }
@@ -23111,6 +23325,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nrm.includes('chinandega') ||
         nid.startsWith('NI')
       ) {
+        if (s >= 59) {
+          return makeResult(
+            'NIC',
+            'Repubblica del Nicaragua — FSLN & Escalation Contras (RAAN / Jinotega / Nueva Segovia · 1982)',
+            "Gennaio – 31 Dicembre 1982 (Nicaragua): escalation armata dei Contras sostenuti dagli USA lungo il confine settentrionale con l'Honduras e nella Mosquitia contro il governo sandinista (Daniel Ortega).",
+            'Comintern',
+            'República de Nicaragua — Giunta FSLN Daniel Ortega (Escalation Contras 1982)'
+          );
+        }
         if (s >= 56) {
           return makeResult(
             'NIC',
@@ -23438,6 +23661,9 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
           );
         }
         if (isSRhod) {
+          if (s >= 59) {
+            return resZimbabwe1982();
+          }
           if (s >= 57) {
             return resZimbabwe1980();
           }
@@ -23784,6 +24010,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             'Operazione Appearance (16 marzo 1941): riconquista britannica di Berbera e della Somalia Britannica.',
             'Alleati',
             'British Somaliland Military Administration (Brig. Arthur Chater)'
+          );
+        }
+        if (nrm.includes('kenya') && s >= 59) {
+          return makeResult(
+            'KEN',
+            'Repubblica del Kenya (Fallito Colpo di Stato dell’Aeronautica — 1° Ago 1982 · Pres. Daniel arap Moi)',
+            "1° Agosto – 31 Dicembre 1982 (Repubblica del Kenya — Nairobi): il 1° agosto 1982 le forze lealiste del Presidente Daniel arap Moi reprimono rapidamente il tentativo di colpo di Stato dell'Aeronautica.",
+            'Alleati',
+            'Republic of Kenya — Pres. Daniel arap Moi (Nairobi · Repressione Golpe 1° Ago 1982)'
           );
         }
         if (nrm.includes('kenya') && s >= 37) {

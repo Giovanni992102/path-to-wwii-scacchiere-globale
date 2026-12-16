@@ -192,6 +192,12 @@ import {
   SPA_1981_DATA_URL,
   UK_JE_1981_DATA_URL,
 } from './flags/flags1981';
+import {
+  UK_FK_1948_DATA_URL,
+  GIB_1982_DATA_URL,
+  LIE_1982_DATA_URL,
+  BDI_1982_DATA_URL,
+} from './flags/flags1982';
 
 const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: number }> = {
   MOZ_1975: { dataUrl: MOZ_1975_DATA_URL, width: 1023, height: 614 },
@@ -243,6 +249,10 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   DMA_1981: { dataUrl: DMA_1981_DATA_URL, width: 1200, height: 600 },
   SPA_1981: { dataUrl: SPA_1981_DATA_URL, width: 750, height: 500 },
   UK_JE_1981: { dataUrl: UK_JE_1981_DATA_URL, width: 1000, height: 600 },
+  UK_FK_1948: { dataUrl: UK_FK_1948_DATA_URL, width: 1200, height: 600 },
+  GIB_1982: { dataUrl: GIB_1982_DATA_URL, width: 1000, height: 500 },
+  LIE_1982: { dataUrl: LIE_1982_DATA_URL, width: 1000, height: 600 },
+  BDI_1982: { dataUrl: BDI_1982_DATA_URL, width: 1000, height: 600 },
 };
 
 import { FLAGS_1936 } from './flags/flags1936';
@@ -356,17 +366,21 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
 
 
-  // GIBILTERRA — Bandiera coloniale storica della Corona con stemma fornita dall'utente (1024x512)
+  // GIBILTERRA — Blue Ensign coloniale fino al 7 Nov 1982 · Bandiera Ufficiale del Castello e Chiave dall'8 Nov 1982
 
-  GIB: () =>
+  GIB: (step?: number) =>
 
-    svgWrap(
+    typeof step === 'number' && step >= 59
 
-      `<image href="${GIB_FLAG_DATA_URL}" xlink:href="${GIB_FLAG_DATA_URL}" width="1024" height="512" preserveAspectRatio="none" />`,
+      ? officialSvgFlag('GIB_1982', 'Gibilterra — Bandiera Ufficiale del Castello e Chiave (dal 8 Nov 1982)')
 
-      '0 0 1024 512'
+      : svgWrap(
 
-    ),
+          `<image href="${GIB_FLAG_DATA_URL}" xlink:href="${GIB_FLAG_DATA_URL}" width="1024" height="512" preserveAspectRatio="none" />`,
+
+          '0 0 1024 512'
+
+        ),
 
 
 
@@ -384,7 +398,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
 
 
-  // PRINCIPATO DEL LIECHTENSTEIN (Fürstentum Liechtenstein) — Bicolore 1921-1937 (senza corona) vs Dal 24 Giu 1937 (con Fürstenhut)
+  // PRINCIPATO DEL LIECHTENSTEIN (Fürstentum Liechtenstein) — Bicolore 1921-1937 (senza corona) vs 1937–1982 vs Dal 30 Giu 1982
 
   LIE: (step?: number) =>
 
@@ -392,13 +406,17 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
       ? officialSvgFlag('LIE_1921', 'Principato del Liechtenstein (Bicolore 1921–1937, senza corona)')
 
-      : svgWrap(
+      : typeof step === 'number' && step >= 59
 
-          `<image href="${LIE_FLAG_DATA_URL}" xlink:href="${LIE_FLAG_DATA_URL}" width="1024" height="614" preserveAspectRatio="none" />`,
+        ? officialSvgFlag('LIE_1982', 'Principato del Liechtenstein — Corona Principesca 1982 (dal 30 Giu 1982)')
 
-          '0 0 1024 614'
+        : svgWrap(
 
-        ),
+            `<image href="${LIE_FLAG_DATA_URL}" xlink:href="${LIE_FLAG_DATA_URL}" width="1024" height="614" preserveAspectRatio="none" />`,
+
+            '0 0 1024 614'
+
+          ),
 
 
 
@@ -3494,14 +3512,18 @@ HISTORICAL_FLAGS['BDI_1966'] = () =>
   officialSvgFlag('BDI_1966', 'Repubblica del Burundi — Senza Tamburo Karyenda (29 Novembre 1966 – 28 Marzo 1967)');
 HISTORICAL_FLAGS['BDI_1967'] = () =>
   officialSvgFlag('BDI_1967', 'Repubblica del Burundi — Bandiera Ufficiale a Tre Stelle Rosse (dal 28 Giugno 1967 · Prop. 2:3)');
+HISTORICAL_FLAGS['BDI_1982'] = () =>
+  officialSvgFlag('BDI_1982', 'Repubblica del Burundi — Bandiera Ufficiale a Tre Stelle Rosse (dal 27 Settembre 1982 · Prop. 3:5)');
 HISTORICAL_FLAGS['BDI'] = (step?: number) =>
   step !== undefined && step < 39
     ? HISTORICAL_FLAGS['BEL'](step)
-    : step !== undefined && step >= 44
-      ? HISTORICAL_FLAGS['BDI_1967']()
-      : step !== undefined && step >= 43
-        ? HISTORICAL_FLAGS['BDI_1966']()
-        : HISTORICAL_FLAGS['BDI_1962']();
+    : step !== undefined && step >= 59
+      ? HISTORICAL_FLAGS['BDI_1982']()
+      : step !== undefined && step >= 44
+        ? HISTORICAL_FLAGS['BDI_1967']()
+        : step !== undefined && step >= 43
+          ? HISTORICAL_FLAGS['BDI_1966']()
+          : HISTORICAL_FLAGS['BDI_1962']();
 HISTORICAL_FLAGS['BI'] = HISTORICAL_FLAGS['BDI'];
 HISTORICAL_FLAGS['BURUNDI'] = HISTORICAL_FLAGS['BDI'];
 
@@ -4028,6 +4050,12 @@ HISTORICAL_FLAGS['ATG'] = (step?: number) =>
 HISTORICAL_FLAGS['ANTIGUA'] = HISTORICAL_FLAGS['ATG'];
 HISTORICAL_FLAGS['ANTIGUA_AND_BARBUDA'] = HISTORICAL_FLAGS['ATG'];
 HISTORICAL_FLAGS['ANTIGUA_E_BARBUDA'] = HISTORICAL_FLAGS['ATG'];
+HISTORICAL_FLAGS['UK_FK_1948'] = () =>
+  officialSvgFlag('UK_FK_1948', 'Isole Falkland — Blue Ensign con Stemma Desire & Montone (1948–1999)');
+HISTORICAL_FLAGS['GIB_1982'] = () =>
+  officialSvgFlag('GIB_1982', 'Gibilterra — Bandiera Ufficiale del Castello e Chiave (dal 8 Nov 1982)');
+HISTORICAL_FLAGS['LIE_1982'] = () =>
+  officialSvgFlag('LIE_1982', 'Principato del Liechtenstein — Corona Principesca 1982 (dal 30 Giu 1982)');
 
 
 
@@ -4234,6 +4262,7 @@ export function getSecondaryCoFlag(
     display === 'UK_GG_1936' ||
     display === 'UK_JE_PRE81' ||
     display === 'UK_JE_1981' ||
+    display === 'UK_FK_1948' ||
     display === 'ADEN_1937' ||
     display === 'ADEN_1963' ||
     display === 'FSA_1963' ||
@@ -5448,6 +5477,15 @@ export function getSecondaryCoFlag(
         openTarget: 'UK_IOM',
       };
     }
+    if (step >= 22 && (fidUpper === 'FK_FALKLAND' || resNameLower.includes('falkland') || resNameLower.includes('malvinas'))) {
+      return {
+        code: 'UK_FK_1948',
+        title: step >= 59
+          ? 'Isole Falkland / Malvinas — Blue Ensign 1948–1999 Restaurata dopo Resa Argentina (14 Giu 1982)'
+          : 'Isole Falkland — Blue Ensign Coloniale (29 Set 1948 – 1999)',
+        openTarget: 'UK_FK_1948',
+      };
+    }
     const ukProvMeta = UK_PROVINCES_META[fidUpper];
     const ukCountry = ukProvMeta?.country
       || (/^UKM/.test(fidUpper) ? 'Scotland'
@@ -5525,6 +5563,14 @@ export function getSecondaryCoFlag(
     return {
       code: 'LBY',
       title: 'Intervento Militare Diretto della Gran Jamahiriya Libica a N’Djamena (15 Dicembre 1980)',
+      openTarget: 'LBY',
+    };
+  }
+
+  if (step >= 59 && code === 'TCD_FROLINAT') {
+    return {
+      code: 'LBY',
+      title: 'Sostegno Militare Libico al Contro-Governo GUNT di Goukouni Oueddei nel Tibesti (Bardaï · 1982)',
       openTarget: 'LBY',
     };
   }

@@ -819,6 +819,10 @@ const AUTONOMOUS_DISPLAY_ALIASES: Record<string, { sovereign: string; title: str
     sovereign: 'UK',
     title: 'Isola di Man — Dipendenza della Corona Britannica (Triskelion)',
   },
+  UK_FK_1948: {
+    sovereign: 'UK',
+    title: 'Isole Falkland (Falkland Islands) — Territorio d’Oltremare del Regno Unito (Port Stanley)',
+  },
   ADEN_1937: {
     sovereign: 'UK',
     title: 'Colonia di Aden — Dipendenza Britannica (1937–1963)',

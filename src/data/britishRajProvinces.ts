@@ -2883,6 +2883,19 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
       const divName = (meta && meta.nutsName) || rawName || fid;
       if (fid.startsWith('BD_')) {
         const isDhaka = fid === 'BD_DHA';
+        if (s >= 59) {
+          return makeResult(
+            'BGD',
+            isDhaka
+              ? `Repubblica Popolare del Bangladesh — Capitale Dacca (Golpe Gen. Ershad & Legge Marziale · 24 Mar 1982)`
+              : `Repubblica Popolare del Bangladesh — ${divName} (Legge Marziale Gen. Hussain Muhammad Ershad · 24 Mar 1982)`,
+            `24 Marzo – 31 Dicembre 1982 (Repubblica Popolare del Bangladesh — ${divName}): il 24 marzo 1982 il Capo di Stato Maggiore Gen. Hussain Muhammad Ershad depone senza spargimento di sangue il Presidente civile Abdus Sattar, sospende la Costituzione e instaura la legge marziale assumendo il potere come CMLA (bandiera BGD_1972).`,
+            'Neutrale',
+            isDhaka
+              ? "People's Republic of Bangladesh · Capital Dhaka (CMLA Gen. H.M. Ershad · Martial Law 24 Mar 1982)"
+              : `People's Republic of Bangladesh · ${divName} (Gen. H.M. Ershad · 24 Mar 1982)`
+          );
+        }
         if (s >= 52) {
           return makeResult(
             'BGD',
@@ -2945,6 +2958,19 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
       const divName = (meta && meta.nutsName) || rawName || fid;
       if (fid.startsWith('BD_')) {
         const isDhaka = fid === 'BD_DHA';
+        if (s >= 59) {
+          return makeResult(
+            'BGD',
+            isDhaka
+              ? `Repubblica Popolare del Bangladesh — Capitale Dacca (Golpe Gen. Ershad & Legge Marziale · 24 Mar 1982)`
+              : `Repubblica Popolare del Bangladesh — ${divName} (Legge Marziale Gen. Hussain Muhammad Ershad · 24 Mar 1982)`,
+            `24 Marzo – 31 Dicembre 1982 (Repubblica Popolare del Bangladesh — ${divName}): il 24 marzo 1982 il Capo di Stato Maggiore Gen. Hussain Muhammad Ershad depone senza spargimento di sangue il Presidente civile Abdus Sattar, sospende la Costituzione e instaura la legge marziale assumendo il potere come CMLA (bandiera BGD_1972).`,
+            'Neutrale',
+            isDhaka
+              ? "People's Republic of Bangladesh · Capital Dhaka (CMLA Gen. H.M. Ershad · Martial Law 24 Mar 1982)"
+              : `People's Republic of Bangladesh · ${divName} (Gen. H.M. Ershad · 24 Mar 1982)`
+          );
+        }
         if (s >= 52) {
           return makeResult(
             'BGD',
@@ -3000,6 +3026,19 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
       const divName = (meta && meta.nutsName) || rawName || fid;
       if (fid.startsWith('BD_')) {
         const isDhaka = fid === 'BD_DHA';
+        if (s >= 59) {
+          return makeResult(
+            'BGD',
+            isDhaka
+              ? `Repubblica Popolare del Bangladesh — Capitale Dacca (Golpe Gen. Ershad & Legge Marziale · 24 Mar 1982)`
+              : `Repubblica Popolare del Bangladesh — ${divName} (Legge Marziale Gen. Hussain Muhammad Ershad · 24 Mar 1982)`,
+            `24 Marzo – 31 Dicembre 1982 (Repubblica Popolare del Bangladesh — ${divName}): il 24 marzo 1982 il Capo di Stato Maggiore Gen. Hussain Muhammad Ershad depone senza spargimento di sangue il Presidente civile Abdus Sattar, sospende la Costituzione e instaura la legge marziale assumendo il potere come CMLA (bandiera BGD_1972).`,
+            'Neutrale',
+            isDhaka
+              ? "People's Republic of Bangladesh · Capital Dhaka (CMLA Gen. H.M. Ershad · Martial Law 24 Mar 1982)"
+              : `People's Republic of Bangladesh · ${divName} (Gen. H.M. Ershad · 24 Mar 1982)`
+          );
+        }
         if (s >= 52) {
           return makeResult(
             'BGD',

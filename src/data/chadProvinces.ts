@@ -410,6 +410,41 @@ export function resolveChadProvince(feature: any, step: number): ResolvedTerrito
     );
   }
 
+  // 1982 (Step 59): Presa di N'Djamena da parte di Hissène Habré (7 Giu 1982) & Crollo FAT Sud (Set 1982) -> TCD unificato eccetto Tibesti GUNT (TCD_FROLINAT + LBY) & Aouzou (LBY)
+  if (s >= 59) {
+    if (meta.id === 'TD_AOUZOU') {
+      return makeResult(
+        'LBY',
+        'Striscia di Aouzou — Gran Jamahiriya Libica (Occupazione Permanente 1982)',
+        'Anche dopo la vittoria di Hissène Habré a N’Djamena (7 giugno 1982), la Gran Jamahiriya Libica (LBY) mantiene l’occupazione militare della Striscia di Aouzou e sostiene il GUNT nel Tibesti.',
+        'Neutrale',
+        'Gran Jamahiriya Araba Libica — Settore Occupato di Aouzou (LBY_1977)'
+      );
+    }
+    if (meta.id === 'TD_TI') {
+      return makeResult(
+        'TCD_FROLINAT',
+        'Tibesti (Bardaï) — Contro-Governo GUNT di Goukouni Oueddei con Sostegno Libico (Giu–Dic 1982)',
+        '7 Giugno – 31 Dicembre 1982 (Tibesti — Bardaï): scacciato da N’Djamena dalle forze FAN di Hissène Habré, l’ex presidente Goukouni Oueddei ricostituisce nel massiccio del Tibesti (attorno a Bardaï) un contro-governo GUNT armato e sostenuto militarmente dalla Libia.',
+        'Neutrale',
+        'GUNT (Goukouni Oueddei) — Massiccio del Tibesti / Bardaï (Sostegno Militare Libico LBY · 1982)'
+      );
+    }
+    return makeResult(
+      'TCD',
+      meta.id === 'TD_ND'
+        ? 'N’Djamena — Repubblica del Ciad (Conquista di Hissène Habré · 7 Giugno 1982)'
+        : `${regionName} — Repubblica del Ciad (Governo Hissène Habré · Presa di N’Djamena 7 Giu & Unificazione Sud Set 1982)`,
+      meta.id === 'TD_ND'
+        ? '7 Giugno – 31 Dicembre 1982 (Ciad — N’Djamena): il 7 giugno 1982 le Forces Armées du Nord (FAN) di Hissène Habré espugnano N’Djamena rovesciando Goukouni Oueddei (ritiratosi nel Tibesti con sostegno libico); in autunno Habré sottomette anche il Sud di Kamougué.'
+        : isSouth
+        ? `${regionDetail} Tra agosto e settembre 1982 le forze di Hissène Habré rovesciano il Comitato Permanente di Kamougué (Moundou/Sarh), riunificando il Sud sotto il governo centrale di N’Djamena.`
+        : `${regionDetail} Dopo la conquista di N’Djamena (7 giugno 1982) da parte delle FAN, Hissène Habré consolida il controllo statale sull’intero Ciad centrale, orientale e saheliano (mentre il GUNT di Goukouni resiste nel Tibesti con la Libia ad Aouzou).`,
+      'Neutrale',
+      `République du Tchad — Pres. Hissène Habré (FAN · Presa N’Djamena 7 Giu 1982 · ${hub})`
+    );
+  }
+
   // 1981 (Step 58): Ritiro Militare Libico (Nov 1981) -> Forza Interafricana OUA a supporto GUNT; FAN avanzano a Est; FAT a Sud; Aouzou LBY
   if (s >= 58) {
     if (meta.id === 'TD_AOUZOU') {
