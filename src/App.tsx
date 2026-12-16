@@ -27851,7 +27851,15 @@ export default function App() {
           if (/[`*]/.test(step59Text)) return fail('step59_raw_markdown');
 
           const battles1982 = HISTORICAL_BATTLES.filter((b: any) => b.step === 59);
-          if (battles1982.length < 10) return fail(`battles_1982_${battles1982.length}`);
+          if (battles1982.length < 11) return fail(`battles_1982_${battles1982.length}`);
+          const canBattle = battles1982.find((b: any) => b.id === 'canada_constitution_act_1982');
+          const spaBattle = battles1982.find((b: any) => b.id === 'spain_nato_psoe_1982');
+          if (!canBattle || canBattle.theater !== 'Americas' || canBattle.coords[0] > -70 || canBattle.coords[1] < 40) {
+            return fail(`canada_battle_coords_${canBattle?.coords?.join(',')}`);
+          }
+          if (!spaBattle || spaBattle.theater !== 'Europe' || spaBattle.coords[0] < -10 || spaBattle.coords[0] > 0) {
+            return fail(`spain_battle_coords_${spaBattle?.coords?.join(',')}`);
+          }
           for (const b of battles1982) {
             const bStr = `${b.name || ''} ${b.belligerents || ''} ${b.result || ''} ${b.significance || ''} ${b.commanderA || ''} ${b.commanderB || ''}`;
             if (/[`*]/.test(bStr)) return fail(`battle_raw_markdown_${b.id}`);
