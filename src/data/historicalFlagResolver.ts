@@ -95,6 +95,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   55: '1978-12-31', // DIC 1978: 3 Nuovi Stati Indipendenti (Isole Salomone `SLB_1978` 7 lug, Tuvalu `TVL_1978` 1 ott, Dominica `DMA_1978` 3 nov); Rivoluzione di Saur Afghanistan & bandiera rossa Khalq (`AFG_1978` 19 ott); Comore golpe Denard & bandiera verde (`COM_1978` 1 ott); Grecia Legge 851 ripristina 9 strisce (`GRE_1978` 22 dic); Vittoria etiope-cubana nell'Ogaden (Jijiga 5 mar, ritiro Somalia 15 mar) & controffensiva Eritrea (Asmara/Massaua/Keren riprese -> EPLF arroccato su `HIST_XX_ERITREA_NAKFA_SAHEL`); Invasione Vietnam della Cambogia (25-31 dic: Kratié & province orientali a `VIE`, Phnom Penh ancora `CAM`); Libano Op. Litani, UNIFIL & SLA Fascia di Sicurezza; Accordi di Camp David (17 set, Sinai ancora `ISR`); Shaba II Kolwezi respinta (`ZAI`); Rivoluzione Iraniana & legge marziale; Guerra civile FSLN Nicaragua; Pertini Italia, Papa Giovanni Paolo II (16 ott), Deng Xiaoping III Plenum (dic), Costituzione Spagnola (29 dic); Anti-1979 guardrails (no caduta Phnom Penh 7 gen 1979, no partenza Scià 16 gen / Khomeini / Rep. Islamica, no Switch USA->RPC 1 gen 1979, no Guerra Sino-Vietnamita feb 1979, no Pace Egitto-Israele mar 1979, no caduta Idi Amin apr 1979, no vittoria FSLN lug 1979, no invasione URSS AFG dic 1979, no indipendenza Saint Lucia/Kiribati/Saint Vincent, no Thatcher/Saddam Pres.)
   56: '1979-12-31', // DIC 1979: 3 Nuovi Stati Indipendenti (Saint Lucia `LCA_1979` 22 feb, Kiribati `KIR_1979` 12 lug + Trattato Tarawa 20 set, Saint Vincent e Grenadine `VCT_1979` 27 ott con foglia breadfruit pre-1985); Rivoluzione Islamica Iran (16 gen fuga Scià, 1° feb Khomeini, 1° apr Rep. Islamica, 4 nov Ostaggi Teheran, tricolore `IRN_1979` senza emblema lug 1980, insurrezione curda); Invasione URSS Afghanistan (24-27 dic · Storm-333 · Babrak Karmal · ancora rossa `AFG_1978` pre-apr 1980); Caduta Phnom Penh (7 gen · RPK `CAM_1979` 5 torri vs Khmer Rossi `CAM_DK` 3 torri a Pailin/Oddar Meanchey) & Guerra Sino-Vietnamita (17 feb-16 mar); Pace Egitto-Israele (26 mar · sospesa Lega Araba -> Tunisi) & ritiro israeliano Sinai fino El Arish-Ras Muhammad (`EGSIN`/`EGJS` `EGY` vs `EGSIN_EAST`/`EGJS_EAST` `ISR` Sharm el-Sheikh pre-apr 1982); Ritiro Mauritania (5 ago) & annessione Marocco Dakhla (`MAR` vs `RASD`); Accordi Lancaster House (12-21 dic · Lord Soames `UK` Union Jack su Rhodesia pre-Zimbabwe apr 1980); Soppressione Zona Canale Panama (1° ott -> `PAN`); Sandinisti Nicaragua (19 lug `NIC`); Caduta Idi Amin Uganda (11 apr `UGA`); Op. Barracuda CAR (`CAF` `CAF_1958`); Golpe Obiang GNQ (3 ago -> `GNQ_1968`/`GNQ_1979`); Golpe Grenada Bishop (`GRD`), Ghana Rawlings/Limann (`GHA`), Corea Sud Park/Chun 12.12 (`KOR`), El Salvador (`SLV`), Saddam Hussein Iraq (`IRQ`), Margaret Thatcher UK (`UK`), Grande Moschea Mecca (`SAU`), Switch USA->RPC (`USA`/`CCP_CHI`), Venda fittizio (`SAF`); Anti-1980 guardrails (no Zimbabwe 18 apr 1980, no Guerra Iran-Iraq 22 set 1980, no emblema IRN lug 1980, no tricolore AFG apr 1980, no Solidarność/Vanuatu/Reagan, Tito vivo)
   57: '1980-12-31', // DIC 1980: 2 Nuovi Stati Sovrani (Zimbabwe `ZWE_1980` 18 apr Salisbury, Vanuatu `VUT_1980` 30 lug + soppressione Vemarana Espiritu Santo ago); Scoppio Guerra Iran-Iraq (22 set · caduta Khorramshahr 10 nov, assedio Abadan 6 nov, Qasr-e Shirin/Mehran `IRQ`); Emblema Iran `IRN_1980` (29 lug · 52 ostaggi USA ancora a Teheran); Tricolore AFG `AFG_1980` (21 apr · 85-100k URSS vs 70-80% Mujaheddin & Panjshir); Bandiera 2 stelle Siria `SYR_1980` (30 mar · Egitto mantiene Falco `EGY_1972` fino 1984); Solidarność Polonia (Accordi Danzica 31 ago / 10 nov · Wałęsa); Morte Tito (4 mag · Presidenza Collettiva `DFJ`); Golpe Turchia Kenan Evren (12 set); Gwangju & Quinta Rep. Corea Sud Chun Doo-hwan; Legge Gerusalemme 30 lug / Ris. 478; Intervento Libia a N'Djamena (`TCD`/`LBY` 15 dic); Berm Sahara Occ. (ago); Sendero Luminoso Perù (17 mag); FMLN El Salvador (10 ott); Referendum Quebec NO 59,56% (20 mag); Golpe Suriname/Liberia/Bolivia/Guinea-Bissau/Alto Volta; Obote Uganda (17 dic); Carter ancora Pres. USA & CEE ancora a 9; Anti-1981 guardrails (NO Grecia CEE pre-1° gen 1981, NO Reagan/fine ostaggi pre-20 gen 1981, NO Belize/Antigua indipendenti, NO morte Sadat / Legge marziale Jaruzelski / Golan / fine assedio Abadan, NO `DMA_1981`/`EGY_1984`)
+  58: '1981-12-31', // DIC 1981: 2 Nuovi Stati Sovrani (Belize `BLZ_1981` 21 set Belmopan, Antigua e Barbuda `ATG_1981` 1° nov Saint John's); Bandiera costituzionale Spagna `SPA_1981` (19 dic · 23-F · Calvo-Sotelo · NO NATO fino mag 1982); Bandiera Dominica `DMA_1981` (3 nov) & Jersey `UK_JE_1981` (7 apr); Grecia 10° Membro CEE (1° gen) & Fondazione CCG/GCC (25 mag · 6 monarchie Golfo); Reagan Pres. USA & liberazione 52 ostaggi Teheran (20 gen); Mitterrand Pres. Francia (21 mag); Legge marziale Polonia Jaruzelski (13 dic · Solidarność sospeso); Assassinio Sadat -> Hosni Mubarak (6/14 ott · `EGY_1972` · Sinai est ancora `ISR`); Guerra Iran-Iraq (Op. Samen-ol-A'emeh 27-29 set Abadan liberata `IRN` · Khorramshahr ancora `IRQ` fino mag 1982); Raid israeliano Osirak (7 giu · `IQBG` · Ris. 487); Legge Golan (14 dic · `SYR_GOL` · Ris. 497); Ritiro Libico dal Ciad -> Forza OUA (nov · nessuna co-bandiera LBY su `TCD`, Aouzou ancora `LBY`); Golpe Kolingba `CAF` (1° set) & Rawlings `GHA` (31 dic); Guerra di Paquisha Ecuador-Perù (gen-feb); Ciskei non riconosciuto (`SAF` 4 dic); Anti-1982 guardrails (NO Guerra Falklands apr 1982, NO ritiro totale Sinai/Sharm el-Sheikh 25 apr 1982, NO liberazione Khorramshahr 24 mag 1982, NO invasione Libano giu 1982, NO Spagna NATO 30 mag 1982, NO morte Brežnev nov 1982, NO Harare, NO `EGY_1984`)
 };
 
 /**
@@ -1849,6 +1850,21 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     file_name: 'Flag_of_Jersey_(pre_1981).svg',
     license: 'Public Domain',
     historical_rationale: 'Decusse rosso su sfondo bianco privo dello stemma reale coronato dei Plantageneti (introdotto solo il 7 aprile 1981).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/je.html',
+  },
+  {
+    entity_id: 'UK_JE_1981',
+    match_codes: ['UK_JE_1981', 'JERSEY'],
+    common_name: 'Jersey (dal 7 Apr 1981)',
+    historical_name: 'Baliato di Jersey — Croce di Sant\'Andrea con Stemma Plantageneto Coronato (7 Apr 1981+)',
+    valid_from: '1981-04-07',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Jersey.svg',
+    wikidata_item_id: 'Q189614',
+    license: 'Public Domain',
+    historical_rationale: 'Approva dalla Regina Elisabetta II il 10 dicembre 1980 e issata ufficialmente il 7 aprile 1981: croce di Sant\'Andrea rossa su sfondo bianco sormontata dallo stemma araldico rosso dei tre leopardi d\'oro dei Plantageneti e dalla corona reale.',
     fotw_url: 'https://www.crwflags.com/fotw/flags/je.html',
   },
 
@@ -6957,9 +6973,9 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     entity_id: 'ATG_1967',
     match_codes: ['ATG_1967', 'HIST_XX_ANTIGUA_AND_BARBUDA', 'ANTIGUA'],
     common_name: 'Antigua e Barbuda (Stato Associato UK)',
-    historical_name: 'Stato Associato di Antigua (West Indies Act · Adottata 27 Febbraio 1967)',
+    historical_name: 'Stato Associato di Antigua (West Indies Act · 27 Febbraio 1967 – 31 Ottobre 1981)',
     valid_from: '1967-02-27',
-    valid_to: '9999-12-31',
+    valid_to: '1981-10-31',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Antigua_and_Barbuda.svg',
@@ -8197,6 +8213,67 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: 'Ripristinata in Siria con la Legge N. 26 del 30 marzo 1980 (ex bandiera RAU 1958–1961 rosso-bianco-nero con due stelle verdi) abbandonando il Falco di Quraysh FAR del 1972 (mentre l’Egitto mantiene il Falco di Quraysh EGY_1972 fino all’ottobre 1984).',
     fotw_url: 'https://www.crwflags.com/fotw/flags/sy.html',
+  },
+  // ── 1981: BELIZE, ANTIGUA E BARBUDA, DOMINICA (1981) & SPAGNA COSTITUZIONALE (LEGGE 33/1981) ───────────
+  {
+    entity_id: 'BLZ_1981',
+    match_codes: ['BLZ', 'BZ', 'BELIZE', 'BLZ_1981'],
+    common_name: 'Belize (1981–2019)',
+    historical_name: 'Belize — Bandiera Sovrana Nazionale (Indipendenza 21 Settembre 1981 – 2019)',
+    valid_from: '1981-09-21',
+    valid_to: '2019-08-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Belize_(1981–2019).svg',
+    wikidata_item_id: 'Q184283',
+    license: 'Public Domain',
+    historical_rationale: 'Adottata il 21 settembre 1981 all\'indipendenza dal Regno Unito (ex Honduras Britannico): drappo blu reale del PUP con due bande orizzontali rosse (inclusione politica nazionale) e al centro disco bianco con lo stemma dei tagliatori di mogano (Sub Umbra Floreo) nella versione 1981–2019.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bz.html',
+  },
+  {
+    entity_id: 'ATG_1981',
+    match_codes: ['ATG', 'AG', 'ANTIGUA', 'ANTIGUA_AND_BARBUDA', 'ANTIGUA_E_BARBUDA', 'ATG_1981'],
+    common_name: 'Antigua e Barbuda (Sovrana 1981+)',
+    historical_name: 'Antigua and Barbuda — Bandiera Sovrana Nazionale (Indipendenza 1° Novembre 1981+)',
+    valid_from: '1981-11-01',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Antigua_and_Barbuda.svg',
+    wikidata_item_id: 'Q101427',
+    license: 'Public Domain',
+    historical_rationale: 'Elevata a vessillo di Stato sovrano il 1° novembre 1981 al termine dello status di Stato Associato del Regno Unito: sole dorato nascente su bande nero-blu-bianco incorniciato da due triangoli rossi a V (opera di Reginald Samuel).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ag.html',
+  },
+  {
+    entity_id: 'DMA_1981',
+    match_codes: ['DMA', 'DM', 'DOMINICA', 'COMMONWEALTH_OF_DOMINICA', 'DMA_1981'],
+    common_name: 'Commonwealth di Dominica (1981–1988)',
+    historical_name: 'Commonwealth of Dominica — Bandiera Aggiornata 1981–1988 (Croce Giallo-Nero-Bianca & Stelle Bordate d\'Oro)',
+    valid_from: '1981-11-03',
+    valid_to: '1988-11-02',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Dominica_(1981–1988).svg',
+    wikidata_item_id: 'Q102967',
+    license: 'Public Domain',
+    historical_rationale: 'Emendamento del 3 novembre 1981: inverte l\'ordine della banda centrale nera e bianca nella croce tricolore (giallo-nero-bianco), aggiunge la bordatura gialla alle dieci stelle verdi nel disco rosso e orienta il pappagallo Sisserou verso l\'asta (dal 1988 il bordo delle stelle passerà da due versioni fino alla riforma 1990).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/dm-1981.html',
+  },
+  {
+    entity_id: 'SPA_1981',
+    match_codes: ['SPA', 'ESP', 'ES', 'SPAIN', 'SPAGNA', 'REINO_DE_ESPANA', 'SPA_1981'],
+    common_name: 'Regno di Spagna (Stemma Costituzionale · Legge 33/1981)',
+    historical_name: 'Reino de España — Bandiera Nazionale con Stemma Costituzionale Senza Aquila (Legge 33/1981 & R.D. 2964/1981 · 19 Dic 1981+)',
+    valid_from: '1981-12-19',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Spain.svg',
+    wikidata_item_id: 'Q121688',
+    license: 'Public Domain',
+    historical_rationale: 'Promulgata con la Legge 33/1981 (5 ott) e regolata dal Regio Decreto 2964/1981 del 18 dicembre 1981 (in vigore dal 19 dic 1981): sostituisce definitivamente lo stemma transitorio con l\'Aquila di San Giovanni (SPA_1977) adottando lo scudo costituzionale coronato affiancato dalle Colonne d\'Ercole con il motto Plus Ultra.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/es.html',
   },
 ];
 
@@ -10151,6 +10228,28 @@ export function validateFlagAgainstAnachronism(
   }
   if (metadata.entity_id === 'FROLINAT_1966' && targetDate < '1966-06-22') {
     return { isValid: false, reason: 'FROLINAT was founded only on June 22, 1966 in Nyala (Darfur, Sudan)' };
+  }
+  // Guardrail 52: Transizioni Vessillologiche & Anti-Anacronismi 1981/1982 (BLZ_1981, ATG_1981, DMA_1981, SPA_1981, UK_JE_1981, EGY_1984)
+  if (metadata.entity_id === 'BLZ_1981' && (targetDate < '1981-09-21' || targetDate >= '2019-09-01')) {
+    return { isValid: false, reason: 'Belize 1981–2019 sovereign flag applies strictly Sep 21, 1981 – Aug 31, 2019' };
+  }
+  if (metadata.entity_id === 'ATG_1981' && targetDate < '1981-11-01') {
+    return { isValid: false, reason: 'Antigua and Barbuda sovereign state flag applies only from November 1, 1981' };
+  }
+  if (metadata.entity_id === 'DMA_1981' && (targetDate < '1981-11-03' || targetDate >= '1988-11-03')) {
+    return { isValid: false, reason: 'Dominica 1981–1988 yellow-black-white cross flag applies strictly Nov 3, 1981 – Nov 2, 1988' };
+  }
+  if (metadata.entity_id === 'SPA_1981' && targetDate < '1981-12-19') {
+    return { isValid: false, reason: 'Spain Law 33/1981 & RD 2964/1981 constitutional coat-of-arms flag without Eagle of St. John applies only from December 19, 1981' };
+  }
+  if (metadata.entity_id === 'UK_JE_1981' && targetDate < '1981-04-07') {
+    return { isValid: false, reason: 'Bailiwick of Jersey Plantagenet-crest flag applies only from April 7, 1981 (UK_JE_PRE81 applies prior)' };
+  }
+  if (metadata.entity_id === 'UK_JE_PRE81' && targetDate >= '1981-04-07') {
+    return { isValid: false, reason: 'Bailiwick of Jersey plain saltire flag (UK_JE_PRE81) expired on April 6, 1981 when the Plantagenet-crest flag (UK_JE_1981) took effect' };
+  }
+  if (metadata.entity_id === 'EGY_1984' && targetDate < '1984-10-04') {
+    return { isValid: false, reason: 'Egypt Eagle of Saladin flag was adopted only on October 4, 1984 (EGY_1972 FAR Hawk still applies through 1981)' };
   }
 
   return { isValid: true };

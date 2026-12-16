@@ -3667,6 +3667,16 @@ export function resolveSpainProvince(
   }
 
   const owner = meta.getOwner(s);
+  if (step >= 58) {
+    const provLabel = meta.modernName || meta.name;
+    return makeResult(
+      'SPA',
+      `${provLabel} — Regno di Spagna (Fallito 23-F · PM Calvo-Sotelo · Bandiera Costituzionale SPA_1981)`,
+      `23 Febbraio / 19 Dicembre 1981 (Spagna — ${provLabel}): fallito il tentativo di colpo di Stato del 23-F (ten. col. Tejero al Congresso) grazie alla ferma difesa costituzionale di Re Juan Carlos I sotto il governo di Leopoldo Calvo-Sotelo, il 19 dicembre 1981 entra in vigore il R.D. 2964/1981 (Legge 33/1981) che sostituisce definitivamente lo stemma dell'Aquila di San Giovanni con la bandiera costituzionale (SPA_1981; ingresso effettivo nella NATO solo il 30 maggio 1982).`,
+      'Neutrale',
+      `Reino de España — Re Juan Carlos I · PM Leopoldo Calvo-Sotelo (Legge 33/1981 SPA_1981 · ${provLabel})`
+    );
+  }
   if (step >= 55) {
     const provLabel = meta.modernName || meta.name;
     return makeResult(

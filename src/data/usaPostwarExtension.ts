@@ -32,6 +32,12 @@ export function getUSAPresidentialPhaseLabel(s: number): {
   shortPeriod: string;
   adminBanner: string;
 } {
+  if (s >= 58) {
+    return {
+      shortPeriod: 'Dic 1981 · 40° Pres. Ronald Reagan (20 Gen 1981) & Fine Crisi Ostaggi Teheran',
+      adminBanner: '40° Pres. Ronald Reagan (insediato il 20 Gen 1981 · Liberazione dei 52 ostaggi USA di Teheran per gli Accordi di Algeri)',
+    };
+  }
   if (s >= 57) {
     return {
       shortPeriod: 'Dic 1980 · Pres. Jimmy Carter in Carica (Reagan Eletto 4 Nov) · 52 Ostaggi a Teheran',
@@ -391,9 +397,16 @@ export const USA_POSTWAR_EXTENSIONS: Record<string, USAPostwarEraEntry> = {
       },
       {
         minStep: 57,
+        maxStep: 57,
         histTitle: 'District of Columbia — Washington D.C. (39° Pres. Jimmy Carter Ancora in Carica · Reagan Eletto 4 Nov · 52 Ostaggi in Iran)',
         adminTitle: 'United States of America — 39° Pres. Jimmy Carter (In Carica fino al 20 Gen 1981 · 52 Ostaggi ancora a Teheran)',
         note: '4 Novembre – 31 Dicembre 1980 (Washington D.C.): pur dopo la vittoria di Ronald Reagan alle elezioni presidenziali del 4 novembre 1980, al 31 dicembre 1980 Jimmy Carter è ancora il 39° Presidente degli Stati Uniti in carica e i 52 ostaggi statunitensi sono tuttora detenuti a Teheran (fino al 20 gennaio 1981).',
+      },
+      {
+        minStep: 58,
+        histTitle: 'District of Columbia — Washington D.C. (40° Pres. Ronald Reagan 20 Gen 1981 · Liberazione dei 52 Ostaggi di Teheran)',
+        adminTitle: 'United States of America — 40° Pres. Ronald Reagan (Insediato 20 Gen 1981 · Fine Crisi Ostaggi Iran)',
+        note: '20 Gennaio – 31 Dicembre 1981 (Washington D.C.): Ronald Reagan presta giuramento come 40° Presidente degli Stati Uniti; pochi minuti dopo, in attuazione degli Accordi di Algeri (19 gen 1981), l’Iran libera tutti i 52 ostaggi statunitensi detenuti a Teheran dal novembre 1979.',
       },
     ],
   },

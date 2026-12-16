@@ -3699,6 +3699,36 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
   },
 
   // ==========================================
+  // NUOVI STATI SOVRANI DEL 1981 (BLZ, ATG)
+  // ==========================================
+  BLZ: {
+    id: 'BLZ',
+    c: '#1d6fa5',
+    f: 'Alleati',
+    l: () => 'Belize (Indipendenza Sovrana dal Regno Unito — 21 Settembre 1981 · Reame del Commonwealth)',
+    shortName: 'Belize',
+    leader: 'Regina Elisabetta II · Gov. Gen. Dame Elmira Minita Gordon · PM George Cadle Price (Belmopan · Indipendenza 21 Set 1981)',
+    capital: 'Belmopan',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['BZ', 'BLZ', 'BELIZE', 'BRITISH_HONDURAS', '084'],
+    isSubject: false,
+  },
+  ATG: {
+    id: 'ATG',
+    c: '#d97706',
+    f: 'Alleati',
+    l: () => 'Antigua e Barbuda (Indipendenza Sovrana dal Regno Unito — 1° Novembre 1981 · Reame del Commonwealth)',
+    shortName: 'Antigua e Barbuda',
+    leader: "Regina Elisabetta II · Gov. Gen. Sir Wilfred Jacobs · PM Vere Bird (Saint John's · Indipendenza 1° Nov 1981)",
+    capital: "Saint John's",
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['AG', 'ATG', 'ANTIGUA', 'ANTIGUA_AND_BARBUDA', 'ANTIGUA_E_BARBUDA', '028'],
+    isSubject: false,
+  },
+
+  // ==========================================
   // FALLBACK NEUTRALE GENERALE
   // ==========================================
   NEU: {
@@ -4292,6 +4322,14 @@ export const OWNER_ALIASES: Record<string, string> = {
   VUT: 'VUT',
   VU: 'VUT',
   VANUATU: 'VUT',
+  BLZ: 'BLZ',
+  BZ: 'BLZ',
+  BELIZE: 'BLZ',
+  ATG: 'ATG',
+  AG: 'ATG',
+  ANTIGUA: 'ATG',
+  ANTIGUA_AND_BARBUDA: 'ATG',
+  ANTIGUA_E_BARBUDA: 'ATG',
 };
 
 /**

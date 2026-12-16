@@ -600,6 +600,67 @@ const IRAN_UK_SOUTH_ZONE = new Set([
 ]);
 
 function resolveIranMetaAtStep(meta: IranProvinceInfo, s: number): ResolvedTerritory {
+  if (s >= 58) {
+    if (meta.id === 'IRN_KHZ_WEST') {
+      return makeResult(
+        'IRQ',
+        'Khuzestan Occidentale — Khorramshahr (Occupazione Militare dell\'Iraq · Dic 1981 · Pre-Mag 1982)',
+        'Gennaio – 31 Dicembre 1981 (Khuzestan Occidentale — Guerra Iran–Iraq): nonostante l\'Operazione Samen-ol-A\'emeh abbia rotto l\'assedio di Abadan (27–29 settembre) e l\'Operazione Tariq al-Qods abbia liberato Bostan (dicembre), al 31 dicembre 1981 le forze armate dell\'Iraq mantengono ancora l\'occupazione militare di Khorramshahr (sulla riva occidentale dello Shatt al-Arab / Karun, fino al 24 maggio 1982).',
+        'Neutrale',
+        'Repubblica dell\'Iraq — Settore Occupato di Khorramshahr (Sponda Ovest · Fino al 24 Mag 1982)'
+      );
+    }
+    if (meta.id === 'IRN_ILM_WEST') {
+      return makeResult(
+        'IRQ',
+        'Ilam Occidentale — Mehran & Dehloran (Occupazione Militare dell\'Iraq · Dic 1981)',
+        'Gennaio – 31 Dicembre 1981 (Ilam Occidentale — Guerra Iran–Iraq): le forze armate dell\'Iraq mantengono il controllo della fascia di confine intorno a Mehran e Dehloran al 31 dicembre 1981.',
+        'Neutrale',
+        'Repubblica dell\'Iraq — Fascia Occupata di Ilam (Mehran & Dehloran · Dic 1981)'
+      );
+    }
+    if (meta.id === 'IRN_KMS_WEST') {
+      return makeResult(
+        'IRQ',
+        'Kermanshah Occidentale — Qasr-e Shirin (Occupazione Militare dell\'Iraq · Dic 1981)',
+        'Gennaio – 31 Dicembre 1981 (Kermanshah Occidentale — Guerra Iran–Iraq): l\'esercito dell\'Iraq mantiene l\'occupazione del saliente frontaliero di Qasr-e Shirin e Naft-e Shahr alle pendici dello Zagros.',
+        'Neutrale',
+        'Repubblica dell\'Iraq — Settore Occupato di Qasr-e Shirin & Naft-e Shahr (Dic 1981)'
+      );
+    }
+    const isTehran = meta.id === 'IRN_TEH';
+    const isKurdish = meta.id === 'IRN_KRD' || meta.id === 'IRN_KOR' || meta.id === 'IRN_WAZ';
+    const isKhuzestanEast = meta.id === 'IRN_KHZ' || meta.id === 'IRN_KHU';
+    const isIlamEast = meta.id === 'IRN_ILM' || meta.id === 'IRN_ILA';
+    const isKermanshahEast = meta.id === 'IRN_KMS' || meta.id === 'IRN_KSH';
+    const statusLabel = isTehran
+      ? `Tehran — Repubblica Islamica dell'Iran (Fine Crisi Ostaggi 20 Gen · Pres. Ali Khamenei · IRN_1980)`
+      : isKhuzestanEast
+      ? `Khuzestan Orientale & Abadan — Iran (Assedio di Abadan Spezzato · Op. Samen-ol-A'emeh 27–29 Set & Tariq al-Qods)`
+      : isIlamEast
+      ? `Ilam Orientale — Repubblica Islamica dell'Iran (Fronte contro l'Iraq · Dic 1981)`
+      : isKermanshahEast
+      ? `Kermanshah & Sarpol-e Zahab — Repubblica Islamica dell'Iran (Fronte dello Zagros · Dic 1981)`
+      : isKurdish
+      ? `${meta.name} — Repubblica Islamica dell'Iran (Fronte Iran–Iraq & Insurrezione Curda 1981)`
+      : `${meta.historicalName} (Repubblica Islamica dell'Iran — Pres. Ali Khamenei · IRN_1980)`;
+    const note1981 = isTehran
+      ? `20 Gennaio – 31 Dicembre 1981 (Tehran — Repubblica Islamica dell'Iran): il 20 gennaio, in attuazione degli Accordi di Algeri, l'Iran libera tutti i 52 ostaggi statunitensi mentre Ronald Reagan giura a Washington. Dopo la destituzione di Banisadr (giu), l'attentato del 30 agosto (Rajai/Bahonar) e l'elezione di Ali Khamenei a Presidente (ott 1981), Teheran coordina la controffensiva nel Khuzestan.`
+      : isKhuzestanEast
+      ? `27–29 Settembre – 31 Dicembre 1981 (Khuzestan Orientale & Abadan — Guerra Iran–Iraq): con l'Operazione Samen-ol-A'emeh (27–29 set 1981) le forze armate iraniane spezzano l'assedio iracheno intorno ad Abadan liberando l'intera riva orientale del Karun; tra novembre e dicembre l'Operazione Tariq al-Qods riconquista Bostan, mentre Khorramshahr sulla riva ovest resta occupata dall'Iraq fino al maggio 1982.`
+      : isIlamEast
+      ? `Gennaio – 31 Dicembre 1981 (Ilam Orientale — Fronte Iran–Iraq): le forze iraniane mantengono le posizioni montane orientali tra Ilam e il Kabir Kuh di fronte ai reparti iracheni attestati a Mehran.`
+      : isKermanshahEast
+      ? `Gennaio – 31 Dicembre 1981 (Kermanshah Orientale — Fronte Iran–Iraq): la linea difensiva iraniana presidia Sarpol-e Zahab e i passi dello Zagros contro il saliente iracheno di Qasr-e Shirin.`
+      : `Gennaio – 31 Dicembre 1981 (${meta.name} — Repubblica Islamica dell'Iran): sotto la Guida Suprema Khomeini e il nuovo Presidente Ali Khamenei (ottobre 1981), l'Iran spezza l'assedio di Abadan (set) mantenendo mobilitato il fronte contro l'Iraq (bandiera IRN_1980).`;
+    return makeResult(
+      'IRN',
+      statusLabel,
+      note1981,
+      'Neutrale',
+      `Jomhuri-ye Eslami-ye Iran — Ayatollah Ruhollah Khomeini & Pres. Ali Khamenei (IRN_1980 · Dic 1981)`
+    );
+  }
   if (s >= 57) {
     if (meta.id === 'IRN_KHZ_WEST') {
       return makeResult(

@@ -1016,6 +1016,18 @@ export const CANONICAL_COUNTRY_CODES: Record<string, string> = {
   'REPUBLIC OF VANUATU': 'VUT',
   'REPUBBLICA DI VANUATU': 'VUT',
   '548': 'VUT',
+
+  // Indipendenze 1981
+  BLZ: 'BLZ',
+  BZ: 'BLZ',
+  BELIZE: 'BLZ',
+  '084': 'BLZ',
+  ATG: 'ATG',
+  AG: 'ATG',
+  ANTIGUA: 'ATG',
+  'ANTIGUA AND BARBUDA': 'ATG',
+  'ANTIGUA E BARBUDA': 'ATG',
+  '028': 'ATG',
 };
 
 /**

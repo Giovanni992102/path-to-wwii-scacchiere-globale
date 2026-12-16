@@ -3965,7 +3965,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Marjeyoun / Fascia SLA & HQ UNIFIL Naqoura (1978)', coords: [35.59, 33.36], desc: 'Asse tra la zona di interposizione UNIFIL e il settore meridionale controllato dalla milizia SLA di Saad Haddad.' },
     ],
-    activeSteps: [55, 56, 57],
+    activeSteps: [55, 56, 57, 58],
   },
   // ══ DIC 1979 (Step 56) ══
   {
@@ -3988,7 +3988,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Santa Caterina / Monte Sinai (`EGY` · 19 Nov 1979)', coords: [33.97, 28.56], desc: 'Evacuata con sei mesi di anticipo da Israele per la storica visita di Anwar Sadat.' },
       { name: 'Yamit / Settore Orientale `EGSIN_EAST` (`ISR`)', coords: [34.16, 31.26], desc: 'Insediamento israeliano nel terzo orientale del Sinai presidiato dall’IDF fino all’apr 1982.' },
     ],
-    activeSteps: [56, 57],
+    activeSteps: [56, 57, 58],
   },
   {
     id: 'cambodia_thai_border_khmer_rouge_pockets_1979',
@@ -4007,7 +4007,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Pailin (`KH24` — Roccaforte `CAM_DK`)', coords: [102.61, 12.85], desc: 'Caposaldo dei Khmer Rossi nei Cardamomi al confine con la Thailandia.' },
     ],
-    activeSteps: [56, 57],
+    activeSteps: [56, 57, 58],
   },
   {
     id: 'afghanistan_soviet_intervention_corridors_dec1979',
@@ -4027,7 +4027,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Palazzo Tajbeg / Kabul (Op. Storm-333 · 27 Dic 1979)', coords: [69.12, 34.45], desc: 'Residenza assaltata dagli Spetsnaz KGB il 27 dic 1979 con l’uccisione di Hafizullah Amin.' },
     ],
-    activeSteps: [56, 57],
+    activeSteps: [56, 57, 58],
   },
   {
     id: 'sino_vietnamese_northern_border_line_1979',
@@ -4048,7 +4048,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Lạng Sơn (`VN09` — Porta Sud Sino-Vietnamita)', coords: [106.76, 21.85], desc: 'Fulcro delle battaglie del marzo 1979 al termine delle quali l’EPL si ritira oltre il Passo dell’Amicizia.' },
     ],
-    activeSteps: [56, 57],
+    activeSteps: [56, 57, 58],
   },
   // ══ DIC 1980 (Step 57) ══
   {
@@ -4069,9 +4069,9 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     ],
     keyForts: [
       { name: 'Khorramshahr (`IRN_KHZ_WEST` · Caduta a `IRQ` 10 Nov 1980)', coords: [48.18, 30.44], desc: 'Porto sul Karun e Shatt al-Arab espugnato dalle forze irachene dopo aspra battaglia urbana.' },
-      { name: 'Isola di Abadan (`IRN_KHZ` · Assediata ma Difesa da `IRN`)', coords: [48.30, 30.34], desc: 'Raffineria e isola sul Karun sottoposte ad assedio dal 6 nov 1980 ma ancora difese dall’Iran via mare.' },
+      { name: 'Isola di Abadan (`IRN_KHZ` · Assediata fino a Set 1981, Poi Liberata da `IRN`)', coords: [48.30, 30.34], desc: 'Raffineria e isola sul Karun sottoposte ad assedio dal nov 1980 e liberate il 27–29 set 1981 (Op. Samen-ol-A’emeh); Khorramshahr resta sotto occupazione irachena fino al mag 1982.' },
     ],
-    activeSteps: [57],
+    activeSteps: [57, 58],
   },
   {
     id: 'western_sahara_moroccan_berm_phase1_1980',
@@ -4091,7 +4091,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Bou Craa & Smara (Cintura Berm Fase I · Ago 1980)', coords: [-11.67, 26.74], desc: 'Primo tratto del vallo sabbioso e campominato costruito dalle FAR marocchine attorno al «Triangolo Utile».' },
     ],
-    activeSteps: [57],
+    activeSteps: [57, 58],
   },
   {
     id: 'chad_aouzou_strip_libyan_line_1973_1980',
@@ -4111,7 +4111,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Oasi di Aozou (`TD_AOUZOU` · Presidio `LBY`)', coords: [17.42, 21.82], desc: 'Caposaldo centrale dell’occupazione libica e pista aerea avanzata dal 1973.' },
     ],
-    activeSteps: [50, 51, 52, 53, 54, 55, 56, 57],
+    activeSteps: [50, 51, 52, 53, 54, 55, 56, 57, 58],
   },
   {
     id: 'chad_operation_tacaud_red_line_1978_1979',

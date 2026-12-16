@@ -783,6 +783,41 @@ function resIraq1980(subLabel?: string): ResolvedTerritory {
   );
 }
 
+function resIraq1981(subLabel?: string, isBaghdad?: boolean): ResolvedTerritory {
+  const loc = subLabel || "Repubblica dell'Iraq";
+  return makeResult(
+    'IRQ',
+    isBaghdad
+      ? `Baghdad / Tuwaitha — Raid Israeliano su Osirak (Operazione Opera · 7 Giu 1981 · Ris. ONU 487)`
+      : `Al-Jumhūriyyah al-‘Irāqiyyah (${loc} — Guerra Iran–Iraq 1981 · Saddam Hussein)`,
+    isBaghdad
+      ? "7 Giugno – 31 Dicembre 1981 (Baghdad / Centro Nucleare di Tuwaitha): il 7 giugno 1981 caccia F-16/F-15 dell'aviazione israeliana conducono l'Operazione Opera distruggendo il reattore nucleare Osirak (Tammuz 1) alle porte di Baghdad (condannata dalla Risoluzione CdS ONU 487 del 19 giugno). Sul fronte iraniano l'Iraq perde l'assedio di Abadan (set) ma presidia Khorramshahr."
+      : "Gennaio – 31 Dicembre 1981 (Repubblica dell'Iraq — Guerra Iran–Iraq & Osirak): respinto dalla riva est del Karun presso Abadan dall'Operazione Samen-ol-A'emeh (27–29 settembre), al 31 dicembre 1981 l'Iraq di Saddam Hussein mantiene l'occupazione militare di Khorramshahr, Mehran e Qasr-e Shirin (mentre il reattore Osirak vicino Baghdad è stato distrutto il 7 giugno).",
+    'Neutrale',
+    "Al-Jumhūriyyah al-'Irāqiyyah — Pres. Saddam Hussein (Baghdad · Osirak 7 Giu & Khorramshahr Dic 1981 · IRQ_1963)"
+  );
+}
+
+function resBelize1981(): ResolvedTerritory {
+  return makeResult(
+    'BLZ',
+    'Belize (Indipendenza Sovrana dal Regno Unito — 21 Settembre 1981 · Belmopan · BLZ_1981)',
+    "21 Settembre – 31 Dicembre 1981 (Belize Sovrano — Commonwealth Realm): cessa la colonia autogovernata britannica dell'Honduras Britannico e nasce lo Stato sovrano del Belize (capitale Belmopan, PM George Cadle Price, bandiera BLZ_1981, ONU 25 settembre). Il Guatemala rifiuta il riconoscimento mantenendo la rivendicazione territoriale, motivo per cui una guarnigione difensiva del Regno Unito resta stazionata nel Paese.",
+    'Alleati',
+    'Belize — Commonwealth Realm · PM George Cadle Price (Belmopan · Indipendenza 21 Set 1981 · BLZ_1981)'
+  );
+}
+
+function resAntigua1981(): ResolvedTerritory {
+  return makeResult(
+    'ATG',
+    "Antigua e Barbuda (Indipendenza Sovrana dal Regno Unito — 1° Novembre 1981 · Saint John's · ATG_1981)",
+    "1° Novembre – 31 Dicembre 1981 (Antigua e Barbuda Sovrana — Commonwealth Realm): cessa lo status di Stato Associato del Regno Unito e nasce lo Stato sovrano di Antigua e Barbuda con capitale Saint John's, Primo Ministro Vere Bird, bandiera sovrana ATG_1981 e ammissione all'ONU l'11 novembre 1981.",
+    'Alleati',
+    "Antigua and Barbuda — Commonwealth Realm · PM Vere Bird (Saint John's · Indipendenza 1° Nov 1981 · ATG_1981)"
+  );
+}
+
 function resGrenada1979(): ResolvedTerritory {
   return makeResult(
     'GRD',
@@ -2336,6 +2371,15 @@ export function resolveIceland(s: number, nid?: string, rawName?: string): Resol
  * Step 10-12 (Ago 1942 - Lug 1943+): Protocollo di Rio de Janeiro (29 Gennaio 1942) — Sovranità peruviana internazionalmente confermata su 200.000 km² (PRU, Neutrale).
  */
 export function resolveEcuadorOriente(s: number, _rawName?: string): ResolvedTerritory {
+  if (s >= 58) {
+    return makeResult(
+      'PRU',
+      'Dipartimento di Loreto / Cordillera del Cóndor (Guerra di Paquisha Gen–Feb 1981 · Sovranità PRU)',
+      "22 Gennaio – 21 Febbraio / 31 Dicembre 1981 (Cordillera del Cóndor — Guerra di Paquisha): dopo gli scontri armati tra Ecuador e Perù per i posti avanzati lungo il versante orientale della Cordillera del Cóndor, il Perù ripristina il controllo dello spartiacque previsto dal Protocollo di Rio del 1942.",
+      'Alleati',
+      'República Peruana — Departamento de Loreto & Cordillera del Cóndor (Post-Paquisha Feb 1981)'
+    );
+  }
   if (s < 9) {
     return makeResult(
       'ECU',
@@ -2370,6 +2414,15 @@ export function resolveEcuadorOriente(s: number, _rawName?: string): ResolvedTer
  * Step 10-12 (Ago 1942 - Lug 1943+): Protocollo di Rio de Janeiro, rottura con l'Asse e concessione delle basi aeronavali USA di Baltra (Galápagos / Base Beta) e Salinas (ECU, Neutrale).
  */
 export function resolveEcuador(s: number, _rawName?: string): ResolvedTerritory {
+  if (s >= 58) {
+    return makeResult(
+      'ECU',
+      'República del Ecuador (Guerra di Paquisha Gen–Feb 1981 · Pres. Osvaldo Hurtado)',
+      "22 Gennaio – 21 Febbraio / 31 Dicembre 1981 (Ecuador — Paquisha & Morte di Jaime Roldós): Ecuador e Perù combattono la breve Guerra di Paquisha sulla Cordillera del Cóndor; il 24 maggio il Presidente Jaime Roldós Aguilera perisce in un incidente aereo e gli succede il vicepresidente Osvaldo Hurtado.",
+      'Neutrale',
+      'República del Ecuador — Pres. Osvaldo Hurtado Larrea (Quito · Post-Paquisha 1981)'
+    );
+  }
   if (s < 9) {
     return makeResult(
       'ECU',
@@ -2433,6 +2486,15 @@ function resolveArgentinaStep32(baseName?: string): ResolvedTerritory {
 }
 
 export function resolvePeru(s: number, _rawName?: string): ResolvedTerritory {
+  if (s >= 58) {
+    return makeResult(
+      'PRU',
+      'República del Perú (Guerra di Paquisha 22 Gen–21 Feb 1981 & Insurrezione Sendero Luminoso)',
+      "22 Gennaio – 21 Febbraio / 31 Dicembre 1981 (Perù — Guerra di Paquisha & Ayacucho): l'esercito peruviano espelle i presidi ecuadoriani dalla Cordillera del Cóndor ripristinando la linea del Protocollo di Rio 1942, mentre ad Ayacucho prosegue la guerriglia di Sendero Luminoso contro il governo Belaúnde Terry.",
+      'Alleati',
+      'República del Perú — Pres. Fernando Belaúnde Terry (Lima · Paquisha 1981)'
+    );
+  }
   if (s >= 57) {
     return makeResult(
       'PRU',
@@ -9705,6 +9767,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     }
     if (ov.o === 'SAF') {
       const isSwAfrica = nrm_hb.includes('south west') || nrm_hb.includes('namibia');
+      if (s >= 58 && !isSwAfrica) {
+        return makeResult(
+          'SAF',
+          'Repubblica del Sudafrica (PM P.W. Botha · Bantustan Ciskei 4 Dic Non Riconosciuto ONU)',
+          "4 Dicembre – 31 Dicembre 1981 (Repubblica del Sudafrica): il governo sudafricano concede l'«indipendenza» nominale al quarto bantustan, il Ciskei (Eastern Cape), privo di riconoscimento internazionale e mantenuto cartograficamente entro la Repubblica del Sudafrica con Transkei, Bophuthatswana e Venda.",
+          'Alleati',
+          'Republic of South Africa — PM P.W. Botha (Ciskei Non Riconosciuto 4 Dic 1981 · Embargo ONU Ris. 418)'
+        );
+      }
       if (s >= 54 && !isSwAfrica) {
         return makeResult(
           'SAF',
@@ -9941,6 +10012,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
             'Barbados — Commonwealth Realm · PM Errol Barrow (Bridgetown · Indipendenza 30 Nov 1966 · BRB_1966)'
           );
         }
+        if (s >= 58 && (nid === 'HIST_XX_DOMINICA' || (nrm_hb.includes('dominica') && !nrm_hb.includes('dominican')))) {
+          return makeResult(
+            'DMA',
+            'Commonwealth di Dominica (Aggiornamento Bandiera DMA_1981 — 3 Nov 1981 · PM Eugenia Charles)',
+            "3 Novembre – 31 Dicembre 1981 (Commonwealth di Dominica — Roseau): emendata la bandiera nazionale con la croce giallo-nero-bianca, il pappagallo Sisserou volto all'asta e le 10 stelle verdi bordate d'oro (DMA_1981).",
+            'Neutrale',
+            'Commonwealth of Dominica — PM Eugenia Charles (Roseau · Bandiera DMA_1981)'
+          );
+        }
         if (s >= 55 && (nid === 'HIST_XX_DOMINICA' || (nrm_hb.includes('dominica') && !nrm_hb.includes('dominican')))) {
           return makeResult(
             'DMA',
@@ -9949,6 +10029,9 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
             'Neutrale',
             'Commonwealth of Dominica — PM Patrick John (Roseau · Indipendenza 3 Nov 1978 · DMA_1978)'
           );
+        }
+        if (s >= 58 && (nid === 'HIST_XX_ANTIGUA_AND_BARBUDA' || nrm_hb.includes('antigua'))) {
+          return resAntigua1981();
         }
         if (s >= 56) {
           const isStLucia56 = nid === 'HIST_XX_SAINT_LUCIA' || nrm_hb.includes('lucia');
@@ -10250,6 +10333,18 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
           "12 Marzo – 31 Dicembre 1968 (Mauritius): cessa la colonia della Corona britannica e nasce lo Stato sovrano e indipendente di Mauritius come Reame del Commonwealth sotto il Primo Ministro Sir Seewoosagur Ramgoolam (capitale Port Louis, bandiera quadricolore `MUS_1968`, 124° membro ONU dal 24 apr e membro OUA).",
           'Alleati',
           'Mauritius — Commonwealth Realm · PM Sir Seewoosagur Ramgoolam (Port Louis · Indipendenza 12 Mar 1968 · MUS_1968)'
+        );
+      }
+      if (s >= 58 && (nid === 'HIST_XX_BELIZE' || nrm_hb.includes('belize') || nrm_hb.includes('british honduras'))) {
+        return resBelize1981();
+      }
+      if (s >= 58 && (nid === 'FK_FALKLAND' || nrm_hb.includes('falkland'))) {
+        return makeResult(
+          'UK',
+          'Isole Falkland / Malvinas (Colonia della Corona Britannica in Pace · Dic 1981 · Pre-Apr 1982)',
+          "31 Dicembre 1981 (Isole Falkland — Port Stanley): colonia britannica nell'Atlantico meridionale in pace sotto amministrazione del Regno Unito (nessuna operazione militare fino al 2 aprile 1982).",
+          'Alleati',
+          'British Dependent Territory — Falkland Islands (Port Stanley · In Pace Dic 1981)'
         );
       }
       return makeResult(
@@ -10591,6 +10686,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
         '1957–1963: Repubblica di Haiti sotto la presidenza di François Duvalier (eletto nel settembre 1957).',
         'Neutrale',
         'République d\'Haïti — Président François Duvalier (Port-au-Prince)'
+      );
+    }
+    if (ov.o === 'SLV' && s >= 58) {
+      return makeResult(
+        'SLV',
+        'Repubblica di El Salvador (Escalation Guerra Civile · Offensiva FMLN Gen 1981 & El Mozote Dic)',
+        "10 Gennaio – 31 Dicembre 1981 (El Salvador — Guerra Civile): fallita l'offensiva generale del FMLN di gennaio, il conflitto tra esercito salvadoregno (Giunta / Pres. Duarte) e guerriglia FMLN si intensifica nelle zone rurali (El Mozote, dic 1981).",
+        'Alleati',
+        'República de El Salvador — Pres. José Napoleón Duarte (Guerra Civile 1981 vs FMLN)'
       );
     }
     if (ov.o === 'SLV' && s >= 57) {
@@ -11632,6 +11736,53 @@ export function resolveLevantMandateProvince(ft: any, s: number): ResolvedTerrit
   if (s >= 35) {
     const rawTitle = props.HISTORICAL_NAME || props.NAME || props.name || (isLeb ? 'Beirut' : 'Damasco');
     if (isLeb) {
+      if (s >= 58) {
+        const isSyrianAdf =
+          pOrig === 'LBBI' ||
+          pNid === 'LBBI' ||
+          pOrig === 'LBBH' ||
+          pNid === 'LBBH' ||
+          pOrig === 'LBAS' ||
+          pNid === 'LBAS' ||
+          pOrig === 'LBAK' ||
+          pNid === 'LBAK' ||
+          pOrig === 'LBJL' ||
+          pNid === 'LBJL' ||
+          pName.includes('beqaa') ||
+          pName.includes('zahle') ||
+          pName.includes('baalbek') ||
+          pName.includes('hermel') ||
+          pName.includes('tripoli') ||
+          pName.includes('akkar') ||
+          pName.includes('monte libano') ||
+          pName.includes('mont-liban');
+        if (isSyrianAdf) {
+          return makeResult(
+            'SYR',
+            `${rawTitle} — Forza Araba di Dissuasione Siriana (FAD · Crisi Missili Zahle Apr–Giu 1981)`,
+            `Aprile – 31 Dicembre 1981 (${rawTitle} — Presidio Siriano FAD & Crisi di Zahle): durante la crisi di Zahle e dei missili SAM siriani nella Beqaa (apr–giu 1981) mediata da Philip Habib, la Siria (FAD) mantiene il controllo militare della Beqaa, Libano Nord, Akkar e Monte Libano oltre la Linea Rossa sul Litani.`,
+            'Neutrale',
+            `Repubblica Araba Siriana / Forza Araba di Dissuasione (FAD — Dic 1981 · ${rawTitle})`
+          );
+        }
+        const isBeirut = pOrig === 'LBBA' || pNid === 'LBBA' || pName.includes('beirut') || pName.includes('beyrouth');
+        if (isBeirut) {
+          return makeResult(
+            'LEB',
+            `Beirut — Repubblica Libanese (Raid Fakhani 17 Lug & Tregua Israele–OLP 24 Lug 1981 · Pre-Giu 1982)`,
+            `17–24 Luglio – 31 Dicembre 1981 (Beirut — Guerra Civile Libanese): dopo il bombardamento aereo israeliano sul quartiere Fakhani (Beirut Ovest, 17 lug 1981), l'inviato USA Philip Habib media il cessate il fuoco Israele–OLP del 24 luglio 1981 (nessuna invasione Pace in Galilea fino al 6 giugno 1982).`,
+            'Neutrale',
+            'Repubblica Libanese — Beirut Divisa (Tregua 24 Lug 1981 · Pre-Invasione Giu 1982)'
+          );
+        }
+        return makeResult(
+          'LEB',
+          `${rawTitle} — Libano Meridionale: UNIFIL, SLA & Tregua del 24 Luglio 1981 (Pre-Giu 1982)`,
+          `24 Luglio – 31 Dicembre 1981 (${rawTitle} — Sud del Litani): dopo gli scambi d'artiglieria nel Libano meridionale e la tregua Israele–OLP mediata dagli USA il 24 luglio 1981, restano interposti l'UNIFIL e la fascia SLA di Saad Haddad al confine fino all'invasione del giugno 1982.`,
+          'Neutrale',
+          `Repubblica Libanese — Sud del Litani: Fascia SLA & UNIFIL (Tregua 24 Lug 1981)`
+        );
+      }
       if (s >= 55) {
         const isSyrianAdf =
           pOrig === 'LBBI' ||
@@ -11761,6 +11912,33 @@ export function resolveLevantMandateProvince(ft: any, s: number): ResolvedTerrit
       );
     }
 
+  if (s >= 58) {
+      if (pNid === 'SYR_GOL' || pName.includes('quneitra') || pName.includes('golan')) {
+        return makeResult(
+          'ISR',
+          `Alture del Golan — Legge Israeliana sulle Alture del Golan (Annessione de facto 14 Dic 1981 · Ris. ONU 497)`,
+          `${rawTitle} · 14–31 Dicembre 1981 (Alture del Golan — Legge del Golan): il 14 dicembre 1981 la Knesset israeliana estende legge, giurisdizione e amministrazione civile di Israele alle Alture del Golan (annessione de facto), dichiarata nulla dalla Risoluzione CdS ONU 497 del 17 dicembre 1981; Quneitra resta nella fascia cuscinetto smilitarizzata UNDOF.`,
+          'Alleati',
+          `Golan Heights (Legge Israeliana 14 Dic 1981 · Ris. ONU 497) & Fascia Smilitarizzata UNDOF`
+        );
+      }
+      if (pNid === 'SYR_GHT' || pName.includes('ghouta') || pName.includes('rif dimashq')) {
+        return makeResult(
+          'SYR',
+          `Repubblica Araba Siriana — ${rawTitle} (Rif Dimashq · Dic 1981)`,
+          `${rawTitle} · 31 Dicembre 1981 (Rif Dimashq — Siria): la provincia resta sotto pieno controllo siriano davanti alla zona smilitarizzata UNDOF sul Golan (Legge israeliana sul Golan del 14 dic condannata da Damasco e Ris. ONU 497).`,
+          'Neutrale',
+          `Repubblica Araba Siriana (Rif Dimashq · Pres. Hafez al-Assad · SYR_1980) — ${rawTitle}`
+        );
+      }
+      return makeResult(
+        'SYR',
+        `Repubblica Araba Siriana (Condanna Legge Golan 14 Dic · Crisi Zahle · Bandiera SYR_1980) — ${rawTitle}`,
+        `${rawTitle} · 31 Dicembre 1981 (Siria — Pres. Hafez al-Assad): con bandiera a due stelle verdi (SYR_1980), la Siria presidia il Libano centro-settentrionale (FAD · crisi di Zahle apr–giu) e respinge la Legge israeliana sulle Alture del Golan del 14 dicembre 1981.`,
+        'Neutrale',
+        `Repubblica Araba Siriana (Damasco · Pres. Hafez al-Assad · Dic 1981 · SYR_1980) — ${rawTitle}`
+      );
+    }
   if (s >= 51) {
       if (pNid === 'SYR_GOL' || pName.includes('quneitra') || pName.includes('golan')) {
         return makeResult(
@@ -14062,6 +14240,45 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         .replace(/della Capitale Reale del Cairo/i, 'del Cairo')
         .replace(/\/\s*Base Navale della Royal Navy/i, '')
         .replace(/\s*\((?:Zona|Comando)\s+Militare\s+Britannic[ao]\s+del\s+Canale\)/i, ' (Sponda Ovest Canale di Suez)');
+    if (s >= 58) {
+      const isMatrouh = cleanId === 'EGMT' || (egMeta?.nameLatn || rawName).toLowerCase().includes('matruh');
+      if (isSinaiEast) {
+        return makeResult(
+          'ISR',
+          `${egDisplayBase} — Sinai Orientale Ancora IDF (Protocollo MFO 3 Ago 1981 · Ritiro Finale 25 Apr 1982)`,
+          `${egDisplayBase} · 3 Agosto – 31 Dicembre 1981 (Sinai Orientale — Occupazione IDF pre-25 Apr 1982): il 3 agosto 1981 Egitto, Israele e USA firmano il protocollo istitutivo della forza internazionale MFO per vigilare sul futuro ritiro, ma al 31 dicembre 1981 il terzo orientale del Sinai (Yamit, Nuweiba, Sharm el-Sheikh) rimane ancora sotto controllo israeliano fino al 25 aprile 1982.`,
+          'Alleati',
+          `Territorio Orientale del Sinai — Occupazione IDF pre-Ritiro 25 Apr 1982 (Protocollo MFO 3 Ago 1981)`
+        );
+      }
+      if (isSinai || isWestOil) {
+        return makeResult(
+          'EGY',
+          `${egDisplayBase || rawName} — Sinai Evacuato (Egitto · Pres. Hosni Mubarak dal 14 Ott 1981 · EGY_1972)`,
+          `${egDisplayBase || rawName} · Ottobre – 31 Dicembre 1981 (Egitto — Hosni Mubarak): dopo l'assassinio di Anwar Sadat al Cairo (6 ottobre) e l'insediamento di Hosni Mubarak (14 ottobre), l'Egitto conferma gli impegni del Trattato di Pace e il protocollo MFO (3 ago) presidiando i due terzi occidentali del Sinai in attesa del ritiro israeliano dall'est il 25 aprile 1982 (bandiera EGY_1972).`,
+          'Alleati',
+          `Repubblica Araba d'Egitto — Pres. Hosni Mubarak (Protocollo MFO 3 Ago 1981 · EGY_1972)`
+        );
+      }
+      if (isMatrouh) {
+        return makeResult(
+          'EGY',
+          `${egDisplayBase || rawName} (Repubblica Araba d'Egitto · Pres. Hosni Mubarak Ott 1981 · EGY_1972)`,
+          "6–14 Ottobre / 31 Dicembre 1981 (Matrouh — Egitto): frontiera occidentale egiziana contro la Libia sotto il nuovo Presidente Hosni Mubarak (bandiera ancora EGY_1972 fino al 1984).",
+          'Alleati',
+          `Repubblica Araba d'Egitto — Matrouh (Pres. Hosni Mubarak · EGY_1972)`
+        );
+      }
+      return makeResult(
+        'EGY',
+        egDisplayBase
+          ? `${egDisplayBase} (Egitto — Assassinio Sadat 6 Ott & Pres. Hosni Mubarak 14 Ott 1981 · EGY_1972)`
+          : `${egTop.name || rawName} (Egitto · Pres. Hosni Mubarak 14 Ott 1981)`,
+        `${egMeta?.nameLatn || rawName} · 6–14 Ottobre – 31 Dicembre 1981 (Repubblica Araba d'Egitto): durante la parata militare del 6 ottobre al Cairo, estremisti assassinano il Presidente Anwar Sadat; il vicepresidente Hosni Mubarak assume la presidenza il 14 ottobre 1981 confermando la pace con Israele e mantenendo la bandiera EGY_1972 (Falco di Quraysh fino al 1984).`,
+        'Alleati',
+        `Repubblica Araba d'Egitto — Pres. Hosni Mubarak (14 Ott 1981 · EGY_1972)`
+      );
+    }
     if (s >= 56) {
       const isMatrouh = cleanId === 'EGMT' || (egMeta?.nameLatn || rawName).toLowerCase().includes('matruh');
       if (isSinaiEast) {
@@ -16820,6 +17037,22 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             topGer16?.adminTitle || 'Generalgouvernement / Deutsches Reich'
           );
         }
+        if (s >= 58) {
+          const isGdansk = nid === 'PL63' || nrm.includes('gdansk') || nrm.includes('trojmie') || nrm.includes('pomorskie');
+          return makeResult(
+            'POL',
+            isGdansk
+              ? 'Danzica / Pomorskie (Legge Marziale 13 Dic 1981 · Sospeso Solidarność · Jaruzelski)'
+              : `${rawName || 'Polska'} (PRL — Legge Marziale / Stan Wojenny 13 Dic 1981 · WRON Gen. Jaruzelski)`,
+            isGdansk
+              ? "13 – 31 Dicembre 1981 (Danzica / Pomerania — Legge Marziale): con la proclamazione dello stato di guerra (stan wojenny) il 13 dicembre 1981 da parte del Gen. Wojciech Jaruzelski (WRON), l'esercito presidia i Cantieri Navali Lenin di Danzica, sospende Solidarność e interna Lech Wałęsa e migliaia di attivisti."
+              : "13 – 31 Dicembre 1981 (Repubblica Popolare Polacca — Legge Marziale / Stan Wojenny): il 13 dicembre 1981 il Primo Ministro e leader del POUP Gen. Wojciech Jaruzelski istituisce il Consiglio Militare di Salvezza Nazionale (WRON), proclama la legge marziale in tutta la Polonia, vieta gli scioperi e sospende Solidarność.",
+            'Comintern',
+            isGdansk
+              ? 'Polska Rzeczpospolita Ludowa (PRL · Stan Wojenny 13 Dic 1981 · WRON Gen. Jaruzelski · Solidarność Sospeso)'
+              : 'Polska Rzeczpospolita Ludowa (PRL · Gen. Wojciech Jaruzelski / WRON · Legge Marziale 13 Dic 1981)'
+          );
+        }
         if (s >= 57) {
           const isGdansk = nid === 'PL63' || nrm.includes('gdansk') || nrm.includes('trojmie') || nrm.includes('pomorskie');
           return makeResult(
@@ -18787,6 +19020,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         const greOwner = bTop?.owner || 'GRE';
         const greCivilFac: FactionType =
           greOwner === 'GER' ? 'Asse' : greOwner === 'DSE' ? 'Comintern' : 'Alleati';
+        if (s >= 58 && greOwner === 'GRE') {
+          return makeResult(
+            'GRE',
+            `${bTop?.name || `${rawName || 'Ellas'}`} (Terza Repubblica Ellenica — 10° Membro CEE 1° Gen · PM Papandreou Ott 1981)`,
+            `1° Gennaio / 21 Ottobre – 31 Dicembre 1981 (Terza Repubblica Ellenica): la Grecia aderisce ufficialmente alla CEE il 1° gennaio 1981 come 10° Stato membro; il 21 ottobre Andreas Papandreou (PASOK) forma il primo governo socialista greco (bandiera GRE_1978).`,
+            'Alleati',
+            'Elliniki Dimokratia — 10° Stato Membro CEE (1° Gen 1981) · Pres. Karamanlis · PM Andreas Papandreou (GRE_1978)'
+          );
+        }
         if (s >= 55 && greOwner === 'GRE') {
           return makeResult(
             'GRE',
@@ -20890,6 +21132,9 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'BLZ':
     case '084':
     case 'XBZ': {
+      if (s >= 58) {
+        return resBelize1981();
+      }
       const topBz = getExtendedToponym('British Honduras', 'UK', nid, c, s);
       return makeResult('UK', topBz.name || 'Honduras Britannico (Belize)', topBz.note || 'Colonia della Corona Britannica', s >= 4 ? 'Alleati' : 'Neutrale', topBz.adminTitle);
     }
@@ -21368,6 +21613,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       );
     case 'SAF':
     case 'ZA':
+      if (s >= 58) {
+        return makeResult(
+          'SAF',
+          'Repubblica del Sudafrica (PM P.W. Botha · Bantustan Ciskei 4 Dic Non Riconosciuto ONU)',
+          "4 Dicembre – 31 Dicembre 1981 (Repubblica del Sudafrica): il regime dell'apartheid concede l'«indipendenza» nominale al bantustan del Ciskei (Eastern Cape), privo di qualsiasi riconoscimento internazionale e mantenuto entro il Sudafrica con Transkei, Bophuthatswana e Venda.",
+          'Alleati',
+          'Republic of South Africa — PM P.W. Botha (Ciskei Non Riconosciuto 4 Dic 1981 · Embargo ONU Ris. 418)'
+        );
+      }
       if (s >= 56) {
         return makeResult(
           'SAF',
@@ -21541,6 +21795,9 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'IRQ':
     case '368':
     case 'XIQ':
+    if (s >= 58) {
+        return resIraq1981(rawName || undefined, nid === 'IQBG' || nrm.includes('baghdad'));
+      }
     if (s >= 57) {
         return resIraq1980(rawName || undefined);
       }
@@ -22503,6 +22760,12 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
           if (s >= 56) return resGrenada1979();
           return makeResult('GRD', "Grenada (Indipendenza Sovrana — 7 Febbraio 1974 · Saint George's)", "Stato sovrano dal 7 febbraio 1974 (PM Eric Gairy · GRD_1974).", 'Alleati', 'Grenada — Commonwealth Realm (7 Feb 1974)');
         }
+        if (s >= 58 && (nrm.includes('antigua') || nid.startsWith('AG') || nid === 'HIST_XX_ANTIGUA_AND_BARBUDA')) {
+          return resAntigua1981();
+        }
+        if (s >= 58 && ((nrm.includes('dominica') && !nrm.includes('dominican')) || nid.startsWith('DM'))) {
+          return makeResult('DMA', 'Commonwealth di Dominica (Aggiornamento Bandiera DMA_1981 — 3 Nov 1981 · Roseau)', 'Emendamento della bandiera del 3 novembre 1981 (croce giallo-nero-bianca & stelle bordate d’oro · PM Eugenia Charles).', 'Neutrale', 'Commonwealth of Dominica (3 Nov 1981 · DMA_1981)');
+        }
         if (s >= 55 && ((nrm.includes('dominica') && !nrm.includes('dominican')) || nid.startsWith('DM'))) {
           return makeResult('DMA', 'Commonwealth di Dominica (Repubblica Sovrana — 3 Novembre 1978 · Roseau · DMA_1978)', 'Repubblica sovrana dal 3 novembre 1978 (PM Patrick John · DMA_1978).', 'Neutrale', 'Commonwealth of Dominica (3 Nov 1978)');
         }
@@ -22636,6 +22899,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nid === '682' ||
         nid === '536'
       ) {
+        if (s >= 58) {
+          return makeResult(
+            'SAU',
+            "Regno dell'Arabia Saudita — Fondazione Consiglio di Cooperazione del Golfo (CCG · 25 Mag 1981 · Re Khalid)",
+            "25 Maggio – 31 Dicembre 1981 (Arabia Saudita — Riyad): con la firma dello Statuto di Abu Dhabi (25 mag 1981), l'Arabia Saudita co-fonda il Consiglio di Cooperazione del Golfo (CCG/GCC) con Bahrein, EAU, Kuwait, Oman e Qatar e ospita a Riyad il Segretariato permanente.",
+            'Alleati',
+            "Al-Mamlakah al-‘Arabiyyah as-Su‘ūdiyyah — Re Khalid · Sede CCG/GCC (25 Mag 1981)"
+          );
+        }
         if (s >= 41) {
           return makeResult(
             'SAU',
@@ -22784,6 +23056,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nrm.includes('san miguel') ||
         nid.startsWith('SV')
       ) {
+        if (s >= 58) {
+          return makeResult(
+            'SLV',
+            'Repubblica di El Salvador (Offensiva Generale FMLN Gen 1981 & Escalation Guerra Civile)',
+            'Escalation della guerra civile salvadoregna tra Giunta/Duarte e FMLN (1981).',
+            'Alleati',
+            'República de El Salvador — Pres. José Napoleón Duarte (Guerra Civile 1981)'
+          );
+        }
         if (s >= 57) {
           return makeResult(
             'SLV',
@@ -22815,6 +23096,7 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nid.startsWith('HN')
       ) {
         if (nrm.includes('british') || nrm.includes('belize')) {
+          if (s >= 58) return resBelize1981();
           return makeResult('UK', 'Honduras Britannico (Belize)', 'Colonia della Corona Britannica');
         }
         return makeResult('HND', getTop('HND').name || 'Repubblica dell\'Honduras', 'Presidenza del Gen. Tiburcio Carías Andino (El Cariato)');
@@ -22989,6 +23271,7 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nrm.includes('british honduras') ||
         nid.startsWith('BZ')
       ) {
+        if (s >= 58) return resBelize1981();
         return makeResult('UK', 'Honduras Britannico (Belize)', 'Colonia della Corona Britannica');
       }
 
@@ -23528,6 +23811,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             '20 Ottobre – 31 Dicembre 1952 (Stato di Emergenza / Rivolta Mau Mau): il 20 ottobre 1952 il governatore britannico Sir Evelyn Baring proclama lo stato di Emergenza nella Colonia del Kenya (Operazione Jock Scott e arresto di Jomo Kenyatta) per fronteggiare l\'insurrezione armata Mau Mau (Kenya Land and Freedom Army) nella Central Province (Altipiani Kikuyu attorno al Monte Kenya e ai monti Aberdare), nella Rift Valley orientale e a Nairobi.',
             'Alleati',
             'Kenya Colony and Protectorate — Stato di Emergenza Mau Mau (Gov. Sir Evelyn Baring · 20 Ott 1952)'
+          );
+        }
+        if (s >= 58 && (nrm.includes('gold coast') || nrm.includes('ghana'))) {
+          return makeResult(
+            'GHA',
+            'Repubblica del Ghana (Secondo Colpo di Stato di Jerry Rawlings · 31 Dic 1981 · PNDC)',
+            "31 Dicembre 1981 (Ghana — Accra): nell'ultimo giorno dell'anno il tenente d'aviazione Jerry Rawlings rovescia il presidente civile Hilla Limann, sospende la Costituzione e instaura il Consiglio Provvisorio di Difesa Nazionale (PNDC · GHA_1966).",
+            'Neutrale',
+            'Republic of Ghana — PNDC Chairman Flt. Lt. Jerry Rawlings (Accra · Golpe 31 Dic 1981 · GHA_1966)'
           );
         }
         if (s >= 56 && (nrm.includes('gold coast') || nrm.includes('ghana'))) {

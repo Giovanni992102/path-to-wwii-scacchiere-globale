@@ -561,12 +561,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 57,
-        toStep: 99,
+        toStep: 57,
         status: 'active',
         statusLabel: 'Attiva · 154 Stati (+Zimbabwe ZWE 25 Ago & Saint Vincent VCT 16 Set 1980 · No Vanuatu fino Set 1981 · Ris. 478)',
         phaseTitle: 'Ammissioni +ZWE & +VCT (154 Membri · No KIR/VUT) · Ris. CdS 478 su Gerusalemme & Ris. ES-6/2 Afghanistan',
         summary:
           "Nel 1980 entrano alle Nazioni Unite la Repubblica dello Zimbabwe (`ZWE`, 25 agosto 1980, 153° Stato membro) e Saint Vincent e Grenadine (`VCT`, 16 settembre 1980, 154° membro), mentre restano esterne Vanuatu (`VUT`, ammessa solo il 15 settembre 1981) e Kiribati (`KIR`, 1999). L'ONU condanna l'invasione sovietica dell'Afghanistan (Ris. AG ES-6/2, 14 gen), approva la Risoluzione CdS 478 (20 ago) contro la Legge di Gerusalemme e la Risoluzione 479 (28 set) sulla guerra Iran–Iraq.",
+      },
+      {
+        fromStep: 58,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 157 Stati (+Vanuatu VUT 15 Set, +Belize BLZ 25 Set, +Antigua ATG 11 Nov 1981 · Ris. 487 & 497)',
+        phaseTitle: 'Ammissioni +VUT, +BLZ & +ATG (157 Membri · No KIR) · Ris. CdS 487 (Osirak) & 497 (Legge Golan)',
+        summary:
+          "Nel 1981 le Nazioni Unite salgono a 157 Stati membri con l'ammissione di Vanuatu (`VUT`, 15 set), Belize (`BLZ`, 25 set) e Antigua e Barbuda (`ATG`, 11 nov; Kiribati `KIR` aderirà solo nel 1999 e il Ciskei resta condannato/non riconosciuto). Il Consiglio di Sicurezza approva all'unanimità la Risoluzione 487 (19 giu 1981) che condanna il raid israeliano su Osirak e la Risoluzione 497 (17 dic 1981) che dichiara nulla la Legge israeliana sulle Alture del Golan.",
       },
     ],
     milestones: [
@@ -593,6 +602,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 55, dateLabel: '19 Mar, 19 Set & 18 Dic 1978', title: 'Istituzione UNIFIL (Ris. 425) · Ingresso +SLB & +DMA (151 Membri)', detail: 'UNIFIL dispiegata nel Libano meridionale; ammissione delle Isole Salomone (19 set) e Dominica (18 dic), mentre Tuvalu entra solo nel 2000.' },
       { step: 56, dateLabel: '18 Set & 4 Dic 1979', title: 'Ammissione +LCA (152 Membri) · Risoluzione CdS 457 su Teheran', detail: 'Entra Saint Lucia (152° Stato ONU; non ancora KIR/VCT); il CdS chiede il rilascio degli ostaggi USA a Teheran.' },
       { step: 57, dateLabel: '25 Ago & 16 Set 1980', title: 'Ammissione +ZWE & +VCT (154 Membri) · Ris. 478 & ES-6/2', detail: 'Entrano Zimbabwe e Saint Vincent (Vanuatu entrerà solo il 15 set 1981); condanna dell\'invasione URSS in Afghanistan e Legge di Gerusalemme.' },
+      { step: 58, dateLabel: '19 Giu, Set–Nov & 17 Dic 1981', title: 'Ammissioni +VUT, +BLZ & +ATG (157 Membri) · Ris. 487 & 497', detail: 'Entrano Vanuatu (15 set), Belize (25 set) e Antigua e Barbuda (11 nov); Ris. CdS 487 condanna il raid su Osirak e Ris. 497 dichiara nulla la Legge sul Golan.' },
     ],
     members: [
       { code: 'USA', role: 'P5 · Veto', joinStep: 10 },
@@ -743,6 +753,9 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'LCA', label: 'Saint Lucia (18 Set 1979)', role: 'Membro', joinStep: 56 },
       { code: 'ZWE', label: 'Zimbabwe (25 Ago 1980)', role: 'Membro', joinStep: 57 },
       { code: 'VCT', label: 'Saint Vincent e Grenadine (16 Set 1980)', role: 'Membro', joinStep: 57 },
+      { code: 'VUT', label: 'Vanuatu (15 Set 1981)', role: 'Membro', joinStep: 58 },
+      { code: 'BLZ', label: 'Belize (25 Set 1981)', role: 'Membro', joinStep: 58 },
+      { code: 'ATG', label: 'Antigua e Barbuda (11 Nov 1981)', role: 'Membro', joinStep: 58 },
     ],
   },
 
@@ -918,12 +931,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 57,
-        toStep: 99,
+        toStep: 57,
         status: 'active',
         statusLabel: 'Attive · CEE ancora a 9 Membri al 31 Dic 1980 (Grecia GRE dal 1° Gen 1981 · Commissione Jenkins)',
         phaseTitle: 'Europa dei Nove al 31 Dic 1980 (Pre-Allargamento alla Grecia `GRE` 1° Gen 1981)',
         summary:
           'Al 31 dicembre 1980 le Comunità Europee (CEE/CECA/Euratom) contano ancora nove Stati membri (BEL, FRA, BRD, ITA, LUX, HOL, UK, IRE, DEN): l’adesione formale della Grecia (`GRE`, 10° membro dopo il Trattato firmato ad Atene il 28 maggio 1979) diverrà operativa solo il 1° gennaio 1981.',
+      },
+      {
+        fromStep: 58,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attive · CEE a 10 Stati Membri (Ingresso Grecia `GRE` 1° Gen 1981 · Commissione Thorn)',
+        phaseTitle: 'Secondo Allargamento CEE (1° Gennaio 1981) — L’Europa dei Dieci (+Grecia `GRE`)',
+        summary:
+          'Il 1° gennaio 1981 la Repubblica Ellenica (`GRE`) aderisce ufficialmente a CEE, CECA ed Euratom diventando il 10° Stato membro della Comunità sotto la nuova Commissione guidata da Gaston Thorn (Portogallo e Spagna aderiranno solo nel gennaio 1986).',
       },
     ],
     milestones: [
@@ -940,6 +962,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 35, dateLabel: '1° Gen – Mar 1958', title: 'CEE & Euratom in Vigore · Commissione Hallstein', detail: 'Entrano in vigore il Mercato Comune Europeo (CEE) e l’Euratom tra i Sei; Walter Hallstein guida la Commissione CEE e Robert Schuman l’Assemblea Parlamentare Europea.' },
       { step: 44, dateLabel: '1° Lug 1967', title: 'Entrata in Vigore del Trattato di Fusione (CEE/CECA/Euratom)', detail: 'Unificati gli esecutivi delle tre Comunità Europee sotto la Commissione Jean Rey a Bruxelles.' },
       { step: 57, dateLabel: '31 Dic 1980', title: 'CEE Ancora a 9 Membri (Vigilia Ingresso Grecia)', detail: 'Alla fine del 1980 i membri CEE restano 9 (nessuna adesione di `GRE`, che scatterà solo il 1° gennaio 1981).' },
+      { step: 58, dateLabel: '1° Gen 1981', title: 'Secondo Allargamento: Ingresso della Grecia (`GRE`, 10° Membro)', detail: 'La Repubblica Ellenica aderisce ufficialmente a CEE, CECA ed Euratom portando le Comunità Europee da 9 a 10 Stati membri.' },
     ],
     members: [
       { code: 'FRA', role: 'Fondatore', joinStep: 25 },
@@ -951,6 +974,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'UK', label: 'Regno Unito (1° Gen 1973)', role: 'Membro', joinStep: 50 },
       { code: 'IRE', label: 'Irlanda (1° Gen 1973)', role: 'Membro', joinStep: 50 },
       { code: 'DEN', label: 'Danimarca incl. Groenlandia, escl. Fær Øer (1° Gen 1973)', role: 'Membro', joinStep: 50 },
+      { code: 'GRE', label: 'Grecia (1° Gen 1981)', role: 'Membro', joinStep: 58 },
     ],
   },
 
@@ -1412,12 +1436,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 51,
-        toStep: 99,
+        toStep: 57,
         status: 'active',
         statusLabel: 'Attiva · 15 Membri (Uscita GRE dal Comando Militare Integrato 14 Ago 1974 · Crisi Cipro TUR/GRE & Garofani POR)',
         phaseTitle: 'Crisi di Cipro (Turchia TUR vs Grecia GRE), Ritiro Greco dal Comando Militare NATO (14 Ago 1974) & Portogallo MFA',
         summary:
           'Nel 1974 l’Alleanza affronta una grave crisi sul fianco sud-orientale: dopo l’Operazione Attila turca a Cipro (lug–ago) e il ritorno della democrazia ad Atene (Karamanlis), il 14 agosto 1974 la Grecia ritira le proprie forze dal comando militare integrato NATO pur restando membro politico. Intanto la Rivoluzione dei Garofani del 25 aprile trasforma il Portogallo (membro fondatore) verso la democrazia e negli USA Gerald Ford succede a Nixon firmando la Dichiarazione di Ottawa (giu).',
+      },
+      {
+        fromStep: 58,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 15 Membri (Protocollo Adesione Spagna Dic 1981 · Ingresso Formale Solo 30 Mag 1982)',
+        phaseTitle: '15 Membri NATO al 31 Dic 1981 (Spagna Non Ancora Membro fino al 30 Mag 1982) · Legge Marziale Polonia',
+        summary:
+          'Al 31 dicembre 1981 l’Alleanza Atlantica conta ancora 15 Stati membri: il 10 dicembre 1981 i ministri degli Esteri firmano il protocollo di adesione della Spagna, ma il Regno di Spagna (`SPA`) diverrà ufficialmente il 16° membro solo il 30 maggio 1982 al completamento delle ratifiche. L’Alleanza condanna la Legge Marziale in Polonia (13 dic) sotto la nuova amministrazione statunitense Reagan.',
       },
     ],
     milestones: [
@@ -2466,12 +2499,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 57,
-        toStep: 99,
+        toStep: 57,
         status: 'active',
         statusLabel: 'Attiva · +Zimbabwe (ZWE 18 Apr) & +Vanuatu (VUT 30 Lug 1980) · 44 Membri',
         phaseTitle: 'Espansione 1980 (+Zimbabwe `ZWE` 18 Apr & +Vanuatu `VUT` 30 Lug · 44 Membri)',
         summary:
           'Nel 1980 aderiscono al Commonwealth la Repubblica dello Zimbabwe (`ZWE`, 18 aprile 1980, dopo la vittoria elettorale dello ZANU-PF prevista da Lancaster House) e la Repubblica di Vanuatu (`VUT`, 30 luglio 1980, ex Nuove Ebridi), portando i membri a 44 (Belize e Antigua e Barbuda entreranno nel 1981).',
+      },
+      {
+        fromStep: 58,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · +Belize (`BLZ` 21 Set) & +Antigua e Barbuda (`ATG` 1° Nov 1981) · 46 Membri',
+        phaseTitle: 'Espansione 1981 (+Belize `BLZ` 21 Set & +Antigua e Barbuda `ATG` 1° Nov · 46 Membri) · CHOGM Melbourne',
+        summary:
+          'Nel 1981 aderiscono al Commonwealth come Reami sovrani il Belize (`BLZ`, 21 set 1981) e Antigua e Barbuda (`ATG`, 1° nov 1981), portando l’organizzazione a 46 membri sovrani e associati dopo il Vertice CHOGM di Melbourne (30 set – 7 ott 1981).',
       },
     ],
     milestones: [
@@ -2489,6 +2531,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 53, dateLabel: '29 Giu & 1° Ago 1976', title: 'Adesione Seychelles (`SYC`) & Repubblica Trinidad e Tobago (`TTO`)', detail: 'Le Seychelles entrano nel Commonwealth recuperando Aldabra, Farquhar e Desroches; Trinidad e Tobago diviene repubblica nel Commonwealth.' },
       { step: 56, dateLabel: '1–7 Ago · Ott 1979', title: 'Vertice CHOGM di Lusaka & Adesioni +LCA, +KIR e +VCT', detail: 'Il Commonwealth lancia la conferenza di Lancaster House e accoglie Saint Lucia (22 feb), Kiribati (12 lug) e Saint Vincent (27 ott).' },
       { step: 57, dateLabel: '18 Apr & 30 Lug 1980', title: 'Adesioni +Zimbabwe (`ZWE`) & +Vanuatu (`VUT`) · 44 Membri', detail: 'Entrano nel Commonwealth i due nuovi Stati indipendenti del 1980: Zimbabwe e Vanuatu (Belize e Antigua aderiranno nel 1981).' },
+      { step: 58, dateLabel: '21 Set & 1° Nov 1981', title: 'Adesioni +Belize (`BLZ`) & +Antigua e Barbuda (`ATG`) · 46 Membri', detail: 'Entrano nel Commonwealth i due nuovi Reami indipendenti del 1981 dopo il Vertice CHOGM di Melbourne.' },
     ],
     members: [
       { code: 'UK', role: 'Fondatore', joinStep: 0 },
@@ -2539,6 +2582,8 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'VCT', label: 'Saint Vincent e Grenadine (27 Ott 1979)', role: 'Membro', joinStep: 56 },
       { code: 'ZWE', label: 'Repubblica dello Zimbabwe (18 Apr 1980)', role: 'Membro', joinStep: 57 },
       { code: 'VUT', label: 'Repubblica di Vanuatu (30 Lug 1980)', role: 'Membro', joinStep: 57 },
+      { code: 'BLZ', label: 'Belize (21 Set 1981)', role: 'Membro', joinStep: 58 },
+      { code: 'ATG', label: 'Antigua e Barbuda (1° Nov 1981)', role: 'Membro', joinStep: 58 },
     ],
   },
 
@@ -3473,6 +3518,63 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'SMR', label: 'San Marino', role: 'Firmatario', joinStep: 52 },
       { code: 'LIE', label: 'Liechtenstein', role: 'Firmatario', joinStep: 52 },
       { code: 'VAT', label: 'Santa Sede (Città del Vaticano)', role: 'Firmatario', joinStep: 52 },
+    ],
+  },
+
+  // 23. CONSIGLIO DI COOPERAZIONE DEL GOLFO — CCG / GCC (25 Maggio 1981)
+  {
+    id: 'gcc',
+    acronym: 'CCG',
+    name: 'Consiglio di Cooperazione del Golfo (GCC)',
+    officialName: 'Majlis at-Taʿāwun li-Duwal al-Khalīj al-ʿArabiyya / Gulf Cooperation Council',
+    category: 'regional',
+    categoryLabel: 'Sicurezza & Economia del Golfo',
+    accentColor: '#10b981',
+    headquarters: 'Riyad (Arabia Saudita · Statuto firmato ad Abu Dhabi)',
+    foundedDate: '25 Maggio 1981',
+    treaty: 'Carta Istitutiva del Consiglio di Cooperazione del Golfo (Abu Dhabi, 25 Maggio 1981)',
+    keyFigures: 'Re Khalid bin Abd al-Aziz Al Saʿud (SAU) · Sceicco Zayed bin Sultan Al Nahyan (ARE) · Sceicco Jaber Al-Ahmad Al-Sabah (KWT) · Sultano Qaboos (OMN)',
+    mission:
+      'Coordinare la sicurezza collettiva, la difesa strategica dello Stretto di Hormuz e l’integrazione economica e doganale delle sei monarchie arabe del Golfo Persico di fronte alla Rivoluzione Islamica iraniana e alla Guerra Iran–Iraq.',
+    keyArticles: [
+      'Art. 4 Statuto GCC: Cooperazione e integrazione economica, finanziaria, commerciale e industriale verso un mercato comune del Golfo.',
+      'Integrazione Difensiva del Golfo: Coordinamento militare e condivisione dell’intelligence tra le sei monarchie arabe (escludendo Iraq e Yemen) a tutela dei giacimenti e delle rotte petrolifere.',
+    ],
+    organs: [
+      { name: 'Consiglio Supremo', role: 'Vertice dei Capi di Stato delle sei monarchie fondatrici (presidenza annuale a rotazione).' },
+      { name: 'Consiglio Ministeriale', role: 'Riunione dei Ministri degli Esteri responsabili di sicurezza, politica estera e attuazione strategica.' },
+      { name: 'Segretariato Generale (Riyad)', role: 'Organo esecutivo e amministrativo permanente guidato dal primo Segretario Generale Abdullah Bishara.' },
+    ],
+    phases: [
+      {
+        fromStep: 0,
+        toStep: 57,
+        status: 'inactive',
+        statusLabel: 'Non Ancora Istituito',
+        phaseTitle: 'Pre-CCG (1936–1980) — Prima dello Statuto di Abu Dhabi del 25 Maggio 1981',
+        summary:
+          'Il Consiglio di Cooperazione del Golfo non esiste ancora fino al 25 maggio 1981, quando lo shock della Rivoluzione Islamica iraniana (1979) e lo scoppio della Guerra Iran–Iraq (settembre 1980) spingono le sei monarchie arabe del Golfo ad unirsi.',
+      },
+      {
+        fromStep: 58,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 6 Monarchie Fondatrici del Golfo (Fondazione 25 Mag 1981)',
+        phaseTitle: 'Statuto di Abu Dhabi (25 Maggio 1981) — Blocco a Sei (SAU, BHR, ARE, KWT, OMN, QAT)',
+        summary:
+          'Il 25 maggio 1981 ad Abu Dhabi Arabia Saudita (SAU), Bahrein (BHR), Emirati Arabi Uniti (ARE), Kuwait (KWT), Oman (OMN) e Qatar (QAT) firmano lo statuto del Consiglio di Cooperazione del Golfo (CCG/GCC), creando un blocco di cooperazione economica e difensiva nel cuore della Guerra Iran–Iraq.',
+      },
+    ],
+    milestones: [
+      { step: 58, dateLabel: '25 Mag 1981', title: 'Firma dello Statuto del CCG ad Abu Dhabi (6 Fondatori)', detail: 'Arabia Saudita, Bahrein, EAU, Kuwait, Oman e Qatar fondano il Consiglio di Cooperazione del Golfo con sede permanente a Riyad.' },
+    ],
+    members: [
+      { code: 'SAU', label: 'Arabia Saudita', role: 'Fondatore', joinStep: 58 },
+      { code: 'BHR', label: 'Bahrein', role: 'Fondatore', joinStep: 58 },
+      { code: 'ARE', label: 'Emirati Arabi Uniti', role: 'Fondatore', joinStep: 58 },
+      { code: 'KWT', label: 'Kuwait', role: 'Fondatore', joinStep: 58 },
+      { code: 'OMN', label: 'Oman', role: 'Fondatore', joinStep: 58 },
+      { code: 'QAT', label: 'Qatar', role: 'Fondatore', joinStep: 58 },
     ],
   },
 ];

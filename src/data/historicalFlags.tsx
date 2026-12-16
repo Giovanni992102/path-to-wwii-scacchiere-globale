@@ -185,6 +185,13 @@ import {
   POL_1980_DATA_URL,
   FROLINAT_1966_DATA_URL,
 } from './flags/flags1980';
+import {
+  BLZ_1981_DATA_URL,
+  ATG_1981_DATA_URL,
+  DMA_1981_DATA_URL,
+  SPA_1981_DATA_URL,
+  UK_JE_1981_DATA_URL,
+} from './flags/flags1981';
 
 const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: number }> = {
   MOZ_1975: { dataUrl: MOZ_1975_DATA_URL, width: 1023, height: 614 },
@@ -231,6 +238,11 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   SOV_1980: { dataUrl: SOV_1980_DATA_URL, width: 1200, height: 600 },
   POL_1980: { dataUrl: POL_1980_DATA_URL, width: 1280, height: 800 },
   FROLINAT_1966: { dataUrl: FROLINAT_1966_DATA_URL, width: 1400, height: 1000 },
+  BLZ_1981: { dataUrl: BLZ_1981_DATA_URL, width: 900, height: 600 },
+  ATG_1981: { dataUrl: ATG_1981_DATA_URL, width: 900, height: 600 },
+  DMA_1981: { dataUrl: DMA_1981_DATA_URL, width: 1200, height: 600 },
+  SPA_1981: { dataUrl: SPA_1981_DATA_URL, width: 750, height: 500 },
+  UK_JE_1981: { dataUrl: UK_JE_1981_DATA_URL, width: 1000, height: 600 },
 };
 
 import { FLAGS_1936 } from './flags/flags1936';
@@ -796,9 +808,15 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
     const s = typeof step === 'number' ? step : 0;
 
+    if (s >= 58) {
+
+      return officialSvgFlag('SPA_1981', 'Regno di Spagna — Stemma Costituzionale Legge 33/1981 (dal 19 Dicembre 1981)');
+
+    }
+
     if (s >= 54) {
 
-      return officialSvgFlag('SPA_1977', 'Regno di Spagna — Aquila di San Giovanni Transitoria (21 Gennaio 1977 – 1981)');
+      return officialSvgFlag('SPA_1977', 'Regno di Spagna — Aquila di San Giovanni Transitoria (21 Gennaio 1977 – 18 Dicembre 1981)');
 
     }
 
@@ -1036,6 +1054,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   UK_IOM: () => officialSvgFlag('UK_IOM', 'Isola di Man — Triskelion (Dipendenza della Corona)'),
   UK_GG_1936: () => officialSvgFlag('UK_GG_1936', 'Baliato di Guernsey — Croce di San Giorgio (1936–1985)'),
   UK_JE_PRE81: () => officialSvgFlag('UK_JE_PRE81', 'Baliato di Jersey — Croce di Sant\'Andrea pre-1981'),
+  UK_JE_1981: () => officialSvgFlag('UK_JE_1981', 'Baliato di Jersey — Stemma Plantageneto Coronato (dal 7 Apr 1981)'),
 
   // TERRITORI ESTERNI & NON INCORPORATI USA (Wikimedia Commons verbatim)
   US_ALASKA_1927: () => officialSvgFlag('US_ALASKA_1927', 'Territory of Alaska (Bandiera Ufficiale 1927–1959)'),
@@ -3952,8 +3971,14 @@ HISTORICAL_FLAGS['TUVALU'] = HISTORICAL_FLAGS['TVL'];
 
 HISTORICAL_FLAGS['DMA_1978'] = () =>
   officialSvgFlag('DMA_1978', 'Commonwealth di Dominica — Bandiera Originale 1978–1981 (Croce Giallo-Bianco-Nera · Indipendenza 3 Nov 1978)');
+HISTORICAL_FLAGS['DMA_1981'] = () =>
+  officialSvgFlag('DMA_1981', 'Commonwealth di Dominica — Croce Giallo-Nero-Bianca & Stelle Bordate d\'Oro (3 Nov 1981 – 1988)');
 HISTORICAL_FLAGS['DMA'] = (step?: number) =>
-  step !== undefined && step < 55 ? HISTORICAL_FLAGS['UK'](step) : HISTORICAL_FLAGS['DMA_1978']();
+  step !== undefined && step >= 58
+    ? HISTORICAL_FLAGS['DMA_1981']()
+    : step !== undefined && step < 55
+    ? HISTORICAL_FLAGS['UK'](step)
+    : HISTORICAL_FLAGS['DMA_1978']();
 HISTORICAL_FLAGS['DOMINICA'] = HISTORICAL_FLAGS['DMA'];
 
 HISTORICAL_FLAGS['LCA_1979'] = () =>
@@ -3986,6 +4011,23 @@ HISTORICAL_FLAGS['VUT_1980'] = () =>
 HISTORICAL_FLAGS['VUT'] = (step?: number) =>
   step !== undefined && step < 57 ? HISTORICAL_FLAGS['FRA'](step) : HISTORICAL_FLAGS['VUT_1980']();
 HISTORICAL_FLAGS['VANUATU'] = HISTORICAL_FLAGS['VUT'];
+
+HISTORICAL_FLAGS['SPA_1981'] = () =>
+  officialSvgFlag('SPA_1981', 'Regno di Spagna — Stemma Costituzionale Legge 33/1981 (dal 19 Dic 1981)');
+
+HISTORICAL_FLAGS['BLZ_1981'] = () =>
+  officialSvgFlag('BLZ_1981', 'Belize — Bandiera Sovrana Nazionale (Indipendenza 21 Set 1981 – 2019)');
+HISTORICAL_FLAGS['BLZ'] = (step?: number) =>
+  step !== undefined && step < 58 ? HISTORICAL_FLAGS['UK'](step) : HISTORICAL_FLAGS['BLZ_1981']();
+HISTORICAL_FLAGS['BELIZE'] = HISTORICAL_FLAGS['BLZ'];
+
+HISTORICAL_FLAGS['ATG_1981'] = () =>
+  officialSvgFlag('ATG_1981', 'Antigua e Barbuda — Bandiera Sovrana Nazionale (Indipendenza 1° Nov 1981+)');
+HISTORICAL_FLAGS['ATG'] = (step?: number) =>
+  step !== undefined && step < 58 ? HISTORICAL_FLAGS['UK'](step) : HISTORICAL_FLAGS['ATG_1981']();
+HISTORICAL_FLAGS['ANTIGUA'] = HISTORICAL_FLAGS['ATG'];
+HISTORICAL_FLAGS['ANTIGUA_AND_BARBUDA'] = HISTORICAL_FLAGS['ATG'];
+HISTORICAL_FLAGS['ANTIGUA_E_BARBUDA'] = HISTORICAL_FLAGS['ATG'];
 
 
 
@@ -4191,6 +4233,7 @@ export function getSecondaryCoFlag(
     display === 'UK_IOM' ||
     display === 'UK_GG_1936' ||
     display === 'UK_JE_PRE81' ||
+    display === 'UK_JE_1981' ||
     display === 'ADEN_1937' ||
     display === 'ADEN_1963' ||
     display === 'FSA_1963' ||
@@ -5331,14 +5374,14 @@ export function getSecondaryCoFlag(
         openTarget: step >= 32 ? 'BGU_1955' : 'BGU_1919',
       };
     }
-    if (step >= 44 && (fidUpper === 'HIST_XX_ANTIGUA_AND_BARBUDA' || resNameLower.includes('antigua'))) {
+    if (step >= 44 && step < 58 && (fidUpper === 'HIST_XX_ANTIGUA_AND_BARBUDA' || resNameLower.includes('antigua'))) {
       return {
         code: 'ATG_1967',
-        title: 'Stato Associato di Antigua e Barbuda (West Indies Act · 27 Febbraio 1967 — Autogoverno Interno UK)',
+        title: 'Stato Associato di Antigua e Barbuda (West Indies Act · 27 Febbraio 1967 – 31 Ottobre 1981 — Autogoverno Interno UK)',
         openTarget: 'ATG_1967',
       };
     }
-    if (step >= 44 && (fidUpper === 'HIST_XX_SAINT_LUCIA' || resNameLower.includes('saint lucia') || resNameLower.includes('st. lucia'))) {
+    if (step >= 44 && step < 56 && (fidUpper === 'HIST_XX_SAINT_LUCIA' || resNameLower.includes('saint lucia') || resNameLower.includes('st. lucia'))) {
       return {
         code: 'LCA_1967',
         title: 'Stato Associato di Saint Lucia — Pitons 1967–1979 (1° Marzo 1967 — Autogoverno Interno UK)',
@@ -5352,7 +5395,7 @@ export function getSecondaryCoFlag(
         openTarget: 'GRD_1967',
       };
     }
-    if (fidUpper === 'HIST_XX_BELIZE' || resNameLower.includes('british honduras') || resNameLower.includes('belize')) {
+    if (step < 58 && (fidUpper === 'HIST_XX_BELIZE' || resNameLower.includes('british honduras') || resNameLower.includes('belize'))) {
       return {
         code: 'BHO_1919',
         title: 'Honduras Britannico — Blue Ensign Coloniale (1919–1981)',
@@ -5386,11 +5429,17 @@ export function getSecondaryCoFlag(
       };
     }
     if (fidUpper === 'JE' || resNameLower.includes('jersey')) {
-      return {
-        code: 'UK_JE_PRE81',
-        title: 'Baliato di Jersey (Crown Dependency) — Croce di Sant\'Andrea (pre-1981)',
-        openTarget: 'UK_JE_PRE81',
-      };
+      return step >= 58
+        ? {
+            code: 'UK_JE_1981',
+            title: 'Baliato di Jersey (Crown Dependency) — Stemma Plantageneto Coronato (dal 7 Apr 1981)',
+            openTarget: 'UK_JE_1981',
+          }
+        : {
+            code: 'UK_JE_PRE81',
+            title: 'Baliato di Jersey (Crown Dependency) — Croce di Sant\'Andrea (pre-1981)',
+            openTarget: 'UK_JE_PRE81',
+          };
     }
     if (fidUpper === 'HIST_XX_ISLE_OF_MAN_UK' || resNameLower.includes('isle of man') || resNameLower.includes('isola di man')) {
       return {
@@ -5472,7 +5521,7 @@ export function getSecondaryCoFlag(
     };
   }
 
-  if (step >= 57 && code === 'TCD') {
+  if (step === 57 && code === 'TCD') {
     return {
       code: 'LBY',
       title: 'Intervento Militare Diretto della Gran Jamahiriya Libica a N’Djamena (15 Dicembre 1980)',

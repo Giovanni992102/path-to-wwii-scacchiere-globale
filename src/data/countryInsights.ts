@@ -811,6 +811,10 @@ const AUTONOMOUS_DISPLAY_ALIASES: Record<string, { sovereign: string; title: str
     sovereign: 'UK',
     title: 'Baliato di Jersey — Dipendenza della Corona Britannica (fino al 1981)',
   },
+  UK_JE_1981: {
+    sovereign: 'UK',
+    title: 'Baliato di Jersey — Dipendenza della Corona Britannica (dal 7 Apr 1981)',
+  },
   UK_IOM: {
     sovereign: 'UK',
     title: 'Isola di Man — Dipendenza della Corona Britannica (Triskelion)',

@@ -891,7 +891,9 @@ export function resolveFranceExtendedStep(
 
   // 3. Note dettagliate per dipartimento & fase
   let note: string;
-  if (s >= 46) {
+  if (s >= 58) {
+    note = `${meta.name} (Cinquième République — Presidenza François Mitterrand, 21 Maggio 1981): il 10 maggio 1981 François Mitterrand (Partito Socialista) vince le elezioni presidenziali e giura il 21 maggio come primo Presidente socialista della Quinta Repubblica Francese (Primo Ministro Pierre Mauroy).`;
+  } else if (s >= 46) {
     note = `${meta.name} (Cinquième République — Dimissioni di De Gaulle 28 Apr & Presidenza Georges Pompidou 15 Giu 1969): sconfitto il 27 aprile 1969 al referendum sulla riforma del Senato e delle regioni, Charles de Gaulle si dimette il 28 aprile; il 15 giugno 1969 il gollista Georges Pompidou è eletto Presidente della Repubblica (Primo Ministro Jacques Chaban-Delmas). Al Vertice CEE dell'Aia (1–2 dic 1969) Parigi apre all'allargamento europeo e sblocca il veto sul Regno Unito.`;
   } else if (s >= 45) {
     note = `${meta.name} (Cinquième République — Maggio '68, Vittoria Gollista di Giugno & Sgombero Mers el-Kébir): scossa a maggio dagli scioperi generali e dalla rivolta studentesca di Parigi (Accordi di Grenelle), la Francia di Charles de Gaulle ottiene alle elezioni legislative del 23–30 giugno una storica maggioranza assoluta UDR; sul fronte strategico l'Algeria assume il 31 gen–1 feb il controllo di Mers el-Kébir dopo l'evacuazione francese.`;
@@ -915,7 +917,10 @@ export function resolveFranceExtendedStep(
   let histName = `${meta.name} (${s >= 19 ? 'Quatrième République' : 'GPRF'})`;
   let adminTitle = 'Gouvernement Provisoire de la République Française (GPRF)';
 
-  if (s >= 46) {
+  if (s >= 58) {
+    histName = `${meta.name} (Ve République — Pres. François Mitterrand · 21 Mag 1981)`;
+    adminTitle = 'Cinquième République Française — Pres. François Mitterrand · PM Pierre Mauroy (dal 21 Mag 1981)';
+  } else if (s >= 46) {
     histName = `${meta.name} (Ve République — Pres. Georges Pompidou · Post-De Gaulle 1969)`;
     adminTitle = 'Cinquième République Française — Pres. Georges Pompidou · PM Jacques Chaban-Delmas (dal Giu 1969)';
   } else if (s >= 45) {

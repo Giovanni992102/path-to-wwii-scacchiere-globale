@@ -476,6 +476,15 @@ export function resolveAEFProvince(
       );
     }
     if (meta.id === 'AEF_TD') {
+      if (s >= 58) {
+        return makeResult(
+          'TCD',
+          'Repubblica del Ciad (Ritiro Militare Libico Nov 1981 · Forza Interafricana OUA & GUNT)',
+          "Novembre – 31 Dicembre 1981 (Ciad — N'Djamena & BET): la Libia ritira le proprie truppe da N'Djamena e dal Ciad centrale nel novembre 1981; subentra la Forza Interafricana dell'OUA a supporto del GUNT di Goukouni Oueddei mentre le FAN di Hissène Habré avanzano da est e Aouzou resta sotto controllo libico.",
+          'Neutrale',
+          "République du Tchad — GUNT Goukouni Oueddei & Forza Interafricana OUA (Ritiro LBY Nov 1981)"
+        );
+      }
       if (s >= 57) {
         return makeResult(
           'TCD',
@@ -494,6 +503,15 @@ export function resolveAEFProvince(
       );
     }
     if (meta.id === 'AEF_CF') {
+      if (s >= 58) {
+        return makeResult(
+          'CAF',
+          'Repubblica Centrafricana (Colpo di Stato del Gen. André Kolingba · 1° Settembre 1981 · CMRN)',
+          "1° Settembre – 31 Dicembre 1981 (Repubblica Centrafricana — Bangui): il 1° settembre 1981 il Capo di Stato Maggiore Gen. André Kolingba depone il Presidente David Dacko con un colpo di Stato militare incruento, sospendendo la Costituzione e instaurando il Comitato Militare di Risanamento Nazionale (CMRN).",
+          'Neutrale',
+          'République Centrafricaine — Gen. André Kolingba · CMRN (Golpe 1° Set 1981 · CAF_1958)'
+        );
+      }
       if (s >= 56) {
         return makeResult(
           'CAF',

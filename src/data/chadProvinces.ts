@@ -410,6 +410,46 @@ export function resolveChadProvince(feature: any, step: number): ResolvedTerrito
     );
   }
 
+  // 1981 (Step 58): Ritiro Militare Libico (Nov 1981) -> Forza Interafricana OUA a supporto GUNT; FAN avanzano a Est; FAT a Sud; Aouzou LBY
+  if (s >= 58) {
+    if (meta.id === 'TD_AOUZOU') {
+      return makeResult(
+        'LBY',
+        'Striscia di Aouzou — Gran Jamahiriya Libica (Occupazione Permanente 1981)',
+        'Anche dopo il ritiro militare dal Ciad centrale e da N’Djamena nel novembre 1981, la Gran Jamahiriya Libica (LBY) mantiene l’occupazione militare permanente della Striscia di Aouzou.',
+        'Neutrale',
+        'Gran Jamahiriya Araba Libica — Settore Occupato di Aouzou (LBY_1977)'
+      );
+    }
+    if (isSouth) {
+      return makeResult(
+        'TCD_FAT',
+        `${regionName} — Comitato Permanente del Sud / FAT (Col. Kamougué · Autonomia 1981)`,
+        `${regionDetail} Al 31 dicembre 1981 le prefetture meridionali restano sotto amministrazione autonoma del Comitato Permanente del Sud e delle Forces Armées Tchadiennes (FAT) del Col. Wadel Abdelkader Kamougué.`,
+        'Neutrale',
+        `Comité Permanent du Sud (FAT — Col. Kamougué) · ${hub}`
+      );
+    }
+    if (meta.id === 'TD_WF' || meta.id === 'TD_OD' || meta.id === 'TD_SI' || meta.id === 'TD_EE') {
+      return makeResult(
+        'TCD_FAN',
+        `${regionName} — Offensiva Orientale FAN di Hissène Habré (Post-Ritiro Libico Nov 1981)`,
+        `${regionDetail} A seguito del ritiro improvviso delle truppe libiche nel novembre 1981, le Forces Armées du Nord (FAN) di Hissène Habré riconquistano Abéché, Biltine, Adré e le piste orientali dal Darfur preparando la marcia su N'Djamena del 1982.`,
+        'Neutrale',
+        `FAN (Hissène Habré) — Avanzata Orientale Nov–Dic 1981 (${hub})`
+      );
+    }
+    return makeResult(
+      'TCD',
+      `${regionName} — Ciad GUNT & Forza Interafricana OUA (Ritiro Libico Nov 1981 · Nessuna Co-Bandiera LBY)`,
+      meta.id === 'TD_ND'
+        ? "Novembre – 31 Dicembre 1981 (Ciad — N'Djamena): su pressione diplomatica africana e francese, nel novembre 1981 Muammar Gheddafi ritira tutte le truppe libiche da N'Djamena e dal Ciad centrale, sostituite da una Forza Interafricana di mantenimento della pace dell'OUA (Nigeria, Senegal, Zaire) a sostegno del GUNT di Goukouni Oueddei."
+        : `${regionDetail} Dopo l'evacuazione delle forze libiche dal Ciad settentrionale e centrale (novembre 1981), i presidi di Goukouni Oueddei (GUNT) e la Forza Interafricana dell'OUA cercano di contenere la ripresa delle FAN di Habré da est (Aouzou resta LBY).`,
+      'Neutrale',
+      `République du Tchad — GUNT Goukouni Oueddei & Forza Interafricana OUA (Post-Ritiro LBY Nov 1981 · ${hub})`
+    );
+  }
+
   // 1980 (Step 57): Seconda Battaglia di N'Djamena & Intervento Militare Libico (LBY 15 Dic 1980) · FAN ripiegati ad Est · FAT autonomo a Sud · Aouzou LBY
   if (meta.id === 'TD_AOUZOU') {
     return makeResult(
