@@ -28057,6 +28057,209 @@ export default function App() {
           return true;
         },
       },
+      {
+        name: '235. Scenario Geopolitico DIC 1983 (Step 60: Saint Kitts e Nevis KNA_1983 + Anguilla UK, TRNC Cipro Nord Bandiera Turchia, Mozambico MOZ_1983, Urgent Fury, Alfonsín, Sankara HVO, Buhari NGA, Awali/Shouf, Ciad Manta 15° N, Sudan SPLA, Sri Lanka LTTE, Iran-Iraq & Guardrail Anti-1984)',
+        run: () => {
+          const fail = (why: string) => {
+            console.error('[Test #235 FALLITO]:', why);
+            return false;
+          };
+
+          // 1. Timeline, Hydrography & Zero Raw Markdown (>= Step 50)
+          if (STEPS.length < 61) return fail(`steps_length_${STEPS.length}`);
+          if (STEPS[60]?.d !== 'DIC 1983') return fail(`step60_label_${STEPS[60]?.d}`);
+          if (STEP_YEARS[60] !== 1983.98) return fail(`step_year_60_${STEP_YEARS[60]}`);
+          if (STEP_CHRONOLOGICAL_DATES[60] !== '1983-12-31') return fail(`step_date_60_${STEP_CHRONOLOGICAL_DATES[60]}`);
+          const step60Text = `${STEPS[60].d} ${STEPS[60].t || ''} ${STEPS[60].headline || ''} ${STEPS[60].desc || ''} ${Object.values(STEPS[60].theaterEvents || {}).join(' ')}`;
+          if (/[`*]/.test(step60Text)) return fail('step60_raw_markdown');
+
+          const battles1983 = HISTORICAL_BATTLES.filter((b: any) => b.step === 60);
+          if (battles1983.length < 13) return fail(`battles_1983_${battles1983.length}`);
+          for (const b of battles1983) {
+            const bStr = `${b.name || ''} ${b.belligerents || ''} ${b.result || ''} ${b.significance || ''} ${b.commanderA || ''} ${b.commanderB || ''}`;
+            if (/[`*]/.test(bStr)) return fail(`battle_raw_markdown_${b.id}`);
+          }
+
+          const hydroRaw = (globalThis as any).__loadedHydrography;
+          if (hydroRaw) {
+            const hydroList = Array.isArray(hydroRaw)
+              ? hydroRaw
+              : Array.isArray(hydroRaw.features)
+                ? hydroRaw.features
+                : Object.values(hydroRaw);
+            const aralEntry = hydroList.find((x: any) => x?.id === 'aral_1972_1973' || x?.properties?.id === 'aral_1972_1973');
+            if (aralEntry) {
+              const maxInc = aralEntry.maxStepInclusive ?? aralEntry.properties?.maxStepInclusive;
+              if (typeof maxInc === 'number' && maxInc < 60) return fail(`aral_max_step_${maxInc}`);
+            }
+          }
+
+          const mkSynthetic = (id: string, extra?: Record<string, any>) =>
+            ({ id, properties: { id, NUTS_ID: id, name: id, NAME: id, ...(extra || {}) } } as any);
+          const mkHb = (id: string, adminName: string, extra?: Record<string, any>) =>
+            ({ id, properties: { id, ADMIN: adminName, NAME: adminName, SUBUNIT: adminName, SOVEREIGNT: adminName, ...(extra || {}) } } as any);
+
+          // 2. Saint Kitts e Nevis (19 Set 1983) + Anguilla Separata UK + Basseterre
+          const kna59 = resolveHB(mkHb('HIST_XX_SAINT_KITTS_AND_NEVIS', 'Saint Kitts and Nevis'), 59);
+          const kna60 = resolveHB(mkHb('HIST_XX_SAINT_KITTS_AND_NEVIS', 'Saint Kitts and Nevis'), 60);
+          const aia60 = resolveHB(mkHb('HIST_XX_ANGUILLA', 'Anguilla'), 60);
+          if (kna59.o !== 'UK' || kna60.o !== 'KNA') return fail(`kna_owner_${kna59.o}_${kna60.o}`);
+          if (aia60.o !== 'UK') return fail(`anguilla_60_${aia60.o}`);
+          if (resolveHistoricalFlag('KNA', 60)?.entity_id !== 'KNA_1983' || !getCountryFlagSvg('KNA', 60).includes('data:image/svg+xml;base64,')) {
+            return fail('kna_flag_83');
+          }
+          const basseterre = HISTORICAL_CITIES.find((c: any) => c.id === 'basseterre');
+          if (!basseterre || getCityOwner(basseterre, 60) !== 'KNA' || !getCityIsCapital(basseterre, 60)) {
+            return fail('city_basseterre_60');
+          }
+
+          // 3. TRNC Cipro Nord (15 Nov 1983 · Bandiera Turchia Pre-Mar 1984) & Mozambico MOZ_1983 (1° Mag 1983)
+          const cyN60 = resolveHistoricalTruth(mkSynthetic('CY_KYRENIA', { CNTR_CODE: 'CY', REGION_KIND: 'CYPRUS_PROVINCE', name: 'Kyrenia' }), 60);
+          const cyS60 = resolveHistoricalTruth(mkSynthetic('CY_NICOSIA_S', { CNTR_CODE: 'CY', REGION_KIND: 'CYPRUS_PROVINCE', name: 'Nicosia South' }), 60);
+          if (cyN60.o !== 'TRNC' || !/TRNC|Repubblica Turca di Cipro del Nord/i.test(cyN60.name) || cyS60.o !== 'CYP') {
+            return fail(`cyprus_trnc_60_${cyN60.o}_${cyS60.o}`);
+          }
+          const trncFlag60 = resolveHistoricalFlag('TRNC', 60);
+          if (trncFlag60?.entity_id !== 'TRNC_1983' || trncFlag60?.asset?.file_name !== 'Flag_of_Turkey.svg') {
+            return fail(`trnc_flag_60_${trncFlag60?.entity_id}_${trncFlag60?.asset?.file_name}`);
+          }
+          if (getSecondaryCoFlag('TRNC', 60, { fidUpper: 'CY_KYRENIA' })?.code !== 'TUR') {
+            return fail('trnc_tur_coflag_60');
+          }
+          if (resolveHistoricalFlag('MOZ', 59)?.entity_id !== 'MOZ_1975' || resolveHistoricalFlag('MOZ', 60)?.entity_id !== 'MOZ_1983') {
+            return fail('moz_flag_1983');
+          }
+          if (!getCountryFlagSvg('MOZ', 60).includes('data:image/svg+xml;base64,')) return fail('moz_svg_60');
+
+          // 4. Libano (Ritiro Awali, Guerra Montagna Shouf, Attentati 23 Ott + MNF presente, OLP Tripoli)
+          const lbja60 = resolveHistoricalTruth(mkSynthetic('LBJA', { CNTR_CODE: 'LB', REGION_KIND: 'LEBANON_MANDATE_PROVINCE' }), 60);
+          const lbjl60 = resolveHistoricalTruth(mkSynthetic('LBJL', { CNTR_CODE: 'LB', REGION_KIND: 'LEBANON_MANDATE_PROVINCE' }), 60);
+          const lbba60 = resolveHistoricalTruth(mkSynthetic('LBBA', { CNTR_CODE: 'LB', REGION_KIND: 'LEBANON_MANDATE_PROVINCE', name: 'Beirut' }), 60);
+          const lbas60 = resolveHistoricalTruth(mkSynthetic('LBAS', { CNTR_CODE: 'LB', REGION_KIND: 'LEBANON_MANDATE_PROVINCE', name: 'Tripoli' }), 60);
+          if (lbja60.o !== 'ISR' || lbjl60.o !== 'LEB' || !/Awali|Montagna|PSP/i.test(`${lbjl60.name} ${lbjl60.note || ''}`)) {
+            return fail(`leb_awali_shouf_60_${lbja60.o}_${lbjl60.o}`);
+          }
+          if (lbba60.o !== 'LEB' || !/23 Ott|MNF/i.test(`${lbba60.name} ${lbba60.note || ''}`)) {
+            return fail('leb_beirut_60');
+          }
+          if (lbas60.o !== 'SYR' || !/Tripoli|20 Dic/i.test(`${lbas60.name} ${lbas60.note || ''}`)) {
+            return fail('leb_tripoli_60');
+          }
+          const awaliLine = HISTORICAL_FORTIFICATION_LINES.find((fl: any) => fl.id === 'lebanon_idf_awali_river_line_1983');
+          const shoufLine82 = HISTORICAL_FORTIFICATION_LINES.find((fl: any) => fl.id === 'lebanon_idf_shouf_qaraoun_line_1982');
+          if (!awaliLine || !awaliLine.activeSteps.includes(60) || (shoufLine82 && shoufLine82.activeSteps.includes(60))) {
+            return fail('leb_forts_60');
+          }
+
+          // 5. Ciad Partizione 15° Parallelo (Operazione Manta), Sudan II Guerra Civile, Sri Lanka, Sahara, Iran-Iraq
+          const resolveTd = (id: string, s: number) =>
+            resolveHistoricalTruth(mkSynthetic(id, { CNTR_CODE: 'TD', REGION_KIND: 'CHAD_PROVINCE' }), s);
+          if (resolveTd('TD_ND', 60).o !== 'TCD' || !/Manta/i.test(`${resolveTd('TD_ND', 60).name} ${resolveTd('TD_ND', 60).note || ''}`)) {
+            return fail('chad_60_nd_manta');
+          }
+          for (const betId of ['TD_TI', 'TD_BO', 'TD_EE', 'TD_EO']) {
+            const bTr = resolveTd(betId, 60);
+            if (bTr.o !== 'TCD_FROLINAT' || getSecondaryCoFlag('TCD_FROLINAT', 60, { fidUpper: betId })?.code !== 'LBY') {
+              return fail(`chad_60_bet_${betId}_${bTr.o}`);
+            }
+          }
+          if (resolveTd('TD_AOUZOU', 60).o !== 'LBY') return fail('chad_60_aouzou');
+          const mantaLine = HISTORICAL_FORTIFICATION_LINES.find((fl: any) => fl.id === 'chad_operation_manta_15th_parallel_1983');
+          if (!mantaLine || !mantaLine.activeSteps.includes(60)) return fail('chad_manta_line_60');
+
+          const ssd60 = resolveHistoricalTruth(mkSynthetic('SSD', { CNTR_CODE: 'SS' }), 60);
+          const lka60 = resolveHB(mkHb('HIST_XX_CEYLON', 'Ceylon'), 60);
+          const iqar60 = resolveHistoricalTruth(mkSynthetic('IQAR', { CNTR_CODE: 'IQ', name: 'Arbil' }), 60);
+          const iqsu60 = resolveHistoricalTruth(mkSynthetic('IQSU', { CNTR_CODE: 'IQ', name: 'Sulaymaniyah' }), 60);
+          const sah60 = resolveHB(mkHb('HIST_XX_SAHARA_BIR_LEHLOU', 'Bir Lehlou'), 60);
+          const sahN60 = resolveHB(mkHb('HIST_XX_RIO_DE_ORO_NORTH', 'Boujdour'), 60);
+          if (ssd60.o !== 'SUD' || !/SPLA|Garang/i.test(`${ssd60.name} ${ssd60.note || ''}`)) return fail('sudan_spla_60');
+          if (lka60.o !== 'CEY' || !/Luglio Nero|LTTE/i.test(`${lka60.name} ${lka60.note || ''}`)) return fail('sri_lanka_ltte_60');
+          if (iqar60.o !== 'IRQ' || !/Haj Omran/i.test(`${iqar60.name} ${iqar60.note || ''}`)) return fail('iqar_haj_omran_60');
+          if (iqsu60.o !== 'IRQ' || !/Panjwin|chimich/i.test(`${iqsu60.name} ${iqsu60.note || ''}`)) return fail('iqsu_panjwin_60');
+          if (sah60.o !== 'RASD' || sahN60.o !== 'MAR' || !/Smara|Berm/i.test(`${sahN60.name} ${sahN60.note || ''}`)) return fail('sahara_berm_60');
+
+          // 6. Politica Globale 1983 (Grenada Urgent Fury, Argentina Alfonsín, Alto Volta Sankara HVO, Nigeria Buhari, Sudafrica Tricamerale, ONU 158, CW 47)
+          const grd60 = resolveHB(mkHb('HIST_XX_GRENADA', 'Grenada'), 60);
+          const arg60 = resolveHB(mkHb('HIST_XX_ARGENTINA', 'Argentina'), 60);
+          const hvo60 = resolveHistoricalTruth(mkSynthetic('AOF_BF', { CNTR_CODE: 'BF', name: 'Upper Volta' }), 60);
+          const nga60 = resolveHistoricalTruth(mkSynthetic('NG_LA', { CNTR_CODE: 'NG', REGION_KIND: 'NIGERIA_PROVINCE', name: 'Lagos' }), 60);
+          const saf60 = resolveHistoricalTruth(mkSynthetic('SAF', { CNTR_CODE: 'ZA', name: 'South Africa' }), 60);
+          if (grd60.o !== 'GRD' || !/Urgent Fury/i.test(`${grd60.name} ${grd60.note || ''}`)) return fail('grd_60_urgent_fury');
+          if (arg60.o !== 'ARG' || !/Alfonsín/i.test(`${arg60.name} ${arg60.note || ''}`)) return fail('arg_60_alfonsin');
+          if (hvo60.o !== 'HVO' || !/Sankara/i.test(`${hvo60.name} ${hvo60.note || ''}`) || /Burkina Faso(?![\s\w]*solo|\s*1984|\s*Ago)/i.test(hvo60.name)) {
+            return fail(`hvo_60_sankara_${hvo60.o}_${hvo60.name}`);
+          }
+          if (nga60.o !== 'NGA' || !/Buhari/i.test(`${nga60.name} ${nga60.note || ''}`)) return fail('nga_60_buhari');
+          if (saf60.o !== 'SAF' || !/Tricamerale/i.test(`${saf60.name} ${saf60.note || ''}`)) return fail('saf_60_tricameral');
+
+          const hasOrgMember = (st: any, code: string) => (st?.activeMembers || []).some((m: any) => m?.code === code || m === code);
+          const onuOrg = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'onu');
+          const cwOrg = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'commonwealth');
+          const natoOrg = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'nato');
+          if (!onuOrg || !cwOrg || !natoOrg) return fail('orgs_missing_60');
+          const onu60 = getOrgStateAtStep(onuOrg, 60);
+          const cw60 = getOrgStateAtStep(cwOrg, 60);
+          const nato60 = getOrgStateAtStep(natoOrg, 60);
+          if (!hasOrgMember(onu60, 'KNA') || !/158/.test(onu60.statusLabel)) return fail('onu_60_kna');
+          if (!hasOrgMember(cw60, 'KNA') || !/47/.test(cw60.statusLabel)) return fail('cw_60_kna');
+          if (!/Able Archer 83/i.test(nato60.statusLabel)) return fail('nato_60_able_archer');
+
+          // 7. Guardrail Negativi Anti-1984
+          const brn60 = resolveHB(mkHb('HIST_XX_BRUNEI', 'Brunei'), 60);
+          if (brn60.o !== 'UK') return fail(`anti84_brn_${brn60.o}`);
+          if (resolveHistoricalFlag('EGY', 60)?.entity_id !== 'EGY_1972') return fail('anti84_egy_flag');
+          const mkGuardMeta = (entity_id: string, valid_from: string, valid_to = '9999-12-31'): any => ({
+            entity_id,
+            common_name: entity_id,
+            historical_name_at_date: entity_id,
+            query_date: valid_from,
+            flag_status: 'official',
+            flag_category: 'state_and_national',
+            validity_window: { valid_from, valid_to },
+            asset: { file_name: `${entity_id}.svg` },
+          });
+          if (validateFlagAgainstAnachronism(mkGuardMeta('TRNC_1984', '1984-03-07'), '1983-12-31').isValid) return fail('guard_trnc84_leak');
+          if (validateFlagAgainstAnachronism(mkGuardMeta('BRN_1984', '1984-01-01'), '1983-12-31').isValid) return fail('guard_brn84_leak');
+          if (validateFlagAgainstAnachronism(mkGuardMeta('BFA_1984', '1984-08-04'), '1983-12-31').isValid) return fail('guard_bfa84_leak');
+          if (validateFlagAgainstAnachronism(mkGuardMeta('EGY_1984', '1984-10-04'), '1983-12-31').isValid) return fail('guard_egy84_leak');
+          if (validateFlagAgainstAnachronism(mkGuardMeta('KNA_1983', '1983-09-19'), '1983-09-18').isValid) return fail('guard_kna83_predate');
+          if (validateFlagAgainstAnachronism(mkGuardMeta('MOZ_1983', '1983-05-01'), '1983-04-30').isValid) return fail('guard_moz83_predate');
+
+          // 8. Sweep completo su tutte le province caricate allo Step 60 + Country Viz
+          if (loadedProvs && loadedProvs.length > 0) {
+            const pipe60 = processHistoricalCartographyPipeline(loadedProvs, [], [], true);
+            const checkedOwners = new Set<string>();
+            const checkedTargets = new Set<string>();
+            for (const f of loadedProvs) {
+              const fidUpper = String(f?.id || f?.properties?.id || '').toUpperCase();
+              const tr = resolveHistoricalTruth(f, 60);
+              if (!checkedOwners.has(tr.o)) {
+                checkedOwners.add(tr.o);
+                if (!resolveHistoricalFlag(tr.o, 60)) return fail(`sweep60_missing_flag_${tr.o}`);
+              }
+              const co = getSecondaryCoFlag(tr.o, 60, {
+                fidUpper,
+                resNameLower: String(tr.name || f?.properties?.name || f?.properties?.NAME || '').toLowerCase(),
+              });
+              const tgt = co?.openTarget || co?.code;
+              if (tgt && !checkedTargets.has(tgt)) {
+                checkedTargets.add(tgt);
+                const prof = buildCountryProfile(tgt, 60, pipe60.stats, loadedProvs);
+                if (!prof || !prof.officialName || prof.officialName === '—') return fail(`sweep60_broken_target_${tgt}`);
+              }
+            }
+            const profSov60 = buildCountryProfile('SOV', 60, pipe60.stats, loadedProvs);
+            const profKna60 = buildCountryProfile('KNA', 60, pipe60.stats, loadedProvs);
+            const profTrnc60 = buildCountryProfile('TRNC', 60, pipe60.stats, loadedProvs);
+            if (!(profSov60.meta.leader || '').includes('Andropov')) return fail(`sov60_leader_${profSov60.meta.leader}`);
+            if (profKna60.meta.capital !== 'Basseterre') return fail(`kna60_capital_${profKna60.meta.capital}`);
+            if (!profTrnc60.officialName.includes('TRNC')) return fail(`trnc60_name_${profTrnc60.officialName}`);
+          }
+
+          return true;
+        },
+      },
 
     ];
 

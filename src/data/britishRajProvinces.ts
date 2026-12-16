@@ -2272,8 +2272,17 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
   const isJune1950 = s >= 25;
   const isDec1956 = s >= 33;
 
-  // 0. Ceylon (LK_) — Dominion of Ceylon from 4 February 1948 (s >= 21)
+  // 0. Ceylon / Sri Lanka (LK_) — Dominion of Ceylon from 4 February 1948 (s >= 21), Republic 1972 (s >= 49), Civil War 1983 (s >= 60)
   if (fid.startsWith('LK_') || fid === 'LK' || fid === 'LKA' || (meta && meta.cntrCode === 'LK')) {
+    if (s >= 60) {
+      return makeResult(
+        'CEY',
+        'Repubblica Socialista Democratica dello Sri Lanka (Luglio Nero & Scoppio Guerra Civile · Northern / Eastern · LTTE 1983)',
+        "23–30 Luglio – 31 Dicembre 1983 (Sri Lanka — Luglio Nero & Scoppio della Guerra Civile): dopo l'imboscata di Jaffna e i pogrom anti-tamil del Luglio Nero (Black July), divampa la guerra civile aperta nelle province Northern (Jaffna) ed Eastern (Trincomalee, Batticaloa) tra le forze armate governative di Colombo e i separatisti Tamil dell'LTTE (bandiera LKA_1972).",
+        'Neutrale',
+        'Democratic Socialist Republic of Sri Lanka — Pres. J.R. Jayewardene (Guerra Civile Northern & Eastern dal Lug 1983)'
+      );
+    }
     if (isJune1948) {
       return makeResult(
         'CEY',

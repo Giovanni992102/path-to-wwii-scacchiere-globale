@@ -1437,6 +1437,52 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         p.CNTR_CODE === 'IRN' ||
         p.CNTR_CODE === 'YU' ||
         p.CNTR_CODE === 'YUG')) ||
+    (step >= 60 &&
+      (cleanId === 'HIST_XX_SAINT_KITTS_AND_NEVIS' ||
+        cleanId === 'HIST_XX_ANGUILLA' ||
+        cleanId === 'HIST_XX_GRENADA' ||
+        cleanId === 'HIST_XX_ARGENTINA' ||
+        cleanId === 'HIST_XX_MOZAMBIQUE' ||
+        cleanId === 'HIST_XX_CEYLON' ||
+        cleanId === 'HIST_XX_RIO_DE_ORO_NORTH' ||
+        cleanId === 'HIST_XX_SAHARA_BIR_LEHLOU' ||
+        cleanId === 'HIST_XX_SPANISH_SAHARA' ||
+        cleanId === 'SSD' ||
+        cleanId === 'SUD' ||
+        cleanId === 'AOF_BF' ||
+        cleanId === 'SAF' ||
+        cleanId.startsWith('CY_') ||
+        cleanId.startsWith('LB') ||
+        cleanId.startsWith('IQ') ||
+        cleanId.startsWith('TD_') ||
+        cleanId.startsWith('NG_') ||
+        p.CNTR_CODE === 'KN' ||
+        p.CNTR_CODE === 'KNA' ||
+        p.CNTR_CODE === 'AI' ||
+        p.CNTR_CODE === 'GD' ||
+        p.CNTR_CODE === 'GRD' ||
+        p.CNTR_CODE === 'CY' ||
+        p.CNTR_CODE === 'LB' ||
+        p.CNTR_CODE === 'LEB' ||
+        p.CNTR_CODE === 'IQ' ||
+        p.CNTR_CODE === 'IRQ' ||
+        p.CNTR_CODE === 'TD' ||
+        p.CNTR_CODE === 'TCD' ||
+        p.CNTR_CODE === 'SD' ||
+        p.CNTR_CODE === 'SUD' ||
+        p.CNTR_CODE === 'SS' ||
+        p.CNTR_CODE === 'SSD' ||
+        p.CNTR_CODE === 'LK' ||
+        p.CNTR_CODE === 'LKA' ||
+        p.CNTR_CODE === 'MZ' ||
+        p.CNTR_CODE === 'MOZ' ||
+        p.CNTR_CODE === 'NG' ||
+        p.CNTR_CODE === 'NGA' ||
+        p.CNTR_CODE === 'ZA' ||
+        p.CNTR_CODE === 'SAF' ||
+        p.CNTR_CODE === 'BF' ||
+        p.CNTR_CODE === 'AR' ||
+        p.CNTR_CODE === 'ARG')) ||
     (step >= 59 &&
       (cleanId === 'GL_GREENLAND' ||
         cleanId === 'HIST_XX_ARGENTINA' ||

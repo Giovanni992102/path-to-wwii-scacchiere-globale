@@ -4007,7 +4007,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Pailin (`KH24` — Roccaforte `CAM_DK`)', coords: [102.61, 12.85], desc: 'Caposaldo dei Khmer Rossi nei Cardamomi al confine con la Thailandia.' },
     ],
-    activeSteps: [56, 57, 58, 59],
+    activeSteps: [56, 57, 58, 59, 60],
   },
   {
     id: 'afghanistan_soviet_intervention_corridors_dec1979',
@@ -4027,7 +4027,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Palazzo Tajbeg / Kabul (Op. Storm-333 · 27 Dic 1979)', coords: [69.12, 34.45], desc: 'Residenza assaltata dagli Spetsnaz KGB il 27 dic 1979 con l’uccisione di Hafizullah Amin.' },
     ],
-    activeSteps: [56, 57, 58, 59],
+    activeSteps: [56, 57, 58, 59, 60],
   },
   {
     id: 'sino_vietnamese_northern_border_line_1979',
@@ -4048,7 +4048,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Lạng Sơn (`VN09` — Porta Sud Sino-Vietnamita)', coords: [106.76, 21.85], desc: 'Fulcro delle battaglie del marzo 1979 al termine delle quali l’EPL si ritira oltre il Passo dell’Amicizia.' },
     ],
-    activeSteps: [56, 57, 58, 59],
+    activeSteps: [56, 57, 58, 59, 60],
   },
   // ══ DIC 1980 (Step 57) ══
   {
@@ -4111,7 +4111,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Oasi di Aozou (`TD_AOUZOU` · Presidio `LBY`)', coords: [17.42, 21.82], desc: 'Caposaldo centrale dell’occupazione libica e pista aerea avanzata dal 1973.' },
     ],
-    activeSteps: [50, 51, 52, 53, 54, 55, 56, 57, 58, 59],
+    activeSteps: [50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60],
   },
   // ══ DIC 1982 (Step 59) ══
   {
@@ -4153,7 +4153,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Shalamcheh / Lago dei Pesci (`IQBA` · Offensiva `IRN` Lug 1982)', coords: [48.02, 30.52], desc: 'Direttrice della contro-invasione iraniana Operazione Ramadan fermata dalle fortificazioni allagate davanti a Bassora.' },
       { name: 'Khorramshahr (`IRN_KHZ_WEST` · Liberata da `IRN` 24 Mag 1982)', coords: [48.18, 30.44], desc: 'Porto iraniano riconquistato con l’Operazione Beit ol-Moqaddas ponendo fine all’occupazione irachena del Khuzestan.' },
     ],
-    activeSteps: [59],
+    activeSteps: [59, 60],
   },
   {
     id: 'chad_operation_tacaud_red_line_1978_1979',
@@ -4175,6 +4175,88 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Ati (`TD_BA` — Battaglia 19–21 Mag 1978)', coords: [18.34, 13.21], desc: 'Perno centrale dove Opération Tacaud e FAT spezzarono l’offensiva FROLINAT su N’Djamena.' },
     ],
     activeSteps: [55, 56],
+  },
+  // ══ DIC 1983 (Step 60) ══
+  {
+    id: 'lebanon_idf_awali_river_line_1983',
+    name: 'Libano — Nuova Linea Difensiva IDF sul Fiume Awali (Ritiro dallo Shouf · 4 Set 1983)',
+    nation: 'Israele (`ISR` · IDF & SLA a Sud dell’Awali) vs. Milizie PSP/Siria nello Shouf & Libano/MNF a Beirut (`LEB`)',
+    builder: 'Linea Fortificata sul Fiume Awali a Nord di Sidone dopo l’Evacuazione Unilaterale dallo Shouf (3–4 Set 1983)',
+    description:
+      'Tra il 3 e il 4 settembre 1983 l’IDF evacua i Monti dello Shouf (innescando la Guerra della Montagna) e si attesta sulla nuova linea fortificata del fiume Awali a nord di Sidone, continuando ad occupare Libano Sud (`LBJA`), Nabatieh (`LBNA`) e Beqaa meridionale.',
+    type: 'heavy',
+    color: '#3b82f6',
+    coordinates: [
+      [35.39, 33.59], // Foce del Fiume Awali (Nord di Sidone)
+      [35.58, 33.57], // Jezzine / Valle dell’Awali
+      [35.70, 33.57], // Lago Qaraoun (Beqaa Meridionale)
+      [35.85, 33.44], // Verso Monte Hermon
+    ],
+    keyForts: [
+      { name: 'Fiume Awali — Nord di Sidone (`LBJA` · Linea IDF 4 Set 1983)', coords: [35.39, 33.59], desc: 'Limite settentrionale della fascia occupata israeliana dopo il ritiro dallo Shouf.' },
+    ],
+    activeSteps: [60],
+  },
+  {
+    id: 'chad_operation_manta_15th_parallel_1983',
+    name: 'Ciad — Linea Rossa Francese al 15° Parallelo («Operazione Manta» · Ago 1983)',
+    nation: 'Repubblica del Ciad (`TCD` · Hissène Habré) & Francia (`FRA`) vs. GUNT (`TCD_FROLINAT`) & Libia (`LBY`) a Faya-Largeau / BET',
+    builder: 'Schieramento Militare Francese lungo la Linea Mao–Moussoro–Biltine–Abéché (Agosto 1983)',
+    description:
+      'Dopo la conquista libico-GUNT di Faya-Largeau (`TD_BO`), nell’agosto 1983 l’Operazione Manta fissa la linea rossa lungo il 15° parallelo nord dividendo de facto il Ciad fra BET occupato a nord e Repubblica del Ciad a sud.',
+    type: 'heavy',
+    color: '#2563eb',
+    coordinates: [
+      [15.31, 14.12], // Mao (Kanem)
+      [16.49, 13.64], // Moussoro (Bahr el Gazel)
+      [18.34, 14.50], // Asse 15° Parallelo (Nord Batha)
+      [20.78, 15.80], // Oum Chalouba / Arada (Nord Wadi Fira)
+      [22.40, 14.90], // Frontiera Darfur (Est Biltine)
+    ],
+    keyForts: [
+      { name: 'Moussoro & Salal (`TD_BG` · Sbarramento Op. Manta)', coords: [16.49, 13.64], desc: 'Perno occidentale della linea rossa francese lungo il 15° parallelo.' },
+      { name: 'Oum Chalouba / Biltine (`TD_WF` · Sbarramento Orientale)', coords: [20.78, 15.80], desc: 'Settore orientale della fascia di contenimento contro l’Ennedi occupato.' },
+    ],
+    activeSteps: [60],
+  },
+  {
+    id: 'western_sahara_moroccan_berm_smara_1983',
+    name: 'Sahara Occidentale — Muro Marocchino («Berm») Esteso a Smara & Amgala (1983)',
+    nation: 'Regno del Marocco (`MAR` · FAR) vs. Fronte Polisario / RASD (`RASD`)',
+    builder: 'Prolungamento del Vallo Difensivo di Sabbia e Campi Minati verso Smara e Amgala (1983)',
+    description:
+      'Nel 1983 il Marocco completa il nuovo tracciato del Berm inglobando stabilmente Smara e Amgala (`ES_SAHARA_NORTE` / `ES_RIO_DE_ORO_NORTH`) per proteggere la fascia fosfatiera occidentale dalle incursioni del Polisario provenienti da Bir Lehlou (`RASD`).',
+    type: 'field',
+    color: '#b45309',
+    coordinates: [
+      [-10.20, 28.40], // Ouarkziz
+      [-11.20, 26.95], // Est di Smara
+      [-11.51, 26.44], // Amgala
+      [-12.85, 26.15], // Verso Bou Craa / Boujdour
+    ],
+    keyForts: [
+      { name: 'Smara & Amgala (`ES_SAHARA_NORTE` · Berm 1983)', coords: [-11.51, 26.44], desc: 'Settore inglobato nel secondo ampliamento del Muro Marocchino.' },
+    ],
+    activeSteps: [60],
+  },
+  {
+    id: 'iran_iraq_kurdistan_salients_1983',
+    name: 'Fronte Iran–Iraq nel Kurdistan Iracheno: Haj Omran (`IQAR`) & Valle di Panjwin (`IQSU` · 1983)',
+    nation: 'Repubblica Islamica dell’Iran (`IRN` · Fajr-2 / Fajr-4) vs. Repubblica dell’Iraq (`IRQ` · Difesa Zagros)',
+    builder: 'Salienti Montani Conquistati dall’Iran nel Luglio e Ottobre–Novembre 1983 & Settore Chimico di Panjwin',
+    description:
+      'Mentre Bassora resta bloccata nella guerra di trincea (pre-Majnoon 1984), nel 1983 il fronte si attiva sullo Zagros settentrionale con la cattura iraniana di Haj Omran (`IQAR`, lug) e della valle di Panjwin (`IQSU`, ott–nov).',
+    type: 'field',
+    color: '#dc2626',
+    coordinates: [
+      [45.05, 36.67], // Passo di Haj Omran (Erbil Est)
+      [45.95, 35.62], // Valle di Panjwin (Sulaymaniyah Est)
+    ],
+    keyForts: [
+      { name: 'Haj Omran (`IQAR` · Fajr-2 Lug 1983)', coords: [45.05, 36.67], desc: 'Saliente montano orientale dell’Erbil catturato dalle forze iraniane.' },
+      { name: 'Valle di Panjwin (`IQSU` · Fajr-4 Ott–Nov 1983)', coords: [45.95, 35.62], desc: 'Settore montano dello Sulaymaniyah dove l’Iraq impiegò per la prima volta armi chimiche su vasta scala.' },
+    ],
+    activeSteps: [60],
   },
 ];
 

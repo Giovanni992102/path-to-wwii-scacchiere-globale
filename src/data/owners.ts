@@ -3727,6 +3727,32 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     aliases: ['AG', 'ATG', 'ANTIGUA', 'ANTIGUA_AND_BARBUDA', 'ANTIGUA_E_BARBUDA', '028'],
     isSubject: false,
   },
+  KNA: {
+    id: 'KNA',
+    c: '#10b981',
+    f: 'Alleati',
+    l: () => 'Federazione di Saint Kitts e Nevis (Indipendenza Sovrana dal Regno Unito — 19 Settembre 1983 · Reame del Commonwealth)',
+    shortName: 'Saint Kitts e Nevis',
+    leader: 'Regina Elisabetta II · Gov. Gen. Sir Clement Arrindell · PM Kennedy Simmonds (Basseterre · Indipendenza 19 Set 1983)',
+    capital: 'Basseterre',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['KN', 'KNA', 'SAINT_KITTS_AND_NEVIS', 'SAINT_KITTS', 'ST_KITTS', '659'],
+    isSubject: false,
+  },
+  TRNC: {
+    id: 'TRNC',
+    c: '#be123c',
+    f: 'Neutrale',
+    l: () => 'Repubblica Turca di Cipro del Nord (TRNC — Proclamata 15 Nov 1983 · Riconosciuta Solo da Turchia · Ris. ONU 541)',
+    shortName: 'Cipro Nord (TRNC)',
+    leader: 'Presidente Rauf Denktaş (Lefkoşa Nord · Proclamazione Unilaterale 15 Nov 1983 · Bandiera Turchia pre-Mar 1984)',
+    capital: 'Lefkoşa (Nicosia Nord)',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['TRNC', 'NORTHERN_CYPRUS', 'KKTC'],
+    isSubject: false,
+  },
 
   // ==========================================
   // FALLBACK NEUTRALE GENERALE
@@ -4330,6 +4356,14 @@ export const OWNER_ALIASES: Record<string, string> = {
   ANTIGUA: 'ATG',
   ANTIGUA_AND_BARBUDA: 'ATG',
   ANTIGUA_E_BARBUDA: 'ATG',
+  KNA: 'KNA',
+  KN: 'KNA',
+  SAINT_KITTS_AND_NEVIS: 'KNA',
+  SAINT_KITTS: 'KNA',
+  ST_KITTS: 'KNA',
+  TRNC: 'TRNC',
+  NORTHERN_CYPRUS: 'TRNC',
+  KKTC: 'TRNC',
 };
 
 /**

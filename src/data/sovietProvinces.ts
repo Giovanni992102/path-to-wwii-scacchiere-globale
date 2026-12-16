@@ -9237,6 +9237,16 @@ export function resolveSovietProvince(
 
   if (!meta) return null;
 
+  if (step >= 60) {
+    return makeResult(
+      meta.getOwner(step),
+      meta.getHistoricalName(step),
+      `${meta.getNote(step)} — [DIC 1983: Abbattimento Volo KAL 007 (1° Set) · Allerta Nucleare Autunnale Able Archer 83 & Schieramento Pershing II/Cruise -> URSS di Jurij Andropov Abbandona Negoziati INF/START · Andropov ancora in Carica fino al Feb 1984]`,
+      meta.getFaction(step),
+      `${meta.getAdminTitle(step)} · Segretario Gen. PCUS Jurij Andropov (Crisi INF / Able Archer 83 · Vivo Pre-Feb 1984)`
+    );
+  }
+
   if (step >= 59) {
     return makeResult(
       meta.getOwner(step),

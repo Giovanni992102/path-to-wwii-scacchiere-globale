@@ -181,6 +181,18 @@ const STATE_1976_BY_ID: Record<string, string> = {
   NG_ZA: 'Sokoto State (19 Stati)',
 };
 
+  // Step 60 (DIC 1983): Colpo di Stato Militare di San Silvestro (31 Dic 1983 · Magg. Gen. Muhammadu Buhari Depone Shehu Shagari)
+  if (s >= 60) {
+    const state1976 = STATE_1976_BY_ID[meta.id] || meta.state1967;
+    return makeResult(
+      'NGA',
+      `${meta.name} (${state1976}) — Repubblica Federale della Nigeria (Golpe Buhari · 31 Dic 1983)`,
+      `31 Dicembre 1983 (${meta.hub} · ${state1976}): nell’ultimo giorno dell’anno un colpo di Stato militare guidato dal Magg. Gen. Muhammadu Buhari depone il presidente civile Shehu Shagari ponendo fine alla Seconda Repubblica Nigeriana e instaurando il Consiglio Militare Supremo (SMC). ${meta.eraDetail}`,
+      'Neutrale',
+      `Federal Military Government of Nigeria — Magg. Gen. Muhammadu Buhari (${state1976} · Golpe 31 Dic 1983)`
+    );
+  }
+
   // Step 53 (DIC 1976): Riorganizzazione Federale in 19 Stati + Abuja FCT (3 Feb 1976) & Gen. Olusegun Obasanjo (13 Feb 1976)
   if (s >= 53) {
     const state1976 = STATE_1976_BY_ID[meta.id] || meta.state1967;

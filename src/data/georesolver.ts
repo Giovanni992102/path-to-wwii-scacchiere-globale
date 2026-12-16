@@ -7417,6 +7417,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     nrm_hb.includes('sao tome') ||
     nrm_hb.includes('sao tome and principe')
   ) {
+    if (s >= 60 && nrm_hb.includes('mozambique')) {
+      return makeResult(
+        'MOZ',
+        'Repubblica Popolare del Mozambico (Nuova Bandiera 1° Maggio 1983 · MOZ_1983 · Maputo)',
+        "1° Maggio – 31 Dicembre 1983 (Repubblica Popolare del Mozambico — FRELIMO): il 1° maggio 1983 il Mozambico guidato da Samora Machel sostituisce il vessillo a raggi del 1975 con la nuova bandiera a tre bande orizzontali verde-nera-gialla con filetti bianchi e triangolo rosso recante stella gialla, libro aperto, zappa e fucile AK-47 (MOZ_1983).",
+        'Comintern',
+        'República Popular de Moçambique — Pres. Samora Machel (Maputo · Bandiera MOZ_1983 dal 1° Mag 1983)'
+      );
+    }
     if (s >= 54 && nrm_hb.includes('mozambique')) {
       return makeResult(
         'MOZ',
@@ -10016,6 +10025,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
           'Sultanate of the Maldives — Sultano Muhammad Fareed Didi & PM Ibrahim Nasir (Malé · RAF Gan UK · Indip. 26 Lug 1965)'
         );
       }
+      if (s >= 60 && (nid === 'HIST_XX_GRENADA' || nrm_hb.includes('grenada'))) {
+        return makeResult(
+          'GRD',
+          "Grenada — Restaurazione Costituzionale dopo Operation Urgent Fury (25 Ott 1983 · Sir Paul Scoon)",
+          "13–25 Ottobre / 31 Dicembre 1983 (Grenada — Operation Urgent Fury): dopo la deposizione e l'esecuzione del PM Maurice Bishop (19 ott) da parte dell'ala radicale di Bernard Coard e del gen. Hudson Austin, il 25 ottobre 1983 gli Stati Uniti e una coalizione caraibica OECS/RSS invadono Grenada abbattendo la giunta militare e catturando il personale militare cubano. Restaurata l'autorità del Governatore Generale Sir Paul Scoon (Consiglio Consultivo ad interim di Nicholas Brathwaite da dicembre; truppe USA ritirate entro metà dicembre 1983 · bandiera GRD_1974).",
+          'Alleati',
+          "Grenada — Gov. Gen. Sir Paul Scoon & Interim Council Nicholas Brathwaite (Post-Urgent Fury 25 Ott 1983)"
+        );
+      }
       if (s >= 56 && (nid === 'HIST_XX_GRENADA' || nrm_hb.includes('grenada'))) {
         return resGrenada1979();
       }
@@ -10085,6 +10103,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
             "3 Novembre – 31 Dicembre 1978 (Commonwealth di Dominica): cessa lo status di Stato Associato del Regno Unito e nasce la repubblica sovrana del Commonwealth di Dominica (primo Stato dei Caraibi anglofoni ad adottare la forma repubblicana all'indipendenza) con capitale Roseau, PM Patrick John, ingresso ONU il 18 dicembre 1978 e bandiera originale 1978–1981 (croce giallo-bianco-nera, DMA_1978). Saint Lucia e Saint Vincent restano ancora britanniche fino al 1979.",
             'Neutrale',
             'Commonwealth of Dominica — PM Patrick John (Roseau · Indipendenza 3 Nov 1978 · DMA_1978)'
+          );
+        }
+        if (s >= 60 && (nid === 'HIST_XX_SAINT_KITTS_AND_NEVIS' || nrm_hb.includes('kitts'))) {
+          return makeResult(
+            'KNA',
+            'Federazione di Saint Kitts e Nevis (Indipendenza Sovrana — 19 Settembre 1983 · Basseterre · KNA_1983)',
+            "19 Settembre – 31 Dicembre 1983 (Federazione di Saint Kitts e Nevis): cessa lo status di Stato Associato del Regno Unito e nasce lo Stato sovrano di Saint Kitts e Nevis come Reame del Commonwealth con capitale Basseterre, Primo Ministro Kennedy Simmonds, bandiera KNA_1983 e ingresso all'ONU il 23 settembre 1983 (158° Stato membro). L'isola di Anguilla, già staccata dal dicembre 1980, resta Territorio Dipendente Britannico separato.",
+            'Alleati',
+            'Federation of Saint Kitts and Nevis — Commonwealth Realm · PM Kennedy Simmonds (Basseterre · Indip. 19 Set 1983 · KNA_1983)'
           );
         }
         if (s >= 58 && (nid === 'HIST_XX_ANTIGUA_AND_BARBUDA' || nrm_hb.includes('antigua'))) {
@@ -10363,6 +10390,24 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
           'Il 4 gennaio 1948 la Birmania proclama la piena indipendenza dal Regno Unito come Repubblica sovrana fuori dal Commonwealth sotto il Presidente Sao Shwe Thaik e il Primo Ministro U Nu.',
           'Neutrale',
           'Union of Burma · Pyidaungzu Myanma Naingngandaw (Pres. Sao Shwe Thaik · PM U Nu)'
+        );
+      }
+      if (s >= 57 && (nid === 'HIST_XX_ANGUILLA' || nrm_hb.includes('anguilla'))) {
+        return makeResult(
+          'UK',
+          'Anguilla — Territorio Dipendente Britannico (Separato da Saint Kitts e Nevis dal Dic 1980 · The Valley)',
+          "19 Dicembre 1980 – 31 Dicembre 1983 (Anguilla — Regno Unito): staccata formalmente da Saint Kitts e Nevis dal dicembre 1980 (Anguilla Act 1980), l'isola resta un Territorio Dipendente Britannico separato sotto la Corona (anche dopo l'indipendenza di Saint Kitts e Nevis del 19 settembre 1983).",
+          'Alleati',
+          'British Dependent Territory of Anguilla (The Valley — Sovranità UK · Separata da KNA)'
+        );
+      }
+      if (s >= 60 && (nrm_hb.includes('ceylon') || nrm_hb.includes('sri lanka'))) {
+        return makeResult(
+          'CEY',
+          'Repubblica Socialista Democratica dello Sri Lanka (Luglio Nero & Scoppio Guerra Civile · Northern / Eastern · LTTE 1983)',
+          "23–30 Luglio – 31 Dicembre 1983 (Sri Lanka — Luglio Nero & Scoppio della Guerra Civile): dopo l'imboscata delle Tigri Tamil a Jaffna e i pogrom anti-tamil del Luglio Nero (Black July, 23–30 lug 1983), esplode la guerra civile aperta nelle province Northern (Jaffna) ed Eastern (Trincomalee, Batticaloa) tra le forze armate dello Sri Lanka e i separatisti dell'LTTE (Pres. J.R. Jayewardene · bandiera LKA_1972).",
+          'Neutrale',
+          'Democratic Socialist Republic of Sri Lanka — Pres. J.R. Jayewardene (Guerra Civile LTTE · Northern & Eastern dal Lug 1983)'
         );
       }
       if (s >= 49 && (nrm_hb.includes('ceylon') || nrm_hb.includes('sri lanka'))) {
@@ -10668,6 +10713,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
         '10 Marzo – 31 Dicembre 1952: con un colpo di Stato militare a Camp Columbia (L\'Avana) il generale Fulgencio Batista depone il presidente costituzionale Carlos Prío Socarrás, sospende la Costituzione del 1940 e assume la guida del governo provvisorio.',
         'Alleati',
         'República de Cuba — Governo Militare del Gen. Fulgencio Batista (dal 10 Marzo 1952)'
+      );
+    }
+    if (ov.o === 'ARG' && s >= 60) {
+      return makeResult(
+        'ARG',
+        `${top.name || 'República Argentina'} (Ritorno alla Democrazia · Pres. Raúl Alfonsín UCR 10 Dic 1983)`,
+        "30 Ottobre / 10 Dicembre – 31 Dicembre 1983 (Repubblica Argentina — Ritorno alla Democrazia): le elezioni generali del 30 ottobre 1983 sanciscono la vittoria di Raúl Alfonsín (UCR), che giura il 10 dicembre 1983 come Presidente della Repubblica Argentina ponendo fine alla dittatura militare instaurata nel 1976.",
+        'Alleati',
+        'República Argentina — Presidente Raúl Alfonsín (UCR · Insediamento 10 Dic 1983 · Ritorno Democrazia)'
       );
     }
     if (ov.o === 'ARG' && s >= 59) {
@@ -11820,6 +11874,64 @@ export function resolveLevantMandateProvince(ft: any, s: number): ResolvedTerrit
   if (s >= 35) {
     const rawTitle = props.HISTORICAL_NAME || props.NAME || props.name || (isLeb ? 'Beirut' : 'Damasco');
     if (isLeb) {
+      if (s >= 60) {
+        const isBeirut = pOrig === 'LBBA' || pNid === 'LBBA' || pName.includes('beirut') || pName.includes('beyrouth');
+        if (isBeirut) {
+          return makeResult(
+            'LEB',
+            'Beirut — Repubblica Libanese (Attentati Caserme MNF 23 Ott · Amine Gemayel & MNF Ancora Presenti Dic 1983)',
+            "23 Ottobre – 31 Dicembre 1983 (Beirut — Attentati alle Caserme MNF & Pressione Amal/PSP): il 23 ottobre 1983 due attentati suicidi distruggono le caserme dei Marines statunitensi (241 vittime) e dei paracadutisti francesi (58 vittime) a Beirut. Al 31 dicembre 1983 il Presidente Amine Gemayel e la Forza Multinazionale MNF (USA, Francia, Italia, UK) restano ancora schierati a Beirut sotto forte pressione delle milizie sciite Amal e druse (il ritiro MNF e l'abrogazione dell'Accordo del 17 Maggio avverranno solo nel feb–mar 1984).",
+            'Neutrale',
+            'Repubblica Libanese — Pres. Amine Gemayel & Forza Multinazionale MNF (Beirut · Post-23 Ott Pre-Ritiro Feb 1984)'
+          );
+        }
+        const isMountLeb = pOrig === 'LBJL' || pNid === 'LBJL' || pName.includes('monte libano') || pName.includes('mont-liban') || pName.includes('shouf') || pName.includes('chouf');
+        if (isMountLeb) {
+          return makeResult(
+            'LEB',
+            `${rawTitle} — Guerra della Montagna (Ritiro IDF all’Awali 3–4 Set · Drusi PSP/Siria nello Shouf vs Forze Libanesi/Gemayel)`,
+            `3–4 Settembre – 31 Dicembre 1983 (${rawTitle} — Evacuazione IDF dallo Shouf & Guerra della Montagna): tra il 3 e il 4 settembre 1983 Israele evacua unilateralmente i Monti dello Shouf arretrando dietro il fiume Awali, scatenando la Guerra della Montagna: le milizie druse del PSP (Walid Jumblatt, sostenute dalla Siria) assumono il controllo dello Shouf e dell'entroterra meridionale mentre il Governo Libanese (Baabda / Forze Libanesi) tiene il settore settentrionale cristiano del Metn e Keserwan e Souk el Gharb.`,
+            'Neutrale',
+            `Repubblica Libanese / Conteso PSP (SYR) nello Shouf — Linea Fiume Awali (Dic 1983 · ${rawTitle})`
+          );
+        }
+        const isSouthAwali =
+          pOrig === 'LBJA' ||
+          pNid === 'LBJA' ||
+          pOrig === 'LBNA' ||
+          pNid === 'LBNA' ||
+          pName.includes('meridionale') ||
+          pName.includes('liban-sud') ||
+          pName.includes('sidone') ||
+          pName.includes('tiro') ||
+          pName.includes('nabatieh');
+        if (isSouthAwali) {
+          return makeResult(
+            'ISR',
+            `${rawTitle} — Occupazione Militare di Israele & SLA a Sud del Fiume Awali (4 Set – 31 Dic 1983)`,
+            `4 Settembre – 31 Dicembre 1983 (${rawTitle} — Linea Difensiva del Fiume Awali): ritiratasi dallo Shouf, l'IDF si attesta dietro la linea fortificata del fiume Awali appena a nord di Sidone, mantenendo l'occupazione militare di tutto il Libano Meridionale, Nabatieh e Tiro con la milizia alleata SLA (mentre Beirut non ratifica né abroga ancora l'Accordo del 17 Maggio fino al mar 1984).`,
+            'Alleati',
+            `Stato d'Israele (IDF & SLA — Occupazione Militare a Sud del Fiume Awali · ${rawTitle} · Dic 1983)`
+          );
+        }
+        const isTripoli = pOrig === 'LBAS' || pNid === 'LBAS' || pName.includes('tripoli');
+        const isBeqaa = pOrig === 'LBBI' || pNid === 'LBBI' || pName.includes('beqaa') || pName.includes('zahl');
+        return makeResult(
+          'SYR',
+          isTripoli
+            ? `${rawTitle} — Assedio Siriano/Dissidenti OLP & 2ª Evacuazione di Arafat (20 Dic 1983)`
+            : isBeqaa
+              ? `${rawTitle} — Presidio Siriano Beqaa Centro-Nord (Sud Qaraoun/Awali ancora ISR · Dic 1983)`
+              : `${rawTitle} — Occupazione Militare Siriana (Akkar / Alta Beqaa · Dic 1983)`,
+          isTripoli
+            ? `Novembre – 20 Dicembre 1983 (${rawTitle} — Seconda Evacuazione dell'OLP da Tripoli): dissidenti palestinesi appoggiati dall'esercito della Siria assediano Yasser Arafat e i fedayin dell'OLP a Tripoli, costringendoli a una seconda evacuazione via mare il 20 dicembre 1983.`
+            : isBeqaa
+              ? `Settembre – 31 Dicembre 1983 (${rawTitle} — Valle della Beqaa): la Siria controlla saldamente la Beqaa centrale e settentrionale sostenendo il PSP nella Guerra della Montagna nello Shouf, mentre l'IDF mantiene l'estremo settore meridionale della Beqaa a sud della linea dell'Awali/Qaraoun.`
+              : `31 Dicembre 1983 (${rawTitle} — Libano Settentrionale & Alta Beqaa): saldo presidio militare della Siria (Baalbek–Hermel & Akkar) dopo la cacciata delle forze fedeli ad Arafat da Tripoli.`,
+          'Neutrale',
+          `Repubblica Araba Siriana (Tripoli / Beqaa / Appoggio PSP Shouf · Dic 1983 · ${rawTitle})`
+        );
+      }
       if (s >= 59) {
         const isBeirut = pOrig === 'LBBA' || pNid === 'LBBA' || pName.includes('beirut') || pName.includes('beyrouth');
         if (isBeirut) {
@@ -20784,6 +20896,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'ARG':
     case '032':
     case 'XAR':
+      if (s >= 60) {
+        return makeResult(
+          'ARG',
+          `${getTop('ARG').name || rawName} (Ritorno alla Democrazia · Pres. Raúl Alfonsín UCR 10 Dic 1983)`,
+          "30 Ottobre / 10 Dicembre – 31 Dicembre 1983 (Repubblica Argentina): vittoria elettorale di Raúl Alfonsín (UCR, 30 ott) e insediamento presidenziale il 10 dicembre 1983, ponendo fine alla dittatura militare.",
+          'Alleati',
+          'República Argentina — Pres. Raúl Alfonsín (UCR · Insediamento 10 Dic 1983 · Democrazia Restaurata)'
+        );
+      }
       if (s >= 59) {
         return makeResult(
           'ARG',
@@ -21824,6 +21945,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       );
     case 'SAF':
     case 'ZA':
+      if (s >= 60) {
+        return makeResult(
+          'SAF',
+          'Repubblica del Sudafrica (PM P.W. Botha · Referendum Costituzione Tricamerale 2 Nov 1983)',
+          "2 Novembre – 31 Dicembre 1983 (Repubblica del Sudafrica — Apartheid): l'elettorato bianco sudafricano approva il 2 novembre 1983 la nuova Costituzione del Parlamento Tricamerale (camere separate per bianchi, coloured e indiani escludendo la maggioranza nera, operativa dal settembre 1984); i bantustan (Transkei, Bophuthatswana, Venda, Ciskei) restano privi di riconoscimento internazionale entro il Sudafrica.",
+          'Alleati',
+          'Republic of South Africa — PM P.W. Botha (Referendum Costituzionale 2 Nov 1983 · Apartheid)'
+        );
+      }
       if (s >= 58) {
         return makeResult(
           'SAF',
@@ -22006,6 +22136,41 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'IRQ':
     case '368':
     case 'XIQ':
+    if (s >= 60) {
+        const irqIdUpper60 = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
+        if (irqIdUpper60 === 'IQAR') {
+          return makeResult(
+            'IRQ',
+            `${rawName || 'Arbil / Erbil'} — Saliente Montano Orientale di Haj Omran Catturato dall'Iran (Lug 1983)`,
+            "Luglio – 31 Dicembre 1983 (Arbil / Haj Omran — Guerra Iran–Iraq): con l'Operazione Fajr-2 (luglio 1983), le forze armate dell'Iran conquistano il limitato saliente montano frontaliero attorno ad Haj Omran nell'Erbil orientale, mentre il resto del governatorato rimane sotto controllo militare iracheno.",
+            'Neutrale',
+            "Repubblica dell'Iraq — Erbil / Fronte di Haj Omran (Saliente Orientale Iraniano Lug 1983)"
+          );
+        }
+        if (irqIdUpper60 === 'IQSU') {
+          return makeResult(
+            'IRQ',
+            `${rawName || 'Sulaymaniyah'} — Valle di Panjwin (Ott–Nov 1983) & Primi Attacchi Chimici Iracheni`,
+            "Ottobre – Novembre / 31 Dicembre 1983 (Sulaymaniyah / Valle di Panjwin — Guerra Iran–Iraq): nell'offensiva autunnale Fajr-4, le truppe dell'Iran occupano la valle frontaliera di Panjwin nello Sulaymaniyah orientale, dove le forze armate dell'Iraq impiegano per la prima volta armi chimiche su vasta scala per contenere la penetrazione oltre lo Zagros.",
+            'Neutrale',
+            "Repubblica dell'Iraq — Sulaymaniyah / Valle di Panjwin (Saliente Frontiera & Armi Chimiche Ott–Nov 1983)"
+          );
+        }
+        const isBasra60 = irqIdUpper60 === 'IQBA' || nrm.includes('basra');
+        return makeResult(
+          'IRQ',
+          isBasra60
+            ? 'Al-Basrah / Bassora — Guerra di Trincea alla Frontiera (Pre-Kheibar / Isole Majnoon 1984)'
+            : `Al-Jumhūriyyah al-‘Irāqiyyah (${rawName || "Repubblica dell'Iraq"} — Fronti Zagros & Bassora · Dic 1983)`,
+          isBasra60
+            ? "31 Dicembre 1983 (Al-Basrah / Bassora — Guerra Iran–Iraq): lungo la fascia paludosa e fortificata a est di Bassora prosegue la guerra di trincea senza sfondamenti decisivi da parte dell'Iran (le Isole Majnoon verranno catturate nell'Operazione Kheibar solo nel febbraio–marzo 1984)."
+            : "31 Dicembre 1983 (Repubblica dell'Iraq — Pres. Saddam Hussein): l'esercito iracheno contiene il fronte di Bassora e impiega armi chimiche su larga scala nel Kurdistan (Panjwin, ott–nov 1983) mentre l'Iran presidia i limitati salienti montani di Haj Omran (Erbil) e Panjwin (Sulaymaniyah).",
+          'Neutrale',
+          isBasra60
+            ? "Al-Jumhūriyyah al-'Irāqiyyah — Al-Basrah (Trincee Pre-Kheibar Feb 1984)"
+            : "Al-Jumhūriyyah al-'Irāqiyyah — Pres. Saddam Hussein (Baghdad · Fronti Haj Omran / Panjwin / Bassora 1983)"
+        );
+      }
     if (s >= 59) {
         return resIraq1982(rawName || undefined, nid === 'IQBA' || nrm.includes('basra'));
       }
@@ -23512,6 +23677,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nrm.includes('cape verde') ||
         nrm.includes('sao tome')
       ) {
+        if (s >= 60 && nrm.includes('mozambique')) {
+          return makeResult(
+            'MOZ',
+            'Repubblica Popolare del Mozambico (Nuova Bandiera MOZ_1983 · 1° Mag 1983 · Maputo)',
+            "1° Maggio – 31 Dicembre 1983 (Mozambico): adottata la nuova bandiera nazionale con libro, zappa e AK-47 (MOZ_1983) sotto Samora Machel a Maputo.",
+            'Comintern',
+            'República Popular de Moçambique — Samora Machel (1° Mag 1983 · MOZ_1983)'
+          );
+        }
         if (s >= 53 && nrm.includes('mozambique')) {
           return makeResult(
             'MOZ',
@@ -25845,6 +26019,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             'Il 4 gennaio 1948 la Birmania proclama la piena indipendenza dal Regno Unito come Repubblica sovrana al di fuori del Commonwealth sotto il Presidente Sao Shwe Thaik e il Primo Ministro U Nu; dalla primavera 1948 il governo affronta l\'insurrezione armata del Partito Comunista della Birmania (CPB) nelle province centrali e meridionali.',
             'Neutrale',
             'Union of Burma · Pyidaungzu Myanma Naingngandaw (Pres. Sao Shwe Thaik · PM U Nu)'
+          );
+        }
+        if (s >= 60 && (cntr === 'LK' || cntr === 'LKA' || nrm.includes('ceylon') || nrm.includes('sri lanka'))) {
+          return makeResult(
+            'CEY',
+            'Repubblica Socialista Democratica dello Sri Lanka (Luglio Nero & Scoppio Guerra Civile · Northern / Eastern · LTTE 1983)',
+            "23–30 Luglio – 31 Dicembre 1983 (Sri Lanka — Luglio Nero & Scoppio della Guerra Civile): dopo l'imboscata delle Tigri Tamil a Jaffna e i pogrom anti-tamil del Luglio Nero (Black July, 23–30 lug 1983), esplode la guerra civile aperta nelle province Northern (Jaffna) ed Eastern (Trincomalee, Batticaloa) tra le forze armate dello Sri Lanka e i separatisti dell'LTTE (Pres. J.R. Jayewardene · bandiera LKA_1972).",
+            'Neutrale',
+            'Democratic Socialist Republic of Sri Lanka — Pres. J.R. Jayewardene (Guerra Civile LTTE · Northern & Eastern dal Lug 1983)'
           );
         }
         if (s >= 49 && (cntr === 'LK' || cntr === 'LKA' || nrm.includes('ceylon') || nrm.includes('sri lanka'))) {

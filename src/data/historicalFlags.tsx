@@ -198,6 +198,7 @@ import {
   LIE_1982_DATA_URL,
   BDI_1982_DATA_URL,
 } from './flags/flags1982';
+import { KNA_1983_DATA_URL, MOZ_1983_DATA_URL } from './flags/flags1983';
 
 const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: number }> = {
   MOZ_1975: { dataUrl: MOZ_1975_DATA_URL, width: 1023, height: 614 },
@@ -253,6 +254,8 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   GIB_1982: { dataUrl: GIB_1982_DATA_URL, width: 1000, height: 500 },
   LIE_1982: { dataUrl: LIE_1982_DATA_URL, width: 1000, height: 600 },
   BDI_1982: { dataUrl: BDI_1982_DATA_URL, width: 1000, height: 600 },
+  KNA_1983: { dataUrl: KNA_1983_DATA_URL, width: 900, height: 600 },
+  MOZ_1983: { dataUrl: MOZ_1983_DATA_URL, width: 900, height: 600 },
 };
 
 import { FLAGS_1936 } from './flags/flags1936';
@@ -3876,9 +3879,15 @@ HISTORICAL_FLAGS['GRENADA'] = HISTORICAL_FLAGS['GRD'];
 
 // BANDIERE 1975 (Mozambico 1975–1983, Capo Verde 1975–1992, Comore 1975–1978, São Tomé, PNG, Angola MPLA/FNLA/UNITA, Suriname, Timor Est FRETILIN)
 HISTORICAL_FLAGS['MOZ_1975'] = () =>
-  officialSvgFlag('MOZ_1975', 'Repubblica Popolare del Mozambico — Bandiera a Raggi Diagonali (25 Giu 1975 – 1983)');
+  officialSvgFlag('MOZ_1975', 'Repubblica Popolare del Mozambico — Bandiera a Raggi Diagonali (25 Giu 1975 – 30 Apr 1983)');
+HISTORICAL_FLAGS['MOZ_1983'] = () =>
+  officialSvgFlag('MOZ_1983', 'Repubblica Popolare del Mozambico — Bandiera Orizzontale con Libro, Zappa e AK-47 (dal 1° Mag 1983)');
 HISTORICAL_FLAGS['MOZ'] = (step?: number) =>
-  step !== undefined && step < 52 ? HISTORICAL_FLAGS['POR'](step) : HISTORICAL_FLAGS['MOZ_1975']();
+  step !== undefined && step < 52
+    ? HISTORICAL_FLAGS['POR'](step)
+    : step !== undefined && step >= 60
+      ? HISTORICAL_FLAGS['MOZ_1983']()
+      : HISTORICAL_FLAGS['MOZ_1975']();
 HISTORICAL_FLAGS['MOZAMBIQUE'] = HISTORICAL_FLAGS['MOZ'];
 
 HISTORICAL_FLAGS['CPV_1975'] = () =>
@@ -4056,6 +4065,20 @@ HISTORICAL_FLAGS['GIB_1982'] = () =>
   officialSvgFlag('GIB_1982', 'Gibilterra — Bandiera Ufficiale del Castello e Chiave (dal 8 Nov 1982)');
 HISTORICAL_FLAGS['LIE_1982'] = () =>
   officialSvgFlag('LIE_1982', 'Principato del Liechtenstein — Corona Principesca 1982 (dal 30 Giu 1982)');
+
+// BANDIERE 1983 (Saint Kitts e Nevis KNA_1983 · Mozambico MOZ_1983 · TRNC Cipro Nord con Bandiera Turca pre-7 Mar 1984)
+HISTORICAL_FLAGS['KNA_1983'] = () =>
+  officialSvgFlag('KNA_1983', 'Federazione di Saint Kitts e Nevis — Indipendenza (19 Settembre 1983+)');
+HISTORICAL_FLAGS['KNA'] = (step?: number) =>
+  step !== undefined && step < 60 ? HISTORICAL_FLAGS['UK'](step) : HISTORICAL_FLAGS['KNA_1983']();
+HISTORICAL_FLAGS['KN'] = HISTORICAL_FLAGS['KNA'];
+HISTORICAL_FLAGS['SAINT_KITTS_AND_NEVIS'] = HISTORICAL_FLAGS['KNA'];
+HISTORICAL_FLAGS['SAINT_KITTS'] = HISTORICAL_FLAGS['KNA'];
+HISTORICAL_FLAGS['ST_KITTS'] = HISTORICAL_FLAGS['KNA'];
+HISTORICAL_FLAGS['TRNC_1983'] = (step?: number) => HISTORICAL_FLAGS['TUR'](step);
+HISTORICAL_FLAGS['TRNC'] = HISTORICAL_FLAGS['TRNC_1983'];
+HISTORICAL_FLAGS['NORTHERN_CYPRUS'] = HISTORICAL_FLAGS['TRNC'];
+HISTORICAL_FLAGS['KKTC'] = HISTORICAL_FLAGS['TRNC'];
 
 
 
@@ -5570,7 +5593,10 @@ export function getSecondaryCoFlag(
   if (step >= 59 && code === 'TCD_FROLINAT') {
     return {
       code: 'LBY',
-      title: 'Sostegno Militare Libico al Contro-Governo GUNT di Goukouni Oueddei nel Tibesti (Bardaï · 1982)',
+      title:
+        step >= 60
+          ? 'Occupazione Militare Libica & GUNT a Nord del 15° Parallelo (Faya-Largeau, Tibesti & Ennedi · Op. Manta 1983)'
+          : 'Sostegno Militare Libico al Contro-Governo GUNT di Goukouni Oueddei nel Tibesti (Bardaï · 1982)',
       openTarget: 'LBY',
     };
   }
@@ -6332,6 +6358,14 @@ export function getSecondaryCoFlag(
       code: 'VIE_1955',
       title: 'Presidio Militare Permanente del Vietnam nella Repubblica Popolare di Kampuchea (dal 7 Gen 1979)',
       openTarget: 'VIE_1955',
+    };
+  }
+
+  if (code === 'TRNC' && step >= 60) {
+    return {
+      code: 'TUR',
+      title: 'Repubblica di Turchia — Riconoscimento Esclusivo & Tutela Militare della TRNC (Ris. ONU 541 · Pre-Mar 1984)',
+      openTarget: 'TUR',
     };
   }
 

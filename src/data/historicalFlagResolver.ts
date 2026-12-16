@@ -97,6 +97,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   57: '1980-12-31', // DIC 1980: 2 Nuovi Stati Sovrani (Zimbabwe `ZWE_1980` 18 apr Salisbury, Vanuatu `VUT_1980` 30 lug + soppressione Vemarana Espiritu Santo ago); Scoppio Guerra Iran-Iraq (22 set · caduta Khorramshahr 10 nov, assedio Abadan 6 nov, Qasr-e Shirin/Mehran `IRQ`); Emblema Iran `IRN_1980` (29 lug · 52 ostaggi USA ancora a Teheran); Tricolore AFG `AFG_1980` (21 apr · 85-100k URSS vs 70-80% Mujaheddin & Panjshir); Bandiera 2 stelle Siria `SYR_1980` (30 mar · Egitto mantiene Falco `EGY_1972` fino 1984); Solidarność Polonia (Accordi Danzica 31 ago / 10 nov · Wałęsa); Morte Tito (4 mag · Presidenza Collettiva `DFJ`); Golpe Turchia Kenan Evren (12 set); Gwangju & Quinta Rep. Corea Sud Chun Doo-hwan; Legge Gerusalemme 30 lug / Ris. 478; Intervento Libia a N'Djamena (`TCD`/`LBY` 15 dic); Berm Sahara Occ. (ago); Sendero Luminoso Perù (17 mag); FMLN El Salvador (10 ott); Referendum Quebec NO 59,56% (20 mag); Golpe Suriname/Liberia/Bolivia/Guinea-Bissau/Alto Volta; Obote Uganda (17 dic); Carter ancora Pres. USA & CEE ancora a 9; Anti-1981 guardrails (NO Grecia CEE pre-1° gen 1981, NO Reagan/fine ostaggi pre-20 gen 1981, NO Belize/Antigua indipendenti, NO morte Sadat / Legge marziale Jaruzelski / Golan / fine assedio Abadan, NO `DMA_1981`/`EGY_1984`)
   58: '1981-12-31', // DIC 1981: 2 Nuovi Stati Sovrani (Belize `BLZ_1981` 21 set Belmopan, Antigua e Barbuda `ATG_1981` 1° nov Saint John's); Bandiera costituzionale Spagna `SPA_1981` (19 dic · 23-F · Calvo-Sotelo · NO NATO fino mag 1982); Bandiera Dominica `DMA_1981` (3 nov) & Jersey `UK_JE_1981` (7 apr); Grecia 10° Membro CEE (1° gen) & Fondazione CCG/GCC (25 mag · 6 monarchie Golfo); Reagan Pres. USA & liberazione 52 ostaggi Teheran (20 gen); Mitterrand Pres. Francia (21 mag); Legge marziale Polonia Jaruzelski (13 dic · Solidarność sospeso); Assassinio Sadat -> Hosni Mubarak (6/14 ott · `EGY_1972` · Sinai est ancora `ISR`); Guerra Iran-Iraq (Op. Samen-ol-A'emeh 27-29 set Abadan liberata `IRN` · Khorramshahr ancora `IRQ` fino mag 1982); Raid israeliano Osirak (7 giu · `IQBG` · Ris. 487); Legge Golan (14 dic · `SYR_GOL` · Ris. 497); Ritiro Libico dal Ciad -> Forza OUA (nov · nessuna co-bandiera LBY su `TCD`, Aouzou ancora `LBY`); Golpe Kolingba `CAF` (1° set) & Rawlings `GHA` (31 dic); Guerra di Paquisha Ecuador-Perù (gen-feb); Ciskei non riconosciuto (`SAF` 4 dic); Anti-1982 guardrails (NO Guerra Falklands apr 1982, NO ritiro totale Sinai/Sharm el-Sheikh 25 apr 1982, NO liberazione Khorramshahr 24 mag 1982, NO invasione Libano giu 1982, NO Spagna NATO 30 mag 1982, NO morte Brežnev nov 1982, NO Harare, NO `EGY_1984`)
   59: '1982-12-31', // DIC 1982: Zero nuovi Stati sovrani nel 1982; Guerra delle Falkland/Malvinas (2 apr–20 giu · vittoria UK & Blue Ensign `UK_FK_1948` · Galtieri -> Gen. Reynaldo Bignone 1° lug `ARG`); Evacuazione finale israeliana dal Sinai (25 apr · MFO · eccezione enclave contesa di Taba · ripristino `EGY_1972`); Libano Operazione Pace in Galilea (6 giu · evacuazione OLP a Tunisi 21 ago–1° set · Sabra e Shatila · Amine Gemayel · MNF · Libano Sud/Nabatieh/Shouf `ISR` vs Tripoli/Akkar/Beqaa centro-nord `SYR` vs Beirut `LEB`); Khorramshahr liberata (24 mag · Op. Beit ol-Moqaddas) & Operazione Ramadan in Iraq verso Bassora (`IQBA` 13 lug); Spagna 16° Membro NATO (30 mag) & PM Felipe González (2 dic · `SPA_1981`); Canada Constitution Act (17 apr); Referendum Groenlandia uscita CEE 53% (23 feb · ancora nella CEE fino al 1985); RFT Cancelliere Helmut Kohl (1° ott); URSS morte Leonid Brežnev (10 nov) -> Jurij Andropov (12 nov); Ciad Hissène Habré conquista N'Djamena (7 giu `TCD` senza `LBY`) & GUNT Goukouni nel Tibesti con sostegno `LBY` (`TD_TI` `TCD_FROLINAT`, `TD_AOUZOU` `LBY`); Zimbabwe capitale rinominata Harare (18 apr); Golpe Ríos Montt Guatemala (23 mar) & Ershad Bangladesh (24 mar); Kenya fallito golpe (1° ago); Suriname Omicidi di Dicembre (8 dic); Contras Nicaragua; CGDK Cambogia (22 giu); Anti-1983 guardrails (NO indip. Saint Kitts & Nevis 19 set 1983 / Brunei 1° gen 1984, NO TRNC 15 nov 1983, NO ritiro Shouf set 1983 / attentati Beirut 23 ott 1983, NO Urgent Fury Grenada 25 ott 1983 / KAL 007, NO Sankara/Burkina Faso, NO `MOZ_1983`/`EGY_1984`)
+  60: '1983-12-31', // DIC 1983: 1 Nuovo Stato Sovrano (Saint Kitts e Nevis `KNA_1983` 19 set, Basseterre · Anguilla resta `UK`); Proclamazione Unilaterale TRNC Cipro Nord (`TRNC` 15 nov · Ris. ONU 541 · usa bandiera turca `TRNC_1983` fino al 6 mar 1984); Mozambico nuova bandiera `MOZ_1983` (1° mag · libro/zappa/AK-47); Grenada coup & inv. USA Operation Urgent Fury (25 ott `GRD`); Argentina elezione Raúl Alfonsín (30 ott / 10 dic `ARG`); Alto Volta golpe Thomas Sankara (4 ago `HVO` · nome Burkina Faso solo ago 1984); Nigeria golpe Muhammadu Buhari (31 dic `NGA`); Sudafrica referendum tricamerale (2 nov `ZAF`); Libano ritiro IDF all'Awali (3-4 set · Guerra Montagna Shouf `LEB`+PSP/SYR · Libano Sud `ISR`), attentati caserme MNF Beirut (23 ott · MNF resta fino feb 1984) & 2ª evacuazione OLP Tripoli (20 dic); Ciad partizione 15° parallelo Op. Manta (BET `TCD_FROLINAT`+`LBY`, Aouzou `LBY`, Sud/N'Djamena `TCD`); Sudan 2ª Guerra Civile SPLA (`SSD`+`SUD` mag-set); Sri Lanka Black July/LTTE (`LKA` lug); Iran-Iraq Haj Omran/Panjwin (`IQAR`/`IQSU`); Sahara Berm a Smara (`MAR` vs `RASD`); KAL 007 (1° set), Able Archer 83 & Pershing II; Anti-1984 guardrails (NO Brunei 1° gen 1984, NO Burkina Faso 4 ago 1984, NO `TRNC_1984` 7 mar 1984, NO `EGY_1984` 4 ott 1984, NO morte Andropov feb 1984, NO ritiro MNF / Kheibar Majnoon / Indira Gandhi / Hong Kong)
 };
 
 /**
@@ -8337,6 +8338,61 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     historical_rationale: 'Con decreto del 27 settembre 1982, il Burundi modifica la proporzione ufficiale della bandiera nazionale a decusse bianca e tre stelle rosse da 2:3 a 3:5 mantenendo invariata l\'araldica.',
     fotw_url: 'https://www.crwflags.com/fotw/flags/bi.html',
   },
+  // ── 1983: MOZAMBICO (MOZ_1983), SAINT KITTS E NEVIS (KNA_1983) & CIPRO NORD TRNC (TRNC_1983 = TUR) ─
+  {
+    entity_id: 'MOZ_1983',
+    match_codes: ['MOZ_1983', 'MOZ', 'MZ', 'MOZAMBIQUE', 'MOZAMBICO'],
+    common_name: 'Repubblica Popolare del Mozambico (Bandiera 1° Maggio 1983+)',
+    historical_name: 'República Popular de Moçambique — Bandiera Nazionale Orizzontale con Libro, Zappa e AK-47 (1° Mag 1983+)',
+    valid_from: '1983-05-01',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Mozambique.svg',
+    wikidata_item_id: 'Q1029140',
+    license: 'Public Domain',
+    historical_rationale: 'Adottata il 1° maggio 1983 in sostituzione del drappo a raggi diagonali del 1975: tre bande orizzontali verde-nera-gialla separate da filetti bianchi con triangolo rosso all\'asta recante stella gialla, libro aperto, zappa e fucile AK-47 con baionetta.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/mz.html',
+  },
+  {
+    entity_id: 'KNA_1983',
+    match_codes: [
+      'KNA_1983',
+      'KN_1983',
+      'KNA',
+      'KN',
+      'SAINT_KITTS_AND_NEVIS',
+      'SAINT_KITTS',
+      'ST_KITTS',
+      'HIST_XX_SAINT_KITTS_AND_NEVIS',
+    ],
+    common_name: 'Federazione di Saint Kitts e Nevis',
+    historical_name: 'Federation of Saint Kitts and Nevis (Indipendenza 19 Settembre 1983+)',
+    valid_from: '1983-09-19',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Saint_Kitts_and_Nevis.svg',
+    wikidata_item_id: 'Q102974',
+    license: 'Public Domain',
+    historical_rationale: 'Adottata il 19 settembre 1983 alla proclamazione dell\'indipendenza dal Regno Unito: triangolo superiore verde e inferiore rosso separati da banda diagonale nera bordata d\'oro con due stelle bianche a cinque punte (disegno di Edrice Lewis, proporzioni 2:3).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/kn.html',
+  },
+  {
+    entity_id: 'TRNC_1983',
+    match_codes: ['TRNC', 'TRNC_1983', 'NORTHERN_CYPRUS', 'KKTC'],
+    common_name: 'Repubblica Turca di Cipro del Nord (TRNC — Bandiera Turca Nov 1983 – Mar 1984)',
+    historical_name: 'Kuzey Kıbrıs Türk Cumhuriyeti (15 Nov 1983 – 6 Mar 1984 · Adozione Transitoria Bandiera di Turchia)',
+    valid_from: '1983-11-15',
+    valid_to: '1984-03-06',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Turkey.svg',
+    wikidata_item_id: 'Q23681',
+    license: 'Public Domain',
+    historical_rationale: 'Dalla proclamazione unilaterale del 15 novembre 1983 fino al 6 marzo 1984, la Repubblica Turca di Cipro del Nord (riconosciuta solo dalla Turchia, nulla per la Ris. CdS ONU 541) utilizza la bandiera rossa della Repubblica di Turchia prima dell\'adozione della bandiera bianca a strisce rosse il 7 marzo 1984.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cy_trnc.html',
+  },
 ];
 
 /**
@@ -10334,6 +10390,16 @@ export function validateFlagAgainstAnachronism(
   }
   if (metadata.entity_id === 'BDI_1982' && targetDate < '1982-09-28') {
     return { isValid: false, reason: 'Burundi 3:5 flag aspect-ratio update applies only from September 27–28, 1982 (BDI_1967 2:3 applies prior)' };
+  }
+  // Guardrail 54: Transizioni & Anti-Anacronismi 1983 / 1984 (MOZ_1983, KNA_1983, TRNC_1983 vs TRNC_1984, BRN_1984, BFA_1984, EGY_1984)
+  if (metadata.entity_id === 'MOZ_1975' && targetDate >= '1983-05-01') {
+    return { isValid: false, reason: 'Mozambique 1975 diagonal-ray flag expired on April 30, 1983 (MOZ_1983 took effect May 1, 1983)' };
+  }
+  if (metadata.entity_id === 'TRNC_1983' && (targetDate < '1983-11-15' || targetDate >= '1984-03-07')) {
+    return { isValid: false, reason: 'TRNC provisional Turkish flag applies strictly from Nov 15, 1983 to Mar 6, 1984 (before white TRNC_1984 flag)' };
+  }
+  if (metadata.entity_id === 'BRN_1984' && targetDate < '1984-01-01') {
+    return { isValid: false, reason: 'Independent Sultanate of Brunei sovereign status took effect at midnight Jan 1, 1984 (British protectorate on Dec 31, 1983)' };
   }
 
   return { isValid: true };

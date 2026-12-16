@@ -410,6 +410,39 @@ export function resolveChadProvince(feature: any, step: number): ResolvedTerrito
     );
   }
 
+  // 1983 (Step 60): Offensiva Libica/GUNT a Faya-Largeau & Operazione Manta Francese -> Partizione al 15° Parallelo (BET TCD_FROLINAT + LBY, Aouzou LBY, Sud/N'Djamena TCD Habré)
+  if (s >= 60) {
+    if (meta.id === 'TD_AOUZOU') {
+      return makeResult(
+        'LBY',
+        'Striscia di Aouzou — Gran Jamahiriya Libica (Occupazione Permanente & Base Offensiva BET 1983)',
+        'Retrovia militare diretta della Libia (LBY) a sostegno dell’offensiva estiva GUNT/Libia su Faya-Largeau (giu–ago 1983) prima dell’arresto lungo la linea rossa del 15° parallelo (Operazione Manta).',
+        'Neutrale',
+        'Gran Jamahiriya Araba Libica — Settore Occupato di Aouzou (LBY_1977)'
+      );
+    }
+    if (isNorth) {
+      return makeResult(
+        'TCD_FROLINAT',
+        `${regionName} — GUNT (Goukouni Oueddei) & Occupazione Libica a Nord del 15° Parallelo (Ago 1983)`,
+        `${regionDetail} Tra giugno e agosto 1983 le forze del GUNT (Goukouni Oueddei) appoggiate da corazzati e aviazione della Libia (LBY) espugnano l’oasi strategica di Faya-Largeau (TD_BO) e l’intero BET a nord del 15° parallelo (Tibesti, Borkou, Ennedi), arrestandosi solo davanti alla linea rossa francese dell’Operazione Manta.`,
+        'Neutrale',
+        `GUNT / Libia — Occupazione Nord del 15° Parallelo (${hub} · Faya-Largeau / BET 1983)`
+      );
+    }
+    return makeResult(
+      'TCD',
+      meta.id === 'TD_ND'
+        ? 'N’Djamena — Repubblica del Ciad (Hissène Habré · Operazione Manta al 15° Parallelo Ago 1983)'
+        : `${regionName} — Repubblica del Ciad (Sud 15° Parallelo · Hissène Habré & Operazione Manta FRA)`,
+      meta.id === 'TD_ND'
+        ? 'Agosto – 31 Dicembre 1983 (Ciad — N’Djamena & Linea Mao–Moussoro–Abéché): dopo la caduta di Faya-Largeau nel Borkou, la Francia schiera oltre 3.000 uomini con l’Operazione Manta fissando una linea rossa lungo il 15° parallelo che consolida N’Djamena e il Ciad centro-meridionale sotto Hissène Habré.'
+        : `${regionDetail} Protetta dallo schieramento francese dell’Operazione Manta (agosto 1983) lungo il 15° parallelo (Mao–Moussoro–Abéché), l’intera metà meridionale del Ciad resta saldamente governata da Hissène Habré contro il blocco GUNT-Libia nel BET settentrionale.`,
+      'Alleati',
+      `République du Tchad — Pres. Hissène Habré & Opération Manta (FRA · Sud 15° N · ${hub})`
+    );
+  }
+
   // 1982 (Step 59): Presa di N'Djamena da parte di Hissène Habré (7 Giu 1982) & Crollo FAT Sud (Set 1982) -> TCD unificato eccetto Tibesti GUNT (TCD_FROLINAT + LBY) & Aouzou (LBY)
   if (s >= 59) {
     if (meta.id === 'TD_AOUZOU') {

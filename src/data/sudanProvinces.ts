@@ -53,6 +53,7 @@ export const SUDAN_PROVINCES_META: Record<string, SudanProvinceInfo> = {
     s7: 'Autunno 1940: Nomina del Governatore Generale Sir Hubert Huddleston a Khartoum. Il Sud Sudan diviene retrovia sicura e piattaforma di concentramento truppe: i battaglioni del King\'s African Rifles (KAR) dal Kenya e le forze della Francia Libera (dall\'AEF di Félix Éboué e Saint-Mart) transitano per il Sud Sudan per congiungersi alle forze di difesa dell\'Impero.',
     s8: 'Aprile 1941: Riconquista e vittoria in Africa Orientale. Dalle basi dell\'Upper Nile e dell\'Equatoria, le colonne britannico-sudanesi riprendono Kurmuk, respingono le truppe italiane oltre il confine e avanzano verso l\'altopiano etiope a supporto della rivolta dei patrioti Arbegnoch e dell\'avanzata alleata su Addis Abeba (liberata il 6 aprile 1941). La rotta nilotica Juba-Khartoum è pienamente protetta e consolidata.',
     getNote(s: number): string {
+      if (s >= 60) return 'Maggio – Settembre / 31 Dicembre 1983 (Seconda Guerra Civile Sudanese — SPLA / SPLM di John Garang): dopo gli ammutinamenti delle guarnigioni meridionali a Bor e Ayod (maggio 1983) guidati dal Col. John Garang (fondatore dell\'SPLA/SPLM), nel giugno 1983 il Presidente Jaafar Nimeiry revoca l\'Accordo di Addis Abeba abolendo l\'autonomia unitaria del Sudan Meridionale e a settembre introduce la Sharia (*Leggi di Settembre*) su tutto il Paese. Al 31 dicembre 1983 divampa la guerra civile aperta nelle tre province meridionali di Equatoria, Bahr el Ghazal e Upper Nile.';
       if (s >= 49) return '27 Febbraio / 3 Marzo – 31 Dicembre 1972 (Regione Autonoma del Sudan Meridionale — Accordo di Addis Abeba): il 27 febbraio 1972 governo sudanese e movimento ribelle Anyanya (SSLM di Joseph Lagu) siglano ad Addis Abeba lo storico accordo di pace ratificato il 3 marzo dal Presidente Nimeiry. Dopo 17 anni si conclude la Prima Guerra Civile Sudanese e le tre province meridionali (Equatoria, Bahr el Ghazal, Upper Nile) vengono riunite nella Regione Autonoma del Sudan Meridionale con assemblea propria e Alto Consiglio Esecutivo a Juba guidato da Abel Alier.';
       if (s >= 48) return 'Luglio – 31 Dicembre 1971 (Repubblica Democratica del Sudan · Prima Guerra Civile Sudanese Anyanya in Corso): dopo il contro-golpe di Jaafar Nimeiry a Khartoum (lug 1971), nelle tre province meridionali di Equatoria, Bahr el Ghazal e Upper Nile prosegue attivamente la guerra civile contro il movimento ribelle Anyanya guidato da Joseph Lagu (l\'Accordo di pace di Addis Abeba sarà firmato solo il 27 febbraio 1972).';
       if (s >= 47) return '20 Maggio – 31 Dicembre 1970 (Repubblica Democratica del Sudan · Nuova Bandiera Panaraba SUD_1970 & Guerriglia Anya-Nya): sotto il regime di Jaafar Nimeiry (che il 20 maggio 1970 adotta la nuova bandiera panaraba rosso-bianco-nero con triangolo verde), nelle foreste delle tre province meridionali di Equatoria, Bahr el Ghazal e Upper Nile prosegue l\'insurrezione armata del movimento separatista Anya-Nya guidato da Joseph Lagu.';
@@ -70,6 +71,7 @@ export const SUDAN_PROVINCES_META: Record<string, SudanProvinceInfo> = {
       return this.s8;
     },
     getHistoricalName(s: number): string {
+      if (s >= 60) return 'Democratic Republic of the Sudan — Southern Provinces (Seconda Guerra Civile Sudanese · SPLA John Garang · 1983)';
       if (s >= 49) return 'Southern Sudan Autonomous Region — Democratic Republic of the Sudan (Accordo di Addis Abeba 27 Feb / 3 Mar 1972 · Juba)';
       if (s >= 48) return 'Democratic Republic of the Sudan — Southern Provinces (Guerra Civile Anyanya in Corso · Pre-Addis Abeba 1972)';
       if (s >= 47) return 'Democratic Republic of the Sudan — Southern Provinces (Bandiera Panaraba SUD_1970 · Anya-Nya)';
@@ -85,6 +87,7 @@ export const SUDAN_PROVINCES_META: Record<string, SudanProvinceInfo> = {
       return 'Southern Provinces / Equatoria (Allied Nile Front — Juba Command)';
     },
     getAdminTitle(s: number): string {
+      if (s >= 60) return 'Repubblica Democratica del Sudan — Stato di Guerra Civile in Equatoria, Bahr el Ghazal & Upper Nile (SPLA · John Garang)';
       if (s >= 49) return 'Regione Autonoma del Sudan Meridionale (Juba · Abel Alier — Pace di Addis Abeba Mar 1972)';
       if (s >= 46) return 'Repubblica Democratica del Sudan — Province Meridionali (Juba · Consiglio Rivoluzionario Nimeiry & Anya-Nya)';
       if (s >= 33) return 'Repubblica del Sudan — Province Meridionali (Juba · Stato d\'Emergenza & Guerriglia Separatista del Sud)';
@@ -124,6 +127,7 @@ export const SUDAN_PROVINCES_META: Record<string, SudanProvinceInfo> = {
     s7: 'Autunno 1940: Ottobre 1940: Sir Hubert Huddleston subentra a Symes come Governatore Generale. Il Sudan diviene la base di lancio della controffensiva britannica nel teatro dell\'Africa Orientale: Platt riceve in rinforzo la 4th e 5th Indian Infantry Division, squadriglie di caccia Hurricane e reparti dell\'AEF della Francia Libera del Ciad.',
     s8: 'Aprile 1941: Storica riscossa e annientamento dell\'AOI: a gennaio le forze anglo-sudanesi di William Platt riconquistano Kassala e Gallabat; tra febbraio e marzo espugnano l\'impervia fortezza di Keren (Cheren) in Eritrea dopo una celebre battaglia d\'assedio. Il 1° aprile cade Asmara e l\'8 aprile cade Massaua sul Mar Rosso, liberando la rotta marittima per i rifornimenti navali statunitensi verso l\'Egitto.',
     getNote(s: number): string {
+      if (s >= 60) return 'Maggio – Settembre / 31 Dicembre 1983 (Repubblica Democratica del Sudan — Abolizione Autonomia Sud, Leggi Sharia & II Guerra Civile): a seguito degli ammutinamenti di Bor e Ayod nel Sud (maggio · Col. John Garang / SPLA), nel giugno 1983 il Presidente Jaafar Nimeiry revoca l\'autonomia unitaria meridionale dividendola in tre regioni e nel settembre 1983 impone la legge islamica (Sharia) sull\'intero Paese, riaccendendo la Seconda Guerra Civile Sudanese.';
       if (s >= 49) return '27 Febbraio / 3 Marzo – 31 Dicembre 1972 (Repubblica Democratica del Sudan — Pace di Addis Abeba): con l\'Accordo di Addis Abeba del 27 febbraio (ratificato il 3 marzo) il Presidente Jaafar Nimeiry pone fine alla Prima Guerra Civile Sudanese riconoscendo l\'autonomia istituzionale delle tre province meridionali a Juba e consolidando il proprio regime a Khartoum.';
       if (s >= 48) return '19–22 Luglio – 31 Dicembre 1971 (Repubblica Democratica del Sudan — Fallito Golpe Comunista & Contro-Golpe di Nimeiry): tra il 19 e il 22 luglio 1971 ufficiali filo-comunisti (Hashem al-Atta) rovesciano brevemente Jaafar Nimeiry a Khartoum; dopo 72 ore Nimeiry riprende il potere con l\'appoggio diplomatico-militare di Egitto e Libia, epurando il Partito Comunista mentre continua la guerra civile Anyanya nel Sud.';
       if (s >= 47) return '20 Maggio – 31 Dicembre 1970 (Repubblica Democratica del Sudan — Nuova Bandiera Panaraba SUD_1970): dopo aver represso la rivolta mahdista dell\'Isola di Aba (marzo 1970), il Consiglio del Comando Rivoluzionario del Col. Jaafar Nimeiry adotta il 20 maggio 1970 la nuova bandiera nazionale panaraba (bande rosso-bianco-nero con triangolo verde all\'asta, 1:2, in sostituzione del tricolore 1956).';
@@ -153,6 +157,7 @@ export const SUDAN_PROVINCES_META: Record<string, SudanProvinceInfo> = {
       return 'Anglo-Egyptian Sudan (Victory in East Africa — Gen. William Platt)';
     },
     getAdminTitle(s: number): string {
+      if (s >= 60) return 'Repubblica Democratica del Sudan — Pres. Jaafar Nimeiry (Leggi Sharia Set & Scoppio II Guerra Civile Sud 1983)';
       if (s >= 49) return 'Repubblica Democratica del Sudan — Pres. Jaafar Nimeiry (Accordo di Addis Abeba Mar 1972 · Khartoum)';
       if (s >= 48) return 'Repubblica Democratica del Sudan — Pres. Jaafar Nimeiry (Contro-Golpe Lug 1971 · Guerra Civile Anyanya)';
       if (s >= 47) return 'Repubblica Democratica del Sudan — Consiglio Rivoluzionario (Jaafar Nimeiry · Bandiera SUD_1970 20 Mag 1970)';

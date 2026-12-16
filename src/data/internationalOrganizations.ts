@@ -579,12 +579,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 59,
-        toStep: 99,
+        toStep: 59,
         status: 'active',
         statusLabel: 'Attiva · 157 Stati (Nessun Nuovo Ingresso 1982 · CGDK 22 Giu · Ris. 502 Falkland & 508/509 Libano)',
         phaseTitle: '157 Membri ONU (Pausa 1982) · Seggio CGDK (`CAM_DK`) · Risoluzioni CdS 502 (Falkland) & 508/509 (Libano)',
         summary:
           "Nel 1982 nessun nuovo Stato sovrano viene ammesso alle Nazioni Unite (157 membri invariati tra ATG nov 1981 e KNA set 1983). L'Assemblea Generale conferma il seggio della Cambogia al neocostituito Governo di Coalizione della Kampuchea Democratica (`CAM_DK` · CGDK, 22 giu 1982). Il Consiglio di Sicurezza approva la Risoluzione 502 (3 apr 1982) che intima il ritiro argentino dalle Isole Falkland e le Risoluzioni 508/509 (5–6 giu 1982) sull'invasione israeliana del Libano (oltrepassamento UNIFIL) prima della MFO nel Sinai.",
+      },
+      {
+        fromStep: 60,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 158 Stati (+Saint Kitts e Nevis `KNA` 23 Set 1983 · Ris. CdS 541 Anti-TRNC 18 Nov 1983)',
+        phaseTitle: 'Ammissione +Saint Kitts e Nevis (`KNA`, 23 Set 1983 · 158 Membri) & Risoluzione CdS 541 su Cipro Nord (`TRNC`)',
+        summary:
+          "Il 23 settembre 1983 entra alle Nazioni Unite la Federazione di Saint Kitts e Nevis (`KNA`, 158° Stato membro; il Brunei entrerà solo nel 1984). Il 18 novembre 1983 il Consiglio di Sicurezza approva la Risoluzione 541 che dichiara giuridicamente nulla la proclamazione unilaterale della Repubblica Turca di Cipro del Nord (`TRNC`, 15 nov 1983), invitando tutti gli Stati a non riconoscerla.",
       },
     ],
     milestones: [
@@ -613,6 +622,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 57, dateLabel: '25 Ago & 16 Set 1980', title: 'Ammissione +ZWE & +VCT (154 Membri) · Ris. 478 & ES-6/2', detail: 'Entrano Zimbabwe e Saint Vincent (Vanuatu entrerà solo il 15 set 1981); condanna dell\'invasione URSS in Afghanistan e Legge di Gerusalemme.' },
       { step: 58, dateLabel: '19 Giu, Set–Nov & 17 Dic 1981', title: 'Ammissioni +VUT, +BLZ & +ATG (157 Membri) · Ris. 487 & 497', detail: 'Entrano Vanuatu (15 set), Belize (25 set) e Antigua e Barbuda (11 nov); Ris. CdS 487 condanna il raid su Osirak e Ris. 497 dichiara nulla la Legge sul Golan.' },
       { step: 59, dateLabel: '3 Apr, 5–6 Giu & 22 Giu 1982', title: 'Ris. CdS 502 (Falkland), 508/509 (Libano) & Seggio CGDK (`CAM_DK`)', detail: 'Nessuna nuova ammissione nel 1982 (157 Stati); il CdS chiede il ritiro dalle Falkland e dal Libano mentre l’AG mantiene il seggio cambogiano al CGDK.' },
+      { step: 60, dateLabel: '23 Set & 18 Nov 1983', title: 'Ammissione +Saint Kitts e Nevis (`KNA` · 158) & Ris. CdS 541 (TRNC)', detail: 'Saint Kitts e Nevis 158° Stato ONU; la Risoluzione CdS 541 dichiara giuridicamente nulla la proclamazione unilaterale della TRNC a Cipro Nord.' },
     ],
     members: [
       { code: 'USA', role: 'P5 · Veto', joinStep: 10 },
@@ -766,6 +776,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'VUT', label: 'Vanuatu (15 Set 1981)', role: 'Membro', joinStep: 58 },
       { code: 'BLZ', label: 'Belize (25 Set 1981)', role: 'Membro', joinStep: 58 },
       { code: 'ATG', label: 'Antigua e Barbuda (11 Nov 1981)', role: 'Membro', joinStep: 58 },
+      { code: 'KNA', label: 'Saint Kitts e Nevis (23 Set 1983 · 158°)', role: 'Membro', joinStep: 60 },
     ],
   },
 
@@ -1474,12 +1485,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 59,
-        toStep: 99,
+        toStep: 59,
         status: 'active',
         statusLabel: 'Attiva · 16 Membri (+Spagna `SPA` 16° Membro NATO · 30 Maggio 1982)',
         phaseTitle: 'Terzo Allargamento NATO: Adesione Ufficiale della Spagna (`SPA`, 30 Maggio 1982 · 16 Alleati)',
         summary:
           'Il 30 maggio 1982, completato il deposito delle ratifiche, il Regno di Spagna (`SPA`) aderisce formalmente al Trattato Nord Atlantico diventando il 16° Stato membro della NATO (congelamento integrazione militare annunciato dal nuovo governo PSOE di Felipe González dal dic 1982). Sul fronte occidentale s’insedia Helmut Kohl in RFT (1° ott) e Londra difende le Falkland.',
+      },
+      {
+        fromStep: 60,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 16 Membri (Esercitazione `Able Archer 83` Nov & Schieramento Euromissili INF Pershing II/Cruise)',
+        phaseTitle: 'Crisi Nucleare Autunnale 1983 (`Able Archer 83` · Pershing II / Cruise INF · Rotto Tavolo Ginevra)',
+        summary:
+          'Con l’Alleanza a 16 membri, nel novembre 1983 l’esercitazione nucleare NATO `Able Archer 83` e l’inizio dello schieramento dei missili statunitensi Pershing II e Cruise (`GLCM`) in Germania Ovest (`BRD`), Regno Unito (`UK`) e Italia (`ITA`) portano la tensione Est–Ovest ai massimi storici dal 1962, spingendo l’URSS di Andropov a sospendere i negoziati INF e START a Ginevra.',
       },
     ],
     milestones: [
@@ -1494,6 +1514,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 43, dateLabel: '7 Mar 1966', title: 'Ritiro Francese dal Comando Militare Integrato', detail: 'De Gaulle ritira la Francia dalle strutture militari integrate NATO mantenendo il vincolo politico del Trattato.' },
       { step: 44, dateLabel: '31 Mar / 14 Dic 1967', title: 'SHAPE a Casteau/Mons & Rapporto Harmel', detail: 'Completato sgombero dalla Francia; il QG militare SHAPE apre in Belgio e il Consiglio adotta il Rapporto Harmel.' },
       { step: 59, dateLabel: '30 Mag 1982', title: 'Ingresso del Regno di Spagna (`SPA`, 16° Membro NATO)', detail: 'La Spagna aderisce ufficialmente al Trattato Nord Atlantico diventando il 16° Stato membro dell’Alleanza.' },
+      { step: 60, dateLabel: 'Nov–Dic 1983', title: '`Able Archer 83` & Schieramento Pershing II / Cruise in Europa', detail: 'Inizio installazione Euromissili INF in RFT (`BRD`), Regno Unito (`UK`) e Italia (`ITA`); massima allerta nucleare autunnale.' },
     ],
     members: [
       { code: 'USA', role: 'Fondatore', joinStep: 23 },
@@ -2539,12 +2560,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 58,
-        toStep: 99,
+        toStep: 59,
         status: 'active',
         statusLabel: 'Attiva · +Belize (`BLZ` 21 Set) & +Antigua e Barbuda (`ATG` 1° Nov 1981) · 46 Membri',
         phaseTitle: 'Espansione 1981 (+Belize `BLZ` 21 Set & +Antigua e Barbuda `ATG` 1° Nov · 46 Membri) · CHOGM Melbourne',
         summary:
           'Nel 1981 aderiscono al Commonwealth come Reami sovrani il Belize (`BLZ`, 21 set 1981) e Antigua e Barbuda (`ATG`, 1° nov 1981), portando l’organizzazione a 46 membri sovrani e associati dopo il Vertice CHOGM di Melbourne (30 set – 7 ott 1981).',
+      },
+      {
+        fromStep: 60,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · +Saint Kitts e Nevis (`KNA` 19 Set 1983) · 47 Membri · CHOGM Nuova Delhi',
+        phaseTitle: 'Espansione 1983 (+Saint Kitts e Nevis `KNA`, 19 Set · 47 Membri) · CHOGM Nuova Delhi (Nov 1983)',
+        summary:
+          'Il 19 settembre 1983 la Federazione di Saint Kitts e Nevis (`KNA`) entra nel Commonwealth come Reame indipendente portando i membri a 47; al Vertice CHOGM di Nuova Delhi (23–29 nov 1983) i Paesi membri discutono la crisi di Grenada e condannano la proclamazione della TRNC a Cipro Nord.',
       },
     ],
     milestones: [
@@ -2563,6 +2593,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 56, dateLabel: '1–7 Ago · Ott 1979', title: 'Vertice CHOGM di Lusaka & Adesioni +LCA, +KIR e +VCT', detail: 'Il Commonwealth lancia la conferenza di Lancaster House e accoglie Saint Lucia (22 feb), Kiribati (12 lug) e Saint Vincent (27 ott).' },
       { step: 57, dateLabel: '18 Apr & 30 Lug 1980', title: 'Adesioni +Zimbabwe (`ZWE`) & +Vanuatu (`VUT`) · 44 Membri', detail: 'Entrano nel Commonwealth i due nuovi Stati indipendenti del 1980: Zimbabwe e Vanuatu (Belize e Antigua aderiranno nel 1981).' },
       { step: 58, dateLabel: '21 Set & 1° Nov 1981', title: 'Adesioni +Belize (`BLZ`) & +Antigua e Barbuda (`ATG`) · 46 Membri', detail: 'Entrano nel Commonwealth i due nuovi Reami indipendenti del 1981 dopo il Vertice CHOGM di Melbourne.' },
+      { step: 60, dateLabel: '19 Set & 23–29 Nov 1983', title: 'Adesione +Saint Kitts e Nevis (`KNA` · 47) & Vertice CHOGM Nuova Delhi', detail: 'Saint Kitts e Nevis entra nel Commonwealth il 19 settembre; il Vertice CHOGM di Nuova Delhi affronta Grenada e condanna la TRNC.' },
     ],
     members: [
       { code: 'UK', role: 'Fondatore', joinStep: 0 },
@@ -2615,6 +2646,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'VUT', label: 'Repubblica di Vanuatu (30 Lug 1980)', role: 'Membro', joinStep: 57 },
       { code: 'BLZ', label: 'Belize (21 Set 1981)', role: 'Membro', joinStep: 58 },
       { code: 'ATG', label: 'Antigua e Barbuda (1° Nov 1981)', role: 'Membro', joinStep: 58 },
+      { code: 'KNA', label: 'Saint Kitts e Nevis (19 Set 1983)', role: 'Membro', joinStep: 60 },
     ],
   },
 

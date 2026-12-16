@@ -499,6 +499,35 @@ export function getCyprusStep32Dossier(cleanId: string, fallbackName?: string, s
   const dossier = CYPRUS_PROVINCES_META[up];
   const baseName = dossier?.districtName || dossier?.modernName || fallbackName || (up === 'CY000' ? 'Cyprus' : up);
   const isMilEnclave = up === 'UK_AKROTIRI' || up === 'UK_DHEKELIA';
+  if (step >= 60) {
+    if (isMilEnclave) {
+      return {
+        name: `${baseName} (Sovereign Base Areas Britanniche — Basi Sovrane UK Invariate · Cipro Divisa Dic 1983)`,
+        adminTitle: 'British Sovereign Base Areas of Akrotiri and Dhekelia (Sovranità UK Invariata · Supporto UNFICYP · Dic 1983)',
+        note: `31 Dicembre 1983 (Akrotiri e Dhekelia — Regno Unito): le basi sovrane britanniche restano sotto piena sovranità del Regno Unito in appoggio alla missione UNFICYP dopo la proclamazione unilaterale della TRNC a nord (15 nov 1983).`,
+      };
+    }
+    const isOccupiedNorth = up === 'CY_KYRENIA' || up === 'CY_NICOSIA_N' || up === 'CY_FAMAGUSTA_N';
+    if (isOccupiedNorth) {
+      return {
+        name: `${baseName} — Repubblica Turca di Cipro del Nord (TRNC · Proclamata 15 Nov 1983 · Riconosciuta Solo da Turchia)`,
+        adminTitle: 'Kuzey Kıbrıs Türk Cumhuriyeti (TRNC — Pres. Rauf Denktaş · Ris. ONU 541 · Bandiera Turchia Pre-Mar 1984)',
+        note: `15 Novembre – 31 Dicembre 1983 (${baseName} — Repubblica Turca di Cipro del Nord / TRNC): il 15 novembre 1983 la leadership turco-cipriota guidata da Rauf Denktaş abolisce lo Stato Federato Turco di Cipro e proclama unilateralmente la Repubblica Turca di Cipro del Nord nel 36,2% settentrionale dell'isola. Riconosciuta esclusivamente dalla Turchia e dichiarata giuridicamente nulla dalla Risoluzione CdS ONU 541 (18 novembre 1983), la TRNC utilizza ancora la bandiera della Repubblica di Turchia fino al 7 marzo 1984.`,
+      };
+    }
+    if (up === 'CY_UN_BUFFER') {
+      return {
+        name: `Linea Verde / Linea Attila — Zona Cuscinetto ONU (UNFICYP · Post-Proclamazione TRNC Nov 1983)`,
+        adminTitle: 'Zona Cuscinetto delle Nazioni Unite a Cipro (UNFICYP Green Line · Ris. CdS 541 · Dic 1983)',
+        note: `31 Dicembre 1983 (Linea Verde UNFICYP): la forza ONU presidia la fascia smilitarizzata tra la Repubblica Turca di Cipro del Nord (TRNC, condannata dalla Ris. 541) e la Repubblica di Cipro a sud.`,
+      };
+    }
+    return {
+      name: `${baseName} — Repubblica di Cipro (Governo Costituzionale Spyros Kyprianou · Ris. ONU 541 Anti-TRNC 1983)`,
+      adminTitle: 'Repubblica di Cipro — Governo Costituzionale (Pres. Spyros Kyprianou · Sud Linea Verde Dic 1983)',
+      note: `31 Dicembre 1983 (Repubblica di Cipro — ${baseName}): il governo costituzionale internazionale di Nicosia ottiene il sostegno della Risoluzione CdS ONU 541 (18 novembre 1983) che respinge come giuridicamente nulla la secessione unilaterale della TRNC a nord.`,
+    };
+  }
   if (step >= 52) {
     if (isMilEnclave) {
       return {
@@ -657,6 +686,18 @@ export function resolveCyprusProvince(ft: any, s: number): ResolvedTerritory {
   const dossier = CYPRUS_PROVINCES_META[cleanId];
 
   const fac: FactionType = s >= 4 ? 'Alleati' : 'Neutrale';
+
+  if (s >= 60) {
+    const info = getCyprusStep32Dossier(cleanId, p.NAME || p.shapeName, s);
+    const upId = cleanId.toUpperCase().trim();
+    if (upId === 'UK_AKROTIRI' || upId === 'UK_DHEKELIA') {
+      return makeResult('UK', info.name, info.note, 'Alleati', info.adminTitle);
+    }
+    if (upId === 'CY_KYRENIA' || upId === 'CY_NICOSIA_N' || upId === 'CY_FAMAGUSTA_N') {
+      return makeResult('TRNC', info.name, info.note, 'Neutrale', info.adminTitle);
+    }
+    return makeResult('CYP', info.name, info.note, 'Neutrale', info.adminTitle);
+  }
 
   if (s >= 51) {
     const info = getCyprusStep32Dossier(cleanId, p.NAME || p.shapeName, s);

@@ -501,6 +501,15 @@ export function resolveSpanishAfricanTerritory(
   }
 
   if (zone === 'ES_RIO_DE_ORO_NORTH') {
+    if (s >= 60) {
+      return makeResult(
+        'MAR',
+        'Sahara Occidentale — Boujdour & Estensione Muro Marocchino / Berm a Smara–Amgala (1983 · Marocco vs RASD)',
+        "Dicembre 1983 (Boujdour & Estensione del Muro Marocchino / Berm — Marocco): nel corso del 1983 il Marocco completa il prolungamento del Berm difensivo inglobando il settore di Smara e Amgala e consolidando il controllo militare della fascia occidentale e dei fosfati di Bou Craa contro le incursioni del Fronte Polisario / RASD.",
+        'Neutrale',
+        'Regno del Marocco — Berm Esteso (Smara / Amgala / Boujdour · 1983)'
+      );
+    }
     if (s >= 57) {
       return makeResult(
         'MAR',
@@ -532,6 +541,15 @@ export function resolveSpanishAfricanTerritory(
   }
 
   if (zone === 'ES_SAHARA_NORTE') {
+    if (s >= 60) {
+      return makeResult(
+        'MAR',
+        'Sahara Occidentale Settentrionale — El Aaiún, Smara & Amgala entro il Muro Marocchino / Berm (1983 · Marocco)',
+        "Dicembre 1983 (Saguia el-Hamra — Berm Esteso a Smara & Amgala): il Marocco completa l'estensione del Muro Marocchino (Berm) inglobando stabilmente Smara, Amgala, Bou Craa ed El Aaiún contro le incursioni del Fronte Polisario / RASD (arroccata a Bir Lehlou).",
+        'Neutrale',
+        'Regno del Marocco — Saguia el-Hamra & Berm Esteso a Smara / Amgala (1983)'
+      );
+    }
     if (s >= 57) {
       return makeResult(
         'MAR',

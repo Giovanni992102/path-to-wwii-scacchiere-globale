@@ -670,6 +670,9 @@ for (const item of new Set(Object.values(AOF_PROVINCES_META))) {
     if (s >= 45 && item.id === 'AOF_ML') {
       return 'Repubblica del Mali (Golpe Militare Ten. Moussa Traoré — CMLN, 19 Novembre 1968)';
     }
+    if (s >= 60 && item.id === 'AOF_BF') {
+      return "Repubblica dell'Alto Volta (Colpo di Stato Rivoluzionario Cap. Thomas Sankara · 4 Agosto 1983 · Pre-Burkina Faso 1984)";
+    }
     if (s >= 57 && item.id === 'AOF_BF') {
       return "Repubblica dell'Alto Volta (Golpe Militare Col. Saye Zerbo · 25 Novembre 1980)";
     }
@@ -714,6 +717,9 @@ for (const item of new Set(Object.values(AOF_PROVINCES_META))) {
     if (s >= 45 && item.id === 'AOF_ML') {
       return 'République du Mali — Comité Militaire de Libération Nationale (CMLN · Ten. Moussa Traoré · Golpe 19 Nov 1968)';
     }
+    if (s >= 60 && item.id === 'AOF_BF') {
+      return 'République de Haute-Volta — Cap. Thomas Sankara / CNR (Ouagadougou · Golpe 4 Ago 1983 · Pre-Burkina Faso Ago 1984)';
+    }
     if (s >= 57 && item.id === 'AOF_BF') {
       return 'République de Haute-Volta — Col. Saye Zerbo / CMRPN (Ouagadougou · Golpe 25 Nov 1980)';
     }
@@ -757,6 +763,9 @@ for (const item of new Set(Object.values(AOF_PROVINCES_META))) {
     }
     if (s >= 45 && item.id === 'AOF_ML') {
       return "19 Novembre – 31 Dicembre 1968 (Repubblica del Mali — Golpe di Moussa Traoré): il 19 novembre 1968 ufficiali dell'esercito guidati dal Ten. Moussa Traoré rovesciano il Presidente socialista Modibo Keïta a Bamako, sciolgono il governo e instaurano il Comité Militaire de Libération Nationale (CMLN).";
+    }
+    if (s >= 60 && item.id === 'AOF_BF') {
+      return "4 Agosto – 31 Dicembre 1983 (Repubblica dell'Alto Volta — Golpe Rivoluzionario di Thomas Sankara): il 4 agosto 1983 il capitano Thomas Sankara depone il magg. Jean-Baptiste Ouédraogo istituendo il Consiglio Nazionale della Rivoluzione (CNR) a Ouagadougou. Il Paese mantiene ancora la denominazione ufficiale di Repubblica dell'Alto Volta fino al 4 agosto 1984 (quando diventerà Burkina Faso).";
     }
     if (s >= 57 && item.id === 'AOF_BF') {
       return "25 Novembre – 31 Dicembre 1980 (Repubblica dell'Alto Volta — Golpe di Saye Zerbo): dopo mesi di scioperi dei sindacati e crisi sociale a Ouagadougou, il 25 novembre 1980 il Col. Saye Zerbo guida un colpo di Stato militare incruento che depone il Presidente Sangoulé Lamizana e istituisce il Comitato Militare di Ripresa per il Progresso Nazionale (CMRPN; il Paese sarà ridenominato Burkina Faso solo nel 1984).";
