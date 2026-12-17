@@ -4007,7 +4007,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Pailin (`KH24` — Roccaforte `CAM_DK`)', coords: [102.61, 12.85], desc: 'Caposaldo dei Khmer Rossi nei Cardamomi al confine con la Thailandia.' },
     ],
-    activeSteps: [56, 57, 58, 59, 60],
+    activeSteps: [56, 57, 58, 59, 60, 61],
   },
   {
     id: 'afghanistan_soviet_intervention_corridors_dec1979',
@@ -4027,7 +4027,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Palazzo Tajbeg / Kabul (Op. Storm-333 · 27 Dic 1979)', coords: [69.12, 34.45], desc: 'Residenza assaltata dagli Spetsnaz KGB il 27 dic 1979 con l’uccisione di Hafizullah Amin.' },
     ],
-    activeSteps: [56, 57, 58, 59, 60],
+    activeSteps: [56, 57, 58, 59, 60, 61],
   },
   {
     id: 'sino_vietnamese_northern_border_line_1979',
@@ -4048,7 +4048,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Lạng Sơn (`VN09` — Porta Sud Sino-Vietnamita)', coords: [106.76, 21.85], desc: 'Fulcro delle battaglie del marzo 1979 al termine delle quali l’EPL si ritira oltre il Passo dell’Amicizia.' },
     ],
-    activeSteps: [56, 57, 58, 59, 60],
+    activeSteps: [56, 57, 58, 59, 60, 61],
   },
   // ══ DIC 1980 (Step 57) ══
   {
@@ -4111,7 +4111,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Oasi di Aozou (`TD_AOUZOU` · Presidio `LBY`)', coords: [17.42, 21.82], desc: 'Caposaldo centrale dell’occupazione libica e pista aerea avanzata dal 1973.' },
     ],
-    activeSteps: [50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60],
+    activeSteps: [50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61],
   },
   // ══ DIC 1982 (Step 59) ══
   {
@@ -4153,7 +4153,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Shalamcheh / Lago dei Pesci (`IQBA` · Offensiva `IRN` Lug 1982)', coords: [48.02, 30.52], desc: 'Direttrice della contro-invasione iraniana Operazione Ramadan fermata dalle fortificazioni allagate davanti a Bassora.' },
       { name: 'Khorramshahr (`IRN_KHZ_WEST` · Liberata da `IRN` 24 Mag 1982)', coords: [48.18, 30.44], desc: 'Porto iraniano riconquistato con l’Operazione Beit ol-Moqaddas ponendo fine all’occupazione irachena del Khuzestan.' },
     ],
-    activeSteps: [59, 60],
+    activeSteps: [59, 60, 61],
   },
   {
     id: 'chad_operation_tacaud_red_line_1978_1979',
@@ -4195,7 +4195,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Fiume Awali — Nord di Sidone (`LBJA` · Linea IDF 4 Set 1983)', coords: [35.39, 33.59], desc: 'Limite settentrionale della fascia occupata israeliana dopo il ritiro dallo Shouf.' },
     ],
-    activeSteps: [60],
+    activeSteps: [60, 61],
   },
   {
     id: 'chad_operation_manta_15th_parallel_1983',
@@ -4256,7 +4256,124 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Haj Omran (`IQAR` · Fajr-2 Lug 1983)', coords: [45.05, 36.67], desc: 'Saliente montano orientale dell’Erbil catturato dalle forze iraniane.' },
       { name: 'Valle di Panjwin (`IQSU` · Fajr-4 Ott–Nov 1983)', coords: [45.95, 35.62], desc: 'Settore montano dello Sulaymaniyah dove l’Iraq impiegò per la prima volta armi chimiche su vasta scala.' },
     ],
-    activeSteps: [60],
+    activeSteps: [60, 61],
+  },
+  // ══ DIC 1984 (Step 61) ══
+  {
+    id: 'beirut_green_line_restored_feb1984',
+    name: 'Beirut — Ripristino della Linea Verde (6 Feb 1984 · Beirut Ovest Amal/PSP vs Est Forze Libanesi)',
+    nation: 'Amal / PSP (Beirut Ovest) vs. Forze Libanesi / Esercito Libanese (`LEB` · Beirut Est · MNF Evacuata)',
+    builder: 'Frattura Urbana Riattivata il 6 Febbraio 1984 con il Ritiro della Forza Multinazionale MNF (Feb–Mar)',
+    description:
+      'Dopo l’assunzione del controllo di Beirut Ovest da parte di Amal e PSP (6 feb 1984) e il completo ritiro della MNF, la Linea Verde torna a dividere nettamente Beirut Est da Beirut Ovest mentre il 5 marzo viene abrogato l’Accordo del 17 Maggio.',
+    type: 'heavy',
+    color: '#ef4444',
+    coordinates: [
+      [35.505, 33.902], // Porto di Beirut
+      [35.507, 33.888], // Piazza dei Martiri / Sodeco
+      [35.512, 33.868], // Galleria Semaan / Sobborghi Sud
+    ],
+    keyForts: [
+      { name: 'Linea Verde Beirut (`LBBA` · Ristabilita 6 Feb 1984)', coords: [35.507, 33.888], desc: 'Linea di demarcazione fra Beirut Ovest (Amal/PSP) e Beirut Est (Forze Libanesi) dopo il ritiro MNF.' },
+    ],
+    activeSteps: [61],
+  },
+  {
+    id: 'iran_iraq_majnoon_kheibar_front_1984',
+    name: 'Fronte Iran–Iraq: Isole Majnoon & Paludi di Hawizeh (`IQBA` · Operazione Kheibar Feb–Mar 1984)',
+    nation: 'Repubblica Islamica dell’Iran (`IRN` · Controllo Isole Majnoon) vs. Repubblica dell’Iraq (`IRQ` · Contrattacchi Chimici)',
+    builder: 'Testa di Ponte Iraniana dell’Operazione Kheibar (24 Feb – 19 Mar 1984) nelle Paludi di Hawizeh (`IQBA`)',
+    description:
+      'Nell’Operazione Kheibar (feb–mar 1984), l’Iran attraversa le paludi di Hawizeh conquistando le ricche Isole petrolifere di Majnoon dentro il governatorato di Bassora (`IQBA`) e resistendo a massicci contrattacchi chimici iracheni per tutto il 1984.',
+    type: 'heavy',
+    color: '#dc2626',
+    coordinates: [
+      [47.55, 31.18], // Isole Majnoon Nord (Paludi di Hawizeh)
+      [47.58, 30.98], // Isole Majnoon Sud / Qurna Est
+      [47.92, 30.92], // Raccordo verso Shatt al-Arab
+    ],
+    keyForts: [
+      { name: 'Isole Majnoon (`IQBA` · Catturate da `IRN` Mar 1984)', coords: [47.55, 31.10], desc: 'Giacimenti petroliferi palustri tenuti dalle truppe iraniane dopo l’Operazione Kheibar.' },
+    ],
+    activeSteps: [61],
+  },
+  {
+    id: 'chad_16th_parallel_partition_1984',
+    name: 'Ciad — Linea del 16° Parallelo (Post-Ritiro Manta 10 Nov · Permanenza Occulta Libica nel BET)',
+    nation: 'Repubblica del Ciad (`TCD` · Hissène Habré Sud 16° N) vs. GUNT (`TCD_FROLINAT`) & Libia Occulta (`LBY`) Nord 16° N',
+    builder: 'Linea di Partizione de facto lungo il 16° Parallelo dopo l’Accordo Franco-Libico del 17 Settembre 1984',
+    description:
+      'Nonostante l’accordo di disimpegno del 17 settembre e l’evacuazione francese completata il 10 novembre 1984, la Libia mantiene truppe nel BET perpetuando la partizione lungo il 16° parallelo tra nord libico-GUNT e sud di Hissène Habré.',
+    type: 'heavy',
+    color: '#2563eb',
+    coordinates: [
+      [15.20, 16.00], // Nord Kanem / 16° Parallelo Ovest
+      [17.50, 16.00], // Sud Koro Toro (16° N)
+      [19.50, 16.00], // Nord Oum Chalouba (16° N)
+      [21.80, 16.00], // Nord Ennedi / Confine Sudan (16° N)
+    ],
+    keyForts: [
+      { name: 'Koro Toro / 16° Parallelo (`TD_BO` / `TD_BG` · Nov 1984)', coords: [18.50, 16.05], desc: 'Sbarramento di contatto tra zona ciadiana governativa e nord tenuto clandestinamente da Libia e GUNT.' },
+    ],
+    activeSteps: [61],
+  },
+  {
+    id: 'western_sahara_moroccan_berm_wall3_4_1984',
+    name: 'Sahara Occidentale — 3° & 4° Muro Marocchino («Berm» verso Confine Mauritano · 1984)',
+    nation: 'Regno del Marocco (`MAR` · FAR) vs. Fronte Polisario / RASD (`RASD`)',
+    builder: 'Terzo e Quarto Vallo Difensivo del Berm da Amgala verso Haouza, Jdiriya e Confine Mauritano (1984)',
+    description:
+      'Nel 1984 il Marocco completa la terza e quarta fase del Berm difensivo spingendosi a est fino ad Haouza, Jdiriya e vicino alla frontiera mauritana, confinando la RASD nella fascia desertica orientale oltre il 4° muro.',
+    type: 'field',
+    color: '#b45309',
+    coordinates: [
+      [-10.40, 27.60], // Jdiriya / Farsia (Nord-Est)
+      [-10.95, 27.10], // Haouza
+      [-11.51, 26.44], // Amgala
+      [-12.60, 25.40], // Verso Guelta Zemmour / Confine Mauritano
+    ],
+    keyForts: [
+      { name: 'Haouza & Jdiriya (`ES_SAHARA_NORTE` · Berm 3/4 · 1984)', coords: [-10.95, 27.10], desc: 'Caposaldo nord-orientale incluso nel 3°–4° prolungamento del muro marocchino nel 1984.' },
+    ],
+    activeSteps: [61],
+  },
+  {
+    id: 'eritrea_eplf_nakfa_mersa_teklai_1984',
+    name: 'Eritrea — Sfondamento EPLF di Nakfa & Conquista di Mersa Teklai sul Mar Rosso (Mar 1984)',
+    nation: 'Eritrean People’s Liberation Front (`ERI_EPLF`) vs. Etiopia del Derg / WPE (`ETH`)',
+    builder: 'Sfondamento del Fronte del Sahel Settentrionale da Nakfa alla Costa del Mar Rosso (Marzo 1984)',
+    description:
+      'Nel marzo 1984 le forze eritree dell’EPLF spezzano il fronte del Comando etiopico Wukaw a nord di Nakfa conquistando lo sbocco costiero strategico di Mersa Teklai sul Mar Rosso.',
+    type: 'field',
+    color: '#f59e0b',
+    coordinates: [
+      [38.48, 16.66], // Roccaforte di Nakfa
+      [38.68, 17.12], // Alghena / Passo Orientale
+      [38.80, 17.50], // Mersa Teklai (Costa Mar Rosso)
+    ],
+    keyForts: [
+      { name: 'Mersa Teklai (`HIST_XX_ERITREA_NAKFA_SAHEL` · Mar 1984)', coords: [38.80, 17.50], desc: 'Porto sul Mar Rosso espugnato dall’EPLF dopo il crollo del Comando Wukaw etiopico.' },
+    ],
+    activeSteps: [61],
+  },
+  {
+    id: 'afghanistan_panjshir_7th_offensive_1984',
+    name: 'Afghanistan — 7ª Offensiva Sovietica nella Valle del Panjshir (`AF_PAR` · Apr–Mag 1984)',
+    nation: '40ª Armata dell’URSS (`SOV`) & DRA (`AFG`) vs. Mujaheddin Jamiat-e Islami (Ahmad Shah Massoud)',
+    builder: 'Penetrazione Corazzata ed Eliportata Sovietica nel Fondovalle del Panjshir (Aprile–Maggio 1984)',
+    description:
+      'Tra aprile e maggio 1984 la 40ª Armata dell’URSS conduce la Settima Offensiva del Panjshir presidiando temporaneamente il fondovalle fino a Bazarak mentre i reparti di Massoud ripiegano nelle valli laterali.',
+    type: 'field',
+    color: '#dc2626',
+    coordinates: [
+      [69.26, 34.95], // Bagram / Charikar (Parwan)
+      [69.43, 35.14], // Gulbahar (Ingresso Gola Panjshir)
+      [69.55, 35.30], // Bazarak (Fondovalle Panjshir)
+    ],
+    keyForts: [
+      { name: 'Bazarak / Gola del Panjshir (`AF_PAR` · Apr–Mag 1984)', coords: [69.55, 35.30], desc: 'Teatro della 7ª offensiva sovietica contro le postazioni montane di Massoud.' },
+    ],
+    activeSteps: [61],
   },
 ];
 

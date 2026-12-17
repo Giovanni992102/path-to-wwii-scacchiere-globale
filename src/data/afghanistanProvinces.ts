@@ -1547,6 +1547,30 @@ export function resolveAfghanistanProvince(
   }
 
   const formatAfghanistan = (item: AfghanistanProvinceInfo): ResolvedTerritory => {
+    if (s >= 61) {
+      const isPanjshirSector = item.id === 'AF_PAN' || item.id === 'AF_PAR';
+      const isMajorUrban =
+        item.id === 'AF_KAB' ||
+        item.id === 'AF_HER' ||
+        item.id === 'AF_KAN' ||
+        item.id === 'AF_BAL' ||
+        item.id === 'AF_NAN' ||
+        item.id === 'AF_KDZ' ||
+        item.id === 'AF_BGL';
+      return makeResult(
+        item.getSovereign(s, ctx),
+        isPanjshirSector
+          ? `${item.name} (${item.capital}) — 7ª Offensiva Sovietica nella Valle del Panjshir (Apr–Mag 1984 · DRA / Mujaheddin)`
+          : `${item.name} (${item.capital}) — Repubblica Democratica dell'Afghanistan (${isMajorUrban ? 'Presidio URSS/DRA' : 'Guerriglia Mujaheddin Rurale'} · Dic 1984 · AFG_1980)`,
+        isPanjshirSector
+          ? `Aprile–Maggio / 31 Dicembre 1984 (${item.name} — 7ª Offensiva del Panjshir): tra aprile e maggio 1984 la 40ª Armata dell'URSS lancia una massiccia offensiva corazzata ed eliportata nella Valle del Panjshir contro Ahmad Shah Massoud, presidiando temporaneamente il fondovalle inferiore (Bazarak) mentre i Mujaheddin si sganciano nelle vallate laterali e conservano il controllo della maggior parte delle aree rurali e montuose (bandiera AFG_1980 invariata fino al nov 1987 · co-bandiera SOV).`
+          : `31 Dicembre 1984 (${item.name} — Guerra Sovietico-Afghana): il governo DRA di Babrak Karmal (bandiera Parcham AFG_1980 · co-bandiera SOV) e la 40ª Armata sovietica presidiano Kabul, i capoluoghi e gli assi stradali strategici dopo la 7ª Offensiva del Panjshir (apr–mag), mentre i Mujaheddin continuano a dominare gran parte delle campagne e dei valichi montani.`,
+        'Comintern',
+        isPanjshirSector
+          ? `Repubblica Democratica dell'Afghanistan — 7ª Offensiva Panjshir (Apr–Mag 1984 · Pres. Babrak Karmal & URSS)`
+          : `Repubblica Democratica dell'Afghanistan — Pres. Babrak Karmal & 40ª Armata URSS (AFG_1980 · Dic 1984)`
+      );
+    }
     if (s >= 57) {
       const isPanjshir = item.id === 'AF_PAN';
       const isMajorUrban =

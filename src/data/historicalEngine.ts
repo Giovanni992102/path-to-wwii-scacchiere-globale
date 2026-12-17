@@ -1437,6 +1437,53 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         p.CNTR_CODE === 'IRN' ||
         p.CNTR_CODE === 'YU' ||
         p.CNTR_CODE === 'YUG')) ||
+    (step >= 61 &&
+      (cleanId === 'HIST_XX_BRUNEI' ||
+        cleanId === 'CHN_HONGKONG' ||
+        cleanId === 'AOF_BF' ||
+        cleanId === 'AOF_GN' ||
+        cleanId === 'AOCNN' ||
+        cleanId === 'IN_PUN' ||
+        cleanId === 'IN_MP' ||
+        cleanId === 'AF_PAR' ||
+        cleanId === 'ETTI' ||
+        cleanId === 'ETTI_NORTH_IT' ||
+        cleanId === 'ETAM' ||
+        cleanId === 'HIST_XX_ERITREA_NAKFA_SAHEL' ||
+        cleanId === 'HIST_XX_ERITREA_ASMARA_ENCLAVE' ||
+        cleanId === 'HIST_XX_ERITREA_ASSAB_ENCLAVE' ||
+        cleanId === 'HIST_XX_MOZAMBIQUE' ||
+        cleanId === 'SAF' ||
+        cleanId === 'EGJS_EAST' ||
+        cleanId === 'EGSIN_EAST' ||
+        cleanId === 'EGSIN' ||
+        cleanId === 'EGJS' ||
+        cleanId === 'GL_GREENLAND' ||
+        cleanId.startsWith('CY_') ||
+        cleanId.startsWith('LB') ||
+        cleanId.startsWith('IQ') ||
+        cleanId.startsWith('TD_') ||
+        cleanId.startsWith('ES_SAHARA_') ||
+        cleanId === 'HIST_XX_RIO_DE_ORO_NORTH' ||
+        cleanId === 'HIST_XX_SAHARA_BIR_LEHLOU' ||
+        cleanId === 'HIST_XX_SPANISH_SAHARA' ||
+        p.CNTR_CODE === 'BN' ||
+        p.CNTR_CODE === 'BRN' ||
+        p.CNTR_CODE === 'HK' ||
+        p.CNTR_CODE === 'IN' ||
+        p.CNTR_CODE === 'AO' ||
+        p.CNTR_CODE === 'KR' ||
+        p.CNTR_CODE === 'AU' ||
+        p.CNTR_CODE === 'EG' ||
+        p.CNTR_CODE === 'IR' ||
+        p.CNTR_CODE === 'AF' ||
+        p.CNTR_CODE === 'ET' ||
+        p.CNTR_CODE === 'RU' ||
+        p.CNTR_CODE === 'SU' ||
+        p.CNTR_CODE === 'ZA' ||
+        p.CNTR_CODE === 'MZ' ||
+        p.CNTR_CODE === 'BF' ||
+        p.CNTR_CODE === 'GN')) ||
     (step >= 60 &&
       (cleanId === 'HIST_XX_SAINT_KITTS_AND_NEVIS' ||
         cleanId === 'HIST_XX_ANGUILLA' ||

@@ -3308,6 +3308,45 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
 
   // 7b. Repubblica dell'India — States Reorganisation Act (1° Novembre 1956: 14 Stati Linguistici & 6 Territori dell'Unione; Abolite Cat. A/B/C/D)
   if (isDec1956) {
+    if (s >= 61) {
+      const modernTitleMap: Record<string, string> = {
+        IN_BOM: 'Maharashtra (Bombay · Creato 1960)',
+        IN_GUJ: 'Gujarat (Gandhinagar · Creato 1960)',
+        IN_MAD: 'Tamil Nadu (Ex Madras Ridenominato 1969 · Chennai)',
+        IN_NAG: 'Nagaland (16° Stato · Kohima · Dal 1963)',
+        IN_HP: 'Himachal Pradesh (18° Stato · Shimla · Dal 1971)',
+        IN_HAR: 'Haryana (17° Stato · Chandigarh · Dal 1966)',
+        IN_CHA: "Territorio dell'Unione di Chandigarh (Dal 1966)",
+        IN_MAN: 'Stato del Manipur (19° Stato · Imphal)',
+        IN_TRI: 'Stato del Tripura (20° Stato · Agartala)',
+        IN_MEG: 'Stato del Meghalaya (21° Stato · Shillong)',
+        IN_SIK: 'Stato del Sikkim (22° Stato · Gangtok)',
+        IN_MIZ: "Territorio dell'Unione del Mizoram",
+        IN_ARU: "Territorio dell'Unione dell'Arunachal Pradesh",
+      };
+      const baseTitle = modernTitleMap[fid] || (meta && (meta.nutsName || meta.name)) || rawName || fid;
+      const isPunjab = fid === 'IN_PUN';
+      const isMP = fid === 'IN_MP';
+      return makeResult(
+        'IND',
+        isPunjab
+          ? "Repubblica dell'India — Punjab (Operazione Blue Star Tempio d'Oro Amritsar · 1–8 Giu 1984)"
+          : isMP
+            ? "Repubblica dell'India — Madhya Pradesh (Disastro Chimico di Bhopal Dic 1984 · PM Rajiv Gandhi)"
+            : `Repubblica dell'India — ${baseTitle} (Assassinio Indira Gandhi 31 Ott -> PM Rajiv Gandhi · 1984)`,
+        isPunjab
+          ? "1–8 Giugno / 31 Ottobre – 31 Dicembre 1984 (Punjab — Operazione Blue Star): tra il 1° e l'8 giugno 1984 l'esercito indiano assalta il Tempio d'Oro di Amritsar contro i separatisti sikh guidati da Jarnail Singh Bhindranwale; il 31 ottobre il PM Indira Gandhi è assassinata dalle sue guardie del corpo sikh a Nuova Delhi, succedendole il figlio Rajiv Gandhi."
+          : isMP
+            ? "Dicembre – 31 Dicembre 1984 (Madhya Pradesh — Tragedia Chimica di Bhopal): nella notte tra il 2 e il 3 dicembre 1984 una fuga di isocianato di metile dallo stabilimento Union Carbide di Bhopal provoca migliaia di vittime sotto il nuovo governo federale di Rajiv Gandhi."
+            : `31 Ottobre – 31 Dicembre 1984 (${baseTitle} — Repubblica dell'India): dopo l'Operazione Blue Star ad Amritsar (giu), il 31 ottobre 1984 il Primo Ministro Indira Gandhi viene assassinata a Nuova Delhi dalle sue guardie sikh; il figlio Rajiv Gandhi assume la carica di Primo Ministro dell'India (seguito a dicembre dal disastro di Bhopal in Madhya Pradesh).`,
+        'Neutrale',
+        isPunjab
+          ? 'Republic of India · Punjab (Op. Blue Star Jun 1984 · PM Rajiv Gandhi Oct 1984)'
+          : isMP
+            ? 'Republic of India · Madhya Pradesh (Bhopal Disaster Dec 1984 · PM Rajiv Gandhi)'
+            : `Republic of India · ${baseTitle} (PM Rajiv Gandhi · Oct–Dec 1984)`
+      );
+    }
     if (s >= 52 && fid === 'IN_SIK') {
       return makeResult(
         'IND',

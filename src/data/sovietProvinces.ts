@@ -9237,6 +9237,16 @@ export function resolveSovietProvince(
 
   if (!meta) return null;
 
+  if (step >= 61) {
+    return makeResult(
+      meta.getOwner(step),
+      meta.getHistoricalName(step),
+      `${meta.getNote(step)} — [DIC 1984: Morte di Jurij Andropov il 9 Febbraio 1984 · Elezione di Konstantin Černenko a Segretario Generale del PCUS il 13 Febbraio 1984 (pre-Gorbačëv mar 1985) · 7ª Offensiva nel Panjshir Apr–Mag & Boicottaggio Olimpiadi Los Angeles]`,
+      meta.getFaction(step),
+      `${meta.getAdminTitle(step)} · Segretario Gen. PCUS Konstantin Černenko (13 Feb 1984 · Pre-Gorbačëv)`
+    );
+  }
+
   if (step >= 60) {
     return makeResult(
       meta.getOwner(step),

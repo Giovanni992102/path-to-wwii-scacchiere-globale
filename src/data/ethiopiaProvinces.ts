@@ -692,7 +692,23 @@ export function resolveEthiopiaProvince(ft: any, s: number): ResolvedTerritory |
     );
   }
 
-  // Steps 29+ (1952–1978): Federazione (1952–1962), Annessione Nov 1962, Era OUA (1963+), Derg (1974–1976), Guerra dell'Ogaden (1977) & Vittoria Etiope-Cubana (1978)
+  // Steps 29+ (1952–1984): Federazione, Derg, Guerra dell'Ogaden (1977–1978) & Carestia / WPE (1984)
+  if (s >= 61) {
+    const isFamineCore = meta.id === 'ETTI' || meta.id === 'ETTI_NORTH_IT' || meta.id === 'ETAM';
+    return makeResult(
+      'ETH',
+      isFamineCore
+        ? `${meta.labelIt} — Catastrofica Carestia 1984 in Tigray & Wollo (Derg / WPE 10 Set 1984)`
+        : `Etiopia Socialista — ${meta.labelIt} (Fondazione WPE 10 Set & Carestia 1984)`,
+      isFamineCore
+        ? `1984 (${meta.labelIt} — Carestia in Tigray e Wollo & Controinsurrezione TPLF): una devastante carestia aggrava le province settentrionali del Tigray e del Wollo (Amara) mentre il regime del Derg (che il 10 settembre 1984 fonda il Partito dei Lavoratori d'Etiopia WPE sotto Mengistu Haile Mariam) combatte il TPLF e subisce in Eritrea la caduta di Mersa Teklai per mano dell'EPLF.`
+        : `10 Settembre – 31 Dicembre 1984 (Etiopia — ${meta.labelIt}): il regime militare di Mengistu Haile Mariam istituisce formalmente il Partito dei Lavoratori d'Etiopia (WPE) come partito unico marxista-leninista mentre il Paese affronta la drammatica carestia del 1984 e i fronti bellici in Tigray ed Eritrea.`,
+      'Comintern',
+      isFamineCore
+        ? `Etiopia (Derg / WPE 10 Set 1984 · Carestia Tigray–Wollo & Fronte TPLF) — ${meta.labelIt}`
+        : `Etiopia Socialista (Derg / WPE · Mengistu Haile Mariam · 1984) — ${meta.labelIt}`
+    );
+  }
   if (s >= 55) {
     if (meta.id === 'ETSO' || meta.id === 'ETSO_SOUTH_IT' || meta.id === 'ETOR_EAST_OGADEN') {
       return makeResult(

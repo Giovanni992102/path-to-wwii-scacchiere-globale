@@ -499,6 +499,35 @@ export function getCyprusStep32Dossier(cleanId: string, fallbackName?: string, s
   const dossier = CYPRUS_PROVINCES_META[up];
   const baseName = dossier?.districtName || dossier?.modernName || fallbackName || (up === 'CY000' ? 'Cyprus' : up);
   const isMilEnclave = up === 'UK_AKROTIRI' || up === 'UK_DHEKELIA';
+  if (step >= 61) {
+    if (isMilEnclave) {
+      return {
+        name: `${baseName} (Sovereign Base Areas Britanniche — Basi Sovrane UK Invariate · Cipro Divisa Dic 1984)`,
+        adminTitle: 'British Sovereign Base Areas of Akrotiri and Dhekelia (Sovranità UK Invariata · Supporto UNFICYP · Dic 1984)',
+        note: `31 Dicembre 1984 (Akrotiri e Dhekelia — Regno Unito): le basi sovrane britanniche restano sotto piena sovranità del Regno Unito in appoggio alla missione UNFICYP.`,
+      };
+    }
+    const isOccupiedNorth = up === 'CY_KYRENIA' || up === 'CY_NICOSIA_N' || up === 'CY_FAMAGUSTA_N';
+    if (isOccupiedNorth) {
+      return {
+        name: `${baseName} — Repubblica Turca di Cipro del Nord (TRNC · Nuova Bandiera Bianca TRNC_1984 7 Mar 1984)`,
+        adminTitle: 'Kuzey Kıbrıs Türk Cumhuriyeti (TRNC — Pres. Rauf Denktaş · Bandiera TRNC_1984 dal 7 Mar · Ris. ONU 550)',
+        note: `7 Marzo – 31 Dicembre 1984 (${baseName} — Repubblica Turca di Cipro del Nord / TRNC): il 7 marzo 1984 la TRNC adotta la propria bandiera ufficiale bianca con mezzaluna e due bande rosse (TRNC_1984) sostituendo il vessillo turco del 1983. Riconosciuta esclusivamente dalla Turchia, viene nuovamente condannata dalla Risoluzione CdS ONU 550 (11 maggio 1984).`,
+      };
+    }
+    if (up === 'CY_UN_BUFFER') {
+      return {
+        name: `Linea Verde / Linea Attila — Zona Cuscinetto ONU (UNFICYP · Ris. ONU 550 · Dic 1984)`,
+        adminTitle: 'Zona Cuscinetto delle Nazioni Unite a Cipro (UNFICYP Green Line · Ris. CdS 550 · Dic 1984)',
+        note: `31 Dicembre 1984 (Linea Verde UNFICYP): la forza ONU presidia la fascia smilitarizzata tra la Repubblica Turca di Cipro del Nord (TRNC) e la Repubblica di Cipro a sud.`,
+      };
+    }
+    return {
+      name: `${baseName} — Repubblica di Cipro (Governo Costituzionale Spyros Kyprianou · Ris. ONU 550 Anti-TRNC 1984)`,
+      adminTitle: 'Repubblica di Cipro — Governo Costituzionale (Pres. Spyros Kyprianou · Sud Linea Verde Dic 1984)',
+      note: `31 Dicembre 1984 (Repubblica di Cipro — ${baseName}): il governo costituzionale di Nicosia ottiene la Risoluzione CdS ONU 550 (11 maggio 1984) contro gli scambi diplomatici tra Turchia e TRNC.`,
+    };
+  }
   if (step >= 60) {
     if (isMilEnclave) {
       return {

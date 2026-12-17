@@ -98,6 +98,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   58: '1981-12-31', // DIC 1981: 2 Nuovi Stati Sovrani (Belize `BLZ_1981` 21 set Belmopan, Antigua e Barbuda `ATG_1981` 1° nov Saint John's); Bandiera costituzionale Spagna `SPA_1981` (19 dic · 23-F · Calvo-Sotelo · NO NATO fino mag 1982); Bandiera Dominica `DMA_1981` (3 nov) & Jersey `UK_JE_1981` (7 apr); Grecia 10° Membro CEE (1° gen) & Fondazione CCG/GCC (25 mag · 6 monarchie Golfo); Reagan Pres. USA & liberazione 52 ostaggi Teheran (20 gen); Mitterrand Pres. Francia (21 mag); Legge marziale Polonia Jaruzelski (13 dic · Solidarność sospeso); Assassinio Sadat -> Hosni Mubarak (6/14 ott · `EGY_1972` · Sinai est ancora `ISR`); Guerra Iran-Iraq (Op. Samen-ol-A'emeh 27-29 set Abadan liberata `IRN` · Khorramshahr ancora `IRQ` fino mag 1982); Raid israeliano Osirak (7 giu · `IQBG` · Ris. 487); Legge Golan (14 dic · `SYR_GOL` · Ris. 497); Ritiro Libico dal Ciad -> Forza OUA (nov · nessuna co-bandiera LBY su `TCD`, Aouzou ancora `LBY`); Golpe Kolingba `CAF` (1° set) & Rawlings `GHA` (31 dic); Guerra di Paquisha Ecuador-Perù (gen-feb); Ciskei non riconosciuto (`SAF` 4 dic); Anti-1982 guardrails (NO Guerra Falklands apr 1982, NO ritiro totale Sinai/Sharm el-Sheikh 25 apr 1982, NO liberazione Khorramshahr 24 mag 1982, NO invasione Libano giu 1982, NO Spagna NATO 30 mag 1982, NO morte Brežnev nov 1982, NO Harare, NO `EGY_1984`)
   59: '1982-12-31', // DIC 1982: Zero nuovi Stati sovrani nel 1982; Guerra delle Falkland/Malvinas (2 apr–20 giu · vittoria UK & Blue Ensign `UK_FK_1948` · Galtieri -> Gen. Reynaldo Bignone 1° lug `ARG`); Evacuazione finale israeliana dal Sinai (25 apr · MFO · eccezione enclave contesa di Taba · ripristino `EGY_1972`); Libano Operazione Pace in Galilea (6 giu · evacuazione OLP a Tunisi 21 ago–1° set · Sabra e Shatila · Amine Gemayel · MNF · Libano Sud/Nabatieh/Shouf `ISR` vs Tripoli/Akkar/Beqaa centro-nord `SYR` vs Beirut `LEB`); Khorramshahr liberata (24 mag · Op. Beit ol-Moqaddas) & Operazione Ramadan in Iraq verso Bassora (`IQBA` 13 lug); Spagna 16° Membro NATO (30 mag) & PM Felipe González (2 dic · `SPA_1981`); Canada Constitution Act (17 apr); Referendum Groenlandia uscita CEE 53% (23 feb · ancora nella CEE fino al 1985); RFT Cancelliere Helmut Kohl (1° ott); URSS morte Leonid Brežnev (10 nov) -> Jurij Andropov (12 nov); Ciad Hissène Habré conquista N'Djamena (7 giu `TCD` senza `LBY`) & GUNT Goukouni nel Tibesti con sostegno `LBY` (`TD_TI` `TCD_FROLINAT`, `TD_AOUZOU` `LBY`); Zimbabwe capitale rinominata Harare (18 apr); Golpe Ríos Montt Guatemala (23 mar) & Ershad Bangladesh (24 mar); Kenya fallito golpe (1° ago); Suriname Omicidi di Dicembre (8 dic); Contras Nicaragua; CGDK Cambogia (22 giu); Anti-1983 guardrails (NO indip. Saint Kitts & Nevis 19 set 1983 / Brunei 1° gen 1984, NO TRNC 15 nov 1983, NO ritiro Shouf set 1983 / attentati Beirut 23 ott 1983, NO Urgent Fury Grenada 25 ott 1983 / KAL 007, NO Sankara/Burkina Faso, NO `MOZ_1983`/`EGY_1984`)
   60: '1983-12-31', // DIC 1983: 1 Nuovo Stato Sovrano (Saint Kitts e Nevis `KNA_1983` 19 set, Basseterre · Anguilla resta `UK`); Proclamazione Unilaterale TRNC Cipro Nord (`TRNC` 15 nov · Ris. ONU 541 · usa bandiera turca `TRNC_1983` fino al 6 mar 1984); Mozambico nuova bandiera `MOZ_1983` (1° mag · libro/zappa/AK-47); Grenada coup & inv. USA Operation Urgent Fury (25 ott `GRD`); Argentina elezione Raúl Alfonsín (30 ott / 10 dic `ARG`); Alto Volta golpe Thomas Sankara (4 ago `HVO` · nome Burkina Faso solo ago 1984); Nigeria golpe Muhammadu Buhari (31 dic `NGA`); Sudafrica referendum tricamerale (2 nov `ZAF`); Libano ritiro IDF all'Awali (3-4 set · Guerra Montagna Shouf `LEB`+PSP/SYR · Libano Sud `ISR`), attentati caserme MNF Beirut (23 ott · MNF resta fino feb 1984) & 2ª evacuazione OLP Tripoli (20 dic); Ciad partizione 15° parallelo Op. Manta (BET `TCD_FROLINAT`+`LBY`, Aouzou `LBY`, Sud/N'Djamena `TCD`); Sudan 2ª Guerra Civile SPLA (`SSD`+`SUD` mag-set); Sri Lanka Black July/LTTE (`LKA` lug); Iran-Iraq Haj Omran/Panjwin (`IQAR`/`IQSU`); Sahara Berm a Smara (`MAR` vs `RASD`); KAL 007 (1° set), Able Archer 83 & Pershing II; Anti-1984 guardrails (NO Brunei 1° gen 1984, NO Burkina Faso 4 ago 1984, NO `TRNC_1984` 7 mar 1984, NO `EGY_1984` 4 ott 1984, NO morte Andropov feb 1984, NO ritiro MNF / Kheibar Majnoon / Indira Gandhi / Hong Kong)
+  61: '1984-12-31', // DIC 1984: 1 Nuovo Stato Sovrano (Negara Brunei Darussalam `BRN_1984` 1° gen, Bandar Seri Begawan · 6° ASEAN 7 gen · 48° Commonwealth · 159° ONU 21 set); Burkina Faso (`BFA_1984` 4 ago · ex Alto Volta `HVO` · Sankara); Cipro Nord TRNC bandiera bianca (`TRNC_1984` 7 mar · Ris. ONU 550); Egitto Aquila di Saladino (`EGY_1984` 4 ott); Corea del Sud Taegeukgi standardizzato (`ROK_1984` 21 feb); URSS Konstantin Černenko (13 feb · pre-Gorbačëv); Dichiarazione Congiunta Sino-Britannica Hong Kong (19 dic -> `UK` fino 1997); Sudafrica Costituzione Tricamerale / P.W. Botha (14 set · Vaal Triangle); Accordi Lusaka (16 feb `AOCNN`) & Nkomati (16 mar `MOZ`); Guinea Lansana Conté (3 apr); Isole Cocos in Australia (6 apr); India Op. Blue Star (`IN_PUN` giu), Indira Gandhi -> Rajiv Gandhi (31 ott) & Bhopal (`IN_MP` dic); Reagan rieletto USA (6 nov); Libano crollo Beirut Ovest (6 feb), ritiro MNF, abrogazione 5 mar & Awali ancora `ISR` (anti-1985); Iran-Iraq Op. Kheibar Isole Majnoon (`IQBA`) & Tanker War; Ciad ritiro asimmetrico 16° parallelo (`TCD_FROLINAT`+`LBY` vs `TCD`); Sahara Berm 3/4 (`MAR` esce OUA 12 nov vs `RASD`); Carestia Tigray/Wollo & EPLF Mersa Teklai (mar); 7ª Offensiva Panjshir (`AF_PAR`); CEE ancora a 10 (Groenlandia esce 1° feb 1985); Anti-1985 guardrails (NO Gorbačëv, NO ritiro Israele da Sidone/Awali, NO caduta Nimeiry/Obote, NO `VCT_1985`, NO Spagna/Portogallo CEE)
 };
 
 /**
@@ -6185,16 +6186,16 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   {
     entity_id: 'BRU_1959',
     match_codes: ['BRU_1959'],
-    common_name: 'Sultanato del Brunei (dal 29 Set 1959)',
+    common_name: 'Sultanato del Brunei (Protettorato Britannico 1959–1983)',
     historical_name: 'State of Brunei — Protettorato Britannico & Costituzione del 29 Settembre 1959',
     valid_from: '1959-09-29',
-    valid_to: '9999-12-31',
+    valid_to: '1983-12-31',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Brunei.svg',
     wikidata_item_id: 'Q103063',
     license: 'Public Domain',
-    historical_rationale: "Bandiera del Sultanato del Brunei con l'emblema di Stato rosso (mezzaluna, parasole reale, ali, mani e iscrizione araba) aggiunta con la Costituzione del 29 settembre 1959.",
+    historical_rationale: "Bandiera del Sultanato del Brunei con l'emblema di Stato rosso (mezzaluna, parasole reale, ali, mani e iscrizione araba) aggiunta con la Costituzione del 29 settembre 1959 sotto protettorato UK fino al 31 dicembre 1983.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/bn.html',
   },
   {
@@ -8393,6 +8394,82 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     historical_rationale: 'Dalla proclamazione unilaterale del 15 novembre 1983 fino al 6 marzo 1984, la Repubblica Turca di Cipro del Nord (riconosciuta solo dalla Turchia, nulla per la Ris. CdS ONU 541) utilizza la bandiera rossa della Repubblica di Turchia prima dell\'adozione della bandiera bianca a strisce rosse il 7 marzo 1984.',
     fotw_url: 'https://www.crwflags.com/fotw/flags/cy_trnc.html',
   },
+  // ── 1984: BRUNEI (BRN_1984), COREA SUD (ROK_1984), TRNC (TRNC_1984), BURKINA FASO (BFA_1984) & EGITTO (EGY_1984) ──
+  {
+    entity_id: 'BRN_1984',
+    match_codes: ['BRN_1984', 'BRN', 'BN', 'BRUNEI', 'BRUNEI_DARUSSALAM', 'HIST_XX_BRUNEI'],
+    common_name: 'Negara Brunei Darussalam (Stato Sovrano Indipendente)',
+    historical_name: 'Negara Brunei Darussalam — Piena Indipendenza Sovrana dal 1° Gennaio 1984',
+    valid_from: '1984-01-01',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Brunei.svg',
+    wikidata_item_id: 'Q103063',
+    license: 'Public Domain',
+    historical_rationale: "Alla mezzanotte del 1° gennaio 1984 cessa il trattato di protettorato britannico e il vessillo giallo con fascia diagonale bianco-nera ed emblema di Stato rosso (introdotto nel 1959) diviene la bandiera nazionale dello Stato sovrano del Brunei.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bn.html',
+  },
+  {
+    entity_id: 'ROK_1984',
+    match_codes: ['ROK_1984', 'ROK', 'KR', 'KOR', 'SOUTH_KOREA', 'COREA_DEL_SUD'],
+    common_name: 'Repubblica di Corea (Corea del Sud · 1984–1997)',
+    historical_name: 'Daehan Minguk — Taegeukgi Standardizzato (Decreto Pres. n. 11361 · 21 Febbraio 1984 – 14 Ottobre 1997)',
+    valid_from: '1984-02-21',
+    valid_to: '1997-10-14',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_South_Korea_(1984–1997).svg',
+    wikidata_item_id: 'Q884',
+    license: 'Public Domain',
+    historical_rationale: 'Standardizzazione cromatica e geometrica del Taegeukgi adottata il 21 febbraio 1984 con Decreto Presidenziale n. 11361 sotto la Quinta Repubblica di Corea fino al 1997.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/kr.html',
+  },
+  {
+    entity_id: 'TRNC_1984',
+    match_codes: ['TRNC_1984', 'TRNC', 'NORTHERN_CYPRUS', 'KKTC'],
+    common_name: 'Repubblica Turca di Cipro del Nord (TRNC · 7 Mar 1984+)',
+    historical_name: 'Kuzey Kıbrıs Türk Cumhuriyeti — Bandiera Bianca con Mezzaluna e Bande Rosse (7 Marzo 1984+)',
+    valid_from: '1984-03-07',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Turkish_Republic_of_Northern_Cyprus.svg',
+    wikidata_item_id: 'Q23681',
+    license: 'Public Domain',
+    historical_rationale: "Approvata dall'Assemblea della TRNC il 7 marzo 1984 (invertendo i colori della bandiera turca su campo bianco con due strisce rosse orizzontali) per distinguere il vessillo nord-cipriota dalla bandiera della Repubblica di Turchia.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cy_trnc.html',
+  },
+  {
+    entity_id: 'BFA_1984',
+    match_codes: ['BFA_1984', 'BFA', 'BF', 'HVO', 'BURKINA_FASO', 'AOF_BF'],
+    common_name: 'Burkina Faso (4 Agosto 1984+)',
+    historical_name: 'Burkina Faso — Bandiera Rivoluzionaria Rosso-Verde con Stella d’Oro (4 Agosto 1984+)',
+    valid_from: '1984-08-04',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Burkina_Faso.svg',
+    wikidata_item_id: 'Q965',
+    license: 'Public Domain',
+    historical_rationale: "Adottata il 4 agosto 1984 nel primo anniversario della rivoluzione del capitano Thomas Sankara contestualmente alla ridenominazione ufficiale dell'Alto Volta in Burkina Faso (colori panafricani rosso e verde con stella gialla a cinque punte al centro).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bf.html',
+  },
+  {
+    entity_id: 'EGY_1984',
+    match_codes: ['EGY_1984', 'EGY', 'EG', 'EGYPT', 'EGITTO'],
+    common_name: "Repubblica Araba d'Egitto (4 Ottobre 1984+)",
+    historical_name: "Jumhūriyya Miṣr al-ʿArabiyya — Tricolore con Aquila di Saladino Dorata (4 Ottobre 1984+)",
+    valid_from: '1984-10-04',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Egypt.svg',
+    wikidata_item_id: 'Q79',
+    license: 'Public Domain',
+    historical_rationale: "Introdotta il 4 ottobre 1984 dalla Repubblica Araba d'Egitto sostituendo il Falco di Quraysh della disciolta Federazione delle Repubbliche Arabe (1972–1984) con l'Aquila di Saladino dorata al centro della banda bianca.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/eg.html',
+  },
 ];
 
 /**
@@ -10400,6 +10477,25 @@ export function validateFlagAgainstAnachronism(
   }
   if (metadata.entity_id === 'BRN_1984' && targetDate < '1984-01-01') {
     return { isValid: false, reason: 'Independent Sultanate of Brunei sovereign status took effect at midnight Jan 1, 1984 (British protectorate on Dec 31, 1983)' };
+  }
+  // Guardrail 55: Transizioni & Anti-Anacronismi 1984 / Pre-1985 (BRU_1959, ROK_1949->ROK_1984, TRNC_1984, BFA_1984, EGY_1972->EGY_1984, VCT_1985)
+  if (metadata.entity_id === 'BRU_1959' && targetDate >= '1984-01-01') {
+    return { isValid: false, reason: 'Brunei British protectorate status expired on December 31, 1983 (sovereign BRN_1984 took effect Jan 1, 1984)' };
+  }
+  if (metadata.entity_id === 'ROK_1949' && targetDate >= '1984-02-21') {
+    return { isValid: false, reason: 'South Korea 1949 Taegeukgi variant expired on Feb 20, 1984 (ROK_1984 Presidential Decree 11361 applies from Feb 21, 1984)' };
+  }
+  if (metadata.entity_id === 'ROK_1984' && (targetDate < '1984-02-21' || targetDate >= '1997-10-15')) {
+    return { isValid: false, reason: 'South Korea 1984–1997 standardized Taegeukgi applies strictly from Feb 21, 1984 to Oct 14, 1997' };
+  }
+  if (metadata.entity_id === 'TRNC_1984' && targetDate < '1984-03-07') {
+    return { isValid: false, reason: 'TRNC white crescent-and-stripes flag applies only from March 7, 1984 (TRNC_1983 Turkish flag applies Nov 15, 1983 – Mar 6, 1984)' };
+  }
+  if (metadata.entity_id === 'EGY_1972' && targetDate >= '1984-10-04') {
+    return { isValid: false, reason: 'Egypt 1972 FAR Hawk flag expired on October 3, 1984 (EGY_1984 Eagle of Saladin took effect Oct 4, 1984)' };
+  }
+  if (metadata.entity_id === 'VCT_1985' && targetDate < '1985-10-21') {
+    return { isValid: false, reason: 'Saint Vincent and the Grenadines three-diamond flag applies only from Oct 21, 1985 (VCT_1979 breadfruit-leaf flag applies through 1984)' };
   }
 
   return { isValid: true };

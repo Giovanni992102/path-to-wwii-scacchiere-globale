@@ -157,6 +157,37 @@ export function detectEritreaSector(cleanId: string, nrm: string): EritreaSector
 export function resolveEritreaTerritory(cleanId: string, nrm: string, s: number): EritreaResolvedEntry {
   const sector = detectEritreaSector(cleanId, nrm);
 
+  if (s >= 61) {
+    if (sector === 'NAKFA') {
+      return {
+        o: 'ERI_EPLF',
+        name: "Sahel Settentrionale, Nakfa & Mersa Teklai — EPLF (Sfondamento Mar 1984 sul Mar Rosso · EPLF_1977)",
+        note: "Marzo – 31 Dicembre 1984 (Eritrea Settentrionale — Sfondamento EPLF & Presa di Mersa Teklai): nel marzo 1984 le forze dell'EPLF sfondano il fronte etiopico a nord-est di Nakfa travolgendo il Comando Wukaw del Derg e conquistando il porto costiero di Mersa Teklai sul Mar Rosso, ampliando la roccaforte liberata del Sahel (bandiera EPLF_1977).",
+        faction: 'Neutrale',
+        adminTitle: "Eritrean People's Liberation Front (EPLF) — Nakfa & Mersa Teklai sul Mar Rosso (Mar–Dic 1984 · EPLF_1977)",
+      };
+    }
+    if (sector === 'ASSAB') {
+      return {
+        o: 'ETH',
+        name: "Assab (Debubawi Keyih Bahri) — Porto Strategico Etiope sul Mar Rosso (Derg / WPE 1984 · ETH)",
+        note: "31 Dicembre 1984 (Eritrea — Porto di Assab): scalo marittimo militare e umanitario strategico dell'Etiopia del Derg/WPE sul Mar Rosso meridionale.",
+        faction: 'Comintern',
+        adminTitle: "Etiopia (Derg / WPE · Mengistu Haile Mariam) — Porto Strategico di Assab (Dic 1984)",
+      };
+    }
+    return {
+      o: 'ETH',
+      name:
+        sector === 'ASMARA'
+          ? "Asmara / Maekel & Massaua — Presidio Etiope (Dopo Perdita di Mersa Teklai Mar 1984 · ETH)"
+          : "Eritrea — Centri Urbani Etiopi & Fronte Settentrionale dopo Caduta di Mersa Teklai (1984)",
+      note: "Marzo – 31 Dicembre 1984 (Eritrea — Derg/WPE vs EPLF): il governo etiopico mantiene le piazzeforti urbane di Asmara, Massaua, Keren e Barentu, ma subisce a marzo 1984 il grave sfondamento EPLF sul fronte nord-orientale del Sahel con la perdita di Mersa Teklai sul Mar Rosso.",
+      faction: 'Comintern',
+      adminTitle: "Etiopia (Derg / WPE · Mengistu) — Enclavi Urbane Eritree (Post-Mersa Teklai 1984)",
+    };
+  }
+
   if (s >= 56) {
     if (sector === 'NAKFA') {
       return {

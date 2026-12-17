@@ -41,7 +41,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [-3.00, 53.40],  // Liverpool
     ],
     description: 'La fondamentale linea di rifornimento vitale per la sopravvivenza della Gran Bretagna (armi, petrolio, cibo) e successiva arteria postbellica.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61],
   },
   {
     id: 'mediterranean_suez_lifeline',
@@ -63,7 +63,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [45.00, 12.80],  // Aden (Oceano Indiano)
     ],
     description: 'Il corridoio imperiale britannico più rapido per collegare la madrepatria con l\'India Britannica, il Medio Oriente e l\'Estremo Oriente.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 52, 53, 54, 55, 56, 57, 58, 59, 60],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61],
   },
   {
     id: 'cape_route',
@@ -85,7 +85,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [72.85, 18.95],  // Bombay (India)
     ],
     description: 'Rotta strategica oceanica dell\'Atlantico meridionale e dell\'Oceano Indiano lungo il Capo di Buona Speranza.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61],
   },
   {
     id: 'pacific_singapore_tokyo',
@@ -128,7 +128,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       ],
     ],
     description: 'La fondamentale linea di comunicazione aeronavale e mercantile che unisce la costa pacifica statunitense a Pearl Harbor, Guam e alle Filippine attraverso l\'Oceano Pacifico.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61],
   },
 
   // Nuove rotte strategiche per il conflitto bellico (1940-1945)
@@ -199,7 +199,11 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
 
   switch (lane.id) {
     case 'north_atlantic_convoy':
-      if (step >= 57) {
+      if (step >= 61) {
+        statusNote = 'Corridoio Atlantico NATO 1984 — Rielezione Reagan (`USA`), URSS Černenko (`SOV`), CEE a 10 (Groenlandia Ancora CEE)';
+        color = '#5f87c0';
+        description = 'Al 31 dicembre 1984 Ronald Reagan è rieletto negli USA (6 nov), Konstantin Černenko guida l’URSS dal 13 febbraio (pre-Gorbačëv mar 1985) con boicottaggio delle Olimpiadi di Los Angeles, e le Comunità Europee restano a 10 membri con la Groenlandia ancora inclusa fino al 1° febbraio 1985.';
+      } else if (step >= 57) {
         statusNote = 'Corridoio Atlantico NATO 1980 — Solidarność (`PL63`), Golpe Turchia (`TUR`), Morte Tito (`DFJ`) · Carter ancora Pres. USA';
         color = '#5f87c0';
         description = 'Al 31 dicembre 1980 Jimmy Carter resta Presidente USA (Ronald Reagan entrerà in carica il 20 gennaio 1981 insieme al rilascio dei 52 ostaggi di Teheran); in Europa CEE conta ancora 9 membri (Grecia 1° gen 1981), Solidarność nasce a Danzica (`PL63`, 31 ago / 10 nov), in Turchia governa il Gen. Kenan Evren (12 set) e in Jugoslavia subentra la Presidenza Collettiva post-Tito (4 mag). Nelle Americhe dilaga la guerra civile in El Salvador (`SLV`, FMLN 10 ott), in Perù scatta Sendero Luminoso (17 mag), colpi di Stato in Suriname e Bolivia e referendum del Quebec (59,56% NO).';
@@ -350,7 +354,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'mediterranean_suez_lifeline':
-      if (step >= 57) {
+      if (step >= 61) {
+        statusNote = 'CANALE DI SUEZ ATTIVO · Egitto `EGY_1984` (4 Ott) · TRNC Bianca `TRNC_1984` (7 Mar) · Libano Linea Verde / Ritiro MNF & Awali `ISR`';
+        isContested = true;
+        color = '#5aa0c2';
+        description = 'Nel Mediterraneo orientale l’Egitto adotta l’Aquila di Saladino (`EGY_1984`, 4 ott) e la TRNC la bandiera bianca a strisce rosse (`TRNC_1984`, 7 mar · Ris. ONU 550); in Libano Amal e PSP prendono Beirut Ovest (6 feb), la MNF evacua e l’Accordo del 17 Maggio è abrogato (5 mar) mentre l’IDF presidia ancora il fiume Awali (`ISR`); in Ciad vige la linea del 16° parallelo post-Manta (nov).';
+      } else if (step >= 57) {
         statusNote = 'CANALE DI SUEZ ATTIVO · Bandiera Siria `SYR_1980` vs Egitto `EGY_1972` · Legge Gerusalemme (`PAL_JRS`) · Libia a N’Djamena (`AEF_TD`)';
         isContested = true;
         color = '#5aa0c2';
@@ -503,7 +512,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'cape_route':
-      if (step >= 57) {
+      if (step >= 61) {
+        statusNote = 'HORMUZ TANKER WAR & OCEANO INDIANO 1984 — Op. Kheibar Isole Majnoon (`IQBA`) · Indip. Brunei (`BRN_1984`) · India Rajiv Gandhi · Lusaka/Nkomati';
+        isContested = true;
+        color = '#ad7e64';
+        description = 'Nel Golfo Persico l’Iran espugna le Isole Majnoon (`IQBA` · Op. Kheibar feb–mar) e scoppia la Guerra delle Petroliere (raid su Kharg e rotte verso Hormuz); nell’Oceano Indiano l’India affronta Op. Blue Star (giu), l’assassinio di Indira Gandhi (-> Rajiv Gandhi 31 ott) e Bhopal (dic), le Isole Cocos votano l’integrazione in Australia (`AST` 6 apr) ed in Africa australe si firmano Lusaka (`AOCNN` 16 feb) e Nkomati (`MOZ` 16 mar) mentre il Marocco esce dall’OUA (12 nov).';
+      } else if (step >= 57) {
         statusNote = 'ROTTA DEL CAPO & GOLFO PERSICO 1980 — Guerra Iran–Iraq (`IRQ` Khorramshahr / Assedio Abadan `IRN_1980`) · Indip. Zimbabwe (`ZWE`)';
         isContested = true;
         color = '#ad7e64';
@@ -645,7 +659,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'transpacific_us_hawaii':
-      if (step >= 57) {
+      if (step >= 61) {
+        statusNote = 'Rotta Pacifica 1984 — Indip. Brunei (`BRN_1984` · 6° ASEAN), Accordo Hong Kong (`UK`/`CCP_CHI` 19 Dic) & Taegeukgi `ROK_1984`';
+        isContested = true;
+        color = '#3d6c96';
+        description = 'Nel Sud-Est Asiatico il Negara Brunei Darussalam (`BRN_1984`) conquista l’indipendenza il 1° gennaio divenendo il 6° membro ASEAN (7 gen); il 19 dicembre Regno Unito e Cina firmano la Dichiarazione Congiunta su Hong Kong (restituzione 1° lug 1997 · Hong Kong ancora `UK`); la Corea del Sud standardizza il Taegeukgi (`ROK_1984` 21 feb) e in Afghanistan l’URSS lancia la 7ª Offensiva del Panjshir (apr–mag).';
+      } else if (step >= 57) {
         statusNote = 'Rotta Pacifica 1980 — Indip. Vanuatu (`VUT_1980`, 30 Lug) & Guerra del Cocco · Insurrezione Mujaheddin `AFG_1980` · Gwangju (`ROK`)';
         isContested = true;
         color = '#3d6c96';

@@ -410,6 +410,39 @@ export function resolveChadProvince(feature: any, step: number): ResolvedTerrito
     );
   }
 
+  // 1984 (Step 61): Accordo di Disimpegno Franco-Libico (17 Set) · Evacuazione Francese Manta (10 Nov) & Permanenza Occulta Libica a Nord del 16° Parallelo
+  if (s >= 61) {
+    if (meta.id === 'TD_AOUZOU') {
+      return makeResult(
+        'LBY',
+        'Striscia di Aouzou — Gran Jamahiriya Libica (Occupazione Permanente & Retrovia BET 1984)',
+        'Anche dopo l’accordo franco-libico di ritiro reciproco del 17 settembre 1984, la Libia (LBY) mantiene saldamente la Striscia di Aouzou e conserva segretamente forze nel Ciad settentrionale (LBY_1977).',
+        'Neutrale',
+        'Gran Jamahiriya Araba Libica — Settore Occupato di Aouzou (LBY_1977)'
+      );
+    }
+    if (isNorth) {
+      return makeResult(
+        'TCD_FROLINAT',
+        `${regionName} — GUNT & Presenza Occulta Libica a Nord del 16° Parallelo (Post-Accordo 17 Set / Nov 1984)`,
+        `${regionDetail} Nonostante l’accordo franco-libico di ritiro reciproco del 17 settembre 1984 (con evacuazione francese Manta completata entro il 10 novembre), la Libia (LBY) mantiene clandestinamente migliaia di uomini e mezzi corazzati nel BET a sostegno del GUNT di Goukouni Oueddei: il Ciad resta diviso de facto lungo il 16° parallelo.`,
+        'Neutrale',
+        `GUNT / Libia Occulta — Nord del 16° Parallelo (${hub} · BET Dic 1984)`
+      );
+    }
+    return makeResult(
+      'TCD',
+      meta.id === 'TD_ND'
+        ? 'N’Djamena — Repubblica del Ciad (Hissène Habré · Ritiro Asimmetrico al 16° Parallelo Nov 1984)'
+        : `${regionName} — Repubblica del Ciad (Sud 16° Parallelo · Governo Hissène Habré Post-Manta Nov 1984)`,
+      meta.id === 'TD_ND'
+        ? '17 Settembre / 10 Novembre – 31 Dicembre 1984 (Ciad — N’Djamena & Partizione 16° Parallelo): in base all’accordo franco-libico del 17 settembre 1984, la Francia completa l’evacuazione delle forze dell’Operazione Manta entro il 10 novembre 1984, mentre la Libia mantiene segretamente truppe nel nord lasciando il Ciad diviso de facto lungo il 16° parallelo (N’Djamena e Sud a Hissène Habré).'
+        : `${regionDetail} Dopo la conclusione dell’evacuazione francese Manta (10 novembre 1984), la metà meridionale del Ciad a sud del 16° parallelo resta governata da Hissène Habré mentre le truppe libiche permangono nel nord.`,
+      'Alleati',
+      `République du Tchad — Pres. Hissène Habré (Sud 16° N Post-Manta Nov 1984 · ${hub})`
+    );
+  }
+
   // 1983 (Step 60): Offensiva Libica/GUNT a Faya-Largeau & Operazione Manta Francese -> Partizione al 15° Parallelo (BET TCD_FROLINAT + LBY, Aouzou LBY, Sud/N'Djamena TCD Habré)
   if (s >= 60) {
     if (meta.id === 'TD_AOUZOU') {

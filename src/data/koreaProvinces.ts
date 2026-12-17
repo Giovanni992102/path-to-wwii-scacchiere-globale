@@ -922,6 +922,28 @@ export function resolveKoreaProvince(ft: any, s: number): ResolvedTerritory {
     p.CNTR_CODE === 'KP' ||
     p.cntrCode === 'KP';
 
+  // STEP 61 (31 Dicembre 1984): Corea del Sud Standardizzazione Taegeukgi (ROK_1984 · 21 Feb 1984 · Quinta Rep. Chun Doo-hwan)
+  if (s >= 61) {
+    const kid = (meta ? meta.id : fidClean).toUpperCase();
+    const provLabel = meta ? meta.name : (p.NAME_LATN || p.NAME || p.name || fidClean || 'Corea');
+    if (isNorthKoreaPostArmistice(kid, meta)) {
+      return makeResult(
+        'PRK',
+        `${provLabel} (Repubblica Popolare Democratica di Corea — Kim Il-sung · Dic 1984)`,
+        "31 Dicembre 1984 (RPDC / Corea del Nord — Pyongyang): Kim Il-sung mantiene il controllo lungo la DMZ del 1953 (compresi Ongjin e Kaesong) durante i colloqui economici intercoreani avviati nel tardo 1984.",
+        'Comintern',
+        'Repubblica Popolare Democratica di Corea (Pyongyang · Pres. Kim Il-sung · Dic 1984)'
+      );
+    }
+    return makeResult(
+      'ROK',
+      `${provLabel} (Quinta Repubblica di Corea — Pres. Gen. Chun Doo-hwan · Taegeukgi ROK_1984 21 Feb 1984)`,
+      "21 Febbraio – 31 Dicembre 1984 (Repubblica di Corea — Quinta Repubblica): il Decreto Presidenziale n. 11361 del 21 febbraio 1984 standardizza le proporzioni cromatiche ufficiali del Taegeukgi (ROK_1984) sotto la Presidenza di Chun Doo-hwan lungo la DMZ.",
+      'Alleati',
+      'Repubblica di Corea — Quinta Repubblica (Pres. Gen. Chun Doo-hwan · Taegeukgi ROK_1984 · 21 Feb 1984)'
+    );
+  }
+
   // STEP 57 (31 Dicembre 1980): Rivolta di Gwangju (18–27 Mag), Pres. Chun Doo-hwan (1° Set) & Quinta Repubblica (27 Ott 1980)
   if (s >= 57) {
     const kid = (meta ? meta.id : fidClean).toUpperCase();

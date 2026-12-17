@@ -600,6 +600,33 @@ const IRAN_UK_SOUTH_ZONE = new Set([
 ]);
 
 function resolveIranMetaAtStep(meta: IranProvinceInfo, s: number): ResolvedTerritory {
+  if (s >= 61) {
+    const isTehran = meta.id === 'IRN_TEH';
+    const isKurdish = meta.id === 'IRN_KRD' || meta.id === 'IRN_KOR' || meta.id === 'IRN_WAZ';
+    const isKhuzestan = meta.id === 'IRN_KHZ' || meta.id === 'IRN_KHU' || meta.id === 'IRN_KHZ_WEST';
+    const isBushehr = meta.id === 'IRN_BSH' || meta.id === 'IRN_BUS' || meta.id === 'IRN_HRZ' || meta.id === 'IRN_HOR';
+    const statusLabel = isTehran
+      ? `Tehran — Repubblica Islamica dell'Iran (Op. Kheibar & Guerra delle Petroliere · 1984 · IRN_1980)`
+      : isKhuzestan
+      ? `${meta.name} — Base Operazione Kheibar & Conquista Isole Majnoon (Feb–Mar 1984 · Iran)`
+      : isBushehr
+      ? `${meta.name} — Isola di Kharg & Golfo Persico (Guerra delle Petroliere · Tanker War 1984)`
+      : isKurdish
+      ? `${meta.name} — Repubblica Islamica dell'Iran (Fronte Zagros & Guerriglia Curda 1984)`
+      : `${meta.historicalName} (Repubblica Islamica dell'Iran — Op. Kheibar & Tanker War · Dic 1984)`;
+    const note1984 = isKhuzestan
+      ? `24 Febbraio – 19 Marzo / 31 Dicembre 1984 (${meta.name} — Operazione Kheibar): dalle paludi di Hawizeh al confine del Khuzestan, l'Iran lancia l'Operazione Kheibar conquistando in territorio iracheno le isole petrolifere di Majnoon (governatorato di Bassora, IQBA) nonostante i massicci contrattacchi chimici iracheni.`
+      : isBushehr
+      ? `Marzo – 31 Dicembre 1984 (${meta.name} — Isola di Kharg & Stretto di Hormuz): esplode la «Guerra delle Petroliere» (Tanker War) nel Golfo Persico con attacchi aerei iracheni contro il terminale petrolifero di Kharg e ritorsioni navali iraniane.`
+      : `24 Febbraio – 31 Dicembre 1984 (${meta.name} — Repubblica Islamica dell'Iran): sotto la Guida Suprema Ayatollah Khomeini e il Pres. Ali Khamenei, l'Iran espugna le Isole Majnoon nell'Operazione Kheibar sostenendo l'escalation navale della Guerra delle Petroliere nel Golfo Persico (bandiera IRN_1980).`;
+    return makeResult(
+      'IRN',
+      statusLabel,
+      note1984,
+      'Neutrale',
+      `Jomhuri-ye Eslami-ye Iran — Ayatollah Ruhollah Khomeini & Pres. Ali Khamenei (Op. Kheibar & Tanker War · Dic 1984)`
+    );
+  }
   if (s >= 59) {
     const isTehran = meta.id === 'IRN_TEH';
     const isKurdish = meta.id === 'IRN_KRD' || meta.id === 'IRN_KOR' || meta.id === 'IRN_WAZ';

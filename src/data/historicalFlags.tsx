@@ -199,6 +199,13 @@ import {
   BDI_1982_DATA_URL,
 } from './flags/flags1982';
 import { KNA_1983_DATA_URL, MOZ_1983_DATA_URL } from './flags/flags1983';
+import {
+  BRN_1984_DATA_URL,
+  ROK_1984_DATA_URL,
+  TRNC_1984_DATA_URL,
+  BFA_1984_DATA_URL,
+  EGY_1984_DATA_URL,
+} from './flags/flags1984';
 
 const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: number }> = {
   MOZ_1975: { dataUrl: MOZ_1975_DATA_URL, width: 1023, height: 614 },
@@ -256,6 +263,11 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   BDI_1982: { dataUrl: BDI_1982_DATA_URL, width: 1000, height: 600 },
   KNA_1983: { dataUrl: KNA_1983_DATA_URL, width: 900, height: 600 },
   MOZ_1983: { dataUrl: MOZ_1983_DATA_URL, width: 900, height: 600 },
+  BRN_1984: { dataUrl: BRN_1984_DATA_URL, width: 1440, height: 720 },
+  ROK_1984: { dataUrl: ROK_1984_DATA_URL, width: 900, height: 600 },
+  TRNC_1984: { dataUrl: TRNC_1984_DATA_URL, width: 900, height: 600 },
+  BFA_1984: { dataUrl: BFA_1984_DATA_URL, width: 900, height: 600 },
+  EGY_1984: { dataUrl: EGY_1984_DATA_URL, width: 900, height: 600 },
 };
 
 import { FLAGS_1936 } from './flags/flags1936';
@@ -1169,11 +1181,13 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   FEDERAZIONE_DELLA_MALESIA: (s?: number) => HISTORICAL_FLAGS['MAL'](s),
   PERSEKUTUAN_TANAH_MELAYU: (s?: number) => HISTORICAL_FLAGS['MAL'](s),
 
-  // REPUBBLICA DI COREA — COREA DEL SUD (15 agosto 1948: ROK_1948; 15 ottobre 1949+: Taegeukgi autentico singolo; bandiera ONU UNC in riquadro separato)
+  // REPUBBLICA DI COREA — COREA DEL SUD (15 agosto 1948: ROK_1948; 15 ottobre 1949: ROK_1949; 21 febbraio 1984: ROK_1984)
   ROK: (step?: number) => {
     const s = typeof step === 'number' ? step : 22;
-    return officialSvgFlag(s >= 24 ? 'ROK_1949' : 'ROK_1948');
+    return officialSvgFlag(s >= 61 ? 'ROK_1984' : s >= 24 ? 'ROK_1949' : 'ROK_1948');
   },
+  ROK_1984: () =>
+    officialSvgFlag('ROK_1984', 'Repubblica di Corea — Taegeukgi Standardizzato (21 Febbraio 1984 – 1997)'),
   UN: () => officialSvgFlag('UN_1947', 'Nazioni Unite (ONU)'),
   ONU: () => officialSvgFlag('UN_1947', 'Nazioni Unite (ONU)'),
   UN_1947: () => officialSvgFlag('UN_1947', 'Nazioni Unite (ONU)'),
@@ -1754,7 +1768,12 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   // REGNO / REPUBBLICA D'EGITTO (1922-1958) -> REPUBBLICA ARABA UNITA / RAU (22 Febbraio 1958+) — file ufficiale Wikimedia Commons
 
   EGY: (step?: number) =>
-    typeof step === 'number' && step >= 49
+    typeof step === 'number' && step >= 61
+      ? officialSvgFlag(
+          'EGY_1984',
+          "Repubblica Araba d'Egitto — Tricolore con Aquila di Saladino Dorata (4 Ottobre 1984+)"
+        )
+      : typeof step === 'number' && step >= 49
       ? officialSvgFlag(
           'EGY_1972',
           "Repubblica Araba d'Egitto — Bandiera FAR con Falco di Quraysh (1° Gennaio 1972 – 1984)"
@@ -1767,6 +1786,8 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
       : typeof step === 'number' && step >= 35
       ? officialSvgFlag('UAR_1958', 'Repubblica Araba Unita — RAU (22 Febbraio 1958)')
       : officialSvgFlag('EGY_1922'),
+  EGY_1984: () =>
+    officialSvgFlag('EGY_1984', "Repubblica Araba d'Egitto — Tricolore con Aquila di Saladino Dorata (4 Ottobre 1984+)"),
   EGY_1972: () =>
     officialSvgFlag('EGY_1972', "Repubblica Araba d'Egitto — Bandiera FAR con Falco di Quraysh (1° Gennaio 1972)"),
   FAR_1972: () =>
@@ -3485,7 +3506,12 @@ HISTORICAL_FLAGS['BEN'] = (step?: number) =>
   typeof step === 'number' && step >= 52 ? HISTORICAL_FLAGS['BEN_1975']() : HISTORICAL_FLAGS['BEN_1959']();
 HISTORICAL_FLAGS['NER'] = () => HISTORICAL_FLAGS['NER_1959']();
 HISTORICAL_FLAGS['CIV'] = () => HISTORICAL_FLAGS['CIV_1959']();
-HISTORICAL_FLAGS['HVO'] = () => HISTORICAL_FLAGS['HVO_1959']();
+HISTORICAL_FLAGS['HVO'] = (step?: number) =>
+  typeof step === 'number' && step >= 61 ? HISTORICAL_FLAGS['BFA_1984']() : HISTORICAL_FLAGS['HVO_1959']();
+HISTORICAL_FLAGS['BFA_1984'] = () =>
+  officialSvgFlag('BFA_1984', 'Burkina Faso — Bandiera Rivoluzionaria Rosso-Verde con Stella d’Oro (4 Agosto 1984+)');
+HISTORICAL_FLAGS['BFA'] = HISTORICAL_FLAGS['HVO'];
+HISTORICAL_FLAGS['BURKINA_FASO'] = HISTORICAL_FLAGS['HVO'];
 HISTORICAL_FLAGS['COG_1970'] = () =>
   officialSvgFlag('COG_1970', 'Repubblica Popolare del Congo — Bandiera Rossa Socialista (2 Gennaio 1970 – 1991)');
 HISTORICAL_FLAGS['COG'] = (step?: number) =>
@@ -4076,9 +4102,20 @@ HISTORICAL_FLAGS['SAINT_KITTS_AND_NEVIS'] = HISTORICAL_FLAGS['KNA'];
 HISTORICAL_FLAGS['SAINT_KITTS'] = HISTORICAL_FLAGS['KNA'];
 HISTORICAL_FLAGS['ST_KITTS'] = HISTORICAL_FLAGS['KNA'];
 HISTORICAL_FLAGS['TRNC_1983'] = (step?: number) => HISTORICAL_FLAGS['TUR'](step);
-HISTORICAL_FLAGS['TRNC'] = HISTORICAL_FLAGS['TRNC_1983'];
+HISTORICAL_FLAGS['TRNC_1984'] = () =>
+  officialSvgFlag('TRNC_1984', 'Repubblica Turca di Cipro del Nord — Bandiera Bianca Ufficiale (7 Marzo 1984+)');
+HISTORICAL_FLAGS['TRNC'] = (step?: number) =>
+  typeof step === 'number' && step >= 61 ? HISTORICAL_FLAGS['TRNC_1984']() : HISTORICAL_FLAGS['TRNC_1983'](step);
 HISTORICAL_FLAGS['NORTHERN_CYPRUS'] = HISTORICAL_FLAGS['TRNC'];
 HISTORICAL_FLAGS['KKTC'] = HISTORICAL_FLAGS['TRNC'];
+
+// BANDIERE 1984 (Brunei Sovrano BRN_1984 · Corea Sud ROK_1984 · Cipro Nord TRNC_1984 · Burkina Faso BFA_1984 · Egitto EGY_1984)
+HISTORICAL_FLAGS['BRN_1984'] = () =>
+  officialSvgFlag('BRN_1984', 'Negara Brunei Darussalam — Stato Sovrano Indipendente (1° Gennaio 1984+)');
+HISTORICAL_FLAGS['BRN'] = (step?: number) =>
+  typeof step === 'number' && step < 61 ? HISTORICAL_FLAGS['BRU_1959']() : HISTORICAL_FLAGS['BRN_1984']();
+HISTORICAL_FLAGS['BRUNEI'] = HISTORICAL_FLAGS['BRN'];
+HISTORICAL_FLAGS['BN'] = HISTORICAL_FLAGS['BRN'];
 
 
 
@@ -5208,7 +5245,7 @@ export function getSecondaryCoFlag(
         openTarget: malCode,
       };
     }
-    if (fidUpper === 'BN01' || fidUpper === 'HIST_XX_BRUNEI' || resNameLower.includes('brunei')) {
+    if (step < 61 && (fidUpper === 'BN01' || fidUpper === 'HIST_XX_BRUNEI' || resNameLower.includes('brunei'))) {
       return {
         code: step >= 36 ? 'BRU_1959' : 'BRU_1906',
         title:
@@ -6364,7 +6401,10 @@ export function getSecondaryCoFlag(
   if (code === 'TRNC' && step >= 60) {
     return {
       code: 'TUR',
-      title: 'Repubblica di Turchia — Riconoscimento Esclusivo & Tutela Militare della TRNC (Ris. ONU 541 · Pre-Mar 1984)',
+      title:
+        step >= 61
+          ? 'Repubblica di Turchia — Riconoscimento Esclusivo & Tutela Militare della TRNC (Ris. ONU 550 · Bandiera Bianca TRNC_1984 dal 7 Mar 1984)'
+          : 'Repubblica di Turchia — Riconoscimento Esclusivo & Tutela Militare della TRNC (Ris. ONU 541 · Pre-Mar 1984)',
       openTarget: 'TUR',
     };
   }

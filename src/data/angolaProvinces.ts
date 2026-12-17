@@ -197,6 +197,31 @@ export function resolveAngolaProvince(ft: any, s: number): ResolvedTerritory {
     adminEntity: adminTitle,
   });
 
+  if (s >= 61) {
+    const isCunene = rawId === 'AOCNN';
+    const isUnitaBush = rawId === 'AOCCU' || rawId === 'AOMOX' || rawId === 'AOBIE';
+    return makeRes(
+      'AGO',
+      `${label} — Repubblica Popolare d'Angola (${
+        isCunene
+          ? 'Accordo di Lusaka 16 Feb 1984 · Disimpegno Sudafrica dal Cunene'
+          : isUnitaBush
+            ? 'Capoluoghi MPLA / Guerriglia Rurale UNITA (1984)'
+            : 'MPLA Pres. José Eduardo dos Santos (Post-Lusaka 1984)'
+      })`,
+      isCunene
+        ? "16 Febbraio – 31 Dicembre 1984 (Cunene — Accordo di Lusaka): il 16 febbraio 1984 Angola e Sudafrica firmano l'Accordo di Lusaka per il disimpegno militare sudafricano dall'Angola meridionale (Cunene), pur restando aperta la guerra civile contro l'UNITA di Jonas Savimbi."
+        : `31 Dicembre 1984 (Repubblica Popolare d'Angola — ${modName}): sotto il Presidente José Eduardo dos Santos e dopo gli Accordi di Lusaka con il Sudafrica (16 feb 1984), il governo MPLA e il contingente cubano mantengono i capoluoghi e le città${
+            isUnitaBush
+              ? ' fronteggiando la persistente guerriglia dell’UNITA nelle aree rurali meridionali e orientali'
+              : ''
+          }.`,
+      'Comintern',
+      `República Popular de Angola (MPLA — Accordo di Lusaka 16 Feb 1984 · ${label})`,
+      'AGO_1975'
+    );
+  }
+
   if (s >= 53) {
     const isUnitaBush = rawId === 'AOCCU' || rawId === 'AOMOX' || rawId === 'AOBIE';
     return makeRes(

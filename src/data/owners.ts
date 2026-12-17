@@ -2539,7 +2539,10 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     id: 'HVO',
     c: '#991b1b',
     f: 'Neutrale',
-    l: () => "Repubblica dell'Alto Volta (Indipendenza 5 Agosto 1960)",
+    l: (_step = 0) =>
+      _step >= 61
+        ? 'Burkina Faso (Ridenominato da Alto Volta il 4 Agosto 1984 · Thomas Sankara)'
+        : "Repubblica dell'Alto Volta (Indipendenza 5 Agosto 1960)",
     shortName: 'Alto Volta',
     leader: 'Presidente Maurice Yaméogo',
     capital: 'Ouagadougou',
@@ -3753,6 +3756,19 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     aliases: ['TRNC', 'NORTHERN_CYPRUS', 'KKTC'],
     isSubject: false,
   },
+  BRN: {
+    id: 'BRN',
+    c: '#ca8a04',
+    f: 'Neutrale',
+    l: () => 'Negara Brunei Darussalam (Indipendenza Sovrana dal Regno Unito — 1° Gennaio 1984 · ASEAN · Commonwealth · ONU)',
+    shortName: 'Brunei',
+    leader: 'Sultano Hassanal Bolkiah (Bandar Seri Begawan · Indipendenza 1° Gen 1984)',
+    capital: 'Bandar Seri Begawan',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['BRN', 'BN', 'BRUNEI', 'BRUNEI_DARUSSALAM', 'NEGARA_BRUNEI_DARUSSALAM', '096'],
+    isSubject: false,
+  },
 
   // ==========================================
   // FALLBACK NEUTRALE GENERALE
@@ -4364,6 +4380,11 @@ export const OWNER_ALIASES: Record<string, string> = {
   TRNC: 'TRNC',
   NORTHERN_CYPRUS: 'TRNC',
   KKTC: 'TRNC',
+  BRN: 'BRN',
+  BN: 'BRN',
+  BRUNEI: 'BRN',
+  BRUNEI_DARUSSALAM: 'BRN',
+  NEGARA_BRUNEI_DARUSSALAM: 'BRN',
 };
 
 /**

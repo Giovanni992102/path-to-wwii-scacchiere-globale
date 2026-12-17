@@ -479,6 +479,15 @@ export function resolveSpanishAfricanTerritory(
   }
 
   if (zone === 'ES_SAHARA_BIR_LEHLOU') {
+    if (s >= 61) {
+      return makeResult(
+        'RASD',
+        'Bir Lehlou / Fascia Orientale oltre il 4° Muro — RASD (Seggio Ufficiale OUA 12 Nov 1984)',
+        "12 Novembre – 31 Dicembre 1984 (Bir Lehlou — Repubblica Araba Sahrawi Democratica / Fronte Polisario): mentre il Marocco completa il 3° e 4° muro (Berm) verso la frontiera mauritana confinante la RASD nella fascia desertica orientale attorno a Bir Lehlou e Tifariti, al XX Vertice dell'OUA ad Addis Abeba (12 novembre 1984) la RASD assume ufficialmente il proprio seggio provocando il ritiro del Marocco (bandiera RASD_1976).",
+        'Neutrale',
+        'República Árabe Saharaui Democrática — Seggio OUA 12 Nov 1984 (Bir Lehlou · Oltre il 4° Berm)'
+      );
+    }
     if (s >= 53) {
       return makeResult(
         'RASD',
@@ -501,6 +510,15 @@ export function resolveSpanishAfricanTerritory(
   }
 
   if (zone === 'ES_RIO_DE_ORO_NORTH') {
+    if (s >= 61) {
+      return makeResult(
+        'MAR',
+        'Sahara Occidentale — Boujdour & 3°/4° Muro Marocchino (Berm fino Confine Mauritania · 1984 · Marocco)',
+        "Dicembre 1984 (Boujdour & Completamento 3°/4° Muro / Berm — Marocco): nel corso del 1984 il Marocco espande il sistema fortificato del Berm verso la frontiera della Mauritania inglobando oltre due terzi del Sahara Occidentale contro il Fronte Polisario/RASD (Rabat si ritira dall'OUA il 12 novembre 1984 per l'ammissione della RASD).",
+        'Neutrale',
+        'Regno del Marocco — 3°/4° Muro Marocchino / Berm (Boujdour · Ritiro OUA 12 Nov 1984)'
+      );
+    }
     if (s >= 60) {
       return makeResult(
         'MAR',
@@ -541,6 +559,15 @@ export function resolveSpanishAfricanTerritory(
   }
 
   if (zone === 'ES_SAHARA_NORTE') {
+    if (s >= 61) {
+      return makeResult(
+        'MAR',
+        'Sahara Occidentale Settentrionale — El Aaiún, Haouza & Jdiriya entro 3°/4° Muro Berm (1984 · Marocco)',
+        "Dicembre 1984 (Saguia el-Hamra — 3° e 4° Muro Berm): nel 1984 l'esercito marocchino completa la terza e quarta fase del Berm avanzando verso Haouza, Jdiriya e Farsia e chiudendo l'accesso verso l'Atlantico alla RASD (confinata a est verso Bir Lehlou; il Marocco lascia l'OUA il 12 novembre).",
+        'Neutrale',
+        'Regno del Marocco — Saguia el-Hamra & 3°/4° Berm (Haouza / Jdiriya · Ritiro OUA 12 Nov 1984)'
+      );
+    }
     if (s >= 60) {
       return makeResult(
         'MAR',

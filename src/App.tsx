@@ -28260,6 +28260,240 @@ export default function App() {
           return true;
         },
       },
+      {
+        name: '236. Scenario Geopolitico DIC 1984 (Step 61: Brunei BRN_1984 6° ASEAN / 48° CW / 159° ONU, Burkina Faso BFA_1984, TRNC_1984, EGY_1984, ROK_1984, Hong Kong UK Dichiarazione 19 Dic, Libano Beirut Ovest/MNF & Awali ISR, Op. Kheibar Isole Majnoon IQBA, Ciad 16° N, Mersa Teklai, 7ª Panjshir, Černenko SOV, Rajiv Gandhi & Guardrail Anti-1985)',
+        run: () => {
+          const fail = (why: string) => {
+            console.error('[Test #236 FALLITO]:', why);
+            return false;
+          };
+
+          // 1. Timeline, Hydrography & Zero Raw Markdown (>= Step 50)
+          if (STEPS.length < 62) return fail(`steps_length_${STEPS.length}`);
+          if (STEPS[61]?.d !== 'DIC 1984') return fail(`step61_label_${STEPS[61]?.d}`);
+          if (STEP_YEARS[61] !== 1984.98) return fail(`step_year_61_${STEP_YEARS[61]}`);
+          if (STEP_CHRONOLOGICAL_DATES[61] !== '1984-12-31') return fail(`step_date_61_${STEP_CHRONOLOGICAL_DATES[61]}`);
+          const step61Text = `${STEPS[61].d} ${STEPS[61].t || ''} ${STEPS[61].headline || ''} ${STEPS[61].desc || ''} ${Object.values(STEPS[61].theaterEvents || {}).join(' ')}`;
+          if (/[`*]/.test(step61Text)) return fail('step61_raw_markdown');
+
+          const battles1984 = HISTORICAL_BATTLES.filter((b: any) => b.step === 61);
+          if (battles1984.length < 13) return fail(`battles_1984_${battles1984.length}`);
+          for (const b of battles1984) {
+            const bStr = `${b.name || ''} ${b.belligerents || ''} ${b.result || ''} ${b.significance || ''} ${b.commanderA || ''} ${b.commanderB || ''}`;
+            if (/[`*]/.test(bStr)) return fail(`battle_raw_markdown_${b.id}`);
+          }
+
+          const hydroRaw = (globalThis as any).__loadedHydrography;
+          if (hydroRaw) {
+            const hydroList = Array.isArray(hydroRaw)
+              ? hydroRaw
+              : Array.isArray(hydroRaw.features)
+                ? hydroRaw.features
+                : Object.values(hydroRaw);
+            const aralEntry = hydroList.find((x: any) => x?.id === 'aral_1972_1973' || x?.properties?.id === 'aral_1972_1973');
+            if (aralEntry) {
+              const maxInc = aralEntry.maxStepInclusive ?? aralEntry.properties?.maxStepInclusive;
+              if (typeof maxInc === 'number' && maxInc < 61) return fail(`aral_max_step_${maxInc}`);
+            }
+          }
+
+          const mkSynthetic = (id: string, extra?: Record<string, any>) =>
+            ({ id, properties: { id, NUTS_ID: id, name: id, NAME: id, ...(extra || {}) } } as any);
+          const mkHb = (id: string, adminName: string, extra?: Record<string, any>) =>
+            ({ id, properties: { id, ADMIN: adminName, NAME: adminName, SUBUNIT: adminName, SOVEREIGNT: adminName, ...(extra || {}) } } as any);
+
+          // 2. Brunei Indipendente (1° Gen 1984 · BRN_1984 · Nessuna Co-Bandiera UK · Bandar Seri Begawan)
+          const brn60 = resolveHB(mkHb('HIST_XX_BRUNEI', 'Brunei'), 60);
+          const brn61 = resolveHB(mkHb('HIST_XX_BRUNEI', 'Brunei'), 61);
+          if (brn60.o !== 'UK' || brn61.o !== 'BRN') return fail(`brn_owner_${brn60.o}_${brn61.o}`);
+          if (resolveHistoricalFlag('BRN', 61)?.entity_id !== 'BRN_1984' || !getCountryFlagSvg('BRN', 61).includes('data:image/svg+xml;base64,')) {
+            return fail(`brn_flag_84_${resolveHistoricalFlag('BRN', 61)?.entity_id}`);
+          }
+          if (getSecondaryCoFlag('BRN', 61, { fidUpper: 'HIST_XX_BRUNEI', resNameLower: 'negara brunei darussalam' }) !== null) {
+            return fail('brn_61_unexpected_coflag');
+          }
+          const bsbCity = HISTORICAL_CITIES.find((c: any) => c.id === 'bandar_seri_begawan');
+          if (!bsbCity || getCityOwner(bsbCity, 61) !== 'BRN' || !getCityIsCapital(bsbCity, 61)) {
+            return fail('city_bandar_seri_begawan_61');
+          }
+
+          // 3. Bandiere 1984: Burkina Faso BFA_1984 (4 Ago), TRNC_1984 (7 Mar), EGY_1984 (4 Ott), ROK_1984 (21 Feb)
+          const bf60 = resolveHistoricalTruth(mkSynthetic('AOF_BF', { CNTR_CODE: 'BF', name: 'Upper Volta' }), 60);
+          const bf61 = resolveHistoricalTruth(mkSynthetic('AOF_BF', { CNTR_CODE: 'BF', name: 'Upper Volta' }), 61);
+          if (bf60.o !== 'HVO' || bf61.o !== 'HVO' || !/Burkina Faso/i.test(bf61.name)) return fail(`bfa_61_${bf61.o}_${bf61.name}`);
+          if (resolveHistoricalFlag('HVO', 60)?.entity_id !== 'HVO_1959' || resolveHistoricalFlag('HVO', 61)?.entity_id !== 'BFA_1984') {
+            return fail(`bfa_flag_84_${resolveHistoricalFlag('HVO', 61)?.entity_id}`);
+          }
+          if (!getCountryFlagSvg('HVO', 61).includes('data:image/svg+xml;base64,')) return fail('bfa_svg_61');
+
+          const trncFlag61 = resolveHistoricalFlag('TRNC', 61);
+          if (trncFlag61?.entity_id !== 'TRNC_1984' || trncFlag61?.asset?.file_name !== 'Flag_of_the_Turkish_Republic_of_Northern_Cyprus.svg') {
+            return fail(`trnc_flag_61_${trncFlag61?.entity_id}_${trncFlag61?.asset?.file_name}`);
+          }
+          if (getSecondaryCoFlag('TRNC', 61, { fidUpper: 'CY_KYRENIA' })?.code !== 'TUR') return fail('trnc_tur_coflag_61');
+
+          const egEast61 = resolveHistoricalTruth(mkSynthetic('EGJS_EAST', { CNTR_CODE: 'EG', name: 'South Sinai' }), 61);
+          if (egEast61.o !== 'EGY' || !/Taba|Saladino|EGY_1984/i.test(`${egEast61.name} ${egEast61.note || ''}`)) {
+            return fail(`egy_sinai_61_${egEast61.o}_${egEast61.name}`);
+          }
+          if (resolveHistoricalFlag('EGY', 60)?.entity_id !== 'EGY_1972' || resolveHistoricalFlag('EGY', 61)?.entity_id !== 'EGY_1984') {
+            return fail(`egy_flag_84_${resolveHistoricalFlag('EGY', 61)?.entity_id}`);
+          }
+          if (resolveHistoricalFlag('ROK', 60)?.entity_id !== 'ROK_1949' || resolveHistoricalFlag('ROK', 61)?.entity_id !== 'ROK_1984') {
+            return fail(`rok_flag_84_${resolveHistoricalFlag('ROK', 61)?.entity_id}`);
+          }
+
+          // 4. Hong Kong (Resta UK · Dichiarazione Congiunta 19 Dic 1984) & Libano (Crollo Beirut Ovest 6 Feb / Fine MNF / Awali Ancora ISR)
+          const hk61 = resolveHistoricalTruth(mkSynthetic('CHN_HONGKONG', { CNTR_CODE: 'HK', REGION_KIND: 'CHINA_PROVINCE', name: 'Hong Kong' }), 61);
+          if (hk61.o !== 'UK' || !/Dichiarazione Congiunta|19 Dic|1997/i.test(`${hk61.name} ${hk61.note || ''}`)) {
+            return fail(`hk_61_${hk61.o}_${hk61.name}`);
+          }
+          const lbba61 = resolveHistoricalTruth(mkSynthetic('LBBA', { CNTR_CODE: 'LB', REGION_KIND: 'LEBANON_MANDATE_PROVINCE', name: 'Beirut' }), 61);
+          const lbja61 = resolveHistoricalTruth(mkSynthetic('LBJA', { CNTR_CODE: 'LB', REGION_KIND: 'LEBANON_MANDATE_PROVINCE' }), 61);
+          const lbna61 = resolveHistoricalTruth(mkSynthetic('LBNA', { CNTR_CODE: 'LB', REGION_KIND: 'LEBANON_MANDATE_PROVINCE' }), 61);
+          const lbas61 = resolveHistoricalTruth(mkSynthetic('LBAS', { CNTR_CODE: 'LB', REGION_KIND: 'LEBANON_MANDATE_PROVINCE', name: 'Tripoli' }), 61);
+          if (lbba61.o !== 'LEB' || !/Linea Verde|Beirut Ovest|MNF|5 Mar/i.test(`${lbba61.name} ${lbba61.note || ''}`)) {
+            return fail('leb_beirut_61');
+          }
+          if (lbja61.o !== 'ISR' || lbna61.o !== 'ISR' || lbas61.o !== 'SYR') {
+            return fail(`leb_sectors_61_${lbja61.o}_${lbna61.o}_${lbas61.o}`);
+          }
+
+          // 5. Iran-Iraq (Op. Kheibar Isole Majnoon IQBA), Ciad 16° Parallelo, Sahara Berm 3/4, Eritrea Mersa Teklai, Ethiopia Carestia, Afghanistan 7ª Panjshir, India, Guinea, Angola, Sudafrica, Australia
+          const iqba61 = resolveHistoricalTruth(mkSynthetic('IQBA', { CNTR_CODE: 'IQ', name: 'Basra' }), 61);
+          if (iqba61.o !== 'IRQ' || !/Majnoon|Kheibar/i.test(`${iqba61.name} ${iqba61.note || ''}`)) return fail('iqba_majnoon_61');
+
+          const resolveTd = (id: string, s: number) =>
+            resolveHistoricalTruth(mkSynthetic(id, { CNTR_CODE: 'TD', REGION_KIND: 'CHAD_PROVINCE' }), s);
+          if (resolveTd('TD_ND', 61).o !== 'TCD' || !/16° Parallelo/i.test(`${resolveTd('TD_ND', 61).name} ${resolveTd('TD_ND', 61).note || ''}`)) {
+            return fail('chad_61_nd_16th');
+          }
+          for (const betId of ['TD_TI', 'TD_BO', 'TD_EE', 'TD_EO']) {
+            const bTr = resolveTd(betId, 61);
+            if (bTr.o !== 'TCD_FROLINAT' || getSecondaryCoFlag('TCD_FROLINAT', 61, { fidUpper: betId })?.code !== 'LBY') {
+              return fail(`chad_61_bet_${betId}_${bTr.o}`);
+            }
+          }
+          if (resolveTd('TD_AOUZOU', 61).o !== 'LBY') return fail('chad_61_aouzou');
+
+          const sah61 = resolveHB(mkHb('HIST_XX_SAHARA_BIR_LEHLOU', 'Bir Lehlou'), 61);
+          const sahN61 = resolveHB(mkHb('HIST_XX_RIO_DE_ORO_NORTH', 'Boujdour'), 61);
+          if (sah61.o !== 'RASD' || sahN61.o !== 'MAR' || !/Berm|3°|4°/i.test(`${sahN61.name} ${sahN61.note || ''}`)) {
+            return fail('sahara_berm_61');
+          }
+
+          const nakfa61 = resolveHB(mkHb('HIST_XX_ERITREA_NAKFA_SAHEL', 'Nakfa'), 61);
+          const etTig61 = resolveHistoricalTruth(mkSynthetic('ETTI', { CNTR_CODE: 'ET', REGION_KIND: 'ETHIOPIA_PROVINCE' }), 61);
+          const afPar61 = resolveHistoricalTruth(mkSynthetic('AF_PAR', { CNTR_CODE: 'AF', REGION_KIND: 'AFGHANISTAN_PROVINCE', name: 'Parwan' }), 61);
+          const inPun61 = resolveHistoricalTruth(mkSynthetic('IN_PUN', { CNTR_CODE: 'IN', REGION_KIND: 'BRITISH_RAJ_PROVINCE', name: 'Punjab' }), 61);
+          const inMp61 = resolveHistoricalTruth(mkSynthetic('IN_MP', { CNTR_CODE: 'IN', REGION_KIND: 'BRITISH_RAJ_PROVINCE', name: 'Madhya Pradesh' }), 61);
+          const gui61 = resolveHistoricalTruth(mkSynthetic('AOF_GN', { CNTR_CODE: 'GN', name: 'Guinea' }), 61);
+          const aoCnn61 = resolveHistoricalTruth(mkSynthetic('AOCNN', { CNTR_CODE: 'AO', REGION_KIND: 'ANGOLA_PROVINCE', name: 'Cunene' }), 61);
+          const saf61 = resolveHistoricalTruth(mkSynthetic('SAF', { CNTR_CODE: 'ZA', name: 'South Africa' }), 61);
+          const ast61 = resolveHistoricalTruth(mkSynthetic('AST', { CNTR_CODE: 'AU', name: 'Australia' }), 61);
+          if (nakfa61.o !== 'ERI_EPLF' || !/Mersa Teklai/i.test(`${nakfa61.name} ${nakfa61.note || ''}`)) return fail('eri_mersa_teklai_61');
+          if (etTig61.o !== 'ETH' || !/Carestia/i.test(`${etTig61.name} ${etTig61.note || ''}`)) return fail('eth_famine_61');
+          if (afPar61.o !== 'AFG' || !/Panjshir/i.test(`${afPar61.name} ${afPar61.note || ''}`) || resolveHistoricalFlag('AFG', 61)?.entity_id !== 'AFG_1980') {
+            return fail('afg_panjshir_61');
+          }
+          if (inPun61.o !== 'IND' || !/Blue Star/i.test(`${inPun61.name} ${inPun61.note || ''}`)) return fail('ind_blue_star_61');
+          if (inMp61.o !== 'IND' || !/Bhopal/i.test(`${inMp61.name} ${inMp61.note || ''}`)) return fail('ind_bhopal_61');
+          if (gui61.o !== 'GUI' || !/Conté/i.test(`${gui61.name} ${gui61.note || ''}`)) return fail('gui_conte_61');
+          if (aoCnn61.o !== 'AGO' || !/Lusaka/i.test(`${aoCnn61.name} ${aoCnn61.note || ''}`)) return fail('ago_lusaka_61');
+          if (saf61.o !== 'SAF' || !/P\.W\. Botha|Vaal/i.test(`${saf61.name} ${saf61.note || ''}`)) return fail('saf_botha_61');
+          if (ast61.o !== 'AST' || !/Cocos/i.test(`${ast61.name} ${ast61.note || ''}`)) return fail('ast_cocos_61');
+
+          // 6. Organizzazioni Internazionali 1984 (ONU 159 +BRN, ASEAN 6 +BRN, Commonwealth 48 +BRN, CEE Ancora 10 / Groenlandia in CEE, OUA +RASD/-MAR)
+          const hasOrgMember = (st: any, code: string) => (st?.activeMembers || []).some((m: any) => m?.code === code || m === code);
+          const onuOrg = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'onu');
+          const cwOrg = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'commonwealth');
+          const aseanOrg = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'asean');
+          const cecaOrg = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'ceca');
+          const ouaOrg = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'oua');
+          if (!onuOrg || !cwOrg || !aseanOrg || !cecaOrg || !ouaOrg) return fail('orgs_missing_61');
+          const onu61 = getOrgStateAtStep(onuOrg, 61);
+          const cw61 = getOrgStateAtStep(cwOrg, 61);
+          const asean61 = getOrgStateAtStep(aseanOrg, 61);
+          const ceca61 = getOrgStateAtStep(cecaOrg, 61);
+          const oua61 = getOrgStateAtStep(ouaOrg, 61);
+          if (!hasOrgMember(onu61, 'BRN') || !/159/.test(onu61.statusLabel)) return fail(`onu_61_brn_${onu61.statusLabel}`);
+          if (!hasOrgMember(cw61, 'BRN') || !/48/.test(cw61.statusLabel)) return fail(`cw_61_brn_${cw61.statusLabel}`);
+          if (!hasOrgMember(asean61, 'BRN') || !/6/.test(asean61.statusLabel)) return fail(`asean_61_brn_${asean61.statusLabel}`);
+          if (!/10/.test(ceca61.statusLabel) || hasOrgMember(ceca61, 'SPA') || hasOrgMember(ceca61, 'POR')) {
+            return fail(`ceca_61_anti1985_${ceca61.statusLabel}`);
+          }
+          if (!hasOrgMember(oua61, 'RASD') || hasOrgMember(oua61, 'MAR')) return fail('oua_61_rasd_mar');
+
+          const greenland61 = resolveHistoricalTruth(mkSynthetic('GL_GREENLAND', { CNTR_CODE: 'GL', name: 'Greenland' }), 61);
+          if (greenland61.o !== 'DEN' || !/Ancora Membro CEE|Ancora CEE|1° Feb 1985/i.test(`${greenland61.name} ${greenland61.note || ''}`)) {
+            return fail('greenland_61_still_cee');
+          }
+
+          // 7. Guardrail Negativi Anti-1985 (NO Gorbačëv, NO VCT_1985, NO pre-date / expired flag leaks)
+          if (resolveHistoricalFlag('VCT', 61)?.entity_id !== 'VCT_1979') return fail('anti85_vct_flag');
+          const mkGuardMeta = (entity_id: string, valid_from: string, valid_to = '9999-12-31'): any => ({
+            entity_id,
+            common_name: entity_id,
+            historical_name_at_date: entity_id,
+            query_date: valid_from,
+            flag_status: 'official',
+            flag_category: 'state_and_national',
+            validity_window: { valid_from, valid_to },
+            asset: { file_name: `${entity_id}.svg` },
+          });
+          if (validateFlagAgainstAnachronism(mkGuardMeta('VCT_1985', '1985-10-21'), '1984-12-31').isValid) return fail('guard_vct85_leak');
+          if (validateFlagAgainstAnachronism(mkGuardMeta('BRU_1959', '1959-09-29', '1983-12-31'), '1984-12-31').isValid) return fail('guard_bru59_expired');
+          if (validateFlagAgainstAnachronism(mkGuardMeta('ROK_1949', '1949-10-15', '1984-02-20'), '1984-12-31').isValid) return fail('guard_rok49_expired');
+          if (validateFlagAgainstAnachronism(mkGuardMeta('TRNC_1983', '1983-11-15', '1984-03-06'), '1984-12-31').isValid) return fail('guard_trnc83_expired');
+          if (validateFlagAgainstAnachronism(mkGuardMeta('HVO_1959', '1959-12-09', '1984-08-03'), '1984-12-31').isValid) return fail('guard_hvo59_expired');
+          if (validateFlagAgainstAnachronism(mkGuardMeta('EGY_1972', '1972-01-01', '1984-10-03'), '1984-12-31').isValid) return fail('guard_egy72_expired');
+
+          // 8. Sweep completo su tutte le province caricate allo Step 61 + Country Viz (SOV Černenko / no Gorbačëv)
+          if (loadedProvs && loadedProvs.length > 0) {
+            const pipe61 = processHistoricalCartographyPipeline(loadedProvs, [], [], true);
+            const checkedOwners = new Set<string>();
+            const checkedTargets = new Set<string>();
+            for (const f of loadedProvs) {
+              const fidUpper = String(f?.id || f?.properties?.id || '').toUpperCase();
+              const tr = resolveHistoricalTruth(f, 61);
+              if (!checkedOwners.has(tr.o)) {
+                checkedOwners.add(tr.o);
+                if (!resolveHistoricalFlag(tr.o, 61)) return fail(`sweep61_missing_flag_${tr.o}`);
+                const ownerProf = buildCountryProfile(tr.o, 61, pipe61.stats, loadedProvs);
+                if (!ownerProf || !ownerProf.officialName || ownerProf.officialName === '—') {
+                  return fail(`sweep61_broken_profile_${tr.o}`);
+                }
+              }
+              const co = getSecondaryCoFlag(tr.o, 61, {
+                fidUpper,
+                resNameLower: String(tr.name || f?.properties?.name || f?.properties?.NAME || '').toLowerCase(),
+              });
+              const tgt = co?.openTarget || co?.code;
+              if (tgt && !checkedTargets.has(tgt)) {
+                checkedTargets.add(tgt);
+                const prof = buildCountryProfile(tgt, 61, pipe61.stats, loadedProvs);
+                if (!prof || !prof.officialName || prof.officialName === '—') return fail(`sweep61_broken_target_${tgt}`);
+              }
+            }
+            const profSov61 = buildCountryProfile('SOV', 61, pipe61.stats, loadedProvs);
+            const profBrn61 = buildCountryProfile('BRN', 61, pipe61.stats, loadedProvs);
+            const profHvo61 = buildCountryProfile('HVO', 61, pipe61.stats, loadedProvs);
+            const profInd61 = buildCountryProfile('IND', 61, pipe61.stats, loadedProvs);
+            const profSud61 = buildCountryProfile('SUD', 61, pipe61.stats, loadedProvs);
+            const profUga61 = buildCountryProfile('UGA', 61, pipe61.stats, loadedProvs);
+            if (!(profSov61.meta.leader || '').includes('Černenko') || /Gorbačëv|Gorbachev/i.test(profSov61.meta.leader || '')) {
+              return fail(`sov61_leader_${profSov61.meta.leader}`);
+            }
+            if (profBrn61.meta.capital !== 'Bandar Seri Begawan') return fail(`brn61_capital_${profBrn61.meta.capital}`);
+            if (!/Burkina Faso/i.test(profHvo61.officialName)) return fail(`hvo61_name_${profHvo61.officialName}`);
+            if (!(profInd61.meta.leader || '').includes('Rajiv Gandhi')) return fail(`ind61_leader_${profInd61.meta.leader}`);
+            if (!(profSud61.meta.leader || '').includes('Nimeiry')) return fail(`sud61_leader_${profSud61.meta.leader}`);
+            if (!(profUga61.meta.leader || '').includes('Obote')) return fail(`uga61_leader_${profUga61.meta.leader}`);
+          }
+
+          return true;
+        },
+      },
 
     ];
 

@@ -588,12 +588,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 60,
-        toStep: 99,
+        toStep: 60,
         status: 'active',
         statusLabel: 'Attiva · 158 Stati (+Saint Kitts e Nevis `KNA` 23 Set 1983 · Ris. CdS 541 Anti-TRNC 18 Nov 1983)',
         phaseTitle: 'Ammissione +Saint Kitts e Nevis (`KNA`, 23 Set 1983 · 158 Membri) & Risoluzione CdS 541 su Cipro Nord (`TRNC`)',
         summary:
           "Il 23 settembre 1983 entra alle Nazioni Unite la Federazione di Saint Kitts e Nevis (`KNA`, 158° Stato membro; il Brunei entrerà solo nel 1984). Il 18 novembre 1983 il Consiglio di Sicurezza approva la Risoluzione 541 che dichiara giuridicamente nulla la proclamazione unilaterale della Repubblica Turca di Cipro del Nord (`TRNC`, 15 nov 1983), invitando tutti gli Stati a non riconoscerla.",
+      },
+      {
+        fromStep: 61,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 159 Stati (+Negara Brunei Darussalam `BRN` 21 Set 1984 · Ris. 550 & 554)',
+        phaseTitle: 'Ammissione +Negara Brunei Darussalam (`BRN`, 21 Set 1984 · 159 Membri) · Risoluzioni CdS 550 (TRNC) & 554 (Sudafrica)',
+        summary:
+          "Il 21 settembre 1984 entra alle Nazioni Unite il Negara Brunei Darussalam (`BRN`, 159° Stato membro dopo l'indipendenza del 1° gennaio). Il Consiglio di Sicurezza condanna gli scambi di ambasciatori Turchia–TRNC (Ris. 550, 11 mag) e dichiara nulla la Costituzione tricamerale dell'apartheid in Sudafrica (Ris. 554, 17 ago), mentre l'ONU supervisiona il referendum delle Isole Cocos/Keeling verso l'Australia (6 apr).",
       },
     ],
     milestones: [
@@ -623,6 +632,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 58, dateLabel: '19 Giu, Set–Nov & 17 Dic 1981', title: 'Ammissioni +VUT, +BLZ & +ATG (157 Membri) · Ris. 487 & 497', detail: 'Entrano Vanuatu (15 set), Belize (25 set) e Antigua e Barbuda (11 nov); Ris. CdS 487 condanna il raid su Osirak e Ris. 497 dichiara nulla la Legge sul Golan.' },
       { step: 59, dateLabel: '3 Apr, 5–6 Giu & 22 Giu 1982', title: 'Ris. CdS 502 (Falkland), 508/509 (Libano) & Seggio CGDK (`CAM_DK`)', detail: 'Nessuna nuova ammissione nel 1982 (157 Stati); il CdS chiede il ritiro dalle Falkland e dal Libano mentre l’AG mantiene il seggio cambogiano al CGDK.' },
       { step: 60, dateLabel: '23 Set & 18 Nov 1983', title: 'Ammissione +Saint Kitts e Nevis (`KNA` · 158) & Ris. CdS 541 (TRNC)', detail: 'Saint Kitts e Nevis 158° Stato ONU; la Risoluzione CdS 541 dichiara giuridicamente nulla la proclamazione unilaterale della TRNC a Cipro Nord.' },
+      { step: 61, dateLabel: '11 Mag, 17 Ago & 21 Set 1984', title: 'Ammissione +Brunei (`BRN` · 159) · Ris. CdS 550 (TRNC) & 554 (Sudafrica)', detail: 'Il Brunei entra come 159° Stato ONU il 21 settembre; il CdS ribadisce la nullità della TRNC (Ris. 550) e condanna la Costituzione tricamerale sudafricana (Ris. 554).' },
     ],
     members: [
       { code: 'USA', role: 'P5 · Veto', joinStep: 10 },
@@ -777,6 +787,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'BLZ', label: 'Belize (25 Set 1981)', role: 'Membro', joinStep: 58 },
       { code: 'ATG', label: 'Antigua e Barbuda (11 Nov 1981)', role: 'Membro', joinStep: 58 },
       { code: 'KNA', label: 'Saint Kitts e Nevis (23 Set 1983 · 158°)', role: 'Membro', joinStep: 60 },
+      { code: 'BRN', label: 'Negara Brunei Darussalam (21 Set 1984 · 159°)', role: 'Membro', joinStep: 61 },
     ],
   },
 
@@ -970,12 +981,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 59,
-        toStep: 99,
+        toStep: 60,
         status: 'active',
         statusLabel: 'Attiva · CEE a 10 Stati Membri (Referendum Groenlandia 23 Feb 1982 · Ancora Membro fino Feb 1985)',
         phaseTitle: 'L’Europa dei Dieci (10 Membri CEE) · Referendum Consultivo in Groenlandia (23 Feb 1982)',
         summary:
-          'Al 31 dicembre 1982 le Comunità Europee restano a 10 Stati membri sotto la Commissione Thorn. Il 23 febbraio 1982 l’elettorato della Groenlandia (`DEN`) vota al 53% per uscire dalla CEE, ma il recesso effettivo tramite Trattato sulla Groenlandia entrerà in vigore solo il 1° febbraio 1985: al 1982 la Groenlandia rimane ancora parte integrante della CEE.',
+          'Al 31 dicembre 1982–1983 le Comunità Europee restano a 10 Stati membri sotto la Commissione Thorn. Il 23 febbraio 1982 l’elettorato della Groenlandia (`DEN`) vota al 53% per uscire dalla CEE, ma il recesso effettivo tramite Trattato sulla Groenlandia entrerà in vigore solo il 1° febbraio 1985.',
+      },
+      {
+        fromStep: 61,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · CEE Ancora a 10 Stati Membri (Groenlandia Inclusa fino 1° Feb 1985 · Pre-Spagna/Portogallo 1986)',
+        phaseTitle: 'L’Europa dei Dieci al 31 Dic 1984 (10 Membri CEE · Trattato Groenlandia Effettivo 1° Feb 1985)',
+        summary:
+          'Al 31 dicembre 1984 le Comunità Europee contano ancora esattamente 10 Stati membri (`BEL`, `FRA`, `BRD`, `ITA`, `LUX`, `HOL`, `UK`, `IRE`, `DEN`, `GRE`) sotto la Commissione Thorn uscente: il Trattato sulla Groenlandia firmato il 13 marzo 1984 entrerà in vigore solo il 1° febbraio 1985 (mantenendo la Groenlandia nella CEE a fine 1984), mentre Spagna e Portogallo aderiranno nel gennaio 1986.',
       },
     ],
     milestones: [
@@ -994,6 +1014,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 57, dateLabel: '31 Dic 1980', title: 'CEE Ancora a 9 Membri (Vigilia Ingresso Grecia)', detail: 'Alla fine del 1980 i membri CEE restano 9 (nessuna adesione di `GRE`, che scatterà solo il 1° gennaio 1981).' },
       { step: 58, dateLabel: '1° Gen 1981', title: 'Secondo Allargamento: Ingresso della Grecia (`GRE`, 10° Membro)', detail: 'La Repubblica Ellenica aderisce ufficialmente a CEE, CECA ed Euratom portando le Comunità Europee da 9 a 10 Stati membri.' },
       { step: 59, dateLabel: '23 Feb 1982', title: 'Referendum in Groenlandia sull’Uscita dalla CEE (53% Leave)', detail: 'Voto positivo all’uscita dalla CEE in Groenlandia, ma il territorio resta nella Comunità fino al 1° febbraio 1985 (10 Stati membri al dic 1982).' },
+      { step: 61, dateLabel: '13 Mar – 31 Dic 1984', title: 'Firma Trattato Groenlandia (Effettivo 1° Feb 1985) · CEE a 10', detail: 'Firmato a Bruxelles il recesso della Groenlandia per il 1° febbraio 1985; al 31 dicembre 1984 la CEE resta a 10 membri.' },
     ],
     members: [
       { code: 'FRA', role: 'Fondatore', joinStep: 25 },
@@ -2569,12 +2590,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 60,
-        toStep: 99,
+        toStep: 60,
         status: 'active',
         statusLabel: 'Attiva · +Saint Kitts e Nevis (`KNA` 19 Set 1983) · 47 Membri · CHOGM Nuova Delhi',
         phaseTitle: 'Espansione 1983 (+Saint Kitts e Nevis `KNA`, 19 Set · 47 Membri) · CHOGM Nuova Delhi (Nov 1983)',
         summary:
           'Il 19 settembre 1983 la Federazione di Saint Kitts e Nevis (`KNA`) entra nel Commonwealth come Reame indipendente portando i membri a 47; al Vertice CHOGM di Nuova Delhi (23–29 nov 1983) i Paesi membri discutono la crisi di Grenada e condannano la proclamazione della TRNC a Cipro Nord.',
+      },
+      {
+        fromStep: 61,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · +Negara Brunei Darussalam (`BRN` 1° Gen 1984) · 48 Membri',
+        phaseTitle: 'Espansione 1984 (+Brunei `BRN`, 1° Gen · 48 Membri Sovrani)',
+        summary:
+          'Alla mezzanotte del 1° gennaio 1984 il Negara Brunei Darussalam (`BRN`) cessa lo status di protettorato britannico ed entra nel Commonwealth come 48° Stato membro sovrano guidato dal Sultano Hassanal Bolkiah.',
       },
     ],
     milestones: [
@@ -2594,6 +2624,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 57, dateLabel: '18 Apr & 30 Lug 1980', title: 'Adesioni +Zimbabwe (`ZWE`) & +Vanuatu (`VUT`) · 44 Membri', detail: 'Entrano nel Commonwealth i due nuovi Stati indipendenti del 1980: Zimbabwe e Vanuatu (Belize e Antigua aderiranno nel 1981).' },
       { step: 58, dateLabel: '21 Set & 1° Nov 1981', title: 'Adesioni +Belize (`BLZ`) & +Antigua e Barbuda (`ATG`) · 46 Membri', detail: 'Entrano nel Commonwealth i due nuovi Reami indipendenti del 1981 dopo il Vertice CHOGM di Melbourne.' },
       { step: 60, dateLabel: '19 Set & 23–29 Nov 1983', title: 'Adesione +Saint Kitts e Nevis (`KNA` · 47) & Vertice CHOGM Nuova Delhi', detail: 'Saint Kitts e Nevis entra nel Commonwealth il 19 settembre; il Vertice CHOGM di Nuova Delhi affronta Grenada e condanna la TRNC.' },
+      { step: 61, dateLabel: '1° Gen 1984', title: 'Adesione +Negara Brunei Darussalam (`BRN` · 48 Membri)', detail: 'Il Brunei raggiunge la piena sovranità e aderisce come 48° membro del Commonwealth.' },
     ],
     members: [
       { code: 'UK', role: 'Fondatore', joinStep: 0 },
@@ -2647,6 +2678,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'BLZ', label: 'Belize (21 Set 1981)', role: 'Membro', joinStep: 58 },
       { code: 'ATG', label: 'Antigua e Barbuda (1° Nov 1981)', role: 'Membro', joinStep: 58 },
       { code: 'KNA', label: 'Saint Kitts e Nevis (19 Set 1983)', role: 'Membro', joinStep: 60 },
+      { code: 'BRN', label: 'Negara Brunei Darussalam (1° Gen 1984)', role: 'Membro', joinStep: 61 },
     ],
   },
 
@@ -3353,12 +3385,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 57,
-        toStep: 99,
+        toStep: 60,
         status: 'active',
         statusLabel: 'Attiva · 50 Stati (+Zimbabwe ZWE 18 Apr 1980 · Piano d’Azione di Lagos · Crisi Ciad)',
         phaseTitle: 'Adesione Zimbabwe (`ZWE` · 50° Membro OUA), Vertice di Lagos & Occupazione Libica in Ciad (1980)',
         summary:
           "Con l'indipendenza del 18 aprile 1980 la Repubblica dello Zimbabwe (`ZWE`) diviene il 50° Stato membro dell'OUA. Nel corso del 1980 l'OUA adotta il Piano d'Azione di Lagos per l'integrazione economica (apr), affronta la crisi sahrawi al Vertice di Freetown (lug) e condanna o media invano l'intervento militare della Libia a N'Djamena (`AEF_TD`, dic 1980).",
+      },
+      {
+        fromStep: 61,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 50 Stati (Ingresso RASD & Ritiro del Marocco MAR · 12 Nov 1984 · Alto Volta -> Burkina Faso)',
+        phaseTitle: 'XX Vertice di Addis Abeba (12 Nov 1984): Seggio alla `RASD` & Ritiro del Marocco (`MAR`) · Burkina Faso',
+        summary:
+          "Al XX Vertice OUA di Addis Abeba (12 novembre 1984) la Repubblica Araba Sahrawi Democratica (`RASD`) viene insediata ufficialmente provocando il ritiro del Marocco (`MAR`) dall'Organizzazione. L'Alto Volta assume la nuova denominazione Burkina Faso (4 ago 1984 · Thomas Sankara).",
       },
     ],
     milestones: [
@@ -3372,6 +3413,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 53, dateLabel: '11 Feb & 29 Giu 1976', title: 'Ingresso Angola (`AGO` · 47°) & Seychelles (`SYC` · 48° Membri OUA)', detail: 'L’OUA ammette la Repubblica Popolare d’Angola a febbraio e la Repubblica delle Seychelles a giugno; Vertice di Port Louis (lug 1976) su Soweto e Sahara Occidentale.' },
       { step: 54, dateLabel: '27 Giu – 5 Lug 1977', title: 'Ingresso Gibuti (`DJI` · 49° Membro OUA) & XIV Vertice di Libreville', detail: "Ammessa la neo-indipendente Repubblica di Gibuti (49° membro); l'OUA riafferma i confini del 1964 durante la crisi dell'Ogaden e dello Shaba I." },
       { step: 57, dateLabel: '18 Apr – Dic 1980', title: 'Ingresso Zimbabwe (`ZWE` · 50° Membro) · Piano di Lagos & Crisi Ciad', detail: 'Lo Zimbabwe diventa il 50° Stato membro OUA; vertice economico straordinario di Lagos e spaccatura sull\'intervento libico a N\'Djamena.' },
+      { step: 61, dateLabel: '4 Ago & 12 Nov 1984', title: 'Burkina Faso (`HVO`) · Seggio `RASD` & Ritiro del Marocco (`MAR`)', detail: 'L\'Alto Volta diviene Burkina Faso (4 ago); al XX Vertice OUA di Addis Abeba la RASD prende seggio e il Marocco si ritira dall\'OUA (12 nov).' },
     ],
     members: [
       { code: 'DZA', role: 'Fondatore', joinStep: 40 },
@@ -3393,7 +3435,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'MDG', role: 'Fondatore', joinStep: 40 },
       { code: 'MLI', role: 'Fondatore', joinStep: 40 },
       { code: 'MRT', role: 'Fondatore', joinStep: 40 },
-      { code: 'MAR', role: 'Fondatore', joinStep: 40 },
+      { code: 'MAR', role: 'Fondatore', joinStep: 40, leaveStep: 61, exitType: 'Uscito', exitReason: "Ritiro del Marocco dall'OUA (12 Novembre 1984) per protesta contro l'ammissione formale della RASD al XX Vertice di Addis Abeba" },
       { code: 'NER', role: 'Fondatore', joinStep: 40 },
       { code: 'NGA', role: 'Fondatore', joinStep: 40 },
       { code: 'RWA', role: 'Fondatore', joinStep: 40 },
@@ -3428,6 +3470,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'SYC', label: 'Repubblica delle Seychelles (29 Giu 1976)', role: 'Membro', joinStep: 53 },
       { code: 'DJI', label: 'Repubblica di Gibuti (27 Giu 1977)', role: 'Membro', joinStep: 54 },
       { code: 'ZWE', label: 'Repubblica dello Zimbabwe (18 Apr 1980)', role: 'Membro', joinStep: 57 },
+      { code: 'RASD', label: 'Repubblica Araba Sahrawi Democratica (12 Nov 1984)', role: 'Membro', joinStep: 61 },
     ],
   },
 
@@ -3474,17 +3517,27 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 53,
-        toStep: 99,
+        toStep: 60,
         status: 'active',
         statusLabel: 'Attiva · 5 Stati · Primo Vertice di Bali (23–24 Feb 1976 · Trattato TAC & Segretariato a Giacarta)',
         phaseTitle: 'Primo Vertice di Bali (23–24 Feb 1976) — Trattato di Amicizia e Cooperazione (TAC) & Segretariato Permanente',
         summary:
           'Al primo Vertice dei Capi di Stato e di Governo ASEAN a Denpasar (Bali, 23–24 febbraio 1976), i cinque membri (`IDN`, `MAL`, `PHL`, `SGP`, `SIA`) firmano la Dichiarazione di Concordia ASEAN e il Trattato di Amicizia e Cooperazione nel Sud-Est Asiatico (TAC), istituendo il Segretariato Permanente a Giacarta nel nuovo contesto della riunificazione vietnamita e del golpe thailandese d’ottobre.',
       },
+      {
+        fromStep: 61,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 6 Membri (+Negara Brunei Darussalam `BRN` · 7 Gen 1984)',
+        phaseTitle: 'Primo Allargamento ASEAN (7 Gen 1984): Ingresso del Brunei (`BRN` · 6 Membri)',
+        summary:
+          "Il 7 gennaio 1984, sei giorni dopo l'indipendenza dal Regno Unito, il Negara Brunei Darussalam (`BRN`) aderisce all'ASEAN divenendone il 6° Stato membro accanto ai cinque fondatori (`IDN`, `MAL`, `PHL`, `SGP`, `SIA`).",
+      },
     ],
     milestones: [
       { step: 44, dateLabel: '8 Ago 1967', title: 'Firma della Dichiarazione di Bangkok', detail: 'I cinque ministri degli Esteri fondano l’ASEAN a Bangkok come organizzazione di cooperazione del Sud-Est asiatico.' },
       { step: 53, dateLabel: '23–24 Feb 1976', title: 'Vertice di Bali · Trattato TAC & Segretariato Permanente', detail: 'Primo vertice dei leader ASEAN a Bali: firmato il Trattato di Amicizia e Cooperazione (TAC) e istituito il Segretariato Permanente a Giacarta.' },
+      { step: 61, dateLabel: '7 Gen 1984', title: 'Ingresso del Brunei (`BRN` · 6° Membro ASEAN)', detail: "Primo allargamento dalla fondazione del 1967: il Brunei entra nell'ASEAN sei giorni dopo l'indipendenza." },
     ],
     members: [
       { code: 'IDN', label: 'Indonesia (Nuovo Ordine Suharto)', role: 'Fondatore', joinStep: 44 },
@@ -3492,6 +3545,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'PHL', label: 'Filippine', role: 'Fondatore', joinStep: 44 },
       { code: 'SGP', label: 'Singapore', role: 'Fondatore', joinStep: 44 },
       { code: 'SIA', label: 'Thailandia', role: 'Fondatore', joinStep: 44 },
+      { code: 'BRN', label: 'Negara Brunei Darussalam (7 Gen 1984)', role: 'Membro', joinStep: 61 },
     ],
   },
 

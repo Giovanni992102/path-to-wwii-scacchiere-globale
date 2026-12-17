@@ -2088,6 +2088,15 @@ export function resolveBuieZoneB(s: number): ResolvedTerritory {
 }
 
 export function resolveGreenland(s: number, rawName?: string): ResolvedTerritory {
+  if (s >= 61) {
+    return makeResult(
+      'DEN',
+      'Grønland / Kalaallit Nunaat (Autogoverno Danimarca · Trattato Uscita CEE 13 Mar · Ancora Membro CEE fino 1° Feb 1985)',
+      "13 Marzo – 31 Dicembre 1984 (Groenlandia — Regno di Danimarca): il 13 marzo 1984 viene firmato il Trattato sulla Groenlandia che sancisce l'uscita dalla Comunità Economica Europea (CEE) con decorrenza effettiva solo dal 1° febbraio 1985; al 31 dicembre 1984 la Groenlandia appartiene ancora alla CEE (10 membri).",
+      'Alleati',
+      'Kalaallit Nunaat (Home Rule / Kongeriget Danmark · Ancora CEE al 31 Dic 1984 · Recesso 1° Feb 1985)'
+    );
+  }
   if (s >= 59) {
     return makeResult(
       'DEN',
@@ -2797,6 +2806,15 @@ export function resolveChinaProvince(
             'Repubblica Popolare Cinese — Regione Autonoma Uyghura dello Xinjiang (Dic 1958)'
           );
         case 'CHN_HONGKONG':
+          if (s >= 61) {
+            return makeResult(
+              'UK',
+              'Hong Kong (Colonia Britannica · Dichiarazione Congiunta Sino-Britannica 19 Dic 1984)',
+              '19 Dicembre – 31 Dicembre 1984 (Hong Kong — Regno Unito / Cina): il 19 dicembre 1984 Margaret Thatcher e Zhao Ziyang firmano a Pechino la Dichiarazione Congiunta Sino-Britannica che fissa al 1° luglio 1997 il trasferimento di sovranità alla RPC ("Un Paese, due sistemi"); al 31 dicembre 1984 Hong Kong resta interamente sotto sovranità britannica.',
+              'Alleati',
+              'British Dependent Territory of Hong Kong (Dichiarazione Congiunta 19 Dic 1984 · Transfer 1997)'
+            );
+          }
           return makeResult('UK', 'Crown Colony of Hong Kong', '31 Dicembre 1958: Colonia della Corona Britannica (Governatore Sir Robert Black dal gen 1958).', 'Alleati', 'British Empire — Hong Kong');
         case 'CHN_MACAU':
           return makeResult('POR', 'Macau Português (Província Ultramarina)', "31 Dicembre 1958: Provincia d'oltremare portoghese sulla costa del Guangdong.", 'Neutrale', 'República Portuguesa — Macau');
@@ -7417,6 +7435,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     nrm_hb.includes('sao tome') ||
     nrm_hb.includes('sao tome and principe')
   ) {
+    if (s >= 61 && nrm_hb.includes('mozambique')) {
+      return makeResult(
+        'MOZ',
+        'Repubblica Popolare del Mozambico (Patto di Nkomati 16 Mar 1984 & Guerriglia RENAMO · MOZ_1983)',
+        "16 Marzo – 31 Dicembre 1984 (Repubblica Popolare del Mozambico — Patto di Nkomati): il 16 marzo 1984 Samora Machel e P.W. Botha firmano l'accordo di non aggressione di Nkomati; ciò nonostante la guerra civile contro i ribelli della RENAMO prosegue nelle aree rurali (bandiera MOZ_1983).",
+        'Comintern',
+        'República Popular de Moçambique — Pres. Samora Machel (Patto di Nkomati 16 Mar 1984 · RENAMO)'
+      );
+    }
     if (s >= 60 && nrm_hb.includes('mozambique')) {
       return makeResult(
         'MOZ',
@@ -10216,6 +10243,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
             : 'British Western Pacific High Commission — Gilbert & Ellice Islands Colony'
         );
       }
+      if (s >= 61 && (nid === 'HIST_XX_BRUNEI' || nrm_hb.includes('brunei'))) {
+        return makeResult(
+          'BRN',
+          'Negara Brunei Darussalam (Indipendenza Sovrana — 1° Gennaio 1984 · Sultano Hassanal Bolkiah · BRN_1984)',
+          "1° Gennaio – 31 Dicembre 1984 (Negara Brunei Darussalam — Piena Indipendenza): alla mezzanotte del 1° gennaio 1984 cessa il trattato di protettorato britannico e nasce lo Stato sovrano del Brunei sotto il Sultano Hassanal Bolkiah con capitale Bandar Seri Begawan (6° membro ASEAN dal 7 gen, 48° del Commonwealth, 159° Stato ONU dal 21 set · bandiera sovrana BRN_1984).",
+          'Neutrale',
+          'Negara Brunei Darussalam — Sultano Hassanal Bolkiah (Bandar Seri Begawan · Indipendenza 1° Gen 1984 · BRN_1984)'
+        );
+      }
       if (s >= 39 && nrm_hb.includes('brunei')) {
         return makeResult(
           'UK',
@@ -11874,6 +11910,59 @@ export function resolveLevantMandateProvince(ft: any, s: number): ResolvedTerrit
   if (s >= 35) {
     const rawTitle = props.HISTORICAL_NAME || props.NAME || props.name || (isLeb ? 'Beirut' : 'Damasco');
     if (isLeb) {
+      if (s >= 61) {
+        const isBeirut = pOrig === 'LBBA' || pNid === 'LBBA' || pName.includes('beirut') || pName.includes('beyrouth');
+        if (isBeirut) {
+          return makeResult(
+            'LEB',
+            'Beirut — Repubblica Libanese (Crollo Beirut Ovest 6 Feb · Ripristino Linea Verde · Evacuazione MNF & Abrogazione 5 Mar)',
+            "6 Febbraio / 5 Marzo – 31 Dicembre 1984 (Beirut — Crollo Esercito Libanese & Ritiro MNF): il 6 febbraio 1984 le milizie sciite Amal (Nabih Berri) e druse PSP (Walid Jumblatt) conquistano Beirut Ovest spaccando nuovamente la capitale lungo la Linea Verde; la Forza Multinazionale MNF (USA, Francia, Italia, UK) completa l'evacuazione tra febbraio e marzo, e il 5 marzo il Pres. Amine Gemayel abroga formalmente l'Accordo del 17 Maggio 1983 con Israele.",
+            'Neutrale',
+            'Repubblica Libanese — Pres. Amine Gemayel / PM Rashid Karame (Beirut Divisa · MNF Ritirata Feb–Mar 1984)'
+          );
+        }
+        const isMountLeb = pOrig === 'LBJL' || pNid === 'LBJL' || pName.includes('monte libano') || pName.includes('mont-liban') || pName.includes('shouf') || pName.includes('chouf');
+        if (isMountLeb) {
+          return makeResult(
+            'LEB',
+            `${rawTitle} — Settore Settentrionale Cristiano Forze Libanesi / Gemayel vs Shouf PSP/Siria (1984)`,
+            `31 Dicembre 1984 (${rawTitle} — Monte Libano & Shouf): dopo il collasso di Beirut Ovest (6 feb) e la caduta di Souk el-Gharb sotto pressione costante, il settore cristiano settentrionale (Metn, Keserwan, Biblo) resta alle Forze Libanesi e al governo di Beirut mentre lo Shouf e l'Aley sono tenuti dai drusi del PSP (Walid Jumblatt) con appoggio della Siria.`,
+            'Neutrale',
+            `Repubblica Libanese / Conteso PSP (SYR) nello Shouf (Abrogazione 5 Mar · Dic 1984 · ${rawTitle})`
+          );
+        }
+        const isSouthAwali =
+          pOrig === 'LBJA' ||
+          pNid === 'LBJA' ||
+          pOrig === 'LBNA' ||
+          pNid === 'LBNA' ||
+          pName.includes('meridionale') ||
+          pName.includes('liban-sud') ||
+          pName.includes('sidone') ||
+          pName.includes('tiro') ||
+          pName.includes('nabatieh');
+        if (isSouthAwali) {
+          return makeResult(
+            'ISR',
+            `${rawTitle} — Occupazione IDF & SLA a Sud del Fiume Awali / Sidone (Pre-Ritiro 1985 · Dic 1984)`,
+            `5 Marzo – 31 Dicembre 1984 (${rawTitle} — Linea del Fiume Awali): nonostante l'abrogazione dell'Accordo del 17 Maggio da parte di Beirut (5 marzo 1984), al 31 dicembre 1984 l'esercito di Israele e l'SLA (guidata dal gen. Antoine Lahad dopo la morte di Saad Haddad nel gen 1984) presidiano ancora Sidone, Tiro e tutto il Libano Meridionale fino al fiume Awali fronteggiando la crescente guerriglia di Amal e di Hezbollah (il ritiro verso la Fascia di Sicurezza avverrà solo tra feb e giu 1985).`,
+            'Alleati',
+            `Stato d'Israele (IDF & SLA Antoine Lahad — Linea Fiume Awali / Sidone Pre-1985 · ${rawTitle})`
+          );
+        }
+        const isBeqaa = pOrig === 'LBBI' || pNid === 'LBBI' || pName.includes('beqaa') || pName.includes('zahl');
+        return makeResult(
+          'SYR',
+          isBeqaa
+            ? `${rawTitle} — Saldo Presidio Siriano nella Beqaa Centro-Settentrionale (Post-Abrogazione 5 Mar 1984)`
+            : `${rawTitle} — Controllo Militare Siriano (Tripoli / Akkar / Alta Beqaa · Dic 1984)`,
+          isBeqaa
+            ? `31 Dicembre 1984 (${rawTitle} — Valle della Beqaa): consolidata la supremazia diplomatica della Siria dopo l'abrogazione dell'accordo israelo-libanese (5 mar), Damasco controlla la Beqaa centro-settentrionale (Baalbek, Chtaura, Zahlé) sostenendo Amal e l'emergente Hezbollah contro l'occupazione israeliana a sud del lago Qaraoun.`
+            : `31 Dicembre 1984 (${rawTitle} — Libano Settentrionale & Alta Beqaa): saldo presidio militare e politico della Siria dopo l'espulsione dei lealisti dell'OLP da Tripoli e la ritirata della MNF da Beirut.`,
+          'Neutrale',
+          `Repubblica Araba Siriana (Supremazia Libano 1984 · Tripoli / Beqaa · ${rawTitle})`
+        );
+      }
       if (s >= 60) {
         const isBeirut = pOrig === 'LBBA' || pNid === 'LBBA' || pName.includes('beirut') || pName.includes('beyrouth');
         if (isBeirut) {
@@ -14490,6 +14579,52 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         .replace(/della Capitale Reale del Cairo/i, 'del Cairo')
         .replace(/\/\s*Base Navale della Royal Navy/i, '')
         .replace(/\s*\((?:Zona|Comando)\s+Militare\s+Britannic[ao]\s+del\s+Canale\)/i, ' (Sponda Ovest Canale di Suez)');
+    if (s >= 61) {
+      const isMatrouh = cleanId === 'EGMT' || (egMeta?.nameLatn || rawName).toLowerCase().includes('matruh');
+      if (isSinaiEast) {
+        const isSouthEast = cleanId === 'EGJS_EAST';
+        return makeResult(
+          'EGY',
+          isSouthEast
+            ? `${egDisplayBase} — Sovranità Egitto (Aquila di Saladino EGY_1984 · Enclave Taba Contesa ISR)`
+            : `${egDisplayBase} — Sovranità Egitto (MFO · Aquila di Saladino EGY_1984)`,
+          isSouthEast
+            ? `${egDisplayBase} · 4 Ottobre – 31 Dicembre 1984 (Sinai Sud-Orientale — Egitto / MFO): territorio sotto piena sovranità egiziana con la nuova bandiera recante l'Aquila di Saladino dorata (EGY_1984, 4 ott 1984); la sola micro-enclave di ~1 km² a Taba presso Eilat resta contesa sotto controllo israeliano fino al 1989.`
+            : `${egDisplayBase} · 4 Ottobre – 31 Dicembre 1984 (Sinai Nord-Orientale — Egitto / MFO): territorio pienamente reintegrato nell'Egitto sotto monitoraggio MFO con la nuova bandiera nazionale EGY_1984 (4 ottobre 1984).`,
+          'Alleati',
+          isSouthEast
+            ? `Repubblica Araba d'Egitto — Pres. Hosni Mubarak (Bandiera EGY_1984 · Taba 1 km² Contesa ISR)`
+            : `Repubblica Araba d'Egitto — Pres. Hosni Mubarak (Bandiera EGY_1984 · MFO)`
+        );
+      }
+      if (isSinai || isWestOil) {
+        return makeResult(
+          'EGY',
+          `${egDisplayBase || rawName} — Sinai Egitto (Nuova Bandiera EGY_1984 · 4 Ott 1984)`,
+          `${egDisplayBase || rawName} · 4 Ottobre – 31 Dicembre 1984 (Penisola del Sinai — Egitto): il Presidente Hosni Mubarak amministra la penisola (eccetto l'enclave di Taba) con monitoraggio MFO e adotta il 4 ottobre la nuova bandiera con l'Aquila di Saladino dorata (EGY_1984).`,
+          'Alleati',
+          `Repubblica Araba d'Egitto — Pres. Hosni Mubarak (Sinai · Aquila di Saladino EGY_1984)`
+        );
+      }
+      if (isMatrouh) {
+        return makeResult(
+          'EGY',
+          `${egDisplayBase || rawName} (Repubblica Araba d'Egitto · Bandiera EGY_1984 · Pres. Hosni Mubarak)`,
+          "4 Ottobre – 31 Dicembre 1984 (Matrouh — Egitto): provincia occidentale sotto Hosni Mubarak; il 4 ottobre 1984 l'Egitto sostituisce il Falco FAR con l'Aquila di Saladino (EGY_1984).",
+          'Alleati',
+          `Repubblica Araba d'Egitto — Matrouh (Pres. Hosni Mubarak · Bandiera EGY_1984)`
+        );
+      }
+      return makeResult(
+        'EGY',
+        egDisplayBase
+          ? `${egDisplayBase} (Egitto — Aquila di Saladino EGY_1984 · 4 Ott 1984 · Pres. Hosni Mubarak)`
+          : `${egTop.name || rawName} (Egitto · EGY_1984 · Pres. Hosni Mubarak)`,
+        `${egMeta?.nameLatn || rawName} · 4 Ottobre – 31 Dicembre 1984 (Repubblica Araba d'Egitto): sotto il Presidente Hosni Mubarak l'Egitto sostituisce il Falco di Quraysh (EGY_1972) adottando il 4 ottobre 1984 il tricolore con l'Aquila di Saladino dorata (EGY_1984).`,
+        'Alleati',
+        `Repubblica Araba d'Egitto — Pres. Hosni Mubarak (Bandiera EGY_1984 dal 4 Ott 1984)`
+      );
+    }
     if (s >= 59) {
       const isMatrouh = cleanId === 'EGMT' || (egMeta?.nameLatn || rawName).toLowerCase().includes('matruh');
       if (isSinaiEast) {
@@ -21887,6 +22022,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     }
     case 'AST':
     case 'AU':
+      if (s >= 61) {
+        return makeResult(
+          'AST',
+          `${getTop('AST').name || "Commonwealth d'Australia"} (PM Bob Hawke · Referendum Isole Cocos/Keeling 6 Apr 1984)`,
+          "6 Aprile – 31 Dicembre 1984 (Commonwealth d'Australia — PM Bob Hawke): con un referendum supervisionato dall'ONU il 6 aprile 1984, la popolazione delle Isole Cocos (Keeling) nell'Oceano Indiano vota per la piena integrazione amministrativa nell'Australia.",
+          'Alleati',
+          "Commonwealth of Australia — PM Bob Hawke (Integrazione Isole Cocos/Keeling 6 Apr 1984)"
+        );
+      }
       return makeResult('AST', getTop('AST').name, 'Commonwealth d\'Australia');
     case 'WS':
     case 'WSM':
@@ -21945,6 +22089,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       );
     case 'SAF':
     case 'ZA':
+      if (s >= 61) {
+        return makeResult(
+          'SAF',
+          'Repubblica del Sudafrica (Costituzione Tricamerale Set · Pres. P.W. Botha 14 Set · Rivolte Vaal Triangle)',
+          "14 Settembre – 31 Dicembre 1984 (Repubblica del Sudafrica — Apartheid): entra in vigore la Costituzione tricamerale segregata che esclude la maggioranza nera e abolisce la carica di Primo Ministro; P.W. Botha giura il 14 settembre come Presidente dello Stato con pieni poteri esecutivi mentre nelle township del Triangolo del Vaal (Gauteng) esplodono vaste proteste anti-apartheid (Ris. CdS ONU 554; Accordi di Lusaka e Nkomati).",
+          'Alleati',
+          'Republic of South Africa — State Pres. P.W. Botha (Costituzione Tricamerale Set 1984 · Vaal Triangle)'
+        );
+      }
       if (s >= 60) {
         return makeResult(
           'SAF',
@@ -22136,6 +22289,41 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'IRQ':
     case '368':
     case 'XIQ':
+    if (s >= 61) {
+        const irqIdUpper61 = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
+        if (irqIdUpper61 === 'IQAR') {
+          return makeResult(
+            'IRQ',
+            `${rawName || 'Arbil / Erbil'} — Saliente Montano Orientale di Haj Omran (Fronte Iran–Iraq 1984)`,
+            "31 Dicembre 1984 (Arbil / Haj Omran — Guerra Iran–Iraq): il limitato saliente montano frontaliero attorno ad Haj Omran resta presidiato dalle forze dell'Iran mentre il governatorato di Erbil è saldamente controllato dall'Iraq.",
+            'Neutrale',
+            "Repubblica dell'Iraq — Erbil / Fronte di Haj Omran (Saliente Orientale Iraniano 1984)"
+          );
+        }
+        if (irqIdUpper61 === 'IQSU') {
+          return makeResult(
+            'IRQ',
+            `${rawName || 'Sulaymaniyah'} — Settore Frontiera Panjwin & Guerra Chimica (Guerra Iran–Iraq 1984)`,
+            "31 Dicembre 1984 (Sulaymaniyah / Valle di Panjwin — Guerra Iran–Iraq): proseguono i combattimenti di posizione lungo la valle frontaliera di Panjwin nello Sulaymaniyah orientale con ampio impiego di agenti chimici da parte dell'Iraq.",
+            'Neutrale',
+            "Repubblica dell'Iraq — Sulaymaniyah / Valle di Panjwin (Fronte Curdo-Zagros 1984)"
+          );
+        }
+        const isBasra61 = irqIdUpper61 === 'IQBA' || nrm.includes('basra');
+        return makeResult(
+          'IRQ',
+          isBasra61
+            ? 'Al-Basrah / Bassora — Conquista Iraniana delle Isole Majnoon (Operazione Kheibar Feb–Mar 1984) & Contrattacchi Chimici'
+            : `Al-Jumhūriyyah al-‘Irāqiyyah (${rawName || "Repubblica dell'Iraq"} — Isole Majnoon & Guerra delle Petroliere · Dic 1984)`,
+          isBasra61
+            ? "24 Febbraio – 19 Marzo / 31 Dicembre 1984 (Al-Basrah / Isole Majnoon — Operazione Kheibar): varcate le paludi di Hawizeh, le forze armate dell'Iran espugnano le ricche Isole petrolifere di Majnoon all'interno del governatorato di Bassora e le mantengono tutto il 1984 respingendo i massicci contrattacchi iracheni condotti anche con armi chimiche (iprite/tabun), mentre l'Iraq intensifica la Guerra delle Petroliere nel Golfo Persico."
+            : "31 Dicembre 1984 (Repubblica dell'Iraq — Pres. Saddam Hussein): persa la testa di ponte palustre delle Isole Majnoon a Bassora nell'Operazione Kheibar (feb–mar 1984), l'Iraq intensifica i raid aerei sui terminali e sulle petroliere nel Golfo Persico (Guerra delle Petroliere) e riprende rapporti diplomatici pieni con gli USA (26 nov 1984).",
+          'Neutrale',
+          isBasra61
+            ? "Al-Jumhūriyyah al-'Irāqiyyah — Al-Basrah (Isole Majnoon Tenute dall'Iran · Op. Kheibar 1984)"
+            : "Al-Jumhūriyyah al-'Irāqiyyah — Pres. Saddam Hussein (Baghdad · Majnoon & Tanker War 1984)"
+        );
+      }
     if (s >= 60) {
         const irqIdUpper60 = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
         if (irqIdUpper60 === 'IQAR') {
@@ -23677,6 +23865,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nrm.includes('cape verde') ||
         nrm.includes('sao tome')
       ) {
+        if (s >= 61 && nrm.includes('mozambique')) {
+          return makeResult(
+            'MOZ',
+            'Repubblica Popolare del Mozambico (Patto di Nkomati 16 Mar 1984 · Guerriglia RENAMO · MOZ_1983)',
+            "16 Marzo – 31 Dicembre 1984 (Mozambico): firmato il Patto di non aggressione di Nkomati con il Sudafrica (16 mar), mentre prosegue la guerra civile rurale contro la RENAMO (Samora Machel · MOZ_1983).",
+            'Comintern',
+            'República Popular de Moçambique — Samora Machel (Nkomati 16 Mar 1984 · MOZ_1983)'
+          );
+        }
         if (s >= 60 && nrm.includes('mozambique')) {
           return makeResult(
             'MOZ',
@@ -26075,6 +26272,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             'Dai Nippon Teikoku — Armata Regionale Birmana'
           );
         }
+        if (s >= 61 && (cntr === 'HK' || cntr === 'HKG' || nrm.includes('hong kong'))) {
+          return makeResult(
+            'UK',
+            'Hong Kong (Colonia Britannica · Dichiarazione Congiunta Sino-Britannica 19 Dic 1984)',
+            '19 Dicembre – 31 Dicembre 1984 (Hong Kong): il Regno Unito (Margaret Thatcher) e la Cina (Zhao Ziyang) firmano la Dichiarazione Congiunta di Pechino che fissa il trasferimento alla RPC per il 1° luglio 1997 ("Un Paese, due sistemi"); al 31 dic 1984 Hong Kong rimane interamente sotto sovranità UK.',
+            'Alleati',
+            'British Dependent Territory of Hong Kong (Dichiarazione Congiunta 19 Dic 1984 · Resta UK pre-1997)'
+          );
+        }
         if (s >= 18 && (cntr === 'HK' || cntr === 'HKG' || nrm.includes('hong kong'))) {
           return makeResult(
             'UK',
@@ -26097,6 +26303,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             'Battaglia di Hong Kong (8-25 dicembre 1941): dopo 18 giorni di combattimenti nei Nuovi Territori, a Kowloon e sull\'isola di Hong Kong contro la 38ª Divisione giapponese, il Governatore Sir Mark Young si arrende nel "Black Christmas" del 25 dicembre 1941.',
             'Asse',
             'Dai Nippon Teikoku — Honkon Senryōchi Sōtokubu (Ten. Gen. Rensuke Isogai)'
+          );
+        }
+        if (s >= 61 && (cntr === 'BN' || cntr === 'BRN' || nrm.includes('brunei'))) {
+          return makeResult(
+            'BRN',
+            'Negara Brunei Darussalam (Indipendenza Sovrana — 1° Gennaio 1984 · Sultano Hassanal Bolkiah · BRN_1984)',
+            "1° Gennaio – 31 Dicembre 1984 (Negara Brunei Darussalam): alla mezzanotte del 1° gennaio 1984 cessa il protettorato britannico e nasce lo Stato sovrano del Brunei sotto il Sultano Hassanal Bolkiah (Bandar Seri Begawan · 6° ASEAN 7 gen · 48° Commonwealth · 159° ONU 21 set · bandiera BRN_1984).",
+            'Neutrale',
+            'Negara Brunei Darussalam — Sultano Hassanal Bolkiah (Bandar Seri Begawan · BRN_1984)'
           );
         }
         if (s >= 40 && (cntr === 'BN' || cntr === 'BRN' || nrm.includes('brunei'))) {
