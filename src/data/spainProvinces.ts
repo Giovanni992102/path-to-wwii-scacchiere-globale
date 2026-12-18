@@ -479,6 +479,15 @@ export function resolveSpanishAfricanTerritory(
   }
 
   if (zone === 'ES_SAHARA_BIR_LEHLOU') {
+    if (s >= 62) {
+      return makeResult(
+        'RASD',
+        'Bir Lehlou / Fascia Orientale oltre il 5° Berm — RASD (1985)',
+        "Autunno – 31 Dicembre 1985 (Bir Lehlou — Repubblica Araba Sahrawi Democratica / Fronte Polisario): completati il 4° (gennaio, Mahbes/Farsia) e 5° Muro Marocchino (autunno, Amgala/Guelta Zemmur), la RASD mantiene i territori liberati orientali attorno a Bir Lehlou e Tifariti (seggio OUA · bandiera RASD_1976).",
+        'Neutrale',
+        'República Árabe Saharaui Democrática — Bir Lehlou / Oltre il 5° Berm (1985 · RASD_1976)'
+      );
+    }
     if (s >= 61) {
       return makeResult(
         'RASD',
@@ -510,6 +519,15 @@ export function resolveSpanishAfricanTerritory(
   }
 
   if (zone === 'ES_RIO_DE_ORO_NORTH') {
+    if (s >= 62) {
+      return makeResult(
+        'MAR',
+        'Sahara Occidentale — Boujdour & 4°/5° Muro Marocchino (Berm · Mahbes & Guelta Zemmur 1985 · Marocco)',
+        "Autunno – 31 Dicembre 1985 (Boujdour & 4°/5° Berm — Marocco): completati il 4° Muro presso Mahbes/Farsia (gennaio 1985) e il 5° Berm presso Amgala/Guelta Zemmur (autunno 1985), il Marocco consolida la difesa integrata occidentale contro il Fronte Polisario / RASD.",
+        'Neutrale',
+        'Regno del Marocco — 4°/5° Muro Marocchino / Berm (Boujdour · Guelta Zemmur 1985)'
+      );
+    }
     if (s >= 61) {
       return makeResult(
         'MAR',
@@ -559,6 +577,15 @@ export function resolveSpanishAfricanTerritory(
   }
 
   if (zone === 'ES_SAHARA_NORTE') {
+    if (s >= 62) {
+      return makeResult(
+        'MAR',
+        'Sahara Occidentale Settentrionale — El Aaiún, Mahbes & Farsia entro il 4°/5° Muro Berm (1985 · Marocco)',
+        "Gennaio / Autunno – 31 Dicembre 1985 (Saguia el-Hamra — 4° e 5° Muro Berm): nel gennaio 1985 il Marocco completa il 4° Berm attorno a Mahbes e Farsia fino al confine algerino e in autunno costruisce il 5° Berm verso Amgala e Guelta Zemmur, isolando sempre più a est il Fronte Polisario / RASD.",
+        'Neutrale',
+        'Regno del Marocco — Saguia el-Hamra & 4°/5° Berm (Mahbes / Amgala / Guelta Zemmur · 1985)'
+      );
+    }
     if (s >= 61) {
       return makeResult(
         'MAR',
@@ -673,6 +700,15 @@ export function resolveSpanishAfricanTerritory(
   }
 
   // zone === 'ES_RIO_DE_ORO'
+  if (s >= 62) {
+    return makeResult(
+      'MAR',
+      'Sahara Occidentale Meridionale — Oued Ed-Dahab / Dakhla & 5° Berm (1985 · Marocco)',
+      "Autunno – 31 Dicembre 1985 (Oued Ed-Dahab / Dakhla — 5° Muro Berm): l'espansione del 4° (gennaio) e 5° Berm marocchino (autunno 1985) consolida la fascia atlantica e Dakhla sotto sovranità marocchina lasciando al Fronte Polisario / RASD le aree interne orientali ad est dei bastioni.",
+      'Neutrale',
+      'Regno del Marocco — Oued Ed-Dahab / Dakhla & Espansione Berm 1985'
+    );
+  }
   if (s >= 57) {
     return makeResult(
       'MAR',
@@ -3712,6 +3748,16 @@ export function resolveSpainProvince(
   }
 
   const owner = meta.getOwner(s);
+  if (step >= 62) {
+    const provLabel = meta.modernName || meta.name;
+    return makeResult(
+      'SPA',
+      `${provLabel} — Regno di Spagna (Trattato CEE 12 Giu · Effettivo 1° Gen 1986 · Riapertura Gibilterra)`,
+      `5 Febbraio / 12 Giugno – 31 Dicembre 1985 (Spagna — ${provLabel}): riaperta pienamente la frontiera terrestre con Gibilterra (5 feb), il 12 giugno 1985 il governo di Felipe González firma a Madrid il Trattato di Adesione alle Comunità Europee (CEE), la cui entrata in vigore è fissata al 1° gennaio 1986 (al 31 dic 1985 la Spagna non è ancora membro attivo CEE · NATO membro 16°).`,
+      'Alleati',
+      `Reino de España — PM Felipe González (Trattato CEE 12 Giu -> Effettivo 1° Gen 1986 · NATO · ${provLabel})`
+    );
+  }
   if (step >= 59) {
     const provLabel = meta.modernName || meta.name;
     return makeResult(

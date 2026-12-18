@@ -1437,6 +1437,81 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         p.CNTR_CODE === 'IRN' ||
         p.CNTR_CODE === 'YU' ||
         p.CNTR_CODE === 'YUG')) ||
+    (step >= 62 &&
+      (cleanId === 'GL_GREENLAND' ||
+        cleanId === 'GG' ||
+        cleanId === 'LBJA' ||
+        cleanId === 'LBNA' ||
+        cleanId === 'LBBA' ||
+        cleanId === 'LBJL' ||
+        cleanId === 'IQBA' ||
+        cleanId === 'AOF_ML' ||
+        cleanId === 'AOF_BF' ||
+        cleanId === 'HIST_XX_UGANDA' ||
+        cleanId === 'SUD' ||
+        cleanId === 'SSD' ||
+        cleanId === 'HIST_XX_LIBERIA' ||
+        cleanId === 'SAF' ||
+        cleanId === 'AOCCU' ||
+        cleanId === 'KH24' ||
+        cleanId === 'KH22' ||
+        cleanId === 'HIST_XX_SAINT_VINCENT_AND_THE_GRENADINES' ||
+        cleanId === 'ITG17' ||
+        cleanId === 'ITI43' ||
+        cleanId.startsWith('NG_') ||
+        cleanId.startsWith('ES_SAHARA_') ||
+        cleanId.startsWith('AF_') ||
+        cleanId.startsWith('PH') ||
+        cleanId.startsWith('UKN0') ||
+        cleanId.startsWith('HIST_XX_OMAN') ||
+        cleanId.startsWith('HIST_XX_MUSCAT') ||
+        cleanId === 'HIST_XX_RIO_DE_ORO_NORTH' ||
+        cleanId === 'HIST_XX_SAHARA_BIR_LEHLOU' ||
+        cleanId === 'HIST_XX_SPANISH_SAHARA' ||
+        cleanId.startsWith('HIST_XX_ERITREA_') ||
+        p.CNTR_CODE === 'RU' ||
+        p.CNTR_CODE === 'SU' ||
+        p.CNTR_CODE === 'AL' ||
+        p.CNTR_CODE === 'IT' ||
+        p.CNTR_CODE === 'GB' ||
+        p.CNTR_CODE === 'UK' ||
+        p.CNTR_CODE === 'IE' ||
+        p.CNTR_CODE === 'DK' ||
+        p.CNTR_CODE === 'ES' ||
+        p.CNTR_CODE === 'PT' ||
+        p.CNTR_CODE === 'FR' ||
+        p.CNTR_CODE === 'DE' ||
+        p.CNTR_CODE === 'BE' ||
+        p.CNTR_CODE === 'NL' ||
+        p.CNTR_CODE === 'LU' ||
+        p.CNTR_CODE === 'NZ' ||
+        p.CNTR_CODE === 'AU' ||
+        p.CNTR_CODE === 'UY' ||
+        p.CNTR_CODE === 'BR' ||
+        p.CNTR_CODE === 'CO' ||
+        p.CNTR_CODE === 'GT' ||
+        p.CNTR_CODE === 'HT' ||
+        p.CNTR_CODE === 'SD' ||
+        p.CNTR_CODE === 'UG' ||
+        p.CNTR_CODE === 'NG' ||
+        p.CNTR_CODE === 'LR' ||
+        p.CNTR_CODE === 'ML' ||
+        p.CNTR_CODE === 'BF' ||
+        p.CNTR_CODE === 'LB' ||
+        p.CNTR_CODE === 'IL' ||
+        p.CNTR_CODE === 'IR' ||
+        p.CNTR_CODE === 'IQ' ||
+        p.CNTR_CODE === 'MA' ||
+        p.CNTR_CODE === 'ET' ||
+        p.CNTR_CODE === 'AO' ||
+        p.CNTR_CODE === 'KH' ||
+        p.CNTR_CODE === 'VN' ||
+        p.CNTR_CODE === 'AF' ||
+        p.CNTR_CODE === 'VC' ||
+        p.CNTR_CODE === 'OM' ||
+        p.CNTR_CODE === 'PH' ||
+        p.CNTR_CODE === 'YD' ||
+        p.CNTR_CODE === 'ZA')) ||
     (step >= 61 &&
       (cleanId === 'HIST_XX_BRUNEI' ||
         cleanId === 'CHN_HONGKONG' ||

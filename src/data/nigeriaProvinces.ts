@@ -181,6 +181,18 @@ const STATE_1976_BY_ID: Record<string, string> = {
   NG_ZA: 'Sokoto State (19 Stati)',
 };
 
+  // Step 62 (DIC 1985): Colpo di Stato Militare del Magg. Gen. Ibrahim Babangida (27 Ago 1985 · Depone Buhari)
+  if (s >= 62) {
+    const state1976 = STATE_1976_BY_ID[meta.id] || meta.state1967;
+    return makeResult(
+      'NGA',
+      `${meta.name} (${state1976}) — Repubblica Federale della Nigeria (Golpe Babangida · 27 Ago 1985)`,
+      `27 Agosto – 31 Dicembre 1985 (${meta.hub} · ${state1976}): il 27 agosto 1985 il Magg. Gen. Ibrahim Babangida depone Muhammadu Buhari assumendo il titolo di Presidente e istituendo il Consiglio di Governo delle Forze Armate (AFRC) a Lagos. ${meta.eraDetail}`,
+      'Neutrale',
+      `Federal Military Government of Nigeria — Pres. Ibrahim Babangida AFRC (${state1976} · Golpe 27 Ago 1985)`
+    );
+  }
+
   // Step 60 (DIC 1983): Colpo di Stato Militare di San Silvestro (31 Dic 1983 · Magg. Gen. Muhammadu Buhari Depone Shehu Shagari)
   if (s >= 60) {
     const state1976 = STATE_1976_BY_ID[meta.id] || meta.state1967;

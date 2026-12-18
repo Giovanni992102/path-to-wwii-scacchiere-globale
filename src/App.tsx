@@ -28494,6 +28494,206 @@ export default function App() {
           return true;
         },
       },
+      {
+        name: '237. Scenario Geopolitico DIC 1985 (Step 62: Groenlandia Fuori CEE & GL_1985, CEE Ancora a 10, Schengen 14 Giu, Gorbačëv SOV, OMN_1985/UK_GG_1985/PHL_1985/VCT_1985, Libano Ritiro IDF LBJA/LBNA->LEB, Cambogia KH24/KH22->CAM, Guerra di Natale Agacher, Sudan/Uganda/Nigeria/Liberia/Sudafrica/Angola Lomba, Brasile Sarney/Uruguay Sanguinetti & Guardrail Anti-1986)',
+        run: () => {
+          const fail = (why: string) => {
+            console.error('[Test #237 FALLITO]:', why);
+            return false;
+          };
+
+          // 1. Timeline, Hydrography & Zero Raw Markdown (>= Step 50)
+          if (STEPS.length !== 63) return fail(`steps_length_${STEPS.length}`);
+          if (STEPS[62]?.d !== 'DIC 1985') return fail(`step62_label_${STEPS[62]?.d}`);
+          if (STEP_YEARS[62] !== 1985.98) return fail(`step_year_62_${STEP_YEARS[62]}`);
+          if (STEP_CHRONOLOGICAL_DATES[62] !== '1985-12-31') return fail(`step_date_62_${STEP_CHRONOLOGICAL_DATES[62]}`);
+          const step62Text = `${STEPS[62].d} ${STEPS[62].t || ''} ${STEPS[62].headline || ''} ${STEPS[62].desc || ''} ${Object.values(STEPS[62].theaterEvents || {}).join(' ')}`;
+          if (/[`*]/.test(step62Text)) return fail('step62_raw_markdown');
+
+          const battles1985 = HISTORICAL_BATTLES.filter((b: any) => b.step === 62);
+          if (battles1985.length < 18) return fail(`battles_1985_${battles1985.length}`);
+          for (const b of battles1985) {
+            if (!['Europe', 'Asia', 'Africa', 'Americas'].includes(b.theater)) return fail(`invalid_theater_${b.id}_${b.theater}`);
+            const bStr = `${b.name || ''} ${b.belligerents || ''} ${b.result || ''} ${b.significance || ''} ${b.commanderA || ''} ${b.commanderB || ''}`;
+            if (/[`*]/.test(bStr)) return fail(`battle_raw_markdown_${b.id}`);
+          }
+
+          const hydroRaw = (globalThis as any).__loadedHydrography;
+          if (hydroRaw) {
+            const hydroList = Array.isArray(hydroRaw)
+              ? hydroRaw
+              : Array.isArray(hydroRaw.features)
+                ? hydroRaw.features
+                : Object.values(hydroRaw);
+            const aralEntry = hydroList.find((x: any) => x?.id === 'aral_1972_1973' || x?.properties?.id === 'aral_1972_1973');
+            if (aralEntry) {
+              const maxInc = aralEntry.maxStepInclusive ?? aralEntry.properties?.maxStepInclusive;
+              if (typeof maxInc === 'number' && maxInc < 62) return fail(`aral_max_step_${maxInc}`);
+            }
+          }
+
+          const mkSynthetic = (id: string, extra?: Record<string, any>) =>
+            ({ id, properties: { id, NUTS_ID: id, name: id, NAME: id, ...(extra || {}) } } as any);
+          const mkHb = (id: string, adminName: string, extra?: Record<string, any>) =>
+            ({ id, properties: { id, ADMIN: adminName, NAME: adminName, SUBUNIT: adminName, SOVEREIGNT: adminName, ...(extra || {}) } } as any);
+
+          // 2. Bandiere Ufficiali 1985 (OMN_1985, UK_GG_1985, PHL_1985, GL_1985, VCT_1985) + Retro-Compatibilità Step 61
+          const checkFlag62 = (code: string, expectedId: string, expectedFile: string) => {
+            const res = resolveHistoricalFlag(code, 62);
+            if (!res || res.entity_id !== expectedId || res.asset?.file_name !== expectedFile) {
+              return `flag62_${code}_${res?.entity_id}_${res?.asset?.file_name}`;
+            }
+            if (!validateFlagAgainstAnachronism(res, '1985-12-31').isValid) return `guard62_valid_${code}`;
+            if (!getCountryFlagSvg(code, 62).includes('data:image/svg+xml;base64,')) return `svg62_${code}`;
+            return null;
+          };
+          const fErrs = [
+            checkFlag62('OMN', 'OMN_1985', 'Flag_of_Oman.svg'),
+            checkFlag62('UK_GG_1985', 'UK_GG_1985', 'Flag_of_Guernsey.svg'),
+            checkFlag62('PHL', 'PHL_1985', 'Flag_of_the_Philippines_(1985–1986).svg'),
+            checkFlag62('GL_1985', 'GL_1985', 'Flag_of_Greenland.svg'),
+            checkFlag62('VCT', 'VCT_1985', 'Flag_of_Saint_Vincent_and_the_Grenadines.svg'),
+          ].filter(Boolean);
+          if (fErrs.length > 0) return fail(fErrs[0]!);
+
+          if (resolveHistoricalFlag('OMN', 61)?.entity_id !== 'OMN_1970') return fail('retro61_omn');
+          if (resolveHistoricalFlag('GUERNSEY', 61)?.entity_id !== 'UK_GG_1936') return fail('retro61_gg');
+          if (resolveHistoricalFlag('PHL', 61)?.entity_id !== 'PHL_REP') return fail('retro61_phl');
+          if (resolveHistoricalFlag('VCT', 61)?.entity_id !== 'VCT_1979') return fail('retro61_vct');
+
+          const mkGuardMeta = (entity_id: string, valid_from: string, valid_to = '9999-12-31'): any => ({
+            entity_id,
+            common_name: entity_id,
+            historical_name_at_date: entity_id,
+            query_date: valid_from,
+            flag_status: 'official',
+            flag_category: 'state_and_national',
+            validity_window: { valid_from, valid_to },
+            asset: { file_name: `${entity_id}.svg` },
+          });
+          if (validateFlagAgainstAnachronism(mkGuardMeta('OMN_1970', '1970-12-17', '1984-12-31'), '1985-12-31').isValid) return fail('guard62_omn70_expired');
+          if (validateFlagAgainstAnachronism(mkGuardMeta('UK_GG_1936', '1936-01-01', '1985-02-14'), '1985-12-31').isValid) return fail('guard62_gg36_expired');
+          if (validateFlagAgainstAnachronism(mkGuardMeta('PHL_REP', '1946-07-04', '1985-02-25'), '1985-12-31').isValid) return fail('guard62_phlrep_expired');
+          if (validateFlagAgainstAnachronism(mkGuardMeta('VCT_1979', '1979-10-27', '1985-10-20'), '1985-12-31').isValid) return fail('guard62_vct79_expired');
+
+          // 3. Co-bandiere Groenlandia & Guernsey + Uscita Groenlandia dalla CEE
+          const gl62 = resolveHistoricalTruth(mkSynthetic('GL_GREENLAND', { CNTR_CODE: 'GL', name: 'Greenland' }), 62);
+          if (gl62.o !== 'DEN' || !/Uscita.*CEE|Fuori CEE/i.test(`${gl62.name} ${gl62.note || ''}`)) {
+            return fail(`greenland_62_${gl62.o}_${gl62.name}`);
+          }
+          const coGl62 = getSecondaryCoFlag('DEN', 62, { fidUpper: 'GL_GREENLAND', resNameLower: 'greenland' });
+          if (coGl62?.code !== 'GL_1985' || getSecondaryCoFlag('DEN', 61, { fidUpper: 'GL_GREENLAND', resNameLower: 'greenland' }) !== null) {
+            return fail(`coflag_gl_${coGl62?.code}`);
+          }
+          const coGg62 = getSecondaryCoFlag('UK', 62, { fidUpper: 'GG', resNameLower: 'guernsey' });
+          if (coGg62?.code !== 'UK_GG_1985' || getSecondaryCoFlag('UK', 61, { fidUpper: 'GG', resNameLower: 'guernsey' })?.code !== 'UK_GG_1936') {
+            return fail(`coflag_gg_${coGg62?.code}`);
+          }
+
+          // 4. ADM1 & Frontlines 1985: Libano (LBJA/LBNA -> LEB), Cambogia (KH24/KH22 -> CAM), Uganda, Iraq (al-Faw ancora IRQ), Eritrea, Mali/Burkina, Angola, Sahara, Sudan, Nigeria, Liberia
+          const lbja62 = resolveHistoricalTruth(mkSynthetic('LBJA', { CNTR_CODE: 'LB', REGION_KIND: 'LEBANON_MANDATE_PROVINCE' }), 62);
+          const lbna62 = resolveHistoricalTruth(mkSynthetic('LBNA', { CNTR_CODE: 'LB', REGION_KIND: 'LEBANON_MANDATE_PROVINCE' }), 62);
+          const lbba62 = resolveHistoricalTruth(mkSynthetic('LBBA', { CNTR_CODE: 'LB', REGION_KIND: 'LEBANON_MANDATE_PROVINCE', name: 'Beirut' }), 62);
+          const lbas62 = resolveHistoricalTruth(mkSynthetic('LBAS', { CNTR_CODE: 'LB', REGION_KIND: 'LEBANON_MANDATE_PROVINCE', name: 'Tripoli' }), 62);
+          if (lbja62.o !== 'LEB' || lbna62.o !== 'LEB' || lbba62.o !== 'LEB' || lbas62.o !== 'SYR') {
+            return fail(`leb_62_${lbja62.o}_${lbna62.o}_${lbba62.o}_${lbas62.o}`);
+          }
+          if (resolveHistoricalTruth(mkSynthetic('LBJA', { CNTR_CODE: 'LB', REGION_KIND: 'LEBANON_MANDATE_PROVINCE' }), 61).o !== 'ISR') {
+            return fail('retro61_lbja_isr');
+          }
+
+          const kh24_62 = resolveHistoricalTruth(mkSynthetic('KH24', { CNTR_CODE: 'KH', name: 'Pailin' }), 62);
+          const kh22_62 = resolveHistoricalTruth(mkSynthetic('KH22', { CNTR_CODE: 'KH', name: 'Oddar Meanchey' }), 62);
+          if (kh24_62.o !== 'CAM' || kh22_62.o !== 'CAM') return fail(`cam_62_${kh24_62.o}_${kh22_62.o}`);
+          if (resolveHistoricalTruth(mkSynthetic('KH24', { CNTR_CODE: 'KH', name: 'Pailin' }), 61).o !== 'CAM_DK') return fail('retro61_kh24_cam_dk');
+
+          const uga62 = resolveHB(mkHb('HIST_XX_UGANDA', 'Uganda'), 62);
+          const iqba62 = resolveHistoricalTruth(mkSynthetic('IQBA', { CNTR_CODE: 'IQ', name: 'Basra' }), 62);
+          const nakfa62 = resolveHB(mkHb('HIST_XX_ERITREA_NAKFA_SAHEL', 'Nakfa'), 62);
+          const asm62 = resolveHB(mkHb('HIST_XX_ERITREA_ASMARA_ENCLAVE', 'Asmara'), 62);
+          const ml62 = resolveHistoricalTruth(mkSynthetic('AOF_ML', { CNTR_CODE: 'ML', name: 'Mali' }), 62);
+          const bf62 = resolveHistoricalTruth(mkSynthetic('AOF_BF', { CNTR_CODE: 'BF', name: 'Burkina Faso' }), 62);
+          const aoCcu62 = resolveHistoricalTruth(mkSynthetic('AOCCU', { CNTR_CODE: 'AO', REGION_KIND: 'ANGOLA_PROVINCE', name: 'Cuando Cubango' }), 62);
+          const sah62 = resolveHB(mkHb('HIST_XX_SAHARA_BIR_LEHLOU', 'Bir Lehlou'), 62);
+          const sud62 = resolveHistoricalTruth(mkSynthetic('SUD', { CNTR_CODE: 'SD', name: 'Sudan' }), 62);
+          const nga62 = resolveHistoricalTruth(mkSynthetic('NG_LA', { CNTR_CODE: 'NG', name: 'Lagos' }), 62);
+          const lbr62 = resolveHB(mkHb('HIST_XX_LIBERIA', 'Liberia'), 62);
+          if (uga62.o !== 'UGA' || !/Okello/i.test(`${uga62.name} ${uga62.note || ''}`)) return fail(`uga_62_${uga62.o}_${uga62.name}`);
+          if (iqba62.o !== 'IRQ' || !/Badr/i.test(`${iqba62.name} ${iqba62.note || ''}`)) return fail(`iqba_62_${iqba62.o}`);
+          if (nakfa62.o !== 'ERI_EPLF' || asm62.o !== 'ETH' || !/Barentu/i.test(`${asm62.name} ${asm62.note || ''}`)) return fail('eri_62');
+          if (ml62.o !== 'MLI' || bf62.o !== 'HVO' || !/Agacher|Natale/i.test(`${ml62.note || ''} ${bf62.note || ''}`)) return fail('agacher_62');
+          if (aoCcu62.o !== 'AGO' || !/Lomba|Mavinga/i.test(`${aoCcu62.name} ${aoCcu62.note || ''}`)) return fail('angola_lomba_62');
+          if (sah62.o !== 'RASD' || !/5° Berm/i.test(`${sah62.name} ${sah62.note || ''}`)) return fail('sahara_62');
+          if (sud62.o !== 'SUD' || !/Swar al-Dahab/i.test(`${sud62.name} ${sud62.note || ''}`)) return fail('sudan_62');
+          if (nga62.o !== 'NGA' || !/Babangida/i.test(`${nga62.name} ${nga62.note || ''}`)) return fail('nigeria_62');
+          if (lbr62.o !== 'LBR' || !/Quiwonkpa/i.test(`${lbr62.name} ${lbr62.note || ''}`)) return fail('liberia_62');
+
+          // 5. Organizzazioni Internazionali & Anti-1986 Guardrails (CEE ancora 10 membri: NO SPA/POR fino 1° Gen 1986; ONU 159)
+          const hasOrgMember = (st: any, code: string) => (st?.activeMembers || []).some((m: any) => m?.code === code || m === code);
+          const onuOrg = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'onu');
+          const cecaOrg = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'ceca');
+          const natoOrg = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'nato');
+          const wpOrg = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'patto_varsavia');
+          if (!onuOrg || !cecaOrg || !natoOrg || !wpOrg) return fail('orgs_missing_62');
+          const onu62 = getOrgStateAtStep(onuOrg, 62);
+          const ceca62 = getOrgStateAtStep(cecaOrg, 62);
+          const nato62 = getOrgStateAtStep(natoOrg, 62);
+          const wp62 = getOrgStateAtStep(wpOrg, 62);
+          if (!/159/.test(onu62.statusLabel)) return fail(`onu_62_${onu62.statusLabel}`);
+          if (!/10/.test(ceca62.statusLabel) || hasOrgMember(ceca62, 'SPA') || hasOrgMember(ceca62, 'POR')) {
+            return fail(`ceca_62_anti1986_${ceca62.statusLabel}`);
+          }
+          if (!/Ginevra|ANZUS|Hillsborough/i.test(`${nato62.statusLabel} ${nato62.summary}`)) return fail('nato_62');
+          if (!/Gorbačëv|26 Apr/i.test(`${wp62.statusLabel} ${wp62.summary}`)) return fail('wp_62');
+
+          // 6. Sweep completo su tutte le province caricate allo Step 62 + Anti-1986 Country Viz guardrails
+          if (loadedProvs && loadedProvs.length > 0) {
+            const pipe62 = processHistoricalCartographyPipeline(loadedProvs, [], [], true);
+            const checkedOwners = new Set<string>();
+            const checkedTargets = new Set<string>();
+            for (const f of loadedProvs) {
+              const fidUpper = String(f?.id || f?.properties?.id || '').toUpperCase();
+              const tr = resolveHistoricalTruth(f, 62);
+              if (!checkedOwners.has(tr.o)) {
+                checkedOwners.add(tr.o);
+                if (!resolveHistoricalFlag(tr.o, 62)) return fail(`sweep62_missing_flag_${tr.o}`);
+                const ownerProf = buildCountryProfile(tr.o, 62, pipe62.stats, loadedProvs);
+                if (!ownerProf || !ownerProf.officialName || ownerProf.officialName === '—') {
+                  return fail(`sweep62_broken_profile_${tr.o}`);
+                }
+              }
+              const co = getSecondaryCoFlag(tr.o, 62, {
+                fidUpper,
+                resNameLower: String(tr.name || f?.properties?.name || f?.properties?.NAME || '').toLowerCase(),
+              });
+              const tgt = co?.openTarget || co?.code;
+              if (tgt && !checkedTargets.has(tgt)) {
+                checkedTargets.add(tgt);
+                const prof = buildCountryProfile(tgt, 62, pipe62.stats, loadedProvs);
+                if (!prof || !prof.officialName || prof.officialName === '—') return fail(`sweep62_broken_target_${tgt}`);
+              }
+            }
+            const profSov62 = buildCountryProfile('SOV', 62, pipe62.stats, loadedProvs);
+            const profGtm62 = buildCountryProfile('GTM', 62, pipe62.stats, loadedProvs);
+            const profHai62 = buildCountryProfile('HAI', 62, pipe62.stats, loadedProvs);
+            const profYmd62 = buildCountryProfile('YMD', 62, pipe62.stats, loadedProvs);
+            const profPhl62 = buildCountryProfile('PHL', 62, pipe62.stats, loadedProvs);
+            const profHol62 = buildCountryProfile('HOL', 62, pipe62.stats, loadedProvs);
+            const profBra62 = buildCountryProfile('BRA', 62, pipe62.stats, loadedProvs);
+            const profUru62 = buildCountryProfile('URU', 62, pipe62.stats, loadedProvs);
+            if (!/Gorbačëv/i.test(profSov62.meta.leader || '')) return fail(`sov62_leader_${profSov62.meta.leader}`);
+            if (!/Mejía Víctores/i.test(profGtm62.meta.leader || '')) return fail(`gtm62_leader_${profGtm62.meta.leader}`);
+            if (!/Duvalier/i.test(profHai62.meta.leader || '')) return fail(`hai62_leader_${profHai62.meta.leader}`);
+            if (!/Ali Nasir/i.test(profYmd62.meta.leader || '')) return fail(`ymd62_leader_${profYmd62.meta.leader}`);
+            if (!/Marcos/i.test(profPhl62.meta.leader || '') || /Corazon Aquino/i.test(profPhl62.meta.leader || '')) return fail(`phl62_leader_${profPhl62.meta.leader}`);
+            if (!/Aruba/i.test(profHol62.officialName) || /Lubbers/i.test(profHol62.meta.leader || '') === false) return fail(`hol62_aruba_${profHol62.officialName}`);
+            if (!/Sarney/i.test(profBra62.meta.leader || '')) return fail(`bra62_leader_${profBra62.meta.leader}`);
+            if (!/Sanguinetti/i.test(profUru62.meta.leader || '')) return fail(`uru62_leader_${profUru62.meta.leader}`);
+          }
+
+          return true;
+        },
+      },
 
     ];
 

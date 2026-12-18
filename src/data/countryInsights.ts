@@ -142,6 +142,10 @@ const AUTONOMOUS_DISPLAY_ALIASES: Record<string, { sovereign: string; title: str
     sovereign: 'UK',
     title: 'Merkið — Bandiera delle Isole Fær Øer (Riconosciuta il 25 Aprile 1940)',
   },
+  GL_1985: {
+    sovereign: 'DEN',
+    title: 'Erfalasorput — Bandiera Ufficiale della Groenlandia (21 Giugno 1985+)',
+  },
   SYR_MANDATE_1932: {
     sovereign: 'F_SYR',
     title: 'Bandiera della Repubblica di Siria sotto Mandato Francese (1932–1946)',
@@ -807,6 +811,10 @@ const AUTONOMOUS_DISPLAY_ALIASES: Record<string, { sovereign: string; title: str
     sovereign: 'UK',
     title: 'Baliato di Guernsey — Dipendenza della Corona Britannica (1936–1985)',
   },
+  UK_GG_1985: {
+    sovereign: 'UK',
+    title: 'Baliato di Guernsey — Croce d’Oro Normanna (dal 15 Feb 1985)',
+  },
   UK_JE_PRE81: {
     sovereign: 'UK',
     title: 'Baliato di Jersey — Dipendenza della Corona Britannica (fino al 1981)',
@@ -897,7 +905,19 @@ const AUTONOMOUS_DISPLAY_ALIASES: Record<string, { sovereign: string; title: str
   },
   OMN_1970: {
     sovereign: 'UK',
-    title: "Sultanato dell'Oman — Riforma Qaboos (1970–1971)",
+    title: "Sultanato dell'Oman — Riforma Qaboos (1970–1984)",
+  },
+  OMN_1985: {
+    sovereign: 'OMN',
+    title: "Sultanato dell'Oman — Bande Orizzontali Uguali 1:1:1 (1° Gennaio 1985+)",
+  },
+  PHL_1985: {
+    sovereign: 'PHL',
+    title: 'Repubblica delle Filippine — Bandiera EO 1010 Azzurro Chiaro (25 Feb 1985 – 1986)',
+  },
+  VCT_1985: {
+    sovereign: 'VCT',
+    title: 'Saint Vincent e Grenadine — Tre Diamanti Verdi "The Gems" (21 Ottobre 1985+)',
   },
   NRHOD_1939: {
     sovereign: 'UK',

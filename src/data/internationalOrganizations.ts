@@ -597,12 +597,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 61,
-        toStep: 99,
+        toStep: 61,
         status: 'active',
         statusLabel: 'Attiva · 159 Stati (+Negara Brunei Darussalam `BRN` 21 Set 1984 · Ris. 550 & 554)',
         phaseTitle: 'Ammissione +Negara Brunei Darussalam (`BRN`, 21 Set 1984 · 159 Membri) · Risoluzioni CdS 550 (TRNC) & 554 (Sudafrica)',
         summary:
           "Il 21 settembre 1984 entra alle Nazioni Unite il Negara Brunei Darussalam (`BRN`, 159° Stato membro dopo l'indipendenza del 1° gennaio). Il Consiglio di Sicurezza condanna gli scambi di ambasciatori Turchia–TRNC (Ris. 550, 11 mag) e dichiara nulla la Costituzione tricamerale dell'apartheid in Sudafrica (Ris. 554, 17 ago), mentre l'ONU supervisiona il referendum delle Isole Cocos/Keeling verso l'Australia (6 apr).",
+      },
+      {
+        fromStep: 62,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 159 Stati (Nessun Nuovo Membro 1985 · 40° Anniversario Carta ONU · Seggio CGDK Cambogia)',
+        phaseTitle: '40° Anniversario ONU (1985 · 159 Membri Stabili) · Risoluzioni Sudafrica / Libano & Vertice di Ginevra',
+        summary:
+          'Nel 1985 non viene ammesso alcun nuovo Stato alle Nazioni Unite (stabilità a 159 membri; il CGDK conserva il seggio della Cambogia nonostante l’offensiva secca PRK/Vietnam). L’ONU celebra il 40° anniversario della Carta mentre il Consiglio di Sicurezza condanna i raid in Tunisia (Ris. 573) e lo stato di emergenza in Sudafrica (Ris. 569), sullo sfondo della ripresa del dialogo USA–URSS a Ginevra.',
       },
     ],
     milestones: [
@@ -633,6 +642,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 59, dateLabel: '3 Apr, 5–6 Giu & 22 Giu 1982', title: 'Ris. CdS 502 (Falkland), 508/509 (Libano) & Seggio CGDK (`CAM_DK`)', detail: 'Nessuna nuova ammissione nel 1982 (157 Stati); il CdS chiede il ritiro dalle Falkland e dal Libano mentre l’AG mantiene il seggio cambogiano al CGDK.' },
       { step: 60, dateLabel: '23 Set & 18 Nov 1983', title: 'Ammissione +Saint Kitts e Nevis (`KNA` · 158) & Ris. CdS 541 (TRNC)', detail: 'Saint Kitts e Nevis 158° Stato ONU; la Risoluzione CdS 541 dichiara giuridicamente nulla la proclamazione unilaterale della TRNC a Cipro Nord.' },
       { step: 61, dateLabel: '11 Mag, 17 Ago & 21 Set 1984', title: 'Ammissione +Brunei (`BRN` · 159) · Ris. CdS 550 (TRNC) & 554 (Sudafrica)', detail: 'Il Brunei entra come 159° Stato ONU il 21 settembre; il CdS ribadisce la nullità della TRNC (Ris. 550) e condanna la Costituzione tricamerale sudafricana (Ris. 554).' },
+      { step: 62, dateLabel: 'Lug–Ott 1985', title: '159 Membri Stabili · Ris. CdS 569 (Sudafrica) & 573 (Tunisia) · 40° ONU', detail: 'Nessun nuovo ingresso nel 1985; il CdS condanna la repressione dell’apartheid e il raid a Tunisi (1° ott) mentre USA e URSS si incontrano a Ginevra.' },
     ],
     members: [
       { code: 'USA', role: 'P5 · Veto', joinStep: 10 },
@@ -990,12 +1000,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 61,
-        toStep: 99,
+        toStep: 61,
         status: 'active',
         statusLabel: 'Attiva · CEE Ancora a 10 Stati Membri (Groenlandia Inclusa fino 1° Feb 1985 · Pre-Spagna/Portogallo 1986)',
         phaseTitle: 'L’Europa dei Dieci al 31 Dic 1984 (10 Membri CEE · Trattato Groenlandia Effettivo 1° Feb 1985)',
         summary:
           'Al 31 dicembre 1984 le Comunità Europee contano ancora esattamente 10 Stati membri (`BEL`, `FRA`, `BRD`, `ITA`, `LUX`, `HOL`, `UK`, `IRE`, `DEN`, `GRE`) sotto la Commissione Thorn uscente: il Trattato sulla Groenlandia firmato il 13 marzo 1984 entrerà in vigore solo il 1° febbraio 1985 (mantenendo la Groenlandia nella CEE a fine 1984), mentre Spagna e Portogallo aderiranno nel gennaio 1986.',
+      },
+      {
+        fromStep: 62,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · CEE a 10 Membri (Groenlandia Uscita 1° Feb 1985 · Schengen 14 Giu · Iberia dal 1° Gen 1986)',
+        phaseTitle: 'Uscita Groenlandia dalla CEE (1° Feb), Firma Adesione Spagna/Portogallo (12 Giu) & Accordo di Schengen (14 Giu 1985)',
+        summary:
+          'Il 1° febbraio 1985 entra in vigore il Trattato sulla Groenlandia: l’isola (`GL_GREENLAND`) esce ufficialmente dalla CEE restando PTOM del Regno di Danimarca (la Comunità mantiene ancora 10 Stati membri al 31 dic 1985: `BEL`, `FRA`, `BRD`, `ITA`, `LUX`, `HOL`, `UK`, `IRE`, `DEN`, `GRE`). Il 12 giugno Spagna e Portogallo firmano i trattati di adesione (effettivi solo dal 1° gennaio 1986) e il 14 giugno `BEL`, `FRA`, `LUX`, `HOL` e `BRD` firmano l’Accordo di Schengen (non ancora operativo).',
       },
     ],
     milestones: [
@@ -1015,6 +1034,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 58, dateLabel: '1° Gen 1981', title: 'Secondo Allargamento: Ingresso della Grecia (`GRE`, 10° Membro)', detail: 'La Repubblica Ellenica aderisce ufficialmente a CEE, CECA ed Euratom portando le Comunità Europee da 9 a 10 Stati membri.' },
       { step: 59, dateLabel: '23 Feb 1982', title: 'Referendum in Groenlandia sull’Uscita dalla CEE (53% Leave)', detail: 'Voto positivo all’uscita dalla CEE in Groenlandia, ma il territorio resta nella Comunità fino al 1° febbraio 1985 (10 Stati membri al dic 1982).' },
       { step: 61, dateLabel: '13 Mar – 31 Dic 1984', title: 'Firma Trattato Groenlandia (Effettivo 1° Feb 1985) · CEE a 10', detail: 'Firmato a Bruxelles il recesso della Groenlandia per il 1° febbraio 1985; al 31 dicembre 1984 la CEE resta a 10 membri.' },
+      { step: 62, dateLabel: '1° Feb, 12 & 14 Giu 1985', title: 'Uscita Groenlandia · Trattato Iberia (Eff. 1986) & Accordo di Schengen', detail: 'La Groenlandia lascia la CEE il 1° feb (resta PTOM `DEN`); Spagna e Portogallo firmano l’adesione il 12 giu (effettiva 1° gen 1986 · ancora 10 membri) e 5 Paesi siglano Schengen (14 giu).' },
     ],
     members: [
       { code: 'FRA', role: 'Fondatore', joinStep: 25 },
@@ -1515,12 +1535,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 60,
-        toStep: 99,
+        toStep: 61,
         status: 'active',
         statusLabel: 'Attiva · 16 Membri (Esercitazione `Able Archer 83` Nov & Schieramento Euromissili INF Pershing II/Cruise)',
         phaseTitle: 'Crisi Nucleare Autunnale 1983 (`Able Archer 83` · Pershing II / Cruise INF · Rotto Tavolo Ginevra)',
         summary:
           'Con l’Alleanza a 16 membri, nel novembre 1983 l’esercitazione nucleare NATO `Able Archer 83` e l’inizio dello schieramento dei missili statunitensi Pershing II e Cruise (`GLCM`) in Germania Ovest (`BRD`), Regno Unito (`UK`) e Italia (`ITA`) portano la tensione Est–Ovest ai massimi storici dal 1962, spingendo l’URSS di Andropov a sospendere i negoziati INF e START a Ginevra.',
+      },
+      {
+        fromStep: 62,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 16 Membri (Vertice Ginevra 19–21 Nov · Crisi Sigonella · Accordo Anglo-Irlandese · ANZUS Sospeso)',
+        phaseTitle: 'Vertice di Ginevra USA–URSS (19–21 Nov 1985), Sigonella, Accordo Anglo-Irlandese & Congelamento ANZUS con NZL',
+        summary:
+          'Con l’Alleanza a 16 membri, Ronald Reagan (2° mandato) e Michail Gorbačëv riaprono il dialogo strategico al Vertice di Ginevra (19–21 nov 1985). In ambito euro-atlantico scoppia la crisi di Sigonella fra Italia e USA (10–11 ott) e Londra e Dublino siglano l’Accordo Anglo-Irlandese (15 nov), mentre nel Pacifico il divieto neozelandese alle navi nucleari USA (feb) congela l’ANZUS tra Washington e Wellington.',
       },
     ],
     milestones: [
@@ -1536,6 +1565,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 44, dateLabel: '31 Mar / 14 Dic 1967', title: 'SHAPE a Casteau/Mons & Rapporto Harmel', detail: 'Completato sgombero dalla Francia; il QG militare SHAPE apre in Belgio e il Consiglio adotta il Rapporto Harmel.' },
       { step: 59, dateLabel: '30 Mag 1982', title: 'Ingresso del Regno di Spagna (`SPA`, 16° Membro NATO)', detail: 'La Spagna aderisce ufficialmente al Trattato Nord Atlantico diventando il 16° Stato membro dell’Alleanza.' },
       { step: 60, dateLabel: 'Nov–Dic 1983', title: '`Able Archer 83` & Schieramento Pershing II / Cruise in Europa', detail: 'Inizio installazione Euromissili INF in RFT (`BRD`), Regno Unito (`UK`) e Italia (`ITA`); massima allerta nucleare autunnale.' },
+      { step: 62, dateLabel: 'Feb, Ott & 19–21 Nov 1985', title: 'Vertice Ginevra USA–URSS, Sigonella, Accordo Anglo-Irlandese & Rottura ANZUS', detail: 'Primo vertice Reagan–Gorbačëv a Ginevra (nov); crisi di Sigonella in Sicilia (ott); Accordo di Hillsborough (15 nov) e congelamento ANZUS per il divieto nucleare di Wellington (feb).' },
     ],
     members: [
       { code: 'USA', role: 'Fondatore', joinStep: 23 },
@@ -2993,12 +3023,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 50,
-        toStep: 99,
+        toStep: 61,
         status: 'active',
         statusLabel: 'Attivo · 7 Membri (DDR all’ONU 18 Set 1973 · Apertura CSCE Helsinki · Ponte Aereo Kippur Ott 1973)',
         phaseTitle: 'Ammissione DDR all’ONU (18 Set 1973), Conferenza CSCE di Helsinki & Ponte Aereo Sovietico nella Guerra del Kippur',
         summary:
           'Nel 1973 la Repubblica Democratica Tedesca entra all’ONU (18 set) coronando il riconoscimento internazionale del blocco orientale mentre a Helsinki si apre la prima fase della Conferenza CSCE (lug). Durante la Guerra del Kippur (6–25 ott), l’URSS attiva un massiccio ponte aereo e navale verso Egitto e Siria fino alle risoluzioni di tregua.',
+      },
+      {
+        fromStep: 62,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attivo · 7 Membri (Rinnovo Trattato di Varsavia 26 Apr 1985 · Ascesa Gorbačëv 11 Mar · Ginevra Nov)',
+        phaseTitle: 'Rinnovo Ventennale del Trattato di Varsavia (26 Apr 1985) & Ascesa di Michail Gorbačëv',
+        summary:
+          'L’11 marzo 1985, dopo la morte di Konstantin Černenko, Michail Gorbačëv diviene Segretario Generale del PCUS avviando le prime riforme (Uskorenie); il 26 aprile a Varsavia i 7 membri attivi (`SOV`, `BUL`, `CZE`, `DDR`, `HUN`, `POL`, `ROM`) rinnovano il Patto di Varsavia per altri 20 anni prima del Vertice di Ginevra USA–URSS (19–21 nov).',
       },
     ],
     milestones: [
@@ -3007,6 +3046,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 33, dateLabel: '19 Ott – 11 Nov 1956', title: 'Crisi di Polonia & Rivoluzione Ungherese', detail: 'Gomułka mantiene la Polonia nel Patto; l’Operazione Turbine annulla il ritiro ungherese di Nagy insediando Kádár.' },
       { step: 35, dateLabel: 'Mag–Nov 1958', title: 'Ritiro Sovietico da Romania & Ultimatum su Berlino', detail: 'Mosca evacua le truppe stanziate in Romania (giu–lug 1958) e apre la crisi diplomatica su Berlino Ovest (nov 1958).' },
       { step: 45, dateLabel: '20–21 Ago & 13 Set 1968', title: 'Operazione Danubio & Ritiro Formale dell’Albania (7 Membri)', detail: 'Invasione della Cecoslovacchia e Dottrina Brežnev; l’Albania esce formalmente dal Patto il 13 settembre 1968.' },
+      { step: 62, dateLabel: '11 Mar, 26 Apr & 19–21 Nov 1985', title: 'Gorbačëv al Cremlino & Rinnovo Ventennale del Patto di Varsavia', detail: 'Ascesa di Michail Gorbačëv dopo la morte di Černenko (10–11 mar); proroga di 20 anni del Trattato a Varsavia (26 apr) e Vertice di Ginevra (nov).' },
     ],
     members: [
       { code: 'SOV', role: 'Fondatore', joinStep: 32 },

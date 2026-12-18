@@ -667,8 +667,14 @@ for (const item of new Set(Object.values(AOF_PROVINCES_META))) {
     if (s >= 49 && item.id === 'AOF_BJ') {
       return 'Repubblica del Dahomey (Colpo di Stato Militare Magg. Mathieu Kérékou · 26 Ottobre 1972)';
     }
+    if (s >= 62 && item.id === 'AOF_ML') {
+      return 'Repubblica del Mali (Guerra di Natale Striscia di Agacher · 25–30 Dic 1985 · Moussa Traoré)';
+    }
     if (s >= 45 && item.id === 'AOF_ML') {
       return 'Repubblica del Mali (Golpe Militare Ten. Moussa Traoré — CMLN, 19 Novembre 1968)';
+    }
+    if (s >= 62 && item.id === 'AOF_BF') {
+      return 'Burkina Faso (Guerra di Natale Striscia di Agacher 25–30 Dic 1985 · Thomas Sankara · BFA_1984)';
     }
     if (s >= 61 && item.id === 'AOF_BF') {
       return 'Burkina Faso (Ridenominato da Alto Volta il 4 Agosto 1984 · Thomas Sankara · BFA_1984)';
@@ -720,8 +726,14 @@ for (const item of new Set(Object.values(AOF_PROVINCES_META))) {
     if (s >= 49 && item.id === 'AOF_BJ') {
       return 'République du Dahomey — Presidente Magg. Mathieu Kérékou (Governo Militare Rivoluzionario · 26 Ott 1972)';
     }
+    if (s >= 62 && item.id === 'AOF_ML') {
+      return 'République du Mali — Presidente Gen. Moussa Traoré (Bamako · Guerra di Natale Agacher 25–30 Dic 1985)';
+    }
     if (s >= 45 && item.id === 'AOF_ML') {
       return 'République du Mali — Comité Militaire de Libération Nationale (CMLN · Ten. Moussa Traoré · Golpe 19 Nov 1968)';
+    }
+    if (s >= 62 && item.id === 'AOF_BF') {
+      return 'Burkina Faso — Cap. Thomas Sankara (Ouagadougou · Guerra di Natale Agacher 25–30 Dic 1985 · BFA_1984)';
     }
     if (s >= 61 && item.id === 'AOF_BF') {
       return 'Burkina Faso — Cap. Thomas Sankara / CNR (Ouagadougou · Ridenominazione & Bandiera BFA_1984 · 4 Ago 1984)';
@@ -773,8 +785,14 @@ for (const item of new Set(Object.values(AOF_PROVINCES_META))) {
     if (s >= 49 && item.id === 'AOF_BJ') {
       return "26 Ottobre – 31 Dicembre 1972 (Repubblica del Dahomey — Golpe di Mathieu Kérékou): il 26 ottobre 1972 il Maggiore Mathieu Kérékou guida un colpo di Stato militare a Cotonou rovesciando il Consiglio Presidenziale civile di Justin Ahomadégbé e instaurando un governo militare nazionalista (il Paese assumerà il nome Benin solo nel 1975).";
     }
+    if (s >= 62 && item.id === 'AOF_ML') {
+      return "25–30 Dicembre 1985 (Repubblica del Mali — Guerra di Natale nella Striscia di Agacher): il 25 dicembre 1985 scoppiano brevi combattimenti armati tra Mali (Pres. Moussa Traoré) e Burkina Faso lungo la contesa Striscia di Agacher al confine settentrionale; il cessate il fuoco ANAD del 30 dicembre congela le posizioni in attesa del verdetto della Corte Internazionale di Giustizia del dicembre 1986.";
+    }
     if (s >= 45 && item.id === 'AOF_ML') {
       return "19 Novembre – 31 Dicembre 1968 (Repubblica del Mali — Golpe di Moussa Traoré): il 19 novembre 1968 ufficiali dell'esercito guidati dal Ten. Moussa Traoré rovesciano il Presidente socialista Modibo Keïta a Bamako, sciolgono il governo e instaurano il Comité Militaire de Libération Nationale (CMLN).";
+    }
+    if (s >= 62 && item.id === 'AOF_BF') {
+      return "25–30 Dicembre 1985 (Burkina Faso — Guerra di Natale nella Striscia di Agacher): tra il 25 e il 30 dicembre 1985 il Burkina Faso di Thomas Sankara e il Mali combattono la 'Guerra di Natale' per la sovranità sulla Striscia di Agacher fino alla tregua mediata dall'ANAD il 30 dicembre (spartizione definitiva CIG nel dicembre 1986 · bandiera BFA_1984).";
     }
     if (s >= 61 && item.id === 'AOF_BF') {
       return "4 Agosto – 31 Dicembre 1984 (Burkina Faso — Thomas Sankara): nel primo anniversario della rivoluzione del capitano Thomas Sankara, la Repubblica dell'Alto Volta viene ufficialmente rinominata Burkina Faso («Terra degli uomini integri») e adotta la bandiera bicolore rosso-verde con stella gialla al centro (BFA_1984).";

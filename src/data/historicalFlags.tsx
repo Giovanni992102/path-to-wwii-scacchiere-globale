@@ -206,6 +206,13 @@ import {
   BFA_1984_DATA_URL,
   EGY_1984_DATA_URL,
 } from './flags/flags1984';
+import {
+  OMN_1985_DATA_URL,
+  UK_GG_1985_DATA_URL,
+  PHL_1985_DATA_URL,
+  GL_1985_DATA_URL,
+  VCT_1985_DATA_URL,
+} from './flags/flags1985';
 
 const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: number }> = {
   MOZ_1975: { dataUrl: MOZ_1975_DATA_URL, width: 1023, height: 614 },
@@ -268,6 +275,11 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   TRNC_1984: { dataUrl: TRNC_1984_DATA_URL, width: 900, height: 600 },
   BFA_1984: { dataUrl: BFA_1984_DATA_URL, width: 900, height: 600 },
   EGY_1984: { dataUrl: EGY_1984_DATA_URL, width: 900, height: 600 },
+  OMN_1985: { dataUrl: OMN_1985_DATA_URL, width: 1050, height: 600 },
+  UK_GG_1985: { dataUrl: UK_GG_1985_DATA_URL, width: 900, height: 600 },
+  PHL_1985: { dataUrl: PHL_1985_DATA_URL, width: 1200, height: 600 },
+  GL_1985: { dataUrl: GL_1985_DATA_URL, width: 900, height: 600 },
+  VCT_1985: { dataUrl: VCT_1985_DATA_URL, width: 900, height: 600 },
 };
 
 import { FLAGS_1936 } from './flags/flags1936';
@@ -1558,17 +1570,15 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
 
 
-  // COMMONWEALTH DELLE FILIPPINE (1936-1946) — Bandiera ufficiale fornita dall'utente
+  // FILIPPINE (1936-1984 bandiera Commonwealth/Repubblica blu scuro; 1985-1986 EO 1010 Marcos azzurro chiaro)
 
-  PHL: () =>
-
-    svgWrap(
-
-      `<image href="${PHL_FLAG_DATA_URL}" xlink:href="${PHL_FLAG_DATA_URL}" width="1024" height="512" preserveAspectRatio="none" />`,
-
-      '0 0 1024 512'
-
-    ),
+  PHL: (step?: number) =>
+    typeof step === 'number' && step >= 62
+      ? officialSvgFlag('PHL_1985', 'Repubblica delle Filippine — Bandiera EO 1010 Azzurro Chiaro (25 Febbraio 1985 – 1986)')
+      : svgWrap(
+          `<image href="${PHL_FLAG_DATA_URL}" xlink:href="${PHL_FLAG_DATA_URL}" width="1024" height="512" preserveAspectRatio="none" />`,
+          '0 0 1024 512'
+        ),
 
 
 
@@ -3796,9 +3806,15 @@ HISTORICAL_FLAGS['FIJI'] = HISTORICAL_FLAGS['FJI'];
 HISTORICAL_FLAGS['FIGI'] = HISTORICAL_FLAGS['FJI'];
 
 HISTORICAL_FLAGS['OMN_1970'] = () =>
-  officialSvgFlag('OMN_1970', "Sultanato dell'Oman — Bandiera Qaboos (17 Dicembre 1970 – 1995)");
+  officialSvgFlag('OMN_1970', "Sultanato dell'Oman — Bandiera Qaboos (17 Dicembre 1970 – 1984)");
+HISTORICAL_FLAGS['OMN_1985'] = () =>
+  officialSvgFlag('OMN_1985', "Sultanato dell'Oman — Tre Bande Orizzontali Uguali 1:1:1 (1° Gennaio 1985+)");
 HISTORICAL_FLAGS['OMN'] = (step?: number) =>
-  step !== undefined && step >= 47 ? HISTORICAL_FLAGS['OMN_1970']() : HISTORICAL_FLAGS['OMN_1856']();
+  step !== undefined && step >= 62
+    ? HISTORICAL_FLAGS['OMN_1985']()
+    : step !== undefined && step >= 47
+      ? HISTORICAL_FLAGS['OMN_1970']()
+      : HISTORICAL_FLAGS['OMN_1856']();
 HISTORICAL_FLAGS['OM'] = HISTORICAL_FLAGS['OMN'];
 HISTORICAL_FLAGS['OMAN'] = HISTORICAL_FLAGS['OMN'];
 HISTORICAL_FLAGS['SULTANATE_OF_OMAN'] = HISTORICAL_FLAGS['OMN'];
@@ -4051,9 +4067,15 @@ HISTORICAL_FLAGS['KIR'] = (step?: number) =>
 HISTORICAL_FLAGS['KIRIBATI'] = HISTORICAL_FLAGS['KIR'];
 
 HISTORICAL_FLAGS['VCT_1979'] = () =>
-  officialSvgFlag('VCT_1979', 'Saint Vincent e Grenadine — Filetti Bianchi & Foglia Breadfruit (27 Ott 1979 – 1985)');
+  officialSvgFlag('VCT_1979', 'Saint Vincent e Grenadine — Filetti Bianchi & Foglia Breadfruit (27 Ott 1979 – 20 Ott 1985)');
+HISTORICAL_FLAGS['VCT_1985'] = () =>
+  officialSvgFlag('VCT_1985', 'Saint Vincent e Grenadine — Tre Diamanti Verdi "Gems" (21 Ottobre 1985+)');
 HISTORICAL_FLAGS['VCT'] = (step?: number) =>
-  step !== undefined && step < 56 ? HISTORICAL_FLAGS['UK'](step) : HISTORICAL_FLAGS['VCT_1979']();
+  step !== undefined && step >= 62
+    ? HISTORICAL_FLAGS['VCT_1985']()
+    : step !== undefined && step < 56
+      ? HISTORICAL_FLAGS['UK'](step)
+      : HISTORICAL_FLAGS['VCT_1979']();
 HISTORICAL_FLAGS['SAINT_VINCENT'] = HISTORICAL_FLAGS['VCT'];
 HISTORICAL_FLAGS['SAINT_VINCENT_AND_THE_GRENADINES'] = HISTORICAL_FLAGS['VCT'];
 
@@ -4116,6 +4138,16 @@ HISTORICAL_FLAGS['BRN'] = (step?: number) =>
   typeof step === 'number' && step < 61 ? HISTORICAL_FLAGS['BRU_1959']() : HISTORICAL_FLAGS['BRN_1984']();
 HISTORICAL_FLAGS['BRUNEI'] = HISTORICAL_FLAGS['BRN'];
 HISTORICAL_FLAGS['BN'] = HISTORICAL_FLAGS['BRN'];
+
+// BANDIERE 1985 (Oman OMN_1985 · Guernsey UK_GG_1985 · Filippine EO 1010 PHL_1985 · Groenlandia GL_1985 · Saint Vincent VCT_1985)
+HISTORICAL_FLAGS['UK_GG_1985'] = () =>
+  officialSvgFlag('UK_GG_1985', 'Baliato di Guernsey — Croce d’Oro Normanna su San Giorgio (15 Febbraio 1985+)');
+HISTORICAL_FLAGS['PHL_1985'] = () =>
+  officialSvgFlag('PHL_1985', 'Repubblica delle Filippine — Bandiera EO 1010 Azzurro Chiaro (25 Febbraio 1985 – 1986)');
+HISTORICAL_FLAGS['GL_1985'] = () =>
+  officialSvgFlag('GL_1985', 'Erfalasorput — Bandiera Ufficiale della Groenlandia (21 Giugno 1985+)');
+HISTORICAL_FLAGS['GREENLAND'] = HISTORICAL_FLAGS['GL_1985'];
+HISTORICAL_FLAGS['GROENLANDIA'] = HISTORICAL_FLAGS['GL_1985'];
 
 
 
@@ -4223,6 +4255,13 @@ export function getSecondaryCoFlag(
       openTarget: 'FIN',
     };
   }
+  if (display === 'GL_1985') {
+    return {
+      code: 'DEN',
+      title: 'Dannebrog — Regno di Danimarca (Sovranità sulla Groenlandia)',
+      openTarget: 'DEN',
+    };
+  }
   if (display === 'FO_1940') {
     const isBritishOcc = step >= 6 && step < 18;
     return {
@@ -4320,6 +4359,7 @@ export function getSecondaryCoFlag(
     display === 'UK_NI_1953' ||
     display === 'UK_IOM' ||
     display === 'UK_GG_1936' ||
+    display === 'UK_GG_1985' ||
     display === 'UK_JE_PRE81' ||
     display === 'UK_JE_1981' ||
     display === 'UK_FK_1948' ||
@@ -4642,6 +4682,17 @@ export function getSecondaryCoFlag(
       code: 'AX_1954',
       title: 'Bandiera Ufficiale della Provincia Autonoma delle Isole Åland (Adottata il 3 Aprile 1954)',
       openTarget: 'AX_1954',
+    };
+  }
+  if (
+    step >= 62 &&
+    code === 'DEN' &&
+    (fidUpper === 'GL_GREENLAND' || resNameLower.includes('greenland') || resNameLower.includes('groenlandia') || resNameLower.includes('kalaallit'))
+  ) {
+    return {
+      code: 'GL_1985',
+      title: 'Erfalasorput — Bandiera Ufficiale della Groenlandia (Adottata il 21 Giugno 1985 · Home Rule fuori dalla CEE)',
+      openTarget: 'GL_1985',
     };
   }
   if (
@@ -5511,11 +5562,17 @@ export function getSecondaryCoFlag(
 
     // Dipendenze della Corona & 4 Nazioni Costitutive del Regno Unito
     if (fidUpper === 'GG' || resNameLower.includes('guernsey')) {
-      return {
-        code: 'UK_GG_1936',
-        title: 'Baliato di Guernsey (Crown Dependency) — Croce di San Giorgio (1936–1985)',
-        openTarget: 'UK_GG_1936',
-      };
+      return step >= 62
+        ? {
+            code: 'UK_GG_1985',
+            title: 'Baliato di Guernsey (Crown Dependency) — Croce d’Oro Normanna (dal 15 Feb 1985)',
+            openTarget: 'UK_GG_1985',
+          }
+        : {
+            code: 'UK_GG_1936',
+            title: 'Baliato di Guernsey (Crown Dependency) — Croce di San Giorgio (1936–1985)',
+            openTarget: 'UK_GG_1936',
+          };
     }
     if (fidUpper === 'JE' || resNameLower.includes('jersey')) {
       return step >= 58

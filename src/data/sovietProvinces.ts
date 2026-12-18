@@ -9237,6 +9237,16 @@ export function resolveSovietProvince(
 
   if (!meta) return null;
 
+  if (step >= 62) {
+    return makeResult(
+      meta.getOwner(step),
+      meta.getHistoricalName(step),
+      `${meta.getNote(step)} — [DIC 1985: Morte di Konstantin Černenko il 10 Marzo 1985 · Elezione di Michail Gorbačëv a Segretario Generale del PCUS l'11 Marzo 1985 · Rinnovo Ventennale del Patto di Varsavia (26 Apr) & Vertice di Ginevra USA–URSS (19–21 Nov) · Uskorenie & Campagna Antialcol]`,
+      meta.getFaction(step),
+      `${meta.getAdminTitle(step)} · Segretario Gen. PCUS Michail Gorbačëv (11 Mar 1985)`
+    );
+  }
+
   if (step >= 61) {
     return makeResult(
       meta.getOwner(step),

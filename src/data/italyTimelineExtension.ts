@@ -59,6 +59,33 @@ export function resolveItalyExtendedStep(
   const profile = ALL_ITALY_PROFILES[canonId];
   const baseTitle = provBaseName || rawName || 'Provincia Italiana';
 
+  if (s >= 62) {
+    const isSigonellaSector = canonId === 'ITG17' || canonId === 'ITG19' || normName.includes('catania') || normName.includes('siracusa');
+    const isRomeCapital = canonId === 'ITI43' || normName.includes('roma');
+    const isValDiStava = canonId === 'ITH20' || normName.includes('trento');
+    const title85 = isSigonellaSector
+      ? `${baseTitle} — Crisi di Sigonella ITA–USA (10–11 Ott 1985)`
+      : isRomeCapital
+      ? 'Roma — Repubblica Italiana (Pres. Francesco Cossiga · 3 Lug 1985)'
+      : isValDiStava
+      ? `${baseTitle} — Repubblica Italiana (Tragedia della Val di Stava · 19 Lug 1985)`
+      : `${baseTitle} — Repubblica Italiana (Pres. Cossiga · Gov. Craxi 1985)`;
+    const note85 = isSigonellaSector
+      ? `10–11 Ottobre 1985 (${baseTitle} / Base Aeronavale di Sigonella): dopo il dirottamento del transatlantico Achille Lauro e l'intercettazione USA dell'aereo egiziano con Abul Abbas, i Carabinieri e la VAM dell'Aeronautica Militare difendono la giurisdizione sovrana italiana fronteggiando la Delta Force statunitense sulla pista di Sigonella.`
+      : isRomeCapital
+      ? `3 Luglio / Ottobre 1985 (Roma — Repubblica Italiana): eletto il 24 giugno con amplissima maggioranza parlamentare, Francesco Cossiga giura come ottavo Presidente della Repubblica (3 luglio) subentrando a Sandro Pertini; il governo Craxi rivendica la sovranità italiana nella crisi di Sigonella (10–11 ott) e guida il Vertice CEE di Milano (giu).`
+      : isValDiStava
+      ? `19 Luglio 1985 (Provincia Autonoma di Trento — Val di Stava): il crollo dei bacini di decantazione della miniera di Prestavel presso Tesero travolge Stava causando 268 vittime.`
+      : `31 Dicembre 1985 (Repubblica Italiana — ${baseTitle}): sotto la Presidenza di Francesco Cossiga (3 lug) e il governo Craxi, l'Italia partecipa all'Europa dei Dieci (Vertice CEE di Milano, pre-ingresso Spagna/Portogallo 1986) e affronta la crisi di Sigonella (10–11 ott).`;
+    return makeItResult(
+      'ITA',
+      title85,
+      note85,
+      'Alleati',
+      `Repubblica Italiana — Pres. Francesco Cossiga · Pres. Cons. Bettino Craxi (${baseTitle} · 1985)`
+    );
+  }
+
   if (s >= 9 && s <= 11) {
     const phaseTag =
       s === 9

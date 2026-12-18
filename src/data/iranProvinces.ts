@@ -600,6 +600,33 @@ const IRAN_UK_SOUTH_ZONE = new Set([
 ]);
 
 function resolveIranMetaAtStep(meta: IranProvinceInfo, s: number): ResolvedTerritory {
+  if (s >= 62) {
+    const isTehran = meta.id === 'IRN_TEH';
+    const isKurdish = meta.id === 'IRN_KRD' || meta.id === 'IRN_KOR' || meta.id === 'IRN_WAZ';
+    const isKhuzestan = meta.id === 'IRN_KHZ' || meta.id === 'IRN_KHU' || meta.id === 'IRN_KHZ_WEST';
+    const isBushehr = meta.id === 'IRN_BSH' || meta.id === 'IRN_BUS' || meta.id === 'IRN_HRZ' || meta.id === 'IRN_HOR';
+    const statusLabel = isTehran
+      ? `Tehran — Repubblica Islamica dell'Iran (Guerra delle Città Mar–Giu & Op. Badr · 1985 · IRN_1980)`
+      : isKhuzestan
+      ? `${meta.name} — Operazione Badr Paludi Hawizeh (Mar 1985) & Isole Majnoon`
+      : isBushehr
+      ? `${meta.name} — Terminale di Kharg Sotto Bombardamento & Guerra delle Petroliere (1985)`
+      : isKurdish
+      ? `${meta.name} — Repubblica Islamica dell'Iran (Fronte Zagros 1985)`
+      : `${meta.historicalName} (Repubblica Islamica dell'Iran — Op. Badr & Guerra delle Città · 1985)`;
+    const note1985 = isKhuzestan
+      ? `11–22 Marzo / 31 Dicembre 1985 (${meta.name} — Operazione Badr): dal Khuzestan e dalle paludi di Hawizeh l'Iran lancia l'Operazione Badr attraversando brevemente il Tigri verso la strada Basra–Baghdad prima dei contrattacchi iracheni; l'Iran mantiene le Isole Majnoon (al-Faw resta irachena pre-feb 1986).`
+      : isTehran || isBushehr
+      ? `Marzo – 31 Dicembre 1985 (${meta.name} — Guerra delle Città & Terminale di Kharg): tra marzo e giugno 1985 Teheran subisce raid missilistici e aerei nella 'Guerra delle Città' e il terminale petrolifero di Kharg affronta oltre settanta attacchi aerei iracheni nella Tanker War.`
+      : `31 Dicembre 1985 (${meta.name} — Repubblica Islamica dell'Iran): prosegue la guerra d'attrito con l'Iraq (Operazione Badr mar 1985 e Guerra delle Città) sotto la Guida Suprema Khomeini e il Pres. Ali Khamenei (bandiera IRN_1980).`;
+    return makeResult(
+      'IRN',
+      statusLabel,
+      note1985,
+      'Neutrale',
+      `Jomhuri-ye Eslami-ye Iran — Ayatollah Khomeini & Pres. Ali Khamenei (Op. Badr & Guerra delle Città · 1985)`
+    );
+  }
   if (s >= 61) {
     const isTehran = meta.id === 'IRN_TEH';
     const isKurdish = meta.id === 'IRN_KRD' || meta.id === 'IRN_KOR' || meta.id === 'IRN_WAZ';

@@ -41,7 +41,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [-3.00, 53.40],  // Liverpool
     ],
     description: 'La fondamentale linea di rifornimento vitale per la sopravvivenza della Gran Bretagna (armi, petrolio, cibo) e successiva arteria postbellica.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62],
   },
   {
     id: 'mediterranean_suez_lifeline',
@@ -63,7 +63,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [45.00, 12.80],  // Aden (Oceano Indiano)
     ],
     description: 'Il corridoio imperiale britannico più rapido per collegare la madrepatria con l\'India Britannica, il Medio Oriente e l\'Estremo Oriente.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62],
   },
   {
     id: 'cape_route',
@@ -85,7 +85,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [72.85, 18.95],  // Bombay (India)
     ],
     description: 'Rotta strategica oceanica dell\'Atlantico meridionale e dell\'Oceano Indiano lungo il Capo di Buona Speranza.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62],
   },
   {
     id: 'pacific_singapore_tokyo',
@@ -128,7 +128,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       ],
     ],
     description: 'La fondamentale linea di comunicazione aeronavale e mercantile che unisce la costa pacifica statunitense a Pearl Harbor, Guam e alle Filippine attraverso l\'Oceano Pacifico.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62],
   },
 
   // Nuove rotte strategiche per il conflitto bellico (1940-1945)
@@ -199,7 +199,11 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
 
   switch (lane.id) {
     case 'north_atlantic_convoy':
-      if (step >= 61) {
+      if (step >= 62) {
+        statusNote = 'Corridoio Atlantico NATO 1985 — Gorbačëv (`SOV`), Ginevra Nov, Groenlandia Fuori CEE (`GL_1985`), Schengen & Sanguinetti/Sarney';
+        color = '#5f87c0';
+        description = 'Al 31 dicembre 1985 Michail Gorbačëv guida l’URSS dall’11 marzo incontrando Ronald Reagan al Vertice di Ginevra (19–21 nov). La Groenlandia esce dalla CEE il 1° febbraio (`GL_1985` dal 21 giu), Spagna e Portogallo firmano l’adesione CEE (effettiva 1° gen 1986; CEE ancora a 10), 5 Paesi siglano Schengen (14 giu), Londra e Dublino firmano Hillsborough (15 nov), mentre Uruguay (1° mar) e Brasile (mar–apr) tornano alla democrazia.';
+      } else if (step >= 61) {
         statusNote = 'Corridoio Atlantico NATO 1984 — Rielezione Reagan (`USA`), URSS Černenko (`SOV`), CEE a 10 (Groenlandia Ancora CEE)';
         color = '#5f87c0';
         description = 'Al 31 dicembre 1984 Ronald Reagan è rieletto negli USA (6 nov), Konstantin Černenko guida l’URSS dal 13 febbraio (pre-Gorbačëv mar 1985) con boicottaggio delle Olimpiadi di Los Angeles, e le Comunità Europee restano a 10 membri con la Groenlandia ancora inclusa fino al 1° febbraio 1985.';
@@ -354,7 +358,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'mediterranean_suez_lifeline':
-      if (step >= 61) {
+      if (step >= 62) {
+        statusNote = 'CANALE DI SUEZ ATTIVO · Ritiro IDF Libano Sud (`LBJA`/`LBNA` -> `LEB`), Crisi Sigonella (`ITA`/`USA`) & Guerra dei Campi';
+        isContested = true;
+        color = '#5aa0c2';
+        description = 'Nel Mediterraneo tra febbraio e giugno 1985 Israele ritira il grosso dell’IDF da Sidone, Tiro e Nabatiye verso la stretta Fascia di Sicurezza sul confine (`LBJA`/`LBNA` tornano `LEB`) mentre a Beirut scoppia la Guerra dei Campi (`LBBA`). Il 10–11 ottobre l’Italia affronta la crisi di Sigonella con gli USA dopo l’Achille Lauro (`ITA`), in Albania Ramiz Alia succede a Hoxha (apr) e il Mar Rosso fronteggia il golpe Swar al-Dahab in Sudan (6 apr).';
+      } else if (step >= 61) {
         statusNote = 'CANALE DI SUEZ ATTIVO · Egitto `EGY_1984` (4 Ott) · TRNC Bianca `TRNC_1984` (7 Mar) · Libano Linea Verde / Ritiro MNF & Awali `ISR`';
         isContested = true;
         color = '#5aa0c2';
@@ -512,7 +521,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'cape_route':
-      if (step >= 61) {
+      if (step >= 62) {
+        statusNote = 'HORMUZ TANKER WAR & AFRICA 1985 — Op. Badr (`IQBA`), Bandiera `OMN_1985`, Guerra Natale Agacher, Fiume Lomba (`AOCCU`) & Emergenza `SAF`';
+        isContested = true;
+        color = '#ad7e64';
+        description = 'Nel Golfo Persico l’Oman adotta le bande uguali `OMN_1985` e la Guerra Iran–Iraq infuria con l’Operazione Badr (mar), la Guerra delle Città e i raid su Kharg (al-Faw ancora `IRQ`, Majnoon `IRN`). Nell’Africa sub-sahariana: golpe Swar al-Dahab (`SUD` 6 apr), Okello vs NRA (`UGA` 27 lug), Babangida (`NGA` 27 ago), Guerra di Natale Agacher (`MLI`/`HVO` 25–30 dic), Battaglia del Fiume Lomba (`AOCCU`), 4°/5° Berm nel Sahara (`MAR`/`RASD`) ed emergenza in Sudafrica (`SAF` lug).';
+      } else if (step >= 61) {
         statusNote = 'HORMUZ TANKER WAR & OCEANO INDIANO 1984 — Op. Kheibar Isole Majnoon (`IQBA`) · Indip. Brunei (`BRN_1984`) · India Rajiv Gandhi · Lusaka/Nkomati';
         isContested = true;
         color = '#ad7e64';
@@ -659,7 +673,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'transpacific_us_hawaii':
-      if (step >= 61) {
+      if (step >= 62) {
+        statusNote = 'Rotta Pacifica 1985 — Filippine EO 1010 (`PHL_1985`), Offensiva Secca Cambogia (`CAM`), ANZUS Congelato & Rainbow Warrior (`NZL`)';
+        isContested = true;
+        color = '#3d6c96';
+        description = 'Nel Sud-Est Asiatico l’offensiva secca RPK–Vietnam libera le basi di confine (`KH24`/`KH22` -> `CAM`, PM Hun Sen dal gen 1985); a Manila Marcos introduce la banda azzurro chiaro `PHL_1985` (25 feb) e in Afghanistan il contingente sovietico tocca il picco (~110k). Nel Pacifico meridionale il divieto nucleare di Wellington congela l’ANZUS (feb), la DGSE affonda la Rainbow Warrior ad Auckland (10 lug) e l’Australia restituisce Uluru agli Anangu (26 ott).';
+      } else if (step >= 61) {
         statusNote = 'Rotta Pacifica 1984 — Indip. Brunei (`BRN_1984` · 6° ASEAN), Accordo Hong Kong (`UK`/`CCP_CHI` 19 Dic) & Taegeukgi `ROK_1984`';
         isContested = true;
         color = '#3d6c96';

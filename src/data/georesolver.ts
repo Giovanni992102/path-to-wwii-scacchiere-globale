@@ -741,6 +741,16 @@ function resUganda1980(): ResolvedTerritory {
   );
 }
 
+function resUganda1985(): ResolvedTerritory {
+  return makeResult(
+    'UGA',
+    "Repubblica dell'Uganda (Golpe Tito Okello 27 Lug 1985 vs Avanzata NRA ad Ovest/Sud-Ovest)",
+    "27 Luglio – 31 Dicembre 1985 (Uganda — Giunta Okello vs NRA di Museveni): il 27 luglio 1985 il Gen. Tito Okello depone Milton Obote instaurando un Consiglio Militare a Kampala (Accordo di Nairobi del 17 dic); tuttavia l'Esercito di Resistenza Nazionale (NRA) di Yoweri Museveni controlla ormai gran parte dell'Uganda occidentale e sud-occidentale (Fort Portal, Kasese, Mbarara, Masaka) alle porte della capitale (presa solo il 26 gennaio 1986).",
+    'Neutrale',
+    'Republic of Uganda — Gen. Tito Okello (Kampala Pre-26 Gen 1986) · Ovest/SO: NRA Museveni'
+  );
+}
+
 function resKiribati1979(): ResolvedTerritory {
   return makeResult(
     'KIR',
@@ -872,6 +882,16 @@ function resSaintVincent1979(): ResolvedTerritory {
     "27 Ottobre – 31 Dicembre 1979 (Saint Vincent e Grenadine): cessa lo status di Stato Associato del Regno Unito e nasce lo Stato sovrano di Saint Vincent e Grenadine come Reame del Commonwealth con capitale Kingstown, Primo Ministro Milton Cato e la bandiera originale del 1979–1985 con la foglia dell'albero del pane (VCT_1979 · ingresso ONU nel set 1980).",
     'Alleati',
     'Saint Vincent and the Grenadines — Commonwealth Realm · PM Milton Cato (Kingstown · 27 Ott 1979 · VCT_1979)'
+  );
+}
+
+function resSaintVincent1985(): ResolvedTerritory {
+  return makeResult(
+    'VCT',
+    'Saint Vincent e Grenadine (Nuova Bandiera Tre Diamanti VCT_1985 · 21 Ott 1985 · Kingstown)',
+    "21 Ottobre – 31 Dicembre 1985 (Saint Vincent e Grenadine): adottata il 21 ottobre 1985 la bandiera definitiva a bande verticali blu, giallo e verde con tre diamanti verdi a V ('The Gems of the Antilles' · VCT_1985) sotto il governo del Primo Ministro James Fitz-Allen Mitchell.",
+    'Alleati',
+    'Saint Vincent and the Grenadines — Commonwealth Realm · PM James Fitz-Allen Mitchell (Kingstown · VCT_1985)'
   );
 }
 
@@ -2088,6 +2108,15 @@ export function resolveBuieZoneB(s: number): ResolvedTerritory {
 }
 
 export function resolveGreenland(s: number, rawName?: string): ResolvedTerritory {
+  if (s >= 62) {
+    return makeResult(
+      'DEN',
+      'Grønland / Kalaallit Nunaat (Uscita dalla CEE 1° Feb 1985 · Bandiera Erfalasorput GL_1985 21 Giu · PTOM Danese)',
+      "1° Febbraio / 21 Giugno – 31 Dicembre 1985 (Groenlandia — Regno di Danimarca): il 1° febbraio 1985 entra in vigore il Trattato sulla Groenlandia che sancisce l'uscita storica dell'isola dalla Comunità Economica Europea (CEE), primo territorio a recedere rimanendo PTOM danese (Home Rule · Premier Jonathan Motzfeldt). Il 21 giugno 1985 è issata ufficialmente la bandiera nazionale bicolore Erfalasorput (GL_1985).",
+      'Alleati',
+      'Kalaallit Nunaat (Home Rule / Kongeriget Danmark · Fuori CEE dal 1° Feb 1985 · Bandiera GL_1985)'
+    );
+  }
   if (s >= 61) {
     return makeResult(
       'DEN',
@@ -6583,6 +6612,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
 
   // Africa: Indipendenti, Colonie, AOI
   if (nrm_hb.includes('liberia') || nrm_hb.includes('monrovia')) {
+    if (s >= 62) {
+      return makeResult(
+        'LBR',
+        'Republic of Liberia (Elezioni Contestate Ott & Fallito Golpe Quiwonkpa 12 Nov 1985 · Samuel Doe)',
+        "Ottobre / 12 Novembre – 31 Dicembre 1985 (Liberia — Samuel Doe): proclamato vincitore delle contestate elezioni presidenziali di ottobre, il Gen. Samuel Doe sopravvive il 12 novembre 1985 al tentativo di colpo di Stato dell'ex comandante Thomas Quiwonkpa, scatenando dure rappresaglie militari nella contea di Nimba.",
+        'Neutrale',
+        'Republic of Liberia — Pres. Gen. Samuel K. Doe (Monrovia · Post-Golpe Quiwonkpa 12 Nov 1985)'
+      );
+    }
     if (s >= 57) {
       return makeResult(
         'LBR',
@@ -6890,6 +6928,9 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       'Alleati',
       'Kenya Colony and Protectorate — Emergenza Mau Mau (Gov. Sir Evelyn Baring · Gen. Sir George Erskine, 1953)'
     );
+  }
+  if (s >= 62 && nrm_hb.includes('uganda')) {
+    return resUganda1985();
   }
   if (s >= 57 && nrm_hb.includes('uganda')) {
     return resUganda1980();
@@ -10151,7 +10192,7 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
             return resSaintLucia1979();
           }
           if (isStVincent56) {
-            return resSaintVincent1979();
+            return s >= 62 ? resSaintVincent1985() : resSaintVincent1979();
           }
         }
         if (s >= 44) {
@@ -11910,6 +11951,59 @@ export function resolveLevantMandateProvince(ft: any, s: number): ResolvedTerrit
   if (s >= 35) {
     const rawTitle = props.HISTORICAL_NAME || props.NAME || props.name || (isLeb ? 'Beirut' : 'Damasco');
     if (isLeb) {
+      if (s >= 62) {
+        const isBeirut = pOrig === 'LBBA' || pNid === 'LBBA' || pName.includes('beirut') || pName.includes('beyrouth');
+        if (isBeirut) {
+          return makeResult(
+            'LEB',
+            'Beirut — Repubblica Libanese (Guerra dei Campi Mag–Giu & Accordo Tripartito di Damasco 28 Dic 1985)',
+            "Maggio – 31 Dicembre 1985 (Beirut — Guerra dei Campi & Linea Verde): tra maggio e giugno 1985 le milizie sciite Amal assediano i campi profughi palestinesi di Sabra, Shatila e Bourj el-Barajneh a Beirut Ovest ('Guerra dei Campi'); il 28 dicembre le principali fazioni firmano l'Accordo Tripartito a Damasco.",
+            'Neutrale',
+            'Repubblica Libanese — Pres. Amine Gemayel / PM Rashid Karame (Beirut · Guerra dei Campi 1985)'
+          );
+        }
+        const isMountLeb = pOrig === 'LBJL' || pNid === 'LBJL' || pName.includes('monte libano') || pName.includes('mont-liban') || pName.includes('shouf') || pName.includes('chouf');
+        if (isMountLeb) {
+          return makeResult(
+            'LEB',
+            `${rawTitle} — Settore Cristiano Forze Libanesi vs PSP/Siria (Rivolta Geagea & Shouf · 1985)`,
+            `31 Dicembre 1985 (${rawTitle} — Monte Libano): dopo l'intifada interna alle Forze Libanesi guidata da Samir Geagea ed Elie Hobeika (marzo 1985), il nord cristiano del Monte Libano resta in mano alle Forze Libanesi mentre lo Shouf resta controllato dai drusi PSP con appoggio siriano.`,
+            'Neutrale',
+            `Repubblica Libanese / Conteso PSP (SYR) nello Shouf (Dic 1985 · ${rawTitle})`
+          );
+        }
+        const isSouthSecurityZone =
+          pOrig === 'LBJA' ||
+          pNid === 'LBJA' ||
+          pOrig === 'LBNA' ||
+          pNid === 'LBNA' ||
+          pName.includes('meridionale') ||
+          pName.includes('liban-sud') ||
+          pName.includes('sidone') ||
+          pName.includes('tiro') ||
+          pName.includes('nabatieh');
+        if (isSouthSecurityZone) {
+          return makeResult(
+            'LEB',
+            `${rawTitle} — Ritiro IDF a Sidone/Tiro/Nabatiye (Feb–Giu 1985) & Stretta Fascia di Sicurezza Sud`,
+            `16 Febbraio / Giugno – 31 Dicembre 1985 (${rawTitle} — Evacuazione Parziale Israeliana): tra il 16 febbraio (Sidone) e aprile–giugno 1985 (Tiro, Nabatiye, valle del Litani), Israele ritira il grosso dell'IDF dalla linea del fiume Awali restituendo le aree urbane alla sovranità del Libano (LEB), ma mantenendo una stretta 'Fascia di Sicurezza' di frontiera presidiata assieme all'SLA (Antoine Lahad, inclusa l'enclave di Jezzine).`,
+            'Neutrale',
+            `Repubblica Libanese (Ritiro IDF Feb–Giu 1985 · Stretta Fascia Sicurezza IDF/SLA al Confine Sud · ${rawTitle})`
+          );
+        }
+        const isBeqaa = pOrig === 'LBBI' || pNid === 'LBBI' || pName.includes('beqaa') || pName.includes('zahl');
+        return makeResult(
+          'SYR',
+          isBeqaa
+            ? `${rawTitle} — Saldo Presidio Siriano nella Beqaa (Sponsor Accordo Tripartito · Dic 1985)`
+            : `${rawTitle} — Controllo Militare Siriano (Tripoli / Akkar / Alta Beqaa · Scontri Fazioni 1985)`,
+          isBeqaa
+            ? `31 Dicembre 1985 (${rawTitle} — Valle della Beqaa): la Siria di Hafiz al-Asad domina la Beqaa centro-settentrionale sostenendo Amal e Hezbollah sul nuovo fronte lungo la Fascia di Sicurezza meridionale.`
+            : `31 Dicembre 1985 (${rawTitle} — Libano Settentrionale): presidio militare siriano saldo tra Tripoli (scontri autunnali col Movimento Tawhid), Akkar e Alta Beqaa.`,
+          'Neutrale',
+          `Repubblica Araba Siriana (Tripoli / Akkar / Beqaa · Dic 1985 · ${rawTitle})`
+        );
+      }
       if (s >= 61) {
         const isBeirut = pOrig === 'LBBA' || pNid === 'LBBA' || pName.includes('beirut') || pName.includes('beyrouth');
         if (isBeirut) {
@@ -15414,6 +15508,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
 
     // Caso 1: Porto e Insediamento di Aden (YEAD) - Porto del Raj (1936) vs Colonia della Corona (1937-1947)
     if (cleanId === 'YEAD' || yeMeta?.entityKind === 'ADEN_PORT') {
+      if (s >= 62) {
+        return makeResult(
+          'YMD',
+          'Aden — Capitale PDRY (Pres. Ali Nasir Muhammad · Pre-Crisi Gen 1986)',
+          "31 Dicembre 1985 (Aden — Repubblica Democratica Popolare dello Yemen): il Presidente Ali Nasir Muhammad guida ancora lo Yemen del Sud filo-sovietico mentre crescono le tensioni interne al Partito Socialista Yemenita alla vigilia della sanguinosa guerra civile di Aden del 13–24 gennaio 1986 (`YMD_1967`).",
+          'Comintern',
+          "People's Democratic Republic of Yemen (PDRY) — Aden · Pres. Ali Nasir Muhammad (Pre-Gen 1986)"
+        );
+      }
       if (s >= 55) {
         return makeResult(
           'YMD',
@@ -15497,6 +15600,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
 
     // Caso 2: Protettorato di Aden (7 Governatorati — WAP / EAP)
     if (yeMeta?.entityKind === 'ADEN_PROTECTORATE') {
+      if (s >= 62) {
+        return makeResult(
+          'YMD',
+          `${yeMeta?.historicalName || p.HISTORICAL_NAME || rawName} — PDRY (Pres. Ali Nasir Muhammad · Pre-Crisi 1986)`,
+          `${yeMeta?.name || rawName} · 31 Dicembre 1985 (Yemen del Sud — PDRY \`YMD\`): governato dal Presidente Ali Nasir Muhammad con forti legami militari con l'URSS prima dello scontro armato interno al Partito Socialista del gennaio 1986.`,
+          'Comintern',
+          `People's Democratic Republic of Yemen (PDRY) — ${yeMeta?.name || rawName} (Ali Nasir Muhammad · 1985)`
+        );
+      }
       if (s >= 55) {
         return makeResult(
           'YMD',
@@ -19290,6 +19402,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
 
     case 'ALB':
     case 'AL': {
+      if (s >= 62) {
+        return makeResult(
+          'ALB',
+          `${rawName || 'Albania'} (Morte di Enver Hoxha 11 Apr 1985 · Successione Ramiz Alia)`,
+          "11–13 Aprile – 31 Dicembre 1985 (Repubblica Popolare Socialista d'Albania): l'11 aprile 1985 muore a Tirana lo storico dittatore Enver Hoxha; gli succede il 13 aprile Ramiz Alia alla guida del Partito del Lavoro d'Albania (PPSH) e dello Stato, mantenendo l'isolazionismo pur avviando prime caute aperture commerciali (fuori dal Patto di Varsavia dal 1968).",
+          'Comintern',
+          'Republika Popullore Socialiste e Shqipërisë — Ramiz Alia (Post-Hoxha Apr 1985)'
+        );
+      }
       if (s >= 45) {
         return makeResult(
           'ALB',
@@ -20452,6 +20573,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
 
     case 'BEL':
     case 'BE':
+      if (s >= 62) {
+        return makeResult(
+          'BEL',
+          `${rawName || 'Belgique'} (Regno del Belgio — Accordo di Schengen 14 Giu 1985 · CEE a 10)`,
+          "14 Giugno – 31 Dicembre 1985 (Regno del Belgio — Bruxelles): membro fondatore della CEE (ancora a 10 Stati al dic 1985), il 14 giugno 1985 il Belgio firma l'Accordo di Schengen con Francia, Lussemburgo, Paesi Bassi e RFT per la futura eliminazione dei controlli alle frontiere interne; il 29 maggio Bruxelles è scossa dalla tragedia dello stadio Heysel.",
+          'Alleati',
+          'Royaume de Belgique / Koninkrijk België — Re Baldovino · PM Wilfried Martens (Schengen 14 Giu 1985)'
+        );
+      }
       if (s >= 28) {
         return makeResult(
           'BEL',
@@ -20562,6 +20692,25 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'HOL':
     case 'NLD':
     case 'NL':
+      if (s >= 62) {
+        const hol85Label = nrm.includes('aruba')
+          ? 'Aruba (Antille Olandesi — Ancora nella Federazione fino al 31 Dic 1985 · Status Aparte 1° Gen 1986)'
+          : nrm.includes('curacao') || nrm.includes('bonaire') || nrm.includes('antille')
+          ? `${rawName || 'Nederlandse Antillen'} (Antille Olandesi — Regno dei Paesi Bassi · Pre-Distacco Aruba 1986)`
+          : `${rawName || 'Nederland'} (Regno dei Paesi Bassi — Accordo di Schengen 14 Giu 1985 · Lubbers)`;
+        const hol85Note = nrm.includes('aruba')
+          ? "31 Dicembre 1985 (Aruba — Regno dei Paesi Bassi): alla vigilia dell'entrata in vigore dello Status Aparte fissata alla mezzanotte del 1° gennaio 1986, Aruba fa ancora formalmente parte delle Antille Olandesi entro il Regno dei Paesi Bassi."
+          : "14 Giugno – 31 Dicembre 1985 (Regno dei Paesi Bassi): il 14 giugno 1985 L'Aia firma l'Accordo di Schengen con Belgio, Francia, Lussemburgo e Germania Ovest (CEE a 10); nei Caraibi, Aruba rimane parte delle Antille Olandesi fino al 1° gennaio 1986.";
+        return makeResult(
+          'HOL',
+          hol85Label,
+          hol85Note,
+          'Alleati',
+          nrm.includes('aruba')
+            ? 'Koninkrijk der Nederlanden — Nederlandse Antillen / Aruba (Status Aparte dal 1° Gen 1986)'
+            : 'Koninkrijk der Nederlanden — Regina Beatrice · PM Ruud Lubbers (Schengen 14 Giu 1985)'
+        );
+      }
       if (s >= 18) {
         const holPost = getTop('HOL');
         return makeResult(
@@ -20645,6 +20794,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
 
     case 'LUX':
     case 'LU':
+      if (s >= 62) {
+        return makeResult(
+          'LUX',
+          `${rawName || 'Luxembourg'} (Granducato di Lussemburgo — Firma dell'Accordo di Schengen · 14 Giu 1985)`,
+          "14 Giugno – 31 Dicembre 1985 (Lussemburgo — Schengen): lungo la Mosella a Schengen, a bordo della motonave Princesse Marie-Astrid, Belgio, Francia, Lussemburgo, Paesi Bassi e Germania Ovest firmano il 14 giugno 1985 l'Accordo di Schengen (non ancora operativo al 31 dic 1985 · CEE a 10).",
+          'Alleati',
+          'Grand-Duché de Luxembourg — Granduca Giovanni · PM Jacques Santer (Schengen 14 Giu 1985)'
+        );
+      }
       if (s >= 17) {
         const luxPost = getTop('LUX');
         return makeResult(
@@ -20836,6 +20994,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'IRL':
     case 'EIR':
     case 'IE':
+      if (s >= 62) {
+        return makeResult(
+          'IRE',
+          `${rawName || "Repubblica d'Irlanda"} (Accordo Anglo-Irlandese di Hillsborough · 15 Nov 1985 · Garret FitzGerald)`,
+          "15 Novembre – 31 Dicembre 1985 (Repubblica d'Irlanda): il Taoiseach Garret FitzGerald e il PM britannico Margaret Thatcher firmano al Castello di Hillsborough l'Accordo Anglo-Irlandese (15 nov), conferendo a Dublino un ruolo consultivo sugli affari dell'Irlanda del Nord tramite una conferenza intergovernativa permanente (membro CEE a 10).",
+          'Neutrale',
+          "Republic of Ireland / Poblacht na hÉireann — Pres. Patrick Hillery · Taoiseach Garret FitzGerald (15 Nov 1985)"
+        );
+      }
       if (s >= 23) {
         return makeResult(
           'IRE',
@@ -20863,8 +21030,16 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'POR':
     case 'PRT':
     case 'PT':
-
-  if (s >= 51) {
+      if (s >= 62) {
+        return makeResult(
+          'POR',
+          `${rawName || 'Portugal'} (Repubblica Portoghese — Trattato CEE 12 Giu · Effettivo 1° Gen 1986 · PM Cavaco Silva)`,
+          "12 Giugno / 6 Novembre – 31 Dicembre 1985 (Portogallo): il 12 giugno 1985 a Lisbona (Monastero dos Jerónimos) Mário Soares firma il Trattato di Adesione alle Comunità Europee (CEE), la cui entrata in vigore è fissata alla mezzanotte del 1° gennaio 1986 (al 31 dic 1985 il Portogallo non è ancora membro attivo CEE); dal 6 novembre guida il governo Aníbal Cavaco Silva (membro NATO).",
+          'Alleati',
+          'República Portuguesa — Pres. Ramalho Eanes · PM Aníbal Cavaco Silva (Trattato CEE 12 Giu -> 1° Gen 1986)'
+        );
+      }
+      if (s >= 51) {
         return makeResult(
           'POR',
           rawName,
@@ -20990,6 +21165,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'BRA':
     case '076':
     case 'XBR':
+      if (s >= 62) {
+        return makeResult(
+          'BRA',
+          `${rawName || 'Brasil'} (Ritorno alla Democrazia — Nova República · Pres. José Sarney Mar–Apr 1985)`,
+          "15 Marzo / 21 Aprile – 31 Dicembre 1985 (Brasile — Fine della Dittatura Militare): il 15 marzo 1985 termina dopo 21 anni il regime militare brasiliano; dopo il ricovero urgente e la morte del Presidente eletto Tancredo Neves (21 apr), assume pienamente la presidenza della Repubblica José Sarney aprendo la Nova República democratica.",
+          'Alleati',
+          'República Federativa do Brasil — Presidente José Sarney (Nova República · Fine Regime Militare 1985)'
+        );
+      }
       if (s >= 45) {
         return makeResult(
           'BRA',
@@ -21113,6 +21297,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'COL':
     case '170':
     case 'XCO':
+      if (s >= 62) {
+        return makeResult(
+          'COL',
+          `${rawName || 'Colombia'} (Assedio Palazzo di Giustizia 6–7 Nov & Tragedia di Armero 13 Nov 1985)`,
+          "6–13 Novembre – 31 Dicembre 1985 (Colombia — Governo Belisario Betancur): il 6–7 novembre guerriglieri dell'M-19 occupano il Palazzo di Giustizia di Bogotà con sanguinoso sgombero militare (circa 100 vittime incl. metà della Corte Suprema); il 13 novembre l'eruzione del vulcano Nevado del Ruiz genera i lahar che distruggono Armero nel Tolima (~25.000 morti).",
+          'Alleati',
+          'República de Colombia — Pres. Belisario Betancur (Bogotà Palazzo di Giustizia & Armero Nov 1985)'
+        );
+      }
       if (s >= 30) {
         return makeResult(
           'COL',
@@ -21227,6 +21420,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'URU':
     case '858':
     case 'XUY':
+      if (s >= 62) {
+        return makeResult(
+          'URU',
+          `${getTop('URU').name || rawName || "República Oriental del Uruguay"} (Ritorno alla Democrazia — Pres. Julio María Sanguinetti · 1° Mar 1985)`,
+          "1° Marzo – 31 Dicembre 1985 (Uruguay — Fine della Dittatura Civico-Militare): il 1° marzo 1985 Julio María Sanguinetti (Partido Colorado) giura come Presidente costituzionale a Montevideo, ponendo termine alla dittatura militare instaurata nel giugno 1973.",
+          'Alleati',
+          'República Oriental del Uruguay — Presidente Julio María Sanguinetti (dal 1° Mar 1985 · Democrazia)'
+        );
+      }
       if (s >= 50) {
         return makeResult(
           'URU',
@@ -21264,6 +21466,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'GTM':
     case '320':
     case 'XGT':
+      if (s >= 62) {
+        return makeResult(
+          'GTM',
+          `${getTop('GTM').name || 'República de Guatemala'} (Gen. Mejía Víctores Ancora in Carica · Elezioni Cerezo 8 Dic · Insediamento Gen 1986)`,
+          "8–31 Dicembre 1985 (Guatemala): il democristiano Vinicio Cerezo vince il ballottaggio presidenziale dell'8 dicembre, ma al 31 dicembre 1985 resta ancora capo di Stato militare il Gen. Óscar Humberto Mejía Víctores fino all'insediamento civile del 14 gennaio 1986.",
+          'Alleati',
+          'República de Guatemala — Gen. Óscar Humberto Mejía Víctores (Transizione Pre-14 Gen 1986)'
+        );
+      }
       if (s >= 59) {
         return makeResult(
           'GTM',
@@ -21575,6 +21786,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'HAI':
     case '332':
     case 'XHT':
+      if (s >= 62) {
+        return makeResult(
+          'HAI',
+          'Repubblica di Haiti (Regime di Jean-Claude Duvalier · Proteste & Bandiera HAI_1964 · Pre-Feb 1986)',
+          "31 Dicembre 1985 (Haiti): nonostante le crescenti proteste popolari a Gonaïves contro la repressione e la crisi economica, il Presidente a vita Jean-Claude 'Baby Doc' Duvalier mantiene il controllo di Port-au-Prince fino alla fuga del 7 febbraio 1986 (bandiera HAI_1964).",
+          'Neutrale',
+          "République d'Haïti — Presidente a vita Jean-Claude Duvalier (Port-au-Prince · Pre-Feb 1986)"
+        );
+      }
       if (s >= 41) {
         return makeResult(
           'HAI',
@@ -22022,6 +22242,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     }
     case 'AST':
     case 'AU':
+      if (s >= 62) {
+        return makeResult(
+          'AST',
+          `${getTop('AST').name || "Commonwealth d'Australia"} (Restituzione Uluru / Kata Tjuta agli Anangu · 26 Ott 1985 · PM Bob Hawke)`,
+          "26 Ottobre – 31 Dicembre 1985 (Australia — PM Bob Hawke): il Governatore Generale Sir Ninian Stephen restituisce formalmente i titoli fondiari di Uluru (Ayers Rock) e Kata Tjuta ai proprietari tradizionali aborigeni Anangu (cogestione nazionale); in politica estera Canberra mantiene saldo l'ANZUS.",
+          'Alleati',
+          'Commonwealth of Australia — PM Bob Hawke (Restituzione Uluru 26 Ott 1985)'
+        );
+      }
       if (s >= 61) {
         return makeResult(
           'AST',
@@ -22047,6 +22276,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       return makeResult('NZL', 'Western Samoa (Tutela Neozelandese)', 'Territorio sotto mandato / tutela ONU della Nuova Zelanda.', s >= 4 ? 'Alleati' : 'Neutrale');
     case 'NZL':
     case 'NZ':
+      if (s >= 62 && nid !== 'HIST_XX_SAMOA' && !nrm.includes('samoa') && nid !== 'HIST_XX_NIUE' && !nrm.includes('niue') && nid !== 'CK_COOK' && !nrm.includes('cook')) {
+        return makeResult(
+          'NZL',
+          `${rawName || 'Nuova Zelanda'} (Linea Antinucleare & Rottura ANZUS Feb · Caso Rainbow Warrior Auckland 10 Lug 1985)`,
+          "Febbraio / 10 Luglio – 31 Dicembre 1985 (Nuova Zelanda — PM David Lange): a febbraio Wellington vieta lo scalo al cacciatorpediniere USS Buchanan portando gli USA a congelare gli obblighi ANZUS verso la Nuova Zelanda; il 10 luglio agenti francesi della DGSE affondano nel porto di Auckland la nave ecologista di Greenpeace Rainbow Warrior.",
+          'Alleati',
+          'New Zealand — PM David Lange (Wellington · Crisi ANZUS & Affare Rainbow Warrior 1985)'
+        );
+      }
       if (s >= 39 && (nid === 'HIST_XX_SAMOA' || (nrm.includes('samoa') && !nrm.includes('american')))) {
         return makeResult(
           'WSM',
@@ -22089,6 +22327,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       );
     case 'SAF':
     case 'ZA':
+      if (s >= 62) {
+        return makeResult(
+          'SAF',
+          'Repubblica del Sudafrica (Stato d’Emergenza Parziale 20–21 Lug · Discorso Rubicone & COSATU · 1985)',
+          "20 Luglio / 15 Agosto – 31 Dicembre 1985 (Sudafrica — P.W. Botha): il 20–21 luglio il governo dell'apartheid proclama lo stato di emergenza parziale in 36 distretti contro le rivolte nelle township (Ris. CdS ONU 569); il 15 agosto il discorso del 'Rubicone' a Durban respinge la riforma politica e a dicembre nasce il sindacato anti-apartheid COSATU.",
+          'Alleati',
+          'Republic of South Africa — State Pres. P.W. Botha (Stato d’Emergenza Lug 1985 · Discorso Rubicone)'
+        );
+      }
       if (s >= 61) {
         return makeResult(
           'SAF',
@@ -22289,6 +22536,32 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'IRQ':
     case '368':
     case 'XIQ':
+    if (s >= 62) {
+        const irqIdUpper62 = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
+        if (irqIdUpper62 === 'IQAR' || irqIdUpper62 === 'IQSU') {
+          return makeResult(
+            'IRQ',
+            `${rawName || (irqIdUpper62 === 'IQAR' ? 'Arbil / Erbil' : 'Sulaymaniyah')} — Fronte Zagros (Guerra Iran–Iraq 1985)`,
+            `31 Dicembre 1985 (${rawName || irqIdUpper62} — Fronte Curdo-Zagros): l'Iraq controlla i centri del governatorato fronteggiando i peshmerga di KDP/PUK e i presidi iraniani nei settori montani di Haj Omran e Panjwin.`,
+            'Neutrale',
+            `Repubblica dell'Iraq — ${irqIdUpper62 === 'IQAR' ? 'Erbil / Haj Omran' : 'Sulaymaniyah / Panjwin'} (1985)`
+          );
+        }
+        const isBasra62 = irqIdUpper62 === 'IQBA' || nrm.includes('basra');
+        return makeResult(
+          'IRQ',
+          isBasra62
+            ? 'Al-Basrah / Bassora — Operazione Badr (Mar 1985) & Guerra delle Città (al-Faw Ancora Iraq · Majnoon Iran)'
+            : `Al-Jumhūriyyah al-‘Irāqiyyah (${rawName || "Repubblica dell'Iraq"} — Guerra delle Città & Tanker War · Dic 1985)`,
+          isBasra62
+            ? "11–22 Marzo / 31 Dicembre 1985 (Al-Basrah / Bassora — Operazione Badr): nella grande offensiva nelle paludi di Hawizeh (Op. Badr, 11–22 mar), l'Iran raggiunge brevemente il Tigri verso la strada Basra–Baghdad prima di essere respinto con armi chimiche irachene. L'Iran conserva le Isole Majnoon, mentre la penisola di al-Faw resta ancora interamente sotto controllo dell'Iraq (cadrà in Val-Fajr 8 solo nel feb 1986)."
+            : "Marzo – 31 Dicembre 1985 (Repubblica dell'Iraq — Pres. Saddam Hussein): respinta l'Operazione Badr (mar) e condotta la 'Guerra delle Città' missilistica/aerea su Teheran e le raffinerie iraniane (Kharg), l'Iraq difende Bassora e la penisola di al-Faw (ancora irachena al dic 1985).",
+          'Neutrale',
+          isBasra62
+            ? "Al-Jumhūriyyah al-'Irāqiyyah — Al-Basrah (Op. Badr Respinta · al-Faw Ancora IRQ · Majnoon IRN 1985)"
+            : "Al-Jumhūriyyah al-'Irāqiyyah — Pres. Saddam Hussein (Baghdad · Guerra delle Città 1985)"
+        );
+      }
     if (s >= 61) {
         const irqIdUpper61 = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
         if (irqIdUpper61 === 'IQAR') {
@@ -22796,6 +23069,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'OM':
     case 'OMN':
     case '512':
+      if (s >= 62) {
+        return makeResult(
+          'OMN',
+          "Sultanato dell'Oman (Bandiera Standardizzata a Bande Uguali 1:1:1 OMN_1985 · 1° Gen 1985 · Membro CCG)",
+          "1° Gennaio – 31 Dicembre 1985 (Sultanato dell'Oman): dal 1985 la bandiera nazionale viene ufficialmente uniformata con tre bande orizzontali bianca, rossa e verde di uguale larghezza 1:1:1 (OMN_1985) sotto il Sultano Qaboos bin Said (membro fondatore del Consiglio di Cooperazione del Golfo CCG).",
+          'Neutrale',
+          "Saltanat 'Uman — Sultano Qaboos bin Said Al Said (Mascate · OMN_1985)"
+        );
+      }
       if (s >= 47) {
         return makeResult(
           'OMN',
@@ -22845,6 +23127,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'LBR':
     case '430':
     case 'XLR':
+      if (s >= 62) {
+        return makeResult(
+          'LBR',
+          'Repubblica di Liberia (Elezioni Contestate Ott & Fallito Golpe Quiwonkpa 12 Nov 1985 · Samuel Doe)',
+          "Ottobre / 12 Novembre – 31 Dicembre 1985 (Liberia — Samuel Doe): proclamato vincitore delle contestate elezioni presidenziali di ottobre, il Gen. Samuel Doe sopravvive il 12 novembre 1985 al tentativo di colpo di Stato dell'ex comandante Thomas Quiwonkpa, scatenando dure rappresaglie militari nella contea di Nimba.",
+          'Neutrale',
+          'Republic of Liberia — Pres. Gen. Samuel K. Doe (Monrovia · Post-Golpe Quiwonkpa 12 Nov 1985)'
+        );
+      }
       if (s >= 57) {
         return makeResult('LBR', 'Repubblica di Liberia (Golpe Militare Sgt. Magg. Samuel K. Doe · 12 Aprile 1980)', "12 Aprile – 31 Dicembre 1980 (Liberia — Samuel Doe): il 12 aprile 1980 il colpo di Stato del sergente maggiore Samuel Doe depone il Presidente William Tolbert a Monrovia ponendo fine a 133 anni di dominio dell'élite americo-liberiana.", 'Neutrale', 'Republic of Liberia — PRC Chairman Samuel K. Doe (Monrovia · 12 Apr 1980)');
       }
@@ -23252,6 +23543,18 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nid.includes('LBR') ||
         nid === 'LR'
       ) {
+        if (s >= 62) {
+          return makeResult(
+            'LBR',
+            'Repubblica di Liberia (Elezioni Contestate Ott & Fallito Golpe Quiwonkpa 12 Nov 1985 · Samuel Doe)',
+            "Ottobre / 12 Novembre – 31 Dicembre 1985 (Liberia — Samuel Doe): proclamato vincitore delle contestate elezioni presidenziali di ottobre, il Gen. Samuel Doe sopravvive il 12 novembre 1985 al tentativo di colpo di Stato dell'ex comandante Thomas Quiwonkpa, scatenando dure rappresaglie militari nella contea di Nimba.",
+            'Neutrale',
+            'Republic of Liberia — Pres. Gen. Samuel K. Doe (Monrovia · Post-Golpe Quiwonkpa 12 Nov 1985)'
+          );
+        }
+        if (s >= 57) {
+          return makeResult('LBR', 'Repubblica di Liberia (Golpe Militare Sgt. Magg. Samuel K. Doe · 12 Aprile 1980)', "12 Aprile – 31 Dicembre 1980 (Liberia — Samuel Doe): il 12 aprile 1980 il colpo di Stato del sergente maggiore Samuel Doe depone il Presidente William Tolbert a Monrovia ponendo fine a 133 anni di dominio dell'élite americo-liberiana.", 'Neutrale', 'Republic of Liberia — PRC Chairman Samuel K. Doe (Monrovia · 12 Apr 1980)');
+        }
         if (s >= 19) {
           return makeResult('LBR', 'Repubblica di Liberia (Monrovia — Presidenza William V.S. Tubman)', 'Repubblica sovrana dell\'Africa occidentale, membro fondatore dell\'ONU; politica Open Door e Porto Franco di Monrovia.', 'Neutrale', 'Repubblica di Liberia (Presidente William V.S. Tubman)');
         }
@@ -23340,7 +23643,7 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
           return resSaintLucia1979();
         }
         if (s >= 56 && (nrm.includes('saint vincent') || nrm.includes('st. vincent') || nid.startsWith('VC') || nid === 'HIST_XX_SAINT_VINCENT_AND_THE_GRENADINES')) {
-          return resSaintVincent1979();
+          return s >= 62 ? resSaintVincent1985() : resSaintVincent1979();
         }
         if (s >= 44 && (nrm.includes('antigua') || nrm.includes('saint kitts') || nrm.includes('st. kitts') || (nrm.includes('dominica') && !nrm.includes('dominican')) || nrm.includes('saint lucia') || nrm.includes('st. lucia') || nrm.includes('grenada') || ['AG', 'DM', 'GD', 'KN', 'LC'].some((k) => nid.startsWith(k)))) {
           return makeResult('UK', `${rawName || 'West Indies'} (Stato Associato delle Indie Occidentali · West Indies Act 1967 · Sovranità Estera UK)`, 'Autogoverno interno dal feb–mar 1967 sotto la Corona britannica (`UK`).', 'Alleati', 'West Indies Associated State (1967 · Sovranità UK)');
@@ -24229,6 +24532,9 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             'Neutrale',
             'Kingdom of Swaziland — Re Sobhuza II & PM Makhosini Dlamini (Mbabane · 6 Set 1968 · SWZ_1968)'
           );
+        }
+        if (s >= 62 && nrm.includes('uganda')) {
+          return resUganda1985();
         }
         if (s >= 57 && nrm.includes('uganda')) {
           return resUganda1980();

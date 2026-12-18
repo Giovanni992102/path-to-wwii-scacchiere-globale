@@ -719,6 +719,15 @@ export function resolvePhilippinesProvince(ft: any, s: number): ResolvedTerritor
   // 1. Risoluzione diretta per ID standard (es. 'PH00', 'PH01', 'PH11'...)
   if (PHILIPPINES_PROVINCES_META[rawId]) {
     const meta = PHILIPPINES_PROVINCES_META[rawId];
+    if (s >= 62) {
+      return makeResult(
+        'PHL',
+        `${meta.name} (Repubblica delle Filippine — Bandiera Azzurro Chiaro EO 1010 · Marcos 1985)`,
+        `25 Febbraio – 31 Dicembre 1985 (Repubblica delle Filippine — ${meta.name}): con l'Ordine Esecutivo n. 1010 del 25 febbraio 1985 Ferdinand Marcos introduce la banda azzurro chiaro sulla bandiera (PHL_1985) e indice a novembre elezioni presidenziali anticipate contro l'opposizione di Corazon Aquino (vigilia della Rivoluzione EDSA del feb 1986).`,
+        'Alleati',
+        `Republic of the Philippines — Pres. Ferdinand Marcos (EO 1010 PHL_1985 · Pre-Feb 1986 · ${meta.name})`
+      );
+    }
     const sov = meta.getSovereign ? (meta as any).getSovereign(s) : meta.sovereign;
     const fac = meta.getFaction ? meta.getFaction(s) : meta.faction;
     const histName = meta.getHistoricalName ? meta.getHistoricalName(s) : meta.historicalName;
@@ -779,6 +788,15 @@ export function resolvePhilippinesProvince(ft: any, s: number): ResolvedTerritor
   // 4. Risoluzione con meta trovato
   if (meta) {
     const sov = meta.getSovereign ? (meta as any).getSovereign(s) : meta.sovereign;
+    if (s >= 62) {
+      return makeResult(
+        'PHL',
+        `${meta.name} (Repubblica delle Filippine — Bandiera Azzurro Chiaro EO 1010 · Marcos 1985)`,
+        `25 Febbraio – 31 Dicembre 1985 (Repubblica delle Filippine — ${meta.name}): con l'Ordine Esecutivo n. 1010 del 25 febbraio 1985 Ferdinand Marcos introduce la banda azzurro chiaro sulla bandiera (PHL_1985) e indice a novembre elezioni presidenziali anticipate contro l'opposizione di Corazon Aquino (vigilia della Rivoluzione EDSA del feb 1986).`,
+        'Alleati',
+        `Republic of the Philippines — Pres. Ferdinand Marcos (EO 1010 PHL_1985 · Pre-Feb 1986 · ${meta.name})`
+      );
+    }
     if (s >= 49) {
       return makeResult(
         'PHL',

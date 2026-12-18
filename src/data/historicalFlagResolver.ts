@@ -99,6 +99,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   59: '1982-12-31', // DIC 1982: Zero nuovi Stati sovrani nel 1982; Guerra delle Falkland/Malvinas (2 apr–20 giu · vittoria UK & Blue Ensign `UK_FK_1948` · Galtieri -> Gen. Reynaldo Bignone 1° lug `ARG`); Evacuazione finale israeliana dal Sinai (25 apr · MFO · eccezione enclave contesa di Taba · ripristino `EGY_1972`); Libano Operazione Pace in Galilea (6 giu · evacuazione OLP a Tunisi 21 ago–1° set · Sabra e Shatila · Amine Gemayel · MNF · Libano Sud/Nabatieh/Shouf `ISR` vs Tripoli/Akkar/Beqaa centro-nord `SYR` vs Beirut `LEB`); Khorramshahr liberata (24 mag · Op. Beit ol-Moqaddas) & Operazione Ramadan in Iraq verso Bassora (`IQBA` 13 lug); Spagna 16° Membro NATO (30 mag) & PM Felipe González (2 dic · `SPA_1981`); Canada Constitution Act (17 apr); Referendum Groenlandia uscita CEE 53% (23 feb · ancora nella CEE fino al 1985); RFT Cancelliere Helmut Kohl (1° ott); URSS morte Leonid Brežnev (10 nov) -> Jurij Andropov (12 nov); Ciad Hissène Habré conquista N'Djamena (7 giu `TCD` senza `LBY`) & GUNT Goukouni nel Tibesti con sostegno `LBY` (`TD_TI` `TCD_FROLINAT`, `TD_AOUZOU` `LBY`); Zimbabwe capitale rinominata Harare (18 apr); Golpe Ríos Montt Guatemala (23 mar) & Ershad Bangladesh (24 mar); Kenya fallito golpe (1° ago); Suriname Omicidi di Dicembre (8 dic); Contras Nicaragua; CGDK Cambogia (22 giu); Anti-1983 guardrails (NO indip. Saint Kitts & Nevis 19 set 1983 / Brunei 1° gen 1984, NO TRNC 15 nov 1983, NO ritiro Shouf set 1983 / attentati Beirut 23 ott 1983, NO Urgent Fury Grenada 25 ott 1983 / KAL 007, NO Sankara/Burkina Faso, NO `MOZ_1983`/`EGY_1984`)
   60: '1983-12-31', // DIC 1983: 1 Nuovo Stato Sovrano (Saint Kitts e Nevis `KNA_1983` 19 set, Basseterre · Anguilla resta `UK`); Proclamazione Unilaterale TRNC Cipro Nord (`TRNC` 15 nov · Ris. ONU 541 · usa bandiera turca `TRNC_1983` fino al 6 mar 1984); Mozambico nuova bandiera `MOZ_1983` (1° mag · libro/zappa/AK-47); Grenada coup & inv. USA Operation Urgent Fury (25 ott `GRD`); Argentina elezione Raúl Alfonsín (30 ott / 10 dic `ARG`); Alto Volta golpe Thomas Sankara (4 ago `HVO` · nome Burkina Faso solo ago 1984); Nigeria golpe Muhammadu Buhari (31 dic `NGA`); Sudafrica referendum tricamerale (2 nov `ZAF`); Libano ritiro IDF all'Awali (3-4 set · Guerra Montagna Shouf `LEB`+PSP/SYR · Libano Sud `ISR`), attentati caserme MNF Beirut (23 ott · MNF resta fino feb 1984) & 2ª evacuazione OLP Tripoli (20 dic); Ciad partizione 15° parallelo Op. Manta (BET `TCD_FROLINAT`+`LBY`, Aouzou `LBY`, Sud/N'Djamena `TCD`); Sudan 2ª Guerra Civile SPLA (`SSD`+`SUD` mag-set); Sri Lanka Black July/LTTE (`LKA` lug); Iran-Iraq Haj Omran/Panjwin (`IQAR`/`IQSU`); Sahara Berm a Smara (`MAR` vs `RASD`); KAL 007 (1° set), Able Archer 83 & Pershing II; Anti-1984 guardrails (NO Brunei 1° gen 1984, NO Burkina Faso 4 ago 1984, NO `TRNC_1984` 7 mar 1984, NO `EGY_1984` 4 ott 1984, NO morte Andropov feb 1984, NO ritiro MNF / Kheibar Majnoon / Indira Gandhi / Hong Kong)
   61: '1984-12-31', // DIC 1984: 1 Nuovo Stato Sovrano (Negara Brunei Darussalam `BRN_1984` 1° gen, Bandar Seri Begawan · 6° ASEAN 7 gen · 48° Commonwealth · 159° ONU 21 set); Burkina Faso (`BFA_1984` 4 ago · ex Alto Volta `HVO` · Sankara); Cipro Nord TRNC bandiera bianca (`TRNC_1984` 7 mar · Ris. ONU 550); Egitto Aquila di Saladino (`EGY_1984` 4 ott); Corea del Sud Taegeukgi standardizzato (`ROK_1984` 21 feb); URSS Konstantin Černenko (13 feb · pre-Gorbačëv); Dichiarazione Congiunta Sino-Britannica Hong Kong (19 dic -> `UK` fino 1997); Sudafrica Costituzione Tricamerale / P.W. Botha (14 set · Vaal Triangle); Accordi Lusaka (16 feb `AOCNN`) & Nkomati (16 mar `MOZ`); Guinea Lansana Conté (3 apr); Isole Cocos in Australia (6 apr); India Op. Blue Star (`IN_PUN` giu), Indira Gandhi -> Rajiv Gandhi (31 ott) & Bhopal (`IN_MP` dic); Reagan rieletto USA (6 nov); Libano crollo Beirut Ovest (6 feb), ritiro MNF, abrogazione 5 mar & Awali ancora `ISR` (anti-1985); Iran-Iraq Op. Kheibar Isole Majnoon (`IQBA`) & Tanker War; Ciad ritiro asimmetrico 16° parallelo (`TCD_FROLINAT`+`LBY` vs `TCD`); Sahara Berm 3/4 (`MAR` esce OUA 12 nov vs `RASD`); Carestia Tigray/Wollo & EPLF Mersa Teklai (mar); 7ª Offensiva Panjshir (`AF_PAR`); CEE ancora a 10 (Groenlandia esce 1° feb 1985); Anti-1985 guardrails (NO Gorbačëv, NO ritiro Israele da Sidone/Awali, NO caduta Nimeiry/Obote, NO `VCT_1985`, NO Spagna/Portogallo CEE)
+  62: '1985-12-31', // DIC 1985: Zero nuovi Stati sovrani nel 1985; Uscita Groenlandia dalla CEE (1° feb `GL_GREENLAND` resta PTOM `DEN`, adotta Erfalasorput `GL_1985` 21 giu); CEE ancora a 10 (Spagna & Portogallo firmano adesione 12 giu effettiva 1° gen 1986; Schengen firmato 14 giu `BEL`/`FRA`/`LUX`/`HOL`/`BRD`); URSS ascesa Michail Gorbačëv (11 mar · morto Černenko 10 mar · Vertice Ginevra 19-21 nov); Albania Ramiz Alia (11 apr); Italia Cossiga (3 lug) & Sigonella (10-11 ott); Accordo Anglo-Irlandese (15 nov); Bandiere 1985 (`OMN_1985` 1° gen bande uguali, `UK_GG_1985` 15 feb croce d'oro Guernsey, `PHL_1985` 25 feb azzurro chiaro EO 1010 Marcos, `GL_1985` 21 giu, `VCT_1985` 21 ott tre diamanti); Libano ritiro IDF da Sidone/Tiro/Nabatiye alla Fascia di Sicurezza (`LBJA`/`LBNA` tornano `LEB`, Guerra dei Campi `LBBA`); Iran-Iraq Op. Badr & Guerra delle Città (al-Faw ancora `IRQ`, Majnoon `IRN`); Cambogia offensiva secca PRK/Vietnam (`KH24`/`KH22` -> `CAM`, CGDK mantiene ONU); Sudan golpe Swar al-Dahab (6 apr `SUD`); Uganda golpe Tito Okello (27 lug `UGA`) vs NRA (ovest/SO, Kampala ancora Okello); Nigeria golpe Babangida (27 ago `NGA`); Liberia fallito golpe Quiwonkpa (12 nov `LBR`); Guerra di Natale Agacher (`MLI`/`HVO` 25-30 dic); Sahara Berm 4/5 (`MAR` vs `RASD`); Eritrea Barentu ripresa `ETH` vs Nakfa `ERI_EPLF`; Angola fiume Lomba (`AOCCU`); Uruguay (Sanguinetti 1° mar) & Brasile (Sarney mar-apr) democrazie; Colombia Palazzo Giustizia & Armero; NZ ANZUS & Rainbow Warrior; Uluru (`AST`); Anti-1986 guardrails (NO Spagna/Portogallo in CEE, NO separazione Aruba, NO caduta Kampala 26 gen, NO guerra Aden, NO caduta Duvalier/Marcos, NO perdita al-Faw, NO Černobyl'/COFA)
 };
 
 /**
@@ -7189,16 +7190,16 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   {
     entity_id: 'OMN_1970',
     match_codes: ['OMN', 'OM', 'OMAN', 'SULTANATE_OF_OMAN', 'OMN_1970'],
-    common_name: "Sultanato dell'Oman (17 Dic 1970 – 1995)",
-    historical_name: "Sultanate of Oman — Bandiera Qaboos (17 Dicembre 1970 – 1995 · Fascia Centrale Stretta)",
+    common_name: "Sultanato dell'Oman (17 Dic 1970 – 1984)",
+    historical_name: "Sultanate of Oman — Bandiera Qaboos (17 Dicembre 1970 – 31 Dicembre 1984 · Fascia Centrale Stretta)",
     valid_from: '1970-12-17',
-    valid_to: '1995-04-25',
+    valid_to: '1984-12-31',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Oman_(1970–1995).svg',
     wikidata_item_id: 'Q842',
     license: 'Public Domain',
-    historical_rationale: "Adottata il 17 dicembre 1970 dopo il golpe modernizzatore di Qaboos bin Said (23 lug): banda verticale rossa all'asta con khanjar e spade bianche e bande orizzontali bianco–rosso stretto–verde sul battente (sostituisce il drappo rosso pieno di Mascate e Oman).",
+    historical_rationale: "Adottata il 17 dicembre 1970 dopo il golpe modernizzatore di Qaboos bin Said (23 lug) e in vigore fino alla standardizzazione a bande 1:1:1 del 1985.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/om.html',
   },
   {
@@ -8469,6 +8470,82 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: "Introdotta il 4 ottobre 1984 dalla Repubblica Araba d'Egitto sostituendo il Falco di Quraysh della disciolta Federazione delle Repubbliche Arabe (1972–1984) con l'Aquila di Saladino dorata al centro della banda bianca.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/eg.html',
+  },
+  // ── 1985: OMAN (OMN_1985), GUERNSEY (UK_GG_1985), FILIPPINE EO 1010 (PHL_1985), GROENLANDIA (GL_1985) & SAINT VINCENT (VCT_1985) ──
+  {
+    entity_id: 'OMN_1985',
+    match_codes: ['OMN_1985', 'OMN', 'OM', 'OMAN', 'SULTANATE_OF_OMAN'],
+    common_name: "Sultanato dell'Oman (1985+)",
+    historical_name: "Sultanate of Oman — Bande Orizzontali Uguali 1:1:1 (dal 1° Gennaio 1985)",
+    valid_from: '1985-01-01',
+    valid_to: 'PRESENT',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Oman.svg',
+    wikidata_item_id: 'Q165529',
+    license: 'Public Domain',
+    historical_rationale: "Modifica ufficiale del 1985 (in sostituzione del drappo Qaboos 1970 con banda centrale stretta) che rende uguali in proporzione 1:1:1 le tre bande orizzontali bianca, rossa e verde al battente accanto alla fascia verticale rossa con il khanjar nazionale.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/om.html',
+  },
+  {
+    entity_id: 'UK_GG_1985',
+    match_codes: ['UK_GG_1985', 'GUERNSEY'],
+    common_name: 'Baliato di Guernsey (1985+)',
+    historical_name: 'Bailiwick of Guernsey — Croce d’Oro Normanna su San Giorgio (dal 15 Febbraio 1985)',
+    valid_from: '1985-02-15',
+    valid_to: 'PRESENT',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Guernsey.svg',
+    wikidata_item_id: 'Q211882',
+    license: 'Public Domain',
+    historical_rationale: "Adottata dagli Stati di Guernsey il 15 febbraio 1985 aggiungendo la croce potenziata d'oro di Guglielmo il Conquistatore all'interno della croce rossa di San Giorgio per evitare confusione internazionale con l'Inghilterra.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gg.html',
+  },
+  {
+    entity_id: 'PHL_1985',
+    match_codes: ['PHL_1985', 'PHL', 'PH', 'PHI', 'PHILIPPINES', 'FILIPPINE', 'REPUBLIC_OF_THE_PHILIPPINES'],
+    common_name: 'Repubblica delle Filippine (EO 1010 · 1985–1986)',
+    historical_name: 'Republic of the Philippines — Fascia Azzurro Chiaro (EO 1010 · 25 Feb 1985 – 15 Set 1986)',
+    valid_from: '1985-02-25',
+    valid_to: '1986-09-15',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Philippines_(1985–1986).svg',
+    wikidata_item_id: 'Q134627',
+    license: 'Public Domain',
+    historical_rationale: "Ordine Esecutivo n. 1010 firmato da Ferdinand Marcos il 25 febbraio 1985 (poi revocato da Corazon Aquino nel 1986) che schiarì la banda blu della bandiera nazionale da blu scuro a celeste/azzurro chiaro.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ph-hist.html',
+  },
+  {
+    entity_id: 'GL_1985',
+    match_codes: ['GL_1985', 'GL', 'GL_GREENLAND', 'GREENLAND', 'GROENLANDIA', 'KALAALLIT_NUNAAT'],
+    common_name: 'Groenlandia (Erfalasorput · 21 Giu 1985+)',
+    historical_name: 'Kalaallit Nunaat — Erfalasorput (Bandiera Ufficiale dal 21 Giugno 1985)',
+    valid_from: '1985-06-21',
+    valid_to: 'PRESENT',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Greenland.svg',
+    wikidata_item_id: 'Q165502',
+    license: 'Public Domain',
+    historical_rationale: "Disegnata da Thue Christiansen e issata ufficialmente il 21 giugno 1985 (festa nazionale di Kalaallit Nunaat, pochi mesi dopo l'uscita dalla CEE il 1° febbraio 1985): bicolore bianco-rosso con disco bicolore decentrato all'asta.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gl.html',
+  },
+  {
+    entity_id: 'VCT_1985',
+    match_codes: ['VCT_1985', 'VCT', 'VC', 'SAINT_VINCENT', 'SAINT_VINCENT_AND_THE_GRENADINES'],
+    common_name: 'Saint Vincent e Grenadine (21 Ott 1985+)',
+    historical_name: 'Saint Vincent and the Grenadines — Tre Diamanti Verdi "The Gems" (dal 21 Ottobre 1985)',
+    valid_from: '1985-10-21',
+    valid_to: 'PRESENT',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Saint_Vincent_and_the_Grenadines.svg',
+    wikidata_item_id: 'Q185271',
+    license: 'Public Domain',
+    historical_rationale: "Adottata il 21 ottobre 1985 sostituendo il tricolore con filetti bianchi e foglia dell'albero del pane (1979–1985): bande verticali blu, giallo canadese doppia larghezza con tre rombi verdi a V (\"The Gems of the Antilles\") e verde.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/vc.html',
   },
 ];
 
@@ -10067,8 +10144,8 @@ export function validateFlagAgainstAnachronism(
   if (metadata.entity_id === 'OMN_1856' && targetDate >= '1970-12-17') {
     return { isValid: false, reason: 'Muscat and Oman solid red flag (OMN_1856) was replaced on December 17, 1970 by Sultanate of Oman OMN_1970' };
   }
-  if (metadata.entity_id === 'OMN_1970' && (targetDate < '1970-12-17' || targetDate >= '1995-04-25')) {
-    return { isValid: false, reason: 'Sultanate of Oman 1970–1995 narrow-red-stripe flag took effect on December 17, 1970' };
+  if (metadata.entity_id === 'OMN_1970' && (targetDate < '1970-12-17' || targetDate >= '1985-01-01')) {
+    return { isValid: false, reason: 'Sultanate of Oman 1970–1984 narrow-red-stripe flag applies strictly Dec 17, 1970 – Dec 31, 1984 (OMN_1985 equal bands from Jan 1, 1985)' };
   }
   if (metadata.entity_id === 'COG_1958' && targetDate >= '1970-01-02') {
     return { isValid: false, reason: 'Republic of the Congo 1958–1970 diagonal tricolor was replaced on January 2, 1970 by the red PRC flag (COG_1970)' };
@@ -10496,6 +10573,28 @@ export function validateFlagAgainstAnachronism(
   }
   if (metadata.entity_id === 'VCT_1985' && targetDate < '1985-10-21') {
     return { isValid: false, reason: 'Saint Vincent and the Grenadines three-diamond flag applies only from Oct 21, 1985 (VCT_1979 breadfruit-leaf flag applies through 1984)' };
+  }
+  // Guardrail 56: Transizioni & Anti-Anacronismi 1985 (OMN_1985, UK_GG_1985, PHL_1985, GL_1985, VCT_1979->VCT_1985)
+  if (metadata.entity_id === 'OMN_1985' && targetDate < '1985-01-01') {
+    return { isValid: false, reason: 'Oman equal-width horizontal stripes flag (OMN_1985) took effect only in 1985 (OMN_1970 applies prior)' };
+  }
+  if (metadata.entity_id === 'UK_GG_1985' && targetDate < '1985-02-15') {
+    return { isValid: false, reason: 'Bailiwick of Guernsey gold Norman cross flag (UK_GG_1985) took effect on Feb 15, 1985 (UK_GG_1936 applies prior)' };
+  }
+  if (metadata.entity_id === 'UK_GG_1936' && targetDate >= '1985-02-15') {
+    return { isValid: false, reason: 'Bailiwick of Guernsey plain St. George cross flag expired on Feb 14, 1985 (UK_GG_1985 applies from Feb 15, 1985)' };
+  }
+  if (metadata.entity_id === 'PHL_1985' && (targetDate < '1985-02-25' || targetDate >= '1986-09-16')) {
+    return { isValid: false, reason: 'Philippines light-blue EO 1010 flag applies strictly Feb 25, 1985 – Sep 15, 1986' };
+  }
+  if (metadata.entity_id === 'PHL_REP' && targetDate >= '1985-02-26') {
+    return { isValid: false, reason: 'Philippines dark-blue 1946 flag was temporarily replaced by light-blue EO 1010 (PHL_1985) on Feb 25, 1985' };
+  }
+  if (metadata.entity_id === 'GL_1985' && targetDate < '1985-06-21') {
+    return { isValid: false, reason: 'Greenland Erfalasorput flag (GL_1985) was adopted only on June 21, 1985' };
+  }
+  if (metadata.entity_id === 'VCT_1979' && targetDate >= '1985-10-21') {
+    return { isValid: false, reason: 'Saint Vincent and the Grenadines 1979 breadfruit-leaf flag expired on Oct 20, 1985 (VCT_1985 three diamonds took effect Oct 21, 1985)' };
   }
 
   return { isValid: true };

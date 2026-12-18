@@ -1547,6 +1547,33 @@ export function resolveAfghanistanProvince(
   }
 
   const formatAfghanistan = (item: AfghanistanProvinceInfo): ResolvedTerritory => {
+    if (s >= 62) {
+      const isKunarPaktia = item.id === 'AF_KNR' || item.id === 'AF_PKA' || item.id === 'AF_KHO';
+      const isPanjshirSector = item.id === 'AF_PAN' || item.id === 'AF_PAR';
+      const isMajorUrban =
+        item.id === 'AF_KAB' ||
+        item.id === 'AF_HER' ||
+        item.id === 'AF_KAN' ||
+        item.id === 'AF_BAL' ||
+        item.id === 'AF_NAN' ||
+        item.id === 'AF_KDZ' ||
+        item.id === 'AF_BGL';
+      return makeResult(
+        item.getSovereign(s, ctx),
+        isKunarPaktia
+          ? `${item.name} (${item.capital}) — Offensiva Sovietica sul Kunar / Barikot & Paktia (1985 · DRA / Mujaheddin)`
+          : isPanjshirSector
+          ? `${item.name} (${item.capital}) — Guerriglia di Massoud & Presidio Sovietico del Salang (1985 · AFG_1980)`
+          : `${item.name} (${item.capital}) — Repubblica Democratica dell'Afghanistan (${isMajorUrban ? 'Picco URSS 108–115k' : 'Campagne Mujaheddin'} · 1985 · AFG_1980)`,
+        isKunarPaktia
+          ? `Maggio–Settembre / 31 Dicembre 1985 (${item.name} — Valle del Kunar & Paktia): al culmine del dispiegamento dell'Armata Rossa (~108–115.000 uomini), forze sovietiche e afghane lanciano l'offensiva di sblocco lungo il fiume Kunar per rompere l'assedio Mujaheddin alla guarnigione di Barikot e combattono nella provincia orientale di Paktia (Zhawar/Khost).`
+          : `31 Dicembre 1985 (${item.name} — Picco della Guerra Sovietico-Afghana): sotto il Presidente Babrak Karmal (ancora in carica fino al maggio 1986 · bandiera AFG_1980 · co-bandiera SOV), il contingente sovietico raggiunge il picco numerico (~108–115.000 soldati) presidiando città e assi stradali mentre i Mujaheddin dominano le zone rurali e di confine.`,
+        'Comintern',
+        isKunarPaktia
+          ? `Repubblica Democratica dell'Afghanistan — Offensiva Kunar/Barikot & Paktia (1985 · Babrak Karmal & URSS)`
+          : `Repubblica Democratica dell'Afghanistan — Pres. Babrak Karmal & 40ª Armata URSS (Picco ~110k · AFG_1980 · 1985)`
+      );
+    }
     if (s >= 61) {
       const isPanjshirSector = item.id === 'AF_PAN' || item.id === 'AF_PAR';
       const isMajorUrban =

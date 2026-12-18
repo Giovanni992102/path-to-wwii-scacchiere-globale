@@ -197,6 +197,30 @@ export function resolveAngolaProvince(ft: any, s: number): ResolvedTerritory {
     adminEntity: adminTitle,
   });
 
+  if (s >= 62) {
+    const isLombaSector = rawId === 'AOCCU';
+    const isCunene = rawId === 'AOCNN';
+    const isUnitaBush = rawId === 'AOCCU' || rawId === 'AOMOX' || rawId === 'AOBIE';
+    return makeRes(
+      'AGO',
+      `${label} — Repubblica Popolare d'Angola (${
+        isLombaSector
+          ? 'Battaglia del Fiume Lomba / Mavinga Set–Ott 1985 · UNITA & SADF Respingono FAPLA'
+          : isCunene
+            ? 'Frontiera Sud Cunene — Tensioni Post-Lusaka 1985'
+            : isUnitaBush
+              ? 'Capoluoghi MPLA / Guerriglia UNITA (1985)'
+              : 'MPLA Pres. José Eduardo dos Santos (1985)'
+      })`,
+      isLombaSector
+        ? "Settembre–Ottobre / 31 Dicembre 1985 (Cuando Cubango — Battaglia del Fiume Lomba / Mavinga): la grande offensiva governativa FAPLA ('Operação Congresso II') verso le basi UNITA di Mavinga e Jamba viene fermata e respinta sulle rive del fiume Lomba dalle forze congiunte dell'UNITA di Jonas Savimbi e dall'intervento aereo-meccanizzato del Sudafrica (SAAF/SADF, Operazione Wallpaper)."
+        : `31 Dicembre 1985 (Repubblica Popolare d'Angola — ${modName}): sotto il Presidente José Eduardo dos Santos (MPLA), il governo centrale e le forze cubane presidiano i centri urbani mentre nel Cuando Cubango infuria lo scontro di Mavinga / fiume Lomba contro UNITA e Sudafrica.`,
+      'Comintern',
+      `República Popular de Angola (MPLA · ${isLombaSector ? 'Fronte Fiume Lomba / Mavinga Set–Ott 1985' : label})`,
+      'AGO_1975'
+    );
+  }
+
   if (s >= 61) {
     const isCunene = rawId === 'AOCNN';
     const isUnitaBush = rawId === 'AOCCU' || rawId === 'AOMOX' || rawId === 'AOBIE';

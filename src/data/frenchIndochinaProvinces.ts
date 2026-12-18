@@ -4835,6 +4835,26 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
     const isLaos = meta?.cntrCode === 'LA' || rawId.startsWith('LA') || cleanId.startsWith('LA');
 
     if (isCambodia) {
+      if (s >= 62) {
+        const upCam = cleanId.toUpperCase();
+        const upRawCam = rawId.toUpperCase();
+        const locName = getIndochinaLocalName(meta, 'Cambodge');
+        const isClearedBorder = upCam === 'KH24' || upRawCam === 'KH24' || upCam === 'KH22' || upRawCam === 'KH22';
+        const isPhnomPenh = upCam === 'KH12' || upRawCam === 'KH12';
+        return makeResult(
+          'CAM',
+          isPhnomPenh
+            ? 'Phnom Penh — Repubblica Popolare di Kampuchea (PM Hun Sen · Vittoria Stagione Secca 1985 · CAM_1979)'
+            : isClearedBorder
+            ? `${locName} — Sgombero Basi KPNLF/Khmer Rossi alla Frontiera Thai (Offensiva Secca 1984–85 · RPK)`
+            : `${locName} — Repubblica Popolare di Kampuchea (Piano K5 · Occupazione Vietnamita · CAM_1979)`,
+          isClearedBorder
+            ? `Gennaio–Marzo / 31 Dicembre 1985 (${meta ? meta.name : upCam} — Offensiva della Stagione Secca 1984–1985): tra gennaio e marzo 1985 l'offensiva congiunta del Vietnam e della Repubblica Popolare di Kampuchea (RPK) espugna tutte le principali basi di confine di KPNLF e Khmer Rossi (Ampil gen, Phnom Malai/Pailin feb, Tatum mar), sospendendoli oltre la frontiera thailandese (Piano K5); il CGDK conserva tuttavia il seggio ONU in esilio.`
+            : `Gennaio – 31 Dicembre 1985 (${meta ? meta.name : upCam} — Repubblica Popolare di Kampuchea): a gennaio 1985 Hun Sen assume la carica di Primo Ministro della RPK accanto al Pres. Heng Samrin (bandiera CAM_1979 a 5 torri), consolidando il controllo territoriale interno con sostegno militare vietnamita dopo lo sgombero delle basi di confine CGDK.`,
+          'Comintern',
+          `Repubblica Popolare di Kampuchea (Heng Samrin · PM Hun Sen Gen 1985 · Presidio Vietnamita · CAM_1979)`
+        );
+      }
       if (s >= 59) {
         const upCam = cleanId.toUpperCase();
         const upRawCam = rawId.toUpperCase();

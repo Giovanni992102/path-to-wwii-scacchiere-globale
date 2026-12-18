@@ -7218,6 +7218,29 @@ export function resolveUKProvince(
 
   if (!meta) return null;
 
+  if (s >= 62 && meta.nuts === 'GG') {
+    return makeResult(
+      'UK',
+      'Guernsey (Bailiwick of Guernsey — Croce d’Oro Normanna UK_GG_1985 · 15 Feb 1985)',
+      "15 Febbraio – 31 Dicembre 1985 (Baliato di Guernsey — Dipendenza della Corona Britannica): il 15 febbraio 1985 gli States of Guernsey adottano ufficialmente la nuova bandiera con la croce potenziata d'oro di Guglielmo il Conquistatore sovrapposta alla croce di San Giorgio (UK_GG_1985).",
+      'Alleati',
+      'British Crown Dependency — Bailiwick of Guernsey (UK_GG_1985 · dal 15 Feb 1985)'
+    );
+  }
+
+  if (s >= 62 && meta.country === 'Northern Ireland') {
+    const isBelfast = meta.nuts === 'UKN06';
+    return makeResult(
+      'UK',
+      isBelfast
+        ? `${meta.name} (Irlanda del Nord — Accordo Anglo-Irlandese di Hillsborough · 15 Nov 1985)`
+        : `${meta.name} (Irlanda del Nord — Direct Rule & Accordo Anglo-Irlandese 15 Nov 1985)`,
+      "15 Novembre – 31 Dicembre 1985 (Irlanda del Nord — Accordo Anglo-Irlandese): i Primi Ministri Margaret Thatcher (UK) e Garret FitzGerald (Irlanda) firmano al Castello di Hillsborough l'Accordo Anglo-Irlandese, istituendo una conferenza intergovernativa consultiva per la Repubblica d'Irlanda sugli affari nordirlandesi tra forti proteste unioniste; prosegue il Direct Rule da Westminster.",
+      'Alleati',
+      'United Kingdom — Northern Ireland (Hillsborough Anglo-Irish Agreement · 15 Nov 1985)'
+    );
+  }
+
   if (s >= 56 && meta.country === 'Northern Ireland') {
     const isDerry = meta.nuts === 'UKN0A';
     const isBelfast = meta.nuts === 'UKN06';

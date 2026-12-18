@@ -157,6 +157,37 @@ export function detectEritreaSector(cleanId: string, nrm: string): EritreaSector
 export function resolveEritreaTerritory(cleanId: string, nrm: string, s: number): EritreaResolvedEntry {
   const sector = detectEritreaSector(cleanId, nrm);
 
+  if (s >= 62) {
+    if (sector === 'NAKFA') {
+      return {
+        o: 'ERI_EPLF',
+        name: "Sahel Settentrionale & Roccaforte di Nakfa — EPLF (Difesa Controffensiva Etiope 1985 · EPLF_1977)",
+        note: "Estate – 31 Dicembre 1985 (Eritrea Settentrionale — Sahel / Nakfa): nonostante la controffensiva dell'esercito etiopico che in luglio–agosto riconquista Barentu e Tessenei nel Bassopiano Occidentale, l'EPLF conserva saldamente le montagne fortificate di Nakfa e il Sahel settentrionale (Operazione Bahre Negash respinta alla fine del 1985 · bandiera EPLF_1977).",
+        faction: 'Neutrale',
+        adminTitle: "Eritrean People's Liberation Front (EPLF) — Roccaforte di Nakfa / Sahel (1985 · EPLF_1977)",
+      };
+    }
+    if (sector === 'ASSAB') {
+      return {
+        o: 'ETH',
+        name: "Assab (Debubawi Keyih Bahri) — Porto Strategico Etiope sul Mar Rosso (Derg / WPE 1985 · ETH)",
+        note: "31 Dicembre 1985 (Eritrea — Porto di Assab): scalo marittimo strategico dell'Etiopia socialista del Derg/WPE sul Mar Rosso meridionale.",
+        faction: 'Comintern',
+        adminTitle: "Etiopia (Derg / WPE · Mengistu Haile Mariam) — Porto di Assab (Dic 1985)",
+      };
+    }
+    return {
+      o: 'ETH',
+      name:
+        sector === 'ASMARA'
+          ? "Asmara / Maekel, Barentu & Massaua — Riconquista Barentu / Tessenei (Lug–Ago 1985 · ETH)"
+          : "Eritrea — Riconquista Etiope di Barentu & Tessenei (Estate 1985) vs Nakfa EPLF",
+      note: "Luglio–Agosto / 31 Dicembre 1985 (Eritrea — Offensiva Etiope): l'esercito etiopico (Derg/WPE) riconquista Barentu e Tessenei nell'ovest dell'Eritrea dopo la breve presa EPLF di luglio, ma non riesce a sfondare verso la roccaforte EPLF di Nakfa nel Sahel.",
+      faction: 'Comintern',
+      adminTitle: "Etiopia (Derg / WPE · Mengistu) — Barentu, Asmara & Massaua (Dic 1985)",
+    };
+  }
+
   if (s >= 61) {
     if (sector === 'NAKFA') {
       return {

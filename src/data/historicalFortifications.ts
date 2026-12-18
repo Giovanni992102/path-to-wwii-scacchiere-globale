@@ -4027,7 +4027,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Palazzo Tajbeg / Kabul (Op. Storm-333 · 27 Dic 1979)', coords: [69.12, 34.45], desc: 'Residenza assaltata dagli Spetsnaz KGB il 27 dic 1979 con l’uccisione di Hafizullah Amin.' },
     ],
-    activeSteps: [56, 57, 58, 59, 60, 61],
+    activeSteps: [56, 57, 58, 59, 60, 61, 62],
   },
   {
     id: 'sino_vietnamese_northern_border_line_1979',
@@ -4048,7 +4048,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Lạng Sơn (`VN09` — Porta Sud Sino-Vietnamita)', coords: [106.76, 21.85], desc: 'Fulcro delle battaglie del marzo 1979 al termine delle quali l’EPL si ritira oltre il Passo dell’Amicizia.' },
     ],
-    activeSteps: [56, 57, 58, 59, 60, 61],
+    activeSteps: [56, 57, 58, 59, 60, 61, 62],
   },
   // ══ DIC 1980 (Step 57) ══
   {
@@ -4111,7 +4111,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Oasi di Aozou (`TD_AOUZOU` · Presidio `LBY`)', coords: [17.42, 21.82], desc: 'Caposaldo centrale dell’occupazione libica e pista aerea avanzata dal 1973.' },
     ],
-    activeSteps: [50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61],
+    activeSteps: [50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62],
   },
   // ══ DIC 1982 (Step 59) ══
   {
@@ -4153,7 +4153,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Shalamcheh / Lago dei Pesci (`IQBA` · Offensiva `IRN` Lug 1982)', coords: [48.02, 30.52], desc: 'Direttrice della contro-invasione iraniana Operazione Ramadan fermata dalle fortificazioni allagate davanti a Bassora.' },
       { name: 'Khorramshahr (`IRN_KHZ_WEST` · Liberata da `IRN` 24 Mag 1982)', coords: [48.18, 30.44], desc: 'Porto iraniano riconquistato con l’Operazione Beit ol-Moqaddas ponendo fine all’occupazione irachena del Khuzestan.' },
     ],
-    activeSteps: [59, 60, 61],
+    activeSteps: [59, 60, 61, 62],
   },
   {
     id: 'chad_operation_tacaud_red_line_1978_1979',
@@ -4256,7 +4256,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Haj Omran (`IQAR` · Fajr-2 Lug 1983)', coords: [45.05, 36.67], desc: 'Saliente montano orientale dell’Erbil catturato dalle forze iraniane.' },
       { name: 'Valle di Panjwin (`IQSU` · Fajr-4 Ott–Nov 1983)', coords: [45.95, 35.62], desc: 'Settore montano dello Sulaymaniyah dove l’Iraq impiegò per la prima volta armi chimiche su vasta scala.' },
     ],
-    activeSteps: [60, 61],
+    activeSteps: [60, 61, 62],
   },
   // ══ DIC 1984 (Step 61) ══
   {
@@ -4276,7 +4276,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Linea Verde Beirut (`LBBA` · Ristabilita 6 Feb 1984)', coords: [35.507, 33.888], desc: 'Linea di demarcazione fra Beirut Ovest (Amal/PSP) e Beirut Est (Forze Libanesi) dopo il ritiro MNF.' },
     ],
-    activeSteps: [61],
+    activeSteps: [61, 62],
   },
   {
     id: 'iran_iraq_majnoon_kheibar_front_1984',
@@ -4295,7 +4295,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Isole Majnoon (`IQBA` · Catturate da `IRN` Mar 1984)', coords: [47.55, 31.10], desc: 'Giacimenti petroliferi palustri tenuti dalle truppe iraniane dopo l’Operazione Kheibar.' },
     ],
-    activeSteps: [61],
+    activeSteps: [61, 62],
   },
   {
     id: 'chad_16th_parallel_partition_1984',
@@ -4315,7 +4315,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Koro Toro / 16° Parallelo (`TD_BO` / `TD_BG` · Nov 1984)', coords: [18.50, 16.05], desc: 'Sbarramento di contatto tra zona ciadiana governativa e nord tenuto clandestinamente da Libia e GUNT.' },
     ],
-    activeSteps: [61],
+    activeSteps: [61, 62],
   },
   {
     id: 'western_sahara_moroccan_berm_wall3_4_1984',
@@ -4374,6 +4374,145 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Bazarak / Gola del Panjshir (`AF_PAR` · Apr–Mag 1984)', coords: [69.55, 35.30], desc: 'Teatro della 7ª offensiva sovietica contro le postazioni montane di Massoud.' },
     ],
     activeSteps: [61],
+  },
+  // ══ DIC 1985 (Step 62) ══
+  {
+    id: 'lebanon_idf_sla_security_zone_1985',
+    name: 'Libano — Fascia di Sicurezza Meridionale IDF / SLA (Post-Ritiro da Sidone, Tiro & Nabatiye Feb–Giu 1985)',
+    nation: 'Israele (`ISR` / SLA Antoine Lahad lungo il Confine Sud & Jezzine) vs. Libano (`LEB` · Amal / Hezbollah)',
+    builder: 'Linea Settentrionale della Fascia di Sicurezza Israeliana dopo l’Evacuazione dalla Linea dell’Awali (Feb–Giu 1985)',
+    description:
+      'Tra febbraio e giugno 1985 l’IDF evacua Sidone, Tiro e Nabatiye (`LBJA` e `LBNA` tornano sotto sovranità `LEB`), attestandosi con la milizia alleata SLA lungo una stretta Fascia di Sicurezza meridionale tra Naqoura, Bint Jbeil, Marjayoun e l’enclave di Jezzine.',
+    type: 'heavy',
+    color: '#3b82f6',
+    coordinates: [
+      [35.13, 33.12], // Naqoura / Costa Mediterranea Sud
+      [35.43, 33.15], // Bint Jbeil / Settore Centrale
+      [35.59, 33.36], // Marjayoun / Beaufort
+      [35.58, 33.54], // Enclave SLA di Jezzine
+    ],
+    keyForts: [
+      { name: 'Marjayoun & Jezzine (Fascia di Sicurezza SLA/IDF · 1985)', coords: [35.59, 33.36], desc: 'Quartier generale dell’SLA di Antoine Lahad lungo il nuovo perimetro ridotto dopo il ritiro da Sidone e Tiro.' },
+    ],
+    activeSteps: [62],
+  },
+  {
+    id: 'mali_burkina_agacher_christmas_war_1985',
+    name: 'Mali & Burkina Faso — Fronte della Guerra di Natale nella Striscia di Agacher (25–30 Dic 1985)',
+    nation: 'Repubblica del Mali (`MLI` · `AOF_ML`) vs. Burkina Faso (`HVO` · `AOF_BF`)',
+    builder: 'Settore Conteso della Striscia di Agacher tra Douna, Sikasso/Koro e Dori (Cessate il Fuoco ANAD 30 Dic 1985)',
+    description:
+      'Tra il 25 e il 30 dicembre 1985 reparti corazzati del Mali e del Burkina Faso si scontrano per cinque giorni lungo la contesa Striscia di Agacher fino al cessate il fuoco ANAD del 30 dicembre in attesa della sentenza CIG del 1986.',
+    type: 'field',
+    color: '#f59e0b',
+    coordinates: [
+      [-1.10, 14.95], // Settore Occidentale Agacher (Douna / Béli)
+      [-0.45, 14.85], // Settore Centrale Agacher
+      [0.10, 14.65],  // Settore Orientale verso Niger / Dori
+    ],
+    keyForts: [
+      { name: 'Striscia di Agacher (`AOF_ML` / `AOF_BF` · Dic 1985)', coords: [-0.45, 14.85], desc: 'Fascia contesa lungo il Béli al centro della Guerra di Natale del 25–30 dicembre 1985.' },
+    ],
+    activeSteps: [62],
+  },
+  {
+    id: 'uganda_nra_western_front_1985',
+    name: 'Uganda — Fronte NRA nell’Ovest e Sud-Ovest alle Porte di Kampala (Dic 1985)',
+    nation: 'National Resistance Army NRA (Yoweri Museveni · Ovest/Sud-Ovest) vs. Giunta UNLA Gen. Tito Okello (`UGA` · Kampala)',
+    builder: 'Arco d’Avanzata NRA tra Fort Portal, Kasese, Mbarara e Masaka verso il Fiume Katonga (Pre-26 Gen 1986)',
+    description:
+      'Dopo il golpe di Tito Okello del 27 luglio 1985, l’NRA consolida il controllo dell’Uganda occidentale e sud-occidentale (Mbarara e Masaka cadono entro dicembre) attestandosi lungo la linea del Katonga prima dell’assalto finale a Kampala nel gennaio 1986.',
+    type: 'field',
+    color: '#10b981',
+    coordinates: [
+      [30.27, 0.65],  // Fort Portal
+      [30.65, -0.61], // Mbarara
+      [31.73, -0.33], // Masaka
+      [32.05, 0.02],  // Ponte sul Fiume Katonga (Fronte verso Kampala)
+    ],
+    keyForts: [
+      { name: 'Masaka & Fiume Katonga (NRA · Dic 1985)', coords: [31.73, -0.33], desc: 'Caposaldo avanzato dell’NRA di Museveni a sud-ovest di Kampala ancora tenuta da Okello.' },
+    ],
+    activeSteps: [62],
+  },
+  {
+    id: 'sahara_moroccan_4th_5th_berm_1985',
+    name: 'Sahara Occidentale — 4° & 5° Muro Marocchino («Berm» · Mahbes, Amgala & Guelta Zemmur · 1985)',
+    nation: 'Regno del Marocco (`MAR` · FAR) vs. Fronte Polisario / RASD (`RASD`)',
+    builder: 'Quarto Vallo (Mahbes/Farsia Gen 1985) e Quinto Vallo (Amgala/Guelta Zemmur Autunno 1985)',
+    description:
+      'Nel gennaio 1985 il Marocco chiude il settore nord-orientale a Mahbes e Farsia (4° muro) e nell’autunno 1985 estende il 5° Berm verso Amgala e Guelta Zemmur verso il confine mauritano, confinando ulteriormente la RASD ad est.',
+    type: 'field',
+    color: '#b45309',
+    coordinates: [
+      [-9.05, 27.42],  // Mahbes / Confine Algerino (4° Berm)
+      [-9.82, 27.01],  // Farsia
+      [-11.51, 26.44], // Amgala (5° Berm)
+      [-12.37, 25.14], // Guelta Zemmur
+      [-13.05, 23.60], // Raccordo Centro-Sud verso Mauritania
+    ],
+    keyForts: [
+      { name: 'Mahbes & Guelta Zemmur (`ES_SAHARA_NORTE` · Berm 4/5 · 1985)', coords: [-12.37, 25.14], desc: 'Estensione 1985 del muro sabbioso marocchino fino al confine algerino e mauritano.' },
+    ],
+    activeSteps: [62],
+  },
+  {
+    id: 'cambodia_k5_border_barrier_1985',
+    name: 'Cambogia — Sgombero Basi CGDK & Barriera di Confine Piano K5 (`KH24` Pailin – `KH22` Oddar Meanchey)',
+    nation: 'Repubblica Popolare di Kampuchea (`CAM` · Hun Sen) & Vietnam (`VIE`) lungo la Frontiera Thailandese',
+    builder: 'Offensiva della Stagione Secca 1984–1985 (Ampil, Phnom Malai, Tatum) & Barriera Fortificata Piano K5',
+    description:
+      'Dopo aver espugnato le principali roccaforti KPNLF e Khmer Rossi tra gennaio e marzo 1985, l’esercito vietnamita e la RPK presidiano Pailin (`KH24`) e Oddar Meanchey (`KH22`) erigendo la linea fortificata del Piano K5 al confine thailandese.',
+    type: 'heavy',
+    color: '#dc2626',
+    coordinates: [
+      [102.60, 12.85], // Pailin (KH24)
+      [102.50, 13.70], // Phnom Malai / Poipet
+      [102.98, 14.08], // Ampil
+      [103.85, 14.22], // Tatum / Oddar Meanchey (KH22)
+    ],
+    keyForts: [
+      { name: 'Phnom Malai & Tatum (`KH24` / `KH22` · Presidio `CAM` 1985)', coords: [102.50, 13.70], desc: 'Ex basi di confine del CGDK liberate dalle forze RPK e vietnamite nella primavera 1985.' },
+    ],
+    activeSteps: [62],
+  },
+  {
+    id: 'angola_lomba_river_mavinga_front_1985',
+    name: 'Angola — Fronte del Fiume Lomba / Mavinga (`AOCCU` · Set–Ott 1985)',
+    nation: 'UNITA & Sudafrica (`SAF` / SAAF) vs. FAPLA Angola (`AGO` · Operação Congresso II)',
+    builder: 'Linea Fluviale del Lomba a Nord di Mavinga nel Cuando Cubango Sud-Orientale',
+    description:
+      'Tra settembre e ottobre 1985 le forze UNITA sostenute dall’aviazione e dall’artiglieria sudafricana arrestano sull’asse del fiume Lomba la colonna meccanizzata governativa FAPLA diretta contro Mavinga e Jamba.',
+    type: 'field',
+    color: '#ea580c',
+    coordinates: [
+      [19.16, -14.66], // Cuito Cuanavale (Base Avanzata FAPLA)
+      [20.36, -15.79], // Fiume Lomba / Nord di Mavinga (AOCCU)
+      [21.15, -16.80], // Settore di Jamba (UNITA)
+    ],
+    keyForts: [
+      { name: 'Fiume Lomba — Settore Mavinga (`AOCCU` · Set–Ott 1985)', coords: [20.36, -15.79], desc: 'Teatro della decisiva battaglia d’arresto contro Operação Congresso II.' },
+    ],
+    activeSteps: [62],
+  },
+  {
+    id: 'eritrea_barentu_nakfa_front_1985',
+    name: 'Eritrea — Fronte di Barentu (`ETH`) vs. Cittadella Fortificata di Nakfa (`ERI_EPLF` · 1985)',
+    nation: 'Etiopia (`ETH` · Riconquista Barentu/Tessenei) vs. EPLF (`ERI_EPLF` · Sahel Settentrionale)',
+    builder: 'Trincee Montane dell’EPLF a Nakfa dopo la Controffensiva Etiope nell’Ovest (Ago–Dic 1985)',
+    description:
+      'Nell’estate 1985 l’esercito etiopico riconquista Barentu e Tessenei nel Bassopiano Occidentale, mentre l’EPLF respinge l’Operazione Bahre Negash difendendo la roccaforte montana di Nakfa nel Sahel.',
+    type: 'heavy',
+    color: '#f59e0b',
+    coordinates: [
+      [37.59, 15.11], // Barentu (Riconquistata da ETH Ago 1985)
+      [38.45, 15.78], // Keren (Presidio ETH)
+      [38.48, 16.66], // Roccaforte di Nakfa (ERI_EPLF)
+    ],
+    keyForts: [
+      { name: 'Nakfa (`HIST_XX_ERITREA_NAKFA_SAHEL` · `ERI_EPLF` 1985)', coords: [38.48, 16.66], desc: 'Bastione montano imprendibile dell’EPLF nel Sahel settentrionale.' },
+    ],
+    activeSteps: [62],
   },
 ];
 
