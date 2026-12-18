@@ -1547,6 +1547,26 @@ export function resolveAfghanistanProvince(
   }
 
   const formatAfghanistan = (item: AfghanistanProvinceInfo): ResolvedTerritory => {
+    if (s >= 63) {
+      const isZhawarStinger = item.id === 'AF_PKA' || item.id === 'AF_KHO' || item.id === 'AF_KNR' || item.id === 'AF_NAN';
+      const isPanjshirSector = item.id === 'AF_PAN' || item.id === 'AF_PAR';
+      const isKabul = item.id === 'AF_KAB';
+      return makeResult(
+        item.getSovereign(s, ctx),
+        isKabul
+          ? `Kabul — Repubblica Democratica dell'Afghanistan (Najibullah Segretario PDPA 4 Mag · >100k URSS · 1986)`
+          : isZhawarStinger
+          ? `${item.name} (${item.capital}) — Battaglia di Zhawar (Apr) & Ingresso Missili FIM-92 Stinger (Autunno 1986)`
+          : isPanjshirSector
+          ? `${item.name} (${item.capital}) — Guerriglia di Massoud & Effetto Missili Stinger sul Salang (1986 · AFG_1980)`
+          : `${item.name} (${item.capital}) — Repubblica Democratica dell'Afghanistan (Najibullah & Stinger · 1986 · AFG_1980)`,
+        isZhawarStinger
+          ? `Aprile / Autunno – 31 Dicembre 1986 (${item.name} — Zhawar & Svolta FIM-92 Stinger): ad aprile forze sovietiche e della DRA espugnano temporaneamente la base Mujaheddin fortificata di Zhawar in Paktia; dall'autunno 1986 i Mujaheddin ricevono dagli USA i missili antiaerei portatili FIM-92 Stinger abbattendo decine di elicotteri Mi-24/aerei sovietici (Najibullah guida il PDPA dal 4 mag).`
+          : `4 Maggio / Autunno – 31 Dicembre 1986 (${item.name} — Afghanistan): il 4 maggio 1986 Mohammad Najibullah sostituisce Babrak Karmal come Segretario Generale del PDPA (Chamkani capo di Stato ad interim a nov); oltre 100.000 soldati sovietici restano schierati nonostante il ritiro simbolico di 6 reggimenti (~8.000 uomini, ott–nov) mentre i missili Stinger erodono la superiorità aerea URSS (bandiera ancora AFG_1980 fino nov 1987 · co-bandiera SOV).`,
+        'Comintern',
+        `Repubblica Democratica dell'Afghanistan — Segr. Gen. PDPA Mohammad Najibullah (4 Mag 1986) & 40ª Armata URSS (AFG_1980)`
+      );
+    }
     if (s >= 62) {
       const isKunarPaktia = item.id === 'AF_KNR' || item.id === 'AF_PKA' || item.id === 'AF_KHO';
       const isPanjshirSector = item.id === 'AF_PAN' || item.id === 'AF_PAR';

@@ -479,6 +479,15 @@ export function resolveSpanishAfricanTerritory(
   }
 
   if (zone === 'ES_SAHARA_BIR_LEHLOU') {
+    if (s >= 63) {
+      return makeResult(
+        'RASD',
+        'Bir Lehlou / Fascia Orientale oltre il 5° Berm — RASD (Pre-6° Berm 1987)',
+        "31 Dicembre 1986 (Bir Lehlou — Repubblica Araba Sahrawi Democratica / Fronte Polisario): la RASD controlla la fascia desertica liberata ad est del 5° Muro Marocchino attorno a Bir Lehlou e Tifariti (il 6° Berm fino al confine mauritano verrà costruito solo tra febbraio e aprile 1987 · bandiera RASD_1976).",
+        'Neutrale',
+        'República Árabe Saharaui Democrática — Bir Lehlou / Oltre il 5° Berm (Dic 1986 · Pre-6° Berm 1987)'
+      );
+    }
     if (s >= 62) {
       return makeResult(
         'RASD',
@@ -519,6 +528,15 @@ export function resolveSpanishAfricanTerritory(
   }
 
   if (zone === 'ES_RIO_DE_ORO_NORTH') {
+    if (s >= 63) {
+      return makeResult(
+        'MAR',
+        'Sahara Occidentale — Boujdour & 5° Muro Marocchino (Berm · Pre-6° Muro 1987 · Marocco)',
+        "31 Dicembre 1986 (Boujdour & 5° Berm — Marocco): l'esercito marocchino presidia il fronte occidentale fino al 5° Muro (Amgala/Guelta Zemmur); la costruzione del 6° Berm fino alla frontiera della Mauritania inizierà solo nel febbraio 1987.",
+        'Neutrale',
+        'Regno del Marocco — 5° Muro Marocchino / Berm (Boujdour · Dic 1986 · Pre-6° Berm 1987)'
+      );
+    }
     if (s >= 62) {
       return makeResult(
         'MAR',
@@ -577,6 +595,15 @@ export function resolveSpanishAfricanTerritory(
   }
 
   if (zone === 'ES_SAHARA_NORTE') {
+    if (s >= 63) {
+      return makeResult(
+        'MAR',
+        'Sahara Occidentale Settentrionale — El Aaiún & 5° Muro Berm (Dic 1986 · Marocco)',
+        "31 Dicembre 1986 (Saguia el-Hamra — 5° Muro Berm): El Aaiún, Smara, Mahbes e Amgala restano protetti dal 5° Muro difensivo marocchino contro il Polisario/RASD (nessun 6° Berm al 31 dicembre 1986).",
+        'Neutrale',
+        'Regno del Marocco — Saguia el-Hamra & 5° Berm (Dic 1986)'
+      );
+    }
     if (s >= 62) {
       return makeResult(
         'MAR',
@@ -700,6 +727,15 @@ export function resolveSpanishAfricanTerritory(
   }
 
   // zone === 'ES_RIO_DE_ORO'
+  if (s >= 63) {
+    return makeResult(
+      'MAR',
+      'Sahara Occidentale Meridionale — Oued Ed-Dahab / Dakhla & 5° Berm (Dic 1986 · Pre-6° Berm 1987)',
+      "31 Dicembre 1986 (Oued Ed-Dahab / Dakhla — 5° Muro Berm): Dakhla e la fascia atlantica restano sotto amministrazione marocchina entro il 5° Berm mentre le aree interne orientali rimangono oltre il muro fino alla costruzione del 6° Berm (feb–apr 1987).",
+      'Neutrale',
+      'Regno del Marocco — Oued Ed-Dahab / Dakhla (5° Berm · Pre-6° Berm Feb 1987)'
+    );
+  }
   if (s >= 62) {
     return makeResult(
       'MAR',
@@ -3748,6 +3784,16 @@ export function resolveSpainProvince(
   }
 
   const owner = meta.getOwner(s);
+  if (step >= 63) {
+    const provLabel = meta.modernName || meta.name;
+    return makeResult(
+      'SPA',
+      `${provLabel} — Regno di Spagna (11°/12° Membro CEE 1° Gen 1986 · Referendum NATO 12 Mar)`,
+      `1° Gennaio / 12 Marzo – 31 Dicembre 1986 (Spagna — ${provLabel}): il 1° gennaio 1986 la Spagna entra ufficialmente nella Comunità Economica Europea (10 -> 12 membri con il Portogallo; firma dell'Atto Unico Europeo 17–28 feb) e il 12 marzo gli elettori confermano con il 52,5% la permanenza nella NATO fuori dal comando militare integrato (PM Felipe González).`,
+      'Alleati',
+      `Reino de España — Membro CEE (1° Gen 1986) · NATO Sì 52,5% (12 Mar) · PM Felipe González (${provLabel})`
+    );
+  }
   if (step >= 62) {
     const provLabel = meta.modernName || meta.name;
     return makeResult(

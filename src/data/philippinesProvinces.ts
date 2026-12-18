@@ -719,6 +719,15 @@ export function resolvePhilippinesProvince(ft: any, s: number): ResolvedTerritor
   // 1. Risoluzione diretta per ID standard (es. 'PH00', 'PH01', 'PH11'...)
   if (PHILIPPINES_PROVINCES_META[rawId]) {
     const meta = PHILIPPINES_PROVINCES_META[rawId];
+    if (s >= 63) {
+      return makeResult(
+        'PHL',
+        `${meta.name} (Repubblica delle Filippine — Rivoluzione EDSA / Aquino · PHL_1986)`,
+        `22–25 Febbraio / Settembre – 31 Dicembre 1986 (Repubblica delle Filippine — ${meta.name}): dopo le elezioni contestate del 7 feb, la pacifica Rivoluzione People Power su EDSA rovescia Ferdinand Marcos (in fuga alle Hawaii il 25 feb) insediando Corazon Aquino Presidente; a settembre viene ripristinata la bandiera blu navy (PHL_1986).`,
+        'Alleati',
+        `Republic of the Philippines — Pres. Corazon Aquino (Rivoluzione EDSA Feb 1986 · PHL_1986 · ${meta.name})`
+      );
+    }
     if (s >= 62) {
       return makeResult(
         'PHL',
@@ -788,6 +797,15 @@ export function resolvePhilippinesProvince(ft: any, s: number): ResolvedTerritor
   // 4. Risoluzione con meta trovato
   if (meta) {
     const sov = meta.getSovereign ? (meta as any).getSovereign(s) : meta.sovereign;
+    if (s >= 63) {
+      return makeResult(
+        'PHL',
+        `${meta.name} (Repubblica delle Filippine — Rivoluzione EDSA / Aquino · PHL_1986)`,
+        `22–25 Febbraio / Settembre – 31 Dicembre 1986 (Repubblica delle Filippine — ${meta.name}): dopo le elezioni contestate del 7 feb, la pacifica Rivoluzione People Power su EDSA rovescia Ferdinand Marcos (in fuga alle Hawaii il 25 feb) insediando Corazon Aquino Presidente; a settembre viene ripristinata la bandiera blu navy (PHL_1986).`,
+        'Alleati',
+        `Republic of the Philippines — Pres. Corazon Aquino (Rivoluzione EDSA Feb 1986 · PHL_1986 · ${meta.name})`
+      );
+    }
     if (s >= 62) {
       return makeResult(
         'PHL',

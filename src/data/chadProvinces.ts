@@ -410,6 +410,48 @@ export function resolveChadProvince(feature: any, step: number): ResolvedTerrito
     );
   }
 
+  // 1986 (Step 63): Opération Épervier (14 Feb · Raid Ouadi Doum 16 Feb), Rottura GUNT–Libia nel Tibesti (Ott–Dic · TD_TI TCD) · Borkou/Ennedi ancora Libia pre-1987 Toyota War
+  if (s >= 63) {
+    if (meta.id === 'TD_AOUZOU') {
+      return makeResult(
+        'LBY',
+        'Striscia di Aouzou — Gran Jamahiriya Libica (Occupazione Permanente Dic 1986)',
+        'Anche dopo la rottura con Goukouni Oueddei nel Tibesti (ott–dic 1986), la Gran Jamahiriya Libica (LBY) mantiene il presidio diretto della Striscia di Aouzou e delle basi nel Borkou-Ennedi (LBY_1977).',
+        'Neutrale',
+        'Gran Jamahiriya Araba Libica — Settore Occupato di Aouzou (Dic 1986 · LBY_1977)'
+      );
+    }
+    if (meta.id === 'TD_TI') {
+      return makeResult(
+        'TCD',
+        'Tibesti (Bardaï / Zouar / Wour) — Rivolta Anti-Libica GUNT & Riscossa FANT Ciad (Ott–Dic 1986)',
+        "Ottobre – 31 Dicembre 1986 (Tibesti — Rovesciamento di Alleanze): dopo l'arresto di Goukouni Oueddei a Tripoli, le sue forze FAP/GUNT nel Tibesti rompono con la Libia e combattono fianco a fianco con le FANT di Hissène Habré contro i presidi libici attorno a Bardaï, Zouar e Wour, rifornite da lanci aerei dell'Opération Épervier francese (mentre Faya-Largeau e Fada cadranno solo nel 1987).",
+        'Alleati',
+        'République du Tchad — Alleanza FANT (Habré) & Tibesti Anti-Libica (Op. Épervier FRA · Ott–Dic 1986)'
+      );
+    }
+    if (isNorth) {
+      return makeResult(
+        'TCD_FROLINAT',
+        `${regionName} — Presidio Militare Libico (Pre-Guerra delle Toyota · Dic 1986 · LBY)`,
+        `${regionDetail} Nonostante la rivolta del Tibesti (ott–dic 1986) e il bombardamento francese di Ouadi Doum (16 feb 1986, Opération Épervier), al 31 dicembre 1986 le forze armate della Libia (LBY) occupano ancora Faya-Largeau (TD_BO), Fada e Ouadi Doum (TD_EO/TD_EE): le riconquiste ciadiane della Guerra delle Toyota avverranno solo tra gennaio e marzo 1987.`,
+        'Neutrale',
+        `Occupazione Militare Libica — Settore ${regionName} (${hub} · Dic 1986 Pre-Toyota War)`
+      );
+    }
+    return makeResult(
+      'TCD',
+      meta.id === 'TD_ND'
+        ? 'N’Djamena — Repubblica del Ciad (Hissène Habré · Opération Épervier 14 Feb 1986)'
+        : `${regionName} — Repubblica del Ciad (Sud 16° Parallelo · Hissène Habré & Opération Épervier FRA)`,
+      meta.id === 'TD_ND'
+        ? '14 Febbraio – 31 Dicembre 1986 (Ciad — N’Djamena & Opération Épervier): in risposta alla ripresa offensiva libica oltre il 16° parallelo, il 14 febbraio 1986 la Francia lancia l’Opération Épervier (bombardando la pista libica di Ouadi Doum il 16 feb); da ottobre–dicembre Hissène Habré sostiene i combattenti ex-GUNT del Tibesti contro Gheddafi.'
+        : `${regionDetail} Protetto dall’ombrello militare francese dell’Opération Épervier (14 feb 1986) lungo il 16° parallelo, l’intero Ciad centro-meridionale sotto Hissène Habré sostiene il fronte riaperto nel Tibesti alla vigilia della Guerra delle Toyota (gen 1987).`,
+      'Alleati',
+      `République du Tchad — Pres. Hissène Habré & Opération Épervier (FRA · 1986 · ${hub})`
+    );
+  }
+
   // 1984 (Step 61): Accordo di Disimpegno Franco-Libico (17 Set) · Evacuazione Francese Manta (10 Nov) & Permanenza Occulta Libica a Nord del 16° Parallelo
   if (s >= 61) {
     if (meta.id === 'TD_AOUZOU') {

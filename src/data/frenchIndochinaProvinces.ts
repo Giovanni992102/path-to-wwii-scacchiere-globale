@@ -5819,6 +5819,22 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
           'VN14', 'VN18', 'VN20', 'VN21', 'VN22', 'VN23', 'VN24', 'VN53', 'VN54', 'VN56',
           'VN61', 'VN63', 'VN66', 'VN67', 'VN68', 'VN69', 'VN70',
         ]);
+        if (s >= 63) {
+          const isHanoi = upRaw === 'VNHN' || upClean === 'VNHN' || upRaw === 'VN17' || upClean === 'VN17';
+          const isSaigon = upRaw === 'VNSG' || upClean === 'VNSG';
+          const locName = getIndochinaLocalName(meta, rawId);
+          return makeResult(
+            'VIE',
+            isHanoi
+              ? 'Hà Nội — Repubblica Socialista del Vietnam (VI Congresso PCV · Riforme Đổi Mới · Nguyễn Văn Linh)'
+              : isSaigon
+              ? 'Città di Ho Chi Minh (Thành phố Hồ Chí Minh) — Repubblica Socialista del Vietnam (Đổi Mới Dic 1986)'
+              : `${locName} — Repubblica Socialista del Vietnam (Đổi Mới · Presidio RPK Cambogia · VIE_1955)`,
+            `10 Luglio / 15–18 Dicembre 1986 (${locName} — Repubblica Socialista del Vietnam): dopo la morte dello storico Segretario Generale Lê Duẩn (10 lug) e il breve interregno di Trường Chinh, il VI Congresso del Partito Comunista del Vietnam (15–18 dic) elegge il riformista Nguyễn Văn Linh e lancia la svolta economica di rinnovamento Đổi Mới (mantenendo truppe in Cambogia RPK).`,
+            'Comintern',
+            `Cộng hòa Xã hội chủ nghĩa Việt Nam (Nguyễn Văn Linh · VI Congresso Đổi Mới Dic 1986 · VIE_1955)`
+          );
+        }
         if (s >= 56) {
           const isHanoi = upRaw === 'VNHN' || upClean === 'VNHN' || upRaw === 'VN17' || upClean === 'VN17';
           const isSaigon = upRaw === 'VNSG' || upClean === 'VNSG';

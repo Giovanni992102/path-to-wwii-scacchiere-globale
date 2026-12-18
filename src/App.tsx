@@ -28503,7 +28503,7 @@ export default function App() {
           };
 
           // 1. Timeline, Hydrography & Zero Raw Markdown (>= Step 50)
-          if (STEPS.length !== 63) return fail(`steps_length_${STEPS.length}`);
+          if (STEPS.length < 63) return fail(`steps_length_${STEPS.length}`);
           if (STEPS[62]?.d !== 'DIC 1985') return fail(`step62_label_${STEPS[62]?.d}`);
           if (STEP_YEARS[62] !== 1985.98) return fail(`step_year_62_${STEP_YEARS[62]}`);
           if (STEP_CHRONOLOGICAL_DATES[62] !== '1985-12-31') return fail(`step_date_62_${STEP_CHRONOLOGICAL_DATES[62]}`);
@@ -28689,6 +28689,224 @@ export default function App() {
             if (!/Aruba/i.test(profHol62.officialName) || /Lubbers/i.test(profHol62.meta.leader || '') === false) return fail(`hol62_aruba_${profHol62.officialName}`);
             if (!/Sarney/i.test(profBra62.meta.leader || '')) return fail(`bra62_leader_${profBra62.meta.leader}`);
             if (!/Sanguinetti/i.test(profUru62.meta.leader || '')) return fail(`uru62_leader_${profUru62.meta.leader}`);
+          }
+
+          return true;
+        },
+      },
+      {
+        name: '238. Scenario Geopolitico DIC 1986 (Step 63: COFA MHL_1986/FSM_1986 & CNMI US_MNP_1986, CEE 12 SPA/POR, Aruba ABW_1986, HAI_1986, PHL_1986, Černobyl/Jeltoqsan SOV, al-Faw IQBA+IRN, Ciad Tibesti TCD vs Borkou/Ennedi LBY, CIG Agacher, Uganda Museveni, Stinger AFG, Đổi Mới VIE & Guardrail Anti-1987)',
+        run: () => {
+          const fail = (why: string) => {
+            console.error('[Test #238 FALLITO]:', why);
+            return false;
+          };
+
+          // 1. Timeline, Hydrography & Zero Raw Markdown
+          if (STEPS.length !== 64) return fail(`steps_length_${STEPS.length}`);
+          if (STEPS[63]?.d !== 'DIC 1986') return fail(`step63_label_${STEPS[63]?.d}`);
+          if (STEP_YEARS[63] !== 1986.98) return fail(`step_year_63_${STEP_YEARS[63]}`);
+          if (STEP_CHRONOLOGICAL_DATES[63] !== '1986-12-31') return fail(`step_date_63_${STEP_CHRONOLOGICAL_DATES[63]}`);
+          const step63Text = `${STEPS[63].d} ${STEPS[63].t || ''} ${STEPS[63].headline || ''} ${STEPS[63].desc || ''} ${Object.values(STEPS[63].theaterEvents || {}).join(' ')}`;
+          if (/[`*]/.test(step63Text)) return fail('step63_raw_markdown');
+
+          const battles1986 = HISTORICAL_BATTLES.filter((b: any) => b.step === 63);
+          if (battles1986.length < 12) return fail(`battles_1986_${battles1986.length}`);
+          for (const b of battles1986) {
+            if (!['Europe', 'Asia', 'Africa', 'Americas'].includes(b.theater)) return fail(`invalid_theater_${b.id}_${b.theater}`);
+            const bStr = `${b.name || ''} ${b.belligerents || ''} ${b.result || ''} ${b.significance || ''} ${b.commanderA || ''} ${b.commanderB || ''}`;
+            if (/[`*]/.test(bStr)) return fail(`battle_raw_markdown_${b.id}`);
+          }
+
+          const hydroRaw = (globalThis as any).__loadedHydrography;
+          if (hydroRaw) {
+            const hydroList = Array.isArray(hydroRaw)
+              ? hydroRaw
+              : Array.isArray(hydroRaw.features)
+                ? hydroRaw.features
+                : Object.values(hydroRaw);
+            const aralEntry = hydroList.find((x: any) => x?.id === 'aral_1972_1973' || x?.properties?.id === 'aral_1972_1973');
+            if (aralEntry) {
+              const maxInc = aralEntry.maxStepInclusive ?? aralEntry.properties?.maxStepInclusive;
+              if (typeof maxInc === 'number' && maxInc < 63) return fail(`aral_max_step_${maxInc}`);
+            }
+          }
+
+          const mkSynthetic = (id: string, extra?: Record<string, any>) =>
+            ({ id, properties: { id, NUTS_ID: id, name: id, NAME: id, ...(extra || {}) } } as any);
+          const mkHb = (id: string, adminName: string, extra?: Record<string, any>) =>
+            ({ id, properties: { id, ADMIN: adminName, NAME: adminName, SUBUNIT: adminName, SOVEREIGNT: adminName, ...(extra || {}) } } as any);
+
+          // 2. Bandiere Ufficiali 1986 & Guardrail Anti-1987 (incluso LSO_1966!)
+          const checkFlag63 = (code: string, expectedId: string, expectedFile: string) => {
+            const res = resolveHistoricalFlag(code, 63);
+            if (!res || res.entity_id !== expectedId || res.asset?.file_name !== expectedFile) {
+              return `flag63_${code}_${res?.entity_id}_${res?.asset?.file_name}`;
+            }
+            if (!validateFlagAgainstAnachronism(res, '1986-12-31').isValid) return `guard63_valid_${code}`;
+            if (!getCountryFlagSvg(code, 63).includes('data:image/svg+xml;base64,')) return `svg63_${code}`;
+            return null;
+          };
+          const fErrs = [
+            checkFlag63('HAI', 'HAI_1986', 'Flag_of_Haiti.svg'),
+            checkFlag63('PHL', 'PHL_1986', 'Flag_of_the_Philippines.svg'),
+            checkFlag63('MHL', 'MHL_1986', 'Flag_of_the_Marshall_Islands.svg'),
+            checkFlag63('FSM', 'FSM_1986', 'Flag_of_the_Federated_States_of_Micronesia.svg'),
+            checkFlag63('ABW_1986', 'ABW_1986', 'Flag_of_Aruba.svg'),
+            checkFlag63('US_MNP_1986', 'US_MNP_1986', 'Flag_of_the_Northern_Mariana_Islands.svg'),
+            checkFlag63('LSO', 'LSO_1966', 'Flag_of_Lesotho_(1966–1987).svg'),
+          ].filter(Boolean);
+          if (fErrs.length > 0) return fail(fErrs[0]!);
+
+          if (resolveHistoricalFlag('HAI', 62)?.entity_id !== 'HAI_1964') return fail('retro62_hai');
+          if (resolveHistoricalFlag('PHL', 62)?.entity_id !== 'PHL_1985') return fail('retro62_phl');
+
+          const mkGuardMeta = (entity_id: string, valid_from: string, valid_to = '9999-12-31'): any => ({
+            entity_id,
+            common_name: entity_id,
+            historical_name_at_date: entity_id,
+            query_date: valid_from,
+            flag_status: 'official',
+            flag_category: 'state_and_national',
+            validity_window: { valid_from, valid_to },
+            asset: { file_name: `${entity_id}.svg` },
+          });
+          if (validateFlagAgainstAnachronism(mkGuardMeta('HAI_1986', '1986-02-25'), '1986-02-24').isValid) return fail('guard63_hai86_pre');
+          if (validateFlagAgainstAnachronism(mkGuardMeta('PHL_1986', '1986-09-16'), '1986-09-15').isValid) return fail('guard63_phl86_pre');
+          if (validateFlagAgainstAnachronism(mkGuardMeta('LSO_1987', '1987-01-20'), '1986-12-31').isValid) return fail('guard63_anti1987_lso');
+          if (validateFlagAgainstAnachronism(mkGuardMeta('AFG_1987', '1987-11-30'), '1986-12-31').isValid) return fail('guard63_anti1987_afg');
+
+          // 3. COFA Pacifico & Covenant Marianne Settentrionali (MHL, FSM, US_MNP_1986, residuo Palau TTPI)
+          const fsm63 = resolveHB(mkHb('HIST_XX_SOUTH_SEAS_MANDATE_JAPAN_5', 'South Seas Mandate (Japan)', { SUBJECTO: 'Empire of Japan', centroid: [158.23, 6.88] }), 63);
+          const palau63 = resolveHB(mkHb('HIST_XX_SOUTH_SEAS_MANDATE_JAPAN', 'South Seas Mandate (Japan)', { SUBJECTO: 'Empire of Japan', centroid: [134.38, 7.17] }), 63);
+          const saipan63 = resolveHB(mkHb('HIST_XX_SAIPAN', 'Saipan', { SUBJECTO: 'Empire of Japan', centroid: [145.60, 15.89] }), 63);
+          if (fsm63.o !== 'FSM') return fail(`fsm_63_${fsm63.o}`);
+          if (palau63.o !== 'USA') return fail(`palau_63_${palau63.o}`);
+          if (saipan63.o !== 'USA') return fail(`saipan_63_${saipan63.o}`);
+          if (loadedHbs && loadedHbs.length > 0) {
+            const realFsm = loadedHbs.find((x: any) => String(x?.id || x?.properties?.id || '').toUpperCase() === 'HIST_XX_SOUTH_SEAS_MANDATE_JAPAN_5');
+            const realPalau = loadedHbs.find((x: any) => String(x?.id || x?.properties?.id || '').toUpperCase() === 'HIST_XX_SOUTH_SEAS_MANDATE_JAPAN');
+            const realSaipan = loadedHbs.find((x: any) => String(x?.id || x?.properties?.id || '').toUpperCase() === 'HIST_XX_SAIPAN');
+            if (realFsm && resolveHB(realFsm, 63).o !== 'FSM') return fail(`real_fsm_63_${resolveHB(realFsm, 63).o}`);
+            if (realPalau && resolveHB(realPalau, 63).o !== 'USA') return fail(`real_palau_63_${resolveHB(realPalau, 63).o}`);
+            if (realSaipan && resolveHB(realSaipan, 63).o !== 'USA') return fail(`real_saipan_63_${resolveHB(realSaipan, 63).o}`);
+          }
+          if (getSecondaryCoFlag('FSM', 63, { fidUpper: 'HIST_XX_SOUTH_SEAS_MANDATE_JAPAN_5', resNameLower: 'micronesia' }) !== null) return fail('fsm_un_coflag');
+          if (getSecondaryCoFlag('USA', 63, { fidUpper: 'HIST_XX_SOUTH_SEAS_MANDATE_JAPAN', resNameLower: 'palau' })?.code !== 'UN') return fail('palau_missing_un');
+          if (getSecondaryCoFlag('USA', 63, { fidUpper: 'HIST_XX_SAIPAN', resNameLower: 'marianne' })?.code !== 'US_MNP_1986') return fail('saipan_missing_cnmi');
+
+          // 4. Organizzazioni Internazionali (CEE 12 +SPA/+POR, ONU 159 pre-1991 MHL/FSM)
+          const hasOrgMember = (st: any, code: string) => (st?.activeMembers || []).some((m: any) => m?.code === code || m === code);
+          const onuOrg = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'onu');
+          const cecaOrg = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'ceca');
+          const natoOrg = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'nato');
+          const wpOrg = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'patto_varsavia');
+          if (!onuOrg || !cecaOrg || !natoOrg || !wpOrg) return fail('orgs_missing_63');
+          const onu63 = getOrgStateAtStep(onuOrg, 63);
+          const ceca63 = getOrgStateAtStep(cecaOrg, 63);
+          const nato63 = getOrgStateAtStep(natoOrg, 63);
+          const wp63 = getOrgStateAtStep(wpOrg, 63);
+          if (!/159/.test(onu63.statusLabel) || hasOrgMember(onu63, 'MHL') || hasOrgMember(onu63, 'FSM')) return fail(`onu_63_${onu63.statusLabel}`);
+          if (!/12/.test(ceca63.statusLabel) || !hasOrgMember(ceca63, 'SPA') || !hasOrgMember(ceca63, 'POR') || ceca63.activeMembers.length !== 12) {
+            return fail(`ceca_63_${ceca63.activeMembers?.length}_${ceca63.statusLabel}`);
+          }
+          if (!/Reykjavík|El Dorado|Spagna/i.test(`${nato63.statusLabel} ${nato63.summary}`)) return fail('nato_63');
+          if (!/Černobyl|Reykjavík/i.test(`${wp63.statusLabel} ${wp63.summary}`)) return fail('wp_63');
+
+          // 5. ADM1, Frontline & Fortificazioni 1986 + Guardrail Anti-1987
+          const iqba63 = resolveHistoricalTruth(mkSynthetic('IQBA', { CNTR_CODE: 'IQ', name: 'Basra' }), 63);
+          const irnIlm63 = resolveHistoricalTruth(mkSynthetic('IRN_ILM_WEST', { CNTR_CODE: 'IR', REGION_KIND: 'IRAN_OSTAN', name: 'Ilam West' }), 63);
+          if (iqba63.o !== 'IRQ' || !/al-Faw|Val-Fajr/i.test(`${iqba63.name} ${iqba63.note || ''}`)) return fail(`iqba_63_${iqba63.o}`);
+          if (getSecondaryCoFlag('IRQ', 63, { fidUpper: 'IQBA', resNameLower: 'basra al-faw' })?.code !== 'IRN') return fail('iqba_63_coflag_irn');
+          if (irnIlm63.o !== 'IRN' || !/Mehran|Karbala/i.test(`${irnIlm63.name} ${irnIlm63.note || ''}`)) return fail('irn_ilm_63');
+
+          const tdTi63 = resolveHistoricalTruth(mkSynthetic('TD_TI', { CNTR_CODE: 'TD', REGION_KIND: 'CHAD_PROVINCE', name: 'Tibesti' }), 63);
+          const tdBo63 = resolveHistoricalTruth(mkSynthetic('TD_BO', { CNTR_CODE: 'TD', REGION_KIND: 'CHAD_PROVINCE', name: 'Borkou' }), 63);
+          const tdEo63 = resolveHistoricalTruth(mkSynthetic('TD_EO', { CNTR_CODE: 'TD', REGION_KIND: 'CHAD_PROVINCE', name: 'Ennedi Ouest' }), 63);
+          const tdAz63 = resolveHistoricalTruth(mkSynthetic('TD_AOUZOU', { CNTR_CODE: 'TD', REGION_KIND: 'CHAD_PROVINCE', name: 'Aouzou' }), 63);
+          if (tdTi63.o !== 'TCD' || tdBo63.o !== 'TCD_FROLINAT' || tdEo63.o !== 'TCD_FROLINAT' || tdAz63.o !== 'LBY') {
+            return fail(`chad_63_${tdTi63.o}_${tdBo63.o}_${tdEo63.o}_${tdAz63.o}`);
+          }
+          if (getSecondaryCoFlag('TCD', 63, { fidUpper: 'TD_TI', resNameLower: 'tibesti' })?.code === 'LBY') return fail('chad_ti_no_lby');
+          if (getSecondaryCoFlag('TCD_FROLINAT', 63, { fidUpper: 'TD_BO', resNameLower: 'borkou' })?.code !== 'LBY') return fail('chad_bo_need_lby');
+
+          const ml63 = resolveHistoricalTruth(mkSynthetic('AOF_ML', { CNTR_CODE: 'ML', name: 'Mali' }), 63);
+          const bf63 = resolveHistoricalTruth(mkSynthetic('AOF_BF', { CNTR_CODE: 'BF', name: 'Burkina Faso' }), 63);
+          if (ml63.o !== 'MLI' || bf63.o !== 'HVO' || !/22 Dicembre 1986|CIG/i.test(`${ml63.note || ''} ${bf63.note || ''}`)) return fail('agacher_63');
+
+          const uga63 = resolveHB(mkHb('HIST_XX_UGANDA', 'Uganda'), 63);
+          if (uga63.o !== 'UGA' || !/Museveni/i.test(`${uga63.name} ${uga63.note || ''}`)) return fail(`uga_63_${uga63.o}`);
+
+          const kiev63 = resolveHistoricalTruth(mkSynthetic('SOV_ADM1_UKR_82_Kyiv_Oblast', { CNTR_CODE: 'SU', REGION_KIND: 'SOV_ADM1', name: 'Kyiv Oblast' }), 63);
+          const gomel63 = resolveHistoricalTruth(mkSynthetic('SOV_ADM1_BLR_100_Gomel', { CNTR_CODE: 'SU', REGION_KIND: 'SOV_ADM1', name: 'Gomel' }), 63);
+          const almaty63 = resolveHistoricalTruth(mkSynthetic('SOV_ADM1_KAZ_143_Almaty', { CNTR_CODE: 'SU', REGION_KIND: 'SOV_ADM1', name: 'Almaty' }), 63);
+          if (!/Černobyl|Esclusione/i.test(`${kiev63.name} ${kiev63.note || ''}`)) return fail('chernobyl_kiev_63');
+          if (!/Černobyl|Gomel/i.test(`${gomel63.name} ${gomel63.note || ''}`)) return fail('chernobyl_gomel_63');
+          if (!/Jeltoqsan/i.test(`${almaty63.name} ${almaty63.note || ''}`)) return fail('jeltoqsan_63');
+
+          const taba63 = resolveHistoricalTruth(mkSynthetic('EGJS_EAST', { CNTR_CODE: 'EG', REGION_KIND: 'EGYPT_DISTRICT', name: 'South Sinai East' }), 63);
+          const sah63 = resolveHB(mkHb('HIST_XX_SAHARA_BIR_LEHLOU', 'Bir Lehlou'), 63);
+          if (taba63.o !== 'EGY' || !/Arbitrato Taba|Taba/i.test(`${taba63.name} ${taba63.note || ''}`)) return fail('taba_63');
+          if (sah63.o !== 'RASD' || !/5° Berm|Pre-6° Berm/i.test(`${sah63.name} ${sah63.note || ''}`)) return fail('sahara_63_no6th_berm');
+
+          const activeForts63 = new Set(HISTORICAL_FORTIFICATION_LINES.filter((f) => f.activeSteps?.includes(63)).map((f) => f.id));
+          if (!activeForts63.has('chernobyl_30km_exclusion_zone_1986') || !activeForts63.has('iran_alfaw_bridgehead_1986') || !activeForts63.has('chad_epervier_tibesti_front_1986')) {
+            return fail('missing_fort63');
+          }
+          if (activeForts63.has('mali_burkina_agacher_christmas_war_1985') || activeForts63.has('uganda_nra_western_front_1985')) {
+            return fail('stale_fort62_active_in_63');
+          }
+
+          // 6. Sweep completo Step 63 + Verifiche Profili & Anti-1987
+          if (loadedProvs && loadedProvs.length > 0) {
+            const pipe63 = processHistoricalCartographyPipeline(loadedProvs, [], [], true);
+            const checkedOwners = new Set<string>();
+            const checkedTargets = new Set<string>();
+            for (const f of loadedProvs) {
+              const fidUpper = String(f?.id || f?.properties?.id || '').toUpperCase();
+              const tr = resolveHistoricalTruth(f, 63);
+              if (!checkedOwners.has(tr.o)) {
+                checkedOwners.add(tr.o);
+                if (!resolveHistoricalFlag(tr.o, 63)) return fail(`sweep63_missing_flag_${tr.o}`);
+                const ownerProf = buildCountryProfile(tr.o, 63, pipe63.stats, loadedProvs);
+                if (!ownerProf || !ownerProf.officialName || ownerProf.officialName === '—') {
+                  return fail(`sweep63_broken_profile_${tr.o}`);
+                }
+              }
+              const co = getSecondaryCoFlag(tr.o, 63, {
+                fidUpper,
+                resNameLower: String(tr.name || f?.properties?.name || f?.properties?.NAME || '').toLowerCase(),
+              });
+              const tgt = co?.openTarget || co?.code;
+              if (tgt && !checkedTargets.has(tgt)) {
+                checkedTargets.add(tgt);
+                const prof = buildCountryProfile(tgt, 63, pipe63.stats, loadedProvs);
+                if (!prof || !prof.officialName || prof.officialName === '—') return fail(`sweep63_broken_target_${tgt}`);
+              }
+            }
+            for (const extraTarget of ['MHL', 'FSM', 'ABW_1986', 'US_MNP_1986', 'HAI_1986', 'PHL_1986']) {
+              const ep = buildCountryProfile(extraTarget, 63, pipe63.stats, loadedProvs);
+              if (!ep || !ep.officialName || ep.officialName === '—') return fail(`extra_target_broken_${extraTarget}`);
+            }
+            const checksLeader: Array<[string, RegExp]> = [
+              ['PHL', /Corazon Aquino/i],
+              ['HAI', /Namphy/i],
+              ['UGA', /Museveni/i],
+              ['MOZ', /Chissano/i],
+              ['AFG', /Najibullah/i],
+              ['VIE', /Nguyễn Văn Linh/i],
+              ['YMD', /al-Attas/i],
+              ['GTM', /Cerezo/i],
+              ['LSO', /Lekhanya/i],
+              ['POR', /Mário Soares/i],
+              ['TUN', /Bourguiba/i],
+              ['MHL', /Kabua/i],
+              ['FSM', /Nakayama/i],
+            ];
+            for (const [code, rx] of checksLeader) {
+              const prof = buildCountryProfile(code, 63, pipe63.stats, loadedProvs);
+              if (!rx.test(`${prof.meta.leader || ''} ${prof.officialName}`)) return fail(`leader63_${code}_${prof.meta.leader}`);
+            }
           }
 
           return true;

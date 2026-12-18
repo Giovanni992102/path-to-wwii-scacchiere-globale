@@ -4027,7 +4027,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Palazzo Tajbeg / Kabul (Op. Storm-333 · 27 Dic 1979)', coords: [69.12, 34.45], desc: 'Residenza assaltata dagli Spetsnaz KGB il 27 dic 1979 con l’uccisione di Hafizullah Amin.' },
     ],
-    activeSteps: [56, 57, 58, 59, 60, 61, 62],
+    activeSteps: [56, 57, 58, 59, 60, 61, 62, 63],
   },
   {
     id: 'sino_vietnamese_northern_border_line_1979',
@@ -4048,7 +4048,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Lạng Sơn (`VN09` — Porta Sud Sino-Vietnamita)', coords: [106.76, 21.85], desc: 'Fulcro delle battaglie del marzo 1979 al termine delle quali l’EPL si ritira oltre il Passo dell’Amicizia.' },
     ],
-    activeSteps: [56, 57, 58, 59, 60, 61, 62],
+    activeSteps: [56, 57, 58, 59, 60, 61, 62, 63],
   },
   // ══ DIC 1980 (Step 57) ══
   {
@@ -4111,7 +4111,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Oasi di Aozou (`TD_AOUZOU` · Presidio `LBY`)', coords: [17.42, 21.82], desc: 'Caposaldo centrale dell’occupazione libica e pista aerea avanzata dal 1973.' },
     ],
-    activeSteps: [50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62],
+    activeSteps: [50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63],
   },
   // ══ DIC 1982 (Step 59) ══
   {
@@ -4153,7 +4153,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Shalamcheh / Lago dei Pesci (`IQBA` · Offensiva `IRN` Lug 1982)', coords: [48.02, 30.52], desc: 'Direttrice della contro-invasione iraniana Operazione Ramadan fermata dalle fortificazioni allagate davanti a Bassora.' },
       { name: 'Khorramshahr (`IRN_KHZ_WEST` · Liberata da `IRN` 24 Mag 1982)', coords: [48.18, 30.44], desc: 'Porto iraniano riconquistato con l’Operazione Beit ol-Moqaddas ponendo fine all’occupazione irachena del Khuzestan.' },
     ],
-    activeSteps: [59, 60, 61, 62],
+    activeSteps: [59, 60, 61, 62, 63],
   },
   {
     id: 'chad_operation_tacaud_red_line_1978_1979',
@@ -4256,7 +4256,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Haj Omran (`IQAR` · Fajr-2 Lug 1983)', coords: [45.05, 36.67], desc: 'Saliente montano orientale dell’Erbil catturato dalle forze iraniane.' },
       { name: 'Valle di Panjwin (`IQSU` · Fajr-4 Ott–Nov 1983)', coords: [45.95, 35.62], desc: 'Settore montano dello Sulaymaniyah dove l’Iraq impiegò per la prima volta armi chimiche su vasta scala.' },
     ],
-    activeSteps: [60, 61, 62],
+    activeSteps: [60, 61, 62, 63],
   },
   // ══ DIC 1984 (Step 61) ══
   {
@@ -4276,7 +4276,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Linea Verde Beirut (`LBBA` · Ristabilita 6 Feb 1984)', coords: [35.507, 33.888], desc: 'Linea di demarcazione fra Beirut Ovest (Amal/PSP) e Beirut Est (Forze Libanesi) dopo il ritiro MNF.' },
     ],
-    activeSteps: [61, 62],
+    activeSteps: [61, 62, 63],
   },
   {
     id: 'iran_iraq_majnoon_kheibar_front_1984',
@@ -4295,7 +4295,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Isole Majnoon (`IQBA` · Catturate da `IRN` Mar 1984)', coords: [47.55, 31.10], desc: 'Giacimenti petroliferi palustri tenuti dalle truppe iraniane dopo l’Operazione Kheibar.' },
     ],
-    activeSteps: [61, 62],
+    activeSteps: [61, 62, 63],
   },
   {
     id: 'chad_16th_parallel_partition_1984',
@@ -4394,7 +4394,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Marjayoun & Jezzine (Fascia di Sicurezza SLA/IDF · 1985)', coords: [35.59, 33.36], desc: 'Quartier generale dell’SLA di Antoine Lahad lungo il nuovo perimetro ridotto dopo il ritiro da Sidone e Tiro.' },
     ],
-    activeSteps: [62],
+    activeSteps: [62, 63],
   },
   {
     id: 'mali_burkina_agacher_christmas_war_1985',
@@ -4454,7 +4454,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Mahbes & Guelta Zemmur (`ES_SAHARA_NORTE` · Berm 4/5 · 1985)', coords: [-12.37, 25.14], desc: 'Estensione 1985 del muro sabbioso marocchino fino al confine algerino e mauritano.' },
     ],
-    activeSteps: [62],
+    activeSteps: [62, 63],
   },
   {
     id: 'cambodia_k5_border_barrier_1985',
@@ -4474,7 +4474,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Phnom Malai & Tatum (`KH24` / `KH22` · Presidio `CAM` 1985)', coords: [102.50, 13.70], desc: 'Ex basi di confine del CGDK liberate dalle forze RPK e vietnamite nella primavera 1985.' },
     ],
-    activeSteps: [62],
+    activeSteps: [62, 63],
   },
   {
     id: 'angola_lomba_river_mavinga_front_1985',
@@ -4493,7 +4493,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Fiume Lomba — Settore Mavinga (`AOCCU` · Set–Ott 1985)', coords: [20.36, -15.79], desc: 'Teatro della decisiva battaglia d’arresto contro Operação Congresso II.' },
     ],
-    activeSteps: [62],
+    activeSteps: [62, 63],
   },
   {
     id: 'eritrea_barentu_nakfa_front_1985',
@@ -4512,7 +4512,109 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Nakfa (`HIST_XX_ERITREA_NAKFA_SAHEL` · `ERI_EPLF` 1985)', coords: [38.48, 16.66], desc: 'Bastione montano imprendibile dell’EPLF nel Sahel settentrionale.' },
     ],
-    activeSteps: [62],
+    activeSteps: [62, 63],
+  },
+  // ══ DIC 1986 (Step 63) ══
+  {
+    id: 'iran_alfaw_bridgehead_1986',
+    name: 'Testa di Ponte Iraniana di al-Faw (`IQBA` · Operazione Val-Fajr 8 · 9–11 Feb 1986)',
+    nation: 'Repubblica Islamica dell’Iran (`IRN` · Occupazione Militare di al-Faw) vs. Repubblica dell’Iraq (`IRQ` · Bassora)',
+    builder: 'Perimetro Fortificato Iraniano sulla Penisola di al-Faw Oltre lo Shatt al-Arab (Feb–Dic 1986)',
+    description:
+      'Tra il 9 e l’11 febbraio 1986 l’Iran varca lo Shatt al-Arab conquistando la penisola di al-Faw nel sud del governatorato iracheno di Bassora (`IQBA`), recidendo lo sbocco marittimo diretto dell’Iraq sul Golfo Persico fino al 1988.',
+    type: 'heavy',
+    color: '#dc2626',
+    coordinates: [
+      [48.05, 30.08], // Khor Abdallah / Raccordo Occidentale al-Faw
+      [48.28, 30.04], // Settore Difensivo Nord della Penisola
+      [48.50, 29.95], // Cittadina di al-Faw
+      [48.55, 29.88], // Punta dello Shatt al-Arab / Golfo Persico
+    ],
+    keyForts: [
+      { name: 'Penisola di al-Faw (`IQBA` · Val-Fajr 8 Feb 1986)', coords: [48.46, 29.97], desc: 'Testa di ponte iraniana in territorio iracheno (co-bandiera IRN su IQBA).' },
+    ],
+    activeSteps: [63],
+  },
+  {
+    id: 'chernobyl_30km_exclusion_zone_1986',
+    name: 'Zona di Esclusione di Černobyl’ (Raggio 30 km · Kiev & Gomel · 26 Apr 1986)',
+    nation: 'Unione delle Repubbliche Socialiste Sovietiche (`SOV` · RSS Ucraina & RSS Bielorussa)',
+    builder: 'Perimetro Sanitario e Militare di Esclusione attorno al Reattore 4 di Černobyl’ / Prypjat’ (Apr–Nov 1986)',
+    description:
+      'Zona contaminata ed evacuata di 30 km attorno alla centrale nucleare V.I. Lenin di Černobyl’ a cavallo tra Oblast’ di Kiev (`SOV_ADM1_UKR_82_Kyiv_Oblast`) e Oblast’ di Gomel (`SOV_ADM1_BLR_100_Gomel`) dopo l’esplosione del 26 aprile 1986.',
+    type: 'heavy',
+    color: '#eab308',
+    coordinates: [
+      [30.099, 51.659], // Nord (Settore Gomel / Bragin)
+      [30.525, 51.524], // Nord-Est (Dniepr)
+      [30.525, 51.254], // Sud-Est
+      [30.099, 51.119], // Sud (Settore Ivankiv / Kyiv Oblast)
+      [29.673, 51.254], // Sud-Ovest (Polesske)
+      [29.673, 51.524], // Nord-Ovest (Prypjat’ / Chojniki)
+      [30.099, 51.659], // Chiusura Perimetro 30 km
+    ],
+    keyForts: [
+      { name: 'Centrale di Černobyl’ & Prypjat’ (Reattore 4 · 26 Apr 1986)', coords: [30.099, 51.389], desc: 'Epicentro del disastro nucleare e del sarcofago completato a novembre 1986.' },
+    ],
+    activeSteps: [63],
+  },
+  {
+    id: 'chad_epervier_tibesti_front_1986',
+    name: 'Ciad — Opération Épervier (16° Parallelo) & Fronte del Tibesti Anti-Libico (Ott–Dic 1986)',
+    nation: 'Repubblica del Ciad (`TCD` · FANT Hissène Habré), Tibesti (`TD_TI`) & Francia (`FRA`) vs. Occupazione Libica Faya/Fada (`TCD_FROLINAT` / `LBY`)',
+    builder: 'Linea di Deterrenza Francese Épervier (14 Feb 1986) & Rivolta nel Tibesti attorno a Bardaï e Zouar (Pre-1987 Toyota War)',
+    description:
+      'Schierata dal 14 febbraio 1986 (raid su Ouadi Doum 16 feb), l’Opération Épervier protegge il 16° parallelo mentre da ottobre a dicembre le forze del Tibesti (`TD_TI`) rompono con Gheddafi combattendo accanto ad Habré; Faya-Largeau (`TD_BO`) e Fada (`TD_EO`) restano però ancora occupate dalla Libia al 31 dicembre 1986.',
+    type: 'heavy',
+    color: '#2563eb',
+    coordinates: [
+      [15.20, 16.00], // Nord Kanem / 16° Parallelo Ovest
+      [18.50, 16.00], // Koro Toro (16° Parallelo)
+      [21.80, 16.00], // Biltine / Ennedi Sud (16° Parallelo)
+      [17.00, 21.35], // Raccordo Rifornimento Aereo Épervier verso Bardaï (Tibesti)
+    ],
+    keyForts: [
+      { name: 'Bardaï & Zouar (`TD_TI` · Riscossa Tibesti Ott–Dic 1986)', coords: [17.00, 21.35], desc: 'Settore del Tibesti schierato con N’Djamena contro le guarnigioni libiche mentre Faya-Largeau resta ancora `LBY`.' },
+    ],
+    activeSteps: [63],
+  },
+  {
+    id: 'uganda_northern_acholi_insurgency_1986',
+    name: 'Uganda — Arco d’Insurrezione Settentrionale Acholi (UPDA & Alice Lakwena · Est–Aut 1986)',
+    nation: 'Uganda (`UGA` · NRA di Yoweri Museveni a Kampala) vs. Ribelli Settentrionali UPDA / Holy Spirit Movement',
+    builder: 'Fronte Ribelle Settentrionale tra Gulu, Kitgum e Lira dopo la Caduta di Kampala (26 Gen 1986)',
+    description:
+      'Conquistata Kampala dall’NRA il 26 gennaio 1986 (Pres. Yoweri Museveni 29 gen), i resti dell’UNLA fondano l’UPDA lanciando dal maggio–agosto 1986 un’estesa insurrezione nel Nord Acholi affiancata dal movimento di Alice Lakwena.',
+    type: 'field',
+    color: '#f59e0b',
+    coordinates: [
+      [32.30, 2.77], // Gulu
+      [32.88, 3.28], // Kitgum
+      [32.90, 2.25], // Lira
+    ],
+    keyForts: [
+      { name: 'Gulu & Kitgum (Insurrezione Nord Acholi · 1986)', coords: [32.30, 2.77], desc: 'Epicentro della guerriglia UPDA e Holy Spirit Movement contro il nuovo governo NRA di Kampala.' },
+    ],
+    activeSteps: [63],
+  },
+  {
+    id: 'afghanistan_zhawar_stinger_belt_1986',
+    name: 'Afghanistan — Settore Zhawar & Corridoio Antiaereo FIM-92 Stinger (Khost / Paktia – Kunar · 1986)',
+    nation: 'Mujaheddin (Haqqani / Ahmad Shah Massoud) vs. 40ª Armata URSS (`SOV`) & DRA (`AFG` Najibullah)',
+    builder: 'Battaglia di Zhawar (Aprile 1986) & Schieramento Missili Portatili Stinger sui Valichi Orientali (Autunno 1986)',
+    description:
+      'Dopo l’offensiva sovietico-afghana su Zhawar (apr 1986) e l’ascesa di Najibullah (4 mag), dall’autunno 1986 l’impiego dei missili FIM-92 Stinger lungo il confine orientale colpisce gravemente elicotteri e caccia dell’Armata Rossa.',
+    type: 'field',
+    color: '#ea580c',
+    coordinates: [
+      [69.82, 33.15], // Zhawar / Khost (Paktia)
+      [70.45, 34.43], // Asse Jalalabad / Tora Bora
+      [71.15, 34.87], // Asadabad / Valle del Kunar
+    ],
+    keyForts: [
+      { name: 'Zhawar (`AF_KHO` / `AF_PKA` · Apr & Stinger Autunno 1986)', coords: [69.82, 33.15], desc: 'Complesso fortificato Mujaheddin al centro dei combattimenti del 1986 e dello scudo Stinger.' },
+    ],
+    activeSteps: [63],
   },
 ];
 

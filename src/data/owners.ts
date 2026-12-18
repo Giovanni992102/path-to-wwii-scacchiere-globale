@@ -3771,6 +3771,38 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
   },
 
   // ==========================================
+  // NUOVI STATI SOVRANI IN LIBERA ASSOCIAZIONE DEL 1986 (MHL, FSM)
+  // ==========================================
+  MHL: {
+    id: 'MHL',
+    c: '#0e7490',
+    f: 'Alleati',
+    l: () =>
+      'Repubblica delle Isole Marshall (COFA USA 21 Ottobre 1986 · Capitale Majuro · Ex TTPI)',
+    shortName: 'Isole Marshall',
+    leader: 'Presidente Amata Kabua (Majuro · Compact of Free Association 21 Ott 1986)',
+    capital: 'Majuro',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['MHL', 'MH', 'MARSHALL_ISLANDS', 'ISOLE_MARSHALL', '584'],
+    isSubject: false,
+  },
+  FSM: {
+    id: 'FSM',
+    c: '#0284c7',
+    f: 'Alleati',
+    l: () =>
+      'Stati Federati di Micronesia (COFA USA 3 Novembre 1986 · Capitale Provvisoria Kolonia · Ex TTPI)',
+    shortName: 'Micronesia (FSM)',
+    leader: 'Presidente Tosiwo Nakayama (Kolonia / Pohnpei · Compact of Free Association 3 Nov 1986)',
+    capital: 'Kolonia (Pohnpei)',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['FSM', 'FM', 'MICRONESIA', 'FEDERATED_STATES_OF_MICRONESIA', '583'],
+    isSubject: false,
+  },
+
+  // ==========================================
   // FALLBACK NEUTRALE GENERALE
   // ==========================================
   NEU: {

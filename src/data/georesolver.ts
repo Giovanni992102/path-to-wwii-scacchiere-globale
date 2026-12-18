@@ -751,6 +751,16 @@ function resUganda1985(): ResolvedTerritory {
   );
 }
 
+function resUganda1986(): ResolvedTerritory {
+  return makeResult(
+    'UGA',
+    "Repubblica dell'Uganda (Presa di Kampala NRA 26 Gen · Pres. Yoweri Museveni · Guerriglia Nord Acholi)",
+    "26–29 Gennaio / Estate–31 Dicembre 1986 (Uganda — Yoweri Museveni): il 26 gennaio 1986 il National Resistance Army (NRA) espugna Kampala rovesciando il Gen. Tito Okello; il 29 gennaio Yoweri Museveni giura Presidente. Tra l'estate e l'autunno 1986 esplode nel Nord Acholi (Gulu, Kitgum, Lira) la guerriglia dell'UPDA e dello Holy Spirit Movement di Alice Lakwena.",
+    'Neutrale',
+    'Republic of Uganda — Pres. Yoweri Museveni (NRA Kampala 26 Gen · Insurrezione Nord Acholi 1986)'
+  );
+}
+
 function resKiribati1979(): ResolvedTerritory {
   return makeResult(
     'KIR',
@@ -1086,6 +1096,7 @@ export function bboxOf(f: any): { minx: number; maxx: number; miny: number; maxy
 
 export const HB_NAME: Record<string, { o: string; label: string }> = {
   'South Seas Mandate': { o: 'JAP', label: "Nan'yō Guntō (Nan'yō-chō)" },
+  'South Seas Mandate (Japan)': { o: 'JAP', label: "Nan'yō Guntō (Nan'yō-chō)" },
   'South Pacific Mandate': { o: 'JAP', label: "Nan'yō Guntō (Nan'yō-chō)" },
   Nanyo: { o: 'JAP', label: "Nan'yō Guntō (Nan'yō-chō)" },
   'Wake Island': { o: 'USA', label: 'Wake Island (U.S. Navy / Naval Air Station)' },
@@ -6929,6 +6940,9 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       'Kenya Colony and Protectorate — Emergenza Mau Mau (Gov. Sir Evelyn Baring · Gen. Sir George Erskine, 1953)'
     );
   }
+  if (s >= 63 && nrm_hb.includes('uganda')) {
+    return resUganda1986();
+  }
   if (s >= 62 && nrm_hb.includes('uganda')) {
     return resUganda1985();
   }
@@ -7055,6 +7069,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
         "30 Settembre – 31 Dicembre 1966 (Repubblica del Botswana): cessa il Protettorato britannico del Bechuanaland e nasce lo Stato sovrano e indipendente del Botswana quale repubblica nel Commonwealth (capitale Gaborone, 1° Presidente Seretse Khama, bandiera `BWA_1966`, membro ONU e OUA).",
         'Neutrale',
         'Republic of Botswana — Presidente Sir Seretse Khama (Gaborone · Indipendenza 30 Set 1966 · ONU/OUA)'
+      );
+    }
+    if (s >= 63 && (nrm_hb.includes('basutoland') || nrm_hb.includes('lesotho'))) {
+      return makeResult(
+        'LSO',
+        'Regno del Lesotho (Golpe Militare Magg. Gen. Lekhanya 20 Gen 1986 · Bandiera LSO_1966)',
+        "20 Gennaio – 31 Dicembre 1986 (Regno del Lesotho — Maseru): dopo un rigido blocco frontaliero sudafricano, il 20 gennaio 1986 il Magg. Gen. Justin Metsing Lekhanya rovescia il PM Leabua Jonathan instaurando il Consiglio Militare (Re Moshoeshoe II resta capo dello Stato; la bandiera nazionale rimane ancora LSO_1966 fino al 20 gennaio 1987).",
+        'Neutrale',
+        'Kingdom of Lesotho — Re Moshoeshoe II & Magg. Gen. Justin Lekhanya (Golpe 20 Gen 1986 · LSO_1966)'
       );
     }
     if (s >= 43 && (nrm_hb.includes('basutoland') || nrm_hb.includes('lesotho'))) {
@@ -7476,6 +7499,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     nrm_hb.includes('sao tome') ||
     nrm_hb.includes('sao tome and principe')
   ) {
+    if (s >= 63 && nrm_hb.includes('mozambique')) {
+      return makeResult(
+        'MOZ',
+        'Repubblica Popolare del Mozambico (Morte Samora Machel 19 Ott · Pres. Joaquim Chissano 6 Nov · RENAMO)',
+        "19 Ottobre / 6 Novembre – 31 Dicembre 1986 (Repubblica Popolare del Mozambico): il 19 ottobre 1986 il Presidente Samora Machel muore nello schianto dell'aereo presidenziale sui Monti Lebombo al confine sudafricano; il 6 novembre Joaquim Chissano assume la guida del FRELIMO e dello Stato mentre infuria la guerra civile con la RENAMO (MOZ_1983).",
+        'Comintern',
+        'República Popular de Moçambique — Pres. Joaquim Chissano (dal 6 Nov 1986 · Morte Machel 19 Ott · RENAMO)'
+      );
+    }
     if (s >= 61 && nrm_hb.includes('mozambique')) {
       return makeResult(
         'MOZ',
@@ -7782,6 +7814,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     return makeResult('ITA', 'Africa Orientale Italiana (AOI — Etiopia)', 'Impero proclamato il 9 maggio 1936');
   }
   if (nrm_hb.includes('libya') || nrm_hb.includes('cyrenaica') || nrm_hb.includes('tripolitania')) {
+    if (s >= 63) {
+      return makeResult(
+        'LBY',
+        'Gran Jamahiriya Libica (Golfo della Sirte Mar · Raid USA El Dorado Canyon 14–15 Apr · Ciad)',
+        "24 Marzo / 14–15 Aprile – 31 Dicembre 1986 (Gran Jamahiriya Araba Libica): dopo gli scontri navali nel Golfo della Sirte (24–25 mar), nella notte del 14–15 aprile 1986 gli USA conducono l'Operazione El Dorado Canyon bombardando obiettivi a Tripoli e Benghazi. Nessuna variazione territoriale interna; nel Ciad settentrionale GUNT rompe con Gheddafi nel Tibesti (ott–dic) ma la Libia occupa ancora Faya-Largeau, Fada e Aouzou (LBY_1977).",
+        'Neutrale',
+        'Gran Jamahiriya Araba Libica — Guida Muammar Gheddafi (El Dorado Canyon 14–15 Apr 1986 · LBY_1977)'
+      );
+    }
     if (s >= 54) {
       return makeResult(
         'LBY',
@@ -8268,6 +8309,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     );
   }
   if (cleanId === 'HB_ADEN' || nrm_hb.includes('aden') || nrm_hb.includes('yemen (uk)')) {
+    if (s >= 63) {
+      return makeResult(
+        'YMD',
+        'Repubblica Democratica Popolare dello Yemen — PDRY (Guerra Civile di Aden Gen · Pres. al-Attas)',
+        "13–24 Gennaio – 31 Dicembre 1986 (Yemen del Sud — Aden): un sanguinoso scontro armato interno al Partito Socialista Yemenita devasta Aden tra la fazione di Ali Nasir Muhammad (fuggito nello Yemen del Nord con ~60.000 profughi) e l'ala rivale; Haidar Abu Bakr al-Attas assume la Presidenza della PDRY (YMD_1967).",
+        'Comintern',
+        "People's Democratic Republic of Yemen (PDRY) — Pres. Haidar Abu Bakr al-Attas (Aden · Post-Guerra Gen 1986)"
+      );
+    }
     if (s >= 55) {
       return makeResult(
         'YMD',
@@ -9700,6 +9750,24 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
           'Dai Nippon Teikoku Rikugun — 16ª Armata (Giava) / 25ª Armata (Sumatra) / Marina Imperiale (Borneo, Celebes e Molucche)'
         );
       }
+      if (s >= 63 && ov.o === 'HOL') {
+        if (nrm_hb.includes('antilles') || nrm_hb.includes('aruba') || nrm_hb.includes('curacao') || nrm_hb.includes('bonaire')) {
+          return makeResult(
+            'HOL',
+            'Antille Olandesi & Aruba Status Aparte (1° Gen 1986 · Regno dei Paesi Bassi · ABW_1986)',
+            "1° Gennaio – 31 Dicembre 1986 (Caraibi Olandesi): il 1° gennaio 1986 Aruba si separa formalmente dalle Antille Olandesi divenendo Paese costitutivo autonomo (Status Aparte) nel Regno dei Paesi Bassi con propria bandiera (ABW_1986); le Antille Olandesi si riducono alle cinque isole di Curaçao, Bonaire, Sint Maarten, Sint Eustatius e Saba.",
+            'Alleati',
+            'Koninkrijk der Nederlanden — Antille Olandesi (5 Isole) & Aruba Status Aparte (1° Gen 1986)'
+          );
+        }
+        return makeResult(
+          'HOL',
+          `${top.name || 'Regno dei Paesi Bassi'} (CEE a 12 · Aruba Status Aparte 1° Gen 1986)`,
+          "1° Gennaio – 31 Dicembre 1986 (Regno dei Paesi Bassi): firma dell'Atto Unico Europeo nella CEE allargata a 12 membri e separazione di Aruba (Status Aparte dal 1° gennaio 1986).",
+          'Alleati',
+          'Koninkrijk der Nederlanden — Regina Beatrice · PM Ruud Lubbers (1986)'
+        );
+      }
       return makeResult(ov.o, top.name, top.adminTitle, s >= 6 ? 'Alleati' : 'Neutrale');
     }
     if (ov.o === 'POR') {
@@ -9793,6 +9861,64 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
         nrm_hb.includes('micronesia') ||
         (c && c[0] >= 130 && c[0] <= 175 && c[1] >= 3 && c[1] <= 22);
       if (isNanyoHb) {
+        if (s >= 63) {
+          const isFsmHb =
+            cleanId === 'HIST_XX_SOUTH_SEAS_MANDATE_JAPAN_4' ||
+            cleanId === 'HIST_XX_SOUTH_SEAS_MANDATE_JAPAN_5' ||
+            cleanId === 'HIST_XX_SOUTH_SEAS_MANDATE_JAPAN_6' ||
+            cleanId === 'HIST_XX_SOUTH_SEAS_MANDATE_JAPAN_7' ||
+            cleanId === 'HIST_XX_SOUTH_SEAS_MANDATE_JAPAN_9' ||
+            nrm_hb.includes('micronesia') ||
+            nrm_hb.includes('ponape') ||
+            nrm_hb.includes('pohnpei') ||
+            nrm_hb.includes('truk') ||
+            nrm_hb.includes('chuuk') ||
+            nrm_hb.includes('yap') ||
+            nrm_hb.includes('kosrae');
+          if (isFsmHb) {
+            return makeResult(
+              'FSM',
+              'Stati Federati di Micronesia (COFA USA 3 Nov 1986 · Capitale Kolonia / Pohnpei · FSM_1986)',
+              "3 Novembre – 31 Dicembre 1986 (Stati Federati di Micronesia): entra in vigore il Compact of Free Association (COFA) con gli Stati Uniti ponendo termine di fatto all'amministrazione fiduciaria USA sulle Isole Caroline (Yap, Chuuk, Pohnpei, Kosrae). Capitale provvisoria Kolonia su Pohnpei (Palikir solo 1989), Presidente Tosiwo Nakayama (bandiera FSM_1986 · scioglimento formale ONU del TTPI nel 1990).",
+              'Alleati',
+              'Federated States of Micronesia — Pres. Tosiwo Nakayama (Kolonia · COFA USA 3 Nov 1986 · FSM_1986)'
+            );
+          }
+          if (nrm_hb.includes('marshall') || nrm_hb.includes('kwajalein') || nrm_hb.includes('eniwetok')) {
+            return makeResult(
+              'MHL',
+              'Repubblica delle Isole Marshall (COFA USA 21 Ott 1986 · Capitale Majuro · MHL_1986)',
+              "21 Ottobre – 31 Dicembre 1986 (Repubblica delle Isole Marshall): entra in vigore il Compact of Free Association (COFA) con gli USA (capitale Majuro, Presidente Amata Kabua, bandiera MHL_1986 · non membro ONU fino al 1991).",
+              'Alleati',
+              'Republic of the Marshall Islands — Pres. Amata Kabua (Majuro · COFA USA 21 Ott 1986 · MHL_1986)'
+            );
+          }
+          if (cleanId === 'HIST_XX_SAIPAN' || nrm_hb.includes('saipan') || nrm_hb.includes('mariana')) {
+            return makeResult(
+              'USA',
+              'Commonwealth delle Isole Marianne Settentrionali (CNMI — Covenant USA 3–4 Nov 1986)',
+              "3–4 Novembre – 31 Dicembre 1986 (Marianne Settentrionali — Saipan): entra pienamente in vigore il Covenant di unione politica con gli Stati Uniti con estensione della cittadinanza statunitense ai residenti e separazione definitiva dal residuo TTPI (bandiera US_MNP_1986).",
+              'Alleati',
+              'Commonwealth of the Northern Mariana Islands (CNMI) — Covenant USA 3–4 Nov 1986'
+            );
+          }
+          if (cleanId === 'HIST_XX_SOUTH_SEAS_MANDATE_JAPAN_10') {
+            return makeResult(
+              'USA',
+              'Isola di Wake (Territorio Non Incorporato degli Stati Uniti · Pacifico Centrale)',
+              "31 Dicembre 1986 (Atollo di Wake): presidio militare e aeronautico statunitense nel Pacifico centrale.",
+              'Alleati',
+              'United States — Wake Island Unincorporated Territory'
+            );
+          }
+          return makeResult(
+            'USA',
+            'Palau — Residuo Territorio Fiduciario delle Isole del Pacifico (TTPI Amm. USA · Dic 1986)',
+            "Novembre – 31 Dicembre 1986 (Repubblica di Palau — Residuo TTPI): dopo l'entrata in vigore dei COFA di Isole Marshall (21 ott) e Micronesia (3 nov) e del Covenant delle Marianne (3–4 nov), il Territorio Fiduciario ONU delle Isole del Pacifico (TTPI) resta applicabile alla sola Repubblica di Palau (indipendente solo nel 1994).",
+            'Alleati',
+            'United States — Residual Trust Territory of the Pacific Islands (Palau · Dic 1986)'
+          );
+        }
         if (s >= 18) {
           return makeResult(
             'USA',
@@ -9901,6 +10027,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     }
     if (ov.o === 'SAF') {
       const isSwAfrica = nrm_hb.includes('south west') || nrm_hb.includes('namibia');
+      if (s >= 63 && !isSwAfrica) {
+        return makeResult(
+          'SAF',
+          'Repubblica del Sudafrica (Stato di Emergenza Nazionale 12 Giu 1986 · Sanzioni USA Ott)',
+          "12 Giugno – 31 Dicembre 1986 (Repubblica del Sudafrica — Apartheid): il Presidente P.W. Botha proclama lo Stato di Emergenza Nazionale su tutto il territorio (12 giu) con migliaia di arresti; ad ottobre il Congresso USA approva il Comprehensive Anti-Apartheid Act (bantustan privi di riconoscimento internazionale).",
+          'Alleati',
+          'Republic of South Africa — State Pres. P.W. Botha (Emergenza Nazionale 12 Giu 1986)'
+        );
+      }
       if (s >= 58 && !isSwAfrica) {
         return makeResult(
           'SAF',
@@ -10840,6 +10975,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     if (ov.o === 'ARG' && s >= 32) {
       return resolveArgentinaStep32(top.name);
     }
+    if (ov.o === 'GTM' && s >= 63) {
+      return makeResult(
+        'GTM',
+        `${top.name || 'República de Guatemala'} (Ritorno Civile · Pres. Vinicio Cerezo 14 Gen 1986)`,
+        "14 Gennaio – 31 Dicembre 1986 (Guatemala): il democristiano Vinicio Cerezo giura il 14 gennaio 1986 come primo Presidente civile democraticamente eletto dopo decenni di governi militari, mentre prosegue la guerriglia rurale dell'URNG negli altipiani.",
+        'Alleati',
+        'República de Guatemala — Presidente Vinicio Cerezo (dal 14 Gen 1986 · URNG)'
+      );
+    }
     if (ov.o === 'GTM' && s >= 59) {
       return makeResult(
         'GTM',
@@ -10883,6 +11027,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
         "11 Ottobre – 31 Dicembre 1968 (Panamá — Golpe della Guardia Nazionale): undici giorni dopo il suo insediamento, il Presidente Arnulfo Arias viene rovesciato l'11 ottobre 1968 dalla Guardia Nazionale guidata dal Col. Boris Martínez e dal Ten. Col. Omar Torrijos, aprendo il ventennio militare nazionalista (mentre la Zona del Canale resta `'USA'`).",
         'Alleati',
         'República de Panamá — Giunta Militare della Guardia Nazionale (Torrijos / Martínez · 11 Ott 1968)'
+      );
+    }
+    if (ov.o === 'HAI' && s >= 63) {
+      return makeResult(
+        'HAI',
+        'Repubblica di Haiti (Fuga Duvalier 7 Feb · Giunta CNG Namphy · Bandiera HAI_1986 25 Feb)',
+        "7–25 Febbraio – 31 Dicembre 1986 (Haiti): il 7 febbraio 1986 Jean-Claude Duvalier fugge in Francia chiudendo 29 anni di dittatura familiare; si insedia il Consiglio Nazionale di Governo (CNG) del Gen. Henri Namphy e il 25 febbraio viene ripristinato lo storico bicolore orizzontale blu-rosso con stemma (HAI_1986).",
+        'Neutrale',
+        "République d'Haïti — CNG Gen. Henri Namphy (Post-Duvalier 7 Feb 1986 · HAI_1986)"
       );
     }
     if (ov.o === 'HAI' && s >= 41) {
@@ -14673,6 +14826,36 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         .replace(/della Capitale Reale del Cairo/i, 'del Cairo')
         .replace(/\/\s*Base Navale della Royal Navy/i, '')
         .replace(/\s*\((?:Zona|Comando)\s+Militare\s+Britannic[ao]\s+del\s+Canale\)/i, ' (Sponda Ovest Canale di Suez)');
+    if (s >= 63) {
+      const isMatrouh = cleanId === 'EGMT' || (egMeta?.nameLatn || rawName).toLowerCase().includes('matruh');
+      if (isSinaiEast) {
+        const isSouthEast = cleanId === 'EGJS_EAST';
+        return makeResult(
+          'EGY',
+          isSouthEast
+            ? `${egDisplayBase} — Egitto (Accordo Arbitrato Taba 11 Set 1986 · Taba Ancora Controllata ISR)`
+            : `${egDisplayBase} — Sovranità Egitto (MFO · EGY_1984)`,
+          isSouthEast
+            ? `${egDisplayBase} · 11 Settembre – 31 Dicembre 1986 (Sinai Sud-Orientale — Taba): l'11 settembre 1986 Egitto e Israele firmano il compromesso per l'arbitrato internazionale vincolante su Taba (1 km²); al 31 dicembre 1986 l'enclave di Taba resta tuttavia ancora de facto sotto controllo israeliano (restituzione solo mar 1989).`
+            : `${egDisplayBase} · 31 Dicembre 1986 (Sinai Nord-Orientale — Egitto / MFO): territorio sotto piena sovranità egiziana e monitoraggio MFO (bandiera EGY_1984).`,
+          'Alleati',
+          isSouthEast
+            ? `Repubblica Araba d'Egitto — Arbitrato Taba 11 Set 1986 (Taba Ancora ISR fino 1989 · EGY_1984)`
+            : `Repubblica Araba d'Egitto — Pres. Hosni Mubarak (MFO · EGY_1984)`
+        );
+      }
+      return makeResult(
+        'EGY',
+        egDisplayBase
+          ? `${egDisplayBase} (Egitto — Pres. Hosni Mubarak · Arbitrato Taba 11 Set 1986 · EGY_1984)`
+          : `${egTop.name || rawName} (Egitto · EGY_1984 · Pres. Hosni Mubarak)`,
+        `${egMeta?.nameLatn || rawName} · 11 Settembre – 31 Dicembre 1986 (Repubblica Araba d'Egitto): sotto Hosni Mubarak l'Egitto firma con Israele il compromesso di arbitrato su Taba (11 set; enclave ancora ISR fino al 1989) e affronta la crisi della sicurezza centrale (feb 1986 · EGY_1984).`,
+        'Alleati',
+        isMatrouh
+          ? `Repubblica Araba d'Egitto — Matrouh (Pres. Hosni Mubarak · EGY_1984)`
+          : `Repubblica Araba d'Egitto — Pres. Hosni Mubarak (Arbitrato Taba Set 1986 · EGY_1984)`
+      );
+    }
     if (s >= 61) {
       const isMatrouh = cleanId === 'EGMT' || (egMeta?.nameLatn || rawName).toLowerCase().includes('matruh');
       if (isSinaiEast) {
@@ -20692,6 +20875,27 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'HOL':
     case 'NLD':
     case 'NL':
+      if (s >= 63) {
+        const isAruba = nrm.includes('aruba');
+        const isAntilles = nrm.includes('curacao') || nrm.includes('bonaire') || nrm.includes('antille');
+        return makeResult(
+          'HOL',
+          isAruba
+            ? 'Aruba — Status Aparte (1° Gennaio 1986 · Paese Autonomo nel Regno dei Paesi Bassi · ABW_1986)'
+            : isAntilles
+            ? `${rawName || 'Nederlandse Antillen'} (Antille Olandesi a 5 Isole — Distacco di Aruba 1° Gen 1986)`
+            : `${rawName || 'Nederland'} (Regno dei Paesi Bassi — CEE a 12 & Atto Unico · Aruba Status Aparte)`,
+          isAruba
+            ? "1° Gennaio – 31 Dicembre 1986 (Aruba — Status Aparte): Aruba si separa dalle Antille Olandesi divenendo Paese costitutivo autonomo del Regno dei Paesi Bassi con bandiera ABW_1986."
+            : isAntilles
+            ? "1° Gennaio – 31 Dicembre 1986 (Antille Olandesi): dopo lo Status Aparte di Aruba, la federazione caraibica si riduce alle cinque isole di Curaçao, Bonaire, Sint Maarten, Sint Eustatius e Saba."
+            : "1° Gennaio – 31 Dicembre 1986 (Regno dei Paesi Bassi): firma dell'Atto Unico Europeo nella CEE allargata a 12 membri; nei Caraibi entra in vigore lo Status Aparte di Aruba (1° gen 1986).",
+          'Alleati',
+          isAruba || isAntilles
+            ? 'Koninkrijk der Nederlanden — Aruba Status Aparte (ABW_1986) & Antille Olandesi (5 Isole)'
+            : 'Koninkrijk der Nederlanden — Regina Beatrice · PM Ruud Lubbers (1986)'
+        );
+      }
       if (s >= 62) {
         const hol85Label = nrm.includes('aruba')
           ? 'Aruba (Antille Olandesi — Ancora nella Federazione fino al 31 Dic 1985 · Status Aparte 1° Gen 1986)'
@@ -21030,6 +21234,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'POR':
     case 'PRT':
     case 'PT':
+      if (s >= 63) {
+        return makeResult(
+          'POR',
+          `${rawName || 'Portugal'} (Repubblica Portoghese — Membro CEE 1° Gen 1986 · Pres. Mário Soares)`,
+          "1° Gennaio / 9 Marzo – 31 Dicembre 1986 (Portogallo): insieme alla Spagna, il 1° gennaio 1986 il Portogallo aderisce ufficialmente alla Comunità Economica Europea (Terzo Allargamento a 12 membri · Atto Unico Europeo); a febbraio–marzo Mário Soares diventa primo Presidente civile dal 1926 (PM Cavaco Silva · membro NATO).",
+          'Alleati',
+          'República Portuguesa — Pres. Mário Soares · PM Aníbal Cavaco Silva (12° Membro CEE 1° Gen 1986)'
+        );
+      }
       if (s >= 62) {
         return makeResult(
           'POR',
@@ -21466,6 +21679,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'GTM':
     case '320':
     case 'XGT':
+      if (s >= 63) {
+        return makeResult(
+          'GTM',
+          `${getTop('GTM').name || 'República de Guatemala'} (Ritorno Civile · Pres. Vinicio Cerezo 14 Gen 1986)`,
+          "14 Gennaio – 31 Dicembre 1986 (Guatemala): il 14 gennaio 1986 giura il Presidente civile eletto Vinicio Cerezo (DCG), chiudendo decenni di governi militari mentre prosegue la guerriglia rurale URNG.",
+          'Alleati',
+          'República de Guatemala — Pres. Vinicio Cerezo (dal 14 Gen 1986 · Guerriglia URNG)'
+        );
+      }
       if (s >= 62) {
         return makeResult(
           'GTM',
@@ -21786,6 +22008,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'HAI':
     case '332':
     case 'XHT':
+      if (s >= 63) {
+        return makeResult(
+          'HAI',
+          'Repubblica di Haiti (Caduta Duvalier 7 Feb · Giunta CNG Namphy · Bandiera HAI_1986 25 Feb)',
+          "7–25 Febbraio – 31 Dicembre 1986 (Haiti): Jean-Claude Duvalier fugge in Francia il 7 febbraio; il Consiglio Nazionale di Governo (CNG) del Gen. Henri Namphy ripristina ufficialmente il 25 febbraio 1986 la bandiera bicolore orizzontale blu-rosso con stemma (HAI_1986).",
+          'Neutrale',
+          "République d'Haïti — CNG Gen. Henri Namphy (Post-Duvalier 7 Feb 1986 · HAI_1986)"
+        );
+      }
       if (s >= 62) {
         return makeResult(
           'HAI',
@@ -22167,6 +22398,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'MP':
     case 'MNP': {
       if (cntr === 'MP' || cntr === 'MNP' || nrm.includes('saipan') || nrm.includes('tinian') || nrm.includes('mariana')) {
+        if (s >= 63) {
+          return makeResult(
+            'USA',
+            'Commonwealth delle Isole Marianne Settentrionali (CNMI — Covenant USA 3–4 Nov 1986)',
+            "3–4 Novembre – 31 Dicembre 1986 (Isole Marianne Settentrionali): piena entrata in vigore del Covenant con gli USA e separazione definitiva dal residuo Territorio Fiduciario TTPI di Palau (US_MNP_1986).",
+            'Alleati',
+            'Commonwealth of the Northern Mariana Islands (CNMI) — Covenant USA 3–4 Nov 1986'
+          );
+        }
         if (s >= 14) {
           return makeResult(
             'USA',
@@ -22182,6 +22422,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         }
       }
       if (cntr === 'PW' || cntr === 'PLW' || cntr === '585' || nrm.includes('palau') || nrm.includes('peleliu')) {
+        if (s >= 63) {
+          return makeResult(
+            'USA',
+            'Palau — Residuo Territorio Fiduciario delle Isole del Pacifico (TTPI Amm. USA · Dic 1986)',
+            "Novembre – 31 Dicembre 1986 (Palau — Residuo TTPI): il Territorio Fiduciario ONU delle Isole del Pacifico resta applicabile alla sola Repubblica di Palau dopo i COFA di MHL e FSM e il Covenant CNMI.",
+            'Alleati',
+            'United States — Residual Trust Territory of the Pacific Islands (Palau · Dic 1986)'
+          );
+        }
         if (s >= 16) {
           return makeResult(
             'USA',
@@ -22192,6 +22441,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
           );
         }
       }
+      if ((cntr === 'MH' || cntr === 'MHL' || cntr === '584' || nrm.includes('marshall') || nrm.includes('kwajalein')) && s >= 63) {
+        return makeResult(
+          'MHL',
+          'Repubblica delle Isole Marshall (COFA USA 21 Ott 1986 · Majuro · MHL_1986)',
+          "21 Ottobre – 31 Dicembre 1986 (Repubblica delle Isole Marshall): entra in vigore il Compact of Free Association (COFA) con gli USA (capitale Majuro, Presidente Amata Kabua, bandiera MHL_1986 · non membro ONU fino al 1991).",
+          'Alleati',
+          'Republic of the Marshall Islands — Pres. Amata Kabua (Majuro · COFA USA 21 Ott 1986 · MHL_1986)'
+        );
+      }
       if ((cntr === 'MH' || cntr === 'MHL' || cntr === '584' || nrm.includes('marshall') || nrm.includes('kwajalein')) && s >= 14) {
         return makeResult(
           'USA',
@@ -22199,6 +22457,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
           'Febbraio 1944: conquista statunitense di Kwajalein ed Eniwetok (Operazione Flintlock) e installazione di grandi basi logistiche della U.S. Navy.',
           'Alleati',
           'U.S. Pacific Ocean Areas — Marshall Islands'
+        );
+      }
+      if ((cntr === 'FM' || cntr === 'FSM' || cntr === '583' || nrm.includes('micronesia') || nrm.includes('carolin')) && s >= 63) {
+        return makeResult(
+          'FSM',
+          'Stati Federati di Micronesia (COFA USA 3 Nov 1986 · Kolonia / Pohnpei · FSM_1986)',
+          "3 Novembre – 31 Dicembre 1986 (Stati Federati di Micronesia): entra in vigore il Compact of Free Association (COFA) con gli USA (capitale provvisoria Kolonia su Pohnpei pre-1989, Presidente Tosiwo Nakayama, bandiera FSM_1986 · non membro ONU fino al 1991).",
+          'Alleati',
+          'Federated States of Micronesia — Pres. Tosiwo Nakayama (Kolonia · COFA USA 3 Nov 1986 · FSM_1986)'
         );
       }
       if ((cntr === 'FM' || cntr === 'FSM' || cntr === '583' || nrm.includes('micronesia') || nrm.includes('carolin')) && s >= 18) {
@@ -22242,6 +22509,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     }
     case 'AST':
     case 'AU':
+      if (s >= 63) {
+        return makeResult(
+          'AST',
+          `${getTop('AST').name || "Commonwealth d'Australia"} (Australia Act 1986 · 3 Mar · PM Bob Hawke)`,
+          "3 Marzo – 31 Dicembre 1986 (Australia — PM Bob Hawke): con l'entrata in vigore dell'Australia Act 1986 il 3 marzo 1986 cessano definitivamente gli ultimi poteri legislativi e giurisdizionali del Parlamento e del Privy Council britannici sugli Stati australiani.",
+          'Alleati',
+          'Commonwealth of Australia — PM Bob Hawke (Australia Act 3 Mar 1986)'
+        );
+      }
       if (s >= 62) {
         return makeResult(
           'AST',
@@ -22327,6 +22603,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       );
     case 'SAF':
     case 'ZA':
+      if (s >= 63) {
+        return makeResult(
+          'SAF',
+          'Repubblica del Sudafrica (Stato di Emergenza Nazionale 12 Giu 1986 · Sanzioni USA Ott)',
+          "12 Giugno – 31 Dicembre 1986 (Sudafrica — P.W. Botha): il 12 giugno 1986 il governo sudafricano proclama lo Stato di Emergenza Nazionale sull'intero Paese (migliaia di arresti); ad ottobre il Congresso USA approva il Comprehensive Anti-Apartheid Act (bantustan non riconosciuti).",
+          'Alleati',
+          'Republic of South Africa — State Pres. P.W. Botha (Emergenza Nazionale 12 Giu 1986)'
+        );
+      }
       if (s >= 62) {
         return makeResult(
           'SAF',
@@ -22536,6 +22821,26 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'IRQ':
     case '368':
     case 'XIQ':
+    if (s >= 63) {
+        const irqIdUpper63 = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
+        const isBasra63 = irqIdUpper63 === 'IQBA' || nrm.includes('basra');
+        if (isBasra63) {
+          return makeResult(
+            'IRQ',
+            'Al-Basrah / Bassora — Penisola di al-Faw Occupata dall’Iran (Op. Val-Fajr 8 · Feb 1986) & Majnoon',
+            "9–11 Febbraio – 31 Dicembre 1986 (Al-Basrah / Bassora — Penisola di al-Faw): nell'Operazione Val-Fajr 8 (9–11 feb 1986) le truppe iraniane attraversano lo Shatt al-Arab conquistando e fortificando la penisola strategica di al-Faw nel sud del governatorato di Bassora, oltre a conservare le isole di Majnoon; l'Iraq continua a difendere la città di Bassora e a condurre la Tanker War (co-bandiera Iran IRN sulla testa di ponte).",
+            'Neutrale',
+            "Al-Jumhūriyyah al-'Irāqiyyah — Al-Basrah (Testa di Ponte Iraniana di al-Faw · Majnoon IRN 1986)"
+          );
+        }
+        return makeResult(
+          'IRQ',
+          `Al-Jumhūriyyah al-‘Irāqiyyah (${rawName || "Repubblica dell'Iraq"} — Perdita di al-Faw, Mehran Mag–Lug & Tanker War · Dic 1986)`,
+          "Febbraio – 31 Dicembre 1986 (Repubblica dell'Iraq — Pres. Saddam Hussein): persa la penisola di al-Faw in febbraio (Val-Fajr 8), l'Iraq occupa brevemente Mehran in Iran (mag) prima della controffensiva iraniana Karbala 1 (giu–lug), mentre si intensifica la Guerra delle Petroliere (Tanker War) nel Golfo Persico.",
+          'Neutrale',
+          "Al-Jumhūriyyah al-'Irāqiyyah — Pres. Saddam Hussein (Baghdad · Post-Val-Fajr 8 & Tanker War 1986)"
+        );
+      }
     if (s >= 62) {
         const irqIdUpper62 = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
         if (irqIdUpper62 === 'IQAR' || irqIdUpper62 === 'IQSU') {
@@ -24532,6 +24837,9 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             'Neutrale',
             'Kingdom of Swaziland — Re Sobhuza II & PM Makhosini Dlamini (Mbabane · 6 Set 1968 · SWZ_1968)'
           );
+        }
+        if (s >= 63 && nrm.includes('uganda')) {
+          return resUganda1986();
         }
         if (s >= 62 && nrm.includes('uganda')) {
           return resUganda1985();

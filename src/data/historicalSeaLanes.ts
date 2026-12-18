@@ -41,7 +41,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [-3.00, 53.40],  // Liverpool
     ],
     description: 'La fondamentale linea di rifornimento vitale per la sopravvivenza della Gran Bretagna (armi, petrolio, cibo) e successiva arteria postbellica.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63],
   },
   {
     id: 'mediterranean_suez_lifeline',
@@ -63,7 +63,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [45.00, 12.80],  // Aden (Oceano Indiano)
     ],
     description: 'Il corridoio imperiale britannico più rapido per collegare la madrepatria con l\'India Britannica, il Medio Oriente e l\'Estremo Oriente.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63],
   },
   {
     id: 'cape_route',
@@ -85,7 +85,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [72.85, 18.95],  // Bombay (India)
     ],
     description: 'Rotta strategica oceanica dell\'Atlantico meridionale e dell\'Oceano Indiano lungo il Capo di Buona Speranza.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63],
   },
   {
     id: 'pacific_singapore_tokyo',
@@ -128,7 +128,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       ],
     ],
     description: 'La fondamentale linea di comunicazione aeronavale e mercantile che unisce la costa pacifica statunitense a Pearl Harbor, Guam e alle Filippine attraverso l\'Oceano Pacifico.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63],
   },
 
   // Nuove rotte strategiche per il conflitto bellico (1940-1945)
@@ -358,7 +358,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'mediterranean_suez_lifeline':
-      if (step >= 62) {
+      if (step >= 63) {
+        statusNote = 'MEDITERRANEO 1986 — Op. El Dorado Canyon (`LBY` 14–15 Apr) · Arbitrato Taba (`EGY`/`ISR` 11 Set) · Libano Fascia Sud · CEE a 12 (`SPA`/`POR`)';
+        isContested = true;
+        color = '#5aa0c2';
+        description = 'Nel Mediterraneo del 1986 Spagna e Portogallo aderiscono alla CEE (1° gen · 12 membri) e Madrid vota Sì al referendum NATO (12 mar); il 14–15 aprile gli USA eseguono l’Operazione El Dorado Canyon su Tripoli e Benghazi (senza sorvolo FRA/SPA). Egitto e Israele firmano l’arbitrato su Taba (11 set · ancora `ISR`), mentre nel Sud del Libano persiste la Fascia di Sicurezza e in Ciad scatta Opération Épervier.';
+      } else if (step >= 62) {
         statusNote = 'CANALE DI SUEZ ATTIVO · Ritiro IDF Libano Sud (`LBJA`/`LBNA` -> `LEB`), Crisi Sigonella (`ITA`/`USA`) & Guerra dei Campi';
         isContested = true;
         color = '#5aa0c2';
@@ -521,7 +526,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'cape_route':
-      if (step >= 62) {
+      if (step >= 63) {
+        statusNote = 'HORMUZ TANKER WAR & AFRICA 1986 — Iran Conquista al-Faw (`IQBA` Val-Fajr 8) · Yemen Sud Aden (`YMD`) · NRA Kampala (`UGA`) · Sentenza CIG Agacher (`MLI`/`HVO`) · `SAF` Emergenza';
+        isContested = true;
+        color = '#ad7e64';
+        description = 'Nel Golfo Persico l’Iran conquista la penisola irachena di al-Faw in Val-Fajr 8 (9–11 feb · `IQBA` co-bandiera `IRN`), riprende Mehran (lug) e sostiene la Tanker War, mentre Aden affronta la guerra civile (`YMD` al-Attas gen). In Africa Museveni entra a Kampala (26 gen), la CIG divide Agacher (22 dic), il Mozambico perde Machel (19 ott -> Chissano), il Sudafrica impone l’emergenza nazionale (12 giu) e il Lesotho resta `LSO_1966` dopo il golpe Lekhanya.';
+      } else if (step >= 62) {
         statusNote = 'HORMUZ TANKER WAR & AFRICA 1985 — Op. Badr (`IQBA`), Bandiera `OMN_1985`, Guerra Natale Agacher, Fiume Lomba (`AOCCU`) & Emergenza `SAF`';
         isContested = true;
         color = '#ad7e64';
@@ -673,7 +683,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'transpacific_us_hawaii':
-      if (step >= 62) {
+      if (step >= 63) {
+        statusNote = 'Rotta Pacifica 1986 — COFA `MHL_1986` & `FSM_1986` · Covenant `US_MNP_1986` (Solo Palau TTPI) · Rivoluzione EDSA (`PHL_1986`) · Vietnam Đổi Mới (`VIE`)';
+        isContested = true;
+        color = '#3d6c96';
+        description = 'Nel Pacifico centrale entrano in vigore i COFA con gli USA per Isole Marshall (`MHL_1986`, 21 ott, Majuro) e Micronesia (`FSM_1986`, 3 nov, Kolonia) ed il Covenant Marianne Settentrionali (`US_MNP_1986`, 3–4 nov), lasciando nel TTPI la sola Palau (sciolta ONU solo 1990). A Manila People Power / EDSA insedia Corazon Aquino (`PHL_1986` blu navy), il Vietnam lancia il Đổi Mới (Nguyễn Văn Linh dic), l’Australia attua l’Australia Act (3 mar) e in Afghanistan arrivano i missili FIM-92 Stinger.';
+      } else if (step >= 62) {
         statusNote = 'Rotta Pacifica 1985 — Filippine EO 1010 (`PHL_1985`), Offensiva Secca Cambogia (`CAM`), ANZUS Congelato & Rainbow Warrior (`NZL`)';
         isContested = true;
         color = '#3d6c96';

@@ -919,6 +919,22 @@ const AUTONOMOUS_DISPLAY_ALIASES: Record<string, { sovereign: string; title: str
     sovereign: 'VCT',
     title: 'Saint Vincent e Grenadine — Tre Diamanti Verdi "The Gems" (21 Ottobre 1985+)',
   },
+  ABW_1986: {
+    sovereign: 'HOL',
+    title: 'Aruba — Paese Costitutivo Autonomo (Status Aparte · 1° Gennaio 1986+ · Regno dei Paesi Bassi)',
+  },
+  US_MNP_1986: {
+    sovereign: 'USA',
+    title: 'Commonwealth delle Isole Marianne Settentrionali (CNMI — Covenant USA 3–4 Novembre 1986+)',
+  },
+  PHL_1986: {
+    sovereign: 'PHL',
+    title: 'Repubblica delle Filippine — Ripristino Banda Blu Navy (Corazon Aquino · 16 Settembre 1986+)',
+  },
+  HAI_1986: {
+    sovereign: 'HAI',
+    title: 'Repubblica di Haiti — Bicolore Blu-Rosso Ripristinato post-Duvalier (25 Febbraio 1986+)',
+  },
   NRHOD_1939: {
     sovereign: 'UK',
     title: 'Rhodesia Settentrionale — Protettorato Britannico (1939–1964)',

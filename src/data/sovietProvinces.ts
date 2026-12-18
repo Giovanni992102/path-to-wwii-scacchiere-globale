@@ -9237,6 +9237,45 @@ export function resolveSovietProvince(
 
   if (!meta) return null;
 
+  if (step >= 63) {
+    const pid = meta.id;
+    const isChernobyl =
+      pid === 'SOV_ADM1_UKR_82_Kyiv_Oblast' ||
+      pid === 'SOV_ADM1_UKR_98_Kyiv' ||
+      pid === 'SOV_ADM1_BLR_100_Gomel';
+    const isJeltoqsan =
+      pid === 'SOV_ADM1_KAZ_143_Almaty' || pid === 'SOV_ADM1_KAZ_141_Almaty_Region';
+    if (isChernobyl) {
+      return makeResult(
+        meta.getOwner(step),
+        `${meta.getHistoricalName(step)} — Disastro di Černobyl’ & Zona di Esclusione 30 km (26 Apr 1986)`,
+        pid === 'SOV_ADM1_UKR_82_Kyiv_Oblast'
+          ? `${meta.getNote(step)} — [26 Aprile – 31 Dicembre 1986 · ČERNOBYL’]: l'esplosione del reattore n. 4 della centrale nucleare V.I. Lenin di Černobyl' impone l'evacuazione immediata di Prypjat' e l'istituzione della Zona di Esclusione di 30 km, gestita dai liquidatori e coperta dal sarcofago di contenimento completato a novembre.]`
+          : pid === 'SOV_ADM1_BLR_100_Gomel'
+          ? `${meta.getNote(step)} — [26 Aprile – 31 Dicembre 1986 · GOMEL / ZONA DI ČERNOBYL’]: la ricaduta radioattiva del reattore 4 di Černobyl' colpisce duramente la RSS Bielorussa meridionale (Bragin, Chojniki, Narovlja), ricompresa nel settore settentrionale della Zona di Esclusione di 30 km.]`
+          : `${meta.getNote(step)} — [26 Aprile – 31 Dicembre 1986 · KIEV POST-ČERNOBYL’]: dopo il disastro del reattore n. 4 nella vicina Oblast' di Kiev (85 km a nord), Kiev coordina l'evacuazione e la messa in sicurezza della Zona di Esclusione di 30 km spingendo Mosca alla svolta della Glasnost'.]`,
+        meta.getFaction(step),
+        `${meta.getAdminTitle(step)} · Černobyl’ Zona Esclusione 30 km (26 Apr 1986 · Glasnost’)`
+      );
+    }
+    if (isJeltoqsan) {
+      return makeResult(
+        meta.getOwner(step),
+        `${meta.getHistoricalName(step)} — Proteste Studentesche Jeltoqsan (16–19 Dic 1986)`,
+        `${meta.getNote(step)} — [16–19 Dicembre 1986 · JELTOQSAN AD ALMA-ATA]: la destituzione di Dinmukhamed Kunaev e la nomina del russo Gennadij Kolbin alla guida del PC della RSS Kazaka scatenano ad Alma-Ata massicce manifestazioni studentesche represse dalle forze interne sovietiche.]`,
+        meta.getFaction(step),
+        `${meta.getAdminTitle(step)} · Alma-Ata Jeltoqsan (16–19 Dic 1986 · Kolbin)`
+      );
+    }
+    return makeResult(
+      meta.getOwner(step),
+      meta.getHistoricalName(step),
+      `${meta.getNote(step)} — [DIC 1986: Michail Gorbačëv accelera Glasnost’ e Perestrojka dopo il disastro nucleare di Černobyl’ (26 Apr, Zona Esclusione 30 km tra Kiev e Gomel) · Vertice di Reykjavík con Reagan (11–12 Ott, bloccato sull’SDI · Pre-INF 1987) · Proteste Jeltoqsan ad Alma-Ata (16–19 Dic)]`,
+      meta.getFaction(step),
+      `${meta.getAdminTitle(step)} · Segretario Gen. PCUS Michail Gorbačëv (Černobyl’ · Reykjavík Ott 1986)`
+    );
+  }
+
   if (step >= 62) {
     return makeResult(
       meta.getOwner(step),

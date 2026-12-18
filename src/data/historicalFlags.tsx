@@ -213,6 +213,14 @@ import {
   GL_1985_DATA_URL,
   VCT_1985_DATA_URL,
 } from './flags/flags1985';
+import {
+  HAI_1986_DATA_URL,
+  MHL_1986_DATA_URL,
+  FSM_1986_DATA_URL,
+  ABW_1986_DATA_URL,
+  PHL_1986_DATA_URL,
+  US_MNP_1986_DATA_URL,
+} from './flags/flags1986';
 
 const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: number }> = {
   MOZ_1975: { dataUrl: MOZ_1975_DATA_URL, width: 1023, height: 614 },
@@ -280,6 +288,12 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   PHL_1985: { dataUrl: PHL_1985_DATA_URL, width: 1200, height: 600 },
   GL_1985: { dataUrl: GL_1985_DATA_URL, width: 900, height: 600 },
   VCT_1985: { dataUrl: VCT_1985_DATA_URL, width: 900, height: 600 },
+  HAI_1986: { dataUrl: HAI_1986_DATA_URL, width: 1000, height: 600 },
+  MHL_1986: { dataUrl: MHL_1986_DATA_URL, width: 1140, height: 600 },
+  FSM_1986: { dataUrl: FSM_1986_DATA_URL, width: 760, height: 400 },
+  ABW_1986: { dataUrl: ABW_1986_DATA_URL, width: 900, height: 600 },
+  PHL_1986: { dataUrl: PHL_1986_DATA_URL, width: 1200, height: 600 },
+  US_MNP_1986: { dataUrl: US_MNP_1986_DATA_URL, width: 1100, height: 550 },
 };
 
 import { FLAGS_1936 } from './flags/flags1936';
@@ -1570,11 +1584,13 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
 
 
-  // FILIPPINE (1936-1984 bandiera Commonwealth/Repubblica blu scuro; 1985-1986 EO 1010 Marcos azzurro chiaro)
+  // FILIPPINE (1936-1984 bandiera Commonwealth/Repubblica blu scuro; 1985-1986 EO 1010 Marcos azzurro chiaro; Set 1986+ ripristino blu navy Corazon Aquino)
 
   PHL: (step?: number) =>
-    typeof step === 'number' && step >= 62
-      ? officialSvgFlag('PHL_1985', 'Repubblica delle Filippine — Bandiera EO 1010 Azzurro Chiaro (25 Febbraio 1985 – 1986)')
+    typeof step === 'number' && step >= 63
+      ? officialSvgFlag('PHL_1986', 'Repubblica delle Filippine — Ripristino Banda Blu Navy (Corazon Aquino · 16 Settembre 1986+)')
+      : typeof step === 'number' && step >= 62
+      ? officialSvgFlag('PHL_1985', 'Repubblica delle Filippine — Bandiera EO 1010 Azzurro Chiaro (25 Febbraio 1985 – 15 Settembre 1986)')
       : svgWrap(
           `<image href="${PHL_FLAG_DATA_URL}" xlink:href="${PHL_FLAG_DATA_URL}" width="1024" height="512" preserveAspectRatio="none" />`,
           '0 0 1024 512'
@@ -2503,8 +2519,13 @@ HISTORICAL_FLAGS['DOM'] = () =>
 
 HISTORICAL_FLAGS['HAI_1964'] = () =>
   officialSvgFlag('HAI_1964', 'Repubblica di Haiti — Bicolore Verticale Nero-Rosso Duvalier (21 Giu 1964 – Feb 1986)');
+HISTORICAL_FLAGS['HAI_1986'] = () =>
+  officialSvgFlag('HAI_1986', 'Repubblica di Haiti — Bicolore Orizzontale Blu-Rosso con Stemma Ripristinato (25 Febbraio 1986+)');
 HISTORICAL_FLAGS['HAI'] = (step?: number) => {
   const s = typeof step === 'number' ? step : 0;
+  if (s >= 63) {
+    return officialSvgFlag('HAI_1986', 'Repubblica di Haiti — Bandiera Blu-Rosso Ripristinata post-Duvalier (25 Febbraio 1986+)');
+  }
   if (s >= 41) {
     return officialSvgFlag('HAI_1964', 'Repubblica di Haiti — Costituzione Duvalier del 21 Giugno 1964 (Nero-Rosso Verticale)');
   }
@@ -4149,6 +4170,20 @@ HISTORICAL_FLAGS['GL_1985'] = () =>
 HISTORICAL_FLAGS['GREENLAND'] = HISTORICAL_FLAGS['GL_1985'];
 HISTORICAL_FLAGS['GROENLANDIA'] = HISTORICAL_FLAGS['GL_1985'];
 
+// BANDIERE 1986 (COFA Isole Marshall MHL_1986 · Micronesia FSM_1986 · Aruba ABW_1986 · Marianne Sett. US_MNP_1986 · Filippine PHL_1986 · Haiti HAI_1986)
+HISTORICAL_FLAGS['MHL_1986'] = () =>
+  officialSvgFlag('MHL_1986', 'Repubblica delle Isole Marshall — COFA USA (21 Ottobre 1986+)');
+HISTORICAL_FLAGS['MHL'] = HISTORICAL_FLAGS['MHL_1986'];
+HISTORICAL_FLAGS['FSM_1986'] = () =>
+  officialSvgFlag('FSM_1986', 'Stati Federati di Micronesia — COFA USA (3 Novembre 1986+)');
+HISTORICAL_FLAGS['FSM'] = HISTORICAL_FLAGS['FSM_1986'];
+HISTORICAL_FLAGS['ABW_1986'] = () =>
+  officialSvgFlag('ABW_1986', 'Aruba — Status Aparte nel Regno dei Paesi Bassi (1° Gennaio 1986+)');
+HISTORICAL_FLAGS['PHL_1986'] = () =>
+  officialSvgFlag('PHL_1986', 'Repubblica delle Filippine — Ripristino Banda Blu Navy (16 Settembre 1986+)');
+HISTORICAL_FLAGS['US_MNP_1986'] = () =>
+  officialSvgFlag('US_MNP_1986', 'Commonwealth delle Isole Marianne Settentrionali (CNMI — Covenant USA 3–4 Novembre 1986+)');
+
 
 
 
@@ -4743,7 +4778,15 @@ export function getSecondaryCoFlag(
       (code === 'USA' &&
         (fidUpper.startsWith('HIST_XX_SOUTH_SEAS_MANDATE_JAPAN') ||
           resNameLower.includes('south seas') ||
-          resNameLower.includes('trust territory of the pacific'))));
+          resNameLower.includes('trust territory of the pacific')) &&
+        !(step >= 63 && (fidUpper === 'HIST_XX_SAIPAN' || resNameLower.includes('marian')))));
+  if (step >= 63 && code === 'USA' && (fidUpper === 'HIST_XX_SAIPAN' || resNameLower.includes('marian'))) {
+    return {
+      code: 'US_MNP_1986',
+      title: 'Commonwealth delle Isole Marianne Settentrionali (CNMI — Covenant USA 3–4 Nov 1986)',
+      openTarget: 'US_MNP_1986',
+    };
+  }
   if (step >= 34 && code === 'FRA' && fidUpper === 'AOF_TG') {
     return {
       code: 'TOG_1957',
@@ -5684,11 +5727,21 @@ export function getSecondaryCoFlag(
     };
   }
 
+  if (step >= 63 && code === 'IRQ' && (fidUpper === 'IQBA' || resNameLower.includes('basra') || resNameLower.includes('al-faw'))) {
+    return {
+      code: 'IRN',
+      title: "Repubblica Islamica dell'Iran — Occupazione della Penisola di al-Faw (Op. Val-Fajr 8, 9–11 Feb 1986) & Isole Majnoon",
+      openTarget: 'IRN',
+    };
+  }
+
   if (step >= 59 && code === 'TCD_FROLINAT') {
     return {
       code: 'LBY',
       title:
-        step >= 60
+        step >= 63
+          ? 'Occupazione Militare Libica di Faya-Largeau, Fada & Ouadi Doum (BET · Dic 1986 — Pre-Guerra delle Toyota 1987)'
+          : step >= 60
           ? 'Occupazione Militare Libica & GUNT a Nord del 15° Parallelo (Faya-Largeau, Tibesti & Ennedi · Op. Manta 1983)'
           : 'Sostegno Militare Libico al Contro-Governo GUNT di Goukouni Oueddei nel Tibesti (Bardaï · 1982)',
       openTarget: 'LBY',

@@ -1437,6 +1437,70 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         p.CNTR_CODE === 'IRN' ||
         p.CNTR_CODE === 'YU' ||
         p.CNTR_CODE === 'YUG')) ||
+    (step >= 63 &&
+      (cleanId.startsWith('HIST_XX_SOUTH_SEAS_MANDATE_JAPAN') ||
+        cleanId === 'HIST_XX_SAIPAN' ||
+        cleanId === 'HIST_XX_NETHERLANDS_ANTILLES' ||
+        cleanId === 'HIST_XX_HAITI' ||
+        cleanId === 'HIST_XX_LESOTHO' ||
+        cleanId === 'HIST_XX_GUATEMALA' ||
+        cleanId === 'HIST_XX_UGANDA' ||
+        cleanId === 'HIST_XX_MOZAMBIQUE_PORTUGAL' ||
+        cleanId === 'HIST_XX_LIBYA' ||
+        cleanId === 'HB_ADEN' ||
+        cleanId === 'IQBA' ||
+        cleanId === 'IRN_ILM_WEST' ||
+        cleanId.startsWith('IRN_KHZ_') ||
+        cleanId === 'AOF_ML' ||
+        cleanId === 'AOF_BF' ||
+        cleanId.startsWith('TD_') ||
+        cleanId.startsWith('AF_') ||
+        cleanId === 'SOV_ADM1_UKR_82_Kyiv_Oblast' ||
+        cleanId === 'SOV_ADM1_UKR_98_Kyiv' ||
+        cleanId === 'SOV_ADM1_BLR_100_Gomel' ||
+        cleanId === 'SOV_ADM1_KAZ_143_Almaty' ||
+        cleanId === 'SOV_ADM1_KAZ_141_Almaty_Region' ||
+        cleanId === 'EGJS_EAST' ||
+        cleanId === 'SAF' ||
+        cleanId.startsWith('PH') ||
+        cleanId.startsWith('ES_') ||
+        cleanId === 'HIST_XX_RIO_DE_ORO_NORTH' ||
+        cleanId === 'HIST_XX_SAHARA_BIR_LEHLOU' ||
+        cleanId === 'HIST_XX_SPANISH_SAHARA' ||
+        cleanId.startsWith('VN') ||
+        p.CNTR_CODE === 'MH' ||
+        p.CNTR_CODE === 'MHL' ||
+        p.CNTR_CODE === 'FM' ||
+        p.CNTR_CODE === 'FSM' ||
+        p.CNTR_CODE === 'MP' ||
+        p.CNTR_CODE === 'MNP' ||
+        p.CNTR_CODE === 'PW' ||
+        p.CNTR_CODE === 'PLW' ||
+        p.CNTR_CODE === 'ES' ||
+        p.CNTR_CODE === 'PT' ||
+        p.CNTR_CODE === 'NL' ||
+        p.CNTR_CODE === 'AU' ||
+        p.CNTR_CODE === 'YE' ||
+        p.CNTR_CODE === 'YD' ||
+        p.CNTR_CODE === 'GT' ||
+        p.CNTR_CODE === 'LS' ||
+        p.CNTR_CODE === 'UG' ||
+        p.CNTR_CODE === 'HT' ||
+        p.CNTR_CODE === 'PH' ||
+        p.CNTR_CODE === 'MZ' ||
+        p.CNTR_CODE === 'RU' ||
+        p.CNTR_CODE === 'SU' ||
+        p.CNTR_CODE === 'AF' ||
+        p.CNTR_CODE === 'ZA' ||
+        p.CNTR_CODE === 'VN' ||
+        p.CNTR_CODE === 'IR' ||
+        p.CNTR_CODE === 'IQ' ||
+        p.CNTR_CODE === 'LY' ||
+        p.CNTR_CODE === 'EG' ||
+        p.CNTR_CODE === 'IL' ||
+        p.CNTR_CODE === 'ML' ||
+        p.CNTR_CODE === 'BF' ||
+        p.CNTR_CODE === 'TD')) ||
     (step >= 62 &&
       (cleanId === 'GL_GREENLAND' ||
         cleanId === 'GG' ||

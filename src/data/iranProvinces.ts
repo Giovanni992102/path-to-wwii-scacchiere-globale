@@ -600,6 +600,38 @@ const IRAN_UK_SOUTH_ZONE = new Set([
 ]);
 
 function resolveIranMetaAtStep(meta: IranProvinceInfo, s: number): ResolvedTerritory {
+  if (s >= 63) {
+    const isTehran = meta.id === 'IRN_TEH';
+    const isIlam = meta.id === 'IRN_ILM' || meta.id === 'IRN_ILM_WEST';
+    const isKurdish = meta.id === 'IRN_KRD' || meta.id === 'IRN_KOR' || meta.id === 'IRN_WAZ';
+    const isKhuzestan = meta.id === 'IRN_KHZ' || meta.id === 'IRN_KHU' || meta.id === 'IRN_KHZ_WEST';
+    const isBushehr = meta.id === 'IRN_BSH' || meta.id === 'IRN_BUS' || meta.id === 'IRN_HRZ' || meta.id === 'IRN_HOR';
+    const statusLabel = isTehran
+      ? `Tehran — Repubblica Islamica dell'Iran (Op. Val-Fajr 8 al-Faw · Riconquista Mehran · 1986 · IRN_1980)`
+      : isKhuzestan
+      ? `${meta.name} — Base Op. Val-Fajr 8 (Conquista al-Faw Feb 1986) & Majnoon`
+      : isIlam
+      ? `${meta.name} — Riconquista di Mehran (Op. Karbala 1 · Giu–Lug 1986 · IRN)`
+      : isBushehr
+      ? `${meta.name} — Tanker War, Stretto di Hormuz & Terminale di Kharg (1986)`
+      : isKurdish
+      ? `${meta.name} — Repubblica Islamica dell'Iran (Fronte Zagros 1986)`
+      : `${meta.historicalName} (Repubblica Islamica dell'Iran — Al-Faw & Mehran · 1986)`;
+    const note1986 = isKhuzestan
+      ? `9–11 Febbraio / 31 Dicembre 1986 (${meta.name} — Operazione Val-Fajr 8): partendo dal Khuzestan meridionale e attraversando lo Shatt al-Arab, l'Iran conquista e presidia la penisola irachena di al-Faw (governatorato di Bassora IQBA) tagliando l'accesso marittimo di Baghdad e conservando le isole di Majnoon.`
+      : isIlam
+      ? `Maggio / 30 Giugno–Luglio – 31 Dicembre 1986 (${meta.name} — Battaglia di Mehran): dopo una temporanea occupazione irachena della città frontaliera di Mehran a maggio, l'Iran lancia l'Operazione Karbala 1 (30 giu – lug) riconquistando pienamente Mehran e le alture circostanti ('IRN').`
+      : isBushehr
+      ? `31 Dicembre 1986 (${meta.name} — Guerra delle Petroliere): proseguono gli attacchi aerei iracheni contro il terminale di Kharg e le navi cisterna nel Golfo Persico con ritorsioni navali iraniane sullo Stretto di Hormuz.`
+      : `31 Dicembre 1986 (${meta.name} — Repubblica Islamica dell'Iran): forte dell'occupazione della penisola irachena di al-Faw (feb) e della riconquista di Mehran (lug), l'Iran di Khomeini e Ali Khamenei prosegue il conflitto di attrito con l'Iraq (IRN_1980).`;
+    return makeResult(
+      'IRN',
+      statusLabel,
+      note1986,
+      'Neutrale',
+      `Jomhuri-ye Eslami-ye Iran — Ayatollah Khomeini & Pres. Ali Khamenei (Val-Fajr 8 / al-Faw & Karbala 1 · 1986)`
+    );
+  }
   if (s >= 62) {
     const isTehran = meta.id === 'IRN_TEH';
     const isKurdish = meta.id === 'IRN_KRD' || meta.id === 'IRN_KOR' || meta.id === 'IRN_WAZ';

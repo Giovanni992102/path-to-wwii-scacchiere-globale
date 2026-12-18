@@ -606,12 +606,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 62,
-        toStep: 99,
+        toStep: 62,
         status: 'active',
         statusLabel: 'Attiva · 159 Stati (Nessun Nuovo Membro 1985 · 40° Anniversario Carta ONU · Seggio CGDK Cambogia)',
         phaseTitle: '40° Anniversario ONU (1985 · 159 Membri Stabili) · Risoluzioni Sudafrica / Libano & Vertice di Ginevra',
         summary:
           'Nel 1985 non viene ammesso alcun nuovo Stato alle Nazioni Unite (stabilità a 159 membri; il CGDK conserva il seggio della Cambogia nonostante l’offensiva secca PRK/Vietnam). L’ONU celebra il 40° anniversario della Carta mentre il Consiglio di Sicurezza condanna i raid in Tunisia (Ris. 573) e lo stato di emergenza in Sudafrica (Ris. 569), sullo sfondo della ripresa del dialogo USA–URSS a Ginevra.',
+      },
+      {
+        fromStep: 63,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 159 Stati (Sentenza CIG Agacher 22 Dic · COFA Pacifico Pre-1990 · Seggio CGDK)',
+        phaseTitle: 'Sentenza CIG Mali–Burkina Faso (22 Dic 1986) · 159 Membri Stabili (MHL/FSM Non Ancora ONU fino 1991)',
+        summary:
+          'Nel 1986 il numero degli Stati membri ONU resta fermo a 159: sebbene Isole Marshall (`MHL`) e Micronesia (`FSM`) attivino i Trattati COFA con gli USA in ott–nov, lo scioglimento formale del mandato fiduciario TTPI da parte del Consiglio di Sicurezza avverrà solo nel dic 1990 (ammissione ONU nel set 1991; il TTPI residuo resta applicabile a Palau). Il 22 dicembre 1986 la Corte Internazionale di Giustizia dell’Aia ripartisce definitivamente la Striscia di Agacher fra Mali e Burkina Faso.',
       },
     ],
     milestones: [
@@ -643,6 +652,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 60, dateLabel: '23 Set & 18 Nov 1983', title: 'Ammissione +Saint Kitts e Nevis (`KNA` · 158) & Ris. CdS 541 (TRNC)', detail: 'Saint Kitts e Nevis 158° Stato ONU; la Risoluzione CdS 541 dichiara giuridicamente nulla la proclamazione unilaterale della TRNC a Cipro Nord.' },
       { step: 61, dateLabel: '11 Mag, 17 Ago & 21 Set 1984', title: 'Ammissione +Brunei (`BRN` · 159) · Ris. CdS 550 (TRNC) & 554 (Sudafrica)', detail: 'Il Brunei entra come 159° Stato ONU il 21 settembre; il CdS ribadisce la nullità della TRNC (Ris. 550) e condanna la Costituzione tricamerale sudafricana (Ris. 554).' },
       { step: 62, dateLabel: 'Lug–Ott 1985', title: '159 Membri Stabili · Ris. CdS 569 (Sudafrica) & 573 (Tunisia) · 40° ONU', detail: 'Nessun nuovo ingresso nel 1985; il CdS condanna la repressione dell’apartheid e il raid a Tunisi (1° ott) mentre USA e URSS si incontrano a Ginevra.' },
+      { step: 63, dateLabel: 'Ott–22 Dic 1986', title: 'Sentenza CIG Striscia di Agacher (22 Dic) & COFA Pacifico Pre-1990', detail: 'La CIG ripartisce definitivamente Agacher tra Mali e Burkina Faso; `MHL` e `FSM` restano fuori dall’ONU fino al 1991 (TTPI formale sciolto nel 1990).' },
     ],
     members: [
       { code: 'USA', role: 'P5 · Veto', joinStep: 10 },
@@ -1009,12 +1019,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 62,
-        toStep: 99,
+        toStep: 62,
         status: 'active',
         statusLabel: 'Attiva · CEE a 10 Membri (Groenlandia Uscita 1° Feb 1985 · Schengen 14 Giu · Iberia dal 1° Gen 1986)',
         phaseTitle: 'Uscita Groenlandia dalla CEE (1° Feb), Firma Adesione Spagna/Portogallo (12 Giu) & Accordo di Schengen (14 Giu 1985)',
         summary:
           'Il 1° febbraio 1985 entra in vigore il Trattato sulla Groenlandia: l’isola (`GL_GREENLAND`) esce ufficialmente dalla CEE restando PTOM del Regno di Danimarca (la Comunità mantiene ancora 10 Stati membri al 31 dic 1985: `BEL`, `FRA`, `BRD`, `ITA`, `LUX`, `HOL`, `UK`, `IRE`, `DEN`, `GRE`). Il 12 giugno Spagna e Portogallo firmano i trattati di adesione (effettivi solo dal 1° gennaio 1986) e il 14 giugno `BEL`, `FRA`, `LUX`, `HOL` e `BRD` firmano l’Accordo di Schengen (non ancora operativo).',
+      },
+      {
+        fromStep: 63,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · CEE a 12 Membri (+Spagna & +Portogallo 1° Gen 1986 · Firma Atto Unico Europeo 17–28 Feb)',
+        phaseTitle: 'Terzo Allargamento CEE: Spagna & Portogallo (1° Gen 1986 · 12 Membri) & Firma Atto Unico Europeo',
+        summary:
+          'Il 1° gennaio 1986 `SPA` e `POR` aderiscono ufficialmente a CEE, CECA ed Euratom portando la Comunità da 10 a 12 Stati membri (`BEL`, `FRA`, `BRD`, `ITA`, `LUX`, `HOL`, `UK`, `IRE`, `DEN`, `GRE`, `SPA`, `POR`; nessuna nuova adesione altrove nel 1986). Il 17 e 28 febbraio 1986 i Dodici firmano l’Atto Unico Europeo (Mercato Unico al 1992 · in vigore dal 1° luglio 1987); la Groenlandia resta PTOM `DEN` e Aruba ottiene lo Status Aparte nel Regno `HOL`.',
       },
     ],
     milestones: [
@@ -1035,6 +1054,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 59, dateLabel: '23 Feb 1982', title: 'Referendum in Groenlandia sull’Uscita dalla CEE (53% Leave)', detail: 'Voto positivo all’uscita dalla CEE in Groenlandia, ma il territorio resta nella Comunità fino al 1° febbraio 1985 (10 Stati membri al dic 1982).' },
       { step: 61, dateLabel: '13 Mar – 31 Dic 1984', title: 'Firma Trattato Groenlandia (Effettivo 1° Feb 1985) · CEE a 10', detail: 'Firmato a Bruxelles il recesso della Groenlandia per il 1° febbraio 1985; al 31 dicembre 1984 la CEE resta a 10 membri.' },
       { step: 62, dateLabel: '1° Feb, 12 & 14 Giu 1985', title: 'Uscita Groenlandia · Trattato Iberia (Eff. 1986) & Accordo di Schengen', detail: 'La Groenlandia lascia la CEE il 1° feb (resta PTOM `DEN`); Spagna e Portogallo firmano l’adesione il 12 giu (effettiva 1° gen 1986 · ancora 10 membri) e 5 Paesi siglano Schengen (14 giu).' },
+      { step: 63, dateLabel: '1° Gen & 17–28 Feb 1986', title: 'Terzo Allargamento: Ingresso `SPA` e `POR` (12 Membri) & Atto Unico Europeo', detail: 'Spagna e Portogallo entrano ufficialmente nelle Comunità Europee (12 membri sotto Commissione Delors); firmato l’Atto Unico Europeo (in vigore 1° lug 1987).' },
     ],
     members: [
       { code: 'FRA', role: 'Fondatore', joinStep: 25 },
@@ -1047,6 +1067,8 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'IRE', label: 'Irlanda (1° Gen 1973)', role: 'Membro', joinStep: 50 },
       { code: 'DEN', label: 'Danimarca incl. Groenlandia, escl. Fær Øer (1° Gen 1973)', role: 'Membro', joinStep: 50 },
       { code: 'GRE', label: 'Grecia (1° Gen 1981)', role: 'Membro', joinStep: 58 },
+      { code: 'SPA', label: 'Spagna (1° Gen 1986)', role: 'Membro', joinStep: 63 },
+      { code: 'POR', label: 'Portogallo (1° Gen 1986)', role: 'Membro', joinStep: 63 },
     ],
   },
 
@@ -1544,12 +1566,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 62,
-        toStep: 99,
+        toStep: 62,
         status: 'active',
         statusLabel: 'Attiva · 16 Membri (Vertice Ginevra 19–21 Nov · Crisi Sigonella · Accordo Anglo-Irlandese · ANZUS Sospeso)',
         phaseTitle: 'Vertice di Ginevra USA–URSS (19–21 Nov 1985), Sigonella, Accordo Anglo-Irlandese & Congelamento ANZUS con NZL',
         summary:
           'Con l’Alleanza a 16 membri, Ronald Reagan (2° mandato) e Michail Gorbačëv riaprono il dialogo strategico al Vertice di Ginevra (19–21 nov 1985). In ambito euro-atlantico scoppia la crisi di Sigonella fra Italia e USA (10–11 ott) e Londra e Dublino siglano l’Accordo Anglo-Irlandese (15 nov), mentre nel Pacifico il divieto neozelandese alle navi nucleari USA (feb) congela l’ANZUS tra Washington e Wellington.',
+      },
+      {
+        fromStep: 63,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 16 Membri (Referendum NATO Spagna 12 Mar · El Dorado Canyon 14–15 Apr · Vertice Reykjavík Ott)',
+        phaseTitle: 'Referendum NATO in Spagna (12 Mar 1986 · Sì 52,5%), Raid USA in Libia & Vertice di Reykjavík (11–12 Ott)',
+        summary:
+          'Con l’Alleanza a 16 membri, il 12 marzo 1986 il referendum voluto da Felipe González conferma al 52,5% la permanenza della Spagna nella NATO al di fuori del comando militare integrato. Il 14–15 aprile gli USA eseguono l’Operazione El Dorado Canyon su Tripoli e Benghazi (basi UK e rotta atlantica per il rifiuto di sorvolo di Francia e Spagna), mentre l’11–12 ottobre Reagan e Gorbačëv si incontrano a Reykjavík senza raggiungere l’intesa a causa dell’SDI.',
       },
     ],
     milestones: [
@@ -1566,6 +1597,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 59, dateLabel: '30 Mag 1982', title: 'Ingresso del Regno di Spagna (`SPA`, 16° Membro NATO)', detail: 'La Spagna aderisce ufficialmente al Trattato Nord Atlantico diventando il 16° Stato membro dell’Alleanza.' },
       { step: 60, dateLabel: 'Nov–Dic 1983', title: '`Able Archer 83` & Schieramento Pershing II / Cruise in Europa', detail: 'Inizio installazione Euromissili INF in RFT (`BRD`), Regno Unito (`UK`) e Italia (`ITA`); massima allerta nucleare autunnale.' },
       { step: 62, dateLabel: 'Feb, Ott & 19–21 Nov 1985', title: 'Vertice Ginevra USA–URSS, Sigonella, Accordo Anglo-Irlandese & Rottura ANZUS', detail: 'Primo vertice Reagan–Gorbačëv a Ginevra (nov); crisi di Sigonella in Sicilia (ott); Accordo di Hillsborough (15 nov) e congelamento ANZUS per il divieto nucleare di Wellington (feb).' },
+      { step: 63, dateLabel: '12 Mar, 14–15 Apr & 11–12 Ott 1986', title: 'Referendum NATO Spagna · Op. El Dorado Canyon · Vertice di Reykjavík', detail: 'Spagna vota Sì (52,5%) al mantenimento nella NATO senza integrazione militare; raid aereo USA sulla Libia (14–15 apr); vertice nucleare USA–URSS a Reykjavík senza firma su SDI.' },
     ],
     members: [
       { code: 'USA', role: 'Fondatore', joinStep: 23 },
@@ -3032,12 +3064,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 62,
-        toStep: 99,
+        toStep: 62,
         status: 'active',
         statusLabel: 'Attivo · 7 Membri (Rinnovo Trattato di Varsavia 26 Apr 1985 · Ascesa Gorbačëv 11 Mar · Ginevra Nov)',
         phaseTitle: 'Rinnovo Ventennale del Trattato di Varsavia (26 Apr 1985) & Ascesa di Michail Gorbačëv',
         summary:
           'L’11 marzo 1985, dopo la morte di Konstantin Černenko, Michail Gorbačëv diviene Segretario Generale del PCUS avviando le prime riforme (Uskorenie); il 26 aprile a Varsavia i 7 membri attivi (`SOV`, `BUL`, `CZE`, `DDR`, `HUN`, `POL`, `ROM`) rinnovano il Patto di Varsavia per altri 20 anni prima del Vertice di Ginevra USA–URSS (19–21 nov).',
+      },
+      {
+        fromStep: 63,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attivo · 7 Membri (Černobyl’ 26 Apr · Glasnost’ & Perestrojka · Vertice Reykjavík Ott · Pre-INF 1987)',
+        phaseTitle: 'Impatto di Černobyl’ (26 Apr 1986), Glasnost’ / Perestrojka & Vertice di Reykjavík (11–12 Ott)',
+        summary:
+          'Il disastro nucleare di Černobyl’ (26 apr 1986) imprime un’accelerazione decisiva alla Glasnost’ e alla Perestrojka nell’URSS di Gorbačëv mentre prosegue l’impegno militare sovietico in Afghanistan e la ricerca missilistica in Oriente. All’11–12 ottobre il Vertice di Reykjavík esplora l’opzione zero sugli euromissili ma si blocca sullo scudo spaziale SDI (il Trattato INF sarà firmato solo l’8 dicembre 1987).',
       },
     ],
     milestones: [
@@ -3047,6 +3088,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 35, dateLabel: 'Mag–Nov 1958', title: 'Ritiro Sovietico da Romania & Ultimatum su Berlino', detail: 'Mosca evacua le truppe stanziate in Romania (giu–lug 1958) e apre la crisi diplomatica su Berlino Ovest (nov 1958).' },
       { step: 45, dateLabel: '20–21 Ago & 13 Set 1968', title: 'Operazione Danubio & Ritiro Formale dell’Albania (7 Membri)', detail: 'Invasione della Cecoslovacchia e Dottrina Brežnev; l’Albania esce formalmente dal Patto il 13 settembre 1968.' },
       { step: 62, dateLabel: '11 Mar, 26 Apr & 19–21 Nov 1985', title: 'Gorbačëv al Cremlino & Rinnovo Ventennale del Patto di Varsavia', detail: 'Ascesa di Michail Gorbačëv dopo la morte di Černenko (10–11 mar); proroga di 20 anni del Trattato a Varsavia (26 apr) e Vertice di Ginevra (nov).' },
+      { step: 63, dateLabel: '26 Apr & 11–12 Ott 1986', title: 'Disastro di Černobyl’ (Glasnost’) & Vertice di Reykjavík (Pre-INF 1987)', detail: 'Ricadute politiche ed ambientali di Černobyl’ sul blocco sovietico; apertura sul disarmo a Reykjavík (senza firma per l’SDI).' },
     ],
     members: [
       { code: 'SOV', role: 'Fondatore', joinStep: 32 },

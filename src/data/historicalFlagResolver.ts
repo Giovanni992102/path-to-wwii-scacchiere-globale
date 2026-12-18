@@ -100,6 +100,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   60: '1983-12-31', // DIC 1983: 1 Nuovo Stato Sovrano (Saint Kitts e Nevis `KNA_1983` 19 set, Basseterre · Anguilla resta `UK`); Proclamazione Unilaterale TRNC Cipro Nord (`TRNC` 15 nov · Ris. ONU 541 · usa bandiera turca `TRNC_1983` fino al 6 mar 1984); Mozambico nuova bandiera `MOZ_1983` (1° mag · libro/zappa/AK-47); Grenada coup & inv. USA Operation Urgent Fury (25 ott `GRD`); Argentina elezione Raúl Alfonsín (30 ott / 10 dic `ARG`); Alto Volta golpe Thomas Sankara (4 ago `HVO` · nome Burkina Faso solo ago 1984); Nigeria golpe Muhammadu Buhari (31 dic `NGA`); Sudafrica referendum tricamerale (2 nov `ZAF`); Libano ritiro IDF all'Awali (3-4 set · Guerra Montagna Shouf `LEB`+PSP/SYR · Libano Sud `ISR`), attentati caserme MNF Beirut (23 ott · MNF resta fino feb 1984) & 2ª evacuazione OLP Tripoli (20 dic); Ciad partizione 15° parallelo Op. Manta (BET `TCD_FROLINAT`+`LBY`, Aouzou `LBY`, Sud/N'Djamena `TCD`); Sudan 2ª Guerra Civile SPLA (`SSD`+`SUD` mag-set); Sri Lanka Black July/LTTE (`LKA` lug); Iran-Iraq Haj Omran/Panjwin (`IQAR`/`IQSU`); Sahara Berm a Smara (`MAR` vs `RASD`); KAL 007 (1° set), Able Archer 83 & Pershing II; Anti-1984 guardrails (NO Brunei 1° gen 1984, NO Burkina Faso 4 ago 1984, NO `TRNC_1984` 7 mar 1984, NO `EGY_1984` 4 ott 1984, NO morte Andropov feb 1984, NO ritiro MNF / Kheibar Majnoon / Indira Gandhi / Hong Kong)
   61: '1984-12-31', // DIC 1984: 1 Nuovo Stato Sovrano (Negara Brunei Darussalam `BRN_1984` 1° gen, Bandar Seri Begawan · 6° ASEAN 7 gen · 48° Commonwealth · 159° ONU 21 set); Burkina Faso (`BFA_1984` 4 ago · ex Alto Volta `HVO` · Sankara); Cipro Nord TRNC bandiera bianca (`TRNC_1984` 7 mar · Ris. ONU 550); Egitto Aquila di Saladino (`EGY_1984` 4 ott); Corea del Sud Taegeukgi standardizzato (`ROK_1984` 21 feb); URSS Konstantin Černenko (13 feb · pre-Gorbačëv); Dichiarazione Congiunta Sino-Britannica Hong Kong (19 dic -> `UK` fino 1997); Sudafrica Costituzione Tricamerale / P.W. Botha (14 set · Vaal Triangle); Accordi Lusaka (16 feb `AOCNN`) & Nkomati (16 mar `MOZ`); Guinea Lansana Conté (3 apr); Isole Cocos in Australia (6 apr); India Op. Blue Star (`IN_PUN` giu), Indira Gandhi -> Rajiv Gandhi (31 ott) & Bhopal (`IN_MP` dic); Reagan rieletto USA (6 nov); Libano crollo Beirut Ovest (6 feb), ritiro MNF, abrogazione 5 mar & Awali ancora `ISR` (anti-1985); Iran-Iraq Op. Kheibar Isole Majnoon (`IQBA`) & Tanker War; Ciad ritiro asimmetrico 16° parallelo (`TCD_FROLINAT`+`LBY` vs `TCD`); Sahara Berm 3/4 (`MAR` esce OUA 12 nov vs `RASD`); Carestia Tigray/Wollo & EPLF Mersa Teklai (mar); 7ª Offensiva Panjshir (`AF_PAR`); CEE ancora a 10 (Groenlandia esce 1° feb 1985); Anti-1985 guardrails (NO Gorbačëv, NO ritiro Israele da Sidone/Awali, NO caduta Nimeiry/Obote, NO `VCT_1985`, NO Spagna/Portogallo CEE)
   62: '1985-12-31', // DIC 1985: Zero nuovi Stati sovrani nel 1985; Uscita Groenlandia dalla CEE (1° feb `GL_GREENLAND` resta PTOM `DEN`, adotta Erfalasorput `GL_1985` 21 giu); CEE ancora a 10 (Spagna & Portogallo firmano adesione 12 giu effettiva 1° gen 1986; Schengen firmato 14 giu `BEL`/`FRA`/`LUX`/`HOL`/`BRD`); URSS ascesa Michail Gorbačëv (11 mar · morto Černenko 10 mar · Vertice Ginevra 19-21 nov); Albania Ramiz Alia (11 apr); Italia Cossiga (3 lug) & Sigonella (10-11 ott); Accordo Anglo-Irlandese (15 nov); Bandiere 1985 (`OMN_1985` 1° gen bande uguali, `UK_GG_1985` 15 feb croce d'oro Guernsey, `PHL_1985` 25 feb azzurro chiaro EO 1010 Marcos, `GL_1985` 21 giu, `VCT_1985` 21 ott tre diamanti); Libano ritiro IDF da Sidone/Tiro/Nabatiye alla Fascia di Sicurezza (`LBJA`/`LBNA` tornano `LEB`, Guerra dei Campi `LBBA`); Iran-Iraq Op. Badr & Guerra delle Città (al-Faw ancora `IRQ`, Majnoon `IRN`); Cambogia offensiva secca PRK/Vietnam (`KH24`/`KH22` -> `CAM`, CGDK mantiene ONU); Sudan golpe Swar al-Dahab (6 apr `SUD`); Uganda golpe Tito Okello (27 lug `UGA`) vs NRA (ovest/SO, Kampala ancora Okello); Nigeria golpe Babangida (27 ago `NGA`); Liberia fallito golpe Quiwonkpa (12 nov `LBR`); Guerra di Natale Agacher (`MLI`/`HVO` 25-30 dic); Sahara Berm 4/5 (`MAR` vs `RASD`); Eritrea Barentu ripresa `ETH` vs Nakfa `ERI_EPLF`; Angola fiume Lomba (`AOCCU`); Uruguay (Sanguinetti 1° mar) & Brasile (Sarney mar-apr) democrazie; Colombia Palazzo Giustizia & Armero; NZ ANZUS & Rainbow Warrior; Uluru (`AST`); Anti-1986 guardrails (NO Spagna/Portogallo in CEE, NO separazione Aruba, NO caduta Kampala 26 gen, NO guerra Aden, NO caduta Duvalier/Marcos, NO perdita al-Faw, NO Černobyl'/COFA)
+  63: '1986-12-31', // DIC 1986: COFA Pacifico USA (Isole Marshall `MHL_1986` 21 ott Majuro, Micronesia `FSM_1986` 3 nov Kolonia, Covenant Marianne `US_MNP_1986` 3-4 nov -> solo Palau nel TTPI; scioglimento ONU solo 1990); Terzo Allargamento CEE (`SPA` & `POR` 1° gen -> 12 Membri, Atto Unico Europeo 17/28 feb); Aruba Status Aparte (`ABW_1986` 1° gen); Australia Act (3 mar); Spagna referendum NATO (12 mar); Haiti caduta Duvalier -> Namphy & `HAI_1986` (7/25 feb); Filippine People Power / EDSA -> Corazon Aquino & `PHL_1986` blu navy (25 feb / 16 set); URSS disastro Černobyl' (`UKR_82`/`BLR_100` 26 apr), Vertice Reykjavík (11-12 ott) & Jeltoqsan Alma-Ata (`KAZ` 16-19 dic); Iran-Iraq al-Faw (`IQBA` Val-Fajr 8 feb) & riconquista Mehran (`IRN_ILM_WEST` giu-lug); Raid USA Libia El Dorado Canyon (14-15 apr); Ciad Op. Épervier (14 feb) & rivolta Tibesti (`TD_TI` `TCD`, mentre `TD_BO`/`TD_EE`/`TD_EO` restano `TCD_FROLINAT`+`LBY` pre-Toyota War 1987); Sentenza CIG Agacher (`MLI`/`HVO` 22 dic); Uganda NRA Kampala -> Museveni (26-29 gen) & guerriglia nord Acholi; Yemen Sud guerra Aden -> al-Attas (13-24 gen); Afghanistan Najibullah (4 mag), Zhawar & missili Stinger; Vietnam Đổi Mới (`VIE` dic); Mozambico morte Machel -> Chissano (ott-nov); Sudafrica emergenza nazionale (12 giu); Lesotho golpe Lekhanya (20 gen, ancora `LSO_1966` pre-1987); Taba arbitrato 11 set ancora `ISR`; Anti-1987 guardrails (NO `LSO_1987`, NO Guerra Toyota Fada/Faya-Largeau, NO 6° Berm Sahara, NO Intifada, NO golpe Figi/Tunisia/Burkina, NO Trattato INF)
 };
 
 /**
@@ -3124,7 +3125,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     common_name: 'Repubblica di Haiti (Regime Duvalier · 1964–1986)',
     historical_name: 'République d\'Haïti (Costituzione Duvalier del 21 Giugno 1964 — Nero-Rosso Verticale)',
     valid_from: '1964-06-21',
-    valid_to: '1986-02-25',
+    valid_to: '1986-02-24',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Haiti_(1964–1986).svg',
@@ -8547,6 +8548,96 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     historical_rationale: "Adottata il 21 ottobre 1985 sostituendo il tricolore con filetti bianchi e foglia dell'albero del pane (1979–1985): bande verticali blu, giallo canadese doppia larghezza con tre rombi verdi a V (\"The Gems of the Antilles\") e verde.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/vc.html',
   },
+  {
+    entity_id: 'HAI_1986',
+    match_codes: ['HAI_1986', 'HAI', 'HT', 'HTI', 'HAITI'],
+    common_name: 'Repubblica di Haiti (25 Feb 1986+)',
+    historical_name: "République d'Haïti — Bicolore Blu-Rosso Ripristinato con Stemma (dal 25 Febbraio 1986)",
+    valid_from: '1986-02-25',
+    valid_to: 'PRESENT',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Haiti.svg',
+    wikidata_item_id: 'Q102977',
+    license: 'Public Domain',
+    historical_rationale: "Dopo la fuga di Jean-Claude Duvalier il 7 febbraio 1986, il 25 febbraio viene ufficialmente ripristinato l'antico bicolore orizzontale blu e rosso con lo stemma nazionale su rettangolo bianco.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ht.html',
+  },
+  {
+    entity_id: 'PHL_1986',
+    match_codes: ['PHL_1986', 'PHL', 'PH', 'PHI', 'PHILIPPINES', 'FILIPPINE', 'REPUBLIC_OF_THE_PHILIPPINES'],
+    common_name: 'Repubblica delle Filippine (Blu Navy Post-EDSA · Set 1986+)',
+    historical_name: 'Republic of the Philippines — Ripristino Banda Blu Navy (16 Settembre 1986 – 11 Febbraio 1998)',
+    valid_from: '1986-09-16',
+    valid_to: '1998-02-11',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Philippines.svg',
+    wikidata_item_id: 'Q134627',
+    license: 'Public Domain',
+    historical_rationale: "Dopo la rivoluzione People Power / EDSA (22–25 feb 1986), la presidente Corazon Aquino revoca l'Ordine Esecutivo 1010 di Marcos ripristinando la tonalità blu navy scuro sulla bandiera nazionale.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ph.html',
+  },
+  {
+    entity_id: 'MHL_1986',
+    match_codes: ['MHL_1986', 'MHL', 'MH', 'MARSHALL_ISLANDS', 'ISOLE_MARSHALL'],
+    common_name: 'Repubblica delle Isole Marshall (21 Ott 1986+)',
+    historical_name: 'Republic of the Marshall Islands — COFA USA (dal 21 Ottobre 1986)',
+    valid_from: '1986-10-21',
+    valid_to: 'PRESENT',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Marshall_Islands.svg',
+    wikidata_item_id: 'Q165526',
+    license: 'Public Domain',
+    historical_rationale: "Stato sovrano in libera associazione (COFA) con gli Stati Uniti dal 21 ottobre 1986: campo blu Pacifico traversato dai raggi bianchi e arancioni crescenti e stella bianca a 24 punte.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/mh.html',
+  },
+  {
+    entity_id: 'FSM_1986',
+    match_codes: ['FSM_1986', 'FSM', 'FM', 'MICRONESIA', 'FEDERATED_STATES_OF_MICRONESIA'],
+    common_name: 'Stati Federati di Micronesia (3 Nov 1986+)',
+    historical_name: 'Federated States of Micronesia — COFA USA (dal 3 Novembre 1986)',
+    valid_from: '1986-11-03',
+    valid_to: 'PRESENT',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Federated_States_of_Micronesia.svg',
+    wikidata_item_id: 'Q165528',
+    license: 'Public Domain',
+    historical_rationale: "Stato sovrano in libera associazione (COFA) con gli Stati Uniti dal 3 novembre 1986: campo celeste ONU con quattro stelle bianche a cinque punte rappresentanti Yap, Chuuk, Pohnpei e Kosrae.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/fm.html',
+  },
+  {
+    entity_id: 'ABW_1986',
+    match_codes: ['ABW_1986', 'ABW', 'AW', 'ARUBA'],
+    common_name: 'Aruba (Status Aparte · 1° Gen 1986+)',
+    historical_name: 'Aruba — Paese Costitutivo Autonomo del Regno dei Paesi Bassi (dal 1° Gennaio 1986)',
+    valid_from: '1986-01-01',
+    valid_to: 'PRESENT',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Aruba.svg',
+    wikidata_item_id: 'Q168663',
+    license: 'Public Domain',
+    historical_rationale: "Con lo Status Aparte del 1° gennaio 1986 Aruba si separa dalle Antille Olandesi divenendo Paese costitutivo autonomo del Regno dei Paesi Bassi, innalzando la bandiera blu con due strisce gialle e stella rossa a quattro punte.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/aw.html',
+  },
+  {
+    entity_id: 'US_MNP_1986',
+    match_codes: ['US_MNP_1986', 'MNP', 'MP', 'CNMI', 'NORTHERN_MARIANA_ISLANDS'],
+    common_name: 'Commonwealth delle Isole Marianne Settentrionali (3–4 Nov 1986+)',
+    historical_name: 'Commonwealth of the Northern Mariana Islands — Covenant USA (dal 3–4 Novembre 1986)',
+    valid_from: '1986-11-03',
+    valid_to: 'PRESENT',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Northern_Mariana_Islands.svg',
+    wikidata_item_id: 'Q209338',
+    license: 'Public Domain',
+    historical_rationale: "Con la piena entrata in vigore del Covenant di unione politica con gli USA (3–4 nov 1986) e la separazione dal residuo TTPI (Palau), il Commonwealth delle Marianne Settentrionali adotta in ambito federale il vessillo blu con pietra latte, stella bianca e ghirlanda mwar.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/mp.html',
+  },
 ];
 
 /**
@@ -10595,6 +10686,34 @@ export function validateFlagAgainstAnachronism(
   }
   if (metadata.entity_id === 'VCT_1979' && targetDate >= '1985-10-21') {
     return { isValid: false, reason: 'Saint Vincent and the Grenadines 1979 breadfruit-leaf flag expired on Oct 20, 1985 (VCT_1985 three diamonds took effect Oct 21, 1985)' };
+  }
+  // Guardrail 57: Transizioni & Anti-Anacronismi 1986 + Anti-1987 (HAI_1986, PHL_1986, MHL_1986, FSM_1986, ABW_1986, US_MNP_1986, LSO_1987, AFG_1987)
+  if (metadata.entity_id === 'HAI_1986' && targetDate < '1986-02-25') {
+    return { isValid: false, reason: 'Haiti restored horizontal blue-red coat-of-arms flag took effect on Feb 25, 1986 after Jean-Claude Duvalier fell' };
+  }
+  if (metadata.entity_id === 'HAI_1964' && targetDate >= '1986-02-25') {
+    return { isValid: false, reason: 'Duvalier black-red vertical Haiti flag expired on Feb 24–25, 1986' };
+  }
+  if (metadata.entity_id === 'PHL_1986' && targetDate < '1986-09-16') {
+    return { isValid: false, reason: 'Philippines restored dark navy-blue post-EDSA flag applies from Sep 16, 1986 (PHL_1985 applies Feb 25, 1985 – Sep 15, 1986)' };
+  }
+  if (metadata.entity_id === 'MHL_1986' && targetDate < '1986-10-21') {
+    return { isValid: false, reason: 'Marshall Islands sovereign COFA status began on Oct 21, 1986 (TTPI prior)' };
+  }
+  if (metadata.entity_id === 'FSM_1986' && targetDate < '1986-11-03') {
+    return { isValid: false, reason: 'Federated States of Micronesia sovereign COFA status began on Nov 3, 1986 (TTPI prior)' };
+  }
+  if (metadata.entity_id === 'ABW_1986' && targetDate < '1986-01-01') {
+    return { isValid: false, reason: 'Aruba Status Aparte separation from Netherlands Antilles took effect on Jan 1, 1986' };
+  }
+  if (metadata.entity_id === 'US_MNP_1986' && targetDate < '1986-11-03') {
+    return { isValid: false, reason: 'CNMI full US Covenant & separation from residual TTPI (Palau) entered force on Nov 3–4, 1986' };
+  }
+  if (metadata.entity_id === 'LSO_1987' && targetDate < '1987-01-20') {
+    return { isValid: false, reason: 'Lesotho 1987 military coup diagonal flag took effect only on Jan 20, 1987 (LSO_1966 still applies at Dec 31, 1986)' };
+  }
+  if (metadata.entity_id === 'AFG_1987' && targetDate < '1987-11-30') {
+    return { isValid: false, reason: 'Afghanistan November 1987 Constitution flag applies only from Nov 30, 1987 (AFG_1980 still applies at Dec 31, 1986)' };
   }
 
   return { isValid: true };
