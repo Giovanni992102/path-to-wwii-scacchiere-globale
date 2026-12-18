@@ -600,6 +600,35 @@ const IRAN_UK_SOUTH_ZONE = new Set([
 ]);
 
 function resolveIranMetaAtStep(meta: IranProvinceInfo, s: number): ResolvedTerritory {
+  if (s >= 64) {
+    const isTehran = meta.id === 'IRN_TEH';
+    const isSardasht = meta.id === 'IRN_WAZ';
+    const isKhuzestan = meta.id === 'IRN_KHZ' || meta.id === 'IRN_KHU' || meta.id === 'IRN_KHZ_WEST';
+    const isBushehr = meta.id === 'IRN_BSH' || meta.id === 'IRN_BUS' || meta.id === 'IRN_HRZ' || meta.id === 'IRN_HOR';
+    const statusLabel = isTehran
+      ? `Tehran — Repubblica Islamica dell'Iran (Op. Karbala-5, Mantiene al-Faw & Rifiuto Ris. 598 · 1987)`
+      : isSardasht
+      ? `${meta.name} — Bombardamento Chimico Iracheno di Sardasht (28 Giu 1987 · IRN)`
+      : isKhuzestan
+      ? `${meta.name} — Base Operazione Karbala-5 (Shalamcheh Gen–Feb 1987) & Mantenimento al-Faw / Majnoon`
+      : isBushehr
+      ? `${meta.name} — Golfo Persico: Operation Earnest Will USA & Nimble Archer (Lug–Ott 1987)`
+      : `${meta.historicalName} (Repubblica Islamica dell'Iran — Karbala-5 & Golfo · 1987)`;
+    const note1987 = isSardasht
+      ? `28 Giugno – 31 Dicembre 1987 (${meta.name} — Attacco Chimico su Sardasht): il 28 giugno 1987 l'aviazione irachena bombarda con iprite la città iraniana di Sardasht nell'Azerbaigian Occidentale provocando migliaia di vittime civili (pre-cessate il fuoco ago 1988).`
+      : isKhuzestan
+      ? `Gennaio–Febbraio / 31 Dicembre 1987 (${meta.name} — Operazione Karbala-5 & al-Faw): tra gennaio e febbraio l'Iran lancia la massiccia offensiva Karbala-5 ad est di Bassora (Lago dei Pesci / Shalamcheh) senza espugnare la città; al 31 dicembre l'Iran conserva saldamente la penisola di al-Faw e le isole di Majnoon (IQBA · pre-riconquista irachena apr 1988).`
+      : isBushehr
+      ? `Luglio–Ottobre / 31 Dicembre 1987 (${meta.name} — Internazionalizzazione del Golfo): da luglio gli USA avviano l'Operation Earnest Will di scorta navale alle petroliere kuwaitiane e in ottobre colpiscono piattaforme iraniane (Operation Nimble Archer).`
+      : `31 Dicembre 1987 (${meta.name} — Repubblica Islamica dell'Iran): dopo l'Operazione Karbala-5 su Bassora (gen–feb) e l'attacco chimico di Sardasht (28 giu), Teheran rifiuta ancora il cessate il fuoco della Risoluzione ONU 598 (20 lug) mantenendo al-Faw e Majnoon (IRN_1980 · conflitto ancora attivo).`;
+    return makeResult(
+      'IRN',
+      statusLabel,
+      note1987,
+      'Neutrale',
+      `Jomhuri-ye Eslami-ye Iran — Ayatollah Khomeini & Pres. Ali Khamenei (Karbala-5, Sardasht & Rifiuto Ris. 598 · 1987)`
+    );
+  }
   if (s >= 63) {
     const isTehran = meta.id === 'IRN_TEH';
     const isIlam = meta.id === 'IRN_ILM' || meta.id === 'IRN_ILM_WEST';

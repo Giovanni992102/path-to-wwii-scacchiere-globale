@@ -4027,7 +4027,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Palazzo Tajbeg / Kabul (Op. Storm-333 · 27 Dic 1979)', coords: [69.12, 34.45], desc: 'Residenza assaltata dagli Spetsnaz KGB il 27 dic 1979 con l’uccisione di Hafizullah Amin.' },
     ],
-    activeSteps: [56, 57, 58, 59, 60, 61, 62, 63],
+    activeSteps: [56, 57, 58, 59, 60, 61, 62, 63, 64],
   },
   {
     id: 'sino_vietnamese_northern_border_line_1979',
@@ -4048,7 +4048,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Lạng Sơn (`VN09` — Porta Sud Sino-Vietnamita)', coords: [106.76, 21.85], desc: 'Fulcro delle battaglie del marzo 1979 al termine delle quali l’EPL si ritira oltre il Passo dell’Amicizia.' },
     ],
-    activeSteps: [56, 57, 58, 59, 60, 61, 62, 63],
+    activeSteps: [56, 57, 58, 59, 60, 61, 62, 63, 64],
   },
   // ══ DIC 1980 (Step 57) ══
   {
@@ -4153,7 +4153,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Shalamcheh / Lago dei Pesci (`IQBA` · Offensiva `IRN` Lug 1982)', coords: [48.02, 30.52], desc: 'Direttrice della contro-invasione iraniana Operazione Ramadan fermata dalle fortificazioni allagate davanti a Bassora.' },
       { name: 'Khorramshahr (`IRN_KHZ_WEST` · Liberata da `IRN` 24 Mag 1982)', coords: [48.18, 30.44], desc: 'Porto iraniano riconquistato con l’Operazione Beit ol-Moqaddas ponendo fine all’occupazione irachena del Khuzestan.' },
     ],
-    activeSteps: [59, 60, 61, 62, 63],
+    activeSteps: [59, 60, 61, 62, 63, 64],
   },
   {
     id: 'chad_operation_tacaud_red_line_1978_1979',
@@ -4256,7 +4256,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Haj Omran (`IQAR` · Fajr-2 Lug 1983)', coords: [45.05, 36.67], desc: 'Saliente montano orientale dell’Erbil catturato dalle forze iraniane.' },
       { name: 'Valle di Panjwin (`IQSU` · Fajr-4 Ott–Nov 1983)', coords: [45.95, 35.62], desc: 'Settore montano dello Sulaymaniyah dove l’Iraq impiegò per la prima volta armi chimiche su vasta scala.' },
     ],
-    activeSteps: [60, 61, 62, 63],
+    activeSteps: [60, 61, 62, 63, 64],
   },
   // ══ DIC 1984 (Step 61) ══
   {
@@ -4276,7 +4276,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Linea Verde Beirut (`LBBA` · Ristabilita 6 Feb 1984)', coords: [35.507, 33.888], desc: 'Linea di demarcazione fra Beirut Ovest (Amal/PSP) e Beirut Est (Forze Libanesi) dopo il ritiro MNF.' },
     ],
-    activeSteps: [61, 62, 63],
+    activeSteps: [61, 62, 63, 64],
   },
   {
     id: 'iran_iraq_majnoon_kheibar_front_1984',
@@ -4295,7 +4295,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Isole Majnoon (`IQBA` · Catturate da `IRN` Mar 1984)', coords: [47.55, 31.10], desc: 'Giacimenti petroliferi palustri tenuti dalle truppe iraniane dopo l’Operazione Kheibar.' },
     ],
-    activeSteps: [61, 62, 63],
+    activeSteps: [61, 62, 63, 64],
   },
   {
     id: 'chad_16th_parallel_partition_1984',
@@ -4394,7 +4394,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Marjayoun & Jezzine (Fascia di Sicurezza SLA/IDF · 1985)', coords: [35.59, 33.36], desc: 'Quartier generale dell’SLA di Antoine Lahad lungo il nuovo perimetro ridotto dopo il ritiro da Sidone e Tiro.' },
     ],
-    activeSteps: [62, 63],
+    activeSteps: [62, 63, 64],
   },
   {
     id: 'mali_burkina_agacher_christmas_war_1985',
@@ -4474,7 +4474,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Phnom Malai & Tatum (`KH24` / `KH22` · Presidio `CAM` 1985)', coords: [102.50, 13.70], desc: 'Ex basi di confine del CGDK liberate dalle forze RPK e vietnamite nella primavera 1985.' },
     ],
-    activeSteps: [62, 63],
+    activeSteps: [62, 63, 64],
   },
   {
     id: 'angola_lomba_river_mavinga_front_1985',
@@ -4512,7 +4512,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Nakfa (`HIST_XX_ERITREA_NAKFA_SAHEL` · `ERI_EPLF` 1985)', coords: [38.48, 16.66], desc: 'Bastione montano imprendibile dell’EPLF nel Sahel settentrionale.' },
     ],
-    activeSteps: [62, 63],
+    activeSteps: [62, 63, 64],
   },
   // ══ DIC 1986 (Step 63) ══
   {
@@ -4533,7 +4533,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Penisola di al-Faw (`IQBA` · Val-Fajr 8 Feb 1986)', coords: [48.46, 29.97], desc: 'Testa di ponte iraniana in territorio iracheno (co-bandiera IRN su IQBA).' },
     ],
-    activeSteps: [63],
+    activeSteps: [63, 64],
   },
   {
     id: 'chernobyl_30km_exclusion_zone_1986',
@@ -4556,7 +4556,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Centrale di Černobyl’ & Prypjat’ (Reattore 4 · 26 Apr 1986)', coords: [30.099, 51.389], desc: 'Epicentro del disastro nucleare e del sarcofago completato a novembre 1986.' },
     ],
-    activeSteps: [63],
+    activeSteps: [63, 64],
   },
   {
     id: 'chad_epervier_tibesti_front_1986',
@@ -4595,7 +4595,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Gulu & Kitgum (Insurrezione Nord Acholi · 1986)', coords: [32.30, 2.77], desc: 'Epicentro della guerriglia UPDA e Holy Spirit Movement contro il nuovo governo NRA di Kampala.' },
     ],
-    activeSteps: [63],
+    activeSteps: [63, 64],
   },
   {
     id: 'afghanistan_zhawar_stinger_belt_1986',
@@ -4615,6 +4615,122 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Zhawar (`AF_KHO` / `AF_PKA` · Apr & Stinger Autunno 1986)', coords: [69.82, 33.15], desc: 'Complesso fortificato Mujaheddin al centro dei combattimenti del 1986 e dello scudo Stinger.' },
     ],
     activeSteps: [63],
+  },
+  // --- 1987 (Step 64) ---
+  {
+    id: 'chad_aouzou_post_toyota_war_ceasefire_1987',
+    name: 'Fronte Post-"Guerra delle Toyota" & Fascia di Aouzou (11 Set 1987)',
+    nation: 'Ciad (FANT) / Libia (Aouzou)',
+    builder: 'Forze Armate Nazionali Ciadiane (FANT) & Esercito Libico',
+    description: 'Dopo la riconquista ciadiana di Fada (2 gen), Ouadi Doum (22 mar) e Faya-Largeau (27 mar) e il raid ciadiano su Maaten al-Sarra (5 set), il cessate il fuoco OUA dell\'11 settembre 1987 lascia l\'intero Borkou-Ennedi-Tibesti sotto sovranità di N\'Djamena, confinando la presenza libica alla sola Fascia di Aouzou (TD_AOUZOU).',
+    type: 'heavy',
+    color: '#eab308',
+    coordinates: [
+      [15.05, 22.02], // Confine occ. Aouzou / Tibesti
+      [17.42, 21.84], // Oasi di Aouzou
+      [19.11, 21.30], // Aouzou / Ennedi nord
+      [21.45, 20.65], // Settore orientale verso Maaten al-Sarra
+    ],
+    keyForts: [
+      { name: 'Aouzou (TD_AOUZOU · Presidio Libico al 31 Dic 1987)', coords: [17.42, 21.84], desc: 'Unico lembo territoriale ciadiano ancora occupato dalla Libia dopo il cessate il fuoco dell\'11 settembre 1987.' },
+      { name: 'Ouadi Doum & Faya-Largeau (TD_BO · Liberate Mar 1987)', coords: [19.11, 17.92], desc: 'Ex roccaforti libiche nel BET settentrionale riconquistate dalle colonne mobili FANT nella Guerra delle Toyota.' },
+    ],
+    activeSteps: [64],
+  },
+  {
+    id: 'sahara_moroccan_6th_berm_guerguerat_1987',
+    name: 'Sesto Tratto del Muro Marocchino — Guerguerat (Feb–Apr 1987)',
+    nation: 'Marocco (FAR) / Fronte Polisario (RASD)',
+    builder: 'Forze Armate Reali Marocchine',
+    description: 'Completamento nell\'aprile 1987 del sesto e ultimo grande muro difensivo di sabbia (~2.700 km totali) da Adrar Souttouf fino all\'estrema punta sud-occidentale di Guerguerat presso il confine mauritano, sigillando circa l\'80% del Sahara Occidentale a ovest della linea contro i raid del Polisario.',
+    type: 'heavy',
+    color: '#dc2626',
+    coordinates: [
+      [-11.80, 26.85], // Mahbes / Settore nord-orientale
+      [-13.20, 25.05], // Guelta Zemmour / Settore centrale
+      [-14.65, 23.10], // Bir Gandouz / Oued Ed-Dahab
+      [-16.95, 21.35], // Guerguerat (confine mauritano, 6° berm)
+    ],
+    keyForts: [
+      { name: 'Guerguerat (6° Berm completato Apr 1987)', coords: [ -16.95, 21.35 ], desc: 'Settore meridionale del sesto vallo di sabbia marocchino fino al confine con la Mauritania / Nouadhibou.' },
+    ],
+    activeSteps: [64],
+  },
+  {
+    id: 'angola_cuito_cuanavale_siege_1987',
+    name: 'Assedio di Cuito Cuanavale & Settore del Fiume Lomba (Ago–Dic 1987)',
+    nation: 'Angola (FAPLA + Cuba) / UNITA + Sudafrica (SADF)',
+    builder: 'FAPLA / Contingente Cubano / UNITA-SADF',
+    description: 'Dopo il fallimento dell\'offensiva FAPLA Operação Saudando Outubro sul fiume Lomba (sett–ott 1987), le forze congiunte UNITA e SADF stringono d\'assedio la base strategica di Cuito Cuanavale (Cuando Cubango) difeso da FAPLA e contingenti cubani.',
+    type: 'heavy',
+    color: '#ef4444',
+    coordinates: [
+      [18.85, -14.85], // Menongue (base arretrata FAPLA)
+      [19.17, -15.16], // Cuito Cuanavale (assediata Nov–Dic 1987)
+      [19.92, -15.72], // Fiume Lomba (teatro scontri Set–Ott 1987)
+      [20.36, -15.79], // Mavinga (roccaforte UNITA/SADF)
+    ],
+    keyForts: [
+      { name: 'Cuito Cuanavale (AOCCU · Assedio Nov–Dic 1987)', coords: [19.17, -15.16], desc: 'Snodo aeroportuale difeso da FAPLA e forze cubane contro l\'assedio congiunto UNITA-SADF.' },
+    ],
+    activeSteps: [64],
+  },
+  {
+    id: 'palestine_first_intifada_uprising_1987',
+    name: 'Prima Intifada — Gaza, Cisgiordania e Gerusalemme Est (8–31 Dic 1987)',
+    nation: 'Israele (Amministrazione Militare) / Popolazione Palestinese',
+    builder: 'IDF & Comitati Popolari Palestinesi',
+    description: 'Scoppiata l\'8–9 dicembre 1987 nel campo profughi di Jabalia (Striscia di Gaza) e propagatasi rapidamente in tutta la Cisgiordania (Nablus, Hebron, Ramallah) e a Gerusalemme Est tra scioperi, lanci di pietre e coprifuoco militare.',
+    type: 'field',
+    color: '#f59e0b',
+    coordinates: [
+      [34.48, 31.53], // Jabalia / Striscia di Gaza
+      [35.10, 31.53], // Hebron (Al-Khalil)
+      [35.24, 31.78], // Gerusalemme Est
+      [35.26, 32.22], // Nablus (Cisgiordania settentrionale)
+    ],
+    keyForts: [
+      { name: 'Jabalia & Gaza (PAL_GAZ · Innesco 8–9 Dic 1987)', coords: [34.48, 31.53], desc: 'Epicentro iniziale della Prima Intifada palestinese e nascita di Hamas (14 dicembre 1987).' },
+    ],
+    activeSteps: [64],
+  },
+  {
+    id: 'sri_lanka_ipkf_jaffna_eastern_zone_1987',
+    name: 'Zona Operativa IPKF — Jaffna, Trincomalee & Batticaloa (Lug–Dic 1987)',
+    nation: 'India (IPKF) & Sri Lanka (CEY) / LTTE',
+    builder: 'Indian Peace Keeping Force (IPKF) & Esercito dello Sri Lanka',
+    description: 'In attuazione dell\'Accordo Indo-Sri Lankese del 29 luglio 1987, la forza di pace indiana IPKF si dispiega nel Nord e nell\'Est dell\'isola, combattendo da ottobre le Tigri Tamil (LTTE) nella battaglia di Jaffna (Operazione Pawan).',
+    type: 'medium',
+    color: '#f97316',
+    coordinates: [
+      [80.02, 9.66], // Penisola di Jaffna (Operazione Pawan)
+      [80.49, 8.75], // Vavuniya (corridoio settentrionale)
+      [81.23, 8.58], // Trincomalee (Porto e Settore Est)
+      [81.70, 7.71], // Batticaloa (Provincia Orientale)
+    ],
+    keyForts: [
+      { name: 'Jaffna (CEY · Operazione Pawan IPKF Ott–Dic 1987)', coords: [80.02, 9.66], desc: 'Roccaforte LTTE presa dall\'IPKF indiana nell\'ottobre–novembre 1987 tra pesanti combattimenti urbani.' },
+    ],
+    activeSteps: [64],
+  },
+  {
+    id: 'afghanistan_operation_magistral_khost_1987',
+    name: 'Asse Operazione Magistral — Gardez–Passo Sate Kandow–Khost (Nov–Dic 1987)',
+    nation: 'URSS (40ª Armata) & Rep. dell\'Afghanistan / Mujaheddin',
+    builder: '40ª Armata Sovietica & Esercito Afghano',
+    description: 'Grande offensiva sovietico-afghana lanciata il 19 novembre 1987 per sbloccare l\'assedio di Khost lungo il passo montano Sate Kandow (Paktia–Khost); le colonne meccanizzate raggiungono Khost il 30 dicembre 1987 prima del successivo ripiegamento.',
+    type: 'heavy',
+    color: '#ea580c',
+    coordinates: [
+      [69.18, 34.53], // Kabul (hub 40ª Armata)
+      [69.23, 33.60], // Gardez (base di partenza Paktia)
+      [69.62, 33.39], // Passo Sate Kandow (quota ~2.800 m)
+      [69.92, 33.34], // Khost (raggiunta il 30 dic 1987)
+    ],
+    keyForts: [
+      { name: 'Passo Sate Kandow – Khost (AF_KHO · 30 Dic 1987)', coords: [69.92, 33.34], desc: 'Corridoio stradale riaperto dall\'ultima grande offensiva combinata sovietico-afghana prima dei colloqui di ritiro del 1988.' },
+    ],
+    activeSteps: [64],
   },
 ];
 

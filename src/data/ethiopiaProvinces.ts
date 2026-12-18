@@ -692,7 +692,23 @@ export function resolveEthiopiaProvince(ft: any, s: number): ResolvedTerritory |
     );
   }
 
-  // Steps 29+ (1952–1984): Federazione, Derg, Guerra dell'Ogaden (1977–1978) & Carestia / WPE (1984)
+  // Steps 29+ (1952–1987): Federazione, Derg, Guerra dell'Ogaden, Carestia/WPE (1984) & PDRE (12 Set 1987)
+  if (s >= 64) {
+    const isNorthernFront = meta.id === 'ETTI' || meta.id === 'ETTI_NORTH_IT' || meta.id === 'ETAM';
+    return makeResult(
+      'ETH',
+      isNorthernFront
+        ? `${meta.labelIt} — PDRE (12 Set 1987 · Fronte TPLF in Tigray & Wollo · ETH_1987)`
+        : `Repubblica Democratica Popolare d'Etiopia — ${meta.labelIt} (PDRE 12 Set 1987 · ETH_1987)`,
+      isNorthernFront
+        ? `12 Settembre – 31 Dicembre 1987 (${meta.labelIt} — PDRE & Fronte Settentrionale): sciolto formalmente il Derg il 12 settembre 1987 e proclamata la Repubblica Democratica Popolare d'Etiopia (PDRE · Mengistu Haile Mariam Presidente · bandiera ETH_1987), prosegue l'insurrezione armata del TPLF in Tigray e Wollo mentre l'Eritrea rimane contesa (pre-Battaglia di Afabet mar 1988).`
+        : `12 Settembre – 31 Dicembre 1987 (PDRE — ${meta.labelIt}): dopo il referendum costituzionale di febbraio, il 12 settembre 1987 il Derg viene sciolto e nasce la Repubblica Democratica Popolare d'Etiopia (PDRE), Stato socialista monopartitico guidato dal WPE sotto il Presidente Mengistu Haile Mariam con la nuova bandiera statale ETH_1987.`,
+      'Comintern',
+      isNorthernFront
+        ? `PDRE Etiopia (12 Set 1987 · ETH_1987 · Fronte TPLF Pre-Afabet 1988) — ${meta.labelIt}`
+        : `People's Democratic Republic of Ethiopia (PDRE · Mengistu 12 Set 1987 · ETH_1987) — ${meta.labelIt}`
+    );
+  }
   if (s >= 61) {
     const isFamineCore = meta.id === 'ETTI' || meta.id === 'ETTI_NORTH_IT' || meta.id === 'ETAM';
     return makeResult(

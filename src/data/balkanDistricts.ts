@@ -4547,6 +4547,14 @@ export function resolveBalkansToponym(
 
     if (d.country === 'RS') {
       const serbCityLabel = d.nuts === 'RS126' && step >= 19 ? 'Zrenjanin' : d.capitalOrChefLieu;
+      if (step >= 64) {
+        return {
+          name: d.nuts === 'RS110' ? 'Beograd / Belgrado (Capitale RSFJ · VIII Sessione Serbia Milošević Set 1987)' : `${serbCityLabel} (Repubblica Socialista di Serbia — RSFJ · Dic 1987)`,
+          adminTitle: 'Repubblica Socialista Federativa di Jugoslavia (RSFJ) — RSS di Serbia (Milošević Set 1987)',
+          note: "Settembre – 31 Dicembre 1987 (Serbia / RSFJ): dopo il discorso a Kosovo Polje (apr) e l'VIII Sessione della Lega dei Comunisti di Serbia (set 1987), Slobodan Milošević assume il controllo dell'apparato politico della RSS di Serbia; tuttavia al 31 dicembre 1987 nessuna revoca o riforma costituzionale delle autonomie di Kosovo e Vojvodina è ancora entrata in vigore.",
+          owner: 'DFJ',
+        };
+      }
       if (step >= 40) {
         return {
           name: d.nuts === 'RS110' ? 'Beograd / Belgrado (Capitale della SFRJ — Pres. Josip Broz Tito)' : `${serbCityLabel} (Repubblica Socialista di Serbia — SFRJ)`,

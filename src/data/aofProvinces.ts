@@ -676,6 +676,9 @@ for (const item of new Set(Object.values(AOF_PROVINCES_META))) {
     if (s >= 45 && item.id === 'AOF_ML') {
       return 'Repubblica del Mali (Golpe Militare Ten. Moussa Traoré — CMLN, 19 Novembre 1968)';
     }
+    if (s >= 64 && item.id === 'AOF_BF') {
+      return 'Burkina Faso (Golpe Blaise Compaoré & Assassinio Thomas Sankara · 15 Ott 1987 · BFA_1984 Invariata)';
+    }
     if (s >= 63 && item.id === 'AOF_BF') {
       return 'Burkina Faso (Sentenza CIG Agacher 22 Dic 1986 — Disputa Chiusa · Thomas Sankara · BFA_1984)';
     }
@@ -741,6 +744,9 @@ for (const item of new Set(Object.values(AOF_PROVINCES_META))) {
     if (s >= 45 && item.id === 'AOF_ML') {
       return 'République du Mali — Comité Militaire de Libération Nationale (CMLN · Ten. Moussa Traoré · Golpe 19 Nov 1968)';
     }
+    if (s >= 64 && item.id === 'AOF_BF') {
+      return 'Burkina Faso (Golpe Blaise Compaoré & Assassinio Thomas Sankara · 15 Ott 1987 · BFA_1984 Invariata)';
+    }
     if (s >= 63 && item.id === 'AOF_BF') {
       return 'Burkina Faso — Cap. Thomas Sankara (Ouagadougou · Sentenza CIG Agacher 22 Dic 1986 · BFA_1984)';
     }
@@ -805,6 +811,9 @@ for (const item of new Set(Object.values(AOF_PROVINCES_META))) {
     }
     if (s >= 45 && item.id === 'AOF_ML') {
       return "19 Novembre – 31 Dicembre 1968 (Repubblica del Mali — Golpe di Moussa Traoré): il 19 novembre 1968 ufficiali dell'esercito guidati dal Ten. Moussa Traoré rovesciano il Presidente socialista Modibo Keïta a Bamako, sciolgono il governo e instaurano il Comité Militaire de Libération Nationale (CMLN).";
+    }
+    if (s >= 64 && item.id === 'AOF_BF') {
+      return 'Burkina Faso (Golpe Blaise Compaoré & Assassinio Thomas Sankara · 15 Ott 1987 · BFA_1984 Invariata)';
     }
     if (s >= 63 && item.id === 'AOF_BF') {
       return "22 Dicembre 1986 (Burkina Faso — Sentenza CIG sulla Striscia di Agacher): la Corte Internazionale di Giustizia dell'Aia assegna definitivamente al Burkina Faso la metà orientale (incl. Beli) e al Mali la metà occidentale della Striscia di Agacher, chiudendo ogni ostilità sotto il Presidente Thomas Sankara (che governa ancora fino all'ott 1987 · bandiera BFA_1984).";

@@ -1501,6 +1501,80 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         p.CNTR_CODE === 'ML' ||
         p.CNTR_CODE === 'BF' ||
         p.CNTR_CODE === 'TD')) ||
+    (step >= 64 &&
+      (cleanId.startsWith('TD_') ||
+        cleanId.startsWith('AO') ||
+        cleanId.startsWith('ET') ||
+        cleanId.startsWith('IN_') ||
+        cleanId.startsWith('LK_') ||
+        cleanId.startsWith('AF_') ||
+        cleanId.startsWith('IRN_') ||
+        cleanId.startsWith('IQ') ||
+        cleanId.startsWith('LB') ||
+        cleanId.startsWith('PAL_') ||
+        cleanId.startsWith('PS') ||
+        cleanId.startsWith('SOV_') ||
+        cleanId.startsWith('KR') ||
+        cleanId.startsWith('CN') ||
+        cleanId.startsWith('TN') ||
+        cleanId.startsWith('ES_') ||
+        cleanId === 'HIST_XX_RIO_DE_ORO_NORTH' ||
+        cleanId === 'HIST_XX_SAHARA_BIR_LEHLOU' ||
+        cleanId === 'HIST_XX_SPANISH_SAHARA' ||
+        cleanId === 'HIST_XX_FIJI' ||
+        cleanId === 'HIST_XX_LESOTHO' ||
+        cleanId === 'HIST_XX_TUNISIA' ||
+        cleanId === 'HIST_XX_UGANDA' ||
+        cleanId === 'HIST_XX_LIBYA' ||
+        cleanId === 'HIST_XX_BURKINA_FASO' ||
+        cleanId === 'HIST_XX_GUATEMALA' ||
+        cleanId === 'HIST_XX_EL_SALVADOR' ||
+        cleanId === 'HIST_XX_NICARAGUA' ||
+        cleanId === 'EGJS_EAST' ||
+        cleanId === 'AOF_BF' ||
+        cleanId === 'CHN_TAIWAN' ||
+        p.CNTR_CODE === 'TD' ||
+        p.CNTR_CODE === 'EH' ||
+        p.CNTR_CODE === 'AO' ||
+        p.CNTR_CODE === 'ET' ||
+        p.CNTR_CODE === 'ER' ||
+        p.CNTR_CODE === 'UG' ||
+        p.CNTR_CODE === 'PS' ||
+        p.CNTR_CODE === 'IL' ||
+        p.CNTR_CODE === 'IQ' ||
+        p.CNTR_CODE === 'IR' ||
+        p.CNTR_CODE === 'LB' ||
+        p.CNTR_CODE === 'EG' ||
+        p.CNTR_CODE === 'LK' ||
+        p.CNTR_CODE === 'AF' ||
+        p.CNTR_CODE === 'IN' ||
+        p.CNTR_CODE === 'FJ' ||
+        p.CNTR_CODE === 'LS' ||
+        p.CNTR_CODE === 'BF' ||
+        p.CNTR_CODE === 'TN' ||
+        p.CNTR_CODE === 'TW' ||
+        p.CNTR_CODE === 'CN' ||
+        p.CNTR_CODE === 'KR' ||
+        p.CNTR_CODE === 'RS' ||
+        p.CNTR_CODE === 'XK' ||
+        p.CNTR_CODE === 'YU' ||
+        p.CNTR_CODE === 'GT' ||
+        p.CNTR_CODE === 'SV' ||
+        p.CNTR_CODE === 'NI' ||
+        p.CNTR_CODE === 'RU' ||
+        p.CNTR_CODE === 'UA' ||
+        p.CNTR_CODE === 'BY' ||
+        p.CNTR_CODE === 'AM' ||
+        p.CNTR_CODE === 'AZ' ||
+        p.CNTR_CODE === 'US' ||
+        p.CNTR_CODE === 'ES' ||
+        p.CNTR_CODE === 'PT' ||
+        p.CNTR_CODE === 'FR' ||
+        p.CNTR_CODE === 'DE' ||
+        p.CNTR_CODE === 'GB' ||
+        p.CNTR_CODE === 'IT' ||
+        p.CNTR_CODE === 'PK' ||
+        p.CNTR_CODE === 'MM')) ||
     (step >= 62 &&
       (cleanId === 'GL_GREENLAND' ||
         cleanId === 'GG' ||

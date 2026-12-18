@@ -410,6 +410,39 @@ export function resolveChadProvince(feature: any, step: number): ResolvedTerrito
     );
   }
 
+  // 1987 (Step 64): Vittoria Guerra delle Toyota (Fada 2 Gen, Ouadi Doum 22 Mar, Faya-Largeau 27 Mar, Maaten al-Sarra 5 Set, Cessate il Fuoco 11 Set) -> TCD su tutto il nord a sud di Aouzou (ZERO LBY/TCD_FROLINAT nel BET); Libia conserva solo TD_AOUZOU
+  if (s >= 64) {
+    if (meta.id === 'TD_AOUZOU') {
+      return makeResult(
+        'LBY',
+        'Striscia di Aouzou — Gran Jamahiriya Libica (Unica Area Rimasta Occupata Post-Guerra delle Toyota · Set–Dic 1987)',
+        "8 Agosto – 11 Settembre / 31 Dicembre 1987 (Striscia di Aouzou — Libia): dopo aver perso l'intero Borkou-Ennedi-Tibesti, le forze libiche perdono brevemente Aouzou l'8 agosto ma la riconquistano il 28 agosto; il 5 settembre un raid ciadiano colpisce la base aerea libica di Maaten al-Sarra (Kufra) prima del cessate il fuoco dell'11 settembre. Al 31 dicembre 1987 la Libia (LBY_1977) conserva l'occupazione militare esclusivamente della Striscia di Aouzou (restituita al Ciad solo nel 1994 dopo sentenza CIG).",
+        'Neutrale',
+        'Gran Jamahiriya Araba Libica — Settore Occupato di Aouzou (Unico Presidio LBY in Ciad · Dic 1987)'
+      );
+    }
+    if (isNorth) {
+      return makeResult(
+        'TCD',
+        `${regionName} — Liberata dal Ciad (Guerra delle Toyota Gen–Mar 1987 · Sovranità TCD Post-Libia)`,
+        `${regionDetail} Nella folgorante controffensiva della Guerra delle Toyota (supportata da logistica e copertura aerea francese Épervier), le FANT di Hissène Habré riconquistano Fada (2 gen 1987), espugnano la base aerea libica di Ouadi Doum (22 mar) e liberano Faya-Largeau (27 mar): rimossa ogni occupazione libica da Borkou, Ennedi e Tibesti fino al cessate il fuoco dell'11 settembre (bandiera Ciad TCD senza co-bandiera LBY).`,
+        'Alleati',
+        `République du Tchad — ${regionName} Liberata nella Guerra delle Toyota (${hub} · Dic 1987)`
+      );
+    }
+    return makeResult(
+      'TCD',
+      meta.id === 'TD_ND'
+        ? 'N’Djamena — Repubblica del Ciad (Hissène Habré · Vittoria Guerra delle Toyota & Cessate il Fuoco 11 Set 1987)'
+        : `${regionName} — Repubblica del Ciad Unificato a Sud di Aouzou (Hissène Habré · 1987)`,
+      meta.id === 'TD_ND'
+        ? "Gennaio – 11 Settembre / 31 Dicembre 1987 (Ciad — N’Djamena): guidato da Hissène Habré con supporto dell'Opération Épervier francese, il Ciad espelle la Libia da Fada, Ouadi Doum e Faya-Largeau, colpisce Maaten al-Sarra (5 set) e conclude il cessate il fuoco dell'11 settembre 1987 consolidando l'unità nazionale su tutto il Paese a sud di Aouzou."
+        : `${regionDetail} Dopo la vittoria nella Guerra delle Toyota (gen–set 1987) e il cessate il fuoco dell'11 settembre, l'autorità sovrana del Ciad (Hissène Habré) è ripristinata senza interruzioni su tutte le regioni a sud della Striscia di Aouzou.`,
+      'Alleati',
+      `République du Tchad — Pres. Hissène Habré (Ciad Sovrano Post-Guerra delle Toyota · 1987 · ${hub})`
+    );
+  }
+
   // 1986 (Step 63): Opération Épervier (14 Feb · Raid Ouadi Doum 16 Feb), Rottura GUNT–Libia nel Tibesti (Ott–Dic · TD_TI TCD) · Borkou/Ennedi ancora Libia pre-1987 Toyota War
   if (s >= 63) {
     if (meta.id === 'TD_AOUZOU') {

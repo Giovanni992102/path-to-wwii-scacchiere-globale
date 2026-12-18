@@ -101,6 +101,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   61: '1984-12-31', // DIC 1984: 1 Nuovo Stato Sovrano (Negara Brunei Darussalam `BRN_1984` 1° gen, Bandar Seri Begawan · 6° ASEAN 7 gen · 48° Commonwealth · 159° ONU 21 set); Burkina Faso (`BFA_1984` 4 ago · ex Alto Volta `HVO` · Sankara); Cipro Nord TRNC bandiera bianca (`TRNC_1984` 7 mar · Ris. ONU 550); Egitto Aquila di Saladino (`EGY_1984` 4 ott); Corea del Sud Taegeukgi standardizzato (`ROK_1984` 21 feb); URSS Konstantin Černenko (13 feb · pre-Gorbačëv); Dichiarazione Congiunta Sino-Britannica Hong Kong (19 dic -> `UK` fino 1997); Sudafrica Costituzione Tricamerale / P.W. Botha (14 set · Vaal Triangle); Accordi Lusaka (16 feb `AOCNN`) & Nkomati (16 mar `MOZ`); Guinea Lansana Conté (3 apr); Isole Cocos in Australia (6 apr); India Op. Blue Star (`IN_PUN` giu), Indira Gandhi -> Rajiv Gandhi (31 ott) & Bhopal (`IN_MP` dic); Reagan rieletto USA (6 nov); Libano crollo Beirut Ovest (6 feb), ritiro MNF, abrogazione 5 mar & Awali ancora `ISR` (anti-1985); Iran-Iraq Op. Kheibar Isole Majnoon (`IQBA`) & Tanker War; Ciad ritiro asimmetrico 16° parallelo (`TCD_FROLINAT`+`LBY` vs `TCD`); Sahara Berm 3/4 (`MAR` esce OUA 12 nov vs `RASD`); Carestia Tigray/Wollo & EPLF Mersa Teklai (mar); 7ª Offensiva Panjshir (`AF_PAR`); CEE ancora a 10 (Groenlandia esce 1° feb 1985); Anti-1985 guardrails (NO Gorbačëv, NO ritiro Israele da Sidone/Awali, NO caduta Nimeiry/Obote, NO `VCT_1985`, NO Spagna/Portogallo CEE)
   62: '1985-12-31', // DIC 1985: Zero nuovi Stati sovrani nel 1985; Uscita Groenlandia dalla CEE (1° feb `GL_GREENLAND` resta PTOM `DEN`, adotta Erfalasorput `GL_1985` 21 giu); CEE ancora a 10 (Spagna & Portogallo firmano adesione 12 giu effettiva 1° gen 1986; Schengen firmato 14 giu `BEL`/`FRA`/`LUX`/`HOL`/`BRD`); URSS ascesa Michail Gorbačëv (11 mar · morto Černenko 10 mar · Vertice Ginevra 19-21 nov); Albania Ramiz Alia (11 apr); Italia Cossiga (3 lug) & Sigonella (10-11 ott); Accordo Anglo-Irlandese (15 nov); Bandiere 1985 (`OMN_1985` 1° gen bande uguali, `UK_GG_1985` 15 feb croce d'oro Guernsey, `PHL_1985` 25 feb azzurro chiaro EO 1010 Marcos, `GL_1985` 21 giu, `VCT_1985` 21 ott tre diamanti); Libano ritiro IDF da Sidone/Tiro/Nabatiye alla Fascia di Sicurezza (`LBJA`/`LBNA` tornano `LEB`, Guerra dei Campi `LBBA`); Iran-Iraq Op. Badr & Guerra delle Città (al-Faw ancora `IRQ`, Majnoon `IRN`); Cambogia offensiva secca PRK/Vietnam (`KH24`/`KH22` -> `CAM`, CGDK mantiene ONU); Sudan golpe Swar al-Dahab (6 apr `SUD`); Uganda golpe Tito Okello (27 lug `UGA`) vs NRA (ovest/SO, Kampala ancora Okello); Nigeria golpe Babangida (27 ago `NGA`); Liberia fallito golpe Quiwonkpa (12 nov `LBR`); Guerra di Natale Agacher (`MLI`/`HVO` 25-30 dic); Sahara Berm 4/5 (`MAR` vs `RASD`); Eritrea Barentu ripresa `ETH` vs Nakfa `ERI_EPLF`; Angola fiume Lomba (`AOCCU`); Uruguay (Sanguinetti 1° mar) & Brasile (Sarney mar-apr) democrazie; Colombia Palazzo Giustizia & Armero; NZ ANZUS & Rainbow Warrior; Uluru (`AST`); Anti-1986 guardrails (NO Spagna/Portogallo in CEE, NO separazione Aruba, NO caduta Kampala 26 gen, NO guerra Aden, NO caduta Duvalier/Marcos, NO perdita al-Faw, NO Černobyl'/COFA)
   63: '1986-12-31', // DIC 1986: COFA Pacifico USA (Isole Marshall `MHL_1986` 21 ott Majuro, Micronesia `FSM_1986` 3 nov Kolonia, Covenant Marianne `US_MNP_1986` 3-4 nov -> solo Palau nel TTPI; scioglimento ONU solo 1990); Terzo Allargamento CEE (`SPA` & `POR` 1° gen -> 12 Membri, Atto Unico Europeo 17/28 feb); Aruba Status Aparte (`ABW_1986` 1° gen); Australia Act (3 mar); Spagna referendum NATO (12 mar); Haiti caduta Duvalier -> Namphy & `HAI_1986` (7/25 feb); Filippine People Power / EDSA -> Corazon Aquino & `PHL_1986` blu navy (25 feb / 16 set); URSS disastro Černobyl' (`UKR_82`/`BLR_100` 26 apr), Vertice Reykjavík (11-12 ott) & Jeltoqsan Alma-Ata (`KAZ` 16-19 dic); Iran-Iraq al-Faw (`IQBA` Val-Fajr 8 feb) & riconquista Mehran (`IRN_ILM_WEST` giu-lug); Raid USA Libia El Dorado Canyon (14-15 apr); Ciad Op. Épervier (14 feb) & rivolta Tibesti (`TD_TI` `TCD`, mentre `TD_BO`/`TD_EE`/`TD_EO` restano `TCD_FROLINAT`+`LBY` pre-Toyota War 1987); Sentenza CIG Agacher (`MLI`/`HVO` 22 dic); Uganda NRA Kampala -> Museveni (26-29 gen) & guerriglia nord Acholi; Yemen Sud guerra Aden -> al-Attas (13-24 gen); Afghanistan Najibullah (4 mag), Zhawar & missili Stinger; Vietnam Đổi Mới (`VIE` dic); Mozambico morte Machel -> Chissano (ott-nov); Sudafrica emergenza nazionale (12 giu); Lesotho golpe Lekhanya (20 gen, ancora `LSO_1966` pre-1987); Taba arbitrato 11 set ancora `ISR`; Anti-1987 guardrails (NO `LSO_1987`, NO Guerra Toyota Fada/Faya-Largeau, NO 6° Berm Sahara, NO Intifada, NO golpe Figi/Tunisia/Burkina, NO Trattato INF)
+  64: '1987-12-31', // DIC 1987: Nessun nuovo Stato sovrano; PDRE Etiopia (`ETH_1987` 12 set, Mengistu); Repubblica delle Figi (6-7 ott, fuori dal Commonwealth 15 ott, mantiene `FJI_1970`); Repubblica dell'Afghanistan (`AFG_1987` 30 nov, Najibullah) & Op. Magistral Khost (~100k+ URSS ancora presenti); Lesotho bandiera diagonale (`LSO_1987` 20 gen); Golpe Burkina Faso (Compaoré 15 ott, mantiene `BFA_1984`) & Tunisia (Ben Ali 7 nov); Atto Unico Europeo (1° lug · CEE 12); Trattato INF firmato Washington (8 dic · in vigore 1° giu 1988); Taiwan fine legge marziale (15 lug); Corea Sud Roh Tae-woo eletto 16 dic ma Chun Doo-hwan ancora Pres.; Ciad Guerra delle Toyota (Fada/Ouadi Doum/Faya-Largeau liberati -> `TCD`, sola Aouzou a `LBY`, cessate il fuoco 11 set); Sahara 6° Berm Guerguerat (`MAR` vs `RASD`); Prima Intifada (`PAL_GAZ`/`PAL_SAM`/`PAL_JRS` 8-9 dic `ISR`); Iran-Iraq Karbala-5, Sardasht & Earnest Will (al-Faw/Majnoon ancora `IRN` su `IQBA`); IPKF India in Sri Lanka (`CEY`+`IND` Jaffna Op. Pawan); Angola Cuito Cuanavale (`AOCCU`); India 3 nuovi Stati (`Mizoram`, `Arunachal Pradesh`, `Goa` vs `Daman & Diu`); Anti-1988 guardrails (NO ritiro URSS AFG mag 1988, NO cessate fuoco Iran-Iraq ago 1988 / Halabja mar 1988 / perdita al-Faw apr 1988, NO Nagorno-Karabakh feb 1988, NO Afabet mar 1988, NO Roh Tae-woo insediato feb 1988, NO 8888 Birmania, NO Stato Palestina Algeri nov 1988, NO morte Zia-ul-Haq ago 1988)
 };
 
 /**
@@ -8638,6 +8639,52 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     historical_rationale: "Con la piena entrata in vigore del Covenant di unione politica con gli USA (3–4 nov 1986) e la separazione dal residuo TTPI (Palau), il Commonwealth delle Marianne Settentrionali adotta in ambito federale il vessillo blu con pietra latte, stella bianca e ghirlanda mwar.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/mp.html',
   },
+  // ── 1987: LESOTHO (LSO_1987), ETIOPIA PDRE (ETH_1987) & REPUBBLICA DELL'AFGHANISTAN (AFG_1987) ──
+  {
+    entity_id: 'LSO_1987',
+    match_codes: ['LSO_1987', 'LSO', 'LS', 'LESOTHO', 'KINGDOM_OF_LESOTHO'],
+    common_name: 'Regno del Lesotho (1987–2006)',
+    historical_name: 'Kingdom of Lesotho — Fascia Diagonale Blu con Scudo Basotho (20 Gennaio 1987 – 3 Ottobre 2006)',
+    valid_from: '1987-01-20',
+    valid_to: '2006-10-03',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Lesotho_(1987–2006).svg',
+    wikidata_item_id: 'Q1013',
+    license: 'Public Domain',
+    historical_rationale: "A un anno dal colpo di Stato militare del Gen. Justin Lekhanya (20 gen 1986), il Regno del Lesotho adotta il 20 gennaio 1987 il nuovo drappo diagonale bianco-blu-verde caricato dello scudo Basotho, lance incrociate e knobkerrie (proporzioni 2:3).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ls-1987.html',
+  },
+  {
+    entity_id: 'ETH_1987',
+    match_codes: ['ETH_1987', 'ETH', 'ET', 'ETHIOPIA', 'ETIOPIA', 'PDRE'],
+    common_name: "Repubblica Democratica Popolare d'Etiopia — PDRE (1987–1991)",
+    historical_name: "People's Democratic Republic of Ethiopia — Stemma Statale con Stella Rossa e Axum (12 Settembre 1987 – 28 Maggio 1991)",
+    valid_from: '1987-09-12',
+    valid_to: '1991-05-28',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Ethiopia_(1987–1991).svg',
+    wikidata_item_id: 'Q207521',
+    license: 'Public Domain',
+    historical_rationale: "Con la proclamazione della Repubblica Democratica Popolare d'Etiopia (PDRE) il 12 settembre 1987 sotto la presidenza di Mengistu Haile Mariam, il tricolore verde-giallo-rosso (1:2) riceve al centro lo stemma circolare socialista con stella rossa, ingranaggio e obelisco di Axum.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/et-1987.html',
+  },
+  {
+    entity_id: 'AFG_1987',
+    match_codes: ['AFG_1987', 'AFG', 'AF', 'AFGHANISTAN', 'REPUBLIC_OF_AFGHANISTAN'],
+    common_name: "Repubblica dell'Afghanistan (1987–1992)",
+    historical_name: 'Republic of Afghanistan — Costituzione Loya Jirga Senza Stella Rossa e Libro (30 Novembre 1987 – 27 Aprile 1992)',
+    valid_from: '1987-11-30',
+    valid_to: '1992-04-27',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Afghanistan_(1987–1992).svg',
+    wikidata_item_id: 'Q105490',
+    license: 'Public Domain',
+    historical_rationale: "Il 30 novembre 1987 la Loya Jirga approva la Costituzione di riconciliazione nazionale rinominando il Paese Repubblica dell'Afghanistan (Pres. Mohammad Najibullah) e rimuovendo la stella rossa e il libro aperto dallo stemma nel cantone del tricolore nero-rosso-verde (1:2).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/af_1987.html',
+  },
 ];
 
 /**
@@ -10714,6 +10761,20 @@ export function validateFlagAgainstAnachronism(
   }
   if (metadata.entity_id === 'AFG_1987' && targetDate < '1987-11-30') {
     return { isValid: false, reason: 'Afghanistan November 1987 Constitution flag applies only from Nov 30, 1987 (AFG_1980 still applies at Dec 31, 1986)' };
+  }
+
+  // Guardrail 58: Transizioni & Continuità 1987 (LSO_1987, ETH_1987, AFG_1987, FJI_1970 & BFA_1984 invariate)
+  if (metadata.entity_id === 'ETH_1987' && targetDate < '1987-09-12') {
+    return { isValid: false, reason: 'PDRE Ethiopia state emblem flag (ETH_1987) took effect on Sep 12, 1987 (ETH_1975 applies prior)' };
+  }
+  if (metadata.entity_id === 'ETH_1975' && targetDate >= '1987-09-12') {
+    return { isValid: false, reason: 'ETH_1975 plain tricolor was superseded by PDRE ETH_1987 on Sep 12, 1987' };
+  }
+  if (metadata.entity_id === 'LSO_1966' && targetDate >= '1987-01-20') {
+    return { isValid: false, reason: 'LSO_1966 mokorotlo flag was replaced by diagonal LSO_1987 on Jan 20, 1987' };
+  }
+  if (metadata.entity_id === 'AFG_1980' && targetDate >= '1987-11-30') {
+    return { isValid: false, reason: 'AFG_1980 red-star coat of arms was replaced by AFG_1987 on Nov 30, 1987' };
   }
 
   return { isValid: true };

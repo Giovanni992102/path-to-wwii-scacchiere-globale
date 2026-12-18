@@ -221,6 +221,11 @@ import {
   PHL_1986_DATA_URL,
   US_MNP_1986_DATA_URL,
 } from './flags/flags1986';
+import {
+  LSO_1987_DATA_URL,
+  ETH_1987_DATA_URL,
+  AFG_1987_DATA_URL,
+} from './flags/flags1987';
 
 const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: number }> = {
   MOZ_1975: { dataUrl: MOZ_1975_DATA_URL, width: 1023, height: 614 },
@@ -294,6 +299,9 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   ABW_1986: { dataUrl: ABW_1986_DATA_URL, width: 900, height: 600 },
   PHL_1986: { dataUrl: PHL_1986_DATA_URL, width: 1200, height: 600 },
   US_MNP_1986: { dataUrl: US_MNP_1986_DATA_URL, width: 1100, height: 550 },
+  LSO_1987: { dataUrl: LSO_1987_DATA_URL, width: 900, height: 600 },
+  ETH_1987: { dataUrl: ETH_1987_DATA_URL, width: 1200, height: 600 },
+  AFG_1987: { dataUrl: AFG_1987_DATA_URL, width: 1200, height: 600 },
 };
 
 import { FLAGS_1936 } from './flags/flags1936';
@@ -1902,10 +1910,15 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   AFG_1974: () =>
     officialSvgFlag('AFG_1974', 'Repubblica dell’Afghanistan — Bandiera Orizzontale con Aquila Repubblicana di Daoud Khan (9 Mag 1974 – 1978)'),
   AFG_1980: () =>
-    officialSvgFlag('AFG_1980', 'Repubblica Democratica dell’Afghanistan — Tricolore Regime Parcham con Stemma Socialista (21 Apr 1980 – 1987)'),
+    officialSvgFlag('AFG_1980', 'Repubblica Democratica dell’Afghanistan — Tricolore Regime Parcham con Stemma Socialista (21 Apr 1980 – 29 Nov 1987)'),
+  AFG_1987: () =>
+    officialSvgFlag('AFG_1987', 'Repubblica dell’Afghanistan — Costituzione Loya Jirga Senza Stella Rossa (30 Nov 1987 – 1992)'),
   AFG: (step?: number) => {
+    if (step !== undefined && step >= 64) {
+      return officialSvgFlag('AFG_1987', 'Repubblica dell’Afghanistan — Costituzione Loya Jirga Senza Stella Rossa (30 Nov 1987 – 1992)');
+    }
     if (step !== undefined && step >= 57) {
-      return officialSvgFlag('AFG_1980', 'Repubblica Democratica dell’Afghanistan — Tricolore Regime Parcham con Stemma Socialista (21 Apr 1980 – 1987)');
+      return officialSvgFlag('AFG_1980', 'Repubblica Democratica dell’Afghanistan — Tricolore Regime Parcham con Stemma Socialista (21 Apr 1980 – 29 Nov 1987)');
     }
     if (step !== undefined && step >= 55) {
       return officialSvgFlag('AFG_1978', 'Repubblica Democratica dell’Afghanistan — Bandiera Rossa del Regime PDPA/Khalq (19 Ott 1978 – Apr 1980)');
@@ -2699,15 +2712,20 @@ HISTORICAL_FLAGS['ETH_1974'] = () =>
 HISTORICAL_FLAGS['ETH_1975'] = () =>
   officialSvgFlag('ETH_1975', 'Etiopia (Derg Militare Socialista) — Tricolore Orizzontale Senza Leone (Set 1975 – 1987)');
 
+HISTORICAL_FLAGS['ETH_1987'] = () =>
+  officialSvgFlag('ETH_1987', 'Repubblica Democratica Popolare d’Etiopia (PDRE) — Stemma Statale (12 Settembre 1987 – 1991)');
+
 HISTORICAL_FLAGS['ETH'] = (step?: number) =>
-  step !== undefined && step >= 52
-    ? HISTORICAL_FLAGS['ETH_1975']()
-    : step !== undefined && step >= 51
-      ? HISTORICAL_FLAGS['ETH_1974']()
-      : svgWrap(
-          `<image href="${ETH_FLAG_DATA_URL}" xlink:href="${ETH_FLAG_DATA_URL}" width="678" height="452" preserveAspectRatio="none" />`,
-          '0 0 678 452'
-        );
+  step !== undefined && step >= 64
+    ? HISTORICAL_FLAGS['ETH_1987']()
+    : step !== undefined && step >= 52
+      ? HISTORICAL_FLAGS['ETH_1975']()
+      : step !== undefined && step >= 51
+        ? HISTORICAL_FLAGS['ETH_1974']()
+        : svgWrap(
+            `<image href="${ETH_FLAG_DATA_URL}" xlink:href="${ETH_FLAG_DATA_URL}" width="678" height="452" preserveAspectRatio="none" />`,
+            '0 0 678 452'
+          );
 
 HISTORICAL_FLAGS['ETHIOPIA'] = HISTORICAL_FLAGS['ETH'];
 
@@ -3728,9 +3746,15 @@ HISTORICAL_FLAGS['BW'] = HISTORICAL_FLAGS['BWA'];
 HISTORICAL_FLAGS['BOTSWANA'] = HISTORICAL_FLAGS['BWA'];
 
 HISTORICAL_FLAGS['LSO_1966'] = () =>
-  officialSvgFlag('LSO_1966', 'Regno del Lesotho — Bandiera con Mokorotlo (4 Ottobre 1966 – 1987)');
+  officialSvgFlag('LSO_1966', 'Regno del Lesotho — Bandiera con Mokorotlo (4 Ottobre 1966 – 19 Gen 1987)');
+HISTORICAL_FLAGS['LSO_1987'] = () =>
+  officialSvgFlag('LSO_1987', 'Regno del Lesotho — Fascia Diagonale Blu con Scudo Basotho (20 Gennaio 1987 – 2006)');
 HISTORICAL_FLAGS['LSO'] = (step?: number) =>
-  step !== undefined && step < 43 ? HISTORICAL_FLAGS['UK'](step) : HISTORICAL_FLAGS['LSO_1966']();
+  step !== undefined && step >= 64
+    ? HISTORICAL_FLAGS['LSO_1987']()
+    : step !== undefined && step < 43
+      ? HISTORICAL_FLAGS['UK'](step)
+      : HISTORICAL_FLAGS['LSO_1966']();
 HISTORICAL_FLAGS['LS'] = HISTORICAL_FLAGS['LSO'];
 HISTORICAL_FLAGS['LESOTHO'] = HISTORICAL_FLAGS['LSO'];
 
@@ -5698,8 +5722,19 @@ export function getSecondaryCoFlag(
   if (step >= 56 && code === 'AFG') {
     return {
       code: 'SOV',
-      title: 'Intervento Militare Diretto dell’Unione Sovietica in Afghanistan (24–27 Dicembre 1979 · Operazione Storm-333)',
+      title:
+        step >= 64
+          ? 'Armata Rossa URSS ancora schierata in Afghanistan (~100.000+ truppe · Operazione Magistral Khost Nov–Dic 1987)'
+          : 'Intervento Militare Diretto dell’Unione Sovietica in Afghanistan (24–27 Dicembre 1979 · Operazione Storm-333)',
       openTarget: 'SOV',
+    };
+  }
+
+  if (step >= 64 && (code === 'CEY' || code === 'LKA' || code === 'SRI')) {
+    return {
+      code: 'IND',
+      title: 'Indian Peace Keeping Force (IPKF) — Accordo Indo-Srilankese 29 Lug & Operazione Pawan Jaffna (Northern & Eastern · Dic 1987)',
+      openTarget: 'IND',
     };
   }
 
@@ -5730,7 +5765,10 @@ export function getSecondaryCoFlag(
   if (step >= 63 && code === 'IRQ' && (fidUpper === 'IQBA' || resNameLower.includes('basra') || resNameLower.includes('al-faw'))) {
     return {
       code: 'IRN',
-      title: "Repubblica Islamica dell'Iran — Occupazione della Penisola di al-Faw (Op. Val-Fajr 8, 9–11 Feb 1986) & Isole Majnoon",
+      title:
+        step >= 64
+          ? "Repubblica Islamica dell'Iran — Penisola di al-Faw & Majnoon Ancora Occupate dopo Op. Karbala-5 (Dic 1987)"
+          : "Repubblica Islamica dell'Iran — Occupazione della Penisola di al-Faw (Op. Val-Fajr 8, 9–11 Feb 1986) & Isole Majnoon",
       openTarget: 'IRN',
     };
   }

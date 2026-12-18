@@ -1547,6 +1547,26 @@ export function resolveAfghanistanProvince(
   }
 
   const formatAfghanistan = (item: AfghanistanProvinceInfo): ResolvedTerritory => {
+    if (s >= 64) {
+      const isKhostSector = item.id === 'AF_KHO' || item.id === 'AF_PKA' || item.id === 'AF_GAR';
+      const isKabul = item.id === 'AF_KAB';
+      const isPanjshirSector = item.id === 'AF_PAN' || item.id === 'AF_PAR';
+      return makeResult(
+        item.getSovereign(s, ctx),
+        isKabul
+          ? `Kabul — Repubblica dell'Afghanistan (Costituzione 30 Nov 1987 Najibullah · AFG_1987 · ~100k+ URSS)`
+          : isKhostSector
+          ? `${item.name} (${item.capital}) — Operazione Magistral (19 Nov–31 Dic 1987 · Sblocco Convogli Khost)`
+          : isPanjshirSector
+          ? `${item.name} (${item.capital}) — Repubblica dell'Afghanistan (Massoud & Stinger Pre-Ritiro 1988 · AFG_1987)`
+          : `${item.name} (${item.capital}) — Repubblica dell'Afghanistan (30 Nov 1987 · AFG_1987 · Magistral)`,
+        isKhostSector
+          ? `19 Novembre – 31 Dicembre 1987 (${item.name} — Operazione Magistral): la 40ª Armata sovietica e le truppe della Repubblica dell'Afghanistan forzano il passo di Satukandav per rompere l'assedio pluriennale dei Mujaheddin attorno a Khost, facendo giungere il primo convoglio militare il 30 dicembre 1987 mentre proseguono aspri combattimenti (pre-Accordi di Ginevra apr 1988).`
+          : `30 Novembre – 31 Dicembre 1987 (${item.name} — Repubblica dell'Afghanistan): la Loya Jirga approva il 30 novembre la nuova Costituzione che elimina l'aggettivo 'Democratica' (Mohammad Najibullah Presidente · nuova bandiera AFG_1987 senza stella rossa). Circa 100.000+ soldati sovietici sono ancora schierati nell'ambito dell'Operazione Magistral e la maggioranza delle campagne resta sotto i Mujaheddin (nessun ritiro sovietico fino al mag 1988).`,
+        'Comintern',
+        `Repubblica dell'Afghanistan — Pres. Mohammad Najibullah (30 Nov 1987 · AFG_1987) & 40ª Armata URSS`
+      );
+    }
     if (s >= 63) {
       const isZhawarStinger = item.id === 'AF_PKA' || item.id === 'AF_KHO' || item.id === 'AF_KNR' || item.id === 'AF_NAN';
       const isPanjshirSector = item.id === 'AF_PAN' || item.id === 'AF_PAR';

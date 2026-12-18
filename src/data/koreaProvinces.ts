@@ -922,6 +922,28 @@ export function resolveKoreaProvince(ft: any, s: number): ResolvedTerritory {
     p.CNTR_CODE === 'KP' ||
     p.cntrCode === 'KP';
 
+  // STEP 64 (31 Dicembre 1987): Lotta di Giugno, Costituzione Sesta Repubblica (Ott), Roh Tae-woo Eletto 16 Dic (Chun Doo-hwan ancora in carica fino Feb 1988)
+  if (s >= 64) {
+    const kid = (meta ? meta.id : fidClean).toUpperCase();
+    const provLabel = meta ? meta.name : (p.NAME_LATN || p.NAME || p.name || fidClean || 'Corea');
+    if (isNorthKoreaPostArmistice(kid, meta)) {
+      return makeResult(
+        'PRK',
+        `${provLabel} (Repubblica Popolare Democratica di Corea — Kim Il-sung · Dic 1987)`,
+        "31 Dicembre 1987 (RPDC / Corea del Nord — Pyongyang): Kim Il-sung mantiene il controllo lungo la DMZ permanente del 1953 (compresi Ongjin e Kaesong) osservando la transizione democratica a Seul alla vigilia del 1988.",
+        'Comintern',
+        'Repubblica Popolare Democratica di Corea (Pyongyang · Pres. Kim Il-sung · Dic 1987)'
+      );
+    }
+    return makeResult(
+      'ROK',
+      `${provLabel} (Corea del Sud — Lotta di Giugno & Elezione Roh Tae-woo 16 Dic · Chun Ancora in Carica Pre-Feb 1988)`,
+      "Giugno / 16 – 31 Dicembre 1987 (Repubblica di Corea — Seul): dopo le oceaniche proteste democratiche di giugno, il referendum d'ottobre approva l'elezione presidenziale diretta (Sesta Repubblica); il 16 dicembre 1987 Roh Tae-woo vince le elezioni su opposizione divisa (Kim Young-sam/Kim Dae-jung), ma al 31 dicembre 1987 Chun Doo-hwan è ancora Presidente in carica fino all'insediamento del 25 febbraio 1988 (bandiera ROK_1984).",
+      'Alleati',
+      'Repubblica di Corea (Pres. Chun Doo-hwan Ancora in Carica · Roh Tae-woo Pres. Eletto 16 Dic 1987)'
+    );
+  }
+
   // STEP 61 (31 Dicembre 1984): Corea del Sud Standardizzazione Taegeukgi (ROK_1984 · 21 Feb 1984 · Quinta Rep. Chun Doo-hwan)
   if (s >= 61) {
     const kid = (meta ? meta.id : fidClean).toUpperCase();

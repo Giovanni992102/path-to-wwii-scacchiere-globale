@@ -41,7 +41,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [-3.00, 53.40],  // Liverpool
     ],
     description: 'La fondamentale linea di rifornimento vitale per la sopravvivenza della Gran Bretagna (armi, petrolio, cibo) e successiva arteria postbellica.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64],
   },
   {
     id: 'mediterranean_suez_lifeline',
@@ -63,7 +63,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [45.00, 12.80],  // Aden (Oceano Indiano)
     ],
     description: 'Il corridoio imperiale britannico più rapido per collegare la madrepatria con l\'India Britannica, il Medio Oriente e l\'Estremo Oriente.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64],
   },
   {
     id: 'cape_route',
@@ -85,7 +85,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [72.85, 18.95],  // Bombay (India)
     ],
     description: 'Rotta strategica oceanica dell\'Atlantico meridionale e dell\'Oceano Indiano lungo il Capo di Buona Speranza.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64],
   },
   {
     id: 'pacific_singapore_tokyo',
@@ -128,7 +128,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       ],
     ],
     description: 'La fondamentale linea di comunicazione aeronavale e mercantile che unisce la costa pacifica statunitense a Pearl Harbor, Guam e alle Filippine attraverso l\'Oceano Pacifico.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64],
   },
 
   // Nuove rotte strategiche per il conflitto bellico (1940-1945)
@@ -358,7 +358,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'mediterranean_suez_lifeline':
-      if (step >= 63) {
+      if (step >= 64) {
+        statusNote = 'MEDITERRANEO 1987 — Atto Unico Europeo (1° Lug) · Golpe Tunisia (`TUN` Ben Ali 7 Nov) · Prima Intifada (`PAL_GAZ` 8–9 Dic) · Siria a Beirut Ovest';
+        isContested = true;
+        color = '#5aa0c2';
+        description = 'Nel Mediterraneo del 1987 entra in vigore l’Atto Unico Europeo nella CEE a 12 (1° lug), Zine El Abidine Ben Ali succede a Bourguiba in Tunisia (7 nov), la Siria rientra a Beirut Ovest (22 feb) mentre Taba resta israeliana e dall’8–9 dicembre esplode la Prima Intifada a Gaza e in Cisgiordania; in Ciad il governo libera il nord nella Guerra delle Toyota.';
+      } else if (step >= 63) {
         statusNote = 'MEDITERRANEO 1986 — Op. El Dorado Canyon (`LBY` 14–15 Apr) · Arbitrato Taba (`EGY`/`ISR` 11 Set) · Libano Fascia Sud · CEE a 12 (`SPA`/`POR`)';
         isContested = true;
         color = '#5aa0c2';
@@ -526,7 +531,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'cape_route':
-      if (step >= 63) {
+      if (step >= 64) {
+        statusNote = 'GOLFO PERSICO & INDIANO 1987 — Operation Earnest Will USA · Karbala-5 & al-Faw (`IQBA` `IRN`) · IPKF Sri Lanka (`CEY`+`IND`) · Cuito Cuanavale (`AOCCU`)';
+        isContested = true;
+        color = '#ad7e64';
+        description = 'Nel Golfo Persico gli USA avviano l’Operation Earnest Will di scorta navale e colpiscono piattaforme iraniane (Nimble Archer ott), mentre dopo Karbala-5 l’Iran mantiene al-Faw e Majnoon (`IQBA`). Nell’Oceano Indiano l’IPKF sbarca in Sri Lanka (`CEY`+`IND`, Jaffna Op. Pawan); in Africa il Ciad espelle la Libia dal BET (sola Aouzou `LBY`), il Marocco completa il 6° Berm, l’Etiopia diviene PDRE (`ETH_1987`), il Lesotho adotta `LSO_1987` e Cuba/FAPLA difendono Cuito Cuanavale.';
+      } else if (step >= 63) {
         statusNote = 'HORMUZ TANKER WAR & AFRICA 1986 — Iran Conquista al-Faw (`IQBA` Val-Fajr 8) · Yemen Sud Aden (`YMD`) · NRA Kampala (`UGA`) · Sentenza CIG Agacher (`MLI`/`HVO`) · `SAF` Emergenza';
         isContested = true;
         color = '#ad7e64';
@@ -683,7 +693,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'transpacific_us_hawaii':
-      if (step >= 63) {
+      if (step >= 64) {
+        statusNote = 'ROTTA PACIFICA 1987 — Taiwan Fine Legge Marziale (`CHI` 15 Lug) · Repubblica delle Figi (`FJI_1970` Ott) · Elezioni Corea Sud (`ROK`) · Op. Magistral (`AFG_1987`)';
+        isContested = true;
+        color = '#3d6c96';
+        description = 'Nel Pacifico e in Asia orientale Taiwan revoca la legge marziale (15 lug, Chiang Ching-kuo), le Figi proclamano la Repubblica uscendo dal Commonwealth (ott · `FJI_1970` invariata), la Corea del Sud elegge Roh Tae-woo (16 dic · Chun Doo-hwan ancora in carica fino feb 1988), l’India eleva Mizoram, Arunachal Pradesh e Goa e in Afghanistan l’Operazione Magistral raggiunge Khost (`AFG_1987`).';
+      } else if (step >= 63) {
         statusNote = 'Rotta Pacifica 1986 — COFA `MHL_1986` & `FSM_1986` · Covenant `US_MNP_1986` (Solo Palau TTPI) · Rivoluzione EDSA (`PHL_1986`) · Vietnam Đổi Mới (`VIE`)';
         isContested = true;
         color = '#3d6c96';

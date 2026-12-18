@@ -935,6 +935,18 @@ const AUTONOMOUS_DISPLAY_ALIASES: Record<string, { sovereign: string; title: str
     sovereign: 'HAI',
     title: 'Repubblica di Haiti — Bicolore Blu-Rosso Ripristinato post-Duvalier (25 Febbraio 1986+)',
   },
+  LSO_1987: {
+    sovereign: 'LSO',
+    title: 'Regno del Lesotho — Fascia Diagonale Blu con Scudo Basotho (20 Gennaio 1987–2006)',
+  },
+  ETH_1987: {
+    sovereign: 'ETH',
+    title: "Repubblica Democratica Popolare d'Etiopia — Stemma PDRE (12 Settembre 1987–1991)",
+  },
+  AFG_1987: {
+    sovereign: 'AFG',
+    title: "Repubblica dell'Afghanistan — Costituzione Loya Jirga (30 Novembre 1987–1992)",
+  },
   NRHOD_1939: {
     sovereign: 'UK',
     title: 'Rhodesia Settentrionale — Protettorato Britannico (1939–1964)',

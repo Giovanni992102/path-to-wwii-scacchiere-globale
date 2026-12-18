@@ -761,6 +761,16 @@ function resUganda1986(): ResolvedTerritory {
   );
 }
 
+function resUganda1987(): ResolvedTerritory {
+  return makeResult(
+    'UGA',
+    "Repubblica dell'Uganda (Sconfitta Holy Spirit Movement Ott–Nov · Guerriglia Acholi · Pres. Museveni 1987)",
+    "Ottobre–Novembre / 31 Dicembre 1987 (Uganda — Yoweri Museveni): tra ottobre e novembre 1987 l'NRA sconfigge definitivamente il movimento millenarista Holy Spirit Movement di Alice Lakwena diretto verso Jinja; nelle regioni settentrionali acholi (Gulu, Kitgum) prosegue tuttavia una guerriglia frammentata da cui emergono i primi nuclei armati di Joseph Kony.",
+    'Neutrale',
+    'Republic of Uganda — Pres. Yoweri Museveni (Sconfitta HSM Ott–Nov · Guerriglia Acholi 1987)'
+  );
+}
+
 function resKiribati1979(): ResolvedTerritory {
   return makeResult(
     'KIR',
@@ -2689,6 +2699,15 @@ export function resolveChinaProvince(
             'Repubblica Popolare Cinese — Fujian (99% RPC · 1% ROC Kinmen / Matsu — 2ª Crisi Stretto 1958)'
           );
         case 'CHN_TAIWAN':
+          if (s >= 64) {
+            return makeResult(
+              'CHI',
+              'Taiwan & Penghu (Fine Legge Marziale 15 Lug 1987 · Pres. Chiang Ching-kuo · ROC)',
+              "15 Luglio / Novembre – 31 Dicembre 1987 (Repubblica di Cina / Taiwan — Taipei): il 15 luglio 1987 il Presidente Chiang Ching-kuo revoca ufficialmente la legge marziale in vigore ininterrottamente dal maggio 1949, avviando la liberalizzazione democratica e autorizzando da novembre le visite familiari nella Cina continentale (piena sovranità su Taiwan, Penghu, Kinmen e Matsu).",
+              'Alleati',
+              'Zhōnghuá Mínguó (ROC — Taipei · Pres. Chiang Ching-kuo · Revoca Legge Marziale 15 Lug 1987)'
+            );
+          }
           if (s >= 48) {
             return makeResult(
               'CHI',
@@ -2859,6 +2878,15 @@ export function resolveChinaProvince(
         case 'CHN_MACAU':
           return makeResult('POR', 'Macau Português (Província Ultramarina)', "31 Dicembre 1958: Provincia d'oltremare portoghese sulla costa del Guangdong.", 'Neutrale', 'República Portuguesa — Macau');
         default:
+          if (s >= 64) {
+            return makeResult(
+              'CCP_CHI',
+              `${histName} (100% RPC — XIII Congresso PCC · Zhao Ziyang Segretario Generale 1987)`,
+              `${histName} · Gennaio / Ottobre–Novembre – 31 Dicembre 1987 (Repubblica Popolare Cinese): dopo le dimissioni di Hu Yaobang a gennaio, al XIII Congresso del PCC (ott–nov 1987) Zhao Ziyang viene confermato Segretario Generale del Partito sotto la guida di Deng Xiaoping (proseguono riforme economiche e apertura · pre-incidenti Lhasa/Spratly 1988).`,
+              'Comintern',
+              `Repubblica Popolare Cinese — Deng Xiaoping & Segr. Gen. PCC Zhao Ziyang (XIII Congresso 1987)`
+            );
+          }
           if (s >= 56) {
             return makeResult(
               'CCP_CHI',
@@ -6940,6 +6968,9 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       'Kenya Colony and Protectorate — Emergenza Mau Mau (Gov. Sir Evelyn Baring · Gen. Sir George Erskine, 1953)'
     );
   }
+  if (s >= 64 && nrm_hb.includes('uganda')) {
+    return resUganda1987();
+  }
   if (s >= 63 && nrm_hb.includes('uganda')) {
     return resUganda1986();
   }
@@ -7069,6 +7100,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
         "30 Settembre – 31 Dicembre 1966 (Repubblica del Botswana): cessa il Protettorato britannico del Bechuanaland e nasce lo Stato sovrano e indipendente del Botswana quale repubblica nel Commonwealth (capitale Gaborone, 1° Presidente Seretse Khama, bandiera `BWA_1966`, membro ONU e OUA).",
         'Neutrale',
         'Republic of Botswana — Presidente Sir Seretse Khama (Gaborone · Indipendenza 30 Set 1966 · ONU/OUA)'
+      );
+    }
+    if (s >= 64 && (nrm_hb.includes('basutoland') || nrm_hb.includes('lesotho'))) {
+      return makeResult(
+        'LSO',
+        'Regno del Lesotho (Nuova Bandiera Diagonale LSO_1987 20 Gen 1987 · Consiglio Militare Lekhanya)',
+        "20 Gennaio – 31 Dicembre 1987 (Regno del Lesotho — Maseru): il 20 gennaio 1987 il Lesotho sostituisce la bandiera mokorotlo del 1966 con il nuovo drappo diagonale bianco-blu-verde caricato dello scudo Basotho (LSO_1987) sotto il Consiglio Militare del Magg. Gen. Justin Lekhanya (Re Moshoeshoe II).",
+        'Neutrale',
+        'Kingdom of Lesotho — Re Moshoeshoe II & Magg. Gen. Justin Lekhanya (Bandiera LSO_1987 · 20 Gen 1987)'
       );
     }
     if (s >= 63 && (nrm_hb.includes('basutoland') || nrm_hb.includes('lesotho'))) {
@@ -7814,6 +7854,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     return makeResult('ITA', 'Africa Orientale Italiana (AOI — Etiopia)', 'Impero proclamato il 9 maggio 1936');
   }
   if (nrm_hb.includes('libya') || nrm_hb.includes('cyrenaica') || nrm_hb.includes('tripolitania')) {
+    if (s >= 64) {
+      return makeResult(
+        'LBY',
+        'Gran Jamahiriya Libica (Sconfitta nel Ciad / Guerra delle Toyota · Raid Maaten al-Sarra 5 Set · Mantiene Solo Aouzou)',
+        "Gennaio–Settembre / 31 Dicembre 1987 (Gran Jamahiriya Araba Libica): sconfitta dalle forze ciadiane e dal supporto francese a Fada, Ouadi Doum e Faya-Largeau, e colpita il 5 settembre dal raid in profondità sulla base di Maaten al-Sarra (Kufra), la Libia (LBY_1977) firma il cessate il fuoco dell'11 settembre mantenendo nel Ciad settentrionale esclusivamente la contesa Striscia di Aouzou.",
+        'Neutrale',
+        'Gran Jamahiriya Araba Libica — Guida Muammar Gheddafi (Post-Guerra delle Toyota · Solo Aouzou 1987)'
+      );
+    }
     if (s >= 63) {
       return makeResult(
         'LBY',
@@ -10530,6 +10579,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
           'Kingdom of Tonga / Puleʻanga Fakatuʻi ʻo Tonga — Re Tāufaʻāhau Tupou IV (Nukuʻalofa · 4 Giu 1970 · TON_1970)'
         );
       }
+      if (s >= 64 && (nid === 'HIST_XX_FIJI' || nrm_hb.includes('fiji') || nrm_hb.includes('figi'))) {
+        return makeResult(
+          'FJI',
+          'Repubblica delle Figi (Proclamata 6–7 Ott 1987 · Fuori Commonwealth 15 Ott · Bandiera FJI_1970 Invariata)',
+          "14 Maggio / 6–15 Ottobre – 31 Dicembre 1987 (Repubblica delle Figi — Suva): dopo i due golpe militari del ten. col. Sitiveni Rabuka (14 mag e 25 set), il 6–7 ottobre le Figi abrogano la Costituzione del 1970 proclamando la Repubblica (decadenza dal Commonwealth riconosciuta il 15 ott; Ratu Sir Penaia Ganilau Presidente dal 5 dic e PM Ratu Sir Kamisese Mara). La bandiera azzurra del 1970 con Union Jack resta invariata (FJI_1970).",
+          'Alleati',
+          'Republic of Fiji — Pres. Ratu Sir Penaia Ganilau · PM Mara (Repubblica 6–7 Ott · Fuori CW 15 Ott 1987 · FJI_1970)'
+        );
+      }
       if (s >= 47 && (nid === 'HIST_XX_FIJI' || nrm_hb.includes('fiji') || nrm_hb.includes('figi'))) {
         return makeResult(
           'FJI',
@@ -10611,6 +10669,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
           "19 Dicembre 1980 – 31 Dicembre 1983 (Anguilla — Regno Unito): staccata formalmente da Saint Kitts e Nevis dal dicembre 1980 (Anguilla Act 1980), l'isola resta un Territorio Dipendente Britannico separato sotto la Corona (anche dopo l'indipendenza di Saint Kitts e Nevis del 19 settembre 1983).",
           'Alleati',
           'British Dependent Territory of Anguilla (The Valley — Sovranità UK · Separata da KNA)'
+        );
+      }
+      if (s >= 64 && (nrm_hb.includes('ceylon') || nrm_hb.includes('sri lanka'))) {
+        return makeResult(
+          'CEY',
+          'Repubblica Socialista Democratica dello Sri Lanka (Accordo 29 Lug & Intervento IPKF India · Jaffna Op. Pawan 1987)',
+          "29 Luglio / Ottobre – 31 Dicembre 1987 (Sri Lanka — Accordo Indo-Srilankese & IPKF): dopo il lancio aereo indiano Poomalai (4 giu), il 29 luglio India e Sri Lanka firmano l'Accordo di Colombo schierando la Indian Peace Keeping Force (IPKF) nelle province Northern ed Eastern. Rotta la tregua dall'LTTE in ottobre, l'IPKF espugna Jaffna (Op. Pawan), mentre nel sud esplode l'insurrezione JVP (co-bandiera IND IPKF).",
+          'Neutrale',
+          'Democratic Socialist Republic of Sri Lanka — Pres. J.R. Jayewardene (IPKF India · Jaffna Dic 1987)'
         );
       }
       if (s >= 60 && (nrm_hb.includes('ceylon') || nrm_hb.includes('sri lanka'))) {
@@ -10975,6 +11042,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     if (ov.o === 'ARG' && s >= 32) {
       return resolveArgentinaStep32(top.name);
     }
+    if (ov.o === 'GTM' && s >= 64) {
+      return makeResult(
+        'GTM',
+        `${top.name || 'República de Guatemala'} (Accordo Regionale Esquipulas II 7 Ago 1987 · Pres. Vinicio Cerezo)`,
+        "7 Agosto – 31 Dicembre 1987 (Guatemala): il 7 agosto 1987 i cinque presidenti centroamericani firmano a Città del Guatemala il piano di pace Esquipulas II promosso da Óscar Arias; tuttavia al 31 dicembre i combattimenti con la guerriglia URNG restano attivi sul terreno (Pres. Vinicio Cerezo).",
+        'Alleati',
+        'República de Guatemala — Presidente Vinicio Cerezo (Esquipulas II 7 Ago 1987 · URNG Attiva)'
+      );
+    }
     if (ov.o === 'GTM' && s >= 63) {
       return makeResult(
         'GTM',
@@ -11054,6 +11130,24 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
         '1957–1963: Repubblica di Haiti sotto la presidenza di François Duvalier (eletto nel settembre 1957).',
         'Neutrale',
         'République d\'Haïti — Président François Duvalier (Port-au-Prince)'
+      );
+    }
+    if (ov.o === 'NIC' && s >= 64) {
+      return makeResult(
+        'NIC',
+        'Repubblica del Nicaragua (Accordo Esquipulas II 7 Ago 1987 · Conflitto Contras Ancora Attivo · FSLN)',
+        "7 Agosto – 31 Dicembre 1987 (Nicaragua — Managua): Daniel Ortega firma il piano regionale Esquipulas II (7 agosto 1987) ma al 31 dicembre proseguono gli scontri armati contro i ribelli Contras nelle regioni settentrionali e nella Mosquitia.",
+        'Comintern',
+        'República de Nicaragua — Presidente Daniel Ortega (Esquipulas II 7 Ago 1987 · FSLN)'
+      );
+    }
+    if (ov.o === 'SLV' && s >= 64) {
+      return makeResult(
+        'SLV',
+        'Repubblica di El Salvador (Accordo Esquipulas II 7 Ago 1987 · Guerra Civile FMLN Ancora Attiva)',
+        "7 Agosto – 31 Dicembre 1987 (El Salvador — San Salvador): nonostante la firma di Esquipulas II (7 agosto 1987), la guerra civile tra il governo di José Napoleón Duarte e la guerriglia del FMLN resta pienamente attiva sul terreno al 31 dicembre 1987.",
+        'Alleati',
+        'República de El Salvador — Presidente José Napoleón Duarte (Esquipulas II 7 Ago 1987 · FMLN)'
       );
     }
     if (ov.o === 'SLV' && s >= 58) {
@@ -12104,6 +12198,37 @@ export function resolveLevantMandateProvince(ft: any, s: number): ResolvedTerrit
   if (s >= 35) {
     const rawTitle = props.HISTORICAL_NAME || props.NAME || props.name || (isLeb ? 'Beirut' : 'Damasco');
     if (isLeb) {
+      if (s >= 64) {
+        const isBeirut = pOrig === 'LBBA' || pNid === 'LBBA' || pName.includes('beirut') || pName.includes('beyrouth');
+        if (isBeirut) {
+          return makeResult(
+            'LEB',
+            'Beirut — Repubblica Libanese (Ritorno Siria a Beirut Ovest 22 Feb · Assassinio Karami 1° Giu 1987)',
+            "22 Febbraio / 1° Giugno – 31 Dicembre 1987 (Beirut — Ritorno Militare Siriano): il 22 febbraio 1987 l'esercito siriano rientra a Beirut Ovest per sedare gli scontri tra Amal, PSP druso e sinistre; il 1° giugno il premier Rashid Karami viene assassinato (Selim Hoss premier ad interim).",
+            'Neutrale',
+            'Repubblica Libanese — Pres. Amine Gemayel · PM ad interim Selim Hoss (Siria a Beirut Ovest · 1987)'
+          );
+        }
+        const isSouthSecurityZone =
+          pOrig === 'LBJA' ||
+          pNid === 'LBJA' ||
+          pOrig === 'LBNA' ||
+          pNid === 'LBNA' ||
+          pName.includes('meridionale') ||
+          pName.includes('liban-sud') ||
+          pName.includes('sidone') ||
+          pName.includes('tiro') ||
+          pName.includes('nabatieh');
+        if (isSouthSecurityZone) {
+          return makeResult(
+            'LEB',
+            `${rawTitle} — Sovranità Libanese & Fascia di Sicurezza Sud IDF / SLA (Jezzine · Dic 1987)`,
+            `31 Dicembre 1987 (${rawTitle} — Libano Meridionale): Israele e l'Esercito del Libano del Sud (SLA) mantengono l'occupazione militare della stretta Fascia di Sicurezza di frontiera e dell'enclave di Jezzine mentre i centri costieri restano sotto sovranità libanese (UNIFIL).`,
+            'Neutrale',
+            `Repubblica Libanese (Fascia di Sicurezza IDF/SLA & Jezzine · Dic 1987 · ${rawTitle})`
+          );
+        }
+      }
       if (s >= 62) {
         const isBeirut = pOrig === 'LBBA' || pNid === 'LBBA' || pName.includes('beirut') || pName.includes('beyrouth');
         if (isBeirut) {
@@ -13161,6 +13286,15 @@ export function resolvePalestineMandateProvince(ft: any, s: number): ResolvedTer
   // STEP >= 44 (31 Dicembre 1967): Guerra dei Sei Giorni (5–10 Giu 1967) — Gaza, Cisgiordania, Gerusalemme Est & Golan sotto Israele
   if (s >= 44) {
     if (pNid === 'PAL_GAZ' || pOrig === 'PSGZA' || pOrig === 'PSGZZ' || pName.includes('gaza') || pName.includes('rafah') || pName.includes('khan')) {
+      if (s >= 64) {
+        return makeResult(
+          'ISR',
+          'Striscia di Gaza — Scoppio della Prima Intifada (Jabalia 8–9 Dic 1987 · Controllo Militare ISR)',
+          "8–9 – 31 Dicembre 1987 (Striscia di Gaza — Prima Intifada): dopo un incidente mortale l'8 dicembre al valico di Erez e gli scontri del 9 dicembre nel campo profughi di Jabalia, divampa l'insurrezione popolare di massa (Prima Intifada) e nasce Hamas; nessuna variazione territoriale, Israele (ISR) mantiene il controllo militare diretto (pre-dichiarazione OLP nov 1988).",
+          'Alleati',
+          'Striscia di Gaza — Occupazione Militare Israeliana (Prima Intifada dal 8–9 Dic 1987)'
+        );
+      }
       return makeResult(
         'ISR',
         'Striscia di Gaza (Occupazione Militare Israeliana — Guerra dei Sei Giorni · 6–7 Giu 1967)',
@@ -13170,6 +13304,15 @@ export function resolvePalestineMandateProvince(ft: any, s: number): ResolvedTer
       );
     }
     if (pNid === 'PAL_JRS' || pOrig === 'ILJM' || pName.includes('jerusalem') || pName.includes('gerusalemme') || pName.includes('al-quds')) {
+      if (s >= 64) {
+        return makeResult(
+          'ISR',
+          'Gerusalemme Unificata (Estesa a Gerusalemme Est — Prima Intifada Dic 1987 · ISR)',
+          "8–31 Dicembre 1987 (Gerusalemme — Prima Intifada): l'insurrezione palestinese esplosa a Gaza e Cisgiordania si estende a Gerusalemme Est con scioperi e scontri diffusi; Israele (PM Yitzhak Shamir) mantiene pieno controllo amministrativo e militare.",
+          'Alleati',
+          'Medinat Yisrael — Gerusalemme (PM Yitzhak Shamir · Prima Intifada Dic 1987)'
+        );
+      }
       if (s >= 57) {
         return makeResult(
           'ISR',
@@ -13188,6 +13331,15 @@ export function resolvePalestineMandateProvince(ft: any, s: number): ResolvedTer
       );
     }
     if (pNid === 'PAL_SAM' || pOrig === 'PSWBK' || pName.includes('samaria') || pName.includes('judea') || pName.includes('giudea') || pName.includes('nablus') || pName.includes('hebron') || pName.includes('west bank')) {
+      if (s >= 64) {
+        return makeResult(
+          'ISR',
+          'Cisgiordania / West Bank — Scoppio della Prima Intifada (Dic 1987 · Controllo Militare ISR)',
+          "9–31 Dicembre 1987 (Cisgiordania / West Bank — Prima Intifada): propagatasi da Gaza e Balata (Nablus) su tutta la Cisgiordania con scioperi generali, scontri diffusi e repressione militare, la Prima Intifada non altera la sovranità sul terreno: Israele (ISR) mantiene il controllo militare diretto (pre-dichiarazione di Algeri 15 nov 1988).",
+          'Alleati',
+          'Cisgiordania / West Bank — Controllo Militare Israeliano (Prima Intifada Dic 1987)'
+        );
+      }
       return makeResult(
         'ISR',
         'Cisgiordania / West Bank (Occupazione Militare Israeliana — Guerra dei Sei Giorni · 7–8 Giu 1967)',
@@ -14675,6 +14827,16 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     const tnMeta = (TUNISIA_PROVINCES_META as any)?.[cleanId];
     const cleanTnTitle = (rawTitle: string) =>
       rawTitle.replace(' (Capitale della Reggenza, Résidence Générale e La Goulette)', ' (Capitale della Repubblica — Tunisi & La Goulette)');
+    if (s >= 64) {
+      const tnName = cleanTnTitle(tnMeta?.historicalName || p.HISTORICAL_NAME || rawName);
+      return makeResult(
+        'TUN',
+        `${tnName} (Repubblica Tunisina · Colpo di Stato Medico Ben Ali 7 Nov 1987)`,
+        `7 Novembre – 31 Dicembre 1987 (${tnMeta?.name || rawName} — Repubblica Tunisina): il 7 novembre 1987 il Primo Ministro Zine El Abidine Ben Ali attua un golpe costituzionale incruento ('Colpo di Stato medico'), deponendo il presidente a vita Habib Bourguiba dichiarato inabile e assumendo la Presidenza della Repubblica.`,
+        'Neutrale',
+        'Repubblica di Tunisia — Presidente Zine El Abidine Ben Ali (dal 7 Nov 1987)'
+      );
+    }
     if (s >= 41) {
       const tnName = cleanTnTitle(tnMeta?.historicalName || p.HISTORICAL_NAME || rawName);
       const tag = s >= 47 ? 'Dic 1970' : s >= 46 ? 'Dic 1969' : '1964–1968';
@@ -14826,6 +14988,36 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         .replace(/della Capitale Reale del Cairo/i, 'del Cairo')
         .replace(/\/\s*Base Navale della Royal Navy/i, '')
         .replace(/\s*\((?:Zona|Comando)\s+Militare\s+Britannic[ao]\s+del\s+Canale\)/i, ' (Sponda Ovest Canale di Suez)');
+    if (s >= 64) {
+      const isMatrouh64 = cleanId === 'EGMT' || (egMeta?.nameLatn || rawName).toLowerCase().includes('matruh');
+      if (isSinaiEast) {
+        const isSouthEast64 = cleanId === 'EGJS_EAST';
+        return makeResult(
+          'EGY',
+          isSouthEast64
+            ? `${egDisplayBase} — Egitto (Arbitrato Taba in Corso · Micro-Enclave Taba Ancora ISR Pre-1989)`
+            : `${egDisplayBase} — Sovranità Egitto (MFO · EGY_1984)`,
+          isSouthEast64
+            ? `${egDisplayBase} · 31 Dicembre 1987 (Sinai Sud-Orientale — Taba): prosegue l'arbitrato internazionale sulla micro-enclave costiera di Taba, che al 31 dicembre 1987 resta ancora occupata de facto da Israele (sarà restituita all'Egitto solo il 15 marzo 1989).`
+            : `${egDisplayBase} · 31 Dicembre 1987 (Sinai Nord-Orientale — Egitto / MFO): territorio sotto piena sovranità egiziana e monitoraggio MFO (bandiera EGY_1984).`,
+          'Alleati',
+          isSouthEast64
+            ? `Repubblica Araba d'Egitto — Arbitrato Taba (Enclave Taba Ancora ISR fino Mar 1989 · EGY_1984)`
+            : `Repubblica Araba d'Egitto — Pres. Hosni Mubarak (MFO · EGY_1984)`
+        );
+      }
+      return makeResult(
+        'EGY',
+        egDisplayBase
+          ? `${egDisplayBase} (Egitto — Pres. Hosni Mubarak · 2° Mandato Ott 1987 · EGY_1984)`
+          : `${egTop.name || rawName} (Egitto · EGY_1984 · Pres. Hosni Mubarak)`,
+        `${egMeta?.nameLatn || rawName} · 31 Dicembre 1987 (Repubblica Araba d'Egitto): rieletto per un secondo mandato nell'ottobre 1987, Hosni Mubarak prosegue l'arbitrato su Taba (ancora ISR fino al mar 1989) mentre l'Egitto torna gradualmente nei vertici arabi (Amman nov 1987 · bandiera EGY_1984).`,
+        'Alleati',
+        isMatrouh64
+          ? `Repubblica Araba d'Egitto — Matrouh (Pres. Hosni Mubarak · EGY_1984)`
+          : `Repubblica Araba d'Egitto — Pres. Hosni Mubarak (Dic 1987 · EGY_1984)`
+      );
+    }
     if (s >= 63) {
       const isMatrouh = cleanId === 'EGMT' || (egMeta?.nameLatn || rawName).toLowerCase().includes('matruh');
       if (isSinaiEast) {
@@ -21679,6 +21871,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'GTM':
     case '320':
     case 'XGT':
+      if (s >= 64) {
+        return makeResult(
+          'GTM',
+          `${getTop('GTM').name || 'República de Guatemala'} (Accordo Esquipulas II 7 Ago 1987 · Pres. Vinicio Cerezo)`,
+          "7 Agosto – 31 Dicembre 1987 (Guatemala): firmato a Città del Guatemala il piano di pace Esquipulas II (7 agosto 1987) promosso da Óscar Arias, pur restando attiva la guerriglia URNG sul terreno al 31 dicembre (Pres. Vinicio Cerezo).",
+          'Alleati',
+          'República de Guatemala — Pres. Vinicio Cerezo (Esquipulas II 7 Ago 1987 · URNG Attiva)'
+        );
+      }
       if (s >= 63) {
         return makeResult(
           'GTM',
@@ -21721,6 +21922,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'SLV':
     case '222':
     case 'XSV':
+      if (s >= 64) {
+        return makeResult(
+          'SLV',
+          'Repubblica di El Salvador (Accordo Esquipulas II 7 Ago 1987 · Guerra Civile FMLN Ancora Attiva)',
+          "7 Agosto – 31 Dicembre 1987 (El Salvador): nonostante la firma del piano di pace centroamericano Esquipulas II (7 agosto 1987), la guerra civile tra il governo di José Napoleón Duarte e la guerriglia del FMLN resta pienamente attiva sul terreno.",
+          'Alleati',
+          'República de El Salvador — Pres. José Napoleón Duarte (Esquipulas II 7 Ago 1987 · FMLN)'
+        );
+      }
       if (s >= 57) {
         return makeResult(
           'SLV',
@@ -21787,6 +21997,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'NIC':
     case '558':
     case 'XNI':
+      if (s >= 64) {
+        return makeResult(
+          'NIC',
+          'Repubblica del Nicaragua — Accordo Esquipulas II (7 Ago 1987) & Conflitto Contras Ancora Attivo (FSLN)',
+          "7 Agosto – 31 Dicembre 1987 (Nicaragua — Managua): Daniel Ortega sottoscrive Esquipulas II (7 agosto 1987) avviando primi contatti politici, ma al 31 dicembre proseguono i combattimenti con i ribelli Contras nella Mosquitia e al confine con l'Honduras.",
+          'Comintern',
+          'República de Nicaragua — Pres. Daniel Ortega (Esquipulas II 7 Ago 1987 · FSLN)'
+        );
+      }
       if (s >= 59) {
         return makeResult(
           'NIC',
@@ -22821,6 +23040,36 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'IRQ':
     case '368':
     case 'XIQ':
+    if (s >= 64) {
+        const irqIdUpper64 = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
+        const isBasra64 = irqIdUpper64 === 'IQBA' || nrm.includes('basra');
+        const isSulaymaniyah64 = irqIdUpper64 === 'IQSU' || nrm.includes('sulaymaniyah');
+        if (isBasra64) {
+          return makeResult(
+            'IRQ',
+            'Al-Basrah / Bassora — Operazione Karbala-5 (Gen–Feb 1987) · Al-Faw & Majnoon Ancora all’Iran',
+            "Gennaio–Febbraio / 31 Dicembre 1987 (Al-Basrah / Bassora): nella sanguinosa Operazione Karbala-5 (gen–feb 1987) l'Iran avanza ad est di Bassora (Lago dei Pesci/Shalamcheh) senza espugnare la città. Al 31 dicembre 1987 l'Iran conserva saldamente la penisola di al-Faw e le Isole Majnoon (co-bandiera IRN su IQBA · riconquista irachena solo apr–giu 1988).",
+            'Neutrale',
+            "Al-Jumhūriyyah al-'Irāqiyyah — Al-Basrah (Karbala-5 · Al-Faw & Majnoon Ancora IRN Dic 1987)"
+          );
+        }
+        if (isSulaymaniyah64) {
+          return makeResult(
+            'IRQ',
+            'Sulaymaniyah — Fronte Settentrionale Kurdistan (Controinsurrezione 1987 · Pre-Halabja Mar 1988)',
+            "Primavera–Estate / 31 Dicembre 1987 (Sulaymaniyah): reparti iraniani e peshmerga curdi conquistano alture di confine nel settore montano mentre l'Iraq intensifica la campagna contro-insurrezionale e bombarda con armi chimiche Sardasht in Iran il 28 giugno 1987 (nessun attacco ad Halabja fino al 16 marzo 1988).",
+            'Neutrale',
+            "Repubblica dell'Iraq — Sulaymaniyah (Fronte Curdo-Iraniano 1987 · Pre-Halabja 1988)"
+          );
+        }
+        return makeResult(
+          'IRQ',
+          `Al-Jumhūriyyah al-‘Irāqiyyah (${rawName || "Repubblica dell'Iraq"} — Difesa Karbala-5 · Accetta Ris. 598 · Earnest Will 1987)`,
+          "Luglio – 31 Dicembre 1987 (Repubblica dell'Iraq — Pres. Saddam Hussein): respinto l'assalto su Bassora (Karbala-5) pur perdurando l'occupazione iraniana di al-Faw e Majnoon, Baghdad bombarda Sardasht (28 giu), accetta la Risoluzione ONU 598 (20 lug) e beneficia della scorta USA Operation Earnest Will nel Golfo (pre-cessate il fuoco ago 1988).",
+          'Neutrale',
+          "Al-Jumhūriyyah al-'Irāqiyyah — Pres. Saddam Hussein (Baghdad · Ris. 598 & Difesa Bassora 1987)"
+        );
+      }
     if (s >= 63) {
         const irqIdUpper63 = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
         const isBasra63 = irqIdUpper63 === 'IQBA' || nrm.includes('basra');
@@ -24838,6 +25087,9 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             'Kingdom of Swaziland — Re Sobhuza II & PM Makhosini Dlamini (Mbabane · 6 Set 1968 · SWZ_1968)'
           );
         }
+        if (s >= 64 && nrm.includes('uganda')) {
+          return resUganda1987();
+        }
         if (s >= 63 && nrm.includes('uganda')) {
           return resUganda1986();
         }
@@ -26751,6 +27003,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             'Kingdom of Tonga — Re Tāufaʻāhau Tupou IV (Nukuʻalofa · 4 Giu 1970)'
           );
         }
+        if (s >= 64 && (nid === 'HIST_XX_FIJI' || cntr === 'FJ' || cntr === 'FJI' || nrm.includes('fiji') || nrm.includes('figi'))) {
+          return makeResult(
+            'FJI',
+            'Repubblica delle Figi (6–7 Ott 1987 · Fuori Commonwealth 15 Ott · FJI_1970 Invariata)',
+            "14 Maggio / 6–15 Ottobre – 31 Dicembre 1987 (Repubblica delle Figi — Suva): dopo i golpe militari di Sitiveni Rabuka (14 mag e 25 set), il 6–7 ott le Figi proclamano la Repubblica uscendo dal Commonwealth il 15 ott (Pres. Ratu Sir Penaia Ganilau dal 5 dic, PM Mara); resta invariata la bandiera FJI_1970.",
+            'Alleati',
+            'Republic of Fiji — Pres. Ganilau · PM Mara (Repubblica 6–7 Ott · Fuori CW 15 Ott 1987)'
+          );
+        }
         if (s >= 47 && (nid === 'HIST_XX_FIJI' || cntr === 'FJ' || cntr === 'FJI' || nrm.includes('fiji') || nrm.includes('figi'))) {
           return makeResult(
             'FJI',
@@ -26830,6 +27091,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             'Il 4 gennaio 1948 la Birmania proclama la piena indipendenza dal Regno Unito come Repubblica sovrana al di fuori del Commonwealth sotto il Presidente Sao Shwe Thaik e il Primo Ministro U Nu; dalla primavera 1948 il governo affronta l\'insurrezione armata del Partito Comunista della Birmania (CPB) nelle province centrali e meridionali.',
             'Neutrale',
             'Union of Burma · Pyidaungzu Myanma Naingngandaw (Pres. Sao Shwe Thaik · PM U Nu)'
+          );
+        }
+        if (s >= 64 && (cntr === 'LK' || cntr === 'LKA' || nrm.includes('ceylon') || nrm.includes('sri lanka'))) {
+          return makeResult(
+            'CEY',
+            'Repubblica Socialista Democratica dello Sri Lanka (Accordo 29 Lug & IPKF India · Jaffna Op. Pawan 1987)',
+            "29 Luglio / Ottobre – 31 Dicembre 1987 (Sri Lanka — Accordo Indo-Srilankese & IPKF): firmato l'accordo del 29 luglio con Nuova Delhi, l'India schiera la forza IPKF nel Nord ed Est conquistando Jaffna (Op. Pawan, ott–nov) contro l'LTTE mentre il JVP insorge a sud (co-bandiera IND IPKF).",
+            'Neutrale',
+            'Democratic Socialist Republic of Sri Lanka — Pres. J.R. Jayewardene (IPKF India · Dic 1987)'
           );
         }
         if (s >= 60 && (cntr === 'LK' || cntr === 'LKA' || nrm.includes('ceylon') || nrm.includes('sri lanka'))) {

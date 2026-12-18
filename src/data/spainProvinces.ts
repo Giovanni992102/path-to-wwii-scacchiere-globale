@@ -479,6 +479,15 @@ export function resolveSpanishAfricanTerritory(
   }
 
   if (zone === 'ES_SAHARA_BIR_LEHLOU') {
+    if (s >= 64) {
+      return makeResult(
+        'RASD',
+        'Bir Lehlou / Zona Libera a Est del 6° Berm — RASD (Completamento 6° Muro Feb–Apr 1987)',
+        "Febbraio–Aprile / 31 Dicembre 1987 (Bir Lehlou — Repubblica Araba Sahrawi Democratica / Fronte Polisario): con il completamento del sesto e ultimo tratto del Muro Marocchino fino a Guerguerat / Bir Gandouz sul confine mauritano, la RASD resta tagliata fuori dall'Atlantico e opera nella Zona Libera desertica orientale (Bir Lehlou, Tifariti · bandiera RASD_1976).",
+        'Neutrale',
+        'República Árabe Saharaui Democrática — Zona Libera a Est del 6° Berm (Bir Lehlou · Dic 1987)'
+      );
+    }
     if (s >= 63) {
       return makeResult(
         'RASD',
@@ -528,6 +537,15 @@ export function resolveSpanishAfricanTerritory(
   }
 
   if (zone === 'ES_RIO_DE_ORO_NORTH') {
+    if (s >= 64) {
+      return makeResult(
+        'MAR',
+        'Sahara Occidentale — Boujdour, Aousserd & 6° Muro Marocchino (Berm Finale Guerguerat · Feb–Apr 1987)',
+        "Febbraio–Aprile / 31 Dicembre 1987 (Río de Oro — 6° Berm Marocchino): il Marocco completa il sesto e ultimo segmento del Muro Marocchino spingendo la linea fortificata verso la costa atlantica a sud di Dakhla fino a Guerguerat / Bir Gandouz al confine mauritano, recidendo l'accesso atlantico del Fronte Polisario / RASD.",
+        'Neutrale',
+        'Regno del Marocco — 6° Muro Marocchino / Berm Finale (Guerguerat · Apr–Dic 1987)'
+      );
+    }
     if (s >= 63) {
       return makeResult(
         'MAR',
@@ -595,6 +613,15 @@ export function resolveSpanishAfricanTerritory(
   }
 
   if (zone === 'ES_SAHARA_NORTE') {
+    if (s >= 64) {
+      return makeResult(
+        'MAR',
+        'Sahara Occidentale Settentrionale — El Aaiún, Smara & Sistema Completo 6 Muri Berm (1987 · Marocco)',
+        "31 Dicembre 1987 (Saguia el-Hamra — Sistema Completo del Berm): con la saldatura del 6° e ultimo segmento a sud fino a Guerguerat (feb–apr 1987), il Marocco consolida l'intero sistema difensivo da Zag e Mahbes fino alla frontiera mauritana isolando la RASD nella Zona Libera orientale.",
+        'Neutrale',
+        'Regno del Marocco — Saguia el-Hamra & Sistema Berm Completo (Dic 1987)'
+      );
+    }
     if (s >= 63) {
       return makeResult(
         'MAR',
@@ -727,6 +754,15 @@ export function resolveSpanishAfricanTerritory(
   }
 
   // zone === 'ES_RIO_DE_ORO'
+  if (s >= 64) {
+    return makeResult(
+      'MAR',
+      'Sahara Occidentale Meridionale — Dakhla, Aousserd & 6° Berm Guerguerat (Feb–Apr 1987 · Marocco)',
+      "Febbraio–Aprile / 31 Dicembre 1987 (Oued Ed-Dahab / Dakhla & Aousserd — 6° Muro Berm): completato tra febbraio e aprile 1987 il sesto tratto del Muro Marocchino fino a Guerguerat / Bir Gandouz sul confine con la Mauritania, il Marocco controlla tutta la costa fino a Capo Blanco isolando definitivamente il Fronte Polisario / RASD nella Zona Libera orientale.",
+      'Neutrale',
+      'Regno del Marocco — Oued Ed-Dahab / Dakhla & Aousserd (6° Berm Guerguerat · Dic 1987)'
+    );
+  }
   if (s >= 63) {
     return makeResult(
       'MAR',
@@ -3784,6 +3820,16 @@ export function resolveSpainProvince(
   }
 
   const owner = meta.getOwner(s);
+  if (step >= 64) {
+    const provLabel = meta.modernName || meta.name;
+    return makeResult(
+      'SPA',
+      `${provLabel} — Regno di Spagna (CEE 12 · Atto Unico Europeo in Vigore 1° Lug 1987)`,
+      `1° Luglio – 31 Dicembre 1987 (Spagna — ${provLabel}): entra ufficialmente in vigore l'Atto Unico Europeo tra i 12 Paesi membri della CEE verso il Mercato Unico del 1992, mentre Madrid partecipa alla NATO fuori dal comando militare integrato (PM Felipe González).`,
+      'Alleati',
+      `Reino de España — CEE 12 / Atto Unico Europeo (1° Lug 1987) · PM Felipe González (${provLabel})`
+    );
+  }
   if (step >= 63) {
     const provLabel = meta.modernName || meta.name;
     return makeResult(

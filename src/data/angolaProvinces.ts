@@ -197,6 +197,30 @@ export function resolveAngolaProvince(ft: any, s: number): ResolvedTerritory {
     adminEntity: adminTitle,
   });
 
+  if (s >= 64) {
+    const isCuitoSector = rawId === 'AOCCU';
+    const isCunene = rawId === 'AOCNN';
+    const isUnitaBush = rawId === 'AOCCU' || rawId === 'AOMOX' || rawId === 'AOBIE';
+    return makeRes(
+      'AGO',
+      `${label} — Repubblica Popolare d'Angola (${
+        isCuitoSector
+          ? 'Battaglia Lomba & Assedio di Cuito Cuanavale (Set–Dic 1987 · FAPLA + Cuba vs UNITA + SADF)'
+          : isCunene
+            ? 'Frontiera Sud Cunene — Operazioni SADF & Rinforzo Cubano (Dic 1987)'
+            : isUnitaBush
+              ? 'Capoluoghi MPLA / Guerriglia UNITA (Dic 1987)'
+              : 'MPLA Pres. José Eduardo dos Santos (Dic 1987)'
+      })`,
+      isCuitoSector
+        ? "Settembre–Dicembre 1987 (Cuando Cubango — Lomba & Assedio di Cuito Cuanavale): dopo il fallimento dell'offensiva FAPLA contro Mavinga sul fiume Lomba (set–ott), le forze congiunte di UNITA e SADF sudafricana contrattaccano stringendo d'assedio il nodo aeroportuale e logistico di Cuito Cuanavale, difeso da unità angolane e da un massiccio contingente militare di Cuba affluito da novembre (pre-Accordi di New York dic 1988)."
+        : `31 Dicembre 1987 (Repubblica Popolare d'Angola — ${modName}): il governo MPLA di José Eduardo dos Santos con il rafforzamento militare cubano resiste nel Cuando Cubango all'assedio di Cuito Cuanavale mosso da UNITA e SADF (Accordi di New York ancora lontani fino al dic 1988).`,
+      'Comintern',
+      `República Popular de Angola (MPLA + Cuba · ${isCuitoSector ? 'Assedio di Cuito Cuanavale Dic 1987' : label})`,
+      'AGO_1975'
+    );
+  }
+
   if (s >= 62) {
     const isLombaSector = rawId === 'AOCCU';
     const isCunene = rawId === 'AOCNN';

@@ -9237,6 +9237,38 @@ export function resolveSovietProvince(
 
   if (!meta) return null;
 
+  if (step >= 64) {
+    const pid = meta.id;
+    const rep = (meta.republic || '').toUpperCase();
+    const isMoscow = pid === 'SOV_ADM1_RUS_42_Moscow' || pid.includes('Moscow_Oblast');
+    const isCaucasusPreKarabakh = rep === 'ARMENIA' || rep === 'AZERBAIJAN';
+    if (isMoscow) {
+      return makeResult(
+        meta.getOwner(step),
+        `${meta.getHistoricalName(step)} — Volo Mathias Rust (28 Mag), Estromissione El’cin (Nov) & Trattato INF (8 Dic 1987)`,
+        `${meta.getNote(step)} — [DIC 1987 · MOSCA]: il 28 maggio 1987 il giovane tedesco occidentale Mathias Rust atterra sulla Piazza Rossa portando alla rimozione del Ministro Sokolov e vertici militari; a novembre Boris El’cin viene estromesso dalla guida del PCUS di Mosca mentre l’8 dicembre Gorbačëv firma il Trattato INF a Washington (in vigore solo dal 1° giu 1988).]`,
+        meta.getFaction(step),
+        `${meta.getAdminTitle(step)} · Mosca 1987 (Rust 28 Mag · El’cin Nov · Trattato INF 8 Dic)`
+      );
+    }
+    if (isCaucasusPreKarabakh) {
+      return makeResult(
+        meta.getOwner(step),
+        `${meta.getHistoricalName(step)} — Transcaucasia Sovietica (Dic 1987 · Pre-Crisi Nagorno-Karabakh Feb 1988)`,
+        `${meta.getNote(step)} — [DIC 1987 · CAUCASO]: al 31 dicembre 1987 nella RSS Armena e nella RSS Azera non è ancora scoppiato alcun conflitto aperto né i pogrom di Sumgait (la crisi del Nagorno-Karabakh esploderà soltanto nel febbraio 1988).]`,
+        meta.getFaction(step),
+        `${meta.getAdminTitle(step)} · RSS ${rep === 'ARMENIA' ? 'Armena' : 'Azera'} (Dic 1987 · Pre-Feb 1988)`
+      );
+    }
+    return makeResult(
+      meta.getOwner(step),
+      meta.getHistoricalName(step),
+      `${meta.getNote(step)} — [DIC 1987: Michail Gorbačëv prosegue Glasnost’ e Perestrojka dopo il volo di Mathias Rust (28 Mag) e la rimozione di El’cin a Mosca (Nov) · Firma Trattato INF USA–URSS a Washington (8 Dic · in vigore 1° Giu 1988) · Operazione Magistral verso Khost in Afghanistan (~100k+ soldati URSS ancora schierati pre-ritiro 1988)]`,
+      meta.getFaction(step),
+      `${meta.getAdminTitle(step)} · Segretario Gen. PCUS Michail Gorbačëv (Trattato INF 8 Dic 1987)`
+    );
+  }
+
   if (step >= 63) {
     const pid = meta.id;
     const isChernobyl =

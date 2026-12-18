@@ -615,12 +615,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 63,
-        toStep: 99,
+        toStep: 63,
         status: 'active',
         statusLabel: 'Attiva · 159 Stati (Sentenza CIG Agacher 22 Dic · COFA Pacifico Pre-1990 · Seggio CGDK)',
         phaseTitle: 'Sentenza CIG Mali–Burkina Faso (22 Dic 1986) · 159 Membri Stabili (MHL/FSM Non Ancora ONU fino 1991)',
         summary:
           'Nel 1986 il numero degli Stati membri ONU resta fermo a 159: sebbene Isole Marshall (`MHL`) e Micronesia (`FSM`) attivino i Trattati COFA con gli USA in ott–nov, lo scioglimento formale del mandato fiduciario TTPI da parte del Consiglio di Sicurezza avverrà solo nel dic 1990 (ammissione ONU nel set 1991; il TTPI residuo resta applicabile a Palau). Il 22 dicembre 1986 la Corte Internazionale di Giustizia dell’Aia ripartisce definitivamente la Striscia di Agacher fra Mali e Burkina Faso.',
+      },
+      {
+        fromStep: 64,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 159 Stati (Ris. CdS 598 Golfo Persico · Prima Intifada · Esquipulas II)',
+        phaseTitle: '159 Membri Stabili (1987) · Risoluzione CdS 598 (20 Lug) · Scoppio Prima Intifada (Dic)',
+        summary:
+          'Nel 1987 il numero degli Stati membri ONU resta fermo a 159 (nessun nuovo Stato indipendente né nuova ammissione). Il 20 luglio il Consiglio di Sicurezza approva all’unanimità la Risoluzione 598 per un cessate il fuoco nella Guerra Iran–Iraq (accettata da Baghdad, respinta da Teheran); il 7 agosto cinque presidenti centroamericani firmano Esquipulas II e in dicembre il CdS condanna la repressione durante la Prima Intifada nei territori occupati (`PAL_GAZ`/`PAL_SAM`).',
       },
     ],
     milestones: [
@@ -653,6 +662,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 61, dateLabel: '11 Mag, 17 Ago & 21 Set 1984', title: 'Ammissione +Brunei (`BRN` · 159) · Ris. CdS 550 (TRNC) & 554 (Sudafrica)', detail: 'Il Brunei entra come 159° Stato ONU il 21 settembre; il CdS ribadisce la nullità della TRNC (Ris. 550) e condanna la Costituzione tricamerale sudafricana (Ris. 554).' },
       { step: 62, dateLabel: 'Lug–Ott 1985', title: '159 Membri Stabili · Ris. CdS 569 (Sudafrica) & 573 (Tunisia) · 40° ONU', detail: 'Nessun nuovo ingresso nel 1985; il CdS condanna la repressione dell’apartheid e il raid a Tunisi (1° ott) mentre USA e URSS si incontrano a Ginevra.' },
       { step: 63, dateLabel: 'Ott–22 Dic 1986', title: 'Sentenza CIG Striscia di Agacher (22 Dic) & COFA Pacifico Pre-1990', detail: 'La CIG ripartisce definitivamente Agacher tra Mali e Burkina Faso; `MHL` e `FSM` restano fuori dall’ONU fino al 1991 (TTPI formale sciolto nel 1990).' },
+      { step: 64, dateLabel: '20 Lug & Dic 1987', title: 'Ris. CdS 598 (Iran–Iraq) · 159 Membri Stabili · Prima Intifada', detail: 'Il CdS chiede il cessate il fuoco nel Golfo (Ris. 598); 159 membri ONU invariati; in dicembre esplode la Prima Intifada a Gaza e in Cisgiordania.' },
     ],
     members: [
       { code: 'USA', role: 'P5 · Veto', joinStep: 10 },
@@ -1028,12 +1038,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 63,
-        toStep: 99,
+        toStep: 63,
         status: 'active',
         statusLabel: 'Attiva · CEE a 12 Membri (+Spagna & +Portogallo 1° Gen 1986 · Firma Atto Unico Europeo 17–28 Feb)',
         phaseTitle: 'Terzo Allargamento CEE: Spagna & Portogallo (1° Gen 1986 · 12 Membri) & Firma Atto Unico Europeo',
         summary:
           'Il 1° gennaio 1986 `SPA` e `POR` aderiscono ufficialmente a CEE, CECA ed Euratom portando la Comunità da 10 a 12 Stati membri (`BEL`, `FRA`, `BRD`, `ITA`, `LUX`, `HOL`, `UK`, `IRE`, `DEN`, `GRE`, `SPA`, `POR`; nessuna nuova adesione altrove nel 1986). Il 17 e 28 febbraio 1986 i Dodici firmano l’Atto Unico Europeo (Mercato Unico al 1992 · in vigore dal 1° luglio 1987); la Groenlandia resta PTOM `DEN` e Aruba ottiene lo Status Aparte nel Regno `HOL`.',
+      },
+      {
+        fromStep: 64,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · CEE a 12 Membri · Atto Unico Europeo in Vigore (1° Lug 1987)',
+        phaseTitle: 'Entrata in Vigore dell’Atto Unico Europeo (1° Luglio 1987 · 12 Membri · Mercato Unico 1992)',
+        summary:
+          'Il 1° luglio 1987 entra ufficialmente in vigore l’Atto Unico Europeo tra i 12 Stati membri della CEE (`BEL`, `FRA`, `BRD`, `ITA`, `LUX`, `HOL`, `UK`, `IRE`, `DEN`, `GRE`, `SPA`, `POR`), istituendo la prima riforma organica dei Trattati di Roma verso il Mercato Unico entro il 31 dicembre 1992 e rafforzando il voto a maggioranza qualificata e il Parlamento Europeo.',
       },
     ],
     milestones: [
@@ -1055,6 +1074,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 61, dateLabel: '13 Mar – 31 Dic 1984', title: 'Firma Trattato Groenlandia (Effettivo 1° Feb 1985) · CEE a 10', detail: 'Firmato a Bruxelles il recesso della Groenlandia per il 1° febbraio 1985; al 31 dicembre 1984 la CEE resta a 10 membri.' },
       { step: 62, dateLabel: '1° Feb, 12 & 14 Giu 1985', title: 'Uscita Groenlandia · Trattato Iberia (Eff. 1986) & Accordo di Schengen', detail: 'La Groenlandia lascia la CEE il 1° feb (resta PTOM `DEN`); Spagna e Portogallo firmano l’adesione il 12 giu (effettiva 1° gen 1986 · ancora 10 membri) e 5 Paesi siglano Schengen (14 giu).' },
       { step: 63, dateLabel: '1° Gen & 17–28 Feb 1986', title: 'Terzo Allargamento: Ingresso `SPA` e `POR` (12 Membri) & Atto Unico Europeo', detail: 'Spagna e Portogallo entrano ufficialmente nelle Comunità Europee (12 membri sotto Commissione Delors); firmato l’Atto Unico Europeo (in vigore 1° lug 1987).' },
+      { step: 64, dateLabel: '1° Lug 1987', title: 'Entrata in Vigore dell’Atto Unico Europeo (12 Membri)', detail: 'Entra in vigore tra tutti i 12 Paesi della CEE l’Atto Unico Europeo per completare il Mercato Unico entro il 31 dicembre 1992.' },
     ],
     members: [
       { code: 'FRA', role: 'Fondatore', joinStep: 25 },
@@ -1575,12 +1595,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 63,
-        toStep: 99,
+        toStep: 63,
         status: 'active',
         statusLabel: 'Attiva · 16 Membri (Referendum NATO Spagna 12 Mar · El Dorado Canyon 14–15 Apr · Vertice Reykjavík Ott)',
         phaseTitle: 'Referendum NATO in Spagna (12 Mar 1986 · Sì 52,5%), Raid USA in Libia & Vertice di Reykjavík (11–12 Ott)',
         summary:
           'Con l’Alleanza a 16 membri, il 12 marzo 1986 il referendum voluto da Felipe González conferma al 52,5% la permanenza della Spagna nella NATO al di fuori del comando militare integrato. Il 14–15 aprile gli USA eseguono l’Operazione El Dorado Canyon su Tripoli e Benghazi (basi UK e rotta atlantica per il rifiuto di sorvolo di Francia e Spagna), mentre l’11–12 ottobre Reagan e Gorbačëv si incontrano a Reykjavík senza raggiungere l’intesa a causa dell’SDI.',
+      },
+      {
+        fromStep: 64,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 16 Membri (Firma Trattato INF 8 Dic · Scorta USA Earnest Will nel Golfo Persico)',
+        phaseTitle: 'Firma del Trattato INF a Washington (8 Dic 1987) & Operazione Earnest Will nel Golfo Persico',
+        summary:
+          'Con l’Alleanza a 16 membri, l’8 dicembre 1987 Reagan e Gorbačëv firmano a Washington il Trattato INF per eliminare i missili terrestri USA (Pershing II / Cruise) e URSS (SS-20) con gittata 500–5.500 km (entrata in vigore solo il 1° giugno 1988). Nel Golfo Persico gli USA e alleati conducono dal luglio 1987 l’Operazione Earnest Will di scorta alle petroliere kuwaitiane e l’Operazione Nimble Archer (ott).',
       },
     ],
     milestones: [
@@ -1598,6 +1627,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 60, dateLabel: 'Nov–Dic 1983', title: '`Able Archer 83` & Schieramento Pershing II / Cruise in Europa', detail: 'Inizio installazione Euromissili INF in RFT (`BRD`), Regno Unito (`UK`) e Italia (`ITA`); massima allerta nucleare autunnale.' },
       { step: 62, dateLabel: 'Feb, Ott & 19–21 Nov 1985', title: 'Vertice Ginevra USA–URSS, Sigonella, Accordo Anglo-Irlandese & Rottura ANZUS', detail: 'Primo vertice Reagan–Gorbačëv a Ginevra (nov); crisi di Sigonella in Sicilia (ott); Accordo di Hillsborough (15 nov) e congelamento ANZUS per il divieto nucleare di Wellington (feb).' },
       { step: 63, dateLabel: '12 Mar, 14–15 Apr & 11–12 Ott 1986', title: 'Referendum NATO Spagna · Op. El Dorado Canyon · Vertice di Reykjavík', detail: 'Spagna vota Sì (52,5%) al mantenimento nella NATO senza integrazione militare; raid aereo USA sulla Libia (14–15 apr); vertice nucleare USA–URSS a Reykjavík senza firma su SDI.' },
+      { step: 64, dateLabel: 'Lug & 8 Dic 1987', title: 'Operazione Earnest Will (Golfo) & Firma Trattato INF a Washington', detail: 'Scorta navale USA nel Golfo Persico; l’8 dicembre Reagan e Gorbačëv firmano il Trattato INF (in vigore dal 1° giu 1988).' },
     ],
     members: [
       { code: 'USA', role: 'Fondatore', joinStep: 23 },
@@ -2661,12 +2691,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 61,
-        toStep: 99,
+        toStep: 63,
         status: 'active',
         statusLabel: 'Attiva · +Negara Brunei Darussalam (`BRN` 1° Gen 1984) · 48 Membri',
-        phaseTitle: 'Espansione 1984 (+Brunei `BRN`, 1° Gen · 48 Membri Sovrani)',
+        phaseTitle: 'Espansione 1984–1986 (+Brunei `BRN`, 1° Gen 1984 · 48 Membri Sovrani)',
         summary:
           'Alla mezzanotte del 1° gennaio 1984 il Negara Brunei Darussalam (`BRN`) cessa lo status di protettorato britannico ed entra nel Commonwealth come 48° Stato membro sovrano guidato dal Sultano Hassanal Bolkiah.',
+      },
+      {
+        fromStep: 64,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 47 Membri (Uscita della Repubblica delle Figi `FJI` · 15 Ott 1987)',
+        phaseTitle: 'Decadenza delle Figi dal Commonwealth (15 Ott 1987 · 47 Membri · Dichiarazione di Vancouver)',
+        summary:
+          'Dopo i due golpe militari di Sitiveni Rabuka e la proclamazione della Repubblica delle Figi (`FJI`, 6–7 ott 1987), i capi di governo riuniti al CHOGM di Vancouver constatano il 15 ottobre 1987 la decadenza automatica della membership delle Figi (scendendo a 47 membri; Le Figi manterranno comunque la bandiera azzurra `FJI_1970`).',
       },
     ],
     milestones: [
@@ -2687,6 +2726,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 58, dateLabel: '21 Set & 1° Nov 1981', title: 'Adesioni +Belize (`BLZ`) & +Antigua e Barbuda (`ATG`) · 46 Membri', detail: 'Entrano nel Commonwealth i due nuovi Reami indipendenti del 1981 dopo il Vertice CHOGM di Melbourne.' },
       { step: 60, dateLabel: '19 Set & 23–29 Nov 1983', title: 'Adesione +Saint Kitts e Nevis (`KNA` · 47) & Vertice CHOGM Nuova Delhi', detail: 'Saint Kitts e Nevis entra nel Commonwealth il 19 settembre; il Vertice CHOGM di Nuova Delhi affronta Grenada e condanna la TRNC.' },
       { step: 61, dateLabel: '1° Gen 1984', title: 'Adesione +Negara Brunei Darussalam (`BRN` · 48 Membri)', detail: 'Il Brunei raggiunge la piena sovranità e aderisce come 48° membro del Commonwealth.' },
+      { step: 64, dateLabel: '15 Ott 1987', title: 'Uscita della Repubblica delle Figi (`FJI` · 47 Membri)', detail: 'Dopo i golpe di Rabuka e la proclamazione repubblicana (6–7 ott), le Figi decadono dal Commonwealth al CHOGM di Vancouver.' },
     ],
     members: [
       { code: 'UK', role: 'Fondatore', joinStep: 0 },
@@ -2723,7 +2763,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'MUS', label: 'Mauritius (12 Mar 1968)', role: 'Membro', joinStep: 45 },
       { code: 'SWZ', label: 'Swaziland (6 Set 1968)', role: 'Membro', joinStep: 45 },
       { code: 'TON', label: 'Regno di Tonga (4 Giu 1970)', role: 'Membro', joinStep: 47 },
-      { code: 'FJI', label: 'Figi (10 Ott 1970)', role: 'Membro', joinStep: 47 },
+      { code: 'FJI', label: 'Figi (10 Ott 1970 – Uscita 15 Ott 1987)', role: 'Membro', joinStep: 47, leaveStep: 64, exitType: 'Uscito', exitReason: 'Proclamazione della Repubblica delle Figi dopo i golpe militari di Sitiveni Rabuka e decadenza riconosciuta al CHOGM di Vancouver (15 ottobre 1987)' },
       { code: 'BGD', label: 'Bangladesh (18 Apr 1972)', role: 'Membro', joinStep: 49 },
       { code: 'BHS', label: 'Commonwealth delle Bahamas (10 Lug 1973)', role: 'Membro', joinStep: 50 },
       { code: 'GRD', label: 'Grenada (7 Feb 1974)', role: 'Membro', joinStep: 51 },
@@ -3073,12 +3113,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 63,
-        toStep: 99,
+        toStep: 63,
         status: 'active',
         statusLabel: 'Attivo · 7 Membri (Černobyl’ 26 Apr · Glasnost’ & Perestrojka · Vertice Reykjavík Ott · Pre-INF 1987)',
         phaseTitle: 'Impatto di Černobyl’ (26 Apr 1986), Glasnost’ / Perestrojka & Vertice di Reykjavík (11–12 Ott)',
         summary:
           'Il disastro nucleare di Černobyl’ (26 apr 1986) imprime un’accelerazione decisiva alla Glasnost’ e alla Perestrojka nell’URSS di Gorbačëv mentre prosegue l’impegno militare sovietico in Afghanistan e la ricerca missilistica in Oriente. All’11–12 ottobre il Vertice di Reykjavík esplora l’opzione zero sugli euromissili ma si blocca sullo scudo spaziale SDI (il Trattato INF sarà firmato solo l’8 dicembre 1987).',
+      },
+      {
+        fromStep: 64,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attivo · 7 Membri (Firma Trattato INF 8 Dic · In Vigore Giu 1988 · Glasnost’ & Op. Magistral)',
+        phaseTitle: 'Firma Trattato INF (8 Dic 1987 · Pre-Ratifica 1988) · Mathias Rust, El’cin & Operazione Magistral',
+        summary:
+          'L’8 dicembre 1987 Michail Gorbačëv firma con Ronald Reagan il Trattato INF per l’eliminazione dei missili a raggio intermedio SS-20 e Pershing II/Cruise (entrata in vigore solo il 1° giugno 1988). In URSS il volo di Mathias Rust sulla Piazza Rossa (28 mag) e l’estromissione di Boris El’cin a Mosca (nov) accompagnano la Perestrojka e l’Operazione Magistral in Afghanistan.',
       },
     ],
     milestones: [
@@ -3089,6 +3138,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 45, dateLabel: '20–21 Ago & 13 Set 1968', title: 'Operazione Danubio & Ritiro Formale dell’Albania (7 Membri)', detail: 'Invasione della Cecoslovacchia e Dottrina Brežnev; l’Albania esce formalmente dal Patto il 13 settembre 1968.' },
       { step: 62, dateLabel: '11 Mar, 26 Apr & 19–21 Nov 1985', title: 'Gorbačëv al Cremlino & Rinnovo Ventennale del Patto di Varsavia', detail: 'Ascesa di Michail Gorbačëv dopo la morte di Černenko (10–11 mar); proroga di 20 anni del Trattato a Varsavia (26 apr) e Vertice di Ginevra (nov).' },
       { step: 63, dateLabel: '26 Apr & 11–12 Ott 1986', title: 'Disastro di Černobyl’ (Glasnost’) & Vertice di Reykjavík (Pre-INF 1987)', detail: 'Ricadute politiche ed ambientali di Černobyl’ sul blocco sovietico; apertura sul disarmo a Reykjavík (senza firma per l’SDI).' },
+      { step: 64, dateLabel: '28 Mag & 8 Dic 1987', title: 'Mathias Rust a Mosca & Firma del Trattato INF a Washington', detail: 'Volo di Mathias Rust fino alla Piazza Rossa (28 mag); firma del Trattato INF USA–URSS l’8 dicembre (entrata in vigore 1° giu 1988).' },
     ],
     members: [
       { code: 'SOV', role: 'Fondatore', joinStep: 32 },

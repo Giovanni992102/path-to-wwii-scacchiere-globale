@@ -2272,8 +2272,17 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
   const isJune1950 = s >= 25;
   const isDec1956 = s >= 33;
 
-  // 0. Ceylon / Sri Lanka (LK_) — Dominion of Ceylon from 4 February 1948 (s >= 21), Republic 1972 (s >= 49), Civil War 1983 (s >= 60)
+  // 0. Ceylon / Sri Lanka (LK_) — Dominion of Ceylon from 4 February 1948 (s >= 21), Republic 1972 (s >= 49), Civil War 1983 (s >= 60), IPKF 1987 (s >= 64)
   if (fid.startsWith('LK_') || fid === 'LK' || fid === 'LKA' || (meta && meta.cntrCode === 'LK')) {
+    if (s >= 64) {
+      return makeResult(
+        'CEY',
+        'Repubblica Socialista Democratica dello Sri Lanka (Accordo Indo-Srilankese 29 Lug & Intervento IPKF · Jaffna 1987)',
+        "29 Luglio / Ottobre – 31 Dicembre 1987 (Sri Lanka — Intervento Militare Indiano IPKF): dopo il lancio aereo Poomalai (4 giu), il 29 luglio India e Sri Lanka firmano l'Accordo Indo-Srilankese con il dispiegamento della Indian Peace Keeping Force (IPKF) nelle province Northern ed Eastern. Rotta la tregua dall'LTTE a ottobre, l'IPKF lancia l'Operazione Pawan espugnando Jaffna mentre nel sud singalese riesplode l'insurrezione marxista del JVP (bandiera LKA_1972 + co-bandiera IND IPKF).",
+        'Neutrale',
+        'Democratic Socialist Republic of Sri Lanka — Pres. J.R. Jayewardene (Accordo 29 Lug & IPKF India · Dic 1987)'
+      );
+    }
     if (s >= 60) {
       return makeResult(
         'CEY',
@@ -2794,6 +2803,22 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
     );
   }
   if (fid === 'IN_GOA' || fid === 'IN_DNH_DAM') {
+    if (s >= 64) {
+      const isGoa = fid === 'IN_GOA';
+      return makeResult(
+        'IND',
+        isGoa
+          ? 'Stato di Goa — 25° Stato Federato della Repubblica dell’India (30 Maggio 1987)'
+          : 'Territorio dell’Unione di Daman e Diu (Scorporato da Goa il 30 Maggio 1987 · Repubblica dell’India)',
+        isGoa
+          ? "30 Maggio – 31 Dicembre 1987 (Goa — 25° Stato Federato dell'India): il 30 maggio 1987 l'ex Territorio dell'Unione di Goa, Daman e Diu viene scisso: Goa viene elevata a 25° Stato federato a pieno titolo della Repubblica dell'India (cap. Panaji), mentre Daman e Diu rimangono Territorio dell'Unione separato (PM Rajiv Gandhi)."
+          : "30 Maggio – 31 Dicembre 1987 (Daman & Diu — Territorio dell'Unione): con l'elevazione di Goa a 25° Stato federato il 30 maggio 1987, le ex enclavi di Daman e Diu (con Dadra e Nagar Haveli) permangono Territorio dell'Unione separato dell'India.",
+        'Neutrale',
+        isGoa
+          ? 'Republic of India · State of Goa (25th State · 30 May 1987 · PM Rajiv Gandhi)'
+          : 'Republic of India · Union Territory of Daman and Diu (Split from Goa 30 May 1987)'
+      );
+    }
     if (s >= 38) {
       return makeResult(
         'IND',
@@ -3308,6 +3333,48 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
 
   // 7b. Repubblica dell'India — States Reorganisation Act (1° Novembre 1956: 14 Stati Linguistici & 6 Territori dell'Unione; Abolite Cat. A/B/C/D)
   if (isDec1956) {
+    if (s >= 64) {
+      const modernTitleMap87: Record<string, string> = {
+        IN_BOM: 'Maharashtra (Mumbai / Bombay)',
+        IN_GUJ: 'Gujarat (Gandhinagar)',
+        IN_MAD: 'Tamil Nadu (Chennai)',
+        IN_NAG: 'Nagaland (16° Stato · Kohima)',
+        IN_HP: 'Himachal Pradesh (18° Stato · Shimla)',
+        IN_HAR: 'Haryana (17° Stato · Chandigarh)',
+        IN_CHA: "Territorio dell'Unione di Chandigarh",
+        IN_MAN: 'Stato del Manipur (19° Stato · Imphal)',
+        IN_TRI: 'Stato del Tripura (20° Stato · Agartala)',
+        IN_MEG: 'Stato del Meghalaya (21° Stato · Shillong)',
+        IN_SIK: 'Stato del Sikkim (22° Stato · Gangtok)',
+        IN_MIZ: 'Stato del Mizoram (23° Stato Federato · Elevato il 20 Feb 1987)',
+        IN_ARU: 'Stato dell’Arunachal Pradesh (24° Stato Federato · Elevato il 20 Feb 1987 · Conteso con RPC)',
+      };
+      const baseTitle = modernTitleMap87[fid] || (meta && (meta.nutsName || meta.name)) || rawName || fid;
+      const isMiz = fid === 'IN_MIZ';
+      const isAru = fid === 'IN_ARU';
+      const isTamil = fid === 'IN_MAD';
+      return makeResult(
+        'IND',
+        isMiz
+          ? "Repubblica dell'India — Stato del Mizoram (23° Stato Federato · Elevato il 20 Feb 1987)"
+          : isAru
+            ? "Repubblica dell'India — Stato dell'Arunachal Pradesh (24° Stato · 20 Feb 1987 · Conteso con RPC)"
+            : isTamil
+              ? "Repubblica dell'India — Tamil Nadu (Base Logistica Intervento IPKF in Sri Lanka · Lug–Dic 1987)"
+              : `Repubblica dell'India — ${baseTitle} (3 Nuovi Stati Federati 1987 & IPKF Sri Lanka · PM Rajiv Gandhi)`,
+        isMiz
+          ? "20 Febbraio – 31 Dicembre 1987 (Mizoram — 23° Stato Federato dell'India): dopo l'Accordo di Pace del Mizo del 1986, il 20 febbraio 1987 il Mizoram viene promosso da Territorio dell'Unione a 23° Stato federato a pieno titolo dell'Unione dell'India (cap. Aizawl)."
+          : isAru
+            ? "20 Febbraio – 31 Dicembre 1987 (Arunachal Pradesh — 24° Stato Federato dell'India): il 20 febbraio 1987 l'ex NEFA / Territorio dell'Unione viene promosso a 24° Stato federato dell'India (cap. Itanagar), atto contestato dalla Repubblica Popolare Cinese che rivendica la regione (Zangnan / Tibet Meridionale)."
+            : `20 Febbraio / 30 Maggio – 31 Dicembre 1987 (${baseTitle} — Repubblica dell'India): nel 1987 l'Unione Indiana eleva Mizoram (23°, 20 feb), Arunachal Pradesh (24°, 20 feb) e Goa (25°, 30 mag, lasciando Daman e Diu Territorio dell'Unione) a Stati federati; dal 29 luglio l'India dispiega l'IPKF nel nord-est dello Sri Lanka (PM Rajiv Gandhi).`,
+        'Neutrale',
+        isMiz
+          ? 'Republic of India · State of Mizoram (23rd State · 20 Feb 1987 · PM Rajiv Gandhi)'
+          : isAru
+            ? 'Republic of India · State of Arunachal Pradesh (24th State · 20 Feb 1987 · Disputed PRC)'
+            : `Republic of India · ${baseTitle} (25 Federated States & IPKF Sri Lanka · PM Rajiv Gandhi 1987)`
+      );
+    }
     if (s >= 61) {
       const modernTitleMap: Record<string, string> = {
         IN_BOM: 'Maharashtra (Bombay · Creato 1960)',
