@@ -2853,12 +2853,19 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
   }
   if (fid === 'IN_GOA' || fid === 'IN_DNH_DAM') {
     if (s >= 65) {
+      const isGoa = fid === 'IN_GOA';
       return makeResult(
-        'CEY',
-        'Repubblica Socialista Democratica dello Sri Lanka (Presidio IPKF India Nord/Est & Insurrezione JVP · Dic 1988)',
-        "31 Dicembre 1988 (Sri Lanka — IPKF India & Crisi JVP): prosegue il presidio militare della Indian Peace Keeping Force (IPKF) nel Nord e nell'Est contro la guerriglia LTTE dopo l'elezione presidenziale di Ranasinghe Premadasa (19 dic, insediamento gen 1989; J.R. Jayewardene ancora in carica al 31 dic), mentre al sud divampa l'insurrezione del JVP (co-bandiera IND IPKF).",
+        'IND',
+        isGoa
+          ? 'Stato di Goa — 25° Stato Federato della Repubblica dell’India (PM Rajiv Gandhi · Dic 1988)'
+          : 'Territorio dell’Unione di Daman e Diu (Repubblica dell’India · PM Rajiv Gandhi · Dic 1988)',
+        isGoa
+          ? "31 Dicembre 1988 (Goa — 25° Stato Federato dell'India): dopo la promozione del 30 maggio 1987, Goa è pienamente integrata come 25° Stato federato dell'Unione Indiana (cap. Panaji · PM Rajiv Gandhi · missione IPKF in Sri Lanka e Operazione Cactus alle Maldive)."
+          : "31 Dicembre 1988 (Daman & Diu — Territorio dell'Unione dell'India): territorio dell'Unione separato da Goa dal 30 maggio 1987 sotto il governo federale di Nuova Delhi (PM Rajiv Gandhi).",
         'Neutrale',
-        'Democratic Socialist Republic of Sri Lanka — Pres. J.R. Jayewardene (IPKF India · Dic 1988)'
+        isGoa
+          ? 'Republic of India · State of Goa (25th State · PM Rajiv Gandhi · Dec 1988)'
+          : 'Republic of India · Union Territory of Daman and Diu (PM Rajiv Gandhi · Dec 1988)'
       );
     }
     if (s >= 64) {
@@ -3406,12 +3413,43 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
   // 7b. Repubblica dell'India — States Reorganisation Act (1° Novembre 1956: 14 Stati Linguistici & 6 Territori dell'Unione; Abolite Cat. A/B/C/D)
   if (isDec1956) {
     if (s >= 65) {
+      const modernTitleMap88: Record<string, string> = {
+        IN_BOM: 'Maharashtra (Mumbai / Bombay)',
+        IN_GUJ: 'Gujarat (Gandhinagar)',
+        IN_MAD: 'Tamil Nadu (Chennai)',
+        IN_NAG: 'Nagaland (16° Stato · Kohima)',
+        IN_HP: 'Himachal Pradesh (18° Stato · Shimla)',
+        IN_HAR: 'Haryana (17° Stato · Chandigarh)',
+        IN_CHA: "Territorio dell'Unione di Chandigarh",
+        IN_MAN: 'Stato del Manipur (19° Stato · Imphal)',
+        IN_TRI: 'Stato del Tripura (20° Stato · Agartala)',
+        IN_MEG: 'Stato del Meghalaya (21° Stato · Shillong)',
+        IN_SIK: 'Stato del Sikkim (22° Stato · Gangtok)',
+        IN_MIZ: 'Stato del Mizoram (23° Stato · Aizawl)',
+        IN_ARU: 'Stato dell’Arunachal Pradesh (24° Stato · Itanagar · Conteso con RPC)',
+      };
+      const baseTitle = modernTitleMap88[fid] || (meta && (meta.nutsName || meta.name)) || rawName || fid;
+      const isMiz = fid === 'IN_MIZ';
+      const isAru = fid === 'IN_ARU';
+      const isTamil = fid === 'IN_MAD';
       return makeResult(
-        'CEY',
-        'Repubblica Socialista Democratica dello Sri Lanka (Presidio IPKF India Nord/Est & Insurrezione JVP · Dic 1988)',
-        "31 Dicembre 1988 (Sri Lanka — IPKF India & Crisi JVP): prosegue il presidio militare della Indian Peace Keeping Force (IPKF) nel Nord e nell'Est contro la guerriglia LTTE dopo l'elezione presidenziale di Ranasinghe Premadasa (19 dic, insediamento gen 1989; J.R. Jayewardene ancora in carica al 31 dic), mentre al sud divampa l'insurrezione del JVP (co-bandiera IND IPKF).",
+        'IND',
+        isMiz
+          ? "Repubblica dell'India — Stato del Mizoram (23° Stato Federato · PM Rajiv Gandhi · 1988)"
+          : isAru
+            ? "Repubblica dell'India — Stato dell'Arunachal Pradesh (24° Stato · Conteso con RPC · 1988)"
+            : isTamil
+              ? "Repubblica dell'India — Tamil Nadu (Base Logistica IPKF Sri Lanka · 1988)"
+              : `Repubblica dell'India — ${baseTitle} (PM Rajiv Gandhi · Op. Cactus Maldive & IPKF · 1988)`,
+        isTamil
+          ? "31 Dicembre 1988 (Tamil Nadu — Repubblica dell'India): prosegue da Chennai il supporto logistico alla Indian Peace Keeping Force (IPKF) dispiegata nel nord-est dello Sri Lanka; il 3 novembre l'India interviene anche alle Maldive (Operazione Cactus) salvando il governo di Malé."
+          : `31 Dicembre 1988 (${baseTitle} — Repubblica dell'India): sotto il governo del PM Rajiv Gandhi (Pres. Ramaswamy Venkataraman), l'India mantiene l'IPKF nello Sri Lanka, sventa il golpe alle Maldive (Operazione Cactus, 3 nov 1988) e compie la storica visita a Pechino di dicembre per distendere i rapporti con la RPC.`,
         'Neutrale',
-        'Democratic Socialist Republic of Sri Lanka — Pres. J.R. Jayewardene (IPKF India · Dic 1988)'
+        isMiz
+          ? 'Republic of India · State of Mizoram (23rd State · PM Rajiv Gandhi · Dec 1988)'
+          : isAru
+            ? 'Republic of India · State of Arunachal Pradesh (24th State · Disputed PRC · Dec 1988)'
+            : `Republic of India · ${baseTitle} (25 Federated States · PM Rajiv Gandhi · Dec 1988)`
       );
     }
     if (s >= 64) {

@@ -29360,6 +29360,28 @@ export default function App() {
             for (const [id, owner, rx] of admChecks65) {
               if (!checkAdm(id, owner, rx)) return false;
             }
+            // Controllo integrità anti-contaminazione: TUTTE le province IN_*, PK_*, MM_*, LK* al Step 65
+            for (const f of loadedProvs) {
+              const fidUpper = String(f?.id || f?.properties?.id || '').toUpperCase();
+              const tr = resolveHistoricalTruth(f, 65);
+              if (fidUpper.startsWith('IN_') && fidUpper !== 'IN_AKSAI_CHIN' && tr.o !== 'IND') {
+                return fail(`india65_contaminated_${fidUpper}_owner_${tr.o}_${tr.name}`);
+              }
+              if (fidUpper.startsWith('PK_') && tr.o !== 'PAK') {
+                return fail(`pakistan65_contaminated_${fidUpper}_owner_${tr.o}_${tr.name}`);
+              }
+              if (fidUpper.startsWith('MM_') && tr.o !== 'BUR') {
+                return fail(`burma65_contaminated_${fidUpper}_owner_${tr.o}_${tr.name}`);
+              }
+              if (fidUpper.startsWith('LK') && tr.o !== 'CEY') {
+                return fail(`srilanka65_contaminated_${fidUpper}_owner_${tr.o}_${tr.name}`);
+              }
+              // Nessun cambio owner spurio 1987 -> 1988 (nel 1988 non cambia alcuna sovranità statale)
+              const tr64 = resolveHistoricalTruth(f, 64);
+              if (tr.o !== tr64.o) {
+                return fail(`unexpected_owner_flip_64_to_65_${fidUpper}_${tr64.o}_to_${tr.o}`);
+              }
+            }
 
             const checksLeader65: Array<[string, RegExp]> = [
               ['USA', /Ronald Reagan/i],
