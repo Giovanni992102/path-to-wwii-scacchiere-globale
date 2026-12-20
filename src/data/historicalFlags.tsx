@@ -5788,15 +5788,36 @@ export function getSecondaryCoFlag(
     };
   }
 
-  if (step >= 64 && (code === 'CEY' || code === 'LKA' || code === 'SRI')) {
-    return {
-      code: 'IND',
-      title:
-        step >= 65
-          ? 'Indian Peace Keeping Force (IPKF) — Presidio Indiano nel Nord ed Est dello Sri Lanka (Dic 1988)'
-          : 'Indian Peace Keeping Force (IPKF) — Accordo Indo-Srilankese 29 Lug & Operazione Pawan Jaffna (Northern & Eastern · Dic 1987)',
-      openTarget: 'IND',
-    };
+  if (code === 'CEY' || code === 'LKA' || code === 'SRI') {
+    const lkFid = fidUpper || '';
+    const isLkNonIpkfProv =
+      lkFid === 'LK_WP' ||
+      lkFid === 'LK_CP' ||
+      lkFid === 'LK_SP' ||
+      lkFid === 'LK_NW' ||
+      lkFid === 'LK_NC' ||
+      lkFid === 'LK_UP' ||
+      lkFid === 'LK_SG';
+    if (step >= 64 && !isLkNonIpkfProv) {
+      return {
+        code: 'IND',
+        title:
+          step >= 65
+            ? 'Indian Peace Keeping Force (IPKF) — Presidio Indiano nella North-Eastern Province (LK_NP / LK_EP · Dic 1988)'
+            : 'Indian Peace Keeping Force (IPKF) — Accordo Indo-Srilankese 29 Lug & Operazione Pawan Jaffna (LK_NP / LK_EP · Dic 1987)',
+        openTarget: 'IND',
+      };
+    }
+    if (step >= 21 && step <= 33 && (lkFid === 'LK_EP' || lkFid === 'LK_WP')) {
+      return {
+        code: 'UK',
+        title:
+          lkFid === 'LK_EP'
+            ? 'Base Navale Britannica di Trincomalee — Defence Agreement 1947 (Restituita il 15 Ott 1957)'
+            : 'Base Aerea RAF Katunayake (Colombo) — Defence Agreement 1947 (Restituita il 1° Nov 1957)',
+        openTarget: 'UK',
+      };
+    }
   }
 
   if (step >= 56 && code === 'CAM') {

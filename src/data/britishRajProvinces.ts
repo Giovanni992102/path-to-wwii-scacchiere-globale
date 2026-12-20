@@ -21,6 +21,7 @@
 
 import { ResolvedTerritory, FactionType } from '../types';
 import { makeResult } from './georesolver';
+import { resolveSriLankaProvince } from './sriLankaProvinces';
 
 export interface BritishRajProvinceInfo {
   id: string;
@@ -2272,61 +2273,10 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
   const isJune1950 = s >= 25;
   const isDec1956 = s >= 33;
 
-  // 0. Ceylon / Sri Lanka (LK_) — Dominion of Ceylon from 4 February 1948 (s >= 21), Republic 1972 (s >= 49), Civil War 1983 (s >= 60), IPKF 1987 (s >= 64)
+  // 0. Ceylon / Sri Lanka (LK_*) — delegato al modulo dedicato src/data/sriLankaProvinces.ts
   if (fid.startsWith('LK_') || fid === 'LK' || fid === 'LKA' || (meta && meta.cntrCode === 'LK')) {
-    const lkSuffix = fid.startsWith('LK_') ? ` · ${p.NUTS_NAME || p.NAME_ENGL || rawName}` : '';
-    if (s >= 65) {
-      return makeResult(
-        'CEY',
-        `Repubblica Socialista Democratica dello Sri Lanka (Presidio IPKF India Nord/Est & Insurrezione JVP · Dic 1988)${lkSuffix}`,
-        "31 Dicembre 1988 (Sri Lanka — IPKF India & Crisi JVP): prosegue il presidio militare della Indian Peace Keeping Force (IPKF) nel Nord e nell'Est contro la guerriglia LTTE dopo l'elezione presidenziale di Ranasinghe Premadasa (19 dic, insediamento gen 1989; J.R. Jayewardene ancora in carica al 31 dic), mentre al sud divampa l'insurrezione del JVP (co-bandiera IND IPKF).",
-        'Neutrale',
-        'Democratic Socialist Republic of Sri Lanka — Pres. J.R. Jayewardene (IPKF India · Dic 1988)'
-      );
-    }
-    if (s >= 64) {
-      return makeResult(
-        'CEY',
-        `Repubblica Socialista Democratica dello Sri Lanka (Accordo Indo-Srilankese 29 Lug & Intervento IPKF · Jaffna 1987)${lkSuffix}`,
-        "29 Luglio / Ottobre – 31 Dicembre 1987 (Sri Lanka — Intervento Militare Indiano IPKF): dopo il lancio aereo Poomalai (4 giu), il 29 luglio India e Sri Lanka firmano l'Accordo Indo-Srilankese con il dispiegamento della Indian Peace Keeping Force (IPKF) nelle province Northern ed Eastern. Rotta la tregua dall'LTTE a ottobre, l'IPKF lancia l'Operazione Pawan espugnando Jaffna mentre nel sud singalese riesplode l'insurrezione marxista del JVP (bandiera LKA_1972 + co-bandiera IND IPKF).",
-        'Neutrale',
-        'Democratic Socialist Republic of Sri Lanka — Pres. J.R. Jayewardene (Accordo 29 Lug & IPKF India · Dic 1987)'
-      );
-    }
-    if (s >= 60) {
-      return makeResult(
-        'CEY',
-        `Repubblica Socialista Democratica dello Sri Lanka (Luglio Nero & Scoppio Guerra Civile · Northern / Eastern · LTTE 1983)${lkSuffix}`,
-        "23–30 Luglio – 31 Dicembre 1983 (Sri Lanka — Luglio Nero & Scoppio della Guerra Civile): dopo l'imboscata di Jaffna e i pogrom anti-tamil del Luglio Nero (Black July), divampa la guerra civile aperta nelle province Northern (Jaffna) ed Eastern (Trincomalee, Batticaloa) tra le forze armate governative di Colombo e i separatisti Tamil dell'LTTE (bandiera LKA_1972).",
-        'Neutrale',
-        'Democratic Socialist Republic of Sri Lanka — Pres. J.R. Jayewardene (Guerra Civile Northern & Eastern dal Lug 1983)'
-      );
-    }
-    if (s >= 49) {
-      return makeResult(
-        'CEY',
-        `Repubblica dello Sri Lanka (Costituzione Repubblicana 22 Mag 1972 · Bandiera LKA_1972)${lkSuffix}`,
-        "22 Maggio – 31 Dicembre 1972 (Repubblica dello Sri Lanka): entra in vigore la nuova Costituzione repubblicana che abolisce lo status di Dominion britannico dell'ex Ceylon, istituisce la Repubblica dello Sri Lanka nel Commonwealth (Presidente William Gopallawa, Primo Ministro Sirimavo Bandaranaike, capitale Colombo) e adotta la bandiera con le quattro foglie dell'albero Bo agli angoli del campo cremisi (LKA_1972).",
-        'Neutrale',
-        'Repubblica dello Sri Lanka — Pres. William Gopallawa · PM Sirimavo Bandaranaike (Colombo · 22 Mag 1972)'
-      );
-    }
-    if (isJune1948) {
-      return makeResult(
-        'CEY',
-        `Dominion di Ceylon (Reame Indipendente del Commonwealth — 4 Febbraio 1948)${lkSuffix}`,
-        "Il 4 febbraio 1948 entra in vigore il Ceylon Independence Act 1947: l'isola di Ceylon cessa di essere una Colonia della Corona britannica e diviene il Dominion di Ceylon, reame indipendente all'interno del Commonwealth delle Nazioni sotto il Primo Ministro Don Stephen Senanayake e il Governatore Generale Sir Henry Monck-Mason Moore, adottando la storica bandiera del Leone d'oro di Kandy.",
-        'Alleati',
-        'Dominion of Ceylon (PM D.S. Senanayake · Gov.-Gen. Sir Henry Monck-Mason Moore)'
-      );
-    }
-    return makeResult(
-      'UK',
-      `Colonia della Corona di Ceylon (Transizione verso lo Status di Dominion — Costituzione Soulbury)${lkSuffix}`,
-      "Colonia britannica dotata di autogoverno interno secondo la Costituzione Soulbury; nel novembre-dicembre 1947 il Parlamento britannico approva il Ceylon Independence Act che sancisce l'indipendenza del Dominion di Ceylon per il 4 febbraio 1948 sotto D.S. Senanayake.",
-      'Alleati',
-      'Crown Colony of Ceylon (Gov. Sir Henry Monck-Mason Moore · PM D.S. Senanayake)'
-    );
+    const lk = resolveSriLankaProvince(fid, p, s);
+    return makeResult(lk.o, lk.name, lk.note, lk.fac, lk.adminTitle);
   }
 
   // 1. Burma / Birmania (MM_) — Independent Union of Burma from 4 January 1948 (s >= 21)
@@ -4200,16 +4150,10 @@ export function resolveBritishRajProvince(ft: any, s: number): ResolvedTerritory
     }
   }
 
-  // Fallback specifico per le 9 province ADM1 di Ceylon / Sri Lanka (LK_*) per gli step 0-18 (1936-1946)
+  // Risoluzione dedicata per le 9 province ADM1 di Ceylon / Sri Lanka (LK_*) per gli step 0-18 (1936-1946)
   if (fid.startsWith('LK_') || cntr === 'LK' || cntr === 'LKA') {
-    const lkLabel = p.NUTS_NAME || p.NAME_ENGL || rawName || 'Ceylon';
-    return makeResult(
-      'UK',
-      `Colonia della Corona di Ceylon — ${lkLabel}`,
-      "Colonia della Corona britannica di Ceylon (separata dall'Impero Anglo-Indiano dal 1802), base strategica navale alleata nell'Oceano Indiano (Colombo e rada di Trincomalee).",
-      s >= 5 ? 'Alleati' : 'Neutrale',
-      `Crown Colony of Ceylon · ${lkLabel}`
-    );
+    const lk = resolveSriLankaProvince(fid, p, s);
+    return makeResult(lk.o, lk.name, lk.note, lk.fac, lk.adminTitle);
   }
 
   // Fallback generico per territori non mappati del British Raj

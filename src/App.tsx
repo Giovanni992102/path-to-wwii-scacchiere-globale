@@ -29414,6 +29414,115 @@ export default function App() {
           return true;
         },
       },
+      {
+        id: 241,
+        name: 'Approfondimento Storico Sri Lanka ADM1 (9 Province LK_* · 1936–1988): Pasqua 1942, SEAC Kandy, Basi UK 1957, JVP 1971, LTTE, IPKF Solo Nord/Est & Anti-1989',
+        run: () => {
+          const fail = (msg: string) => {
+            console.warn('[TEST #241 FAIL]', msg);
+            return false;
+          };
+          const LK_IDS = ['LK_WP', 'LK_CP', 'LK_SP', 'LK_NP', 'LK_EP', 'LK_NW', 'LK_NC', 'LK_UP', 'LK_SG'];
+          const byId = new Map<string, any>();
+          if (loadedProvs && loadedProvs.length > 0) {
+            for (const f of loadedProvs) {
+              byId.set(String(f?.id || f?.properties?.id || '').toUpperCase(), f);
+            }
+            if (byId.has('HIST_XX_CEYLON')) return fail('legacy_monolith_HIST_XX_CEYLON_still_present');
+            for (const id of LK_IDS) {
+              if (!byId.has(id)) return fail(`missing_lk_province_${id}`);
+            }
+          }
+          const getLk = (id: string) =>
+            byId.get(id) || ({ id, properties: { id, NUTS_ID: id, CNTR_CODE: 'LK', name: id, NAME: id } } as any);
+
+          const expectStep = (id: string, step: number, owner: string, rx: RegExp): boolean => {
+            const r = resolveHistoricalTruth(getLk(id), step);
+            if (r.o !== owner) return fail(`lk_${id}_s${step}_owner_${r.o}_expected_${owner}`);
+            if (!rx.test(`${r.name} ${r.note || ''}`)) return fail(`lk_${id}_s${step}_text_${r.name}`);
+            return true;
+          };
+
+          // 1936–1947 Crown Colony (UK + CEY_1875)
+          for (const id of LK_IDS) {
+            if (!expectStep(id, 0, 'UK', /Ceylon/i)) return false;
+            if (getSecondaryCoFlag('UK', 0, { fidUpper: id })?.code !== 'CEY_1875') {
+              return fail(`lk_${id}_s0_missing_cey1875`);
+            }
+          }
+          if (!expectStep('LK_WP', 10, 'UK', /Colombo.*5 Apr 1942|Kidō Butai/i)) return false;
+          if (!expectStep('LK_EP', 10, 'UK', /Trincomalee.*HMS Hermes|9 Apr 1942/i)) return false;
+          if (!expectStep('LK_CP', 14, 'UK', /SEAC.*Mountbatten|Kandy/i)) return false;
+          if (!expectStep('LK_WP', 19, 'UK', /Soulbury/i)) return false;
+
+          // 1948–1957 Dominion & Basi britanniche (Defence Agreement 1947)
+          if (!expectStep('LK_WP', 21, 'CEY', /Dominion|Katunayake/i)) return false;
+          if (!expectStep('LK_EP', 21, 'CEY', /Trincomalee|Defence Agreement/i)) return false;
+          if (!expectStep('LK_CP', 21, 'CEY', /Citizenship Act|Tamil/i)) return false;
+          if (getSecondaryCoFlag('CEY', 21, { fidUpper: 'LK_EP' })?.code !== 'UK') return fail('lk_ep_s21_need_uk_base');
+          if (getSecondaryCoFlag('CEY', 21, { fidUpper: 'LK_WP' })?.code !== 'UK') return fail('lk_wp_s21_need_uk_base');
+          if (getSecondaryCoFlag('CEY', 21, { fidUpper: 'LK_SP' }) !== null) return fail('lk_sp_s21_should_have_no_uk_base');
+          if (getSecondaryCoFlag('CEY', 33, { fidUpper: 'LK_EP' })?.code !== 'UK') return fail('lk_ep_s33_need_uk_base');
+          if (!expectStep('LK_EP', 33, 'CEY', /Gal Oya|Sinhala Only/i)) return false;
+          if (!expectStep('LK_EP', 34, 'CEY', /15 Ott 1957|Evacuazione Base Navale/i)) return false;
+          if (!expectStep('LK_WP', 34, 'CEY', /Katunayake.*1° Nov 1957/i)) return false;
+          if (getSecondaryCoFlag('CEY', 34, { fidUpper: 'LK_EP' }) !== null) return fail('lk_ep_s34_uk_base_should_end');
+          if (getSecondaryCoFlag('CEY', 34, { fidUpper: 'LK_WP' }) !== null) return fail('lk_wp_s34_uk_base_should_end');
+
+          // 1958–1982
+          if (!expectStep('LK_NC', 35, 'CEY', /1958|Polonnaruwa/i)) return false;
+          if (!expectStep('LK_CP', 41, 'CEY', /Sirima–Shastri/i)) return false;
+          if (!expectStep('LK_SP', 48, 'CEY', /JVP.*1971/i)) return false;
+          if (!expectStep('LK_SG', 48, 'CEY', /JVP.*1971/i)) return false;
+          if (!expectStep('LK_WP', 49, 'CEY', /Repubblica dello Sri Lanka.*22 Mag 1972/i)) return false;
+          if (!expectStep('LK_NP', 53, 'CEY', /Vaddukoddai.*LTTE/i)) return false;
+          if (!expectStep('LK_WP', 55, 'CEY', /7 Set 1978/i)) return false;
+          if (!expectStep('LK_NP', 58, 'CEY', /Biblioteca Pubblica di Jaffna/i)) return false;
+          if (!expectStep('LK_WP', 59, 'CEY', /Sri Jayawardenepura Kotte/i)) return false;
+
+          // 1983–1986 Eelam War I
+          if (!expectStep('LK_NP', 60, 'CEY', /Four Four Bravo|LTTE/i)) return false;
+          if (!expectStep('LK_WP', 60, 'CEY', /Luglio Nero|Black July/i)) return false;
+          if (!expectStep('LK_NP', 61, 'CEY', /Kent Farm|Dollar Farm/i)) return false;
+          if (!expectStep('LK_NC', 62, 'CEY', /Anuradhapura.*14 Mag 1985/i)) return false;
+          if (!expectStep('LK_NP', 63, 'CEY', /de facto LTTE/i)) return false;
+
+          // 1987–1988 IPKF SOLO su LK_NP & LK_EP + 2a Insurrezione JVP nel sud + anti-1989
+          for (const st of [64, 65]) {
+            if (getSecondaryCoFlag('CEY', st, { fidUpper: 'LK_NP' })?.code !== 'IND') return fail(`lk_np_s${st}_missing_ind_ipkf`);
+            if (getSecondaryCoFlag('CEY', st, { fidUpper: 'LK_EP' })?.code !== 'IND') return fail(`lk_ep_s${st}_missing_ind_ipkf`);
+            for (const southId of ['LK_WP', 'LK_CP', 'LK_SP', 'LK_NW', 'LK_NC', 'LK_UP', 'LK_SG']) {
+              if (getSecondaryCoFlag('CEY', st, { fidUpper: southId }) !== null) {
+                return fail(`${southId}_s${st}_must_not_have_ind_ipkf`);
+              }
+            }
+          }
+          if (!expectStep('LK_NP', 64, 'CEY', /Operazione Pawan|Poomalai/i)) return false;
+          if (!expectStep('LK_SP', 64, 'CEY', /JVP/i)) return false;
+          if (!expectStep('LK_NP', 65, 'CEY', /North-Eastern Province.*8 Set 1988/i)) return false;
+          if (!expectStep('LK_EP', 65, 'CEY', /North-Eastern Province.*8 Set 1988/i)) return false;
+          if (!expectStep('LK_WP', 65, 'CEY', /in carica.*J\.R\. Jayewardene|J\.R\. Jayewardene.*in carica/i)) return false;
+          if (!expectStep('LK_SP', 65, 'CEY', /Seconda Insurrezione JVP/i)) return false;
+
+          // 5 nuovi eventi distinti in HISTORICAL_BATTLES
+          const bIds = new Set(HISTORICAL_BATTLES.map((b: any) => b.id));
+          for (const bid of [
+            'ceylon_easter_sunday_raid_1942',
+            'ceylon_jvp_first_insurrection_1971',
+            'sri_lanka_jaffna_library_burning_1981',
+            'sri_lanka_anuradhapura_massacre_1985',
+            'sri_lanka_northeast_merger_jvp_1988',
+          ]) {
+            if (!bIds.has(bid)) return fail(`missing_lk_battle_${bid}`);
+            const bt: any = HISTORICAL_BATTLES.find((b: any) => b.id === bid);
+            if (bt.theater !== 'Asia' || /[`*]/.test(`${bt.name} ${bt.result || ''}`)) {
+              return fail(`bad_lk_battle_${bid}`);
+            }
+          }
+
+          return true;
+        },
+      },
 
     ];
 

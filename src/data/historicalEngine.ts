@@ -418,6 +418,9 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     p.CNTR_CODE === 'NG' ||
     cleanId.startsWith('TD_') ||
     p.REGION_KIND === 'CHAD_PROVINCE' ||
+    cleanId.startsWith('LK_') ||
+    p.REGION_KIND === 'SRI_LANKA_PROVINCE' ||
+    p.CNTR_CODE === 'LK' ||
     cleanId === 'HIST_XX_BELGIAN_CONGO' ||
     cleanId === 'FO_FAROE_HIST' ||
     p.CNTR_CODE === 'FO' ||

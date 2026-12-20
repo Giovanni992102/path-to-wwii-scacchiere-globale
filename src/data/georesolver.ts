@@ -14391,6 +14391,8 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
 
   const isBritishRajProv =
     p.REGION_KIND === 'RAJ_PROVINCE' ||
+    p.REGION_KIND === 'SRI_LANKA_PROVINCE' ||
+    fidClean.startsWith('LK_') ||
     fidClean.startsWith('PK_') ||
     fidClean.startsWith('BD_') ||
     fidClean.startsWith('MM_') ||
