@@ -197,6 +197,27 @@ export function resolveAngolaProvince(ft: any, s: number): ResolvedTerritory {
     adminEntity: adminTitle,
   });
 
+  if (s >= 66) {
+    const isCuitoSector = rawId === 'AOCCU';
+    const isUnitaBush = rawId === 'AOCCU' || rawId === 'AOMOX' || rawId === 'AOBIE';
+    return makeRes(
+      'AGO',
+      `${label} — Repubblica Popolare d'Angola (${
+        isCuitoSector
+          ? 'Fallimento Tregua Gbadolite · Ripresa Guerra Civile UNITA (1989)'
+          : isUnitaBush
+            ? 'Ripresa Offensiva Civile MPLA–UNITA (Post-Gbadolite 1989)'
+            : 'MPLA · Ritiro Cubano Scaglionato (Dic 1989)'
+      })`,
+      isCuitoSector
+        ? "Giugno–Dicembre 1989 (Cuando Cubango — Fallimento di Gbadolite & Ripresa della Guerra Civile): la stretta di mano tra José Eduardo dos Santos e Jonas Savimbi a Gbadolite (22 giu 1989) crolla rapidamente; mentre le truppe cubane avviano il rientro scaglionato previsto dagli Accordi di New York, riprendono pesanti combattimenti tra le FAPLA governative e l'UNITA attorno a Mavinga e Jamba."
+        : `Giugno–Dicembre 1989 (Repubblica Popolare d'Angola — ${modName}): fallito il cessate il fuoco di Gbadolite (22 giu 1989), la guerra civile riprende mentre procede il ritiro graduale del contingente cubano verso nord.`,
+      'Comintern',
+      `República Popular de Angola (MPLA · Fallimento Gbadolite 1989 · AGO_1975)`,
+      'AGO_1975'
+    );
+  }
+
   if (s >= 65) {
     const isCuitoSector = rawId === 'AOCCU';
     const isCunene = rawId === 'AOCNN';

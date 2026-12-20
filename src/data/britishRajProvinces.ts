@@ -2279,8 +2279,28 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
     return makeResult(lk.o, lk.name, lk.note, lk.fac, lk.adminTitle);
   }
 
-  // 1. Burma / Birmania (MM_) — Independent Union of Burma from 4 January 1948 (s >= 21)
+  // 1. Burma / Birmania (MM_) — Independent Union of Burma from 4 January 1948 (s >= 21) -> Union of Myanmar (18 June 1989, s >= 66)
   if (fid.startsWith('MM_') || (meta && meta.cntrCode === 'MM')) {
+    if (s >= 66) {
+      const mmRenameMap89: Record<string, string> = {
+        MM_RAK: 'Rakhine',
+        MM_IRR: 'Ayeyarwady',
+        MM_BAG: 'Bago',
+        MM_RAN: 'Yangon',
+        MM_YGN: 'Yangon',
+      };
+      const provLabel = mmRenameMap89[fid] || (meta && (meta.nutsName || meta.name)) || rawName || 'Myanmar';
+      const isYangon = fid === 'MM_RAN' || fid === 'MM_YGN' || provLabel.toLowerCase().includes('rangoon') || provLabel.toLowerCase().includes('yangon');
+      return makeResult(
+        'BUR',
+        isYangon
+          ? `Yangon — Unione di Myanmar (Rinominazione 18 Giu 1989 · SLORC · BUR_1974)`
+          : `Unione di Myanmar — ${provLabel} (Rinominazione Ufficiale 18 Giu 1989 · SLORC · BUR_1974)`,
+        `18 Giugno – 31 Dicembre 1989 (Unione di Myanmar — SLORC): con la legge di adattamento toponomastico del 18 giugno 1989, la giunta militare del Gen. Saw Maung rinomina ufficialmente la Birmania in Unione di Myanmar e la capitale Rangoon in Yangon (adottando anche Rakhine, Ayeyarwady e Bago). La bandiera nazionale BUR_1974 resta invariata.`,
+        'Neutrale',
+        `Union of Myanmar · SLORC Military Junta (Gen. Saw Maung · 18 Giu 1989 · Yangon · BUR_1974)`
+      );
+    }
     if (s >= 65) {
       const provLabel = (meta && (meta.nutsName || meta.name)) || rawName || 'Birmania';
       return makeResult(
@@ -2358,6 +2378,21 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
     if (isDec1956) {
       if (fid === 'IN_JK' || fid === 'IN_LAD') {
         const isLadakh = fid === 'IN_LAD';
+        if (s >= 66) {
+          return makeResult(
+            'IND',
+            isLadakh
+              ? "Repubblica dell'India — Jammu e Kashmir · Settore Ladakh (PM V. P. Singh · Siachen · Dic 1989)"
+              : "Repubblica dell'India — Stato di Jammu e Kashmir (Insurrezione Armata Dic 1989 · PM V. P. Singh)",
+            isLadakh
+              ? "2 Dicembre – 31 Dicembre 1989 (Jammu e Kashmir — Settore Ladakh): sotto il nuovo governo federale di Vishwanath Pratap Singh (Janata Dal), l'India mantiene il presidio sul ghiacciaio Siachen e lungo la Linea di Controllo di Simla."
+              : "Dicembre 1989 (Jammu e Kashmir — Escalation Insurrezione Armata): l'inizio dell'insurrezione separatista armata nella valle del Kashmir (culminata nel rapimento di Rubaiya Sayeed l'8 dic 1989) apre la crisi del governo V. P. Singh (insediato il 2 dic 1989).",
+            'Neutrale',
+            isLadakh
+              ? 'Republic of India · Jammu & Kashmir — Ladakh Sector (PM V. P. Singh · Dec 1989)'
+              : 'Republic of India · State of Jammu & Kashmir (Kashmir Insurgency · PM V. P. Singh · Dec 1989)'
+          );
+        }
         if (s >= 65) {
           return makeResult(
             'IND',
@@ -2812,6 +2847,22 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
     );
   }
   if (fid === 'IN_GOA' || fid === 'IN_DNH_DAM') {
+    if (s >= 66) {
+      const isGoa = fid === 'IN_GOA';
+      return makeResult(
+        'IND',
+        isGoa
+          ? 'Stato di Goa — 25° Stato Federato della Repubblica dell’India (PM V. P. Singh · Dic 1989)'
+          : 'Territorio dell’Unione di Daman e Diu (Repubblica dell’India · PM V. P. Singh · Dic 1989)',
+        isGoa
+          ? "31 Dicembre 1989 (Goa — 25° Stato Federato dell'India): dopo le elezioni generali del novembre 1989, Vishwanath Pratap Singh (Janata Dal / National Front) succede a Rajiv Gandhi come Primo Ministro dell'India (2 dicembre 1989)."
+          : "31 Dicembre 1989 (Daman & Diu — Territorio dell'Unione dell'India): amministrato dal nuovo governo federale di Nuova Delhi (PM V. P. Singh dal 2 dic 1989).",
+        'Neutrale',
+        isGoa
+          ? 'Republic of India · State of Goa (25th State · PM V. P. Singh · Dec 1989)'
+          : 'Republic of India · Union Territory of Daman and Diu (PM V. P. Singh · Dec 1989)'
+      );
+    }
     if (s >= 65) {
       const isGoa = fid === 'IN_GOA';
       return makeResult(
@@ -3372,6 +3423,31 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
 
   // 7b. Repubblica dell'India — States Reorganisation Act (1° Novembre 1956: 14 Stati Linguistici & 6 Territori dell'Unione; Abolite Cat. A/B/C/D)
   if (isDec1956) {
+    if (s >= 66) {
+      const modernTitleMap89: Record<string, string> = {
+        IN_BOM: 'Maharashtra (Mumbai / Bombay)',
+        IN_GUJ: 'Gujarat (Gandhinagar)',
+        IN_MAD: 'Tamil Nadu (Chennai)',
+        IN_NAG: 'Nagaland (16° Stato · Kohima)',
+        IN_HP: 'Himachal Pradesh (18° Stato · Shimla)',
+        IN_HAR: 'Haryana (17° Stato · Chandigarh)',
+        IN_CHA: "Territorio dell'Unione di Chandigarh",
+        IN_MAN: 'Stato del Manipur (19° Stato · Imphal)',
+        IN_TRI: 'Stato del Tripura (20° Stato · Agartala)',
+        IN_MEG: 'Stato del Meghalaya (21° Stato · Shillong)',
+        IN_SIK: 'Stato del Sikkim (22° Stato · Gangtok)',
+        IN_MIZ: 'Stato del Mizoram (23° Stato · Aizawl)',
+        IN_ARU: 'Stato dell’Arunachal Pradesh (24° Stato · Itanagar · Conteso con RPC)',
+      };
+      const baseTitle = modernTitleMap89[fid] || (meta && (meta.nutsName || meta.name)) || rawName || fid;
+      return makeResult(
+        'IND',
+        `Repubblica dell'India — ${baseTitle} (PM V. P. Singh · Dic 1989)`,
+        `2 – 31 Dicembre 1989 (Repubblica dell'India — ${baseTitle}): dopo la sconfitta elettorale del Congresso di Rajiv Gandhi nel novembre 1989, il 2 dicembre 1989 Vishwanath Pratap Singh (National Front / Janata Dal) giura come Primo Ministro dell'India (Presidente Ramaswamy Venkataraman).`,
+        'Neutrale',
+        `Republic of India · ${baseTitle} (PM V. P. Singh · 2 Dec 1989)`
+      );
+    }
     if (s >= 65) {
       const modernTitleMap88: Record<string, string> = {
         IN_BOM: 'Maharashtra (Mumbai / Bombay)',

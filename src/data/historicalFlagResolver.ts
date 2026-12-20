@@ -103,6 +103,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   63: '1986-12-31', // DIC 1986: COFA Pacifico USA (Isole Marshall `MHL_1986` 21 ott Majuro, Micronesia `FSM_1986` 3 nov Kolonia, Covenant Marianne `US_MNP_1986` 3-4 nov -> solo Palau nel TTPI; scioglimento ONU solo 1990); Terzo Allargamento CEE (`SPA` & `POR` 1° gen -> 12 Membri, Atto Unico Europeo 17/28 feb); Aruba Status Aparte (`ABW_1986` 1° gen); Australia Act (3 mar); Spagna referendum NATO (12 mar); Haiti caduta Duvalier -> Namphy & `HAI_1986` (7/25 feb); Filippine People Power / EDSA -> Corazon Aquino & `PHL_1986` blu navy (25 feb / 16 set); URSS disastro Černobyl' (`UKR_82`/`BLR_100` 26 apr), Vertice Reykjavík (11-12 ott) & Jeltoqsan Alma-Ata (`KAZ` 16-19 dic); Iran-Iraq al-Faw (`IQBA` Val-Fajr 8 feb) & riconquista Mehran (`IRN_ILM_WEST` giu-lug); Raid USA Libia El Dorado Canyon (14-15 apr); Ciad Op. Épervier (14 feb) & rivolta Tibesti (`TD_TI` `TCD`, mentre `TD_BO`/`TD_EE`/`TD_EO` restano `TCD_FROLINAT`+`LBY` pre-Toyota War 1987); Sentenza CIG Agacher (`MLI`/`HVO` 22 dic); Uganda NRA Kampala -> Museveni (26-29 gen) & guerriglia nord Acholi; Yemen Sud guerra Aden -> al-Attas (13-24 gen); Afghanistan Najibullah (4 mag), Zhawar & missili Stinger; Vietnam Đổi Mới (`VIE` dic); Mozambico morte Machel -> Chissano (ott-nov); Sudafrica emergenza nazionale (12 giu); Lesotho golpe Lekhanya (20 gen, ancora `LSO_1966` pre-1987); Taba arbitrato 11 set ancora `ISR`; Anti-1987 guardrails (NO `LSO_1987`, NO Guerra Toyota Fada/Faya-Largeau, NO 6° Berm Sahara, NO Intifada, NO golpe Figi/Tunisia/Burkina, NO Trattato INF)
   64: '1987-12-31', // DIC 1987: Nessun nuovo Stato sovrano; PDRE Etiopia (`ETH_1987` 12 set, Mengistu); Repubblica delle Figi (6-7 ott, fuori dal Commonwealth 15 ott, mantiene `FJI_1970`); Repubblica dell'Afghanistan (`AFG_1987` 30 nov, Najibullah) & Op. Magistral Khost (~100k+ URSS ancora presenti); Lesotho bandiera diagonale (`LSO_1987` 20 gen); Golpe Burkina Faso (Compaoré 15 ott, mantiene `BFA_1984`) & Tunisia (Ben Ali 7 nov); Atto Unico Europeo (1° lug · CEE 12); Trattato INF firmato Washington (8 dic · in vigore 1° giu 1988); Taiwan fine legge marziale (15 lug); Corea Sud Roh Tae-woo eletto 16 dic ma Chun Doo-hwan ancora Pres.; Ciad Guerra delle Toyota (Fada/Ouadi Doum/Faya-Largeau liberati -> `TCD`, sola Aouzou a `LBY`, cessate il fuoco 11 set); Sahara 6° Berm Guerguerat (`MAR` vs `RASD`); Prima Intifada (`PAL_GAZ`/`PAL_SAM`/`PAL_JRS` 8-9 dic `ISR`); Iran-Iraq Karbala-5, Sardasht & Earnest Will (al-Faw/Majnoon ancora `IRN` su `IQBA`); IPKF India in Sri Lanka (`CEY`+`IND` Jaffna Op. Pawan); Angola Cuito Cuanavale (`AOCCU`); India 3 nuovi Stati (`Mizoram`, `Arunachal Pradesh`, `Goa` vs `Daman & Diu`); Anti-1988 guardrails (NO ritiro URSS AFG mag 1988, NO cessate fuoco Iran-Iraq ago 1988 / Halabja mar 1988 / perdita al-Faw apr 1988, NO Nagorno-Karabakh feb 1988, NO Afabet mar 1988, NO Roh Tae-woo insediato feb 1988, NO 8888 Birmania, NO Stato Palestina Algeri nov 1988, NO morte Zia-ul-Haq ago 1988)
   65: '1988-12-31', // DIC 1988: Nessun nuovo Stato sovrano all'ONU; Stato di Palestina proclamato ad Algeri (`PSE_1988` 15 nov · disimpegno Giordania 31 lug · occupazione effettiva `ISR` con co-bandiera `PSE_1988`); RSS Lituana ripristina il tricolore (`LTU_SSR_1988` 18 nov); Dominica aggiornamento araldico (`DMA_1988` 3 nov); Fine Guerra Iran-Iraq (UNIIMOG 20 ago · al-Faw/Majnoon 100% `IRQ` con `IRQ_1963` senza Allahu Akbar · Halabja 16 mar); Trattato INF in vigore (1° giu) & Discorso ONU Gorbačëv (-500k truppe 7 dic); Accordi di Ginevra & Ritiro URSS Fase 1 Afghanistan (50% evacuato); Crisi Nagorno-Karabakh & Terremoto di Spitak (7 dic); Sovranità Estonia (16 nov); Accordi di New York (22 dic) & Ritiro SADF da Angola; Battaglia di Afabet (17-20 mar) & Tigray; Scontro Spratly (14 mar); Birmania 8888 / SLORC (ancora `Unione della Birmania`, bandiera `BUR_1974`); Pakistan morte Zia-ul-Haq & Benazir Bhutto PM (2 dic); Corea del Sud Roh Tae-woo Sesta Rep.; Cile plebiscito No (Pinochet ancora Pres.); Ungheria Grósz; Libano Aoun/Hoss; Lockerbie Pan Am 103 (21 dic); Arbitrato Taba (ancora `ISR` fino 15 mar 1989); Anti-1989 guardrails (NO completamento ritiro AFG feb 1989, NO insediamento G.H.W. Bush pre-20 gen 1989, NO restituzione Taba mar 1989, NO Myanmar giu 1989, NO morte Hirohito gen 1989 o Khomeini giu 1989, NO abrogazione Kosovo/Vojvodina mar 1989, NO Allahu Akbar `IRQ` 1991)
+  66: '1989-12-31', // DIC 1989: Zero nuovi Stati sovrani ONU (159 membri); Rivoluzioni del 1989 (Polonia Tavola Rotonda, Mazowiecki 24 ago, Rep. Polonia & Aquila coronata POL_1989 31 dic; Ungheria Rep. 23 ott; RDT Muro Berlino caduto 9 nov, ancora divisa dalla RFT; Bulgaria Živkov deposto 10 nov; Cecoslovacchia Riv. Velluto, Havel Pres. 29 dic, ancora ČSSR; Romania Ceaușescu giustiziato 25 dic, FSN Iliescu, ROM_1989 27 dic; Vertice Malta 2-3 dic); Ritiro URSS 100% Afghanistan 15 feb & Vietnam 100% Cambogia 26 set; Stato di Cambogia CAM_1989 30 apr & Pailin CAM_DK 22 ott; Taba resa fisicamente a EGY 15 mar; Myanmar/Yangon 18 giu (BUR_1974); FSM capitale Palikir 3 nov; Akihito/Heisei 7-8 gen; G.H.W. Bush 20 gen; Tiananmen 3-4 giu & Jiang Zemin; Khomeini †3 giu -> Khamenei; Omar al-Bashir Sudan 30 giu; F.W. de Klerk SAF (Mandela incarcerato); V.P. Singh India & Kashmir; Aylwin eletto Cile (Pinochet ancora in carica); Collor eletto Brasile (Sarney ancora in carica); Rodríguez golpe Paraguay 2-3 feb; Premadasa Sri Lanka & JVP sconfitto; Op. Just Cause Panama 20-31 dic (USA co-flag, Noriega in Nunziatura); UNTAG Namibia 1 apr (SAF co-flag UN_1947); EPRDF Tigray; NPFL Nimba Liberia 24 dic; Kosovo/Vojvodina revocati 28 mar & NKAO 28 nov/1 dic; Anti-1990 guardrails (NO resa Noriega 3 gen 1990, NO indip. Namibia 21 mar 1990, NO indip. baltiche 1990, NO Baku gen 1990, NO riunificazione Germania/Yemen 1990, NO liberazione Mandela feb 1990, NO Kuwait ago 1990, NO ČSFR 1990)
 };
 
 /**
@@ -1390,7 +1391,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     common_name: 'Repubblica Socialista di Romania (Costituzione 21 Agosto 1965)',
     historical_name: 'Republica Socialistă România (RSR — Stemma del 1965–1989)',
     valid_from: '1965-08-21',
-    valid_to: '1989-12-27',
+    valid_to: '1989-12-26',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Romania_(1965–1989).svg',
@@ -2153,7 +2154,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     common_name: 'Repubblica Popolare Polacca (PRL)',
     historical_name: 'Polska Rzeczpospolita Ludowa (Legge sull’Emblema & Bandiera del 31 Gennaio 1980 · 1980–1990)',
     valid_from: '1980-02-01',
-    valid_to: '1990-02-22',
+    valid_to: '1989-12-30',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Poland_(with_coat_of_arms,_1980-1990).svg',
@@ -8107,7 +8108,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     common_name: 'Repubblica Popolare di Kampuchea (1979–1989)',
     historical_name: "People's Republic of Kampuchea — Angkor Wat a 5 Torri (7 Gen 1979 – 30 Apr 1989)",
     valid_from: '1979-01-07',
-    valid_to: '1989-04-30',
+    valid_to: '1989-04-29',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: "Flag_of_the_People's_Republic_of_Kampuchea.svg",
@@ -8731,6 +8732,52 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: "Revisione araldica del novembre 1988 della bandiera nazionale della Dominica (parrocchetto Sisserou e dieci stelle verdi bordate d'oro sul disco rosso sopra croce giallo-nero-bianca in campo verde, prima della standardizzazione del 1990).",
     fotw_url: 'https://www.crwflags.com/fotw/flags/dm.html',
+  },
+  // ── 1989: CAMBOGIA (CAM_1989), ROMANIA (ROM_1989) & POLONIA (POL_1989) ──
+  {
+    entity_id: 'CAM_1989',
+    match_codes: ['CAM', 'KHM', 'KH', 'CAMBODIA', 'STATE_OF_CAMBODIA', 'CAM_1989'],
+    common_name: 'Stato di Cambogia (1989–1992)',
+    historical_name: 'State of Cambodia — Rosso/Blu con Angkor Wat a 5 Torri (30 Aprile 1989 – 28 Febbraio 1992)',
+    valid_from: '1989-04-30',
+    valid_to: '1992-02-28',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_State_of_Cambodia.svg',
+    wikidata_item_id: 'Q628955',
+    license: 'Public Domain',
+    historical_rationale: "Adottata il 30 aprile 1989 con la riforma costituzionale che trasforma la Repubblica Popolare di Kampuchea nello Stato di Cambogia (Hun Sen): bicolore orizzontale rosso e blu con sagoma dorata di Angkor Wat a cinque torri al centro (proporzioni 2:3).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/kh-soc.html',
+  },
+  {
+    entity_id: 'ROM_1989',
+    match_codes: ['ROM', 'RO', 'ROU', 'ROMANIA', 'ROM_1989'],
+    common_name: 'Romania (Post-Rivoluzione Dicembre 1989)',
+    historical_name: 'Romania — Tricolore Nazionale Privo dello Stemma Comunista (Decreto 27 Dicembre 1989+)',
+    valid_from: '1989-12-27',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Romania.svg',
+    wikidata_item_id: 'Q160260',
+    license: 'Public Domain',
+    historical_rationale: "A seguito del rovesciamento e dell'esecuzione di Nicolae Ceaușescu (25 dicembre 1989), il Consiglio del Fronte di Salvezza Nazionale (FSN) adotta ufficialmente il 27 dicembre 1989 il tricolore verticale blu-giallo-rosso privo dello stemma della Repubblica Socialista di Romania.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ro.html',
+  },
+  {
+    entity_id: 'POL_1989',
+    match_codes: ['POL', 'PL', 'POLAND', 'POLONIA', 'POL_1989', 'RZECZPOSPOLITA_POLSKA'],
+    common_name: 'Repubblica di Polonia (1989–Presente)',
+    historical_name: 'Rzeczpospolita Polska — Aquila Bianca Coronata Ripristinata (Emendamento 29/31 Dicembre 1989+)',
+    valid_from: '1989-12-31',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Poland_(with_coat_of_arms).svg',
+    wikidata_item_id: 'Q212278',
+    license: 'Public Domain',
+    historical_rationale: "Con l'emendamento costituzionale approvato dal Sejm il 29 dicembre 1989 (in vigore dal 31 dicembre 1989), la Repubblica Popolare di Polonia riprende il nome storico di Repubblica di Polonia (Rzeczpospolita Polska) e ripristina ufficialmente la corona d'oro sull'Aquila Bianca nella bandiera di Stato.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/pl.html',
   },
 ];
 
@@ -10836,6 +10883,26 @@ export function validateFlagAgainstAnachronism(
   }
   if (metadata.entity_id === 'DMA_1988' && (targetDate < '1988-11-03' || targetDate >= '1990-11-03')) {
     return { isValid: false, reason: 'DMA_1988 heraldic revision applies Nov 3, 1988 – Nov 2, 1990' };
+  }
+
+  // Guardrail 60: Transizioni & Continuità 1989 (CAM_1989, ROM_1989, POL_1989; BUR_1974 e IRQ_1963 invariate)
+  if (metadata.entity_id === 'CAM_1989' && targetDate < '1989-04-30') {
+    return { isValid: false, reason: 'State of Cambodia flag (CAM_1989) was adopted on Apr 30, 1989 (CAM_1979 applies prior)' };
+  }
+  if (metadata.entity_id === 'CAM_1979' && targetDate >= '1989-04-30') {
+    return { isValid: false, reason: 'CAM_1979 PRK flag was replaced by bicolour CAM_1989 on Apr 30, 1989' };
+  }
+  if (metadata.entity_id === 'ROM_1989' && targetDate < '1989-12-27') {
+    return { isValid: false, reason: 'ROM_1989 plain tricolor post-Ceausescu flag was formally adopted on Dec 27, 1989 (ROM_RSR_1965 applies prior)' };
+  }
+  if (metadata.entity_id === 'ROM_RSR_1965' && targetDate >= '1989-12-27') {
+    return { isValid: false, reason: 'ROM_RSR_1965 socialist coat-of-arms flag was abolished by FSN on Dec 27, 1989' };
+  }
+  if (metadata.entity_id === 'POL_1989' && targetDate < '1989-12-31') {
+    return { isValid: false, reason: 'POL_1989 Republic of Poland crowned eagle flag took effect on Dec 31, 1989 (POL_1980 applies prior)' };
+  }
+  if (metadata.entity_id === 'POL_1980' && targetDate >= '1989-12-31') {
+    return { isValid: false, reason: 'POL_1980 PRL uncrowned eagle flag was superseded by POL_1989 on Dec 31, 1989' };
   }
 
   return { isValid: true };

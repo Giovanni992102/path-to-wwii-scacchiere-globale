@@ -2878,6 +2878,15 @@ export function resolveChinaProvince(
         case 'CHN_MACAU':
           return makeResult('POR', 'Macau Português (Província Ultramarina)', "31 Dicembre 1958: Provincia d'oltremare portoghese sulla costa del Guangdong.", 'Neutrale', 'República Portuguesa — Macau');
         default:
+          if (s >= 66) {
+            return makeResult(
+              'CCP_CHI',
+              `${histName} (100% RPC — Piazza Tienanmen 3–4 Giu · Jiang Zemin Segr. Gen. PCC 1989)`,
+              `${histName} · Aprile–Novembre / 31 Dicembre 1989 (Repubblica Popolare Cinese): dopo le proteste pro-democrazia in Piazza Tienanmen a Pechino (apr–giu) e la sanguinosa repressione militare del 3–4 giugno 1989, Zhao Ziyang viene destituito; Jiang Zemin diventa Segretario Generale del PCC (24 giu) e Presidente della Commissione Militare Centrale (9 nov) sotto la guida di Deng Xiaoping (PM Li Peng).`,
+              'Comintern',
+              `Repubblica Popolare Cinese — Segr. Gen. Jiang Zemin · Deng Xiaoping · PM Li Peng (Dic 1989)`
+            );
+          }
           if (s >= 65) {
             return makeResult(
               'CCP_CHI',
@@ -9934,6 +9943,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
             nrm_hb.includes('yap') ||
             nrm_hb.includes('kosrae');
           if (isFsmHb) {
+            if (s >= 66) {
+              return makeResult(
+                'FSM',
+                'Stati Federati di Micronesia (COFA USA · Nuova Capitale Palikir 3 Nov 1989 · FSM_1986)',
+                "3 Novembre – 31 Dicembre 1989 (Stati Federati di Micronesia): trasferimento ufficiale della capitale federale da Kolonia a Palikir sull'isola di Pohnpei (Presidente John Haglelgam · COFA con gli USA · bandiera FSM_1986 · non membro ONU fino al 1991).",
+                'Alleati',
+                'Federated States of Micronesia — Pres. John Haglelgam (Capitale Palikir · 3 Nov 1989 · FSM_1986)'
+              );
+            }
             return makeResult(
               'FSM',
               'Stati Federati di Micronesia (COFA USA 3 Nov 1986 · Capitale Kolonia / Pohnpei · FSM_1986)',
@@ -11397,6 +11415,15 @@ export function resolveEstonianProvince(
   rawName: string
 ): ResolvedTerritory {
   const histName = p?.HISTORICAL_NAME || p?.NUTS_NAME || rawName;
+  if (s >= 66) {
+    return makeResult(
+      'SOV',
+      `${histName || 'Tallinn'} — RSS Estone (Pikk Hermann 24 Feb & Via Baltica 23 Ago 1989 · Ancora URSS)`,
+      `24 Febbraio / 23 Agosto – 31 Dicembre 1989 (RSS Estone — Via Baltica): il 24 febbraio il tricolore nazionale viene issato sulla torre Pikk Hermann a Tallinn e il 23 agosto 1989 milioni di cittadini formano la catena umana della Via Baltica. Nessuna indipendenza formale prima del 1990–1991 (sovranità ancora SOV).`,
+      'Comintern',
+      'SSSR — Estonskaya SSR (Via Baltica 23 Ago 1989 · Pre-Indipendenza · SOV)'
+    );
+  }
   if (s >= 65) {
     return makeResult(
       'SOV',
@@ -11821,6 +11848,15 @@ export function resolveLithuanianProvince(
   const histName = p?.HISTORICAL_NAME || p?.NUTS_NAME || rawName;
   const nrm = normStr(nid + ' ' + (histName || '') + ' ' + (rawName || ''));
   const isMemel = nid === 'LT023' || nid === 'MEMEL' || nrm.includes('memel') || nrm.includes('klaipedos krastas');
+  if (s >= 66) {
+    return makeResult(
+      'SOV',
+      `${isMemel ? 'Klaipėda / Memel' : histName || 'Vilnius'} — RSS Lituana (Sovranità 18 Mag, Via Baltica 23 Ago & Scissione PCL 20 Dic 1989 · Ancora URSS)`,
+      `18 Maggio / 23 Agosto / 20 Dicembre 1989 (RSS Lituana): dichiarazione di sovranità (18 mag), Via Baltica (23 ago) e scissione del Partito Comunista Lituano dal PCUS (20 dic 1989 · tricolore LTU_SSR_1988). Nessuna indipendenza formale fino all'11 marzo 1990.`,
+      'Comintern',
+      'SSSR — Lietuvos TSR (LTU_SSR_1988 · Pre-Mar 1990 · SOV)'
+    );
+  }
   if (s >= 65) {
     return makeResult(
       'SOV',
@@ -12246,6 +12282,47 @@ export function resolveLevantMandateProvince(ft: any, s: number): ResolvedTerrit
   if (s >= 35) {
     const rawTitle = props.HISTORICAL_NAME || props.NAME || props.name || (isLeb ? 'Beirut' : 'Damasco');
     if (isLeb) {
+      if (s >= 66) {
+        const isBeirut = pOrig === 'LBBA' || pNid === 'LBBA' || pName.includes('beirut') || pName.includes('beyrouth');
+        const isMountLebanon = pOrig === 'LBJL' || pNid === 'LBJL' || pName.includes('mount') || pName.includes('monte');
+        if (isBeirut) {
+          return makeResult(
+            'LEB',
+            'Beirut — Guerra di Liberazione (14 Mar), Accordo di Ta’if (22 Ott) & Pres. Elias Hrawi vs Gen. Aoun (1989)',
+            "14 Marzo / 22 Ottobre / 22–24 Novembre 1989 (Beirut — Libano): il 14 marzo il Gen. Michel Aoun lancia la 'Guerra di Liberazione' contro la presenza siriana. Il 22 ottobre i deputati firmano a Ta'if la Carta di Riconciliazione Nazionale. Dopo l'assassinio del neoeletto Pres. René Moawad (22 nov), il 24 novembre Elias Hrawi assume la presidenza opponendosi ad Aoun asserragliato a Beirut Est.",
+            'Neutrale',
+            'Repubblica Libanese — Pres. Elias Hrawi (Ta’if) vs Gen. Michel Aoun (Beirut Est · Dic 1989)'
+          );
+        }
+        if (isMountLebanon) {
+          return makeResult(
+            'LEB',
+            'Monte Libano / Baabda — Roccaforte Gen. Michel Aoun (Rifiuto Accordo di Ta’if · Dic 1989)',
+            "22 Ottobre – 31 Dicembre 1989 (Monte Libano — Baabda): il Gen. Michel Aoun respinge l'Accordo di Ta'if poiché non fissa un calendario certo di ritiro siriano, mantenendo il controllo dell'enclave cristiana di Baabda e del Monte Libano.",
+            'Neutrale',
+            'Repubblica Libanese — Gen. Michel Aoun (Baabda / Monte Libano · Dic 1989)'
+          );
+        }
+        const isSouthSecurityZone =
+          pOrig === 'LBJA' ||
+          pNid === 'LBJA' ||
+          pOrig === 'LBNA' ||
+          pNid === 'LBNA' ||
+          pName.includes('meridionale') ||
+          pName.includes('liban-sud') ||
+          pName.includes('sidone') ||
+          pName.includes('tiro') ||
+          pName.includes('nabatieh');
+        if (isSouthSecurityZone) {
+          return makeResult(
+            'LEB',
+            `${rawTitle} — Fascia di Sicurezza Sud IDF / SLA & UNIFIL (Post-Ta’if Dic 1989)`,
+            `31 Dicembre 1989 (${rawTitle} — Libano Meridionale): Israele e l'Esercito del Libano del Sud (SLA) mantengono la Fascia di Sicurezza di frontiera e Jezzine, mentre l'Accordo di Ta'if apre la strada alla fine della guerra civile nel resto del Paese.`,
+            'Neutrale',
+            `Repubblica Libanese — Fascia di Sicurezza IDF/SLA & UNIFIL (Dic 1989)`
+          );
+        }
+      }
       if (s >= 65) {
         const isBeirut = pOrig === 'LBBA' || pNid === 'LBBA' || pName.includes('beirut') || pName.includes('beyrouth');
         const isMountLebanon = pOrig === 'LBJL' || pNid === 'LBJL' || pName.includes('mount') || pName.includes('monte');
@@ -13375,6 +13452,15 @@ export function resolvePalestineMandateProvince(ft: any, s: number): ResolvedTer
   // STEP >= 44 (31 Dicembre 1967): Guerra dei Sei Giorni (5–10 Giu 1967) — Gaza, Cisgiordania, Gerusalemme Est & Golan sotto Israele
   if (s >= 44) {
     if (pNid === 'PAL_GAZ' || pOrig === 'PSGZA' || pOrig === 'PSGZZ' || pName.includes('gaza') || pName.includes('rafah') || pName.includes('khan')) {
+      if (s >= 66) {
+        return makeResult(
+          'ISR',
+          'Striscia di Gaza — 3° Anno Prima Intifada · Occupazione ISR & Co-bandiera PSE_1988 (Dic 1989)',
+          "Dicembre 1989 (Striscia di Gaza — Prima Intifada): prosegue nel terzo anno la Prima Intifada palestinese sotto occupazione militare israeliana (ISR) con co-bandiera diplomatica PSE_1988 (nessuna autonomia territoriale effettiva prima degli Accordi di Oslo del 1993–1994).",
+          'Alleati',
+          'Striscia di Gaza — Occupazione Militare ISR (Co-bandiera PSE_1988 · Prima Intifada Dic 1989)'
+        );
+      }
       if (s >= 65) {
         return makeResult(
           'ISR',
@@ -13402,6 +13488,15 @@ export function resolvePalestineMandateProvince(ft: any, s: number): ResolvedTer
       );
     }
     if (pNid === 'PAL_JRS' || pOrig === 'ILJM' || pName.includes('jerusalem') || pName.includes('gerusalemme') || pName.includes('al-quds')) {
+      if (s >= 66) {
+        return makeResult(
+          'ISR',
+          'Gerusalemme Unificata — 3° Anno Prima Intifada · Controllo ISR & Co-bandiera PSE_1988 (Dic 1989)',
+          "Dicembre 1989 (Gerusalemme): Israele (PM Yitzhak Shamir) esercita pieno controllo militare e amministrativo sulla città mentre prosegue la Prima Intifada e lo Stato di Palestina (PSE_1988) mantiene il riconoscimento diplomatico internazionale.",
+          'Alleati',
+          'Medinat Yisrael — Gerusalemme (PM Yitzhak Shamir · Co-bandiera PSE_1988 · Dic 1989)'
+        );
+      }
       if (s >= 65) {
         return makeResult(
           'ISR',
@@ -13438,6 +13533,15 @@ export function resolvePalestineMandateProvince(ft: any, s: number): ResolvedTer
       );
     }
     if (pNid === 'PAL_SAM' || pOrig === 'PSWBK' || pName.includes('samaria') || pName.includes('judea') || pName.includes('giudea') || pName.includes('nablus') || pName.includes('hebron') || pName.includes('west bank')) {
+      if (s >= 66) {
+        return makeResult(
+          'ISR',
+          'Cisgiordania / West Bank — 3° Anno Prima Intifada · Occupazione ISR & Co-bandiera PSE_1988 (Dic 1989)',
+          "Dicembre 1989 (Cisgiordania / West Bank): l'IDF israeliano (ISR) mantiene l'occupazione militare integrale mentre prosegue la Prima Intifada palestinese sotto la co-bandiera diplomatica PSE_1988.",
+          'Alleati',
+          'Cisgiordania / West Bank — Occupazione Militare ISR (PSE_1988 · Dic 1989)'
+        );
+      }
       if (s >= 65) {
         return makeResult(
           'ISR',
@@ -15106,6 +15210,36 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         .replace(/della Capitale Reale del Cairo/i, 'del Cairo')
         .replace(/\/\s*Base Navale della Royal Navy/i, '')
         .replace(/\s*\((?:Zona|Comando)\s+Militare\s+Britannic[ao]\s+del\s+Canale\)/i, ' (Sponda Ovest Canale di Suez)');
+    if (s >= 66) {
+      const isMatrouh66 = cleanId === 'EGMT' || (egMeta?.nameLatn || rawName).toLowerCase().includes('matruh');
+      if (isSinaiEast) {
+        const isSouthEast66 = cleanId === 'EGJS_EAST';
+        return makeResult(
+          'EGY',
+          isSouthEast66
+            ? `${egDisplayBase} — Taba Restituita Fisicamente all’Egitto (15 Mar 1989 · 100% Sinai EGY)`
+            : `${egDisplayBase} — Sovranità Egitto (MFO · EGY_1984)`,
+          isSouthEast66
+            ? `${egDisplayBase} · 15 Marzo – 31 Dicembre 1989 (Sinai Sud-Orientale — Taba): il 15 marzo 1989 la bandiera egiziana viene issata sulla micro-enclave costiera di Taba, completando fisicamente la restituzione dell'intera Penisola del Sinai all'Egitto (nessuna presenza israeliana residua · EGY_1984).`
+            : `${egDisplayBase} · 31 Dicembre 1989 (Sinai Nord-Orientale — Egitto / MFO): piena sovranità egiziana e monitoraggio MFO (bandiera EGY_1984).`,
+          'Alleati',
+          isSouthEast66
+            ? `Repubblica Araba d'Egitto — Taba Restituita (15 Mar 1989 · 100% Sinai EGY)`
+            : `Repubblica Araba d'Egitto — Pres. Hosni Mubarak (MFO · EGY_1984)`
+        );
+      }
+      return makeResult(
+        'EGY',
+        egDisplayBase
+          ? `${egDisplayBase} (Egitto — Taba Resa 15 Mar & Rientro Lega Araba 23 Mag 1989 · EGY_1984)`
+          : `${egTop.name || rawName} (Egitto · EGY_1984 · Pres. Hosni Mubarak)`,
+        `${egMeta?.nameLatn || rawName} · 31 Dicembre 1989 (Repubblica Araba d'Egitto): sotto Hosni Mubarak l'Egitto ottiene la riconsegna fisica di Taba (15 marzo 1989) e viene riammesso nella Lega Araba al Vertice di Casablanca (23 maggio 1989 · sede ancora a Tunisi fino al 1990).`,
+        'Alleati',
+        isMatrouh66
+          ? `Repubblica Araba d'Egitto — Matrouh (Pres. Hosni Mubarak · EGY_1984)`
+          : `Repubblica Araba d'Egitto — Pres. Hosni Mubarak (Dic 1989 · EGY_1984)`
+      );
+    }
     if (s >= 65) {
       const isMatrouh65 = cleanId === 'EGMT' || (egMeta?.nameLatn || rawName).toLowerCase().includes('matruh');
       if (isSinaiEast) {
@@ -18103,6 +18237,18 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             topGer16?.adminTitle || 'Generalgouvernement / Deutsches Reich'
           );
         }
+        if (s >= 66) {
+          const isGdansk = nid === 'PL63' || nrm.includes('gdansk') || nrm.includes('trojmie') || nrm.includes('pomorskie');
+          return makeResult(
+            'POL',
+            isGdansk
+              ? 'Danzica / Pomorskie — Repubblica di Polonia (Solidarność Legalizzato 17 Apr · POL_1989 31 Dic 1989)'
+              : `${rawName || 'Polska'} — Repubblica di Polonia (PM Mazowiecki 24 Ago · Aquila Coronata POL_1989 · 31 Dic 1989)`,
+            "Febbraio–Dicembre 1989 (Repubblica di Polonia — Rzeczpospolita Polska): dopo la Tavola Rotonda (6 feb–5 apr), la legalizzazione di Solidarność (17 apr) e la vittoria elettorale del 4/18 giugno, il 24 agosto Tadeusz Mazowiecki diventa il primo premier non comunista del blocco est. Con l'emendamento del 29/31 dicembre 1989 la PRL diventa Repubblica di Polonia ripristinando l'Aquila Bianca coronata (POL_1989).",
+            'Comintern',
+            'Rzeczpospolita Polska (Pres. Wojciech Jaruzelski · PM Tadeusz Mazowiecki · POL_1989 31 Dic 1989)'
+          );
+        }
         if (s >= 65) {
           const isGdansk = nid === 'PL63' || nrm.includes('gdansk') || nrm.includes('trojmie') || nrm.includes('pomorskie');
           return makeResult(
@@ -18342,6 +18488,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         return resolveFelvidek(s, rawName || 'Južné Slovensko', p.NUTS_NAME || rawName, p.NAME_GERM || '', p.HISTORICAL_NOTE || '', nid);
       }
       if (nid === 'CZE_ZAOLZIE' || p.REGION_KIND === 'ZAOLZIE') {
+        if (s >= 66) {
+          return makeResult(
+            'CZE',
+            'Český Těšín, Karviná & Bohumín (ČSSR — Rivoluzione di Velluto & Pres. Václav Havel 29 Dic 1989)',
+            "17 Novembre – 31 Dicembre 1989 (Cecoslovacchia — Rivoluzione di Velluto): il crollo pacifico del regime comunista porta all'elezione di Alexander Dubček alla guida del Parlamento (28 dic) e dello scrittore dissidente Václav Havel a Presidente (29 dic 1989). La denominazione ufficiale ČSSR resta vigente fino al marzo–aprile 1990.",
+            'Comintern',
+            'Československá socialistická republika — ČSSR (Pres. Václav Havel · 29 Dic 1989)'
+          );
+        }
         if (s >= 46) {
           return makeResult(
             'CZE',
@@ -18512,6 +18667,16 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         return makeResult('CZE', cTop.name || rawName, 'Krajina Slovenská (Československá republika)');
       }
 
+      if (s >= 66) {
+        return makeResult(
+          'CZE',
+          `${rawName || 'Slovensko'} (RSS Slovacca / ČSSR — Rivoluzione di Velluto · Pres. Václav Havel 29 Dic 1989)`,
+          "17 Novembre – 31 Dicembre 1989 (Slovacchia — ČSSR): con la Rivoluzione di Velluto, Alexander Dubček presiede l'Assemblea Federale (28 dic) e Václav Havel è eletto Presidente della Cecoslovacchia (29 dic 1989). Denominazione ufficiale ancora ČSSR fino al 1990.",
+          'Comintern',
+          'Slovenská socialistická republika — ČSSR (Pres. Václav Havel · Dic 1989)'
+        );
+      }
+
       if (s >= 46) {
         return makeResult(
           'CZE',
@@ -18627,6 +18792,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
           bTop.owner === 'SOV' ? 'Comintern' : s >= 19 ? 'Comintern' : s >= 18 ? 'Alleati' : 'Asse';
         return makeResult(bTop.owner, bTop.name, bTop.note, hFac, bTop.adminTitle);
       }
+      if (s >= 66) {
+        return makeResult(
+          'HUN',
+          'Magyar Köztársaság — Repubblica d’Ungheria (Confine Aperto 10–11 Set · Proclamazione 23 Ott 1989)',
+          "2 Maggio / 10–11 Settembre / 23 Ottobre 1989 (Repubblica d'Ungheria): smantellato il filo spinato con l'Austria (2 mag) e aperto il confine occidentale ai cittadini della RDT (10–11 set), il 7 ottobre il MSZMP si scioglie e il 23 ottobre Mátyás Szűrös proclama la Repubblica d'Ungheria.",
+          'Comintern',
+          'Magyar Köztársaság — Pres. ad interim Mátyás Szűrös & PM Miklós Németh (Dic 1989)'
+        );
+      }
       if (s >= 65) {
         return makeResult(
           'HUN',
@@ -18681,6 +18855,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       const bTop = resolveBalkansToponym(nid, rawName, nrm, 'ROM', s);
       const roOwner = bTop?.owner || 'ROM';
       const top = bTop || getTop(roOwner);
+      if (s >= 66) {
+        return makeResult(
+          'ROM',
+          `${bTop?.name || 'Romania'} (Rivoluzione Dic 1989 · FSN Ion Iliescu · Tricolore ROM_1989 27 Dic)`,
+          "16–27 Dicembre 1989 (Romania — Fine di Ceaușescu): insurrezione di Timișoara (16–17 dic) e Bucarest (21–22 dic); Nicolae Ceaușescu viene giustiziato il 25 dicembre. Il Fronte di Salvezza Nazionale (FSN · Ion Iliescu · PM Petre Roman) adotta il 27 dicembre il tricolore nazionale privo dello stemma comunista (ROM_1989).",
+          'Comintern',
+          'România — FSN (Ion Iliescu · PM Petre Roman · ROM_1989 27 Dic 1989)'
+        );
+      }
       if (s >= 29) {
         return makeResult(
           'ROM',
@@ -18781,6 +18964,17 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'BUL':
     case 'BGR':
     case 'BG': {
+      if (s >= 66) {
+        const bTop = resolveBalkansToponym(nid, rawName, nrm, 'BUL', s);
+        const top = bTop || getTop('BUL');
+        return makeResult(
+          'BUL',
+          bTop?.name || top.name,
+          "10 Novembre – 31 Dicembre 1989 (Bulgaria — Caduta di Todor Živkov): il comitato centrale rimuove Todor Živkov dopo 35 anni di potere e nomina Petăr Mladenov alla guida del partito e dello Stato.",
+          'Comintern',
+          'Narodna Republika Bălgariya — Petăr Mladenov (Caduta Živkov 10 Nov 1989)'
+        );
+      }
       if (s >= 20) {
         const bTop = resolveBalkansToponym(nid, rawName, nrm, 'BUL', s);
         const top = bTop || getTop('BUL');
@@ -21752,6 +21946,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'BRA':
     case '076':
     case 'XBR':
+      if (s >= 66) {
+        return makeResult(
+          'BRA',
+          `${rawName || 'Brasil'} (Elezioni Dirette: Collor Eletto 17 Dic 1989 · Pres. Sarney Ancora in Carica)`,
+          "17 Dicembre – 31 Dicembre 1989 (Brasile — Nova República): alle prime elezioni presidenziali dirette dopo la dittatura vince Fernando Collor de Mello; il Presidente uscente José Sarney rimane in carica fino al 15 marzo 1990.",
+          'Alleati',
+          'República Federativa do Brasil — Pres. José Sarney (Eletto Fernando Collor · Pre-Mar 1990)'
+        );
+      }
       if (s >= 62) {
         return makeResult(
           'BRA',
@@ -21855,6 +22058,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'CHL':
     case '152':
     case 'XCL':
+      if (s >= 66) {
+        return makeResult(
+          'CHL',
+          `${getTop('CHL').name || rawName || 'Repubblica del Cile'} (Elezioni 14 Dic: Patricio Aylwin Eletto · Pinochet in Carica)`,
+          "14–31 Dicembre 1989 (Cile — Transizione Democratica): il democratico cristiano Patricio Aylwin vince le elezioni presidenziali del 14 dicembre 1989; il Gen. Augusto Pinochet resta tuttavia Presidente in carica fino all'11 marzo 1990.",
+          'Alleati',
+          'República de Chile — Gen. Augusto Pinochet (In carica fino Mar 1990 · Eletto Patricio Aylwin)'
+        );
+      }
       if (s >= 65) {
         return makeResult(
           'CHL',
@@ -21893,6 +22105,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'COL':
     case '170':
     case 'XCO':
+      if (s >= 66) {
+        return makeResult(
+          'COL',
+          `${rawName || 'Colombia'} (Guerra al Cartello di Medellín · Galán †18 Ago, Avianca 203 & DAS 1989)`,
+          "Agosto–Dicembre 1989 (Colombia — Pres. Virgilio Barco): l'offensiva narcoterrorista del Cartello di Medellín colpisce il candidato presidenziale Luis Carlos Galán (18 ago), il volo Avianca 203 (27 nov) e la sede del DAS a Bogotà (6 dic 1989).",
+          'Alleati',
+          'República de Colombia — Pres. Virgilio Barco (Crisi Cartello di Medellín · Dic 1989)'
+        );
+      }
       if (s >= 62) {
         return makeResult(
           'COL',
@@ -22010,6 +22231,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'PRY':
     case '600':
     case 'XPY':
+      if (s >= 66) {
+        return makeResult(
+          'PAR',
+          `${rawName || 'Paraguay'} (Colpo di Stato Gen. Andrés Rodríguez 2–3 Feb 1989 · Fine Era Stroessner)`,
+          "2–3 Febbraio – 31 Dicembre 1989 (Paraguay — Asunción): il Gen. Andrés Rodríguez rovescia la dittatura di 35 anni del Gen. Alfredo Stroessner aprendo la transizione democratica (eletto Presidente a maggio 1989).",
+          'Alleati',
+          'República del Paraguay — Pres. Gen. Andrés Rodríguez (2–3 Feb 1989)'
+        );
+      }
       return makeResult('PAR', getTop('PAR').name, 'Repubblica del Paraguay');
     case 'UY':
     case 'URY':
@@ -22113,6 +22343,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'SLV':
     case '222':
     case 'XSV':
+      if (s >= 66) {
+        return makeResult(
+          'SLV',
+          'Repubblica di El Salvador (Pres. Cristiani · Offensiva Urbana FMLN Nov 1989 & Strage UCA)',
+          "11 Novembre – 31 Dicembre 1989 (El Salvador — San Salvador): sotto il nuovo Presidente Alfredo Cristiani (ARENA), il FMLN scatena una vasta offensiva urbana sulla capitale; il 16 novembre uno squadrone militare uccide sei gesuiti dell'UCA.",
+          'Alleati',
+          'República de El Salvador — Pres. Alfredo Cristiani (Offensiva FMLN Nov 1989)'
+        );
+      }
       if (s >= 64) {
         return makeResult(
           'SLV',
@@ -22188,6 +22427,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'NIC':
     case '558':
     case 'XNI':
+      if (s >= 66) {
+        return makeResult(
+          'NIC',
+          'Repubblica del Nicaragua — Accordi di Tela (Ago 1989 · Pres. Daniel Ortega Ancora in Carica)',
+          "Agosto–Dicembre 1989 (Nicaragua — Managua): gli accordi regionali di Tela prevedono la smobilitazione volontaria dei Contras; Daniel Ortega resta Presidente fino alle elezioni del 25 febbraio 1990.",
+          'Comintern',
+          'República de Nicaragua — Pres. Daniel Ortega (Pre-Feb 1990 · FSLN)'
+        );
+      }
       if (s >= 65) {
         return makeResult(
           'NIC',
@@ -22286,6 +22534,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         }
         const topCanal = getExtendedToponym('Panama Canal Zone', 'USA', nid, c, s);
         return makeResult('USA', topCanal.name || 'Zona del Canale di Panama (USA)', topCanal.note || 'Territorio Strategico USA (Trattato Hay-Bunau-Varilla)', 'Alleati', topCanal.adminTitle);
+      }
+      if (s >= 66) {
+        return makeResult(
+          'PAN',
+          'República de Panamá — Operation Just Cause USA (20–31 Dic 1989 · Noriega nella Nunziatura Vaticana)',
+          "20–31 Dicembre 1989 (Repubblica di Panama — Invasione USA): le forze statunitensi lanciano Operation Just Cause (co-bandiera USA) abbattendo il regime del Gen. Manuel Noriega e insediando il Presidente eletto Guillermo Endara. Al 31 dicembre 1989 Noriega resta ancora rifugiato nella Nunziatura Vaticana a Città di Panama (si arrenderà il 3 gennaio 1990).",
+          'Alleati',
+          'República de Panamá — Pres. Guillermo Endara (Operation Just Cause USA · Dic 1989)'
+        );
       }
       if (s >= 65) {
         return makeResult(
@@ -22896,6 +23153,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
           'U.S. Pacific Ocean Areas — Marshall Islands'
         );
       }
+      if ((cntr === 'FM' || cntr === 'FSM' || cntr === '583' || nrm.includes('micronesia') || nrm.includes('carolin')) && s >= 66) {
+        return makeResult(
+          'FSM',
+          'Stati Federati di Micronesia (COFA USA · Capitale Palikir 3 Nov 1989 · FSM_1986)',
+          "3 Novembre – 31 Dicembre 1989 (Stati Federati di Micronesia): trasferimento ufficiale della capitale da Kolonia a Palikir sull'isola di Pohnpei (Presidente John Haglelgam · COFA USA · non membro ONU fino al 1991).",
+          'Alleati',
+          'Federated States of Micronesia — Pres. John Haglelgam (Palikir · 3 Nov 1989 · FSM_1986)'
+        );
+      }
       if ((cntr === 'FM' || cntr === 'FSM' || cntr === '583' || nrm.includes('micronesia') || nrm.includes('carolin')) && s >= 63) {
         return makeResult(
           'FSM',
@@ -23040,6 +23306,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       );
     case 'SAF':
     case 'ZA':
+      if (s >= 66) {
+        return makeResult(
+          'SAF',
+          'Repubblica del Sudafrica (Pres. F. W. de Klerk Ago–Set 1989 · Mandela Ancora Incarcerato)',
+          "Agosto–Dicembre 1989 (Sudafrica): F. W. de Klerk succede a P. W. Botha (ago–set 1989) e libera Walter Sisulu e altri dirigenti dell'ANC (ott), ma Nelson Mandela rimane ancora detenuto e l'ANC bandito fino al febbraio 1990. Namibia ancora sotto sovranità SAF (transizione UNTAG).",
+          'Alleati',
+          'Republic of South Africa — State Pres. F. W. de Klerk (Mandela Detenuto Pre-Feb 1990)'
+        );
+      }
       if (s >= 63) {
         return makeResult(
           'SAF',
@@ -23938,6 +24213,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'LBR':
     case '430':
     case 'XLR':
+      if (s >= 66) {
+        return makeResult(
+          'LBR',
+          'Repubblica di Liberia (Attacco NPFL di Charles Taylor a Nimba · 24 Dic 1989)',
+          "24–31 Dicembre 1989 (Liberia — Contea di Nimba): il 24 dicembre 1989 il National Patriotic Front of Liberia (NPFL) guidato da Charles Taylor penetra dalla Costa d'Avorio nella contea di Nimba dando inizio alla Prima Guerra Civile Liberiana contro il regime del Presidente Samuel Doe.",
+          'Neutrale',
+          'Republic of Liberia — Pres. Samuel K. Doe vs NPFL Charles Taylor (Nimba · 24 Dic 1989)'
+        );
+      }
       if (s >= 62) {
         return makeResult(
           'LBR',

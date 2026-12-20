@@ -231,6 +231,11 @@ import {
   LTU_SSR_1988_DATA_URL,
   DMA_1988_DATA_URL,
 } from './flags/flags1988';
+import {
+  CAM_1989_DATA_URL,
+  ROM_1989_DATA_URL,
+  POL_1989_DATA_URL,
+} from './flags/flags1989';
 
 const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: number }> = {
   MOZ_1975: { dataUrl: MOZ_1975_DATA_URL, width: 1023, height: 614 },
@@ -310,6 +315,9 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   PSE_1988: { dataUrl: PSE_1988_DATA_URL, width: 1200, height: 600 },
   LTU_SSR_1988: { dataUrl: LTU_SSR_1988_DATA_URL, width: 1200, height: 600 },
   DMA_1988: { dataUrl: DMA_1988_DATA_URL, width: 1200, height: 600 },
+  CAM_1989: { dataUrl: CAM_1989_DATA_URL, width: 1800, height: 1200 },
+  ROM_1989: { dataUrl: ROM_1989_DATA_URL, width: 600, height: 400 },
+  POL_1989: { dataUrl: POL_1989_DATA_URL, width: 1280, height: 800 },
 };
 
 import { FLAGS_1936 } from './flags/flags1936';
@@ -750,9 +758,12 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
 
 
-  // POLONIA — Seconda Repubblica (1928-1944 Aquila Incoronata) vs Dopoguerra / PRL (1945-1980 vermiglio vs 31 Gen 1980-1990 cremisi)
+  // POLONIA — Seconda Repubblica (1928-1944 Aquila Incoronata) vs Dopoguerra / PRL (1945-1980 vermiglio vs 31 Gen 1980-30 Dic 1989 cremisi) vs Repubblica di Polonia (31 Dic 1989 Aquila Incoronata)
   POL: (step?: number) => {
     const s = typeof step === 'number' ? step : 0;
+    if (s >= 66) {
+      return officialSvgFlag('POL_1989', 'Repubblica di Polonia — Rzeczpospolita Polska (Emendamento 29/31 Dic 1989 · Aquila Bianca Coronata)');
+    }
     if (s >= 57) {
       return officialSvgFlag('POL_1980', 'Repubblica Popolare Polacca (Legge 31 Gennaio 1980 · Rosso Cremisi)');
     }
@@ -764,6 +775,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
       '0 0 1280 800'
     );
   },
+  POL_1989: () => officialSvgFlag('POL_1989', 'Repubblica di Polonia — Rzeczpospolita Polska (31 Dic 1989 · Aquila Bianca Coronata)'),
 
 
 
@@ -1016,9 +1028,12 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
     );
   },
 
-  // REGNO DI ROMANIA (fino al 29 dic 1947) -> RPR (30 dic 1947 / 13 apr 1948 / 24 set 1952) -> RSR (Costituzione 21 ago 1965 — Step >= 42)
+  // REGNO DI ROMANIA (fino al 29 dic 1947) -> RPR -> RSR (21 ago 1965 – 26 dic 1989) -> Tricolore privo di stemma (27 Dic 1989 — Step >= 66)
   ROM: (step?: number) => {
     const s = typeof step === 'number' ? step : 0;
+    if (s >= 66) {
+      return officialSvgFlag('ROM_1989', 'Romania — FSN Post-Ceaușescu (Decreto 27 Dicembre 1989 · Tricolore privo di stemma comunista)');
+    }
     if (s >= 42) {
       // Costituzione RSR del 21 Agosto 1965: Repubblica Socialista di Romania (Wikimedia Commons Flag_of_Romania_(1965–1989).svg)
       return officialSvgFlag('ROM_1965', 'Repubblica Socialista di Romania — RSR (Costituzione 21 Agosto 1965)');
@@ -1041,6 +1056,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
     );
   },
   ROM_1965: () => officialSvgFlag('ROM_1965', 'Repubblica Socialista di Romania — RSR (Costituzione 21 Agosto 1965)'),
+  ROM_1989: () => officialSvgFlag('ROM_1989', 'Romania — FSN Post-Ceaușescu (Decreto 27 Dicembre 1989 · Tricolore senza stemma)'),
 
   // ZARATO DI BULGARIA & REPUBBLICA POPOLARE DI BULGARIA (Costituzione Dimitrov 4 dic 1947; Revisione 1967–1971; Costituzione 18 mag 1971 — Step >= 48)
   BUL: (step?: number) => {
@@ -1328,16 +1344,20 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   KINGDOM_OF_LAOS: (step?: number) => HISTORICAL_FLAGS['LAO'](step),
   REGNO_DEL_LAOS: (step?: number) => HISTORICAL_FLAGS['LAO'](step),
 
-  // REGNO DI CAMBOGIA (1949–1970) -> REPUBBLICA KHMER (1970–Apr 1975) -> KAMPUCHEA KHMER ROSSI (17 Apr 1975 – 6 Gen 1979) -> RPK (dal 7 Gen 1979)
+  // REGNO DI CAMBOGIA (1949–1970) -> REPUBBLICA KHMER (1970–Apr 1975) -> KAMPUCHEA KHMER ROSSI (17 Apr 1975 – 6 Gen 1979) -> RPK (7 Gen 1979 – 29 Apr 1989) -> STATO DI CAMBOGIA (30 Apr 1989)
+  CAM_1989: () =>
+    officialSvgFlag('CAM_1989', 'Stato di Cambogia — Rosso/Blu con Angkor Wat a 5 Torri (30 Apr 1989 – 1992)'),
   CAM_1979: () =>
-    officialSvgFlag('CAM_1979', 'Repubblica Popolare di Kampuchea — RPK (Dal 7 Gennaio 1979 · Angkor Wat a 5 Torri)'),
+    officialSvgFlag('CAM_1979', 'Repubblica Popolare di Kampuchea — RPK (7 Gennaio 1979 – 29 Aprile 1989 · Angkor Wat a 5 Torri)'),
   CAM_1975: () =>
     officialSvgFlag('CAM_1975', 'Kampuchea — Regime dei Khmer Rossi (Dal 17 Aprile 1975 · Angkor Wat a 3 Torri)'),
   CAM_DK: () => HISTORICAL_FLAGS['CAM_1975'](),
   CAM_1970: () =>
     officialSvgFlag('CAM_1970', 'Repubblica Khmer — Cambogia (9 Ottobre 1970 – 17 Aprile 1975 · Cantone Rosso & Tre Stelle)'),
   CAM: (step?: number) =>
-    step !== undefined && step >= 56
+    step !== undefined && step >= 66
+      ? HISTORICAL_FLAGS['CAM_1989']()
+      : step !== undefined && step >= 56
       ? HISTORICAL_FLAGS['CAM_1979']()
       : step !== undefined && step >= 52
       ? HISTORICAL_FLAGS['CAM_1975']()
@@ -5739,7 +5759,7 @@ export function getSecondaryCoFlag(
     }
   }
 
-  if (step >= 56 && code === 'AFG') {
+  if (step >= 56 && step <= 65 && code === 'AFG') {
     const afgSovGarrisoned1988 = new Set([
       'AF_KAB',
       'AF_PAR',
@@ -5820,7 +5840,7 @@ export function getSecondaryCoFlag(
     }
   }
 
-  if (step >= 56 && code === 'CAM') {
+  if (step >= 56 && step <= 65 && code === 'CAM') {
     return {
       code: 'VIE_1955',
       title:
@@ -5828,6 +5848,29 @@ export function getSecondaryCoFlag(
           ? 'Presidio Militare del Vietnam in Kampuchea — Riduzione Parziale 1988 (Ritiro Completo solo Set 1989)'
           : 'Presidio Militare Permanente del Vietnam nella Repubblica Popolare di Kampuchea (dal 7 Gen 1979)',
       openTarget: 'VIE_1955',
+    };
+  }
+
+  if (step >= 66 && code === 'PAN') {
+    return {
+      code: 'USA',
+      title: 'Operation Just Cause — Intervento Militare USA a Panama (20–31 Dicembre 1989 · Noriega rifugiato nella Nunziatura Vaticana)',
+      openTarget: 'USA',
+    };
+  }
+
+  if (
+    step >= 66 &&
+    code === 'SAF' &&
+    (fidUpper === 'HIST_XX_SOUTH_WEST_AFRICA' ||
+      resNameLower.includes('namibia') ||
+      resNameLower.includes('south west africa') ||
+      resNameLower.includes('africa del sud-ovest'))
+  ) {
+    return {
+      code: 'UN_1947',
+      title: 'UNTAG (United Nations Transition Assistance Group) — Transizione ONU in Namibia (Ris. 435 · dal 1° Apr 1989 · Sovranità SAF fino Mar 1990)',
+      openTarget: 'UN_1947',
     };
   }
 
@@ -6615,6 +6658,7 @@ export function getSecondaryCoFlag(
 
   if (
     step >= 56 &&
+    step <= 65 &&
     code === 'AFG'
   ) {
     return {
@@ -6629,6 +6673,7 @@ export function getSecondaryCoFlag(
 
   if (
     step >= 56 &&
+    step <= 65 &&
     code === 'CAM'
   ) {
     return {

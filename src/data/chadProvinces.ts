@@ -410,6 +410,39 @@ export function resolveChadProvince(feature: any, step: number): ResolvedTerrito
     );
   }
 
+  // 1989 (Step 66): Accordo di Algeri (31 Ago 1989) su Aouzou — TD_AOUZOU resta occupata da LBY fino alla sentenza CIG del 1994
+  if (s >= 66) {
+    if (meta.id === 'TD_AOUZOU') {
+      return makeResult(
+        'LBY',
+        'Striscia di Aouzou — Gran Jamahiriya Libica (Accordo di Algeri 31 Ago 1989 · Deferimento CIG · Ancora LBY)',
+        "31 Agosto – 31 Dicembre 1989 (Striscia di Aouzou — Accordo Quadro di Algeri): Ciad e Libia firmano ad Algeri l'accordo per sottoporre la disputa territoriale sulla Striscia di Aouzou alla Corte Internazionale di Giustizia dell'Aja (sentenza nel 1994). Al 31 dicembre 1989 la Libia (LBY_1977) mantiene ancora l'occupazione militare effettiva della striscia.",
+        'Neutrale',
+        'Gran Jamahiriya Araba Libica — Settore Conteso di Aouzou (Accordo di Algeri 31 Ago 1989 · CIG)'
+      );
+    }
+    if (isNorth) {
+      return makeResult(
+        'TCD',
+        `${regionName} — Repubblica del Ciad (Accordo di Algeri 31 Ago 1989 · Sovranità TCD Post-Libia)`,
+        `${regionDetail} Nel 1989 il Ciad consolida il controllo sul Borkou-Ennedi-Tibesti mentre ad Algeri (31 agosto) concorda con la Libia il deferimento della disputa di Aouzou alla Corte Internazionale di Giustizia.`,
+        'Alleati',
+        `République du Tchad — ${regionName} (Accordo di Algeri 31 Ago 1989 · ${hub})`
+      );
+    }
+    return makeResult(
+      'TCD',
+      meta.id === 'TD_ND'
+        ? 'N’Djamena — Repubblica del Ciad (Hissène Habré · Accordo di Algeri con la Libia 31 Ago 1989)'
+        : `${regionName} — Repubblica del Ciad (Hissène Habré · 1989)`,
+      meta.id === 'TD_ND'
+        ? "31 Agosto – 31 Dicembre 1989 (Ciad — N’Djamena): dopo il tentato golpe di Idriss Déby/Hassan Djamous (aprile 1989), Hissène Habré firma l'Accordo di Algeri con la Libia (31 agosto) per deferire la questione di Aouzou alla CIG."
+        : `${regionDetail} Il governo di Hissène Habré mantiene il controllo del Ciad meridionale e centrale dopo l'Accordo di Algeri del 31 agosto 1989.`,
+      'Alleati',
+      `République du Tchad — Pres. Hissène Habré (Accordo di Algeri 1989 · ${hub})`
+    );
+  }
+
   // 1987 (Step 64): Vittoria Guerra delle Toyota (Fada 2 Gen, Ouadi Doum 22 Mar, Faya-Largeau 27 Mar, Maaten al-Sarra 5 Set, Cessate il Fuoco 11 Set) -> TCD su tutto il nord a sud di Aouzou (ZERO LBY/TCD_FROLINAT nel BET); Libia conserva solo TD_AOUZOU
   if (s >= 64) {
     if (meta.id === 'TD_AOUZOU') {

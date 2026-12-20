@@ -41,7 +41,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [-3.00, 53.40],  // Liverpool
     ],
     description: 'La fondamentale linea di rifornimento vitale per la sopravvivenza della Gran Bretagna (armi, petrolio, cibo) e successiva arteria postbellica.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66],
   },
   {
     id: 'mediterranean_suez_lifeline',
@@ -63,7 +63,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [45.00, 12.80],  // Aden (Oceano Indiano)
     ],
     description: 'Il corridoio imperiale britannico più rapido per collegare la madrepatria con l\'India Britannica, il Medio Oriente e l\'Estremo Oriente.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66],
   },
   {
     id: 'cape_route',
@@ -85,7 +85,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [72.85, 18.95],  // Bombay (India)
     ],
     description: 'Rotta strategica oceanica dell\'Atlantico meridionale e dell\'Oceano Indiano lungo il Capo di Buona Speranza.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66],
   },
   {
     id: 'pacific_singapore_tokyo',
@@ -128,7 +128,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       ],
     ],
     description: 'La fondamentale linea di comunicazione aeronavale e mercantile che unisce la costa pacifica statunitense a Pearl Harbor, Guam e alle Filippine attraverso l\'Oceano Pacifico.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66],
   },
 
   // Nuove rotte strategiche per il conflitto bellico (1940-1945)
@@ -358,7 +358,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'mediterranean_suez_lifeline':
-      if (step >= 65) {
+      if (step >= 66) {
+        statusNote = 'MEDITERRANEO 1989 — Vertice di Malta (2–3 Dic) · Taba Resa a EGY (15 Mar) · Rientro Egitto Lega Araba (23 Mag) · Ta if Libano (22 Ott)';
+        isContested = true;
+        color = '#5aa0c2';
+        description = 'Nel Mediterraneo del 1989 Bush e Gorbačëv chiudono simbolicamente la Guerra Fredda al Vertice di Malta (2–3 dic); l Egitto ottiene la riconsegna fisica di Taba (15 mar) e rientra nella Lega Araba (23 mag). In Libano l Accordo di Ta if apre la transizione verso la fine della guerra civile mentre prosegue la Prima Intifada.';
+      } else if (step >= 65) {
         statusNote = 'MEDITERRANEO 1988 — Dichiarazione di Algeri `PSE_1988` (15 Nov) · Lodo Taba (`EGY` 29 Set) · Libano Due Governi Aoun/Hoss (`LBBA`) · Volo Pan Am 103';
         isContested = true;
         color = '#5aa0c2';
@@ -536,7 +541,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'cape_route':
-      if (step >= 65) {
+      if (step >= 66) {
+        statusNote = 'INDIANO & AFRICA 1989 — UNTAG Namibia (1° Apr) · Ritiro IPKF Concordato (18 Set) · EPRDF Tigray · Nimba Liberia (24 Dic)';
+        isContested = true;
+        color = '#ad7e64';
+        description = 'In Africa e nell Oceano Indiano del 1989 si avvia la transizione ONU UNTAG in Namibia (1° apr · vittoria SWAPO nov), l EPRDF conquista il Tigray, scoppia la guerra civile liberiana a Nimba (24 dic) e Colombo concorda il ritiro dell IPKF (18 set). Nel Golfo Persico prosegue la tregua UNIIMOG dopo la morte di Khomeini (3 giu).';
+      } else if (step >= 65) {
         statusNote = 'GOLFO PERSICO & AFRICA 1988 — Cessate il Fuoco Iran–Iraq UNIIMOG (`IQBA` 100% `IRQ` · 20 Ago) · Op. Cactus (`MDV`) · Afabet (`EPLF`) · Accordi NY (`AOCCU`/`AOCNN`)';
         isContested = true;
         color = '#ad7e64';
@@ -703,7 +713,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'transpacific_us_hawaii':
-      if (step >= 65) {
+      if (step >= 66) {
+        statusNote = 'PACIFICO & ASIA 1989 — Era Heisei (Akihito) · Tienanmen · Unione di Myanmar · Stato di Cambogia (CAM_1989) · Ritiro VIE & URSS AFG';
+        isContested = true;
+        color = '#3d6c96';
+        description = 'In Asia orientale e nel Pacifico il 1989 vede l avvio dell Era Heisei in Giappone (8 gen), la repressione di Piazza Tienanmen in Cina (3–4 giu), la rinominazione dell Unione di Myanmar (18 giu), il ritiro completo sovietico dall Afghanistan (15 feb) e vietnamita dalla Cambogia (26 set · Pailin ai Khmer Rossi), le tre province in Nuova Caledonia e la capitale Palikir in Micronesia.';
+      } else if (step >= 65) {
         statusNote = 'ROTTA PACIFICA & ASIA 1988 — Scontro Spratly (`CCP_CHI`/`VIE` 14 Mar) · SLORC Birmania (`BUR`) · Olimpiadi Seul (`ROK`) · Ritiro Fase 1 URSS Afghanistan · Matignon';
         isContested = true;
         color = '#3d6c96';

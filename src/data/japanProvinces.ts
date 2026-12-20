@@ -1409,6 +1409,15 @@ export function resolveJapanProvince(ft: any, s: number): ResolvedTerritory {
       );
     }
     if (fidClean === 'JP47' || fidClean.includes('OKINAWA') || nrm.includes('okinawa') || nrm.includes('ryukyu')) {
+      if (s >= 66) {
+        return makeResult(
+          'JAP',
+          'Okinawa / Prefettura di Okinawa (Era Heisei — Imperatore Akihito · 8 Gen 1989 · PM Toshiki Kaifu)',
+          "7–8 Gennaio / 10 Agosto – 31 Dicembre 1989 (Giappone — Prefettura di Okinawa): alla morte dell'Imperatore Hirohito (7 gennaio 1989), sale al trono l'Imperatore Akihito inaugurando l'Era Heisei (8 gennaio 1989); PM Toshiki Kaifu dal 10 agosto. Okinawa resta la 47ª Prefettura del Giappone con basi USA denuclearizzate.",
+          'Alleati',
+          'Nihon-koku — Prefettura di Okinawa (Era Heisei · Imperatore Akihito · PM Toshiki Kaifu · 1989)'
+        );
+      }
       if (s >= 49) {
         return makeResult(
           'JAP',
@@ -1527,6 +1536,23 @@ export function resolveJapanProvince(ft: any, s: number): ResolvedTerritory {
     }
     // Tutte le prefetture metropolitane (Naichi): Occupazione Alleata unitaria SCAP (Step 18-28) -> Piena Sovranità del Giappone (Step 29+)
     const basePrefName = meta ? meta.historicalName : rawName;
+    if (s >= 66) {
+      const post1953Name = basePrefName.replace(/^Dai Nippon Teikoku\s*[—-]\s*/i, 'Nihon-koku (Giappone) — ');
+      const isTokyo = fidClean === 'JP13' || (meta && meta.id === 'JP13') || nrm.includes('tokyo');
+      return makeResult(
+        'JAP',
+        isTokyo
+          ? `${post1953Name} (Imperatore Akihito · Inizio Era Heisei 8 Gen 1989 · PM Toshiki Kaifu)`
+          : `${post1953Name} (Giappone — Era Heisei · Imperatore Akihito 1989)`,
+        isTokyo
+          ? "7–8 Gennaio / 10 Agosto – 31 Dicembre 1989 (Tokyo — Era Heisei): il 7 gennaio 1989 muore l'Imperatore Hirohito (Shōwa); il giorno seguente l'Imperatore Akihito inaugura l'Era Heisei. Dal 10 agosto 1989 Toshiki Kaifu è Primo Ministro del Giappone."
+          : "7–8 Gennaio – 31 Dicembre 1989 (Giappone — Era Heisei): con l'ascesa al trono dell'Imperatore Akihito (8 gennaio 1989), inizia l'Era Heisei nella continuità democratica e nell'alleanza con gli Stati Uniti (PM Toshiki Kaifu dal 10 agosto).",
+        'Alleati',
+        isTokyo
+          ? 'Nihon-koku — Tōkyō-to (Imperatore Akihito · Era Heisei · PM Toshiki Kaifu · Dic 1989)'
+          : 'Nihon-koku (Giappone — Imperatore Akihito · Era Heisei · PM Toshiki Kaifu · Dic 1989)'
+      );
+    }
     if (s >= 45) {
       const post1953Name = basePrefName.replace(/^Dai Nippon Teikoku\s*[—-]\s*/i, 'Nihon-koku (Giappone) — ');
       const isTokyo = fidClean === 'JP13' || (meta && meta.id === 'JP13') || nrm.includes('tokyo');

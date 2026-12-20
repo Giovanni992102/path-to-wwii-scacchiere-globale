@@ -692,7 +692,28 @@ export function resolveEthiopiaProvince(ft: any, s: number): ResolvedTerritory |
     );
   }
 
-  // Steps 29+ (1952–1988): Federazione, Derg, Guerra dell'Ogaden, Carestia/WPE (1984), PDRE (1987) & Afabet/Tigray (1988)
+  // Steps 29+ (1952–1989): Federazione, Derg, Guerra dell'Ogaden, Carestia/WPE (1984), PDRE (1987), Afabet (1988) & Tigray EPRDF (1989)
+  if (s >= 66) {
+    const isTigray = meta.id === 'ETTI' || meta.id === 'ETTI_NORTH_IT';
+    const isAmhara = meta.id === 'ETAM';
+    return makeResult(
+      'ETH',
+      isTigray
+        ? `${meta.labelIt} — Evacuata dalla PDRE · Controllo EPRDF/TPLF (Feb–Dic 1989 · ETH_1987)`
+        : isAmhara
+          ? `${meta.labelIt} — Offensiva EPRDF in Wollo & Gondar Settentrionale (1989 · ETH_1987)`
+          : `Repubblica Democratica Popolare d'Etiopia — ${meta.labelIt} (PDRE · Crisi Militare 1989 · ETH_1987)`,
+      isTigray
+        ? `Febbraio–Dicembre 1989 (${meta.labelIt} — Caduta di Shire & Evacuazione del Tigray): dopo la disfatta governativa nella battaglia di Shire (15–19 feb 1989), la PDRE di Mengistu evacua anche Macallè abbandonando l'intero Tigray al controllo de facto del TPLF/EPRDF (al 31 dic 1989 sovranità statale internazionale ancora ETH / ETH_1987).`
+        : isAmhara
+          ? `Estate–Dicembre 1989 (${meta.labelIt} — Offensiva EPRDF): dopo la conquista dell'intero Tigray, la coalizione ribelle EPRDF (guidata dal TPLF) sfonda in direzione del Wollo e del Gondar settentrionale minacciando le principali arterie verso Addis Abeba.`
+          : `Maggio–Dicembre 1989 (PDRE — ${meta.labelIt}): dopo il fallito golpe militare di maggio contro Mengistu Haile Mariam e la perdita del Tigray a favore del TPLF/EPRDF, il regime della PDRE vacilla gravemente (bandiera statale ETH_1987).`,
+      'Comintern',
+      isTigray
+        ? `Etiopia — Tigray Sotto Controllo EPRDF/TPLF (Evacuazione PDRE Feb 1989 · ETH_1987) — ${meta.labelIt}`
+        : `People's Democratic Republic of Ethiopia (PDRE · Crisi 1989 · ETH_1987) — ${meta.labelIt}`
+    );
+  }
   if (s >= 65) {
     const isTigray = meta.id === 'ETTI' || meta.id === 'ETTI_NORTH_IT';
     const isAmhara = meta.id === 'ETAM';

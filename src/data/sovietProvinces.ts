@@ -9237,6 +9237,101 @@ export function resolveSovietProvince(
 
   if (!meta) return null;
 
+  if (step >= 66) {
+    const pid = meta.id;
+    const rep = (meta.republic || '').toUpperCase();
+    const isMoscow = pid === 'SOV_ADM1_RUS_42_Moscow' || pid.includes('Moscow_Oblast');
+    const isEstonia = rep === 'ESTONIA' || pid.startsWith('SOV_ADM1_EST');
+    const isLatvia = rep === 'LATVIA' || pid.startsWith('SOV_ADM1_LVA');
+    const isLithuania = rep === 'LITHUANIA' || pid.startsWith('SOV_ADM1_LTU');
+    const isGeorgia = rep === 'GEORGIA' || pid.startsWith('SOV_ADM1_GEO');
+    const isMoldavia = rep === 'MOLDOVA' || rep === 'MOLDAVIA' || pid.startsWith('SOV_ADM1_MDA');
+    const isUzbek = rep === 'UZBEKISTAN' || pid.startsWith('SOV_ADM1_UZB');
+    const isAzeriMain = pid === 'SOV_ADM1_AZE_129_Contiguous_Azerbaijan';
+    const isArmenia = rep === 'ARMENIA' || pid.startsWith('SOV_ADM1_ARM');
+    if (isMoscow) {
+      return makeResult(
+        meta.getOwner(step),
+        `${meta.getHistoricalName(step)} — Congresso Deputati del Popolo, Dottrina Sinatra & Vertice di Malta (Dic 1989)`,
+        `${meta.getNote(step)} — [DIC 1989 · MOSCA]: completato il ritiro dall'Afghanistan (15 feb), riunito il primo Congresso dei Deputati del Popolo (mag–giu), adottata la Dottrina Sinatra che rifiuta l'intervento militare nell'Europa dell'Est e chiuso simbolicamente il bipolarismo al Vertice di Malta con George H. W. Bush (2–3 dic 1989).]`,
+        meta.getFaction(step),
+        `${meta.getAdminTitle(step)} · Mosca 1989 (Congresso Deputati · Dottrina Sinatra · Vertice Malta)`
+      );
+    }
+    if (isEstonia) {
+      return makeResult(
+        meta.getOwner(step),
+        `${meta.getHistoricalName(step)} — Via Baltica (23 Ago) & Bandiera su Pikk Hermann (24 Feb 1989 · Ancora URSS)`,
+        `${meta.getNote(step)} — [Febbraio–Dicembre 1989 · RSS ESTONE]: il 24 febbraio il tricolore nazionale viene issato sulla torre Pikk Hermann a Tallinn; il 23 agosto due milioni di cittadini formano la catena umana della Via Baltica (50° Patto Molotov-Ribbentrop). Nessuna indipendenza formale prima del 1990–1991.]`,
+        meta.getFaction(step),
+        `${meta.getAdminTitle(step)} · RSS Estone (Via Baltica 23 Ago 1989 · Pre-Indipendenza · SOV)`
+      );
+    }
+    if (isLithuania) {
+      return makeResult(
+        meta.getOwner(step),
+        `${meta.getHistoricalName(step)} — Sovranità (18 Mag), Via Baltica (23 Ago) & Scissione PCL (20 Dic 1989 · Ancora URSS)`,
+        `${meta.getNote(step)} — [Marzo–Dicembre 1989 · RSS LITUANA]: adozione tricolore costituzionale (20 mar), dichiarazione di sovranità (18 mag), Via Baltica (23 ago) e scissione del Partito Comunista Lituano dal PCUS (20 dic 1989). La dichiarazione d'indipendenza avverrà solo l'11 marzo 1990.]`,
+        meta.getFaction(step),
+        `${meta.getAdminTitle(step)} · RSS Lituana (LTU_SSR_1988 · Pre-Mar 1990 · SOV)`
+      );
+    }
+    if (isLatvia) {
+      return makeResult(
+        meta.getOwner(step),
+        `${meta.getHistoricalName(step)} — Dichiarazione di Sovranità (28 Lug) & Via Baltica (23 Ago 1989 · Ancora URSS)`,
+        `${meta.getNote(step)} — [Luglio–Dicembre 1989 · RSS LETTONE]: il Soviet Supremo di Riga dichiara la sovranità repubblicana (28 lug) e il Paese partecipa alla catena umana della Via Baltica (23 ago 1989). Nessuna dichiarazione d'indipendenza formale prima del maggio 1990.]`,
+        meta.getFaction(step),
+        `${meta.getAdminTitle(step)} · RSS Lettone (Via Baltica 23 Ago 1989 · Pre-Indipendenza · SOV)`
+      );
+    }
+    if (isGeorgia) {
+      return makeResult(
+        meta.getOwner(step),
+        `${meta.getHistoricalName(step)} — Tragedia del 9 Aprile a Tbilisi (RSS Georgiana · URSS 1989)`,
+        `${meta.getNote(step)} — [9 Aprile – 31 Dicembre 1989 · RSS GEORGIANA]: nella notte del 9 aprile 1989 l'esercito sovietico disperde brutalmente una manifestazione pro-indipendenza a Tbilisi (21 vittime), radicalizzando il movimento nazionale georgiano.]`,
+        meta.getFaction(step),
+        `${meta.getAdminTitle(step)} · RSS Georgiana (Tragedia di Tbilisi 9 Apr 1989 · SOV)`
+      );
+    }
+    if (isMoldavia) {
+      return makeResult(
+        meta.getOwner(step),
+        `${meta.getHistoricalName(step)} — Leggi Linguistiche & Alfabeto Latino (31 Ago 1989 · RSS Moldava)`,
+        `${meta.getNote(step)} — [31 Agosto – 31 Dicembre 1989 · RSS MOLDAVA]: il Soviet Supremo di Chișinău adotta il romeno/moldavo come lingua di Stato reintroducendo l'alfabeto latino, generando forti tensioni nelle aree russofone della Transnistria.]`,
+        meta.getFaction(step),
+        `${meta.getAdminTitle(step)} · RSS Moldava (Alfabeto Latino 31 Ago 1989 · SOV)`
+      );
+    }
+    if (isUzbek) {
+      return makeResult(
+        meta.getOwner(step),
+        `${meta.getHistoricalName(step)} — Violenze della Valle di Fergana (Giu 1989 · RSS Uzbeka)`,
+        `${meta.getNote(step)} — [Giugno – 31 Dicembre 1989 · RSS UZBEKA]: nel giugno 1989 sanguinosi scontri interetnici contro la minoranza turco-meskhetiana sconvolgono la Valle di Fergana, costringendo Mosca all'invio delle truppe interne MVD.]`,
+        meta.getFaction(step),
+        `${meta.getAdminTitle(step)} · RSS Uzbeka (Crisi Fergana Giu 1989 · SOV)`
+      );
+    }
+    if (isAzeriMain) {
+      return makeResult(
+        meta.getOwner(step),
+        `${meta.getHistoricalName(step)} — Crisi Nagorno-Karabakh (Fine Comitato Speciale 28 Nov 1989 · Pre-Gennaio Nero)`,
+        `${meta.getNote(step)} — [Gennaio–Dicembre 1989 · RSS AZERA / NKAO]: istituito il Comitato di Amministrazione Speciale URSS sulla NKAO (12 gen), il Soviet Supremo di Mosca lo scioglie il 28 novembre 1989 restituendo la regione alla RSS Azera; il 1° dic l'Armenia e il Soviet locale votano l'unione (non riconosciuta). Nessun Gennaio Nero a Baku fino al 19–20 gen 1990.]`,
+        meta.getFaction(step),
+        `${meta.getAdminTitle(step)} · RSS Azera & NKAO (Scioglimento Comitato 28 Nov · Pre-1990)`
+      );
+    }
+    if (isArmenia) {
+      return makeResult(
+        meta.getOwner(step),
+        `${meta.getHistoricalName(step)} — Voto di Riunificazione Armenia–NKAO (1° Dic 1989 · Non Riconosciuto)`,
+        `${meta.getNote(step)} — [1° – 31 Dicembre 1989 · RSS ARMENA]: dopo lo scioglimento del Comitato Speciale sulla NKAO (28 nov), il 1° dicembre 1989 il Soviet Supremo armeno e il Consiglio Nazionale del Nagorno-Karabakh proclamano congiuntamente l'unificazione (non riconosciuta da Mosca né da Baku), mentre prosegue la ricostruzione post-sisma di Spitak.]`,
+        meta.getFaction(step),
+        `${meta.getAdminTitle(step)} · RSS Armena (Voto Riunificazione NKAO 1° Dic 1989 · SOV)`
+      );
+    }
+  }
+
   if (step >= 65) {
     const pid = meta.id;
     const rep = (meta.republic || '').toUpperCase();

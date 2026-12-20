@@ -165,15 +165,21 @@ export function resolveNamibiaProvince(
   const sov = meta.getSovereign(s, ctx);
   const fac = meta.getFaction(s, ctx);
   const histName =
-    s >= 65
+    s >= 66
+      ? `${meta.name} — Namibia (Transizione ONU UNTAG 1° Apr & Vittoria SWAPO Nov 1989 · Sovranità SAF Pre-Mar 1990)`
+      : s >= 65
       ? `${meta.name} — Africa del Sud-Ovest / Namibia (Accordi di New York 22 Dic · Ancora Amministrazione Sudafricana Pre-1990)`
       : meta.getHistoricalName(s);
   const adm =
-    s >= 65
+    s >= 66
+      ? 'Republic of South Africa / UNTAG Transition (Res. 435 · 1 Apr 1989 · SWAPO Victory Nov 1989 · Independence 21 Mar 1990)'
+      : s >= 65
       ? 'Republic of South Africa — South-West Africa / Namibia (NY Accords 22 Dec 1988 · UNTAG 1 Apr 1989 · Independence 1990)'
       : meta.getAdminTitle(s);
   const note =
-    s >= 65
+    s >= 66
+      ? "1° Aprile – 31 Dicembre 1989 (Namibia — Transizione UNTAG Risoluzione ONU 435): in attuazione degli Accordi di New York, il 1° aprile 1989 si avvia la missione ONU UNTAG (co-bandiera UN_1947). Alle elezioni per l'Assemblea Costituente del 7–11 novembre 1989 vince la SWAPO di Sam Nujoma (57,3%). Al 31 dicembre 1989 la sovranità formale resta ancora sudafricana (SAF) fino all'indipendenza del 21 marzo 1990."
+      : s >= 65
       ? "22 Dicembre – 31 Dicembre 1988 (Namibia / South-West Africa — Accordi Tripartiti di New York): con la firma degli Accordi di New York tra Angola, Cuba e Sudafrica (22 dicembre 1988), Pretoria s'impegna ad attuare la Risoluzione ONU 435 per la transizione all'indipendenza della Namibia a partire dal 1° aprile 1989 (indipendenza piena solo il 21 marzo 1990). Al 31 dicembre 1988 l'intero territorio rimane sotto sovranità e amministrazione del Sudafrica (SAF)."
       : meta.getNote(s);
 

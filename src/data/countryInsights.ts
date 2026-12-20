@@ -963,6 +963,22 @@ const AUTONOMOUS_DISPLAY_ALIASES: Record<string, { sovereign: string; title: str
     sovereign: 'DMA',
     title: 'Commonwealth di Dominica — Aggiornamento Araldico 1988–1990 (3 Novembre 1988)',
   },
+  CAM_1989: {
+    sovereign: 'CAM',
+    title: 'Stato di Cambogia — Bicolore Rosso-Blu con Angkor Wat a 5 Torri (30 Aprile 1989–1992)',
+  },
+  ROM_1989: {
+    sovereign: 'ROM',
+    title: 'Romania — Tricolore Nazionale privo dello Stemma Comunista (Decreto 27 Dicembre 1989+)',
+  },
+  POL_1989: {
+    sovereign: 'POL',
+    title: 'Repubblica di Polonia — Aquila Bianca Coronata Ripristinata (31 Dicembre 1989+)',
+  },
+  UN_1947: {
+    sovereign: 'UN',
+    title: 'Nazioni Unite (ONU) — Bandiera Ufficiale delle Missioni di Transizione (UNTAG Namibia 1989)',
+  },
   NRHOD_1939: {
     sovereign: 'UK',
     title: 'Rhodesia Settentrionale — Protettorato Britannico (1939–1964)',

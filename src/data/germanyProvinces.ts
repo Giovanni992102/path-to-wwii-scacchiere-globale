@@ -8556,6 +8556,7 @@ export function resolveGermanyProvince(feature: any, step: number): ResolvedTerr
     const isStep49 = step >= 49;
     const isStep50 = step >= 50;
     const isStep59 = step >= 59;
+    const isStep66 = step >= 66;
 
     // 1. Königsberg & Gumbinnen / Kaliningrad (annessa all'URSS — RSFSR)
     if (cleanId === 'DE_HIST_KONIGSBERG' || cleanId === 'DE_HIST_GUMBINNEN' || nrm.includes('konigsberg') || nrm.includes('kaliningrad') || nrm.includes('gumbinnen')) {
@@ -8648,7 +8649,9 @@ export function resolveGermanyProvince(feature: any, step: number): ResolvedTerr
     if (cleanId === 'DE300_EAST' || nrm.includes('hauptstadt der ddr') || nrm.includes('ost-berlin') || nrm.includes('berlino est')) {
       return makeResult(
         isStep24 ? 'DDR' : 'SOV',
-        isStep50
+        isStep66
+          ? 'Ost-Berlin (Capitale RDT / DDR — Caduta del Muro di Berlino 9 Nov 1989 · Ancora Divisa dalla RFT)'
+          : isStep50
           ? 'Ost-Berlin (Capitale RDT / DDR — Ammissione RDT all’ONU con la RFT, 18 Settembre 1973)'
           : isStep49
           ? 'Ost-Berlin (Capitale RDT / DDR — Firma del Grundlagenvertrag con la RFT, 21 Dicembre 1972)'
@@ -8671,7 +8674,9 @@ export function resolveGermanyProvince(feature: any, step: number): ResolvedTerr
           : isStep19
           ? 'Ost-Berlin (Settore di Occupazione Sovietico — SMAD)'
           : 'Ost-Berlin (Settore Sovietico — Kommandatura Interalleata)',
-        isStep50
+        isStep66
+          ? '9 Novembre / 22 Dicembre – 31 Dicembre 1989 (Berlino Est — Caduta del Muro di Berlino): nella notte del 9 novembre 1989 vengono aperti i valichi del Muro di Berlino e il 22 dicembre riapre la Porta di Brandeburgo. Dopo la deposizione di Erich Honecker (18 ott) e Egon Krenz, guidano la RDT il PM Hans Modrow e il capo di Stato Manfred Gerlach; le due Germanie restano Stati separati fino al 3 ottobre 1990.'
+          : isStep50
           ? '18 Settembre – 31 Dicembre 1973 (Berlino Est — DDR all’ONU): in attuazione del Grundlagenvertrag, il 18 settembre 1973 la Repubblica Democratica Tedesca (Erich Honecker) entra simultaneamente alle Nazioni Unite accanto alla RFT ottenendo il pieno riconoscimento diplomatico internazionale.'
           : isStep49
           ? '21 Dicembre 1972 (Berlino Est — Grundlagenvertrag / Trattato Fondamentale Intertedesco): il 21 dicembre 1972 a Berlino Est i plenipotenziari di RFT (Egon Bahr) e RDT (Michael Kohl) firmano il Trattato Fondamentale con cui Bonn e Berlino Est (Erich Honecker) riconoscono reciprocamente sovranità ed esistenza statale di fatto, aprendo la strada al simultaneo ingresso all\'ONU previsto per il 1973.'
@@ -8695,7 +8700,9 @@ export function resolveGermanyProvince(feature: any, step: number): ResolvedTerr
           ? 'Settore orientale di Berlino sotto Amministrazione Militare Sovietica (SMAD).'
           : 'Settore orientale di Berlino sotto controllo sovietico della SMAD nella Kommandatura quadrigemina.',
         isStep19 ? 'Comintern' : 'Alleati',
-        isStep50
+        isStep66
+          ? 'Deutsche Demokratische Republik — Hauptstadt Ost-Berlin (Muro Caduto 9 Nov 1989 · Modrow / Gerlach · Pre-Ott 1990)'
+          : isStep50
           ? 'Deutsche Demokratische Republik — Hauptstadt Ost-Berlin (Erich Honecker · Membro ONU dal 18 Set 1973)'
           : isStep49
           ? 'Deutsche Demokratische Republik — Hauptstadt Ost-Berlin (Erich Honecker · Grundlagenvertrag 21 Dic 1972 · Pre-ONU)'
@@ -9027,7 +9034,11 @@ export function resolveGermanyProvince(feature: any, step: number): ResolvedTerr
       const isBonnCapital = cleanId === 'DEA22' || nrm.includes('bonn');
       return makeResult(
         isStep23 ? 'BRD' : 'UK',
-        isStep59
+        isStep66
+          ? isBonnCapital
+            ? `Bonn (${landInfo.land} — Capitale RFT · Piano in Dieci Punti Kohl 28 Nov · Muro Caduto 9 Nov 1989)`
+            : `${label} (${landInfo.land} — RFT · Caduta Muro di Berlino 9 Nov 1989 · Ancora Divisa)`
+          : isStep59
           ? isBonnCapital
             ? `Bonn (${landInfo.land} — Capitale RFT · Cancelliere Helmut Kohl CDU dal 1° Ott 1982)`
             : `${label} (${landInfo.land} — Repubblica Federale Tedesca RFT · Cancelliere Helmut Kohl CDU 1982)`
@@ -9162,6 +9173,18 @@ export function resolveGermanyProvince(feature: any, step: number): ResolvedTerr
       cleanId.startsWith('DEE') ||
       cleanId.startsWith('DEG')
     ) {
+      if (isStep66) {
+        const isLeipzig = cleanId === 'DED51' || nrm.includes('leipzig') || nrm.includes('lipsia');
+        return makeResult(
+          'DDR',
+          isLeipzig
+            ? `Lipsia / Leipzig (${landInfo.land} — Manifestazioni del Lunedì & Caduta Muro 9 Nov 1989 · RDT)`
+            : `${label} (${landInfo.land} — RDT / DDR · Caduta Muro 9 Nov 1989 · Stato Ancora Separato)`,
+          `9 Novembre – 31 Dicembre 1989 (${landInfo.land} — Repubblica Democratica Tedesca): dopo le oceaniche manifestazioni pacifiche del lunedì a Lipsia e la protesta di Alexanderplatz (4 nov), il 9 novembre 1989 cade il Muro di Berlino; Hans Modrow e Manfred Gerlach guidano la transizione della RDT ancora formalmente separata dalla RFT fino al 3 ottobre 1990.`,
+          'Comintern',
+          `Deutsche Demokratische Republik (${landInfo.land} · Modrow / Gerlach · Muro Caduto 9 Nov 1989)`
+        );
+      }
       return makeResult(
         isStep24 ? 'DDR' : 'SOV',
         isStep32

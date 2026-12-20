@@ -29165,7 +29165,7 @@ export default function App() {
           };
 
           // 1. Confini Timeline (66 step: GEN 1936 .. DIC 1988), zero markdown grezzo, pin distinti geograficamente
-          if (STEPS.length !== 66) return fail(`steps_length_${STEPS.length}`);
+          if (STEPS.length < 66) return fail(`steps_length_${STEPS.length}`);
           if (STEPS[65]?.d !== 'DIC 1988') return fail(`step65_date_${STEPS[65]?.d}`);
           const step65Text = `${STEPS[65].d} ${STEPS[65].t || ''} ${STEPS[65].headline || ''} ${STEPS[65].desc || ''} ${Object.values(STEPS[65].theaterEvents || {}).join(' ')}`;
           if (/[`*]/.test(step65Text)) return fail('raw_markdown_in_step65');
@@ -29517,6 +29517,190 @@ export default function App() {
             const bt: any = HISTORICAL_BATTLES.find((b: any) => b.id === bid);
             if (bt.theater !== 'Asia' || /[`*]/.test(`${bt.name} ${bt.result || ''}`)) {
               return fail(`bad_lk_battle_${bid}`);
+            }
+          }
+
+          return true;
+        },
+      },
+      {
+        id: 242,
+        name: 'Scenario DIC 1989 (Step 66): Rivoluzioni 1989 (POL_1989/ROM_1989), CAM_1989 & Pailin CAM_DK, Ritiri AFG/VIE, Taba EGY, UNTAG, Just Cause & Anti-1990',
+        run: () => {
+          const fail = (msg: string) => {
+            console.warn('[TEST #242 FAIL]', msg);
+            return false;
+          };
+
+          // 1. Confini Timeline (67 step: GEN 1936 .. DIC 1989), zero markdown grezzo, >= 32 pin distinti
+          if (STEPS.length !== 67) return fail(`steps_length_${STEPS.length}`);
+          if (STEPS[66]?.d !== 'DIC 1989') return fail(`step66_date_${STEPS[66]?.d}`);
+          const step66Text = `${STEPS[66].d} ${STEPS[66].t || ''} ${STEPS[66].headline || ''} ${STEPS[66].desc || ''} ${Object.values(STEPS[66].theaterEvents || {}).join(' ')}`;
+          if (/[`*]/.test(step66Text)) return fail('raw_markdown_in_step66');
+          if (STEP_YEARS.length < 67 || Math.floor(STEP_YEARS[66]) !== 1989) {
+            return fail(`step66_year_${STEP_YEARS[66]}`);
+          }
+          const battles66 = HISTORICAL_BATTLES.filter((b: any) => b.step === 66);
+          if (battles66.length < 32) return fail(`battles66_count_${battles66.length}`);
+          const validTheaters66 = new Set(['Europe', 'Asia', 'Africa', 'Americas']);
+          const seenCoords66 = new Set<string>();
+          for (const b of battles66) {
+            if (!validTheaters66.has(b.theater)) return fail(`invalid_theater66_${b.id}_${b.theater}`);
+            if (/[`*]/.test(`${b.name} ${b.result || ''} ${b.significance || ''}`)) {
+              return fail(`raw_markdown_battle66_${b.id}`);
+            }
+            const coordKey = `${b.coords[0].toFixed(2)},${b.coords[1].toFixed(2)}`;
+            if (seenCoords66.has(coordKey)) return fail(`duplicate_pin_coord66_${b.id}_${coordKey}`);
+            seenCoords66.add(coordKey);
+          }
+
+          // 2. Bandiere 1989 & Guardrail 60
+          const cam89 = resolveHistoricalFlag('CAM', 66);
+          const cam88 = resolveHistoricalFlag('CAM', 65);
+          if (cam89?.entity_id !== 'CAM_1989') return fail(`cam89_${cam89?.entity_id}`);
+          if (cam88?.entity_id !== 'CAM_1979') return fail(`cam88_${cam88?.entity_id}`);
+          if (!validateFlagAgainstAnachronism(cam89, '1989-12-31').isValid) return fail('guardrail_cam89_at_66');
+          if (validateFlagAgainstAnachronism(cam89, '1989-04-29').isValid) return fail('guardrail_cam89_at_65');
+
+          const rom89 = resolveHistoricalFlag('ROM', 66);
+          const rom88 = resolveHistoricalFlag('ROM', 65);
+          if (rom89?.entity_id !== 'ROM_1989') return fail(`rom89_${rom89?.entity_id}`);
+          if (rom88?.entity_id !== 'ROM_RSR_1965') return fail(`rom88_${rom88?.entity_id}`);
+          if (!validateFlagAgainstAnachronism(rom89, '1989-12-31').isValid) return fail('guardrail_rom89_at_66');
+          if (validateFlagAgainstAnachronism(rom89, '1989-12-26').isValid) return fail('guardrail_rom89_at_65');
+
+          const pol89 = resolveHistoricalFlag('POL', 66);
+          const pol88 = resolveHistoricalFlag('POL', 65);
+          if (pol89?.entity_id !== 'POL_1989') return fail(`pol89_${pol89?.entity_id}`);
+          if (pol88?.entity_id !== 'POL_1980') return fail(`pol88_${pol88?.entity_id}`);
+          if (!validateFlagAgainstAnachronism(pol89, '1989-12-31').isValid) return fail('guardrail_pol89_at_66');
+          if (validateFlagAgainstAnachronism(pol89, '1989-12-30').isValid) return fail('guardrail_pol89_at_65');
+
+          if (resolveHistoricalFlag('BUR', 66)?.entity_id !== 'BUR_1974') return fail('bur89_must_remain_1974');
+          if (resolveHistoricalFlag('IRQ', 66)?.entity_id !== 'IRQ_1963') return fail('irq89_must_remain_1963');
+
+          // 3. Co-bandiere 1989 (ritiri AFG & VIE, Just Cause PAN, UNTAG Namibia, IPKF LK_NP/LK_EP, PSE_1988)
+          if (getSecondaryCoFlag('AFG', 66, { fidUpper: 'AF_KAB' }) !== null) return fail('af_kab_66_must_not_have_sov');
+          if (getSecondaryCoFlag('CAM', 66, { fidUpper: 'KH12' }) !== null) return fail('kh12_66_must_not_have_vie');
+          if (getSecondaryCoFlag('PAN', 66)?.code !== 'USA') return fail('pan_66_missing_usa_coflag');
+          if (getSecondaryCoFlag('SAF', 66, { fidUpper: 'HIST_XX_SOUTH_WEST_AFRICA' })?.code !== 'UN_1947') {
+            return fail('namibia_66_missing_untag_coflag');
+          }
+          if (getSecondaryCoFlag('CEY', 66, { fidUpper: 'LK_NP' })?.code !== 'IND') return fail('lk_np_66_missing_ind');
+          if (getSecondaryCoFlag('CEY', 66, { fidUpper: 'LK_EP' })?.code !== 'IND') return fail('lk_ep_66_missing_ind');
+          if (getSecondaryCoFlag('CEY', 66, { fidUpper: 'LK_SP' }) !== null) return fail('lk_sp_66_must_not_have_ind');
+          for (const pid of ['PAL_GAZ', 'PAL_JRS', 'PAL_SAM']) {
+            if (getSecondaryCoFlag('ISR', 66, { fidUpper: pid })?.code !== 'PSE_1988') {
+              return fail(`${pid}_66_missing_pse_1988`);
+            }
+          }
+
+          // 4. Organizzazioni Internazionali (ONU 159 membri, Egitto riammesso nella Lega Araba 23 Mag 1989)
+          const onu = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'onu');
+          const onuState66 = onu ? getOrgStateAtStep(onu, 66) : null;
+          if (!onuState66 || !/159/i.test(`${onuState66.statusLabel} ${onuState66.summary}`)) return fail('onu_1989_159_missing');
+          const onuMembers66 = (onu?.members || []).filter((m: any) => m.joinStep <= 66 && (!m.leaveStep || m.leaveStep > 66 || (m.rejoinStep && m.rejoinStep <= 66)));
+          if (onuMembers66.length < 140) return fail(`onu_members66_low_${onuMembers66.length}`);
+          const lega = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'lega_araba');
+          const egyLega = (lega?.members || []).find((m: any) => m.code === 'EGY' && m.rejoinStep === 66);
+          if (!egyLega) return fail('lega_araba_egy_rejoin_66_missing');
+
+          // 5. Sweep globale loadedProvs: 65 -> 66 SOLO KH24 (Pailin) passa da CAM a CAM_DK + tutti owner/co-flag target validi
+          if (loadedProvs && loadedProvs.length > 0) {
+            const pipe66 = processHistoricalCartographyPipeline(loadedProvs, [], [], true);
+            const checkedOwners66 = new Set<string>();
+            const checkedTargets66 = new Set<string>();
+            for (const f of loadedProvs) {
+              const fidUpper = String(f.id || f.properties?.id || f.properties?.NUTS_ID || '').toUpperCase().trim();
+              const tr66 = resolveHistoricalTruth(f, 66);
+              const tr65 = resolveHistoricalTruth(f, 65);
+              if (!checkedOwners66.has(tr66.o)) {
+                checkedOwners66.add(tr66.o);
+                if (!resolveHistoricalFlag(tr66.o, 66)) return fail(`sweep66_missing_flag_${tr66.o}`);
+                const ownerProf66 = buildCountryProfile(tr66.o, 66, pipe66.stats, loadedProvs);
+                if (!ownerProf66 || !ownerProf66.officialName || ownerProf66.officialName === '—') {
+                  return fail(`sweep66_broken_profile_${tr66.o}`);
+                }
+              }
+              const co66 = getSecondaryCoFlag(tr66.o, 66, {
+                fidUpper,
+                resNameLower: String(tr66.name || f?.properties?.name || f?.properties?.NAME || '').toLowerCase(),
+              });
+              const tgt66 = co66?.openTarget || co66?.code;
+              if (tgt66 && !checkedTargets66.has(tgt66)) {
+                checkedTargets66.add(tgt66);
+                const tgtProf66 = buildCountryProfile(tgt66, 66, pipe66.stats, loadedProvs);
+                if (!tgtProf66 || !tgtProf66.officialName || tgtProf66.officialName === '—') {
+                  return fail(`sweep66_broken_target_${tgt66}`);
+                }
+              }
+              if (fidUpper === 'KH24') {
+                if (tr66.o !== 'CAM_DK') return fail(`kh24_66_expected_cam_dk_got_${tr66.o}`);
+                continue;
+              }
+              if (tr66.o !== tr65.o) {
+                return fail(`unexpected_owner_flip_65_to_66_${fidUpper}_${tr65.o}_to_${tr66.o}`);
+              }
+              if (fidUpper.startsWith('IN_') && fidUpper !== 'IN_AKSAI_CHIN' && tr66.o !== 'IND') return fail(`in_prov_not_ind_${fidUpper}_${tr66.o}`);
+              if (fidUpper.startsWith('PK_') && tr66.o !== 'PAK') return fail(`pk_prov_not_pak_${fidUpper}_${tr66.o}`);
+              if (fidUpper.startsWith('MM_') && tr66.o !== 'BUR') return fail(`mm_prov_not_bur_${fidUpper}_${tr66.o}`);
+              if (fidUpper.startsWith('LK_') && tr66.o !== 'CEY') return fail(`lk_prov_not_cey_${fidUpper}_${tr66.o}`);
+              if (fidUpper === 'EGJS_EAST' && (tr66.o !== 'EGY' || !/15 Mar 1989|Taba Restituita/i.test(tr66.name || ''))) {
+                return fail(`egjs_east_66_${tr66.o}_${tr66.name}`);
+              }
+              if (fidUpper === 'TD_AOUZOU' && tr66.o !== 'LBY') return fail(`td_aouzou_66_not_lby_${tr66.o}`);
+              if (fidUpper === 'HIST_XX_SOUTH_WEST_AFRICA' && tr66.o !== 'SAF') return fail(`swa_66_not_saf_${tr66.o}`);
+            }
+
+            // 6. Leader 1989 & Anti-1990 guardrails
+            const checksLeader66: Array<[string, RegExp]> = [
+              ['POL', /Mazowiecki/i],
+              ['HUN', /Szűrös|Németh/i],
+              ['DDR', /Modrow|Gerlach/i],
+              ['BRD', /Helmut Kohl/i],
+              ['BUL', /Mladenov/i],
+              ['CZE', /Havel/i],
+              ['ROM', /Iliescu/i],
+              ['SOV', /Gorbačëv/i],
+              ['USA', /George H\. W\. Bush/i],
+              ['JAP', /Akihito/i],
+              ['CCP_CHI', /Jiang Zemin/i],
+              ['IRN', /Khamenei/i],
+              ['BUR', /Myanmar|Yangon/i],
+              ['CAM', /Hun Sen|Stato di Cambogia/i],
+              ['FSM', /Palikir/i],
+              ['AFG', /Najibullah/i],
+              ['SAF', /de Klerk/i],
+              ['SUD', /al-Bashir/i],
+              ['PAN', /Endara/i],
+              ['PAR', /Rodríguez/i],
+              ['IND', /V\. P\. Singh|Vishwanath Pratap Singh/i],
+              ['CEY', /Premadasa/i],
+              ['CHL', /Pinochet/i],
+              ['BRA', /Sarney/i],
+              ['NIC', /Ortega/i],
+            ];
+            for (const [code, rx] of checksLeader66) {
+              const prof = buildCountryProfile(code, 66, pipe66.stats, loadedProvs);
+              if (!rx.test(`${prof.meta.leader || ''} ${prof.officialName}`)) {
+                return fail(`leader66_${code}_${prof.meta.leader}_${prof.officialName}`);
+              }
+            }
+
+            // Fortificazioni 1989 (Berlin Wall opened, Jalalabad, Pailin, Just Cause, Tigray; cap AFG phase1 & K5 at 65)
+            const afgP1 = HISTORICAL_FORTIFICATION_LINES.find((fl: any) => fl.id === 'afghanistan_soviet_phase1_withdrawal_corridor_1988');
+            const camK5 = HISTORICAL_FORTIFICATION_LINES.find((fl: any) => fl.id === 'cambodia_k5_border_barrier_1985');
+            if (afgP1?.activeSteps?.includes(66)) return fail('fort_afg_phase1_should_end_at_65');
+            if (camK5?.activeSteps?.includes(66)) return fail('fort_cam_k5_should_end_at_65');
+            for (const fid of [
+              'berlin_wall_opened_nov1989',
+              'afghanistan_jalalabad_civil_war_front_1989',
+              'ethiopia_eprdf_tigray_wollo_front_1989',
+              'cambodia_pailin_khmer_rouge_front_1989',
+              'panama_operation_just_cause_corridor_1989',
+            ]) {
+              const fl = HISTORICAL_FORTIFICATION_LINES.find((x: any) => x.id === fid);
+              if (!fl?.activeSteps?.includes(66)) return fail(`missing_fort66_${fid}`);
             }
           }
 

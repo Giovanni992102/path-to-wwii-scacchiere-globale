@@ -600,6 +600,23 @@ const IRAN_UK_SOUTH_ZONE = new Set([
 ]);
 
 function resolveIranMetaAtStep(meta: IranProvinceInfo, s: number): ResolvedTerritory {
+  if (s >= 66) {
+    const isTehran = meta.id === 'IRN_TEH';
+    const isKhuzestan = meta.id === 'IRN_KHZ' || meta.id === 'IRN_KHU' || meta.id === 'IRN_KHZ_WEST';
+    return makeResult(
+      'IRN',
+      isTehran
+        ? `Tehran — Repubblica Islamica dell'Iran (Morte Khomeini 3 Giu · Guida Khamenei & Pres. Rafsanjani 1989)`
+        : isKhuzestan
+        ? `${meta.name} — Ricostruzione Dopoguerra & Tregua UNIIMOG (Iran 1989)`
+        : `${meta.historicalName} (Repubblica Islamica dell'Iran — Era Khamenei / Rafsanjani 1989)`,
+      isTehran
+        ? "3 Giugno / 3 Agosto – 31 Dicembre 1989 (Teheran — Successione post-Khomeini): il 3 giugno 1989 muore l'Ayatollah Ruhollah Khomeini; il giorno seguente l'Assemblea degli Esperti nomina Ali Khamenei nuova Guida Suprema. Con la riforma costituzionale del 28 luglio viene abolita la carica di Primo Ministro e il 3 agosto Akbar Hashemi Rafsanjani assume la presidenza."
+        : `3 Giugno – 31 Dicembre 1989 (${meta.name} — Repubblica Islamica dell'Iran): dopo la morte dell'Ayatollah Khomeini (3 giu 1989), Ali Khamenei diviene Guida Suprema e Akbar Hashemi Rafsanjani guida la ricostruzione postbellica lungo il confine sorvegliato da UNIIMOG.`,
+      'Neutrale',
+      `Jomhuri-ye Eslami-ye Iran — Guida Suprema Ali Khamenei · Pres. Rafsanjani (Dic 1989)`
+    );
+  }
   if (s >= 65) {
     const isTehran = meta.id === 'IRN_TEH';
     const isWestFront =

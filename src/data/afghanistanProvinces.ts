@@ -1547,6 +1547,26 @@ export function resolveAfghanistanProvince(
   }
 
   const formatAfghanistan = (item: AfghanistanProvinceInfo): ResolvedTerritory => {
+    if (s >= 66) {
+      const isKabul = item.id === 'AF_KAB';
+      const isJalalabad = item.id === 'AF_NAN';
+      const isPanjshir = item.id === 'AF_PAN';
+      return makeResult(
+        item.getSovereign(s, ctx),
+        isKabul
+          ? `Kabul — Repubblica dell'Afghanistan (Ritiro Totale URSS 15 Feb 1989 · Nessuna Truppe SOV · AFG_1987)`
+          : isJalalabad
+          ? `${item.name} (${item.capital}) — Battaglia di Jalalabad (Mar–Lug 1989 · Vittoria Difensiva Najibullah)`
+          : isPanjshir
+          ? `${item.name} (${item.capital}) — Roccaforte Mujaheddin (Post-Ritiro URSS 1989 · AFG_1987)`
+          : `${item.name} (${item.capital}) — Repubblica dell'Afghanistan (Post-Ritiro URSS 15 Feb 1989 · Guerra Civile)`,
+        isJalalabad
+          ? "6 Marzo – Luglio / 31 Dicembre 1989 (Nangarhar / Jalalabad — Battaglia di Jalalabad): dopo il ritiro completo dell'Armata Rossa (15 febbraio 1989), la coalizione dei Mujaheddin lancia una grande offensiva convenzionale su Jalalabad, respinta duramente dall'esercito governativo del Pres. Mohammad Najibullah (nessuna truppa sovietica residua · bandiera AFG_1987)."
+          : "15 Febbraio – 31 Dicembre 1989 (" + item.name + " — Post-Ritiro Totale URSS): il 15 febbraio 1989 l'ultimo reparto della 40ª Armata sovietica (Gen. Boris Gromov) riattraversa il Ponte dell'Amicizia sul fiume Amu Darya completando il ritiro dall'Afghanistan. Nessuna co-bandiera SOV rimane attiva; prosegue la guerra civile tra il governo Najibullah (AFG_1987) e i Mujaheddin.",
+        'Comintern',
+        `Repubblica dell'Afghanistan — Pres. Mohammad Najibullah (Post-Ritiro Totale URSS 15 Feb 1989 · AFG_1987)`
+      );
+    }
     if (s >= 65) {
       const evacuatedPhase1Ids = new Set([
         'AF_NAN',

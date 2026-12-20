@@ -4493,6 +4493,14 @@ export function resolveBalkansToponym(
 
     // BULGARIA (BG)
     if (d.country === 'BG') {
+      if (step >= 66) {
+        return {
+          name: `${d.capitalOrChefLieu} (Repubblica Popolare di Bulgaria — Caduta di Todor Živkov 10 Nov 1989)`,
+          adminTitle: 'Narodna Republika Bălgariya — Segretario Gen. & Pres. Petăr Mladenov (Dic 1989)',
+          note: "10 Novembre – 31 Dicembre 1989 (Bulgaria — Caduta di Živkov): il giorno successivo alla caduta del Muro di Berlino, il comitato centrale destituisce il dittatore Todor Živkov dopo 35 anni di potere, sostituendolo con il riformista Petăr Mladenov e aprendo la transizione democratica bulgara.",
+          owner: 'BUL',
+        };
+      }
       if (step >= 20) {
         return {
           name: `${d.capitalOrChefLieu} (Repubblica Popolare di Bulgaria — Costituzione Dimitrov del 4 Dicembre 1947)`,
@@ -4547,6 +4555,27 @@ export function resolveBalkansToponym(
 
     if (d.country === 'RS') {
       const serbCityLabel = d.nuts === 'RS126' && step >= 19 ? 'Zrenjanin' : d.capitalOrChefLieu;
+      if (step >= 66) {
+        const isVojvodina = (d.historicalRegion || '').toLowerCase().includes('vojvodina') || d.nuts.startsWith('RS12');
+        const isKosovo = d.nuts.startsWith('RS23') || (d.historicalRegion || '').toLowerCase().includes('kosovo');
+        return {
+          name:
+            d.nuts === 'RS110'
+              ? 'Beograd / Belgrado (Capitale RSFJ · Gazimestan 28 Giu & Revoca Autonomie 28 Mar 1989)'
+              : isVojvodina
+                ? `${serbCityLabel} (Vojvodina — Autonomia Costituzionale Revocata dalla Serbia · 28 Mar 1989)`
+                : isKosovo
+                  ? `${serbCityLabel} (Kosovo — Emergenza 27 Feb & Autonomia Revocata dalla Serbia · 28 Mar 1989)`
+                  : `${serbCityLabel} (Repubblica Socialista di Serbia — RSFJ · Dic 1989)`,
+          adminTitle: 'Repubblica Socialista Federativa di Jugoslavia (RSFJ) — RSS di Serbia (Emendamenti 28 Mar 1989)',
+          note: isVojvodina
+            ? "28 Marzo – 31 Dicembre 1989 (Vojvodina / RSFJ): con gli emendamenti costituzionali serbi del 28 marzo 1989, Belgrado revoca formalmente l'ampia autonomia della Vojvodina (Costituzione del 1974), ponendola sotto diretto controllo politico serbo."
+            : isKosovo
+              ? "27 Febbraio / 28 Marzo – 31 Dicembre 1989 (Kosovo / RSFJ): dopo lo sciopero dei minatori di Trepča e la proclamazione dello stato d'emergenza (27 feb), il 28 marzo 1989 gli emendamenti costituzionali serbi abrogano l'autonomia del Kosovo seguiti dal raduno nazionalista di Milošević a Gazimestan (28 giu)."
+              : "28 Marzo / 28 Giugno – 31 Dicembre 1989 (Serbia / RSFJ): Slobodan Milošević consolida il controllo serbo sulle province di Kosovo e Vojvodina dopo la revoca delle autonomie (28 mar), aggravando lo scontro politico federale con Slovenia e Croazia.",
+          owner: 'DFJ',
+        };
+      }
       if (step >= 65) {
         const isVojvodina = (d.historicalRegion || '').toLowerCase().includes('vojvodina') || d.nuts.startsWith('RS12');
         const isKosovo = d.nuts.startsWith('RS23') || (d.historicalRegion || '').toLowerCase().includes('kosovo');
@@ -4617,6 +4646,14 @@ export function resolveBalkansToponym(
     }
 
     if (d.country === 'SI') {
+      if (step >= 66) {
+        return {
+          name: `${d.capitalOrChefLieu} (RS di Slovenia — Emendamenti Costituzionali di Diritto di Secessione 27 Set 1989)`,
+          adminTitle: 'Repubblica Socialista Federativa di Jugoslavia (RSFJ) — RSS di Slovenia (Emendamenti 27 Set 1989)',
+          note: "27 Settembre – 31 Dicembre 1989 (Slovenia / RSFJ): in risposta alla revoca delle autonomie di Kosovo e Vojvodina da parte della Serbia, l'Assemblea slovena approva emendamenti costituzionali che sanciscono il primato delle leggi repubblicane e il diritto di secessione dalla RSFJ (indipendenza solo nel 1991).",
+          owner: 'DFJ',
+        };
+      }
       if (step >= 40) {
         return {
           name: `${d.capitalOrChefLieu} (Repubblica Socialista di Slovenia — SFRJ)`,
@@ -4843,6 +4880,14 @@ export function resolveBalkansToponym(
 
     // UNGHERIA (HU)
     if (d.country === 'HU') {
+      if (step >= 66) {
+        return {
+          name: `${d.capitalOrChefLieu} (Repubblica d’Ungheria — Confine Aperto 10–11 Set & Proclamazione 23 Ott 1989)`,
+          adminTitle: 'Magyar Köztársaság — Pres. ad interim Mátyás Szűrös · PM Miklós Németh (Dic 1989)',
+          note: "2 Maggio / 10–11 Settembre / 23 Ottobre 1989 (Repubblica d'Ungheria): dopo aver tagliato la Cortina di Ferro con l'Austria (2 mag) e aperto il confine all'esodo della RDT (10–11 set), il 7 ottobre si scioglie il partito comunista MSZMP e il 23 ottobre viene proclamata la Repubblica d'Ungheria (Magyar Köztársaság).",
+          owner: 'HUN',
+        };
+      }
       if (step >= 65) {
         return {
           name: `${d.capitalOrChefLieu} (Repubblica Popolare Ungherese — Fine Era Kádár · Károly Grósz Mag & PM Miklós Németh Nov 1988)`,
@@ -4928,6 +4973,14 @@ export function resolveBalkansToponym(
 
     // ROMANIA (RO)
     if (d.country === 'RO') {
+      if (step >= 66) {
+        return {
+          name: `${d.capitalOrChefLieu} (Romania — Rivoluzione Dic 1989 · FSN & Tricolore senza Stemma ROM_1989)`,
+          adminTitle: 'România — Consiliul Frontului Salvării Naționale (Ion Iliescu · PM Petre Roman · Decreto 27 Dic 1989)',
+          note: "16–27 Dicembre 1989 (Romania — Rivoluzione del 1989): l'insurrezione di Timișoara (16–17 dic) si propaga a Bucarest (21–22 dic); Nicolae Ceaușescu viene processato e giustiziato il 25 dicembre. Il Consiglio del Fronte di Salvezza Nazionale (FSN, Ion Iliescu) assume il potere e il 27 dicembre adotta ufficialmente il tricolore nazionale privo dello stemma comunista (ROM_1989).",
+          owner: 'ROM',
+        };
+      }
       if (step >= 20) {
         return {
           name: `${d.capitalOrChefLieu} (Repubblica Popolare Romena — Proclamazione RPR del 30 Dicembre 1947)`,

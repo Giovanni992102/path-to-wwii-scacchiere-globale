@@ -4835,6 +4835,31 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
     const isLaos = meta?.cntrCode === 'LA' || rawId.startsWith('LA') || cleanId.startsWith('LA');
 
     if (isCambodia) {
+      if (s >= 66) {
+        const upCam = cleanId.toUpperCase();
+        const upRawCam = rawId.toUpperCase();
+        const locName = getIndochinaLocalName(meta, 'Cambodge');
+        const isPailinKhmerRouge = upCam === 'KH24' || upRawCam === 'KH24';
+        const isPhnomPenh = upCam === 'KH12' || upRawCam === 'KH12';
+        if (isPailinKhmerRouge) {
+          return makeResult(
+            'CAM_DK',
+            'Pailin (KH24) — Riconquistata dai Khmer Rossi (22 Ott 1989 · Post-Ritiro Vietnamita · CAM_DK)',
+            "22 Ottobre – 31 Dicembre 1989 (Pailin — Offensiva dei Khmer Rossi): meno di un mese dopo il ritiro totale dell'esercito vietnamita dalla Cambogia (26 settembre 1989), le forze dei Khmer Rossi (NADK / Kampuchea Democratica, bandiera a 3 torri CAM_DK) riconquistano la città mineraria strategica di Pailin al confine thailandese, stabilendovi la propria principale roccaforte finanziaria (rubini e legname).",
+            'Neutrale',
+            'Kampuchea Democratica / CGDK (Khmer Rossi · Riconquista di Pailin 22 Ott 1989 · CAM_DK)'
+          );
+        }
+        return makeResult(
+          'CAM',
+          isPhnomPenh
+            ? 'Phnom Penh — Stato di Cambogia (CAM_1989 30 Apr · Ritiro Totale Vietnam 26 Set 1989)'
+            : `${locName} — Stato di Cambogia (Riforma 30 Apr 1989 · Nessuna Truppa VIE · CAM_1989)`,
+          "30 Aprile / 26 Settembre – 31 Dicembre 1989 (" + (meta ? meta.name : upCam) + " — Stato di Cambogia): il 30 aprile 1989 la RPK viene riformata costituzionalmente nello Stato di Cambogia (PM Hun Sen, nuova bandiera bicolore rosso-blu CAM_1989). Il 26 settembre il Vietnam completa il ritiro totale delle proprie truppe (nessuna co-bandiera VIE_1955 attiva). A ottobre i Khmer Rossi riconquistano Pailin (KH24).",
+          'Comintern',
+          `Stato di Cambogia (Heng Samrin · PM Hun Sen · CAM_1989 · Post-Ritiro VIE 26 Set 1989)`
+        );
+      }
       if (s >= 65) {
         const upCam = cleanId.toUpperCase();
         const upRawCam = rawId.toUpperCase();
@@ -5839,6 +5864,22 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
           'VN14', 'VN18', 'VN20', 'VN21', 'VN22', 'VN23', 'VN24', 'VN53', 'VN54', 'VN56',
           'VN61', 'VN63', 'VN66', 'VN67', 'VN68', 'VN69', 'VN70',
         ]);
+        if (s >= 66) {
+          const isHanoi = upRaw === 'VNHN' || upClean === 'VNHN' || upRaw === 'VN17' || upClean === 'VN17';
+          const isSaigon = upRaw === 'VNSG' || upClean === 'VNSG';
+          const locName = getIndochinaLocalName(meta, rawId);
+          return makeResult(
+            'VIE',
+            isHanoi
+              ? 'Hà Nội — Repubblica Socialista del Vietnam (Ritiro Completo dalla Cambogia 26 Set 1989 · VIE_1955)'
+              : isSaigon
+              ? 'Città di Ho Chi Minh — Repubblica Socialista del Vietnam (Riforme Đổi Mới · 1989)'
+              : `${locName} — Repubblica Socialista del Vietnam (Ritiro Totale Cambogia 26 Set 1989 · VIE_1955)`,
+            `26 Settembre – 31 Dicembre 1989 (${locName} — Repubblica Socialista del Vietnam): il 26 settembre 1989 Hanoi completa il ritiro totale dell'Esercito Popolare del Vietnam dalla Cambogia dopo quasi undici anni di occupazione, mentre proseguono le riforme economiche Đổi Mới (Segr. Gen. Nguyễn Văn Linh · PM Đỗ Mười).`,
+            'Comintern',
+            `Cộng hòa Xã hội chủ nghĩa Việt Nam (Segr. Gen. Nguyễn Văn Linh · PM Đỗ Mười · Ritiro Cambogia 26 Set 1989)`
+          );
+        }
         if (s >= 65) {
           const isHanoi = upRaw === 'VNHN' || upClean === 'VNHN' || upRaw === 'VN17' || upClean === 'VN17';
           const isSaigon = upRaw === 'VNSG' || upClean === 'VNSG';

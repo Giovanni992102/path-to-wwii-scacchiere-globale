@@ -4048,7 +4048,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Lạng Sơn (`VN09` — Porta Sud Sino-Vietnamita)', coords: [106.76, 21.85], desc: 'Fulcro delle battaglie del marzo 1979 al termine delle quali l’EPL si ritira oltre il Passo dell’Amicizia.' },
     ],
-    activeSteps: [56, 57, 58, 59, 60, 61, 62, 63, 64, 65],
+    activeSteps: [56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66],
   },
   // ══ DIC 1980 (Step 57) ══
   {
@@ -4276,7 +4276,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Linea Verde Beirut (`LBBA` · Ristabilita 6 Feb 1984)', coords: [35.507, 33.888], desc: 'Linea di demarcazione fra Beirut Ovest (Amal/PSP) e Beirut Est (Forze Libanesi) dopo il ritiro MNF.' },
     ],
-    activeSteps: [61, 62, 63, 64, 65],
+    activeSteps: [61, 62, 63, 64, 65, 66],
   },
   {
     id: 'iran_iraq_majnoon_kheibar_front_1984',
@@ -4394,7 +4394,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Marjayoun & Jezzine (Fascia di Sicurezza SLA/IDF · 1985)', coords: [35.59, 33.36], desc: 'Quartier generale dell’SLA di Antoine Lahad lungo il nuovo perimetro ridotto dopo il ritiro da Sidone e Tiro.' },
     ],
-    activeSteps: [62, 63, 64, 65],
+    activeSteps: [62, 63, 64, 65, 66],
   },
   {
     id: 'mali_burkina_agacher_christmas_war_1985',
@@ -4556,7 +4556,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Centrale di Černobyl’ & Prypjat’ (Reattore 4 · 26 Apr 1986)', coords: [30.099, 51.389], desc: 'Epicentro del disastro nucleare e del sarcofago completato a novembre 1986.' },
     ],
-    activeSteps: [63, 64, 65],
+    activeSteps: [63, 64, 65, 66],
   },
   {
     id: 'chad_epervier_tibesti_front_1986',
@@ -4595,7 +4595,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Gulu & Kitgum (Insurrezione Nord Acholi · 1986)', coords: [32.30, 2.77], desc: 'Epicentro della guerriglia UPDA e Holy Spirit Movement contro il nuovo governo NRA di Kampala.' },
     ],
-    activeSteps: [63, 64, 65],
+    activeSteps: [63, 64, 65, 66],
   },
   {
     id: 'afghanistan_zhawar_stinger_belt_1986',
@@ -4635,7 +4635,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Aouzou (TD_AOUZOU · Presidio Libico al 31 Dic 1987)', coords: [17.42, 21.84], desc: 'Unico lembo territoriale ciadiano ancora occupato dalla Libia dopo il cessate il fuoco dell\'11 settembre 1987.' },
       { name: 'Ouadi Doum & Faya-Largeau (TD_BO · Liberate Mar 1987)', coords: [19.11, 17.92], desc: 'Ex roccaforti libiche nel BET settentrionale riconquistate dalle colonne mobili FANT nella Guerra delle Toyota.' },
     ],
-    activeSteps: [64, 65],
+    activeSteps: [64, 65, 66],
   },
   {
     id: 'sahara_moroccan_6th_berm_guerguerat_1987',
@@ -4654,7 +4654,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Guerguerat (6° Berm completato Apr 1987)', coords: [ -16.95, 21.35 ], desc: 'Settore meridionale del sesto vallo di sabbia marocchino fino al confine con la Mauritania / Nouadhibou.' },
     ],
-    activeSteps: [64, 65],
+    activeSteps: [64, 65, 66],
   },
   {
     id: 'angola_cuito_cuanavale_siege_1987',
@@ -4692,7 +4692,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Jabalia & Gaza (PAL_GAZ · Innesco 8–9 Dic 1987)', coords: [34.48, 31.53], desc: 'Epicentro iniziale della Prima Intifada palestinese e nascita di Hamas (14 dicembre 1987).' },
     ],
-    activeSteps: [64, 65],
+    activeSteps: [64, 65, 66],
   },
   {
     id: 'sri_lanka_ipkf_jaffna_eastern_zone_1987',
@@ -4711,7 +4711,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Jaffna (CEY · Operazione Pawan IPKF Ott–Dic 1987)', coords: [80.02, 9.66], desc: 'Roccaforte LTTE presa dall\'IPKF indiana nell\'ottobre–novembre 1987 tra pesanti combattimenti urbani.' },
     ],
-    activeSteps: [64, 65],
+    activeSteps: [64, 65, 66],
   },
   {
     id: 'afghanistan_operation_magistral_khost_1987',
@@ -4751,7 +4751,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Al-Faw & Shalamcheh (IQBA 100% IRQ · UNIIMOG Ago 1988)', coords: [48.46, 29.97], desc: 'Penisola riconquistata dall\'Iraq il 17–18 aprile 1988 e posta sotto cessate il fuoco ONU dal 20 agosto.' },
     ],
-    activeSteps: [65],
+    activeSteps: [65, 66],
   },
   {
     id: 'afghanistan_soviet_phase1_withdrawal_corridor_1988',
@@ -4791,7 +4791,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Stepanakert (NKAO · Stato d\'Emergenza MVD 1988)', coords: [46.76, 39.82], desc: 'Capoluogo dell\'Oblast\' Autonomo del Nagorno-Karabakh al centro della crisi costituzionale armeno-azera.' },
       { name: 'Spitak & Leninakan (Sisma 7 Dic 1988)', coords: [44.27, 40.84], desc: 'Epicentro del terremoto armeno del 7 dicembre 1988 con soccorsi internazionali.' },
     ],
-    activeSteps: [65],
+    activeSteps: [65, 66],
   },
   {
     id: 'angola_post_sadf_withdrawal_jamba_front_1988',
@@ -4810,7 +4810,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Calueque / Cunene (Evacuata dalla SADF Ago 1988)', coords: [14.55, -17.28], desc: 'Complesso strategico al confine namibiano lasciato dalle truppe sudafricane prima degli Accordi di New York.' },
     ],
-    activeSteps: [65],
+    activeSteps: [65, 66],
   },
   {
     id: 'eritrea_afabet_tigray_1988',
@@ -4829,7 +4829,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Afabet (Vittoria EPLF 17–20 Mar 1988)', coords: [38.77, 16.20], desc: 'Sede del Comando Nadew annientato dall\'EPLF nella più grande vittoria campale della guerra eritrea.' },
     ],
-    activeSteps: [65],
+    activeSteps: [65, 66],
   },
   {
     id: 'spratly_johnson_south_reef_prc_outposts_1988',
@@ -4848,7 +4848,99 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Johnson South Reef / Gạc Ma (14 Mar 1988)', coords: [114.29, 9.72], desc: 'Teatro dello scontro navale del 14 marzo 1988 tra fregate cinesi e unità vietnamite.' },
     ],
-    activeSteps: [65],
+    activeSteps: [65, 66],
+  },
+  // ── 1989 (Step 66 · DIC 1989): Nuove linee e fronti al 31 dicembre 1989 ──
+  {
+    id: 'berlin_wall_opened_nov1989',
+    name: 'Muro di Berlino Aperto (9 Novembre 1989)',
+    nation: 'Germania Est / Berlino Ovest',
+    builder: 'RDT / Movimento Civico di Berlino',
+    description: 'Apertura dei valichi del Muro di Berlino nella notte del 9 novembre 1989 e riapertura della Porta di Brandeburgo il 22 dicembre 1989.',
+    type: 'heavy',
+    color: '#f5b041',
+    coordinates: [
+      [13.31, 52.59], // Reinickendorf / Bornholmer Straße
+      [13.38, 52.52], // Porta di Brandeburgo / Checkpoint Charlie
+      [13.44, 52.50], // Oberbaumbrücke / Kreuzberg
+      [13.30, 52.42], // Glienicker Brücke / Potsdam
+    ],
+    keyForts: [
+      { name: 'Porta di Brandeburgo (Riaperta 22 Dic 1989)', coords: [13.38, 52.52], desc: 'Simbolo della caduta del Muro di Berlino (9 novembre 1989).' },
+    ],
+    activeSteps: [66],
+  },
+  {
+    id: 'afghanistan_jalalabad_civil_war_front_1989',
+    name: 'Fronte di Jalalabad — Guerra Civile Post-Ritiro URSS (1989)',
+    nation: 'Afghanistan',
+    builder: 'Repubblica dell Afghanistan vs. Coalizione Mujaheddin',
+    description: 'Assedio e difesa di Jalalabad (mar–lug 1989) dopo il ritiro completo della 40ª Armata URSS.',
+    type: 'medium',
+    color: '#d35400',
+    coordinates: [
+      [70.20, 34.48], // Settore occidentale verso Kabul
+      [70.45, 34.43], // Jalalabad (Difesa Najibullah)
+      [70.85, 34.25], // Passo di Khyber / Torkham
+    ],
+    keyForts: [
+      { name: 'Jalalabad (Vittoria Difensiva Najibullah)', coords: [70.45, 34.43], desc: 'Prima grande battaglia convenzionale dopo il ritiro sovietico del 15 febbraio 1989.' },
+    ],
+    activeSteps: [66],
+  },
+  {
+    id: 'ethiopia_eprdf_tigray_wollo_front_1989',
+    name: 'Fronte EPRDF/TPLF — Tigray Evacuato & Avanzata Wollo (1989)',
+    nation: 'Etiopia',
+    builder: 'EPRDF / TPLF vs. PDRE Etiopia',
+    description: 'Linea del fronte dopo la Battaglia di Shire (15–19 feb 1989) e l evacuazione PDRE dell intero Tigray.',
+    type: 'field',
+    color: '#e74c3c',
+    coordinates: [
+      [38.28, 14.10], // Shire (Tigray occidentale)
+      [39.47, 13.50], // Macallè (Evacuata dalla PDRE)
+      [39.63, 11.83], // Fronte verso il Wollo settentrionale
+    ],
+    keyForts: [
+      { name: 'Shire (Disfatta PDRE 15–19 Feb 1989)', coords: [38.28, 14.10], desc: 'Svolta militare che porta all evacuazione governativa dell intero Tigray.' },
+    ],
+    activeSteps: [66],
+  },
+  {
+    id: 'cambodia_pailin_khmer_rouge_front_1989',
+    name: 'Fronte di Pailin — Riconquista Khmer Rossi (22 Ott 1989)',
+    nation: 'Cambogia',
+    builder: 'Khmer Rossi (CAM_DK) vs. Stato di Cambogia',
+    description: 'Linea del fronte al confine thailandese dopo la riconquista di Pailin (KH24) il 22 ottobre 1989.',
+    type: 'field',
+    color: '#c0392b',
+    coordinates: [
+      [102.52, 13.05], // Confine thai settentrionale / Phnom Malai
+      [102.61, 12.85], // Pailin (CAM_DK 22 Ott 1989)
+      [102.98, 12.68], // Verso Battambang
+    ],
+    keyForts: [
+      { name: 'Pailin (CAM_DK · 22 Ott 1989)', coords: [102.61, 12.85], desc: 'Riconquistata dai Khmer Rossi meno di un mese dopo il ritiro totale vietnamita.' },
+    ],
+    activeSteps: [66],
+  },
+  {
+    id: 'panama_operation_just_cause_corridor_1989',
+    name: 'Corridoio Operation Just Cause (Panama · Dic 1989)',
+    nation: 'Panama / USA',
+    builder: 'Forze Armate USA (Operation Just Cause)',
+    description: 'Intervento militare USA del 20–31 dicembre 1989 (Colón – Canale – Città di Panama; Noriega nella Nunziatura Vaticana).',
+    type: 'medium',
+    color: '#2980b9',
+    coordinates: [
+      [-79.90, 9.35], // Colón / Caraibi
+      [-79.68, 9.12], // Asse del Canale di Panama
+      [-79.52, 8.98], // Città di Panama / Nunziatura Vaticana
+    ],
+    keyForts: [
+      { name: 'Città di Panama (Nunziatura Vaticana)', coords: [-79.52, 8.98], desc: 'Sede del rifugio di Noriega al 31 dicembre 1989 (resa il 3 gennaio 1990).' },
+    ],
+    activeSteps: [66],
   },
 ];
 

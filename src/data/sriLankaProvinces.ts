@@ -214,6 +214,44 @@ export function resolveSriLankaProvince(fidRaw: string, p: any, s: number): SriL
     };
   }
 
+  // ── 1989 (Step 66): Pres. Premadasa (2 gen 1989), Accordo Ritiro IPKF (18 set 1989, ancora su LK_NP/LK_EP), JVP sconfitto (13 nov 1989) ──
+  if (s >= 66) {
+    if (isNorth) {
+      return {
+        o: 'CEY',
+        name: `Sri Lanka — ${label} (Accordo Ritiro IPKF 18 Set 1989 · Presidio Indiano in Smobilitazione vs LTTE)`,
+        note: "18 Settembre – 31 Dicembre 1989 (Provincia Settentrionale — Jaffna / Vanni): in seguito all'accordo bilaterale firmato da Colombo e Nuova Delhi il 18 settembre 1989 per il ritiro completo dell'IPKF entro marzo 1990, la forza indiana (co-bandiera IND ancora attiva su LK_NP/LK_EP) avvia il disimpegno graduale dalla provincia mentre l'LTTE negozia provvisoriamente col governo del Pres. Ranasinghe Premadasa.",
+        fac: 'Neutrale',
+        adminTitle: 'Democratic Socialist Republic of Sri Lanka — North-Eastern Province (IPKF Ritiro Graduale · Dic 1989)',
+      };
+    }
+    if (isEast) {
+      return {
+        o: 'CEY',
+        name: `Sri Lanka — ${label} (Accordo Ritiro IPKF 18 Set 1989 · Trincomalee / Batticaloa)`,
+        note: "18 Settembre – 31 Dicembre 1989 (Provincia Orientale): prosegue la riduzione scaglionata del contingente IPKF indiano (co-bandiera IND) in base all'intesa del 18 settembre 1989; permangono forti tensioni tra governo srilankese, EPRLF e guerriglia LTTE.",
+        fac: 'Neutrale',
+        adminTitle: 'Democratic Socialist Republic of Sri Lanka — North-Eastern Province (Trincomalee · IPKF · Dic 1989)',
+      };
+    }
+    if (isWest) {
+      return {
+        o: 'CEY',
+        name: `Sri Lanka — ${label} (Pres. Premadasa dal 2 Gen 1989 · Sconfitta Definitiva del JVP 13 Nov)`,
+        note: "2 Gennaio / 13 Novembre – 31 Dicembre 1989 (Colombo / Sri Jayawardenepura Kotte): insediato il 2 gennaio 1989 il nuovo Presidente Ranasinghe Premadasa. Il 13 novembre le forze governative catturano ed eliminano Rohana Wijeweera ponendo fine alla sanguinosa Seconda Insurrezione del JVP (nessuna presenza IPKF a sud).",
+        fac: 'Neutrale',
+        adminTitle: 'Democratic Socialist Republic of Sri Lanka — Pres. Ranasinghe Premadasa (Dic 1989)',
+      };
+    }
+    return {
+      o: 'CEY',
+      name: `Sri Lanka — ${label} (Pres. Premadasa · Fine Insurrezione JVP Nov 1989)`,
+      note: `13 Novembre – 31 Dicembre 1989 (${label}): con la cattura e morte del leader Rohana Wijeweera (13 nov 1989) viene repressa definitivamente la Seconda Insurrezione marxista-nazionalista del JVP nelle province singalesi (nessuna presenza IPKF).`,
+      fac: 'Neutrale',
+      adminTitle: `Democratic Socialist Republic of Sri Lanka — Pres. Ranasinghe Premadasa (${label} · Dic 1989)`,
+    };
+  }
+
   // ── 1988 (Step 65): North-Eastern Province (8 set 1988) + IPKF (SOLO LK_NP/LK_EP) + Apice 2ª Insurrezione JVP + Elezione Premadasa (19 dic) ──
   if (s >= 65) {
     if (isNorth) {
