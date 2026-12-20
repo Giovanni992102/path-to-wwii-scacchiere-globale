@@ -24658,7 +24658,7 @@ export default function App() {
           const rak = findF('HIST_XX_RAS_AL_KHAIMAH');
           const jp47 = findF('JP47');
           const vn25s = findF('VN25_S');
-          const cey = findF('HIST_XX_CEYLON');
+          const cey = findF('LK_WP') || findF('HIST_XX_CEYLON');
           const ssd = findF('SSD');
           const ukn06 = findF('UKN06');
           const aefCm = findF('AEF_CM');

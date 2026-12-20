@@ -910,7 +910,7 @@ export function classifyFeatureDemographics(
   if (cntr === 'PK') return { region: 'PAK_WEST', weight: id === 'PK_BAL' ? a * 0.15 : a };
   if (cntr === 'BD') return { region: 'PAK_EAST', weight: a };
   if (cntr === 'MM') return { region: 'BUR', weight: id === 'MM_RAN' ? a * 8.0 : a };
-  if (id === 'HIST_XX_CEYLON') return { region: 'CEY', weight: a };
+  if (id === 'HIST_XX_CEYLON' || id.startsWith('LK_') || cntr === 'LK') return { region: 'CEY', weight: a };
   if (id === 'MV_MALDIVE') return { region: 'MDV', weight: a };
   if (id === 'HIST_XX_NEPAL') return { region: 'NEP', weight: a };
   if (id === 'BHU' || id.includes('BHUTAN')) return { region: 'BHU', weight: a };

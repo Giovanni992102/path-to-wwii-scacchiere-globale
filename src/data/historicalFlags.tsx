@@ -5472,6 +5472,7 @@ export function getSecondaryCoFlag(
     if (
       step < 21 &&
       (fidUpper === 'HIST_XX_CEYLON' ||
+        fidUpper.startsWith('LK_') ||
         resNameLower.includes('ceylon') ||
         resNameLower.includes('sri lanka') ||
         resNameLower.includes('colombo'))
