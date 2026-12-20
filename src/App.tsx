@@ -28920,8 +28920,8 @@ export default function App() {
             return false;
           };
 
-          // 1. Confini Timeline (65 step: GEN 1936 .. DIC 1987), popolamento 1987 e idrografia Aral
-          if (STEPS.length !== 65) return fail(`steps_length_${STEPS.length}`);
+          // 1. Confini Timeline (almeno 65 step: GEN 1936 .. DIC 1987+), popolamento 1987 e idrografia Aral
+          if (STEPS.length < 65) return fail(`steps_length_${STEPS.length}`);
           if (STEPS[64]?.d !== 'DIC 1987') return fail(`step64_date_${STEPS[64]?.d}`);
           const step64Text = `${STEPS[64].d} ${STEPS[64].t || ''} ${STEPS[64].headline || ''} ${STEPS[64].desc || ''} ${Object.values(STEPS[64].theaterEvents || {}).join(' ')}`;
           if (/[`*]/.test(step64Text)) return fail('raw_markdown_in_step64');
@@ -29149,6 +29149,243 @@ export default function App() {
             for (const [code, rx] of checksLeader64) {
               const prof = buildCountryProfile(code, 64, pipe64.stats, loadedProvs);
               if (!rx.test(`${prof.meta.leader || ''} ${prof.officialName}`)) return fail(`leader64_${code}_${prof.meta.leader}`);
+            }
+          }
+
+          return true;
+        },
+      },
+      {
+        id: 240,
+        name: 'Scenario DIC 1988 (Step 65): PSE_1988, LTU_SSR_1988, DMA_1988, UNIIMOG IQBA, Ritiro Fase 1 AFG, NKAO/Spitak, Afabet, Accordi NY & Anti-1989',
+        run: () => {
+          const fail = (msg: string) => {
+            console.warn('[TEST #240 FAIL]', msg);
+            return false;
+          };
+
+          // 1. Confini Timeline (66 step: GEN 1936 .. DIC 1988), zero markdown grezzo, pin distinti geograficamente
+          if (STEPS.length !== 66) return fail(`steps_length_${STEPS.length}`);
+          if (STEPS[65]?.d !== 'DIC 1988') return fail(`step65_date_${STEPS[65]?.d}`);
+          const step65Text = `${STEPS[65].d} ${STEPS[65].t || ''} ${STEPS[65].headline || ''} ${STEPS[65].desc || ''} ${Object.values(STEPS[65].theaterEvents || {}).join(' ')}`;
+          if (/[`*]/.test(step65Text)) return fail('raw_markdown_in_step65');
+          if (STEP_YEARS.length < 66 || Math.floor(STEP_YEARS[65]) !== 1988) {
+            return fail(`step65_year_${STEP_YEARS[65]}`);
+          }
+          const battles65 = HISTORICAL_BATTLES.filter((b: any) => b.step === 65);
+          if (battles65.length < 24) return fail(`battles65_count_${battles65.length}`);
+          const validTheaters65 = new Set(['Europe', 'Asia', 'Africa', 'Americas']);
+          for (const b of battles65) {
+            if (!validTheaters65.has(b.theater)) return fail(`invalid_theater65_${b.id}_${b.theater}`);
+            if (/[`*]/.test(`${b.name} ${b.result || ''} ${b.significance || ''}`)) {
+              return fail(`raw_markdown_battle65_${b.id}`);
+            }
+          }
+          const b65Ids = new Set(battles65.map((b: any) => b.id));
+          for (const reqBattleId of [
+            'palestine_algiers_declaration_intifada_1988',
+            'halabja_chemical_attack_al_anfal_1988',
+            'iran_iraq_alfaw_majnoon_uniimog_ceasefire_1988',
+            'afghanistan_geneva_accords_phase1_withdrawal_1988',
+            'nagorno_karabakh_sumgait_crisis_1988',
+            'armenia_spitak_earthquake_1988',
+            'estonia_sovereignty_declaration_1988',
+            'lithuania_restored_tricolor_1988',
+            'egypt_taba_arbitral_ruling_1988',
+            'spratly_johnson_south_reef_clash_1988',
+            'eritrea_battle_of_afabet_1988',
+            'angola_cuito_ny_accords_sadf_withdrawal_1988',
+            'maldives_operation_cactus_1988',
+            'lockerbie_panam_103_1988',
+            'chile_plebiscite_no_1988',
+            'usa_election_bush_reagan_incumbent_1988',
+            'new_caledonia_ouvea_matignon_accords_1988',
+          ]) {
+            if (!b65Ids.has(reqBattleId)) return fail(`missing_battle65_${reqBattleId}`);
+          }
+
+          // 2. Bandiere 1988, Guardrail 59 e Co-bandiere
+          const flagPse65 = resolveHistoricalFlag('PSE_1988', 65);
+          const flagLtu65 = resolveHistoricalFlag('LTU_SSR_1988', 65);
+          const flagDma65 = resolveHistoricalFlag('DMA', 65);
+          const flagIrq65 = resolveHistoricalFlag('IRQ', 65);
+          const flagBur65 = resolveHistoricalFlag('BUR', 65);
+          const flagAfg65 = resolveHistoricalFlag('AFG', 65);
+          if (!flagPse65 || flagPse65.entity_id !== 'PSE_1988') return fail(`flag_pse_65_${flagPse65?.entity_id}`);
+          if (!flagLtu65 || flagLtu65.entity_id !== 'LTU_SSR_1988') return fail(`flag_ltu_65_${flagLtu65?.entity_id}`);
+          if (!flagDma65 || flagDma65.entity_id !== 'DMA_1988') return fail(`flag_dma_65_${flagDma65?.entity_id}`);
+          if (!flagIrq65 || flagIrq65.entity_id !== 'IRQ_1963') return fail(`flag_irq_65_${flagIrq65?.entity_id}`);
+          if (!flagBur65 || flagBur65.entity_id !== 'BUR_1974') return fail(`flag_bur_65_${flagBur65?.entity_id}`);
+          if (!flagAfg65 || flagAfg65.entity_id !== 'AFG_1987') return fail(`flag_afg_65_${flagAfg65?.entity_id}`);
+          if (/allahu/i.test(String(flagIrq65.historical_name_at_date || flagIrq65.common_name || ''))) return fail('anti_1991_irq_allahu_akbar');
+          if (!validateFlagAgainstAnachronism(flagPse65, '1988-12-31').isValid) return fail('guard65_pse_valid');
+          if (!validateFlagAgainstAnachronism(flagLtu65, '1988-12-31').isValid) return fail('guard65_ltu_valid');
+          if (!validateFlagAgainstAnachronism(flagDma65, '1988-12-31').isValid) return fail('guard65_dma_valid');
+          const mkGuardMeta65 = (entity_id: string, valid_from: string, valid_to = '9999-12-31'): any => ({
+            entity_id,
+            common_name: entity_id,
+            historical_name_at_date: entity_id,
+            query_date: valid_from,
+            flag_status: 'official',
+            flag_category: 'state_and_national',
+            validity_window: { valid_from, valid_to },
+            asset: { file_name: `${entity_id}.svg` },
+          });
+          if (validateFlagAgainstAnachronism(mkGuardMeta65('PSE_1988', '1988-11-15'), '1988-11-14').isValid) return fail('guard65_pse_pre');
+          if (validateFlagAgainstAnachronism(mkGuardMeta65('LTU_SSR_1988', '1988-11-18'), '1988-11-17').isValid) return fail('guard65_ltu_pre');
+          if (validateFlagAgainstAnachronism(mkGuardMeta65('DMA_1988', '1988-11-03'), '1988-11-02').isValid) return fail('guard65_dma_pre');
+
+          const coIqba65 = getSecondaryCoFlag('IRQ', 65, { fidUpper: 'IQBA', resNameLower: 'basra' });
+          if (coIqba65 !== null) return fail(`iqba65_should_have_no_irn_coflag_${coIqba65?.code}`);
+          const coPalGaz65 = getSecondaryCoFlag('ISR', 65, { fidUpper: 'PAL_GAZ', resNameLower: 'gaza' });
+          const coPalSam65 = getSecondaryCoFlag('ISR', 65, { fidUpper: 'PAL_SAM', resNameLower: 'west bank' });
+          const coPalJrs65 = getSecondaryCoFlag('ISR', 65, { fidUpper: 'PAL_JRS', resNameLower: 'gerusalemme' });
+          if (coPalGaz65?.code !== 'PSE_1988') return fail(`pal_gaz_coflag_${coPalGaz65?.code}`);
+          if (coPalSam65?.code !== 'PSE_1988') return fail(`pal_sam_coflag_${coPalSam65?.code}`);
+          if (coPalJrs65?.code !== 'PSE_1988') return fail(`pal_jrs_coflag_${coPalJrs65?.code}`);
+          const coLt65 = getSecondaryCoFlag('SOV', 65, { fidUpper: 'LT01', resNameLower: 'vilnius' });
+          if (coLt65?.code !== 'LTU_SSR_1988') return fail(`lt_coflag_65_${coLt65?.code}`);
+          const coEe65 = getSecondaryCoFlag('SOV', 65, { fidUpper: 'EE001', resNameLower: 'tallinn' });
+          if (coEe65?.code !== 'EST_SSR_1953') return fail(`ee_coflag_65_${coEe65?.code}`);
+          const coAfKab65 = getSecondaryCoFlag('AFG', 65, { fidUpper: 'AF_KAB', resNameLower: 'kabul' });
+          const coAfNan65 = getSecondaryCoFlag('AFG', 65, { fidUpper: 'AF_NAN', resNameLower: 'nangarhar' });
+          if (coAfKab65?.code !== 'SOV') return fail(`af_kab_should_keep_sov_${coAfKab65?.code}`);
+          if (coAfNan65 !== null) return fail(`af_nan_should_drop_sov_${coAfNan65?.code}`);
+          const coCam65 = getSecondaryCoFlag('CAM', 65, { fidUpper: 'KH12', resNameLower: 'phnom penh' });
+          if (coCam65?.code !== 'VIE_1955') return fail(`cam_coflag_65_${coCam65?.code}`);
+          const coCey65 = getSecondaryCoFlag('CEY', 65, { fidUpper: 'LK1', resNameLower: 'jaffna' });
+          if (coCey65?.code !== 'IND') return fail(`cey_coflag_65_${coCey65?.code}`);
+
+          // 3. Organizzazioni internazionali (1988)
+          const onuOrg65 = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'onu');
+          const cecaOrg65 = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'ceca');
+          const natoOrg65 = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'nato');
+          const laOrg65 = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'lega_araba');
+          const wpOrg65 = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'patto_varsavia');
+          if (!onuOrg65 || !cecaOrg65 || !natoOrg65 || !laOrg65 || !wpOrg65) {
+            return fail('missing_core_orgs_65');
+          }
+          const onu65 = getOrgStateAtStep(onuOrg65, 65);
+          const nato65 = getOrgStateAtStep(natoOrg65, 65);
+          if (!/UNIIMOG|Palestina|159/i.test(`${onu65.statusLabel} ${onu65.summary}`)) return fail('onu_1988_note_missing');
+          if (!/INF/i.test(`${nato65.statusLabel} ${nato65.summary}`)) return fail('nato_1988_inf_missing');
+
+          // 4. Fortificazioni attive e obsolete al Step 65
+          const activeForts65 = new Set(
+            HISTORICAL_FORTIFICATION_LINES.filter((ft: any) => ft.activeSteps?.includes(65)).map((ft: any) => ft.id)
+          );
+          for (const reqFort of [
+            'iran_iraq_uniimog_ceasefire_line_1988',
+            'afghanistan_soviet_phase1_withdrawal_corridor_1988',
+            'nagorno_karabakh_mvd_emergency_zone_1988',
+            'angola_post_sadf_withdrawal_jamba_front_1988',
+            'eritrea_afabet_tigray_1988',
+            'spratly_johnson_south_reef_prc_outposts_1988',
+            'palestine_first_intifada_uprising_1987',
+            'sri_lanka_ipkf_jaffna_eastern_zone_1987',
+          ]) {
+            if (!activeForts65.has(reqFort)) return fail(`missing_fort65_${reqFort}`);
+          }
+          for (const staleFort of [
+            'iran_iraq_basra_shalamcheh_front_1982',
+            'iran_iraq_kurdistan_salients_1983',
+            'iran_iraq_majnoon_kheibar_front_1984',
+            'iran_alfaw_bridgehead_1986',
+            'afghanistan_soviet_intervention_corridors_dec1979',
+            'afghanistan_operation_magistral_khost_1987',
+            'angola_cuito_cuanavale_siege_1987',
+            'eritrea_barentu_nakfa_front_1985',
+          ]) {
+            if (activeForts65.has(staleFort)) return fail(`stale_fort_active_in_65_${staleFort}`);
+          }
+
+          // 5. ADM1 Frontlines, Sweep completo Step 65, Leadership & Vincoli Anti-1989
+          if (loadedProvs && loadedProvs.length > 0) {
+            const pipe65 = processHistoricalCartographyPipeline(loadedProvs, [], [], true);
+            const checkedOwners = new Set<string>();
+            const checkedTargets = new Set<string>();
+            const byId65 = new Map<string, any>();
+            for (const f of loadedProvs) {
+              const fidUpper = String(f?.id || f?.properties?.id || '').toUpperCase();
+              byId65.set(fidUpper, f);
+              const tr = resolveHistoricalTruth(f, 65);
+              if (!checkedOwners.has(tr.o)) {
+                checkedOwners.add(tr.o);
+                if (!resolveHistoricalFlag(tr.o, 65)) return fail(`sweep65_missing_flag_${tr.o}`);
+                const ownerProf = buildCountryProfile(tr.o, 65, pipe65.stats, loadedProvs);
+                if (!ownerProf || !ownerProf.officialName || ownerProf.officialName === '—') {
+                  return fail(`sweep65_broken_profile_${tr.o}`);
+                }
+              }
+              const co = getSecondaryCoFlag(tr.o, 65, {
+                fidUpper,
+                resNameLower: String(tr.name || f?.properties?.name || f?.properties?.NAME || '').toLowerCase(),
+              });
+              const tgt = co?.openTarget || co?.code;
+              if (tgt && !checkedTargets.has(tgt)) {
+                checkedTargets.add(tgt);
+                const prof = buildCountryProfile(tgt, 65, pipe65.stats, loadedProvs);
+                if (!prof || !prof.officialName || prof.officialName === '—') return fail(`sweep65_broken_target_${tgt}`);
+              }
+            }
+
+            const checkAdm = (id: string, expectedOwner: string, rx?: RegExp): boolean => {
+              const f = byId65.get(id);
+              if (!f) return true;
+              const r = resolveHistoricalTruth(f, 65);
+              if (r.o !== expectedOwner) return fail(`adm65_${id}_owner_${r.o}_expected_${expectedOwner}`);
+              if (rx && !rx.test(`${r.name} ${r.note || ''}`)) return fail(`adm65_${id}_text_${r.name}`);
+              return true;
+            };
+            const admChecks65: Array<[string, string, RegExp?]> = [
+              ['IQBA', 'IRQ', /al-Faw|Majnoon|UNIIMOG/i],
+              ['IQSU', 'IRQ', /Halabja|al-Anfal/i],
+              ['PAL_GAZ', 'ISR', /PSE_1988|Algeri/i],
+              ['PAL_SAM', 'ISR', /PSE_1988|Disimpegno/i],
+              ['PAL_JRS', 'ISR', /PSE_1988|Algeri/i],
+              ['EGJS_EAST', 'EGY', /Taba|29 Set|1989/i],
+              ['LBBA', 'LEB', /Aoun|Hoss/i],
+              ['LBJL', 'LEB', /Aoun/i],
+              ['AOCCU', 'AGO', /SADF|New York|Cuito/i],
+              ['AOCNN', 'AGO', /SADF|Cunene|Calueque|New York/i],
+              ['HIST_XX_SOUTH_WEST_AFRICA', 'SAF'],
+              ['HIST_XX_ERITREA_NAKFA_SAHEL', 'ERI_EPLF', /Afabet/i],
+              ['ETTI', 'ETH', /TPLF|Axum|Mekelle|Afabet/i],
+              ['AF_KAB', 'AFG', /50%|Salang|Ginevra|1989/i],
+              ['AF_NAN', 'AFG', /evacuat|ritir|Ginevra|Jalalabad/i],
+              ['SOV_ADM1_AZE_129', 'SOV', /Karabakh|NKAO|MVD/i],
+              ['SOV_ADM1_ARM_121_Lori', 'SOV', /Spitak/i],
+              ['UKM92', 'UK', /Lockerbie|Pan Am/i],
+            ];
+            for (const [id, owner, rx] of admChecks65) {
+              if (!checkAdm(id, owner, rx)) return false;
+            }
+
+            const checksLeader65: Array<[string, RegExp]> = [
+              ['USA', /Ronald Reagan/i],
+              ['CHL', /Pinochet/i],
+              ['PAK', /Benazir Bhutto/i],
+              ['BUR', /Saw Maung|SLORC/i],
+              ['KOR', /Roh Tae-woo/i],
+              ['HUN', /Grósz|Németh/i],
+              ['HAI', /Prosper Avril|Avril/i],
+              ['MEX', /Salinas/i],
+              ['JAP', /Hirohito/i],
+              ['IRN', /Khomeini/i],
+              ['SOV', /Gorbačëv/i],
+              ['IRQ', /Saddam/i],
+              ['JOR', /Hussein/i],
+              ['DMA', /Eugenia Charles|DMA_1988/i],
+            ];
+            for (const [code, rx] of checksLeader65) {
+              const prof = buildCountryProfile(code, 65, pipe65.stats, loadedProvs);
+              if (!rx.test(`${prof.meta.leader || ''} ${prof.officialName}`)) return fail(`leader65_${code}_${prof.meta.leader}`);
+            }
+
+            // Anti-1989 guardrails
+            const burProf65 = buildCountryProfile('BUR', 65, pipe65.stats, loadedProvs);
+            if (/Unione del Myanmar|Repubblica di Myanmar/i.test(burProf65.officialName)) {
+              return fail(`anti_1989_burma_renamed_myanmar_${burProf65.officialName}`);
             }
           }
 

@@ -2274,6 +2274,15 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
 
   // 0. Ceylon / Sri Lanka (LK_) — Dominion of Ceylon from 4 February 1948 (s >= 21), Republic 1972 (s >= 49), Civil War 1983 (s >= 60), IPKF 1987 (s >= 64)
   if (fid.startsWith('LK_') || fid === 'LK' || fid === 'LKA' || (meta && meta.cntrCode === 'LK')) {
+    if (s >= 65) {
+      return makeResult(
+        'CEY',
+        'Repubblica Socialista Democratica dello Sri Lanka (Presidio IPKF India Nord/Est & Insurrezione JVP · Dic 1988)',
+        "31 Dicembre 1988 (Sri Lanka — IPKF India & Crisi JVP): prosegue il presidio militare della Indian Peace Keeping Force (IPKF) nel Nord e nell'Est contro la guerriglia LTTE dopo l'elezione presidenziale di Ranasinghe Premadasa (19 dic, insediamento gen 1989; J.R. Jayewardene ancora in carica al 31 dic), mentre al sud divampa l'insurrezione del JVP (co-bandiera IND IPKF).",
+        'Neutrale',
+        'Democratic Socialist Republic of Sri Lanka — Pres. J.R. Jayewardene (IPKF India · Dic 1988)'
+      );
+    }
     if (s >= 64) {
       return makeResult(
         'CEY',
@@ -2312,6 +2321,16 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
 
   // 1. Burma / Birmania (MM_) — Independent Union of Burma from 4 January 1948 (s >= 21)
   if (fid.startsWith('MM_') || (meta && meta.cntrCode === 'MM')) {
+    if (s >= 65) {
+      const provLabel = (meta && (meta.nutsName || meta.name)) || rawName || 'Birmania';
+      return makeResult(
+        'BUR',
+        `Unione della Birmania — ${provLabel} (Rivolta 8888 & Golpe SLORC Gen. Saw Maung · 18 Set 1988 · Pre-Myanmar)`,
+        `8 Agosto / 18 Settembre – 31 Dicembre 1988 (Unione della Birmania — Rivolta 8888 & Giunta SLORC): dopo le imponenti manifestazioni democratiche dell'8 agosto 1988 contro il regime Ne Win represse nel sangue, il 18 settembre le forze armate guidate dal Gen. Saw Maung instaurano lo SLORC, sospendono la Costituzione del 1974 e riprendono provvisoriamente il nome Unione della Birmania mantenendo la bandiera BUR_1974 (la ridenominazione in Myanmar avverrà solo il 18 giugno 1989 · in ${provLabel}).`,
+        'Neutrale',
+        `Union of Burma · SLORC Military Junta (Gen. Saw Maung · Golpe 18 Set 1988 · Rangoon · BUR_1974)`
+      );
+    }
     if (s >= 51) {
       const provLabel = (meta && (meta.nutsName || meta.name)) || rawName || 'Birmania';
       return makeResult(
@@ -2379,6 +2398,21 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
     if (isDec1956) {
       if (fid === 'IN_JK' || fid === 'IN_LAD') {
         const isLadakh = fid === 'IN_LAD';
+        if (s >= 65) {
+          return makeResult(
+            'IND',
+            isLadakh
+              ? "Repubblica dell'India — Jammu e Kashmir · Settore Ladakh (PM Rajiv Gandhi · Presidio Siachen · 1988)"
+              : "Repubblica dell'India — Stato di Jammu e Kashmir (PM Rajiv Gandhi · Linea di Controllo di Simla · 1988)",
+            isLadakh
+              ? "31 Dicembre 1988 (Jammu e Kashmir — Settore Ladakh / Ghiacciaio Siachen): sotto il governo di Rajiv Gandhi (presidente Ramaswamy Venkataraman), l'India mantiene il presidio sulle alture del ghiacciaio Siachen e lungo la Linea di Controllo di Simla con il Pakistan (Aksai Chin sotto controllo RPC)."
+              : "31 Dicembre 1988 (Jammu e Kashmir — Governo Farooq Abdullah / PM Rajiv Gandhi): lo Stato resta lungo la Linea di Controllo di Simla mentre crescono le tensioni politiche nella valle del Kashmir tra governo federale e movimenti locali (prima dell'insurrezione del 1989).",
+            'Neutrale',
+            isLadakh
+              ? 'Republic of India · Jammu & Kashmir — Ladakh Sector (PM Rajiv Gandhi · Siachen & Simla LoC · Dec 1988)'
+              : 'Republic of India · State of Jammu & Kashmir (PM Rajiv Gandhi · Simla LoC · Dec 1988)'
+          );
+        }
         if (s >= 54) {
           return makeResult(
             'IND',
@@ -2475,6 +2509,21 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
         );
       }
       const isGilgit = fid === 'PK_GB';
+      if (s >= 65) {
+        return makeResult(
+          'PAK',
+          isGilgit
+            ? 'Repubblica Islamica del Pakistan — Gilgit-Baltistan (Transizione Civile & PM Benazir Bhutto · 2 Dic 1988)'
+            : 'Repubblica Islamica del Pakistan — Azad Jammu e Kashmir (Morte Zia-ul-Haq Ago & PM Benazir Bhutto 2 Dic 1988)',
+          isGilgit
+            ? "17 Agosto / 2 Dicembre – 31 Dicembre 1988 (Gilgit-Baltistan — Ritorno al Governo Civile): dopo la morte del Gen. Zia-ul-Haq (17 ago) e la vittoria del PPP alle elezioni del 16 novembre, il 2 dicembre 1988 giura come Primo Ministro Benazir Bhutto (Presidente Ghulam Ishaq Khan); prosegue il controllo pakistano lungo la LoC di Simla (Siachen ancora conteso con l'India)."
+            : "17 Agosto / 2 Dicembre – 31 Dicembre 1988 (Azad Kashmir — Governo Civile Benazir Bhutto): dopo la morte di Zia-ul-Haq (17 ago), il 2 dicembre 1988 Benazir Bhutto giura come prima donna Primo Ministro di un Paese a maggioranza musulmana (Presidente Ghulam Ishaq Khan) con l'Azad Kashmir lungo la LoC di Simla.",
+          'Alleati',
+          isGilgit
+            ? 'Islamic Republic of Pakistan · Gilgit-Baltistan (PM Benazir Bhutto 2 Dec · Pres. G.I. Khan 1988)'
+            : 'Islamic Republic of Pakistan · Azad Jammu & Kashmir (PM Benazir Bhutto 2 Dec · Pres. G.I. Khan 1988)'
+        );
+      }
       if (s >= 54) {
         return makeResult(
           'PAK',
@@ -2803,6 +2852,15 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
     );
   }
   if (fid === 'IN_GOA' || fid === 'IN_DNH_DAM') {
+    if (s >= 65) {
+      return makeResult(
+        'CEY',
+        'Repubblica Socialista Democratica dello Sri Lanka (Presidio IPKF India Nord/Est & Insurrezione JVP · Dic 1988)',
+        "31 Dicembre 1988 (Sri Lanka — IPKF India & Crisi JVP): prosegue il presidio militare della Indian Peace Keeping Force (IPKF) nel Nord e nell'Est contro la guerriglia LTTE dopo l'elezione presidenziale di Ranasinghe Premadasa (19 dic, insediamento gen 1989; J.R. Jayewardene ancora in carica al 31 dic), mentre al sud divampa l'insurrezione del JVP (co-bandiera IND IPKF).",
+        'Neutrale',
+        'Democratic Socialist Republic of Sri Lanka — Pres. J.R. Jayewardene (IPKF India · Dic 1988)'
+      );
+    }
     if (s >= 64) {
       const isGoa = fid === 'IN_GOA';
       return makeResult(
@@ -2953,6 +3011,20 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
           isDhaka
             ? "People's Republic of Bangladesh · Capital Dhaka (PM Sheikh Mujibur Rahman · 1973 Parliament · Pre-UN 1974)"
             : `People's Republic of Bangladesh · ${divName} (Sovereign · BGD_1972 · Non-UN until 1974)`
+        );
+      }
+      if (s >= 65) {
+        const isPunjab = fid === 'PK_PB' || fid === 'PK_PUN';
+        return makeResult(
+          'PAK',
+          isPunjab
+            ? `Repubblica Islamica del Pakistan — Punjab (Morte Zia-ul-Haq Bahawalpur 17 Ago · Benazir Bhutto PM 2 Dic 1988)`
+            : `Repubblica Islamica del Pakistan — ${divName} (Vittoria PPP & Benazir Bhutto Primo Ministro · 2 Dic 1988)`,
+          isPunjab
+            ? "17 Agosto / 2 Dicembre – 31 Dicembre 1988 (Punjab — Morte Zia-ul-Haq & Ritorno Civile): il 17 agosto 1988 il Presidente Gen. Muhammad Zia-ul-Haq perisce nello schianto del C-130 presso Bahawalpur (Punjab); dopo le elezioni del 16 novembre vinte dal PPP, il 2 dicembre 1988 giura come Primo Ministro Benazir Bhutto (Pres. Ghulam Ishaq Khan)."
+            : `17 Agosto / 2 Dicembre – 31 Dicembre 1988 (Repubblica Islamica del Pakistan — ${divName}): dopo la morte del Gen. Zia-ul-Haq (17 ago) e il voto democratico del 16 novembre, il 2 dicembre 1988 Benazir Bhutto giura come Primo Ministro (prima donna alla guida di un governo in un Paese a maggioranza musulmana · Presidente Ghulam Ishaq Khan).`,
+          'Alleati',
+          `Islamic Republic of Pakistan · ${divName} (PM Benazir Bhutto dal 2 Dic · Pres. Ghulam Ishaq Khan 1988)`
         );
       }
       if (s >= 54) {
@@ -3333,6 +3405,15 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
 
   // 7b. Repubblica dell'India — States Reorganisation Act (1° Novembre 1956: 14 Stati Linguistici & 6 Territori dell'Unione; Abolite Cat. A/B/C/D)
   if (isDec1956) {
+    if (s >= 65) {
+      return makeResult(
+        'CEY',
+        'Repubblica Socialista Democratica dello Sri Lanka (Presidio IPKF India Nord/Est & Insurrezione JVP · Dic 1988)',
+        "31 Dicembre 1988 (Sri Lanka — IPKF India & Crisi JVP): prosegue il presidio militare della Indian Peace Keeping Force (IPKF) nel Nord e nell'Est contro la guerriglia LTTE dopo l'elezione presidenziale di Ranasinghe Premadasa (19 dic, insediamento gen 1989; J.R. Jayewardene ancora in carica al 31 dic), mentre al sud divampa l'insurrezione del JVP (co-bandiera IND IPKF).",
+        'Neutrale',
+        'Democratic Socialist Republic of Sri Lanka — Pres. J.R. Jayewardene (IPKF India · Dic 1988)'
+      );
+    }
     if (s >= 64) {
       const modernTitleMap87: Record<string, string> = {
         IN_BOM: 'Maharashtra (Mumbai / Bombay)',

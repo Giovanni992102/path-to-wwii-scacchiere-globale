@@ -104,6 +104,9 @@ export const FRENCH_PACIFIC_META: Record<string, FrenchPacificDossier> = {
       if (s >= 43) {
         return "Polynésie française (Territorio d'Oltremare della Quinta Repubblica Francese — ex EFO rinominati il 26 luglio 1957): dopo l'approvazione della Quinta Repubblica nel referendum del 1958 e l'istituzione del Centre d'Expérimentation du Pacifique (CEP), gli atolli remoti di Moruroa e Fangataufa ospitano dal 1966 i test nucleari atmosferici francesi, mentre Papeete conosce una rapida trasformazione economica e infrastrutturale.";
       }
+      if (s >= 65) {
+        return "Aprile–Novembre / 31 Dicembre 1988 (Nuova Caledonia — Crisi di Ouvéa & Accordi di Matignon): dopo il tragico assalto alla grotta di Gossanah sull'isola di Ouvéa (22 aprile – 5 maggio 1988, 21 morti), il governo francese di Michel Rocard media gli Accordi di Matignon-Oudinot (26 giugno 1988) con i leader lealisti (Jacques Lafleur) e indipendentisti FLNKS (Jean-Marie Tjibaou), approvati dal referendum nazionale francese del 6 novembre 1988 che istituisce una tregua decennale fino al referendum di autodeterminazione.";
+      }
       if (s >= 35) {
         return "Polynésie française (Territorio d'Oltremare della Quinta Repubblica Francese): ridenominato ufficialmente Polinesia francese con la legge del 26 luglio 1957 in sostituzione degli Établissements Français de l'Océanie, l'arcipelago aderisce alla Quinta Repubblica nel referendum costituzionale del settembre 1958 con capoluogo Papeete.";
       }
@@ -127,6 +130,7 @@ export const FRENCH_PACIFIC_META: Record<string, FrenchPacificDossier> = {
       if (s === 7) return 'Nouvelle-Calédonie (France Libre — Nouméa)';
       if (s <= 12) return 'Nouvelle-Calédonie (Quartier Generale Alleato South Pacific — Base 44)';
       if (s <= 17) return 'Nouvelle-Calédonie (GPRF — Roccaforte Navale Alleata)';
+      if (s >= 65) return "Nouvelle-Calédonie (Accords de Matignon 26 Giu 1988 · TOM · Nouméa)";
       if (s >= 35) return "Nouvelle-Calédonie (Territoire d'Outre-Mer — Ve République · Nouméa)";
       return 'Nouvelle-Calédonie (Vittoria nel Pacifico & Presidio Francese)';
     },
@@ -136,6 +140,7 @@ export const FRENCH_PACIFIC_META: Record<string, FrenchPacificDossier> = {
       if (s === 7) return 'Ralliée à la France Libre (19 Settembre 1940 — Henri Sautot)';
       if (s <= 12) return 'US South Pacific Area Command HQ (Base 44 — Ammiraglio Halsey / Ghormley)';
       if (s <= 17) return 'Gouvernement Provisoire de la République Française (Gouverneur Jacques Tallec)';
+      if (s >= 65) return "Territoire d'Outre-Mer de la République Française — Accords de Matignon-Oudinot (1988 · Nouméa)";
       if (s >= 35) return "Territoire d'Outre-Mer de la République Française — Cinquième République (Nouméa)";
       return "Territoire d'Outre-Mer de la République Française (Nouméa)";
     },
@@ -154,6 +159,9 @@ export const FRENCH_PACIFIC_META: Record<string, FrenchPacificDossier> = {
       }
       if (s <= 17) {
         return "Sotto l'egida del Governo Provvisorio della Repubblica Francese (GPRF), la Nuova Caledonia prosegue il suo contributo logistico alleato nel Pacifico mentre i fanti di marina caledoniani del BIMP si battono valorosamente per la liberazione della Francia metropolitana.";
+      }
+      if (s >= 65) {
+        return "Aprile–Novembre / 31 Dicembre 1988 (Nuova Caledonia — Crisi di Ouvéa & Accordi di Matignon): dopo il tragico assalto alla grotta di Gossanah sull'isola di Ouvéa (22 aprile – 5 maggio 1988, 21 morti), il governo francese di Michel Rocard media gli Accordi di Matignon-Oudinot (26 giugno 1988) con i leader lealisti (Jacques Lafleur) e indipendentisti FLNKS (Jean-Marie Tjibaou), approvati dal referendum nazionale francese del 6 novembre 1988 che istituisce una tregua decennale fino al referendum di autodeterminazione.";
       }
       if (s >= 35) {
         return "Nuova Caledonia (Territorio d'Oltremare della Quinta Repubblica Francese, capoluogo Nouméa): principale produttore mondiale di nichel dopo il boom minerario degli anni Sessanta e sede dell'amministrazione territoriale francese nel Pacifico sud-occidentale.";

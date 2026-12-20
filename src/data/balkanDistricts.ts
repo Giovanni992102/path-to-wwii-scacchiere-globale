@@ -4547,6 +4547,27 @@ export function resolveBalkansToponym(
 
     if (d.country === 'RS') {
       const serbCityLabel = d.nuts === 'RS126' && step >= 19 ? 'Zrenjanin' : d.capitalOrChefLieu;
+      if (step >= 65) {
+        const isVojvodina = (d.historicalRegion || '').toLowerCase().includes('vojvodina') || d.nuts.startsWith('RS12');
+        const isKosovo = d.nuts.startsWith('RS23') || (d.historicalRegion || '').toLowerCase().includes('kosovo');
+        return {
+          name:
+            d.nuts === 'RS110'
+              ? 'Beograd / Belgrado (Capitale RSFJ · Rivoluzione Anti-Burocratica Milošević 1988)'
+              : isVojvodina
+                ? `${serbCityLabel} (SAP Vojvodina · Sostituzione Vertici Autonomisti Ott 1988 · Statuto Pre-Mar 1989)`
+                : isKosovo
+                  ? `${serbCityLabel} (SAP Kosovo · Manifestazioni Nov 1988 · Autonomia Intatta Pre-Mar 1989)`
+                  : `${serbCityLabel} (Repubblica Socialista di Serbia — RSFJ · Dic 1988)`,
+          adminTitle: 'Repubblica Socialista Federativa di Jugoslavia (RSFJ) — RSS di Serbia (Pre-Emendamenti Mar 1989)',
+          note: isVojvodina
+            ? "Ottobre – 31 Dicembre 1988 (Vojvodina / RSFJ — Rivoluzione Anti-Burocratica): nell'ottobre 1988 le proteste di piazza sostengono Slobodan Milošević provocando le dimissioni della dirigenza autonomista a Novi Sad; nessuna abrogazione costituzionale formale dell'autonomia è ancora in vigore fino al 28 marzo 1989."
+            : isKosovo
+              ? "Novembre – 31 Dicembre 1988 (Kosovo / RSFJ — Tensioni Politiche): forti pressioni politiche a Pristina portano alla rimozione di dirigenti locali nel novembre 1988, ma lo statuto costituzionale di Provincia Autonoma rimane formalmente intatto fino al 28 marzo 1989."
+              : "Estate–Autunno / 31 Dicembre 1988 (Serbia / RSFJ): la 'Rivoluzione Anti-Burocratica' estende l'influenza politica di Slobodan Milošević su Vojvodina (ott) e Kosovo (nov), pur senza alcuna modifica costituzionale formale delle autonomie provinciali fino al 28 marzo 1989.",
+          owner: 'DFJ',
+        };
+      }
       if (step >= 64) {
         return {
           name: d.nuts === 'RS110' ? 'Beograd / Belgrado (Capitale RSFJ · VIII Sessione Serbia Milošević Set 1987)' : `${serbCityLabel} (Repubblica Socialista di Serbia — RSFJ · Dic 1987)`,
@@ -4822,6 +4843,14 @@ export function resolveBalkansToponym(
 
     // UNGHERIA (HU)
     if (d.country === 'HU') {
+      if (step >= 65) {
+        return {
+          name: `${d.capitalOrChefLieu} (Repubblica Popolare Ungherese — Fine Era Kádár · Károly Grósz Mag & PM Miklós Németh Nov 1988)`,
+          adminTitle: 'Magyar Népköztársaság — Segr. Gen. MSZMP Károly Grósz · PM Miklós Németh (Dic 1988)',
+          note: "22 Maggio / 24 Novembre – 31 Dicembre 1988 (Repubblica Popolare Ungherese): alla Conferenza del Partito MSZMP del 20–22 maggio 1988 János Kádár lascia la guida dopo 32 anni, sostituito da Károly Grósz; il 24 novembre il riformista Miklós Németh diviene Primo Ministro avviando l'apertura economica e politica nel blocco sovietico (pre-transizione 1989).",
+          owner: 'HUN',
+        };
+      }
       if (step >= 34) {
         return {
           name: `${d.capitalOrChefLieu} (Repubblica Popolare Ungherese — Legge Costituzionale II/1957 · Bandiera senza Stemma, Mag 1957)`,

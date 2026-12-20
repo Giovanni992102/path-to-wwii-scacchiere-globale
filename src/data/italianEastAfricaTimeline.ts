@@ -157,6 +157,37 @@ export function detectEritreaSector(cleanId: string, nrm: string): EritreaSector
 export function resolveEritreaTerritory(cleanId: string, nrm: string, s: number): EritreaResolvedEntry {
   const sector = detectEritreaSector(cleanId, nrm);
 
+  if (s >= 65) {
+    if (sector === 'NAKFA') {
+      return {
+        o: 'ERI_EPLF',
+        name: "Sahel & Roccaforte di Afabet / Nakfa — EPLF (Vittoria di Afabet 17–20 Mar 1988 · EPLF_1977)",
+        note: "17–20 Marzo – 31 Dicembre 1988 (Eritrea Settentrionale — Vittoria EPLF di Afabet): nella battaglia decisiva di Afabet (17–20 marzo 1988) l'EPLF annienta il Comando Nadew dell'esercito etiopico (catturando imponenti depositi d'armi pesanti e ufficiali consiglieri sovietici) e avanza oltre il Sahel verso Keren e i dintorni di Massaua (bandiera EPLF_1977).",
+        faction: 'Neutrale',
+        adminTitle: "Eritrean People's Liberation Front (EPLF) — Afabet & Sahel (Mar–Dic 1988 · EPLF_1977)",
+      };
+    }
+    if (sector === 'ASSAB') {
+      return {
+        o: 'ETH',
+        name: "Assab (Debubawi Keyih Bahri) — Porto Strategico PDRE sul Mar Rosso (Mengistu 1988 · ETH)",
+        note: "31 Dicembre 1988 (Eritrea — Porto di Assab): principale scalo marittimo militare ed economico della Repubblica Democratica Popolare d'Etiopia (PDRE · Mengistu Haile Mariam) dopo il crollo del Comando Nadew ad Afabet nel nord.",
+        faction: 'Comintern',
+        adminTitle: "Repubblica Democratica Popolare d'Etiopia (PDRE · Mengistu) — Assab (Dic 1988)",
+      };
+    }
+    return {
+      o: 'ETH',
+      name:
+        sector === 'ASMARA'
+          ? "Asmara / Maekel & Massaua — Piazzeforti PDRE Assediate dopo Afabet (Mar–Dic 1988 · ETH)"
+          : "Eritrea — Enclavi Urbane PDRE sotto Pressione EPLF dopo la Sconfitta di Afabet (1988)",
+      note: "Marzo – 31 Dicembre 1988 (Eritrea — Post-Afabet): dopo la disfatta del Comando Nadew ad Afabet (17–20 marzo 1988), la PDRE di Mengistu Haile Mariam proclama la mobilitazione generale ma vede ridursi il proprio controllo militare effettivo alle sole piazzeforti principali di Asmara, Keren, Massaua e Assab.",
+      faction: 'Comintern',
+      adminTitle: "Repubblica Democratica Popolare d'Etiopia (PDRE · Mengistu) — Asmara & Massaua (Dic 1988)",
+    };
+  }
+
   if (s >= 62) {
     if (sector === 'NAKFA') {
       return {

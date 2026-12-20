@@ -947,6 +947,22 @@ const AUTONOMOUS_DISPLAY_ALIASES: Record<string, { sovereign: string; title: str
     sovereign: 'AFG',
     title: "Repubblica dell'Afghanistan — Costituzione Loya Jirga (30 Novembre 1987–1992)",
   },
+  PSE_1988: {
+    sovereign: 'ISR',
+    title: 'Stato di Palestina — Dichiarazione di Indipendenza di Algeri (15 Novembre 1988+ · Controllo Militare Effettivo ISR)',
+  },
+  PSE: {
+    sovereign: 'ISR',
+    title: 'Stato di Palestina — Dichiarazione di Indipendenza di Algeri (15 Novembre 1988+ · Controllo Militare Effettivo ISR)',
+  },
+  LTU_SSR_1988: {
+    sovereign: 'SOV',
+    title: 'RSS Lituana (URSS) — Ripristino Ufficiale del Tricolore Nazionale (18 Novembre 1988+)',
+  },
+  DMA_1988: {
+    sovereign: 'DMA',
+    title: 'Commonwealth di Dominica — Aggiornamento Araldico 1988–1990 (3 Novembre 1988)',
+  },
   NRHOD_1939: {
     sovereign: 'UK',
     title: 'Rhodesia Settentrionale — Protettorato Britannico (1939–1964)',

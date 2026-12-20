@@ -226,6 +226,11 @@ import {
   ETH_1987_DATA_URL,
   AFG_1987_DATA_URL,
 } from './flags/flags1987';
+import {
+  PSE_1988_DATA_URL,
+  LTU_SSR_1988_DATA_URL,
+  DMA_1988_DATA_URL,
+} from './flags/flags1988';
 
 const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: number }> = {
   MOZ_1975: { dataUrl: MOZ_1975_DATA_URL, width: 1023, height: 614 },
@@ -302,6 +307,9 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   LSO_1987: { dataUrl: LSO_1987_DATA_URL, width: 900, height: 600 },
   ETH_1987: { dataUrl: ETH_1987_DATA_URL, width: 1200, height: 600 },
   AFG_1987: { dataUrl: AFG_1987_DATA_URL, width: 1200, height: 600 },
+  PSE_1988: { dataUrl: PSE_1988_DATA_URL, width: 1200, height: 600 },
+  LTU_SSR_1988: { dataUrl: LTU_SSR_1988_DATA_URL, width: 1200, height: 600 },
+  DMA_1988: { dataUrl: DMA_1988_DATA_URL, width: 1200, height: 600 },
 };
 
 import { FLAGS_1936 } from './flags/flags1936';
@@ -3341,7 +3349,13 @@ HISTORICAL_FLAGS['LVA_SSR_1953'] = () =>
 HISTORICAL_FLAGS['LTU_SSR_1940'] = () =>
   officialSvgFlag('LTU_SSR_1940', 'RSS Lituana (URSS — 1940–1953)');
 HISTORICAL_FLAGS['LTU_SSR_1953'] = () =>
-  officialSvgFlag('LTU_SSR_1953', 'RSS Lituana (URSS — 1953–1988)');
+  officialSvgFlag('LTU_SSR_1953', 'RSS Lituana (URSS — 1953–17 Nov 1988)');
+HISTORICAL_FLAGS['LTU_SSR_1988'] = () =>
+  officialSvgFlag('LTU_SSR_1988', 'RSS Lituana (URSS) — Tricolore Nazionale Giallo-Verde-Rosso Ripristinato (18 Nov 1988 – 2004)');
+HISTORICAL_FLAGS['PSE_1988'] = () =>
+  officialSvgFlag('PSE_1988', 'Stato di Palestina — Dichiarazione di Indipendenza di Algeri (15 Nov 1988)');
+HISTORICAL_FLAGS['PSE'] = HISTORICAL_FLAGS['PSE_1988'];
+HISTORICAL_FLAGS['PALESTINE'] = HISTORICAL_FLAGS['PSE_1988'];
 HISTORICAL_FLAGS['TSFSR_1922'] = () =>
   officialSvgFlag('TSFSR_1922', 'RSFS Transcaucasica / ZSFSR (URSS — 1922 – 5 Dic 1936)');
 HISTORICAL_FLAGS['ARM_SSR_1937'] = () =>
@@ -4090,9 +4104,13 @@ HISTORICAL_FLAGS['TUVALU'] = HISTORICAL_FLAGS['TVL'];
 HISTORICAL_FLAGS['DMA_1978'] = () =>
   officialSvgFlag('DMA_1978', 'Commonwealth di Dominica — Bandiera Originale 1978–1981 (Croce Giallo-Bianco-Nera · Indipendenza 3 Nov 1978)');
 HISTORICAL_FLAGS['DMA_1981'] = () =>
-  officialSvgFlag('DMA_1981', 'Commonwealth di Dominica — Croce Giallo-Nero-Bianca & Stelle Bordate d\'Oro (3 Nov 1981 – 1988)');
+  officialSvgFlag('DMA_1981', 'Commonwealth di Dominica — Croce Giallo-Nero-Bianca & Stelle Bordate d\'Oro (3 Nov 1981 – 2 Nov 1988)');
+HISTORICAL_FLAGS['DMA_1988'] = () =>
+  officialSvgFlag('DMA_1988', 'Commonwealth di Dominica — Aggiornamento Araldico Emblema Sisserou & Stelle (3 Nov 1988 – 2 Nov 1990)');
 HISTORICAL_FLAGS['DMA'] = (step?: number) =>
-  step !== undefined && step >= 58
+  step !== undefined && step >= 65
+    ? HISTORICAL_FLAGS['DMA_1988']()
+    : step !== undefined && step >= 58
     ? HISTORICAL_FLAGS['DMA_1981']()
     : step !== undefined && step < 55
     ? HISTORICAL_FLAGS['UK'](step)
@@ -4572,6 +4590,7 @@ export function getSecondaryCoFlag(
     display === 'LVA_SSR_1953' ||
     display === 'LTU_SSR_1940' ||
     display === 'LTU_SSR_1953' ||
+    display === 'LTU_SSR_1988' ||
     display === 'TSFSR_1922' ||
     display === 'ARM_SSR_1937' ||
     display === 'ARM_SSR_1940' ||
@@ -5720,20 +5739,61 @@ export function getSecondaryCoFlag(
   }
 
   if (step >= 56 && code === 'AFG') {
+    const afgSovGarrisoned1988 = new Set([
+      'AF_KAB',
+      'AF_PAR',
+      'AF_KAP',
+      'AF_BGL',
+      'AF_SAM',
+      'AF_BAL',
+      'AF_JOW',
+      'AF_HER',
+      'AF_FRA',
+      'AF_BDG',
+      'AF_LOG',
+      'AF_WAR',
+    ]);
+    if (step >= 65 && fidUpper.startsWith('AF_') && !afgSovGarrisoned1988.has(fidUpper)) {
+      return null;
+    }
     return {
       code: 'SOV',
       title:
-        step >= 64
+        step >= 65
+          ? 'Armata Rossa URSS (~50% residuo 40ª Armata in Afghanistan · Fase 1 Accordi di Ginevra · Ritiro Finale 15 Feb 1989)'
+          : step >= 64
           ? 'Armata Rossa URSS ancora schierata in Afghanistan (~100.000+ truppe · Operazione Magistral Khost Nov–Dic 1987)'
           : 'Intervento Militare Diretto dell’Unione Sovietica in Afghanistan (24–27 Dicembre 1979 · Operazione Storm-333)',
       openTarget: 'SOV',
     };
   }
 
+  if (
+    step >= 65 &&
+    code === 'ISR' &&
+    (fidUpper.startsWith('PAL_') ||
+      resNameLower.includes('gaza') ||
+      resNameLower.includes('cisgiordania') ||
+      resNameLower.includes('west bank') ||
+      resNameLower.includes('samaria') ||
+      resNameLower.includes('judea') ||
+      resNameLower.includes('gerusalemme') ||
+      resNameLower.includes('jerusalem'))
+  ) {
+    return {
+      code: 'PSE_1988',
+      title: 'Stato di Palestina — Proclamazione Diplomatica di Algeri (15 Nov 1988 · Controllo Militare Effettivo ISR)',
+      openTarget: 'PSE_1988',
+    };
+  }
+
   if (step >= 64 && (code === 'CEY' || code === 'LKA' || code === 'SRI')) {
     return {
       code: 'IND',
-      title: 'Indian Peace Keeping Force (IPKF) — Accordo Indo-Srilankese 29 Lug & Operazione Pawan Jaffna (Northern & Eastern · Dic 1987)',
+      title:
+        step >= 65
+          ? 'Indian Peace Keeping Force (IPKF) — Presidio Indiano nel Nord ed Est dello Sri Lanka (Dic 1988)'
+          : 'Indian Peace Keeping Force (IPKF) — Accordo Indo-Srilankese 29 Lug & Operazione Pawan Jaffna (Northern & Eastern · Dic 1987)',
       openTarget: 'IND',
     };
   }
@@ -5741,7 +5801,10 @@ export function getSecondaryCoFlag(
   if (step >= 56 && code === 'CAM') {
     return {
       code: 'VIE_1955',
-      title: 'Presidio Militare Permanente del Vietnam nella Repubblica Popolare di Kampuchea (dal 7 Gen 1979)',
+      title:
+        step >= 65
+          ? 'Presidio Militare del Vietnam in Kampuchea — Riduzione Parziale 1988 (Ritiro Completo solo Set 1989)'
+          : 'Presidio Militare Permanente del Vietnam nella Repubblica Popolare di Kampuchea (dal 7 Gen 1979)',
       openTarget: 'VIE_1955',
     };
   }
@@ -5762,7 +5825,7 @@ export function getSecondaryCoFlag(
     };
   }
 
-  if (step >= 63 && code === 'IRQ' && (fidUpper === 'IQBA' || resNameLower.includes('basra') || resNameLower.includes('al-faw'))) {
+  if ((step === 63 || step === 64) && code === 'IRQ' && (fidUpper === 'IQBA' || resNameLower.includes('basra') || resNameLower.includes('al-faw'))) {
     return {
       code: 'IRN',
       title:
@@ -6255,7 +6318,9 @@ export function getSecondaryCoFlag(
       return {
         code: step >= 30 ? 'EST_SSR_1953' : 'EST_SSR_1940',
         title:
-          step >= 30
+          step >= 65
+            ? 'RSS Estone — Dichiarazione di Sovranità (16 Nov 1988 · Bandiera Sovietica ancora in vigore de jure al 31 Dic 1988)'
+            : step >= 30
             ? 'RSS Estone — Bandiera repubblicana con onde marine (1953–1990)'
             : 'RSS Estone — Bandiera statale (1940–1953)',
         openTarget: step >= 30 ? 'EST_SSR_1953' : 'EST_SSR_1940',
@@ -6277,12 +6342,14 @@ export function getSecondaryCoFlag(
       fidUpper === 'MEMEL_TERRITORY_FEATURE'
     ) {
       return {
-        code: step >= 30 ? 'LTU_SSR_1953' : 'LTU_SSR_1940',
+        code: step >= 65 ? 'LTU_SSR_1988' : step >= 30 ? 'LTU_SSR_1953' : 'LTU_SSR_1940',
         title:
-          step >= 30
-            ? 'RSS Lituana — Bandiera repubblicana con banda verde (1953–1988)'
+          step >= 65
+            ? 'RSS Lituana — Ripristino Ufficiale del Tricolore Giallo-Verde-Rosso (Emendamento 18 Nov 1988 · URSS)'
+            : step >= 30
+            ? 'RSS Lituana — Bandiera repubblicana con banda verde (1953–17 Nov 1988)'
             : 'RSS Lituana — Bandiera statale (1940–1953)',
-        openTarget: step >= 30 ? 'LTU_SSR_1953' : 'LTU_SSR_1940',
+        openTarget: step >= 65 ? 'LTU_SSR_1988' : step >= 30 ? 'LTU_SSR_1953' : 'LTU_SSR_1940',
       };
     }
     if (
@@ -6530,7 +6597,10 @@ export function getSecondaryCoFlag(
   ) {
     return {
       code: 'SOV',
-      title: 'Intervento Militare Diretto dell’Unione Sovietica in Afghanistan (24–27 Dicembre 1979 · Operazione Storm-333)',
+      title:
+        step >= 65
+          ? 'Armata Rossa URSS (~50% residuo 40ª Armata · Fase 1 Accordi di Ginevra 1988 · Ritiro Finale 15 Feb 1989)'
+          : 'Intervento Militare Diretto dell’Unione Sovietica in Afghanistan (24–27 Dicembre 1979 · Operazione Storm-333)',
       openTarget: 'SOV',
     };
   }
@@ -6541,7 +6611,10 @@ export function getSecondaryCoFlag(
   ) {
     return {
       code: 'VIE_1955',
-      title: 'Presidio Militare Permanente del Vietnam nella Repubblica Popolare di Kampuchea (dal 7 Gen 1979)',
+      title:
+        step >= 65
+          ? 'Presidio Militare del Vietnam in Kampuchea — Riduzione Parziale 1988 (Ritiro Completo solo Set 1989)'
+          : 'Presidio Militare Permanente del Vietnam nella Repubblica Popolare di Kampuchea (dal 7 Gen 1979)',
       openTarget: 'VIE_1955',
     };
   }

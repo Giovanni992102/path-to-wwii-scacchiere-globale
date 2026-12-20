@@ -164,9 +164,18 @@ export function resolveNamibiaProvince(
 
   const sov = meta.getSovereign(s, ctx);
   const fac = meta.getFaction(s, ctx);
-  const histName = meta.getHistoricalName(s);
-  const adm = meta.getAdminTitle(s);
-  const note = meta.getNote(s);
+  const histName =
+    s >= 65
+      ? `${meta.name} — Africa del Sud-Ovest / Namibia (Accordi di New York 22 Dic · Ancora Amministrazione Sudafricana Pre-1990)`
+      : meta.getHistoricalName(s);
+  const adm =
+    s >= 65
+      ? 'Republic of South Africa — South-West Africa / Namibia (NY Accords 22 Dec 1988 · UNTAG 1 Apr 1989 · Independence 1990)'
+      : meta.getAdminTitle(s);
+  const note =
+    s >= 65
+      ? "22 Dicembre – 31 Dicembre 1988 (Namibia / South-West Africa — Accordi Tripartiti di New York): con la firma degli Accordi di New York tra Angola, Cuba e Sudafrica (22 dicembre 1988), Pretoria s'impegna ad attuare la Risoluzione ONU 435 per la transizione all'indipendenza della Namibia a partire dal 1° aprile 1989 (indipendenza piena solo il 21 marzo 1990). Al 31 dicembre 1988 l'intero territorio rimane sotto sovranità e amministrazione del Sudafrica (SAF)."
+      : meta.getNote(s);
 
   return makeResult(sov, histName, note, fac, adm);
 }

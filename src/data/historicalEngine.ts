@@ -1501,6 +1501,81 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         p.CNTR_CODE === 'ML' ||
         p.CNTR_CODE === 'BF' ||
         p.CNTR_CODE === 'TD')) ||
+    (step >= 65 &&
+      (cleanId.startsWith('IQ') ||
+        cleanId.startsWith('IRN_') ||
+        cleanId.startsWith('PAL_') ||
+        cleanId.startsWith('PS') ||
+        cleanId.startsWith('JO') ||
+        cleanId.startsWith('LB') ||
+        cleanId.startsWith('AF_') ||
+        cleanId.startsWith('SOV_') ||
+        cleanId.startsWith('EE') ||
+        cleanId.startsWith('LT') ||
+        cleanId.startsWith('LV') ||
+        cleanId.startsWith('AO') ||
+        cleanId.startsWith('ET') ||
+        cleanId.startsWith('ER') ||
+        cleanId.startsWith('NA') ||
+        cleanId.startsWith('IN_') ||
+        cleanId.startsWith('LK_') ||
+        cleanId.startsWith('CN') ||
+        cleanId.startsWith('KR') ||
+        cleanId.startsWith('UKM') ||
+        cleanId === 'EGJS_EAST' ||
+        cleanId === 'MEMEL_HIST_TERRITORY' ||
+        cleanId === 'MEMEL_TERRITORY_FEATURE' ||
+        cleanId === 'HIST_XX_ERITREA_NAKFA_SAHEL' ||
+        cleanId === 'HIST_XX_ERITREA_ITALY' ||
+        cleanId === 'HIST_XX_SOUTH_WEST_AFRICA' ||
+        cleanId === 'HIST_XX_NEW_CALEDONIA' ||
+        cleanId === 'HIST_XX_MALDIVES' ||
+        cleanId === 'HIST_XX_DOMINICA' ||
+        p.CNTR_CODE === 'IQ' ||
+        p.CNTR_CODE === 'IR' ||
+        p.CNTR_CODE === 'PS' ||
+        p.CNTR_CODE === 'IL' ||
+        p.CNTR_CODE === 'JO' ||
+        p.CNTR_CODE === 'LB' ||
+        p.CNTR_CODE === 'EG' ||
+        p.CNTR_CODE === 'AF' ||
+        p.CNTR_CODE === 'RU' ||
+        p.CNTR_CODE === 'UA' ||
+        p.CNTR_CODE === 'BY' ||
+        p.CNTR_CODE === 'AZ' ||
+        p.CNTR_CODE === 'AM' ||
+        p.CNTR_CODE === 'EE' ||
+        p.CNTR_CODE === 'LT' ||
+        p.CNTR_CODE === 'LV' ||
+        p.CNTR_CODE === 'AO' ||
+        p.CNTR_CODE === 'NA' ||
+        p.CNTR_CODE === 'ZA' ||
+        p.CNTR_CODE === 'ET' ||
+        p.CNTR_CODE === 'ER' ||
+        p.CNTR_CODE === 'CN' ||
+        p.CNTR_CODE === 'VN' ||
+        p.CNTR_CODE === 'KH' ||
+        p.CNTR_CODE === 'KR' ||
+        p.CNTR_CODE === 'PK' ||
+        p.CNTR_CODE === 'MM' ||
+        p.CNTR_CODE === 'MV' ||
+        p.CNTR_CODE === 'HU' ||
+        p.CNTR_CODE === 'PL' ||
+        p.CNTR_CODE === 'RS' ||
+        p.CNTR_CODE === 'XK' ||
+        p.CNTR_CODE === 'YU' ||
+        p.CNTR_CODE === 'GB' ||
+        p.CNTR_CODE === 'FR' ||
+        p.CNTR_CODE === 'NC' ||
+        p.CNTR_CODE === 'PA' ||
+        p.CNTR_CODE === 'HT' ||
+        p.CNTR_CODE === 'CL' ||
+        p.CNTR_CODE === 'MX' ||
+        p.CNTR_CODE === 'NI' ||
+        p.CNTR_CODE === 'DM' ||
+        p.CNTR_CODE === 'US' ||
+        p.CNTR_CODE === 'JP' ||
+        p.CNTR_CODE === 'LK')) ||
     (step >= 64 &&
       (cleanId.startsWith('TD_') ||
         cleanId.startsWith('AO') ||

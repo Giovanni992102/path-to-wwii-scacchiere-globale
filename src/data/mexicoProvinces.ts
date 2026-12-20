@@ -1080,16 +1080,24 @@ export function resolveMexicoProvince(
   if (!meta) return null;
 
   const fac: FactionType = s >= 10 ? 'Alleati' : meta.getFaction(s);
-  const note = s >= 10
+  const baseNote = s >= 10
     ? `${meta.getNote(8)} Dopo l'affondamento delle petroliere messicane Potrero del Llano (13 maggio 1942) e Faja de Oro (20 maggio 1942) da parte degli U-Boot tedeschi nel Golfo del Messico, il 22 maggio 1942 il Presidente Manuel Ávila Camacho ha dichiarato lo stato di guerra contro Germania, Italia e Giappone, schierando il Messico a pieno titolo con gli Alleati.`
     : meta.getNote(s);
+  const note =
+    s >= 65
+      ? `${baseNote} [1° Dicembre 1988 — Messico]: dopo le contestate elezioni presidenziali di luglio, il 1° dicembre 1988 giura come Presidente degli Stati Uniti Messicani Carlos Salinas de Gortari (PRI).`
+      : baseNote;
+  const adminTitle =
+    s >= 65
+      ? `${meta.getAdminTitle(s)} (Pres. Carlos Salinas de Gortari · 1° Dic 1988)`
+      : meta.getAdminTitle(s);
 
   return makeResult(
     meta.getSovereign(s),
     meta.getHistoricalName(s),
     note,
     fac,
-    meta.getAdminTitle(s)
+    adminTitle
   );
 }
 

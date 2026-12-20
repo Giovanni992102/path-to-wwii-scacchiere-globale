@@ -9237,6 +9237,76 @@ export function resolveSovietProvince(
 
   if (!meta) return null;
 
+  if (step >= 65) {
+    const pid = meta.id;
+    const rep = (meta.republic || '').toUpperCase();
+    const isMoscow = pid === 'SOV_ADM1_RUS_42_Moscow' || pid.includes('Moscow_Oblast');
+    const isEstonia = rep === 'ESTONIA' || pid.startsWith('SOV_ADM1_EST');
+    const isLithuania = rep === 'LITHUANIA' || pid.startsWith('SOV_ADM1_LTU');
+    const isAzeriMain = pid === 'SOV_ADM1_AZE_129_Contiguous_Azerbaijan';
+    const isSpitakArea =
+      pid === 'SOV_ADM1_ARM_121_Lori' ||
+      pid === 'SOV_ADM1_ARM_120_Shirak' ||
+      rep === 'ARMENIA';
+    if (isMoscow) {
+      return makeResult(
+        meta.getOwner(step),
+        `${meta.getHistoricalName(step)} — INF in Vigore (1° Giu), Congresso Deputati del Popolo (1° Dic) & Discorso ONU -500k (7 Dic 1988)`,
+        `${meta.getNote(step)} — [DIC 1988 · MOSCA]: al Vertice di Mosca (1° giu) entra in vigore il Trattato INF con Ronald Reagan; il 1° dicembre il Soviet Supremo approva le riforme costituzionali per il Congresso dei Deputati del Popolo e il 7 dicembre all'ONU Gorbačëv annuncia il taglio unilaterale di 500.000 soldati sovietici nell'Europa orientale.]`,
+        meta.getFaction(step),
+        `${meta.getAdminTitle(step)} · Mosca 1988 (INF 1° Giu · Riforma Cost. 1° Dic · -500k ONU 7 Dic)`
+      );
+    }
+    if (isEstonia) {
+      return makeResult(
+        meta.getOwner(step),
+        `${meta.getHistoricalName(step)} — Dichiarazione di Sovranità della RSS Estone (16 Nov 1988 · URSS)`,
+        `${meta.getNote(step)} — [16 Novembre – 31 Dicembre 1988 · RSS ESTONE]: il Soviet Supremo di Tallinn approva il 16 novembre 1988 la Dichiarazione di Sovranità, primo atto formale di primato della legge repubblicana sulla legge federale sovietica (confini URSS ancora invariati; bandiera sovietica EST_SSR_1953 ancora in vigore de jure).]`,
+        meta.getFaction(step),
+        `${meta.getAdminTitle(step)} · RSS Estone (Dichiarazione di Sovranità 16 Nov 1988 · SOV)`
+      );
+    }
+    if (isLithuania) {
+      return makeResult(
+        meta.getOwner(step),
+        `${meta.getHistoricalName(step)} — Ripristino Tricolore Nazionale Lituano LTU_SSR_1988 (18 Nov 1988 · URSS)`,
+        `${meta.getNote(step)} — [18 Novembre – 31 Dicembre 1988 · RSS LITUANA]: con emendamento del 18 novembre 1988 il Soviet Supremo di Vilnius ripristina ufficialmente il tricolore nazionale giallo-verde-rosso (LTU_SSR_1988) nell'ambito dell'URSS.]`,
+        meta.getFaction(step),
+        `${meta.getAdminTitle(step)} · RSS Lituana (Tricolore LTU_SSR_1988 18 Nov 1988 · SOV)`
+      );
+    }
+    if (isAzeriMain) {
+      return makeResult(
+        meta.getOwner(step),
+        `${meta.getHistoricalName(step)} — Crisi del Nagorno-Karabakh (NKAO · Sumgait Feb & Stato d’Emergenza MVD 1988)`,
+        `${meta.getNote(step)} — [Febbraio – 31 Dicembre 1988 · CRISIS NAGORNO-KARABAKH / RSS AZERA]: dopo il voto del Soviet della Oblast' Autonoma del Nagorno-Karabakh per l'unione all'Armenia (20 feb), i pogrom anti-armeni di Sumgait (27–29 feb) e Kirovabad/Baku (nov) scatenano un esodo incrociato di profughi e lo stato d'emergenza con truppe interne MVD URSS nella NKAO (ancora nella RSS Azera fino al Comitato Speciale del 12 gen 1989).]`,
+        meta.getFaction(step),
+        `${meta.getAdminTitle(step)} · RSS Azera & NKAO (Crisi Nagorno-Karabakh · Emergenza MVD 1988)`
+      );
+    }
+    if (isSpitakArea) {
+      const isEpicenter = pid === 'SOV_ADM1_ARM_121_Lori' || pid === 'SOV_ADM1_ARM_120_Shirak';
+      return makeResult(
+        meta.getOwner(step),
+        isEpicenter
+          ? `${meta.getHistoricalName(step)} — Devastante Terremoto di Spitak (7 Dic 1988 · RSS Armena)`
+          : `${meta.getHistoricalName(step)} — RSS Armena (Crisi Nagorno-Karabakh & Terremoto di Spitak 7 Dic 1988)`,
+        isEpicenter
+          ? `${meta.getNote(step)} — [7 – 31 Dicembre 1988 · TERREMOTO DI SPITAK]: il 7 dicembre 1988 un sisma catastrofico rade al suolo Spitak (Lori) e colpisce gravemente Leninakan/Gyumri (Shirak) e Kirovakan/Vanadzor causando ~25.000 morti e mobilitando soccorsi internazionali senza precedenti in URSS.]`
+          : `${meta.getNote(step)} — [Febbraio – 31 Dicembre 1988 · RSS ARMENA]: l'Armenia accoglie decine di migliaia di profughi dalla RSS Azera nella crisi del Nagorno-Karabakh ed è sconvolta il 7 dicembre 1988 dal catastrofico terremoto di Spitak (Lori e Shirak).]`,
+        meta.getFaction(step),
+        `${meta.getAdminTitle(step)} · RSS Armena (${isEpicenter ? 'Terremoto di Spitak 7 Dic 1988' : 'Crisi Karabakh & Spitak 1988'})`
+      );
+    }
+    return makeResult(
+      meta.getOwner(step),
+      meta.getHistoricalName(step),
+      `${meta.getNote(step)} — [DIC 1988: Trattato INF in vigore (1° Giu) · Fase 1 ritiro dall'Afghanistan (50% entro 15 Ago) · Congresso dei Deputati del Popolo (1° Dic) & taglio -500.000 soldati ONU (7 Dic) · Crisi Nagorno-Karabakh & Terremoto Spitak]`,
+      meta.getFaction(step),
+      `${meta.getAdminTitle(step)} · Michail Gorbačëv (INF 1° Giu & Riforma 1° Dic 1988)`
+    );
+  }
+
   if (step >= 64) {
     const pid = meta.id;
     const rep = (meta.republic || '').toUpperCase();

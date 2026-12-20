@@ -624,12 +624,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 64,
-        toStep: 99,
+        toStep: 64,
         status: 'active',
         statusLabel: 'Attiva · 159 Stati (Ris. CdS 598 Golfo Persico · Prima Intifada · Esquipulas II)',
         phaseTitle: '159 Membri Stabili (1987) · Risoluzione CdS 598 (20 Lug) · Scoppio Prima Intifada (Dic)',
         summary:
           'Nel 1987 il numero degli Stati membri ONU resta fermo a 159 (nessun nuovo Stato indipendente né nuova ammissione). Il 20 luglio il Consiglio di Sicurezza approva all’unanimità la Risoluzione 598 per un cessate il fuoco nella Guerra Iran–Iraq (accettata da Baghdad, respinta da Teheran); il 7 agosto cinque presidenti centroamericani firmano Esquipulas II e in dicembre il CdS condanna la repressione durante la Prima Intifada nei territori occupati (`PAL_GAZ`/`PAL_SAM`).',
+      },
+      {
+        fromStep: 65,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 159 Stati (UNIIMOG Iran–Iraq 20 Ago · Discorso Gorbačëv -500k 7 Dic · Ris. AG 43/177 Palestina)',
+        phaseTitle: '159 Membri Stabili (1988) · Cessate il Fuoco UNIIMOG, Ginevra, Discorso Gorbačëv (-500k) & Stato di Palestina (Ris. 43/177)',
+        summary:
+          'Nell’intero 1988 nessun nuovo Stato sovrano entra all’ONU (159 membri stabili). Le Nazioni Unite guidano gli Accordi di Ginevra sull’Afghanistan (14 apr), la missione UNIIMOG per il cessate il fuoco Iran–Iraq (20 ago) e gli Accordi di New York su Angola/Namibia (22 dic · Ris. 435 dal 1° apr 1989). Il 7 dicembre Michail Gorbačëv annuncia all’AG la riduzione unilaterale di 500.000 soldati sovietici, mentre il 15 dicembre l’AG (Ris. 43/177 a Ginevra) prende atto della proclamazione dello Stato di Palestina (`PSE_1988`) con status di osservatore OLP.',
       },
     ],
     milestones: [
@@ -663,6 +672,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 62, dateLabel: 'Lug–Ott 1985', title: '159 Membri Stabili · Ris. CdS 569 (Sudafrica) & 573 (Tunisia) · 40° ONU', detail: 'Nessun nuovo ingresso nel 1985; il CdS condanna la repressione dell’apartheid e il raid a Tunisi (1° ott) mentre USA e URSS si incontrano a Ginevra.' },
       { step: 63, dateLabel: 'Ott–22 Dic 1986', title: 'Sentenza CIG Striscia di Agacher (22 Dic) & COFA Pacifico Pre-1990', detail: 'La CIG ripartisce definitivamente Agacher tra Mali e Burkina Faso; `MHL` e `FSM` restano fuori dall’ONU fino al 1991 (TTPI formale sciolto nel 1990).' },
       { step: 64, dateLabel: '20 Lug & Dic 1987', title: 'Ris. CdS 598 (Iran–Iraq) · 159 Membri Stabili · Prima Intifada', detail: 'Il CdS chiede il cessate il fuoco nel Golfo (Ris. 598); 159 membri ONU invariati; in dicembre esplode la Prima Intifada a Gaza e in Cisgiordania.' },
+      { step: 65, dateLabel: '14 Apr – 22 Dic 1988', title: 'Ginevra (AFG), UNIIMOG (20 Ago), Discorso Gorbačëv (7 Dic) & Ris. 43/177 (`PSE`)', detail: '159 membri ONU invariati; dispiegata UNIIMOG nel Golfo; Gorbačëv annuncia il taglio di 500.000 soldati e l’AG riconosce la denominazione Palestina come osservatore (22 dic: Accordi NY su Namibia pre-1989).' },
     ],
     members: [
       { code: 'USA', role: 'P5 · Veto', joinStep: 10 },
@@ -1047,12 +1057,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 64,
-        toStep: 99,
+        toStep: 64,
         status: 'active',
         statusLabel: 'Attiva · CEE a 12 Membri · Atto Unico Europeo in Vigore (1° Lug 1987)',
         phaseTitle: 'Entrata in Vigore dell’Atto Unico Europeo (1° Luglio 1987 · 12 Membri · Mercato Unico 1992)',
         summary:
           'Il 1° luglio 1987 entra ufficialmente in vigore l’Atto Unico Europeo tra i 12 Stati membri della CEE (`BEL`, `FRA`, `BRD`, `ITA`, `LUX`, `HOL`, `UK`, `IRE`, `DEN`, `GRE`, `SPA`, `POR`), istituendo la prima riforma organica dei Trattati di Roma verso il Mercato Unico entro il 31 dicembre 1992 e rafforzando il voto a maggioranza qualificata e il Parlamento Europeo.',
+      },
+      {
+        fromStep: 65,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · CEE a 12 Membri · Comitato Delors & Mercato Unico (Discorso Bruges · Lockerbie 21 Dic 1988)',
+        phaseTitle: 'Attuazione Mercato Unico 1992, Comitato Delors & Crisi Attentato di Lockerbie (21 Dic 1988)',
+        summary:
+          'I Dodici della CEE avviano il Comitato Delors per l’Unione Economica e Monetaria (Vertice di Hannover, giu 1988), sullo sfondo del dibattito sul discorso di Bruges di Margaret Thatcher (20 set) e dell’attentato al volo Pan Am 103 sopra Lockerbie in Scozia (21 dic 1988).',
       },
     ],
     milestones: [
@@ -1075,6 +1094,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 62, dateLabel: '1° Feb, 12 & 14 Giu 1985', title: 'Uscita Groenlandia · Trattato Iberia (Eff. 1986) & Accordo di Schengen', detail: 'La Groenlandia lascia la CEE il 1° feb (resta PTOM `DEN`); Spagna e Portogallo firmano l’adesione il 12 giu (effettiva 1° gen 1986 · ancora 10 membri) e 5 Paesi siglano Schengen (14 giu).' },
       { step: 63, dateLabel: '1° Gen & 17–28 Feb 1986', title: 'Terzo Allargamento: Ingresso `SPA` e `POR` (12 Membri) & Atto Unico Europeo', detail: 'Spagna e Portogallo entrano ufficialmente nelle Comunità Europee (12 membri sotto Commissione Delors); firmato l’Atto Unico Europeo (in vigore 1° lug 1987).' },
       { step: 64, dateLabel: '1° Lug 1987', title: 'Entrata in Vigore dell’Atto Unico Europeo (12 Membri)', detail: 'Entra in vigore tra tutti i 12 Paesi della CEE l’Atto Unico Europeo per completare il Mercato Unico entro il 31 dicembre 1992.' },
+      { step: 65, dateLabel: 'Giu & 21 Dic 1988', title: 'Comitato Delors per l’UEM (12 Membri) & Tragedia di Lockerbie', detail: 'Avviato ad Hannover il piano per la futura Unione Economica e Monetaria tra i Dodici; l’attentato a Pan Am 103 su Lockerbie apre una grave crisi con la Libia.' },
     ],
     members: [
       { code: 'FRA', role: 'Fondatore', joinStep: 25 },
@@ -1604,12 +1624,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 64,
-        toStep: 99,
+        toStep: 64,
         status: 'active',
         statusLabel: 'Attiva · 16 Membri (Firma Trattato INF 8 Dic · Scorta USA Earnest Will nel Golfo Persico)',
         phaseTitle: 'Firma del Trattato INF a Washington (8 Dic 1987) & Operazione Earnest Will nel Golfo Persico',
         summary:
           'Con l’Alleanza a 16 membri, l’8 dicembre 1987 Reagan e Gorbačëv firmano a Washington il Trattato INF per eliminare i missili terrestri USA (Pershing II / Cruise) e URSS (SS-20) con gittata 500–5.500 km (entrata in vigore solo il 1° giugno 1988). Nel Golfo Persico gli USA e alleati conducono dal luglio 1987 l’Operazione Earnest Will di scorta alle petroliere kuwaitiane e l’Operazione Nimble Archer (ott).',
+      },
+      {
+        fromStep: 65,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 16 Membri (Trattato INF in Vigore 1° Giu · Riduzione URSS -500k Dic · Fine Earnest Will)',
+        phaseTitle: 'Trattato INF in Vigore al Vertice di Mosca (1° Giu 1988) · Praying Mantis & Fine Guerra del Golfo',
+        summary:
+          'Al Vertice di Mosca (1° giugno 1988) entra ufficialmente in vigore il Trattato INF dando il via allo smantellamento degli euromissili Pershing II, Cruise e SS-20 sotto verifica reciproca. Nel Golfo Persico dopo Operation Praying Mantis (18 apr) e la tragedia di Iran Air 655 (3 lug) il cessate il fuoco del 20 agosto apre la smobilitazione di Earnest Will, mentre all’ONU (7 dic) Gorbačëv annuncia il ritiro di 500.000 truppe URSS.',
       },
     ],
     milestones: [
@@ -1628,6 +1657,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 62, dateLabel: 'Feb, Ott & 19–21 Nov 1985', title: 'Vertice Ginevra USA–URSS, Sigonella, Accordo Anglo-Irlandese & Rottura ANZUS', detail: 'Primo vertice Reagan–Gorbačëv a Ginevra (nov); crisi di Sigonella in Sicilia (ott); Accordo di Hillsborough (15 nov) e congelamento ANZUS per il divieto nucleare di Wellington (feb).' },
       { step: 63, dateLabel: '12 Mar, 14–15 Apr & 11–12 Ott 1986', title: 'Referendum NATO Spagna · Op. El Dorado Canyon · Vertice di Reykjavík', detail: 'Spagna vota Sì (52,5%) al mantenimento nella NATO senza integrazione militare; raid aereo USA sulla Libia (14–15 apr); vertice nucleare USA–URSS a Reykjavík senza firma su SDI.' },
       { step: 64, dateLabel: 'Lug & 8 Dic 1987', title: 'Operazione Earnest Will (Golfo) & Firma Trattato INF a Washington', detail: 'Scorta navale USA nel Golfo Persico; l’8 dicembre Reagan e Gorbačëv firmano il Trattato INF (in vigore dal 1° giu 1988).' },
+      { step: 65, dateLabel: '1° Giu & 7 Dic 1988', title: 'Trattato INF in Vigore (Mosca) & Risposta ai Tagli URSS -500k', detail: 'Entra in vigore l’eliminazione degli euromissili INF; a fine anno la NATO accoglie l’annuncio unilaterale di riduzione sovietica all’ONU (Ronald Reagan ancora Presidente USA).' },
     ],
     members: [
       { code: 'USA', role: 'Fondatore', joinStep: 23 },
@@ -2152,12 +2182,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 56,
-        toStep: 99,
+        toStep: 64,
         status: 'active',
         statusLabel: 'Attiva · Egitto Sospeso (31 Mar 1979) · Sede Trasferita da Il Cairo a Tunisi',
         phaseTitle: 'Sospensione dell’Egitto (31 Mar 1979) & Trasferimento della Sede da Il Cairo a Tunisi',
         summary:
           "In risposta al Trattato di Pace Egiziano-Israeliano firmato a Washington il 26 marzo 1979, il 31 marzo 1979 il Consiglio dei Ministri della Lega Araba sospende l'adesione dell'Egitto (`EGY`), decreta il boicottaggio diplomatico del Cairo e trasferisce il quartier generale permanente a Tunisi.",
+      },
+      {
+        fromStep: 65,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · Disimpegno Giordano (31 Lug) · Stato di Palestina (`PSE_1988` · 15 Nov) · Cessate il Fuoco Golfo · Crisi Libano',
+        phaseTitle: 'Disimpegno Giordano dalla Cisgiordania, Proclamazione Stato di Palestina (15 Nov 1988) & Fine Guerra Iran–Iraq',
+        summary:
+          'Nel 1988 la Giordania recede formalmente dalle pretese sulla Cisgiordania (31 lug) a favore dell’OLP e il 15 novembre ad Algeri viene proclamato simbolicamente lo Stato di Palestina (`PSE_1988`), subito riconosciuto dal mondo arabo (l’Egitto resta formalmente sospeso fino al rientro del 1989). La Lega saluta il cessate il fuoco nel Golfo (20 ago) mentre il Libano si spacca nei governi rivali di Michel Aoun e Selim Hoss (set 1988).',
       },
     ],
     milestones: [
@@ -2172,6 +2211,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 35, dateLabel: '22 Feb & 1° Ott 1958', title: 'Seggio RAU & Ingresso di Marocco e Tunisia', detail: 'Egitto e Siria fondono i seggi nella Repubblica Araba Unita (UAR); Marocco e Tunisia diventano nuovi Stati membri della Lega Araba.' },
       { step: 44, dateLabel: '29 Ago & 12 Dic 1967', title: 'Vertice di Khartoum & Ingresso Yemen del Sud (`YMD`)', detail: 'Risoluzione dei «Tre No» dopo la Guerra dei Sei Giorni e adesione dello Yemen Meridionale (`YMD`) come 14° membro della Lega.' },
       { step: 56, dateLabel: '31 Mar 1979', title: 'Sospensione dell’Egitto (`EGY`) & Sede Spostata a Tunisi', detail: 'Dopo il Trattato di Pace del 26 marzo con Israele, la Lega Araba sospende l’Egitto e sposta il quartier generale da Il Cairo a Tunisi (1979–1990).' },
+      { step: 65, dateLabel: '31 Lug & 15 Nov 1988', title: 'Disimpegno Giordano, Stato di Palestina (`PSE_1988`) & Crisi Aoun/Hoss', detail: 'Amman rinuncia alla Cisgiordania; l’OLP proclama ad Algeri lo Stato di Palestina sostenuto dalla Lega Araba, mentre in Libano nasce il governo duale.' },
     ],
     members: [
       { code: 'EGY', role: 'Fondatore', joinStep: 17, leaveStep: 35, exitReason: 'Fusione nella Repubblica Araba Unita (RAU, 22 feb 1958)' },
@@ -3122,12 +3162,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 64,
-        toStep: 99,
+        toStep: 64,
         status: 'active',
         statusLabel: 'Attivo · 7 Membri (Firma Trattato INF 8 Dic · In Vigore Giu 1988 · Glasnost’ & Op. Magistral)',
         phaseTitle: 'Firma Trattato INF (8 Dic 1987 · Pre-Ratifica 1988) · Mathias Rust, El’cin & Operazione Magistral',
         summary:
           'L’8 dicembre 1987 Michail Gorbačëv firma con Ronald Reagan il Trattato INF per l’eliminazione dei missili a raggio intermedio SS-20 e Pershing II/Cruise (entrata in vigore solo il 1° giugno 1988). In URSS il volo di Mathias Rust sulla Piazza Rossa (28 mag) e l’estromissione di Boris El’cin a Mosca (nov) accompagnano la Perestrojka e l’Operazione Magistral in Afghanistan.',
+      },
+      {
+        fromStep: 65,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attivo · 7 Membri (INF in Vigore 1° Giu · Riduzione Unilaterale -500k Dic · Ungheria Károly Grósz · Pre-1989)',
+        phaseTitle: 'Trattato INF in Vigore (1° Giu), Taglio Unilaterale -500.000 Truppe (7 Dic) & Successione Kádár–Grósz in Ungheria',
+        summary:
+          'I 7 membri attivi del Patto di Varsavia (`SOV`, `BUL`, `CZE`, `DDR`, `HUN`, `POL`, `ROM`) vedono l’entrata in vigore del Trattato INF (1° giu) e l’annuncio di Michail Gorbačëv all’ONU (7 dic 1988) di una riduzione unilaterale di 500.000 soldati e migliaia di carri dall’Europa orientale. In Ungheria Károly Grósz succede a János Kádár (22 mag), mentre in Polonia si prepara ma non è ancora aperta la Tavola Rotonda (feb 1989) e il Muro di Berlino resta intatto.',
       },
     ],
     milestones: [
@@ -3139,6 +3188,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 62, dateLabel: '11 Mar, 26 Apr & 19–21 Nov 1985', title: 'Gorbačëv al Cremlino & Rinnovo Ventennale del Patto di Varsavia', detail: 'Ascesa di Michail Gorbačëv dopo la morte di Černenko (10–11 mar); proroga di 20 anni del Trattato a Varsavia (26 apr) e Vertice di Ginevra (nov).' },
       { step: 63, dateLabel: '26 Apr & 11–12 Ott 1986', title: 'Disastro di Černobyl’ (Glasnost’) & Vertice di Reykjavík (Pre-INF 1987)', detail: 'Ricadute politiche ed ambientali di Černobyl’ sul blocco sovietico; apertura sul disarmo a Reykjavík (senza firma per l’SDI).' },
       { step: 64, dateLabel: '28 Mag & 8 Dic 1987', title: 'Mathias Rust a Mosca & Firma del Trattato INF a Washington', detail: 'Volo di Mathias Rust fino alla Piazza Rossa (28 mag); firma del Trattato INF USA–URSS l’8 dicembre (entrata in vigore 1° giu 1988).' },
+      { step: 65, dateLabel: '22 Mag, 1° Giu & 7 Dic 1988', title: 'Grósz in Ungheria, INF in Vigore & Taglio Sovietico -500k all’ONU', detail: 'Károly Grósz sostituisce János Kádár a Budapest; entra in vigore l’INF e Gorbačëv annuncia il ritiro di 500.000 uomini dall’Est (pre-Tavola Rotonda/Muro 1989).' },
     ],
     members: [
       { code: 'SOV', role: 'Fondatore', joinStep: 32 },

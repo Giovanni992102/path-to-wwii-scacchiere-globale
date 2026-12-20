@@ -692,7 +692,26 @@ export function resolveEthiopiaProvince(ft: any, s: number): ResolvedTerritory |
     );
   }
 
-  // Steps 29+ (1952–1987): Federazione, Derg, Guerra dell'Ogaden, Carestia/WPE (1984) & PDRE (12 Set 1987)
+  // Steps 29+ (1952–1988): Federazione, Derg, Guerra dell'Ogaden, Carestia/WPE (1984), PDRE (1987) & Afabet/Tigray (1988)
+  if (s >= 65) {
+    const isTigray = meta.id === 'ETTI' || meta.id === 'ETTI_NORTH_IT';
+    const isAmhara = meta.id === 'ETAM';
+    return makeResult(
+      'ETH',
+      isTigray
+        ? `${meta.labelIt} — PDRE (Avanzata TPLF 1988 · Macallè Ancora Governativa Pre-Feb 1989 · ETH_1987)`
+        : isAmhara
+          ? `${meta.labelIt} — PDRE (Fronte Settentrionale Post-Afabet 1988 · ETH_1987)`
+          : `Repubblica Democratica Popolare d'Etiopia — ${meta.labelIt} (PDRE · Post-Afabet 1988 · ETH_1987)`,
+      isTigray
+        ? `Marzo–Giugno / 31 Dicembre 1988 (${meta.labelIt} — Offensiva TPLF in Tigray): parallelamente al trionfo eritreo di Afabet (17–20 mar), il TPLF espande il controllo nel Tigray conquistando temporaneamente Axum, Adwa, Adigrat e Shire mentre Macallè rimane presidiata dalla PDRE di Mengistu fino al febbraio 1989 (bandiera ETH_1987).`
+        : `17–20 Marzo / 31 Dicembre 1988 (PDRE — ${meta.labelIt}): la sconfitta nella decisiva Battaglia di Afabet in Eritrea contro l'EPLF aggrava la crisi militare del regime di Mengistu Haile Mariam mentre il TPLF avanza nel Tigray settentrionale (bandiera statale ETH_1987).`,
+      'Comintern',
+      isTigray
+        ? `PDRE Etiopia (Offensiva TPLF 1988 · Macallè Ancora PDRE Pre-Feb 1989 · ETH_1987) — ${meta.labelIt}`
+        : `People's Democratic Republic of Ethiopia (PDRE · Post-Afabet 1988 · ETH_1987) — ${meta.labelIt}`
+    );
+  }
   if (s >= 64) {
     const isNorthernFront = meta.id === 'ETTI' || meta.id === 'ETTI_NORTH_IT' || meta.id === 'ETAM';
     return makeResult(

@@ -922,6 +922,28 @@ export function resolveKoreaProvince(ft: any, s: number): ResolvedTerritory {
     p.CNTR_CODE === 'KP' ||
     p.cntrCode === 'KP';
 
+  // STEP 65 (31 Dicembre 1988): Sesta Repubblica di Corea (Roh Tae-woo dal 25 Feb) & XXIV Giochi Olimpici di Seul (17 Set – 2 Ott 1988)
+  if (s >= 65) {
+    const kid = (meta ? meta.id : fidClean).toUpperCase();
+    const provLabel = meta ? meta.name : (p.NAME_LATN || p.NAME || p.name || fidClean || 'Corea');
+    if (isNorthKoreaPostArmistice(kid, meta)) {
+      return makeResult(
+        'PRK',
+        `${provLabel} (Repubblica Popolare Democratica di Corea — Kim Il-sung · Dic 1988)`,
+        "31 Dicembre 1988 (RPDC / Corea del Nord — Pyongyang): Kim Il-sung mantiene il controllo lungo la DMZ del 1953 (compresi Ongjin e Kaesong) dopo il boicottaggio nordcoreano dei Giochi Olimpici di Seul.",
+        'Comintern',
+        'Repubblica Popolare Democratica di Corea (Pyongyang · Pres. Kim Il-sung · Dic 1988)'
+      );
+    }
+    return makeResult(
+      'ROK',
+      `${provLabel} (Sesta Repubblica di Corea — Pres. Roh Tae-woo 25 Feb & Olimpiadi di Seul Set 1988)`,
+      "25 Febbraio / Settembre – 31 Dicembre 1988 (Repubblica di Corea — Sesta Repubblica): il 25 febbraio 1988 giura il Presidente Roh Tae-woo inaugurando ufficialmente la Sesta Repubblica democratica e la Nordpolitik; dal 17 settembre al 2 ottobre Seul ospita con pieno successo internazionale i XXIV Giochi Olimpici Estivi (bandiera ROK_1984).",
+      'Alleati',
+      'Repubblica di Corea — Sesta Repubblica (Pres. Roh Tae-woo dal 25 Feb 1988 · Olimpiadi di Seul)'
+    );
+  }
+
   // STEP 64 (31 Dicembre 1987): Lotta di Giugno, Costituzione Sesta Repubblica (Ott), Roh Tae-woo Eletto 16 Dic (Chun Doo-hwan ancora in carica fino Feb 1988)
   if (s >= 64) {
     const kid = (meta ? meta.id : fidClean).toUpperCase();

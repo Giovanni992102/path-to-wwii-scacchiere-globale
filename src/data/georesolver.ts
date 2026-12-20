@@ -2878,6 +2878,15 @@ export function resolveChinaProvince(
         case 'CHN_MACAU':
           return makeResult('POR', 'Macau Português (Província Ultramarina)', "31 Dicembre 1958: Provincia d'oltremare portoghese sulla costa del Guangdong.", 'Neutrale', 'República Portuguesa — Macau');
         default:
+          if (s >= 65) {
+            return makeResult(
+              'CCP_CHI',
+              `${histName} (100% RPC — Zhao Ziyang & Deng Xiaoping · Scontro Isole Spratly 14 Mar 1988)`,
+              `${histName} · 14 Marzo – 31 Dicembre 1988 (Repubblica Popolare Cinese): sotto la guida di Deng Xiaoping e del Segretario Generale Zhao Ziyang (Li Peng Primo Ministro dall'aprile 1988), la Cina prosegue le riforme economiche affrontando l'inflazione, le proteste in Tibet e lo scontro navale cino-vietnamita di Johnson South Reef nelle Spratly (14 marzo 1988) con l'occupazione permanente di sei scogli corallini.`,
+              'Comintern',
+              `Repubblica Popolare Cinese — Deng Xiaoping · Zhao Ziyang · PM Li Peng (Dic 1988)`
+            );
+          }
           if (s >= 64) {
             return makeResult(
               'CCP_CHI',
@@ -10254,6 +10263,18 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
         );
       }
       if (
+        s >= 65 &&
+        (nid === 'MV_MALDIVE' || nrm_hb.includes('maldive'))
+      ) {
+        return makeResult(
+          'MDV',
+          'Repubblica delle Maldive (Operazione Cactus 3 Nov 1988 · Intervento Indiano & Pres. Gayoom)',
+          "3 Novembre – 31 Dicembre 1988 (Repubblica delle Maldive — Operazione Cactus): il 3 novembre 1988 mercenari del gruppo tamil PLOTE tentano un golpe a Malé contro il Presidente Maumoon Abdul Gayoom; paracadutisti e unità navali dell'India (Operazione Cactus) sbarcano a Hulhulé/Malé ristabilendo il governo costituzionale ('MDV').",
+          'Neutrale',
+          'Republic of Maldives — Presidente Maumoon Abdul Gayoom (Malé · Post-Operazione Cactus 3 Nov 1988)'
+        );
+      }
+      if (
         s >= 45 &&
         (nid === 'MV_MALDIVE' || nrm_hb.includes('maldive'))
       ) {
@@ -10337,6 +10358,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
             "30 Novembre – 31 Dicembre 1966 (Barbados Sovrana): cessa la Colonia della Corona britannica (dopo lo scioglimento della WIF nel 1962) e nasce lo Stato sovrano e indipendente di Barbados come Reame del Commonwealth (capitale Bridgetown, Primo Ministro Errol Barrow, Governatore Generale Sir John Stow; bandiera al Tridente Spezzato `BRB_1966`; 122° membro ONU dal 9 dicembre 1966).",
             'Alleati',
             'Barbados — Commonwealth Realm · PM Errol Barrow (Bridgetown · Indipendenza 30 Nov 1966 · BRB_1966)'
+          );
+        }
+        if (s >= 65 && (nid === 'HIST_XX_DOMINICA' || (nrm_hb.includes('dominica') && !nrm_hb.includes('dominican')))) {
+          return makeResult(
+            'DMA',
+            'Commonwealth di Dominica (Revisione Araldica Bandiera DMA_1988 — 3 Nov 1988 · PM Eugenia Charles)',
+            "3 Novembre – 31 Dicembre 1988 (Commonwealth di Dominica — Roseau): nel decennale dell'indipendenza (3 novembre 1988), il governo del PM Eugenia Charles adotta la revisione definitiva della bandiera nazionale (DMA_1988) con il pappagallo Sisserou rivolto verso l'asta e le dieci stelle verdi bordate d'oro.",
+            'Neutrale',
+            'Commonwealth of Dominica — PM Eugenia Charles (Roseau · Bandiera DMA_1988)'
           );
         }
         if (s >= 58 && (nid === 'HIST_XX_DOMINICA' || (nrm_hb.includes('dominica') && !nrm_hb.includes('dominican')))) {
@@ -11367,6 +11397,15 @@ export function resolveEstonianProvince(
   rawName: string
 ): ResolvedTerritory {
   const histName = p?.HISTORICAL_NAME || p?.NUTS_NAME || rawName;
+  if (s >= 65) {
+    return makeResult(
+      'SOV',
+      `${histName || 'Tallinn'} — RSS Estone (Dichiarazione di Sovranità 16 Nov 1988 · EST_SSR_1953 · URSS)`,
+      `16 Novembre – 31 Dicembre 1988 (RSS Estone — Dichiarazione di Sovranità): il 16 novembre 1988 il Soviet Supremo della RSS Estone approva la Dichiarazione di Sovranità che afferma la preminenza delle leggi estoni su quelle sovietiche (annullata da Mosca il 26 novembre); la Repubblica Socialista Sovietica resta parte dell'URSS con bandiera locale ufficiale EST_SSR_1953.`,
+      'Comintern',
+      'SSSR — Estonskaya SSR (Dichiarazione di Sovranità 16 Nov 1988 · EST_SSR_1953)'
+    );
+  }
   if (s >= 16) {
     return makeResult(
       'SOV',
@@ -11782,6 +11821,15 @@ export function resolveLithuanianProvince(
   const histName = p?.HISTORICAL_NAME || p?.NUTS_NAME || rawName;
   const nrm = normStr(nid + ' ' + (histName || '') + ' ' + (rawName || ''));
   const isMemel = nid === 'LT023' || nid === 'MEMEL' || nrm.includes('memel') || nrm.includes('klaipedos krastas');
+  if (s >= 65) {
+    return makeResult(
+      'SOV',
+      `${isMemel ? 'Klaipėda / Memel' : histName || 'Vilnius'} — RSS Lituana (Tricolore LTU_SSR_1988 · 18 Nov 1988 · URSS)`,
+      `18 Novembre – 31 Dicembre 1988 (RSS Lituana — Ripristino del Tricolore Storico): sull'onda del movimento Sąjūdis, il 18 novembre 1988 il Soviet Supremo della RSS Lituana ripristina ufficialmente la storica bandiera tricolore giallo-verde-rossa (LTU_SSR_1988) come bandiera nazionale della repubblica all'interno dell'Unione Sovietica ('SOV').`,
+      'Comintern',
+      'SSSR — Lietuvos TSR (Tricolore Storico LTU_SSR_1988 dal 18 Nov 1988 · URSS)'
+    );
+  }
   if (s >= 16 && (!isMemel || s >= 17)) {
     return makeResult(
       'SOV',
@@ -12198,6 +12246,47 @@ export function resolveLevantMandateProvince(ft: any, s: number): ResolvedTerrit
   if (s >= 35) {
     const rawTitle = props.HISTORICAL_NAME || props.NAME || props.name || (isLeb ? 'Beirut' : 'Damasco');
     if (isLeb) {
+      if (s >= 65) {
+        const isBeirut = pOrig === 'LBBA' || pNid === 'LBBA' || pName.includes('beirut') || pName.includes('beyrouth');
+        const isMountLebanon = pOrig === 'LBJL' || pNid === 'LBJL' || pName.includes('mount') || pName.includes('monte');
+        if (isBeirut) {
+          return makeResult(
+            'LEB',
+            'Beirut — Crisi Costituzionale dei Due Governi (Gen. Michel Aoun Est vs PM Selim Hoss Ovest · 22–23 Set 1988)',
+            "22–23 Settembre – 31 Dicembre 1988 (Beirut — Crisi dei Due Governi): scaduto il mandato presidenziale di Amine Gemayel senza elezione del successore, il 22 settembre Gemayel nomina il Gen. cristiano Michel Aoun Primo Ministro ad interim nell'enclave di Beirut Est/Baabda, mentre il governo musulmano-nazionalista di Selim Hoss (Beirut Ovest, sostenuto dalla Siria) rifiuta la dimissione generando una paralisi istituzionale bipolare fino al 1990.",
+            'Neutrale',
+            'Repubblica Libanese — Governi Rivali: Gen. Michel Aoun (Beirut Est) / Selim Hoss (Beirut Ovest · Dic 1988)'
+          );
+        }
+        if (isMountLebanon) {
+          return makeResult(
+            'LEB',
+            'Monte Libano / Baabda — Governo Militare Gen. Michel Aoun (Crisi Costituzionale 22 Set 1988 · LEB)',
+            "22 Settembre – 31 Dicembre 1988 (Monte Libano — Baabda / Settore Cristiano): con la nomina del Gen. Michel Aoun a capo di un gabinetto militare transitorio prima della scadenza del mandato di Amine Gemayel, il palazzo di Baabda e il settore cristiano del Monte Libano restano contrapposti al governo di Selim Hoss a Beirut Ovest.",
+            'Neutrale',
+            'Repubblica Libanese — Gen. Michel Aoun (Baabda / Monte Libano · Dic 1988)'
+          );
+        }
+        const isSouthSecurityZone =
+          pOrig === 'LBJA' ||
+          pNid === 'LBJA' ||
+          pOrig === 'LBNA' ||
+          pNid === 'LBNA' ||
+          pName.includes('meridionale') ||
+          pName.includes('liban-sud') ||
+          pName.includes('sidone') ||
+          pName.includes('tiro') ||
+          pName.includes('nabatieh');
+        if (isSouthSecurityZone) {
+          return makeResult(
+            'LEB',
+            `${rawTitle} — Scontri Amal–Hezbollah (Apr 1988) & Fascia di Sicurezza Sud IDF / SLA (Dic 1988)`,
+            `Aprile – 31 Dicembre 1988 (${rawTitle} — Libano Meridionale): nel Libano meridionale e nella periferia sciita di Beirut esplode il conflitto aperto tra le milizie Amal ed Hezbollah (aprile–maggio 1988), mentre Israele e l'Esercito del Libano del Sud (SLA) mantengono la Fascia di Sicurezza di frontiera e Jezzine (UNIFIL presente).`,
+            'Neutrale',
+            `Repubblica Libanese (Scontri Amal–Hezbollah & Fascia IDF/SLA · Dic 1988 · ${rawTitle})`
+          );
+        }
+      }
       if (s >= 64) {
         const isBeirut = pOrig === 'LBBA' || pNid === 'LBBA' || pName.includes('beirut') || pName.includes('beyrouth');
         if (isBeirut) {
@@ -13286,6 +13375,15 @@ export function resolvePalestineMandateProvince(ft: any, s: number): ResolvedTer
   // STEP >= 44 (31 Dicembre 1967): Guerra dei Sei Giorni (5–10 Giu 1967) — Gaza, Cisgiordania, Gerusalemme Est & Golan sotto Israele
   if (s >= 44) {
     if (pNid === 'PAL_GAZ' || pOrig === 'PSGZA' || pOrig === 'PSGZZ' || pName.includes('gaza') || pName.includes('rafah') || pName.includes('khan')) {
+      if (s >= 65) {
+        return makeResult(
+          'ISR',
+          'Striscia di Gaza — Occupazione Militare ISR · 2° Anno Intifada & Dichiarazione di Algeri (PSE_1988 · 15 Nov 1988)',
+          "15 Novembre – 31 Dicembre 1988 (Striscia di Gaza — Prima Intifada & Stato di Palestina): prosegue per tutto il 1988 la Prima Intifada palestinese sotto occupazione militare israeliana (ISR); il 15 novembre 1988 il Consiglio Nazionale Palestinese ad Algeri proclama simbolicamente lo Stato di Palestina (co-bandiera PSE_1988 riconosciuta da oltre 70 Paesi, senza controllo territoriale de facto sul terreno).",
+          'Alleati',
+          'Striscia di Gaza — Occupazione Militare ISR (Co-bandiera PSE_1988 · Prima Intifada Dic 1988)'
+        );
+      }
       if (s >= 64) {
         return makeResult(
           'ISR',
@@ -13304,6 +13402,15 @@ export function resolvePalestineMandateProvince(ft: any, s: number): ResolvedTer
       );
     }
     if (pNid === 'PAL_JRS' || pOrig === 'ILJM' || pName.includes('jerusalem') || pName.includes('gerusalemme') || pName.includes('al-quds')) {
+      if (s >= 65) {
+        return makeResult(
+          'ISR',
+          "Gerusalemme Unificata (Estesa a Gerusalemme Est · Dichiarazione di Algeri PSE_1988 · 15 Nov 1988 · ISR)",
+          "31 Luglio / 15 Novembre – 31 Dicembre 1988 (Gerusalemme — Prima Intifada & Proclamazione di Algeri): dopo il disimpegno giordano del 31 luglio 1988, il 15 novembre ad Algeri l'OLP proclama Gerusalemme capitale simbolica dello Stato di Palestina (PSE_1988), ma Israele (PM Yitzhak Shamir) esercita pieno controllo militare e amministrativo sulla città.",
+          'Alleati',
+          'Medinat Yisrael — Gerusalemme (PM Yitzhak Shamir · Co-bandiera PSE_1988 · Dic 1988)'
+        );
+      }
       if (s >= 64) {
         return makeResult(
           'ISR',
@@ -13331,6 +13438,15 @@ export function resolvePalestineMandateProvince(ft: any, s: number): ResolvedTer
       );
     }
     if (pNid === 'PAL_SAM' || pOrig === 'PSWBK' || pName.includes('samaria') || pName.includes('judea') || pName.includes('giudea') || pName.includes('nablus') || pName.includes('hebron') || pName.includes('west bank')) {
+      if (s >= 65) {
+        return makeResult(
+          'ISR',
+          'Cisgiordania / West Bank — Disimpegno Giordano (31 Lug) & Stato di Palestina (PSE_1988 · Controllo Militare ISR)',
+          "31 Luglio / 15 Novembre – 31 Dicembre 1988 (Cisgiordania / West Bank): il 31 luglio 1988 Re Hussein di Giordania recide ogni legame giuridico e amministrativo con la Cisgiordania a favore dell'OLP, che il 15 novembre ad Algeri proclama lo Stato di Palestina (co-bandiera PSE_1988); sul terreno la Prima Intifada prosegue e l'IDF israeliano (ISR) mantiene l'occupazione militare integrale.",
+          'Alleati',
+          'Cisgiordania / West Bank — Occupazione Militare ISR (Post-Disimpegno JOR · PSE_1988 · Dic 1988)'
+        );
+      }
       if (s >= 64) {
         return makeResult(
           'ISR',
@@ -14988,6 +15104,36 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         .replace(/della Capitale Reale del Cairo/i, 'del Cairo')
         .replace(/\/\s*Base Navale della Royal Navy/i, '')
         .replace(/\s*\((?:Zona|Comando)\s+Militare\s+Britannic[ao]\s+del\s+Canale\)/i, ' (Sponda Ovest Canale di Suez)');
+    if (s >= 65) {
+      const isMatrouh65 = cleanId === 'EGMT' || (egMeta?.nameLatn || rawName).toLowerCase().includes('matruh');
+      if (isSinaiEast) {
+        const isSouthEast65 = cleanId === 'EGJS_EAST';
+        return makeResult(
+          'EGY',
+          isSouthEast65
+            ? `${egDisplayBase} — Egitto (Lodo Arbitrale Taba Favorevole 29 Set 1988 · Passaggio Fisico Mar 1989)`
+            : `${egDisplayBase} — Sovranità Egitto (MFO · EGY_1984)`,
+          isSouthEast65
+            ? `${egDisplayBase} · 29 Settembre – 31 Dicembre 1988 (Sinai Sud-Orientale — Taba): il 29 settembre 1988 il tribunale arbitrale internazionale di Ginevra assegna la micro-enclave costiera di Taba all'Egitto; al 31 dicembre 1988 il passaggio fisico sul terreno è in preparazione negoziale e sarà completato il 15 marzo 1989.`
+            : `${egDisplayBase} · 31 Dicembre 1988 (Sinai Nord-Orientale — Egitto / MFO): territorio sotto piena sovranità egiziana e monitoraggio MFO (bandiera EGY_1984).`,
+          'Alleati',
+          isSouthEast65
+            ? `Repubblica Araba d'Egitto — Lodo Taba 29 Set 1988 (Riconsegna Fisica Mar 1989 · EGY_1984)`
+            : `Repubblica Araba d'Egitto — Pres. Hosni Mubarak (MFO · EGY_1984)`
+        );
+      }
+      return makeResult(
+        'EGY',
+        egDisplayBase
+          ? `${egDisplayBase} (Egitto — Pres. Hosni Mubarak · Lodo Taba Set 1988 · EGY_1984)`
+          : `${egTop.name || rawName} (Egitto · EGY_1984 · Pres. Hosni Mubarak)`,
+        `${egMeta?.nameLatn || rawName} · 31 Dicembre 1988 (Repubblica Araba d'Egitto): sotto la presidenza di Hosni Mubarak l'Egitto ottiene la sentenza arbitrale di Ginevra favorevole su Taba (29 settembre 1988 · riconsegna fisica prevista per il 15 marzo 1989) e rafforza il reingresso diplomatico arabo (bandiera EGY_1984).`,
+        'Alleati',
+        isMatrouh65
+          ? `Repubblica Araba d'Egitto — Matrouh (Pres. Hosni Mubarak · EGY_1984)`
+          : `Repubblica Araba d'Egitto — Pres. Hosni Mubarak (Dic 1988 · EGY_1984)`
+      );
+    }
     if (s >= 64) {
       const isMatrouh64 = cleanId === 'EGMT' || (egMeta?.nameLatn || rawName).toLowerCase().includes('matruh');
       if (isSinaiEast) {
@@ -17955,6 +18101,22 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             topGer16?.adminTitle || 'Generalgouvernement / Deutsches Reich'
           );
         }
+        if (s >= 65) {
+          const isGdansk = nid === 'PL63' || nrm.includes('gdansk') || nrm.includes('trojmie') || nrm.includes('pomorskie');
+          return makeResult(
+            'POL',
+            isGdansk
+              ? 'Danzica / Pomorskie (Scioperi Mag–Ago 1988 · Colloqui Kiszczak–Wałęsa · Pre-Tavola Rotonda)'
+              : `${rawName || 'Polska'} (PRL — Ondate di Scioperi 1988 & Governo Rakowski · Patto di Varsavia)`,
+            isGdansk
+              ? "Maggio – Agosto / 31 Dicembre 1988 (Danzica / Pomerania — Scioperi Operai): le due ondate di scioperi del maggio e dell'agosto 1988 ai cantieri di Danzica e nelle miniere slesiane costringono il regime del Gen. Wojciech Jaruzelski ad avviare i colloqui preparatori tra il Min. Czesław Kiszczak e Lech Wałęsa (31 agosto 1988 · prima della Tavola Rotonda del feb 1989)."
+              : "Agosto – 31 Dicembre 1988 (Repubblica Popolare Polacca — Crisi del Regime): dopo gli scioperi di agosto 1988 e la nomina di Mieczysław Rakowski a Primo Ministro (27 settembre), il Gen. Wojciech Jaruzelski prepara l'apertura dei negoziati con Solidarność di Lech Wałęsa (Tavola Rotonda solo nel feb–apr 1989).",
+            'Comintern',
+            isGdansk
+              ? 'Polska Rzeczpospolita Ludowa (PRL · Gen. Jaruzelski · Scioperi Danzica & Colloqui Wałęsa 1988)'
+              : 'Polska Rzeczpospolita Ludowa (PRL · Gen. Wojciech Jaruzelski · PM Rakowski Set 1988)'
+          );
+        }
         if (s >= 58) {
           const isGdansk = nid === 'PL63' || nrm.includes('gdansk') || nrm.includes('trojmie') || nrm.includes('pomorskie');
           return makeResult(
@@ -18462,6 +18624,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         const hFac: FactionType =
           bTop.owner === 'SOV' ? 'Comintern' : s >= 19 ? 'Comintern' : s >= 18 ? 'Alleati' : 'Asse';
         return makeResult(bTop.owner, bTop.name, bTop.note, hFac, bTop.adminTitle);
+      }
+      if (s >= 65) {
+        return makeResult(
+          'HUN',
+          'Magyar Népköztársaság (Fine Era Kádár 22 Mag · Károly Grósz · PM Miklós Németh 24 Nov 1988)',
+          "22 Maggio / 24 Novembre – 31 Dicembre 1988 (Repubblica Popolare Ungherese): alla Conferenza del Partito MSZMP del maggio 1988 János Kádár lascia la segreteria generale a Károly Grósz; il 24 novembre il riformista Miklós Németh diventa Primo Ministro (membro del Patto di Varsavia e COMECON).",
+          'Comintern',
+          'Magyar Népköztársaság — Segr. Gen. MSZMP Károly Grósz & PM Miklós Németh (Dic 1988)'
+        );
       }
       if (s >= 35) {
         return makeResult(
@@ -21358,6 +21529,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         );
       }
 
+      if (s >= 65 && (nid === 'MV_MALDIVE' || nrm.includes('maldive'))) {
+        return makeResult(
+          'MDV',
+          'Repubblica delle Maldive (Operazione Cactus 3 Nov 1988 · Intervento Indiano & Pres. Gayoom)',
+          "3 Novembre – 31 Dicembre 1988 (Repubblica delle Maldive — Operazione Cactus): mercenari tamil del PLOTE tentano un golpe a Malé il 3 novembre 1988; paracadutisti e unità navali dell'India (Operazione Cactus) intervengono su richiesta di Malé ristabilendo il Presidente Maumoon Abdul Gayoom ('MDV').",
+          'Neutrale',
+          'Republic of Maldives — Presidente Maumoon Abdul Gayoom (Malé · Post-Operazione Cactus 3 Nov 1988)'
+        );
+      }
       if (s >= 45 && (nid === 'MV_MALDIVE' || nrm.includes('maldive'))) {
         return makeResult(
           'MDV',
@@ -21673,6 +21853,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'CHL':
     case '152':
     case 'XCL':
+      if (s >= 65) {
+        return makeResult(
+          'CHL',
+          `${getTop('CHL').name || rawName || 'Repubblica del Cile'} (Vittoria del "No" al Plebiscito 5 Ott 1988 · Gen. Pinochet Ancora in Carica)`,
+          '5 Ottobre – 31 Dicembre 1988 (Repubblica del Cile — Plebiscito Nazionale): il 5 ottobre 1988 la maggioranza degli elettori vota "No" (55,99%) al plebiscito sulla prosecuzione del mandato del Gen. Augusto Pinochet fino al 1997, aprendo la transizione alle elezioni del dicembre 1989 (Pinochet resta Presidente in carica fino all\'11 marzo 1990).',
+          'Alleati',
+          'República de Chile — Gen. Augusto Pinochet (Plebiscito "No" 5 Ott 1988 · Transizione 1989–1990)'
+        );
+      }
       if (s >= 50) {
         return makeResult(
           'CHL',
@@ -21997,6 +22186,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'NIC':
     case '558':
     case 'XNI':
+      if (s >= 65) {
+        return makeResult(
+          'NIC',
+          'Repubblica del Nicaragua — Accordo di Sapoá (23 Mar 1988 · Tregua Sandinisti–Contras)',
+          "23 Marzo – 31 Dicembre 1988 (Nicaragua — Managua): il 23 marzo 1988 il governo sandinista (Pres. Daniel Ortega) e la Resistenza Nicaraguense (Contras) firmano l'Accordo di Sapoá per una tregua e l'avvio di negoziati politici sotto la cornice Esquipulas II (sospensione degli aiuti militari USA ai Contras).",
+          'Comintern',
+          'República de Nicaragua — Pres. Daniel Ortega (Accordo di Sapoá 23 Mar 1988 · FSLN)'
+        );
+      }
       if (s >= 64) {
         return makeResult(
           'NIC',
@@ -22086,6 +22284,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         }
         const topCanal = getExtendedToponym('Panama Canal Zone', 'USA', nid, c, s);
         return makeResult('USA', topCanal.name || 'Zona del Canale di Panama (USA)', topCanal.note || 'Territorio Strategico USA (Trattato Hay-Bunau-Varilla)', 'Alleati', topCanal.adminTitle);
+      }
+      if (s >= 65) {
+        return makeResult(
+          'PAN',
+          'República de Panamá (Crisi Noriega · Deposizione Delvalle Feb 1988 · Ex Zona del Canale PAN)',
+          "Febbraio – 31 Dicembre 1988 (Repubblica di Panama): dopo l'incriminazione statunitense del Gen. Manuel Antonio Noriega per narcotraffico (4 feb 1988) e il fallito tentativo del Pres. Eric Arturo Delvalle di destituirlo (25 feb), Noriega mantiene il potere effettivo tramite il governo ad interim di Manuel Solís Palma sotto dure sanzioni USA (Panama controlla l'ex Zona del Canale).",
+          'Alleati',
+          'República de Panamá — Gen. Manuel Noriega & Pres. Attuale Manuel Solís Palma (Crisi 1988)'
+        );
       }
       if (s >= 56) {
         return makeResult(
@@ -22227,6 +22434,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'HAI':
     case '332':
     case 'XHT':
+      if (s >= 65) {
+        return makeResult(
+          'HAI',
+          'Repubblica di Haiti (Colpo di Stato Namphy 20 Giu · Contro-Golpe Gen. Prosper Avril 17 Set 1988 · HAI_1986)',
+          "20 Giugno / 17 Settembre – 31 Dicembre 1988 (Haiti — Port-au-Prince): il 20 giugno 1988 il Gen. Henri Namphy rovescia il presidente Leslie Manigat; l'11 settembre il massacro nella chiesa di San Giovanni Bosco scatena una rivolta dei sottufficiali e il 17 settembre 1988 il Gen. Prosper Avril prende la presidenza militare (bandiera HAI_1986).",
+          'Neutrale',
+          "République d'Haïti — Gen. Prosper Avril (Golpe 17 Set 1988 · HAI_1986)"
+        );
+      }
       if (s >= 63) {
         return makeResult(
           'HAI',
@@ -23040,6 +23256,36 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'IRQ':
     case '368':
     case 'XIQ':
+    if (s >= 65) {
+        const irqIdUpper65 = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
+        const isBasra65 = irqIdUpper65 === 'IQBA' || nrm.includes('basra');
+        const isSulaymaniyah65 = irqIdUpper65 === 'IQSU' || nrm.includes('sulaymaniyah');
+        if (isBasra65) {
+          return makeResult(
+            'IRQ',
+            'Al-Basrah / Bassora — Riconquista Irachena Al-Faw (17–18 Apr) & Majnoon (25 Giu) · Cessate il Fuoco UNIIMOG (20 Ago 1988)',
+            "17 Aprile / 20 Agosto – 31 Dicembre 1988 (Al-Basrah / Bassora — 100% Iraq): nell'offensiva di primavera l'esercito iracheno riconquista integralmente la penisola di al-Faw (17–18 aprile, Ramadan Mubarak), Shalamcheh (maggio) e le Isole Majnoon (25 giugno). Dal 20 agosto 1988 entra in vigore il cessate il fuoco ONU (Ris. 598 / osservatori UNIIMOG): nessuna presenza iraniana residua (bandiera IRQ_1963 senza scritta Allahu Akbar fino al 1991).",
+            'Neutrale',
+            "Al-Jumhūriyyah al-'Irāqiyyah — Al-Basrah (100% Iraq · Cessate il Fuoco UNIIMOG 20 Ago 1988 · IRQ_1963)"
+          );
+        }
+        if (isSulaymaniyah65) {
+          return makeResult(
+            'IRQ',
+            'Sulaymaniyah / Halabja — Campagna al-Anfal & Massacro Chimico di Halabja (16 Mar 1988 · IRQ)',
+            "16 Marzo – 31 Dicembre 1988 (Sulaymaniyah — Campagna al-Anfal & Halabja): dopo l'ingresso di forze iraniane e peshmerga ad Halabja, il 16 marzo 1988 l'aviazione irachena bombarda la città con armi chimiche nell'ambito della brutale campagna al-Anfal condotta da Ali Hassan al-Majid nel Kurdistan iracheno; cessate il fuoco UNIIMOG lungo il confine dal 20 agosto 1988.",
+            'Neutrale',
+            "Repubblica dell'Iraq — Sulaymaniyah / Halabja (Campagna al-Anfal 1988 · IRQ_1963)"
+          );
+        }
+        return makeResult(
+          'IRQ',
+          `Al-Jumhūriyyah al-‘Irāqiyyah (${rawName || "Repubblica dell'Iraq"} — Fine Guerra Iran–Iraq 20 Ago 1988 · IRQ_1963)`,
+          "20 Agosto – 31 Dicembre 1988 (Repubblica dell'Iraq — Pres. Saddam Hussein): riconquistate al-Faw, Shalamcheh e Majnoon e attuato dal 20 agosto 1988 il cessate il fuoco ONU della Risoluzione 598 (UNIIMOG), l'Iraq esce da otto anni di guerra con la bandiera IRQ_1963 (tre stelle, senza Allahu Akbar) mentre all'interno si consuma la campagna al-Anfal nel Kurdistan.",
+          'Neutrale',
+          "Al-Jumhūriyyah al-'Irāqiyyah — Pres. Saddam Hussein (Cessate il Fuoco 20 Ago 1988 · IRQ_1963)"
+        );
+      }
     if (s >= 64) {
         const irqIdUpper64 = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
         const isBasra64 = irqIdUpper64 === 'IQBA' || nrm.includes('basra');
@@ -23461,6 +23707,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'JO':
     case 'JOR':
     case '400':
+      if (s >= 65) {
+        return makeResult(
+          'JOR',
+          'Regno Hascemita di Giordania (Disimpegno dalla Cisgiordania — 31 Luglio 1988 · Re Hussein)',
+          "31 Luglio – 31 Dicembre 1988 (Giordania — Disimpegno dalla Cisgiordania): il 31 luglio 1988 Re Hussein recide ufficialmente tutti i legami giuridici e amministrativi del Regno Hascemita con la Cisgiordania (West Bank), rinunciando a ogni pretesa di sovranità a favore dell'OLP in appoggio alla Prima Intifada (l'OLP proclamerà lo Stato di Palestina il 15 nov 1988).",
+          'Neutrale',
+          'Regno Hascemita di Giordania — Re Hussein (Disimpegno Cisgiordania 31 Lug 1988)'
+        );
+      }
       if (s >= 48) {
         return makeResult(
           'JOR',
@@ -24186,6 +24441,9 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         }
         if (s >= 58 && (nrm.includes('antigua') || nid.startsWith('AG') || nid === 'HIST_XX_ANTIGUA_AND_BARBUDA')) {
           return resAntigua1981();
+        }
+        if (s >= 65 && ((nrm.includes('dominica') && !nrm.includes('dominican')) || nid.startsWith('DM'))) {
+          return makeResult('DMA', 'Commonwealth di Dominica (Revisione Araldica DMA_1988 — 3 Nov 1988 · Roseau)', 'Revisione araldica della bandiera del 3 novembre 1988 (DMA_1988 · pappagallo Sisserou verso l’asta · PM Eugenia Charles).', 'Neutrale', 'Commonwealth of Dominica (3 Nov 1988 · DMA_1988)');
         }
         if (s >= 58 && ((nrm.includes('dominica') && !nrm.includes('dominican')) || nid.startsWith('DM'))) {
           return makeResult('DMA', 'Commonwealth di Dominica (Aggiornamento Bandiera DMA_1981 — 3 Nov 1981 · Roseau)', 'Emendamento della bandiera del 3 novembre 1981 (croce giallo-nero-bianca & stelle bordate d’oro · PM Eugenia Charles).', 'Neutrale', 'Commonwealth of Dominica (3 Nov 1981 · DMA_1981)');
@@ -27037,6 +27295,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             "6 Settembre – 31 Dicembre 1968 (Swaziland): indipendenza dal Regno Unito (`SWZ_1968`).",
             'Neutrale',
             'Kingdom of Swaziland — Re Sobhuza II (Mbabane · 6 Set 1968 · SWZ_1968)'
+          );
+        }
+        if (s >= 65 && (nid === 'MV_MALDIVE' || cntr === 'MV' || cntr === 'MDV' || nrm.includes('maldive'))) {
+          return makeResult(
+            'MDV',
+            'Repubblica delle Maldive (Operazione Cactus 3 Nov 1988 · Intervento Indiano & Pres. Gayoom)',
+            "3 Novembre – 31 Dicembre 1988 (Repubblica delle Maldive — Operazione Cactus): mercenari tamil del PLOTE tentano un golpe a Malé il 3 novembre 1988; unità indiane intervengono con l'Operazione Cactus ristabilendo il Presidente Maumoon Abdul Gayoom ('MDV').",
+            'Neutrale',
+            'Republic of Maldives — Presidente Maumoon Abdul Gayoom (Malé · Post-Operazione Cactus 3 Nov 1988)'
           );
         }
         if (s >= 45 && (nid === 'MV_MALDIVE' || cntr === 'MV' || cntr === 'MDV' || nrm.includes('maldive'))) {

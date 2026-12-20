@@ -600,6 +600,38 @@ const IRAN_UK_SOUTH_ZONE = new Set([
 ]);
 
 function resolveIranMetaAtStep(meta: IranProvinceInfo, s: number): ResolvedTerritory {
+  if (s >= 65) {
+    const isTehran = meta.id === 'IRN_TEH';
+    const isWestFront =
+      meta.id === 'IRN_ILM' ||
+      meta.id === 'IRN_ILM_WEST' ||
+      meta.id === 'IRN_KMS' ||
+      meta.id === 'IRN_KMS_WEST' ||
+      meta.id === 'IRN_KSH';
+    const isKhuzestan = meta.id === 'IRN_KHZ' || meta.id === 'IRN_KHU' || meta.id === 'IRN_KHZ_WEST';
+    const isHormozgan = meta.id === 'IRN_HRZ' || meta.id === 'IRN_HOR' || meta.id === 'IRN_BSH' || meta.id === 'IRN_BUS';
+    const statusLabel = isTehran
+      ? `Tehran — Repubblica Islamica dell'Iran (Cessate il Fuoco UNIIMOG 20 Ago 1988 · Khomeini ancora Guida)`
+      : isWestFront
+      ? `${meta.name} — Linea di Frontiera Ripristinata & Osservatori UNIIMOG (20 Ago 1988 · Post-Mersad)`
+      : isKhuzestan
+      ? `${meta.name} — Fine Guerra Iran–Iraq (20 Ago 1988 · Sgombero al-Faw / Majnoon & Tregua UNIIMOG)`
+      : isHormozgan
+      ? `${meta.name} — Stretto di Hormuz: Praying Mantis (18 Apr), Iran Air 655 (3 Lug) & Tregua 20 Ago 1988`
+      : `${meta.historicalName} (Repubblica Islamica dell'Iran — Fine Guerra Iran–Iraq 20 Ago 1988)`;
+    const note1988 = isHormozgan
+      ? `18 Aprile / 3 Luglio / 20 Agosto 1988 (${meta.name} — Stretto di Hormuz): il 18 aprile la US Navy affonda unità navali iraniane in Operation Praying Mantis e il 3 luglio l'incrociatore USS Vincennes abbatte il volo civile Iran Air 655 (290 vittime); dal 20 agosto entra in vigore il cessate il fuoco ONU della Risoluzione 598.`
+      : isWestFront
+      ? `Luglio – 20 Agosto / 31 Dicembre 1988 (${meta.name} — Fine Guerra & Fronte Occidentale): dopo puntate finali irachene/MEK respinte in Operazione Mersad (lug), il 20 agosto 1988 entra in vigore il cessate il fuoco UNIIMOG ripristinando la linea confinaria del 1975.`
+      : `18 Luglio / 20 Agosto – 31 Dicembre 1988 (${meta.name} — Repubblica Islamica dell'Iran): persa al-Faw (apr), Shalamcheh (mag) e le isole di Majnoon (25 giu), Teheran accetta la Risoluzione ONU 598 il 18 luglio; dal 20 agosto entra in vigore il cessate il fuoco sorvegliato da UNIIMOG (Ayatollah Khomeini ancora in vita fino al 3 giu 1989).`;
+    return makeResult(
+      'IRN',
+      statusLabel,
+      note1988,
+      'Neutrale',
+      `Jomhuri-ye Eslami-ye Iran — Guida Suprema Ayatollah Ruhollah Khomeini (Cessate il Fuoco 20 Ago 1988)`
+    );
+  }
   if (s >= 64) {
     const isTehran = meta.id === 'IRN_TEH';
     const isSardasht = meta.id === 'IRN_WAZ';

@@ -1547,6 +1547,52 @@ export function resolveAfghanistanProvince(
   }
 
   const formatAfghanistan = (item: AfghanistanProvinceInfo): ResolvedTerritory => {
+    if (s >= 65) {
+      const evacuatedPhase1Ids = new Set([
+        'AF_NAN',
+        'AF_KAN',
+        'AF_PKA',
+        'AF_KHO',
+        'AF_GHA',
+        'AF_KDZ',
+        'AF_BDS',
+        'AF_KNR',
+        'AF_PAN',
+        'AF_ZAB',
+        'AF_HEL',
+        'AF_URU',
+        'AF_NIM',
+        'AF_LAG',
+        'AF_NUR',
+        'AF_TAK',
+        'AF_GHO',
+        'AF_DAY',
+      ]);
+      const isKabul = item.id === 'AF_KAB';
+      const isSalangHub = item.id === 'AF_PAR' || item.id === 'AF_BGL' || item.id === 'AF_SAM' || item.id === 'AF_BAL';
+      const isWestHub = item.id === 'AF_HER' || item.id === 'AF_FRA' || item.id === 'AF_JOW';
+      const isEvacuated = evacuatedPhase1Ids.has(item.id);
+      const sovNote = isEvacuated
+        ? "15 Maggio / 15 Agosto – 31 Dicembre 1988 (" + item.name + " — Evacuazione URSS Fase 1): in attuazione degli Accordi di Ginevra del 14 aprile 1988, entro il 15 agosto l'Armata Rossa ritira i presidi da Jalalabad, Kandahar, Paktia/Khost, Ghazni, Kunduz e Badakhshan. Le forze della Repubblica dell'Afghanistan mantengono il capoluogo mentre i Mujaheddin controllano le campagne circostanti e valli montane (nessuna guarnigione sovietica residua · bandiera AFG_1987)."
+        : "15 Maggio / 31 Dicembre 1988 (" + item.name + " — Fase 1 Ritiro URSS & Corridoio Strategico): dopo gli Accordi di Ginevra del 14 aprile e l'evacuazione della metà orientale/meridionale della 40ª Armata (mag–ago 1988), circa 50.000–55.000 soldati sovietici presidiano ancora l'asse strategico Kabul–Bagram–Salang–Mazar-i-Sharif e Herat/Shindand a fianco della Repubblica dell'Afghanistan di Mohammad Najibullah (ritiro finale previsto solo per il 15 febbraio 1989 · AFG_1987 + co-bandiera SOV).";
+      return makeResult(
+        item.getSovereign(s, ctx),
+        isKabul
+          ? `Kabul — Repubblica dell'Afghanistan (Accordi di Ginevra 14 Apr · Fase 1 Ritiro URSS ~50% · AFG_1987)`
+          : isEvacuated
+          ? `${item.name} (${item.capital}) — Post-Evacuazione URSS Fase 1 (Ago–Dic 1988 · Città AFG / Campagne Mujaheddin)`
+          : isSalangHub
+          ? `${item.name} (${item.capital}) — Corridoio Strategico Salang Ancora Presidiato da Truppe URSS (Dic 1988 · Pre-Feb 1989)`
+          : isWestHub
+          ? `${item.name} (${item.capital}) — Presidio Residuo 40ª Armata URSS & Repubblica dell'Afghanistan (Dic 1988)`
+          : `${item.name} (${item.capital}) — Repubblica dell'Afghanistan (Fase 1 Ritiro URSS · AFG_1987)`,
+        sovNote,
+        'Comintern',
+        isEvacuated
+          ? `Repubblica dell'Afghanistan — Pres. Najibullah (${item.name} · Evacuata da Truppe URSS Fase 1 1988)`
+          : `Repubblica dell'Afghanistan — Pres. Mohammad Najibullah & ~50% Residuo 40ª Armata URSS (Pre-15 Feb 1989)`
+      );
+    }
     if (s >= 64) {
       const isKhostSector = item.id === 'AF_KHO' || item.id === 'AF_PKA' || item.id === 'AF_GAR';
       const isKabul = item.id === 'AF_KAB';

@@ -41,7 +41,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [-3.00, 53.40],  // Liverpool
     ],
     description: 'La fondamentale linea di rifornimento vitale per la sopravvivenza della Gran Bretagna (armi, petrolio, cibo) e successiva arteria postbellica.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65],
   },
   {
     id: 'mediterranean_suez_lifeline',
@@ -63,7 +63,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [45.00, 12.80],  // Aden (Oceano Indiano)
     ],
     description: 'Il corridoio imperiale britannico più rapido per collegare la madrepatria con l\'India Britannica, il Medio Oriente e l\'Estremo Oriente.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65],
   },
   {
     id: 'cape_route',
@@ -85,7 +85,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [72.85, 18.95],  // Bombay (India)
     ],
     description: 'Rotta strategica oceanica dell\'Atlantico meridionale e dell\'Oceano Indiano lungo il Capo di Buona Speranza.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65],
   },
   {
     id: 'pacific_singapore_tokyo',
@@ -128,7 +128,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       ],
     ],
     description: 'La fondamentale linea di comunicazione aeronavale e mercantile che unisce la costa pacifica statunitense a Pearl Harbor, Guam e alle Filippine attraverso l\'Oceano Pacifico.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65],
   },
 
   // Nuove rotte strategiche per il conflitto bellico (1940-1945)
@@ -358,7 +358,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'mediterranean_suez_lifeline':
-      if (step >= 64) {
+      if (step >= 65) {
+        statusNote = 'MEDITERRANEO 1988 — Dichiarazione di Algeri `PSE_1988` (15 Nov) · Lodo Taba (`EGY` 29 Set) · Libano Due Governi Aoun/Hoss (`LBBA`) · Volo Pan Am 103';
+        isContested = true;
+        color = '#5aa0c2';
+        description = 'Nel Mediterraneo del 1988 la Giordania si disimpegna dalla Cisgiordania (31 lug), ad Algeri nasce simbolicamente lo Stato di Palestina (`PSE_1988`, 15 nov) mentre l’IDF presidia i Territori; il lodo di Ginevra assegna Taba all’Egitto (29 set · ancora `ISR` fino mar 1989) e a Beirut due governi rivali (Aoun Est vs Hoss Ovest) spaccano il Libano.';
+      } else if (step >= 64) {
         statusNote = 'MEDITERRANEO 1987 — Atto Unico Europeo (1° Lug) · Golpe Tunisia (`TUN` Ben Ali 7 Nov) · Prima Intifada (`PAL_GAZ` 8–9 Dic) · Siria a Beirut Ovest';
         isContested = true;
         color = '#5aa0c2';
@@ -531,7 +536,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'cape_route':
-      if (step >= 64) {
+      if (step >= 65) {
+        statusNote = 'GOLFO PERSICO & AFRICA 1988 — Cessate il Fuoco Iran–Iraq UNIIMOG (`IQBA` 100% `IRQ` · 20 Ago) · Op. Cactus (`MDV`) · Afabet (`EPLF`) · Accordi NY (`AOCCU`/`AOCNN`)';
+        isContested = true;
+        color = '#ad7e64';
+        description = 'Nel Golfo Persico l’Iraq riconquista al-Faw, Shalamcheh e Majnoon raggiungendo il cessate il fuoco UNIIMOG del 20 agosto (`IQBA` torna al 100% `IRQ` senza co-bandiera `IRN`). Nell’Oceano Indiano paracadutisti indiani sventano il golpe alle Maldive (Op. Cactus 3 nov); nel Corno d’Africa l’EPLF vince ad Afabet e in Angola gli Accordi di New York (22 dic) sanciscono il ritiro sudafricano completato ad agosto.';
+      } else if (step >= 64) {
         statusNote = 'GOLFO PERSICO & INDIANO 1987 — Operation Earnest Will USA · Karbala-5 & al-Faw (`IQBA` `IRN`) · IPKF Sri Lanka (`CEY`+`IND`) · Cuito Cuanavale (`AOCCU`)';
         isContested = true;
         color = '#ad7e64';
@@ -693,7 +703,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'transpacific_us_hawaii':
-      if (step >= 64) {
+      if (step >= 65) {
+        statusNote = 'ROTTA PACIFICA & ASIA 1988 — Scontro Spratly (`CCP_CHI`/`VIE` 14 Mar) · SLORC Birmania (`BUR`) · Olimpiadi Seul (`ROK`) · Ritiro Fase 1 URSS Afghanistan · Matignon';
+        isContested = true;
+        color = '#3d6c96';
+        description = 'Nel Mar Cinese Meridionale RPC e Vietnam si scontrano a Johnson South Reef (14 mar, 6 avamposti RPC nelle Spratly) mentre Hanoi avvia un ritiro parziale dalla Cambogia (`CAM`). A Rangoon lo SLORC prende il potere (18 set, ancora Birmania), a Seul si tengono le XXIV Olimpiadi (Roh Tae-woo), in Nuova Caledonia arrivano gli Accordi di Matignon e in Afghanistan l’URSS evacua il 50% della 40ª Armata (Salang/Kabul/Herat/Mazar ancora `SOV`).';
+      } else if (step >= 64) {
         statusNote = 'ROTTA PACIFICA 1987 — Taiwan Fine Legge Marziale (`CHI` 15 Lug) · Repubblica delle Figi (`FJI_1970` Ott) · Elezioni Corea Sud (`ROK`) · Op. Magistral (`AFG_1987`)';
         isContested = true;
         color = '#3d6c96';

@@ -7218,6 +7218,16 @@ export function resolveUKProvince(
 
   if (!meta) return null;
 
+  if (s >= 65 && meta.nuts === 'UKM92') {
+    return makeResult(
+      'UK',
+      `${meta.name} (Scozia — Attentato Pan Am 103 sopra Lockerbie · 21 Dic 1988)`,
+      "21 – 31 Dicembre 1988 (Dumfries and Galloway / Lockerbie, Scozia): il 21 dicembre 1988 un ordigno esplosivo distrugge in volo il Boeing 747 Pan Am Flight 103 sopra la cittadina scozzese di Lockerbie provocando 270 vittime tra passeggeri, equipaggio e residenti e aprendo una grave crisi diplomatica occidentale contro la Libia.",
+      'Alleati',
+      'United Kingdom — Scotland (Dumfries & Galloway · Pan Am 103 Lockerbie 21 Dec 1988)'
+    );
+  }
+
   if (s >= 62 && meta.nuts === 'GG') {
     return makeResult(
       'UK',

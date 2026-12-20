@@ -197,6 +197,32 @@ export function resolveAngolaProvince(ft: any, s: number): ResolvedTerritory {
     adminEntity: adminTitle,
   });
 
+  if (s >= 65) {
+    const isCuitoSector = rawId === 'AOCCU';
+    const isCunene = rawId === 'AOCNN';
+    const isUnitaBush = rawId === 'AOCCU' || rawId === 'AOMOX' || rawId === 'AOBIE';
+    return makeRes(
+      'AGO',
+      `${label} — Repubblica Popolare d'Angola (${
+        isCuitoSector
+          ? 'Post-Assedio Cuito Cuanavale · Ritiro SADF & Accordi NY 22 Dic 1988 (UNITA a Jamba)'
+          : isCunene
+            ? 'Frontiera Sud Cunene — Ritiro Totale SADF (Set 1988) & Accordi NY 22 Dic'
+            : isUnitaBush
+              ? 'Accordi di New York 22 Dic 1988 / Guerriglia UNITA'
+              : 'MPLA & Accordi Tripartiti di New York (22 Dic 1988)'
+      })`,
+      isCuitoSector
+        ? "Gennaio–Dicembre 1988 (Cuando Cubango — Post-Cuito Cuanavale & Accordi di New York): difesa eroicamente la base di Cuito Cuanavale dalle forze congiunte FAPLA e cubane (gen–mar), il cessate il fuoco dell'8 agosto e gli Accordi di New York del 22 dicembre sanciscono il ritiro totale del Sudafrica (SADF) dall'Angola meridionale entro settembre; prosegue però la guerra civile contro l'UNITA attestata a Jamba nel sud-est."
+        : isCunene
+          ? "Giugno / Settembre – 31 Dicembre 1988 (Cunene — Sgombero Totale SADF): dopo l'avanzata angolano-cubana fino al confine namibiano (giu) e la tregua dell'8 agosto, entro settembre 1988 le truppe regolari sudafricane SADF completano il ritiro totale dal Cunene. Il 22 dicembre Angola, Cuba e Sudafrica firmano gli Accordi di New York per il futuro ritiro cubano e l'indipendenza della Namibia nel 1989–1990."
+          : `22 Dicembre 1988 (Repubblica Popolare d'Angola — ${modName}): gli Accordi Tripartiti di New York tra Angola, Cuba e Sudafrica legano il ritiro scaglionato cubano (entro il 1991) all'indipendenza namibiana (avvio 1° apr 1989), dopo la partenza totale della SADF sudafricana dall'Angola meridionale.`,
+      'Comintern',
+      `República Popular de Angola (MPLA + Cuba · Ritiro SADF Set & Accordi di New York 22 Dic 1988)`,
+      'AGO_1975'
+    );
+  }
+
   if (s >= 64) {
     const isCuitoSector = rawId === 'AOCCU';
     const isCunene = rawId === 'AOCNN';

@@ -4048,7 +4048,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Lạng Sơn (`VN09` — Porta Sud Sino-Vietnamita)', coords: [106.76, 21.85], desc: 'Fulcro delle battaglie del marzo 1979 al termine delle quali l’EPL si ritira oltre il Passo dell’Amicizia.' },
     ],
-    activeSteps: [56, 57, 58, 59, 60, 61, 62, 63, 64],
+    activeSteps: [56, 57, 58, 59, 60, 61, 62, 63, 64, 65],
   },
   // ══ DIC 1980 (Step 57) ══
   {
@@ -4276,7 +4276,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Linea Verde Beirut (`LBBA` · Ristabilita 6 Feb 1984)', coords: [35.507, 33.888], desc: 'Linea di demarcazione fra Beirut Ovest (Amal/PSP) e Beirut Est (Forze Libanesi) dopo il ritiro MNF.' },
     ],
-    activeSteps: [61, 62, 63, 64],
+    activeSteps: [61, 62, 63, 64, 65],
   },
   {
     id: 'iran_iraq_majnoon_kheibar_front_1984',
@@ -4394,7 +4394,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Marjayoun & Jezzine (Fascia di Sicurezza SLA/IDF · 1985)', coords: [35.59, 33.36], desc: 'Quartier generale dell’SLA di Antoine Lahad lungo il nuovo perimetro ridotto dopo il ritiro da Sidone e Tiro.' },
     ],
-    activeSteps: [62, 63, 64],
+    activeSteps: [62, 63, 64, 65],
   },
   {
     id: 'mali_burkina_agacher_christmas_war_1985',
@@ -4474,7 +4474,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Phnom Malai & Tatum (`KH24` / `KH22` · Presidio `CAM` 1985)', coords: [102.50, 13.70], desc: 'Ex basi di confine del CGDK liberate dalle forze RPK e vietnamite nella primavera 1985.' },
     ],
-    activeSteps: [62, 63, 64],
+    activeSteps: [62, 63, 64, 65],
   },
   {
     id: 'angola_lomba_river_mavinga_front_1985',
@@ -4556,7 +4556,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Centrale di Černobyl’ & Prypjat’ (Reattore 4 · 26 Apr 1986)', coords: [30.099, 51.389], desc: 'Epicentro del disastro nucleare e del sarcofago completato a novembre 1986.' },
     ],
-    activeSteps: [63, 64],
+    activeSteps: [63, 64, 65],
   },
   {
     id: 'chad_epervier_tibesti_front_1986',
@@ -4595,7 +4595,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Gulu & Kitgum (Insurrezione Nord Acholi · 1986)', coords: [32.30, 2.77], desc: 'Epicentro della guerriglia UPDA e Holy Spirit Movement contro il nuovo governo NRA di Kampala.' },
     ],
-    activeSteps: [63, 64],
+    activeSteps: [63, 64, 65],
   },
   {
     id: 'afghanistan_zhawar_stinger_belt_1986',
@@ -4635,7 +4635,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Aouzou (TD_AOUZOU · Presidio Libico al 31 Dic 1987)', coords: [17.42, 21.84], desc: 'Unico lembo territoriale ciadiano ancora occupato dalla Libia dopo il cessate il fuoco dell\'11 settembre 1987.' },
       { name: 'Ouadi Doum & Faya-Largeau (TD_BO · Liberate Mar 1987)', coords: [19.11, 17.92], desc: 'Ex roccaforti libiche nel BET settentrionale riconquistate dalle colonne mobili FANT nella Guerra delle Toyota.' },
     ],
-    activeSteps: [64],
+    activeSteps: [64, 65],
   },
   {
     id: 'sahara_moroccan_6th_berm_guerguerat_1987',
@@ -4654,7 +4654,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Guerguerat (6° Berm completato Apr 1987)', coords: [ -16.95, 21.35 ], desc: 'Settore meridionale del sesto vallo di sabbia marocchino fino al confine con la Mauritania / Nouadhibou.' },
     ],
-    activeSteps: [64],
+    activeSteps: [64, 65],
   },
   {
     id: 'angola_cuito_cuanavale_siege_1987',
@@ -4692,7 +4692,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Jabalia & Gaza (PAL_GAZ · Innesco 8–9 Dic 1987)', coords: [34.48, 31.53], desc: 'Epicentro iniziale della Prima Intifada palestinese e nascita di Hamas (14 dicembre 1987).' },
     ],
-    activeSteps: [64],
+    activeSteps: [64, 65],
   },
   {
     id: 'sri_lanka_ipkf_jaffna_eastern_zone_1987',
@@ -4711,7 +4711,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Jaffna (CEY · Operazione Pawan IPKF Ott–Dic 1987)', coords: [80.02, 9.66], desc: 'Roccaforte LTTE presa dall\'IPKF indiana nell\'ottobre–novembre 1987 tra pesanti combattimenti urbani.' },
     ],
-    activeSteps: [64],
+    activeSteps: [64, 65],
   },
   {
     id: 'afghanistan_operation_magistral_khost_1987',
@@ -4731,6 +4731,124 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Passo Sate Kandow – Khost (AF_KHO · 30 Dic 1987)', coords: [69.92, 33.34], desc: 'Corridoio stradale riaperto dall\'ultima grande offensiva combinata sovietico-afghana prima dei colloqui di ritiro del 1988.' },
     ],
     activeSteps: [64],
+  },
+  // --- 1988 (Step 65) ---
+  {
+    id: 'iran_iraq_uniimog_ceasefire_line_1988',
+    name: 'Linea di Cessate il Fuoco UNIIMOG Iran–Iraq (20 Ago 1988)',
+    nation: 'Iraq (IRQ) & Iran (IRN) · Osservatori ONU UNIIMOG',
+    builder: 'Missione ONU UNIIMOG (Risoluzione 598 CdS)',
+    description: 'Dopo le vittoriose offensive irachene di primavera (al-Faw 17–18 apr, Shalamcheh mag, Majnoon 25 giu), dal 20 agosto 1988 i caschi blu UNIIMOG presidiano la linea di cessate il fuoco lungo lo Shatt al-Arab e i monti Zagros (IQBA al 100% Iraq).',
+    type: 'heavy',
+    color: '#10b981',
+    coordinates: [
+      [48.55, 29.88], // Foce dello Shatt al-Arab / Al-Faw (IRQ)
+      [48.18, 30.43], // Khorramshahr / Shalamcheh
+      [47.70, 31.10], // Isole Majnoon / Paludi Hawizeh
+      [46.05, 34.40], // Settore Mehran / Qasr-e Shirin
+      [45.80, 35.40], // Settore Kurdistan / Penjwin
+    ],
+    keyForts: [
+      { name: 'Al-Faw & Shalamcheh (IQBA 100% IRQ · UNIIMOG Ago 1988)', coords: [48.46, 29.97], desc: 'Penisola riconquistata dall\'Iraq il 17–18 aprile 1988 e posta sotto cessate il fuoco ONU dal 20 agosto.' },
+    ],
+    activeSteps: [65],
+  },
+  {
+    id: 'afghanistan_soviet_phase1_withdrawal_corridor_1988',
+    name: 'Corridoi Residui 40ª Armata URSS — Salang, Kabul, Herat & Mazar (Post-Fase 1 Ago–Dic 1988)',
+    nation: 'URSS (40ª Armata · 50% Ritirata) & Rep. Afghanistan (AFG) vs. Mujaheddin',
+    builder: '40ª Armata Sovietica (Gen. Boris Gromov)',
+    description: 'Entro il 15 agosto 1988 l\'URSS completa la prima metà del ritiro previsto dagli Accordi di Ginevra evacuando Jalalabad, Kandahar, Gardez/Khost, Kunduz e Ghazni; fino al 15 febbraio 1989 conserva solo i corridoi di Kabul–Salang–Termez e Herat–Shindand–Kushka.',
+    type: 'medium',
+    color: '#dc2626',
+    coordinates: [
+      [69.18, 34.53], // Kabul
+      [69.04, 35.31], // Tunnel del Salang (Parwan/Baghlan)
+      [67.11, 36.71], // Mazar-i-Sharif / Hairatan (verso Termez)
+      [62.20, 34.34], // Herat (verso Kushka)
+    ],
+    keyForts: [
+      { name: 'Passo del Salang & Kabul (Presidio Residuo SOV Dic 1988)', coords: [69.04, 35.31], desc: 'Asse vitale sovietico ancora presidiato al 31 dicembre 1988 fino al completamento del ritiro il 15 febbraio 1989.' },
+    ],
+    activeSteps: [65],
+  },
+  {
+    id: 'nagorno_karabakh_mvd_emergency_zone_1988',
+    name: 'Zona d\'Emergenza MVD — Nagorno-Karabakh, Sumgait & Sisma Spitak (1988)',
+    nation: 'URSS (Truppe Interne MVD · NKAO · RSS Armena / RSS Azera)',
+    builder: 'Ministero dell\'Interno URSS (MVD) & Comitato Volsky',
+    description: 'Dalla risoluzione del Soviet NKAO (20 feb 1988) e dai pogrom di Sumgait/Kirovabad, l\'area fra Stepanakert, Lachin, Yerevan e Baku è presidiata da truppe interne sovietiche (MVD) mentre il nord dell\'Armenia è devastato dal terremoto di Spitak del 7 dicembre.',
+    type: 'field',
+    color: '#ef4444',
+    coordinates: [
+      [44.27, 40.84], // Spitak / Leninakan (Sisma 7 Dic 1988)
+      [44.51, 40.18], // Yerevan
+      [46.55, 39.64], // Corridoio di Lachin
+      [46.76, 39.82], // Stepanakert (NKAO)
+      [49.67, 40.59], // Sumgait / Baku
+    ],
+    keyForts: [
+      { name: 'Stepanakert (NKAO · Stato d\'Emergenza MVD 1988)', coords: [46.76, 39.82], desc: 'Capoluogo dell\'Oblast\' Autonomo del Nagorno-Karabakh al centro della crisi costituzionale armeno-azera.' },
+      { name: 'Spitak & Leninakan (Sisma 7 Dic 1988)', coords: [44.27, 40.84], desc: 'Epicentro del terremoto armeno del 7 dicembre 1988 con soccorsi internazionali.' },
+    ],
+    activeSteps: [65],
+  },
+  {
+    id: 'angola_post_sadf_withdrawal_jamba_front_1988',
+    name: 'Ritiro SADF dall\'Angola (Ago 1988) & Linea FAPLA–Cuba vs UNITA',
+    nation: 'Angola (FAPLA + Cuba) vs. UNITA (Jamba · Post-Ritiro SADF)',
+    builder: 'FAPLA / FAR Cubana & UNITA (Accordi di New York 22 Dic 1988)',
+    description: 'Dopo l\'avanzata cubano-angolana sul fiume Cunene (Calueque 27 giu) e il ritiro completo della SADF sudafricana dall\'Angola ad agosto 1988 (AOCCU/AOCNN), i combattimenti proseguono tra FAPLA e UNITA (arroccata a Jamba nel Cuando Cubango) mentre New York fissa la pace regionale il 22 dicembre.',
+    type: 'field',
+    color: '#38bdf8',
+    coordinates: [
+      [19.17, -15.16], // Cuito Cuanavale (FAPLA / Cuba)
+      [15.73, -17.07], // Ngiva / Calueque (evacuata SADF Ago 1988)
+      [20.36, -15.76], // Mavinga (UNITA)
+      [22.63, -17.46], // Jamba (Quartier generale UNITA)
+    ],
+    keyForts: [
+      { name: 'Calueque / Cunene (Evacuata dalla SADF Ago 1988)', coords: [14.55, -17.28], desc: 'Complesso strategico al confine namibiano lasciato dalle truppe sudafricane prima degli Accordi di New York.' },
+    ],
+    activeSteps: [65],
+  },
+  {
+    id: 'eritrea_afabet_tigray_1988',
+    name: 'Fronte di Afabet (EPLF Mar 1988) & Offensiva TPLF nel Tigray',
+    nation: 'EPLF (Eritrea) & TPLF (Tigray) vs. PDRE Etiopia (Mengistu)',
+    builder: 'Forze EPLF & TPLF dopo la Distruzione del Comando Nadew',
+    description: 'Dopo lo storico trionfo dell\'EPLF ad Afabet (17–20 marzo 1988), i ribelli eritrei minacciano Keren e Massaua mentre nel Tigray il TPLF espugna Axum, Adwa, Adigrat e Shire (Mekelle resta enclave etiopica PDRE fino al febbraio 1989).',
+    type: 'heavy',
+    color: '#f59e0b',
+    coordinates: [
+      [38.47, 16.66], // Nakfa (roccaforte EPLF)
+      [38.77, 16.20], // Afabet (vittoria 17–20 Mar 1988)
+      [38.45, 15.78], // Keren (sotto pressione EPLF)
+      [38.72, 14.13], // Axum / Shire (avanzata TPLF Tigray)
+    ],
+    keyForts: [
+      { name: 'Afabet (Vittoria EPLF 17–20 Mar 1988)', coords: [38.77, 16.20], desc: 'Sede del Comando Nadew annientato dall\'EPLF nella più grande vittoria campale della guerra eritrea.' },
+    ],
+    activeSteps: [65],
+  },
+  {
+    id: 'spratly_johnson_south_reef_prc_outposts_1988',
+    name: 'Arco Marittimo Isole Spratly — Avamposti RPC Post-Johnson South Reef (14 Mar 1988)',
+    nation: 'Repubblica Popolare Cinese (PRC / PLAN) vs. Vietnam (VIE · Cam Ranh)',
+    builder: 'Marina dell\'Esercito Popolare di Liberazione (RPC)',
+    description: 'Dopo lo scontro navale cino-vietnamita del 14 marzo 1988 presso Johnson South Reef (Gạc Ma), Pechino fortifica sei atolli nell\'arcipelago conteso delle Isole Spratly lungo le rotte del Mar Cinese Meridionale.',
+    type: 'medium',
+    color: '#ef4444',
+    coordinates: [
+      [112.89, 9.55],  // Fiery Cross Reef (Yongshu Jiao · osservatorio RPC)
+      [114.29, 9.72],  // Johnson South Reef (Gạc Ma · 14 Mar 1988)
+      [114.48, 9.89],  // Hughes / Chigua Reef
+      [114.52, 10.92], // Subi Reef (Zhubi Jiao)
+    ],
+    keyForts: [
+      { name: 'Johnson South Reef / Gạc Ma (14 Mar 1988)', coords: [114.29, 9.72], desc: 'Teatro dello scontro navale del 14 marzo 1988 tra fregate cinesi e unità vietnamite.' },
+    ],
+    activeSteps: [65],
   },
 ];
 

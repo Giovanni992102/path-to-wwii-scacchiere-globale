@@ -4835,6 +4835,26 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
     const isLaos = meta?.cntrCode === 'LA' || rawId.startsWith('LA') || cleanId.startsWith('LA');
 
     if (isCambodia) {
+      if (s >= 65) {
+        const upCam = cleanId.toUpperCase();
+        const upRawCam = rawId.toUpperCase();
+        const locName = getIndochinaLocalName(meta, 'Cambodge');
+        const isClearedBorder = upCam === 'KH24' || upRawCam === 'KH24' || upCam === 'KH22' || upRawCam === 'KH22';
+        const isPhnomPenh = upCam === 'KH12' || upRawCam === 'KH12';
+        return makeResult(
+          'CAM',
+          isPhnomPenh
+            ? 'Phnom Penh — Repubblica Popolare di Kampuchea (Ritiro Parziale Vietnamita 50.000 · Incontri di Bogor Lug 1988 · CAM_1979)'
+            : isClearedBorder
+            ? `${locName} — Confine Thai-Cambogiano (Ritiro Comando Vietnamita · Pressione Guerriglia CGDK · RPK 1988)`
+            : `${locName} — Repubblica Popolare di Kampuchea (Riduzione Truppe Vietnamite · PM Hun Sen · CAM_1979)`,
+          isClearedBorder
+            ? `Maggio–Dicembre 1988 (${meta ? meta.name : upCam} — RPK / Confine Thailandese): tra maggio e giugno 1988 il Vietnam ritira il comando militare congiunto e avvia l'evacuazione parziale di circa 50.000 soldati dalla Cambogia (colloqui informali JIM I a Bogor nel luglio 1988 tra Hun Sen, Sihanouk, KPNLF e Khmer Rossi); al 31 dicembre 1988 restano tuttavia ancora circa 50.000 truppe vietnamite (il ritiro completo avverrà solo nel settembre 1989).`
+            : `31 Dicembre 1988 (${meta ? meta.name : upCam} — Repubblica Popolare di Kampuchea): a seguito dei colloqui tra Hun Sen e Norodom Sihanouk (Fère-en-Tardenois, Bogor JIM I lug 1988) e del ritiro parziale vietnamita di 50.000 militari da maggio 1988, la RPK (Heng Samrin · PM Hun Sen · CAM_1979) mantiene il controllo amministrativo con presenza residua dell'Esercito Popolare del Vietnam fino al 1989.`,
+          'Comintern',
+          `Repubblica Popolare di Kampuchea (Heng Samrin · PM Hun Sen · Ritiro Parziale VIE 1988 · CAM_1979)`
+        );
+      }
       if (s >= 62) {
         const upCam = cleanId.toUpperCase();
         const upRawCam = rawId.toUpperCase();
@@ -5819,6 +5839,27 @@ export function resolveFrenchIndochinaProvince(ft: any, s: number): ResolvedTerr
           'VN14', 'VN18', 'VN20', 'VN21', 'VN22', 'VN23', 'VN24', 'VN53', 'VN54', 'VN56',
           'VN61', 'VN63', 'VN66', 'VN67', 'VN68', 'VN69', 'VN70',
         ]);
+        if (s >= 65) {
+          const isHanoi = upRaw === 'VNHN' || upClean === 'VNHN' || upRaw === 'VN17' || upClean === 'VN17';
+          const isSaigon = upRaw === 'VNSG' || upClean === 'VNSG';
+          const isSpratlyCoast = upRaw === 'VN34' || upClean === 'VN34' || upRaw === 'VN56' || upClean === 'VN56';
+          const locName = getIndochinaLocalName(meta, rawId);
+          return makeResult(
+            'VIE',
+            isHanoi
+              ? 'Hà Nội — Repubblica Socialista del Vietnam (Scontro Navale Spratly 14 Mar · Ritiro Parziale da Cambogia 1988 · VIE_1955)'
+              : isSaigon
+              ? 'Città di Ho Chi Minh (Thành phố Hồ Chí Minh) — Repubblica Socialista del Vietnam (Riforme Đổi Mới · 1988)'
+              : isSpratlyCoast
+              ? `${locName} — Base Navale di Cam Ranh & Fronte Isole Spratly (Scontro Johnson South Reef 14 Mar 1988 · VIE_1955)`
+              : `${locName} — Repubblica Socialista del Vietnam (Riforme Đổi Mới · Ritiro Parziale RPK 1988 · VIE_1955)`,
+            isSpratlyCoast
+              ? `14 Marzo – 31 Dicembre 1988 (${locName} — Fronte Marittimo delle Isole Spratly): il 14 marzo 1988 la Marina vietnamita e la Marina cinese dell'EPL si scontrano alla barriera di Johnson South Reef (Gạc Ma, 64 marinai vietnamiti caduti), con la perdita di diversi scogli dell'arcipelago delle Spratly a favore di Pechino mentre prosegue la concessione sovietica a Cam Ranh.`
+              : `14 Marzo – 31 Dicembre 1988 (${locName} — Repubblica Socialista del Vietnam): sotto la guida di Nguyễn Văn Linh (Đổi Mới · crisi alimentare risolta gradualmente; PM Đỗ Mười dal 22 giugno 1988), Hanoi subisce lo scontro navale cino-vietnamita di Johnson South Reef nelle Spratly (14 marzo 1988) e ritira 50.000 truppe e il quartier generale dalla Cambogia tra maggio e dicembre 1988 (evacuazione completa prevista solo nel settembre 1989).`,
+            'Comintern',
+            `Cộng hòa Xã hội chủ nghĩa Việt Nam (Segr. Gen. Nguyễn Văn Linh · PM Đỗ Mười Giu 1988 · VIE_1955)`
+          );
+        }
         if (s >= 63) {
           const isHanoi = upRaw === 'VNHN' || upClean === 'VNHN' || upRaw === 'VN17' || upClean === 'VN17';
           const isSaigon = upRaw === 'VNSG' || upClean === 'VNSG';

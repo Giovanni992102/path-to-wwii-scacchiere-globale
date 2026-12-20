@@ -102,6 +102,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   62: '1985-12-31', // DIC 1985: Zero nuovi Stati sovrani nel 1985; Uscita Groenlandia dalla CEE (1° feb `GL_GREENLAND` resta PTOM `DEN`, adotta Erfalasorput `GL_1985` 21 giu); CEE ancora a 10 (Spagna & Portogallo firmano adesione 12 giu effettiva 1° gen 1986; Schengen firmato 14 giu `BEL`/`FRA`/`LUX`/`HOL`/`BRD`); URSS ascesa Michail Gorbačëv (11 mar · morto Černenko 10 mar · Vertice Ginevra 19-21 nov); Albania Ramiz Alia (11 apr); Italia Cossiga (3 lug) & Sigonella (10-11 ott); Accordo Anglo-Irlandese (15 nov); Bandiere 1985 (`OMN_1985` 1° gen bande uguali, `UK_GG_1985` 15 feb croce d'oro Guernsey, `PHL_1985` 25 feb azzurro chiaro EO 1010 Marcos, `GL_1985` 21 giu, `VCT_1985` 21 ott tre diamanti); Libano ritiro IDF da Sidone/Tiro/Nabatiye alla Fascia di Sicurezza (`LBJA`/`LBNA` tornano `LEB`, Guerra dei Campi `LBBA`); Iran-Iraq Op. Badr & Guerra delle Città (al-Faw ancora `IRQ`, Majnoon `IRN`); Cambogia offensiva secca PRK/Vietnam (`KH24`/`KH22` -> `CAM`, CGDK mantiene ONU); Sudan golpe Swar al-Dahab (6 apr `SUD`); Uganda golpe Tito Okello (27 lug `UGA`) vs NRA (ovest/SO, Kampala ancora Okello); Nigeria golpe Babangida (27 ago `NGA`); Liberia fallito golpe Quiwonkpa (12 nov `LBR`); Guerra di Natale Agacher (`MLI`/`HVO` 25-30 dic); Sahara Berm 4/5 (`MAR` vs `RASD`); Eritrea Barentu ripresa `ETH` vs Nakfa `ERI_EPLF`; Angola fiume Lomba (`AOCCU`); Uruguay (Sanguinetti 1° mar) & Brasile (Sarney mar-apr) democrazie; Colombia Palazzo Giustizia & Armero; NZ ANZUS & Rainbow Warrior; Uluru (`AST`); Anti-1986 guardrails (NO Spagna/Portogallo in CEE, NO separazione Aruba, NO caduta Kampala 26 gen, NO guerra Aden, NO caduta Duvalier/Marcos, NO perdita al-Faw, NO Černobyl'/COFA)
   63: '1986-12-31', // DIC 1986: COFA Pacifico USA (Isole Marshall `MHL_1986` 21 ott Majuro, Micronesia `FSM_1986` 3 nov Kolonia, Covenant Marianne `US_MNP_1986` 3-4 nov -> solo Palau nel TTPI; scioglimento ONU solo 1990); Terzo Allargamento CEE (`SPA` & `POR` 1° gen -> 12 Membri, Atto Unico Europeo 17/28 feb); Aruba Status Aparte (`ABW_1986` 1° gen); Australia Act (3 mar); Spagna referendum NATO (12 mar); Haiti caduta Duvalier -> Namphy & `HAI_1986` (7/25 feb); Filippine People Power / EDSA -> Corazon Aquino & `PHL_1986` blu navy (25 feb / 16 set); URSS disastro Černobyl' (`UKR_82`/`BLR_100` 26 apr), Vertice Reykjavík (11-12 ott) & Jeltoqsan Alma-Ata (`KAZ` 16-19 dic); Iran-Iraq al-Faw (`IQBA` Val-Fajr 8 feb) & riconquista Mehran (`IRN_ILM_WEST` giu-lug); Raid USA Libia El Dorado Canyon (14-15 apr); Ciad Op. Épervier (14 feb) & rivolta Tibesti (`TD_TI` `TCD`, mentre `TD_BO`/`TD_EE`/`TD_EO` restano `TCD_FROLINAT`+`LBY` pre-Toyota War 1987); Sentenza CIG Agacher (`MLI`/`HVO` 22 dic); Uganda NRA Kampala -> Museveni (26-29 gen) & guerriglia nord Acholi; Yemen Sud guerra Aden -> al-Attas (13-24 gen); Afghanistan Najibullah (4 mag), Zhawar & missili Stinger; Vietnam Đổi Mới (`VIE` dic); Mozambico morte Machel -> Chissano (ott-nov); Sudafrica emergenza nazionale (12 giu); Lesotho golpe Lekhanya (20 gen, ancora `LSO_1966` pre-1987); Taba arbitrato 11 set ancora `ISR`; Anti-1987 guardrails (NO `LSO_1987`, NO Guerra Toyota Fada/Faya-Largeau, NO 6° Berm Sahara, NO Intifada, NO golpe Figi/Tunisia/Burkina, NO Trattato INF)
   64: '1987-12-31', // DIC 1987: Nessun nuovo Stato sovrano; PDRE Etiopia (`ETH_1987` 12 set, Mengistu); Repubblica delle Figi (6-7 ott, fuori dal Commonwealth 15 ott, mantiene `FJI_1970`); Repubblica dell'Afghanistan (`AFG_1987` 30 nov, Najibullah) & Op. Magistral Khost (~100k+ URSS ancora presenti); Lesotho bandiera diagonale (`LSO_1987` 20 gen); Golpe Burkina Faso (Compaoré 15 ott, mantiene `BFA_1984`) & Tunisia (Ben Ali 7 nov); Atto Unico Europeo (1° lug · CEE 12); Trattato INF firmato Washington (8 dic · in vigore 1° giu 1988); Taiwan fine legge marziale (15 lug); Corea Sud Roh Tae-woo eletto 16 dic ma Chun Doo-hwan ancora Pres.; Ciad Guerra delle Toyota (Fada/Ouadi Doum/Faya-Largeau liberati -> `TCD`, sola Aouzou a `LBY`, cessate il fuoco 11 set); Sahara 6° Berm Guerguerat (`MAR` vs `RASD`); Prima Intifada (`PAL_GAZ`/`PAL_SAM`/`PAL_JRS` 8-9 dic `ISR`); Iran-Iraq Karbala-5, Sardasht & Earnest Will (al-Faw/Majnoon ancora `IRN` su `IQBA`); IPKF India in Sri Lanka (`CEY`+`IND` Jaffna Op. Pawan); Angola Cuito Cuanavale (`AOCCU`); India 3 nuovi Stati (`Mizoram`, `Arunachal Pradesh`, `Goa` vs `Daman & Diu`); Anti-1988 guardrails (NO ritiro URSS AFG mag 1988, NO cessate fuoco Iran-Iraq ago 1988 / Halabja mar 1988 / perdita al-Faw apr 1988, NO Nagorno-Karabakh feb 1988, NO Afabet mar 1988, NO Roh Tae-woo insediato feb 1988, NO 8888 Birmania, NO Stato Palestina Algeri nov 1988, NO morte Zia-ul-Haq ago 1988)
+  65: '1988-12-31', // DIC 1988: Nessun nuovo Stato sovrano all'ONU; Stato di Palestina proclamato ad Algeri (`PSE_1988` 15 nov · disimpegno Giordania 31 lug · occupazione effettiva `ISR` con co-bandiera `PSE_1988`); RSS Lituana ripristina il tricolore (`LTU_SSR_1988` 18 nov); Dominica aggiornamento araldico (`DMA_1988` 3 nov); Fine Guerra Iran-Iraq (UNIIMOG 20 ago · al-Faw/Majnoon 100% `IRQ` con `IRQ_1963` senza Allahu Akbar · Halabja 16 mar); Trattato INF in vigore (1° giu) & Discorso ONU Gorbačëv (-500k truppe 7 dic); Accordi di Ginevra & Ritiro URSS Fase 1 Afghanistan (50% evacuato); Crisi Nagorno-Karabakh & Terremoto di Spitak (7 dic); Sovranità Estonia (16 nov); Accordi di New York (22 dic) & Ritiro SADF da Angola; Battaglia di Afabet (17-20 mar) & Tigray; Scontro Spratly (14 mar); Birmania 8888 / SLORC (ancora `Unione della Birmania`, bandiera `BUR_1974`); Pakistan morte Zia-ul-Haq & Benazir Bhutto PM (2 dic); Corea del Sud Roh Tae-woo Sesta Rep.; Cile plebiscito No (Pinochet ancora Pres.); Ungheria Grósz; Libano Aoun/Hoss; Lockerbie Pan Am 103 (21 dic); Arbitrato Taba (ancora `ISR` fino 15 mar 1989); Anti-1989 guardrails (NO completamento ritiro AFG feb 1989, NO insediamento G.H.W. Bush pre-20 gen 1989, NO restituzione Taba mar 1989, NO Myanmar giu 1989, NO morte Hirohito gen 1989 o Khomeini giu 1989, NO abrogazione Kosovo/Vojvodina mar 1989, NO Allahu Akbar `IRQ` 1991)
 };
 
 /**
@@ -5317,16 +5318,31 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     entity_id: 'LTU_SSR_1953',
     match_codes: ['LTU_SSR_1953'],
     common_name: 'RSS Lituana (1953–1988)',
-    historical_name: 'Repubblica Socialista Sovietica Lituana (URSS — 15 Lug 1953 – 1988)',
+    historical_name: 'Repubblica Socialista Sovietica Lituana (URSS — 15 Lug 1953 – 17 Nov 1988)',
     valid_from: '1953-07-15',
-    valid_to: '1988-11-18',
+    valid_to: '1988-11-17',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_the_Lithuanian_Soviet_Socialist_Republic.svg',
     wikidata_item_id: 'Q173761',
     license: 'Public Domain',
-    historical_rationale: "Bandiera della RSS Lituana con fasce bianca e verde inferiori adottata il 15 luglio 1953.",
+    historical_rationale: "Bandiera della RSS Lituana con fasce bianca e verde inferiori adottata il 15 luglio 1953 e sostituita il 18 novembre 1988 dal ripristino del tricolore storico.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/su-lt.html',
+  },
+  {
+    entity_id: 'LTU_SSR_1988',
+    match_codes: ['LTU_SSR_1988'],
+    common_name: 'RSS Lituana — Tricolore Ripristinato (1988–2004)',
+    historical_name: 'Repubblica Socialista Sovietica Lituana / Lituania — Tricolore Giallo-Verde-Rosso (18 Novembre 1988 – 31 Agosto 2004)',
+    valid_from: '1988-11-18',
+    valid_to: '2004-08-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Lithuania_(1988–2004).svg',
+    wikidata_item_id: 'Q173761',
+    license: 'Public Domain',
+    historical_rationale: "Emendamento costituzionale del Soviet Supremo della RSS Lituana del 18 novembre 1988 che ripristina ufficialmente il tricolore nazionale giallo-verde-rosso in proporzioni 1:2 (sostituito dall'emendamento di formato 3:5 nel 2004).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/lt.html',
   },
   // URSS — ZSFSR (fino al 5 Dic 1936), Caucaso (Armenia, Azerbaigian), Asia Centrale (Uzbekistan, Turkmenistan, Tagikistan, Kirghizistan) & Kazakistan 1937–1940
   {
@@ -8685,6 +8701,37 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     historical_rationale: "Il 30 novembre 1987 la Loya Jirga approva la Costituzione di riconciliazione nazionale rinominando il Paese Repubblica dell'Afghanistan (Pres. Mohammad Najibullah) e rimuovendo la stella rossa e il libro aperto dallo stemma nel cantone del tricolore nero-rosso-verde (1:2).",
     fotw_url: 'https://www.crwflags.com/fotw/flags/af_1987.html',
   },
+  // ── 1988: STATO DI PALESTINA (PSE_1988) & COMMONWEALTH DI DOMINICA (DMA_1988) ──
+  {
+    entity_id: 'PSE_1988',
+    match_codes: ['PSE_1988', 'PSE', 'PALESTINE', 'STATE_OF_PALESTINE'],
+    common_name: 'Stato di Palestina (Proclamazione di Algeri · 1988+)',
+    historical_name: 'State of Palestine — Tricolore Panarabo con Triangolo Rosso (15 Novembre 1988+)',
+    valid_from: '1988-11-15',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Palestine.svg',
+    wikidata_item_id: 'Q193346',
+    license: 'Public Domain',
+    historical_rationale: "Proclamazione simbolica dello Stato di Palestina da parte del 19° Consiglio Nazionale Palestinese ad Algeri (15 novembre 1988, Yasser Arafat), riconosciuto da oltre 70 Paesi a fine 1988 mentre Cisgiordania, Gaza e Gerusalemme Est restano sotto occupazione militare israeliana.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ps.html',
+  },
+  {
+    entity_id: 'DMA_1988',
+    match_codes: ['DMA', 'DM', 'DOMINICA', 'COMMONWEALTH_OF_DOMINICA', 'DMA_1988'],
+    common_name: 'Commonwealth di Dominica (1988–1990)',
+    historical_name: 'Commonwealth of Dominica — Aggiornamento Araldico Sisserou & Stelle (3 Novembre 1988 – 2 Novembre 1990)',
+    valid_from: '1988-11-03',
+    valid_to: '1990-11-02',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Dominica_(1988–1990).svg',
+    wikidata_item_id: 'Q102967',
+    license: 'Public Domain',
+    historical_rationale: "Revisione araldica del novembre 1988 della bandiera nazionale della Dominica (parrocchetto Sisserou e dieci stelle verdi bordate d'oro sul disco rosso sopra croce giallo-nero-bianca in campo verde, prima della standardizzazione del 1990).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/dm.html',
+  },
 ];
 
 /**
@@ -10775,6 +10822,20 @@ export function validateFlagAgainstAnachronism(
   }
   if (metadata.entity_id === 'AFG_1980' && targetDate >= '1987-11-30') {
     return { isValid: false, reason: 'AFG_1980 red-star coat of arms was replaced by AFG_1987 on Nov 30, 1987' };
+  }
+
+  // Guardrail 59: Transizioni & Continuità 1988 (PSE_1988, LTU_SSR_1988, DMA_1988, BUR_1974 & AFG_1987 invariate)
+  if (metadata.entity_id === 'PSE_1988' && targetDate < '1988-11-15') {
+    return { isValid: false, reason: 'State of Palestine proclamation flag (PSE_1988) dates from Algiers PNC declaration on Nov 15, 1988' };
+  }
+  if (metadata.entity_id === 'LTU_SSR_1988' && targetDate < '1988-11-18') {
+    return { isValid: false, reason: 'Lithuanian SSR restored national tricolor (LTU_SSR_1988) on Nov 18, 1988 (LTU_SSR_1953 applies prior)' };
+  }
+  if (metadata.entity_id === 'LTU_SSR_1953' && targetDate >= '1988-11-18') {
+    return { isValid: false, reason: 'LTU_SSR_1953 Soviet emblem flag was superseded by restored tricolor LTU_SSR_1988 on Nov 18, 1988' };
+  }
+  if (metadata.entity_id === 'DMA_1988' && (targetDate < '1988-11-03' || targetDate >= '1990-11-03')) {
+    return { isValid: false, reason: 'DMA_1988 heraldic revision applies Nov 3, 1988 – Nov 2, 1990' };
   }
 
   return { isValid: true };
