@@ -8557,6 +8557,7 @@ export function resolveGermanyProvince(feature: any, step: number): ResolvedTerr
     const isStep50 = step >= 50;
     const isStep59 = step >= 59;
     const isStep66 = step >= 66;
+    const isStep67 = step >= 67;
 
     // 1. Königsberg & Gumbinnen / Kaliningrad (annessa all'URSS — RSFSR)
     if (cleanId === 'DE_HIST_KONIGSBERG' || cleanId === 'DE_HIST_GUMBINNEN' || nrm.includes('konigsberg') || nrm.includes('kaliningrad') || nrm.includes('gumbinnen')) {
@@ -8647,6 +8648,15 @@ export function resolveGermanyProvince(feature: any, step: number): ResolvedTerr
     }
 
     if (cleanId === 'DE300_EAST' || nrm.includes('hauptstadt der ddr') || nrm.includes('ost-berlin') || nrm.includes('berlino est')) {
+      if (isStep67) {
+        return makeResult(
+          'BRD',
+          'Berlin (Ost-Berlin Riunificata — Capitale della Germania Unita · 3 Ott 1990 · Sede Provv. Bonn)',
+          '3 Ottobre – 31 Dicembre 1990 (Berlino — Riunificazione Tedesca / Deutsche Einheit): con la cessazione della RDT (3 ott 1990) dopo il Trattato Due più Quattro (12 set), Berlino Est e Berlino Ovest si riunificano in un unico Land della Repubblica Federale di Germania (BRD · Cancelliere Helmut Kohl; capitale formale Berlino, sede provvisoria del governo Bonn).',
+          'Alleati',
+          'Bundesrepublik Deutschland — Land Berlin (Riunificazione 3 Ott 1990 · BRD)'
+        );
+      }
       return makeResult(
         isStep24 ? 'DDR' : 'SOV',
         isStep66
@@ -8725,6 +8735,15 @@ export function resolveGermanyProvince(feature: any, step: number): ResolvedTerr
     }
 
     if (cleanId === 'DE300' || nrm.includes('berlin')) {
+      if (isStep67) {
+        return makeResult(
+          'BRD',
+          'Berlin (Riunificata — Capitale della Repubblica Federale di Germania · 3 Ott 1990)',
+          '3 Ottobre – 31 Dicembre 1990 (Berlino Unita — BRD): con la riunificazione tedesca del 3 ottobre 1990 Berlino torna capitale formale della Germania unita (sede provvisoria del Bundestag e del governo a Bonn fino alla decisione del 1991).',
+          'Alleati',
+          'Bundesrepublik Deutschland — Hauptstadt Berlin (Deutsche Einheit 3 Ott 1990 · BRD)'
+        );
+      }
       return makeResult(
         isStep24 ? 'DDR' : 'SOV',
         isStep50
@@ -9173,6 +9192,18 @@ export function resolveGermanyProvince(feature: any, step: number): ResolvedTerr
       cleanId.startsWith('DEE') ||
       cleanId.startsWith('DEG')
     ) {
+      if (isStep67) {
+        const isLeipzig = cleanId === 'DED51' || nrm.includes('leipzig') || nrm.includes('lipsia');
+        return makeResult(
+          'BRD',
+          isLeipzig
+            ? `Lipsia / Leipzig (${landInfo.land} — Germania Riunificata · 3 Ott 1990 · BRD)`
+            : `${label} (${landInfo.land} — Nuovo Land della Germania Riunificata · 3 Ott 1990 · BRD)`,
+          `3 Ottobre – 31 Dicembre 1990 (${landInfo.land} — Deutsche Einheit): dopo l'unione monetaria (1° lug), il Trattato di Unificazione (31 ago) e il Trattato Due più Quattro (12 set), alla mezzanotte del 3 ottobre 1990 la RDT cessa di esistere e i 5 nuovi Länder orientali confluiscono nella Repubblica Federale di Germania (BRD · Trattato Oder–Neisse con la Polonia 14 nov; ritiro sovietico WGF scaglionato fino al 1994).`,
+          'Alleati',
+          `Bundesrepublik Deutschland — ${landInfo.land} (Riunificazione 3 Ott 1990 · NATO & CEE)`
+        );
+      }
       if (isStep66) {
         const isLeipzig = cleanId === 'DED51' || nrm.includes('leipzig') || nrm.includes('lipsia');
         return makeResult(

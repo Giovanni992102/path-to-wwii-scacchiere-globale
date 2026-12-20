@@ -4493,6 +4493,14 @@ export function resolveBalkansToponym(
 
     // BULGARIA (BG)
     if (d.country === 'BG') {
+      if (step >= 67) {
+        return {
+          name: `${d.capitalOrChefLieu} (Repubblica di Bulgaria — 15 Nov 1990 · Tricolore BUL_1990 · Želju Želev)`,
+          adminTitle: 'Republika Bălgariya — Pres. Želju Želev · PM Dimităr Popov (Dic 1990 · BUL_1990)',
+          note: "15 / 27 Novembre – 31 Dicembre 1990 (Repubblica di Bulgaria): dopo le elezioni libere e la presidenza di Želju Želev (1° ago), il 15 novembre il Parlamento abolisce il titolo di Repubblica Popolare e il 27 novembre rimuove lo stemma NRB adottando il tricolore BUL_1990.",
+          owner: 'BUL',
+        };
+      }
       if (step >= 66) {
         return {
           name: `${d.capitalOrChefLieu} (Repubblica Popolare di Bulgaria — Caduta di Todor Živkov 10 Nov 1989)`,
@@ -4555,6 +4563,25 @@ export function resolveBalkansToponym(
 
     if (d.country === 'RS') {
       const serbCityLabel = d.nuts === 'RS126' && step >= 19 ? 'Zrenjanin' : d.capitalOrChefLieu;
+      if (step >= 67) {
+        const isVojvodina = (d.historicalRegion || '').toLowerCase().includes('vojvodina') || d.nuts.startsWith('RS12');
+        const isKosovo = d.nuts.startsWith('RS23') || (d.historicalRegion || '').toLowerCase().includes('kosovo');
+        return {
+          name:
+            d.nuts === 'RS110'
+              ? 'Beograd / Belgrado (Capitale RSFJ · Costituzione Serba 28 Set 1990 · Federazione Ancora Intatta)'
+              : isVojvodina
+                ? `${serbCityLabel} (Vojvodina — Costituzione Serba 28 Set 1990 · Autonomia Ridotta)`
+                : isKosovo
+                  ? `${serbCityLabel} (Kosovo — Scioglimento Assemblea 5 Lug & Costituzione Clandestina di Kaçanik 7 Set 1990)`
+                  : `${serbCityLabel} (Repubblica di Serbia — Costituzione 28 Set 1990 · RSFJ)`,
+          adminTitle: 'Repubblica Socialista Federativa di Jugoslavia (RSFJ) — Repubblica di Serbia (Cost. 28 Set 1990)',
+          note: isKosovo
+            ? "Luglio–Settembre / 31 Dicembre 1990 (Kosovo / RSFJ): dopo lo scioglimento dell'Assemblea del Kosovo (5 lug), i deputati albanesi proclamano la Costituzione clandestina di Kaçanik (7 set); il 28 settembre la nuova Costituzione serba conferma l'abolizione dell'autonomia sostanziale."
+            : "28 Settembre – 31 Dicembre 1990 (Serbia / RSFJ): Slobodan Milošević fa approvare la nuova Costituzione serba che riduce formalmente i poteri di Kosovo e Vojvodina e vince le prime elezioni multipartitiche serbe (9 dic 1990). La RSFJ resta ancora giuridicamente integra.",
+          owner: 'DFJ',
+        };
+      }
       if (step >= 66) {
         const isVojvodina = (d.historicalRegion || '').toLowerCase().includes('vojvodina') || d.nuts.startsWith('RS12');
         const isKosovo = d.nuts.startsWith('RS23') || (d.historicalRegion || '').toLowerCase().includes('kosovo');
@@ -4646,6 +4673,14 @@ export function resolveBalkansToponym(
     }
 
     if (d.country === 'SI') {
+      if (step >= 67) {
+        return {
+          name: `${d.capitalOrChefLieu} (Repubblica di Slovenia — Plebiscito sull’Indipendenza 23 Dic 1990 · Ancora RSFJ)`,
+          adminTitle: 'Repubblica Socialista Federativa di Jugoslavia (RSFJ) — Repubblica di Slovenia (Plebiscito 23 Dic 1990)',
+          note: "23 Dicembre – 31 Dicembre 1990 (Slovenia / RSFJ): nel plebiscito del 23 dicembre 1990 l'88,5% dei votanti sloveni approva la futura indipendenza; la dichiarazione formale avverrà solo il 25 giugno 1991 (al 31 dic 1990 la Slovenia resta parte della RSFJ).",
+          owner: 'DFJ',
+        };
+      }
       if (step >= 66) {
         return {
           name: `${d.capitalOrChefLieu} (RS di Slovenia — Emendamenti Costituzionali di Diritto di Secessione 27 Set 1989)`,
@@ -4770,6 +4805,28 @@ export function resolveBalkansToponym(
     }
 
     if (d.country === 'HR') {
+      if (step >= 67) {
+        const isKrajina =
+          d.nuts === 'HR027' ||
+          d.nuts === 'HR032' ||
+          d.nuts === 'HR033' ||
+          d.nuts === 'HR034' ||
+          (d.historicalRegion || '').toLowerCase().includes('krajina') ||
+          (d.capitalOrChefLieu || '').toLowerCase().includes('knin') ||
+          (d.capitalOrChefLieu || '').toLowerCase().includes('gospi');
+        return {
+          name: isKrajina
+            ? `${d.capitalOrChefLieu} (Rep. di Croazia · Rivoluzione dei Tronchi 17 Ago & SAO Krajina 21 Dic 1990 · RSFJ)`
+            : `${d.capitalOrChefLieu} (Repubblica di Croazia — Costituzione di Natale 22 Dic 1990 · CRO_1990 · Ancora RSFJ)`,
+          adminTitle: isKrajina
+            ? 'RSFJ — Croazia (Settore Contestato SAO Krajina · Non Riconosciuta · 21 Dic 1990)'
+            : 'RSFJ — Repubblica di Croazia (Costituzione di Natale 22 Dic 1990 · CRO_1990 · Pre-Giu 1991)',
+          note: isKrajina
+            ? "17 Agosto / 21 Dicembre 1990 (SAO Krajina — Croazia / RSFJ): a seguito della Rivoluzione dei Tronchi (17 ago) attorno a Knin, il 21 dicembre la minoranza serba proclama la SAO Krajina (non riconosciuta). La sovranità giuridica resta RSFJ fino al 1991."
+            : "21–22 Dicembre 1990 (Croazia / RSFJ): elezioni multipartitiche vinte dall'HDZ di Franjo Tuđman (mag 1990), nuova bandiera con stemma a corona (21 dic · CRO_1990) e Costituzione di Natale (22 dic). Nessuna indipendenza prima del 25 giugno 1991.",
+          owner: 'DFJ',
+        };
+      }
       if (step >= 40) {
         if (d.nuts === 'HR036') {
           return {
@@ -4880,6 +4937,14 @@ export function resolveBalkansToponym(
 
     // UNGHERIA (HU)
     if (d.country === 'HU') {
+      if (step >= 67) {
+        return {
+          name: `${d.capitalOrChefLieu} (Repubblica d’Ungheria — Gov. József Antall & Stemma Coronato 3 Lug 1990)`,
+          adminTitle: 'Magyar Köztársaság — Pres. Árpád Göncz · PM József Antall (Dic 1990)',
+          note: "3 Luglio – 31 Dicembre 1990 (Repubblica d'Ungheria): dopo le prime elezioni libere di marzo–aprile, József Antall (MDF) forma il governo democratico, Árpád Göncz diviene Presidente e il 3 luglio il Parlamento ripristina ufficialmente lo stemma storico coronato.",
+          owner: 'HUN',
+        };
+      }
       if (step >= 66) {
         return {
           name: `${d.capitalOrChefLieu} (Repubblica d’Ungheria — Confine Aperto 10–11 Set & Proclamazione 23 Ott 1989)`,

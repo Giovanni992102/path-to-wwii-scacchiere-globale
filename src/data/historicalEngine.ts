@@ -1696,6 +1696,123 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         p.CNTR_CODE === 'DM' ||
         p.CNTR_CODE === 'HT' ||
         p.CNTR_CODE === 'MX')) ||
+    (step >= 67 &&
+      (cleanId.startsWith('DE') ||
+        cleanId.startsWith('YE') ||
+        cleanId.startsWith('HB_YEMEN') ||
+        cleanId.startsWith('HB_ADEN') ||
+        cleanId.startsWith('HB_KUWAIT') ||
+        cleanId.startsWith('KW') ||
+        cleanId.startsWith('NA') ||
+        cleanId === 'WALVIS_BAY' ||
+        cleanId === 'HIST_XX_SOUTH_WEST_AFRICA' ||
+        cleanId.startsWith('ZA') ||
+        cleanId.startsWith('ER') ||
+        cleanId === 'HIST_XX_ERITREA_ITALY' ||
+        cleanId === 'HIST_XX_ERITREA_NAKFA_SAHEL' ||
+        cleanId === 'HIST_XX_ERITREA_ASMARA_ENCLAVE' ||
+        cleanId === 'HIST_XX_ERITREA_ASSAB_ENCLAVE' ||
+        cleanId.startsWith('ET') ||
+        cleanId.startsWith('SO') ||
+        cleanId === 'HIST_XX_ITALIAN_SOMALILAND' ||
+        cleanId === 'HIST_XX_BRITISH_SOMALILAND' ||
+        cleanId.startsWith('LR') ||
+        cleanId === 'HIST_XX_LIBERIA' ||
+        cleanId.startsWith('RW') ||
+        cleanId === 'HIST_XX_RWANDA_BELGIUM' ||
+        cleanId.startsWith('TD') ||
+        cleanId.startsWith('BJ') ||
+        cleanId.startsWith('MZ') ||
+        cleanId.startsWith('HR') ||
+        cleanId.startsWith('SI') ||
+        cleanId.startsWith('RS') ||
+        cleanId.startsWith('XK') ||
+        cleanId.startsWith('BA') ||
+        cleanId.startsWith('ME') ||
+        cleanId.startsWith('MK') ||
+        cleanId.startsWith('BG') ||
+        cleanId.startsWith('CZ') ||
+        cleanId.startsWith('SK') ||
+        cleanId.startsWith('HU') ||
+        cleanId.startsWith('PL') ||
+        cleanId.startsWith('RO') ||
+        cleanId.startsWith('EE') ||
+        cleanId.startsWith('LV') ||
+        cleanId.startsWith('LT') ||
+        cleanId.startsWith('MD') ||
+        cleanId.startsWith('GE') ||
+        cleanId.startsWith('AM') ||
+        cleanId.startsWith('AZ') ||
+        cleanId.startsWith('KG') ||
+        cleanId.startsWith('TJ') ||
+        cleanId.startsWith('SOV_') ||
+        cleanId.startsWith('IQ') ||
+        cleanId.startsWith('SA') ||
+        cleanId.startsWith('IRN_') ||
+        cleanId.startsWith('LB') ||
+        cleanId.startsWith('LK_') ||
+        cleanId.startsWith('IN_') ||
+        cleanId.startsWith('PK_') ||
+        cleanId.startsWith('MM_') ||
+        cleanId === 'PGNSB' ||
+        cleanId.startsWith('FM') ||
+        cleanId.startsWith('MH') ||
+        cleanId.startsWith('MP') ||
+        cleanId === 'HIST_XX_DOMINICA' ||
+        p.CNTR_CODE === 'DE' ||
+        p.CNTR_CODE === 'YE' ||
+        p.CNTR_CODE === 'KW' ||
+        p.CNTR_CODE === 'IQ' ||
+        p.CNTR_CODE === 'SA' ||
+        p.CNTR_CODE === 'IR' ||
+        p.CNTR_CODE === 'LB' ||
+        p.CNTR_CODE === 'NA' ||
+        p.CNTR_CODE === 'ZA' ||
+        p.CNTR_CODE === 'ET' ||
+        p.CNTR_CODE === 'ER' ||
+        p.CNTR_CODE === 'SO' ||
+        p.CNTR_CODE === 'LR' ||
+        p.CNTR_CODE === 'RW' ||
+        p.CNTR_CODE === 'TD' ||
+        p.CNTR_CODE === 'LY' ||
+        p.CNTR_CODE === 'BJ' ||
+        p.CNTR_CODE === 'MZ' ||
+        p.CNTR_CODE === 'HR' ||
+        p.CNTR_CODE === 'SI' ||
+        p.CNTR_CODE === 'RS' ||
+        p.CNTR_CODE === 'YU' ||
+        p.CNTR_CODE === 'BG' ||
+        p.CNTR_CODE === 'CZ' ||
+        p.CNTR_CODE === 'SK' ||
+        p.CNTR_CODE === 'HU' ||
+        p.CNTR_CODE === 'PL' ||
+        p.CNTR_CODE === 'RO' ||
+        p.CNTR_CODE === 'EE' ||
+        p.CNTR_CODE === 'LV' ||
+        p.CNTR_CODE === 'LT' ||
+        p.CNTR_CODE === 'MD' ||
+        p.CNTR_CODE === 'GE' ||
+        p.CNTR_CODE === 'AM' ||
+        p.CNTR_CODE === 'AZ' ||
+        p.CNTR_CODE === 'LK' ||
+        p.CNTR_CODE === 'IN' ||
+        p.CNTR_CODE === 'PK' ||
+        p.CNTR_CODE === 'NP' ||
+        p.CNTR_CODE === 'BD' ||
+        p.CNTR_CODE === 'MN' ||
+        p.CNTR_CODE === 'MM' ||
+        p.CNTR_CODE === 'PG' ||
+        p.CNTR_CODE === 'GB' ||
+        p.CNTR_CODE === 'CL' ||
+        p.CNTR_CODE === 'BR' ||
+        p.CNTR_CODE === 'NI' ||
+        p.CNTR_CODE === 'PA' ||
+        p.CNTR_CODE === 'HT' ||
+        p.CNTR_CODE === 'SR' ||
+        p.CNTR_CODE === 'DM' ||
+        p.CNTR_CODE === 'FM' ||
+        p.CNTR_CODE === 'MH' ||
+        p.CNTR_CODE === 'MP')) ||
     (step >= 64 &&
       (cleanId.startsWith('TD_') ||
         cleanId.startsWith('AO') ||

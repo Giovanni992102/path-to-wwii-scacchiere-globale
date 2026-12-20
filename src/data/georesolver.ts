@@ -6669,6 +6669,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
 
   // Africa: Indipendenti, Colonie, AOI
   if (nrm_hb.includes('liberia') || nrm_hb.includes('monrovia')) {
+    if (s >= 67) {
+      return makeResult(
+        'LBR',
+        'Republic of Liberia (Prima Guerra Civile · NPFL ~85–90%, INPFL, ECOMOG & IGNU Amos Sawyer · Dic 1990)',
+        "Dicembre 1990 (Liberia — Prima Guerra Civile): l'NPFL di Charles Taylor controlla l'85–90% del Paese (Gbarnga); il 9 settembre il Presidente Samuel Doe viene catturato e ucciso dall'INPFL di Prince Johnson. La forza di pace regionale ECOMOG difende Monrovia dove si insedia il governo ad interim IGNU guidato da Amos Sawyer.",
+        'Neutrale',
+        'Republic of Liberia — IGNU Amos Sawyer (Monrovia / ECOMOG) vs NPFL Charles Taylor (Dic 1990)'
+      );
+    }
     if (s >= 62) {
       return makeResult(
         'LBR',
@@ -7359,6 +7368,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     return makeResult('UK', top.name, top.note, s >= 4 ? 'Alleati' : 'Neutrale', top.adminTitle || 'British Crown Colony');
   }
   if (nrm_hb.includes('british somaliland') || nrm_hb.includes('somalia britannica')) {
+    if (s >= 67) {
+      return makeResult(
+        'SOM',
+        'Repubblica Democratica Somala — Regioni Settentrionali (Insurrezione SNM · Siad Barre Ancora al Potere · Pre-Mag 1991)',
+        "31 Dicembre 1990 (Somalia Settentrionale): il Movimento Nazionale Somalo (SNM) controlla ampie aree del nord (ex Somaliland Britannico). Al 31 dicembre 1990 la Somalia resta un unico Stato sovrano sotto Mohamed Siad Barre (nessuna proclamazione del Somaliland prima del 18 maggio 1991).",
+        'Neutrale',
+        'Jamhuuriyadda Dimuqraadiga Soomaaliya (Nord SNM · Dic 1990 · Pre-1991)'
+      );
+    }
     if (s >= 54) {
       return makeResult(
         'SOM',
@@ -7452,6 +7470,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     if (isRuandaHB) {
       if (s >= 39) {
         const isRwanda = nrm_hb.includes('rwanda') || nrm_hb.includes('ruanda');
+        if (isRwanda && s >= 67) {
+          return makeResult(
+            'RWA',
+            'Repubblica Ruandese (Invasione RPF 1° Ott 1990 · Paul Kagame · Op. Noroît Francese)',
+            "1° Ottobre – 31 Dicembre 1990 (Ruanda — Guerra Civile): il 1° ottobre 1990 il Fronte Patriottico Ruandese (RPF) invade il nord del Paese dall'Uganda (dopo la morte di Fred Rwigyema subentra Paul Kagame); la Francia schiera truppe a protezione di Kigali (Op. Noroît) mentre Juvénal Habyarimana resta Presidente.",
+            'Neutrale',
+            'République Rwandaise — Pres. Juvénal Habyarimana (Invasione RPF 1° Ott 1990 · Op. Noroît)'
+          );
+        }
         if (isRwanda && s >= 50) {
           return makeResult(
             'RWA',
@@ -8294,6 +8321,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
 
   // Medio Oriente
   if (cleanId === 'HB_YEMEN' || (nrm_hb.includes('yemen') && !nrm_hb.includes('aden') && !nrm_hb.includes('uk'))) {
+    if (s >= 67) {
+      return makeResult(
+        'YEM',
+        "Repubblica dello Yemen — Riunificazione (22 Maggio 1990 · Capitale Sana'a / Aden · YEM_1990)",
+        "22 Maggio – 31 Dicembre 1990 (Repubblica dello Yemen): la Repubblica Araba dello Yemen (YAR) e la Repubblica Democratica Popolare dello Yemen (YMD) si fondono in un unico Stato sovrano con capitale politica Sana'a ed economica/invernale Aden (Pres. Ali Abdullah Saleh, VP Ali Salim al-Beidh, PM Haidar Abu Bakr al-Attas; bandiera tricolore YEM_1990).",
+        'Neutrale',
+        "Al-Jumhūriyya al-Yamaniyya — Pres. Ali Abdullah Saleh · VP Ali Salim al-Beidh (22 Mag 1990)"
+      );
+    }
     if (s >= 55) {
       return makeResult(
         'YAR',
@@ -8376,6 +8412,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     );
   }
   if (cleanId === 'HB_ADEN' || nrm_hb.includes('aden') || nrm_hb.includes('yemen (uk)')) {
+    if (s >= 67) {
+      return makeResult(
+        'YEM',
+        'Aden — Repubblica dello Yemen (Capitale Economica · Riunificazione 22 Maggio 1990 · YEM_1990)',
+        "22 Maggio – 31 Dicembre 1990 (Repubblica dello Yemen — Aden): lo Yemen del Sud (YMD) si riunifica con lo Yemen del Nord (YAR) formando la Repubblica dello Yemen (capitale politica Sana'a, capitale economica/invernale Aden; Pres. Ali Abdullah Saleh, VP Ali Salim al-Beidh, PM Haidar Abu Bakr al-Attas; bandiera YEM_1990).",
+        'Neutrale',
+        "Al-Jumhūriyya al-Yamaniyya — Capitale Economica Aden (Riunificazione 22 Mag 1990)"
+      );
+    }
     if (s >= 63) {
       return makeResult(
         'YMD',
@@ -8815,6 +8860,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       );
     }
     if (nrm_hb.includes('kuwait')) {
+      if (s >= 67) {
+        return makeResult(
+          'IRQ',
+          'Kuwait — Occupazione e Annessione Irachena (2–28 Ago 1990 · 19° Governatorato Al-Kuwait · Co-Bandiera KWT)',
+          "2 / 28 Agosto – 31 Dicembre 1990 (Kuwait occupato dall'Iraq): il 2 agosto 1990 le truppe irachene di Saddam Hussein invadono il Kuwait e il 28 agosto Baghdad lo annette come 19° governatorato (Al-Kuwait, più Rumaila e Bubiyan assegnati a Basra). Le Risoluzioni ONU 661, 662 e 678 dichiarano nulla l'annessione imponendo l'embargo e l'ultimatum del 15 gennaio 1991 (nessuna offensiva Desert Storm prima del 1991; bandiera irachena IRQ_1963 senza Allahu Akbar; co-bandiera KWT).",
+          'Neutrale',
+          "Repubblica d'Iraq — 19° Governatorato Al-Kuwait (Occupazione Illegittima · Ris. ONU 662 · Co-Bandiera KWT)"
+        );
+      }
       if (s >= 38) {
         return makeResult(
           'KWT',
@@ -12282,6 +12336,47 @@ export function resolveLevantMandateProvince(ft: any, s: number): ResolvedTerrit
   if (s >= 35) {
     const rawTitle = props.HISTORICAL_NAME || props.NAME || props.name || (isLeb ? 'Beirut' : 'Damasco');
     if (isLeb) {
+      if (s >= 67) {
+        const isBeirut = pOrig === 'LBBA' || pNid === 'LBBA' || pName.includes('beirut') || pName.includes('beyrouth');
+        const isMountLebanon = pOrig === 'LBJL' || pNid === 'LBJL' || pName.includes('mount') || pName.includes('monte');
+        if (isBeirut) {
+          return makeResult(
+            'LEB',
+            'Beirut Riunificata — Fine Guerra Civile Libanese (Caduta di Michel Aoun 13 Ott 1990 · Elias Hrawi)',
+            "13 Ottobre – 31 Dicembre 1990 (Beirut — Fine della Guerra Civile Libanese): l'offensiva congiunta siriano-libanese del 13 ottobre sconfigge il Gen. Michel Aoun ponendo fine a 15 anni di guerra civile. Entro dicembre le milizie si ritirano dalla Grande Beirut e la Linea Verde viene smantellata sotto il Presidente Elias Hrawi e l'egemonia siriana.",
+            'Neutrale',
+            'Repubblica Libanese — Pres. Elias Hrawi · PM Omar Karami (Beirut Riunificata · Dic 1990)'
+          );
+        }
+        if (isMountLebanon) {
+          return makeResult(
+            'LEB',
+            'Monte Libano / Baabda — Riassorbito dal Governo Hrawi (Post-Aoun 13 Ott 1990)',
+            "13 Ottobre – 31 Dicembre 1990 (Monte Libano — Baabda): dopo la sconfitta e l'esilio di Michel Aoun (13 ott 1990), Baabda e il Monte Libano rientrano sotto l'autorità del governo costituzionale di Elias Hrawi sostenuto dalla Siria.",
+            'Neutrale',
+            'Repubblica Libanese — Pres. Elias Hrawi (Egemonia Siriana · Dic 1990)'
+          );
+        }
+        const isSouthSecurityZone =
+          pOrig === 'LBJA' ||
+          pNid === 'LBJA' ||
+          pOrig === 'LBNA' ||
+          pNid === 'LBNA' ||
+          pName.includes('meridionale') ||
+          pName.includes('liban-sud') ||
+          pName.includes('sidone') ||
+          pName.includes('tiro') ||
+          pName.includes('nabatieh');
+        if (isSouthSecurityZone) {
+          return makeResult(
+            'LEB',
+            `${rawTitle} — Fascia di Sicurezza Sud IDF / SLA & Jezzine (Ancora Attiva · Dic 1990)`,
+            `31 Dicembre 1990 (${rawTitle} — Libano Meridionale): chiusa la guerra civile nel resto del Paese, Israele e l'Esercito del Libano del Sud (SLA) conservano la Fascia di Sicurezza di frontiera e Jezzine.`,
+            'Neutrale',
+            'Repubblica Libanese — Fascia di Sicurezza IDF/SLA & UNIFIL (Dic 1990)'
+          );
+        }
+      }
       if (s >= 66) {
         const isBeirut = pOrig === 'LBBA' || pNid === 'LBBA' || pName.includes('beirut') || pName.includes('beyrouth');
         const isMountLebanon = pOrig === 'LBJL' || pNid === 'LBJL' || pName.includes('mount') || pName.includes('monte');
@@ -16165,6 +16260,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
 
     // Caso 1: Porto e Insediamento di Aden (YEAD) - Porto del Raj (1936) vs Colonia della Corona (1937-1947)
     if (cleanId === 'YEAD' || yeMeta?.entityKind === 'ADEN_PORT') {
+      if (s >= 67) {
+        return makeResult(
+          'YEM',
+          'Aden — Repubblica dello Yemen (Capitale Economica · Riunificazione 22 Mag 1990 · YEM_1990)',
+          "22 Maggio – 31 Dicembre 1990 (Aden — Repubblica dello Yemen): fusione tra Repubblica Araba dello Yemen (YAR) e Repubblica Democratica Popolare dello Yemen (YMD) con capitale politica Sana'a e capitale economica/invernale Aden (Pres. Ali Abdullah Saleh, VP Ali Salim al-Beidh, PM Haidar Abu Bakr al-Attas; bandiera YEM_1990).",
+          'Neutrale',
+          "Republic of Yemen — Capitale Economica Aden (Riunificazione 22 Mag 1990 · YEM_1990)"
+        );
+      }
       if (s >= 62) {
         return makeResult(
           'YMD',
@@ -16257,6 +16361,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
 
     // Caso 2: Protettorato di Aden (7 Governatorati — WAP / EAP)
     if (yeMeta?.entityKind === 'ADEN_PROTECTORATE') {
+      if (s >= 67) {
+        return makeResult(
+          'YEM',
+          `${yeMeta?.historicalName || p.HISTORICAL_NAME || rawName} — Repubblica dello Yemen (Riunificazione 22 Mag 1990 · YEM_1990)`,
+          `${yeMeta?.name || rawName} · 22 Maggio – 31 Dicembre 1990 (Repubblica dello Yemen): il governatorato meridionale confluisce nello Stato unitario dello Yemen dopo la fusione di YAR e YMD (bandiera tricolore YEM_1990).`,
+          'Neutrale',
+          `Republic of Yemen — ${yeMeta?.name || rawName} (Riunificazione 22 Mag 1990 · YEM_1990)`
+        );
+      }
       if (s >= 62) {
         return makeResult(
           'YMD',
@@ -16332,6 +16445,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     }
 
     // Caso 3: Regno Mutawakkilita dello Yemen / Guerra Civile YAR vs Realisti (14 Governatorati)
+    if (s >= 67) {
+      return makeResult(
+        'YEM',
+        `${yeMeta?.historicalName || p.HISTORICAL_NAME || rawName} — Repubblica dello Yemen (Riunificazione 22 Mag 1990 · YEM_1990)`,
+        `${yeMeta?.name || rawName} · 22 Maggio – 31 Dicembre 1990 (Repubblica dello Yemen): fusione tra Repubblica Araba dello Yemen (YAR) e Yemen del Sud (YMD) con capitale politica Sana'a ed economica Aden (Pres. Ali Abdullah Saleh, VP Ali Salim al-Beidh, PM Haidar Abu Bakr al-Attas; bandiera tricolore YEM_1990).`,
+        'Neutrale',
+        `Al-Jumhūriyya al-Yamaniyya — ${yeMeta?.name || rawName} (Riunificazione 22 Mag 1990 · YEM_1990)`
+      );
+    }
     if (s >= 55) {
       return makeResult(
         'YAR',
@@ -18237,6 +18359,18 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             topGer16?.adminTitle || 'Generalgouvernement / Deutsches Reich'
           );
         }
+        if (s >= 67) {
+          const isGdansk = nid === 'PL63' || nrm.includes('gdansk') || nrm.includes('trojmie') || nrm.includes('pomorskie');
+          return makeResult(
+            'POL',
+            isGdansk
+              ? 'Danzica / Pomorskie — Repubblica di Polonia (Pres. Lech Wałęsa 22 Dic 1990 · Oder–Neisse 14 Nov)'
+              : `${rawName || 'Polska'} — Repubblica di Polonia (Trattato Oder–Neisse 14 Nov & Pres. Lech Wałęsa 22 Dic 1990)`,
+            "14 Novembre / 22 Dicembre 1990 (Repubblica di Polonia): il 14 novembre Varsavia e la Germania riunificata firmano il Trattato sul confine Oder–Neisse; il 22 dicembre Lech Wałęsa (ex leader di Solidarność) giura come primo Presidente eletto dal popolo.",
+            'Neutrale',
+            'Rzeczpospolita Polska (Pres. Lech Wałęsa · PM Tadeusz Mazowiecki · Dic 1990)'
+          );
+        }
         if (s >= 66) {
           const isGdansk = nid === 'PL63' || nrm.includes('gdansk') || nrm.includes('trojmie') || nrm.includes('pomorskie');
           return makeResult(
@@ -18488,6 +18622,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         return resolveFelvidek(s, rawName || 'Južné Slovensko', p.NUTS_NAME || rawName, p.NAME_GERM || '', p.HISTORICAL_NOTE || '', nid);
       }
       if (nid === 'CZE_ZAOLZIE' || p.REGION_KIND === 'ZAOLZIE') {
+        if (s >= 67) {
+          return makeResult(
+            'CZE',
+            'Český Těšín, Karviná & Bohumín (ČSFR — Repubblica Federativa Ceca e Slovacca · 20–23 Apr 1990)',
+            '20–23 Aprile – 31 Dicembre 1990 (ČSFR): ridenominazione ufficiale in Repubblica Federativa Ceca e Slovacca con nuovo stemma federale inquartato sotto la Presidenza di Václav Havel.',
+            'Neutrale',
+            'Česká a Slovenská Federativní Republika — ČSFR (Pres. Václav Havel · Dic 1990)'
+          );
+        }
         if (s >= 66) {
           return makeResult(
             'CZE',
@@ -19277,6 +19420,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
 
     case 'MON':
     case 'MN':
+      if (s >= 67) {
+        return makeResult(
+          'MON',
+          'Bügd Nairamdakh Mongol Ard Uls — Prime Elezioni Multipartitiche (Lug 1990 · Pre-1992)',
+          'Luglio – 31 Dicembre 1990 (Mongolia): dopo le manifestazioni democratiche di primavera, nel luglio 1990 si tengono le prime elezioni multipartitiche e Punsalmaagiin Ochirbat diviene Presidente. Lo Stato conserva ancora la denominazione Repubblica Popolare Mongola e la bandiera socialista fino al febbraio 1992.',
+          'Comintern',
+          'Repubblica Popolare Mongola — Pres. Punsalmaagiin Ochirbat (Dic 1990 · Pre-1992)'
+        );
+      }
       return makeResult('MON', 'Bügd Nairamdakh Mongol Ard Uls (Ulaanbaatar)', 'Mongol Ard Uls (Komintern)', 'Comintern');
 
     case 'IT':
@@ -21946,6 +22098,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'BRA':
     case '076':
     case 'XBR':
+      if (s >= 67) {
+        return makeResult(
+          'BRA',
+          `${rawName || 'Brasil'} (Pres. Fernando Collor de Mello · Insediato 15 Mar 1990)`,
+          "15 Marzo – 31 Dicembre 1990 (Brasile — Nova República): insediamento di Fernando Collor de Mello come primo Presidente eletto direttamente dopo la dittatura militare, con il varo del Plano Collor anti-inflazione.",
+          'Alleati',
+          'República Federativa do Brasil — Pres. Fernando Collor de Mello (15 Mar 1990)'
+        );
+      }
       if (s >= 66) {
         return makeResult(
           'BRA',
@@ -22058,6 +22219,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'CHL':
     case '152':
     case 'XCL':
+      if (s >= 67) {
+        return makeResult(
+          'CHL',
+          `${getTop('CHL').name || rawName || 'Repubblica del Cile'} (Democrazia Restaurata · Pres. Patricio Aylwin 11 Mar 1990)`,
+          "11 Marzo – 31 Dicembre 1990 (Cile): con il giuramento di Patricio Aylwin a Valparaíso l'11 marzo 1990 termina ufficialmente la dittatura militare di Augusto Pinochet durata 17 anni.",
+          'Alleati',
+          'República de Chile — Pres. Patricio Aylwin (11 Mar 1990)'
+        );
+      }
       if (s >= 66) {
         return makeResult(
           'CHL',
@@ -22427,6 +22597,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'NIC':
     case '558':
     case 'XNI':
+      if (s >= 67) {
+        return makeResult(
+          'NIC',
+          'Repubblica del Nicaragua — Pres. Violeta Chamorro (25 Apr 1990 · Fine Guerra Contras)',
+          "25 Aprile / Giugno – 31 Dicembre 1990 (Nicaragua — Managua): dopo la vittoria dell'opposizione UNO alle elezioni di febbraio, Violeta Barrios de Chamorro si insedia il 25 aprile chiudendo il decennio sandinista; a giugno si completa la smobilitazione dei Contras.",
+          'Alleati',
+          'República de Nicaragua — Pres. Violeta Barrios de Chamorro (25 Apr 1990)'
+        );
+      }
       if (s >= 66) {
         return makeResult(
           'NIC',
@@ -22523,6 +22702,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         nrm.includes('cristobal') ||
         nrm.includes('quarry');
       if (isCanalZone) {
+        if (s >= 67) {
+          return makeResult(
+            'PAN',
+            'Ex Zona del Canale di Panama — Repubblica di Panama (Pres. Guillermo Endara · Post-Resa Noriega 3 Gen 1990)',
+            "3 Gennaio – 31 Dicembre 1990 (Panama): arresosi Manuel Noriega il 3 gennaio 1990, si consolida il governo civile democratico di Guillermo Endara (nessuna co-bandiera militare attiva USA).",
+            'Alleati',
+            'República de Panamá — Pres. Guillermo Endara (Post-Resa Noriega 3 Gen 1990)'
+          );
+        }
         if (s >= 56) {
           return makeResult(
             'PAN',
@@ -22693,6 +22881,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'HAI':
     case '332':
     case 'XHT':
+      if (s >= 67) {
+        return makeResult(
+          'HAI',
+          'Repubblica di Haiti (Aristide Eletto 16 Dic 1990 · Ertha Pascal-Trouillot Ancora ad Interim)',
+          "16–31 Dicembre 1990 (Haiti — Port-au-Prince): Jean-Bertrand Aristide vince le prime elezioni democratiche il 16 dicembre 1990, ma la Presidente ad interim Ertha Pascal-Trouillot resta in carica fino al 7 febbraio 1991 (bandiera HAI_1986).",
+          'Neutrale',
+          "République d'Haïti — Pres. ad interim Ertha Pascal-Trouillot (Eletto Aristide · Dic 1990)"
+        );
+      }
       if (s >= 65) {
         return makeResult(
           'HAI',
@@ -22886,6 +23083,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'NTZ':
     case '536':
     case 'XNT':
+    if (s >= 67) {
+        return makeResult(
+          'SAU',
+          "Regno dell'Arabia Saudita — Operation Desert Shield (Schieramento Difensivo Coalizione dal 7 Ago 1990)",
+          "7 Agosto – 31 Dicembre 1990 (Arabia Saudita — Desert Shield): in risposta all'invasione irachena del Kuwait (2 ago), Re Fahd invita Stati Uniti e Coalizione internazionale per lo schieramento puramente difensivo di Operation Desert Shield a protezione della frontiera saudita e dei giacimenti petroliferi (nessuna offensiva Desert Storm prima del 17 gennaio 1991).",
+          'Alleati',
+          "Al-Mamlakah al-‘Arabiyyah as-Su‘ūdiyyah — Re Fahd bin Abd al-Aziz (Operation Desert Shield · Dic 1990)"
+        );
+      }
     if (s >= 56) {
         return resSaudi1979();
       }
@@ -22935,6 +23141,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case '524':
     case 'XNP':
     case 'NEP':
+      if (s >= 67) {
+        return makeResult(
+          'NEP',
+          'Regno del Nepal — Nuova Costituzione Multipartitica (Jana Andolan · 9 Nov 1990)',
+          "9 Novembre – 31 Dicembre 1990 (Nepal — Kathmandu): a seguito del movimento popolare democratico Jana Andolan, Re Birendra promulga il 9 novembre 1990 la nuova Costituzione che trasforma il Paese in monarchia costituzionale multipartitica (PM Krishna Prasad Bhattarai).",
+          'Neutrale',
+          'Regno del Nepal — Re Birendra · PM Krishna Prasad Bhattarai (Cost. 9 Nov 1990)'
+        );
+      }
       if (s >= 27) {
         return makeResult(
           'NEP',
@@ -23092,6 +23307,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'MP':
     case 'MNP': {
       if (cntr === 'MP' || cntr === 'MNP' || nrm.includes('saipan') || nrm.includes('tinian') || nrm.includes('mariana')) {
+        if (s >= 67) {
+          return makeResult(
+            'USA',
+            'Commonwealth delle Isole Marianne Settentrionali (CNMI — Fine Mandato ONU TTPI · Ris. 683 · 22 Dic 1990)',
+            "22 Dicembre – 31 Dicembre 1990 (CNMI): la Risoluzione del Consiglio di Sicurezza ONU 683 pone formalmente termine al mandato fiduciario delle Nazioni Unite sulle Isole Marianne Settentrionali (insieme a FSM e MHL), lasciando la sola repubblica di Palau nel residuo TTPI.",
+            'Alleati',
+            'Commonwealth of the Northern Mariana Islands (CNMI) — Fine TTPI ONU (Ris. 683 · 22 Dic 1990)'
+          );
+        }
         if (s >= 63) {
           return makeResult(
             'USA',
@@ -23135,6 +23359,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
           );
         }
       }
+      if ((cntr === 'MH' || cntr === 'MHL' || cntr === '584' || nrm.includes('marshall') || nrm.includes('kwajalein')) && s >= 67) {
+        return makeResult(
+          'MHL',
+          'Repubblica delle Isole Marshall (Fine Mandato ONU TTPI · Ris. 683 · 22 Dic 1990 · Non Ancora ONU)',
+          "22 Dicembre – 31 Dicembre 1990 (Isole Marshall): la Risoluzione CdS ONU 683 chiude ufficialmente il mandato fiduciario USA sulle Isole Marshall (capitale Majuro, Pres. Amata Kabua, bandiera MHL_1986; ammissione all'ONU solo il 17 settembre 1991).",
+          'Alleati',
+          'Republic of the Marshall Islands — Pres. Amata Kabua (Fine TTPI Ris. 683 · 22 Dic 1990)'
+        );
+      }
       if ((cntr === 'MH' || cntr === 'MHL' || cntr === '584' || nrm.includes('marshall') || nrm.includes('kwajalein')) && s >= 63) {
         return makeResult(
           'MHL',
@@ -23151,6 +23384,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
           'Febbraio 1944: conquista statunitense di Kwajalein ed Eniwetok (Operazione Flintlock) e installazione di grandi basi logistiche della U.S. Navy.',
           'Alleati',
           'U.S. Pacific Ocean Areas — Marshall Islands'
+        );
+      }
+      if ((cntr === 'FM' || cntr === 'FSM' || cntr === '583' || nrm.includes('micronesia') || nrm.includes('carolin')) && s >= 67) {
+        return makeResult(
+          'FSM',
+          'Stati Federati di Micronesia (Fine Mandato ONU TTPI · Ris. 683 · 22 Dic 1990 · Palikir · Non Ancora ONU)',
+          "22 Dicembre – 31 Dicembre 1990 (Stati Federati di Micronesia): la Risoluzione CdS ONU 683 chiude formalmente il mandato fiduciario USA su FSM (capitale Palikir, Pres. John Haglelgam, bandiera FSM_1986; ammissione all'ONU solo il 17 settembre 1991).",
+          'Alleati',
+          'Federated States of Micronesia — Pres. John Haglelgam (Palikir · Fine TTPI Ris. 683 · 22 Dic 1990)'
         );
       }
       if ((cntr === 'FM' || cntr === 'FSM' || cntr === '583' || nrm.includes('micronesia') || nrm.includes('carolin')) && s >= 66) {
@@ -23306,6 +23548,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       );
     case 'SAF':
     case 'ZA':
+      if (s >= 67) {
+        return makeResult(
+          'SAF',
+          'Repubblica del Sudafrica (ANC Legalizzato 2 Feb & Mandela Liberato 11 Feb 1990 · Apartheid Ancora Vigente)',
+          "2 / 11 Febbraio – 31 Dicembre 1990 (Sudafrica): il Presidente F. W. de Klerk revoca il bando all'ANC (2 feb) e libera Nelson Mandela (11 feb), avviando il negoziato costituzionale. Tuttavia leggi dell'apartheid e bantustan restano vigenti fino al 1991, mentre Walvis Bay resta sotto sovranità diretta SAF dopo l'indipendenza namibiana (21 mar).",
+          'Neutrale',
+          'Republic of South Africa — State Pres. F. W. de Klerk (Mandela Liberato 11 Feb 1990 · Apartheid Pre-1991)'
+        );
+      }
       if (s >= 66) {
         return makeResult(
           'SAF',
@@ -23420,6 +23671,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'YE':
     case 'YEM':
     case '887':
+      if (s >= 67) {
+        return makeResult(
+          'YEM',
+          "Repubblica dello Yemen (Riunificazione 22 Maggio 1990 · YAR + YMD · YEM_1990)",
+          "22 Maggio – 31 Dicembre 1990 (Repubblica dello Yemen): unificazione di Repubblica Araba dello Yemen e Repubblica Democratica Popolare dello Yemen (Sana'a politica, Aden economica; Pres. Ali Abdullah Saleh, VP Ali Salim al-Beidh, PM Haidar Abu Bakr al-Attas).",
+          'Neutrale',
+          "Al-Jumhūriyya al-Yamaniyya — Pres. Ali Abdullah Saleh (22 Mag 1990)"
+        );
+      }
       if (s >= 47) {
         return makeResult(
           'YAR',
@@ -23533,6 +23793,21 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'IRQ':
     case '368':
     case 'XIQ':
+    if (s >= 67) {
+        const irqIdUpper67 = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
+        const isBasra67 = irqIdUpper67 === 'IQBA' || nrm.includes('basra');
+        return makeResult(
+          'IRQ',
+          isBasra67
+            ? 'Al-Basrah / Bassora — Accordo di Algeri Accettato (15 Ago) & Annessione Rumaila/Bubiyan (Ago 1990 · IRQ_1963)'
+            : `Al-Jumhūriyyah al-‘Irāqiyyah (${rawName || "Repubblica dell'Iraq"} — Crisi del Kuwait Ago 1990 · IRQ_1963)`,
+          isBasra67
+            ? "Agosto–Dicembre 1990 (Al-Basrah / Bassora): dopo l'invasione irachena del Kuwait (2 ago), Baghdad incorpora i campi petroliferi settentrionali di Rumaila e le isole di Warbah/Bubiyan nel governatorato di Basra e il 15 agosto accetta l'Accordo di Algeri del 1975 con l'Iran (bandiera IRQ_1963 senza scritta Allahu Akbar fino al 14 gen 1991)."
+            : "2 Agosto – 31 Dicembre 1990 (Iraq — Saddam Hussein): l'Iraq invade e annette il Kuwait subendo l'embargo ONU (Ris. 661/662/678 · ultimatum 15 gen 1991). Bandiera IRQ_1963 priva della scritta Allahu Akbar fino al 14 gennaio 1991; nessuna offensiva Desert Storm pre-1991.",
+          'Neutrale',
+          `Repubblica d'Iraq — Saddam Hussein (Crisi del Kuwait · IRQ_1963 senza Allahu Akbar · Dic 1990)`
+        );
+      }
     if (s >= 65) {
         const irqIdUpper65 = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
         const isBasra65 = irqIdUpper65 === 'IQBA' || nrm.includes('basra');
@@ -24069,6 +24344,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'KW':
     case 'KWT':
     case '414':
+      if (s >= 67) {
+        return makeResult(
+          'IRQ',
+          'Kuwait — Occupazione e Annessione Irachena (2–28 Ago 1990 · Ris. ONU 661/662/678 · Co-Bandiera KWT)',
+          "2 / 28 Agosto – 31 Dicembre 1990 (Kuwait occupato dall'Iraq): annessione irachena come 19° governatorato (Al-Kuwait), dichiarata nulla dalla Risoluzione ONU 662. Bandiera irachena IRQ_1963 senza scritta Allahu Akbar; nessuna offensiva Desert Storm prima del gennaio 1991.",
+          'Neutrale',
+          "Repubblica d'Iraq — 19° Governatorato Al-Kuwait (Occupazione · Ris. ONU 662)"
+        );
+      }
       if (s >= 38) {
         return makeResult(
           'KWT',
@@ -24296,6 +24580,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       }
       return makeResult('UK', 'Guiana Britannica');
     case 'SR':
+      if (s >= 67) {
+        return makeResult(
+          'SUR',
+          'Repubblica del Suriname (Golpe Telefonico 24 Dicembre 1990 · Paramaribo)',
+          "24 Dicembre – 31 Dicembre 1990 (Suriname — Golpe Telefonico): il 24 dicembre 1990 i militari vicini a Dési Bouterse rovesciano il governo civile di Ramsewak Shankar tramite il cosiddetto Golpe Telefonico, insediando un esecutivo ad interim (Johan Kraag).",
+          'Neutrale',
+          'Republiek Suriname — Post-Golpe Telefonico 24 Dic 1990 (Paramaribo)'
+        );
+      }
     if (s >= 52) {
         return makeResult(
           'SUR',
@@ -27329,7 +27622,16 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
         }
         if (s >= 39 && isRuandaCol) {
           const isRwanda = cntr === 'RW' || cntr === 'RWA' || nrm.includes('rwanda') || nrm.includes('ruanda');
-          if (isRwanda && s >= 50) {
+          if (isRwanda && s >= 67) {
+          return makeResult(
+            'RWA',
+            'Repubblica Ruandese (Invasione RPF 1° Ott 1990 · Paul Kagame · Op. Noroît Francese)',
+            "1° Ottobre – 31 Dicembre 1990 (Ruanda — Guerra Civile): il 1° ottobre 1990 il Fronte Patriottico Ruandese (RPF) invade il nord del Paese dall'Uganda (dopo la morte di Fred Rwigyema subentra Paul Kagame); la Francia schiera truppe a protezione di Kigali (Op. Noroît) mentre Juvénal Habyarimana resta Presidente.",
+            'Neutrale',
+            'République Rwandaise — Pres. Juvénal Habyarimana (Invasione RPF 1° Ott 1990 · Op. Noroît)'
+          );
+        }
+        if (isRwanda && s >= 50) {
             return makeResult(
               'RWA',
               'Repubblica Ruandese (Golpe Militare Gen. Juvénal Habyarimana — 5 Luglio 1973 · Seconda Repubblica)',

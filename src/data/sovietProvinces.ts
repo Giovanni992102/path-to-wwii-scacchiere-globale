@@ -9237,6 +9237,121 @@ export function resolveSovietProvince(
 
   if (!meta) return null;
 
+  if (step >= 67) {
+    const pid = meta.id;
+    const rep = (meta.republic || '').toUpperCase();
+    const isMoscow = pid === 'SOV_ADM1_RUS_42_Moscow' || pid.includes('Moscow_Oblast');
+    const isEstonia = rep === 'ESTONIA' || pid.startsWith('SOV_ADM1_EST');
+    const isLatvia = rep === 'LATVIA' || pid.startsWith('SOV_ADM1_LVA');
+    const isLithuania = rep === 'LITHUANIA' || pid.startsWith('SOV_ADM1_LTU');
+    const isGeorgia = rep === 'GEORGIA' || pid.startsWith('SOV_ADM1_GEO');
+    const isMoldavia = rep === 'MOLDOVA' || rep === 'MOLDAVIA' || pid.startsWith('SOV_ADM1_MDA');
+    const isAzeriMain = pid === 'SOV_ADM1_AZE_129_Contiguous_Azerbaijan';
+    const isArmenia = rep === 'ARMENIA' || pid.startsWith('SOV_ADM1_ARM');
+    const isKyrgyz = rep === 'KYRGYZSTAN' || rep === 'KIRGHIZIA' || pid.startsWith('SOV_ADM1_KGZ');
+    const isTajik = rep === 'TAJIKISTAN' || pid.startsWith('SOV_ADM1_TJK');
+    const isRsfsr = rep === 'RUSSIA' || pid.startsWith('SOV_ADM1_RUS');
+    if (isMoscow) {
+      return makeResult(
+        meta.getOwner(step),
+        `${meta.getHistoricalName(step)} — Art. 6 Abolito (14 Mar), Pres. Gorbačëv (15 Mar) & Parata delle Sovranità (1990)`,
+        `${meta.getNote(step)} — [DIC 1990 · MOSCA · RSFSR RUS_SFSR_1954]: abolizione del monopolio del PCUS (Art. 6, 14 mar), elezione di Michail Gorbačëv a Presidente dell'URSS (15 mar), Trattato Due più Quattro (12 set) e Carta di Parigi (21 nov). L'URSS resta ancora un unico Stato sovrano e la RSFSR conserva la bandiera RUS_SFSR_1954 (nessun tricolore bianco-blu-rosso fino all'ago 1991).]`,
+        meta.getFaction(step),
+        `${meta.getAdminTitle(step)} · Mosca 1990 (Pres. Gorbačëv · RSFSR RUS_SFSR_1954 · URSS Unita)`
+      );
+    }
+    if (isEstonia) {
+      return makeResult(
+        meta.getOwner(step),
+        `${meta.getHistoricalName(step)} — Rep. di Estonia & Tricolore EST_1990 (8 Mag 1990 · Ancora URSS)`,
+        `${meta.getNote(step)} — [Maggio–Dicembre 1990 · ESTONIA]: l'8 maggio 1990 il Soviet Supremo ripristina la Repubblica di Estonia e il tricolore blu-nero-bianco (EST_1990). Non riconosciuta ancora come indipendente: sovranità effettiva ancora SOV fino all'agosto 1991.]`,
+        meta.getFaction(step),
+        `${meta.getAdminTitle(step)} · Repubblica di Estonia (EST_1990 · Parata Sovranità · SOV)`
+      );
+    }
+    if (isLatvia) {
+      return makeResult(
+        meta.getOwner(step),
+        `${meta.getHistoricalName(step)} — Rep. di Lettonia & Bandiera LVA_1990 (27 Feb / 4 Mag 1990 · Ancora URSS)`,
+        `${meta.getNote(step)} — [Febbraio–Dicembre 1990 · LETTONIA]: ripristino della bandiera nazionale (27 feb · LVA_1990) e dichiarazione di ripristino dell'indipendenza (4 mag 1990); sovranità effettiva ancora SOV fino all'agosto 1991.]`,
+        meta.getFaction(step),
+        `${meta.getAdminTitle(step)} · Repubblica di Lettonia (LVA_1990 · Parata Sovranità · SOV)`
+      );
+    }
+    if (isLithuania) {
+      return makeResult(
+        meta.getOwner(step),
+        `${meta.getHistoricalName(step)} — Dichiarazione 11 Mar 1990 & Blocco Economico URSS (Ancora SOV Pre-1991)`,
+        `${meta.getNote(step)} — [Marzo–Dicembre 1990 · LITUANIA]: l'11 marzo 1990 il Soviet Supremo dichiara il ripristino dell'indipendenza (Vytautas Landsbergis · LTU_SSR_1988), seguita dal blocco economico sovietico (apr–giu) e moratoria; nessuna crisi di Vilnius fino al gennaio 1991 e sovranità ancora SOV.]`,
+        meta.getFaction(step),
+        `${meta.getAdminTitle(step)} · Repubblica di Lituania (LTU_SSR_1988 · Pre-Gen 1991 · SOV)`
+      );
+    }
+    if (isMoldavia) {
+      return makeResult(
+        meta.getOwner(step),
+        `${meta.getHistoricalName(step)} — MDA_1990, Gagauzia (19 Ago) & Transnistria (2 Set 1990 · URSS)`,
+        `${meta.getNote(step)} — [Aprile–Dicembre 1990 · MOLDOVA]: adottato il tricolore nazionale (27 apr / stemma 3 nov · MDA_1990); proclamazioni separatiste non riconosciute di Gagauzia (19 ago) e Transnistria (2 set · scontri di Dubăsari a novembre).]`,
+        meta.getFaction(step),
+        `${meta.getAdminTitle(step)} · RSS Moldava / Moldova (MDA_1990 · Transnistria/Gagauzia · SOV)`
+      );
+    }
+    if (isGeorgia) {
+      return makeResult(
+        meta.getOwner(step),
+        `${meta.getHistoricalName(step)} — GEO_1990 (14 Nov) & Revoca Autonomia Ossezia del Sud (11 Dic 1990)`,
+        `${meta.getNote(step)} — [Novembre–Dicembre 1990 · GEORGIA]: vittoria di Zviad Gamsakhurdia, ripristino della bandiera amaranto (14 nov · GEO_1990) e abolizione dell'autonomia dell'Ossezia del Sud (11 dic 1990 · stato d'emergenza). Ancora parte formale dell'URSS.]`,
+        meta.getFaction(step),
+        `${meta.getAdminTitle(step)} · Repubblica di Georgia (GEO_1990 · Ossezia Sud · SOV)`
+      );
+    }
+    if (isArmenia) {
+      return makeResult(
+        meta.getOwner(step),
+        `${meta.getHistoricalName(step)} — Dichiarazione di Sovranità (23 Ago) & Tricolore ARM_1990 (24 Ago 1990)`,
+        `${meta.getNote(step)} — [Agosto–Dicembre 1990 · ARMENIA]: Levon Ter-Petrossian eletto presidente del Soviet Supremo; dichiarazione di sovranità (23 ago) e ripristino del tricolore ARM_1990 (24 ago). Ancora parte dell'URSS.]`,
+        meta.getFaction(step),
+        `${meta.getAdminTitle(step)} · Repubblica di Armenia (ARM_1990 · Parata Sovranità · SOV)`
+      );
+    }
+    if (isAzeriMain) {
+      return makeResult(
+        meta.getOwner(step),
+        `${meta.getHistoricalName(step)} — Gennaio Nero a Baku (19–20 Gen 1990 · Truppe URSS · NKAO)`,
+        `${meta.getNote(step)} — [Gennaio–Dicembre 1990 · AZERBAIGIAN]: dopo i pogrom di Baku, nella notte del 19–20 gennaio 1990 l'Armata Rossa occupa Baku ("Gennaio Nero", oltre 130 vittime civili); Ayaz Mutalibov guida la RSS Azera mentre resta irrisolta la crisi del Nagorno-Karabakh.]`,
+        meta.getFaction(step),
+        `${meta.getAdminTitle(step)} · RSS Azera (Gennaio Nero 19–20 Gen 1990 · SOV)`
+      );
+    }
+    if (isKyrgyz) {
+      return makeResult(
+        meta.getOwner(step),
+        `${meta.getHistoricalName(step)} — Scontri Interetnici di Osh (Giu 1990 · RSS Kirghisa)`,
+        `${meta.getNote(step)} — [Giugno–Dicembre 1990 · KIRGHIZISTAN]: gravi scontri tra kirghisi e uzbeki nella regione di Osh (giugno 1990) sedati dalle truppe MVD; Askar Akayev eletto primo presidente repubblicano ad ottobre.]`,
+        meta.getFaction(step),
+        `${meta.getAdminTitle(step)} · RSS Kirghisa (Crisi Osh Giu 1990 · SOV)`
+      );
+    }
+    if (isTajik) {
+      return makeResult(
+        meta.getOwner(step),
+        `${meta.getHistoricalName(step)} — Rivolte di Dushanbe (Feb 1990 · RSS Tagika)`,
+        `${meta.getNote(step)} — [Febbraio–Dicembre 1990 · TAGIKISTAN]: violenti disordini a Dushanbe (12–14 feb 1990) repressi dall'esercito sovietico con stato d'emergenza.]`,
+        meta.getFaction(step),
+        `${meta.getAdminTitle(step)} · RSS Tagika (Rivolte Dushanbe Feb 1990 · SOV)`
+      );
+    }
+    if (isRsfsr) {
+      return makeResult(
+        meta.getOwner(step),
+        `${meta.getHistoricalName(step)} — Sovranità RSFSR (12 Giu 1990 · Eltsin · Bandiera RUS_SFSR_1954)`,
+        `${meta.getNote(step)} — [12 Giugno – 31 Dicembre 1990 · RSFSR]: il 12 giugno 1990 la RSFSR guidata da Boris Eltsin approva la Dichiarazione di Sovranità Statale; la bandiera resta rigorosamente la RUS_SFSR_1954 sovietica fino al 22 agosto 1991.]`,
+        meta.getFaction(step),
+        `${meta.getAdminTitle(step)} · RSFSR (RUS_SFSR_1954 · Pre-1991 · SOV)`
+      );
+    }
+  }
+
   if (step >= 66) {
     const pid = meta.id;
     const rep = (meta.republic || '').toUpperCase();

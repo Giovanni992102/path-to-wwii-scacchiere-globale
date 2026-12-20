@@ -563,14 +563,18 @@ const AUTONOMOUS_DISPLAY_ALIASES: Record<string, { sovereign: string; title: str
   KFSSR_1953: { sovereign: 'SOV', title: 'RSS Carelo-Finlandese (URSS — 1953–1956)' },
   GEO_SSR_1937: { sovereign: 'SOV', title: 'RSS Georgiana (URSS — 1937–1951)' },
   GEO_SSR_1951: { sovereign: 'SOV', title: 'RSS Georgiana (URSS — 1951–1990)' },
+  GEO_1990: { sovereign: 'SOV', title: 'Repubblica di Georgia (URSS — Bandiera Amaranto Ripristinata · 14 Nov 1990+)' },
   KAZ_SSR_1940: { sovereign: 'SOV', title: 'RSS Kazaka (URSS — 1940–1953)' },
   KAZ_SSR_1953: { sovereign: 'SOV', title: 'RSS Kazaka (URSS — 1953–1991)' },
   MDA_SSR_1941: { sovereign: 'SOV', title: 'RSS Moldava (URSS — 1941–1952)' },
   MDA_SSR_1952: { sovereign: 'SOV', title: 'RSS Moldava (URSS — 1952–1990)' },
+  MDA_1990: { sovereign: 'SOV', title: 'RSS Moldava / Moldova (URSS — Tricolore Blu-Giallo-Rosso · 27 Apr / 3 Nov 1990+)' },
   EST_SSR_1940: { sovereign: 'SOV', title: 'RSS Estone (URSS — 1940–1953)' },
   EST_SSR_1953: { sovereign: 'SOV', title: 'RSS Estone (URSS — 1953–1990)' },
+  EST_1990: { sovereign: 'SOV', title: 'Repubblica di Estonia (URSS — Tricolore Blu-Nero-Bianco · 8 Mag 1990+)' },
   LVA_SSR_1940: { sovereign: 'SOV', title: 'RSS Lettone (URSS — 1940–1953)' },
   LVA_SSR_1953: { sovereign: 'SOV', title: 'RSS Lettone (URSS — 1953–1990)' },
+  LVA_1990: { sovereign: 'SOV', title: 'Repubblica di Lettonia (URSS — Rosso Carmesino-Bianco-Rosso · 27 Feb 1990+)' },
   LTU_SSR_1940: { sovereign: 'SOV', title: 'RSS Lituana (URSS — 1940–1953)' },
   LTU_SSR_1953: { sovereign: 'SOV', title: 'RSS Lituana (URSS — 1953–1988)' },
   UAR_1958: {
@@ -765,6 +769,10 @@ const AUTONOMOUS_DISPLAY_ALIASES: Record<string, { sovereign: string; title: str
   ARM_SSR_1952: {
     sovereign: 'SOV',
     title: 'RSS Armena — Repubblica Socialista Sovietica (1952–1990)',
+  },
+  ARM_1990: {
+    sovereign: 'SOV',
+    title: 'Repubblica di Armenia (URSS — Tricolore Rosso-Blu-Arancione · 24 Ago 1990+)',
   },
   AZE_SSR_1937: {
     sovereign: 'SOV',
@@ -1052,6 +1060,10 @@ const AUTONOMOUS_DISPLAY_ALIASES: Record<string, { sovereign: string; title: str
   YUG_CRO_1947: {
     sovereign: 'DFJ',
     title: 'RP / RS di Croazia — Repubblica Costitutiva (Jugoslavia)',
+  },
+  CRO_1990: {
+    sovereign: 'DFJ',
+    title: 'Repubblica di Croazia (RSFJ) — Tricolore con Stemma a Corona (21 Dic 1990+ · SAO Krajina)',
   },
   YUG_MKD_1946: {
     sovereign: 'DFJ',

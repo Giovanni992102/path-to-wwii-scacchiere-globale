@@ -692,7 +692,28 @@ export function resolveEthiopiaProvince(ft: any, s: number): ResolvedTerritory |
     );
   }
 
-  // Steps 29+ (1952–1989): Federazione, Derg, Guerra dell'Ogaden, Carestia/WPE (1984), PDRE (1987), Afabet (1988) & Tigray EPRDF (1989)
+  // Steps 29+ (1952–1990): Federazione, Derg, Guerra dell'Ogaden, Carestia/WPE (1984), PDRE (1987), Afabet (1988), Tigray EPRDF (1989) & Avanzata EPRDF (1990)
+  if (s >= 67) {
+    const isTigray = meta.id === 'ETTI' || meta.id === 'ETTI_NORTH_IT';
+    const isAmhara = meta.id === 'ETAM';
+    return makeResult(
+      'ETH',
+      isTigray
+        ? `${meta.labelIt} — Roccaforte EPRDF/TPLF (Tigray Liberato · Dic 1990 · PDRE Ancora al Potere)`
+        : isAmhara
+          ? `${meta.labelIt} — Avanzata EPRDF in Wollo & Gondar (1990 · ETH_1987)`
+          : `Repubblica Democratica Popolare d'Etiopia — ${meta.labelIt} (PDRE · Mengistu Ancora ad Addis Abeba · Dic 1990)`,
+      isTigray
+        ? `31 Dicembre 1990 (${meta.labelIt} — Tigray): consolidamento dell'amministrazione di fatto del TPLF/EPRDF su tutto il Tigray; sovranità statale internazionale ancora ETH / PDRE fino al maggio 1991.`
+        : isAmhara
+          ? `31 Dicembre 1990 (${meta.labelIt} — Wollo / Gondar): le forze dell'EPRDF consolidano ampie zone del Wollo e del Gondar settentrionale preparando la spallata verso Addis Abeba del 1991.`
+          : `31 Dicembre 1990 (PDRE — ${meta.labelIt}): dopo la perdita di Massaua (feb 1990) e l'erosione degli aiuti sovietici, Mengistu Haile Mariam annuncia riforme economiche parziali ma resta ancora saldo ad Addis Abeba fino al maggio 1991 (bandiera ETH_1987).`,
+      'Comintern',
+      isTigray
+        ? `Etiopia — Tigray Sotto Controllo EPRDF/TPLF (Dic 1990 · Sovranità ETH) — ${meta.labelIt}`
+        : `People's Democratic Republic of Ethiopia (PDRE · Mengistu · Dic 1990) — ${meta.labelIt}`
+    );
+  }
   if (s >= 66) {
     const isTigray = meta.id === 'ETTI' || meta.id === 'ETTI_NORTH_IT';
     const isAmhara = meta.id === 'ETAM';

@@ -600,6 +600,23 @@ const IRAN_UK_SOUTH_ZONE = new Set([
 ]);
 
 function resolveIranMetaAtStep(meta: IranProvinceInfo, s: number): ResolvedTerritory {
+  if (s >= 67) {
+    const isTehran = meta.id === 'IRN_TEH';
+    const isKhuzestan = meta.id === 'IRN_KHZ' || meta.id === 'IRN_KHU' || meta.id === 'IRN_KHZ_WEST';
+    return makeResult(
+      'IRN',
+      isTehran
+        ? `Tehran — Repubblica Islamica dell'Iran (Accordo Algeri 1975 Accettato da Iraq 15 Ago · Neutralità Crisi Kuwait 1990)`
+        : isKhuzestan
+        ? `${meta.name} — Confine Iraq–Iran Stabilizzato (Accordo Algeri 1975 · Ago–Dic 1990)`
+        : `${meta.historicalName} (Repubblica Islamica dell'Iran — Khamenei / Rafsanjani 1990)`,
+      isTehran
+        ? "15 Agosto – 31 Dicembre 1990 (Teheran — Crisi del Golfo): dopo l'invasione irachena del Kuwait (2 ago), Saddam Hussein invia il 15 agosto la lettera con cui accetta il Trattato di Algeri del 1975 e avvia lo scambio dei prigionieri e il ritiro dagli ultimi lembi di confine. L'Iran condanna l'annessione del Kuwait ma mantiene una linea di neutralità attiva."
+        : `15 Agosto – 31 Dicembre 1990 (${meta.name} — Repubblica Islamica dell'Iran): l'accettazione formale irachena dell'Accordo di Algeri del 1975 consolida il confine occidentale mentre il Golfo Persico si mobilita per la crisi del Kuwait.`,
+      'Neutrale',
+      `Jomhuri-ye Eslami-ye Iran — Guida Suprema Ali Khamenei · Pres. Rafsanjani (Dic 1990)`
+    );
+  }
   if (s >= 66) {
     const isTehran = meta.id === 'IRN_TEH';
     const isKhuzestan = meta.id === 'IRN_KHZ' || meta.id === 'IRN_KHU' || meta.id === 'IRN_KHZ_WEST';

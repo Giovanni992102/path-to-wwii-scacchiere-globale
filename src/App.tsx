@@ -29532,8 +29532,8 @@ export default function App() {
             return false;
           };
 
-          // 1. Confini Timeline (67 step: GEN 1936 .. DIC 1989), zero markdown grezzo, >= 32 pin distinti
-          if (STEPS.length !== 67) return fail(`steps_length_${STEPS.length}`);
+          // 1. Confini Timeline (almeno 67 step: GEN 1936 .. DIC 1989+), zero markdown grezzo, >= 32 pin distinti
+          if (STEPS.length < 67) return fail(`steps_length_${STEPS.length}`);
           if (STEPS[66]?.d !== 'DIC 1989') return fail(`step66_date_${STEPS[66]?.d}`);
           const step66Text = `${STEPS[66].d} ${STEPS[66].t || ''} ${STEPS[66].headline || ''} ${STEPS[66].desc || ''} ${Object.values(STEPS[66].theaterEvents || {}).join(' ')}`;
           if (/[`*]/.test(step66Text)) return fail('raw_markdown_in_step66');
@@ -29701,6 +29701,226 @@ export default function App() {
             ]) {
               const fl = HISTORICAL_FORTIFICATION_LINES.find((x: any) => x.id === fid);
               if (!fl?.activeSteps?.includes(66)) return fail(`missing_fort66_${fid}`);
+            }
+          }
+
+          return true;
+        },
+      },
+      {
+        id: 243,
+        name: 'Scenario DIC 1990 (Step 67): Namibia (Walvis Bay SAF), Riunificazione Germania/Yemen, Kuwait Iraq+KWT, Desert Shield, Fine Libano, Parata Sovranità URSS, SAO Krajina, Massaua EPLF & Anti-1991',
+        run: () => {
+          const fail = (msg: string) => {
+            console.warn('[TEST #243 FAIL]', msg);
+            return false;
+          };
+
+          // 1. Confini Timeline (68 step: GEN 1936 .. DIC 1990), zero markdown grezzo, >= 35 pin distinti
+          if (STEPS.length !== 68) return fail(`steps_length_${STEPS.length}`);
+          if (STEPS[67]?.d !== 'DIC 1990') return fail(`step67_date_${STEPS[67]?.d}`);
+          const step67Text = `${STEPS[67].d} ${STEPS[67].t || ''} ${STEPS[67].headline || ''} ${STEPS[67].desc || ''} ${Object.values(STEPS[67].theaterEvents || {}).join(' ')}`;
+          if (/[`*]/.test(step67Text)) return fail('raw_markdown_in_step67');
+          if (STEP_YEARS.length < 68 || Math.floor(STEP_YEARS[67]) !== 1990) {
+            return fail(`step67_year_${STEP_YEARS[67]}`);
+          }
+          const battles67 = HISTORICAL_BATTLES.filter((b: any) => b.step === 67);
+          if (battles67.length < 35) return fail(`battles67_count_${battles67.length}`);
+          const validTheaters67 = new Set(['Europe', 'Asia', 'Africa', 'Americas']);
+          const seenCoords67 = new Set<string>();
+          for (const b of battles67) {
+            if (!validTheaters67.has(b.theater)) return fail(`invalid_theater67_${b.id}_${b.theater}`);
+            if (/[`*]/.test(`${b.name} ${b.result || ''} ${b.significance || ''}`)) {
+              return fail(`raw_markdown_battle67_${b.id}`);
+            }
+            const coordKey = `${b.coords[0].toFixed(2)},${b.coords[1].toFixed(2)}`;
+            if (seenCoords67.has(coordKey)) return fail(`duplicate_pin_coord67_${b.id}_${coordKey}`);
+            seenCoords67.add(coordKey);
+          }
+
+          // 2. Bandiere 1990 & Guardrail 61
+          const flagChecks67: Array<[string, string, string]> = [
+            ['NAM', 'NAM_1990', '1990-03-20'],
+            ['YEM', 'YEM_1990', '1990-05-21'],
+            ['BUL', 'BUL_1990', '1990-11-26'],
+            ['BEN', 'BEN_1990', '1990-07-31'],
+            ['DMA', 'DMA_1990', '1990-11-02'],
+          ];
+          for (const [code, expId, invalidPrior] of flagChecks67) {
+            const f67 = resolveHistoricalFlag(code, 67);
+            if (f67?.entity_id !== expId) return fail(`flag67_${code}_expected_${expId}_got_${f67?.entity_id}`);
+            if (!validateFlagAgainstAnachronism(f67, '1990-12-31').isValid) return fail(`guardrail_valid67_${expId}`);
+            if (validateFlagAgainstAnachronism(f67, invalidPrior).isValid) return fail(`guardrail_prior_should_fail_${expId}`);
+          }
+          // Sub-national 1990 flags
+          for (const subId of ['CRO_1990', 'EST_1990', 'LVA_1990', 'MDA_1990', 'ARM_1990', 'GEO_1990']) {
+            const sf = resolveHistoricalFlag(subId, 67);
+            if (sf?.entity_id !== subId) return fail(`subflag67_${subId}_got_${sf?.entity_id}`);
+            if (!validateFlagAgainstAnachronism(sf, '1990-12-31').isValid) return fail(`guardrail_sub_valid67_${subId}`);
+          }
+          // Anti-1991 flag guardrails: IRQ_1963 without Allahu Akbar & RUS_SFSR_1954 unchanged
+          const irq67 = resolveHistoricalFlag('IRQ', 67);
+          if (irq67?.entity_id !== 'IRQ_1963') return fail(`irq67_${irq67?.entity_id}`);
+          if (!validateFlagAgainstAnachronism(irq67, '1990-12-31').isValid) return fail('irq67_valid_1990');
+          if (validateFlagAgainstAnachronism(irq67, '1991-01-14').isValid) return fail('irq67_invalid_1991');
+          const ddrFlag = resolveHistoricalFlag('DDR', 66);
+          if (ddrFlag && validateFlagAgainstAnachronism(ddrFlag, '1990-10-03').isValid) return fail('ddr59_must_expire_oct1990');
+          const yarFlag = resolveHistoricalFlag('YAR', 66);
+          if (yarFlag && validateFlagAgainstAnachronism(yarFlag, '1990-05-22').isValid) return fail('yar62_must_expire_may1990');
+
+          // 3. Co-bandiere 1990
+          if (getSecondaryCoFlag('IRQ', 67, { fidUpper: 'HB_KUWAIT' })?.code !== 'KWT') return fail('kuwait_67_missing_kwt_coflag');
+          if (getSecondaryCoFlag('CEY', 67, { fidUpper: 'LK_NP' }) !== null) return fail('lk_np_67_must_not_have_ipkf');
+          if (getSecondaryCoFlag('CEY', 67, { fidUpper: 'LK_EP' }) !== null) return fail('lk_ep_67_must_not_have_ipkf');
+          if (getSecondaryCoFlag('PAN', 67) !== null) return fail('pan_67_must_not_have_usa');
+          if (getSecondaryCoFlag('SAF', 67, { fidUpper: 'HIST_XX_SOUTH_WEST_AFRICA' }) !== null) return fail('swa_67_must_not_have_untag');
+          if (getSecondaryCoFlag('SOV', 67, { fidUpper: 'SOV_ADM1_GEO_1' })?.code !== 'GEO_1990') return fail('geo_67_coflag');
+          if (getSecondaryCoFlag('SOV', 67, { fidUpper: 'SOV_ADM1_ARM_1' })?.code !== 'ARM_1990') return fail('arm_67_coflag');
+          if (getSecondaryCoFlag('SOV', 67, { fidUpper: 'MD' })?.code !== 'MDA_1990') return fail('mda_67_coflag');
+          if (getSecondaryCoFlag('SOV', 67, { fidUpper: 'EE001' })?.code !== 'EST_1990') return fail('est_67_coflag');
+          if (getSecondaryCoFlag('SOV', 67, { fidUpper: 'LV001' })?.code !== 'LVA_1990') return fail('lva_67_coflag');
+          if (getSecondaryCoFlag('SOV', 67, { fidUpper: 'SOV_ADM1_RUS_42_Moscow' })?.code !== 'RUS_SFSR_1954') return fail('rus_67_must_stay_1954');
+          if (getSecondaryCoFlag('DFJ', 67, { fidUpper: 'HR021' })?.code !== 'CRO_1990') return fail('hr_67_coflag');
+
+          // 4. Organizzazioni Internazionali (ONU 159 membri, Patto di Varsavia 6, NATO 16, CEE 12, Lega Araba YEM/Cairo)
+          const onu = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'onu');
+          const onuState67 = onu ? getOrgStateAtStep(onu, 67) : null;
+          if (!onuState67 || !/159/i.test(`${onuState67.statusLabel} ${onuState67.summary}`)) return fail('onu_1990_159_missing');
+          const onuActive67 = (onu?.members || []).filter((m: any) => m.joinStep <= 67 && (!m.leaveStep || m.leaveStep > 67 || (m.rejoinStep && m.rejoinStep <= 67)));
+          if (onuActive67.length < 140) return fail(`onu_members67_low_${onuActive67.length}`);
+          const onuCodes67 = new Set(onuActive67.map((m: any) => m.code));
+          if (!onuCodes67.has('NAM') || !onuCodes67.has('YEM') || onuCodes67.has('DDR') || onuCodes67.has('YAR') || onuCodes67.has('YMD')) {
+            return fail('onu_1990_membership_mismatch');
+          }
+          const wp = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'patto_varsavia');
+          const wpActive67 = (wp?.members || []).filter((m: any) => m.joinStep <= 67 && (!m.leaveStep || m.leaveStep > 67));
+          if (wpActive67.length !== 6 || wpActive67.some((m: any) => m.code === 'DDR')) {
+            return fail(`wp_members67_expected_6_got_${wpActive67.length}`);
+          }
+          const lega = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'lega_araba');
+          const legaState67 = lega ? getOrgStateAtStep(lega, 67) : null;
+          if (!legaState67 || !/Cairo/i.test(`${legaState67.statusLabel} ${legaState67.summary}`)) return fail('lega_araba_cairo_67_missing');
+
+          // 5. Sweep globale loadedProvs: 66 -> 67 SOLO {SAF->NAM, YAR/YMD->YEM, DDR->BRD, KWT->IRQ, ETH->ERI_EPLF}
+          if (loadedProvs && loadedProvs.length > 0) {
+            const pipe67 = processHistoricalCartographyPipeline(loadedProvs, [], [], true);
+            const checkedOwners67 = new Set<string>();
+            const checkedTargets67 = new Set<string>();
+            const allowedFlips67 = new Set(['SAF->NAM', 'YAR->YEM', 'YMD->YEM', 'DDR->BRD', 'KWT->IRQ', 'ETH->ERI_EPLF']);
+            for (const f of loadedProvs) {
+              const fidUpper = String(f.id || f.properties?.id || f.properties?.NUTS_ID || '').toUpperCase().trim();
+              const tr67 = resolveHistoricalTruth(f, 67);
+              const tr66 = resolveHistoricalTruth(f, 66);
+              if (tr67.o === 'DDR' || tr67.o === 'YAR' || tr67.o === 'YMD') {
+                return fail(`legacy_state_alive_67_${fidUpper}_${tr67.o}`);
+              }
+              if (!checkedOwners67.has(tr67.o)) {
+                checkedOwners67.add(tr67.o);
+                if (!resolveHistoricalFlag(tr67.o, 67)) return fail(`sweep67_missing_flag_${tr67.o}`);
+                const ownerProf67 = buildCountryProfile(tr67.o, 67, pipe67.stats, loadedProvs);
+                if (!ownerProf67 || !ownerProf67.officialName || ownerProf67.officialName === '—') {
+                  return fail(`sweep67_broken_profile_${tr67.o}`);
+                }
+              }
+              const co67 = getSecondaryCoFlag(tr67.o, 67, {
+                fidUpper,
+                resNameLower: String(tr67.name || f?.properties?.name || f?.properties?.NAME || '').toLowerCase(),
+              });
+              const tgt67 = co67?.openTarget || co67?.code;
+              if (tgt67 && !checkedTargets67.has(tgt67)) {
+                checkedTargets67.add(tgt67);
+                const tgtProf67 = buildCountryProfile(tgt67, 67, pipe67.stats, loadedProvs);
+                if (!tgtProf67 || !tgtProf67.officialName || tgtProf67.officialName === '—') {
+                  return fail(`sweep67_broken_target_${tgt67}`);
+                }
+              }
+              if (tr67.o !== tr66.o) {
+                const pair = `${tr66.o}->${tr67.o}`;
+                if (!allowedFlips67.has(pair)) {
+                  return fail(`unexpected_owner_flip_66_to_67_${fidUpper}_${pair}`);
+                }
+              }
+              if (fidUpper === 'WALVIS_BAY' && tr67.o !== 'SAF') return fail(`walvis_bay_67_not_saf_${tr67.o}`);
+              if (fidUpper === 'HIST_XX_SOUTH_WEST_AFRICA' && tr67.o !== 'NAM') return fail(`swa_67_not_nam_${tr67.o}`);
+              if (fidUpper === 'HIST_XX_ERITREA_ASMARA_ENCLAVE' && tr67.o !== 'ETH') return fail(`asmara_67_not_eth_${tr67.o}`);
+              if (fidUpper === 'HIST_XX_ERITREA_ASSAB_ENCLAVE' && tr67.o !== 'ETH') return fail(`assab_67_not_eth_${tr67.o}`);
+              if (fidUpper === 'HIST_XX_ERITREA_ITALY' && tr67.o !== 'ERI_EPLF') return fail(`eritrea_massawa_67_not_eplf_${tr67.o}`);
+              if (fidUpper === 'TD_AOUZOU' && tr67.o !== 'LBY') return fail(`td_aouzou_67_not_lby_${tr67.o}`);
+              if (fidUpper === 'HB_KUWAIT' && tr67.o !== 'IRQ') return fail(`kuwait_67_not_irq_${tr67.o}`);
+              if ((fidUpper === 'YEAD' || fidUpper === 'HB_YEMEN' || fidUpper === 'HB_ADEN') && tr67.o !== 'YEM') {
+                return fail(`yemen_67_${fidUpper}_not_yem_${tr67.o}`);
+              }
+              if (fidUpper === 'DE300_EAST' && tr67.o !== 'BRD') return fail(`ost_berlin_67_not_brd_${tr67.o}`);
+              if (fidUpper.startsWith('IN_') && fidUpper !== 'IN_AKSAI_CHIN' && tr67.o !== 'IND') return fail(`in_prov_67_not_ind_${fidUpper}_${tr67.o}`);
+              if (fidUpper.startsWith('PK_') && tr67.o !== 'PAK') return fail(`pk_prov_67_not_pak_${fidUpper}_${tr67.o}`);
+              if (fidUpper.startsWith('MM_') && tr67.o !== 'BUR') return fail(`mm_prov_67_not_bur_${fidUpper}_${tr67.o}`);
+              if (fidUpper.startsWith('LK_') && tr67.o !== 'CEY') return fail(`lk_prov_67_not_cey_${fidUpper}_${tr67.o}`);
+              if ((fidUpper.startsWith('HR') || fidUpper.startsWith('SI') || fidUpper.startsWith('RS')) && tr67.o !== 'DFJ') {
+                return fail(`yug_67_must_stay_dfj_${fidUpper}_${tr67.o}`);
+              }
+              if ((fidUpper.startsWith('SOV_ADM1_') || fidUpper.startsWith('EE') || fidUpper.startsWith('LV') || fidUpper.startsWith('LT')) && tr67.o !== 'SOV') {
+                return fail(`sov_67_must_stay_sov_${fidUpper}_${tr67.o}`);
+              }
+              if (fidUpper === 'PGNSB' && tr67.o !== 'PNG') return fail(`pgnsb_67_not_png_${tr67.o}`);
+              if (fidUpper === 'HIST_XX_BRITISH_SOMALILAND' && tr67.o !== 'SOM') return fail(`somaliland_67_must_stay_som_${tr67.o}`);
+            }
+
+            // 6. Leader 1990 & Anti-1991 guardrails
+            const checksLeader67: Array<[string, RegExp]> = [
+              ['NAM', /Sam Nujoma/i],
+              ['YEM', /Ali Abdullah Saleh/i],
+              ['BRD', /Helmut Kohl/i],
+              ['UK', /John Major/i],
+              ['POL', /Wałęsa/i],
+              ['HUN', /Antall/i],
+              ['BUL', /Želev/i],
+              ['CZE', /Havel/i],
+              ['SOV', /Gorbačëv/i],
+              ['SAF', /de Klerk/i],
+              ['TCD', /Déby/i],
+              ['SOM', /Siad Barre/i],
+              ['ETH', /Mengistu/i],
+              ['HAI', /Pascal-Trouillot/i],
+              ['CHL', /Aylwin/i],
+              ['BRA', /Collor/i],
+              ['NIC', /Chamorro/i],
+              ['PAN', /Endara/i],
+              ['LEB', /Hrawi/i],
+              ['PAK', /Nawaz Sharif/i],
+              ['BGD', /Shahabuddin/i],
+              ['NEP', /Birendra/i],
+              ['CEY', /Premadasa/i],
+            ];
+            for (const [code, rx] of checksLeader67) {
+              const prof = buildCountryProfile(code, 67, pipe67.stats, loadedProvs);
+              if (!rx.test(`${prof.meta.leader || ''} ${prof.officialName}`)) {
+                return fail(`leader67_${code}_${prof.meta.leader}_${prof.officialName}`);
+              }
+            }
+
+            // Fortificazioni 1990 (5 chiuse a 66, 14 estese a 67, 6 nuove [67])
+            for (const closedId of [
+              'berlin_wall_opened_nov1989',
+              'beirut_green_line_restored_feb1984',
+              'sri_lanka_ipkf_jaffna_eastern_zone_1987',
+              'panama_operation_just_cause_corridor_1989',
+              'iran_iraq_uniimog_ceasefire_line_1988',
+            ]) {
+              const fl = HISTORICAL_FORTIFICATION_LINES.find((x: any) => x.id === closedId);
+              if (fl?.activeSteps?.includes(67)) return fail(`fort_should_end_at_66_${closedId}`);
+            }
+            for (const fid of [
+              'kuwait_iraqi_defensive_belt_desert_shield_1990',
+              'eritrea_massawa_asmara_siege_line_1990',
+              'liberia_monrovia_ecomog_perimeter_1990',
+              'croatia_sao_krajina_knin_barricades_1990',
+              'sri_lanka_eelam_war_ii_jaffna_front_1990',
+              'rwanda_kagitumba_rpf_northern_front_1990',
+              'ethiopia_eprdf_tigray_wollo_front_1989',
+              'lebanon_idf_sla_security_zone_1985',
+            ]) {
+              const fl = HISTORICAL_FORTIFICATION_LINES.find((x: any) => x.id === fid);
+              if (!fl?.activeSteps?.includes(67)) return fail(`missing_fort67_${fid}`);
             }
           }
 

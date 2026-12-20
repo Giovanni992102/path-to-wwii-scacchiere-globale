@@ -157,6 +157,43 @@ export function detectEritreaSector(cleanId: string, nrm: string): EritreaSector
 export function resolveEritreaTerritory(cleanId: string, nrm: string, s: number): EritreaResolvedEntry {
   const sector = detectEritreaSector(cleanId, nrm);
 
+  if (s >= 67) {
+    if (sector === 'NAKFA') {
+      return {
+        o: 'ERI_EPLF',
+        name: "Sahel & Afabet / Nakfa — EPLF (Consolidamento Controllo Nord Eritrea 1990 · EPLF_1977)",
+        note: "31 Dicembre 1990 (Eritrea Settentrionale — Sahel / Afabet): l'EPLF consolida il controllo del nord dell'Eritrea e del corridoio verso il porto di Massaua conquistato con l'Operazione Fenkil a febbraio 1990 (bandiera EPLF_1977).",
+        faction: 'Neutrale',
+        adminTitle: "Eritrean People's Liberation Front (EPLF) — Sahel & Afabet (Dic 1990 · EPLF_1977)",
+      };
+    }
+    if (sector === 'ASSAB') {
+      return {
+        o: 'ETH',
+        name: "Assab (Debubawi Keyih Bahri) — Porto Strategico PDRE sul Mar Rosso (Mengistu Dic 1990 · ETH)",
+        note: "31 Dicembre 1990 (Eritrea — Porto di Assab): dopo la perdita di Massaua a febbraio 1990 (Operazione Fenkil), Assab resta l'unico grande sbocco marittimo controllato dalla Repubblica Democratica Popolare d'Etiopia (PDRE · Mengistu Haile Mariam ancora al potere fino al mag 1991).",
+        faction: 'Comintern',
+        adminTitle: "Repubblica Democratica Popolare d'Etiopia (PDRE · Mengistu) — Assab (Dic 1990)",
+      };
+    }
+    if (sector === 'ASMARA') {
+      return {
+        o: 'ETH',
+        name: "Asmara / Maekel — Enclave PDRE Assediata (Ponte Aereo Etiope · Dic 1990 · ETH)",
+        note: "Febbraio – 31 Dicembre 1990 (Eritrea — Asmara): dopo la caduta di Massaua in mano all'EPLF (8–10 feb 1990), la guarnigione etiopica di Asmara resta isolata via terra e rifornita esclusivamente tramite ponte aereo dalla PDRE di Mengistu Haile Mariam fino al maggio 1991.",
+        faction: 'Comintern',
+        adminTitle: "Repubblica Democratica Popolare d'Etiopia (PDRE · Mengistu) — Asmara Assediata (Dic 1990)",
+      };
+    }
+    return {
+      o: 'ERI_EPLF',
+      name: "Massaua & Bassopiani Eritrei — EPLF (Operazione Fenkil 8–10 Feb 1990 · EPLF_1977)",
+      note: "8–10 Febbraio – 31 Dicembre 1990 (Eritrea — Conquista EPLF di Massaua): con l'Operazione Fenkil (8–10 feb 1990), l'EPLF espugna il porto strategico di Massaua tagliando fuori via terra Asmara e collegando i bassopiani al Sahel liberato (Asmara e Assab restano presidiate dalla PDRE fino al mag 1991).",
+      faction: 'Neutrale',
+      adminTitle: "Eritrean People's Liberation Front (EPLF) — Massaua & Territori Liberati (Dic 1990 · EPLF_1977)",
+    };
+  }
+
   if (s >= 65) {
     if (sector === 'NAKFA') {
       return {

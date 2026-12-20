@@ -41,7 +41,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [-3.00, 53.40],  // Liverpool
     ],
     description: 'La fondamentale linea di rifornimento vitale per la sopravvivenza della Gran Bretagna (armi, petrolio, cibo) e successiva arteria postbellica.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67],
   },
   {
     id: 'mediterranean_suez_lifeline',
@@ -63,7 +63,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [45.00, 12.80],  // Aden (Oceano Indiano)
     ],
     description: 'Il corridoio imperiale britannico più rapido per collegare la madrepatria con l\'India Britannica, il Medio Oriente e l\'Estremo Oriente.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67],
   },
   {
     id: 'cape_route',
@@ -85,7 +85,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [72.85, 18.95],  // Bombay (India)
     ],
     description: 'Rotta strategica oceanica dell\'Atlantico meridionale e dell\'Oceano Indiano lungo il Capo di Buona Speranza.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67],
   },
   {
     id: 'pacific_singapore_tokyo',
@@ -128,7 +128,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       ],
     ],
     description: 'La fondamentale linea di comunicazione aeronavale e mercantile che unisce la costa pacifica statunitense a Pearl Harbor, Guam e alle Filippine attraverso l\'Oceano Pacifico.',
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66],
+    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67],
   },
 
   // Nuove rotte strategiche per il conflitto bellico (1940-1945)
@@ -358,7 +358,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'mediterranean_suez_lifeline':
-      if (step >= 66) {
+      if (step >= 67) {
+        statusNote = 'MEDITERRANEO 1990 — Riunificazione Tedesca (3 Ott) · CFE & Carta di Parigi (19–21 Nov) · Fine Guerra Civile Libano (13 Ott) · Sede Lega Araba al Cairo';
+        isContested = true;
+        color = '#5aa0c2';
+        description = 'Nel 1990 il Mediterraneo sostiene il ponte logistico di Desert Shield verso il Canale di Suez; la caduta di Michel Aoun chiude la guerra civile libanese (13 ott), la Lega Araba riporta la sede al Cairo e a Parigi la Carta di Parigi (21 nov) chiude la Guerra Fredda.';
+      } else if (step >= 66) {
         statusNote = 'MEDITERRANEO 1989 — Vertice di Malta (2–3 Dic) · Taba Resa a EGY (15 Mar) · Rientro Egitto Lega Araba (23 Mag) · Ta if Libano (22 Ott)';
         isContested = true;
         color = '#5aa0c2';
@@ -541,7 +546,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'cape_route':
-      if (step >= 66) {
+      if (step >= 67) {
+        statusNote = 'GOLFO & INDIANO 1990 — Kuwait Annesso (2 Ago) · Blocco Navale Ris. 661 & Desert Shield · Namibia Indipendente (21 Mar · Walvis Bay SAF) · Yemen Unificato (22 Mag) · Ritiro IPKF (24 Mar)';
+        isContested = true;
+        color = '#ad7e64';
+        description = 'Nel Golfo Persico e nell Oceano Indiano del 1990 l Iraq invade e annette il Kuwait (2–28 ago · embargo marittimo Ris. 661 e schieramento difensivo Desert Shield · nessuna offensiva Desert Storm pre-1991). La Namibia conquista l indipendenza (Walvis Bay ancora SAF), lo Yemen si riunifica (YEM_1990) e l IPKF lascia totalmente lo Sri Lanka (24 mar).';
+      } else if (step >= 66) {
         statusNote = 'INDIANO & AFRICA 1989 — UNTAG Namibia (1° Apr) · Ritiro IPKF Concordato (18 Set) · EPRDF Tigray · Nimba Liberia (24 Dic)';
         isContested = true;
         color = '#ad7e64';
@@ -713,7 +723,12 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
       break;
 
     case 'transpacific_us_hawaii':
-      if (step >= 66) {
+      if (step >= 67) {
+        statusNote = 'PACIFICO & ASIA 1990 — Fine TTPI ONU (Ris. 683 · 22 Dic · FSM/MHL/CNMI · Palau TTPI) · Elezioni Myanmar NLD · Mongolia Lug 1990 · Bougainville BRA';
+        isContested = true;
+        color = '#3d6c96';
+        description = 'Nel Pacifico del 1990 la Risoluzione CdS ONU 683 (22 dic) pone formalmente fine al mandato fiduciario USA su Micronesia, Isole Marshall e Marianne Settentrionali (Palau resta TTPI; FSM/MHL ancora non ONU). A Bougainville il BRA proclama una UDI non riconosciuta e in Myanmar lo SLORC annulla il voto NLD.';
+      } else if (step >= 66) {
         statusNote = 'PACIFICO & ASIA 1989 — Era Heisei (Akihito) · Tienanmen · Unione di Myanmar · Stato di Cambogia (CAM_1989) · Ritiro VIE & URSS AFG';
         isContested = true;
         color = '#3d6c96';

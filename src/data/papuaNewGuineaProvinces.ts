@@ -977,6 +977,15 @@ export function resolvePapuaNewGuineaProvince(ft: any, s: number): ResolvedTerri
   if (meta) {
     const sov = meta.getSovereign ? meta.getSovereign(s) : meta.sovereign;
     const fac = meta.getFaction ? meta.getFaction(s) : meta.faction;
+    if (s >= 67 && meta.id === 'PGNSB') {
+      return makeResult(
+        'PNG',
+        `${meta.modernName} — Papua Nuova Guinea (UDI BRA Bougainville Mag 1990 Non Riconosciuta)`,
+        `${meta.modernName} · Maggio – 31 Dicembre 1990 (Crisi di Bougainville): dopo il ritiro delle forze governative e la chiusura della miniera di Panguna, il 17 maggio 1990 l'Esercito Rivoluzionario di Bougainville (BRA) proclama unilateralmente l'indipendenza (non riconosciuta a livello internazionale). Il territorio resta cartograficamente parte della sovranità della Papua Nuova Guinea (PNG).`,
+        'Alleati',
+        `Independent State of Papua New Guinea — Bougainville (Secessione BRA Non Riconosciuta · Mag–Dic 1990)`
+      );
+    }
     if (s >= 52) {
       const isBougainville = meta.id === 'PGNSB';
       return makeResult(

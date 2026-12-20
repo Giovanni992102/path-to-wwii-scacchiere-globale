@@ -236,6 +236,18 @@ import {
   ROM_1989_DATA_URL,
   POL_1989_DATA_URL,
 } from './flags/flags1989';
+import {
+  NAM_1990_DATA_URL,
+  YEM_1990_DATA_URL,
+  BUL_1990_DATA_URL,
+  DMA_1990_DATA_URL,
+  CRO_1990_DATA_URL,
+  EST_1990_DATA_URL,
+  LVA_1990_DATA_URL,
+  MDA_1990_DATA_URL,
+  ARM_1990_DATA_URL,
+  GEO_1990_DATA_URL,
+} from './flags/flags1990';
 
 const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: number }> = {
   MOZ_1975: { dataUrl: MOZ_1975_DATA_URL, width: 1023, height: 614 },
@@ -318,6 +330,16 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   CAM_1989: { dataUrl: CAM_1989_DATA_URL, width: 1800, height: 1200 },
   ROM_1989: { dataUrl: ROM_1989_DATA_URL, width: 600, height: 400 },
   POL_1989: { dataUrl: POL_1989_DATA_URL, width: 1280, height: 800 },
+  NAM_1990: { dataUrl: NAM_1990_DATA_URL, width: 900, height: 600 },
+  YEM_1990: { dataUrl: YEM_1990_DATA_URL, width: 900, height: 600 },
+  BUL_1990: { dataUrl: BUL_1990_DATA_URL, width: 1000, height: 600 },
+  DMA_1990: { dataUrl: DMA_1990_DATA_URL, width: 1200, height: 600 },
+  CRO_1990: { dataUrl: CRO_1990_DATA_URL, width: 1200, height: 600 },
+  EST_1990: { dataUrl: EST_1990_DATA_URL, width: 990, height: 630 },
+  LVA_1990: { dataUrl: LVA_1990_DATA_URL, width: 1200, height: 600 },
+  MDA_1990: { dataUrl: MDA_1990_DATA_URL, width: 1800, height: 900 },
+  ARM_1990: { dataUrl: ARM_1990_DATA_URL, width: 1200, height: 600 },
+  GEO_1990: { dataUrl: GEO_1990_DATA_URL, width: 1000, height: 600 },
 };
 
 import { FLAGS_1936 } from './flags/flags1936';
@@ -1058,9 +1080,12 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   ROM_1965: () => officialSvgFlag('ROM_1965', 'Repubblica Socialista di Romania — RSR (Costituzione 21 Agosto 1965)'),
   ROM_1989: () => officialSvgFlag('ROM_1989', 'Romania — FSN Post-Ceaușescu (Decreto 27 Dicembre 1989 · Tricolore senza stemma)'),
 
-  // ZARATO DI BULGARIA & REPUBBLICA POPOLARE DI BULGARIA (Costituzione Dimitrov 4 dic 1947; Revisione 1967–1971; Costituzione 18 mag 1971 — Step >= 48)
+  // ZARATO DI BULGARIA, REPUBBLICA POPOLARE (1947–1990) & REPUBBLICA DI BULGARIA (27 Nov 1990+)
   BUL: (step?: number) => {
     const s = typeof step === 'number' ? step : 0;
+    if (s >= 67) {
+      return officialSvgFlag('BUL_1990', 'Repubblica di Bulgaria — Tricolore privo dello stemma NRB (27 Novembre 1990+)');
+    }
     if (s >= 48) {
       return officialSvgFlag('BUL_1971', 'Repubblica Popolare di Bulgaria (Costituzione 18 Maggio 1971 · Nastro 681–1944)');
     }
@@ -1157,6 +1182,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   // REPUBBLICHE COSTITUTIVE DELLA JUGOSLAVIA FNRJ (1946/47–1990/92, Wikimedia Commons verbatim)
   YUG_SLO_1947: () => officialSvgFlag('YUG_SLO_1947', 'NR Slovenija — Repubblica Popolare di Slovenia (dal 16 Gen 1947)'),
   YUG_CRO_1947: () => officialSvgFlag('YUG_CRO_1947', 'NR Hrvatska — Repubblica Popolare di Croazia (dal 18 Gen 1947)'),
+  CRO_1990: () => officialSvgFlag('CRO_1990', 'Repubblica di Croazia (RSFJ) — Tricolore con Stemma a Corona Araldica (21 Dicembre 1990+)'),
   YUG_BIH_1946: () => officialSvgFlag('YUG_BIH_1946', 'NR Bosna i Hercegovina — Repubblica Popolare di Bosnia ed Erzegovina (dal 31 Dic 1946)'),
   YUG_MNE_SRB_1947: () => officialSvgFlag('YUG_MNE_SRB_1947', 'NR Crna Gora / NR Srbija — Repubblica Popolare (1946/47)'),
   YUG_MKD_1946: () => officialSvgFlag('YUG_MKD_1946', 'NR Makedonija — Repubblica Popolare di Macedonia (dal 31 Dic 1946)'),
@@ -2714,15 +2740,16 @@ HISTORICAL_FLAGS['KINGDOM OF SAUDI ARABIA'] = HISTORICAL_FLAGS['SAU'];
 
 
 
-HISTORICAL_FLAGS['YEM'] = () =>
+HISTORICAL_FLAGS['YEM_1990'] = () =>
+  officialSvgFlag('YEM_1990', 'Repubblica dello Yemen — Tricolore Panarabo Unificato (22 Maggio 1990+)');
 
-  svgWrap(
-
-    `<image href="${YEM_FLAG_DATA_URL}" xlink:href="${YEM_FLAG_DATA_URL}" width="600" height="300" preserveAspectRatio="none" />`,
-
-    '0 0 600 300'
-
-  );
+HISTORICAL_FLAGS['YEM'] = (step?: number) =>
+  step !== undefined && step >= 67
+    ? HISTORICAL_FLAGS['YEM_1990']()
+    : svgWrap(
+        `<image href="${YEM_FLAG_DATA_URL}" xlink:href="${YEM_FLAG_DATA_URL}" width="600" height="300" preserveAspectRatio="none" />`,
+        '0 0 600 300'
+      );
 
 HISTORICAL_FLAGS['YEMEN'] = HISTORICAL_FLAGS['YEM'];
 
@@ -3350,6 +3377,8 @@ HISTORICAL_FLAGS['GEO_SSR_1937'] = () =>
   officialSvgFlag('GEO_SSR_1937', 'RSS Georgiana (URSS — 1937–1951)');
 HISTORICAL_FLAGS['GEO_SSR_1951'] = () =>
   officialSvgFlag('GEO_SSR_1951', 'RSS Georgiana (URSS — 1951–1990)');
+HISTORICAL_FLAGS['GEO_1990'] = () =>
+  officialSvgFlag('GEO_1990', 'Repubblica di Georgia (URSS) — Bandiera Amaranto con Cantone Nero-Bianco (14 Nov 1990–2004)');
 HISTORICAL_FLAGS['KAZ_SSR_1940'] = () =>
   officialSvgFlag('KAZ_SSR_1940', 'RSS Kazaka (URSS — 1940–1953)');
 HISTORICAL_FLAGS['KAZ_SSR_1953'] = () =>
@@ -3358,14 +3387,20 @@ HISTORICAL_FLAGS['MDA_SSR_1941'] = () =>
   officialSvgFlag('MDA_SSR_1941', 'RSS Moldava (URSS — 1941–1952)');
 HISTORICAL_FLAGS['MDA_SSR_1952'] = () =>
   officialSvgFlag('MDA_SSR_1952', 'RSS Moldava (URSS — 1952–1990)');
+HISTORICAL_FLAGS['MDA_1990'] = () =>
+  officialSvgFlag('MDA_1990', 'RSS Moldava / Moldova (URSS) — Tricolore Blu-Giallo-Rosso con Stemma (27 Apr / 3 Nov 1990+)');
 HISTORICAL_FLAGS['EST_SSR_1940'] = () =>
   officialSvgFlag('EST_SSR_1940', 'RSS Estone (URSS — 1940–1953)');
 HISTORICAL_FLAGS['EST_SSR_1953'] = () =>
   officialSvgFlag('EST_SSR_1953', 'RSS Estone (URSS — 1953–1990)');
+HISTORICAL_FLAGS['EST_1990'] = () =>
+  officialSvgFlag('EST_1990', 'Repubblica di Estonia (URSS) — Tricolore Blu-Nero-Bianco Ripristinato (8 Mag 1990+)');
 HISTORICAL_FLAGS['LVA_SSR_1940'] = () =>
   officialSvgFlag('LVA_SSR_1940', 'RSS Lettone (URSS — 1940–1953)');
 HISTORICAL_FLAGS['LVA_SSR_1953'] = () =>
   officialSvgFlag('LVA_SSR_1953', 'RSS Lettone (URSS — 1953–1990)');
+HISTORICAL_FLAGS['LVA_1990'] = () =>
+  officialSvgFlag('LVA_1990', 'Repubblica di Lettonia (URSS) — Bandiera Rosso Carmesino-Bianco-Rosso Ripristinata (27 Feb 1990+)');
 HISTORICAL_FLAGS['LTU_SSR_1940'] = () =>
   officialSvgFlag('LTU_SSR_1940', 'RSS Lituana (URSS — 1940–1953)');
 HISTORICAL_FLAGS['LTU_SSR_1953'] = () =>
@@ -3384,6 +3419,8 @@ HISTORICAL_FLAGS['ARM_SSR_1940'] = () =>
   officialSvgFlag('ARM_SSR_1940', 'RSS Armena (URSS — 6 Set 1940 – Dic 1952)');
 HISTORICAL_FLAGS['ARM_SSR_1952'] = () =>
   officialSvgFlag('ARM_SSR_1952', 'RSS Armena (URSS — Decreto del 17 Dic 1952)');
+HISTORICAL_FLAGS['ARM_1990'] = () =>
+  officialSvgFlag('ARM_1990', 'Repubblica di Armenia (URSS) — Tricolore Rosso-Blu-Arancione Ripristinato (24 Ago 1990+)');
 HISTORICAL_FLAGS['AZE_SSR_1937'] = () =>
   officialSvgFlag('AZE_SSR_1937', 'RSS Azera (URSS — 1937 – Mar 1940)');
 HISTORICAL_FLAGS['AZE_SSR_1940'] = () =>
@@ -3584,9 +3621,15 @@ HISTORICAL_FLAGS['FROLINAT'] = () => HISTORICAL_FLAGS['FROLINAT_1966']();
 HISTORICAL_FLAGS['TCD_FAN'] = () => HISTORICAL_FLAGS['TCD_1959']();
 HISTORICAL_FLAGS['TCD_FAT'] = () => HISTORICAL_FLAGS['TCD_1959']();
 HISTORICAL_FLAGS['BEN_1975'] = () =>
-  officialSvgFlag('BEN_1975', 'Repubblica Popolare del Benin — Bandiera Verde con Stella Rossa (1° Dic 1975 – 1990)');
+  officialSvgFlag('BEN_1975', 'Repubblica Popolare del Benin — Bandiera Verde con Stella Rossa (1° Dic 1975 – 31 Lug 1990)');
+HISTORICAL_FLAGS['BEN_1990'] = () =>
+  officialSvgFlag('BEN_1959', 'Repubblica del Benin — Ripristino del Tricolore Verde-Giallo-Rosso (1° Ago 1990+)');
 HISTORICAL_FLAGS['BEN'] = (step?: number) =>
-  typeof step === 'number' && step >= 52 ? HISTORICAL_FLAGS['BEN_1975']() : HISTORICAL_FLAGS['BEN_1959']();
+  typeof step === 'number' && step >= 67
+    ? HISTORICAL_FLAGS['BEN_1990']()
+    : typeof step === 'number' && step >= 52
+    ? HISTORICAL_FLAGS['BEN_1975']()
+    : HISTORICAL_FLAGS['BEN_1959']();
 HISTORICAL_FLAGS['NER'] = () => HISTORICAL_FLAGS['NER_1959']();
 HISTORICAL_FLAGS['CIV'] = () => HISTORICAL_FLAGS['CIV_1959']();
 HISTORICAL_FLAGS['HVO'] = (step?: number) =>
@@ -4127,8 +4170,12 @@ HISTORICAL_FLAGS['DMA_1981'] = () =>
   officialSvgFlag('DMA_1981', 'Commonwealth di Dominica — Croce Giallo-Nero-Bianca & Stelle Bordate d\'Oro (3 Nov 1981 – 2 Nov 1988)');
 HISTORICAL_FLAGS['DMA_1988'] = () =>
   officialSvgFlag('DMA_1988', 'Commonwealth di Dominica — Aggiornamento Araldico Emblema Sisserou & Stelle (3 Nov 1988 – 2 Nov 1990)');
+HISTORICAL_FLAGS['DMA_1990'] = () =>
+  officialSvgFlag('DMA_1990', 'Commonwealth di Dominica — Standardizzazione Araldica Definitiva (3 Nov 1990+)');
 HISTORICAL_FLAGS['DMA'] = (step?: number) =>
-  step !== undefined && step >= 65
+  step !== undefined && step >= 67
+    ? HISTORICAL_FLAGS['DMA_1990']()
+    : step !== undefined && step >= 65
     ? HISTORICAL_FLAGS['DMA_1988']()
     : step !== undefined && step >= 58
     ? HISTORICAL_FLAGS['DMA_1981']()
@@ -4136,6 +4183,13 @@ HISTORICAL_FLAGS['DMA'] = (step?: number) =>
     ? HISTORICAL_FLAGS['UK'](step)
     : HISTORICAL_FLAGS['DMA_1978']();
 HISTORICAL_FLAGS['DOMINICA'] = HISTORICAL_FLAGS['DMA'];
+
+HISTORICAL_FLAGS['NAM_1990'] = () =>
+  officialSvgFlag('NAM_1990', 'Repubblica di Namibia — Bandiera di Indipendenza (21 Marzo 1990+)');
+HISTORICAL_FLAGS['NAM'] = (step?: number) =>
+  step !== undefined && step < 67 ? HISTORICAL_FLAGS['SAF'](step) : HISTORICAL_FLAGS['NAM_1990']();
+HISTORICAL_FLAGS['NAMIBIA'] = HISTORICAL_FLAGS['NAM'];
+HISTORICAL_FLAGS['NA'] = HISTORICAL_FLAGS['NAM'];
 
 HISTORICAL_FLAGS['LCA_1979'] = () =>
   officialSvgFlag('LCA_1979', 'Saint Lucia — Bandiera Azzurro Ceruleo (Indipendenza 22 Feb 1979 – 2002)');
@@ -4328,6 +4382,7 @@ export function getSecondaryCoFlag(
   if (
     display === 'YUG_SLO_1947' ||
     display === 'YUG_CRO_1947' ||
+    display === 'CRO_1990' ||
     display === 'YUG_BIH_1946' ||
     display === 'YUG_MNE_SRB_1947' ||
     display === 'YUG_MKD_1946'
@@ -4600,14 +4655,18 @@ export function getSecondaryCoFlag(
     display === 'KFSSR_1953' ||
     display === 'GEO_SSR_1937' ||
     display === 'GEO_SSR_1951' ||
+    display === 'GEO_1990' ||
     display === 'KAZ_SSR_1940' ||
     display === 'KAZ_SSR_1953' ||
     display === 'MDA_SSR_1941' ||
     display === 'MDA_SSR_1952' ||
+    display === 'MDA_1990' ||
     display === 'EST_SSR_1940' ||
     display === 'EST_SSR_1953' ||
+    display === 'EST_1990' ||
     display === 'LVA_SSR_1940' ||
     display === 'LVA_SSR_1953' ||
+    display === 'LVA_1990' ||
     display === 'LTU_SSR_1940' ||
     display === 'LTU_SSR_1953' ||
     display === 'LTU_SSR_1988' ||
@@ -4615,6 +4674,7 @@ export function getSecondaryCoFlag(
     display === 'ARM_SSR_1937' ||
     display === 'ARM_SSR_1940' ||
     display === 'ARM_SSR_1952' ||
+    display === 'ARM_1990' ||
     display === 'AZE_SSR_1937' ||
     display === 'AZE_SSR_1940' ||
     display === 'AZE_SSR_1952' ||
@@ -5818,7 +5878,7 @@ export function getSecondaryCoFlag(
       lkFid === 'LK_NC' ||
       lkFid === 'LK_UP' ||
       lkFid === 'LK_SG';
-    if (step >= 64 && !isLkNonIpkfProv) {
+    if (step >= 64 && step <= 66 && !isLkNonIpkfProv) {
       return {
         code: 'IND',
         title:
@@ -5851,7 +5911,7 @@ export function getSecondaryCoFlag(
     };
   }
 
-  if (step >= 66 && code === 'PAN') {
+  if (step === 66 && code === 'PAN') {
     return {
       code: 'USA',
       title: 'Operation Just Cause — Intervento Militare USA a Panama (20–31 Dicembre 1989 · Noriega rifugiato nella Nunziatura Vaticana)',
@@ -5860,7 +5920,7 @@ export function getSecondaryCoFlag(
   }
 
   if (
-    step >= 66 &&
+    step === 66 &&
     code === 'SAF' &&
     (fidUpper === 'HIST_XX_SOUTH_WEST_AFRICA' ||
       resNameLower.includes('namibia') ||
@@ -5871,6 +5931,18 @@ export function getSecondaryCoFlag(
       code: 'UN_1947',
       title: 'UNTAG (United Nations Transition Assistance Group) — Transizione ONU in Namibia (Ris. 435 · dal 1° Apr 1989 · Sovranità SAF fino Mar 1990)',
       openTarget: 'UN_1947',
+    };
+  }
+
+  if (
+    step >= 67 &&
+    code === 'IRQ' &&
+    (fidUpper === 'HB_KUWAIT' || fidUpper === 'KW' || resNameLower.includes('kuwait'))
+  ) {
+    return {
+      code: 'KWT',
+      title: 'Stato del Kuwait — Occupazione e Annessione Irachena (2–28 Ago 1990 · Ris. ONU 661/662/678 · 19° Governatorato Al-Kuwait)',
+      openTarget: 'KWT',
     };
   }
 
@@ -6160,15 +6232,24 @@ export function getSecondaryCoFlag(
     }
     if (fidUpper.startsWith('SOV_ADM1_GEO_')) {
       return {
-        code: step >= 27 ? 'GEO_SSR_1951' : 'GEO_SSR_1937',
+        code: step >= 67 ? 'GEO_1990' : step >= 27 ? 'GEO_SSR_1951' : 'GEO_SSR_1937',
         title:
-          step >= 27
+          step >= 67
+            ? 'Repubblica di Georgia (URSS) — Bandiera Amaranto Ripristinata (14 Nov 1990 · Ancora Parte URSS)'
+            : step >= 27
             ? 'RSS Georgiana — Bandiera repubblicana con sole raggiante azzurro (1951–1990)'
             : 'RSS Georgiana — Bandiera statale (1937–1951)',
-        openTarget: step >= 27 ? 'GEO_SSR_1951' : 'GEO_SSR_1937',
+        openTarget: step >= 67 ? 'GEO_1990' : step >= 27 ? 'GEO_SSR_1951' : 'GEO_SSR_1937',
       };
     }
     if (fidUpper.startsWith('SOV_ADM1_ARM_')) {
+      if (step >= 67) {
+        return {
+          code: 'ARM_1990',
+          title: 'Repubblica di Armenia (URSS) — Tricolore Nazionale Ripristinato (24 Ago 1990 · Ancora Parte URSS)',
+          openTarget: 'ARM_1990',
+        };
+      }
       if (step >= 29) {
         return {
           code: 'ARM_SSR_1952',
@@ -6371,34 +6452,40 @@ export function getSecondaryCoFlag(
       resNameLower.includes('chisinau')
     ) {
       return {
-        code: step >= 29 ? 'MDA_SSR_1952' : 'MDA_SSR_1941',
+        code: step >= 67 ? 'MDA_1990' : step >= 29 ? 'MDA_SSR_1952' : 'MDA_SSR_1941',
         title:
-          step >= 29
+          step >= 67
+            ? 'RSS Moldava / Moldova (URSS) — Tricolore Blu-Giallo-Rosso (27 Apr / 3 Nov 1990 · Transnistria/Gagauzia Sep.)'
+            : step >= 29
             ? 'RSS Moldava — Bandiera repubblicana con banda verde (1952–1990)'
             : 'RSS Moldava — Bandiera statale (1941–1952)',
-        openTarget: step >= 29 ? 'MDA_SSR_1952' : 'MDA_SSR_1941',
+        openTarget: step >= 67 ? 'MDA_1990' : step >= 29 ? 'MDA_SSR_1952' : 'MDA_SSR_1941',
       };
     }
     if (fidUpper.startsWith('EE')) {
       return {
-        code: step >= 30 ? 'EST_SSR_1953' : 'EST_SSR_1940',
+        code: step >= 67 ? 'EST_1990' : step >= 30 ? 'EST_SSR_1953' : 'EST_SSR_1940',
         title:
-          step >= 65
+          step >= 67
+            ? 'Repubblica di Estonia (URSS) — Tricolore Blu-Nero-Bianco Ripristinato (8 Mag 1990 · Ancora Parte URSS)'
+            : step >= 65
             ? 'RSS Estone — Dichiarazione di Sovranità (16 Nov 1988 · Bandiera Sovietica ancora in vigore de jure al 31 Dic 1988)'
             : step >= 30
             ? 'RSS Estone — Bandiera repubblicana con onde marine (1953–1990)'
             : 'RSS Estone — Bandiera statale (1940–1953)',
-        openTarget: step >= 30 ? 'EST_SSR_1953' : 'EST_SSR_1940',
+        openTarget: step >= 67 ? 'EST_1990' : step >= 30 ? 'EST_SSR_1953' : 'EST_SSR_1940',
       };
     }
     if (fidUpper.startsWith('LV')) {
       return {
-        code: step >= 30 ? 'LVA_SSR_1953' : 'LVA_SSR_1940',
+        code: step >= 67 ? 'LVA_1990' : step >= 30 ? 'LVA_SSR_1953' : 'LVA_SSR_1940',
         title:
-          step >= 30
+          step >= 67
+            ? 'Repubblica di Lettonia (URSS) — Bandiera Rosso Carmesino-Bianco-Rosso (27 Feb 1990 · Ancora Parte URSS)'
+            : step >= 30
             ? 'RSS Lettone — Bandiera repubblicana con onde del Daugava (1953–1990)'
             : 'RSS Lettone — Bandiera statale (1940–1953)',
-        openTarget: step >= 30 ? 'LVA_SSR_1953' : 'LVA_SSR_1940',
+        openTarget: step >= 67 ? 'LVA_1990' : step >= 30 ? 'LVA_SSR_1953' : 'LVA_SSR_1940',
       };
     }
     if (
@@ -6466,11 +6553,14 @@ export function getSecondaryCoFlag(
     }
     if (fidUpper.startsWith('HR') || resNameLower.includes('croazia') || resNameLower.includes('hrvatska')) {
       return {
-        code: 'YUG_CRO_1947',
-        title: isSfrjEra
-          ? 'Repubblica Socialista di Croazia (SR Hrvatska — SFRJ · Costituzione 7 Apr 1963)'
-          : 'Repubblica Popolare di Croazia (NR Hrvatska — FNRJ, adottata il 18 Gen 1947)',
-        openTarget: 'YUG_CRO_1947',
+        code: step >= 67 ? 'CRO_1990' : 'YUG_CRO_1947',
+        title:
+          step >= 67
+            ? 'Repubblica di Croazia (RSFJ) — Bandiera con Stemma a Corona (21 Dic 1990 · Costituzione di Natale · SAO Krajina)'
+            : isSfrjEra
+            ? 'Repubblica Socialista di Croazia (SR Hrvatska — SFRJ · Costituzione 7 Apr 1963)'
+            : 'Repubblica Popolare di Croazia (NR Hrvatska — FNRJ, adottata il 18 Gen 1947)',
+        openTarget: step >= 67 ? 'CRO_1990' : 'YUG_CRO_1947',
       };
     }
     if (

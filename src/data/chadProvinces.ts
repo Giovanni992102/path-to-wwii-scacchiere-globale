@@ -410,6 +410,30 @@ export function resolveChadProvince(feature: any, step: number): ResolvedTerrito
     );
   }
 
+  // 1990 (Step 67): Idriss Déby (MPS) rovescia Hissène Habré (1–2 Dic 1990); TD_AOUZOU resta occupata da LBY
+  if (s >= 67) {
+    if (meta.id === 'TD_AOUZOU') {
+      return makeResult(
+        'LBY',
+        'Striscia di Aouzou — Gran Jamahiriya Libica (Disputa CIG · Ancora Occupata da LBY · Dic 1990)',
+        "31 Dicembre 1990 (Striscia di Aouzou): nonostante il rovesciamento di Hissène Habré da parte di Idriss Déby (1–2 dic 1990) sostenuto da Tripoli, la Striscia di Aouzou resta sotto occupazione militare effettiva della Libia (LBY_1977) in attesa della sentenza CIG del 1994.",
+        'Neutrale',
+        'Gran Jamahiriya Araba Libica — Settore Conteso di Aouzou (Disputa CIG · Dic 1990)'
+      );
+    }
+    return makeResult(
+      'TCD',
+      meta.id === 'TD_ND'
+        ? 'N’Djamena — Repubblica del Ciad (MPS · Idriss Déby Presa del Potere 1–2 Dic 1990)'
+        : `${regionName} — Repubblica del Ciad (MPS Idriss Déby · Dic 1990)`,
+      meta.id === 'TD_ND'
+        ? "1–2 Dicembre – 31 Dicembre 1990 (Ciad — N’Djamena): partito dal Darfur, il Movimento Patriottico di Salvezza (MPS) guidato da Idriss Déby rovescia Hissène Habré ed entra nella capitale il 2 dicembre 1990 (Habré fugge in Camerun)."
+        : `${regionDetail} Dopo la vittoria del Movimento Patriottico di Salvezza (MPS) di Idriss Déby (1–2 dic 1990), la regione passa sotto il nuovo governo di N’Djamena.`,
+      'Neutrale',
+      `République du Tchad — MPS Idriss Déby (2 Dic 1990 · ${hub})`
+    );
+  }
+
   // 1989 (Step 66): Accordo di Algeri (31 Ago 1989) su Aouzou — TD_AOUZOU resta occupata da LBY fino alla sentenza CIG del 1994
   if (s >= 66) {
     if (meta.id === 'TD_AOUZOU') {

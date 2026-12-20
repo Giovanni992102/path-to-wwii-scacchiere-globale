@@ -214,6 +214,35 @@ export function resolveSriLankaProvince(fidRaw: string, p: any, s: number): SriL
     };
   }
 
+  // ── 1990 (Step 67): Ritiro Totale IPKF (24 Mar 1990 · Fine Co-Bandiera IND) & Scoppio Eelam War II (Giu 1990) ──
+  if (s >= 67) {
+    if (isNorth) {
+      return {
+        o: 'CEY',
+        name: `Sri Lanka — ${label} (IPKF Ritirato 24 Mar 1990 · Eelam War II vs LTTE)`,
+        note: "24 Marzo / Giugno – 31 Dicembre 1990 (Provincia Settentrionale — Jaffna / Vanni): il 24 marzo 1990 l'ultimo contingente indiano dell'IPKF lascia lo Sri Lanka (cessazione della co-bandiera IND). A giugno crolla la tregua con le Tigri Tamil e scoppia la Seconda Guerra di Eelam (Eelam War II), con l'LTTE saldamente radicato nella penisola di Jaffna.",
+        fac: 'Neutrale',
+        adminTitle: 'Democratic Socialist Republic of Sri Lanka — North-Eastern Province (Eelam War II · No IPKF · Dic 1990)',
+      };
+    }
+    if (isEast) {
+      return {
+        o: 'CEY',
+        name: `Sri Lanka — ${label} (IPKF Ritirato 24 Mar 1990 · Eelam War II · Trincomalee / Batticaloa)`,
+        note: "24 Marzo / Giugno – 31 Dicembre 1990 (Provincia Orientale): completata l'evacuazione dell'IPKF indiano (24 mar · nessuna co-bandiera IND); dall'estate i combattimenti di Eelam War II riprendono violentemente tra forze governative e guerriglia LTTE.",
+        fac: 'Neutrale',
+        adminTitle: 'Democratic Socialist Republic of Sri Lanka — North-Eastern Province (Eelam War II · Dic 1990)',
+      };
+    }
+    return {
+      o: 'CEY',
+      name: `Sri Lanka — ${label} (Pres. Premadasa · IPKF Ritirato · Eelam War II 1990)`,
+      note: `31 Dicembre 1990 (${label}): con la conclusione del ritiro indiano (24 marzo 1990) e la repressione del JVP (nov 1989), il governo di Ranasinghe Premadasa concentra gli sforzi militari su Eelam War II nel nord e nell'est.`,
+      fac: 'Neutrale',
+      adminTitle: `Democratic Socialist Republic of Sri Lanka — Pres. Ranasinghe Premadasa (${label} · Dic 1990)`,
+    };
+  }
+
   // ── 1989 (Step 66): Pres. Premadasa (2 gen 1989), Accordo Ritiro IPKF (18 set 1989, ancora su LK_NP/LK_EP), JVP sconfitto (13 nov 1989) ──
   if (s >= 66) {
     if (isNorth) {

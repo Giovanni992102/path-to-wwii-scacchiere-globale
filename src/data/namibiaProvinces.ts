@@ -53,6 +53,9 @@ export const NAMIBIA_PROVINCES_META: Record<string, NamibiaProvinceInfo> = {
     s7: 'Autunno 1940: Mobilitazione economica e mineraria totale del Mandato. La Consolidated Diamond Mines (CDM) di Ernest Oppenheimer a Oranjemund, le miniere di piombo, zinco e vanadio di Tsumeb e Grootfontein e l\'allevamento di karakul forniscono valuta pregiata e materiali strategici vitali per lo sforzo bellico dell\'Impero Britannico.',
     s8: 'Aprile 1941: Mentre le divisioni del Sudafrica entrano vittoriose ad Addis Abeba (6 aprile 1941) sconfiggendo le forze dell\'AOI italiana, il South West Africa consolida la propria sicurezza interna. Smuts ribadisce che il Mandato costituisce parte integrante della sfera geostrategica sudafricana, escludendo ogni futura cessione territoriale a potenze straniere.',
     getNote(s: number): string {
+      if (s >= 67) {
+        return "21 Marzo / 23 Aprile – 31 Dicembre 1990 (Repubblica di Namibia — Indipendenza Sovrana): il 21 marzo 1990 cessa definitivamente l'amministrazione sudafricana e la missione ONU UNTAG; nasce la Repubblica di Namibia con capitale Windhoek e Presidente Sam Nujoma (SWAPO · membro ONU dal 23 aprile 1990 · bandiera NAM_1990). Eccezione critica: l'enclave portuale di Walvis Bay e le 12 Isole del Pinguino restano sotto sovranità diretta del Sudafrica (SAF) fino al 1° marzo 1994.";
+      }
       if (s >= 43) {
         return "26 Agosto – 27 Ottobre – 31 Dicembre 1966 (Africa del Sud-Ovest / Namibia — Inizio Guerra d'Indipendenza SWAPO & Ris. ONU 2145): il 26 agosto 1966 a Omugulugwombashe (Ovamboland) forze sudafricane attaccano il campo guerrigliero della SWAPO (PLAN), segnando l'inizio ufficiale della lotta armata d'indipendenza namibiana. Il 27 ottobre 1966 l'Assemblea Generale ONU approva la Risoluzione 2145 (XXI) che revoca formalmente il Mandato del Sudafrica dichiarando il territorio sotto responsabilità diretta delle Nazioni Unite; al 31 dicembre 1966 Pretoria respinge tuttavia la revoca e mantiene il pieno controllo militare ed amministrativo de facto.";
       }
@@ -65,6 +68,7 @@ export const NAMIBIA_PROVINCES_META: Record<string, NamibiaProvinceInfo> = {
       return this.s8;
     },
     getHistoricalName(s: number): string {
+      if (s >= 67) return 'Repubblica di Namibia (Indipendenza 21 Mar 1990 · Sam Nujoma / SWAPO · Walvis Bay Ancora SAF)';
       if (s >= 43) return 'Africa del Sud-Ovest / Namibia (Occupazione De Facto Sudafrica · Mandato Revocato ONU Ris. 2145 · Guerriglia SWAPO)';
       if (s >= 19) return 'South West Africa / Suidwes-Afrika (Amministrazione Sudafricana — Disputa ONU)';
       if (s <= 3) return 'Suidwes-Afrika / South West Africa (Windhoek)';
@@ -73,6 +77,7 @@ export const NAMIBIA_PROVINCES_META: Record<string, NamibiaProvinceInfo> = {
       return 'South West Africa / Suidwes-Afrika (Allied Base — Jan Smuts Administration)';
     },
     getAdminTitle(s: number): string {
+      if (s >= 67) return 'Republic of Namibia (President Sam Nujoma · SWAPO · Windhoek · Independent 21 Mar 1990 · UN 23 Apr 1990)';
       if (s >= 43) return 'Republic of South Africa De Facto Occupation of South West Africa (Mandate Revoked by UNGA Res. 2145, 27 Oct 1966 · SWAPO PLAN Insurgency in Ovamboland)';
       if (s >= 19) return 'Union of South Africa Administration of SWA (Administrator P.I. Hoogenhout — Windhoek)';
       if (s <= 3) return 'League of Nations Mandate (Union of South Africa — Administrator David G. Conradie)';
@@ -80,9 +85,10 @@ export const NAMIBIA_PROVINCES_META: Record<string, NamibiaProvinceInfo> = {
       return 'South African Mandate / Allied Strategic Territory (Gov. David G. Conradie)';
     },
     getSovereign(s: number): string {
-      return 'SAF';
+      return s >= 67 ? 'NAM' : 'SAF';
     },
     getFaction(s: number): FactionType {
+      if (s >= 67) return 'Neutrale';
       return s >= 4 ? 'Alleati' : 'Neutrale';
     },
   },
@@ -105,6 +111,7 @@ export const NAMIBIA_PROVINCES_META: Record<string, NamibiaProvinceInfo> = {
     s7: 'Autunno 1940: Potenziamento della base aerea costiera per idrovolanti e aerei da pattugliamento della SAAF (South African Air Force). Il porto gestisce l\'imbarco dei concentrati di minerali strategici e delle scorte alimentari dirette in Gran Bretagna.',
     s8: 'Aprile 1941: Roccaforte atlantica consolidata della marina e dell\'aviazione sudafricana. Walvis Bay garantisce la protezione dei convogli oceanici WS ("Winston Specials") diretti in Medio Oriente attraverso il Capo di Buona Speranza, respingendo ogni minaccia sottomarina dell\'Asse.',
     getNote(s: number): string {
+      if (s >= 67) return '21 Marzo – 31 Dicembre 1990 (Walvis Bay — Exclave Portuale della Repubblica del Sudafrica): nonostante l’indipendenza della Namibia (21 mar 1990), Pretoria conserva la sovranità diretta e l’amministrazione sull’enclave portuale di Walvis Bay (incorporata nella Provincia del Capo) e sulle 12 Isole del Pinguino fino al trasferimento del 1° marzo 1994.';
       if (s >= 19) return '1947: Porto franco e territorio sovrano sudafricano appartenente alla Provincia del Capo, snodo commerciale atlantico per le esportazioni minerarie dell\'Africa del Sud-Ovest nel dopoguerra.';
       if (s <= 1) return this.s0_1;
       if (s <= 4) return this.s2_4;
@@ -114,12 +121,14 @@ export const NAMIBIA_PROVINCES_META: Record<string, NamibiaProvinceInfo> = {
       return this.s8;
     },
     getHistoricalName(s: number): string {
+      if (s >= 67) return 'Walvis Bay & Penguin Islands (Exclave Portuale Sovrana del Sudafrica · Esclusa da Namibia fino al 1994)';
       if (s >= 19) return 'Walvis Bay (Exclave Portuale dell\'Unione Sudafricana)';
       if (s <= 3) return 'Walvis Bay (Exclave of the Union of South Africa)';
       if (s <= 5) return 'Walvis Bay Naval Station (Cape Province, South Africa)';
       return 'Walvis Bay Fortress & Allied Port (Union of South Africa)';
     },
     getAdminTitle(s: number): string {
+      if (s >= 67) return 'Republic of South Africa — Port and Settlement of Walvis Bay (Cape Province · Sovereign Exclave until 1 Mar 1994)';
       if (s >= 19) return 'Port of Walvis Bay (Cape Province Administration — Union of South Africa)';
       if (s <= 3) return 'Port and Settlement of Walvis Bay (Cape Province Administration)';
       if (s <= 6) return 'South African Seaward Defence Force & Port Command (Walvis Bay)';
@@ -151,6 +160,7 @@ export function resolveNamibiaProvince(
   } else if (
     k.includes('south west africa') ||
     k.includes('south-west africa') ||
+    k.includes('south_west_africa') ||
     k.includes('suidwes') ||
     k.includes('südwest') ||
     k.includes('namibia') ||

@@ -1570,7 +1570,12 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     id: 'YEM',
     c: '#6c8c3e',
     f: 'Neutrale',
-    l: (s) => (s !== undefined && s >= 19 ? 'Regno Mutawakkilita dello Yemen (Membro ONU)' : 'Regno Mutawakkilita dello Yemen'),
+    l: (s) =>
+      s !== undefined && s >= 67
+        ? 'Repubblica dello Yemen (Riunificazione 22 Maggio 1990 · YAR + YMD · Capitale Politica Sana\'a / Economica Aden)'
+        : s !== undefined && s >= 19
+          ? 'Regno Mutawakkilita dello Yemen (Membro ONU)'
+          : 'Regno Mutawakkilita dello Yemen',
     shortName: 'Yemen',
     leader: 'Imam Yahya Muhammad Hamid ed-Din',
     capital: 'Sana\'a',
@@ -3803,6 +3808,24 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
   },
 
   // ==========================================
+  // NUOVI STATI SOVRANI DEL 1990 (NAM)
+  // ==========================================
+  NAM: {
+    id: 'NAM',
+    c: '#1d4ed8',
+    f: 'Neutrale',
+    l: () =>
+      'Repubblica di Namibia (Indipendenza Sovrana dal Sudafrica — 21 Marzo 1990 · ONU 23 Apr · Walvis Bay Ancora SAF)',
+    shortName: 'Namibia',
+    leader: 'Presidente Sam Nujoma (SWAPO · Windhoek · Indipendenza 21 Mar 1990)',
+    capital: 'Windhoek',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['NAM', 'NA', 'NAMIBIA', 'REPUBLIC_OF_NAMIBIA', 'REPUBBLICA_DI_NAMIBIA', '516'],
+    isSubject: false,
+  },
+
+  // ==========================================
   // FALLBACK NEUTRALE GENERALE
   // ==========================================
   NEU: {
@@ -4417,6 +4440,11 @@ export const OWNER_ALIASES: Record<string, string> = {
   BRUNEI: 'BRN',
   BRUNEI_DARUSSALAM: 'BRN',
   NEGARA_BRUNEI_DARUSSALAM: 'BRN',
+  NAM: 'NAM',
+  NA: 'NAM',
+  NAMIBIA: 'NAM',
+  REPUBLIC_OF_NAMIBIA: 'NAM',
+  REPUBBLICA_DI_NAMIBIA: 'NAM',
 };
 
 /**

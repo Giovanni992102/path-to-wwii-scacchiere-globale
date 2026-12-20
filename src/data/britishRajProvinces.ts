@@ -2281,6 +2281,26 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
 
   // 1. Burma / Birmania (MM_) — Independent Union of Burma from 4 January 1948 (s >= 21) -> Union of Myanmar (18 June 1989, s >= 66)
   if (fid.startsWith('MM_') || (meta && meta.cntrCode === 'MM')) {
+    if (s >= 67) {
+      const mmRenameMap90: Record<string, string> = {
+        MM_RAK: 'Rakhine',
+        MM_IRR: 'Ayeyarwady',
+        MM_BAG: 'Bago',
+        MM_RAN: 'Yangon',
+        MM_YGN: 'Yangon',
+      };
+      const provLabel = mmRenameMap90[fid] || (meta && (meta.nutsName || meta.name)) || rawName || 'Myanmar';
+      const isYangon = fid === 'MM_RAN' || fid === 'MM_YGN' || provLabel.toLowerCase().includes('rangoon') || provLabel.toLowerCase().includes('yangon');
+      return makeResult(
+        'BUR',
+        isYangon
+          ? `Yangon — Unione di Myanmar (SLORC Annulla Vittoria NLD 27 Mag 1990 · BUR_1974)`
+          : `Unione di Myanmar — ${provLabel} (SLORC · Elezioni Annullate Mag 1990 · BUR_1974)`,
+        `27 Maggio – 31 Dicembre 1990 (Unione di Myanmar — SLORC): la Lega Nazionale per la Democrazia (NLD) di Aung San Suu Kyi ottiene una vittoria schiacciante alle elezioni del 27 maggio (392 seggi su 485), ma la giunta militare SLORC del Gen. Saw Maung rifiuta il passaggio dei poteri. Bandiera BUR_1974 invariata.`,
+        'Neutrale',
+        `Union of Myanmar · SLORC Military Junta (Gen. Saw Maung · Elezioni Annullate 1990 · Yangon · BUR_1974)`
+      );
+    }
     if (s >= 66) {
       const mmRenameMap89: Record<string, string> = {
         MM_RAK: 'Rakhine',
@@ -2378,6 +2398,21 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
     if (isDec1956) {
       if (fid === 'IN_JK' || fid === 'IN_LAD') {
         const isLadakh = fid === 'IN_LAD';
+        if (s >= 67) {
+          return makeResult(
+            'IND',
+            isLadakh
+              ? "Repubblica dell'India — Jammu e Kashmir · Settore Ladakh (Siachen · PM Chandra Shekhar · Dic 1990)"
+              : "Repubblica dell'India — Stato di Jammu e Kashmir (Regime del Governatore Gen 1990 · Insurrezione)",
+            isLadakh
+              ? "31 Dicembre 1990 (Jammu e Kashmir — Settore Ladakh): l'India mantiene il presidio sul ghiacciaio Siachen e lungo la Linea di Controllo sotto il governo federale di Chandra Shekhar."
+              : "Gennaio – 31 Dicembre 1990 (Jammu e Kashmir — Regime del Governatore & AFSPA): nel gennaio 1990 Nuova Delhi impone il Regime del Governatore e a luglio estende l'AFSPA fronte alla forte escalation dell'insurrezione separatista armata nella valle del Kashmir.",
+            'Neutrale',
+            isLadakh
+              ? 'Republic of India · Jammu & Kashmir — Ladakh Sector (PM Chandra Shekhar · Dec 1990)'
+              : 'Republic of India · State of Jammu & Kashmir (Governor Rule Jan 1990 · Insurgency)'
+          );
+        }
         if (s >= 66) {
           return makeResult(
             'IND',
@@ -3423,6 +3458,39 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
 
   // 7b. Repubblica dell'India — States Reorganisation Act (1° Novembre 1956: 14 Stati Linguistici & 6 Territori dell'Unione; Abolite Cat. A/B/C/D)
   if (isDec1956) {
+    if (s >= 67) {
+      const modernTitleMap90: Record<string, string> = {
+        IN_JK: 'Jammu e Kashmir (Regime del Governatore Gen 1990 · Insurrezione)',
+        IN_ASS: 'Assam (Operazione Bajrang Nov 1990 · ULFA)',
+        IN_BOM: 'Maharashtra (Mumbai / Bombay)',
+        IN_GUJ: 'Gujarat (Gandhinagar)',
+        IN_MAD: 'Tamil Nadu (Chennai)',
+        IN_NAG: 'Nagaland (16° Stato · Kohima)',
+        IN_HP: 'Himachal Pradesh (18° Stato · Shimla)',
+        IN_HAR: 'Haryana (17° Stato · Chandigarh)',
+        IN_CHA: "Territorio dell'Unione di Chandigarh",
+        IN_MAN: 'Stato del Manipur (19° Stato · Imphal)',
+        IN_TRI: 'Stato del Tripura (20° Stato · Agartala)',
+        IN_MEG: 'Stato del Meghalaya (21° Stato · Shillong)',
+        IN_SIK: 'Stato del Sikkim (22° Stato · Gangtok)',
+        IN_MIZ: 'Stato del Mizoram (23° Stato · Aizawl)',
+        IN_ARU: 'Stato dell’Arunachal Pradesh (24° Stato · Itanagar · Conteso con RPC)',
+      };
+      const baseTitle = modernTitleMap90[fid] || (meta && (meta.nutsName || meta.name)) || rawName || fid;
+      const isJK = fid === 'IN_JK';
+      const isAssam = fid === 'IN_ASS';
+      return makeResult(
+        'IND',
+        `Repubblica dell'India — ${baseTitle} (Dic 1990)`,
+        isJK
+          ? `Gennaio – 31 Dicembre 1990 (Jammu e Kashmir): imposizione del Regime del Governatore nel gennaio 1990 e dell'AFSPA a luglio con la forte escalation dell'insurrezione separatista nella Valle del Kashmir.`
+          : isAssam
+            ? `27 Novembre – 31 Dicembre 1990 (Assam): il governo federale di Chandra Shekhar avvia il President's Rule e l'Operazione Bajrang contro il gruppo separatista ULFA.`
+            : `31 Dicembre 1990 (Repubblica dell'India — ${baseTitle}): dopo la caduta del governo V. P. Singh (7 nov 1990), guida Nuova Delhi il Primo Ministro Chandra Shekhar; ritiro dell'IPKF dallo Sri Lanka completato il 24 marzo 1990.`,
+        'Neutrale',
+        `Republic of India · ${baseTitle} (PM Chandra Shekhar · Dic 1990)`
+      );
+    }
     if (s >= 66) {
       const modernTitleMap89: Record<string, string> = {
         IN_BOM: 'Maharashtra (Mumbai / Bombay)',

@@ -104,6 +104,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   64: '1987-12-31', // DIC 1987: Nessun nuovo Stato sovrano; PDRE Etiopia (`ETH_1987` 12 set, Mengistu); Repubblica delle Figi (6-7 ott, fuori dal Commonwealth 15 ott, mantiene `FJI_1970`); Repubblica dell'Afghanistan (`AFG_1987` 30 nov, Najibullah) & Op. Magistral Khost (~100k+ URSS ancora presenti); Lesotho bandiera diagonale (`LSO_1987` 20 gen); Golpe Burkina Faso (Compaoré 15 ott, mantiene `BFA_1984`) & Tunisia (Ben Ali 7 nov); Atto Unico Europeo (1° lug · CEE 12); Trattato INF firmato Washington (8 dic · in vigore 1° giu 1988); Taiwan fine legge marziale (15 lug); Corea Sud Roh Tae-woo eletto 16 dic ma Chun Doo-hwan ancora Pres.; Ciad Guerra delle Toyota (Fada/Ouadi Doum/Faya-Largeau liberati -> `TCD`, sola Aouzou a `LBY`, cessate il fuoco 11 set); Sahara 6° Berm Guerguerat (`MAR` vs `RASD`); Prima Intifada (`PAL_GAZ`/`PAL_SAM`/`PAL_JRS` 8-9 dic `ISR`); Iran-Iraq Karbala-5, Sardasht & Earnest Will (al-Faw/Majnoon ancora `IRN` su `IQBA`); IPKF India in Sri Lanka (`CEY`+`IND` Jaffna Op. Pawan); Angola Cuito Cuanavale (`AOCCU`); India 3 nuovi Stati (`Mizoram`, `Arunachal Pradesh`, `Goa` vs `Daman & Diu`); Anti-1988 guardrails (NO ritiro URSS AFG mag 1988, NO cessate fuoco Iran-Iraq ago 1988 / Halabja mar 1988 / perdita al-Faw apr 1988, NO Nagorno-Karabakh feb 1988, NO Afabet mar 1988, NO Roh Tae-woo insediato feb 1988, NO 8888 Birmania, NO Stato Palestina Algeri nov 1988, NO morte Zia-ul-Haq ago 1988)
   65: '1988-12-31', // DIC 1988: Nessun nuovo Stato sovrano all'ONU; Stato di Palestina proclamato ad Algeri (`PSE_1988` 15 nov · disimpegno Giordania 31 lug · occupazione effettiva `ISR` con co-bandiera `PSE_1988`); RSS Lituana ripristina il tricolore (`LTU_SSR_1988` 18 nov); Dominica aggiornamento araldico (`DMA_1988` 3 nov); Fine Guerra Iran-Iraq (UNIIMOG 20 ago · al-Faw/Majnoon 100% `IRQ` con `IRQ_1963` senza Allahu Akbar · Halabja 16 mar); Trattato INF in vigore (1° giu) & Discorso ONU Gorbačëv (-500k truppe 7 dic); Accordi di Ginevra & Ritiro URSS Fase 1 Afghanistan (50% evacuato); Crisi Nagorno-Karabakh & Terremoto di Spitak (7 dic); Sovranità Estonia (16 nov); Accordi di New York (22 dic) & Ritiro SADF da Angola; Battaglia di Afabet (17-20 mar) & Tigray; Scontro Spratly (14 mar); Birmania 8888 / SLORC (ancora `Unione della Birmania`, bandiera `BUR_1974`); Pakistan morte Zia-ul-Haq & Benazir Bhutto PM (2 dic); Corea del Sud Roh Tae-woo Sesta Rep.; Cile plebiscito No (Pinochet ancora Pres.); Ungheria Grósz; Libano Aoun/Hoss; Lockerbie Pan Am 103 (21 dic); Arbitrato Taba (ancora `ISR` fino 15 mar 1989); Anti-1989 guardrails (NO completamento ritiro AFG feb 1989, NO insediamento G.H.W. Bush pre-20 gen 1989, NO restituzione Taba mar 1989, NO Myanmar giu 1989, NO morte Hirohito gen 1989 o Khomeini giu 1989, NO abrogazione Kosovo/Vojvodina mar 1989, NO Allahu Akbar `IRQ` 1991)
   66: '1989-12-31', // DIC 1989: Zero nuovi Stati sovrani ONU (159 membri); Rivoluzioni del 1989 (Polonia Tavola Rotonda, Mazowiecki 24 ago, Rep. Polonia & Aquila coronata POL_1989 31 dic; Ungheria Rep. 23 ott; RDT Muro Berlino caduto 9 nov, ancora divisa dalla RFT; Bulgaria Živkov deposto 10 nov; Cecoslovacchia Riv. Velluto, Havel Pres. 29 dic, ancora ČSSR; Romania Ceaușescu giustiziato 25 dic, FSN Iliescu, ROM_1989 27 dic; Vertice Malta 2-3 dic); Ritiro URSS 100% Afghanistan 15 feb & Vietnam 100% Cambogia 26 set; Stato di Cambogia CAM_1989 30 apr & Pailin CAM_DK 22 ott; Taba resa fisicamente a EGY 15 mar; Myanmar/Yangon 18 giu (BUR_1974); FSM capitale Palikir 3 nov; Akihito/Heisei 7-8 gen; G.H.W. Bush 20 gen; Tiananmen 3-4 giu & Jiang Zemin; Khomeini †3 giu -> Khamenei; Omar al-Bashir Sudan 30 giu; F.W. de Klerk SAF (Mandela incarcerato); V.P. Singh India & Kashmir; Aylwin eletto Cile (Pinochet ancora in carica); Collor eletto Brasile (Sarney ancora in carica); Rodríguez golpe Paraguay 2-3 feb; Premadasa Sri Lanka & JVP sconfitto; Op. Just Cause Panama 20-31 dic (USA co-flag, Noriega in Nunziatura); UNTAG Namibia 1 apr (SAF co-flag UN_1947); EPRDF Tigray; NPFL Nimba Liberia 24 dic; Kosovo/Vojvodina revocati 28 mar & NKAO 28 nov/1 dic; Anti-1990 guardrails (NO resa Noriega 3 gen 1990, NO indip. Namibia 21 mar 1990, NO indip. baltiche 1990, NO Baku gen 1990, NO riunificazione Germania/Yemen 1990, NO liberazione Mandela feb 1990, NO Kuwait ago 1990, NO ČSFR 1990)
+  67: '1990-12-31', // DIC 1990: Indipendenza Namibia 21 mar (NAM_1990, ONU 23 apr, Sam Nujoma · Walvis Bay ancora SAF); Riunificazione Yemen 22 mag (YEM_1990 · YAR+YMD); Riunificazione Germania 3 ott (BRD · fine DDR · Due più Quattro 12 set · Oder-Neisse 14 nov); Fine mandato ONU TTPI Ris. 683 22 dic (FSM/MHL/CNMI · Palau ancora TTPI); Invasione Iraq Kuwait 2-28 ago (co-flag KWT · IRQ_1963 senza Allahu Akbar · Desert Shield difensivo); Fine Guerra Civile Libanese 13 ott (caduta Aoun); Benin BEN_1990 (1 ago), Bulgaria BUL_1990 (27 nov), Dominica DMA_1990 (3 nov), ČSFR, Mozambico, Ungheria stemma coronato; Carta Parigi & CFE (19-21 nov), Convenzione Schengen (19 giu); Mandela liberato 11 feb (apartheid ancora vigente); Parata Sovranità URSS (unico Stato SOV · RSFSR RUS_SFSR_1954 · EST_1990, LVA_1990, LTU_SSR_1988, MDA_1990, ARM_1990, GEO_1990); SAO Krajina 21 dic & CRO_1990 (RSFJ intatta); Massaua EPLF feb (Asmara/Assab ETH); Ciad Déby 1-2 dic (Aouzou LBY); Ritiro IPKF Sri Lanka 24 mar; Anti-1991 guardrails (NO Desert Storm, NO Allahu Akbar Iraq, NO dissoluzione URSS/Patto Varsavia, NO indip. Slovenia/Croazia, NO caduta Siad Barre/Mengistu, NO RUS_1991)
 };
 
 /**
@@ -8779,6 +8780,172 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     historical_rationale: "Con l'emendamento costituzionale approvato dal Sejm il 29 dicembre 1989 (in vigore dal 31 dicembre 1989), la Repubblica Popolare di Polonia riprende il nome storico di Repubblica di Polonia (Rzeczpospolita Polska) e ripristina ufficialmente la corona d'oro sull'Aquila Bianca nella bandiera di Stato.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/pl.html',
   },
+  // ── 1990: NAMIBIA, YEMEN, BULGARIA, BENIN, DOMINICA, CROAZIA & REPUBBLICHE URSS ──
+  {
+    entity_id: 'NAM_1990',
+    match_codes: ['NAM', 'NA', 'NAMIBIA', 'REPUBLIC_OF_NAMIBIA', 'NAM_1990'],
+    common_name: 'Repubblica di Namibia (1990–Presente)',
+    historical_name: 'Republic of Namibia — Bandiera di Indipendenza (21 Marzo 1990+ · Walvis Bay Esclusa fino al 1994)',
+    valid_from: '1990-03-21',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Namibia.svg',
+    wikidata_item_id: 'Q103003',
+    license: 'Public Domain',
+    historical_rationale: "Adottata all'indipendenza dal Sudafrica il 21 marzo 1990 (Pres. Sam Nujoma, SWAPO; membro ONU dal 23 aprile 1990). Bande diagonali blu, rossa e verde separate da strisce bianche con sole dorato a dodici raggi nel cantone.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/na.html',
+  },
+  {
+    entity_id: 'YEM_1990',
+    match_codes: ['YEM', 'YE', 'YEMEN', 'REPUBLIC_OF_YEMEN', 'YEM_1990'],
+    common_name: 'Repubblica dello Yemen (1990–Presente)',
+    historical_name: 'Republic of Yemen — Tricolore Panarabo Unificato Senza Stelle né Triangoli (22 Maggio 1990+)',
+    valid_from: '1990-05-22',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Yemen.svg',
+    wikidata_item_id: 'Q102991',
+    license: 'Public Domain',
+    historical_rationale: "Con la riunificazione tra Repubblica Araba dello Yemen (YAR) e Repubblica Democratica Popolare dello Yemen (YMD) il 22 maggio 1990, la Repubblica dello Yemen adotta il semplice tricolore orizzontale rosso-bianco-nero privo di stemmi.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ye.html',
+  },
+  {
+    entity_id: 'BUL_1990',
+    match_codes: ['BUL', 'BG', 'BGR', 'BULGARIA', 'BUL_1990'],
+    common_name: 'Repubblica di Bulgaria (1990–Presente)',
+    historical_name: 'Republika Bulgaria — Tricolore Bianco-Verde-Rosso Privo dello Stemma NRB (27 Novembre 1990+)',
+    valid_from: '1990-11-27',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Bulgaria.svg',
+    wikidata_item_id: 'Q101780',
+    license: 'Public Domain',
+    historical_rationale: "Dopo la trasformazione in Repubblica di Bulgaria (15 novembre 1990), la nuova Costituzione rimuove lo stemma socialista della NRB il 27 novembre 1990 ripristinando il semplice tricolore orizzontale bianco-verde-rosso.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bg.html',
+  },
+  {
+    entity_id: 'BEN_1990',
+    match_codes: ['BEN', 'BJ', 'BENIN', 'REPUBLIC_OF_BENIN', 'BEN_1990'],
+    common_name: 'Repubblica del Benin (1990–Presente)',
+    historical_name: 'République du Bénin — Ripristino del Tricolore Verde-Giallo-Rosso (1° Agosto 1990+)',
+    valid_from: '1990-08-01',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Benin.svg',
+    wikidata_item_id: 'Q102935',
+    license: 'Public Domain',
+    historical_rationale: "Dopo la Conferenza Nazionale del febbraio 1990 e il cambio di nome in Repubblica del Benin (1° marzo 1990), il 1° agosto 1990 viene ufficialmente ripristinato il tricolore panafricano 1959–1975 in sostituzione della bandiera verde con stella rossa del 1975.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bj.html',
+  },
+  {
+    entity_id: 'DMA_1990',
+    match_codes: ['DMA', 'DM', 'DOMINICA', 'COMMONWEALTH_OF_DOMINICA', 'DMA_1990'],
+    common_name: 'Commonwealth di Dominica (1990–Presente)',
+    historical_name: 'Commonwealth of Dominica — Standardizzazione Araldica Emblema Sisserou & Stelle (3 Novembre 1990+)',
+    valid_from: '1990-11-03',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Dominica.svg',
+    wikidata_item_id: 'Q102967',
+    license: 'Public Domain',
+    historical_rationale: "Aggiornamento araldico del 3 novembre 1990 della bandiera nazionale della Dominica (stemma centrale con pappagallo Sisserou e dieci stelle verdi bordate d'oro standardizzate rispetto alla versione 1988–1990).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/dm.html',
+  },
+  {
+    entity_id: 'CRO_1990',
+    match_codes: ['CRO_1990', 'HR_1990'],
+    common_name: 'Repubblica di Croazia (RSFJ · 1990+)',
+    historical_name: 'Republika Hrvatska — Tricolore con Šahovnica e Corona Storica a 5 Stemmi (21 Dicembre 1990+)',
+    valid_from: '1990-12-21',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Croatia.svg',
+    wikidata_item_id: 'Q133011',
+    license: 'Public Domain',
+    historical_rationale: "Adottata ufficialmente il 21 dicembre 1990 (alla vigilia della Costituzione di Natale del 22 dicembre) mentre la Croazia fa ancora parte giuridicamente della RSFJ (nessuna dichiarazione di indipendenza prima del 25 giugno 1991).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/hr.html',
+  },
+  {
+    entity_id: 'EST_1990',
+    match_codes: ['EST_1990'],
+    common_name: 'Repubblica di Estonia (URSS · 1990+)',
+    historical_name: 'Eesti Vabariik — Ripristino del Tricolore Blu-Nero-Bianco (8 Maggio 1990+)',
+    valid_from: '1990-05-08',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Estonia.svg',
+    wikidata_item_id: 'Q130442',
+    license: 'Public Domain',
+    historical_rationale: "L'8 maggio 1990 il Soviet Supremo estone ripristina il nome Repubblica di Estonia e il tricolore nazionale blu-nero-bianco al posto della bandiera della RSS Estone del 1953 (sovranità ancora contesa dentro l'URSS fino all'agosto 1991).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ee.html',
+  },
+  {
+    entity_id: 'LVA_1990',
+    match_codes: ['LVA_1990'],
+    common_name: 'Repubblica di Lettonia (URSS · 1990+)',
+    historical_name: 'Latvijas Republika — Ripristino della Bandiera Rosso Carmesino-Bianco-Rosso (27 Febbraio 1990+)',
+    valid_from: '1990-02-27',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Latvia.svg',
+    wikidata_item_id: 'Q130456',
+    license: 'Public Domain',
+    historical_rationale: "Il 27 febbraio 1990 la Lettonia ripristina ufficialmente la bandiera storica rosso carmesino-bianco-rosso (1:2) in sostituzione della bandiera sovietica della RSS Lettone del 1953 (dentro l'URSS fino all'agosto 1991).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/lv.html',
+  },
+  {
+    entity_id: 'MDA_1990',
+    match_codes: ['MDA_1990'],
+    common_name: 'RSS Moldava / Moldova (URSS · 1990+)',
+    historical_name: 'RSS Moldova — Tricolore Blu-Giallo-Rosso con Stemma Nazionale (27 Aprile / 3 Novembre 1990+)',
+    valid_from: '1990-04-27',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Moldova.svg',
+    wikidata_item_id: 'Q163010',
+    license: 'Public Domain',
+    historical_rationale: "Il 27 aprile 1990 la RSS Moldava adotta il tricolore blu-giallo-rosso, completato dal nuovo stemma nazionale il 3 novembre 1990, mentre Gagauzia (19 ago) e Transnistria (2 set) si proclamano repubbliche separate non riconosciute.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/md.html',
+  },
+  {
+    entity_id: 'ARM_1990',
+    match_codes: ['ARM_1990'],
+    common_name: 'Repubblica di Armenia (URSS · 1990+)',
+    historical_name: 'Repubblica di Armenia — Ripristino del Tricolore Rosso-Blu-Arancione (24 Agosto 1990+)',
+    valid_from: '1990-08-24',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Armenia.svg',
+    wikidata_item_id: 'Q130445',
+    license: 'Public Domain',
+    historical_rationale: "A seguito della Dichiarazione di Sovranità del 23 agosto 1990, il 24 agosto 1990 la Repubblica di Armenia ripristina ufficialmente il tricolore rosso-blu-arancione al posto della bandiera della RSS Armena del 1952 (ancora nell'URSS fino al 1991).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/am.html',
+  },
+  {
+    entity_id: 'GEO_1990',
+    match_codes: ['GEO_1990'],
+    common_name: 'Repubblica di Georgia (URSS · 1990–2004)',
+    historical_name: 'Repubblica di Georgia — Bandiera Amaranto con Cantone Nero-Bianco (14 Novembre 1990 – 2004)',
+    valid_from: '1990-11-14',
+    valid_to: '2004-01-14',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Georgia_(1990–2004).svg',
+    wikidata_item_id: 'Q165625',
+    license: 'Public Domain',
+    historical_rationale: "Il 14 novembre 1990 il Soviet Supremo georgiano guidato da Zviad Gamsakhurdia ripristina la bandiera amaranto con cantone nero-bianco della Prima Repubblica (1918–1921), ancora parte formale dell'URSS fino all'aprile/dicembre 1991.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ge_1990.html',
+  },
 ];
 
 /**
@@ -10903,6 +11070,50 @@ export function validateFlagAgainstAnachronism(
   }
   if (metadata.entity_id === 'POL_1980' && targetDate >= '1989-12-31') {
     return { isValid: false, reason: 'POL_1980 PRL uncrowned eagle flag was superseded by POL_1989 on Dec 31, 1989' };
+  }
+
+  // Guardrail 61: Transizioni & Continuità 1990 (NAM_1990, YEM_1990, BUL_1990, BEN_1990, DMA_1990, CRO_1990, EST/LVA/MDA/ARM/GEO_1990; DDR/YAR/YMD chiuse; IRQ_1963 & RUS_SFSR_1954 invariate)
+  if (metadata.entity_id === 'NAM_1990' && targetDate < '1990-03-21') {
+    return { isValid: false, reason: 'Namibia independence flag (NAM_1990) took effect on Mar 21, 1990' };
+  }
+  if (metadata.entity_id === 'YEM_1990' && targetDate < '1990-05-22') {
+    return { isValid: false, reason: 'Unified Republic of Yemen flag (YEM_1990) took effect on May 22, 1990' };
+  }
+  if (metadata.entity_id === 'BUL_1990' && targetDate < '1990-11-27') {
+    return { isValid: false, reason: 'BUL_1990 flag without NRB coat of arms was adopted on Nov 27, 1990 (BUL_NRB_1971 applies prior)' };
+  }
+  if (metadata.entity_id === 'BUL_NRB_1971' && targetDate >= '1990-11-27') {
+    return { isValid: false, reason: 'BUL_NRB_1971 was superseded by plain tricolor BUL_1990 on Nov 27, 1990' };
+  }
+  if (metadata.entity_id === 'BEN_1990' && targetDate < '1990-08-01') {
+    return { isValid: false, reason: 'BEN_1990 restored tricolor took effect on Aug 1, 1990 (BEN_1975 applies prior)' };
+  }
+  if (metadata.entity_id === 'DMA_1990' && targetDate < '1990-11-03') {
+    return { isValid: false, reason: 'DMA_1990 heraldic revision took effect on Nov 3, 1990 (DMA_1988 applies prior)' };
+  }
+  if (metadata.entity_id === 'CRO_1990' && targetDate < '1990-12-21') {
+    return { isValid: false, reason: 'CRO_1990 flag with crowned coat of arms was adopted on Dec 21, 1990 (YUG_CRO_1947 applies prior)' };
+  }
+  if (metadata.entity_id === 'YUG_CRO_1947' && targetDate >= '1990-12-21') {
+    return { isValid: false, reason: 'YUG_CRO_1947 was superseded by CRO_1990 on Dec 21, 1990' };
+  }
+  if (metadata.entity_id === 'EST_1990' && targetDate < '1990-05-08') {
+    return { isValid: false, reason: 'EST_1990 restored blue-black-white tricolor took effect on May 8, 1990' };
+  }
+  if (metadata.entity_id === 'LVA_1990' && targetDate < '1990-02-27') {
+    return { isValid: false, reason: 'LVA_1990 restored carmine-white-carmine flag took effect on Feb 27, 1990' };
+  }
+  if (metadata.entity_id === 'MDA_1990' && targetDate < '1990-04-27') {
+    return { isValid: false, reason: 'MDA_1990 blue-yellow-red tricolor took effect on Apr 27, 1990' };
+  }
+  if (metadata.entity_id === 'ARM_1990' && targetDate < '1990-08-24') {
+    return { isValid: false, reason: 'ARM_1990 restored red-blue-orange tricolor took effect on Aug 24, 1990' };
+  }
+  if (metadata.entity_id === 'GEO_1990' && targetDate < '1990-11-14') {
+    return { isValid: false, reason: 'GEO_1990 restored wine-red flag took effect on Nov 14, 1990' };
+  }
+  if (metadata.entity_id === 'IRQ_1963' && targetDate >= '1991-01-14') {
+    return { isValid: false, reason: 'IRQ_1963 without Allahu Akbar script was superseded on Jan 14, 1991' };
   }
 
   return { isValid: true };
