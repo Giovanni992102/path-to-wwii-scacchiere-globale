@@ -19998,9 +19998,9 @@ export default function App() {
           const lapusna35 = resolveFeature({ id: 'ROM_BES_JUD_LAPUSNA', properties: { NUTS_ID: 'ROM_BES_JUD_LAPUSNA', CNTR_CODE: 'RO_BES', HISTORICAL_NAME: 'Regno di Romania — Provincia di Bessarabia (Județul Lăpușna)' } }, 35);
           if (/regno di romania/i.test(lapusna35.name || '')) return fail('lapusna_35_no_regno_rom');
           const hotin6 = resolveFeature({ id: 'ROM_BES_JUD_HOTIN', properties: { NUTS_ID: 'ROM_BES_JUD_HOTIN', CNTR_CODE: 'RO_BES', HISTORICAL_NAME: 'Regno di Romania — Provincia di Bessarabia (Județul Hotin)' } }, 6);
-          if (/regno di romania/i.test(hotin6.name || '') || !hotin6.name.includes('Ukrainskaya SSR')) return fail('hotin_6_ukrssr_clean');
+          if (/regno di romania/i.test(hotin6.name || '') || !hotin6.name.includes('Moldavskaya SSR')) return fail('hotin_6_mdassr_clean');
           if (getSecondaryCoFlag('SOV', 35, { fidUpper: 'ROM_BES_JUD_CETATEA_ALBA', resNameLower: 'belgorod-dnestrovskij / cetatea albă' })?.code !== 'UKR_SSR_1949') return fail('cetatea_35_ukrssr');
-          if (getSecondaryCoFlag('SOV', 35, { fidUpper: 'ROM_BES_JUD_HOTIN' })?.code !== 'UKR_SSR_1949') return fail('hotin_35_ukrssr');
+          if (getSecondaryCoFlag('SOV', 35, { fidUpper: 'ROM_BES_JUD_HOTIN' })?.code !== 'MDA_SSR_1952') return fail('hotin_35_mdassr');
           if (getSecondaryCoFlag('SOV', 6, { fidUpper: 'ROM_BES_JUD_ISMAIL' })?.code !== 'UKR_SSR_1937') return fail('ismail_6_ukrssr');
           if (getSecondaryCoFlag('SOV', 35, { fidUpper: 'ROM_BES_JUD_LAPUSNA', resNameLower: 'provincia di bessarabia — chisinau' })?.code !== 'MDA_SSR_1952') return fail('lapusna_35_mdassr');
           if (getSecondaryCoFlag('SOV', 6, { fidUpper: 'ROM_BES_JUD_CAHUL' })?.code !== 'MDA_SSR_1941') return fail('cahul_6_mdassr');
@@ -30080,6 +30080,8 @@ export default function App() {
               if (fidUpper === 'HIST_XX_ERITREA_NAKFA_SAHEL' && tr68.o !== 'ERI_EPLF') return fail(`nakfa_68_not_eplf_${tr68.o}`);
               if (fidUpper === 'SOV_ADM1_RUS_31_CHECHNYA' && tr68.o !== 'ICH') return fail(`chechnya_68_not_ich_${tr68.o}`);
               if (fidUpper === 'SOV_MASSR_310_TRANSNISTRIA' && tr68.o !== 'PMR') return fail(`transnistria_68_not_pmr_${tr68.o}`);
+              if (fidUpper === 'ROM_BES_JUD_HOTIN' && tr68.o !== 'MDA') return fail(`hotin_68_not_mda_${tr68.o}`);
+              if (fidUpper === 'SOV_ADM1_UKR_89_CHERNIVTSI_OBLAST' && tr68.o !== 'UKR') return fail(`chernivtsi_68_not_ukr_${tr68.o}`);
               if ((fidUpper === 'HR034' || fidUpper === 'HR026' || fidUpper === 'HR028') && tr68.o !== 'RSK') return fail(`rsk_68_${fidUpper}_got_${tr68.o}`);
               if (fidUpper === 'HR037' && tr68.o !== 'HRV_REP') return fail(`dubrovnik_68_not_hrv_${tr68.o}`);
               if (fidUpper === 'WALVIS_BAY' && tr68.o !== 'SAF') return fail(`walvis_bay_68_not_saf_${tr68.o}`);

@@ -6315,7 +6315,6 @@ export function getSecondaryCoFlag(
       fidUpper === 'CZE_RUTHENIA_NORTH' ||
       fidUpper === 'ROM_BES_JUD_CETATEA_ALBA' ||
       fidUpper === 'ROM_BES_JUD_ISMAIL' ||
-      fidUpper === 'ROM_BES_JUD_HOTIN' ||
       (fidUpper === 'SOV_MASSR_310_TRANSNISTRIA' && step < 6) ||
       resNameLower.includes('ukrainskaya') ||
       resNameLower.includes('rss ucraina') ||
@@ -6569,6 +6568,7 @@ export function getSecondaryCoFlag(
     }
     if (
       (fidUpper === 'SOV_MASSR_310_TRANSNISTRIA' && step >= 6) ||
+      fidUpper === 'ROM_BES_JUD_HOTIN' ||
       fidUpper === 'ROM_BES_JUD_SOROCA' ||
       fidUpper === 'ROM_BES_JUD_BALTI' ||
       fidUpper === 'ROM_BES_JUD_ORHEI' ||

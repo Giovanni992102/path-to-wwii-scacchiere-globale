@@ -5105,7 +5105,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     description: "Linea di tensione lungo il fiume Dnestr dopo il referendum PMR (1° dic) e i primi scontri armati di Dubăsari (13 dic 1991).",
     type: "field",
     color: "#b91c1c",
-    coordinates: [[28.7, 47.9], [29.16, 47.27], [29.48, 46.83], [29.95, 46.48]],
+    coordinates: [[28.5226, 48.1179], [28.6003, 48.0747], [28.686, 48.027], [28.787, 47.987], [28.834, 47.942], [28.967, 47.719], [29.0207, 47.5292], [29.046, 47.405], [28.991, 47.377], [29.08, 47.29], [29.13, 47.23], [29.183, 47.16], [29.187, 47.115], [29.115, 47.087], [29.303, 47.0], [29.469, 46.951], [29.581, 46.823], [29.562, 46.797], [29.5055, 46.7903], [29.559, 46.776], [29.666, 46.676], [29.717, 46.658], [29.803, 46.605], [29.81, 46.588], [29.788, 46.579], [29.8754, 46.5552], [29.879, 46.5474], [29.935, 46.494]],
     keyForts: [
       { name: "Dubăsari", coords: [29.16, 47.27], desc: "Teatro dei primi scontri armati del 13 dicembre 1991." },
     ],

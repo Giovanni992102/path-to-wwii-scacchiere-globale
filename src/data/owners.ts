@@ -4051,7 +4051,7 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
   },
   PMR: {
     id: 'PMR',
-    c: '#b45309',
+    c: '#991b1b',
     f: 'Neutrale',
     l: () => 'Repubblica Moldava di Pridnestrovie — Transnistria (PMR · 5 Nov / 1° Dic 1991 · Non Riconosciuta)',
     shortName: 'Transnistria (PMR)',

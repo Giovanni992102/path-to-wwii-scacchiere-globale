@@ -1038,7 +1038,7 @@ function resolveTangierZone(s: number): ResolvedTerritory {
 const SOVIET_BESSARABIA_LABELS: Record<string, string> = {
   ROM_BES_JUD_ISMAIL: 'Izmaïl / Ismail (Bugeac)',
   ROM_BES_JUD_CETATEA_ALBA: 'Belgorod-Dnestrovskij / Cetatea Albă (Bugeac)',
-  ROM_BES_JUD_HOTIN: 'Chotyn / Hotin',
+  ROM_BES_JUD_HOTIN: 'Briceni / Edineț / Ocnița (ex Hotin Sud)',
   ROM_BES_JUD_LAPUSNA: 'Chișinău / Lăpușna',
   ROM_BES_JUD_SOROCA: 'Soroca',
   ROM_BES_JUD_BALTI: 'Bălți',
@@ -14561,7 +14561,6 @@ export function applyStep68Overrides(ft: any, s: number, res: ResolvedTerritory)
       cleanId.startsWith('SOV_ADM1_UKR') ||
       cleanId.startsWith('CZE_RUTHENIA_') ||
       cleanId === 'CARPATHIAN_RUTHENIA_FEATURE' ||
-      cleanId === 'ROM_BES_JUD_HOTIN' ||
       cleanId === 'ROM_BES_JUD_CETATEA_ALBA' ||
       cleanId === 'ROM_BES_JUD_ISMAIL' ||
       cntr === 'UA' ||
@@ -17896,42 +17895,9 @@ function resolveFeatureCore(ft: any, s: number): ResolvedTerritory {
     case 'MDA_BESSARABIA': {
       const histName = p.HISTORICAL_NAME || p.NUTS_NAME || rawName;
       const sovBase = resolveSovietBessarabiaBaseName(cleanId, nid, histName);
-      const isHotinUkSsr = cleanId === 'ROM_BES_JUD_HOTIN' || nid === 'ROM_BES_JUD_HOTIN';
-      if (isHotinUkSsr) {
-        if (s >= 15) {
-          return makeResult(
-            'SOV',
-            `${sovBase} — RSS Ucraina (Oblast' di Černivci)`,
-            'Decreto del 2 agosto 1940 e Offensiva Iași-Chișinău (agosto 1944): il distretto di Hotin (Bessarabia settentrionale) è aggregato alla RSS Ucraina nell\'Oblast\' di Černivci.',
-            'Comintern',
-            'SSSR — Ukrainskaya SSR (Chernovitskaya oblast)'
-          );
-        }
-        if (s >= 9) {
-          return makeResult(
-            'ROM',
-            `${histName} — Guvernământul Bucovinei (Hotin)`,
-            'Operazione München (luglio 1941): il distretto di Hotin viene riconquistato dall\'esercito romeno ed integrato nel Governatorato della Bucovina (Cernăuți).',
-            'Asse',
-            'Regatul României — Guvernământul Bucovinei (Hotin)'
-          );
-        }
-        if (s < 6) {
-          return makeResult(
-            'ROM',
-            histName,
-            'Regatul României — Basarabia (România Mare / Județul Hotin)',
-            'Neutrale'
-          );
-        }
-        return makeResult(
-          'SOV',
-          `${sovBase} — Ukrainskaya SSR (Chernovitskaya oblast)`,
-          'Ukrainskaya SSR / Decreto 2 agosto 1940 (Chernovitskaya oblast)',
-          'Comintern',
-          'SSSR — Ukrainskaya SSR (Chernovitskaya oblast)'
-        );
-      }
+      // Nota geostorica: la città di Hotin e i distretti settentrionali (Khotyn, Kelmentsi, Sokyryany, Novoselytsia)
+      // sono già inclusi in SOV_ADM1_UKR_89_Chernivtsi_Oblast (RSS Ucraina / UKR).
+      // Il poligono ROM_BES_JUD_HOTIN copre i distretti settentrionali moldavi (Lipcani, Briceni, Ocnița, Edineț, Otaci) -> RSS Moldava / MDA.
       if (s >= 15) {
         return makeResult(
           'SOV',
