@@ -30087,6 +30087,38 @@ export default function App() {
               if ((fidUpper === 'SI043' || fidUpper === 'SI044') && (tr68.o !== 'SVN_REP' || tr68.fac !== 'Neutrale')) return fail(`svn_68_${fidUpper}_got_${tr68.o}_${tr68.fac}`);
               if (/^MK00[1-8]$/.test(fidUpper) && (tr68.o !== 'MKD' || tr68.fac !== 'Neutrale')) return fail(`mkd_68_${fidUpper}_got_${tr68.o}_${tr68.fac}`);
               if (tr68.o === 'DFJ' && tr68.fac !== 'Neutrale') return fail(`dfj_68_fac_${fidUpper}_${tr68.fac}`);
+              // Full-timeline accuracy spot-checks on the 8 watertight Croatian/RSK splits (1936–1991)
+              if (fidUpper === 'HR025_RSK') {
+                const tr5 = resolveHistoricalTruth(f, 5);
+                const tr10 = resolveHistoricalTruth(f, 10);
+                const tr16 = resolveHistoricalTruth(f, 16);
+                const tr67b = resolveHistoricalTruth(f, 67);
+                if (tr5.o !== 'YUG' || !/Danubio/i.test(tr5.name)) return fail(`baranja_s5_${tr5.o}_${tr5.name}`);
+                if (getSecondaryCoFlag('YUG', 5, { fidUpper: 'HR025_RSK', resNameLower: tr5.name.toLowerCase() })?.code === 'CRO_BANOVINA_1939') return fail('baranja_s5_should_not_be_banovina_cro');
+                if (tr10.o !== 'HUN' || tr10.fac !== 'Asse') return fail(`baranja_s10_not_hun_${tr10.o}`);
+                if (tr16.o !== 'DFJ' || !/Batina/i.test(tr16.name)) return fail(`baranja_s16_${tr16.o}_${tr16.name}`);
+                if (/SAO Krajina/i.test(tr67b.name)) return fail(`baranja_s67_premature_sao_${tr67b.name}`);
+              }
+              if (fidUpper === 'HR034_RSK') {
+                const tr10 = resolveHistoricalTruth(f, 10);
+                const tr16 = resolveHistoricalTruth(f, 16);
+                const tr67b = resolveHistoricalTruth(f, 67);
+                if (tr10.o !== 'CRO' || tr10.fac !== 'Fantoccio') return fail(`knin_s10_not_ndh_${tr10.o}`);
+                if (tr16.o !== 'DFJ' || !/Knin/i.test(tr16.name)) return fail(`knin_s16_${tr16.o}_${tr16.name}`);
+                if (!/SAO Krajina/i.test(tr67b.name)) return fail(`knin_s67_missing_sao_${tr67b.name}`);
+              }
+              if (fidUpper === 'HR_HIST_ZADAR') {
+                const tr10 = resolveHistoricalTruth(f, 10);
+                if (tr10.o !== 'ITA' || tr10.fac !== 'Asse') return fail(`zadar_coast_s10_not_ita_${tr10.o}`);
+                if (/Benkovac|\bPag\b/i.test(tr68.name)) return fail(`zadar_parent_68_stale_label_${tr68.name}`);
+              }
+              if (fidUpper === 'HR_HIST_ZADAR_RSK') {
+                const tr10 = resolveHistoricalTruth(f, 10);
+                if (tr10.o !== 'ITA' || tr10.fac !== 'Asse') return fail(`zadar_rsk_s10_not_ita_${tr10.o}`);
+              }
+              if (fidUpper === 'HR034' && /Knin/i.test(tr68.name)) return fail(`hr034_68_stale_knin_${tr68.name}`);
+              if (fidUpper === 'HR025' && /Baranja/i.test(tr68.name)) return fail(`hr025_68_stale_baranja_${tr68.name}`);
+              if (fidUpper === 'HR026' && /Vukovar/i.test(tr68.name)) return fail(`hr026_68_stale_vukovar_${tr68.name}`);
               if (fidUpper === 'WALVIS_BAY' && tr68.o !== 'SAF') return fail(`walvis_bay_68_not_saf_${tr68.o}`);
               if (fidUpper === 'TD_AOUZOU' && tr68.o !== 'LBY') return fail(`td_aouzou_68_not_lby_${tr68.o}`);
               if (fidUpper === 'IQDA' && !/36/.test(tr68.name)) return fail(`iqda_68_missing_36n_note`);

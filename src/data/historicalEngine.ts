@@ -7,6 +7,7 @@ import { getOwnerMeta } from './owners';
 import { getExtendedToponym } from './historicalToponyms';
 import { STEPS } from './historySteps';
 import { buildFeaturePopulationContext } from './historicalPopulation';
+import { refineCroatiaSplitTimeline } from './croatiaSplitTimeline';
 
 /**
  * HISTORICAL CARTOGRAPHY BACKEND ENGINE
@@ -273,8 +274,9 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
   if (!feature) {
     return { o: 'NEU', name: 'Territorio Sconosciuto', fac: 'Neutrale' };
   }
-  // Pre-1991 delegation for _RSK split sub-polygons so Steps 0..67 are 100% identical to parent Croatian county
+  // Pre-1991 delegation + historical refinement for _RSK split sub-polygons across Steps 0..67
   const origFidStr = String(feature.id || feature.properties?.id || '');
+  const origFidUpper = origFidStr.toUpperCase().trim();
   if (step < 68 && /^HR[A-Z0-9_]+_RSK$/i.test(origFidStr)) {
     const parentId = origFidStr.replace(/_RSK$/i, '');
     const parentView = {
@@ -286,7 +288,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         NUTS_ID: parentId,
       },
     };
-    return resolveHistoricalTruth(parentView, step);
+    return refineCroatiaSplitTimeline(origFidUpper, step, resolveHistoricalTruth(parentView, step));
   }
   let resolved: ResolvedTerritory | null = null;
 
@@ -310,6 +312,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
   if (step >= 68) {
     resolved = applyStep68Overrides(feature, step, resolved);
   }
+  resolved = refineCroatiaSplitTimeline(origFidUpper, step, resolved);
 
   // E. Arricchimento toponomastico dinamico rigoroso (lingua dell'occupante/sovrano al tempo t)
   const p = feature.properties || {};

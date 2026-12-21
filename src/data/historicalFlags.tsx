@@ -6661,7 +6661,8 @@ export function getSecondaryCoFlag(
     code === 'YUG' &&
     step >= 5 &&
     step <= 7 &&
-    (fidUpper.startsWith('HR') || resNameLower.includes('banovina hrvatska'))
+    (fidUpper.startsWith('HR') || resNameLower.includes('banovina hrvatska')) &&
+    fidUpper !== 'HR025_RSK'
   ) {
     return {
       code: 'CRO_BANOVINA_1939',
