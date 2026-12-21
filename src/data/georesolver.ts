@@ -14664,15 +14664,35 @@ export function applyStep68Overrides(ft: any, s: number, res: ResolvedTerritory)
       'Republika Srpska Krajina (RSK) — Pres. Milan Babić (Knin · Dic 1991 · Non Riconosciuta)'
     );
   }
-  if (cleanId === 'HIST_IT_ZARA_ZARA' || cleanId.startsWith('HR') || nid.startsWith('HR') || cntr === 'HR' || cntr === 'HRV') {
+  if (
+    cleanId === 'IT_FIUME' ||
+    cleanId === 'IT_ZARA' ||
+    cleanId === 'HIST_IT_ZARA_ZARA' ||
+    cntr === 'IT_FIUME' ||
+    cntr === 'IT_ZARA' ||
+    cleanId.startsWith('HR') ||
+    nid.startsWith('HR') ||
+    cntr === 'HR' ||
+    cntr === 'HRV'
+  ) {
     const isDubrovnik = cleanId === 'HR037';
+    const isFiume = cleanId === 'IT_FIUME' || cntr === 'IT_FIUME';
+    const isZara = cleanId === 'IT_ZARA' || cleanId === 'HIST_IT_ZARA_ZARA' || cntr === 'IT_ZARA';
     return makeResult(
       'HRV_REP',
       isDubrovnik
         ? 'Dubrovnik / Ragusa (Assediata · Konavle Occupata da JNA — Rep. di Croazia · Dic 1991)'
+        : isFiume
+        ? 'Rijeka (ex Fiume), Cherso & Lussino — Repubblica di Croazia (Indip. 8 Ott 1991 · CRO_1990)'
+        : isZara
+        ? 'Zadar / Zara — Repubblica di Croazia (Indip. 8 Ott 1991 · CRO_1990)'
         : `${rawName || cleanId} — Repubblica di Croazia (Indip. 8 Ott 1991 · CRO_1990)`,
       isDubrovnik
         ? "6 Dicembre 1991 (Assedio di Dubrovnik): la città vecchia sotto tutela UNESCO resta difesa dalla Croazia mentre forze JNA e montenegrine occupano Konavle e Cavtat intorno al perimetro urbano."
+        : isFiume
+        ? "25 Giugno / 8 Ottobre – 31 Dicembre 1991 (Rijeka / ex Fiume e Quarnero): parte integrante della Repubblica di Croazia indipendente; la città e il porto di Rijeka restano saldamente sotto controllo croato (blocco delle caserme JNA concluso col ritiro della 13ª Divisione / Corpo di Rijeka tra novembre e inizio dicembre 1991). Bandiera CRO_1990."
+        : isZara
+        ? "25 Giugno / 8 Ottobre – 31 Dicembre 1991 (Zadar / Zara): città costiera difesa dall'esercito croato contro i bombardamenti della JNA e della RSK dal vicino entroterra di Benkovac e Obrovac. Bandiera CRO_1990."
         : "25 Giugno / 8 Ottobre – 31 Dicembre 1991 (Repubblica di Croazia): indipendenza effettiva l'8 ottobre; guerra d'indipendenza in corso contro JNA e RSK (controffensive Otkos 10 / Orkan 91). Bandiera CRO_1990.",
       'Neutrale',
       'Republika Hrvatska — Pres. Franjo Tuđman (Dic 1991 · CRO_1990)'
