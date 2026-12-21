@@ -9237,6 +9237,185 @@ export function resolveSovietProvince(
 
   if (!meta) return null;
 
+  if (step >= 68) {
+    const pid = meta.id;
+    const rep = (meta.republic || '').toUpperCase();
+    if (pid === 'SOV_ADM1_RUS_31_Chechnya') {
+      return makeResult(
+        'ICH',
+        'Groznyj — Repubblica Cecena d’Ichkeria (Secessione 1°–2 Nov 1991 · Non Riconosciuta)',
+        "1°–2 Novembre / 31 Dicembre 1991 (Cecenia — Ichkeria): dopo le elezioni di ottobre vinte dal gen. Džochar Dudaev, il parlamento ceceno proclama unilateralmente la sovranità e l'indipendenza dalla RSFS Russa (bandiera ICH_1991; non riconosciuta internazionalmente; co-bandiera di rivendicazione RUS_FED).",
+        'Neutrale',
+        "Repubblica Cecena d'Ichkeria — Pres. Džochar Dudaev (Dic 1991 · Non Riconosciuta)"
+      );
+    }
+    if (pid === 'SOV_MASSR_310_Transnistria') {
+      return makeResult(
+        'PMR',
+        'Tiraspol / Transnistria — PMR (Referendum 1° Dic 1991 · Scontri Dubăsari 13 Dic)',
+        "5 Novembre / 1° Dicembre 1991 (Transnistria — PMR): sotto la guida di Igor Smirnov la regione separatista si proclama Repubblica Moldava di Pridnestrovie riutilizzando la bandiera RSSM 1952 (non riconosciuta; primi scontri armati a Dubăsari il 13 dicembre 1991; co-bandiera MDA).",
+        'Neutrale',
+        'Repubblica Moldava di Pridnestrovie (PMR) — Pres. Igor Smirnov (Dic 1991 · Non Riconosciuta)'
+      );
+    }
+    if (pid.startsWith('SOV_ADM1_UKR') || rep === 'UKRAINE' || rep === 'UKRAINIAN') {
+      return makeResult(
+        'UKR',
+        `${meta.getHistoricalName(step)} — Ucraina Indipendente (Ref. 1° Dic 1991 · CSI)`,
+        `${meta.getNote(step)} — [DIC 1991 · UCRAINA]: indipendenza proclamata il 24 ago e confermata dal referendum del 1° dic 1991 (~90%); co-fondatrice CSI (8 dic); già membro ONU dal 1945; bandiera UKR_1991.]`,
+        'Neutrale',
+        'Ucraina — Pres. Leonid Kravčuk (Dic 1991 · UKR_1991 · CSI)'
+      );
+    }
+    if (pid.startsWith('SOV_ADM1_BLR') || pid === 'SOV_BYAHOML_BSSR' || rep === 'BELARUS' || rep === 'BYELORUSSIA') {
+      return makeResult(
+        'BLR',
+        `${meta.getHistoricalName(step)} — Repubblica di Bielorussia (CSI Beloveža 8 Dic 1991)`,
+        `${meta.getNote(step)} — [DIC 1991 · BIELORUSSIA]: indipendente 25 ago; sede esecutiva CSI a Minsk dopo gli Accordi di Beloveža (8 dic); già membro ONU dal 1945; bandiera BLR_1991 dal 19 set.]`,
+        'Neutrale',
+        'Repubblica di Bielorussia — Stanislaŭ Šuškevič (Dic 1991 · BLR_1991 · CSI)'
+      );
+    }
+    if (pid.startsWith('SOV_ADM1_EST') || rep === 'ESTONIA') {
+      return makeResult(
+        'EST',
+        `${meta.getHistoricalName(step)} — Repubblica di Estonia (ONU 17 Set 1991 · Fuori CSI)`,
+        `${meta.getNote(step)} — [DIC 1991 · ESTONIA]: indipendenza confermata 20 ago, riconosciuta dall'URSS 6 set, membro ONU 17 set 1991; fuori dalla CSI; tricolore EST_1990.]`,
+        'Neutrale',
+        'Repubblica di Estonia — Arnold Rüütel (Dic 1991 · EST_1990 · ONU)'
+      );
+    }
+    if (pid.startsWith('SOV_ADM1_LVA') || rep === 'LATVIA') {
+      return makeResult(
+        'LAT',
+        `${meta.getHistoricalName(step)} — Repubblica di Lettonia (ONU 17 Set 1991 · Fuori CSI)`,
+        `${meta.getNote(step)} — [DIC 1991 · LETTONIA]: indipendenza confermata 21 ago, riconosciuta dall'URSS 6 set, membro ONU 17 set 1991; fuori dalla CSI; bandiera LVA_1990.]`,
+        'Neutrale',
+        'Repubblica di Lettonia — Anatolijs Gorbunovs (Dic 1991 · LVA_1990 · ONU)'
+      );
+    }
+    if (pid.startsWith('SOV_ADM1_LTU') || rep === 'LITHUANIA') {
+      return makeResult(
+        'LIT',
+        `${meta.getHistoricalName(step)} — Repubblica di Lituania (ONU 17 Set 1991 · Fuori CSI)`,
+        `${meta.getNote(step)} — [DIC 1991 · LITUANIA]: riconosciuta dall'URSS 6 set dopo i fatti di Vilnius (gen 1991), membro ONU 17 set 1991; fuori dalla CSI; tricolore LTU_SSR_1988.]`,
+        'Neutrale',
+        'Repubblica di Lituania — Vytautas Landsbergis (Dic 1991 · LTU_SSR_1988 · ONU)'
+      );
+    }
+    if (pid.startsWith('SOV_ADM1_MDA') || rep === 'MOLDOVA' || rep === 'MOLDAVIA') {
+      return makeResult(
+        'MDA',
+        `${meta.getHistoricalName(step)} — Repubblica di Moldavia (Indip. 27 Ago 1991 · CSI)`,
+        `${meta.getNote(step)} — [DIC 1991 · MOLDAVIA]: indipendente 27 ago, aderisce alla CSI 21 dic; scontri con la secessione PMR a Dubăsari (dic 1991); non ancora membro ONU.]`,
+        'Neutrale',
+        'Repubblica di Moldavia — Pres. Mircea Snegur (Dic 1991 · MDA_1990 · CSI)'
+      );
+    }
+    if (pid.startsWith('SOV_ADM1_GEO') || rep === 'GEORGIA') {
+      const isTbilisi = pid === 'SOV_ADM1_GEO_108_Tbilisi';
+      const isAbkhazia = pid === 'SOV_ADM1_GEO_105_Abkhazia';
+      const isShidaKartli = pid === 'SOV_ADM1_GEO_113_Shida_Kartli';
+      return makeResult(
+        'GEO',
+        isTbilisi
+          ? 'Tbilisi — Guerra Civile / Golpe contro Gamsakhurdia (22 Dic 1991 · Fuori CSI)'
+          : isAbkhazia
+            ? 'Abcasia (Georgia — Ancora Pacifica al Dic 1991 · Pre-Ago 1992)'
+            : isShidaKartli
+              ? 'Shida Kartli / Ossezia del Sud (Conflitto Attivo Dic 1991 · Georgia)'
+              : `${meta.getHistoricalName(step)} — Repubblica di Georgia (Indip. 9 Apr 1991 · Fuori CSI)`,
+        isTbilisi
+          ? "22–31 Dicembre 1991 (Tbilisi — Guerra di Tbilisi): la Guardia Nazionale ribelle di Kitovani e lo Mkhedrioni assediano il presidente Zviad Gamsakhurdia nel bunker del Parlamento. La Georgia resta fuori dalla CSI."
+          : isAbkhazia
+            ? "31 Dicembre 1991 (Abcasia — Georgia): al 31 dicembre 1991 l'Abcasia resta ancora pacifica (la guerra abcasia scoppia solo nell'agosto 1992)."
+            : `${meta.getNote(step)} — [DIC 1991 · GEORGIA]: indipendente 9 apr 1991; fuori dalla CSI; scontri in Ossezia del Sud e colpo di Stato a Tbilisi dal 22 dic 1991; bandiera GEO_1990.]`,
+        'Neutrale',
+        'Repubblica di Georgia — Zviad Gamsakhurdia (assediato · Dic 1991 · GEO_1990)'
+      );
+    }
+    if (pid.startsWith('SOV_ADM1_ARM') || rep === 'ARMENIA') {
+      return makeResult(
+        'ARM',
+        `${meta.getHistoricalName(step)} — Repubblica di Armenia (Indip. 21 Set 1991 · CSI)`,
+        `${meta.getNote(step)} — [DIC 1991 · ARMENIA]: indipendenza confermata dal referendum del 21 set; aderisce alla CSI il 21 dic; alta tensione sul Nagorno-Karabakh (referendum 10 dic); non ancora membro ONU.]`,
+        'Neutrale',
+        'Repubblica di Armenia — Pres. Levon Ter-Petrosyan (Dic 1991 · ARM_1990 · CSI)'
+      );
+    }
+    if (pid.startsWith('SOV_ADM1_AZE') || rep === 'AZERBAIJAN') {
+      const isNkZone = pid === 'SOV_ADM1_AZE_129_Contiguous_Azerbaijan';
+      return makeResult(
+        'AZE',
+        isNkZone
+          ? 'Azerbaigian (Nagorno-Karabakh: Autonomia Abolita 26 Nov · Shusha/Khojaly/Lachin Ancora AZE)'
+          : `${meta.getHistoricalName(step)} — Repubblica dell’Azerbaigian (Exclave Nakhchivan · AZE_1991)`,
+        isNkZone
+          ? "Novembre–Dicembre 1991 (Azerbaigian / Nagorno-Karabakh): Baku abolisce l'autonomia del NKAO il 26 nov; il 10 dic referendum armeno locale e bombardamenti su Stepanakert. Shusha, Khojaly e Lachin restano ancora sotto controllo azero al 31 dic 1991 (nessuna perdita pre-1992)."
+          : `${meta.getNote(step)} — [DIC 1991 · AZERBAIGIAN]: indipendente 18 ott 1991; aderisce alla CSI 21 dic; tricolore AZE_1991.]`,
+        'Neutrale',
+        "Repubblica dell'Azerbaigian — Pres. Ayaz Mutallibov (Dic 1991 · AZE_1991 · CSI)"
+      );
+    }
+    if (pid.startsWith('SOV_ADM1_KAZ') || rep === 'KAZAKHSTAN') {
+      return makeResult(
+        'KAZ',
+        `${meta.getHistoricalName(step)} — Repubblica del Kazakistan (Indip. 16 Dic 1991 · Protocollo Alma-Ata)`,
+        `${meta.getNote(step)} — [DIC 1991 · KAZAKISTAN]: ultima repubblica a lasciare l'URSS (16 dic 1991); sede del Protocollo di Alma-Ata (21 dic · 11 membri CSI); mantiene temporaneamente KAZ_SSR_1953.]`,
+        'Neutrale',
+        'Repubblica del Kazakistan — Pres. Nursultan Nazarbaev (Dic 1991 · KAZ_SSR_1953 · CSI)'
+      );
+    }
+    if (pid.startsWith('SOV_ADM1_UZB') || rep === 'UZBEKISTAN') {
+      return makeResult(
+        'UZB',
+        `${meta.getHistoricalName(step)} — Repubblica dell’Uzbekistan (Indip. 31 Ago 1991 · UZB_1991)`,
+        `${meta.getNote(step)} — [DIC 1991 · UZBEKISTAN]: indipendente 31 ago / 1° set; aderisce alla CSI 21 dic; nuova bandiera UZB_1991 dal 18 nov 1991.]`,
+        'Neutrale',
+        "Repubblica dell'Uzbekistan — Pres. Islam Karimov (Dic 1991 · UZB_1991 · CSI)"
+      );
+    }
+    if (pid.startsWith('SOV_ADM1_TKM') || rep === 'TURKMENISTAN') {
+      return makeResult(
+        'TKM',
+        `${meta.getHistoricalName(step)} — Turkmenistan (Indip. 27 Ott 1991 · TKM_SSR_1974)`,
+        `${meta.getNote(step)} — [DIC 1991 · TURKMENISTAN]: indipendente 27 ott 1991; aderisce alla CSI 21 dic; bandiera transitoria TKM_SSR_1974 fino al feb 1992.]`,
+        'Neutrale',
+        'Turkmenistan — Pres. Saparmurat Nijazov (Dic 1991 · TKM_SSR_1974 · CSI)'
+      );
+    }
+    if (pid.startsWith('SOV_ADM1_KGZ') || rep === 'KYRGYZSTAN' || rep === 'KIRGHIZIA') {
+      return makeResult(
+        'KGZ',
+        `${meta.getHistoricalName(step)} — Repubblica del Kirghizistan (Indip. 31 Ago 1991 · KGZ_SSR_1952)`,
+        `${meta.getNote(step)} — [DIC 1991 · KIRGHIZISTAN]: indipendente 31 ago 1991; aderisce alla CSI 21 dic; bandiera transitoria KGZ_SSR_1952 fino al mar 1992.]`,
+        'Neutrale',
+        'Repubblica del Kirghizistan — Pres. Askar Akaev (Dic 1991 · KGZ_SSR_1952 · CSI)'
+      );
+    }
+    if (pid.startsWith('SOV_ADM1_TJK') || rep === 'TAJIKISTAN') {
+      return makeResult(
+        'TJK',
+        `${meta.getHistoricalName(step)} — Repubblica del Tagikistan (Indip. 9 Set 1991 · TJK_1991)`,
+        `${meta.getNote(step)} — [DIC 1991 · TAGIKISTAN]: indipendente 9 set 1991; aderisce alla CSI 21 dic; bandiera transitoria TJK_1991; nessuna guerra civile prima del maggio 1992.]`,
+        'Neutrale',
+        'Repubblica del Tagikistan — Pres. Rahmon Nabiev (Dic 1991 · TJK_1991 · CSI)'
+      );
+    }
+    const isMoscow = pid === 'SOV_ADM1_RUS_42_Moscow' || pid.includes('Moscow_Oblast');
+    return makeResult(
+      'RUS_FED',
+      isMoscow
+        ? 'Mosca — Federazione Russa (Fine URSS 25–26 Dic 1991 · Seggio P5 ONU · RUS_1991)'
+        : `${meta.getHistoricalName(step)} — Federazione Russa (Dic 1991 · RUS_1991)`,
+      isMoscow
+        ? "25–26 Dicembre 1991 (Mosca — Scioglimento URSS): fallito golpe d'agosto (19–21 ago), Accordi di Beloveža (8 dic), dimissioni di Gorbačëv (25 dic) e scioglimento formale dell'URSS (26 dic). La Federazione Russa di Boris El'cin eredita il seggio P5 ONU e adotta il tricolore 1:2 azzurro RUS_1991."
+        : `${meta.getNote(step)} — [DIC 1991 · FEDERAZIONE RUSSA]: sciolta l'URSS il 25–26 dic 1991; tricolore bianco-azzurro-scarlatto 1:2 RUS_1991 (dal 22 ago 1991).]`,
+      'Neutrale',
+      "Federazione Russa — Pres. Boris El'cin (Dic 1991 · RUS_1991 · P5 ONU)"
+    );
+  }
+
   if (step >= 67) {
     const pid = meta.id;
     const rep = (meta.republic || '').toUpperCase();

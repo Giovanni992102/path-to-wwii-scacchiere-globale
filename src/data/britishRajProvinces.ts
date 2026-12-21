@@ -2398,6 +2398,19 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
     if (isDec1956) {
       if (fid === 'IN_JK' || fid === 'IN_LAD') {
         const isLadakh = fid === 'IN_LAD';
+        if (s >= 68) {
+          return makeResult(
+            'IND',
+            isLadakh
+              ? "Repubblica dell'India — Jammu e Kashmir · Settore Ladakh (PM P. V. Narasimha Rao · Dic 1991)"
+              : "Repubblica dell'India — Stato di Jammu e Kashmir (PM P. V. Narasimha Rao · Dic 1991)",
+            "31 Dicembre 1991 (Jammu e Kashmir — India): dopo l'assassinio di Rajiv Gandhi (21 mag), il nuovo governo di P. V. Narasimha Rao prosegue la gestione dell'emergenza e dell'insurrezione separatista in Kashmir.",
+            'Neutrale',
+            isLadakh
+              ? 'Republic of India · Jammu & Kashmir — Ladakh Sector (PM Narasimha Rao · Dec 1991)'
+              : 'Republic of India · State of Jammu & Kashmir (PM Narasimha Rao · Dec 1991)'
+          );
+        }
         if (s >= 67) {
           return makeResult(
             'IND',
@@ -3458,6 +3471,16 @@ function resolveBritishRajPartition(fid: string, meta: any, p: any, s: number = 
 
   // 7b. Repubblica dell'India — States Reorganisation Act (1° Novembre 1956: 14 Stati Linguistici & 6 Territori dell'Unione; Abolite Cat. A/B/C/D)
   if (isDec1956) {
+    if (s >= 68) {
+      const baseTitle = (meta && (meta.nutsName || meta.name)) || rawName || fid;
+      return makeResult(
+        'IND',
+        `Repubblica dell'India — ${baseTitle} (PM P. V. Narasimha Rao · Dic 1991)`,
+        `21 Maggio / Giugno – 31 Dicembre 1991 (Repubblica dell'India — ${baseTitle}): dopo l'assassinio di Rajiv Gandhi a Sriperumbudur (21 mag), P. V. Narasimha Rao assume la guida del governo avviando le riforme economiche liberalizzatrici.`,
+        'Neutrale',
+        `Republic of India · ${baseTitle} (PM P. V. Narasimha Rao · Dec 1991)`
+      );
+    }
     if (s >= 67) {
       const modernTitleMap90: Record<string, string> = {
         IN_JK: 'Jammu e Kashmir (Regime del Governatore Gen 1990 · Insurrezione)',

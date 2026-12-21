@@ -87,6 +87,7 @@ export const STEP_YEARS: readonly number[] = [
   1988.98, // 65: DIC 1988
   1989.98, // 66: DIC 1989
   1990.98, // 67: DIC 1990
+  1991.98, // 68: DIC 1991
 ];
 
 type AnchorSeries = readonly [number, number][];

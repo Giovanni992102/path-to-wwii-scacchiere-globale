@@ -248,6 +248,20 @@ import {
   ARM_1990_DATA_URL,
   GEO_1990_DATA_URL,
 } from './flags/flags1990';
+import {
+  IRQ_1991_DATA_URL,
+  RUS_1991_DATA_URL,
+  BLR_1991_DATA_URL,
+  UKR_1991_DATA_URL,
+  SVN_1991_DATA_URL,
+  AZE_1991_DATA_URL,
+  UZB_1991_DATA_URL,
+  ETH_1991_DATA_URL,
+  TJK_1991_DATA_URL,
+  SML_1991_DATA_URL,
+  RSK_1991_DATA_URL,
+  ICH_1991_DATA_URL,
+} from './flags/flags1991';
 
 const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: number }> = {
   MOZ_1975: { dataUrl: MOZ_1975_DATA_URL, width: 1023, height: 614 },
@@ -340,6 +354,18 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   MDA_1990: { dataUrl: MDA_1990_DATA_URL, width: 1800, height: 900 },
   ARM_1990: { dataUrl: ARM_1990_DATA_URL, width: 1200, height: 600 },
   GEO_1990: { dataUrl: GEO_1990_DATA_URL, width: 1000, height: 600 },
+  IRQ_1991: { dataUrl: IRQ_1991_DATA_URL, width: 900, height: 600 },
+  RUS_1991: { dataUrl: RUS_1991_DATA_URL, width: 1200, height: 600 },
+  BLR_1991: { dataUrl: BLR_1991_DATA_URL, width: 1200, height: 600 },
+  UKR_1991: { dataUrl: UKR_1991_DATA_URL, width: 1200, height: 800 },
+  SVN_1991: { dataUrl: SVN_1991_DATA_URL, width: 1200, height: 600 },
+  AZE_1991: { dataUrl: AZE_1991_DATA_URL, width: 1200, height: 600 },
+  UZB_1991: { dataUrl: UZB_1991_DATA_URL, width: 1000, height: 500 },
+  ETH_1991: { dataUrl: ETH_1991_DATA_URL, width: 900, height: 450 },
+  TJK_1991: { dataUrl: TJK_1991_DATA_URL, width: 1200, height: 600 },
+  SML_1991: { dataUrl: SML_1991_DATA_URL, width: 2000, height: 1000 },
+  RSK_1991: { dataUrl: RSK_1991_DATA_URL, width: 1200, height: 600 },
+  ICH_1991: { dataUrl: ICH_1991_DATA_URL, width: 1100, height: 700 },
 };
 
 import { FLAGS_1936 } from './flags/flags1936';
@@ -1467,21 +1493,30 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
 
 
-  // LITUANIA (1918-1940) — Proporzioni ufficiali interbelliche 2:3 (Wikimedia Commons verbatim)
+  // LITUANIA (1918-1940) — Proporzioni ufficiali interbelliche 2:3 vs 1991+ (tricolore ripristinato 18 Nov 1988, 1:2)
 
-  LIT: () => officialSvgFlag('LIT_1918', 'Repubblica di Lituania (1918–1940, proporzioni ufficiali 2:3)'),
-
-
-
-  // LETTONIA (1918-1940)
-
-  LAT: () => officialSvgFlag('LAT_1918', 'Repubblica di Lettonia (1918–1940)'),
+  LIT: (step?: number) =>
+    (step ?? 0) >= 68
+      ? HISTORICAL_FLAGS['LTU_SSR_1988']()
+      : officialSvgFlag('LIT_1918', 'Repubblica di Lituania (1918–1940, proporzioni ufficiali 2:3)'),
 
 
 
-  // ESTONIA (1918-1940)
+  // LETTONIA (1918-1940) vs 1991+ (rosso carmesino ripristinato 27 Feb 1990)
 
-  EST: () => officialSvgFlag('EST_1918', 'Repubblica di Estonia (1918–1940)'),
+  LAT: (step?: number) =>
+    (step ?? 0) >= 68
+      ? HISTORICAL_FLAGS['LVA_1990']()
+      : officialSvgFlag('LAT_1918', 'Repubblica di Lettonia (1918–1940)'),
+
+
+
+  // ESTONIA (1918-1940) vs 1991+ (tricolore blu-nero-bianco ripristinato 8 Mag 1990)
+
+  EST: (step?: number) =>
+    (step ?? 0) >= 68
+      ? HISTORICAL_FLAGS['EST_1990']()
+      : officialSvgFlag('EST_1918', 'Repubblica di Estonia (1918–1940)'),
 
 
 
@@ -1943,13 +1978,17 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   // REGNO HASHEMITA DELL'IRAQ (1924–13 Lug 1959) vs REPUBBLICA D'IRAQ DI QASIM (dal 14 Lug 1959)
 
   IRQ: (step?: number) =>
-    (step ?? 0) >= 40
+    (step ?? 0) >= 68
+      ? officialSvgFlag('IRQ_1991', "Repubblica d'Iraq — Tricolore con Takbir Allahu Akbar (14 Gennaio 1991 – 2004)")
+      : (step ?? 0) >= 40
       ? officialSvgFlag('IRQ_1963', "Repubblica dell'Iraq — Tricolore a Tre Stelle Verdi (31 Luglio 1963 – 1991)")
       : (step ?? 0) >= 36
       ? officialSvgFlag('IRQ_1959', "Repubblica d'Iraq — Bandiera Repubblicana di Qasim (14 Lug 1959 – 1963)")
       : officialSvgFlag('IRQ_1924'),
   IRQ_1963: () =>
     officialSvgFlag('IRQ_1963', "Repubblica dell'Iraq — Tricolore a Tre Stelle Verdi (31 Luglio 1963 – 1991)"),
+  IRQ_1991: () =>
+    officialSvgFlag('IRQ_1991', "Repubblica d'Iraq — Tricolore con Takbir Allahu Akbar (14 Gennaio 1991 – 2004)"),
 
 
 
@@ -2770,8 +2809,13 @@ HISTORICAL_FLAGS['ETH_1975'] = () =>
 HISTORICAL_FLAGS['ETH_1987'] = () =>
   officialSvgFlag('ETH_1987', 'Repubblica Democratica Popolare d’Etiopia (PDRE) — Stemma Statale (12 Settembre 1987 – 1991)');
 
+HISTORICAL_FLAGS['ETH_1991'] = () =>
+  officialSvgFlag('ETH_1991', "Governo di Transizione dell'Etiopia (EPRDF) — Tricolore Semplice (28 Maggio 1991 – 1996)");
+
 HISTORICAL_FLAGS['ETH'] = (step?: number) =>
-  step !== undefined && step >= 64
+  step !== undefined && step >= 68
+    ? HISTORICAL_FLAGS['ETH_1991']()
+    : step !== undefined && step >= 64
     ? HISTORICAL_FLAGS['ETH_1987']()
     : step !== undefined && step >= 52
       ? HISTORICAL_FLAGS['ETH_1975']()
@@ -3639,9 +3683,14 @@ HISTORICAL_FLAGS['BFA_1984'] = () =>
 HISTORICAL_FLAGS['BFA'] = HISTORICAL_FLAGS['HVO'];
 HISTORICAL_FLAGS['BURKINA_FASO'] = HISTORICAL_FLAGS['HVO'];
 HISTORICAL_FLAGS['COG_1970'] = () =>
-  officialSvgFlag('COG_1970', 'Repubblica Popolare del Congo — Bandiera Rossa Socialista (2 Gennaio 1970 – 1991)');
+  officialSvgFlag('COG_1970', 'Repubblica Popolare del Congo — Bandiera Rossa Socialista (2 Gennaio 1970 – 9 Giugno 1991)');
+HISTORICAL_FLAGS['COG_1991'] = HISTORICAL_FLAGS['COG_1958'];
 HISTORICAL_FLAGS['COG'] = (step?: number) =>
-  typeof step === 'number' && step >= 47 ? HISTORICAL_FLAGS['COG_1970']() : HISTORICAL_FLAGS['COG_1958']();
+  typeof step === 'number' && step >= 68
+    ? HISTORICAL_FLAGS['COG_1958']()
+    : typeof step === 'number' && step >= 47
+      ? HISTORICAL_FLAGS['COG_1970']()
+      : HISTORICAL_FLAGS['COG_1958']();
 HISTORICAL_FLAGS['CAF'] = () => HISTORICAL_FLAGS['CAF_1958']();
 
 // BANDIERE 1962 (Indipendenze WSM, RWA, BDI, DZA, JAM, TTO, UGA · Golpe YAR · UNTEA Nuova Guinea Occ.)
@@ -4190,6 +4239,62 @@ HISTORICAL_FLAGS['NAM'] = (step?: number) =>
   step !== undefined && step < 67 ? HISTORICAL_FLAGS['SAF'](step) : HISTORICAL_FLAGS['NAM_1990']();
 HISTORICAL_FLAGS['NAMIBIA'] = HISTORICAL_FLAGS['NAM'];
 HISTORICAL_FLAGS['NA'] = HISTORICAL_FLAGS['NAM'];
+
+// ── 1991: Dissoluzione URSS (15 Repubbliche + Ichkeria + Transnistria), Jugoslavia & Somaliland ──
+HISTORICAL_FLAGS['RUS_1991'] = () =>
+  officialSvgFlag('RUS_1991', 'Federazione Russa — Tricolore Bianco-Azzurro-Scarlatto 1:2 (22 Agosto 1991 – 1993)');
+HISTORICAL_FLAGS['RUS_FED'] = HISTORICAL_FLAGS['RUS_1991'];
+
+HISTORICAL_FLAGS['BLR_1991'] = () =>
+  officialSvgFlag('BLR_1991', 'Repubblica di Bielorussia — Bandiera Bianco-Rosso-Bianco (19 Settembre 1991 – 1995)');
+HISTORICAL_FLAGS['BLR'] = HISTORICAL_FLAGS['BLR_1991'];
+
+HISTORICAL_FLAGS['UKR_1991'] = () =>
+  officialSvgFlag('UKR_1991', 'Ucraina — Bicolore Blu-Giallo (24 Agosto / 1° Dicembre 1991+)');
+HISTORICAL_FLAGS['UKR'] = HISTORICAL_FLAGS['UKR_1991'];
+
+HISTORICAL_FLAGS['MDA'] = () => HISTORICAL_FLAGS['MDA_1990']();
+HISTORICAL_FLAGS['GEO'] = () => HISTORICAL_FLAGS['GEO_1990']();
+HISTORICAL_FLAGS['ARM'] = () => HISTORICAL_FLAGS['ARM_1990']();
+
+HISTORICAL_FLAGS['AZE_1991'] = () =>
+  officialSvgFlag('AZE_1991', "Repubblica dell'Azerbaigian — Tricolore Azzurro-Rosso-Verde con Mezzaluna e Stella (5 Febbraio 1991+)");
+HISTORICAL_FLAGS['AZE'] = HISTORICAL_FLAGS['AZE_1991'];
+
+HISTORICAL_FLAGS['KAZ'] = () => HISTORICAL_FLAGS['KAZ_SSR_1953']();
+
+HISTORICAL_FLAGS['UZB_1991'] = () =>
+  officialSvgFlag('UZB_1991', "Repubblica dell'Uzbekistan — Bandiera Azzurro-Bianco-Verde con Mezzaluna e 12 Stelle (18 Novembre 1991+)");
+HISTORICAL_FLAGS['UZB'] = HISTORICAL_FLAGS['UZB_1991'];
+
+HISTORICAL_FLAGS['TKM'] = () => HISTORICAL_FLAGS['TKM_SSR_1974']();
+HISTORICAL_FLAGS['KGZ'] = () => HISTORICAL_FLAGS['KGZ_SSR_1952']();
+
+HISTORICAL_FLAGS['TJK_1991'] = () =>
+  officialSvgFlag('TJK_1991', 'Repubblica del Tagikistan — Bandiera di Transizione Senza Falce e Martello (9 Settembre 1991 – Nov 1992)');
+HISTORICAL_FLAGS['TJK'] = HISTORICAL_FLAGS['TJK_1991'];
+
+HISTORICAL_FLAGS['SVN_1991'] = () =>
+  officialSvgFlag('SVN_1991', 'Repubblica di Slovenia — Tricolore con Stemma del Triglav (24/25 Giugno 1991+)');
+HISTORICAL_FLAGS['SVN_REP'] = HISTORICAL_FLAGS['SVN_1991'];
+
+HISTORICAL_FLAGS['HRV_REP'] = () => HISTORICAL_FLAGS['CRO_1990']();
+HISTORICAL_FLAGS['MKD'] = () => HISTORICAL_FLAGS['YUG_MKD_1946']();
+
+HISTORICAL_FLAGS['RSK_1991'] = () =>
+  officialSvgFlag('RSK_1991', 'Repubblica Serba di Krajina (RSK) — Bandiera Statale 1991 (19 Dicembre 1991)');
+HISTORICAL_FLAGS['RSK'] = HISTORICAL_FLAGS['RSK_1991'];
+
+HISTORICAL_FLAGS['ICH_1991'] = () =>
+  officialSvgFlag('ICH_1991', "Repubblica Cecena d'Ichkeria — Bandiera Verde con Strisce Bianco-Rosso (Novembre 1991)");
+HISTORICAL_FLAGS['ICH'] = HISTORICAL_FLAGS['ICH_1991'];
+
+HISTORICAL_FLAGS['PMR_1991'] = () => HISTORICAL_FLAGS['MDA_SSR_1952']();
+HISTORICAL_FLAGS['PMR'] = HISTORICAL_FLAGS['PMR_1991'];
+
+HISTORICAL_FLAGS['SML_1991'] = () =>
+  officialSvgFlag('SML_1991', 'Repubblica del Somaliland — Bandiera Bianca con Shahada (18 Maggio 1991 – 1996)');
+HISTORICAL_FLAGS['SML'] = HISTORICAL_FLAGS['SML_1991'];
 
 HISTORICAL_FLAGS['LCA_1979'] = () =>
   officialSvgFlag('LCA_1979', 'Saint Lucia — Bandiera Azzurro Ceruleo (Indipendenza 22 Feb 1979 – 2002)');
@@ -5935,7 +6040,7 @@ export function getSecondaryCoFlag(
   }
 
   if (
-    step >= 67 &&
+    step === 67 &&
     code === 'IRQ' &&
     (fidUpper === 'HB_KUWAIT' || fidUpper === 'KW' || resNameLower.includes('kuwait'))
   ) {
@@ -5943,6 +6048,30 @@ export function getSecondaryCoFlag(
       code: 'KWT',
       title: 'Stato del Kuwait — Occupazione e Annessione Irachena (2–28 Ago 1990 · Ris. ONU 661/662/678 · 19° Governatorato Al-Kuwait)',
       openTarget: 'KWT',
+    };
+  }
+
+  if (step >= 68 && code === 'RSK') {
+    return {
+      code: 'DFJ',
+      title: 'Sostegno Militare JNA / RSFJ — Repubblica Serba di Krajina (19 Dicembre 1991 · Non Riconosciuta)',
+      openTarget: 'DFJ',
+    };
+  }
+
+  if (step >= 68 && code === 'ICH') {
+    return {
+      code: 'RUS_FED',
+      title: 'Rivendicazione di Sovranità Federazione Russa — Cecenia/Ichkeria (Secessione Nov 1991 Non Riconosciuta)',
+      openTarget: 'RUS_FED',
+    };
+  }
+
+  if (step >= 68 && code === 'PMR') {
+    return {
+      code: 'MDA',
+      title: 'Rivendicazione di Sovranità Repubblica di Moldavia — Transnistria / PMR (Non Riconosciuta · Scontri Dubăsari Dic 1991)',
+      openTarget: 'MDA',
     };
   }
 

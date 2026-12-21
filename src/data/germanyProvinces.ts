@@ -8563,6 +8563,15 @@ export function resolveGermanyProvince(feature: any, step: number): ResolvedTerr
     if (cleanId === 'DE_HIST_KONIGSBERG' || cleanId === 'DE_HIST_GUMBINNEN' || nrm.includes('konigsberg') || nrm.includes('kaliningrad') || nrm.includes('gumbinnen')) {
       const cityTag = cleanId === 'DE_HIST_GUMBINNEN' ? 'Insterburg & Tilsit' : 'Königsberg';
       const kalTag = cleanId === 'DE_HIST_GUMBINNEN' ? "Kaliningrad Est (Chernyakhovsk / Sovetsk)" : 'Kaliningrad';
+      if (step >= 68) {
+        return makeResult(
+          'RUS_FED',
+          `${kalTag} (Oblast' di Kaliningrad — Federazione Russa · Dic 1991 · RUS_1991)`,
+          "25–26 Dicembre 1991 (Oblast' di Kaliningrad — Federazione Russa): con lo scioglimento dell'URSS l'exclave baltica diviene parte integrante della Federazione Russa (tricolore bianco-azzurro-scarlatto 1:2 RUS_1991), separata geograficamente dalla Russia continentale da Lituania e Bielorussia indipendenti.",
+          'Neutrale',
+          "Kaliningradskaja Oblast' — Federazione Russa (Dic 1991 · RUS_1991)"
+        );
+      }
       return makeResult(
         'SOV',
         isStep20

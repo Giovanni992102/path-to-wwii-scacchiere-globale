@@ -4048,7 +4048,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Lạng Sơn (`VN09` — Porta Sud Sino-Vietnamita)', coords: [106.76, 21.85], desc: 'Fulcro delle battaglie del marzo 1979 al termine delle quali l’EPL si ritira oltre il Passo dell’Amicizia.' },
     ],
-    activeSteps: [56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67],
+    activeSteps: [56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68],
   },
   // ══ DIC 1980 (Step 57) ══
   {
@@ -4394,7 +4394,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Marjayoun & Jezzine (Fascia di Sicurezza SLA/IDF · 1985)', coords: [35.59, 33.36], desc: 'Quartier generale dell’SLA di Antoine Lahad lungo il nuovo perimetro ridotto dopo il ritiro da Sidone e Tiro.' },
     ],
-    activeSteps: [62, 63, 64, 65, 66, 67],
+    activeSteps: [62, 63, 64, 65, 66, 67, 68],
   },
   {
     id: 'mali_burkina_agacher_christmas_war_1985',
@@ -4556,7 +4556,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Centrale di Černobyl’ & Prypjat’ (Reattore 4 · 26 Apr 1986)', coords: [30.099, 51.389], desc: 'Epicentro del disastro nucleare e del sarcofago completato a novembre 1986.' },
     ],
-    activeSteps: [63, 64, 65, 66, 67],
+    activeSteps: [63, 64, 65, 66, 67, 68],
   },
   {
     id: 'chad_epervier_tibesti_front_1986',
@@ -4595,7 +4595,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Gulu & Kitgum (Insurrezione Nord Acholi · 1986)', coords: [32.30, 2.77], desc: 'Epicentro della guerriglia UPDA e Holy Spirit Movement contro il nuovo governo NRA di Kampala.' },
     ],
-    activeSteps: [63, 64, 65, 66, 67],
+    activeSteps: [63, 64, 65, 66, 67, 68],
   },
   {
     id: 'afghanistan_zhawar_stinger_belt_1986',
@@ -4635,7 +4635,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Aouzou (TD_AOUZOU · Presidio Libico al 31 Dic 1987)', coords: [17.42, 21.84], desc: 'Unico lembo territoriale ciadiano ancora occupato dalla Libia dopo il cessate il fuoco dell\'11 settembre 1987.' },
       { name: 'Ouadi Doum & Faya-Largeau (TD_BO · Liberate Mar 1987)', coords: [19.11, 17.92], desc: 'Ex roccaforti libiche nel BET settentrionale riconquistate dalle colonne mobili FANT nella Guerra delle Toyota.' },
     ],
-    activeSteps: [64, 65, 66, 67],
+    activeSteps: [64, 65, 66, 67, 68],
   },
   {
     id: 'sahara_moroccan_6th_berm_guerguerat_1987',
@@ -4654,7 +4654,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Guerguerat (6° Berm completato Apr 1987)', coords: [ -16.95, 21.35 ], desc: 'Settore meridionale del sesto vallo di sabbia marocchino fino al confine con la Mauritania / Nouadhibou.' },
     ],
-    activeSteps: [64, 65, 66, 67],
+    activeSteps: [64, 65, 66, 67, 68],
   },
   {
     id: 'angola_cuito_cuanavale_siege_1987',
@@ -4692,7 +4692,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Jabalia & Gaza (PAL_GAZ · Innesco 8–9 Dic 1987)', coords: [34.48, 31.53], desc: 'Epicentro iniziale della Prima Intifada palestinese e nascita di Hamas (14 dicembre 1987).' },
     ],
-    activeSteps: [64, 65, 66, 67],
+    activeSteps: [64, 65, 66, 67, 68],
   },
   {
     id: 'sri_lanka_ipkf_jaffna_eastern_zone_1987',
@@ -4791,7 +4791,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Stepanakert (NKAO · Stato d\'Emergenza MVD 1988)', coords: [46.76, 39.82], desc: 'Capoluogo dell\'Oblast\' Autonomo del Nagorno-Karabakh al centro della crisi costituzionale armeno-azera.' },
       { name: 'Spitak & Leninakan (Sisma 7 Dic 1988)', coords: [44.27, 40.84], desc: 'Epicentro del terremoto armeno del 7 dicembre 1988 con soccorsi internazionali.' },
     ],
-    activeSteps: [65, 66, 67],
+    activeSteps: [65, 66, 67, 68],
   },
   {
     id: 'angola_post_sadf_withdrawal_jamba_front_1988',
@@ -4848,7 +4848,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Johnson South Reef / Gạc Ma (14 Mar 1988)', coords: [114.29, 9.72], desc: 'Teatro dello scontro navale del 14 marzo 1988 tra fregate cinesi e unità vietnamite.' },
     ],
-    activeSteps: [65, 66, 67],
+    activeSteps: [65, 66, 67, 68],
   },
   // ── 1989 (Step 66 · DIC 1989): Nuove linee e fronti al 31 dicembre 1989 ──
   {
@@ -4886,7 +4886,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Jalalabad (Vittoria Difensiva Najibullah)', coords: [70.45, 34.43], desc: 'Prima grande battaglia convenzionale dopo il ritiro sovietico del 15 febbraio 1989.' },
     ],
-    activeSteps: [66, 67],
+    activeSteps: [66, 67, 68],
   },
   {
     id: 'ethiopia_eprdf_tigray_wollo_front_1989',
@@ -4922,7 +4922,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Pailin (CAM_DK · 22 Ott 1989)', coords: [102.61, 12.85], desc: 'Riconquistata dai Khmer Rossi meno di un mese dopo il ritiro totale vietnamita.' },
     ],
-    activeSteps: [66, 67],
+    activeSteps: [66, 67, 68],
   },
   {
     id: 'panama_operation_just_cause_corridor_1989',
@@ -4998,7 +4998,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Freeport di Monrovia (ECOMOG)', coords: [-10.80, 6.31], desc: "Base operativa della forza ECOMOG e sede dell'IGNU." },
     ],
-    activeSteps: [67],
+    activeSteps: [67, 68],
   },
   {
     id: 'croatia_sao_krajina_knin_barricades_1990',
@@ -5034,7 +5034,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Elephant Pass', coords: [80.40, 9.54], desc: 'Stretto istmo strategico di accesso alla penisola di Jaffna.' },
     ],
-    activeSteps: [67],
+    activeSteps: [67, 68],
   },
   {
     id: 'rwanda_kagitumba_rpf_northern_front_1990',
@@ -5052,7 +5052,106 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Kagitumba (Confine Uganda)', coords: [30.46, -1.06], desc: "Punto d'ingresso dell'offensiva RPF del 1° ottobre 1990." },
     ],
-    activeSteps: [67],
+    activeSteps: [67, 68],
+  },
+  {
+    id: "unikom_kuwait_iraq_dmz_1991",
+    name: "Zona Demilitarizzata UNIKOM (Confine Kuwait–Iraq · Ris. 687)",
+    nation: "ONU / Kuwait / Iraq",
+    builder: "United Nations Iraq-Kuwait Observation Mission (UNIKOM)",
+    description: "Fascia demilitarizzata istituita dalla Risoluzione ONU 687 dopo la liberazione del Kuwait (26–27 feb 1991) lungo l'intero confine settentrionale kuwaitiano.",
+    type: "medium",
+    color: "#38bdf8",
+    coordinates: [[46.55, 29.1], [47.15, 29.55], [47.55, 30.08], [48.1, 29.95]],
+    keyForts: [
+      { name: "Umm Qasr / Al-Abdali", coords: [47.7, 30.06], desc: "Settore costiero presidiato dagli osservatori UNIKOM." },
+    ],
+    activeSteps: [68],
+  },
+  {
+    id: "iraq_provide_comfort_36n_nfz_1991",
+    name: "No-Fly Zone 36°N (Operazione Provide Comfort · Kurdistan Iracheno)",
+    nation: "Coalizione / Kurdistan Iracheno",
+    builder: "Coalizione USA-UK-FRA (Aprile 1991)",
+    description: "Linea del 36° parallelo nord che tutela l'autonomia curda de facto nei governatorati di Dohuk, Erbil e Sulaymaniyah (nessuna NFZ sud 32°N pre-1992).",
+    type: "heavy",
+    color: "#0ea5e9",
+    coordinates: [[41.2, 36.0], [43.15, 36.0], [44.5, 36.0], [46.0, 36.0]],
+    keyForts: [
+      { name: "Erbil (Settore 36°N)", coords: [44.01, 36.19], desc: "Cuore della zona protetta curda sotto ombrello aereo Provide Comfort." },
+    ],
+    activeSteps: [68],
+  },
+  {
+    id: "croatia_rsk_frontline_1991",
+    name: "Linea del Fronte Croazia–RSK (Knin–Banija–Vukovar · 1991)",
+    nation: "Croazia / RSK / JNA",
+    builder: "Esercito Croato (HV) vs. Repubblica Serba di Krajina / JNA",
+    description: "Fronte attivo della guerra d'indipendenza croata dopo la caduta di Vukovar (18 nov), l'assedio di Dubrovnik e la proclamazione della RSK a Knin (19 dic 1991).",
+    type: "heavy",
+    color: "#dc2626",
+    coordinates: [[16.2, 44.04], [16.37, 45.48], [17.18, 45.67], [18.69, 45.55], [19.0, 45.35]],
+    keyForts: [
+      { name: "Knin (Capitale RSK)", coords: [16.2, 44.04], desc: "Sede della Repubblica Serba di Krajina proclamata il 19 dic 1991." },
+      { name: "Vukovar", coords: [19.0, 45.35], desc: "Caduta il 18 novembre 1991 dopo 87 giorni d'assedio." },
+    ],
+    activeSteps: [68],
+  },
+  {
+    id: "transnistria_dniester_line_1991",
+    name: "Linea del Dnestr (Transnistria / PMR vs. Moldavia · Dic 1991)",
+    nation: "Moldavia / PMR",
+    builder: "Forze di Chișinău vs. Guardia Transnistriana (Igor Smirnov)",
+    description: "Linea di tensione lungo il fiume Dnestr dopo il referendum PMR (1° dic) e i primi scontri armati di Dubăsari (13 dic 1991).",
+    type: "field",
+    color: "#b91c1c",
+    coordinates: [[28.7, 47.9], [29.16, 47.27], [29.48, 46.83], [29.95, 46.48]],
+    keyForts: [
+      { name: "Dubăsari", coords: [29.16, 47.27], desc: "Teatro dei primi scontri armati del 13 dicembre 1991." },
+    ],
+    activeSteps: [68],
+  },
+  {
+    id: "nagorno_karabakh_frontline_1991",
+    name: "Fronte del Nagorno-Karabakh (Post-Abolizione NKAO · Dic 1991)",
+    nation: "Azerbaigian / Armenia / NKAO",
+    builder: "Milizie Armene Locali vs. Forze Azere",
+    description: "Perimetro di scontro intorno a Stepanakert dopo il referendum armeno (10 dic 1991). Shusha, Khojaly e Lachin restano ancora sotto controllo azero.",
+    type: "field",
+    color: "#f97316",
+    coordinates: [[46.55, 40.25], [46.76, 39.82], [47.0, 39.65], [46.78, 39.5]],
+    keyForts: [
+      { name: "Stepanakert", coords: [46.76, 39.82], desc: "Capoluogo sottoposto a bombardamenti a fine dicembre 1991." },
+    ],
+    activeSteps: [68],
+  },
+  {
+    id: "somaliland_somalia_border_1991",
+    name: "Confine De Facto Somaliland–Somalia (Ex Somalia Britannica · 1991)",
+    nation: "Somaliland / Somalia",
+    builder: "Repubblica del Somaliland (SNM · 18 Mag 1991)",
+    description: "Linea di separazione tra la neoproclamata Repubblica del Somaliland (non riconosciuta) e il resto della Somalia dilaniato dalla guerra civile.",
+    type: "field",
+    color: "#10b981",
+    coordinates: [[43.0, 10.0], [44.5, 9.0], [47.0, 8.0], [48.95, 9.0], [48.95, 11.2]],
+    keyForts: [
+      { name: "Burco / Hargeisa", coords: [45.53, 9.52], desc: "Sede della proclamazione d'indipendenza del 18 maggio 1991." },
+    ],
+    activeSteps: [68],
+  },
+  {
+    id: "sierra_leone_ruf_eastern_front_1991",
+    name: "Fronte Orientale RUF (Kailahun–Pujehun · Sierra Leone 1991)",
+    nation: "Sierra Leone / RUF",
+    builder: "Revolutionary United Front (23 Mar 1991)",
+    description: "Settore orientale della Sierra Leone lungo la frontiera liberiana interessato dalle incursioni armate del RUF di Foday Sankoh.",
+    type: "field",
+    color: "#eab308",
+    coordinates: [[-10.3, 8.48], [-10.57, 8.28], [-11.05, 7.88], [-11.72, 7.35]],
+    keyForts: [
+      { name: "Kailahun", coords: [-10.57, 8.28], desc: "Prima area colpita dall'offensiva RUF del 23 marzo 1991." },
+    ],
+    activeSteps: [68],
   },
 ];
 

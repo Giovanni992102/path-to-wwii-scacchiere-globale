@@ -4483,6 +4483,14 @@ export function resolveBalkansToponym(
 
     // ALBANIA (AL)
     if (d.country === 'AL') {
+      if (step >= 68) {
+        return {
+          name: `${d.capitalOrChefLieu} (Repubblica d’Albania — 29 Apr 1991 · Bandiera con Stella ALB_PR_1946)`,
+          adminTitle: 'Republika e Shqipërisë — Pres. Ramiz Alia (Dic 1991 · ALB_PR_1946)',
+          note: "29 Aprile – 31 Dicembre 1991 (Albania): la legge costituzionale transitoria abolisce la Repubblica Popolare Socialista proclamando la Repubblica d'Albania, ma la bandiera con stella dorata ALB_PR_1946 resta in uso fino al 7 aprile 1992.",
+          owner: 'ALB',
+        };
+      }
       return {
         name: `${d.capitalOrChefLieu} (Liberata dal Fronte di Liberazione Nazionale — Enver Hoxha, Novembre 1944)`,
         adminTitle: 'Qeveria Demokratike e Shqipërisë (Enver Hoxha — UNÇ)',
@@ -4535,6 +4543,14 @@ export function resolveBalkansToponym(
 
     // JUGOSLAVIA (RS, ME, MK, XK, BA, HR, SI)
     if (d.country === 'BA') {
+      if (step >= 68) {
+        return {
+          name: `${d.capitalOrChefLieu} (Bosnia ed Erzegovina — RSFJ Residua · Pre-Guerra 1992)`,
+          adminTitle: 'RSFJ Residua — SR Bosna i Hercegovina (Memorandum Sovranità 15 Ott 1991 · Pre-RS 1992)',
+          note: "15 / 24 Ottobre – 31 Dicembre 1991 (Bosnia-Erzegovina / RSFJ): il parlamento vota il Memorandum di Sovranità (15 ott) mentre i deputati serbi istituiscono un'Assemblea separata (24 ott); tuttavia nessuna Republika Srpska (9 gen 1992) né guerra bosniaca prima dell'aprile 1992.",
+          owner: 'DFJ',
+        };
+      }
       if (step >= 40) {
         return {
           name: `${d.capitalOrChefLieu} (Repubblica Socialista di Bosnia ed Erzegovina — SFRJ)`,
@@ -4563,6 +4579,25 @@ export function resolveBalkansToponym(
 
     if (d.country === 'RS') {
       const serbCityLabel = d.nuts === 'RS126' && step >= 19 ? 'Zrenjanin' : d.capitalOrChefLieu;
+      if (step >= 68) {
+        const isVojvodina = (d.historicalRegion || '').toLowerCase().includes('vojvodina') || d.nuts.startsWith('RS12');
+        const isKosovo = d.nuts.startsWith('RS23') || (d.historicalRegion || '').toLowerCase().includes('kosovo');
+        return {
+          name:
+            d.nuts === 'RS110'
+              ? 'Beograd / Belgrado (Capitale RSFJ Residua · Slobodan Milošević · Pre-FRJ 1992)'
+              : isVojvodina
+                ? `${serbCityLabel} (Vojvodina — RSFJ Residua · Dic 1991)`
+                : isKosovo
+                  ? `${serbCityLabel} (Kosovo — Repubblica Dichiarata 19 Ott 1991 Non Riconosciuta · DFJ)`
+                  : `${serbCityLabel} (Repubblica di Serbia — RSFJ Residua · Dic 1991)`,
+          adminTitle: 'RSFJ Residua — Repubblica di Serbia (Pre-FRJ Apr 1992)',
+          note: isKosovo
+            ? "19 Ottobre – 31 Dicembre 1991 (Kosovo / RSFJ): l'assemblea clandestina proclama la Repubblica di Kosova (non riconosciuta; solo Albania); controllo effettivo ancora di Belgrado / DFJ."
+            : "31 Dicembre 1991 (Serbia / RSFJ residua): dopo la secessione di Slovenia, Croazia e Macedonia, Belgrado guida la RSFJ residua (nessuna Repubblica Federale di Jugoslavia prima del 27 aprile 1992).",
+          owner: 'DFJ',
+        };
+      }
       if (step >= 67) {
         const isVojvodina = (d.historicalRegion || '').toLowerCase().includes('vojvodina') || d.nuts.startsWith('RS12');
         const isKosovo = d.nuts.startsWith('RS23') || (d.historicalRegion || '').toLowerCase().includes('kosovo');
@@ -4673,6 +4708,14 @@ export function resolveBalkansToponym(
     }
 
     if (d.country === 'SI') {
+      if (step >= 68) {
+        return {
+          name: `${d.capitalOrChefLieu} (Repubblica di Slovenia — Indip. 25 Giu / 8 Ott 1991 · SVN_1991)`,
+          adminTitle: 'Republika Slovenija — Pres. Milan Kučan (Dic 1991 · SVN_1991 · Non Ancora ONU)',
+          note: "25 Giugno / 8 Ottobre – 31 Dicembre 1991 (Slovenia): dopo la Guerra dei Dieci Giorni (27 giu – 7 lug) e la moratoria di Brioni, l'indipendenza diviene effettiva l'8 ottobre; la JNA lascia Capodistria il 25–26 ottobre. Bandiera SVN_1991.",
+          owner: 'SVN_REP',
+        };
+      }
       if (step >= 67) {
         return {
           name: `${d.capitalOrChefLieu} (Repubblica di Slovenia — Plebiscito sull’Indipendenza 23 Dic 1990 · Ancora RSFJ)`,
@@ -4724,6 +4767,14 @@ export function resolveBalkansToponym(
     }
 
     if (d.country === 'ME') {
+      if (step >= 68) {
+        return {
+          name: `${d.capitalOrChefLieu} (Repubblica del Montenegro — RSFJ Residua · Dic 1991)`,
+          adminTitle: 'RSFJ Residua — Montenegro (Pre-FRJ Apr 1992)',
+          note: "31 Dicembre 1991 (Montenegro / RSFJ residua): resta federato con Serbia e Bosnia-Erzegovina nella RSFJ residua (forze montenegrine impegnate nell'assedio di Dubrovnik).",
+          owner: 'DFJ',
+        };
+      }
       if (step >= 40) {
         return {
           name: `${d.capitalOrChefLieu} (Repubblica Socialista del Montenegro — SFRJ)`,
@@ -4749,6 +4800,14 @@ export function resolveBalkansToponym(
     }
 
     if (d.country === 'MK') {
+      if (step >= 68) {
+        return {
+          name: `${d.capitalOrChefLieu} (Repubblica di Macedonia — Indip. 8/17 Set 1991 · YUG_MKD_1946)`,
+          adminTitle: 'Repubblica di Macedonia — Pres. Kiro Gligorov (Dic 1991 · YUG_MKD_1946)',
+          note: "8 / 17 Settembre – 31 Dicembre 1991 (Macedonia): secessione pacifica dalla RSFJ dopo il referendum dell'8 settembre; la JNA è ancora parzialmente presente e resta in uso la bandiera transizionale con stella YUG_MKD_1946.",
+          owner: 'MKD',
+        };
+      }
       if (step >= 40) {
         return {
           name: `${d.capitalOrChefLieu} (Repubblica Socialista di Macedonia — SFRJ)`,
@@ -4774,6 +4833,14 @@ export function resolveBalkansToponym(
     }
 
     if (d.country === 'XK') {
+      if (step >= 68) {
+        return {
+          name: `${d.capitalOrChefLieu} (Kosovo — Repubblica Dichiarata 19 Ott 1991 Non Riconosciuta · DFJ)`,
+          adminTitle: 'RSFJ Residua — Kosovo (Controllo Belgrado · Dic 1991)',
+          note: "19 Ottobre – 31 Dicembre 1991 (Kosovo): proclamazione clandestina non riconosciuta internazionalmente; pieno controllo territoriale e amministrativo di Belgrado / DFJ.",
+          owner: 'DFJ',
+        };
+      }
       if (step >= 40) {
         return {
           name: step >= 45
@@ -4805,6 +4872,36 @@ export function resolveBalkansToponym(
     }
 
     if (d.country === 'HR') {
+      if (step >= 68) {
+        const isRsk = d.nuts === 'HR034' || d.nuts === 'HR026' || d.nuts === 'HR028';
+        if (isRsk) {
+          return {
+            name:
+              d.nuts === 'HR026'
+                ? 'Vukovar (Caduta 18 Nov 1991 · RSK / JNA · Non Riconosciuta)'
+                : d.nuts === 'HR034'
+                  ? 'Knin (Capitale RSK — Proclamazione 19 Dic 1991 · Non Riconosciuta)'
+                  : `${d.capitalOrChefLieu} (Banija / Sisak-Moslavina — Settore RSK 19 Dic 1991)`,
+            adminTitle: 'Republika Srpska Krajina (RSK) — Pres. Milan Babić (Dic 1991 · Sostegno JNA)',
+            note: "19 Dicembre 1991 (Repubblica Serba di Krajina): proclamata a Knin con il sostegno militare della JNA su Krajina dalmata, Slavonia orientale (Vukovar caduta il 18 nov) e Banija. Non riconosciuta internazionalmente (co-bandiera DFJ).",
+            owner: 'RSK',
+          };
+        }
+        const isDubrovnik = d.nuts === 'HR037';
+        const isOsijek = d.nuts === 'HR025';
+        return {
+          name: isDubrovnik
+            ? 'Dubrovnik / Ragusa (Assediata e Bombardata 6 Dic 1991 · Rep. di Croazia)'
+            : isOsijek
+              ? 'Osijek (Assediata · Baranja RSK · Rep. di Croazia · Dic 1991)'
+              : `${d.capitalOrChefLieu} (Repubblica di Croazia — Indip. 8 Ott 1991 · CRO_1990)`,
+          adminTitle: 'Republika Hrvatska — Pres. Franjo Tuđman (Dic 1991 · CRO_1990 · Non Ancora ONU)',
+          note: isDubrovnik
+            ? "6 Dicembre 1991 (Assedio di Dubrovnik): la città vecchia sotto tutela UNESCO viene bombardata da forze JNA e montenegrine mentre la Croazia difende la costa dalmata meridionale."
+            : "25 Giugno / 8 Ottobre – 31 Dicembre 1991 (Croazia): indipendenza effettiva l'8 ottobre; guerra d'indipendenza in corso contro JNA e RSK (controffensive Otkos 10 / Orkan 91 in Slavonia occidentale).",
+          owner: 'HRV_REP',
+        };
+      }
       if (step >= 67) {
         const isKrajina =
           d.nuts === 'HR027' ||

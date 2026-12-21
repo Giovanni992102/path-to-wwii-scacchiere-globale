@@ -651,12 +651,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 67,
-        toStep: 99,
+        toStep: 67,
         status: 'active',
         statusLabel: 'Attiva · 159 Stati (+NAM +LIE · Unificazioni YEM & BRD · Ris. 661/662/678 Kuwait · Ris. 683 TTPI)',
         phaseTitle: '159 Membri ONU (1990) · Indipendenza Namibia, Riunificazioni Yemen/Germania, Crisi del Kuwait & Fine TTPI',
         summary:
           'Nel 1990 il numero dei membri ONU resta a 159 (+Namibia 23 apr, +Liechtenstein 18 set; -1 dalla fusione YAR+YMD in YEM il 22 mag e -1 dalla fine della DDR il 3 ott). Il CdS approva le Risoluzioni 661, 662 e 678 contro l’annessione irachena del Kuwait (ultimatum del 15 gen 1991, nessuna offensiva Desert Storm prima del 1991) e la Ris. 683 (22 dic) che chiude il mandato fiduciario USA su FSM, MHL e CNMI (Palau resta TTPI; FSM/MHL/Coree non ancora membri ONU).',
+      },
+      {
+        fromStep: 68,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 166 Stati (+7 il 17 Set 1991: EST, LAT, LIT, PRK, ROK, MHL, FSM · RUS_FED P5)',
+        phaseTitle: '166 Membri ONU (1991) · Liberazione Kuwait (Ris. 687), Successione P5 Russia & 7 Nuovi Membri',
+        summary:
+          'Il 17 settembre 1991 entrano 7 nuovi membri (EST, LAT, LIT, PRK, ROK, MHL, FSM) portando il totale ONU a 166. Il 25 dicembre 1991 la Federazione Russa (RUS_FED) subentra nel seggio permanente P5 con diritto di veto dell’estinta URSS (SOV); Ucraina e Bielorussia detenevano già seggi originari dal 1945. Le altre 9 repubbliche ex-sovietiche e Slovenia/Croazia/Macedonia non sono ancora ammesse all’ONU al 31 dicembre 1991. La Ris. 687 fissa la cessazione delle ostilità nel Golfo e la zona demilitarizzata UNIKOM.',
       },
     ],
     milestones: [
@@ -697,7 +706,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     members: [
       { code: 'USA', role: 'P5 · Veto', joinStep: 10 },
       { code: 'UK', role: 'P5 · Veto', joinStep: 10 },
-      { code: 'SOV', role: 'P5 · Veto', joinStep: 10 },
+      { code: 'SOV', label: 'Unione Sovietica (URSS · Estinta 25–26 Dic 1991)', role: 'P5 · Veto', joinStep: 10, leaveStep: 68, exitType: 'Uscito', exitReason: 'Scioglimento formale dell’URSS (25–26 dicembre 1991); il seggio permanente P5 è ereditato dalla Federazione Russa (RUS_FED)' },
       { code: 'CHI', label: 'Rep. di Cina (ROC)', role: 'P5 · Veto', joinStep: 10, leaveStep: 48, exitType: 'Espulso', exitReason: 'Risoluzione AG ONU 2758 (25 ott 1971): la Repubblica Popolare Cinese (CCP_CHI) subentra come unico rappresentante della Cina e P5' },
       { code: 'FRA', role: 'P5 · Veto', joinStep: 14 },
       { code: 'CAN', role: 'Fondatore', joinStep: 10 },
@@ -851,6 +860,14 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'NAM', label: 'Repubblica di Namibia (23 Apr 1990)', role: 'Membro', joinStep: 67 },
       { code: 'YEM', label: 'Repubblica dello Yemen (Riunificata 22 Mag 1990)', role: 'Membro', joinStep: 67 },
       { code: 'LIE', label: 'Principato del Liechtenstein (18 Set 1990)', role: 'Membro', joinStep: 67 },
+      { code: 'RUS_FED', label: 'Federazione Russa (Succede al Seggio P5 URSS · 25 Dic 1991)', role: 'P5 · Veto', joinStep: 68 },
+      { code: 'EST', label: 'Repubblica di Estonia (17 Set 1991)', role: 'Membro', joinStep: 68 },
+      { code: 'LAT', label: 'Repubblica di Lettonia (17 Set 1991)', role: 'Membro', joinStep: 68 },
+      { code: 'LIT', label: 'Repubblica di Lituania (17 Set 1991)', role: 'Membro', joinStep: 68 },
+      { code: 'PRK', label: 'Repubblica Popolare Democratica di Corea (17 Set 1991)', role: 'Membro', joinStep: 68 },
+      { code: 'ROK', label: 'Repubblica di Corea (17 Set 1991)', role: 'Membro', joinStep: 68 },
+      { code: 'MHL', label: 'Repubblica delle Isole Marshall (17 Set 1991)', role: 'Membro', joinStep: 68 },
+      { code: 'FSM', label: 'Stati Federati di Micronesia (17 Set 1991)', role: 'Membro', joinStep: 68 },
     ],
   },
 
@@ -1107,12 +1124,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 67,
-        toStep: 99,
+        toStep: 67,
         status: 'active',
         statusLabel: 'Attiva · CEE a 12 Membri (Germania Riunificata 3 Ott · UEM Fase 1 · Convenzione Schengen 19 Giu)',
         phaseTitle: 'Integrazione dei 5 Länder Orientali, Fase 1 dell’UEM & Convenzione di Schengen (1990)',
         summary:
           'Con la riunificazione tedesca (3 ott 1990) i 5 nuovi Länder orientali entrano automaticamente nella CEE senza aumentare il numero degli Stati membri (12). Il 1° luglio scatta la Fase 1 dell’UEM e il 19 giugno 1990 Belgio, Francia, Lussemburgo, Paesi Bassi e Germania firmano la Convenzione di applicazione di Schengen (adesione Italia il 27 nov 1990).',
+      },
+      {
+        fromStep: 68,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · CEE a 12 Membri (Accordo Politico Maastricht 9–11 Dic · Non Ancora Firmato né UE)',
+        phaseTitle: 'Consiglio Europeo di Maastricht (9–11 Dic 1991) — Ancora CEE a 12 Membri',
+        summary:
+          'Al Consiglio Europeo di Maastricht (9–11 dicembre 1991) i Dodici raggiungono l’accordo politico sul futuro Trattato sull’Unione Europea e sulla moneta unica, ma il Trattato non è ancora firmato (firma 7 febbraio 1992) né in vigore (UE 1° novembre 1993). Restano 12 Stati membri della CEE.',
       },
     ],
     milestones: [
@@ -1694,12 +1720,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 67,
-        toStep: 99,
+        toStep: 67,
         status: 'active',
         statusLabel: 'Attiva · 16 Membri (Germania Unita nella NATO 3 Ott · CFE 19 Nov · Carta di Parigi 21 Nov)',
         phaseTitle: 'Trattato CFE, Carta di Parigi per una Nuova Europa & Germania Riunificata (1990)',
         summary:
           'La Germania riunificata (3 ott 1990) resta interamente membro della NATO (16 Alleati), con statuto militare speciale per i territori orientali durante il ritiro delle truppe sovietiche WGF (fino al 1994). A Parigi NATO e Patto di Varsavia firmano il Trattato CFE (19 nov) e la Carta di Parigi (21 nov) chiudendo formalmente la Guerra Fredda in Europa.',
+      },
+      {
+        fromStep: 68,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 16 Membri (Vertice di Roma 7–8 Nov · Nuovo Concetto Strategico · NACC 20 Dic)',
+        phaseTitle: 'Post-Guerra Fredda: Vertice di Roma & Consiglio di Cooperazione Nord-Atlantico (1991)',
+        summary:
+          'Con la dissoluzione del Patto di Varsavia (1° lug) e dell’URSS (dic), la NATO (16 membri) adotta a Roma il Nuovo Concetto Strategico (7–8 nov 1991) e inaugura il 20 dicembre il NACC aprendo al dialogo con le ex repubbliche sovietiche e i Paesi ex-Varsavia.',
       },
     ],
     milestones: [
@@ -1804,12 +1839,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 32,
-        toStep: 99,
+        toStep: 67,
         status: 'active',
         statusLabel: 'Attivo · Blocco Orientale Integrato',
         phaseTitle: 'Coordinamento Piani Quinquennali (1955–58), Commissioni Permanenti & Sviluppo Blocco Socialista',
         summary:
           'Istituite nel maggio 1956 le prime Commissioni Permanenti settoriali, il Comecon coordina l’integrazione economica degli otto Stati socialisti europei (inclusi oleodotto dell’Amicizia e interconnessioni industriali avviate al vertice di Praga del dic 1958) sostenendo i regimi di Gomułka in Polonia e Kádár in Ungheria.',
+      },
+      {
+        fromStep: 68,
+        toStep: 99,
+        status: 'dissolved',
+        statusLabel: 'Disciolto · Budapest (28 Giugno 1991)',
+        phaseTitle: 'Scioglimento Formale del COMECON (28 Giugno 1991)',
+        summary:
+          'Il 28 giugno 1991 a Budapest la 46ª sessione del Consiglio firma il protocollo di scioglimento definitivo del COMECON dopo il crollo dei regimi comunisti in Europa centro-orientale e la crisi dell’economia sovietica.',
       },
     ],
     milestones: [
@@ -1820,14 +1864,14 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 32, dateLabel: '14 Mag & 20 Set 1955', title: 'Piena Sovranità RDT & Blocco Orientale Integrato', detail: 'Tutti gli 8 membri Comecon aderiscono al Patto di Varsavia; Trattato di Sovranità URSS–DDR (20 set).' },
     ],
     members: [
-      { code: 'SOV', role: 'Fondatore', joinStep: 23 },
-      { code: 'POL', role: 'Fondatore', joinStep: 23 },
-      { code: 'CZE', role: 'Fondatore', joinStep: 23 },
-      { code: 'HUN', role: 'Fondatore', joinStep: 23 },
-      { code: 'ROM', role: 'Fondatore', joinStep: 23 },
-      { code: 'BUL', role: 'Fondatore', joinStep: 23 },
-      { code: 'ALB', role: 'Membro', joinStep: 23 },
-      { code: 'DDR', role: 'Membro', joinStep: 26 },
+      { code: 'SOV', role: 'Fondatore', joinStep: 23, leaveStep: 68, exitType: 'Uscito', exitReason: 'Scioglimento formale del COMECON (Budapest, 28 giugno 1991)' },
+      { code: 'POL', role: 'Fondatore', joinStep: 23, leaveStep: 68, exitType: 'Uscito', exitReason: 'Scioglimento formale del COMECON (Budapest, 28 giugno 1991)' },
+      { code: 'CZE', role: 'Fondatore', joinStep: 23, leaveStep: 68, exitType: 'Uscito', exitReason: 'Scioglimento formale del COMECON (Budapest, 28 giugno 1991)' },
+      { code: 'HUN', role: 'Fondatore', joinStep: 23, leaveStep: 68, exitType: 'Uscito', exitReason: 'Scioglimento formale del COMECON (Budapest, 28 giugno 1991)' },
+      { code: 'ROM', role: 'Fondatore', joinStep: 23, leaveStep: 68, exitType: 'Uscito', exitReason: 'Scioglimento formale del COMECON (Budapest, 28 giugno 1991)' },
+      { code: 'BUL', role: 'Fondatore', joinStep: 23, leaveStep: 68, exitType: 'Uscito', exitReason: 'Scioglimento formale del COMECON (Budapest, 28 giugno 1991)' },
+      { code: 'ALB', role: 'Membro', joinStep: 23, leaveStep: 68, exitType: 'Uscito', exitReason: 'Scioglimento formale del COMECON (Budapest, 28 giugno 1991)' },
+      { code: 'DDR', role: 'Membro', joinStep: 26, leaveStep: 67, exitType: 'Uscito', exitReason: 'Cessazione della Repubblica Democratica Tedesca con la riunificazione tedesca del 3 ottobre 1990' },
     ],
   },
 
@@ -2272,12 +2316,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 67,
-        toStep: 99,
+        toStep: 67,
         status: 'active',
         statusLabel: 'Attiva · Sede Tornata al Cairo (Ott 1990) · Yemen Unificato (YEM) · Spaccatura sul Kuwait',
         phaseTitle: 'Ritorno al Cairo, Riunificazione dello Yemen & Frattura Araba sull’Invasione del Kuwait (Ago 1990)',
         summary:
-          'Il 22 maggio 1990 YAR e YMD si fondono nel seggio unificato della Repubblica dello Yemen (`YEM`). A seguito dell’invasione irachena del Kuwait (2 ago), il Vertice d’emergenza del Cairo (10 ago) spacca il mondo arabo tra maggioranza anti-Baghdad (Egitto, Siria, Arabia Saudita, Golfo) e oppositori/astenuti (Iraq, Giordania, Yemen, OLP, Sudan, Libia); ad ottobre il quartier generale rientra ufficialmente al Cairo.',
+          'Il 22 maggio 1990 YAR e YMD si fondono nel seggio unificato della Repubblica dello Yemen (YEM). A seguito dell’invasione irachena del Kuwait (2 ago), il Vertice d’emergenza del Cairo (10 ago) spacca il mondo arabo tra maggioranza anti-Baghdad (Egitto, Siria, Arabia Saudita, Golfo) e oppositori/astenuti (Iraq, Giordania, Yemen, OLP, Sudan, Libia); ad ottobre il quartier generale rientra ufficialmente al Cairo.',
+      },
+      {
+        fromStep: 68,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · Post-Guerra del Golfo · Conferenza di Madrid (30 Ott 1991)',
+        phaseTitle: 'Liberazione del Kuwait & Conferenza di Pace di Madrid (1991)',
+        summary:
+          'Dopo la liberazione del Kuwait (26–27 feb 1991), diversi Stati arabi partecipano il 30 ottobre 1991 alla Conferenza di Pace di Madrid sul Medio Oriente mentre il Libano firma il Trattato di Fratellanza con la Siria (22 mag).',
       },
     ],
     milestones: [
@@ -3273,12 +3326,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 67,
-        toStep: 99,
+        toStep: 67,
         status: 'active',
         statusLabel: 'Formalmente Attivo · 6 Membri (Uscita DDR 3 Ott 1990 · Firma CFE 19 Nov · Scioglimento Solo 1991)',
         phaseTitle: 'Uscita della Germania Est (3 Ott 1990), Firma del Trattato CFE & Agonia del Patto (6 Membri)',
         summary:
-          'Dopo l’uscita formale della RDT (24 set / riunificazione 3 ott 1990), il Patto di Varsavia scende a 6 membri (`SOV`, `BUL`, `CZE`, `HUN`, `POL`, `ROM`). Il 19 novembre firma a Parigi il Trattato CFE sulle forze convenzionali insieme alla NATO; le strutture militari e il trattato politico restano formalmente in vita fino al 31 marzo / 1° luglio 1991.',
+          'Dopo l’uscita formale della RDT (24 set / riunificazione 3 ott 1990), il Patto di Varsavia scende a 6 membri (SOV, BUL, CZE, HUN, POL, ROM). Il 19 novembre firma a Parigi il Trattato CFE sulle forze convenzionali insieme alla NATO; le strutture militari e il trattato politico restano formalmente in vita fino al 31 marzo / 1° luglio 1991.',
+      },
+      {
+        fromStep: 68,
+        toStep: 99,
+        status: 'dissolved',
+        statusLabel: 'Disciolto · Strutture Militari 31 Mar / Praga 1° Luglio 1991',
+        phaseTitle: 'Scioglimento Definitivo del Patto di Varsavia (1° Luglio 1991)',
+        summary:
+          'Le strutture militari integrate cessano il 31 marzo 1991 e il 1° luglio 1991 a Praga i sei membri residui (URSS, Bulgaria, Cecoslovacchia, Ungheria, Polonia, Romania) firmano il protocollo di scioglimento definitivo del Patto di Varsavia.',
       },
     ],
     milestones: [
@@ -3295,14 +3357,14 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 67, dateLabel: '24 Set / 3 Ott & 19 Nov 1990', title: 'Uscita RDT (6 Membri) & Firma del Trattato CFE a Parigi', detail: 'Con la riunificazione tedesca restano 6 membri nel Patto; a Parigi viene firmato il Trattato CFE (scioglimento definitivo solo mar–lug 1991).' },
     ],
     members: [
-      { code: 'SOV', role: 'Fondatore', joinStep: 32 },
+      { code: 'SOV', role: 'Fondatore', joinStep: 32, leaveStep: 68, exitType: 'Uscito', exitReason: 'Scioglimento definitivo del Patto di Varsavia (Praga, 1° luglio 1991)' },
       { code: 'ALB', label: 'Albania (Uscita Formale 13 Set 1968)', role: 'Fondatore', joinStep: 32, leaveStep: 45, exitType: 'Uscito', exitReason: 'Ritiro formale approvato dall’Assemblea Popolare di Tirana il 13 Settembre 1968 in condanna dell’invasione della Cecoslovacchia' },
-      { code: 'BUL', role: 'Fondatore', joinStep: 32 },
-      { code: 'CZE', role: 'Fondatore', joinStep: 32 },
+      { code: 'BUL', role: 'Fondatore', joinStep: 32, leaveStep: 68, exitType: 'Uscito', exitReason: 'Scioglimento definitivo del Patto di Varsavia (Praga, 1° luglio 1991)' },
+      { code: 'CZE', role: 'Fondatore', joinStep: 32, leaveStep: 68, exitType: 'Uscito', exitReason: 'Scioglimento definitivo del Patto di Varsavia (Praga, 1° luglio 1991)' },
       { code: 'DDR', label: 'Germania Est (RDT · Uscita 3 Ott 1990)', role: 'Fondatore', joinStep: 32, leaveStep: 67, exitType: 'Uscito', exitReason: 'Ritiro dalla struttura militare il 24 settembre 1990 e cessazione dello Stato con la riunificazione tedesca del 3 ottobre 1990' },
-      { code: 'HUN', role: 'Fondatore', joinStep: 32 },
-      { code: 'POL', role: 'Fondatore', joinStep: 32 },
-      { code: 'ROM', role: 'Fondatore', joinStep: 32 },
+      { code: 'HUN', role: 'Fondatore', joinStep: 32, leaveStep: 68, exitType: 'Uscito', exitReason: 'Scioglimento definitivo del Patto di Varsavia (Praga, 1° luglio 1991)' },
+      { code: 'POL', role: 'Fondatore', joinStep: 32, leaveStep: 68, exitType: 'Uscito', exitReason: 'Scioglimento definitivo del Patto di Varsavia (Praga, 1° luglio 1991)' },
+      { code: 'ROM', role: 'Fondatore', joinStep: 32, leaveStep: 68, exitType: 'Uscito', exitReason: 'Scioglimento definitivo del Patto di Varsavia (Praga, 1° luglio 1991)' },
     ],
   },
 
@@ -3978,6 +4040,68 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'KWT', label: 'Kuwait', role: 'Fondatore', joinStep: 58 },
       { code: 'OMN', label: 'Oman', role: 'Fondatore', joinStep: 58 },
       { code: 'QAT', label: 'Qatar', role: 'Fondatore', joinStep: 58 },
+    ],
+  },
+
+  // 23. CSI — COMUNITÀ DEGLI STATI INDIPENDENTI (Beloveža 8 Dic / Alma-Ata 21 Dic 1991)
+  {
+    id: 'csi',
+    acronym: 'CSI',
+    name: 'Comunità degli Stati Indipendenti (CSI / CIS)',
+    officialName: 'Comunità degli Stati Indipendenti — Accordi di Beloveža & Protocollo di Alma-Ata',
+    category: 'security',
+    categoryLabel: 'Spazio Post-Sovietico',
+    accentColor: '#2563eb',
+    headquarters: 'Minsk (Sede Esecutiva)',
+    foundedDate: '8 / 21 Dicembre 1991',
+    treaty: 'Accordi di Beloveža (8 Dicembre 1991) · Protocollo di Alma-Ata (21 Dicembre 1991)',
+    keyFigures: 'Boris El’cin (Russia) · Leonid Kravčuk (Ucraina) · Stanislaŭ Šuškevič (Bielorussia) · Nursultan Nazarbaev (Kazakistan)',
+    mission:
+      'Coordinare la transizione post-sovietica, la sicurezza collettiva, la gestione dell’arsenale nucleare ex-URSS e lo spazio economico comune tra 11 delle 15 ex repubbliche sovietiche.',
+    keyArticles: [
+      'Accordi di Beloveža (8 Dic 1991): Russia, Ucraina e Bielorussia dichiarano estinta l’Unione Sovietica come soggetto di diritto internazionale.',
+      'Protocollo di Alma-Ata (21 Dic 1991): Adesione di altri 8 Stati ex-sovietici (totale 11 membri); restano fuori Estonia, Lettonia, Lituania e Georgia.',
+    ],
+    organs: [
+      { name: 'Consiglio dei Capi di Stato', role: 'Organo decisionale supremo degli 11 Stati membri fondatori.' },
+      { name: 'Segretariato / Coordinamento di Minsk', role: 'Struttura amministrativa con sede esecutiva nella capitale bielorussa.' },
+    ],
+    phases: [
+      {
+        fromStep: 0,
+        toStep: 67,
+        status: 'inactive',
+        statusLabel: 'Non Ancora Istituita',
+        phaseTitle: 'Pre-CSI (1936–1990) — Esistenza dell’Unione Sovietica',
+        summary:
+          'Fino al dicembre 1991 le 15 repubbliche costituiscono ancora formalmente l’Unione Sovietica (SOV). La CSI nasce solo con gli Accordi di Beloveža (8 dic 1991) e il Protocollo di Alma-Ata (21 dic 1991).',
+      },
+      {
+        fromStep: 68,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 11 Stati Fondatori (Escluse EST, LAT, LIT e GEO)',
+        phaseTitle: 'Accordi di Beloveža & Protocollo di Alma-Ata (11 Membri · Dic 1991)',
+        summary:
+          'Fondata l’8 dicembre 1991 da Russia, Ucraina e Bielorussia ed estesa il 21 dicembre ad Armenia, Azerbaigian, Kazakistan, Kirghizistan, Moldavia, Tagikistan, Turkmenistan e Uzbekistan (11 membri). Restano fuori Estonia, Lettonia, Lituania e Georgia.',
+      },
+    ],
+    milestones: [
+      { step: 68, dateLabel: '8 Dic 1991', title: 'Accordi di Beloveža (RUS_FED, UKR, BLR)', detail: 'El’cin, Kravčuk e Šuškevič dichiarano la fine dell’URSS e istituiscono la CSI.' },
+      { step: 68, dateLabel: '21 Dic 1991', title: 'Protocollo di Alma-Ata (11 Membri CSI)', detail: 'Aderiscono altre 8 ex repubbliche sovietiche; fuori i tre Paesi baltici e la Georgia di Gamsakhurdia.' },
+    ],
+    members: [
+      { code: 'RUS_FED', label: 'Federazione Russa', role: 'Fondatore', joinStep: 68 },
+      { code: 'UKR', label: 'Ucraina', role: 'Fondatore', joinStep: 68 },
+      { code: 'BLR', label: 'Bielorussia', role: 'Fondatore', joinStep: 68 },
+      { code: 'MDA', label: 'Moldavia', role: 'Fondatore', joinStep: 68 },
+      { code: 'ARM', label: 'Armenia', role: 'Fondatore', joinStep: 68 },
+      { code: 'AZE', label: 'Azerbaigian', role: 'Fondatore', joinStep: 68 },
+      { code: 'KAZ', label: 'Kazakistan', role: 'Fondatore', joinStep: 68 },
+      { code: 'UZB', label: 'Uzbekistan', role: 'Fondatore', joinStep: 68 },
+      { code: 'TKM', label: 'Turkmenistan', role: 'Fondatore', joinStep: 68 },
+      { code: 'KGZ', label: 'Kirghizistan', role: 'Fondatore', joinStep: 68 },
+      { code: 'TJK', label: 'Tagikistan', role: 'Fondatore', joinStep: 68 },
     ],
   },
 ];

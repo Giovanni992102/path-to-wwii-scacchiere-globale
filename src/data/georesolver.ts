@@ -1903,6 +1903,15 @@ export function resolveReunion(s: number): ResolvedTerritory {
 }
 
 export function resolvePostumiaRapallo(s: number): ResolvedTerritory {
+  if (s >= 68) {
+    return makeResult(
+      'SVN_REP',
+      'Postojna & Ilirska Bistrica — Repubblica di Slovenia (Indip. 25 Giu / 8 Ott 1991 · SVN_1991)',
+      "25 Giugno / 8 Ottobre – 31 Dicembre 1991 (Slovenia): dopo la Guerra dei Dieci Giorni e la moratoria di Brioni, la Slovenia consolida la piena indipendenza dalla RSFJ (bandiera SVN_1991; non ancora membro ONU al Dic 1991).",
+      'Neutrale',
+      'Republika Slovenija — Pres. Milan Kučan (Postojna · Dic 1991 · SVN_1991)'
+    );
+  }
   if (s >= 52) {
     const inForce = s >= 54;
     return makeResult(
@@ -1971,6 +1980,15 @@ export function resolvePostumiaRapallo(s: number): ResolvedTerritory {
 }
 
 export function resolveKoperZoneB(s: number): ResolvedTerritory {
+  if (s >= 68) {
+    return makeResult(
+      'SVN_REP',
+      'Capodistria / Koper — Repubblica di Slovenia (Ritiro JNA 25–26 Ott 1991 · SVN_1991)',
+      "25–26 Ottobre / 31 Dicembre 1991 (Slovenia — Porto di Capodistria): completato il ritiro degli ultimi reparti della JNA via mare dal porto di Koper; la Slovenia esercita piena sovranità sulla costa istriana settentrionale (bandiera SVN_1991).",
+      'Neutrale',
+      'Republika Slovenija — Koper / Capodistria (Ritiro JNA Ott 1991 · SVN_1991)'
+    );
+  }
   if (s >= 52) {
     const inForce = s >= 54;
     return makeResult(
@@ -2050,6 +2068,15 @@ export function resolveKoperZoneB(s: number): ResolvedTerritory {
 }
 
 export function resolveBuieZoneB(s: number): ResolvedTerritory {
+  if (s >= 68) {
+    return makeResult(
+      'HRV_REP',
+      'Buie e Umago / Istarska županija — Repubblica di Croazia (Indip. 8 Ott 1991 · CRO_1990)',
+      "25 Giugno / 8 Ottobre – 31 Dicembre 1991 (Croazia — Istria): la regione istriana fa parte della Repubblica di Croazia indipendente (bandiera CRO_1990; lontana dai fronti principali della Krajina e della Slavonia).",
+      'Neutrale',
+      'Republika Hrvatska — Pres. Franjo Tuđman (Buie / Umago · Dic 1991 · CRO_1990)'
+    );
+  }
   if (s >= 52) {
     const inForce = s >= 54;
     return makeResult(
@@ -7308,6 +7335,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       'Federation of Nigeria — PM Sir Abubakar Tafawa Balewa · Gov. Gen. Nnamdi Azikiwe (Lagos · 1° Ott 1960)'
     );
   }
+  if (s >= 68 && (nrm_hb.includes('sierra leone') || P.CNTR_CODE === 'SL' || cleanId === 'HIST_XX_SIERRA_LEONE')) {
+    return makeResult(
+      'SLE',
+      'Sierra Leone (Inizio Guerra Civile RUF — 23 Mar 1991 · Kailahun & Pujehun)',
+      "23 Marzo – 31 Dicembre 1991 (Sierra Leone): il Revolutionary United Front (RUF) di Foday Sankoh lancia incursioni dalla Liberia nei distretti orientali di Kailahun e Pujehun dando inizio alla guerra civile.",
+      'Neutrale',
+      'Republic of Sierra Leone — Pres. Joseph Saidu Momoh (Freetown · Guerra Civile RUF Dic 1991)'
+    );
+  }
   if (
     s >= 38 &&
     (nrm_hb.includes('sierra leone') || P.CNTR_CODE === 'SL' || cleanId === 'HIST_XX_SIERRA_LEONE')
@@ -7368,6 +7404,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     return makeResult('UK', top.name, top.note, s >= 4 ? 'Alleati' : 'Neutrale', top.adminTitle || 'British Crown Colony');
   }
   if (nrm_hb.includes('british somaliland') || nrm_hb.includes('somalia britannica')) {
+    if (s >= 68) {
+      return makeResult(
+        'SML',
+        'Repubblica del Somaliland (Proclamazione 18 Mag 1991 · Non Riconosciuta · SML_1991)',
+        "18 Maggio – 31 Dicembre 1991 (Somaliland — Ex Somalia Britannica): dopo il crollo di Siad Barre a Mogadiscio, la conferenza di Burco guidata dall'SNM proclama la Repubblica del Somaliland (capitale Hargeisa, Pres. Abdirahman Ahmed Ali Tuur; bandiera bianca con Shahada SML_1991; non riconosciuta internazionalmente).",
+        'Neutrale',
+        'Repubblica del Somaliland — Pres. Abdirahman Ahmed Ali Tuur (Hargeisa · Dic 1991 · SML_1991)'
+      );
+    }
     if (s >= 67) {
       return makeResult(
         'SOM',
@@ -8860,6 +8905,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
       );
     }
     if (nrm_hb.includes('kuwait')) {
+      if (s >= 68) {
+        return makeResult(
+          'KWT',
+          'Stato del Kuwait (Liberato 26–27 Feb 1991 · Ris. ONU 687 · UNIKOM)',
+          "26–27 Febbraio / 31 Dicembre 1991 (Kuwait Liberato): l'Operazione Desert Storm della Coalizione internazionale espelle le forze irachene dal Kuwait. La Risoluzione ONU 687 fissa la cessazione delle ostilità e la zona demilitarizzata UNIKOM al confine; gli incendi ai pozzi petroliferi vengono spenti entro novembre.",
+          'Alleati',
+          'Dawlat al-Kuwait — Emiro Jaber Al-Ahmad Al-Sabah (Liberato Feb 1991 · UNIKOM)'
+        );
+      }
       if (s >= 67) {
         return makeResult(
           'IRQ',
@@ -11469,6 +11523,15 @@ export function resolveEstonianProvince(
   rawName: string
 ): ResolvedTerritory {
   const histName = p?.HISTORICAL_NAME || p?.NUTS_NAME || rawName;
+  if (s >= 68) {
+    return makeResult(
+      'EST',
+      `${histName || 'Tallinn'} — Repubblica di Estonia (Ric. URSS 6 Set · ONU 17 Set 1991 · Fuori CSI)`,
+      "20 Agosto / 6 & 17 Settembre 1991 (Estonia): indipendenza confermata, riconosciuta dall'URSS il 6 settembre e ammessa all'ONU il 17 settembre 1991. Resta fuori dalla CSI; tricolore EST_1990.",
+      'Neutrale',
+      'Repubblica di Estonia — Arnold Rüütel (Tallinn · Dic 1991 · EST_1990 · ONU)'
+    );
+  }
   if (s >= 66) {
     return makeResult(
       'SOV',
@@ -11676,6 +11739,15 @@ export function resolveLatvianProvince(
 ): ResolvedTerritory {
   const histName = p?.HISTORICAL_NAME || p?.NUTS_NAME || rawName;
   const nrm = normStr(nid + ' ' + (histName || '') + ' ' + (rawName || ''));
+  if (s >= 68) {
+    return makeResult(
+      'LAT',
+      `${histName || 'Riga'} — Repubblica di Lettonia (Ric. URSS 6 Set · ONU 17 Set 1991 · Fuori CSI)`,
+      "21 Agosto / 6 & 17 Settembre 1991 (Lettonia): dopo gli scontri di Riga di gennaio e il fallito golpe di agosto, l'URSS riconosce l'indipendenza il 6 settembre; membro ONU dal 17 settembre 1991. Fuori dalla CSI; bandiera LVA_1990.",
+      'Neutrale',
+      'Repubblica di Lettonia — Anatolijs Gorbunovs (Riga · Dic 1991 · LVA_1990 · ONU)'
+    );
+  }
   if (s >= 16) {
     const isCourland =
       nid === 'LV003' ||
@@ -11902,6 +11974,15 @@ export function resolveLithuanianProvince(
   const histName = p?.HISTORICAL_NAME || p?.NUTS_NAME || rawName;
   const nrm = normStr(nid + ' ' + (histName || '') + ' ' + (rawName || ''));
   const isMemel = nid === 'LT023' || nid === 'MEMEL' || nrm.includes('memel') || nrm.includes('klaipedos krastas');
+  if (s >= 68) {
+    return makeResult(
+      'LIT',
+      `${isMemel ? 'Klaipėda / Memel' : histName || 'Vilnius'} — Repubblica di Lituania (Ric. URSS 6 Set · ONU 17 Set 1991 · Fuori CSI)`,
+      "13 Gennaio / 6 & 17 Settembre 1991 (Lituania): dopo la sanguinosa crisi di Vilnius dell'11–13 gennaio, l'URSS riconosce l'indipendenza il 6 settembre; membro ONU dal 17 settembre 1991. Fuori dalla CSI; tricolore LTU_SSR_1988.",
+      'Neutrale',
+      'Repubblica di Lituania — Vytautas Landsbergis (Vilnius · Dic 1991 · LTU_SSR_1988 · ONU)'
+    );
+  }
   if (s >= 66) {
     return makeResult(
       'SOV',
@@ -14446,7 +14527,117 @@ export function resolvePalestineMandateProvince(ft: any, s: number): ResolvedTer
   return makeResult(ownerCode, 'Mandato di Palestina', 'British Mandate for Palestine (League of Nations Class A Mandate)', factionCode, 'British Mandate Administration (Jerusalem)');
 }
 
+export function applyStep68Overrides(ft: any, s: number, res: ResolvedTerritory): ResolvedTerritory {
+  if (s < 68 || !ft) return res;
+  const p = ft.properties || {};
+  const cleanId = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
+  const nid = String(p.NUTS_ID || ft.id || '').toUpperCase().trim();
+  const rawName = String(p.NAME_LATN || p.NUTS_NAME || p.NAME_ENGL || p.NAME || '').trim();
+  const nrm = normStr(rawName + ' ' + cleanId);
+  const cntr = String(p.CNTR_CODE || p.ISO_A2 || p.ADM0_A3 || ft.__cntr || '').toUpperCase().trim();
+
+  // Guaranteed ZERO 'SOV' polygons at Step 68 (Dissolution of USSR, 25–26 Dec 1991)
+  if (res.o === 'SOV') {
+    if (cleanId === 'SOV_ADM1_RUS_31_Chechnya' || nid === 'SOV_ADM1_RUS_31_CHECHNYA') {
+      return makeResult('ICH', 'Groznyj — Repubblica Cecena d’Ichkeria (Secessione Nov 1991)', "Secessione unilaterale cecena guidata da Džochar Dudaev (1°–2 nov 1991; non riconosciuta; co-bandiera RUS_FED).", 'Neutrale', "Repubblica Cecena d'Ichkeria — Dic 1991");
+    }
+    if (cleanId === 'SOV_MASSR_310_Transnistria' || nid === 'SOV_MASSR_310_TRANSNISTRIA') {
+      return makeResult('PMR', 'Tiraspol / Transnistria — PMR (Non Riconosciuta · Dic 1991)', "Secessione transnistriana di Igor Smirnov (5 nov / 1° dic 1991; scontri Dubăsari 13 dic; bandiera RSSM 1952; co-bandiera MDA).", 'Neutrale', 'Transnistria / PMR — Dic 1991');
+    }
+    if (cleanId.startsWith('EE') || nid.startsWith('EE') || cntr === 'EE' || cntr === 'EST' || cleanId.startsWith('SOV_ADM1_EST')) {
+      return makeResult('EST', `${rawName || 'Estonia'} — Repubblica di Estonia (ONU 17 Set 1991 · EST_1990)`, "Indipendenza riconosciuta dall'URSS il 6 settembre 1991; membro ONU dal 17 settembre; fuori dalla CSI.", 'Neutrale', 'Repubblica di Estonia — Dic 1991');
+    }
+    if (cleanId.startsWith('LV') || nid.startsWith('LV') || cntr === 'LV' || cntr === 'LVA' || cleanId.startsWith('SOV_ADM1_LVA')) {
+      return makeResult('LAT', `${rawName || 'Lettonia'} — Repubblica di Lettonia (ONU 17 Set 1991 · LVA_1990)`, "Indipendenza riconosciuta dall'URSS il 6 settembre 1991; membro ONU dal 17 settembre; fuori dalla CSI.", 'Neutrale', 'Repubblica di Lettonia — Dic 1991');
+    }
+    if (cleanId.startsWith('LT') || nid.startsWith('LT') || cntr === 'LT' || cntr === 'LTU' || cleanId === 'MEMEL_HIST_TERRITORY' || cleanId.startsWith('SOV_ADM1_LTU')) {
+      return makeResult('LIT', `${rawName || 'Lituania'} — Repubblica di Lituania (ONU 17 Set 1991 · LTU_SSR_1988)`, "Indipendenza riconosciuta dall'URSS il 6 settembre 1991; membro ONU dal 17 settembre; fuori dalla CSI.", 'Neutrale', 'Repubblica di Lituania — Dic 1991');
+    }
+    if (cleanId.startsWith('PL_KRESY_BLR') || cleanId.startsWith('SOV_ADM1_BLR') || cleanId === 'SOV_BYAHOML_BSSR' || cntr === 'BY' || cntr === 'BLR') {
+      return makeResult('BLR', `${rawName || 'Bielorussia'} — Repubblica di Bielorussia (CSI 8 Dic 1991 · BLR_1991)`, "Indipendente 25 ago 1991; Accordi di Beloveža (8 dic); sede esecutiva CSI a Minsk; bandiera BLR_1991.", 'Neutrale', 'Repubblica di Bielorussia — Dic 1991');
+    }
+    if (
+      cleanId.startsWith('PL_KRESY_UKR') ||
+      cleanId.startsWith('SOV_ADM1_UKR') ||
+      cleanId.startsWith('CZE_RUTHENIA_') ||
+      cleanId === 'CARPATHIAN_RUTHENIA_FEATURE' ||
+      cleanId === 'ROM_BES_JUD_HOTIN' ||
+      cleanId === 'ROM_BES_JUD_CETATEA_ALBA' ||
+      cleanId === 'ROM_BES_JUD_ISMAIL' ||
+      cntr === 'UA' ||
+      cntr === 'UKR'
+    ) {
+      return makeResult('UKR', `${rawName || 'Ucraina'} — Ucraina Indipendente (Ref. 1° Dic 1991 · UKR_1991)`, "Referendum del 1° dicembre 1991 (~90%); co-fondatrice CSI (8 dic); membro ONU dal 1945; bandiera UKR_1991.", 'Neutrale', 'Ucraina — Dic 1991');
+    }
+    if (cleanId.startsWith('ROM_BES_JUD_') || cleanId.startsWith('SOV_ADM1_MDA') || cntr === 'MD' || cntr === 'MDA') {
+      return makeResult('MDA', `${rawName || 'Moldavia'} — Repubblica di Moldavia (Indip. 27 Ago 1991 · CSI)`, "Indipendente 27 ago 1991; aderisce alla CSI il 21 dic; scontri a Dubăsari con la secessione PMR; bandiera MDA_1990.", 'Neutrale', 'Repubblica di Moldavia — Dic 1991');
+    }
+    if (cleanId.startsWith('SOV_ADM1_GEO') || cntr === 'GE' || cntr === 'GEO') {
+      return makeResult('GEO', `${rawName || 'Georgia'} — Repubblica di Georgia (Indip. 9 Apr 1991 · Fuori CSI)`, "Indipendente 9 apr 1991; fuori dalla CSI; guerra civile di Tbilisi dal 22 dic 1991; bandiera GEO_1990.", 'Neutrale', 'Repubblica di Georgia — Dic 1991');
+    }
+    if (cleanId.startsWith('SOV_ADM1_ARM') || cntr === 'AM' || cntr === 'ARM') {
+      return makeResult('ARM', `${rawName || 'Armenia'} — Repubblica di Armenia (Indip. 21 Set 1991 · CSI)`, "Indipendente 21 set 1991; aderisce alla CSI il 21 dic; bandiera ARM_1990.", 'Neutrale', 'Repubblica di Armenia — Dic 1991');
+    }
+    if (cleanId.startsWith('SOV_ADM1_AZE') || cntr === 'AZ' || cntr === 'AZE') {
+      return makeResult('AZE', `${rawName || 'Azerbaigian'} — Repubblica dell’Azerbaigian (Indip. 18 Ott 1991 · AZE_1991)`, "Indipendente 18 ott 1991; aderisce alla CSI il 21 dic; Shusha, Khojaly e Lachin ancora AZE al 31 dic 1991.", 'Neutrale', "Repubblica dell'Azerbaigian — Dic 1991");
+    }
+    if (cleanId.startsWith('SOV_ADM1_KAZ') || cntr === 'KZ' || cntr === 'KAZ') {
+      return makeResult('KAZ', `${rawName || 'Kazakistan'} — Repubblica del Kazakistan (Indip. 16 Dic 1991 · KAZ_SSR_1953)`, "Ultima repubblica a proclamare l'indipendenza (16 dic 1991); sede Protocollo di Alma-Ata (21 dic · CSI).", 'Neutrale', 'Repubblica del Kazakistan — Dic 1991');
+    }
+    if (cleanId.startsWith('SOV_ADM1_UZB') || cntr === 'UZ' || cntr === 'UZB') {
+      return makeResult('UZB', `${rawName || 'Uzbekistan'} — Repubblica dell’Uzbekistan (Indip. 31 Ago 1991 · UZB_1991)`, "Indipendente 31 ago / 1° set 1991; aderisce alla CSI il 21 dic; bandiera UZB_1991.", 'Neutrale', "Repubblica dell'Uzbekistan — Dic 1991");
+    }
+    if (cleanId.startsWith('SOV_ADM1_TKM') || cntr === 'TM' || cntr === 'TKM') {
+      return makeResult('TKM', `${rawName || 'Turkmenistan'} — Turkmenistan (Indip. 27 Ott 1991 · TKM_SSR_1974)`, "Indipendente 27 ott 1991; aderisce alla CSI il 21 dic; bandiera transitoria TKM_SSR_1974.", 'Neutrale', 'Turkmenistan — Dic 1991');
+    }
+    if (cleanId.startsWith('SOV_ADM1_KGZ') || cntr === 'KG' || cntr === 'KGZ') {
+      return makeResult('KGZ', `${rawName || 'Kirghizistan'} — Repubblica del Kirghizistan (Indip. 31 Ago 1991 · KGZ_SSR_1952)`, "Indipendente 31 ago 1991; aderisce alla CSI il 21 dic; bandiera transitoria KGZ_SSR_1952.", 'Neutrale', 'Repubblica del Kirghizistan — Dic 1991');
+    }
+    if (cleanId.startsWith('SOV_ADM1_TJK') || cntr === 'TJ' || cntr === 'TJK') {
+      return makeResult('TJK', `${rawName || 'Tagikistan'} — Repubblica del Tagikistan (Indip. 9 Set 1991 · TJK_1991)`, "Indipendente 9 set 1991; aderisce alla CSI il 21 dic; bandiera transitoria TJK_1991; nessuna guerra civile pre-1992.", 'Neutrale', 'Repubblica del Tagikistan — Dic 1991');
+    }
+    return makeResult(
+      'RUS_FED',
+      `${rawName || 'Federazione Russa'} — Federazione Russa (Dic 1991 · RUS_1991 · P5 ONU)`,
+      "Con lo scioglimento dell'URSS (25–26 dicembre 1991) il territorio passa alla Federazione Russa (Pres. Boris El'cin, seggio P5 ONU, tricolore 1:2 azzurro RUS_1991).",
+      'Neutrale',
+      "Federazione Russa — Pres. Boris El'cin (Dic 1991 · RUS_1991)"
+    );
+  }
+
+  // Targeted 1991 non-SOV overrides ensuring historical accuracy across __resolve / resolveHB / resolveFeature
+  if (cleanId === 'HIST_XX_BRITISH_SOMALILAND' || nrm.includes('british somaliland')) {
+    return makeResult('SML', 'Repubblica del Somaliland (18 Mag 1991 · Non Riconosciuta · SML_1991)', "Proclamata il 18 maggio 1991 a Burco dopo la caduta di Siad Barre; bandiera bianca con Shahada SML_1991.", 'Neutrale', 'Repubblica del Somaliland — Hargeisa · Dic 1991');
+  }
+  if (cleanId === 'HIST_XX_ITALIAN_SOMALILAND' || (res.o === 'SOM' && nrm.includes('italian somaliland'))) {
+    return makeResult('SOM', 'Somalia — Guerra Civile & Battaglia di Mogadiscio (Caduta Siad Barre 26 Gen 1991)', "Fuga di Siad Barre (26 gen 1991); dal 17 nov battaglia di Mogadiscio tra Ali Mahdi e Aidid; nessuna missione UNITAF prima del dic 1992.", 'Neutrale', 'Repubblica di Somalia — Dic 1991');
+  }
+  if (cleanId === 'HB_KUWAIT' || cntr === 'KW' || cntr === 'KWT' || nrm.includes('kuwait')) {
+    return makeResult('KWT', 'Stato del Kuwait (Liberato 26–27 Feb 1991 · Ris. ONU 687 · UNIKOM)', "Liberato dalla Coalizione in Desert Storm (26–27 feb 1991); zona demilitarizzata UNIKOM al confine; incendi petroliferi spenti a novembre.", 'Alleati', 'Dawlat al-Kuwait — Emiro Jaber Al-Sabah (Dic 1991)');
+  }
+  if (cleanId === 'AF_KHO') {
+    return makeResult('AFG', 'Khost — Conquistata dai Mujaheddin (31 Mar 1991 · Najibullah Ancora a Kabul)', "Il 31 marzo 1991 Khost cade ai mujaheddin dopo un lungo assedio; il presidente Najibullah conserva ancora Kabul al 31 dicembre 1991.", 'Neutrale', 'Repubblica dell’Afghanistan — Khost (Dic 1991)');
+  }
+  if (cleanId === 'KH24') {
+    return makeResult('CAM_DK', 'Pailin (Cambogia) — Roccaforte Khmer Rossi (Accordi di Parigi 23 Ott 1991)', "Dopo gli Accordi di Pace di Parigi (23 ott 1991) e il rientro di Sihanouk (14 nov), i Khmer Rossi mantengono Pailin in attesa dell'UNTAC (1992).", 'Neutrale', 'Khmer Rossi (Pailin) — Dic 1991');
+  }
+  if (res.o === 'IRQ' && (cleanId === 'IQDA' || cleanId === 'IQAR' || cleanId === 'IQSU')) {
+    return makeResult('IRQ', `${rawName || cleanId} — Kurdistan Iracheno (Autonomia De Facto · NFZ 36°N Provide Comfort)`, "Dopo la rivolta curda della primavera 1991, la no-fly zone a nord del 36° parallelo (Operazione Provide Comfort) consente un'autonomia curda de facto sotto sovranità formale irachena (IRQ_1991). Nessuna NFZ sud 32°N prima dell'agosto 1992.", 'Neutrale', "Repubblica d'Iraq — Zona Protetta Curda 36°N (Dic 1991)");
+  }
+  if (res.o === 'IRQ' && cleanId.startsWith('IQ')) {
+    return makeResult('IRQ', `${rawName || cleanId} — Repubblica d’Iraq (Post-Desert Storm · IRQ_1991)`, "Nuova bandiera IRQ_1991 con scritta Allahu Akbar (dal 14 gen 1991); sconfitta nella Guerra del Golfo (28 feb); rivolta sciita di marzo repressa nel sud (nessuna NFZ 32°N prima dell'ago 1992).", 'Neutrale', "Repubblica d'Iraq — Saddam Hussein (Dic 1991 · IRQ_1991)");
+  }
+  if (res.fac === 'Asse' || res.fac === 'Fantoccio') {
+    return { ...res, fac: 'Neutrale' };
+  }
+  return res;
+}
+
 export function resolveFeature(ft: any, s: number): ResolvedTerritory {
+  return applyStep68Overrides(ft, s, resolveFeatureCore(ft, s));
+}
+
+function resolveFeatureCore(ft: any, s: number): ResolvedTerritory {
   if (!ft) return makeResult('NEU', 'Territorio Sconosciuto');
   if (ft.__resolve) return ft.__resolve(s);
   const p = ft.properties || {};
@@ -23793,6 +23984,23 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'IRQ':
     case '368':
     case 'XIQ':
+    if (s >= 68) {
+        const irqIdUpper68 = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
+        const isKurd68 = irqIdUpper68 === 'IQDA' || irqIdUpper68 === 'IQAR' || irqIdUpper68 === 'IQSU';
+        return makeResult(
+          'IRQ',
+          isKurd68
+            ? `${rawName || irqIdUpper68} — Kurdistan Iracheno (Autonomia De Facto · NFZ 36°N Provide Comfort · IRQ_1991)`
+            : `Al-Jumhūriyyah al-‘Irāqiyyah (${rawName || "Repubblica dell'Iraq"} — Post-Desert Storm · IRQ_1991)`,
+          isKurd68
+            ? "Aprile–Dicembre 1991 (Kurdistan Iracheno): la no-fly zone alleata a nord del 36° parallelo (Operazione Provide Comfort) protegge i governatorati di Dohuk, Erbil e Sulaymaniyah consentendo autonomia curda de facto (bandiera IRQ_1991; sovranità formale irachena)."
+            : "14 Gennaio / 28 Febbraio – 31 Dicembre 1991 (Iraq — Saddam Hussein): nuova bandiera IRQ_1991 con scritta Allahu Akbar (14 gen); sconfitta nella Guerra del Golfo (28 feb) e repressione della rivolta sciita nel sud (nessuna NFZ 32°N prima dell'agosto 1992).",
+          'Neutrale',
+          isKurd68
+            ? "Repubblica d'Iraq — Zona Protetta Curda 36°N (Dic 1991 · IRQ_1991)"
+            : "Repubblica d'Iraq — Saddam Hussein (Dic 1991 · IRQ_1991)"
+        );
+      }
     if (s >= 67) {
         const irqIdUpper67 = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
         const isBasra67 = irqIdUpper67 === 'IQBA' || nrm.includes('basra');
@@ -24344,6 +24552,15 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
     case 'KW':
     case 'KWT':
     case '414':
+      if (s >= 68) {
+        return makeResult(
+          'KWT',
+          'Stato del Kuwait (Liberato 26–27 Feb 1991 · Ris. ONU 687 · UNIKOM)',
+          "26–27 Febbraio / 31 Dicembre 1991 (Kuwait Liberato): l'Operazione Desert Storm libera il Kuwait dall'occupazione irachena. Zona demilitarizzata UNIKOM al confine e incendi petroliferi spenti entro novembre.",
+          'Alleati',
+          'Dawlat al-Kuwait — Emiro Jaber Al-Ahmad Al-Sabah (Liberato Feb 1991)'
+        );
+      }
       if (s >= 67) {
         return makeResult(
           'IRQ',

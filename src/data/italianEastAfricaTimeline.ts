@@ -157,6 +157,24 @@ export function detectEritreaSector(cleanId: string, nrm: string): EritreaSector
 export function resolveEritreaTerritory(cleanId: string, nrm: string, s: number): EritreaResolvedEntry {
   const sector = detectEritreaSector(cleanId, nrm);
 
+  if (s >= 68) {
+    const label =
+      sector === 'NAKFA'
+        ? 'Sahel / Nakfa — Eritrea (Governo Provvisorio EPLF · Dic 1991)'
+        : sector === 'ASSAB'
+          ? 'Assab — Liberata dall’EPLF (25 Mag 1991 · Governo Provvisorio)'
+          : sector === 'ASMARA'
+            ? 'Asmara / Maekel — Capitale De Facto EPLF (Liberata 24 Mag 1991)'
+            : 'Massaua & Bassopiani — Eritrea (Governo Provvisorio EPLF · Dic 1991)';
+    return {
+      o: 'ERI_EPLF',
+      name: label,
+      note: "24–25 Maggio / 31 Dicembre 1991 (Eritrea — De Facto Indipendente): dopo la fuga di Mengistu (21 mag), l'EPLF di Isaias Afwerki libera Asmara (24 mag) e Assab (25 mag) assumendo il pieno controllo di tutta l'Eritrea (riconoscimento formale e indipendenza ONU solo nel 1993).",
+      faction: 'Neutrale',
+      adminTitle: 'Governo Provvisorio dell’Eritrea (EPLF · Isaias Afwerki · Dic 1991 · EPLF_1977)',
+    };
+  }
+
   if (s >= 67) {
     if (sector === 'NAKFA') {
       return {

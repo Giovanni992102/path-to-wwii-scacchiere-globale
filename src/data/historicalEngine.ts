@@ -1,7 +1,7 @@
 import { HISTORICAL_CITIES, getCityOwner } from '../components/TacticalMap';
 import * as d3 from 'd3';
 import { ResolvedTerritory, StatsStep } from '../types';
-import { resolveFeature, resolveHB } from './georesolver';
+import { resolveFeature, resolveHB, applyStep68Overrides } from './georesolver';
 import { isFrenchPacificProvince } from './frenchPacificProvinces';
 import { getOwnerMeta } from './owners';
 import { getExtendedToponym } from './historicalToponyms';
@@ -291,6 +291,9 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
   // D. Verifica assenza buchi neri: se non risolto o non valido, guarisci automaticamente
   if (!resolved || !resolved.o || resolved.o === 'UNKNOWN' || resolved.o === '') {
     resolved = healOrphanTerritory(feature, step);
+  }
+  if (step >= 68) {
+    resolved = applyStep68Overrides(feature, step, resolved);
   }
 
   // E. Arricchimento toponomastico dinamico rigoroso (lingua dell'occupante/sovrano al tempo t)
@@ -1813,6 +1816,78 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         p.CNTR_CODE === 'FM' ||
         p.CNTR_CODE === 'MH' ||
         p.CNTR_CODE === 'MP')) ||
+    (step >= 68 &&
+      (cleanId.startsWith('SOV_') ||
+        cleanId.startsWith('PL_KRESY_') ||
+        cleanId.startsWith('ROM_BES_JUD_') ||
+        cleanId.startsWith('FIN_HIST_') ||
+        cleanId.startsWith('DE_HIST_') ||
+        cleanId.startsWith('CZE_RUTHENIA_') ||
+        cleanId.startsWith('LT_') ||
+        cleanId.startsWith('EE') ||
+        cleanId.startsWith('LV') ||
+        cleanId.startsWith('LT') ||
+        cleanId.startsWith('SI') ||
+        cleanId.startsWith('HR') ||
+        cleanId.startsWith('MK') ||
+        cleanId.startsWith('BA') ||
+        cleanId.startsWith('RS') ||
+        cleanId.startsWith('ME') ||
+        cleanId.startsWith('XK') ||
+        cleanId.startsWith('AL') ||
+        cleanId.startsWith('IQ') ||
+        cleanId.startsWith('KW') ||
+        cleanId.startsWith('HB_KUWAIT') ||
+        cleanId.startsWith('LB') ||
+        cleanId.startsWith('HIST_XX_') ||
+        cleanId.startsWith('AF_') ||
+        cleanId.startsWith('KH') ||
+        cleanId.startsWith('PH') ||
+        cleanId.startsWith('AO') ||
+        cleanId === 'CARPATHIAN_RUTHENIA_FEATURE' ||
+        cleanId === 'MEMEL_HIST_TERRITORY' ||
+        cleanId === 'JP_CHISHIMA' ||
+        cleanId === 'JP_KARAFUTO' ||
+        p.CNTR_CODE === 'RU' ||
+        p.CNTR_CODE === 'UA' ||
+        p.CNTR_CODE === 'BY' ||
+        p.CNTR_CODE === 'EE' ||
+        p.CNTR_CODE === 'LV' ||
+        p.CNTR_CODE === 'LT' ||
+        p.CNTR_CODE === 'MD' ||
+        p.CNTR_CODE === 'GE' ||
+        p.CNTR_CODE === 'AM' ||
+        p.CNTR_CODE === 'AZ' ||
+        p.CNTR_CODE === 'KZ' ||
+        p.CNTR_CODE === 'UZ' ||
+        p.CNTR_CODE === 'TM' ||
+        p.CNTR_CODE === 'KG' ||
+        p.CNTR_CODE === 'TJ' ||
+        p.CNTR_CODE === 'SI' ||
+        p.CNTR_CODE === 'HR' ||
+        p.CNTR_CODE === 'MK' ||
+        p.CNTR_CODE === 'BA' ||
+        p.CNTR_CODE === 'RS' ||
+        p.CNTR_CODE === 'ME' ||
+        p.CNTR_CODE === 'AL' ||
+        p.CNTR_CODE === 'KW' ||
+        p.CNTR_CODE === 'IQ' ||
+        p.CNTR_CODE === 'LB' ||
+        p.CNTR_CODE === 'ET' ||
+        p.CNTR_CODE === 'ER' ||
+        p.CNTR_CODE === 'SO' ||
+        p.CNTR_CODE === 'SL' ||
+        p.CNTR_CODE === 'LR' ||
+        p.CNTR_CODE === 'ZA' ||
+        p.CNTR_CODE === 'ML' ||
+        p.CNTR_CODE === 'DZ' ||
+        p.CNTR_CODE === 'AF' ||
+        p.CNTR_CODE === 'KH' ||
+        p.CNTR_CODE === 'PH' ||
+        p.CNTR_CODE === 'TH' ||
+        p.CNTR_CODE === 'HT' ||
+        p.CNTR_CODE === 'CO' ||
+        p.CNTR_CODE === 'AO')) ||
     (step >= 64 &&
       (cleanId.startsWith('TD_') ||
         cleanId.startsWith('AO') ||

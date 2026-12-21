@@ -105,6 +105,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   65: '1988-12-31', // DIC 1988: Nessun nuovo Stato sovrano all'ONU; Stato di Palestina proclamato ad Algeri (`PSE_1988` 15 nov · disimpegno Giordania 31 lug · occupazione effettiva `ISR` con co-bandiera `PSE_1988`); RSS Lituana ripristina il tricolore (`LTU_SSR_1988` 18 nov); Dominica aggiornamento araldico (`DMA_1988` 3 nov); Fine Guerra Iran-Iraq (UNIIMOG 20 ago · al-Faw/Majnoon 100% `IRQ` con `IRQ_1963` senza Allahu Akbar · Halabja 16 mar); Trattato INF in vigore (1° giu) & Discorso ONU Gorbačëv (-500k truppe 7 dic); Accordi di Ginevra & Ritiro URSS Fase 1 Afghanistan (50% evacuato); Crisi Nagorno-Karabakh & Terremoto di Spitak (7 dic); Sovranità Estonia (16 nov); Accordi di New York (22 dic) & Ritiro SADF da Angola; Battaglia di Afabet (17-20 mar) & Tigray; Scontro Spratly (14 mar); Birmania 8888 / SLORC (ancora `Unione della Birmania`, bandiera `BUR_1974`); Pakistan morte Zia-ul-Haq & Benazir Bhutto PM (2 dic); Corea del Sud Roh Tae-woo Sesta Rep.; Cile plebiscito No (Pinochet ancora Pres.); Ungheria Grósz; Libano Aoun/Hoss; Lockerbie Pan Am 103 (21 dic); Arbitrato Taba (ancora `ISR` fino 15 mar 1989); Anti-1989 guardrails (NO completamento ritiro AFG feb 1989, NO insediamento G.H.W. Bush pre-20 gen 1989, NO restituzione Taba mar 1989, NO Myanmar giu 1989, NO morte Hirohito gen 1989 o Khomeini giu 1989, NO abrogazione Kosovo/Vojvodina mar 1989, NO Allahu Akbar `IRQ` 1991)
   66: '1989-12-31', // DIC 1989: Zero nuovi Stati sovrani ONU (159 membri); Rivoluzioni del 1989 (Polonia Tavola Rotonda, Mazowiecki 24 ago, Rep. Polonia & Aquila coronata POL_1989 31 dic; Ungheria Rep. 23 ott; RDT Muro Berlino caduto 9 nov, ancora divisa dalla RFT; Bulgaria Živkov deposto 10 nov; Cecoslovacchia Riv. Velluto, Havel Pres. 29 dic, ancora ČSSR; Romania Ceaușescu giustiziato 25 dic, FSN Iliescu, ROM_1989 27 dic; Vertice Malta 2-3 dic); Ritiro URSS 100% Afghanistan 15 feb & Vietnam 100% Cambogia 26 set; Stato di Cambogia CAM_1989 30 apr & Pailin CAM_DK 22 ott; Taba resa fisicamente a EGY 15 mar; Myanmar/Yangon 18 giu (BUR_1974); FSM capitale Palikir 3 nov; Akihito/Heisei 7-8 gen; G.H.W. Bush 20 gen; Tiananmen 3-4 giu & Jiang Zemin; Khomeini †3 giu -> Khamenei; Omar al-Bashir Sudan 30 giu; F.W. de Klerk SAF (Mandela incarcerato); V.P. Singh India & Kashmir; Aylwin eletto Cile (Pinochet ancora in carica); Collor eletto Brasile (Sarney ancora in carica); Rodríguez golpe Paraguay 2-3 feb; Premadasa Sri Lanka & JVP sconfitto; Op. Just Cause Panama 20-31 dic (USA co-flag, Noriega in Nunziatura); UNTAG Namibia 1 apr (SAF co-flag UN_1947); EPRDF Tigray; NPFL Nimba Liberia 24 dic; Kosovo/Vojvodina revocati 28 mar & NKAO 28 nov/1 dic; Anti-1990 guardrails (NO resa Noriega 3 gen 1990, NO indip. Namibia 21 mar 1990, NO indip. baltiche 1990, NO Baku gen 1990, NO riunificazione Germania/Yemen 1990, NO liberazione Mandela feb 1990, NO Kuwait ago 1990, NO ČSFR 1990)
   67: '1990-12-31', // DIC 1990: Indipendenza Namibia 21 mar (NAM_1990, ONU 23 apr, Sam Nujoma · Walvis Bay ancora SAF); Riunificazione Yemen 22 mag (YEM_1990 · YAR+YMD); Riunificazione Germania 3 ott (BRD · fine DDR · Due più Quattro 12 set · Oder-Neisse 14 nov); Fine mandato ONU TTPI Ris. 683 22 dic (FSM/MHL/CNMI · Palau ancora TTPI); Invasione Iraq Kuwait 2-28 ago (co-flag KWT · IRQ_1963 senza Allahu Akbar · Desert Shield difensivo); Fine Guerra Civile Libanese 13 ott (caduta Aoun); Benin BEN_1990 (1 ago), Bulgaria BUL_1990 (27 nov), Dominica DMA_1990 (3 nov), ČSFR, Mozambico, Ungheria stemma coronato; Carta Parigi & CFE (19-21 nov), Convenzione Schengen (19 giu); Mandela liberato 11 feb (apartheid ancora vigente); Parata Sovranità URSS (unico Stato SOV · RSFSR RUS_SFSR_1954 · EST_1990, LVA_1990, LTU_SSR_1988, MDA_1990, ARM_1990, GEO_1990); SAO Krajina 21 dic & CRO_1990 (RSFJ intatta); Massaua EPLF feb (Asmara/Assab ETH); Ciad Déby 1-2 dic (Aouzou LBY); Ritiro IPKF Sri Lanka 24 mar; Anti-1991 guardrails (NO Desert Storm, NO Allahu Akbar Iraq, NO dissoluzione URSS/Patto Varsavia, NO indip. Slovenia/Croazia, NO caduta Siad Barre/Mengistu, NO RUS_1991)
+  68: '1991-12-31', // DIC 1991: Dissoluzione URSS (25-26 dic · Beloveža 8 dic · Alma-Ata 21 dic · 15 repubbliche indipendenti + CSI 11 · ICH Cecenia & PMR Transnistria); Fine Patto di Varsavia (1 lug) & COMECON (28 giu); ONU 166 membri (+7 il 17 set: EST, LAT, LIT, PRK, ROK, MHL, FSM; RUS_FED eredita seggio P5 SOV); Dissoluzione RSFJ in corso (SVN_REP, HRV_REP, RSK 19 dic, MKD transizionale YUG_MKD_1946; BA/RS/ME/XK ancora DFJ); Liberazione Kuwait (KWT, 26-27 feb · Ris. 687) & Iraq IRQ_1991 (Allahu Akbar 14 gen · NFZ 36°N curda); Caduta Mengistu (ETH_1991 28 mag) & Eritrea ERI_EPLF de facto (Asmara 24 mag); Caduta Siad Barre & Somaliland SML_1991 (18 mag, non riconosciuto); Anti-1992 guardrails (NO firma Maastricht/UE, NO Republika Srpska/Bosnia/FRY, NO golpe Algeria, NO caduta Najibullah, NO Khojaly/Shusha/Lachin, NO NFZ 32°N Iraq, NO guerre Tagikistan/Abcasia, NO Chapultepec/Roma/UNTAC/UNITAF)
 };
 
 /**
@@ -2022,16 +2023,16 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   },
   {
     entity_id: 'YUG_MKD_1946',
-    match_codes: ['YUG_MKD_1946'],
-    common_name: 'NR Makedonija (FNRJ)',
-    historical_name: 'Repubblica Popolare di Macedonia (1946–1992)',
+    match_codes: ['YUG_MKD_1946', 'MKD'],
+    common_name: 'NR Makedonija (FNRJ) / Macedonia (1991–1992)',
+    historical_name: 'Repubblica Popolare/Socialista di Macedonia & Transizione 1991–1992',
     valid_from: '1946-12-31',
     valid_to: '1992-08-11',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_the_Socialist_Republic_of_Macedonia_(1946–1991);_Flag_of_North_Macedonia_(1991-1992).svg',
     license: 'Public Domain',
-    historical_rationale: 'Bandiera rossa con stella d\'oro contornata nel cantone adottata dalla NR Makedonija il 31 dicembre 1946.',
+    historical_rationale: "Bandiera rossa con stella d'oro contornata nel cantone adottata dalla NR Makedonija il 31 dicembre 1946 e mantenuta come bandiera transizionale della Repubblica di Macedonia indipendente fino all'agosto 1992 (Sole di Vergina).",
     fotw_url: 'https://www.crwflags.com/fotw/flags/yu_mk.html',
   },
 
@@ -5110,15 +5111,15 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     entity_id: 'RUS_SFSR_1954',
     match_codes: ['RUS_SFSR_1954'],
     common_name: 'RSFS Russa (1954–1991)',
-    historical_name: 'Repubblica Socialista Federativa Sovietica Russa (URSS — Decreto 9 Gen 1954)',
+    historical_name: 'Repubblica Socialista Federativa Sovietica Russa (URSS — Decreto 9 Gen 1954 – Ago 1991)',
     valid_from: '1954-01-09',
-    valid_to: '1991-11-01',
+    valid_to: '1991-08-21',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_the_Russian_Soviet_Federative_Socialist_Republic.svg',
     wikidata_item_id: 'Q2184',
     license: 'Public Domain',
-    historical_rationale: "Bandiera della RSFS Russa con striscia verticale azzurra all'asta (1/8 della larghezza), adottata il 9 gennaio 1954.",
+    historical_rationale: "Bandiera della RSFS Russa con striscia verticale azzurra all'asta (1/8 della larghezza), adottata il 9 gennaio 1954 e sostituita dal tricolore bianco-azzurro-scarlatto il 22 agosto 1991.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/su-ru.html',
   },
   {
@@ -5198,17 +5199,17 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   },
   {
     entity_id: 'KAZ_SSR_1953',
-    match_codes: ['KAZ_SSR_1953'],
-    common_name: 'RSS Kazaka (1953–1991)',
-    historical_name: 'Repubblica Socialista Sovietica Kazaka (URSS — 24 Gen 1953 – 1991)',
+    match_codes: ['KAZ_SSR_1953', 'KAZ'],
+    common_name: 'RSS Kazaka / Kazakistan (1953–1992)',
+    historical_name: 'Repubblica Socialista Sovietica Kazaka / Repubblica del Kazakistan (24 Gen 1953 – 3 Giu 1992)',
     valid_from: '1953-01-24',
-    valid_to: '1991-12-16',
+    valid_to: '1992-06-03',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_the_Kazakh_Soviet_Socialist_Republic.svg',
     wikidata_item_id: 'Q168811',
     license: 'Public Domain',
-    historical_rationale: "Bandiera della RSS Kazaka con fascia azzurra inferiore adottata il 24 gennaio 1953.",
+    historical_rationale: "Bandiera della RSS Kazaka con fascia azzurra inferiore adottata il 24 gennaio 1953 e rimasta in uso anche dopo l'indipendenza del 16 dicembre 1991 fino al 4 giugno 1992.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/su-kz.html',
   },
   {
@@ -5333,9 +5334,9 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   },
   {
     entity_id: 'LTU_SSR_1988',
-    match_codes: ['LTU_SSR_1988'],
-    common_name: 'RSS Lituana — Tricolore Ripristinato (1988–2004)',
-    historical_name: 'Repubblica Socialista Sovietica Lituana / Lituania — Tricolore Giallo-Verde-Rosso (18 Novembre 1988 – 31 Agosto 2004)',
+    match_codes: ['LTU_SSR_1988', 'LIT'],
+    common_name: 'RSS Lituana / Lituania — Tricolore Ripristinato (1988–2004)',
+    historical_name: 'Repubblica Socialista Sovietica Lituana / Repubblica di Lituania — Tricolore Giallo-Verde-Rosso (18 Novembre 1988 – 31 Agosto 2004)',
     valid_from: '1988-11-18',
     valid_to: '2004-08-31',
     flag_status: 'official',
@@ -5574,17 +5575,17 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   },
   {
     entity_id: 'TKM_SSR_1974',
-    match_codes: ['TKM_SSR_1974'],
-    common_name: 'RSS Turkmena (1974–1991)',
-    historical_name: 'Repubblica Socialista Sovietica Turkmena (URSS — 23 Set 1974 – 27 Ott 1991)',
+    match_codes: ['TKM_SSR_1974', 'TKM'],
+    common_name: 'RSS Turkmena / Turkmenistan (1974–1992)',
+    historical_name: 'Repubblica Socialista Sovietica Turkmena / Turkmenistan (23 Set 1974 – 18 Feb 1992)',
     valid_from: '1974-09-23',
-    valid_to: '1991-10-27',
+    valid_to: '1992-02-18',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_the_Turkmen_Soviet_Socialist_Republic_(1974–1991).svg',
     wikidata_item_id: 'Q199707',
     license: 'Public Domain',
-    historical_rationale: 'Versione riformata con il decreto del 23 settembre 1974 sullo statuto della bandiera della RSS Turkmena: proporzioni e disegno standardizzati di stella, falce e martello dorati e doppia fascia azzurra centrale fino al 1991.',
+    historical_rationale: "Versione riformata con il decreto del 23 settembre 1974 sullo statuto della bandiera della RSS Turkmena e mantenuta in via transitoria dopo l'indipendenza del 27 ottobre 1991 fino all'adozione della bandiera verde del 19 febbraio 1992.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/su-tm.html',
   },
   {
@@ -5636,15 +5637,15 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     entity_id: 'TJK_SSR_1953',
     match_codes: ['TJK_SSR_1953'],
     common_name: 'RSS Tagika (1953–1991)',
-    historical_name: 'Repubblica Socialista Sovietica Tagika (URSS — 20 Mar 1953 – 24 Nov 1992)',
+    historical_name: 'Repubblica Socialista Sovietica Tagika (URSS — 20 Mar 1953 – 9 Set 1991)',
     valid_from: '1953-03-20',
-    valid_to: '1992-11-24',
+    valid_to: '1991-09-09',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_the_Tajik_Soviet_Socialist_Republic_(1953–1991),_Flag_of_Tajikistan_(1991–1992).svg',
     wikidata_item_id: 'Q199711',
     license: 'Public Domain',
-    historical_rationale: 'Bandiera della RSS Tagika con bande orizzontali bianca e verde adottata il 20 marzo 1953.',
+    historical_rationale: "Bandiera della RSS Tagika con bande orizzontali bianca e verde adottata il 20 marzo 1953 e sostituita il 9 settembre 1991 dalla variante di transizione priva di falce e martello (TJK_1991).",
     fotw_url: 'https://www.crwflags.com/fotw/flags/su-tj.html',
   },
   {
@@ -5679,9 +5680,9 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   },
   {
     entity_id: 'KGZ_SSR_1952',
-    match_codes: ['KGZ_SSR_1952'],
-    common_name: 'RSS Kirghisa (1952–1991)',
-    historical_name: 'Repubblica Socialista Sovietica Kirghisa (URSS — 22 Dic 1952 – 3 Mar 1992)',
+    match_codes: ['KGZ_SSR_1952', 'KGZ'],
+    common_name: 'RSS Kirghisa / Kirghizistan (1952–1992)',
+    historical_name: 'Repubblica Socialista Sovietica Kirghisa / Repubblica del Kirghizistan (22 Dic 1952 – 3 Mar 1992)',
     valid_from: '1952-12-22',
     valid_to: '1992-03-03',
     flag_status: 'official',
@@ -5689,7 +5690,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     file_name: 'Flag_of_the_Kirghiz_Soviet_Socialist_Republic_(1952–1991);_Flag_of_Kyrgyzstan_(1991–1992).svg',
     wikidata_item_id: 'Q130272',
     license: 'Public Domain',
-    historical_rationale: 'Bandiera della RSS Kirghisa con fascia centrale blu navy attraversata da riga bianca adottata il 22 dicembre 1952.',
+    historical_rationale: "Bandiera della RSS Kirghisa con fascia centrale blu navy attraversata da riga bianca adottata il 22 dicembre 1952 e mantenuta dopo l'indipendenza del 31 agosto 1991 fino al 3 marzo 1992.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/su-kg.html',
   },
   {
@@ -8858,8 +8859,8 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   },
   {
     entity_id: 'CRO_1990',
-    match_codes: ['CRO_1990', 'HR_1990'],
-    common_name: 'Repubblica di Croazia (RSFJ · 1990+)',
+    match_codes: ['CRO_1990', 'HR_1990', 'HRV_REP'],
+    common_name: 'Repubblica di Croazia (1990+)',
     historical_name: 'Republika Hrvatska — Tricolore con Šahovnica e Corona Storica a 5 Stemmi (21 Dicembre 1990+)',
     valid_from: '1990-12-21',
     valid_to: '9999-12-31',
@@ -8873,8 +8874,8 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   },
   {
     entity_id: 'EST_1990',
-    match_codes: ['EST_1990'],
-    common_name: 'Repubblica di Estonia (URSS · 1990+)',
+    match_codes: ['EST_1990', 'EST'],
+    common_name: 'Repubblica di Estonia (1990+)',
     historical_name: 'Eesti Vabariik — Ripristino del Tricolore Blu-Nero-Bianco (8 Maggio 1990+)',
     valid_from: '1990-05-08',
     valid_to: '9999-12-31',
@@ -8888,8 +8889,8 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   },
   {
     entity_id: 'LVA_1990',
-    match_codes: ['LVA_1990'],
-    common_name: 'Repubblica di Lettonia (URSS · 1990+)',
+    match_codes: ['LVA_1990', 'LAT'],
+    common_name: 'Repubblica di Lettonia (1990+)',
     historical_name: 'Latvijas Republika — Ripristino della Bandiera Rosso Carmesino-Bianco-Rosso (27 Febbraio 1990+)',
     valid_from: '1990-02-27',
     valid_to: '9999-12-31',
@@ -8903,8 +8904,8 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   },
   {
     entity_id: 'MDA_1990',
-    match_codes: ['MDA_1990'],
-    common_name: 'RSS Moldava / Moldova (URSS · 1990+)',
+    match_codes: ['MDA_1990', 'MDA'],
+    common_name: 'Repubblica di Moldavia (1990+)',
     historical_name: 'RSS Moldova — Tricolore Blu-Giallo-Rosso con Stemma Nazionale (27 Aprile / 3 Novembre 1990+)',
     valid_from: '1990-04-27',
     valid_to: '9999-12-31',
@@ -8918,8 +8919,8 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   },
   {
     entity_id: 'ARM_1990',
-    match_codes: ['ARM_1990'],
-    common_name: 'Repubblica di Armenia (URSS · 1990+)',
+    match_codes: ['ARM_1990', 'ARM'],
+    common_name: 'Repubblica di Armenia (1990+)',
     historical_name: 'Repubblica di Armenia — Ripristino del Tricolore Rosso-Blu-Arancione (24 Agosto 1990+)',
     valid_from: '1990-08-24',
     valid_to: '9999-12-31',
@@ -8933,8 +8934,8 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   },
   {
     entity_id: 'GEO_1990',
-    match_codes: ['GEO_1990'],
-    common_name: 'Repubblica di Georgia (URSS · 1990–2004)',
+    match_codes: ['GEO_1990', 'GEO'],
+    common_name: 'Repubblica di Georgia (1990–2004)',
     historical_name: 'Repubblica di Georgia — Bandiera Amaranto con Cantone Nero-Bianco (14 Novembre 1990 – 2004)',
     valid_from: '1990-11-14',
     valid_to: '2004-01-14',
@@ -8945,6 +8946,217 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: "Il 14 novembre 1990 il Soviet Supremo georgiano guidato da Zviad Gamsakhurdia ripristina la bandiera amaranto con cantone nero-bianco della Prima Repubblica (1918–1921), ancora parte formale dell'URSS fino all'aprile/dicembre 1991.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/ge_1990.html',
+  },
+  // --- 1991 FLAG RESOLVER ENTRIES (Step 68: DIC 1991 — Dissoluzione URSS, Jugoslavia, Iraq, Etiopia, Somaliland) ---
+  {
+    entity_id: 'IRQ_1991',
+    match_codes: ['IRQ_1991', 'IRQ'],
+    common_name: "Repubblica d'Iraq (1991–2004)",
+    historical_name: "Repubblica d'Iraq — Tricolore con Takbir Allahu Akbar (14 Gennaio 1991 – 2004)",
+    valid_from: '1991-01-14',
+    valid_to: '2004-06-28',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Iraq_(1991–2004).svg',
+    wikidata_item_id: 'Q160602',
+    license: 'Public Domain',
+    historical_rationale: "Adottata da Saddam Hussein il 14 gennaio 1991 alla vigilia dell'Operazione Desert Storm aggiungendo la scritta calligrafica Allahu Akbar tra le tre stelle verdi del tricolore del 1963.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/iq_1991.html',
+  },
+  {
+    entity_id: 'RUS_1991',
+    match_codes: ['RUS_1991', 'RUS_FED'],
+    common_name: 'Federazione Russa (1991–1993)',
+    historical_name: 'RSFS Russa / Federazione Russa — Tricolore Bianco-Azzurro-Scarlatto 1:2 (22 Agosto 1991 – 11 Dicembre 1993)',
+    valid_from: '1991-08-22',
+    valid_to: '1993-12-11',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Russia_(1991–1993).svg',
+    wikidata_item_id: 'Q160623',
+    license: 'Public Domain',
+    historical_rationale: "Ripristinato dopo il fallito golpe d'agosto il 22 agosto 1991 nelle proporzioni 1:2 con banda centrale azzurra chiara e banda inferiore scarlatta (sostituito l'11 dicembre 1993 dalla versione 2:3 blu scuro).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ru_1991.html',
+  },
+  {
+    entity_id: 'BLR_1991',
+    match_codes: ['BLR_1991', 'BLR'],
+    common_name: 'Repubblica di Bielorussia (1991–1995)',
+    historical_name: 'Repubblica di Bielorussia — Bandiera Bianco-Rosso-Bianco (19 Settembre 1991 – 7 Giugno 1995)',
+    valid_from: '1991-09-19',
+    valid_to: '1995-06-07',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Belarus_(1918,_1991–1995).svg',
+    wikidata_item_id: 'Q160643',
+    license: 'Public Domain',
+    historical_rationale: "Adottata dal Soviet Supremo bielorusso il 19 settembre 1991 contestualmente alla ridenominazione in Repubblica di Bielorussia.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/by_1991.html',
+  },
+  {
+    entity_id: 'UKR_1991',
+    match_codes: ['UKR_1991', 'UKR'],
+    common_name: 'Ucraina (1991+)',
+    historical_name: 'Ucraina — Bicolore Blu-Giallo (24 Agosto / 1° Dicembre 1991+)',
+    valid_from: '1991-08-24',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Ukraine.svg',
+    wikidata_item_id: 'Q127974',
+    license: 'Public Domain',
+    historical_rationale: "Issata sul parlamento di Kiev il 24 agosto 1991 e consolidata dal referendum d'indipendenza del 1° dicembre 1991 (~90% favorevoli).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ua.html',
+  },
+  {
+    entity_id: 'SVN_1991',
+    match_codes: ['SVN_1991', 'SVN_REP'],
+    common_name: 'Repubblica di Slovenia (1991+)',
+    historical_name: 'Republika Slovenija — Tricolore con Stemma del Triglav (24/25 Giugno 1991+)',
+    valid_from: '1991-06-24',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Slovenia.svg',
+    wikidata_item_id: 'Q131251',
+    license: 'Public Domain',
+    historical_rationale: "Adottata il 24 giugno 1991 e issata ufficialmente il 25 giugno con la dichiarazione d'indipendenza della Slovenia dalla RSFJ.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/si.html',
+  },
+  {
+    entity_id: 'AZE_1991',
+    match_codes: ['AZE_1991', 'AZE'],
+    common_name: "Repubblica dell'Azerbaigian (1991+)",
+    historical_name: "Repubblica dell'Azerbaigian — Tricolore Azzurro-Rosso-Verde (5 Febbraio 1991+)",
+    valid_from: '1991-02-05',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Azerbaijan.svg',
+    wikidata_item_id: 'Q83287',
+    license: 'Public Domain',
+    historical_rationale: "Ripristinata il 5 febbraio 1991 sul modello della Repubblica Democratica di Azerbaigian (1918–1920) e mantenuta con l'indipendenza del 18 ottobre 1991.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/az.html',
+  },
+  {
+    entity_id: 'UZB_1991',
+    match_codes: ['UZB_1991', 'UZB'],
+    common_name: "Repubblica dell'Uzbekistan (1991+)",
+    historical_name: "Repubblica dell'Uzbekistan — Mezzaluna e 12 Stelle (18 Novembre 1991+)",
+    valid_from: '1991-11-18',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Uzbekistan.svg',
+    wikidata_item_id: 'Q48707',
+    license: 'Public Domain',
+    historical_rationale: "Adottata ufficialmente il 18 novembre 1991 dopo la dichiarazione d'indipendenza del 31 agosto / 1° settembre 1991.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/uz.html',
+  },
+  {
+    entity_id: 'ETH_1991',
+    match_codes: ['ETH_1991', 'ETH'],
+    common_name: "Governo di Transizione dell'Etiopia (1991–1996)",
+    historical_name: "Etiopia (EPRDF) — Tricolore Semplice Senza Stemma (28 Maggio 1991 – 6 Febbraio 1996)",
+    valid_from: '1991-05-28',
+    valid_to: '1996-02-05',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Ethiopia_(1991–1996).svg',
+    wikidata_item_id: 'Q160638',
+    license: 'Public Domain',
+    historical_rationale: "Con la caduta di Mengistu e l'ingresso dell'EPRDF ad Addis Abeba (28 maggio 1991) viene abolito lo stemma della PDRE tornando al tricolore verde-giallo-rosso semplice.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/et_1991.html',
+  },
+  {
+    entity_id: 'TJK_1991',
+    match_codes: ['TJK_1991', 'TJK'],
+    common_name: 'Repubblica del Tagikistan (1991–1992)',
+    historical_name: 'Repubblica del Tagikistan — Bandiera di Transizione Senza Falce e Martello (9 Settembre 1991 – 24 Novembre 1992)',
+    valid_from: '1991-09-09',
+    valid_to: '1992-11-24',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Tajikistan_(1991–1992).svg',
+    wikidata_item_id: 'Q199711',
+    license: 'Public Domain',
+    historical_rationale: "Versione transitoria adottata il 9 settembre 1991 rimuovendo falce e martello e mantenendo solo la stella d'oro sopra la doppia banda bianco-verde fino al novembre 1992.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/tj_1991.html',
+  },
+  {
+    entity_id: 'SML_1991',
+    match_codes: ['SML_1991', 'SML'],
+    common_name: 'Repubblica del Somaliland (1991–1996)',
+    historical_name: 'Repubblica del Somaliland — Bandiera Bianca con Cerchio Verde e Shahada (18 Maggio 1991 – 14 Ottobre 1996)',
+    valid_from: '1991-05-18',
+    valid_to: '1996-10-14',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Somaliland_until_1996.svg',
+    wikidata_item_id: 'Q185271',
+    license: 'Public Domain',
+    historical_rationale: "Prima bandiera adottata dalla Repubblica del Somaliland (non riconosciuta internazionalmente) alla conferenza di Burco il 18 maggio 1991; il tricolore verde-bianco-rosso risale solo al 1996.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/so-somal.html',
+  },
+  {
+    entity_id: 'RSK_1991',
+    match_codes: ['RSK_1991', 'RSK'],
+    common_name: 'Repubblica Serba di Krajina (1991)',
+    historical_name: 'Republika Srpska Krajina — Bandiera Statale con Stemma (19 Dicembre 1991)',
+    valid_from: '1991-12-19',
+    valid_to: '1995-08-07',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'State_Flag_of_Serbian_Krajina_(1991).svg',
+    wikidata_item_id: 'Q215763',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera dell'autoproclamata Repubblica Serba di Krajina (19 dicembre 1991, Milan Babić) nei territori croati occupati con il sostegno della JNA.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/hr_kraj.html',
+  },
+  {
+    entity_id: 'ICH_1991',
+    match_codes: ['ICH_1991', 'ICH'],
+    common_name: "Repubblica Cecena d'Ichkeria (1991–2000)",
+    historical_name: "Repubblica Cecena d'Ichkeria — Bandiera Nazionale Verde con Strisce Bianco-Rosso (Novembre 1991)",
+    valid_from: '1991-11-01',
+    valid_to: '2000-06-01',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Chechen_Republic_of_Ichkeria.svg',
+    wikidata_item_id: 'Q237502',
+    license: 'Public Domain',
+    historical_rationale: "Adottata sotto la presidenza di Džochar Dudaev con la dichiarazione unilaterale di sovranità e indipendenza cecena del 1°–2 novembre 1991 (non riconosciuta).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ru-ce_i.html',
+  },
+  {
+    entity_id: 'PMR_1991',
+    match_codes: ['PMR_1991', 'PMR'],
+    common_name: 'Repubblica Moldava di Pridnestrovie (Transnistria · 1991)',
+    historical_name: 'Transnistria (PMR) — Insegna RSSM 1952 Mantenuta in Secessione (Novembre/Dicembre 1991)',
+    valid_from: '1991-11-05',
+    valid_to: '2000-07-25',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Moldavian_Soviet_Socialist_Republic.svg',
+    wikidata_item_id: 'Q160651',
+    license: 'Public Domain',
+    historical_rationale: "Proclamata dal leader Igor Smirnov (5 novembre / referendum 1° dicembre 1991) riutilizzando la bandiera sovietica della RSS Moldava del 1952 in opposizione al tricolore di Chișinău.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/md-dn.html',
+  },
+  {
+    entity_id: 'COG_1991',
+    match_codes: ['COG_1991', 'COG', 'CG', 'CONGO_BRAZZAVILLE'],
+    common_name: 'Repubblica del Congo (1991+)',
+    historical_name: 'République du Congo — Ripristino Tricolore Diagonale Verde-Giallo-Rosso (10 Giugno 1991+)',
+    valid_from: '1991-06-10',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Republic_of_the_Congo.svg',
+    wikidata_item_id: 'Q971',
+    license: 'Public Domain',
+    historical_rationale: "Il 10 giugno 1991, con la fine della Repubblica Popolare del Congo, viene ufficialmente ripristinato il tricolore diagonale panafricano verde-giallo-rosso del 1958–1970.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cg.html',
   },
 ];
 
@@ -11114,6 +11326,59 @@ export function validateFlagAgainstAnachronism(
   }
   if (metadata.entity_id === 'IRQ_1963' && targetDate >= '1991-01-14') {
     return { isValid: false, reason: 'IRQ_1963 without Allahu Akbar script was superseded on Jan 14, 1991' };
+  }
+
+  // Guardrail 62: Transizioni & Continuità 1991 (IRQ_1991, RUS_1991 1:2, BLR_1991, UKR_1991, SVN_1991, AZE_1991, UZB_1991, ETH_1991, TJK_1991, SML_1991, RSK_1991, ICH_1991, PMR_1991; continuità KAZ/KGZ/TKM/MKD/ALB)
+  if (metadata.entity_id === 'IRQ_1991' && targetDate < '1991-01-14') {
+    return { isValid: false, reason: 'IRQ_1991 with Allahu Akbar script was adopted on Jan 14, 1991 (IRQ_1963 applies prior)' };
+  }
+  if (metadata.entity_id === 'RUS_1991' && targetDate < '1991-08-22') {
+    return { isValid: false, reason: 'RUS_1991 white-azure-scarlet 1:2 tricolor was restored on Aug 22, 1991 (RUS_SFSR_1954 applies prior)' };
+  }
+  if (metadata.entity_id === 'RUS_1991' && targetDate > '1993-12-11') {
+    return { isValid: false, reason: 'RUS_1991 (1:2 azure) was replaced by the 2:3 dark-blue flag on Dec 11, 1993' };
+  }
+  if (metadata.entity_id === 'BLR_1991' && targetDate < '1991-09-19') {
+    return { isValid: false, reason: 'BLR_1991 white-red-white flag was adopted on Sep 19, 1991' };
+  }
+  if (metadata.entity_id === 'UKR_1991' && targetDate < '1991-08-24') {
+    return { isValid: false, reason: 'UKR_1991 blue-yellow flag took effect with independence on Aug 24, 1991' };
+  }
+  if (metadata.entity_id === 'SVN_1991' && targetDate < '1991-06-24') {
+    return { isValid: false, reason: 'SVN_1991 flag with Triglav coat of arms was adopted on Jun 24, 1991' };
+  }
+  if (metadata.entity_id === 'AZE_1991' && targetDate < '1991-02-05') {
+    return { isValid: false, reason: 'AZE_1991 tricolor was restored on Feb 5, 1991' };
+  }
+  if (metadata.entity_id === 'UZB_1991' && targetDate < '1991-11-18') {
+    return { isValid: false, reason: 'UZB_1991 flag was adopted on Nov 18, 1991' };
+  }
+  if (metadata.entity_id === 'ETH_1991' && targetDate < '1991-05-28') {
+    return { isValid: false, reason: 'ETH_1991 plain tricolor replaced ETH_1987 on May 28, 1991' };
+  }
+  if (metadata.entity_id === 'ETH_1987' && targetDate >= '1991-05-28') {
+    return { isValid: false, reason: 'ETH_1987 PDRE emblem flag was superseded by ETH_1991 on May 28, 1991' };
+  }
+  if (metadata.entity_id === 'TJK_1991' && targetDate < '1991-09-09') {
+    return { isValid: false, reason: 'TJK_1991 transitional flag without hammer and sickle was adopted on Sep 9, 1991' };
+  }
+  if (metadata.entity_id === 'TJK_SSR_1953' && targetDate > '1991-09-09') {
+    return { isValid: false, reason: 'TJK_SSR_1953 was superseded by TJK_1991 on Sep 9, 1991' };
+  }
+  if (metadata.entity_id === 'SML_1991' && targetDate < '1991-05-18') {
+    return { isValid: false, reason: 'SML_1991 white Somaliland flag was adopted on May 18, 1991' };
+  }
+  if (metadata.entity_id === 'RSK_1991' && targetDate < '1991-12-19') {
+    return { isValid: false, reason: 'RSK_1991 was adopted on Dec 19, 1991 with the proclamation of the Republic of Serbian Krajina' };
+  }
+  if (metadata.entity_id === 'ICH_1991' && targetDate < '1991-11-01') {
+    return { isValid: false, reason: 'ICH_1991 Ichkeria flag was adopted on Nov 1, 1991' };
+  }
+  if (metadata.entity_id === 'PMR_1991' && targetDate < '1991-11-05') {
+    return { isValid: false, reason: 'PMR_1991 Transnistrian Moldovan Republic flag took effect on Nov 5, 1991' };
+  }
+  if (metadata.entity_id === 'COG_1991' && targetDate < '1991-06-10') {
+    return { isValid: false, reason: 'COG_1991 restored Republic of the Congo diagonal tricolor took effect on Jun 10, 1991 (COG_1970 applies prior)' };
   }
 
   return { isValid: true };

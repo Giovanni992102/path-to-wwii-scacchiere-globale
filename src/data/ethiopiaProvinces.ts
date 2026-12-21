@@ -692,7 +692,16 @@ export function resolveEthiopiaProvince(ft: any, s: number): ResolvedTerritory |
     );
   }
 
-  // Steps 29+ (1952–1990): Federazione, Derg, Guerra dell'Ogaden, Carestia/WPE (1984), PDRE (1987), Afabet (1988), Tigray EPRDF (1989) & Avanzata EPRDF (1990)
+  // Steps 29+ (1952–1991): Federazione, Derg, Guerra dell'Ogaden, Carestia/WPE (1984), PDRE (1987), Afabet (1988), Tigray EPRDF (1989–90) & Transizione EPRDF (1991)
+  if (s >= 68) {
+    return makeResult(
+      'ETH',
+      `Etiopia (Governo di Transizione EPRDF) — ${meta.labelIt} (ETH_1991 · Dic 1991)`,
+      `28 Maggio – 31 Dicembre 1991 (Etiopia — Caduta di Mengistu): dopo la fuga di Mengistu Haile Mariam (21 mag), le forze dell'EPRDF di Meles Zenawi entrano ad Addis Abeba il 28 maggio 1991. Abolito lo stemma della PDRE, viene ripristinato il tricolore semplice ETH_1991.`,
+      'Neutrale',
+      `Transitional Government of Ethiopia (EPRDF · Meles Zenawi · Dic 1991 · ETH_1991) — ${meta.labelIt}`
+    );
+  }
   if (s >= 67) {
     const isTigray = meta.id === 'ETTI' || meta.id === 'ETTI_NORTH_IT';
     const isAmhara = meta.id === 'ETAM';
