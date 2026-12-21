@@ -273,6 +273,21 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
   if (!feature) {
     return { o: 'NEU', name: 'Territorio Sconosciuto', fac: 'Neutrale' };
   }
+  // Pre-1991 delegation for _RSK split sub-polygons so Steps 0..67 are 100% identical to parent Croatian county
+  const origFidStr = String(feature.id || feature.properties?.id || '');
+  if (step < 68 && /^HR[A-Z0-9_]+_RSK$/i.test(origFidStr)) {
+    const parentId = origFidStr.replace(/_RSK$/i, '');
+    const parentView = {
+      ...feature,
+      id: parentId,
+      properties: {
+        ...(feature.properties || {}),
+        id: parentId,
+        NUTS_ID: parentId,
+      },
+    };
+    return resolveHistoricalTruth(parentView, step);
+  }
   let resolved: ResolvedTerritory | null = null;
 
   // A. Funzione di risoluzione personalizzata (es. enclave di precisione)

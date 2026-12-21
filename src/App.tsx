@@ -30082,8 +30082,11 @@ export default function App() {
               if (fidUpper === 'SOV_MASSR_310_TRANSNISTRIA' && tr68.o !== 'PMR') return fail(`transnistria_68_not_pmr_${tr68.o}`);
               if (fidUpper === 'ROM_BES_JUD_HOTIN' && tr68.o !== 'MDA') return fail(`hotin_68_not_mda_${tr68.o}`);
               if (fidUpper === 'SOV_ADM1_UKR_89_CHERNIVTSI_OBLAST' && tr68.o !== 'UKR') return fail(`chernivtsi_68_not_ukr_${tr68.o}`);
-              if ((fidUpper === 'HR034' || fidUpper === 'HR026' || fidUpper === 'HR028') && tr68.o !== 'RSK') return fail(`rsk_68_${fidUpper}_got_${tr68.o}`);
-              if (fidUpper === 'HR037' && tr68.o !== 'HRV_REP') return fail(`dubrovnik_68_not_hrv_${tr68.o}`);
+              if (/^(HR034|HR_HIST_ZADAR|HR032|HR027|HR028|HR024|HR025|HR026)_RSK$/.test(fidUpper) && (tr68.o !== 'RSK' || tr68.fac !== 'Neutrale')) return fail(`rsk_68_${fidUpper}_got_${tr68.o}_${tr68.fac}`);
+              if ((fidUpper === 'HR034' || fidUpper === 'HR_HIST_ZADAR' || fidUpper === 'HR032' || fidUpper === 'HR027' || fidUpper === 'HR028' || fidUpper === 'HR024' || fidUpper === 'HR025' || fidUpper === 'HR026' || fidUpper === 'HR036' || fidUpper === 'HR_HIST_PRIMORJE' || fidUpper === 'HR037' || fidUpper === 'HIST_IT_ZARA_ZARA') && (tr68.o !== 'HRV_REP' || tr68.fac !== 'Neutrale')) return fail(`hrv_68_${fidUpper}_got_${tr68.o}_${tr68.fac}`);
+              if ((fidUpper === 'SI043' || fidUpper === 'SI044') && (tr68.o !== 'SVN_REP' || tr68.fac !== 'Neutrale')) return fail(`svn_68_${fidUpper}_got_${tr68.o}_${tr68.fac}`);
+              if (/^MK00[1-8]$/.test(fidUpper) && (tr68.o !== 'MKD' || tr68.fac !== 'Neutrale')) return fail(`mkd_68_${fidUpper}_got_${tr68.o}_${tr68.fac}`);
+              if (tr68.o === 'DFJ' && tr68.fac !== 'Neutrale') return fail(`dfj_68_fac_${fidUpper}_${tr68.fac}`);
               if (fidUpper === 'WALVIS_BAY' && tr68.o !== 'SAF') return fail(`walvis_bay_68_not_saf_${tr68.o}`);
               if (fidUpper === 'TD_AOUZOU' && tr68.o !== 'LBY') return fail(`td_aouzou_68_not_lby_${tr68.o}`);
               if (fidUpper === 'IQDA' && !/36/.test(tr68.name)) return fail(`iqda_68_missing_36n_note`);
@@ -30129,6 +30132,8 @@ export default function App() {
               'unikom_kuwait_iraq_dmz_1991',
               'iraq_provide_comfort_36n_nfz_1991',
               'croatia_rsk_frontline_1991',
+              'croatia_rsk_baranja_front_1991',
+              'croatia_rsk_eastern_slavonia_front_1991',
               'transnistria_dniester_line_1991',
               'nagorno_karabakh_frontline_1991',
               'somaliland_somalia_border_1991',

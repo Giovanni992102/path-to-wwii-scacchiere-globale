@@ -6680,7 +6680,7 @@ export function getSecondaryCoFlag(
         openTarget: 'YUG_SLO_1947',
       };
     }
-    if (fidUpper.startsWith('HR') || resNameLower.includes('croazia') || resNameLower.includes('hrvatska')) {
+    if (fidUpper === 'HIST_IT_ZARA_ZARA' || fidUpper.startsWith('HR') || resNameLower.includes('croazia') || resNameLower.includes('hrvatska')) {
       return {
         code: step >= 67 ? 'CRO_1990' : 'YUG_CRO_1947',
         title:

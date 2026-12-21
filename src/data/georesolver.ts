@@ -14626,6 +14626,61 @@ export function applyStep68Overrides(ft: any, s: number, res: ResolvedTerritory)
   if (res.o === 'IRQ' && cleanId.startsWith('IQ')) {
     return makeResult('IRQ', `${rawName || cleanId} — Repubblica d’Iraq (Post-Desert Storm · IRQ_1991)`, "Nuova bandiera IRQ_1991 con scritta Allahu Akbar (dal 14 gen 1991); sconfitta nella Guerra del Golfo (28 feb); rivolta sciita di marzo repressa nel sud (nessuna NFZ 32°N prima dell'ago 1992).", 'Neutrale', "Repubblica d'Iraq — Saddam Hussein (Dic 1991 · IRQ_1991)");
   }
+  // Ex-Yugoslavia exact Dec 31, 1991 settlement (fixes MK001-008, SI043-044, HR036, HR_HIST_PRIMORJE, 8 split _RSK enclaves & Neutrale faction)
+  if (cleanId.startsWith('MK') || nid.startsWith('MK') || cntr === 'MK' || cntr === 'MKD') {
+    return makeResult(
+      'MKD',
+      `${rawName || cleanId} — Repubblica di Macedonia (Indip. 8/17 Set 1991 · YUG_MKD_1946)`,
+      "8 / 17 Settembre – 31 Dicembre 1991 (Macedonia): secessione pacifica dalla RSFJ dopo il referendum dell'8 settembre; JNA ancora parzialmente presente; bandiera transizionale con stella YUG_MKD_1946.",
+      'Neutrale',
+      'Repubblica di Macedonia — Pres. Kiro Gligorov (Dic 1991 · YUG_MKD_1946)'
+    );
+  }
+  if (cleanId.startsWith('SI') || nid.startsWith('SI') || cntr === 'SI' || cntr === 'SVN') {
+    return makeResult(
+      'SVN_REP',
+      `${rawName || cleanId} — Repubblica di Slovenia (Indip. 25 Giu / 8 Ott 1991 · SVN_1991)`,
+      "25 Giugno / 8 Ottobre – 31 Dicembre 1991 (Slovenia): dopo la Guerra dei Dieci Giorni e l'Accordo di Brioni, indipendenza effettiva dall'8 ottobre; ritiro finale della JNA da Capodistria il 25–26 ottobre 1991. Bandiera SVN_1991.",
+      'Neutrale',
+      'Republika Slovenija — Pres. Milan Kučan (Dic 1991 · SVN_1991)'
+    );
+  }
+  if (cleanId.startsWith('HR') && cleanId.endsWith('_RSK')) {
+    const rskLabels: Record<string, string> = {
+      HR034_RSK: 'Knin & Drniš (Krajina Dalmata — Capitale RSK · 19 Dic 1991)',
+      HR_HIST_ZADAR_RSK: 'Benkovac, Obrovac & Gračac (Bukovica / Dalmazia Interna — RSK · Dic 1991)',
+      HR032_RSK: 'Korenica, Donji Lapac & Udbina (Lika Orientale — RSK · Dic 1991)',
+      HR027_RSK: 'Slunj & Vojnić (Kordun — RSK · Dic 1991)',
+      HR028_RSK: 'Glina, Petrinja, Kostajnica, Dvor & Jasenovac (Banija — RSK · Dic 1991)',
+      HR024_RSK: 'Okučani & Stara Gradiška (Sacca Slavonia Occidentale — RSK · Dic 1991)',
+      HR025_RSK: 'Baranja / Beli Manastir (Oltre Drava — RSK / JNA · Dic 1991)',
+      HR026_RSK: 'Vukovar & Ilok (Slavonia Orientale — Caduta 18 Nov · RSK / JNA · Dic 1991)',
+    };
+    return makeResult(
+      'RSK',
+      rskLabels[cleanId] || `${rawName || cleanId} — Repubblica Serba di Krajina (RSK · 19 Dic 1991)`,
+      "19 Dicembre 1991 (Repubblica Serba di Krajina): territorio croato occupato con il sostegno militare della JNA dopo l'autunno 1991 (non riconosciuta internazionalmente; co-bandiera DFJ).",
+      'Neutrale',
+      'Republika Srpska Krajina (RSK) — Pres. Milan Babić (Knin · Dic 1991 · Non Riconosciuta)'
+    );
+  }
+  if (cleanId === 'HIST_IT_ZARA_ZARA' || cleanId.startsWith('HR') || nid.startsWith('HR') || cntr === 'HR' || cntr === 'HRV') {
+    const isDubrovnik = cleanId === 'HR037';
+    return makeResult(
+      'HRV_REP',
+      isDubrovnik
+        ? 'Dubrovnik / Ragusa (Assediata · Konavle Occupata da JNA — Rep. di Croazia · Dic 1991)'
+        : `${rawName || cleanId} — Repubblica di Croazia (Indip. 8 Ott 1991 · CRO_1990)`,
+      isDubrovnik
+        ? "6 Dicembre 1991 (Assedio di Dubrovnik): la città vecchia sotto tutela UNESCO resta difesa dalla Croazia mentre forze JNA e montenegrine occupano Konavle e Cavtat intorno al perimetro urbano."
+        : "25 Giugno / 8 Ottobre – 31 Dicembre 1991 (Repubblica di Croazia): indipendenza effettiva l'8 ottobre; guerra d'indipendenza in corso contro JNA e RSK (controffensive Otkos 10 / Orkan 91). Bandiera CRO_1990.",
+      'Neutrale',
+      'Republika Hrvatska — Pres. Franjo Tuđman (Dic 1991 · CRO_1990)'
+    );
+  }
+  if (res.o === 'DFJ') {
+    return { ...res, fac: 'Neutrale' };
+  }
   if (res.fac === 'Asse' || res.fac === 'Fantoccio') {
     return { ...res, fac: 'Neutrale' };
   }

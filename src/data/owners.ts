@@ -3987,7 +3987,7 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
   SVN_REP: {
     id: 'SVN_REP',
     c: '#3b82f6',
-    f: 'Alleati',
+    f: 'Neutrale',
     l: () => 'Repubblica di Slovenia (Dich. 25 Giu / Effettiva 8 Ott 1991 · SVN_1991 · Non Ancora ONU)',
     shortName: 'Slovenia',
     leader: 'Presidente Milan Kučan · PM Lojze Peterle (Lubiana · 8 Ott 1991 · SVN_1991)',
@@ -4000,7 +4000,7 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
   HRV_REP: {
     id: 'HRV_REP',
     c: '#ef4444',
-    f: 'Alleati',
+    f: 'Neutrale',
     l: () => 'Repubblica di Croazia (Dich. 25 Giu / Effettiva 8 Ott 1991 · Guerra vs JNA/RSK · CRO_1990)',
     shortName: 'Croazia',
     leader: 'Presidente Franjo Tuđman (Zagabria · 8 Ott 1991 · CRO_1990)',

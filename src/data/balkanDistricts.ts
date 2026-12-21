@@ -4547,7 +4547,7 @@ export function resolveBalkansToponym(
         return {
           name: `${d.capitalOrChefLieu} (Bosnia ed Erzegovina — RSFJ Residua · Pre-Guerra 1992)`,
           adminTitle: 'RSFJ Residua — SR Bosna i Hercegovina (Memorandum Sovranità 15 Ott 1991 · Pre-RS 1992)',
-          note: "15 / 24 Ottobre – 31 Dicembre 1991 (Bosnia-Erzegovina / RSFJ): il parlamento vota il Memorandum di Sovranità (15 ott) mentre i deputati serbi istituiscono un'Assemblea separata (24 ott); tuttavia nessuna Republika Srpska (9 gen 1992) né guerra bosniaca prima dell'aprile 1992.",
+          note: "15 / 24 Ottobre / 18 Novembre – 31 Dicembre 1991 (Bosnia-Erzegovina / RSFJ): il parlamento vota il Memorandum di Sovranità (15 ott), i deputati serbi istituiscono un'Assemblea separata (24 ott) e i leader croati proclamano la Comunità Croata di Herceg-Bosnia (18 nov); tuttavia nessuna Republika Srpska (9 gen 1992) né guerra bosniaca prima dell'aprile 1992.",
           owner: 'DFJ',
         };
       }
