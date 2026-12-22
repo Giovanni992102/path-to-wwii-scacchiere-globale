@@ -8255,8 +8255,8 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     if (s >= 68) {
       return makeResult(
         'RASD',
-        'Agouenit, Dougaj, Tichla & Zug (Zona Libera RASD — Cessate il Fuoco ONU MINURSO 6 Set 1991)',
-        "6 Settembre – 31 Dicembre 1991 (Río de Oro Sud Orientale — Zona Libera RASD): il cessate il fuoco ONU supervisionato dalla MINURSO (Ris. CdS 690) congela la linea del 6° Berm tra Auserd/Guerguerat (MAR) e Agouenit, Dougaj, Tichla e Zug (RASD) fino al confine mauritano (bandiera RASD_1976).",
+        'Agwanit, Dougaj & Zug (Zona Libera RASD — Cessate il Fuoco ONU MINURSO 6 Set 1991)',
+        "6 Settembre – 31 Dicembre 1991 (Río de Oro Sud Orientale — Zona Libera RASD): il cessate il fuoco ONU supervisionato dalla MINURSO (Ris. CdS 690) congela la linea del 6° Berm tra Awsard/Techla/Guerguerat (MAR) e Agwanit, Dougaj e Zug (RASD) fino al confine mauritano (bandiera RASD_1976).",
         'Neutrale',
         'República Árabe Saharaui Democrática — Zona Libera / MINURSO (Tichla–Zug–Agouenit · Dic 1991)'
       );
@@ -8264,8 +8264,8 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     if (s >= 65) {
       return makeResult(
         'RASD',
-        'Agouenit, Dougaj, Tichla & Zug (Zona Libera a Est del 6° Berm — RASD · Piano ONU 1988–1990)',
-        "1988–1990 (Agouenit, Dougaj, Tichla & Zug — Zona Libera RASD): la fascia sud-orientale oltre il 6° Muro Marocchino resta sotto controllo del Fronte Polisario / RASD in attesa del referendum previsto dal Piano di Regolamento ONU–OUA.",
+        'Agwanit, Dougaj & Zug (Zona Libera a Est del 6° Berm — RASD · Piano ONU 1988–1990)',
+        "1988–1990 (Agwanit, Dougaj & Zug — Zona Libera RASD): la fascia sud-orientale oltre il 6° Muro Marocchino (a est di Awsard e Techla) resta sotto controllo del Fronte Polisario / RASD in attesa del referendum previsto dal Piano di Regolamento ONU–OUA.",
         'Neutrale',
         'República Árabe Saharaui Democrática — Zona Libera a Est del 6° Berm (Tichla–Zug · 1988–1990)'
       );
@@ -8273,8 +8273,8 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     if (s >= 64) {
       return makeResult(
         'RASD',
-        'Agouenit, Dougaj, Tichla & Zug (Zona Libera a Est del 6° Berm — RASD · Apr–Dic 1987)',
-        "Febbraio–Aprile / 31 Dicembre 1987 (Agouenit, Dougaj, Tichla & Zug — Zona Libera RASD): col completamento del 6° Muro Marocchino fino a Guerguerat, l'entroterra sud-orientale lungo il confine mauritano resta nella Zona Libera controllata dalla RASD / Fronte Polisario.",
+        'Agwanit, Dougaj & Zug (Zona Libera a Est del 6° Berm — RASD · Apr–Dic 1987)',
+        "Febbraio–Aprile / 31 Dicembre 1987 (Agwanit, Dougaj & Zug — Zona Libera RASD): col completamento del 6° Muro Marocchino (a est di Awsard e Techla fino a Guerguerat), l'angolo sud-orientale lungo il confine mauritano resta nella Zona Libera controllata dalla RASD / Fronte Polisario.",
         'Neutrale',
         'República Árabe Saharaui Democrática — Zona Libera a Est del 6° Berm (Tichla–Zug · Dic 1987)'
       );

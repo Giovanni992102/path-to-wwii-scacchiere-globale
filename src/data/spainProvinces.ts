@@ -509,8 +509,8 @@ export function resolveSpanishAfricanTerritory(
     if (s >= 68) {
       return makeResult(
         'RASD',
-        'Bir Lehlou & Tifariti (Zona Libera RASD — Cessate il Fuoco ONU MINURSO 6 Set 1991)',
-        "6 Settembre – 31 Dicembre 1991 (Bir Lehlou & Tifariti — Repubblica Araba Sahrawi Democratica): con l'entrata in vigore del cessate il fuoco ONU supervisionato dalla MINURSO (Ris. CdS 690 del 29 apr 1991), la linea del 6° Muro Marocchino viene congelata; la Zona Libera orientale (da Bir Lehlou e Tifariti fino a Mijek, Agouenit, Dougaj, Tichla e Zug) resta amministrata dalla RASD / Fronte Polisario (bandiera RASD_1976).",
+        'Bir Lehlou, Tifariti & Mehaires (Zona Libera RASD — Cessate il Fuoco ONU MINURSO 6 Set 1991)',
+        "6 Settembre – 31 Dicembre 1991 (Bir Lehlou, Tifariti & Mehaires — Repubblica Araba Sahrawi Democratica): con l'entrata in vigore del cessate il fuoco ONU supervisionato dalla MINURSO (Ris. CdS 690 del 29 apr 1991), la linea del 6° Muro Marocchino viene congelata; la Zona Libera orientale (Bir Lehlou, Tifariti, Mehaires, Mijek, Agwanit, Dougaj e Zug) resta amministrata dalla RASD / Fronte Polisario (bandiera RASD_1976).",
         'Neutrale',
         'República Árabe Saharaui Democrática — Zona Libera / MINURSO (Bir Lehlou & Tifariti · Dic 1991)'
       );
@@ -518,8 +518,8 @@ export function resolveSpanishAfricanTerritory(
     if (s >= 65) {
       return makeResult(
         'RASD',
-        'Bir Lehlou & Tifariti (Zona Libera a Est del 6° Berm — RASD · Piano ONU 1988–1990)',
-        "1988–1990 (Bir Lehlou & Tifariti — Repubblica Araba Sahrawi Democratica / Fronte Polisario): a est del 6° Muro Marocchino completato nell'aprile 1987, la RASD mantiene la Zona Libera orientale (Bir Lehlou, Tifariti, Mijek, Agouenit, Tichla, Zug) durante i negoziati per il Piano di Regolamento ONU–OUA (bandiera RASD_1976).",
+        'Bir Lehlou, Tifariti & Mehaires (Zona Libera a Est del 6° Berm — RASD · Piano ONU 1988–1990)',
+        "1988–1990 (Bir Lehlou, Tifariti & Mehaires — Repubblica Araba Sahrawi Democratica / Fronte Polisario): a est del 6° Muro Marocchino completato nell'aprile 1987, la RASD mantiene la Zona Libera orientale (Bir Lehlou, Tifariti, Mehaires, Mijek, Agwanit, Dougaj e Zug) durante i negoziati per il Piano di Regolamento ONU–OUA (bandiera RASD_1976).",
         'Neutrale',
         'República Árabe Saharaui Democrática — Zona Libera a Est del 6° Berm (Bir Lehlou · 1988–1990)'
       );
@@ -838,8 +838,8 @@ export function resolveSpanishAfricanTerritory(
   if (s >= 68) {
     return makeResult(
       'MAR',
-      'Oued Ed-Dahab — Dakhla, Auserd, Bir Gandouz & Guerguerat (MINURSO · Cessate il Fuoco 6 Set 1991)',
-      "6 Settembre – 31 Dicembre 1991 (Oued Ed-Dahab / Río de Oro Occidentale — Marocco / MINURSO): il cessate il fuoco ONU congelato lungo il 6° Berm assegna de facto al Marocco l'intera costa atlantica (Dakhla, Auserd, Bir Gandouz, Guerguerat); a est del muro Agouenit, Dougaj, Tichla e Zug restano nella Zona Libera della RASD (fascia cuscinetto presso Lagouira / Capo Bianco).",
+      'Oued Ed-Dahab — Dakhla, Awsard, Techla, Bir Gandouz & Guerguerat (MINURSO · Cessate il Fuoco 6 Set 1991)',
+      "6 Settembre – 31 Dicembre 1991 (Oued Ed-Dahab / Río de Oro Occidentale — Marocco / MINURSO): il cessate il fuoco ONU congelato lungo il 6° Berm assegna de facto al Marocco l'intera fascia occidentale e meridionale (Dakhla, Awsard, Techla, Bir Gandouz, Guerguerat); nell'angolo sud-orientale oltre il muro Agwanit, Dougaj e Zug restano nella Zona Libera della RASD.",
       'Neutrale',
       'Regno del Marocco — Dakhla, Auserd & Guerguerat (Cessate il Fuoco MINURSO · Dic 1991)'
     );
