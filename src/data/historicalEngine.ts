@@ -290,6 +290,22 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     };
     return refineCroatiaSplitTimeline(origFidUpper, step, resolveHistoricalTruth(parentView, step));
   }
+  if (origFidUpper === 'HIST_XX_RIO_DE_ORO_NORTH_RASD' || origFidUpper === 'HIST_XX_RIO_DE_ORO_RASD') {
+    if (step < 64) {
+      const parentId = origFidUpper.replace(/_RASD$/, '');
+      const parentView = {
+        ...feature,
+        id: parentId,
+        properties: {
+          ...(feature.properties || {}),
+          id: parentId,
+          NUTS_ID: parentId,
+        },
+      };
+      return resolveHistoricalTruth(parentView, step);
+    }
+    return resolveHB({ ...feature, id: origFidUpper, properties: { ...(feature.properties || {}), id: origFidUpper, NUTS_ID: origFidUpper } }, step);
+  }
   let resolved: ResolvedTerritory | null = null;
 
   // A. Funzione di risoluzione personalizzata (es. enclave di precisione)
@@ -1232,6 +1248,8 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     (step >= 53 &&
       (cleanId === 'SC_SEYCHELLES' ||
         cleanId === 'HIST_XX_RIO_DE_ORO_NORTH' ||
+        cleanId === 'HIST_XX_RIO_DE_ORO_NORTH_RASD' ||
+        cleanId === 'HIST_XX_RIO_DE_ORO_RASD' ||
         cleanId === 'HIST_XX_SAHARA_BIR_LEHLOU' ||
         cleanId === 'HIST_XX_SPANISH_SAHARA' ||
         cleanId === 'HIST_XX_RIO_DE_ORO' ||
@@ -1412,6 +1430,8 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         cleanId === 'HIST_XX_GUINEA_BISSAU_PAIGC' ||
         cleanId === 'HIST_XX_RIO_DE_ORO' ||
         cleanId === 'HIST_XX_RIO_DE_ORO_NORTH' ||
+        cleanId === 'HIST_XX_RIO_DE_ORO_NORTH_RASD' ||
+        cleanId === 'HIST_XX_RIO_DE_ORO_RASD' ||
         cleanId === 'CA_QC' ||
         cleanId === 'AEF_TD' ||
         cleanId === 'AOF_BF' ||
@@ -1489,6 +1509,8 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         cleanId.startsWith('PH') ||
         cleanId.startsWith('ES_') ||
         cleanId === 'HIST_XX_RIO_DE_ORO_NORTH' ||
+        cleanId === 'HIST_XX_RIO_DE_ORO_NORTH_RASD' ||
+        cleanId === 'HIST_XX_RIO_DE_ORO_RASD' ||
         cleanId === 'HIST_XX_SAHARA_BIR_LEHLOU' ||
         cleanId === 'HIST_XX_SPANISH_SAHARA' ||
         cleanId.startsWith('VN') ||
@@ -1924,6 +1946,8 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         cleanId.startsWith('TN') ||
         cleanId.startsWith('ES_') ||
         cleanId === 'HIST_XX_RIO_DE_ORO_NORTH' ||
+        cleanId === 'HIST_XX_RIO_DE_ORO_NORTH_RASD' ||
+        cleanId === 'HIST_XX_RIO_DE_ORO_RASD' ||
         cleanId === 'HIST_XX_SAHARA_BIR_LEHLOU' ||
         cleanId === 'HIST_XX_SPANISH_SAHARA' ||
         cleanId === 'HIST_XX_FIJI' ||
@@ -2009,6 +2033,8 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         cleanId.startsWith('HIST_XX_OMAN') ||
         cleanId.startsWith('HIST_XX_MUSCAT') ||
         cleanId === 'HIST_XX_RIO_DE_ORO_NORTH' ||
+        cleanId === 'HIST_XX_RIO_DE_ORO_NORTH_RASD' ||
+        cleanId === 'HIST_XX_RIO_DE_ORO_RASD' ||
         cleanId === 'HIST_XX_SAHARA_BIR_LEHLOU' ||
         cleanId === 'HIST_XX_SPANISH_SAHARA' ||
         cleanId.startsWith('HIST_XX_ERITREA_') ||
@@ -2083,6 +2109,8 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         cleanId.startsWith('TD_') ||
         cleanId.startsWith('ES_SAHARA_') ||
         cleanId === 'HIST_XX_RIO_DE_ORO_NORTH' ||
+        cleanId === 'HIST_XX_RIO_DE_ORO_NORTH_RASD' ||
+        cleanId === 'HIST_XX_RIO_DE_ORO_RASD' ||
         cleanId === 'HIST_XX_SAHARA_BIR_LEHLOU' ||
         cleanId === 'HIST_XX_SPANISH_SAHARA' ||
         p.CNTR_CODE === 'BN' ||
@@ -2110,6 +2138,8 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         cleanId === 'HIST_XX_MOZAMBIQUE' ||
         cleanId === 'HIST_XX_CEYLON' ||
         cleanId === 'HIST_XX_RIO_DE_ORO_NORTH' ||
+        cleanId === 'HIST_XX_RIO_DE_ORO_NORTH_RASD' ||
+        cleanId === 'HIST_XX_RIO_DE_ORO_RASD' ||
         cleanId === 'HIST_XX_SAHARA_BIR_LEHLOU' ||
         cleanId === 'HIST_XX_SPANISH_SAHARA' ||
         cleanId === 'SSD' ||

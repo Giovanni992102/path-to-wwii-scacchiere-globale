@@ -8221,6 +8221,66 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
   if (nrm_hb.includes('melilla')) {
     return resolveSpanishAfricanTerritory('ES640', s);
   }
+  if (nid === 'HIST_XX_RIO_DE_ORO_NORTH_RASD') {
+    if (s >= 68) {
+      return makeResult(
+        'RASD',
+        'Mijek & Mehaires (Zona Libera RASD — Cessate il Fuoco ONU MINURSO 6 Set 1991)',
+        "6 Settembre – 31 Dicembre 1991 (Mijek / Río de Oro Nord Orientale — Zona Libera RASD): il cessate il fuoco ONU supervisionato dalla MINURSO (Ris. CdS 690) congela la linea del 6° Muro Marocchino; la fascia desertica di Mijek (a est del Berm fino al confine con la Mauritania) resta controllata dalla Repubblica Araba Sahrawi Democratica (bandiera RASD_1976).",
+        'Neutrale',
+        'República Árabe Saharaui Democrática — Zona Libera / MINURSO (Mijek · Dic 1991)'
+      );
+    }
+    if (s >= 65) {
+      return makeResult(
+        'RASD',
+        'Mijek & Mehaires (Zona Libera a Est del 6° Berm — RASD · Piano ONU 1988–1990)',
+        "1988–1990 (Mijek / Zona Libera RASD): oltre il 6° Muro Marocchino completato nell'aprile 1987, Mijek e la fascia orientale di Río de Oro restano sotto controllo del Fronte Polisario / RASD durante i negoziati per il Piano di Regolamento ONU–OUA.",
+        'Neutrale',
+        'República Árabe Saharaui Democrática — Zona Libera a Est del 6° Berm (Mijek · 1988–1990)'
+      );
+    }
+    if (s >= 64) {
+      return makeResult(
+        'RASD',
+        'Mijek & Mehaires (Zona Libera a Est del 6° Berm — RASD · Apr–Dic 1987)',
+        "Febbraio–Aprile / 31 Dicembre 1987 (Mijek / Zona Libera RASD): col completamento del 6° Muro Marocchino fino a Guerguerat, l'area orientale attorno a Mijek resta nella Zona Libera controllata dalla RASD / Fronte Polisario.",
+        'Neutrale',
+        'República Árabe Saharaui Democrática — Zona Libera a Est del 6° Berm (Mijek · Dic 1987)'
+      );
+    }
+    return resolveSpanishAfricanTerritory('ES_RIO_DE_ORO_NORTH', s);
+  }
+  if (nid === 'HIST_XX_RIO_DE_ORO_RASD') {
+    if (s >= 68) {
+      return makeResult(
+        'RASD',
+        'Agouenit, Dougaj, Tichla & Zug (Zona Libera RASD — Cessate il Fuoco ONU MINURSO 6 Set 1991)',
+        "6 Settembre – 31 Dicembre 1991 (Río de Oro Sud Orientale — Zona Libera RASD): il cessate il fuoco ONU supervisionato dalla MINURSO (Ris. CdS 690) congela la linea del 6° Berm tra Auserd/Guerguerat (MAR) e Agouenit, Dougaj, Tichla e Zug (RASD) fino al confine mauritano (bandiera RASD_1976).",
+        'Neutrale',
+        'República Árabe Saharaui Democrática — Zona Libera / MINURSO (Tichla–Zug–Agouenit · Dic 1991)'
+      );
+    }
+    if (s >= 65) {
+      return makeResult(
+        'RASD',
+        'Agouenit, Dougaj, Tichla & Zug (Zona Libera a Est del 6° Berm — RASD · Piano ONU 1988–1990)',
+        "1988–1990 (Agouenit, Dougaj, Tichla & Zug — Zona Libera RASD): la fascia sud-orientale oltre il 6° Muro Marocchino resta sotto controllo del Fronte Polisario / RASD in attesa del referendum previsto dal Piano di Regolamento ONU–OUA.",
+        'Neutrale',
+        'República Árabe Saharaui Democrática — Zona Libera a Est del 6° Berm (Tichla–Zug · 1988–1990)'
+      );
+    }
+    if (s >= 64) {
+      return makeResult(
+        'RASD',
+        'Agouenit, Dougaj, Tichla & Zug (Zona Libera a Est del 6° Berm — RASD · Apr–Dic 1987)',
+        "Febbraio–Aprile / 31 Dicembre 1987 (Agouenit, Dougaj, Tichla & Zug — Zona Libera RASD): col completamento del 6° Muro Marocchino fino a Guerguerat, l'entroterra sud-orientale lungo il confine mauritano resta nella Zona Libera controllata dalla RASD / Fronte Polisario.",
+        'Neutrale',
+        'República Árabe Saharaui Democrática — Zona Libera a Est del 6° Berm (Tichla–Zug · Dic 1987)'
+      );
+    }
+    return resolveSpanishAfricanTerritory('ES_RIO_DE_ORO', s);
+  }
   if (nid === 'HIST_XX_SAHARA_BIR_LEHLOU' || nrm_hb.includes('bir lehlou')) {
     return resolveSpanishAfricanTerritory('ES_SAHARA_BIR_LEHLOU', s);
   }
@@ -15289,7 +15349,12 @@ function resolveFeatureCore(ft: any, s: number): ResolvedTerritory {
     const cleanId = String(ft.id || nid || '').replace(/^MA_/, 'MA').toUpperCase();
     const maMeta = (MOROCCO_PROVINCES_META as any)?.[cleanId];
     const cleanMaTitle = (rawTitle: string) =>
-      rawTitle.replace(' (Capitale du Protectorat e Port-Lyautey)', ' (Capitale — Rabat-Salé & Kénitra)');
+      rawTitle
+        .replace(' (Capitale du Protectorat e Port-Lyautey)', ' (Capitale — Rabat-Salé & Kénitra)')
+        .replace("Territoire Militaire d'Agadir (Valle del Souss, Taroudant e Anti-Atlante)", 'Regione di Agadir / Souss-Massa (Taroudant & Anti-Atlante)')
+        .replace("Territoire Militaire d'Agadir", 'Regione di Agadir / Souss-Massa')
+        .replace("Territoire du Bas-Drâa e Oued Noun (Sponda Nord Oued Drâa — Guelmim / Goulimine)", 'Regione di Guelmim / Oued Noun (Sponda Nord Oued Drâa)')
+        .replace("Territoire du Bas-Drâa e Oued Noun", 'Regione di Guelmim / Oued Noun');
     if (s >= 38) {
       const maName = cleanMaTitle(maMeta?.historicalName || p.HISTORICAL_NAME || rawName);
       const ifniSuffix = s >= 46 ? ' · Retrocessione di Sidi Ifni 30 Giu 1969' : '';

@@ -30121,6 +30121,10 @@ export default function App() {
               if (fidUpper === 'HR026' && /Vukovar/i.test(tr68.name)) return fail(`hr026_68_stale_vukovar_${tr68.name}`);
               if (fidUpper === 'WALVIS_BAY' && tr68.o !== 'SAF') return fail(`walvis_bay_68_not_saf_${tr68.o}`);
               if (fidUpper === 'TD_AOUZOU' && tr68.o !== 'LBY') return fail(`td_aouzou_68_not_lby_${tr68.o}`);
+              if (fidUpper === 'HIST_XX_SAHARA_BIR_LEHLOU' && (tr68.o !== 'RASD' || !/MINURSO/i.test(tr68.name))) return fail(`bir_lehlou_68_${tr68.o}_${tr68.name}`);
+              if ((fidUpper === 'HIST_XX_RIO_DE_ORO_NORTH_RASD' || fidUpper === 'HIST_XX_RIO_DE_ORO_RASD') && (tr68.o !== 'RASD' || !/MINURSO/i.test(tr68.name))) return fail(`sahara_rasd_68_${fidUpper}_${tr68.o}`);
+              if ((fidUpper === 'HIST_XX_SPANISH_SAHARA' || fidUpper === 'HIST_XX_RIO_DE_ORO_NORTH' || fidUpper === 'HIST_XX_RIO_DE_ORO') && (tr68.o !== 'MAR' || !/MINURSO/i.test(tr68.name))) return fail(`sahara_mar_68_${fidUpper}_${tr68.o}`);
+              if ((fidUpper === 'MA09' || fidUpper === 'MA10') && /Territoire/i.test(tr68.name)) return fail(`morocco_colonial_name_68_${fidUpper}_${tr68.name}`);
               if (fidUpper === 'IQDA' && !/36/.test(tr68.name)) return fail(`iqda_68_missing_36n_note`);
             }
             for (const ps of allowedPostSoviet) {
@@ -30170,6 +30174,7 @@ export default function App() {
               'nagorno_karabakh_frontline_1991',
               'somaliland_somalia_border_1991',
               'sierra_leone_ruf_eastern_front_1991',
+              'sahara_minurso_ceasefire_berm_1991',
             ]) {
               const fl = HISTORICAL_FORTIFICATION_LINES.find((x: any) => x.id === newId);
               if (!fl?.activeSteps?.includes(68)) return fail(`missing_fort68_${newId}`);

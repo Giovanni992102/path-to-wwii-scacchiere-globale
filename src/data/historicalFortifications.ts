@@ -4639,22 +4639,47 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
   },
   {
     id: 'sahara_moroccan_6th_berm_guerguerat_1987',
-    name: 'Sesto Tratto del Muro Marocchino — Guerguerat (Feb–Apr 1987)',
+    name: 'Sesto Tratto del Muro Marocchino — Mahbes–Guerguerat (Feb–Apr 1987)',
     nation: 'Marocco (FAR) / Fronte Polisario (RASD)',
     builder: 'Forze Armate Reali Marocchine',
-    description: 'Completamento nell\'aprile 1987 del sesto e ultimo grande muro difensivo di sabbia (~2.700 km totali) da Adrar Souttouf fino all\'estrema punta sud-occidentale di Guerguerat presso il confine mauritano, sigillando circa l\'80% del Sahara Occidentale a ovest della linea contro i raid del Polisario.',
+    description: "Completamento nell'aprile 1987 del sesto e ultimo grande muro difensivo di sabbia (~2.700 km totali) dal settore nord-orientale di Mahbes fino a Guerguerat sull'Atlantico presso il confine mauritano, separando il controllo marocchino a ovest dalla Zona Libera della RASD a est (Bir Lehlou, Tifariti, Mijek, Agouenit, Dougaj, Tichla, Zug).",
     type: 'heavy',
     color: '#dc2626',
     coordinates: [
-      [-11.80, 26.85], // Mahbes / Settore nord-orientale
-      [-13.20, 25.05], // Guelta Zemmour / Settore centrale
-      [-14.65, 23.10], // Bir Gandouz / Oued Ed-Dahab
-      [-16.95, 21.35], // Guerguerat (confine mauritano, 6° berm)
+      [-8.6412, 27.5659], [-8.67, 27.55], [-9.05, 27.18], [-9.75, 26.82],
+      [-10.45, 26.62], [-10.95, 26.25], [-11.1026, 25.9264], [-11.9551, 24.4131],
+      [-12.15, 24.2], [-13.05, 23.62], [-13.6022, 23.2256], [-13.75, 23.12],
+      [-14.12, 22.75], [-14.18, 22.46], [-14.65, 22.18], [-15.25, 22.0],
+      [-16.1, 21.7], [-16.75, 21.46], [-17.0104, 21.3631],
     ],
     keyForts: [
-      { name: 'Guerguerat (6° Berm completato Apr 1987)', coords: [ -16.95, 21.35 ], desc: 'Settore meridionale del sesto vallo di sabbia marocchino fino al confine con la Mauritania / Nouadhibou.' },
+      { name: 'Mahbes (Settore NE · 4°/6° Berm)', coords: [-9.05, 27.41], desc: 'Caposaldo marocchino presso il triplice confine Marocco–Algeria–Sahara Occidentale.' },
+      { name: 'Guelta Zemmur', coords: [-12.37, 25.14], desc: 'Caposaldo centrale del muro marocchino affacciato sulla Zona Libera orientale.' },
+      { name: 'Guerguerat (6° Berm completato Apr 1987)', coords: [-16.96, 21.42], desc: 'Terminale sud-occidentale del sesto vallo di sabbia fino al confine mauritano.' },
     ],
-    activeSteps: [64, 65, 66, 67, 68],
+    activeSteps: [64, 65, 66, 67],
+  },
+  {
+    id: 'sahara_minurso_ceasefire_berm_1991',
+    name: 'Linea del Cessate il Fuoco ONU — MINURSO / 6° Berm (6 Set 1991)',
+    nation: 'ONU (MINURSO) · Marocco vs. RASD',
+    builder: 'Risoluzione CdS ONU 690 (29 Apr 1991) — Linea del Berm',
+    description: "6 Settembre 1991: entra in vigore il cessate il fuoco supervisionato dalla missione ONU MINURSO che congela la linea del 6° Muro Marocchino (~2.700 km, da Mahbes a Guerguerat). A ovest resta il controllo de facto del Regno del Marocco (Laâyoune, Smara, Bou Craa, Dakhla, Auserd); a est la Zona Libera della RASD (Bir Lehlou, Tifariti, Mijek, Agouenit, Dougaj, Tichla, Zug) fino alla fascia cuscinetto di Lagouira.",
+    type: 'heavy',
+    color: '#eab308',
+    coordinates: [
+      [-8.6412, 27.5659], [-8.67, 27.55], [-9.05, 27.18], [-9.75, 26.82],
+      [-10.45, 26.62], [-10.95, 26.25], [-11.1026, 25.9264], [-11.9551, 24.4131],
+      [-12.15, 24.2], [-13.05, 23.62], [-13.6022, 23.2256], [-13.75, 23.12],
+      [-14.12, 22.75], [-14.18, 22.46], [-14.65, 22.18], [-15.25, 22.0],
+      [-16.1, 21.7], [-16.75, 21.46], [-17.0104, 21.3631],
+    ],
+    keyForts: [
+      { name: 'Bir Lehlou (Zona Libera RASD)', coords: [-9.58, 26.35], desc: 'Sede provvisoria della RASD a est del 6° Berm sotto monitoraggio MINURSO.' },
+      { name: 'Tifariti (Zona Libera RASD)', coords: [-10.56, 26.16], desc: 'Avamposto sahrawi nella Saguia el-Hamra orientale.' },
+      { name: 'Guerguerat / Corridoio Mauritano', coords: [-16.96, 21.42], desc: 'Estremità sud-occidentale della linea del cessate il fuoco ONU.' },
+    ],
+    activeSteps: [68],
   },
   {
     id: 'angola_cuito_cuanavale_siege_1987',

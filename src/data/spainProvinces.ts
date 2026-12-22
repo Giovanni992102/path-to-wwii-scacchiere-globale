@@ -407,6 +407,33 @@ export function resolveSpanishAfricanTerritory(
   }
 
   if (zone === 'ES_TARFAYA') {
+    if (s >= 68) {
+      return makeResult(
+        'MAR',
+        'Regno del Marocco — Provincia di Tarfaya (Re Hassan II · Cessate il Fuoco MINURSO 1991)',
+        "31 Dicembre 1991 (Tarfaya / ex Cabo Juby — Regno del Marocco): integrata dal 1958 (Angra de Cintra) e storica base di partenza della Marcia Verde (6 nov 1975) verso il Sahara Occidentale; sotto Re Hassan II la provincia sostiene le retrovie settentrionali del sistema del Berm congelato dal cessate il fuoco ONU MINURSO (6 set 1991).",
+        'Neutrale',
+        'Regno del Marocco — Provincia di Tarfaya (Re Hassan II · Dic 1991)'
+      );
+    }
+    if (s >= 52) {
+      return makeResult(
+        'MAR',
+        'Regno del Marocco — Provincia di Tarfaya (Base della Marcia Verde · Nov 1975)',
+        "6 Novembre 1975+: da Tarfaya (ex Cabo Juby, retrocessa dalla Spagna nel 1958) partono i circa 350.000 civili marocchini della Marcia Verde diretti nel Sahara Spagnolo; la provincia diviene snodo logistico permanente delle province meridionali del Regno del Marocco (Re Hassan II).",
+        'Neutrale',
+        'Regno del Marocco — Provincia di Tarfaya (Re Hassan II · Marcia Verde 1975)'
+      );
+    }
+    if (s >= 38) {
+      return makeResult(
+        'MAR',
+        'Regno del Marocco — Provincia di Tarfaya / ex Capo Juby (Re Hassan II)',
+        "1961–1974 (Provincia di Tarfaya — Regno del Marocco): retrocessa dalla Spagna col Trattato di Angra de Cintra (1°–10 apr 1958) e governata sotto Re Hassan II (salito al trono il 26 feb 1961) come frontiera meridionale del Regno verso il Sahara Spagnolo.",
+        'Neutrale',
+        'Regno del Marocco — Provincia di Tarfaya (Re Hassan II · Frontiera Sahara Spagnolo)'
+      );
+    }
     if (s >= 35) {
       return makeResult(
         'MAR',
@@ -479,6 +506,24 @@ export function resolveSpanishAfricanTerritory(
   }
 
   if (zone === 'ES_SAHARA_BIR_LEHLOU') {
+    if (s >= 68) {
+      return makeResult(
+        'RASD',
+        'Bir Lehlou & Tifariti (Zona Libera RASD — Cessate il Fuoco ONU MINURSO 6 Set 1991)',
+        "6 Settembre – 31 Dicembre 1991 (Bir Lehlou & Tifariti — Repubblica Araba Sahrawi Democratica): con l'entrata in vigore del cessate il fuoco ONU supervisionato dalla MINURSO (Ris. CdS 690 del 29 apr 1991), la linea del 6° Muro Marocchino viene congelata; la Zona Libera orientale (da Bir Lehlou e Tifariti fino a Mijek, Agouenit, Dougaj, Tichla e Zug) resta amministrata dalla RASD / Fronte Polisario (bandiera RASD_1976).",
+        'Neutrale',
+        'República Árabe Saharaui Democrática — Zona Libera / MINURSO (Bir Lehlou & Tifariti · Dic 1991)'
+      );
+    }
+    if (s >= 65) {
+      return makeResult(
+        'RASD',
+        'Bir Lehlou & Tifariti (Zona Libera a Est del 6° Berm — RASD · Piano ONU 1988–1990)',
+        "1988–1990 (Bir Lehlou & Tifariti — Repubblica Araba Sahrawi Democratica / Fronte Polisario): a est del 6° Muro Marocchino completato nell'aprile 1987, la RASD mantiene la Zona Libera orientale (Bir Lehlou, Tifariti, Mijek, Agouenit, Tichla, Zug) durante i negoziati per il Piano di Regolamento ONU–OUA (bandiera RASD_1976).",
+        'Neutrale',
+        'República Árabe Saharaui Democrática — Zona Libera a Est del 6° Berm (Bir Lehlou · 1988–1990)'
+      );
+    }
     if (s >= 64) {
       return makeResult(
         'RASD',
@@ -537,6 +582,24 @@ export function resolveSpanishAfricanTerritory(
   }
 
   if (zone === 'ES_RIO_DE_ORO_NORTH') {
+    if (s >= 68) {
+      return makeResult(
+        'MAR',
+        'Sahara Occidentale Centrale — Boujdour & Guelta Zemmur (MINURSO · Cessate il Fuoco 6 Set 1991)',
+        "6 Settembre – 31 Dicembre 1991 (Boujdour & Guelta Zemmur — Marocco / MINURSO): il cessate il fuoco ONU supervisionato dalla MINURSO (Ris. CdS 690) congela la linea del 6° Muro Marocchino; a ovest Boujdour e Guelta Zemmur restano sotto amministrazione de facto del Regno del Marocco, mentre la fascia di Mijek passa alla Zona Libera della RASD.",
+        'Neutrale',
+        'Regno del Marocco — Boujdour & Guelta Zemmur (Cessate il Fuoco MINURSO · Dic 1991)'
+      );
+    }
+    if (s >= 65) {
+      return makeResult(
+        'MAR',
+        'Sahara Occidentale Centrale — Boujdour, Guelta Zemmur & 6° Berm (Piano ONU 1988–1990)',
+        "1988–1990 (Boujdour & Guelta Zemmur — Regno del Marocco): saldato il 6° Berm nell'aprile 1987, il Marocco amministra la fascia occidentale a ovest del muro (Boujdour, Guelta Zemmur) in attesa della definizione del Piano di Regolamento ONU–OUA.",
+        'Neutrale',
+        'Regno del Marocco — Boujdour & Guelta Zemmur (6° Berm · 1988–1990)'
+      );
+    }
     if (s >= 64) {
       return makeResult(
         'MAR',
@@ -613,6 +676,24 @@ export function resolveSpanishAfricanTerritory(
   }
 
   if (zone === 'ES_SAHARA_NORTE') {
+    if (s >= 68) {
+      return makeResult(
+        'MAR',
+        'Saguia el-Hamra — Laâyoune, Smara, Bou Craa & Mahbes (MINURSO · Cessate il Fuoco 6 Set 1991)',
+        "6 Settembre – 31 Dicembre 1991 (Saguia el-Hamra — Marocco / MINURSO): il cessate il fuoco ONU supervisionato dalla MINURSO (Ris. CdS 690) congela il 6° Berm da Mahbes fino a Guerguerat. Laâyoune, Smara, i fosfati di Bou Craa e Mahbes restano sotto amministrazione de facto del Regno del Marocco; Bir Lehlou e Tifariti oltre il muro restano nella Zona Libera RASD.",
+        'Neutrale',
+        'Regno del Marocco — Laâyoune, Smara & Mahbes (Cessate il Fuoco MINURSO · Dic 1991)'
+      );
+    }
+    if (s >= 65) {
+      return makeResult(
+        'MAR',
+        'Saguia el-Hamra — Laâyoune, Smara, Bou Craa & Mahbes (6° Berm · Piano ONU 1988–1990)',
+        "1988–1990 (Saguia el-Hamra — Regno del Marocco): il sistema completo dei 6 muri difensivi (da Mahbes al confine mauritano) protegge Laâyoune, Smara e le miniere di fosfati di Bou Craa mentre procedono i negoziati diplomatici ONU–OUA.",
+        'Neutrale',
+        'Regno del Marocco — Saguia el-Hamra / Mahbes (6° Berm · 1988–1990)'
+      );
+    }
     if (s >= 64) {
       return makeResult(
         'MAR',
@@ -754,6 +835,24 @@ export function resolveSpanishAfricanTerritory(
   }
 
   // zone === 'ES_RIO_DE_ORO'
+  if (s >= 68) {
+    return makeResult(
+      'MAR',
+      'Oued Ed-Dahab — Dakhla, Auserd, Bir Gandouz & Guerguerat (MINURSO · Cessate il Fuoco 6 Set 1991)',
+      "6 Settembre – 31 Dicembre 1991 (Oued Ed-Dahab / Río de Oro Occidentale — Marocco / MINURSO): il cessate il fuoco ONU congelato lungo il 6° Berm assegna de facto al Marocco l'intera costa atlantica (Dakhla, Auserd, Bir Gandouz, Guerguerat); a est del muro Agouenit, Dougaj, Tichla e Zug restano nella Zona Libera della RASD (fascia cuscinetto presso Lagouira / Capo Bianco).",
+      'Neutrale',
+      'Regno del Marocco — Dakhla, Auserd & Guerguerat (Cessate il Fuoco MINURSO · Dic 1991)'
+    );
+  }
+  if (s >= 65) {
+    return makeResult(
+      'MAR',
+      'Oued Ed-Dahab — Dakhla, Auserd & Guerguerat (6° Berm · Piano ONU 1988–1990)',
+      "1988–1990 (Oued Ed-Dahab / Dakhla & Auserd — Regno del Marocco): completato il 6° Berm fino a Guerguerat (feb–apr 1987), il Marocco presidia tutta la costa atlantica fino alla frontiera mauritana durante i negoziati per il Piano di Regolamento ONU–OUA.",
+      'Neutrale',
+      'Regno del Marocco — Oued Ed-Dahab / Dakhla & Auserd (6° Berm · 1988–1990)'
+    );
+  }
   if (s >= 64) {
     return makeResult(
       'MAR',
