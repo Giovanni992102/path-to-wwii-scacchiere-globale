@@ -30122,7 +30122,20 @@ export default function App() {
               if (fidUpper === 'WALVIS_BAY' && tr68.o !== 'SAF') return fail(`walvis_bay_68_not_saf_${tr68.o}`);
               if (fidUpper === 'TD_AOUZOU' && tr68.o !== 'LBY') return fail(`td_aouzou_68_not_lby_${tr68.o}`);
               if (fidUpper === 'HIST_XX_SAHARA_BIR_LEHLOU' && (tr68.o !== 'RASD' || !/MINURSO/i.test(tr68.name))) return fail(`bir_lehlou_68_${tr68.o}_${tr68.name}`);
-              if ((fidUpper === 'HIST_XX_RIO_DE_ORO_NORTH_RASD' || fidUpper === 'HIST_XX_RIO_DE_ORO_RASD') && (tr68.o !== 'RASD' || !/MINURSO/i.test(tr68.name))) return fail(`sahara_rasd_68_${fidUpper}_${tr68.o}`);
+              if (fidUpper === 'HIST_XX_RIO_DE_ORO_NORTH_RASD') {
+                if (tr68.o !== 'RASD' || !/MINURSO/i.test(tr68.name) || /Mehaires/i.test(tr68.name)) return fail(`mijek_68_${tr68.o}_${tr68.name}`);
+                for (const [st, expO] of [[0, 'SPR'], [10, 'SPA'], [52, 'MAR'], [53, 'MAR'], [56, 'RASD'], [62, 'RASD'], [64, 'RASD']] as Array<[number, string]>) {
+                  const tst = resolveHistoricalTruth(f, st);
+                  if (tst.o !== expO) return fail(`mijek_s${st}_${tst.o}_exp_${expO}`);
+                }
+              }
+              if (fidUpper === 'HIST_XX_RIO_DE_ORO_RASD') {
+                if (tr68.o !== 'RASD' || !/MINURSO/i.test(tr68.name) || /Tichla|Techla/i.test(tr68.name)) return fail(`agwanit_68_${tr68.o}_${tr68.name}`);
+                for (const [st, expO] of [[0, 'SPR'], [10, 'SPA'], [52, 'MRT'], [53, 'MRT'], [56, 'RASD'], [62, 'RASD'], [64, 'RASD']] as Array<[number, string]>) {
+                  const tst = resolveHistoricalTruth(f, st);
+                  if (tst.o !== expO) return fail(`agwanit_s${st}_${tst.o}_exp_${expO}`);
+                }
+              }
               if ((fidUpper === 'HIST_XX_SPANISH_SAHARA' || fidUpper === 'HIST_XX_RIO_DE_ORO_NORTH' || fidUpper === 'HIST_XX_RIO_DE_ORO') && (tr68.o !== 'MAR' || !/MINURSO/i.test(tr68.name))) return fail(`sahara_mar_68_${fidUpper}_${tr68.o}`);
               if ((fidUpper === 'MA09' || fidUpper === 'MA10') && /Territoire/i.test(tr68.name)) return fail(`morocco_colonial_name_68_${fidUpper}_${tr68.name}`);
               if (fidUpper === 'IQDA' && !/36/.test(tr68.name)) return fail(`iqda_68_missing_36n_note`);

@@ -8,6 +8,7 @@ import { getExtendedToponym } from './historicalToponyms';
 import { STEPS } from './historySteps';
 import { buildFeaturePopulationContext } from './historicalPopulation';
 import { refineCroatiaSplitTimeline } from './croatiaSplitTimeline';
+import { resolveWesternSaharaRasdSplit, refineWesternSaharaParentLabels } from './westernSaharaTimeline';
 
 /**
  * HISTORICAL CARTOGRAPHY BACKEND ENGINE
@@ -291,20 +292,8 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     return refineCroatiaSplitTimeline(origFidUpper, step, resolveHistoricalTruth(parentView, step));
   }
   if (origFidUpper === 'HIST_XX_RIO_DE_ORO_NORTH_RASD' || origFidUpper === 'HIST_XX_RIO_DE_ORO_RASD') {
-    if (step < 64) {
-      const parentId = origFidUpper.replace(/_RASD$/, '');
-      const parentView = {
-        ...feature,
-        id: parentId,
-        properties: {
-          ...(feature.properties || {}),
-          id: parentId,
-          NUTS_ID: parentId,
-        },
-      };
-      return resolveHistoricalTruth(parentView, step);
-    }
-    return resolveHB({ ...feature, id: origFidUpper, properties: { ...(feature.properties || {}), id: origFidUpper, NUTS_ID: origFidUpper } }, step);
+    const wsRes = resolveWesternSaharaRasdSplit(origFidUpper, step);
+    if (wsRes) return wsRes;
   }
   let resolved: ResolvedTerritory | null = null;
 
@@ -329,6 +318,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     resolved = applyStep68Overrides(feature, step, resolved);
   }
   resolved = refineCroatiaSplitTimeline(origFidUpper, step, resolved);
+  resolved = refineWesternSaharaParentLabels(origFidUpper, step, resolved);
 
   // E. Arricchimento toponomastico dinamico rigoroso (lingua dell'occupante/sovrano al tempo t)
   const p = feature.properties || {};

@@ -1,4 +1,5 @@
 import { toCanonicalCountryCode } from './countryCodes';
+import { resolveWesternSaharaRasdSplit } from './westernSaharaTimeline';
 import { resolveBritishCameroonsProvince } from './britishCameroonsProvinces';
 import { resolveNigeriaProvince } from './nigeriaProvinces';
 import { resolveCongoProvince } from './congoProvinces';
@@ -8221,65 +8222,9 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
   if (nrm_hb.includes('melilla')) {
     return resolveSpanishAfricanTerritory('ES640', s);
   }
-  if (nid === 'HIST_XX_RIO_DE_ORO_NORTH_RASD') {
-    if (s >= 68) {
-      return makeResult(
-        'RASD',
-        'Mijek & Mehaires (Zona Libera RASD — Cessate il Fuoco ONU MINURSO 6 Set 1991)',
-        "6 Settembre – 31 Dicembre 1991 (Mijek / Río de Oro Nord Orientale — Zona Libera RASD): il cessate il fuoco ONU supervisionato dalla MINURSO (Ris. CdS 690) congela la linea del 6° Muro Marocchino; la fascia desertica di Mijek (a est del Berm fino al confine con la Mauritania) resta controllata dalla Repubblica Araba Sahrawi Democratica (bandiera RASD_1976).",
-        'Neutrale',
-        'República Árabe Saharaui Democrática — Zona Libera / MINURSO (Mijek · Dic 1991)'
-      );
-    }
-    if (s >= 65) {
-      return makeResult(
-        'RASD',
-        'Mijek & Mehaires (Zona Libera a Est del 6° Berm — RASD · Piano ONU 1988–1990)',
-        "1988–1990 (Mijek / Zona Libera RASD): oltre il 6° Muro Marocchino completato nell'aprile 1987, Mijek e la fascia orientale di Río de Oro restano sotto controllo del Fronte Polisario / RASD durante i negoziati per il Piano di Regolamento ONU–OUA.",
-        'Neutrale',
-        'República Árabe Saharaui Democrática — Zona Libera a Est del 6° Berm (Mijek · 1988–1990)'
-      );
-    }
-    if (s >= 64) {
-      return makeResult(
-        'RASD',
-        'Mijek & Mehaires (Zona Libera a Est del 6° Berm — RASD · Apr–Dic 1987)',
-        "Febbraio–Aprile / 31 Dicembre 1987 (Mijek / Zona Libera RASD): col completamento del 6° Muro Marocchino fino a Guerguerat, l'area orientale attorno a Mijek resta nella Zona Libera controllata dalla RASD / Fronte Polisario.",
-        'Neutrale',
-        'República Árabe Saharaui Democrática — Zona Libera a Est del 6° Berm (Mijek · Dic 1987)'
-      );
-    }
-    return resolveSpanishAfricanTerritory('ES_RIO_DE_ORO_NORTH', s);
-  }
-  if (nid === 'HIST_XX_RIO_DE_ORO_RASD') {
-    if (s >= 68) {
-      return makeResult(
-        'RASD',
-        'Agwanit, Dougaj & Zug (Zona Libera RASD — Cessate il Fuoco ONU MINURSO 6 Set 1991)',
-        "6 Settembre – 31 Dicembre 1991 (Río de Oro Sud Orientale — Zona Libera RASD): il cessate il fuoco ONU supervisionato dalla MINURSO (Ris. CdS 690) congela la linea del 6° Berm tra Awsard/Techla/Guerguerat (MAR) e Agwanit, Dougaj e Zug (RASD) fino al confine mauritano (bandiera RASD_1976).",
-        'Neutrale',
-        'República Árabe Saharaui Democrática — Zona Libera / MINURSO (Tichla–Zug–Agouenit · Dic 1991)'
-      );
-    }
-    if (s >= 65) {
-      return makeResult(
-        'RASD',
-        'Agwanit, Dougaj & Zug (Zona Libera a Est del 6° Berm — RASD · Piano ONU 1988–1990)',
-        "1988–1990 (Agwanit, Dougaj & Zug — Zona Libera RASD): la fascia sud-orientale oltre il 6° Muro Marocchino (a est di Awsard e Techla) resta sotto controllo del Fronte Polisario / RASD in attesa del referendum previsto dal Piano di Regolamento ONU–OUA.",
-        'Neutrale',
-        'República Árabe Saharaui Democrática — Zona Libera a Est del 6° Berm (Tichla–Zug · 1988–1990)'
-      );
-    }
-    if (s >= 64) {
-      return makeResult(
-        'RASD',
-        'Agwanit, Dougaj & Zug (Zona Libera a Est del 6° Berm — RASD · Apr–Dic 1987)',
-        "Febbraio–Aprile / 31 Dicembre 1987 (Agwanit, Dougaj & Zug — Zona Libera RASD): col completamento del 6° Muro Marocchino (a est di Awsard e Techla fino a Guerguerat), l'angolo sud-orientale lungo il confine mauritano resta nella Zona Libera controllata dalla RASD / Fronte Polisario.",
-        'Neutrale',
-        'República Árabe Saharaui Democrática — Zona Libera a Est del 6° Berm (Tichla–Zug · Dic 1987)'
-      );
-    }
-    return resolveSpanishAfricanTerritory('ES_RIO_DE_ORO', s);
+  if (nid === 'HIST_XX_RIO_DE_ORO_NORTH_RASD' || nid === 'HIST_XX_RIO_DE_ORO_RASD') {
+    const wsRes = resolveWesternSaharaRasdSplit(nid, s);
+    if (wsRes) return wsRes;
   }
   if (nid === 'HIST_XX_SAHARA_BIR_LEHLOU' || nrm_hb.includes('bir lehlou')) {
     return resolveSpanishAfricanTerritory('ES_SAHARA_BIR_LEHLOU', s);
