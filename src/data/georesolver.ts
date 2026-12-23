@@ -14725,8 +14725,8 @@ export function applyStep69Overrides(ft: any, s: number, res: ResolvedTerritory)
   if (cleanId === 'BA_HIST_SRPSKA') {
     return makeResult(
       'SRPSKA',
-      'Republika Srpska — Bosanska Krajina & Podrinje (VRS · Dic 1992 · SRPSKA_1992)',
-      '9 Gennaio / 12 Agosto – 31 Dicembre 1992 (Republika Srpska): controlla ~65–70% della Bosnia (Banja Luka, Prijedor, Doboj, Jajce caduta 29 ott, valle della Drina, Erzegovina orientale, Pale). Co-bandiera FRY.',
+      'Republika Srpska — Bosanska Krajina, Posavina Occ., Podrinje & Erzegovina Or. (VRS · Dic 1992 · SRPSKA_1992)',
+      '9 Gennaio / 12 Agosto – 31 Dicembre 1992 (Republika Srpska): controlla ~65,5% della Bosnia inclusa Brčko (Banja Luka, Prijedor, Bos. Brod, Derventa, Odžak, Bos. Šamac caduta 17 apr, Doboj, Jajce caduta 29 ott, Bijeljina, Zvornik, Foča, Pale, Trebinje). Co-bandiera FRY.',
       'Neutrale',
       'Republika Srpska — Radovan Karadžić / Gen. Ratko Mladić (Pale · Dic 1992)'
     );
@@ -14735,7 +14735,7 @@ export function applyStep69Overrides(ft: any, s: number, res: ResolvedTerritory)
     return makeResult(
       'SRPSKA',
       'Corridoio della Posavina / Brčko — Republika Srpska (Op. Koridor 92 · Dic 1992)',
-      'Estate–Dicembre 1992 (Operazione Koridor 92): la VRS conquista e mantiene il corridoio strategico della Posavina presso Brčko collegando Banja Luka alla Serbia (RFJ).',
+      'Estate–Dicembre 1992 (Operazione Koridor 92): la VRS mantiene il corridoio strategico di Brčko collegando Banja Luka alla Serbia (RFJ); a nord la sacca di Orašje resta presidiata dall’HVO.',
       'Neutrale',
       'Republika Srpska — Corridoio di Brčko (Dic 1992 · Non Riconosciuta)'
     );
@@ -14743,8 +14743,8 @@ export function applyStep69Overrides(ft: any, s: number, res: ResolvedTerritory)
   if (cleanId === 'BA_HIST_HERCEG_BOSNA') {
     return makeResult(
       'HERCEG_BOSNA',
-      'Herceg-Bosna — Erzegovina Occidentale (HVO · Livno, Tomislavgrad, Široki Brijeg, Mostar Ovest · Dic 1992)',
-      '1992 (Comunità Croata di Herceg-Bosna / HVO): controllo croato-bosniaco su Livno, Tomislavgrad, Široki Brijeg, Ljubuški, Čapljina e Mostar Ovest (co-bandiera HRV_REP; nessuna guerra aperta croato-bosniaca prima del 1993).',
+      'Herceg-Bosna — Erzegovina Occ., Orašje & Sacche Bosnia Centrale (HVO · Dic 1992)',
+      '1992 (Comunità Croata di Herceg-Bosna / HVO · ~13% della Bosnia): controllo su Livno, Tomislavgrad, Široki Brijeg, Ljubuški, Čapljina, Mostar Ovest, Prozor (ott 1992), sacca di Orašje sulla Sava ed enclavi della Bosnia centrale (Valle della Lašva / Vitez–Novi Travnik, Kiseljak, Žepče, Vareš). Co-bandiera HRV_REP; nessuna guerra aperta croato-bosniaca prima del 1993.',
       'Neutrale',
       'Herceg-Bosna (HVO) — Mate Boban (Dic 1992 · Non Riconosciuta)'
     );
@@ -14752,8 +14752,8 @@ export function applyStep69Overrides(ft: any, s: number, res: ResolvedTerritory)
   if (cleanId === 'YUG_HIST_BOSNIA') {
     return makeResult(
       'BIH',
-      'Repubblica di Bosnia ed Erzegovina (ARBiH: Sarajevo, Tuzla, Zenica, Bihać, Enclavi Orientali · Dic 1992)',
-      '3 Marzo / 6 Aprile – 31 Dicembre 1992 (Bosnia ed Erzegovina): riconosciuta da CEE (6 apr), USA (7 apr) e ONU (22 mag). L’ARBiH difende Sarajevo assediata, la Bosnia centrale (Tuzla, Zenica, Travnik, Konjic), la sacca di Bihać e le enclavi orientali di Srebrenica, Žepa e Goražde (BIH_1992).',
+      'Repubblica di Bosnia ed Erzegovina (ARBiH: Sarajevo, Tuzla, Zenica, Bihać, Srebrenica–Cerska, Žepa, Goražde · Dic 1992)',
+      '3 Marzo / 6 Aprile – 31 Dicembre 1992 (Bosnia ed Erzegovina · ~21,5%): riconosciuta da CEE (6 apr), USA (7 apr) e ONU (22 mag). L’ARBiH difende Sarajevo assediata, la Bosnia centrale (Tuzla, Zenica, Travnik, Bugojno, Konjic, Gradačac), l’intera sacca isolata di Bihać e Velika Kladuša (nessuna APWB prima del set 1993) e le enclavi orientali sulla Drina di Srebrenica–Cerska (Cerska e Konjević Polje ancora ARBiH fino a mar 1993), Žepa e Goražde (BIH_1992).',
       'Neutrale',
       'Republika Bosna i Hercegovina — Pres. Alija Izetbegović (Sarajevo · Dic 1992)'
     );
