@@ -660,12 +660,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 68,
-        toStep: 99,
+        toStep: 68,
         status: 'active',
         statusLabel: 'Attiva · 166 Stati (+7 il 17 Set 1991: EST, LAT, LIT, PRK, ROK, MHL, FSM · RUS_FED P5)',
         phaseTitle: '166 Membri ONU (1991) · Liberazione Kuwait (Ris. 687), Successione P5 Russia & 7 Nuovi Membri',
         summary:
           'Il 17 settembre 1991 entrano 7 nuovi membri (EST, LAT, LIT, PRK, ROK, MHL, FSM) portando il totale ONU a 166. Il 25 dicembre 1991 la Federazione Russa (RUS_FED) subentra nel seggio permanente P5 con diritto di veto dell’estinta URSS (SOV); Ucraina e Bielorussia detenevano già seggi originari dal 1945. Le altre 9 repubbliche ex-sovietiche e Slovenia/Croazia/Macedonia non sono ancora ammesse all’ONU al 31 dicembre 1991. La Ris. 687 fissa la cessazione delle ostilità nel Golfo e la zona demilitarizzata UNIKOM.',
+      },
+      {
+        fromStep: 69,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 179 Stati (+13 nel 1992 · DFJ Estinta / RFJ Esclusa Ris. 777 · MKD Non Ancora ONU)',
+        phaseTitle: '179 Membri ONU (1992) · Ammissione Ex-URSS/Balcani/SMR · Ris. 743 UNPROFOR, 757 Embargo RFJ, 777, 794 UNITAF & 797 ONUMOZ',
+        summary:
+          'Nel 1992 entrano 13 nuovi membri ONU: 2 marzo (ARM, AZE, KAZ, KGZ, MDA, TJK, TKM, UZB, SMR), 22 maggio (SVN_REP, HRV_REP, BIH) e 31 luglio (GEO), portando il totale a 179 (con UKR e BLR già seggi originari dal 1945 e RUS_FED succeduta a SOV). La RSFJ (DFJ) si estingue e la Ris. CdS 777 nega alla RFJ (FRY) la successione automatica; la Macedonia (MKD) NON è ancora ammessa al 31 dicembre 1992. Missioni autorizzate: UNPROFOR (Ris. 743), UNTAC (Ris. 745), embargo RFJ (Ris. 757), UNITAF Somalia (Ris. 794), ONUMOZ Mozambico (Ris. 797).',
       },
     ],
     milestones: [
@@ -702,6 +711,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 65, dateLabel: '14 Apr – 22 Dic 1988', title: 'Ginevra (AFG), UNIIMOG (20 Ago), Discorso Gorbačëv (7 Dic) & Ris. 43/177 (`PSE`)', detail: '159 membri ONU invariati; dispiegata UNIIMOG nel Golfo; Gorbačëv annuncia il taglio di 500.000 soldati e l’AG riconosce la denominazione Palestina come osservatore (22 dic: Accordi NY su Namibia pre-1989).' },
       { step: 66, dateLabel: '15 Feb, 1° Apr & 7–11 Nov 1989', title: 'Ritiro AFG, Missione UNTAG in Namibia & Elezioni SWAPO (159 Membri)', detail: '159 membri ONU invariati; completato ritiro sovietico in Afghanistan (15 feb) e vietnamita in Cambogia (26 set); missione UNTAG supervisiona le elezioni in Namibia (indipendenza solo mar 1990).' },
       { step: 67, dateLabel: '23 Apr, 2 Ago & 22 Dic 1990', title: '159 Membri (+NAM +LIE, YEM/BRD Unificati), Ris. 661/662/678 Kuwait & Ris. 683 TTPI', detail: 'Ammesse Namibia (23 apr) e Liechtenstein (18 set), unificati Yemen (22 mag) e Germania (3 ott) mantenendo 159 membri ONU; embargo/ultimatum sul Kuwait e fine mandato fiduciario su FSM/MHL/CNMI (Palau resta TTPI).' },
+      { step: 69, dateLabel: '2 Mar, 22 Mag, 31 Lug & 3 Dic 1992', title: '179 Membri (+13), Ris. 743 UNPROFOR, 757/777 RFJ, 745 UNTAC, 794 UNITAF & 797 ONUMOZ', detail: 'Ammessi 8 ex-URSS + SMR (2 mar), SVN_REP/HRV_REP/BIH (22 mag) e GEO (31 lug); esclusa RFJ (Ris. 777), MKD non ancora ammessa. Autorizzate UNPROFOR, UNTAC, UNITAF (Somalia) e ONUMOZ (Mozambico).' },
     ],
     members: [
       { code: 'USA', role: 'P5 · Veto', joinStep: 10 },
@@ -717,7 +727,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'IND', role: 'Fondatore', joinStep: 19 },
       { code: 'POL', role: 'Fondatore', joinStep: 10 },
       { code: 'CZE', role: 'Fondatore', joinStep: 10 },
-      { code: 'DFJ', label: 'Jugoslavia', role: 'Fondatore', joinStep: 14 },
+      { code: 'DFJ', label: 'Jugoslavia (RSFJ · Estinta 27 Apr 1992)', role: 'Fondatore', joinStep: 14, leaveStep: 69, exitType: 'Uscito', exitReason: 'Estinzione della RSFJ (27 Apr 1992); Ris. CdS 777 / AG 47/1 negano alla RFJ la successione automatica al seggio' },
       { code: 'GRE', role: 'Fondatore', joinStep: 10 },
       { code: 'BEL', role: 'Fondatore', joinStep: 10 },
       { code: 'HOL', role: 'Fondatore', joinStep: 10 },
@@ -868,6 +878,19 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'ROK', label: 'Repubblica di Corea (17 Set 1991)', role: 'Membro', joinStep: 68 },
       { code: 'MHL', label: 'Repubblica delle Isole Marshall (17 Set 1991)', role: 'Membro', joinStep: 68 },
       { code: 'FSM', label: 'Stati Federati di Micronesia (17 Set 1991)', role: 'Membro', joinStep: 68 },
+      { code: 'ARM', label: 'Repubblica di Armenia (2 Mar 1992)', role: 'Membro', joinStep: 69 },
+      { code: 'AZE', label: "Repubblica dell'Azerbaigian (2 Mar 1992)", role: 'Membro', joinStep: 69 },
+      { code: 'KAZ', label: 'Repubblica del Kazakistan (2 Mar 1992)', role: 'Membro', joinStep: 69 },
+      { code: 'KGZ', label: 'Repubblica del Kirghizistan (2 Mar 1992)', role: 'Membro', joinStep: 69 },
+      { code: 'MDA', label: 'Repubblica di Moldavia (2 Mar 1992)', role: 'Membro', joinStep: 69 },
+      { code: 'TJK', label: 'Repubblica del Tagikistan (2 Mar 1992)', role: 'Membro', joinStep: 69 },
+      { code: 'TKM', label: 'Turkmenistan (2 Mar 1992)', role: 'Membro', joinStep: 69 },
+      { code: 'UZB', label: "Repubblica dell'Uzbekistan (2 Mar 1992)", role: 'Membro', joinStep: 69 },
+      { code: 'SMR', label: 'Repubblica di San Marino (2 Mar 1992)', role: 'Membro', joinStep: 69 },
+      { code: 'SVN_REP', label: 'Repubblica di Slovenia (22 Mag 1992)', role: 'Membro', joinStep: 69 },
+      { code: 'HRV_REP', label: 'Repubblica di Croazia (22 Mag 1992)', role: 'Membro', joinStep: 69 },
+      { code: 'BIH', label: 'Repubblica di Bosnia ed Erzegovina (22 Mag 1992)', role: 'Membro', joinStep: 69 },
+      { code: 'GEO', label: 'Repubblica di Georgia (31 Lug 1992)', role: 'Membro', joinStep: 69 },
     ],
   },
 
@@ -1133,12 +1156,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 68,
-        toStep: 99,
+        toStep: 68,
         status: 'active',
         statusLabel: 'Attiva · CEE a 12 Membri (Accordo Politico Maastricht 9–11 Dic · Non Ancora Firmato né UE)',
         phaseTitle: 'Consiglio Europeo di Maastricht (9–11 Dic 1991) — Ancora CEE a 12 Membri',
         summary:
           'Al Consiglio Europeo di Maastricht (9–11 dicembre 1991) i Dodici raggiungono l’accordo politico sul futuro Trattato sull’Unione Europea e sulla moneta unica, ma il Trattato non è ancora firmato (firma 7 febbraio 1992) né in vigore (UE 1° novembre 1993). Restano 12 Stati membri della CEE.',
+      },
+      {
+        fromStep: 69,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · CEE a 12 Membri (Maastricht Firmato 7 Feb 1992 · UE Non Ancora in Vigore)',
+        phaseTitle: 'Firma del Trattato di Maastricht (7 Feb 1992) — Ancora CEE a 12 (UE dal 1° Nov 1993)',
+        summary:
+          'Il 7 febbraio 1992 i Dodici firmano il Trattato di Maastricht sull’Unione Europea. Dopo il NO del referendum danese (2 giugno) e il SÌ francese (20 settembre), il processo di ratifica prosegue: al 31 dicembre 1992 la CEE conta ancora 12 Stati membri e l’UE NON è ancora in vigore (entrerà in vigore il 1° novembre 1993; Mercato Unico dal 1° gennaio 1993).',
       },
     ],
     milestones: [
@@ -1729,12 +1761,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 68,
-        toStep: 99,
+        toStep: 68,
         status: 'active',
         statusLabel: 'Attiva · 16 Membri (Vertice di Roma 7–8 Nov · Nuovo Concetto Strategico · NACC 20 Dic)',
         phaseTitle: 'Post-Guerra Fredda: Vertice di Roma & Consiglio di Cooperazione Nord-Atlantico (1991)',
         summary:
           'Con la dissoluzione del Patto di Varsavia (1° lug) e dell’URSS (dic), la NATO (16 membri) adotta a Roma il Nuovo Concetto Strategico (7–8 nov 1991) e inaugura il 20 dicembre il NACC aprendo al dialogo con le ex repubbliche sovietiche e i Paesi ex-Varsavia.',
+      },
+      {
+        fromStep: 69,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 16 Membri (NACC Allargato · Supporto Embargo Adriatico Sharp Guard / Ris. 757)',
+        phaseTitle: 'NATO Post-Guerra Fredda (1992) · Missioni di Supporto Adriatico & No-Fly Zone Bosnia (Deny Flight Prelim.)',
+        summary:
+          'La NATO (16 membri invariati) estende il NACC alle repubbliche ex-sovietiche e avvia nel 1992 le operazioni di monitoraggio marittimo nell’Adriatico a supporto dell’embargo ONU sulla RFJ (Ris. 757) e della sorveglianza aerea su Bosnia.',
       },
     ],
     milestones: [
@@ -4078,12 +4119,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 68,
-        toStep: 99,
+        toStep: 68,
         status: 'active',
         statusLabel: 'Attiva · 11 Stati Fondatori (Escluse EST, LAT, LIT e GEO)',
         phaseTitle: 'Accordi di Beloveža & Protocollo di Alma-Ata (11 Membri · Dic 1991)',
         summary:
           'Fondata l’8 dicembre 1991 da Russia, Ucraina e Bielorussia ed estesa il 21 dicembre ad Armenia, Azerbaigian, Kazakistan, Kirghizistan, Moldavia, Tagikistan, Turkmenistan e Uzbekistan (11 membri). Restano fuori Estonia, Lettonia, Lituania e Georgia.',
+      },
+      {
+        fromStep: 69,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 11 Membri (Protocollo di Lisbona START I 23 Mag 1992 · Crisi Tagikistan & Transnistria)',
+        phaseTitle: 'CSI 1992 · Protocollo di Lisbona START I, Trattato di Tashkent & Gestione Crisi Post-Sovietiche',
+        summary:
+          'Nel 1992 la CSI mantiene 11 membri (Baltiche e Georgia fuori). Il 23 maggio Russia, Bielorussia, Kazakistan e Ucraina firmano con gli USA il Protocollo di Lisbona su START I; il 15 maggio parte a Tashkent il Trattato di Sicurezza Collettiva mentre divampano i conflitti in Tagikistan, Transnistria e Caucaso.',
       },
     ],
     milestones: [

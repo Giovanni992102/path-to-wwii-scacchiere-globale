@@ -1,7 +1,7 @@
 import { HISTORICAL_CITIES, getCityOwner } from '../components/TacticalMap';
 import * as d3 from 'd3';
 import { ResolvedTerritory, StatsStep } from '../types';
-import { resolveFeature, resolveHB, applyStep68Overrides } from './georesolver';
+import { resolveFeature, resolveHB, applyStep68Overrides, applyStep69Overrides } from './georesolver';
 import { isFrenchPacificProvince } from './frenchPacificProvinces';
 import { getOwnerMeta } from './owners';
 import { getExtendedToponym } from './historicalToponyms';
@@ -291,6 +291,26 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     };
     return refineCroatiaSplitTimeline(origFidUpper, step, resolveHistoricalTruth(parentView, step));
   }
+  // Pre-1992 deterministic delegation for 1992 watertight split polygons (Steps 0..68 bit-for-bit identical)
+  const SPLIT_1992_PARENTS: Record<string, string> = {
+    BA_HIST_HERCEG_BOSNA: 'YUG_HIST_BOSNIA',
+    SOV_ADM1_GEO_105_ABKHAZIA_NW: 'SOV_ADM1_GEO_105_Abkhazia',
+    SOV_ADM1_GEO_113_SOUTH_OSSETIA: 'SOV_ADM1_GEO_113_Shida_Kartli',
+    SOV_ADM1_AZE_NKAO_LACHIN: 'SOV_ADM1_AZE_129_Contiguous_Azerbaijan',
+  };
+  if (step < 69 && SPLIT_1992_PARENTS[origFidUpper]) {
+    const parentId = SPLIT_1992_PARENTS[origFidUpper];
+    const parentView = {
+      ...feature,
+      id: parentId,
+      properties: {
+        ...(feature.properties || {}),
+        id: parentId,
+        NUTS_ID: parentId,
+      },
+    };
+    return resolveHistoricalTruth(parentView, step);
+  }
   if (origFidUpper === 'HIST_XX_RIO_DE_ORO_NORTH_RASD' || origFidUpper === 'HIST_XX_RIO_DE_ORO_RASD') {
     const wsRes = resolveWesternSaharaRasdSplit(origFidUpper, step);
     if (wsRes) return wsRes;
@@ -316,6 +336,9 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
   }
   if (step >= 68) {
     resolved = applyStep68Overrides(feature, step, resolved);
+  }
+  if (step >= 69) {
+    resolved = applyStep69Overrides(feature, step, resolved);
   }
   resolved = refineCroatiaSplitTimeline(origFidUpper, step, resolved);
   resolved = refineWesternSaharaParentLabels(origFidUpper, step, resolved);

@@ -106,6 +106,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   66: '1989-12-31', // DIC 1989: Zero nuovi Stati sovrani ONU (159 membri); Rivoluzioni del 1989 (Polonia Tavola Rotonda, Mazowiecki 24 ago, Rep. Polonia & Aquila coronata POL_1989 31 dic; Ungheria Rep. 23 ott; RDT Muro Berlino caduto 9 nov, ancora divisa dalla RFT; Bulgaria Živkov deposto 10 nov; Cecoslovacchia Riv. Velluto, Havel Pres. 29 dic, ancora ČSSR; Romania Ceaușescu giustiziato 25 dic, FSN Iliescu, ROM_1989 27 dic; Vertice Malta 2-3 dic); Ritiro URSS 100% Afghanistan 15 feb & Vietnam 100% Cambogia 26 set; Stato di Cambogia CAM_1989 30 apr & Pailin CAM_DK 22 ott; Taba resa fisicamente a EGY 15 mar; Myanmar/Yangon 18 giu (BUR_1974); FSM capitale Palikir 3 nov; Akihito/Heisei 7-8 gen; G.H.W. Bush 20 gen; Tiananmen 3-4 giu & Jiang Zemin; Khomeini †3 giu -> Khamenei; Omar al-Bashir Sudan 30 giu; F.W. de Klerk SAF (Mandela incarcerato); V.P. Singh India & Kashmir; Aylwin eletto Cile (Pinochet ancora in carica); Collor eletto Brasile (Sarney ancora in carica); Rodríguez golpe Paraguay 2-3 feb; Premadasa Sri Lanka & JVP sconfitto; Op. Just Cause Panama 20-31 dic (USA co-flag, Noriega in Nunziatura); UNTAG Namibia 1 apr (SAF co-flag UN_1947); EPRDF Tigray; NPFL Nimba Liberia 24 dic; Kosovo/Vojvodina revocati 28 mar & NKAO 28 nov/1 dic; Anti-1990 guardrails (NO resa Noriega 3 gen 1990, NO indip. Namibia 21 mar 1990, NO indip. baltiche 1990, NO Baku gen 1990, NO riunificazione Germania/Yemen 1990, NO liberazione Mandela feb 1990, NO Kuwait ago 1990, NO ČSFR 1990)
   67: '1990-12-31', // DIC 1990: Indipendenza Namibia 21 mar (NAM_1990, ONU 23 apr, Sam Nujoma · Walvis Bay ancora SAF); Riunificazione Yemen 22 mag (YEM_1990 · YAR+YMD); Riunificazione Germania 3 ott (BRD · fine DDR · Due più Quattro 12 set · Oder-Neisse 14 nov); Fine mandato ONU TTPI Ris. 683 22 dic (FSM/MHL/CNMI · Palau ancora TTPI); Invasione Iraq Kuwait 2-28 ago (co-flag KWT · IRQ_1963 senza Allahu Akbar · Desert Shield difensivo); Fine Guerra Civile Libanese 13 ott (caduta Aoun); Benin BEN_1990 (1 ago), Bulgaria BUL_1990 (27 nov), Dominica DMA_1990 (3 nov), ČSFR, Mozambico, Ungheria stemma coronato; Carta Parigi & CFE (19-21 nov), Convenzione Schengen (19 giu); Mandela liberato 11 feb (apartheid ancora vigente); Parata Sovranità URSS (unico Stato SOV · RSFSR RUS_SFSR_1954 · EST_1990, LVA_1990, LTU_SSR_1988, MDA_1990, ARM_1990, GEO_1990); SAO Krajina 21 dic & CRO_1990 (RSFJ intatta); Massaua EPLF feb (Asmara/Assab ETH); Ciad Déby 1-2 dic (Aouzou LBY); Ritiro IPKF Sri Lanka 24 mar; Anti-1991 guardrails (NO Desert Storm, NO Allahu Akbar Iraq, NO dissoluzione URSS/Patto Varsavia, NO indip. Slovenia/Croazia, NO caduta Siad Barre/Mengistu, NO RUS_1991)
   68: '1991-12-31', // DIC 1991: Dissoluzione URSS (25-26 dic · Beloveža 8 dic · Alma-Ata 21 dic · 15 repubbliche indipendenti + CSI 11 · ICH Cecenia & PMR Transnistria); Fine Patto di Varsavia (1 lug) & COMECON (28 giu); ONU 166 membri (+7 il 17 set: EST, LAT, LIT, PRK, ROK, MHL, FSM; RUS_FED eredita seggio P5 SOV); Dissoluzione RSFJ in corso (SVN_REP, HRV_REP, RSK 19 dic, MKD transizionale YUG_MKD_1946; BA/RS/ME/XK ancora DFJ); Liberazione Kuwait (KWT, 26-27 feb · Ris. 687) & Iraq IRQ_1991 (Allahu Akbar 14 gen · NFZ 36°N curda); Caduta Mengistu (ETH_1991 28 mag) & Eritrea ERI_EPLF de facto (Asmara 24 mag); Caduta Siad Barre & Somaliland SML_1991 (18 mag, non riconosciuto); Anti-1992 guardrails (NO firma Maastricht/UE, NO Republika Srpska/Bosnia/FRY, NO golpe Algeria, NO caduta Najibullah, NO Khojaly/Shusha/Lachin, NO NFZ 32°N Iraq, NO guerre Tagikistan/Abcasia, NO Chapultepec/Roma/UNTAC/UNITAF)
+  69: '1992-12-31', // DIC 1992: Fine RSFJ (BIH 3 mar/6 apr, SRPSKA 9 gen/12 ago, HERCEG_BOSNA, RFJ Serbia-Montenegro 27 apr); ONU 179 (+13: ARM, AZE, KAZ, KGZ, MDA, TJK, TKM, UZB, SMR, SVN_REP, HRV_REP, BIH, GEO · DFJ estinta / RFJ esclusa Ris. 777 · MKD non ancora ONU); Maastricht firmato 7 feb (UE non ancora in vigore); Cecoslovacchia unita ultimo giorno; Protocollo Lisbona START I (23 mag); Caucaso (NKR+Lachin, Abcasia fronte Gumista con Sukhumi GEO, Ossezia Sud tregua Soči, Inguscezia 4 giu); Tagikistan guerra civile; Transnistria/Bender tregua 21 lug; Algeria golpe/guerra civile; Iraq NFZ 32°N Southern Watch (27 ago) & KRG (19 mag); Somalia UNITAF (9 dic); Angola ripresa guerra (Huambo ancora AGO); Mozambico Pace Roma (4 ott); Afghanistan Rabbani/Kabul/Dostum; Cambogia UNTAC; Subic Bay evacuata; Chapultepec El Salvador; 17 nuove bandiere 1992; Anti-1993 guardrails (NO split ČSFR, NO Clinton insediato, NO Eritrea indip., NO EU in vigore, NO Maslenica/Huambo/Kelbajar/Sukhumi/Oslo/Taliban/RUS 2:3)
 };
 
 /**
@@ -8739,16 +8740,16 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   {
     entity_id: 'CAM_1989',
     match_codes: ['CAM', 'KHM', 'KH', 'CAMBODIA', 'STATE_OF_CAMBODIA', 'CAM_1989'],
-    common_name: 'Stato di Cambogia (1989–1992)',
-    historical_name: 'State of Cambodia — Rosso/Blu con Angkor Wat a 5 Torri (30 Aprile 1989 – 28 Febbraio 1992)',
+    common_name: 'Stato di Cambogia (1989–1993)',
+    historical_name: 'State of Cambodia — Rosso/Blu con Angkor Wat a 5 Torri (30 Aprile 1989 – 24 Settembre 1993)',
     valid_from: '1989-04-30',
-    valid_to: '1992-02-28',
+    valid_to: '1993-09-24',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_the_State_of_Cambodia.svg',
     wikidata_item_id: 'Q628955',
     license: 'Public Domain',
-    historical_rationale: "Adottata il 30 aprile 1989 con la riforma costituzionale che trasforma la Repubblica Popolare di Kampuchea nello Stato di Cambogia (Hun Sen): bicolore orizzontale rosso e blu con sagoma dorata di Angkor Wat a cinque torri al centro (proporzioni 2:3).",
+    historical_rationale: "Adottata il 30 aprile 1989 con la riforma costituzionale che trasforma la Repubblica Popolare di Kampuchea nello Stato di Cambogia (Hun Sen): bicolore orizzontale rosso e blu con sagoma dorata di Angkor Wat a cinque torri al centro (proporzioni 2:3); affiancata da UNTAC ONU nel 1992–93 fino alla restaurazione monarchica del settembre 1993.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/kh-soc.html',
   },
   {
@@ -9157,6 +9158,262 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: "Il 10 giugno 1991, con la fine della Repubblica Popolare del Congo, viene ufficialmente ripristinato il tricolore diagonale panafricano verde-giallo-rosso del 1958–1970.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/cg.html',
+  },
+  // === 1992 FLAGS (17 VERBATIM WIKIMEDIA COMMONS SVGs) ===
+  {
+    entity_id: 'MNG_1992',
+    match_codes: ['MNG_1992', 'MON', 'MNG', 'MONGOLIA'],
+    common_name: 'Mongolia (1992–2011)',
+    historical_name: 'Mongolia — Bandiera con Soyombo Senza Stella Comunista (12 Febbraio 1992 – 2011)',
+    valid_from: '1992-02-12',
+    valid_to: '2011-07-08',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Mongolia_(1992–2011).svg',
+    wikidata_item_id: 'Q102991',
+    license: 'Public Domain',
+    historical_rationale: 'Con la Costituzione democratica del 12 febbraio 1992 cade il termine "Popolare" e viene rimossa la stella socialista sopra il Soyombo.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/mn.html',
+  },
+  {
+    entity_id: 'TKM_1992',
+    match_codes: ['TKM_1992', 'TKM', 'TURKMENISTAN'],
+    common_name: 'Turkmenistan (1992–1997)',
+    historical_name: "Turkmenistan — Bandiera Verde 1992–1997 Senza Rami d'Ulivo (19 Febbraio 1992 – 1997)",
+    valid_from: '1992-02-19',
+    valid_to: '1997-01-29',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Turkmenistan_(1992–1997).svg',
+    wikidata_item_id: 'Q102998',
+    license: 'Public Domain',
+    historical_rationale: "Prima bandiera nazionale post-sovietica del Turkmenistan (19 feb 1992), ancora priva dei rami d'ulivo della neutralità aggiunti nel 1997.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/tm.html',
+  },
+  {
+    entity_id: 'KGZ_1992',
+    match_codes: ['KGZ_1992', 'KGZ', 'KYRGYZSTAN'],
+    common_name: 'Repubblica del Kirghizistan (1992–2023)',
+    historical_name: 'Kirghizistan — Bandiera Rossa con Sole a 40 Raggi Ondulati e Tunduk (3 Marzo 1992 – 2023)',
+    valid_from: '1992-03-03',
+    valid_to: '2023-12-26',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Kyrgyzstan_(1992–2023).svg',
+    wikidata_item_id: 'Q165558',
+    license: 'Public Domain',
+    historical_rationale: 'Adottata dal Consiglio Supremo del Kirghizistan il 3 marzo 1992 in sostituzione della bandiera sovietica KGZ_SSR_1952.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/kg.html',
+  },
+  {
+    entity_id: 'ALB_1992',
+    match_codes: ['ALB_1992', 'ALB', 'ALBANIA'],
+    common_name: "Repubblica d'Albania (1992–2002)",
+    historical_name: "Repubblica d'Albania — Aquila Bicipite Senza Stella Rossa (7 Aprile 1992 – 2002)",
+    valid_from: '1992-04-07',
+    valid_to: '2002-07-22',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Albania_(1992–2002).svg',
+    wikidata_item_id: 'Q48409',
+    license: 'Public Domain',
+    historical_rationale: "Il 7 aprile 1992, con la fine del regime monopartitico, la stella gialla bordata viene definitivamente rimossa sopra l'aquila di Skanderbeg.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/al.html',
+  },
+  {
+    entity_id: 'FRY_1992',
+    match_codes: ['FRY_1992', 'FRY'],
+    common_name: 'Repubblica Federale di Jugoslavia (1992–2006)',
+    historical_name: 'Repubblica Federale di Jugoslavia (Serbia e Montenegro) — Tricolore Blu-Bianco-Rosso 1:2 Senza Stella (27 Aprile 1992+)',
+    valid_from: '1992-04-27',
+    valid_to: '2006-06-05',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Serbia_and_Montenegro_(1992–2006).svg',
+    wikidata_item_id: 'Q185602',
+    license: 'Public Domain',
+    historical_rationale: 'Adottata con la Costituzione della RFJ il 27 aprile 1992 eliminando la stella rossa della defunta RSFJ.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/yu-1992.html',
+  },
+  {
+    entity_id: 'BIH_1992',
+    match_codes: ['BIH_1992', 'BIH'],
+    common_name: 'Repubblica di Bosnia ed Erzegovina (1992–1998)',
+    historical_name: "Repubblica di Bosnia ed Erzegovina — Bandiera Bianca con Scudo dei 6 Gigli d'Oro (4 Maggio 1992 – 1998)",
+    valid_from: '1992-05-04',
+    valid_to: '1998-02-04',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Bosnia_and_Herzegovina_(1992–1998).svg',
+    wikidata_item_id: 'Q215368',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera sovrana della Repubblica di Bosnia ed Erzegovina con lo stemma della dinastia medievale dei Kotromanić, issata anche alle Nazioni Unite il 22 maggio 1992.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ba-1992.html',
+  },
+  {
+    entity_id: 'KAZ_1992',
+    match_codes: ['KAZ_1992', 'KAZ', 'KAZAKHSTAN'],
+    common_name: 'Repubblica del Kazakistan (1992+)',
+    historical_name: 'Repubblica del Kazakistan — Bandiera Celeste con Aquila delle Steppe e Sole (4 Giugno 1992+)',
+    valid_from: '1992-06-04',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Kazakhstan.svg',
+    wikidata_item_id: 'Q165553',
+    license: 'Public Domain',
+    historical_rationale: 'Adottata il 4 giugno 1992 in sostituzione della bandiera sovietica transitoria KAZ_SSR_1953.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/kz.html',
+  },
+  {
+    entity_id: 'MKD_1992',
+    match_codes: ['MKD_1992', 'MKD'],
+    common_name: 'Repubblica di Macedonia (1992–1995)',
+    historical_name: 'Repubblica di Macedonia — Sole di Verghina a 16 Raggi su Campo Rosso (11 Agosto 1992 – 1995)',
+    valid_from: '1992-08-11',
+    valid_to: '1995-10-05',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Macedonia_(1992–1995).svg',
+    wikidata_item_id: 'Q165490',
+    license: 'Public Domain',
+    historical_rationale: "Prima bandiera della Macedonia indipendente senza stella comunista, recante il Sole di Verghina a 16 raggi (all'origine della disputa con la Grecia fino al 1995).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/mk-1992.html',
+  },
+  {
+    entity_id: 'CPV_1992',
+    match_codes: ['CPV_1992', 'CPV'],
+    common_name: 'Repubblica di Capo Verde (1992+)',
+    historical_name: 'Repubblica di Capo Verde — Bandiera Blu con Strisce Bianco-Rosso-Bianco e 10 Stelle (22 Settembre 1992+)',
+    valid_from: '1992-09-22',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Cape_Verde_(3-2).svg',
+    wikidata_item_id: 'Q102967',
+    license: 'Public Domain',
+    historical_rationale: 'Adottata il 22 settembre 1992 abbandonando i colori panafricani comuni con la Guinea-Bissau (CPV_1975).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cv.html',
+  },
+  {
+    entity_id: 'TJK_1992',
+    match_codes: ['TJK_1992', 'TJK'],
+    common_name: 'Repubblica del Tagikistan (1992+)',
+    historical_name: 'Repubblica del Tagikistan — Tricolore Rosso-Bianco-Verde con Corona e 7 Stelle (24 Novembre 1992+)',
+    valid_from: '1992-11-24',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Tajikistan.svg',
+    wikidata_item_id: 'Q165564',
+    license: 'Public Domain',
+    historical_rationale: 'Adottata il 24 novembre 1992 durante la sessione di Khujand sostituendo la bandiera transitoria TJK_1991.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/tj.html',
+  },
+  {
+    entity_id: 'AFG_1992',
+    match_codes: ['AFG_1992', 'AFG'],
+    common_name: "Stato Islamico dell'Afghanistan (1992–2001)",
+    historical_name: "Stato Islamico dell'Afghanistan — Bandiera Verde-Bianco-Nero con Stemma d'Oro (2 Dicembre 1992 – 2001)",
+    valid_from: '1992-12-02',
+    valid_to: '2001-11-12',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Afghanistan_(1992–2001).svg',
+    wikidata_item_id: 'Q41905',
+    license: 'Public Domain',
+    historical_rationale: 'Adottata dal governo di Burhanuddin Rabbani dopo la caduta di Najibullah (apr 1992) e formalizzata il 2 dicembre 1992.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/af-1992.html',
+  },
+  {
+    entity_id: 'COM_1992',
+    match_codes: ['COM_1992', 'COM'],
+    common_name: 'Repubblica Federale Islamica delle Comore (1992–1996)',
+    historical_name: 'Comore — Bandiera Verde con Mezzaluna e 4 Stelle (Variante 7 Giugno 1992 – 1996)',
+    valid_from: '1992-06-07',
+    valid_to: '1996-10-05',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Comoros_(1992–1996).svg',
+    wikidata_item_id: 'Q102974',
+    license: 'Public Domain',
+    historical_rationale: 'Revisione costituzionale del 7 giugno 1992 che modifica orientamento della mezzaluna e delle 4 stelle.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/km-1992.html',
+  },
+  {
+    entity_id: 'SRPSKA_1992',
+    match_codes: ['SRPSKA_1992', 'SRPSKA'],
+    common_name: 'Republika Srpska (1992+)',
+    historical_name: 'Republika Srpska — Tricolore Serbo Rosso-Blu-Bianco 1:2 (12 Maggio 1992+)',
+    valid_from: '1992-05-12',
+    valid_to: '9999-12-31',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Republika_Srpska.svg',
+    wikidata_item_id: 'Q193769',
+    license: 'Public Domain',
+    historical_rationale: "Adottata dall'Assemblea del Popolo Serbo di Bosnia ed Erzegovina il 12 maggio 1992 (entità secessionista guidata da Radovan Karadžić).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ba-rs.html',
+  },
+  {
+    entity_id: 'HERCEG_BOSNA_1992',
+    match_codes: ['HERCEG_BOSNA_1992', 'HERCEG_BOSNA'],
+    common_name: 'Comunità Croata di Herceg-Bosna (1992)',
+    historical_name: 'Herceg-Bosna (HVO) — Bandiera Croata con Šahovnica Modificata (1992)',
+    valid_from: '1991-11-18',
+    valid_to: '1994-03-18',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Croatian_Republic_of_Herzeg-Bosnia.svg',
+    wikidata_item_id: 'Q622854',
+    license: 'Public Domain',
+    historical_rationale: 'Insegna della Comunità Croata di Herceg-Bosna e del Consiglio di Difesa Croato (HVO) in Erzegovina occidentale.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ba-hb.html',
+  },
+  {
+    entity_id: 'NKR_1992',
+    match_codes: ['NKR_1992', 'NKR'],
+    common_name: 'Repubblica del Nagorno-Karabakh (1992+)',
+    historical_name: 'Nagorno-Karabakh (Artsakh) — Tricolore Armeno con Scaglione Bianco (2 Giugno 1992+)',
+    valid_from: '1992-06-02',
+    valid_to: '2024-01-01',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Artsakh.svg',
+    wikidata_item_id: 'Q193764',
+    license: 'Public Domain',
+    historical_rationale: 'Adottata dal Consiglio Supremo del Nagorno-Karabakh il 2 giugno 1992 dopo la presa di Shusha e del Corridoio di Lachin.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/az-nkr.html',
+  },
+  {
+    entity_id: 'ABK_1992',
+    match_codes: ['ABK_1992', 'ABK'],
+    common_name: 'Repubblica di Abcasia (1992+)',
+    historical_name: 'Abcasia — 7 Strisce Verde-Bianco e Cantone Rosso con Mano Bianca e 7 Stelle (23 Luglio 1992+)',
+    valid_from: '1992-07-23',
+    valid_to: '9999-12-31',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Republic_of_Abkhazia.svg',
+    wikidata_item_id: 'Q185966',
+    license: 'Public Domain',
+    historical_rationale: "Adottata il 23 luglio 1992 con il ripristino della Costituzione del 1925 alla vigilia della guerra d'Abcasia (fronte sul Gumista al 31 dic 1992).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ge-abkh.html',
+  },
+  {
+    entity_id: 'SOS_1992',
+    match_codes: ['SOS_1992', 'SOS'],
+    common_name: 'Ossezia del Sud (1990/1992+)',
+    historical_name: "Repubblica dell'Ossezia del Sud — Tricolore Bianco-Rosso-Giallo (1990/1992+)",
+    valid_from: '1990-11-26',
+    valid_to: '9999-12-31',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_South_Ossetia.svg',
+    wikidata_item_id: 'Q215760',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera dell'entità secessionista sud-osseta di Tskhinvali dopo la tregua di Soči/Dagomys del giugno-luglio 1992.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ge-sos.html',
   },
 ];
 
@@ -11379,6 +11636,83 @@ export function validateFlagAgainstAnachronism(
   }
   if (metadata.entity_id === 'COG_1991' && targetDate < '1991-06-10') {
     return { isValid: false, reason: 'COG_1991 restored Republic of the Congo diagonal tricolor took effect on Jun 10, 1991 (COG_1970 applies prior)' };
+  }
+
+  // Guardrail 63: Transizioni & Continuità 1992 (17 nuove bandiere verbatim + blocco bandiere obsolete post-adozione 1992)
+  if (metadata.entity_id === 'MNG_1992' && targetDate < '1992-02-12') {
+    return { isValid: false, reason: 'MNG_1992 without communist star took effect on Feb 12, 1992 (MON_1945 applies prior)' };
+  }
+  if (metadata.entity_id === 'MON_1945' && targetDate >= '1992-02-12') {
+    return { isValid: false, reason: 'MON_1945 was superseded by MNG_1992 on Feb 12, 1992' };
+  }
+  if (metadata.entity_id === 'TKM_1992' && targetDate < '1992-02-19') {
+    return { isValid: false, reason: 'TKM_1992 (without olive branches) was adopted on Feb 19, 1992 (TKM_SSR_1974 applies prior)' };
+  }
+  if (metadata.entity_id === 'TKM_SSR_1974' && targetDate >= '1992-02-19') {
+    return { isValid: false, reason: 'TKM_SSR_1974 was superseded by TKM_1992 on Feb 19, 1992' };
+  }
+  if (metadata.entity_id === 'KGZ_1992' && targetDate < '1992-03-03') {
+    return { isValid: false, reason: 'KGZ_1992 was adopted on Mar 3, 1992 (KGZ_SSR_1952 applies prior)' };
+  }
+  if (metadata.entity_id === 'KGZ_SSR_1952' && targetDate >= '1992-03-03') {
+    return { isValid: false, reason: 'KGZ_SSR_1952 was superseded by KGZ_1992 on Mar 3, 1992' };
+  }
+  if (metadata.entity_id === 'ALB_1992' && targetDate < '1992-04-07') {
+    return { isValid: false, reason: 'ALB_1992 without red star was adopted on Apr 7, 1992 (ALB_1946 applies prior)' };
+  }
+  if (metadata.entity_id === 'ALB_1946' && targetDate >= '1992-04-07') {
+    return { isValid: false, reason: 'ALB_1946 with star was superseded by ALB_1992 on Apr 7, 1992' };
+  }
+  if (metadata.entity_id === 'FRY_1992' && targetDate < '1992-04-27') {
+    return { isValid: false, reason: 'FRY_1992 plain tricolor without red star took effect with the FRY Constitution on Apr 27, 1992' };
+  }
+  if (metadata.entity_id === 'BIH_1992' && targetDate < '1992-05-04') {
+    return { isValid: false, reason: 'BIH_1992 fleur-de-lis flag was adopted on May 4, 1992' };
+  }
+  if (metadata.entity_id === 'SRPSKA_1992' && targetDate < '1992-05-12') {
+    return { isValid: false, reason: 'SRPSKA_1992 plain Serbian tricolor was adopted on May 12, 1992' };
+  }
+  if (metadata.entity_id === 'NKR_1992' && targetDate < '1992-06-02') {
+    return { isValid: false, reason: 'NKR_1992 Artsakh flag was adopted on Jun 2, 1992' };
+  }
+  if (metadata.entity_id === 'KAZ_1992' && targetDate < '1992-06-04') {
+    return { isValid: false, reason: 'KAZ_1992 sky-blue eagle flag was adopted on Jun 4, 1992 (KAZ_SSR_1953 applies prior)' };
+  }
+  if (metadata.entity_id === 'KAZ_SSR_1953' && targetDate >= '1992-06-04') {
+    return { isValid: false, reason: 'KAZ_SSR_1953 was superseded by KAZ_1992 on Jun 4, 1992' };
+  }
+  if (metadata.entity_id === 'COM_1992' && targetDate < '1992-06-07') {
+    return { isValid: false, reason: 'COM_1992 flag took effect on Jun 7, 1992 (COM_1978 applies prior)' };
+  }
+  if (metadata.entity_id === 'COM_1978' && targetDate >= '1992-06-07') {
+    return { isValid: false, reason: 'COM_1978 was superseded by COM_1992 on Jun 7, 1992' };
+  }
+  if (metadata.entity_id === 'ABK_1992' && targetDate < '1992-07-23') {
+    return { isValid: false, reason: 'ABK_1992 green-white striped flag was adopted on Jul 23, 1992' };
+  }
+  if (metadata.entity_id === 'MKD_1992' && targetDate < '1992-08-11') {
+    return { isValid: false, reason: 'MKD_1992 Vergina Sun flag was adopted on Aug 11, 1992 (YUG_MKD_1946 applies prior)' };
+  }
+  if (metadata.entity_id === 'YUG_MKD_1946' && targetDate >= '1992-08-11') {
+    return { isValid: false, reason: 'YUG_MKD_1946 with red star was superseded by MKD_1992 on Aug 11, 1992' };
+  }
+  if (metadata.entity_id === 'CPV_1992' && targetDate < '1992-09-22') {
+    return { isValid: false, reason: 'CPV_1992 blue flag with 10 stars was adopted on Sep 22, 1992 (CPV_1975 applies prior)' };
+  }
+  if (metadata.entity_id === 'CPV_1975' && targetDate >= '1992-09-22') {
+    return { isValid: false, reason: 'CPV_1975 PAIGC flag was superseded by CPV_1992 on Sep 22, 1992' };
+  }
+  if (metadata.entity_id === 'TJK_1992' && targetDate < '1992-11-24') {
+    return { isValid: false, reason: 'TJK_1992 crown-and-stars flag was adopted on Nov 24, 1992 (TJK_1991 applies prior)' };
+  }
+  if (metadata.entity_id === 'TJK_1991' && targetDate >= '1992-11-24') {
+    return { isValid: false, reason: 'TJK_1991 transitional flag was superseded by TJK_1992 on Nov 24, 1992' };
+  }
+  if (metadata.entity_id === 'AFG_1992' && targetDate < '1992-12-02') {
+    return { isValid: false, reason: 'AFG_1992 Islamic State flag was formalized on Dec 2, 1992 (AFG_1987 applies prior)' };
+  }
+  if (metadata.entity_id === 'AFG_1987' && targetDate >= '1992-12-02') {
+    return { isValid: false, reason: 'AFG_1987 was superseded by AFG_1992 on Dec 2, 1992' };
   }
 
   return { isValid: true };

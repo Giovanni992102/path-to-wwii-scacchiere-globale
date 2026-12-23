@@ -4394,7 +4394,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Marjayoun & Jezzine (Fascia di Sicurezza SLA/IDF · 1985)', coords: [35.59, 33.36], desc: 'Quartier generale dell’SLA di Antoine Lahad lungo il nuovo perimetro ridotto dopo il ritiro da Sidone e Tiro.' },
     ],
-    activeSteps: [62, 63, 64, 65, 66, 67, 68],
+    activeSteps: [62, 63, 64, 65, 66, 67, 68, 69],
   },
   {
     id: 'mali_burkina_agacher_christmas_war_1985',
@@ -4556,7 +4556,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Centrale di Černobyl’ & Prypjat’ (Reattore 4 · 26 Apr 1986)', coords: [30.099, 51.389], desc: 'Epicentro del disastro nucleare e del sarcofago completato a novembre 1986.' },
     ],
-    activeSteps: [63, 64, 65, 66, 67, 68],
+    activeSteps: [63, 64, 65, 66, 67, 68, 69],
   },
   {
     id: 'chad_epervier_tibesti_front_1986',
@@ -4635,7 +4635,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Aouzou (TD_AOUZOU · Presidio Libico al 31 Dic 1987)', coords: [17.42, 21.84], desc: 'Unico lembo territoriale ciadiano ancora occupato dalla Libia dopo il cessate il fuoco dell\'11 settembre 1987.' },
       { name: 'Ouadi Doum & Faya-Largeau (TD_BO · Liberate Mar 1987)', coords: [19.11, 17.92], desc: 'Ex roccaforti libiche nel BET settentrionale riconquistate dalle colonne mobili FANT nella Guerra delle Toyota.' },
     ],
-    activeSteps: [64, 65, 66, 67, 68],
+    activeSteps: [64, 65, 66, 67, 68, 69],
   },
   {
     id: 'sahara_moroccan_6th_berm_guerguerat_1987',
@@ -4683,7 +4683,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Mijek (Zona Libera RASD)', coords: [-12.83, 23.45], desc: 'Settore centrale sahrawi lungo il confine mauritano.' },
       { name: 'Guerguerat / Corridoio Mauritano', coords: [-16.96, 21.42], desc: 'Estremità sud-occidentale della linea del cessate il fuoco ONU.' },
     ],
-    activeSteps: [68],
+    activeSteps: [68, 69],
   },
   {
     id: 'angola_cuito_cuanavale_siege_1987',
@@ -4721,7 +4721,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Jabalia & Gaza (PAL_GAZ · Innesco 8–9 Dic 1987)', coords: [34.48, 31.53], desc: 'Epicentro iniziale della Prima Intifada palestinese e nascita di Hamas (14 dicembre 1987).' },
     ],
-    activeSteps: [64, 65, 66, 67, 68],
+    activeSteps: [64, 65, 66, 67, 68, 69],
   },
   {
     id: 'sri_lanka_ipkf_jaffna_eastern_zone_1987',
@@ -4951,7 +4951,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Pailin (CAM_DK · 22 Ott 1989)', coords: [102.61, 12.85], desc: 'Riconquistata dai Khmer Rossi meno di un mese dopo il ritiro totale vietnamita.' },
     ],
-    activeSteps: [66, 67, 68],
+    activeSteps: [66, 67, 68, 69],
   },
   {
     id: 'panama_operation_just_cause_corridor_1989',
@@ -5027,7 +5027,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Freeport di Monrovia (ECOMOG)', coords: [-10.80, 6.31], desc: "Base operativa della forza ECOMOG e sede dell'IGNU." },
     ],
-    activeSteps: [67, 68],
+    activeSteps: [67, 68, 69],
   },
   {
     id: 'croatia_sao_krajina_knin_barricades_1990',
@@ -5063,7 +5063,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Elephant Pass', coords: [80.40, 9.54], desc: 'Stretto istmo strategico di accesso alla penisola di Jaffna.' },
     ],
-    activeSteps: [67, 68],
+    activeSteps: [67, 68, 69],
   },
   {
     id: 'rwanda_kagitumba_rpf_northern_front_1990',
@@ -5081,7 +5081,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Kagitumba (Confine Uganda)', coords: [30.46, -1.06], desc: "Punto d'ingresso dell'offensiva RPF del 1° ottobre 1990." },
     ],
-    activeSteps: [67, 68],
+    activeSteps: [67, 68, 69],
   },
   {
     id: "unikom_kuwait_iraq_dmz_1991",
@@ -5095,7 +5095,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Umm Qasr / Al-Abdali", coords: [47.7, 30.06], desc: "Settore costiero presidiato dagli osservatori UNIKOM." },
     ],
-    activeSteps: [68],
+    activeSteps: [68, 69],
   },
   {
     id: "iraq_provide_comfort_36n_nfz_1991",
@@ -5109,7 +5109,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Erbil (Settore 36°N)", coords: [44.01, 36.19], desc: "Cuore della zona protetta curda sotto ombrello aereo Provide Comfort." },
     ],
-    activeSteps: [68],
+    activeSteps: [68, 69],
   },
   {
     id: "croatia_rsk_frontline_1991",
@@ -5134,7 +5134,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: "Petrinja / Glina (Banija)", coords: [16.28, 45.44], desc: "Settore settentrionale del fronte della Krajina lungo la Kupa." },
       { name: "Okučani", coords: [17.2, 45.26], desc: "Sacca RSK in Slavonia occidentale dopo la controffensiva Orkan 91." },
     ],
-    activeSteps: [68],
+    activeSteps: [68, 69],
   },
   {
     id: "croatia_rsk_baranja_front_1991",
@@ -5152,7 +5152,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Osijek (Linea sulla Drava)", coords: [18.69, 45.55], desc: "Capoluogo slavone difeso dall'HV sul lato meridionale della Drava." },
     ],
-    activeSteps: [68],
+    activeSteps: [68, 69],
   },
   {
     id: "croatia_rsk_eastern_slavonia_front_1991",
@@ -5169,7 +5169,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Vukovar", coords: [19.0, 45.35], desc: "Caduta il 18 novembre 1991 dopo 87 giorni d'assedio." },
     ],
-    activeSteps: [68],
+    activeSteps: [68, 69],
   },
   {
     id: "transnistria_dniester_line_1991",
@@ -5183,7 +5183,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Dubăsari", coords: [29.16, 47.27], desc: "Teatro dei primi scontri armati del 13 dicembre 1991." },
     ],
-    activeSteps: [68],
+    activeSteps: [68, 69],
   },
   {
     id: "nagorno_karabakh_frontline_1991",
@@ -5211,7 +5211,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Burco / Hargeisa", coords: [45.53, 9.52], desc: "Sede della proclamazione d'indipendenza del 18 maggio 1991." },
     ],
-    activeSteps: [68],
+    activeSteps: [68, 69],
   },
   {
     id: "sierra_leone_ruf_eastern_front_1991",
@@ -5225,7 +5225,110 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Kailahun", coords: [-10.57, 8.28], desc: "Prima area colpita dall'offensiva RUF del 23 marzo 1991." },
     ],
-    activeSteps: [68],
+    activeSteps: [68, 69],
+  },
+  // === STEP 69 (31 DICEMBRE 1992) ===
+  {
+    id: "bosnia_war_frontline_1992",
+    name: "Fronte Guerra di Bosnia (VRS / ARBiH / HVO · Dic 1992)",
+    nation: "Bosnia ed Erzegovina / SRPSKA / Herceg-Bosna",
+    builder: "Fronte Sarajevo–Brčko–Jajce–Mostar–Drina (1992)",
+    description: "Linea del fronte al 31 dicembre 1992: la VRS (SRPSKA) controlla ~65–70% della Bosnia (Banja Luka, corridoio della Posavina/Brčko, Jajce, Drina, Pale); Sarajevo assediata, Tuzla/Zenica/Bihać e sacche orientali difese dall'ARBiH; Erzegovina occidentale dall'HVO.",
+    type: "heavy",
+    color: "#9333ea",
+    coordinates: [
+      [16.38, 44.62], [17.27, 44.34], [17.92, 44.62], [18.52, 44.82],
+      [18.81, 44.87], [19.10, 44.45], [18.57, 43.82], [18.41, 43.85],
+      [18.08, 43.34], [17.80, 43.34], [17.68, 43.11],
+    ],
+    keyForts: [
+      { name: "Sarajevo (Assediata)", coords: [18.41, 43.85], desc: "Capitale bosniaca difesa dall'ARBiH sotto assedio VRS." },
+      { name: "Brčko (Corridoio Posavina)", coords: [18.81, 44.87], desc: "Snodo vitale aperto dalla VRS con l'Operazione Koridor 92." },
+    ],
+    activeSteps: [69],
+  },
+  {
+    id: "nagorno_karabakh_lachin_front_1992",
+    name: "Corridoio di Lachin & Fronte Nagorno-Karabakh (Dic 1992)",
+    nation: "NKR / Armenia / Azerbaigian",
+    builder: "Forze Armene / NKR vs. Azerbaigian (Mag–Dic 1992)",
+    description: "Dopo la presa di Shusha (8–9 mag) e l'apertura del Corridoio di Lachin (18 mag), la NKR si collega all'Armenia. Kelbajar, Aghdam, Fizuli e nord Mardakert restano sotto controllo AZE al 31 dic 1992.",
+    type: "heavy",
+    color: "#d97706",
+    coordinates: [
+      [46.20, 39.68], [46.55, 39.64], [46.75, 39.76], [46.79, 39.91],
+      [46.92, 39.90], [47.11, 39.79], [47.03, 39.52], [46.72, 39.52],
+    ],
+    keyForts: [
+      { name: "Corridoio di Lachin", coords: [46.55, 39.64], desc: "Collegamento terrestre aperto il 18 maggio 1992 tra Armenia e Stepanakert." },
+      { name: "Shusha", coords: [46.75, 39.76], desc: "Roccaforte montana conquistata dalle forze armene l'8–9 maggio 1992." },
+    ],
+    activeSteps: [69],
+  },
+  {
+    id: "abkhazia_gumista_front_1992",
+    name: "Linea del Fiume Gumista (Abcasia — Sukhumi Ancora GEO · Dic 1992)",
+    nation: "Abcasia (ABK) / Georgia (GEO)",
+    builder: "Fronte ABK vs. Forze Georgiane (Ott–Dic 1992)",
+    description: "Dopo la caduta di Gagra (2–6 ott 1992), il fronte si blocca sul fiume Gumista immediatamente a nord-ovest di Sukhumi (che resta saldamente georgiana fino al 27 set 1993).",
+    type: "field",
+    color: "#059669",
+    coordinates: [
+      [40.96, 42.99], [40.98, 43.12], [41.02, 43.28], [41.07, 43.46],
+    ],
+    keyForts: [
+      { name: "Sukhumi (Ancora GEO)", coords: [41.02, 43.00], desc: "Difesa dalle truppe georgiane a est del fiume Gumista al 31 dic 1992." },
+    ],
+    activeSteps: [69],
+  },
+  {
+    id: "iraq_southern_watch_32n_1992",
+    name: "No-Fly Zone Meridionale Iraq 32°N (Op. Southern Watch · 27 Ago 1992)",
+    nation: "Coalizione USA/UK/FRA vs. Iraq",
+    builder: "USCENTCOM — Risoluzione ONU 688 / Southern Watch",
+    description: "Zona di interdizione aerea a sud del 32° parallelo istituita il 27 agosto 1992 a protezione della popolazione sciita nelle paludi del basso Iraq.",
+    type: "field",
+    color: "#0284c7",
+    coordinates: [
+      [43.6, 32.0], [45.0, 32.0], [46.5, 32.0], [47.7, 32.0],
+    ],
+    keyForts: [
+      { name: "Bassora / Paludi Meridionali", coords: [47.78, 30.50], desc: "Cuore del settore meridionale sotto monitoraggio aereo della Coalizione." },
+    ],
+    activeSteps: [69],
+  },
+  {
+    id: "somalia_unitaf_corridors_1992",
+    name: "Corridoi Umanitari UNITAF / Restore Hope (Somalia · Dic 1992)",
+    nation: "UNITAF / ONU (Ris. 794)",
+    builder: "Forza Multinazionale UNITAF (9 Dic 1992)",
+    description: "Corridoi umanitari aperti dai Marines USA e dai contingenti internazionali dopo lo sbarco del 9 dicembre 1992 da Mogadiscio verso Baidoa, Bardera e Kismayo.",
+    type: "field",
+    color: "#2563eb",
+    coordinates: [
+      [45.34, 2.04], [43.64, 3.11], [42.28, 2.34], [42.55, -0.36],
+    ],
+    keyForts: [
+      { name: "Mogadiscio (Sbarco 9 Dic)", coords: [45.34, 2.04], desc: "Porto e aeroporto messi in sicurezza per gli aiuti alimentari ONU." },
+      { name: "Baidoa", coords: [43.64, 3.11], desc: "Snodo interno della lotta alla carestia nel sud della Somalia." },
+    ],
+    activeSteps: [69],
+  },
+  {
+    id: "tajikistan_rasht_gbao_front_1992",
+    name: "Fronte Guerra Civile Tagikistan (Rasht / Garm & Pamir · Dic 1992)",
+    nation: "Tagikistan / Opposizione UTO",
+    builder: "Fronte Popolare (Rahmonov) vs. Opposizione (Dic 1992)",
+    description: "Dopo la riconquista governativa di Dušanbe (10 dic 1992), le forze dell'opposizione islamico-democratica si attestano nella valle di Rasht/Garm e nel GBAO (Pamir).",
+    type: "field",
+    color: "#dc2626",
+    coordinates: [
+      [69.7, 38.7], [70.3, 39.0], [71.1, 39.1], [71.5, 38.4], [71.55, 37.49],
+    ],
+    keyForts: [
+      { name: "Garm / Valle di Rasht", coords: [70.37, 39.00], desc: "Bastione montano dell'opposizione dopo il ritiro da Dušanbe." },
+    ],
+    activeSteps: [69],
   },
 ];
 
@@ -6869,7 +6972,13 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
       break;
 
     case 'cavite_manila':
-      if (step >= 48) {
+      if (step >= 69) {
+        nation = 'Filippine (Piena Sovranità · Subic Bay Evacuata 24 Nov 1992)';
+        historicalName = 'Baia di Manila, Cavite & Ex Base Navale USA di Subic Bay (Evacuata 24 Nov 1992)';
+        strokeColor = '#3a82c4';
+        fillColor = '#152438';
+        description = 'Il 24 novembre 1992 gli Stati Uniti completano il ritiro navale da Subic Bay (dopo Clark Air Base nel 1991), chiudendo quasi un secolo di basi militari permanenti USA nelle Filippine.';
+      } else if (step >= 48) {
         nation = 'Filippine / Stati Uniti (Cessione Sangley Point 1 Set 1971 · Subic Bay U.S. Navy)';
         historicalName = 'Baia di Manila, Cavite & Base di Sangley Point (Restituita alle Filippine — 1 Set 1971)';
         strokeColor = '#3a82c4';

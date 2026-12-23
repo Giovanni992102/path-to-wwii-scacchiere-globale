@@ -14712,13 +14712,401 @@ export function applyStep68Overrides(ft: any, s: number, res: ResolvedTerritory)
   return res;
 }
 
+export function applyStep69Overrides(ft: any, s: number, res: ResolvedTerritory): ResolvedTerritory {
+  if (s < 69 || !ft) return res;
+  const p = ft.properties || {};
+  const cleanId = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
+  const nid = String(p.NUTS_ID || ft.id || '').toUpperCase().trim();
+  const rawName = String(p.NAME_LATN || p.NUTS_NAME || p.NAME_ENGL || p.NAME || '').trim();
+  const cntr = String(p.CNTR_CODE || p.ISO_A2 || p.ADM0_A3 || ft.__cntr || '').toUpperCase().trim();
+
+  // Guaranteed ZERO 'SOV' or 'DFJ' polygons at Step 69
+  // 1. Ex-Yugoslavia: FRY, BIH, SRPSKA, HERCEG_BOSNA, HRV_REP, RSK, SVN_REP, MKD
+  if (cleanId === 'BA_HIST_SRPSKA') {
+    return makeResult(
+      'SRPSKA',
+      'Republika Srpska — Bosanska Krajina & Podrinje (VRS · Dic 1992 · SRPSKA_1992)',
+      '9 Gennaio / 12 Agosto – 31 Dicembre 1992 (Republika Srpska): controlla ~65–70% della Bosnia (Banja Luka, Prijedor, Doboj, Jajce caduta 29 ott, valle della Drina, Erzegovina orientale, Pale). Co-bandiera FRY.',
+      'Neutrale',
+      'Republika Srpska — Radovan Karadžić / Gen. Ratko Mladić (Pale · Dic 1992)'
+    );
+  }
+  if (cleanId === 'BA_HIST_BRCKO') {
+    return makeResult(
+      'SRPSKA',
+      'Corridoio della Posavina / Brčko — Republika Srpska (Op. Koridor 92 · Dic 1992)',
+      'Estate–Dicembre 1992 (Operazione Koridor 92): la VRS conquista e mantiene il corridoio strategico della Posavina presso Brčko collegando Banja Luka alla Serbia (RFJ).',
+      'Neutrale',
+      'Republika Srpska — Corridoio di Brčko (Dic 1992 · Non Riconosciuta)'
+    );
+  }
+  if (cleanId === 'BA_HIST_HERCEG_BOSNA') {
+    return makeResult(
+      'HERCEG_BOSNA',
+      'Herceg-Bosna — Erzegovina Occidentale (HVO · Livno, Tomislavgrad, Široki Brijeg, Mostar Ovest · Dic 1992)',
+      '1992 (Comunità Croata di Herceg-Bosna / HVO): controllo croato-bosniaco su Livno, Tomislavgrad, Široki Brijeg, Ljubuški, Čapljina e Mostar Ovest (co-bandiera HRV_REP; nessuna guerra aperta croato-bosniaca prima del 1993).',
+      'Neutrale',
+      'Herceg-Bosna (HVO) — Mate Boban (Dic 1992 · Non Riconosciuta)'
+    );
+  }
+  if (cleanId === 'YUG_HIST_BOSNIA') {
+    return makeResult(
+      'BIH',
+      'Repubblica di Bosnia ed Erzegovina (ARBiH: Sarajevo, Tuzla, Zenica, Bihać, Enclavi Orientali · Dic 1992)',
+      '3 Marzo / 6 Aprile – 31 Dicembre 1992 (Bosnia ed Erzegovina): riconosciuta da CEE (6 apr), USA (7 apr) e ONU (22 mag). L’ARBiH difende Sarajevo assediata, la Bosnia centrale (Tuzla, Zenica, Travnik, Konjic), la sacca di Bihać e le enclavi orientali di Srebrenica, Žepa e Goražde (BIH_1992).',
+      'Neutrale',
+      'Republika Bosna i Hercegovina — Pres. Alija Izetbegović (Sarajevo · Dic 1992)'
+    );
+  }
+  if (
+    res.o === 'DFJ' ||
+    cleanId.startsWith('RS') ||
+    cleanId === 'ME000' ||
+    cleanId === 'YUG_HIST_KOSOVO' ||
+    cntr === 'RS' ||
+    cntr === 'ME' ||
+    cntr === 'XK'
+  ) {
+    const isKosovo = cleanId === 'YUG_HIST_KOSOVO' || cntr === 'XK';
+    const isMontenegro = cleanId === 'ME000' || cntr === 'ME';
+    return makeResult(
+      'FRY',
+      isKosovo
+        ? 'Kosovo e Metochia — Repubblica Federale di Jugoslavia (FRY · Embargo Ris. 757 · Dic 1992)'
+        : isMontenegro
+        ? 'Montenegro (Crna Gora) — Repubblica Federale di Jugoslavia (FRY · 27 Apr 1992 · FRY_1992)'
+        : `${rawName || cleanId} — Repubblica Federale di Jugoslavia (Serbia–Montenegro · 27 Apr 1992 · FRY_1992)`,
+      '27 Aprile – 31 Dicembre 1992 (RFJ / Serbia–Montenegro): sciolta la RSFJ, Serbia e Montenegro costituiscono la RFJ (Pres. Dobrica Ćosić · Milošević in Serbia). Colpita dall’embargo ONU Ris. 757 (30 mag) ed esclusa dalla successione automatica al seggio ONU (Ris. 777). Bandiera FRY_1992 senza stella.',
+      'Neutrale',
+      'Repubblica Federale di Jugoslavia (FRY) — Pres. Dobrica Ćosić (Belgrado · Dic 1992)'
+    );
+  }
+  if (cleanId === 'HR037') {
+    return makeResult(
+      'HRV_REP',
+      'Dubrovnik & Konavle Liberate — Rep. di Croazia (Prevlaka UNMOP · Ott–Dic 1992)',
+      'Estate–Ottobre 1992: rotto l’assedio di Dubrovnik e liberate Konavle e Cavtat; la penisola di Prevlaka è posta sotto osservazione ONU (UNMOP). Croazia riconosciuta CEE (15 gen) e ONU (22 mag).',
+      'Neutrale',
+      'Republika Hrvatska — Dubrovnik / Konavle Liberate (Dic 1992 · CRO_1990)'
+    );
+  }
+  if (cleanId.startsWith('HR') && cleanId.endsWith('_RSK')) {
+    return makeResult(
+      'RSK',
+      `${rawName || cleanId} — Repubblica Serba di Krajina (Piano Vance / 4 UNPA UNPROFOR · Dic 1992)`,
+      '2 Gennaio – 31 Dicembre 1992 (RSK / UNPROFOR): l’Accordo di Sarajevo e il Piano Vance congelano il fronte in Croazia con il dispiegamento dei caschi blu UNPROFOR nelle 4 UNPA. Maslenica e diga di Peruća restano ancora in mano RSK al 31 dic 1992 (co-bandiera FRY).',
+      'Neutrale',
+      'Republika Srpska Krajina (RSK) — UNPA UNPROFOR (Dic 1992 · Non Riconosciuta)'
+    );
+  }
+  if (
+    cleanId === 'IT_FIUME' ||
+    cleanId === 'IT_ZARA' ||
+    cleanId === 'HIST_IT_ZARA_ZARA' ||
+    cntr === 'IT_FIUME' ||
+    cntr === 'IT_ZARA' ||
+    cleanId.startsWith('HR') ||
+    nid.startsWith('HR') ||
+    cntr === 'HR' ||
+    cntr === 'HRV'
+  ) {
+    return makeResult(
+      'HRV_REP',
+      `${rawName || cleanId} — Repubblica di Croazia (CEE 15 Gen · ONU 22 Mag 1992 · UNPROFOR)`,
+      '15 Gennaio / 22 Maggio – 31 Dicembre 1992 (Croazia): riconosciuta dalla CEE e ammessa all’ONU; fronte congelato con l’RSK dal Piano Vance (UNPROFOR). Bandiera CRO_1990.',
+      'Neutrale',
+      'Republika Hrvatska — Pres. Franjo Tuđman (Dic 1992 · ONU 22 Mag 1992)'
+    );
+  }
+  if (cleanId.startsWith('SI') || nid.startsWith('SI') || cntr === 'SI' || cntr === 'SVN') {
+    return makeResult(
+      'SVN_REP',
+      `${rawName || cleanId} — Repubblica di Slovenia (CEE 15 Gen · ONU 22 Mag 1992 · SVN_1991)`,
+      '15 Gennaio / 22 Maggio 1992 (Slovenia): riconoscimento internazionale CEE e ammissione all’ONU (179 membri).',
+      'Neutrale',
+      'Republika Slovenija — Pres. Milan Kučan (Dic 1992 · SVN_1991)'
+    );
+  }
+  if (cleanId.startsWith('MK') || nid.startsWith('MK') || cntr === 'MK' || cntr === 'MKD') {
+    return makeResult(
+      'MKD',
+      `${rawName || cleanId} — Repubblica di Macedonia (Sole di Verghina MKD_1992 · Non Ancora ONU)`,
+      '1992 (Macedonia): evacuazione totale della JNA completata a marzo; bandiera con Sole di Verghina MKD_1992 dall’11 ago; missione preventiva UNPROFOR autorizzata (Ris. 795, dic). Non ancora membro ONU al 31 dic 1992.',
+      'Neutrale',
+      'Repubblica di Macedonia — Pres. Kiro Gligorov (Dic 1992 · MKD_1992)'
+    );
+  }
+
+  // 2. Caucasus & Former USSR 1992
+  if (cleanId === 'SOV_ADM1_AZE_NKAO_LACHIN') {
+    return makeResult(
+      'NKR',
+      'Nagorno-Karabakh & Corridoio di Lachin — NKR (Shusha 8–9 Mag & Lachin 18 Mag 1992 · NKR_1992)',
+      'Maggio–Dicembre 1992 (Nagorno-Karabakh / Artsakh): dopo Khojaly (25–26 feb), le forze armene conquistano Shusha (8–9 mag) e aprono il Corridoio di Lachin (18 mag), adottando la bandiera NKR_1992 (2 giu). Esclusi Shahumyan/N. Mardakert (ripresi da AZE estate 1992) e Kelbajar/Aghdam/Fizuli (ancora AZE). Co-bandiera ARM.',
+      'Neutrale',
+      'Repubblica del Nagorno-Karabakh (NKR) — Stepanakert (Dic 1992 · Non Riconosciuta)'
+    );
+  }
+  if (cleanId === 'SOV_ADM1_AZE_129_CONTIGUOUS_AZERBAIJAN' || cleanId === 'SOV_ADM1_AZE_129_Contiguous_Azerbaijan'.toUpperCase()) {
+    return makeResult(
+      'AZE',
+      'Azerbaigian — Baku & Distretti Intorno al Karabakh (Kelbajar, Aghdam, Fizuli Ancora AZE · Dic 1992)',
+      '1992 (Azerbaigian · ONU 2 Mar · Pres. Elchibey): la controffensiva estiva azera riconquista Shahumyan e il nord Mardakert; Kelbajar, Aghdam, Fizuli, Jabrayil, Qubadli e Zangilan restano ancora saldamente sotto controllo AZE al 31 dic 1992.',
+      'Neutrale',
+      "Repubblica dell'Azerbaigian — Pres. Abulfaz Elchibey (Baku · Dic 1992)"
+    );
+  }
+  if (cleanId === 'SOV_ADM1_GEO_105_ABKHAZIA_NW') {
+    return makeResult(
+      'ABK',
+      'Abcasia Nord-Occidentale (Gagra, Gudauta, Pitsunda — Fronte Fiume Gumista · ABK_1992)',
+      'Agosto–Dicembre 1992 (Abcasia Separatista): guerra scoppiata il 14 ago; Gagra cade il 2–6 ott. Al 31 dic 1992 il fronte è bloccato sul fiume Gumista a nord-ovest di Sukhumi (ABK_1992).',
+      'Neutrale',
+      'Repubblica di Abcasia — Vladislav Ardzinba (Gudauta · Dic 1992 · Non Riconosciuta)'
+    );
+  }
+  if (cleanId === 'SOV_ADM1_GEO_105_ABKHAZIA') {
+    return makeResult(
+      'GEO',
+      'Sukhumi, Ochamchire & Gali — Abcasia Orientale (Ancora Controllo Georgia · Dic 1992)',
+      '31 Dicembre 1992 (Fronte del Gumista): nonostante la perdita di Gagra, le forze georgiane mantengono saldamente il controllo di Sukhumi, Ochamchire e Gali (Sukhumi cadrà solo il 27 set 1993).',
+      'Neutrale',
+      'Repubblica di Georgia — Sukhumi / Presidio Orientale (Dic 1992 · GEO_1990)'
+    );
+  }
+  if (cleanId === 'SOV_ADM1_GEO_113_SOUTH_OSSETIA') {
+    return makeResult(
+      'SOS',
+      'Ossezia del Sud — Tskhinvali & Java (Tregua di Soči 24 Giu / 14 Lug 1992 · SOS_1992)',
+      'Giugno–Luglio 1992 (Ossezia del Sud): dopo gli accordi di Soči/Dagomys (24 giu, in vigore 14 lug) una forza congiunta congela il conflitto lasciando Tskhinvali de facto fuori dal controllo di Tbilisi.',
+      'Neutrale',
+      "Repubblica dell'Ossezia del Sud — Tskhinvali (Dic 1992 · Non Riconosciuta)"
+    );
+  }
+  if (cleanId === 'SOV_ADM1_GEO_113_SHIDA_KARTLI') {
+    return makeResult(
+      'GEO',
+      'Shida Kartli Meridionale (Gori, Khashuri) — Repubblica di Georgia (ONU 31 Lug 1992)',
+      '1992 (Georgia · Pres. Eduard Ševardnadze): settore meridionale di Shida Kartli sotto piena sovranità georgiana a sud della zona cuscinetto con l’Ossezia del Sud.',
+      'Neutrale',
+      'Repubblica di Georgia — Pres. Eduard Ševardnadze (Tbilisi · Dic 1992)'
+    );
+  }
+  if (cleanId === 'SOV_ADM1_RUS_5_INGUSHETIA') {
+    return makeResult(
+      'RUS_FED',
+      'Repubblica di Inguscezia — Separata dalla Cecenia (4 Giu 1992 · Federazione Russa)',
+      '4 Giugno 1992: la Federazione Russa separa formalmente la nuova Repubblica di Inguscezia dalla Cecenia secessionista (ICH). Autunno 1992: grave conflitto etnico nel contiguo distretto di Prigorodny.',
+      'Neutrale',
+      'Federazione Russa — Repubblica di Inguscezia (4 Giu 1992 · RUS_1991)'
+    );
+  }
+  if (cleanId === 'SOV_ADM1_RUS_35_NORTH_OSSETIA_ALANIA') {
+    return makeResult(
+      'RUS_FED',
+      'Ossezia Settentrionale-Alania — Conflitto di Prigorodny (Ott–Nov 1992 · RUS_FED)',
+      'Ottobre–Novembre 1992: violento conflitto osseto-inguscio nel distretto di Prigorodny che richiede l’intervento militare federale russo.',
+      'Neutrale',
+      'Federazione Russa — Ossezia Settentrionale (Dic 1992 · RUS_1991)'
+    );
+  }
+  if (cleanId === 'SOV_MASSR_310_TRANSNISTRIA') {
+    return makeResult(
+      'PMR',
+      'Transnistria / PMR — Tiraspol & Testa di Ponte di Bender (Tregua 21 Lug 1992)',
+      '19–22 Giugno / 21 Luglio 1992: dopo la battaglia di Bender e l’intervento della 14ª Armata russa (gen. Aleksandr Lebed), il cessate il fuoco congela la PMR sulla riva sinistra del Dnestr più Bender.',
+      'Neutrale',
+      'Transnistria / PMR — Igor Smirnov (Dic 1992 · Non Riconosciuta)'
+    );
+  }
+  if (cleanId === 'SOV_ADM1_TJK_169_DUSHANBE' || cleanId === 'SOV_ADM1_TJK_168_KHATLON_REGION' || cleanId === 'SOV_ADM1_TJK_165_SUGHD_REGION') {
+    return makeResult(
+      'TJK',
+      `${rawName || cleanId} — Tagikistan (Fronte Popolare / Rahmonov · Guerra Civile 1992 · TJK_1992)`,
+      'Maggio–Dicembre 1992 (Tagikistan): ammesso all’ONU il 2 mar; a novembre Emomali Rahmonov assume la guida del Paese e il 10 dic il Fronte Popolare riconquista Dušanbe. Bandiera TJK_1992 dal 24 nov.',
+      'Neutrale',
+      'Repubblica del Tagikistan — Emomali Rahmonov (Dušanbe · Dic 1992 · TJK_1992)'
+    );
+  }
+  if (cleanId === 'SOV_ADM1_TJK_167_DISTRICTS_OF_REPUBLICAN_SUBORDINATION' || cleanId === 'SOV_ADM1_TJK_166_GORNO_BADAKHSHAN_AUTONOMOUS_REGION') {
+    return makeResult(
+      'TJK',
+      `${rawName || cleanId} — Tagikistan (Guerra Civile: Opposizione UTO / Rasht & Pamir · Dic 1992)`,
+      'Dicembre 1992 (Tagikistan): dopo la caduta di Dušanbe (10 dic), le forze dell’opposizione islamico-democratica si ritirano nella valle di Rasht/Garm e nella regione autonoma del Pamir (GBAO).',
+      'Neutrale',
+      'Repubblica del Tagikistan — Settore Opposizione in Guerra Civile (Dic 1992)'
+    );
+  }
+
+  // 3. Middle East, Africa, Asia & Americas 1992
+  if (cleanId === 'IQBA' || cleanId === 'IQDQ' || cleanId === 'IQMA' || cleanId === 'IQMU') {
+    return makeResult(
+      'IRQ',
+      `${rawName || cleanId} — Iraq Meridionale (No-Fly Zone 32°N · Op. Southern Watch 27 Ago 1992)`,
+      '27 Agosto – 31 Dicembre 1992 (Operazione Southern Watch): USA, UK e Francia istituiscono la No-Fly Zone meridionale sotto il 32° parallelo a protezione della popolazione sciita (sovranità formale irachena, bandiera IRQ_1991).',
+      'Neutrale',
+      "Repubblica d'Iraq — Zona di Interdizione Aerea Sud 32°N (Dic 1992)"
+    );
+  }
+  if (cleanId === 'IQDA' || cleanId === 'IQAR' || cleanId === 'IQSU') {
+    return makeResult(
+      'IRQ',
+      `${rawName || cleanId} — Kurdistan Iracheno (Elezioni KRG 19 Mag 1992 · NFZ 36°N)`,
+      '19 Maggio – 31 Dicembre 1992 (KRG): prime elezioni del Governo Regionale del Kurdistan nella zona protetta a nord del 36° parallelo (Operazione Provide Comfort).',
+      'Neutrale',
+      'Governo Regionale del Kurdistan (KRG) — Zona Protetta 36°N (Dic 1992)'
+    );
+  }
+  if (cleanId === 'DZ16' || cleanId === 'DZ09' || cleanId === 'DZ26' || cleanId === 'DZ15' || cleanId === 'DZ35') {
+    return makeResult(
+      'DZA',
+      `${rawName || cleanId} — Algeria (Guerra Civile & Stato d’Emergenza · Golpe 11 Gen 1992)`,
+      '11 Gennaio – 31 Dicembre 1992 (Algeria): colpo di Stato annulla le elezioni legislative, FIS bandito a marzo, Mohamed Boudiaf assassinato il 29 giu (succede Ali Kafi); insurrezione armata islamista nelle wilaya centro-settentrionali.',
+      'Neutrale',
+      'Repubblica Algerina — Alto Comitato di Stato (HCE · Ali Kafi · Dic 1992)'
+    );
+  }
+  if (cleanId === 'HIST_XX_ITALIAN_SOMALILAND') {
+    return makeResult(
+      'SOM',
+      'Somalia — Sbarco UNITAF / Operation Restore Hope (9 Dic 1992 · Ris. ONU 794)',
+      '9–31 Dicembre 1992 (Somalia): sbarco dei Marines USA e della forza multinazionale UNITAF a Mogadiscio con apertura dei corridoi umanitari verso Baidoa, Bardera e Kismayo (carestia e guerra clanica; Somaliland separato).',
+      'Neutrale',
+      'Somalia — Presidio Umanitario UNITAF / Ris. ONU 794 (Dic 1992)'
+    );
+  }
+  if (cleanId === 'AOHUA') {
+    return makeResult(
+      'AGO',
+      'Huambo (Angola) — Ancora Controllo Governativo MPLA (Ripresa Guerra Civile · Dic 1992)',
+      'Ottobre–Dicembre 1992 (Angola): dopo le elezioni di settembre e il Massacro di Halloween riprende la guerra civile, ma Huambo resta ancora sotto controllo governativo MPLA al 31 dic 1992 (cadrà all’UNITA solo nel marzo 1993).',
+      'Neutrale',
+      'Repubblica di Angola — Huambo / MPLA (Dic 1992 · Pre-Mar 1993)'
+    );
+  }
+  if (cleanId === 'AOCCU' || cleanId === 'AOMOX' || cleanId === 'AOUIG' || cleanId === 'AOZAI' || cleanId === 'AOBIE') {
+    return makeResult(
+      'AGO',
+      `${rawName || cleanId} — Angola (Ripresa Guerra Civile Post-Elezioni · Offensiva UNITA Ott–Dic 1992)`,
+      'Ottobre–Dicembre 1992: dopo il rigetto elettorale di Jonas Savimbi e il Massacro di Halloween, l’UNITA riapre la guerra civile espandendo il controllo nelle aree rurali interne.',
+      'Neutrale',
+      'Repubblica di Angola — Settore Conteso MPLA / UNITA (Dic 1992)'
+    );
+  }
+  if (cleanId === 'HIST_XX_MOZAMBIQUE_PORTUGAL') {
+    return makeResult(
+      'MOZ',
+      'Mozambico — Accordi Generali di Pace di Roma (4 Ott 1992 · ONUMOZ 16 Dic)',
+      '4 Ottobre / 16 Dicembre 1992 (Mozambico): firmati a Roma gli Accordi Generali di Pace tra governo FRELIMO (Chissano) e RENAMO che chiudono 16 anni di guerra civile; autorizzata la missione ONU ONUMOZ.',
+      'Neutrale',
+      'Repubblica del Mozambico — Pace di Roma / ONUMOZ (Dic 1992)'
+    );
+  }
+  if (cleanId === 'AF_KAB') {
+    return makeResult(
+      'AFG',
+      'Kabul — Stato Islamico dell’Afghanistan (Caduta Najibullah 16 Apr · Guerra Civile · AFG_1992)',
+      'Aprile–Dicembre 1992 (Afghanistan): Najibullah cade il 16 apr; dopo gli Accordi di Peshawar (24 apr) Burhanuddin Rabbani guida lo Stato Islamico mentre a Kabul infuria la guerra civile tra Massoud, Hekmatyar e Wahdat. Zero Talebani prima del 1994.',
+      'Neutrale',
+      "Stato Islamico dell'Afghanistan — Pres. Burhanuddin Rabbani (Kabul · Dic 1992)"
+    );
+  }
+  if (cleanId === 'AF_BAL' || cleanId === 'AF_JOW') {
+    return makeResult(
+      'AFG',
+      `${rawName || cleanId} — Nord Autonomo Afghanistan (Junbish-i Milli / Gen. Dostum · Dic 1992)`,
+      '1992 (Afghanistan Settentrionale): Mazar-i-Sharif e le province di Balkh e Jawzjan costituiscono la roccaforte autonoma del gen. Abdul Rashid Dostum (Junbish-i Milli).',
+      'Neutrale',
+      "Stato Islamico dell'Afghanistan — Nord Autonomo Dostum (Dic 1992)"
+    );
+  }
+  if (cleanId === 'KH24') {
+    return makeResult(
+      'CAM_DK',
+      'Pailin (Cambogia) — Khmer Rossi Boicottano Disarmo UNTAC (Dic 1992)',
+      '1992 (Cambogia): mentre la missione ONU UNTAC si schiera nel resto del Paese, i Khmer Rossi rifiutano il disarmo mantenendo la roccaforte di Pailin.',
+      'Neutrale',
+      'Khmer Rossi (Pailin) — Boicottaggio UNTAC (Dic 1992)'
+    );
+  }
+  if (cleanId.startsWith('KH')) {
+    return makeResult(
+      'CAM',
+      `${rawName || cleanId} — Stato di Cambogia (Missione ONU UNTAC Feb–Mar 1992 · CAM_1989)`,
+      'Febbraio–Dicembre 1992 (Cambogia): l’Autorità Transitoria ONU (UNTAC, Ris. 745) sovrintende alla transizione elettorale (bandiera CAM_1989; nessuna restaurazione monarchica prima del set 1993).',
+      'Neutrale',
+      'Stato di Cambogia — UNTAC ONU (Dic 1992 · CAM_1989)'
+    );
+  }
+  if (cleanId === 'PH03') {
+    return makeResult(
+      'PHL',
+      'Central Luzon — Evacuazione Base Navale USA di Subic Bay (24 Nov 1992 · Filippine)',
+      '24 Novembre 1992: completata l’evacuazione statunitense dalla base navale di Subic Bay (dopo Clark Air Base nel 1991), chiudendo quasi un secolo di presenza militare permanente USA nelle Filippine.',
+      'Alleati',
+      'Repubblica delle Filippine — Pres. Fidel V. Ramos (Dic 1992)'
+    );
+  }
+  if (cleanId === 'HIST_XX_EL_SALVADOR') {
+    return makeResult(
+      'SLV',
+      'El Salvador — Accordi di Pace di Chapultepec (16 Gen · Smobilitazione FMLN 15 Dic 1992)',
+      '16 Gennaio / 15 Dicembre 1992: gli Accordi di Pace di Chapultepec e la smobilitazione dell’FMLN chiudono definitivamente la guerra civile salvadoregna.',
+      'Alleati',
+      'Repubblica di El Salvador — Pace di Chapultepec (Dic 1992)'
+    );
+  }
+  if (cleanId === 'HIST_XX_HONDURAS') {
+    return makeResult(
+      'HND',
+      'Honduras — Sentenza CIG su Bolsones & Golfo di Fonseca (11 Set 1992)',
+      '11 Settembre 1992: la Corte Internazionale di Giustizia dell’Aia definisce i confini terrestri contesi (bolsones) con El Salvador e il regime del Golfo di Fonseca.',
+      'Alleati',
+      "Repubblica dell'Honduras — Pres. Rafael Callejas (Dic 1992)"
+    );
+  }
+  if (cleanId === 'SMR_HIST') {
+    return makeResult(
+      'SMR',
+      'Repubblica di San Marino (Ammessa all’ONU il 2 Marzo 1992)',
+      '2 Marzo 1992: la Repubblica di San Marino entra ufficialmente come membro a pieno titolo delle Nazioni Unite.',
+      'Neutrale',
+      'Repubblica di San Marino — Membro ONU (2 Mar 1992)'
+    );
+  }
+
+  return res;
+}
+
 export function resolveFeature(ft: any, s: number): ResolvedTerritory {
-  return applyStep68Overrides(ft, s, resolveFeatureCore(ft, s));
+  return applyStep69Overrides(ft, s, applyStep68Overrides(ft, s, resolveFeatureCore(ft, s)));
 }
 
 function resolveFeatureCore(ft: any, s: number): ResolvedTerritory {
   if (!ft) return makeResult('NEU', 'Territorio Sconosciuto');
   if (ft.__resolve) return ft.__resolve(s);
+  const preId = String(ft.id || ft.properties?.id || ft.properties?.NUTS_ID || '').toUpperCase().trim();
+  const SPLIT_1992_PARENTS_GEO: Record<string, string> = {
+    BA_HIST_HERCEG_BOSNA: 'YUG_HIST_BOSNIA',
+    SOV_ADM1_GEO_105_ABKHAZIA_NW: 'SOV_ADM1_GEO_105_Abkhazia',
+    SOV_ADM1_GEO_113_SOUTH_OSSETIA: 'SOV_ADM1_GEO_113_Shida_Kartli',
+    SOV_ADM1_AZE_NKAO_LACHIN: 'SOV_ADM1_AZE_129_Contiguous_Azerbaijan',
+  };
+  if (s < 69 && SPLIT_1992_PARENTS_GEO[preId]) {
+    const parentId = SPLIT_1992_PARENTS_GEO[preId];
+    return resolveFeatureCore(
+      {
+        ...ft,
+        id: parentId,
+        properties: {
+          ...(ft.properties || {}),
+          id: parentId,
+          NUTS_ID: parentId,
+        },
+      },
+      s
+    );
+  }
   const p = ft.properties || {};
   const rawCntr = String(
     p.CNTR_CODE ||

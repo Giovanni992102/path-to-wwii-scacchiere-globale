@@ -262,6 +262,25 @@ import {
   RSK_1991_DATA_URL,
   ICH_1991_DATA_URL,
 } from './flags/flags1991';
+import {
+  MNG_1992_DATA_URL,
+  TKM_1992_DATA_URL,
+  KGZ_1992_DATA_URL,
+  ALB_1992_DATA_URL,
+  FRY_1992_DATA_URL,
+  BIH_1992_DATA_URL,
+  KAZ_1992_DATA_URL,
+  MKD_1992_DATA_URL,
+  CPV_1992_DATA_URL,
+  TJK_1992_DATA_URL,
+  AFG_1992_DATA_URL,
+  COM_1992_DATA_URL,
+  SRPSKA_1992_DATA_URL,
+  HERCEG_BOSNA_1992_DATA_URL,
+  NKR_1992_DATA_URL,
+  ABK_1992_DATA_URL,
+  SOS_1992_DATA_URL,
+} from './flags/flags1992';
 
 const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: number }> = {
   MOZ_1975: { dataUrl: MOZ_1975_DATA_URL, width: 1023, height: 614 },
@@ -366,6 +385,23 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   SML_1991: { dataUrl: SML_1991_DATA_URL, width: 2000, height: 1000 },
   RSK_1991: { dataUrl: RSK_1991_DATA_URL, width: 1200, height: 600 },
   ICH_1991: { dataUrl: ICH_1991_DATA_URL, width: 1100, height: 700 },
+  MNG_1992: { dataUrl: MNG_1992_DATA_URL, width: 1200, height: 600 },
+  TKM_1992: { dataUrl: TKM_1992_DATA_URL, width: 1200, height: 600 },
+  KGZ_1992: { dataUrl: KGZ_1992_DATA_URL, width: 1000, height: 600 },
+  ALB_1992: { dataUrl: ALB_1992_DATA_URL, width: 980, height: 700 },
+  FRY_1992: { dataUrl: FRY_1992_DATA_URL, width: 1200, height: 600 },
+  BIH_1992: { dataUrl: BIH_1992_DATA_URL, width: 1200, height: 600 },
+  KAZ_1992: { dataUrl: KAZ_1992_DATA_URL, width: 1000, height: 500 },
+  MKD_1992: { dataUrl: MKD_1992_DATA_URL, width: 600, height: 300 },
+  CPV_1992: { dataUrl: CPV_1992_DATA_URL, width: 900, height: 600 },
+  TJK_1992: { dataUrl: TJK_1992_DATA_URL, width: 512, height: 256 },
+  AFG_1992: { dataUrl: AFG_1992_DATA_URL, width: 600, height: 300 },
+  COM_1992: { dataUrl: COM_1992_DATA_URL, width: 1000, height: 600 },
+  SRPSKA_1992: { dataUrl: SRPSKA_1992_DATA_URL, width: 1200, height: 600 },
+  HERCEG_BOSNA_1992: { dataUrl: HERCEG_BOSNA_1992_DATA_URL, width: 2000, height: 1000 },
+  NKR_1992: { dataUrl: NKR_1992_DATA_URL, width: 1200, height: 600 },
+  ABK_1992: { dataUrl: ABK_1992_DATA_URL, width: 600, height: 300 },
+  SOS_1992: { dataUrl: SOS_1992_DATA_URL, width: 1200, height: 600 },
 };
 
 import { FLAGS_1936 } from './flags/flags1936';
@@ -2006,7 +2042,12 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
     officialSvgFlag('AFG_1980', 'Repubblica Democratica dell’Afghanistan — Tricolore Regime Parcham con Stemma Socialista (21 Apr 1980 – 29 Nov 1987)'),
   AFG_1987: () =>
     officialSvgFlag('AFG_1987', 'Repubblica dell’Afghanistan — Costituzione Loya Jirga Senza Stella Rossa (30 Nov 1987 – 1992)'),
+  AFG_1992: () =>
+    officialSvgFlag('AFG_1992', "Stato Islamico dell’Afghanistan — Bandiera Verde-Bianco-Nero con Stemma d'Oro (2 Dic 1992 – 2001)"),
   AFG: (step?: number) => {
+    if (step !== undefined && step >= 69) {
+      return officialSvgFlag('AFG_1992', "Stato Islamico dell’Afghanistan — Bandiera Verde-Bianco-Nero con Stemma d'Oro (2 Dic 1992 – 2001)");
+    }
     if (step !== undefined && step >= 64) {
       return officialSvgFlag('AFG_1987', 'Repubblica dell’Afghanistan — Costituzione Loya Jirga Senza Stella Rossa (30 Nov 1987 – 1992)');
     }
@@ -2053,6 +2094,12 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   MON: (step?: number) => {
 
     const s = typeof step === 'number' ? step : 0;
+
+    if (s >= 69) {
+
+      return officialSvgFlag('MNG_1992', 'Mongolia — Bandiera con Soyombo Senza Stella Comunista (12 Febbraio 1992 – 2011)');
+
+    }
 
     if (s >= 18) {
 
@@ -2703,6 +2750,12 @@ HISTORICAL_FLAGS['TIBET'] = HISTORICAL_FLAGS['TIB'];
 HISTORICAL_FLAGS['ALB'] = (step?: number) => {
 
   const s = typeof step === 'number' ? step : 0;
+
+  if (s >= 69) {
+
+    return officialSvgFlag('ALB_1992', "Repubblica d'Albania — Aquila Bicipite Senza Stella Rossa (7 Aprile 1992 – 2002)");
+
+  }
 
   if (s >= 19) {
 
@@ -4105,16 +4158,24 @@ HISTORICAL_FLAGS['MOZAMBIQUE'] = HISTORICAL_FLAGS['MOZ'];
 
 HISTORICAL_FLAGS['CPV_1975'] = () =>
   officialSvgFlag('CPV_1975', 'Repubblica di Capo Verde — Modello PAIGC con Spighe di Mais e Conchiglia (5 Lug 1975 – 1992)');
-HISTORICAL_FLAGS['CPV'] = (step?: number) =>
-  step !== undefined && step < 52 ? HISTORICAL_FLAGS['POR'](step) : HISTORICAL_FLAGS['CPV_1975']();
+HISTORICAL_FLAGS['CPV_1992'] = () =>
+  officialSvgFlag('CPV_1992', 'Repubblica di Capo Verde — Bandiera Blu con Strisce Bianco-Rosso-Bianco e 10 Stelle (22 Settembre 1992+)');
+HISTORICAL_FLAGS['CPV'] = (step?: number) => {
+  if (step !== undefined && step < 52) return HISTORICAL_FLAGS['POR'](step);
+  if (step !== undefined && step >= 69) return HISTORICAL_FLAGS['CPV_1992']();
+  return HISTORICAL_FLAGS['CPV_1975']();
+};
 HISTORICAL_FLAGS['CAPE_VERDE'] = HISTORICAL_FLAGS['CPV'];
 
 HISTORICAL_FLAGS['COM_1975'] = () =>
   officialSvgFlag('COM_1975', 'Stato Comoriano — Bandiera Regime Ali Soilih (12 Nov 1975 – 1978)');
 HISTORICAL_FLAGS['COM_1978'] = () =>
   officialSvgFlag('COM_1978', 'Repubblica Federale Islamica delle Comore — Bandiera Verde con Mezzaluna e 4 Stelle (1° Ott 1978 – 1992)');
+HISTORICAL_FLAGS['COM_1992'] = () =>
+  officialSvgFlag('COM_1992', 'Repubblica Federale Islamica delle Comore — Variante 1992–1996 (7 Giugno 1992 – 1996)');
 HISTORICAL_FLAGS['COM'] = (step?: number) => {
   if (step !== undefined && step < 52) return HISTORICAL_FLAGS['FRA'](step);
+  if (step !== undefined && step >= 69) return HISTORICAL_FLAGS['COM_1992']();
   if (step !== undefined && step >= 55) return HISTORICAL_FLAGS['COM_1978']();
   return HISTORICAL_FLAGS['COM_1975']();
 };
@@ -4261,25 +4322,73 @@ HISTORICAL_FLAGS['AZE_1991'] = () =>
   officialSvgFlag('AZE_1991', "Repubblica dell'Azerbaigian — Tricolore Azzurro-Rosso-Verde con Mezzaluna e Stella (5 Febbraio 1991+)");
 HISTORICAL_FLAGS['AZE'] = HISTORICAL_FLAGS['AZE_1991'];
 
-HISTORICAL_FLAGS['KAZ'] = () => HISTORICAL_FLAGS['KAZ_SSR_1953']();
+HISTORICAL_FLAGS['KAZ_1992'] = () =>
+  officialSvgFlag('KAZ_1992', 'Repubblica del Kazakistan — Bandiera Celeste con Aquila, Sole a 32 Raggi e Ornamento (4 Giugno 1992+)');
+HISTORICAL_FLAGS['KAZ'] = (step?: number) =>
+  step !== undefined && step >= 69 ? HISTORICAL_FLAGS['KAZ_1992']() : HISTORICAL_FLAGS['KAZ_SSR_1953']();
 
 HISTORICAL_FLAGS['UZB_1991'] = () =>
   officialSvgFlag('UZB_1991', "Repubblica dell'Uzbekistan — Bandiera Azzurro-Bianco-Verde con Mezzaluna e 12 Stelle (18 Novembre 1991+)");
 HISTORICAL_FLAGS['UZB'] = HISTORICAL_FLAGS['UZB_1991'];
 
-HISTORICAL_FLAGS['TKM'] = () => HISTORICAL_FLAGS['TKM_SSR_1974']();
-HISTORICAL_FLAGS['KGZ'] = () => HISTORICAL_FLAGS['KGZ_SSR_1952']();
+HISTORICAL_FLAGS['TKM_1992'] = () =>
+  officialSvgFlag('TKM_1992', "Turkmenistan — Bandiera 1992–1997 Senza Rami d'Ulivo (19 Febbraio 1992 – 1997)");
+HISTORICAL_FLAGS['TKM'] = (step?: number) =>
+  step !== undefined && step >= 69 ? HISTORICAL_FLAGS['TKM_1992']() : HISTORICAL_FLAGS['TKM_SSR_1974']();
+HISTORICAL_FLAGS['KGZ_1992'] = () =>
+  officialSvgFlag('KGZ_1992', 'Repubblica del Kirghizistan — Bandiera Rossa con Sole a 40 Raggi e Tunduk (3 Marzo 1992 – 2023)');
+HISTORICAL_FLAGS['KGZ'] = (step?: number) =>
+  step !== undefined && step >= 69 ? HISTORICAL_FLAGS['KGZ_1992']() : HISTORICAL_FLAGS['KGZ_SSR_1952']();
 
 HISTORICAL_FLAGS['TJK_1991'] = () =>
   officialSvgFlag('TJK_1991', 'Repubblica del Tagikistan — Bandiera di Transizione Senza Falce e Martello (9 Settembre 1991 – Nov 1992)');
-HISTORICAL_FLAGS['TJK'] = HISTORICAL_FLAGS['TJK_1991'];
+HISTORICAL_FLAGS['TJK_1992'] = () =>
+  officialSvgFlag('TJK_1992', 'Repubblica del Tagikistan — Tricolore Rosso-Bianco-Verde con Corona e 7 Stelle (24 Novembre 1992+)');
+HISTORICAL_FLAGS['TJK'] = (step?: number) =>
+  step !== undefined && step >= 69 ? HISTORICAL_FLAGS['TJK_1992']() : HISTORICAL_FLAGS['TJK_1991']();
 
 HISTORICAL_FLAGS['SVN_1991'] = () =>
   officialSvgFlag('SVN_1991', 'Repubblica di Slovenia — Tricolore con Stemma del Triglav (24/25 Giugno 1991+)');
 HISTORICAL_FLAGS['SVN_REP'] = HISTORICAL_FLAGS['SVN_1991'];
 
 HISTORICAL_FLAGS['HRV_REP'] = () => HISTORICAL_FLAGS['CRO_1990']();
-HISTORICAL_FLAGS['MKD'] = () => HISTORICAL_FLAGS['YUG_MKD_1946']();
+HISTORICAL_FLAGS['MKD_1992'] = () =>
+  officialSvgFlag('MKD_1992', 'Repubblica di Macedonia — Sole di Verghina a 16 Raggi (11 Agosto 1992 – 1995)');
+HISTORICAL_FLAGS['MKD'] = (step?: number) =>
+  step !== undefined && step >= 69 ? HISTORICAL_FLAGS['MKD_1992']() : HISTORICAL_FLAGS['YUG_MKD_1946']();
+
+HISTORICAL_FLAGS['MNG_1992'] = () =>
+  officialSvgFlag('MNG_1992', 'Mongolia — Bandiera con Soyombo Senza Stella Comunista (12 Febbraio 1992 – 2011)');
+HISTORICAL_FLAGS['ALB_1992'] = () =>
+  officialSvgFlag('ALB_1992', "Repubblica d'Albania — Aquila Bicipite Senza Stella Rossa (7 Aprile 1992 – 2002)");
+
+HISTORICAL_FLAGS['FRY_1992'] = () =>
+  officialSvgFlag('FRY_1992', 'Repubblica Federale di Jugoslavia (Serbia e Montenegro) — Tricolore Blu-Bianco-Rosso 1:2 Senza Stella (27 Aprile 1992+)');
+HISTORICAL_FLAGS['FRY'] = HISTORICAL_FLAGS['FRY_1992'];
+
+HISTORICAL_FLAGS['BIH_1992'] = () =>
+  officialSvgFlag('BIH_1992', 'Repubblica di Bosnia ed Erzegovina — Bandiera Bianca con Scudo dei 6 Gigli d’Oro (4 Maggio 1992 – 1998)');
+HISTORICAL_FLAGS['BIH'] = HISTORICAL_FLAGS['BIH_1992'];
+
+HISTORICAL_FLAGS['SRPSKA_1992'] = () =>
+  officialSvgFlag('SRPSKA_1992', 'Republika Srpska — Tricolore Serbo Rosso-Blu-Bianco 1:2 (12 Maggio 1992+)');
+HISTORICAL_FLAGS['SRPSKA'] = HISTORICAL_FLAGS['SRPSKA_1992'];
+
+HISTORICAL_FLAGS['HERCEG_BOSNA_1992'] = () =>
+  officialSvgFlag('HERCEG_BOSNA_1992', 'Comunità Croata di Herceg-Bosna (HVO) — Bandiera Croata con Šahovnica Modificata (1992)');
+HISTORICAL_FLAGS['HERCEG_BOSNA'] = HISTORICAL_FLAGS['HERCEG_BOSNA_1992'];
+
+HISTORICAL_FLAGS['NKR_1992'] = () =>
+  officialSvgFlag('NKR_1992', 'Repubblica del Nagorno-Karabakh (Artsakh) — Tricolore Armeno con Scaglione Bianco (2 Giugno 1992+)');
+HISTORICAL_FLAGS['NKR'] = HISTORICAL_FLAGS['NKR_1992'];
+
+HISTORICAL_FLAGS['ABK_1992'] = () =>
+  officialSvgFlag('ABK_1992', 'Repubblica di Abcasia — 7 Strisce Verde-Bianco & Cantone Rosso (23 Luglio 1992+)');
+HISTORICAL_FLAGS['ABK'] = HISTORICAL_FLAGS['ABK_1992'];
+
+HISTORICAL_FLAGS['SOS_1992'] = () =>
+  officialSvgFlag('SOS_1992', 'Repubblica dell’Ossezia del Sud — Tricolore Bianco-Rosso-Giallo (1990/1992+)');
+HISTORICAL_FLAGS['SOS'] = HISTORICAL_FLAGS['SOS_1992'];
 
 HISTORICAL_FLAGS['RSK_1991'] = () =>
   officialSvgFlag('RSK_1991', 'Repubblica Serba di Krajina (RSK) — Bandiera Statale 1991 (19 Dicembre 1991)');
@@ -6051,11 +6160,59 @@ export function getSecondaryCoFlag(
     };
   }
 
-  if (step >= 68 && code === 'RSK') {
+  if (step >= 69 && code === 'RSK') {
+    return {
+      code: 'FRY',
+      title: 'Sostegno RFJ (Serbia–Montenegro) & Zone Protette UNPROFOR (Piano Vance · 4 UNPA · Dic 1992)',
+      openTarget: 'FRY',
+    };
+  }
+
+  if (step === 68 && code === 'RSK') {
     return {
       code: 'DFJ',
       title: 'Sostegno Militare JNA / RSFJ — Repubblica Serba di Krajina (19 Dicembre 1991 · Non Riconosciuta)',
       openTarget: 'DFJ',
+    };
+  }
+
+  if (step >= 69 && code === 'SRPSKA') {
+    return {
+      code: 'FRY',
+      title: 'Sostegno RFJ (Belgrado) — Republika Srpska (Non Riconosciuta · VRS Gen. Mladić · Dic 1992)',
+      openTarget: 'FRY',
+    };
+  }
+
+  if (step >= 69 && code === 'HERCEG_BOSNA') {
+    return {
+      code: 'HRV_REP',
+      title: 'Sostegno Croazia (Zagabria) — Comunità Croata di Herceg-Bosna (HVO · Dic 1992)',
+      openTarget: 'HRV_REP',
+    };
+  }
+
+  if (step >= 69 && code === 'NKR') {
+    return {
+      code: 'ARM',
+      title: 'Sostegno Repubblica di Armenia — Corridoio di Lachin & Nagorno-Karabakh (Dic 1992)',
+      openTarget: 'ARM',
+    };
+  }
+
+  if (step >= 69 && code === 'SOM') {
+    return {
+      code: 'UN_1947',
+      title: 'UNITAF / Operation Restore Hope (Ris. ONU 794 · Sbarco 9 Dic 1992 — Mogadiscio, Baidoa, Kismayo)',
+      openTarget: 'UN_1947',
+    };
+  }
+
+  if (step >= 69 && code === 'CAM') {
+    return {
+      code: 'UN_1947',
+      title: 'Missione Transitoria ONU UNTAC (Ris. 745 · Feb–Mar 1992 · Pre-Restaurazione Monarchica 1993)',
+      openTarget: 'UN_1947',
     };
   }
 

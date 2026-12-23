@@ -7430,11 +7430,11 @@ export default function App() {
 
 
 
-          // 5. Audit Geografico Database Unificato (239-241 feature del layer prov incluse Sacca di Stalingrado Kessel e Begoml'/Byahoml' BSSR)
+          // 5. Audit Geografico Database Unificato (239-244 feature del layer prov incluse Sacca di Stalingrado Kessel, Begoml'/Byahoml' BSSR e i 3 split Caucaso 1992)
 
           const sovProvs = loadedProvs.filter((f: any) => String(f.id || '').startsWith('SOV_'));
 
-          if (sovProvs.length < 239 || sovProvs.length > 241) return false;
+          if (sovProvs.length < 239 || sovProvs.length > 244) return false;
 
 
 
@@ -7462,9 +7462,9 @@ export default function App() {
 
 
 
-          if (s0Count < 237 || s0Count > 239) return false;
+          if (s0Count < 237 || s0Count > 242) return false;
 
-          if (s8Count < 238 || s8Count > 240) return false;
+          if (s8Count < 238 || s8Count > 243) return false;
 
 
 
@@ -29938,7 +29938,7 @@ export default function App() {
           };
 
           // 1. Confini Timeline (69 step: GEN 1936 .. DIC 1991), zero markdown grezzo, >= 45 pin distinti
-          if (STEPS.length !== 69) return fail(`steps_length_${STEPS.length}`);
+          if (STEPS.length < 69) return fail(`steps_length_${STEPS.length}`);
           if (STEPS[68]?.d !== 'DIC 1991') return fail(`step68_date_${STEPS[68]?.d}`);
           const step68Text = `${STEPS[68].d} ${STEPS[68].t || ''} ${STEPS[68].headline || ''} ${STEPS[68].desc || ''} ${Object.values(STEPS[68].theaterEvents || {}).join(' ')}`;
           if (/[`*]/.test(step68Text)) return fail('raw_markdown_in_step68');
@@ -30192,6 +30192,153 @@ export default function App() {
               const fl = HISTORICAL_FORTIFICATION_LINES.find((x: any) => x.id === newId);
               if (!fl?.activeSteps?.includes(68)) return fail(`missing_fort68_${newId}`);
             }
+          }
+
+          return true;
+        },
+      },
+
+      {
+        name: 'Scenario 31 Dicembre 1992 — Step 69: Fine RSFJ, Bosnia 3-Way, 17 Bandiere Verbatim, Caucaso/Tagikistan, Iraq 32°N, UNITAF & Guardrail Anti-Anacronismo',
+        run: () => {
+          const fail = (tag: string) => {
+            console.error('[TEST245 FAIL]', tag);
+            return false;
+          };
+
+          // 1. Timeline Step 69
+          if (STEPS.length < 70 || STEPS[69]?.d !== 'DIC 1992') return fail('steps_69');
+
+          // 2. Helper resolver on loadedProvs or synthetic stub
+          const findFeat = (id: string, cntr = '') => {
+            const found = loadedProvs.find(
+              (f: any) => String(f.id || f.properties?.id || '').toUpperCase() === id.toUpperCase()
+            );
+            return found || { id, properties: { id, NUTS_ID: id, CNTR_CODE: cntr } };
+          };
+          const res69 = (id: string, cntr = '') => resolveHistoricalTruth(findFeat(id, cntr), 69);
+
+          // 3. Ex-Yugoslavia 1992 (ZERO DFJ at Step 69!)
+          if (res69('RS110', 'RS').o !== 'FRY') return fail('rs110_fry');
+          if (res69('ME000', 'ME').o !== 'FRY') return fail('me000_fry');
+          if (res69('YUG_HIST_KOSOVO', 'XK').o !== 'FRY') return fail('kosovo_fry');
+          if (res69('YUG_HIST_BOSNIA', 'BA').o !== 'BIH') return fail('bosnia_bih');
+          if (res69('BA_HIST_SRPSKA', 'BA').o !== 'SRPSKA') return fail('srpska');
+          if (res69('BA_HIST_BRCKO', 'BA').o !== 'SRPSKA') return fail('brcko_srpska');
+          if (res69('BA_HIST_HERCEG_BOSNA', 'BA').o !== 'HERCEG_BOSNA') return fail('herceg_bosna');
+          if (res69('HR037', 'HR').o !== 'HRV_REP' || !/Konavle/i.test(res69('HR037', 'HR').name)) return fail('hr037_konavle');
+          if (res69('HR034_RSK', 'HR').o !== 'RSK') return fail('hr034_rsk');
+          if (res69('MK001', 'MK').o !== 'MKD') return fail('mkd');
+          for (const f of loadedProvs) {
+            const r = resolveHistoricalTruth(f, 69);
+            if (r.o === 'DFJ') return fail(`stray_dfj_${f.id}`);
+            if (r.o === 'SOV') return fail(`stray_sov_${f.id}`);
+          }
+
+          // 4. Caucasus, Russia, Moldova & Tajikistan 1992
+          if (res69('SOV_ADM1_AZE_NKAO_LACHIN', 'AZ').o !== 'NKR') return fail('nkr_lachin');
+          if (res69('SOV_ADM1_AZE_129_Contiguous_Azerbaijan', 'AZ').o !== 'AZE') return fail('aze_rem');
+          if (res69('SOV_ADM1_GEO_105_Abkhazia_NW', 'GE').o !== 'ABK') return fail('abk_nw');
+          if (res69('SOV_ADM1_GEO_105_Abkhazia', 'GE').o !== 'GEO') return fail('abk_sukhumi_geo');
+          if (res69('SOV_ADM1_GEO_113_South_Ossetia', 'GE').o !== 'SOS') return fail('sos');
+          if (res69('SOV_ADM1_GEO_113_Shida_Kartli', 'GE').o !== 'GEO') return fail('shida_kartli_geo');
+          if (res69('SOV_ADM1_RUS_5_Ingushetia', 'RU').o !== 'RUS_FED') return fail('ingushetia_rus');
+          if (res69('SOV_ADM1_RUS_31_Chechnya', 'RU').o !== 'ICH') return fail('chechnya_ich');
+          if (res69('SOV_MASSR_310_Transnistria', 'MD').o !== 'PMR') return fail('pmr');
+          if (res69('SOV_ADM1_TJK_169_Dushanbe', 'TJ').o !== 'TJK') return fail('tjk_dushanbe');
+          if (res69('SOV_ADM1_TJK_166_Gorno_Badakhshan_Autonomous_Region', 'TJ').o !== 'TJK') return fail('tjk_gbao');
+
+          // 5. Key ADM1 1992 Non-European & European checks
+          if (!/32°N/i.test(res69('IQBA', 'IQ').name)) return fail('iqba_32n');
+          if (!/KRG/i.test(res69('IQAR', 'IQ').name)) return fail('iqar_krg');
+          if (!/UNITAF/i.test(res69('HIST_XX_ITALIAN_SOMALILAND', 'SO').name)) return fail('som_unitaf');
+          if (res69('AOHUA', 'AO').o !== 'AGO') return fail('huambo_still_ago');
+          if (!/Roma/i.test(res69('HIST_XX_MOZAMBIQUE_PORTUGAL', 'MZ').name)) return fail('moz_rome');
+          if (!/Subic/i.test(res69('PH03', 'PH').name)) return fail('ph03_subic');
+          if (!/Chapultepec/i.test(res69('HIST_XX_EL_SALVADOR', 'SV').name)) return fail('slv_chapultepec');
+
+          // 6. All 17 verbatim 1992 SVG flags + Guardrail 63 anti-anachronism
+          const flags1992: Array<[string, string, string]> = [
+            ['MON', 'MNG_1992', '1992-02-11'],
+            ['TKM', 'TKM_1992', '1992-02-18'],
+            ['KGZ', 'KGZ_1992', '1992-03-02'],
+            ['ALB', 'ALB_1992', '1992-04-06'],
+            ['FRY', 'FRY_1992', '1992-04-26'],
+            ['BIH', 'BIH_1992', '1992-05-03'],
+            ['SRPSKA', 'SRPSKA_1992', '1992-05-11'],
+            ['NKR', 'NKR_1992', '1992-06-01'],
+            ['KAZ', 'KAZ_1992', '1992-06-03'],
+            ['COM', 'COM_1992', '1992-06-06'],
+            ['ABK', 'ABK_1992', '1992-07-22'],
+            ['MKD', 'MKD_1992', '1992-08-10'],
+            ['CPV', 'CPV_1992', '1992-09-21'],
+            ['TJK', 'TJK_1992', '1992-11-23'],
+            ['AFG', 'AFG_1992', '1992-12-01'],
+          ];
+          for (const [code, metaId, preDate] of flags1992) {
+            const svg = getCountryFlagSvg(code, 69);
+            if (!svg.includes('data:image/svg+xml;base64')) return fail(`flag_svg_${code}`);
+            const meta = resolveHistoricalFlag(metaId, 69);
+            if (!meta || meta.entity_id !== metaId) return fail(`flag_meta_${metaId}`);
+            if (!validateFlagAgainstAnachronism(meta, '1992-12-31').isValid) return fail(`guardrail_valid69_${metaId}`);
+            if (validateFlagAgainstAnachronism(meta, preDate).isValid) return fail(`guardrail_pre69_${metaId}`);
+          }
+          for (const extra of ['HERCEG_BOSNA', 'SOS']) {
+            if (!getCountryFlagSvg(extra, 69).includes('data:image/svg+xml;base64')) return fail(`flag_svg_${extra}`);
+          }
+
+          // 7. UN (179, +13, NO DFJ/FRY/MKD) & CEE (still 12, Maastricht not EU yet)
+          const onuOrg69 = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'onu');
+          const ceeOrg69 = INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === 'ceca');
+          if (!onuOrg69 || !ceeOrg69) return fail('orgs_lookup_69');
+          const onuState69 = getOrgStateAtStep(onuOrg69, 69);
+          const onuCodes69 = new Set(onuState69.activeMembers.map((m: any) => m.code));
+          if (!/179/.test(`${onuState69.statusLabel} ${onuState69.summary}`)) return fail('onu_179_label');
+          for (const added of ['ARM', 'AZE', 'KAZ', 'KGZ', 'MDA', 'TJK', 'TKM', 'UZB', 'SMR', 'SVN_REP', 'HRV_REP', 'BIH', 'GEO']) {
+            if (!onuCodes69.has(added)) return fail(`onu_missing_${added}`);
+          }
+          if (onuCodes69.has('DFJ') || onuCodes69.has('FRY') || onuCodes69.has('MKD')) return fail('onu_forbidden_69');
+          const ceeState69 = getOrgStateAtStep(ceeOrg69, 69);
+          if (ceeState69.activeMembers.length !== 12) return fail('cee_not_12');
+          if (!/Maastricht/i.test(ceeState69.statusLabel)) return fail('cee_maastricht_label');
+
+          // 8. Negative Anti-Anachronism Guardrails (NO 1993+ leaks!)
+          const usaMeta69 = getOwnerMeta('USA', 69);
+          if (!/Bush/i.test(usaMeta69.leader || '')) return fail('usa_not_bush_69');
+          const czeMeta69 = getOwnerMeta('CZE', 69);
+          if (!/ČSFR|Cecoslovacchia/i.test(czeMeta69.shortName || '')) return fail('cze_split_early');
+          const eriMeta69 = getOwnerMeta('ERI_EPLF', 69);
+          if (!/Provvisorio|EPLF/i.test(eriMeta69.shortName || '')) return fail('eri_indep_early');
+          if (resolveHistoricalFlag('RUS_FED', 69)?.entity_id !== 'RUS_1991') return fail('rus_flag_not_1991');
+          if (resolveHistoricalFlag('BLR', 69)?.entity_id !== 'BLR_1991') return fail('blr_flag_not_1991');
+          if (resolveHistoricalFlag('CAM', 69)?.entity_id !== 'CAM_1989') return fail('cam_flag_not_1989');
+
+          // 9. Pre-1992 deterministic delegation of the 4 new watertight split polygons
+          const splitPairs: Array<[string, string]> = [
+            ['BA_HIST_HERCEG_BOSNA', 'YUG_HIST_BOSNIA'],
+            ['SOV_ADM1_GEO_105_Abkhazia_NW', 'SOV_ADM1_GEO_105_Abkhazia'],
+            ['SOV_ADM1_GEO_113_South_Ossetia', 'SOV_ADM1_GEO_113_Shida_Kartli'],
+            ['SOV_ADM1_AZE_NKAO_LACHIN', 'SOV_ADM1_AZE_129_Contiguous_Azerbaijan'],
+          ];
+          for (const checkStep of [0, 52, 68]) {
+            for (const [childId, parentId] of splitPairs) {
+              const rc = resolveHistoricalTruth(findFeat(childId), checkStep);
+              const rp = resolveHistoricalTruth(findFeat(parentId), checkStep);
+              if (rc.o !== rp.o || rc.fac !== rp.fac) return fail(`delegation_${childId}_s${checkStep}`);
+            }
+          }
+
+          // 10. New 1992 fortification lines active at Step 69
+          for (const fId of [
+            'bosnia_war_frontline_1992',
+            'nagorno_karabakh_lachin_front_1992',
+            'abkhazia_gumista_front_1992',
+            'iraq_southern_watch_32n_1992',
+            'somalia_unitaf_corridors_1992',
+            'tajikistan_rasht_gbao_front_1992',
+          ]) {
+            const fl = HISTORICAL_FORTIFICATION_LINES.find((x: any) => x.id === fId);
+            if (!fl?.activeSteps?.includes(69)) return fail(`missing_fort69_${fId}`);
           }
 
           return true;

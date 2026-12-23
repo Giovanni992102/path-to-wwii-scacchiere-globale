@@ -1028,6 +1028,25 @@ export const CANONICAL_COUNTRY_CODES: Record<string, string> = {
   'ANTIGUA AND BARBUDA': 'ATG',
   'ANTIGUA E BARBUDA': 'ATG',
   '028': 'ATG',
+
+  // 1992 Ex-Jugoslavia & Caucaso
+  FRY: 'FRY',
+  RFJ: 'FRY',
+  'FEDERAL REPUBLIC OF YUGOSLAVIA': 'FRY',
+  BIH: 'BIH',
+  BA: 'BIH',
+  'BOSNIA AND HERZEGOVINA': 'BIH',
+  SRPSKA: 'SRPSKA',
+  'REPUBLIKA SRPSKA': 'SRPSKA',
+  HERCEG_BOSNA: 'HERCEG_BOSNA',
+  'HERCEG-BOSNA': 'HERCEG_BOSNA',
+  NKR: 'NKR',
+  ARTSAKH: 'NKR',
+  'NAGORNO-KARABAKH': 'NKR',
+  ABK: 'ABK',
+  ABKHAZIA: 'ABK',
+  SOS: 'SOS',
+  'SOUTH OSSETIA': 'SOS',
 };
 
 /**
