@@ -281,6 +281,15 @@ import {
   ABK_1992_DATA_URL,
   SOS_1992_DATA_URL,
 } from './flags/flags1992';
+import {
+  CZE_1993_DATA_URL,
+  SVK_1993_DATA_URL,
+  ERI_1993_DATA_URL,
+  CAM_1993_DATA_URL,
+  RUS_1993_DATA_URL,
+  APZB_1993_DATA_URL,
+  AND_1993_DATA_URL,
+} from './flags/flags1993';
 
 const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: number }> = {
   MOZ_1975: { dataUrl: MOZ_1975_DATA_URL, width: 1023, height: 614 },
@@ -402,6 +411,13 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   NKR_1992: { dataUrl: NKR_1992_DATA_URL, width: 1200, height: 600 },
   ABK_1992: { dataUrl: ABK_1992_DATA_URL, width: 600, height: 300 },
   SOS_1992: { dataUrl: SOS_1992_DATA_URL, width: 1200, height: 600 },
+  CZE_1993: { dataUrl: CZE_1993_DATA_URL, width: 900, height: 600 },
+  SVK_1993: { dataUrl: SVK_1993_DATA_URL, width: 900, height: 600 },
+  ERI_1993: { dataUrl: ERI_1993_DATA_URL, width: 900, height: 600 },
+  CAM_1993: { dataUrl: CAM_1993_DATA_URL, width: 1000, height: 640 },
+  RUS_1993: { dataUrl: RUS_1993_DATA_URL, width: 900, height: 600 },
+  APZB_1993: { dataUrl: APZB_1993_DATA_URL, width: 1000, height: 500 },
+  AND_1993: { dataUrl: AND_1993_DATA_URL, width: 1000, height: 700 },
 };
 
 import { FLAGS_1936 } from './flags/flags1936';
@@ -4390,6 +4406,25 @@ HISTORICAL_FLAGS['SOS_1992'] = () =>
   officialSvgFlag('SOS_1992', 'Repubblica dell’Ossezia del Sud — Tricolore Bianco-Rosso-Giallo (1990/1992+)');
 HISTORICAL_FLAGS['SOS'] = HISTORICAL_FLAGS['SOS_1992'];
 
+// ── 1993 Verbatim Official Flags (step 70 · DIC 1993) ──
+HISTORICAL_FLAGS['CZE_1993'] = () =>
+  officialSvgFlag('CZE_1993', 'Repubblica Ceca — Bicolore Bianco-Rosso con Triangolo Blu 2:3 (1° Gennaio 1993+)');
+HISTORICAL_FLAGS['SVK_1993'] = () =>
+  officialSvgFlag('SVK_1993', 'Repubblica Slovacca — Tricolore con Stemma Nazionale 2:3 (1° Gennaio 1993+)');
+HISTORICAL_FLAGS['SVK_REP'] = HISTORICAL_FLAGS['SVK_1993'];
+HISTORICAL_FLAGS['ERI_1993'] = () =>
+  officialSvgFlag('ERI_1993', 'Stato di Eritrea — Versione 2:3 con Ghirlanda d’Ulivo (24 Maggio 1993 – 4 Dicembre 1995)');
+HISTORICAL_FLAGS['ERI'] = HISTORICAL_FLAGS['ERI_1993'];
+HISTORICAL_FLAGS['CAM_1993'] = () =>
+  officialSvgFlag('CAM_1993', 'Regno di Cambogia — Blu-Rosso-Blu 1:2:1 con Angkor Wat Bianco (24 Settembre 1993+)');
+HISTORICAL_FLAGS['RUS_1993'] = () =>
+  officialSvgFlag('RUS_1993', 'Federazione Russa — Tricolore Bianco-Blu (#0039A6)-Rosso 2:3 (Decreto n. 2126 · 11 Dicembre 1993+)');
+HISTORICAL_FLAGS['APZB_1993'] = () =>
+  officialSvgFlag('APZB_1993', 'Provincia Autonoma della Bosnia Occidentale (APZB · Velika Kladuša · 27 Settembre 1993)');
+HISTORICAL_FLAGS['APZB'] = HISTORICAL_FLAGS['APZB_1993'];
+HISTORICAL_FLAGS['AND_1993'] = () =>
+  officialSvgFlag('AND_1993', 'Principato di Andorra — Costituzione del 1993 / Membro ONU (28 Luglio 1993)');
+
 HISTORICAL_FLAGS['RSK_1991'] = () =>
   officialSvgFlag('RSK_1991', 'Repubblica Serba di Krajina (RSK) — Bandiera Statale 1991 (19 Dicembre 1991)');
 HISTORICAL_FLAGS['RSK'] = HISTORICAL_FLAGS['RSK_1991'];
@@ -6200,7 +6235,15 @@ export function getSecondaryCoFlag(
     };
   }
 
-  if (step >= 69 && code === 'SOM') {
+  if (step >= 70 && code === 'SOM') {
+    return {
+      code: 'UN_1947',
+      title: 'UNOSOM II (Subentrata a UNITAF il 4 Mag 1993 · Battaglia di Mogadiscio 3–4 Ott)',
+      openTarget: 'UN_1947',
+    };
+  }
+
+  if (step === 69 && code === 'SOM') {
     return {
       code: 'UN_1947',
       title: 'UNITAF / Operation Restore Hope (Ris. ONU 794 · Sbarco 9 Dic 1992 — Mogadiscio, Baidoa, Kismayo)',
@@ -6208,7 +6251,23 @@ export function getSecondaryCoFlag(
     };
   }
 
-  if (step >= 69 && code === 'CAM') {
+  if (step >= 70 && code === 'RWA') {
+    return {
+      code: 'UN_1947',
+      title: 'Missione ONU UNAMIR (Accordi di Arusha 4 Ago 1993 · Pre-Genocidio Apr 1994)',
+      openTarget: 'UN_1947',
+    };
+  }
+
+  if (step >= 70 && code === 'MOZ') {
+    return {
+      code: 'UN_1947',
+      title: 'Missione ONU ONUMOZ (Attuazione Accordi Generali di Pace di Roma · 1993)',
+      openTarget: 'UN_1947',
+    };
+  }
+
+  if (step === 69 && code === 'CAM') {
     return {
       code: 'UN_1947',
       title: 'Missione Transitoria ONU UNTAC (Ris. 745 · Feb–Mar 1992 · Pre-Restaurazione Monarchica 1993)',

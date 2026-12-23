@@ -4166,6 +4166,45 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     aliases: ['SOS', 'SOUTH_OSSETIA', 'OSSEZIA_DEL_SUD'],
     isSubject: false,
   },
+  SVK_REP: {
+    id: 'SVK_REP',
+    c: '#3b82f6',
+    f: 'Neutrale',
+    l: () => 'Repubblica Slovacca (Slovenská republika · Divorzio di Velluto 1° Gen 1993 · ONU 19 Gen · SVK_1993)',
+    shortName: 'Slovacchia',
+    leader: 'Presidente Michal Kováč (dal 2 Mar 1993) · PM Vladimír Mečiar (Bratislava · 1993)',
+    capital: 'Bratislava',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['SVK_REP', 'SLOVAK_REPUBLIC', 'REPUBBLICA_SLOVACCA'],
+    isSubject: false,
+  },
+  ERI: {
+    id: 'ERI',
+    c: '#d97706',
+    f: 'Neutrale',
+    l: () => 'Stato di Eritrea (Indipendenza Formale 24 Mag 1993 · ONU 28 Mag · ERI_1993 2:3)',
+    shortName: 'Eritrea',
+    leader: 'Presidente Isaias Afwerki (Asmara · 24 Mag 1993 · Referendum 99,8%)',
+    capital: 'Asmara',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['ERI', 'ER', 'ERITREA', 'STATE_OF_ERITREA'],
+    isSubject: false,
+  },
+  APZB: {
+    id: 'APZB',
+    c: '#78716c',
+    f: 'Neutrale',
+    l: () => 'Provincia Autonoma della Bosnia Occidentale (APZB · 27 Set 1993 · Non Riconosciuta · APZB_1993)',
+    shortName: 'Bosnia Occ. (APZB)',
+    leader: 'Fikret Abdić (Velika Kladuša · Secessione 27 Set 1993 · Non Riconosciuta)',
+    capital: 'Velika Kladuša',
+    tier: 'autonomous',
+    overlordCode: null,
+    aliases: ['APZB', 'APWB', 'WESTERN_BOSNIA', 'BOSNIA_OCCIDENTALE'],
+    isSubject: false,
+  },
 
   // ==========================================
   // FALLBACK NEUTRALE GENERALE
@@ -4814,6 +4853,9 @@ export const OWNER_ALIASES: Record<string, string> = {
   NKR: 'NKR',
   ABK: 'ABK',
   SOS: 'SOS',
+  SVK_REP: 'SVK_REP',
+  ERI: 'ERI',
+  APZB: 'APZB',
 };
 
 /**

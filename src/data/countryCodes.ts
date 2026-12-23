@@ -1047,6 +1047,14 @@ export const CANONICAL_COUNTRY_CODES: Record<string, string> = {
   ABKHAZIA: 'ABK',
   SOS: 'SOS',
   'SOUTH OSSETIA': 'SOS',
+  SVK_REP: 'SVK_REP',
+  'SLOVAK REPUBLIC': 'SVK_REP',
+  'REPUBBLICA SLOVACCA': 'SVK_REP',
+  ERI: 'ERI',
+  ERITREA: 'ERI',
+  APZB: 'APZB',
+  APWB: 'APZB',
+  'WESTERN BOSNIA': 'APZB',
 };
 
 /**

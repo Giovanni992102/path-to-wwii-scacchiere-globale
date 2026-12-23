@@ -1,6 +1,7 @@
 import { toCanonicalCountryCode } from './countryCodes';
 import { resolveWesternSaharaRasdSplit } from './westernSaharaTimeline';
 import { SPLIT_1992_PARENTS, refineSplit1992Timeline } from './splits1992Timeline';
+import { SPLIT_1993_PARENTS, refineSplit1993Timeline } from './splits1993Timeline';
 import { resolveBritishCameroonsProvince } from './britishCameroonsProvinces';
 import { resolveNigeriaProvince } from './nigeriaProvinces';
 import { resolveCongoProvince } from './congoProvinces';
@@ -15079,14 +15080,380 @@ export function applyStep69Overrides(ft: any, s: number, res: ResolvedTerritory)
   return res;
 }
 
+export function applyStep70Overrides(ft: any, s: number, res: ResolvedTerritory): ResolvedTerritory {
+  if (s < 70 || !ft) return res;
+  const p = ft.properties || {};
+  const cleanId = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
+  const rawName = String(p.NAME_LATN || p.NUTS_NAME || p.NAME_ENGL || p.NAME || '').trim();
+
+  // 1. Ex-Cecoslovacchia: Divorzio di Velluto (1° Gen 1993 -> CZE 26 prov. & SVK_REP 17 prov.)
+  if (cleanId.startsWith('CZE_SLO_') || cleanId.startsWith('CZE_FEL_')) {
+    return makeResult(
+      'SVK_REP',
+      `${rawName || cleanId} — Repubblica Slovacca (1° Gen 1993 · ONU 19 Gen · SVK_1993)`,
+      '1° Gennaio 1993 (Divorzio di Velluto): fine della ČSFR e nascita della Repubblica Slovacca sovrana con capitale Bratislava, Pres. Michal Kováč e PM Vladimír Mečiar (ammessa all’ONU il 19 gen 1993).',
+      'Neutrale',
+      'Repubblica Slovacca — Pres. Michal Kováč / PM Vladimír Mečiar (Bratislava · 1993)'
+    );
+  }
+  if (cleanId.startsWith('CZE_') && !cleanId.startsWith('CZE_RUTHENIA_')) {
+    return makeResult(
+      'CZE',
+      `${rawName || cleanId} — Repubblica Ceca (1° Gen 1993 · ONU 19 Gen · CZE_1993)`,
+      '1° Gennaio 1993 (Divorzio di Velluto): nascita della Repubblica Ceca sovrana con capitale Praga, Pres. Václav Havel (dal 2 feb) e PM Václav Klaus (ammessa all’ONU il 19 gen 1993).',
+      'Neutrale',
+      'Repubblica Ceca — Pres. Václav Havel / PM Václav Klaus (Praga · 1993)'
+    );
+  }
+
+  // 2. Eritrea Indipendente (24 Mag 1993 · ERI_1993 2:3 · Etiopia Landlocked!)
+  if (
+    cleanId === 'HIST_XX_ERITREA_ITALY' ||
+    cleanId === 'HIST_XX_ERITREA_NAKFA_SAHEL' ||
+    cleanId === 'HIST_XX_ERITREA_ASMARA_ENCLAVE' ||
+    cleanId === 'HIST_XX_ERITREA_ASSAB_ENCLAVE'
+  ) {
+    return makeResult(
+      'ERI',
+      `${rawName || 'Eritrea'} — Stato di Eritrea (Indipendenza 24 Mag 1993 · ONU 28 Mag · ERI_1993)`,
+      '24 Maggio 1993: dopo il referendum ONU di aprile (99,8% favorevoli), l’Eritrea proclama l’indipendenza formale dall’Etiopia con capitale Asmara e Pres. Isaias Afwerki (ammessa all’ONU il 28 mag). Bandiera iniziale 2:3 con ghirlanda d’ulivo a 30 foglie (ERI_1993).',
+      'Neutrale',
+      'Stato di Eritrea — Pres. Isaias Afwerki (Asmara · 24 Mag 1993)'
+    );
+  }
+  if (cleanId.startsWith('ET') && res.o === 'ETH') {
+    return {
+      ...res,
+      note: '1993 (Etiopia · Landlocked dal 24 Mag): con l’indipendenza formale dell’Eritrea, l’Etiopia perde ogni sbocco sul Mar Rosso.',
+      adminEntity: 'Governo di Transizione d’Etiopia — Meles Zenawi (Landlocked · 1993)',
+    };
+  }
+
+  // 3. Bosnia 4-Way (Guerra Croato-Bosniaca, HRHB 28 Ago, APZB 27 Set, Vareš Nov, Cerska Mar)
+  if (cleanId === 'BA_HIST_APZB') {
+    return makeResult(
+      'APZB',
+      'Velika Kladuša — Provincia Autonoma della Bosnia Occidentale (APZB · 27 Set 1993 · APZB_1993)',
+      '27 Settembre 1993: Fikret Abdić proclama a Velika Kladuša (nord della sacca di Bihać) la secessionista APZB in conflitto con il 5° Corpo dell’ARBiH.',
+      'Neutrale',
+      'APZB — Fikret Abdić (Velika Kladuša · Non Riconosciuta · Dic 1993)'
+    );
+  }
+  if (cleanId === 'BA_HIST_VARES') {
+    return makeResult(
+      'BIH',
+      'Vareš — Riconquistata dall’ARBiH (3 Nov 1993 · Guerra Croato-Bosniaca)',
+      '3 Novembre 1993: nel corso della guerra croato-bosniaca, l’ARBiH conquista l’enclave mineraria di Vareš sottraendola all’HVO.',
+      'Neutrale',
+      'Republika Bosna i Hercegovina — ARBiH (Vareš · Dic 1993)'
+    );
+  }
+  if (cleanId === 'BA_HIST_CERSKA') {
+    return makeResult(
+      'SRPSKA',
+      'Cerska & Konjević Polje — Conquistata dalla VRS (Mar 1993 · Republika Srpska)',
+      'Marzo 1993: la VRS espugna il settore di Cerska e Konjević Polje restringendo drasticamente l’enclave orientale di Srebrenica (Area Protetta ONU da aprile).',
+      'Neutrale',
+      'Republika Srpska — VRS (Medio Podrinje · Dic 1993)'
+    );
+  }
+  if (cleanId === 'YUG_HIST_BOSNIA') {
+    return makeResult(
+      'BIH',
+      'Repubblica di Bosnia ed Erzegovina (ARBiH: Sarajevo, Tuzla, Zenica, Travnik, Mostar Est, Bihać Sud, Srebrenica, Žepa, Goražde · Dic 1993)',
+      'Aprile–Dicembre 1993: guerra croato-bosniaca (Ahmići apr, Travnik giu, Vareš nov, distruzione Stari Most a Mostar il 9 nov) e secessione APZB a nord di Bihać. Sei Aree Protette ONU (Srebrenica, Sarajevo, Tuzla, Žepa, Goražde, Bihać).',
+      'Neutrale',
+      'Republika Bosna i Hercegovina — Pres. Alija Izetbegović (Sarajevo · Dic 1993)'
+    );
+  }
+  if (cleanId === 'BA_HIST_HERCEG_BOSNA') {
+    return makeResult(
+      'HERCEG_BOSNA',
+      'Repubblica Croata dell’Erzeg-Bosnia (HRHB · 28 Ago 1993 · Mostar Ovest, Vitez, Kiseljak, Žepče, Orašje)',
+      '28 Agosto 1993: trasformazione in Repubblica Croata dell’Erzeg-Bosnia (HRHB) in guerra aperta con l’ARBiH (distruzione dello Stari Most a Mostar il 9 nov 1993; Vareš persa il 3 nov). Co-bandiera HRV_REP.',
+      'Neutrale',
+      'HRHB (HVO) — Mate Boban (Mostar Ovest / Grude · Dic 1993)'
+    );
+  }
+  if (cleanId === 'BA_HIST_SRPSKA' || cleanId === 'BA_HIST_BRCKO') {
+    return makeResult(
+      'SRPSKA',
+      cleanId === 'BA_HIST_BRCKO'
+        ? 'Corridoio della Posavina / Brčko — Republika Srpska (Dic 1993)'
+        : 'Republika Srpska — VRS (~66–70% incl. Cerska Mar 1993 & Assedio Sarajevo · Dic 1993)',
+      '31 Dicembre 1993 (Republika Srpska): la VRS conserva il controllo della Bosanska Krajina, del corridoio di Brčko, di Cerska (presa mar 1993), della Drina e dell’anello d’assedio attorno a Sarajevo (falliti i piani Vance–Owen e Owen–Stoltenberg).',
+      'Neutrale',
+      'Republika Srpska — Radovan Karadžić / Gen. Ratko Mladić (Pale · Dic 1993)'
+    );
+  }
+
+  // 4. Croazia (Op. Maslenica Gen 1993 & Tasca di Medak Set 1993)
+  if (cleanId === 'HR_HIST_ZADAR') {
+    return makeResult(
+      'HRV_REP',
+      'Zara, Retroterra di Maslenica & Zemunik — Croazia (Op. Maslenica Gen–Feb 1993)',
+      '22 Gennaio – 1° Febbraio 1993 (Operazione Maslenica): la Croazia riconquista l’entroterra di Zara, lo stretto di Maslenica, l’aeroporto di Zemunik e la diga di Peruća (28 gen).',
+      'Neutrale',
+      'Repubblica di Croazia — Pres. Franjo Tuđman (Zagabria · 1993)'
+    );
+  }
+  if (cleanId === 'HR032') {
+    return makeResult(
+      'HRV_REP',
+      'Gospić, Otočac, Senj & Pag — Op. Tasca di Medak (Set 1993 · UNPROFOR)',
+      '9–17 Settembre 1993 (Operazione Tasca di Medak): avanzata croata presso Gospić seguita da consegna dell’area sgomberata alla zona cuscinetto UNPROFOR.',
+      'Neutrale',
+      'Repubblica di Croazia — Settore Lika / UNPROFOR (1993)'
+    );
+  }
+
+  // 5. Nagorno-Karabakh & 6 Distretti Azeri (Apr–Ott 1993 · ~13.4% di AZE)
+  if (cleanId === 'SOV_ADM1_AZE_1993_BUFFER') {
+    return makeResult(
+      'NKR',
+      'Cintura Esterna Nagorno-Karabakh — Kelbajar, Aghdam, Fizuli, Jabrayil, Qubadli & Zangilan (NKR · 1993)',
+      'Aprile–Ottobre 1993 (Ris. ONU 822, 853, 874, 884): conquista armena di Kelbajar (3 apr), Aghdam (23 lug), Fizuli e Jabrayil (23–26 ago), Qubadli (31 ago) e Zangilan/Horadiz (24–29 ott). A dicembre controffensiva invernale azera in corso (Horadiz NON ancora riconquistata fino al 5 gen 1994).',
+      'Neutrale',
+      'Repubblica del Nagorno-Karabakh / Forze Armene (Dic 1993 · Non Riconosciuta)'
+    );
+  }
+  if (cleanId === 'SOV_ADM1_AZE_NKAO_LACHIN') {
+    return makeResult(
+      'NKR',
+      'Nagorno-Karabakh & Corridoio di Lachin — NKR (Dic 1993 · NKR_1992)',
+      '31 Dicembre 1993: ex NKAO (escl. nord Mardakert/Shahumyan) e Corridoio di Lachin uniti ai sei distretti azeri conquistati nel 1993 (~13,4% dell’Azerbaigian). Co-bandiera ARM.',
+      'Neutrale',
+      'Repubblica del Nagorno-Karabakh (NKR) — Stepanakert (Dic 1993)'
+    );
+  }
+  if (cleanId === 'SOV_ADM1_AZE_129_CONTIGUOUS_AZERBAIJAN' || cleanId === 'SOV_ADM1_AZE_129_Contiguous_Azerbaijan'.toUpperCase()) {
+    return makeResult(
+      'AZE',
+      'Azerbaigian — Baku & Resto del Paese (Heydar Aliyev · CSI Set 1993)',
+      'Giugno–Dicembre 1993: ritorno al potere di Heydar Aliyev, ratifica dell’ingresso nella CSI (set) e controffensiva invernale sul fronte meridionale (Horadiz ancora contesa al 31 dic 1993).',
+      'Neutrale',
+      "Repubblica dell'Azerbaigian — Pres. Heydar Aliyev (Baku · Dic 1993)"
+    );
+  }
+
+  // 6. Georgia & Abkhazia (Caduta di Sukhumi 27 Set 1993 -> Fiume Inguri!)
+  if (cleanId === 'SOV_ADM1_GEO_105_ABKHAZIA' || cleanId === 'SOV_ADM1_GEO_105_ABKHAZIA_NW') {
+    return makeResult(
+      'ABK',
+      cleanId === 'SOV_ADM1_GEO_105_ABKHAZIA'
+        ? 'Sukhumi, Ochamchire & Gali — Abcasia (Caduta 27 Set 1993 · Fronte Fiume Inguri · ABK_1992)'
+        : 'Abcasia Nord-Occidentale — Gagra, Gudauta & Pitsunda (ABK · Dic 1993)',
+      '27–30 Settembre 1993: fallita la tregua di Soči (27 lug), le forze abcaze espugnano Sukhumi e avanzano fino al fiume Inguri provocando l’esodo georgiano. Solo l’alta Valle del Kodori resta presidiata da Tbilisi.',
+      'Neutrale',
+      'Repubblica di Abcasia — Vladislav Ardzinba (Sukhumi · Non Riconosciuta · Dic 1993)'
+    );
+  }
+  if (cleanId === 'SOV_ADM1_GEO_116_SAMEGRELO_ZEMO_SVANETI') {
+    return makeResult(
+      'GEO',
+      'Samegrelo (Zugdidi / Poti) — Rivolta Zviadista Repressa (Ott–Nov 1993 · CSI Dic)',
+      'Settembre–Dicembre 1993: rivolta armata filo-Gamsakhurdia repressa tra ott e nov con sostegno russo; Zviad Gamsakhurdia muore il 31 dic 1993 a Khibula. La Georgia entra nella CSI a dicembre.',
+      'Neutrale',
+      'Repubblica di Georgia — Pres. Eduard Ševardnadze (Tbilisi · Dic 1993)'
+    );
+  }
+  if (cleanId === 'SOV_ADM1_GEO_113_SOUTH_OSSETIA') {
+    return makeResult(
+      'SOS',
+      'Ossezia del Sud — Tskhinvali & Java (Tregua Soči · SOS_1992 · Dic 1993)',
+      '31 Dicembre 1993: conflitto congelato fuori dal controllo di Tbilisi sotto forza congiunta di peacekeeping.',
+      'Neutrale',
+      "Repubblica dell'Ossezia del Sud — Tskhinvali (Dic 1993 · Non Riconosciuta)"
+    );
+  }
+
+  // 7. Federazione Russa (Mosca crisi ott / Costituzione 12–25 dic · RUS_1993 2:3) & Cecenia ICH
+  if (cleanId === 'SOV_ADM1_RUS_42_MOSCOW') {
+    return makeResult(
+      'RUS_FED',
+      'Mosca — Crisi Costituzionale Casa Bianca (3–4 Ott) & Costituzione (12/25 Dic 1993 · RUS_1993)',
+      'Settembre–Dicembre 1993: Decreto 1400 (21 set), assalto alla Casa Bianca (3–4 ott), referendum Costituzione federale (12 dic, in vigore 25 dic · 89 soggetti) e bandiera RUS_1993 2:3 (11 dic).',
+      'Neutrale',
+      "Federazione Russa — Pres. Boris El'cin (Mosca · Dic 1993)"
+    );
+  }
+  if (cleanId === 'SOV_ADM1_RUS_31_CHECHNYA') {
+    return makeResult(
+      'ICH',
+      'Repubblica Cecena di Ichkeria — De Facto Autonoma (Dic 1993 · Pre-Guerra Dic 1994)',
+      '31 Dicembre 1993: Džochar Dudaev mantiene l’autonomia de facto di Groznyj fuori dal controllo amministrativo di Mosca (la Prima Guerra Cecena inizierà solo l’11 dicembre 1994).',
+      'Neutrale',
+      'Repubblica Cecena di Ichkeria — Džochar Dudaev (Groznyj · Dic 1993)'
+    );
+  }
+
+  // 8. Angola (Huambo presa dall'UNITA 6 Mar 1993; Luanda/Cabinda/Kuito MPLA)
+  if (cleanId === 'AOHUA' || cleanId === 'AOCCU' || cleanId === 'AOMOX' || cleanId === 'AOUIG' || cleanId === 'AOZAI') {
+    return makeResult(
+      'AGO_UNITA',
+      cleanId === 'AOHUA'
+        ? 'Huambo — Conquistata dall’UNITA (6 Mar 1993 · 55 Giorni d’Assedio)'
+        : `${rawName || cleanId} — Controllo UNITA (Guerra Civile Angola · Dic 1993)`,
+      '6 Marzo – 31 Dicembre 1993: dopo 55 giorni d’assedio l’UNITA conquista Huambo controllando circa due terzi dell’interno angolano.',
+      'Neutrale',
+      'UNITA — Jonas Savimbi (Huambo · Dic 1993)'
+    );
+  }
+  if (cleanId === 'AOBIE') {
+    return makeResult(
+      'AGO',
+      'Bié / Kuito — Enclave MPLA Assediata dall’UNITA (Dic 1993)',
+      '1993: le forze governative MPLA resistono al durissimo assedio di Kuito mentre l’UNITA controlla gran parte delle aree rurali circostanti.',
+      'Neutrale',
+      'Repubblica di Angola — MPLA (Kuito Assediata · Dic 1993)'
+    );
+  }
+
+  // 9. Africa, Asia, Medio Oriente & Americhe (Dic 1993)
+  if (cleanId === 'HIST_XX_ITALIAN_SOMALILAND') {
+    return makeResult(
+      'SOM',
+      'Somalia — UNOSOM II (4 Mag) & Battaglia di Mogadiscio (3–4 Ott 1993)',
+      '4 Maggio – 31 Dicembre 1993: UNOSOM II sostituisce UNITAF; dopo la Battaglia di Mogadiscio (3–4 ott) gli USA fissano il ritiro al 31 mar 1994 (truppe USA ancora presenti a fine dicembre).',
+      'Neutrale',
+      'Somalia — UNOSOM II / Presenza USA Residua (Dic 1993)'
+    );
+  }
+  if (cleanId === 'HIST_XX_BURUNDI') {
+    return makeResult(
+      'BDI',
+      'Burundi — Assassinio Ndadaye (21 Ott 1993) & Guerra Civile',
+      '21 Ottobre – 31 Dicembre 1993: assassinio del primo presidente hutu eletto Melchior Ndadaye; esplodono massacri interetnici diffusi che aprono la guerra civile burundese.',
+      'Neutrale',
+      'Repubblica del Burundi — Guerra Civile (Bujumbura · Dic 1993)'
+    );
+  }
+  if (cleanId === 'HIST_XX_RWANDA_BELGIUM') {
+    return makeResult(
+      'RWA',
+      'Ruanda — Accordi di Arusha (4 Ago) & Missione UNAMIR (Pre-Genocidio 1994)',
+      '4 Agosto – 31 Dicembre 1993: tregua tra governo Habyarimana e RPF e dispiegamento autunnale di UNAMIR; stallo precario al nord (nessun genocidio prima del 6 apr 1994).',
+      'Neutrale',
+      'Repubblica del Ruanda — UNAMIR / Accordi di Arusha (Dic 1993)'
+    );
+  }
+  if (cleanId === 'HIST_XX_LIBERIA') {
+    return makeResult(
+      'LBR',
+      'Liberia — Accordo di Cotonou (25 Lug 1993 · ECOMOG / NPFL / ULIMO)',
+      '25 Luglio – 31 Dicembre 1993: tregua parziale dell’Accordo di Cotonou con frammentazione persistente tra ECOMOG/IGNU (Monrovia), NPFL (Gbarnga) e ULIMO (ovest).',
+      'Neutrale',
+      'Liberia — Tregua Parziale di Cotonou (Dic 1993)'
+    );
+  }
+  if (cleanId === 'DZ16' || cleanId === 'DZ09' || cleanId === 'DZ26' || cleanId === 'DZ15' || cleanId === 'DZ35') {
+    return makeResult(
+      'DZA',
+      `${rawName || cleanId} — Algeria (Escalation Guerra Civile GIA / MIA · Dic 1993)`,
+      '1993 (Algeria): violenta escalation della guerriglia islamista (GIA e MIA); dall’autunno attacchi mirati anche contro cittadini stranieri e giornalisti.',
+      'Neutrale',
+      'Repubblica Algerina — Alto Comitato di Stato (HCE · Dic 1993)'
+    );
+  }
+  if (cleanId.startsWith('KH') && cleanId !== 'KH24') {
+    return makeResult(
+      'CAM',
+      `${rawName || cleanId} — Regno di Cambogia (Restaurazione 24 Set 1993 · Fine UNTAC · CAM_1993)`,
+      '24 Settembre 1993: dopo le elezioni UNTAC di maggio, la nuova Costituzione restaura il Regno di Cambogia (Re Norodom Sihanouk, co-PM Ranariddh & Hun Sen) e chiude la missione UNTAC.',
+      'Neutrale',
+      'Regno di Cambogia — Re Norodom Sihanouk (Phnom Penh · Dic 1993)'
+    );
+  }
+  if (cleanId === 'PAL_GAZ' || cleanId === 'PAL_SAM' || cleanId === 'PAL_JRS') {
+    return makeResult(
+      'ISR',
+      `${rawName || cleanId} — Territori Occupati (Accordi Oslo I 13 Set · Controllo Diretto ISR)`,
+      '13 Settembre – 31 Dicembre 1993: firma della Dichiarazione di Principi Oslo I tra Israele e OLP, ma Israele conserva ancora l’intero controllo militare diretto (nessuna ANP fino al 4 mag 1994).',
+      'Alleati',
+      "Stato d'Israele — Controllo Militare Diretto Pre-ANP (Dic 1993)"
+    );
+  }
+  if (cleanId === 'AND_HIST') {
+    return makeResult(
+      'AND',
+      'Principato di Andorra (Prima Costituzione 14 Mar / 4 Mag · ONU 28 Lug 1993)',
+      '14 Marzo / 4 Maggio / 28 Luglio 1993: prima Costituzione codificata che ridefinisce la sovranità parlamentare conservando i due Co-principi; ingresso all’ONU il 28 luglio.',
+      'Neutrale',
+      'Principato di Andorra — Membro ONU (28 Lug 1993)'
+    );
+  }
+  if (cleanId === 'MCO_HIST') {
+    return makeResult(
+      'MCO',
+      'Principato di Monaco (Ammesso all’ONU il 28 Maggio 1993)',
+      '28 Maggio 1993: il Principato di Monaco diventa membro a pieno titolo delle Nazioni Unite.',
+      'Neutrale',
+      'Principato di Monaco — Membro ONU (28 Mag 1993)'
+    );
+  }
+  if (cleanId === 'HIST_XX_COLOMBIA') {
+    return makeResult(
+      'COL',
+      'Colombia — Morte di Pablo Escobar a Medellín (2 Dic 1993)',
+      '2 Dicembre 1993: morte di Pablo Escobar a Medellín (Antioquia) e smantellamento operativo del Cartello di Medellín; proseguono FARC/ELN e Cartello di Cali.',
+      'Alleati',
+      'Repubblica di Colombia — Pres. César Gaviria (Bogotà · Dic 1993)'
+    );
+  }
+  // Explicit Anti-1994 Sovereignty Locks
+  if (cleanId === 'WALVIS_BAY') {
+    return makeResult(
+      'SAF',
+      'Walvis Bay — Enclave Ancora Sudafricana (Dic 1993 · Pre-1° Mar 1994)',
+      '31 Dicembre 1993: Walvis Bay resta ancora sotto sovranità diretta della Repubblica del Sudafrica (trasferimento alla Namibia fissato al 1° marzo 1994).',
+      'Alleati',
+      'Repubblica del Sudafrica — Provincia del Capo (Pre-Mar 1994)'
+    );
+  }
+  if (cleanId === 'TD_AOUZOU') {
+    return makeResult(
+      'LBY',
+      'Striscia di Aouzou — Ancora Occupata dalla Libia (Dic 1993 · Pre-Sentenza CIG Feb 1994)',
+      '31 Dicembre 1993: la Striscia di Aouzou resta ancora occupata militarmente dalla Libia (sentenza CIG del 3 feb 1994, ritiro entro maggio 1994).',
+      'Neutrale',
+      'Gran Jamahiriya Araba Libica — Occupazione Aouzou (Pre-1994)'
+    );
+  }
+
+  return res;
+}
+
 export function resolveFeature(ft: any, s: number): ResolvedTerritory {
-  return applyStep69Overrides(ft, s, applyStep68Overrides(ft, s, resolveFeatureCore(ft, s)));
+  return applyStep70Overrides(
+    ft,
+    s,
+    applyStep69Overrides(ft, s, applyStep68Overrides(ft, s, resolveFeatureCore(ft, s)))
+  );
 }
 
 function resolveFeatureCore(ft: any, s: number): ResolvedTerritory {
   if (!ft) return makeResult('NEU', 'Territorio Sconosciuto');
   if (ft.__resolve) return ft.__resolve(s);
   const preId = String(ft.id || ft.properties?.id || ft.properties?.NUTS_ID || '').toUpperCase().trim();
+  if (s < 70 && SPLIT_1993_PARENTS[preId]) {
+    const parentId = SPLIT_1993_PARENTS[preId];
+    return refineSplit1993Timeline(
+      preId,
+      s,
+      resolveFeatureCore(
+        {
+          ...ft,
+          id: parentId,
+          properties: {
+            ...(ft.properties || {}),
+            id: parentId,
+            NUTS_ID: parentId,
+          },
+        },
+        s
+      )
+    );
+  }
   if (s < 69 && SPLIT_1992_PARENTS[preId]) {
     const parentId = SPLIT_1992_PARENTS[preId];
     return refineSplit1992Timeline(

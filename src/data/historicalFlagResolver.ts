@@ -107,6 +107,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   67: '1990-12-31', // DIC 1990: Indipendenza Namibia 21 mar (NAM_1990, ONU 23 apr, Sam Nujoma · Walvis Bay ancora SAF); Riunificazione Yemen 22 mag (YEM_1990 · YAR+YMD); Riunificazione Germania 3 ott (BRD · fine DDR · Due più Quattro 12 set · Oder-Neisse 14 nov); Fine mandato ONU TTPI Ris. 683 22 dic (FSM/MHL/CNMI · Palau ancora TTPI); Invasione Iraq Kuwait 2-28 ago (co-flag KWT · IRQ_1963 senza Allahu Akbar · Desert Shield difensivo); Fine Guerra Civile Libanese 13 ott (caduta Aoun); Benin BEN_1990 (1 ago), Bulgaria BUL_1990 (27 nov), Dominica DMA_1990 (3 nov), ČSFR, Mozambico, Ungheria stemma coronato; Carta Parigi & CFE (19-21 nov), Convenzione Schengen (19 giu); Mandela liberato 11 feb (apartheid ancora vigente); Parata Sovranità URSS (unico Stato SOV · RSFSR RUS_SFSR_1954 · EST_1990, LVA_1990, LTU_SSR_1988, MDA_1990, ARM_1990, GEO_1990); SAO Krajina 21 dic & CRO_1990 (RSFJ intatta); Massaua EPLF feb (Asmara/Assab ETH); Ciad Déby 1-2 dic (Aouzou LBY); Ritiro IPKF Sri Lanka 24 mar; Anti-1991 guardrails (NO Desert Storm, NO Allahu Akbar Iraq, NO dissoluzione URSS/Patto Varsavia, NO indip. Slovenia/Croazia, NO caduta Siad Barre/Mengistu, NO RUS_1991)
   68: '1991-12-31', // DIC 1991: Dissoluzione URSS (25-26 dic · Beloveža 8 dic · Alma-Ata 21 dic · 15 repubbliche indipendenti + CSI 11 · ICH Cecenia & PMR Transnistria); Fine Patto di Varsavia (1 lug) & COMECON (28 giu); ONU 166 membri (+7 il 17 set: EST, LAT, LIT, PRK, ROK, MHL, FSM; RUS_FED eredita seggio P5 SOV); Dissoluzione RSFJ in corso (SVN_REP, HRV_REP, RSK 19 dic, MKD transizionale YUG_MKD_1946; BA/RS/ME/XK ancora DFJ); Liberazione Kuwait (KWT, 26-27 feb · Ris. 687) & Iraq IRQ_1991 (Allahu Akbar 14 gen · NFZ 36°N curda); Caduta Mengistu (ETH_1991 28 mag) & Eritrea ERI_EPLF de facto (Asmara 24 mag); Caduta Siad Barre & Somaliland SML_1991 (18 mag, non riconosciuto); Anti-1992 guardrails (NO firma Maastricht/UE, NO Republika Srpska/Bosnia/FRY, NO golpe Algeria, NO caduta Najibullah, NO Khojaly/Shusha/Lachin, NO NFZ 32°N Iraq, NO guerre Tagikistan/Abcasia, NO Chapultepec/Roma/UNTAC/UNITAF)
   69: '1992-12-31', // DIC 1992: Fine RSFJ (BIH 3 mar/6 apr, SRPSKA 9 gen/12 ago, HERCEG_BOSNA, RFJ Serbia-Montenegro 27 apr); ONU 179 (+13: ARM, AZE, KAZ, KGZ, MDA, TJK, TKM, UZB, SMR, SVN_REP, HRV_REP, BIH, GEO · DFJ estinta / RFJ esclusa Ris. 777 · MKD non ancora ONU); Maastricht firmato 7 feb (UE non ancora in vigore); Cecoslovacchia unita ultimo giorno; Protocollo Lisbona START I (23 mag); Caucaso (NKR+Lachin, Abcasia fronte Gumista con Sukhumi GEO, Ossezia Sud tregua Soči, Inguscezia 4 giu); Tagikistan guerra civile; Transnistria/Bender tregua 21 lug; Algeria golpe/guerra civile; Iraq NFZ 32°N Southern Watch (27 ago) & KRG (19 mag); Somalia UNITAF (9 dic); Angola ripresa guerra (Huambo ancora AGO); Mozambico Pace Roma (4 ott); Afghanistan Rabbani/Kabul/Dostum; Cambogia UNTAC; Subic Bay evacuata; Chapultepec El Salvador; 17 nuove bandiere 1992; Anti-1993 guardrails (NO split ČSFR, NO Clinton insediato, NO Eritrea indip., NO EU in vigore, NO Maslenica/Huambo/Kelbajar/Sukhumi/Oslo/Taliban/RUS 2:3)
+  70: '1993-12-31', // DIC 1993: Divorzio di Velluto (1° gen: CZE_1993 & SVK_1993 · ONU 19 gen); Eritrea indip. 24 mag (ERI_1993 2:3 · ONU 28 mag · ETH landlocked); ONU 184 (+6: CZE, SVK_REP, MKD FYROM 8 apr, ERI, MCO 28 mag, AND 28 lug); Mercato Unico 1° gen & UE a 12 Maastricht 1° nov; Oslo I 13 set (ISR controllo diretto Gaza/Cisgiordania, no ANP); Cambogia monarchia 24 set (CAM_1993, fine UNTAC); Russia crisi ott & Costituzione 12/25 dic (RUS_1993 2:3 11 dic); CSI 12 (+AZE set, +GEO dic); Bosnia 4-way (SRPSKA, HRHB, BIH, APZB_1993 27 set, Vareš BIH 3 nov, Cerska SRPSKA mar, Stari Most 9 nov); Croazia Maslenica/Medak; NKR +6 distretti AZE (~13.4% AZE); Abcasia Sukhumi 27 set (ABK fino Inguri); Angola Huambo UNITA 6 mar; Somalia UNOSOM II 4 mag & Mogadiscio 3-4 ott; Ruanda Arusha/UNAMIR; Burundi guerra civile 21 ott; Nigeria Abacha 17 nov; USA Clinton; Anti-1994 guardrails (NO NAFTA attivo, NO Chiapas EZLN, NO Walvis Bay NAM, NO Aouzou TCD, NO Mandela/nuova bandiera SAF, NO genocidio Ruanda, NO ANP/Gaza-Gerico, NO guerra Yemen, NO Horadiz AZE, NO Talebani, NO Palau, NO morte Kim Il-sung, NO guerra Cecena)
 };
 
 /**
@@ -8743,7 +8744,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     common_name: 'Stato di Cambogia (1989–1993)',
     historical_name: 'State of Cambodia — Rosso/Blu con Angkor Wat a 5 Torri (30 Aprile 1989 – 24 Settembre 1993)',
     valid_from: '1989-04-30',
-    valid_to: '1993-09-24',
+    valid_to: '1993-09-23',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_the_State_of_Cambodia.svg',
@@ -8970,7 +8971,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     common_name: 'Federazione Russa (1991–1993)',
     historical_name: 'RSFS Russa / Federazione Russa — Tricolore Bianco-Azzurro-Scarlatto 1:2 (22 Agosto 1991 – 11 Dicembre 1993)',
     valid_from: '1991-08-22',
-    valid_to: '1993-12-11',
+    valid_to: '1993-12-10',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Russia_(1991–1993).svg',
@@ -9399,6 +9400,97 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: "Adottata il 23 luglio 1992 con il ripristino della Costituzione del 1925 alla vigilia della guerra d'Abcasia (fronte sul Gumista al 31 dic 1992).",
     fotw_url: 'https://www.crwflags.com/fotw/flags/ge-abkh.html',
+  },
+  // ── 1993: CZE, SVK, ERI, CAM, RUS (2:3), APZB ──
+  {
+    entity_id: 'CZE_1993',
+    match_codes: ['CZE_1993', 'CZE'],
+    common_name: 'Repubblica Ceca (1993+)',
+    historical_name: 'Repubblica Ceca — Bicolore Bianco-Rosso con Triangolo Blu 2:3 (1° Gennaio 1993+)',
+    valid_from: '1993-01-01',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Czech_Republic.svg',
+    wikidata_item_id: 'Q127893',
+    license: 'Public Domain',
+    historical_rationale: 'Adottata dal 1° gennaio 1993 alla dissoluzione della Cecoslovacchia (Divorzio di Velluto), conservando lo storico disegno 2:3.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cz.html',
+  },
+  {
+    entity_id: 'SVK_1993',
+    match_codes: ['SVK_1993', 'SVK_REP'],
+    common_name: 'Repubblica Slovacca (1993+)',
+    historical_name: 'Repubblica Slovacca — Tricolore Bianco-Blu-Rosso con Stemma Nazionale 2:3 (1° Gennaio 1993+)',
+    valid_from: '1993-01-01',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Slovakia.svg',
+    wikidata_item_id: 'Q163007',
+    license: 'Public Domain',
+    historical_rationale: 'In vigore dal 1° gennaio 1993 con l’indipendenza della Repubblica Slovacca (scudo rosso, trimonte blu, doppia croce bianca bordata di bianco).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/sk.html',
+  },
+  {
+    entity_id: 'ERI_1993',
+    match_codes: ['ERI_1993', 'ERI'],
+    common_name: 'Stato di Eritrea (1993–1995)',
+    historical_name: 'Stato di Eritrea — Versione 2:3 con Ghirlanda d’Ulivo a 30 Foglie (24 Maggio 1993 – 4 Dicembre 1995)',
+    valid_from: '1993-05-24',
+    valid_to: '1995-12-04',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Eritrea_(1993–1995).svg',
+    wikidata_item_id: 'Q172606',
+    license: 'Public Domain',
+    historical_rationale: 'Adottata con l’indipendenza formale il 24 maggio 1993 nelle proporzioni iniziali 2:3 (standardizzate a 1:2 solo il 5 dicembre 1995).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/er.html',
+  },
+  {
+    entity_id: 'CAM_1993',
+    match_codes: ['CAM_1993', 'CAM', 'KHM', 'KH', 'CAMBODIA'],
+    common_name: 'Regno di Cambogia (1993+)',
+    historical_name: 'Regno di Cambogia — Blu-Rosso-Blu 1:2:1 con Angkor Wat Bianco (24 Settembre 1993+)',
+    valid_from: '1993-09-24',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Cambodia.svg',
+    wikidata_item_id: 'Q159746',
+    license: 'Public Domain',
+    historical_rationale: 'Ripristinata il 24 settembre 1993 con la promulgazione della Costituzione monarchica (Re Norodom Sihanouk), sostituendo CAM_1989.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/kh.html',
+  },
+  {
+    entity_id: 'RUS_1993',
+    match_codes: ['RUS_1993', 'RUS_FED'],
+    common_name: 'Federazione Russa (1993+)',
+    historical_name: 'Federazione Russa — Tricolore Bianco-Blu (#0039A6)-Rosso 2:3 (Decreto n. 2126 · 11 Dicembre 1993+)',
+    valid_from: '1993-12-11',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Russia.svg',
+    wikidata_item_id: 'Q16611',
+    license: 'Public Domain',
+    historical_rationale: 'Decreto Presidenziale n. 2126 dell’11 dicembre 1993: sostituisce l’azzurro chiaro 1:2 del 1991 con il blu scuro/medio (#0039A6) e proporzioni 2:3.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ru.html',
+  },
+  {
+    entity_id: 'APZB_1993',
+    match_codes: ['APZB_1993', 'APZB', 'APWB'],
+    common_name: 'Bosnia Occidentale / APZB (1993–1995)',
+    historical_name: 'Provincia Autonoma della Bosnia Occidentale (APZB · Velika Kladuša · 27 Settembre 1993)',
+    valid_from: '1993-09-27',
+    valid_to: '1995-08-07',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Autonomous_Province_of_Western_Bosnia.svg',
+    wikidata_item_id: 'Q258101',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera dell’entità secessionista proclamata da Fikret Abdić a Velika Kladuša il 27 settembre 1993 nel nord della sacca di Bihać.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ba-wb.html',
   },
   {
     entity_id: 'SOS_1992',
@@ -11668,6 +11760,32 @@ export function validateFlagAgainstAnachronism(
   }
   if (metadata.entity_id === 'BIH_1992' && targetDate < '1992-05-04') {
     return { isValid: false, reason: 'BIH_1992 fleur-de-lis flag was adopted on May 4, 1992' };
+  }
+
+  // Guardrail 64: Transizioni & Continuità 1993 (CZE_1993, SVK_1993, ERI_1993, CAM_1993, RUS_1993 2:3, APZB_1993)
+  if (metadata.entity_id === 'CZE_1993' && targetDate < '1993-01-01') {
+    return { isValid: false, reason: 'CZE_1993 Czech Republic flag began on Jan 1, 1993 after dissolution of Czechoslovakia' };
+  }
+  if (metadata.entity_id === 'SVK_1993' && targetDate < '1993-01-01') {
+    return { isValid: false, reason: 'SVK_1993 Slovak Republic flag took effect on Jan 1, 1993' };
+  }
+  if (metadata.entity_id === 'ERI_1993' && targetDate < '1993-05-24') {
+    return { isValid: false, reason: 'ERI_1993 2:3 Eritrean flag took effect on independence day May 24, 1993 (EPLF applies prior)' };
+  }
+  if (metadata.entity_id === 'ERI_1993' && targetDate >= '1995-12-05') {
+    return { isValid: false, reason: 'ERI_1993 2:3 was replaced by the 1:2 flag on Dec 5, 1995' };
+  }
+  if (metadata.entity_id === 'CAM_1993' && targetDate < '1993-09-24') {
+    return { isValid: false, reason: 'CAM_1993 Kingdom of Cambodia flag was restored on Sep 24, 1993 (CAM_1989 applies prior)' };
+  }
+  if (metadata.entity_id === 'CAM_1989' && targetDate >= '1993-09-24') {
+    return { isValid: false, reason: 'CAM_1989 State of Cambodia flag was superseded by CAM_1993 on Sep 24, 1993' };
+  }
+  if (metadata.entity_id === 'RUS_1993' && targetDate < '1993-12-11') {
+    return { isValid: false, reason: 'RUS_1993 2:3 dark-blue tricolor took effect with Decree 2126 on Dec 11, 1993 (RUS_1991 applies prior)' };
+  }
+  if (metadata.entity_id === 'APZB_1993' && targetDate < '1993-09-27') {
+    return { isValid: false, reason: 'APZB_1993 Western Bosnia flag took effect on Sep 27, 1993' };
   }
   if (metadata.entity_id === 'SRPSKA_1992' && targetDate < '1992-05-12') {
     return { isValid: false, reason: 'SRPSKA_1992 plain Serbian tricolor was adopted on May 12, 1992' };

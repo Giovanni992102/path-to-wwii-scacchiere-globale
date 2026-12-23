@@ -669,12 +669,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 69,
-        toStep: 99,
+        toStep: 69,
         status: 'active',
         statusLabel: 'Attiva · 179 Stati (+13 nel 1992 · DFJ Estinta / RFJ Esclusa Ris. 777 · MKD Non Ancora ONU)',
         phaseTitle: '179 Membri ONU (1992) · Ammissione Ex-URSS/Balcani/SMR · Ris. 743 UNPROFOR, 757 Embargo RFJ, 777, 794 UNITAF & 797 ONUMOZ',
         summary:
           'Nel 1992 entrano 13 nuovi membri ONU: 2 marzo (ARM, AZE, KAZ, KGZ, MDA, TJK, TKM, UZB, SMR), 22 maggio (SVN_REP, HRV_REP, BIH) e 31 luglio (GEO), portando il totale a 179 (con UKR e BLR già seggi originari dal 1945 e RUS_FED succeduta a SOV). La RSFJ (DFJ) si estingue e la Ris. CdS 777 nega alla RFJ (FRY) la successione automatica; la Macedonia (MKD) NON è ancora ammessa al 31 dicembre 1992. Missioni autorizzate: UNPROFOR (Ris. 743), UNTAC (Ris. 745), embargo RFJ (Ris. 757), UNITAF Somalia (Ris. 794), ONUMOZ Mozambico (Ris. 797).',
+      },
+      {
+        fromStep: 70,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 184 Stati (+6 Ingressi − ČSFR · CZE, SVK_REP, MKD FYROM, ERI, MCO, AND · UNOSOM II & UNAMIR)',
+        phaseTitle: '184 Membri ONU (1993) · CZE & SVK_REP (19 Gen), FYROM (8 Apr), ERI & MCO (28 Mag), AND (28 Lug) · Ris. 822/853/874/884',
+        summary:
+          'Nel 1993 si estingue la ČSFR ed entrano 6 nuovi membri: Repubblica Ceca e Repubblica Slovacca (19 gen), Macedonia/FYROM (8 apr), Eritrea e Monaco (28 mag) e Andorra (28 lug), portando il totale a 184 Stati membri. Sul terreno: UNOSOM II sostituisce UNITAF in Somalia (4 mag), UNAMIR si schiera in Ruanda (autunno), termina UNTAC in Cambogia (autunno) e le Ris. CdS 822, 853, 874 e 884 condannano l’occupazione armata dei distretti azeri attorno al Nagorno-Karabakh.',
       },
     ],
     milestones: [
@@ -712,6 +721,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 66, dateLabel: '15 Feb, 1° Apr & 7–11 Nov 1989', title: 'Ritiro AFG, Missione UNTAG in Namibia & Elezioni SWAPO (159 Membri)', detail: '159 membri ONU invariati; completato ritiro sovietico in Afghanistan (15 feb) e vietnamita in Cambogia (26 set); missione UNTAG supervisiona le elezioni in Namibia (indipendenza solo mar 1990).' },
       { step: 67, dateLabel: '23 Apr, 2 Ago & 22 Dic 1990', title: '159 Membri (+NAM +LIE, YEM/BRD Unificati), Ris. 661/662/678 Kuwait & Ris. 683 TTPI', detail: 'Ammesse Namibia (23 apr) e Liechtenstein (18 set), unificati Yemen (22 mag) e Germania (3 ott) mantenendo 159 membri ONU; embargo/ultimatum sul Kuwait e fine mandato fiduciario su FSM/MHL/CNMI (Palau resta TTPI).' },
       { step: 69, dateLabel: '2 Mar, 22 Mag, 31 Lug & 3 Dic 1992', title: '179 Membri (+13), Ris. 743 UNPROFOR, 757/777 RFJ, 745 UNTAC, 794 UNITAF & 797 ONUMOZ', detail: 'Ammessi 8 ex-URSS + SMR (2 mar), SVN_REP/HRV_REP/BIH (22 mag) e GEO (31 lug); esclusa RFJ (Ris. 777), MKD non ancora ammessa. Autorizzate UNPROFOR, UNTAC, UNITAF (Somalia) e ONUMOZ (Mozambico).' },
+      { step: 70, dateLabel: '19 Gen, 8 Apr, 28 Mag & 28 Lug 1993', title: '184 Membri (+6 − ČSFR) · UNOSOM II, UNAMIR & Ris. 822/853/874/884', detail: 'Ammesse CZE e SVK_REP (19 gen), Macedonia/FYROM (8 apr), Eritrea e Monaco (28 mag) e Andorra (28 lug). Fine UNTAC in Cambogia; UNOSOM II in Somalia; UNAMIR in Ruanda.' },
     ],
     members: [
       { code: 'USA', role: 'P5 · Veto', joinStep: 10 },
@@ -891,6 +901,11 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'HRV_REP', label: 'Repubblica di Croazia (22 Mag 1992)', role: 'Membro', joinStep: 69 },
       { code: 'BIH', label: 'Repubblica di Bosnia ed Erzegovina (22 Mag 1992)', role: 'Membro', joinStep: 69 },
       { code: 'GEO', label: 'Repubblica di Georgia (31 Lug 1992)', role: 'Membro', joinStep: 69 },
+      { code: 'SVK_REP', label: 'Repubblica Slovacca (19 Gen 1993)', role: 'Membro', joinStep: 70 },
+      { code: 'MKD', label: 'Ex Repubblica Jugoslava di Macedonia / FYROM (8 Apr 1993)', role: 'Membro', joinStep: 70 },
+      { code: 'ERI', label: 'Stato di Eritrea (28 Mag 1993)', role: 'Membro', joinStep: 70 },
+      { code: 'MCO', label: 'Principato di Monaco (28 Mag 1993)', role: 'Membro', joinStep: 70 },
+      { code: 'AND', label: 'Principato di Andorra (28 Lug 1993)', role: 'Membro', joinStep: 70 },
     ],
   },
 
@@ -1165,12 +1180,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 69,
-        toStep: 99,
+        toStep: 69,
         status: 'active',
         statusLabel: 'Attiva · CEE a 12 Membri (Maastricht Firmato 7 Feb 1992 · UE Non Ancora in Vigore)',
         phaseTitle: 'Firma del Trattato di Maastricht (7 Feb 1992) — Ancora CEE a 12 (UE dal 1° Nov 1993)',
         summary:
           'Il 7 febbraio 1992 i Dodici firmano il Trattato di Maastricht sull’Unione Europea. Dopo il NO del referendum danese (2 giugno) e il SÌ francese (20 settembre), il processo di ratifica prosegue: al 31 dicembre 1992 la CEE conta ancora 12 Stati membri e l’UE NON è ancora in vigore (entrerà in vigore il 1° novembre 1993; Mercato Unico dal 1° gennaio 1993).',
+      },
+      {
+        fromStep: 70,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · Unione Europea (UE) a 12 Stati Membri (Maastricht in Vigore 1° Nov 1993)',
+        phaseTitle: 'Mercato Unico (1° Gen) & Nascita dell’Unione Europea — UE a 12 (1° Nov 1993)',
+        summary:
+          'Dopo l’avvio del Mercato Unico Europeo (1° gen 1993), il secondo referendum danese (18 mag) e la sentenza tedesca di ottobre, il 1° novembre 1993 entra ufficialmente in vigore il Trattato di Maastricht, istituendo l’Unione Europea (UE) a 12 Stati membri con struttura a tre pilastri (Comunità Europee come primo pilastro).',
       },
     ],
     milestones: [
@@ -1770,12 +1794,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 69,
-        toStep: 99,
+        toStep: 69,
         status: 'active',
         statusLabel: 'Attiva · 16 Membri (NACC Allargato · Supporto Embargo Adriatico Sharp Guard / Ris. 757)',
         phaseTitle: 'NATO Post-Guerra Fredda (1992) · Missioni di Supporto Adriatico & No-Fly Zone Bosnia (Deny Flight Prelim.)',
         summary:
           'La NATO (16 membri invariati) estende il NACC alle repubbliche ex-sovietiche e avvia nel 1992 le operazioni di monitoraggio marittimo nell’Adriatico a supporto dell’embargo ONU sulla RFJ (Ris. 757) e della sorveglianza aerea su Bosnia.',
+      },
+      {
+        fromStep: 70,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 16 Membri (Op. Deny Flight Bosnia Apr & Sharp Guard Adriatico Giu 1993)',
+        phaseTitle: 'NATO 1993 · Operazione Deny Flight (Bosnia) & Sharp Guard (Adriatico)',
+        summary:
+          'Nel 1993 la NATO (16 membri invariati) avvia le operazioni Deny Flight sulla No-Fly Zone in Bosnia (aprile) e Sharp Guard nell’Adriatico (giugno) a sostegno delle risoluzioni ONU sull’ex Jugoslavia.',
       },
     ],
     milestones: [
@@ -4128,17 +4161,27 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 69,
-        toStep: 99,
+        toStep: 69,
         status: 'active',
         statusLabel: 'Attiva · 11 Membri (Protocollo di Lisbona START I 23 Mag 1992 · Crisi Tagikistan & Transnistria)',
         phaseTitle: 'CSI 1992 · Protocollo di Lisbona START I, Trattato di Tashkent & Gestione Crisi Post-Sovietiche',
         summary:
           'Nel 1992 la CSI mantiene 11 membri (Baltiche e Georgia fuori). Il 23 maggio Russia, Bielorussia, Kazakistan e Ucraina firmano con gli USA il Protocollo di Lisbona su START I; il 15 maggio parte a Tashkent il Trattato di Sicurezza Collettiva mentre divampano i conflitti in Tagikistan, Transnistria e Caucaso.',
       },
+      {
+        fromStep: 70,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 12 Membri (Ratifica Azerbaigian Set & Ingresso Georgia Dic 1993 · Baltiche Fuori)',
+        phaseTitle: 'CSI a 12 Membri (1993) · Adesioni Azerbaigian (Set) & Georgia (Dic)',
+        summary:
+          'Nel 1993 l’Azerbaigian di Heydar Aliyev ratifica ufficialmente l’adesione alla CSI (settembre) e la Georgia di Eduard Ševardnadze entra nella Comunità (dicembre), portando il blocco a 12 membri; restano fuori Estonia, Lettonia e Lituania.',
+      },
     ],
     milestones: [
       { step: 68, dateLabel: '8 Dic 1991', title: 'Accordi di Beloveža (RUS_FED, UKR, BLR)', detail: 'El’cin, Kravčuk e Šuškevič dichiarano la fine dell’URSS e istituiscono la CSI.' },
       { step: 68, dateLabel: '21 Dic 1991', title: 'Protocollo di Alma-Ata (11 Membri CSI)', detail: 'Aderiscono altre 8 ex repubbliche sovietiche; fuori i tre Paesi baltici e la Georgia di Gamsakhurdia.' },
+      { step: 70, dateLabel: 'Set & Dic 1993', title: 'Azerbaigian Ratifica & Georgia Entra nella CSI (12 Membri)', detail: 'Baku ratifica l’ingresso a settembre (Heydar Aliyev) e Tbilisi aderisce a dicembre (Eduard Ševardnadze); le tre repubbliche baltiche restano fuori.' },
     ],
     members: [
       { code: 'RUS_FED', label: 'Federazione Russa', role: 'Fondatore', joinStep: 68 },
@@ -4152,6 +4195,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'TKM', label: 'Turkmenistan', role: 'Fondatore', joinStep: 68 },
       { code: 'KGZ', label: 'Kirghizistan', role: 'Fondatore', joinStep: 68 },
       { code: 'TJK', label: 'Tagikistan', role: 'Fondatore', joinStep: 68 },
+      { code: 'GEO', label: 'Georgia (Dic 1993)', role: 'Membro', joinStep: 70 },
     ],
   },
 ];
