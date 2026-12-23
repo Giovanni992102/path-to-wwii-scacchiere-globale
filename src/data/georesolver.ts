@@ -15549,7 +15549,7 @@ export function applyStep71Overrides(ft: any, s: number, res: ResolvedTerritory)
   if (cleanId === 'SOV_ADM1_AZE_HORADIZ') {
     return makeResult(
       'AZE',
-      'Horadiz (Fizuli Sud) — Riconquistata dall’Azerbaigian (5 Gen 1994 · Protocollo Biškek)',
+      'Horadiz (Füzuli Sud) — Riconquistata dall’Azerbaigian (5 Gen 1994 · Protocollo Biškek)',
       '5 Gennaio 1994: nella controffensiva invernale, l’esercito azero riconquista la cittadina ferroviaria strategica di Horadiz sul fiume Aras. Il 12 maggio il Protocollo di Biškek congela la linea del fronte.',
       'Neutrale',
       "Repubblica dell'Azerbaigian — Pres. Heydar Aliyev (Horadiz · Dic 1994)"

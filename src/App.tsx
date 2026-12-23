@@ -30645,6 +30645,7 @@ export default function App() {
           if (resolveHistoricalFlag('PLW', 71)?.entity_id !== 'PLW_1994') return fail('flag_plw_1994');
           if (resolveHistoricalFlag('PSE', 71)?.entity_id !== 'PSE_1988') return fail('flag_pse_1988');
           if (resolveHistoricalFlag('AFG_TALIBAN', 71)?.entity_id !== 'AFG_TALIBAN_1994') return fail('flag_taliban_1994');
+          if (resolveHistoricalFlag('HERCEG_BOSNA', 71)?.entity_id !== 'HERCEG_BOSNA_1992') return fail('flag_hrhb_1994');
           if (getCountryFlagSvg('SAF', 71) !== getCountryFlagSvg('SAF_1994', 71)) return fail('vis_saf_71');
           if (getCountryFlagSvg('PLW', 71) !== getCountryFlagSvg('PLW_1994', 71)) return fail('vis_plw_71');
           if (getCountryFlagSvg('AFG_TALIBAN', 71) !== getCountryFlagSvg('AFG_TALIBAN_1994', 71)) return fail('vis_taliban_71');
@@ -30696,14 +30697,22 @@ export default function App() {
               }
               const blob = `${rc.name || ''} | ${rc.note || ''} | ${rc.adminEntity || ''} | ${rc.historicalContext || ''}`;
               if (childId === 'BA_HIST_KUPRES') {
-                if (checkStep <= 3 && !/Vrbaska Banovina/i.test(rc.adminEntity || '')) return fail(`kupres_vrbaska_s${checkStep}`);
-                if (checkStep >= 4 && checkStep <= 7 && !/Banovina Hrvatska|Banovina di Croazia/i.test(rc.adminEntity || '')) {
+                if (checkStep <= 4 && !/Primorska Banovina/i.test(rc.adminEntity || '')) return fail(`kupres_primorska_s${checkStep}`);
+                if (checkStep >= 5 && checkStep <= 7 && !/Banovina Hrvatska|Banovina di Croazia/i.test(rc.adminEntity || '')) {
                   return fail(`kupres_hrv_s${checkStep}`);
                 }
+                if (checkStep >= 8 && checkStep <= 14 && !/Pliva i Rama/i.test(rc.adminEntity || '')) return fail(`kupres_pliva_s${checkStep}`);
+                if (checkStep >= 15 && checkStep <= 16 && !/Lašva-Rama/i.test(rc.adminEntity || '')) return fail(`kupres_lasva_s${checkStep}`);
                 if (checkStep < 71 && /Operazione Cincar|Op\. Cincar|FBiH/i.test(blob)) return fail(`kupres_pre71_leak_s${checkStep}`);
               }
               if (childId === 'SOV_ADM1_AZE_HORADIZ') {
                 if (checkStep === 0 && !/ZSFSR|Transcaucasica/i.test(rc.adminEntity || '')) return fail('horadiz_s0_tsfsr');
+                if (checkStep <= 35 && (!/Karyagino/i.test(rc.adminEntity || '') || /Füzuli|Fizuli/i.test(blob))) {
+                  return fail(`horadiz_karyagino_s${checkStep}`);
+                }
+                if (checkStep >= 36 && checkStep <= 64 && !/Füzuli/i.test(rc.adminEntity || '')) {
+                  return fail(`horadiz_fuzuli_s${checkStep}`);
+                }
                 if (checkStep < 71 && /5 Gennaio 1994|Biškek|Protocollo di Biškek/i.test(blob)) return fail(`horadiz_pre71_leak_s${checkStep}`);
               }
             }

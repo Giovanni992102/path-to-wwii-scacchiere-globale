@@ -52,28 +52,36 @@ export function refineSplit1994Timeline(
         'Republika Srpska — VRS (Kupres · Dic 1992)'
       );
     }
-    if (step <= 3) {
+    if (step <= 4) {
       return withText(
         parentRes,
-        'Kupres (Vrbaska Banovina — Regno di Jugoslavia)',
-        '1936–Marzo 1939 (Regno di Jugoslavia): altopiano montuoso di Kupres tra Bosnia centrale ed Erzegovina occidentale, parte della Vrbaska Banovina (Banja Luka).',
-        'Regno di Jugoslavia — Vrbaska Banovina (Banja Luka)'
+        'Kupres (Primorska Banovina — Regno di Jugoslavia)',
+        '1936–Aprile 1939 (Regno di Jugoslavia): altopiano montuoso di Kupres tra Bosnia centrale ed Erzegovina occidentale, parte della Primorska Banovina (Banovina del Litorale, sede Spalato) prima dello Sporazum Cvetković–Maček dell’agosto 1939.',
+        'Regno di Jugoslavia — Primorska Banovina (Spalato)'
       );
     }
     if (step <= 7) {
       return withText(
         parentRes,
-        'Kupres (Banovina Hrvatska · 1939–1941)',
-        'Agosto 1939 – 1940 (Sporazum Cvetković–Maček): il distretto di Kupres confluisce nella nuova Banovina autonoma di Croazia all’interno del Regno di Jugoslavia.',
+        'Kupres (Banovina Hrvatska · Ago 1939–1941)',
+        '26 Agosto 1939 – 1940 (Sporazum Cvetković–Maček): il distretto di Kupres confluisce con la Primorska Banovina nella nuova Banovina autonoma di Croazia all’interno del Regno di Jugoslavia.',
         'Regno di Jugoslavia — Banovina di Croazia (Banovina Hrvatska)'
+      );
+    }
+    if (step <= 14) {
+      return withText(
+        parentRes,
+        'Kupres (NDH — Velika župa Pliva i Rama)',
+        'Aprile 1941 – Giugno 1944 (Stato Indipendente di Croazia — NDH): altopiano strategico di Kupres nella Velika župa Pliva i Rama (sede Jajce; distretto autonomo dal 1° set 1941), teatro di aspri combattimenti tra partigiani della NOVJ e truppe dell’Asse/NDH.',
+        'Nezavisna Država Hrvatska (NDH) — Velika župa Pliva i Rama (Jajce)'
       );
     }
     if (step <= 16) {
       return withText(
         parentRes,
-        'Kupres (NDH — Velika župa Pliva i Rama)',
-        '1941–1944 (Stato Indipendente di Croazia — NDH): altopiano strategico di Kupres nella Velika župa Pliva i Rama, teatro di duri combattimenti tra partigiani della NOVJ e truppe dell’Asse/NDH.',
-        'Nezavisna Država Hrvatska (NDH) — Velika župa Pliva i Rama'
+        'Kupres (NDH — Velika župa Lašva-Rama · Lug–Dic 1944)',
+        'Luglio – Dicembre 1944 (NDH): dopo la soppressione della Velika župa Pliva i Rama (5 luglio 1944), il distretto di Kupres passa alla Velika župa Lašva-Rama (sede Travnik) mentre infuriano i combattimenti con la NOVJ.',
+        'Nezavisna Država Hrvatska (NDH) — Velika župa Lašva-Rama (Travnik)'
       );
     }
     if (step <= 18) {
@@ -155,15 +163,23 @@ export function refineSplit1994Timeline(
     if (step === 0) {
       return withText(
         parentRes,
-        'Horadiz / Füzuli Sud (RSFS Transcaucasica — URSS)',
-        'Gennaio 1936 (RSFS Transcaucasica / ZSFSR fino al 5 dic 1936): settore ferroviario di Horadiz sul fiume Aras nella RSS Azera, esterno al Nagorno-Karabakh.',
-        'URSS — RSFS Transcaucasica (ZSFSR · RSS Azera)'
+        'Horadiz / Karyagino Sud (RSFS Transcaucasica — URSS)',
+        'Gennaio 1936 (RSFS Transcaucasica / ZSFSR fino al 5 dic 1936): stazione ferroviaria e settore agricolo di Horadiz lungo il fiume Aras nel distretto di Karyagino (RSS Azera), esterno al Nagorno-Karabakh.',
+        'URSS — RSFS Transcaucasica (ZSFSR · Distretto di Karyagino)'
+      );
+    }
+    if (step <= 35) {
+      return withText(
+        parentRes,
+        'Horadiz / Karyagino Sud (RSS Azera — URSS)',
+        '1937–1958 (RSS Azera): stazione ferroviaria e settore agricolo di Horadiz lungo il fiume Aras nel distretto di Karyagino (Qaryagin rayonu), esterno al NKAO.',
+        'URSS — RSS Azera (Distretto di Karyagino / Aras)'
       );
     }
     return withText(
       parentRes,
       'Horadiz / Füzuli Sud (RSS Azera — URSS)',
-      '1937–1987 (RSS Azera): stazione ferroviaria e territorio agricolo di Horadiz sul fiume Aras (distretto di Füzuli, noto come Karyagino fino al 1959), esterno al NKAO e distinto dal bacino petrolifero di Baku.',
+      '1959–1987 (RSS Azera): stazione ferroviaria e settore agricolo di Horadiz lungo il fiume Aras nel distretto di Füzuli (ridenominato da Karyagino nel 1959 per il 400° anniversario del poeta Muhammad Fuzuli), esterno al NKAO.',
       'URSS — RSS Azera (Distretto di Füzuli / Aras)'
     );
   }
