@@ -1,7 +1,7 @@
 import { HISTORICAL_CITIES, getCityOwner } from '../components/TacticalMap';
 import * as d3 from 'd3';
 import { ResolvedTerritory, StatsStep } from '../types';
-import { resolveFeature, resolveHB, applyStep68Overrides, applyStep69Overrides, applyStep70Overrides } from './georesolver';
+import { resolveFeature, resolveHB, applyStep68Overrides, applyStep69Overrides, applyStep70Overrides, applyStep71Overrides } from './georesolver';
 import { isFrenchPacificProvince } from './frenchPacificProvinces';
 import { getOwnerMeta } from './owners';
 import { getExtendedToponym } from './historicalToponyms';
@@ -10,6 +10,7 @@ import { buildFeaturePopulationContext } from './historicalPopulation';
 import { refineCroatiaSplitTimeline } from './croatiaSplitTimeline';
 import { SPLIT_1992_PARENTS, refineSplit1992Timeline } from './splits1992Timeline';
 import { SPLIT_1993_PARENTS, refineSplit1993Timeline } from './splits1993Timeline';
+import { SPLIT_1994_PARENTS, refineSplit1994Timeline } from './splits1994Timeline';
 import { resolveWesternSaharaRasdSplit, refineWesternSaharaParentLabels } from './westernSaharaTimeline';
 
 /**
@@ -293,6 +294,20 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     };
     return refineCroatiaSplitTimeline(origFidUpper, step, resolveHistoricalTruth(parentView, step));
   }
+  // Pre-1994 deterministic delegation + era-accurate labels/notes for 1994 watertight split polygons (Steps 0..70 ownership bit-for-bit identical to parents)
+  if (step < 71 && SPLIT_1994_PARENTS[origFidUpper]) {
+    const parentId = SPLIT_1994_PARENTS[origFidUpper];
+    const parentView = {
+      ...feature,
+      id: parentId,
+      properties: {
+        ...(feature.properties || {}),
+        id: parentId,
+        NUTS_ID: parentId,
+      },
+    };
+    return refineSplit1994Timeline(origFidUpper, step, resolveHistoricalTruth(parentView, step));
+  }
   // Pre-1993 deterministic delegation + era-accurate labels/notes for 1993 watertight split polygons (Steps 0..69 ownership bit-for-bit identical to parents)
   if (step < 70 && SPLIT_1993_PARENTS[origFidUpper]) {
     const parentId = SPLIT_1993_PARENTS[origFidUpper];
@@ -352,6 +367,9 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
   }
   if (step >= 70) {
     resolved = applyStep70Overrides(feature, step, resolved);
+  }
+  if (step >= 71) {
+    resolved = applyStep71Overrides(feature, step, resolved);
   }
   resolved = refineCroatiaSplitTimeline(origFidUpper, step, resolved);
   resolved = refineWesternSaharaParentLabels(origFidUpper, step, resolved);

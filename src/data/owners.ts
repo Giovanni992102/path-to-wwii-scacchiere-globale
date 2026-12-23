@@ -4205,6 +4205,45 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     aliases: ['APZB', 'APWB', 'WESTERN_BOSNIA', 'BOSNIA_OCCIDENTALE'],
     isSubject: false,
   },
+  PLW: {
+    id: 'PLW',
+    c: '#0ea5e9',
+    f: 'Neutrale',
+    l: () => 'Repubblica di Palau (Indipendenza 1° Ott 1994 · COFA USA · 185° ONU 15 Dic · PLW_1994)',
+    shortName: 'Palau',
+    leader: 'Presidente Kuniwo Nakamura (Koror · COFA USA 1° Ott 1994)',
+    capital: 'Koror',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['PLW', 'PW', 'PALAU', 'REPUBLIC_OF_PALAU'],
+    isSubject: false,
+  },
+  PSE: {
+    id: 'PSE',
+    c: '#16a34a',
+    f: 'Neutrale',
+    l: () => 'Autorità Nazionale Palestinese — ANP (Accordo Gaza–Gerico 4 Mag 1994 · PSE_1988)',
+    shortName: 'ANP / Palestina',
+    leader: 'Presidente Yasser Arafat (Gaza / Gerico · dal 1° Lug 1994)',
+    capital: 'Gaza (sede provvisoria ANP)',
+    tier: 'autonomous',
+    overlordCode: null,
+    aliases: ['PSE', 'PALESTINE', 'ANP', 'PNA', 'STATE_OF_PALESTINE'],
+    isSubject: false,
+  },
+  AFG_TALIBAN: {
+    id: 'AFG_TALIBAN',
+    c: '#d6d3d1',
+    f: 'Neutrale',
+    l: () => 'Movimento dei Talebani (Kandahar & Sud Pashtun · Autunno 1994 · Bandiera Bianca)',
+    shortName: 'Talebani (AFG)',
+    leader: 'Mullah Mohammad Omar (Kandahar · Nov 1994)',
+    capital: 'Kandahar',
+    tier: 'autonomous',
+    overlordCode: null,
+    aliases: ['AFG_TALIBAN', 'TALIBAN', 'TALEBANI'],
+    isSubject: false,
+  },
 
   // ==========================================
   // FALLBACK NEUTRALE GENERALE
@@ -4856,6 +4895,9 @@ export const OWNER_ALIASES: Record<string, string> = {
   SVK_REP: 'SVK_REP',
   ERI: 'ERI',
   APZB: 'APZB',
+  PLW: 'PLW',
+  PSE: 'PSE',
+  AFG_TALIBAN: 'AFG_TALIBAN',
 };
 
 /**

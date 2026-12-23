@@ -295,6 +295,11 @@ import {
   PRK_1992_DATA_URL,
   PAR_1990_DATA_URL,
 } from './flags/flags1992_audit';
+import {
+  SAF_1994_DATA_URL,
+  PLW_1994_DATA_URL,
+  AFG_TALIBAN_1994_DATA_URL,
+} from './flags/flags1994';
 
 const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: number }> = {
   MOZ_1975: { dataUrl: MOZ_1975_DATA_URL, width: 1023, height: 614 },
@@ -426,6 +431,9 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   BRA_1992: { dataUrl: BRA_1992_DATA_URL, width: 1000, height: 700 },
   PRK_1992: { dataUrl: PRK_1992_DATA_URL, width: 1200, height: 600 },
   PAR_1990: { dataUrl: PAR_1990_DATA_URL, width: 1000, height: 540 },
+  SAF_1994: { dataUrl: SAF_1994_DATA_URL, width: 900, height: 600 },
+  PLW_1994: { dataUrl: PLW_1994_DATA_URL, width: 800, height: 500 },
+  AFG_TALIBAN_1994: { dataUrl: AFG_TALIBAN_1994_DATA_URL, width: 900, height: 600 },
 };
 
 import { FLAGS_1936 } from './flags/flags1936';
@@ -1820,9 +1828,12 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
 
 
-  // SUD AFRICA (1928-1994) — Prinsenvlag ufficiale con 3 mini-bandiere (Wikimedia Commons verbatim)
+  // SUD AFRICA (1928-1994: Prinsenvlag vs 27 Apr 1994+: Nuova Bandiera 2:3 — Wikimedia Commons verbatim)
 
-  SAF: () => officialSvgFlag('SAF_1928', 'Unione Sudafricana — Prinsenvlag (1928–1994)'),
+  SAF: (step?: number) =>
+    step !== undefined && step >= 71
+      ? officialSvgFlag('SAF_1994', 'Repubblica del Sudafrica — Bandiera Post-Apartheid 2:3 (27 Aprile 1994+)')
+      : officialSvgFlag('SAF_1928', 'Unione / Repubblica Sudafricana — Prinsenvlag (1928–26 Aprile 1994)'),
 
 
 
@@ -4469,6 +4480,21 @@ HISTORICAL_FLAGS['ICH_1991'] = () =>
   officialSvgFlag('ICH_1991', "Repubblica Cecena d'Ichkeria — Bandiera Verde con Strisce Bianco-Rosso (Novembre 1991)");
 HISTORICAL_FLAGS['ICH'] = HISTORICAL_FLAGS['ICH_1991'];
 
+// ── 1994 Verbatim Official Flags (step 71 · DIC 1994) ──
+HISTORICAL_FLAGS['SAF_1994'] = () =>
+  officialSvgFlag('SAF_1994', 'Repubblica del Sudafrica — Bandiera Post-Apartheid 2:3 (27 Aprile 1994+)');
+HISTORICAL_FLAGS['ZAF'] = (step?: number) => HISTORICAL_FLAGS['SAF'](step);
+HISTORICAL_FLAGS['SOUTH_AFRICA'] = (step?: number) => HISTORICAL_FLAGS['SAF'](step);
+HISTORICAL_FLAGS['SUDAFRICA'] = (step?: number) => HISTORICAL_FLAGS['SAF'](step);
+HISTORICAL_FLAGS['PLW_1994'] = () =>
+  officialSvgFlag('PLW_1994', 'Repubblica di Palau — Luna Piena Oro in Campo Azzurro 5:8 (Sovrana 1° Ottobre 1994+)');
+HISTORICAL_FLAGS['PLW'] = HISTORICAL_FLAGS['PLW_1994'];
+HISTORICAL_FLAGS['PALAU'] = HISTORICAL_FLAGS['PLW_1994'];
+HISTORICAL_FLAGS['AFG_TALIBAN_1994'] = () =>
+  officialSvgFlag('AFG_TALIBAN_1994', 'Movimento dei Talebani — Bandiera Bianca Pura (1994–1997 · Pre-Shahada Ott 1997)');
+HISTORICAL_FLAGS['AFG_TALIBAN'] = HISTORICAL_FLAGS['AFG_TALIBAN_1994'];
+HISTORICAL_FLAGS['TALIBAN'] = HISTORICAL_FLAGS['AFG_TALIBAN_1994'];
+
 HISTORICAL_FLAGS['PMR_1991'] = () => HISTORICAL_FLAGS['MDA_SSR_1952']();
 HISTORICAL_FLAGS['PMR'] = HISTORICAL_FLAGS['PMR_1991'];
 
@@ -6255,12 +6281,26 @@ export function getSecondaryCoFlag(
     };
   }
 
-  if (step >= 69 && code === 'HERCEG_BOSNA') {
+  if (step >= 71 && code === 'PSE') {
     return {
-      code: 'HRV_REP',
-      title: 'Sostegno Croazia (Zagabria) — Comunità Croata di Herceg-Bosna (HVO · Dic 1992)',
-      openTarget: 'HRV_REP',
+      code: 'ISR',
+      title: 'Accordo Gaza–Gerico (4 Mag 1994) — Insediamenti e Corridoi Militari Israeliani Residui nella Striscia di Gaza',
+      openTarget: 'ISR',
     };
+  }
+
+  if (step >= 69 && code === 'HERCEG_BOSNA') {
+    return step >= 71
+      ? {
+          code: 'BIH',
+          title: 'Accordo di Washington (18 Mar 1994) — Federazione di Bosnia ed Erzegovina (FBiH · Strutture Transitorie HVO)',
+          openTarget: 'BIH',
+        }
+      : {
+          code: 'HRV_REP',
+          title: 'Sostegno Croazia (Zagabria) — Comunità Croata di Herceg-Bosna (HVO · Dic 1992)',
+          openTarget: 'HRV_REP',
+        };
   }
 
   if (step >= 69 && code === 'NKR') {
@@ -6271,10 +6311,21 @@ export function getSecondaryCoFlag(
     };
   }
 
+  if (step >= 71 && code === 'HAI') {
+    return {
+      code: 'USA',
+      title: 'Operation Uphold Democracy (19 Set 1994) — Forza Multinazionale USA/ONU & Ritorno di Jean-Bertrand Aristide (15 Ott)',
+      openTarget: 'USA',
+    };
+  }
+
   if (step >= 70 && code === 'SOM') {
     return {
       code: 'UN_1947',
-      title: 'UNOSOM II (Subentrata a UNITAF il 4 Mag 1993 · Battaglia di Mogadiscio 3–4 Ott)',
+      title:
+        step >= 71
+          ? 'UNOSOM II in Smobilitazione (USA Ritirati 31 Mar 1994 · Termine Missione Mar 1995)'
+          : 'UNOSOM II (Subentrata a UNITAF il 4 Mag 1993 · Battaglia di Mogadiscio 3–4 Ott)',
       openTarget: 'UN_1947',
     };
   }
@@ -6290,12 +6341,15 @@ export function getSecondaryCoFlag(
   if (step >= 70 && code === 'RWA') {
     return {
       code: 'UN_1947',
-      title: 'Missione ONU UNAMIR (Accordi di Arusha 4 Ago 1993 · Pre-Genocidio Apr 1994)',
+      title:
+        step >= 71
+          ? 'Missione ONU UNAMIR II (Post-Genocidio & Vittoria RPF · Dic 1994)'
+          : 'Missione ONU UNAMIR (Accordi di Arusha 4 Ago 1993 · Pre-Genocidio Apr 1994)',
       openTarget: 'UN_1947',
     };
   }
 
-  if (step >= 70 && code === 'MOZ') {
+  if (step === 70 && code === 'MOZ') {
     return {
       code: 'UN_1947',
       title: 'Missione ONU ONUMOZ (Attuazione Accordi Generali di Pace di Roma · 1993)',

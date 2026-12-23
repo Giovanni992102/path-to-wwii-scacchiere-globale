@@ -678,12 +678,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 70,
-        toStep: 99,
+        toStep: 70,
         status: 'active',
         statusLabel: 'Attiva · 184 Stati (+6 Ingressi − ČSFR · CZE, SVK_REP, MKD FYROM, ERI, MCO, AND · UNOSOM II & UNAMIR)',
         phaseTitle: '184 Membri ONU (1993) · CZE & SVK_REP (19 Gen), FYROM (8 Apr), ERI & MCO (28 Mag), AND (28 Lug) · Ris. 822/853/874/884',
         summary:
           'Nel 1993 si estingue la ČSFR ed entrano 6 nuovi membri: Repubblica Ceca e Repubblica Slovacca (19 gen), Macedonia/FYROM (8 apr), Eritrea e Monaco (28 mag) e Andorra (28 lug), portando il totale a 184 Stati membri. Sul terreno: UNOSOM II sostituisce UNITAF in Somalia (4 mag), UNAMIR si schiera in Ruanda (autunno), termina UNTAC in Cambogia (autunno) e le Ris. CdS 822, 853, 874 e 884 condannano l’occupazione armata dei distretti azeri attorno al Nagorno-Karabakh.',
+      },
+      {
+        fromStep: 71,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 185 Stati (+PLW 15 Dic 1994 · SAF Pieno Rientro AG 23 Giu · UNASOG Aouzou · UNAMIR · Ris. 940 Haiti)',
+        phaseTitle: '185 Membri ONU (1994) · Ingresso Palau (15 Dic), Fine Embargo SAF (25 Mag), Riconoscimento Kuwait da Iraq & Haiti',
+        summary:
+          'Il 15 dicembre 1994 entra Palau (PLW) come 185° Stato membro dopo la fine dell’ultimo mandato fiduciario ONU (TTPI, 1° ott). Dopo la fine dell’apartheid, il CdS revoca l’embargo sulle armi al Sudafrica (Ris. 919, 25 mag) e l’AG ripristina la piena partecipazione SAF (23 giu). Missione UNASOG supervisiona il ritiro libico da Aouzou (mag); la Ris. 940 autorizza la forza multinazionale ad Haiti; il 10 nov l’Iraq riconosce formalmente il Kuwait e i confini ONU.',
       },
     ],
     milestones: [
@@ -722,6 +731,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 67, dateLabel: '23 Apr, 2 Ago & 22 Dic 1990', title: '159 Membri (+NAM +LIE, YEM/BRD Unificati), Ris. 661/662/678 Kuwait & Ris. 683 TTPI', detail: 'Ammesse Namibia (23 apr) e Liechtenstein (18 set), unificati Yemen (22 mag) e Germania (3 ott) mantenendo 159 membri ONU; embargo/ultimatum sul Kuwait e fine mandato fiduciario su FSM/MHL/CNMI (Palau resta TTPI).' },
       { step: 69, dateLabel: '2 Mar, 22 Mag, 31 Lug & 3 Dic 1992', title: '179 Membri (+13), Ris. 743 UNPROFOR, 757/777 RFJ, 745 UNTAC, 794 UNITAF & 797 ONUMOZ', detail: 'Ammessi 8 ex-URSS + SMR (2 mar), SVN_REP/HRV_REP/BIH (22 mag) e GEO (31 lug); esclusa RFJ (Ris. 777), MKD non ancora ammessa. Autorizzate UNPROFOR, UNTAC, UNITAF (Somalia) e ONUMOZ (Mozambico).' },
       { step: 70, dateLabel: '19 Gen, 8 Apr, 28 Mag & 28 Lug 1993', title: '184 Membri (+6 − ČSFR) · UNOSOM II, UNAMIR & Ris. 822/853/874/884', detail: 'Ammesse CZE e SVK_REP (19 gen), Macedonia/FYROM (8 apr), Eritrea e Monaco (28 mag) e Andorra (28 lug). Fine UNTAC in Cambogia; UNOSOM II in Somalia; UNAMIR in Ruanda.' },
+      { step: 71, dateLabel: '30 Mag, 23 Giu, 31 Lug, 10 Nov & 15 Dic 1994', title: '185 Membri (+PLW) · Fine TTPI, UNASOG Aouzou, Ris. 919 SAF & Ris. 940 Haiti', detail: 'Ingresso di Palau (185° membro, 15 dic); UNASOG chiude il contenzioso di Aouzou (30 mag); Sudafrica riammesso in AG (23 giu, embargo revocato 25 mag); Iraq riconosce il Kuwait (10 nov); missione multinazionale Haiti (Ris. 940).' },
     ],
     members: [
       { code: 'USA', role: 'P5 · Veto', joinStep: 10 },
@@ -906,6 +916,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'ERI', label: 'Stato di Eritrea (28 Mag 1993)', role: 'Membro', joinStep: 70 },
       { code: 'MCO', label: 'Principato di Monaco (28 Mag 1993)', role: 'Membro', joinStep: 70 },
       { code: 'AND', label: 'Principato di Andorra (28 Lug 1993)', role: 'Membro', joinStep: 70 },
+      { code: 'PLW', label: 'Repubblica di Palau (15 Dic 1994 · 185°)', role: 'Membro', joinStep: 71 },
     ],
   },
 
@@ -1189,12 +1200,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 70,
-        toStep: 99,
+        toStep: 70,
         status: 'active',
         statusLabel: 'Attiva · Unione Europea (UE) a 12 Stati Membri (Maastricht in Vigore 1° Nov 1993)',
         phaseTitle: 'Mercato Unico (1° Gen) & Nascita dell’Unione Europea — UE a 12 (1° Nov 1993)',
         summary:
           'Dopo l’avvio del Mercato Unico Europeo (1° gen 1993), il secondo referendum danese (18 mag) e la sentenza tedesca di ottobre, il 1° novembre 1993 entra ufficialmente in vigore il Trattato di Maastricht, istituendo l’Unione Europea (UE) a 12 Stati membri con struttura a tre pilastri (Comunità Europee come primo pilastro).',
+      },
+      {
+        fromStep: 71,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · UE Ancora a 12 Stati Membri (SEE 1° Gen · Referendum AUT/FIN/SWE Sì, NOR No · Pre-1995)',
+        phaseTitle: 'UE a 12 Membri (1994) · Spazio Economico Europeo (SEE, 1° Gen) & Vigilia Quarto Allargamento (1° Gen 1995)',
+        summary:
+          'Dal 1° gennaio 1994 è operativo lo Spazio Economico Europeo (SEE) tra l’UE a 12 e i Paesi EFTA (esclusa la Svizzera). Al Vertice di Corfù (24 giu) Austria, Finlandia, Svezia e Norvegia firmano l’adesione, ratificata dai referendum di AUT, FIN e SWE ma respinta dalla Norvegia (28 nov): al 31 dicembre 1994 l’UE conta ancora rigorosamente 12 Stati membri (ingresso di AUT/FIN/SWE solo il 1° gen 1995). Schengen non ancora in vigore (26 mar 1995).',
       },
     ],
     milestones: [
@@ -1220,6 +1240,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 65, dateLabel: 'Giu & 21 Dic 1988', title: 'Comitato Delors per l’UEM (12 Membri) & Tragedia di Lockerbie', detail: 'Avviato ad Hannover il piano per la futura Unione Economica e Monetaria tra i Dodici; l’attentato a Pan Am 103 su Lockerbie apre una grave crisi con la Libia.' },
       { step: 66, dateLabel: 'Apr, Giu & 8–9 Dic 1989', title: 'Rapporto Delors, Madrid & Vertice di Strasburgo (12 Membri)', detail: 'Confermata la strada verso l’UEM (Fase 1 dal lug 1990) e varati gli aiuti PHARE a Polonia e Ungheria dopo il crollo della Cortina di Ferro.' },
       { step: 67, dateLabel: '19 Giu, 1° Lug & 3 Ott 1990', title: 'Convenzione di Schengen, UEM Fase 1 & Germania Unita nella CEE (12 Membri)', detail: 'Firmata Schengen (Italia 27 nov); libera circolazione capitali nell’UEM Fase 1; integrazione territoriale dell’ex RDT nella BRD dentro la CEE.' },
+      { step: 71, dateLabel: '1° Gen, 24 Giu & 28 Nov 1994', title: 'SEE Operativo · Trattati Adesione Corfù · NO Norvegia (UE Ancora a 12)', detail: 'Nasce lo Spazio Economico Europeo (1° gen); firmato a Corfù l’allargamento (24 giu). Austria, Finlandia e Svezia votano SÌ, la Norvegia vota NO (28 nov, 52,2%). Al 31 dic 1994 restano 12 Stati membri UE.' },
     ],
     members: [
       { code: 'FRA', role: 'Fondatore', joinStep: 25 },
@@ -1803,12 +1824,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 70,
-        toStep: 99,
+        toStep: 70,
         status: 'active',
         statusLabel: 'Attiva · 16 Membri (Op. Deny Flight Bosnia Apr & Sharp Guard Adriatico Giu 1993)',
         phaseTitle: 'NATO 1993 · Operazione Deny Flight (Bosnia) & Sharp Guard (Adriatico)',
         summary:
           'Nel 1993 la NATO (16 membri invariati) avvia le operazioni Deny Flight sulla No-Fly Zone in Bosnia (aprile) e Sharp Guard nell’Adriatico (giugno) a sostegno delle risoluzioni ONU sull’ex Jugoslavia.',
+      },
+      {
+        fromStep: 71,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 16 Membri (Partnership for Peace Gen · Azione Aerea Banja Luka Feb 1994)',
+        phaseTitle: 'NATO 1994 · Partnership for Peace (10 Gen) & Prima Azione Bellica nei Balcani (28 Feb)',
+        summary:
+          'Al Vertice di Bruxelles del 10 gennaio 1994 la NATO (16 membri invariati) lancia la Partnership for Peace (PfP), a cui aderiscono nel corso dell’anno anche ex Paesi del Patto di Varsavia e la Russia (22 giu). Il 28 febbraio i caccia USA NATO abbattono quattro aerei serbo-bosniaci sopra Banja Luka (prima azione di combattimento nella storia dell’Alleanza), seguita dai raid di Goražde (apr) e Udbina (nov).',
       },
     ],
     milestones: [
@@ -1830,6 +1860,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 65, dateLabel: '1° Giu & 7 Dic 1988', title: 'Trattato INF in Vigore (Mosca) & Risposta ai Tagli URSS -500k', detail: 'Entra in vigore l’eliminazione degli euromissili INF; a fine anno la NATO accoglie l’annuncio unilaterale di riduzione sovietica all’ONU (Ronald Reagan ancora Presidente USA).' },
       { step: 66, dateLabel: '29–30 Mag & 2–3 Dic 1989', title: 'Negoziati CFE & Vertice di Malta (Bush–Gorbačëv)', detail: 'La NATO risponde al crollo del blocco orientale con la linea del dialogo; a Malta Bush e Gorbačëv dichiarano chiusa la Guerra Fredda (nessuna riunificazione tedesca prima di ott 1990).' },
       { step: 67, dateLabel: '3 Ott & 19–21 Nov 1990', title: 'Germania Unita nella NATO, Trattato CFE & Carta di Parigi', detail: 'La BRD riunificata resta nella NATO (16 membri); il Trattato CFE e la Carta di Parigi siglano la fine della Guerra Fredda in Europa (schieramento difensivo Desert Shield fuori area nel Golfo).' },
+      { step: 71, dateLabel: '10 Gen & 28 Feb 1994', title: 'Partnership for Peace (PfP) & Incidente Aereo di Banja Luka', detail: 'Lancio del programma Partnership for Peace al Vertice di Bruxelles (10 gen); il 28 febbraio la NATO compie la prima azione di combattimento della sua storia abbattendo 4 velivoli serbo-bosniaci in violazione della No-Fly Zone.' },
     ],
     members: [
       { code: 'USA', role: 'Fondatore', joinStep: 23 },
@@ -2127,6 +2158,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 25, dateLabel: 'Mar–Lug 1950', title: 'Ritiro Polonia dal FMI · Ingresso Pakistan', detail: 'Consolidamento della separazione economica tra blocchi nella Guerra Fredda.' },
       { step: 29, dateLabel: '13–14 Ago 1952', title: 'Adesione di Giappone e Germania Ovest a FMI e BIRS', detail: 'Dopo il Trattato di San Francisco, Giappone e RFT entrano a pieno titolo nelle istituzioni di Bretton Woods.' },
       { step: 31, dateLabel: '31 Dic 1954', title: 'Uscita Cecoslovacchia da FMI e BIRS', detail: 'A decorrere dal 31 dicembre 1954 la Cecoslovacchia cessa di essere membro delle istituzioni di Bretton Woods.' },
+      { step: 71, dateLabel: '15 Apr 1994', title: 'Firma Accordo di Marrakech (Pre-OMC · Operativo 1° Gen 1995)', detail: 'Si chiude l’Uruguay Round del GATT con la firma dell’Accordo di Marrakech istitutivo dell’Organizzazione Mondiale del Commercio (OMC/WTO); fino al 31 dic 1994 resta vigente il solo GATT (OMC operativa dal 1° gen 1995).' },
     ],
     members: [
       { code: 'USA', role: 'Fondatore', joinStep: 14 },
@@ -2951,12 +2983,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 64,
-        toStep: 99,
+        toStep: 70,
         status: 'active',
         statusLabel: 'Attiva · 47 Membri (Uscita della Repubblica delle Figi `FJI` · 15 Ott 1987)',
         phaseTitle: 'Decadenza delle Figi dal Commonwealth (15 Ott 1987 · 47 Membri · Dichiarazione di Vancouver)',
         summary:
           'Dopo i due golpe militari di Sitiveni Rabuka e la proclamazione della Repubblica delle Figi (`FJI`, 6–7 ott 1987), i capi di governo riuniti al CHOGM di Vancouver constatano il 15 ottobre 1987 la decadenza automatica della membership delle Figi (scendendo a 47 membri; Le Figi manterranno comunque la bandiera azzurra `FJI_1970`).',
+      },
+      {
+        fromStep: 71,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 48 Membri (Rientro del Sudafrica Post-Apartheid · 1° Giu 1994)',
+        phaseTitle: 'Rientro del Sudafrica nel Commonwealth (1° Giu 1994 · 48 Membri)',
+        summary:
+          'Dopo l’abolizione dell’apartheid (27 apr) e l’insediamento del Presidente Nelson Mandela (10 mag), il 1° giugno 1994 la Repubblica del Sudafrica (SAF) rientra a pieno titolo nel Commonwealth dopo 33 anni di assenza (dal 31 maggio 1961), portando il totale dei membri modellati a 48.',
       },
     ],
     milestones: [
@@ -2978,13 +3019,14 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 60, dateLabel: '19 Set & 23–29 Nov 1983', title: 'Adesione +Saint Kitts e Nevis (`KNA` · 47) & Vertice CHOGM Nuova Delhi', detail: 'Saint Kitts e Nevis entra nel Commonwealth il 19 settembre; il Vertice CHOGM di Nuova Delhi affronta Grenada e condanna la TRNC.' },
       { step: 61, dateLabel: '1° Gen 1984', title: 'Adesione +Negara Brunei Darussalam (`BRN` · 48 Membri)', detail: 'Il Brunei raggiunge la piena sovranità e aderisce come 48° membro del Commonwealth.' },
       { step: 64, dateLabel: '15 Ott 1987', title: 'Uscita della Repubblica delle Figi (`FJI` · 47 Membri)', detail: 'Dopo i golpe di Rabuka e la proclamazione repubblicana (6–7 ott), le Figi decadono dal Commonwealth al CHOGM di Vancouver.' },
+      { step: 71, dateLabel: '1° Giu 1994', title: 'Rientro del Sudafrica (`SAF` · 48 Membri)', detail: 'Dopo la fine dell’apartheid e l’elezione di Nelson Mandela, il Sudafrica rientra nel Commonwealth dopo 33 anni (uscita 31 mag 1961).' },
     ],
     members: [
       { code: 'UK', role: 'Fondatore', joinStep: 0 },
       { code: 'CAN', role: 'Fondatore', joinStep: 0 },
       { code: 'AST', role: 'Fondatore', joinStep: 0 },
       { code: 'NZL', role: 'Fondatore', joinStep: 0 },
-      { code: 'SAF', role: 'Fondatore', joinStep: 0, leaveStep: 38, exitType: 'Uscito', exitReason: 'Proclamazione Repubblica del Sudafrica & Uscita dal Commonwealth (31 maggio 1961)' },
+      { code: 'SAF', role: 'Fondatore', joinStep: 0, leaveStep: 38, rejoinStep: 71, exitType: 'Uscito', exitReason: 'Proclamazione Repubblica del Sudafrica & Uscita dal Commonwealth (31 maggio 1961) · Rientro post-apartheid il 1° giugno 1994' },
       { code: 'IRE', role: 'Fondatore', joinStep: 0, leaveStep: 23, exitType: 'Uscito', exitReason: 'Republic of Ireland Act (18 aprile 1949)' },
       { code: 'IND', role: 'Membro', joinStep: 19 },
       { code: 'PAK', role: 'Membro', joinStep: 19, leaveStep: 49, exitType: 'Uscito', exitReason: 'Ritiro del Pakistan dal Commonwealth (30 gennaio 1972) dopo il riconoscimento britannico/Commonwealth del Bangladesh' },
@@ -4170,18 +4212,28 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 70,
-        toStep: 99,
+        toStep: 70,
         status: 'active',
         statusLabel: 'Attiva · 12 Membri (Ratifica Azerbaigian Set & Ingresso Georgia Dic 1993 · Baltiche Fuori)',
         phaseTitle: 'CSI a 12 Membri (1993) · Adesioni Azerbaigian (Set) & Georgia (Dic)',
         summary:
           'Nel 1993 l’Azerbaigian di Heydar Aliyev ratifica ufficialmente l’adesione alla CSI (settembre) e la Georgia di Eduard Ševardnadze entra nella Comunità (dicembre), portando il blocco a 12 membri; restano fuori Estonia, Lettonia e Lituania.',
       },
+      {
+        fromStep: 71,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 12 Membri (Peacekeeping Inguri Mag · Protocollo Biškek Mag · Memorandum Budapest Dic 1994)',
+        phaseTitle: 'CSI 1994 · Peacekeeping in Abkhazia, Cessate il Fuoco nel Karabakh & Garanzie Nucleari di Budapest',
+        summary:
+          'Nel 1994 la CSI mantiene 12 membri (Estonia, Lettonia e Lituania fuori). Il 12 maggio il Protocollo di Biškek congela la guerra del Nagorno-Karabakh; il 14 maggio l’Accordo di Mosca avvia la missione di peacekeeping CSI sul fiume Inguri (Abkhazia); il 5 dicembre a Budapest Ucraina, Bielorussia e Kazakistan ricevono garanzie di sicurezza in cambio della rinuncia alle testate nucleari sovietiche (entrata in vigore START I).',
+      },
     ],
     milestones: [
       { step: 68, dateLabel: '8 Dic 1991', title: 'Accordi di Beloveža (RUS_FED, UKR, BLR)', detail: 'El’cin, Kravčuk e Šuškevič dichiarano la fine dell’URSS e istituiscono la CSI.' },
       { step: 68, dateLabel: '21 Dic 1991', title: 'Protocollo di Alma-Ata (11 Membri CSI)', detail: 'Aderiscono altre 8 ex repubbliche sovietiche; fuori i tre Paesi baltici e la Georgia di Gamsakhurdia.' },
       { step: 70, dateLabel: 'Set & Dic 1993', title: 'Azerbaigian Ratifica & Georgia Entra nella CSI (12 Membri)', detail: 'Baku ratifica l’ingresso a settembre (Heydar Aliyev) e Tbilisi aderisce a dicembre (Eduard Ševardnadze); le tre repubbliche baltiche restano fuori.' },
+      { step: 71, dateLabel: '12 Mag, 14 Mag & 5 Dic 1994', title: 'Biškek (Karabakh), Peacekeeping Inguri (Abkhazia) & Memorandum di Budapest', detail: 'Tregua nel Nagorno-Karabakh (12 mag), interposizione CSI sul fiume Inguri (14 mag) e Memorandum di Budapest / START I (5 dic): UKR, BLR e KAZ aderiscono al TNP come Stati non nucleari.' },
     ],
     members: [
       { code: 'RUS_FED', label: 'Federazione Russa', role: 'Fondatore', joinStep: 68 },

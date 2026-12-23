@@ -108,6 +108,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   68: '1991-12-31', // DIC 1991: Dissoluzione URSS (25-26 dic · Beloveža 8 dic · Alma-Ata 21 dic · 15 repubbliche indipendenti + CSI 11 · ICH Cecenia & PMR Transnistria); Fine Patto di Varsavia (1 lug) & COMECON (28 giu); ONU 166 membri (+7 il 17 set: EST, LAT, LIT, PRK, ROK, MHL, FSM; RUS_FED eredita seggio P5 SOV); Dissoluzione RSFJ in corso (SVN_REP, HRV_REP, RSK 19 dic, MKD transizionale YUG_MKD_1946; BA/RS/ME/XK ancora DFJ); Liberazione Kuwait (KWT, 26-27 feb · Ris. 687) & Iraq IRQ_1991 (Allahu Akbar 14 gen · NFZ 36°N curda); Caduta Mengistu (ETH_1991 28 mag) & Eritrea ERI_EPLF de facto (Asmara 24 mag); Caduta Siad Barre & Somaliland SML_1991 (18 mag, non riconosciuto); Anti-1992 guardrails (NO firma Maastricht/UE, NO Republika Srpska/Bosnia/FRY, NO golpe Algeria, NO caduta Najibullah, NO Khojaly/Shusha/Lachin, NO NFZ 32°N Iraq, NO guerre Tagikistan/Abcasia, NO Chapultepec/Roma/UNTAC/UNITAF)
   69: '1992-12-31', // DIC 1992: Fine RSFJ (BIH 3 mar/6 apr, SRPSKA 9 gen/12 ago, HERCEG_BOSNA, RFJ Serbia-Montenegro 27 apr); ONU 179 (+13: ARM, AZE, KAZ, KGZ, MDA, TJK, TKM, UZB, SMR, SVN_REP, HRV_REP, BIH, GEO · DFJ estinta / RFJ esclusa Ris. 777 · MKD non ancora ONU); Maastricht firmato 7 feb (UE non ancora in vigore); Cecoslovacchia unita ultimo giorno; Protocollo Lisbona START I (23 mag); Caucaso (NKR+Lachin, Abcasia fronte Gumista con Sukhumi GEO, Ossezia Sud tregua Soči, Inguscezia 4 giu); Tagikistan guerra civile; Transnistria/Bender tregua 21 lug; Algeria golpe/guerra civile; Iraq NFZ 32°N Southern Watch (27 ago) & KRG (19 mag); Somalia UNITAF (9 dic); Angola ripresa guerra (Huambo ancora AGO); Mozambico Pace Roma (4 ott); Afghanistan Rabbani/Kabul/Dostum; Cambogia UNTAC; Subic Bay evacuata; Chapultepec El Salvador; 17 nuove bandiere 1992; Anti-1993 guardrails (NO split ČSFR, NO Clinton insediato, NO Eritrea indip., NO EU in vigore, NO Maslenica/Huambo/Kelbajar/Sukhumi/Oslo/Taliban/RUS 2:3)
   70: '1993-12-31', // DIC 1993: Divorzio di Velluto (1° gen: CZE_1993 & SVK_1993 · ONU 19 gen); Eritrea indip. 24 mag (ERI_1993 2:3 · ONU 28 mag · ETH landlocked); ONU 184 (+6: CZE, SVK_REP, MKD FYROM 8 apr, ERI, MCO 28 mag, AND 28 lug); Mercato Unico 1° gen & UE a 12 Maastricht 1° nov; Oslo I 13 set (ISR controllo diretto Gaza/Cisgiordania, no ANP); Cambogia monarchia 24 set (CAM_1993, fine UNTAC); Russia crisi ott & Costituzione 12/25 dic (RUS_1993 2:3 11 dic); CSI 12 (+AZE set, +GEO dic); Bosnia 4-way (SRPSKA, HRHB, BIH, APZB_1993 27 set, Vareš BIH 3 nov, Cerska SRPSKA mar, Stari Most 9 nov); Croazia Maslenica/Medak; NKR +6 distretti AZE (~13.4% AZE); Abcasia Sukhumi 27 set (ABK fino Inguri); Angola Huambo UNITA 6 mar; Somalia UNOSOM II 4 mag & Mogadiscio 3-4 ott; Ruanda Arusha/UNAMIR; Burundi guerra civile 21 ott; Nigeria Abacha 17 nov; USA Clinton; Anti-1994 guardrails (NO NAFTA attivo, NO Chiapas EZLN, NO Walvis Bay NAM, NO Aouzou TCD, NO Mandela/nuova bandiera SAF, NO genocidio Ruanda, NO ANP/Gaza-Gerico, NO guerra Yemen, NO Horadiz AZE, NO Talebani, NO Palau, NO morte Kim Il-sung, NO guerra Cecena)
+  71: '1994-12-31', // DIC 1994: Palau indip. 1° ott (PLW_1994 5:8 · Koror · ONU 15 dic 185°); Sudafrica fine apartheid 27 apr (SAF_1994 2:3 · Mandela 10 mag · 9 province · rientro Commonwealth 1° giu & AG ONU 23 giu); Walvis Bay -> NAM (1° mar); Aouzou -> TCD (30 mag UNASOG); NAFTA & SEE (1° gen · UE ancora 12, NO AUT/FIN/SWE); Marrakech/WTO firmato 15 apr (non attivo fino 1995); Eurotunnel 6 mag; Budapest/START I 5 dic; Pace Israele-Giordania 26 ott; Iraq riconosce Kuwait 10 nov; Ruanda genocidio & RPF (4–18 lug · profughi Kivu ZAI); Prima Guerra Cecena (11 dic, assalto Grozny 31 dic); Bosnia Washington (18 mar · FBiH), Kupres (3 nov), Pauk APZB (dic), tregua Carter (31 dic); Croazia Zagabria (29 mar · RSK ~26%); Nagorno-Karabakh Horadiz AZE (5 gen) & Protocollo Biškek (12 mag); Abkhazia Inguri (14 mag); Gagauzia autonomia MDA (23 dic); Gaza–Gerico ANP PSE (4 mag · resto Cisgiordania ISR pre-Oslo II); Yemen guerra civile/unità (7 lug); Afghanistan Kabul & Talebani Kandahar/Zabul (AFG_TALIBAN_1994 bianca, Helmand/Herat/Kabul AFG); Angola Huambo MPLA (9 nov) & Lusaka (20 nov); Somalia ritiro USA 31 mar; Chiapas EZLN (1° gen); Haiti Uphold Democracy / Aristide (15 ott); Kim Il-sung †8 lug -> Kim Jong-il; Kučma UKR & Lukašėnka BLR; Jammeh GMB; Muluzi MWI; Zéroual DZA; Berlusconi dimissionario ITA; Itamar Franco ancora Pres. BRA; Anti-1995 guardrails (NO UE 15, NO WTO attivo, NO Schengen attivo, NO Cardoso/Dini, NO Cenepa, NO Bljesak/Oluja/Srebrenica/Dayton, NO Oslo II/morte Rabin, NO Herat/Kabul talebani, NO presa Grozny, NO FDRE Etiopia, NO nuove bandiere BLR/MKD/ERI 1995)
 };
 
 /**
@@ -9553,6 +9554,51 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     fotw_url: 'https://www.crwflags.com/fotw/flags/ad.html',
   },
   {
+    entity_id: 'SAF_1994',
+    match_codes: ['SAF_1994', 'SAF', 'ZA', 'ZAF', 'SOUTH_AFRICA', 'SUDAFRICA'],
+    common_name: 'Repubblica del Sudafrica (1994+)',
+    historical_name: 'Republic of South Africa — Bandiera Post-Apartheid 2:3 (27 Aprile 1994+)',
+    valid_from: '1994-04-27',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_South_Africa.svg',
+    wikidata_item_id: 'Q258',
+    license: 'Public Domain',
+    historical_rationale: 'Adottata il 27 aprile 1994 con la Costituzione ad interim (fine apartheid e abolizione dei 4 bantustan TBVC): pall verde bordato di bianco e oro con triangolo nero, rosso in alto e blu in basso (2:3).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/za.html',
+  },
+  {
+    entity_id: 'PLW_1994',
+    match_codes: ['PLW_1994', 'PLW', 'PALAU', 'PW'],
+    common_name: 'Repubblica di Palau (1994+)',
+    historical_name: 'Beluu er a Belau — Bandiera Sovrana 5:8 (Indipendenza 1° Ottobre 1994+)',
+    valid_from: '1994-10-01',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Palau.svg',
+    wikidata_item_id: 'Q695',
+    license: 'Public Domain',
+    historical_rationale: 'Elevata a bandiera nazionale sovrana il 1° ottobre 1994 con l’entrata in vigore del COFA e la fine dell’ultimo mandato fiduciario ONU (TTPI); capitale Koror (non Ngerulmud fino al 2006).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/pw.html',
+  },
+  {
+    entity_id: 'AFG_TALIBAN_1994',
+    match_codes: ['AFG_TALIBAN_1994', 'AFG_TALIBAN', 'TALIBAN'],
+    common_name: 'Movimento dei Talebani (1994–1997)',
+    historical_name: 'Talebani — Bandiera Bianca Pura 2:3 (Autunno 1994 – 26 Ottobre 1997)',
+    valid_from: '1994-10-01',
+    valid_to: '1997-10-26',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Taliban_(original).svg',
+    wikidata_item_id: 'Q424',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera bianca semplice utilizzata dal movimento dei Talebani dalla conquista di Kandahar (novembre 1994) fino all’aggiunta della Shahada nera il 27 ottobre 1997.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/af_talib.html',
+  },
+  {
     entity_id: 'SOS_1992',
     match_codes: ['SOS_1992', 'SOS'],
     common_name: 'Ossezia del Sud (1990/1992+)',
@@ -11852,6 +11898,23 @@ export function validateFlagAgainstAnachronism(
   }
   if (metadata.entity_id === 'CAM_1989' && targetDate >= '1993-09-24') {
     return { isValid: false, reason: 'CAM_1989 State of Cambodia flag was superseded by CAM_1993 on Sep 24, 1993' };
+  }
+
+  // Guardrail 65: Transizioni & Continuità 1994 (SAF_1994, PLW_1994, AFG_TALIBAN_1994; blocco SAF 1928 dal 27 apr 1994)
+  if (metadata.entity_id === 'SAF_1994' && targetDate < '1994-04-27') {
+    return { isValid: false, reason: 'SAF_1994 post-apartheid flag took effect on April 27, 1994 (SAF 1928 Prinsenvlag applies prior)' };
+  }
+  if (metadata.entity_id === 'SAF' && targetDate >= '1994-04-27') {
+    return { isValid: false, reason: 'SAF 1928 Prinsenvlag was abolished on April 27, 1994 (superseded by SAF_1994)' };
+  }
+  if (metadata.entity_id === 'PLW_1994' && targetDate < '1994-10-01') {
+    return { isValid: false, reason: 'PLW_1994 sovereign Republic of Palau flag took effect on October 1, 1994 (TTPI USA prior)' };
+  }
+  if (metadata.entity_id === 'AFG_TALIBAN_1994' && targetDate < '1994-10-01') {
+    return { isValid: false, reason: 'AFG_TALIBAN_1994 white flag applies from autumn 1994 onward' };
+  }
+  if (metadata.entity_id === 'AFG_TALIBAN_1994' && targetDate >= '1997-10-27') {
+    return { isValid: false, reason: 'Plain white Taliban flag gained the Shahada on October 27, 1997' };
   }
   if (metadata.entity_id === 'RUS_1993' && targetDate < '1993-12-11') {
     return { isValid: false, reason: 'RUS_1993 2:3 dark-blue tricolor took effect with Decree 2126 on Dec 11, 1993 (RUS_1991 applies prior)' };

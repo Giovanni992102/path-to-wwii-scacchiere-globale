@@ -7430,11 +7430,11 @@ export default function App() {
 
 
 
-          // 5. Audit Geografico Database Unificato (239-245 feature del layer prov incluse Sacca di Stalingrado Kessel, Begoml'/Byahoml' BSSR, 3 split Caucaso 1992 & cintura NKR 1993)
+          // 5. Audit Geografico Database Unificato (239-246 feature del layer prov incluse Sacca di Stalingrado Kessel, Begoml'/Byahoml' BSSR, 3 split Caucaso 1992, cintura NKR 1993 & Horadiz 1994)
 
           const sovProvs = loadedProvs.filter((f: any) => String(f.id || '').startsWith('SOV_'));
 
-          if (sovProvs.length < 239 || sovProvs.length > 245) return false;
+          if (sovProvs.length < 239 || sovProvs.length > 246) return false;
 
 
 
@@ -7462,9 +7462,9 @@ export default function App() {
 
 
 
-          if (s0Count < 237 || s0Count > 243) return false;
+          if (s0Count < 237 || s0Count > 244) return false;
 
-          if (s8Count < 238 || s8Count > 244) return false;
+          if (s8Count < 238 || s8Count > 245) return false;
 
 
 
@@ -30575,6 +30575,161 @@ export default function App() {
           ]) {
             const fl = HISTORICAL_FORTIFICATION_LINES.find((x: any) => x.id === fId);
             if (!fl?.activeSteps?.includes(70)) return fail(`missing_fort70_${fId}`);
+          }
+
+          return true;
+        },
+      },
+      {
+        name: 'Scenario 31 Dicembre 1994 — Step 71: Palau (PLW), Fine Apartheid SAF (Mandela), Walvis Bay NAM, Aouzou TCD, Prima Guerra Cecena (ICH), Bosnia Washington/Kupres, Horadiz AZE, ANP Gaza–Gerico, Talebani Kandahar, Bandiere 1994 & Guardrail Anti-1995',
+        run: () => {
+          const fail = (tag: string) => {
+            console.error('[TEST247 FAIL]', tag);
+            return false;
+          };
+          if (STEPS[71]?.d !== 'DIC 1994') return fail('step71_label');
+          if (STEP_YEARS[71] !== 1994.98) return fail('step_years_71');
+
+          // 1. International Organizations (ONU 185, UE 12, CSI 12, NATO 16, Commonwealth 48 +SAF)
+          const onu71 = getOrgStateAtStep(INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'onu')!, 71);
+          if (!/185/.test(onu71.statusLabel || '')) return fail('onu_not_185');
+          const ceca71 = getOrgStateAtStep(INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'ceca')!, 71);
+          if (!/UE/i.test(ceca71.statusLabel || '') || !/12/.test(ceca71.statusLabel || '')) return fail('ue_not_12');
+          const csi71 = getOrgStateAtStep(INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'csi')!, 71);
+          if (!/12/.test(csi71.statusLabel || '')) return fail('csi_not_12');
+          const nato71 = getOrgStateAtStep(INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'nato')!, 71);
+          if (!/16/.test(nato71.statusLabel || '')) return fail('nato_not_16');
+          const cw71 = getOrgStateAtStep(INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'commonwealth')!, 71);
+          if (!/48/.test(cw71.statusLabel || '') || !cw71.activeMembers.some((m) => m.code === 'SAF')) {
+            return fail('cw_not_48_saf');
+          }
+
+          const findFeat = (id: string, cntr = '') => {
+            const found = loadedProvs.find(
+              (f: any) => String(f.id || f.properties?.id || '').toUpperCase() === id.toUpperCase()
+            );
+            return found || { id, properties: { id, NUTS_ID: id, CNTR_CODE: cntr } };
+          };
+          const res71 = (id: string, cntr = '') => resolveHistoricalTruth(findFeat(id, cntr), 71);
+
+          // 2. Sovereignty Flips: Palau, Walvis Bay, Aouzou, SAF, Gaza, Angola, Horadiz, Kupres, Taliban
+          if (res71('HIST_XX_SOUTH_SEAS_MANDATE_JAPAN_3', 'PW').o !== 'PLW') return fail('plw_owner');
+          if (getOwnerMeta('PLW', 71).capital !== 'Koror') return fail('plw_capital_not_koror');
+          if (res71('WALVIS_BAY', 'ZA').o !== 'NAM') return fail('walvis_not_nam');
+          if (res71('TD_AOUZOU', 'TD').o !== 'TCD') return fail('aouzou_not_tcd');
+          if (res71('SAF', 'ZA').o !== 'SAF') return fail('saf_owner');
+          if (res71('BA_HIST_KUPRES', 'BA').o !== 'HERCEG_BOSNA') return fail('kupres_not_hvo_fbih');
+          if (res71('BA_HIST_HERCEG_BOSNA', 'BA').o !== 'HERCEG_BOSNA') return fail('hrhb_71');
+          if (res71('YUG_HIST_BOSNIA', 'BA').o !== 'BIH') return fail('bih_71');
+          if (res71('BA_HIST_APZB', 'BA').o !== 'APZB') return fail('apzb_71');
+          if (res71('BA_HIST_SRPSKA', 'BA').o !== 'SRPSKA') return fail('srpska_71');
+          if (res71('SOV_ADM1_AZE_HORADIZ', 'SU').o !== 'AZE') return fail('horadiz_not_aze');
+          if (res71('SOV_ADM1_AZE_1993_BUFFER', 'SU').o !== 'NKR') return fail('nkr_buf_71');
+          if (res71('SOV_ADM1_GEO_105_Abkhazia', 'SU').o !== 'ABK') return fail('abk_71');
+          if (res71('ROM_BES_JUD_CAHUL', 'MD').o !== 'MDA') return fail('gagauzia_mda');
+          if (res71('SOV_ADM1_RUS_31_Chechnya', 'SU').o !== 'ICH') return fail('ich_71');
+          if (res71('AOHUA', 'AO').o !== 'AGO') return fail('huambo_not_ago');
+          if (res71('AOCCU', 'AO').o !== 'AGO_UNITA') return fail('aoccu_not_unita');
+          if (res71('PAL_GAZ', 'PAL').o !== 'PSE') return fail('gaza_not_pse');
+          if (res71('PAL_SAM', 'PAL').o !== 'ISR' || res71('PAL_JRS', 'PAL').o !== 'ISR') return fail('westbank_not_isr');
+          if (res71('AF_KAN', 'AF').o !== 'AFG_TALIBAN' || res71('AF_ZAB', 'AF').o !== 'AFG_TALIBAN') return fail('taliban_kan_zab');
+          if (res71('AF_HEL', 'AF').o !== 'AFG' || res71('AF_HER', 'AF').o !== 'AFG' || res71('AF_KAB', 'AF').o !== 'AFG') {
+            return fail('taliban_overreach_pre1995');
+          }
+          if (res71('YEAD', 'YD').o !== 'YEM' || res71('YEHD', 'YD').o !== 'YEM') return fail('yemen_not_unified');
+          if (res71('CD_KIVU', 'CD').o !== 'ZAI') return fail('kivu_not_zai');
+
+          // 3. 1994 Verbatim Flags + Visual Parity + Anti-1995 Continuity
+          if (resolveHistoricalFlag('SAF', 71)?.entity_id !== 'SAF_1994') return fail('flag_saf_1994');
+          if (resolveHistoricalFlag('SAF', 70)?.entity_id !== 'SAF') return fail('flag_saf_70_regression');
+          if (resolveHistoricalFlag('PLW', 71)?.entity_id !== 'PLW_1994') return fail('flag_plw_1994');
+          if (resolveHistoricalFlag('PSE', 71)?.entity_id !== 'PSE_1988') return fail('flag_pse_1988');
+          if (resolveHistoricalFlag('AFG_TALIBAN', 71)?.entity_id !== 'AFG_TALIBAN_1994') return fail('flag_taliban_1994');
+          if (getCountryFlagSvg('SAF', 71) !== getCountryFlagSvg('SAF_1994', 71)) return fail('vis_saf_71');
+          if (getCountryFlagSvg('PLW', 71) !== getCountryFlagSvg('PLW_1994', 71)) return fail('vis_plw_71');
+          if (getCountryFlagSvg('AFG_TALIBAN', 71) !== getCountryFlagSvg('AFG_TALIBAN_1994', 71)) return fail('vis_taliban_71');
+          if (getSecondaryCoFlag('PSE', 71)?.code !== 'ISR') return fail('coflag_pse_isr');
+          if (getSecondaryCoFlag('HERCEG_BOSNA', 71)?.code !== 'BIH') return fail('coflag_hrhb_bih');
+          if (getSecondaryCoFlag('HAI', 71)?.code !== 'USA') return fail('coflag_hai_usa');
+          // Pre-1995 flag continuity
+          for (const [owner, expected] of [
+            ['BLR', 'BLR_1991'],
+            ['MKD', 'MKD_1992'],
+            ['ERI', 'ERI_1993'],
+            ['BIH', 'BIH_1992'],
+            ['ETH', 'ETH_1991'],
+            ['GEO', 'GEO_1990'],
+            ['TKM', 'TKM_1992'],
+            ['IRQ', 'IRQ_1991'],
+          ] as Array<[string, string]>) {
+            if (resolveHistoricalFlag(owner, 71)?.entity_id !== expected) return fail(`cont_flag_${owner}`);
+          }
+
+          // 4. Anti-1995 Leadership Guardrails
+          if (!/Mandela/i.test(getOwnerMeta('SAF', 71).leader || '')) return fail('saf_not_mandela');
+          if (!/Nakamura/i.test(getOwnerMeta('PLW', 71).leader || '')) return fail('plw_not_nakamura');
+          if (!/Itamar Franco/i.test(getOwnerMeta('BRA', 71).leader || '')) return fail('bra_not_franco');
+          if (!/Berlusconi/i.test(getOwnerMeta('ITA', 71).leader || '')) return fail('ita_not_berlusconi');
+          if (!/Kim Jong-il/i.test(getOwnerMeta('PRK', 71).leader || '')) return fail('prk_not_kimjongil');
+          if (!/Kučma|Kuchma/i.test(getOwnerMeta('UKR', 71).leader || '')) return fail('ukr_not_kuchma');
+          if (!/Lukašėnka|Lukashenko/i.test(getOwnerMeta('BLR', 71).leader || '')) return fail('blr_not_lukashenko');
+          if (!/Jammeh/i.test(getOwnerMeta('GMB', 71).leader || '')) return fail('gmb_not_jammeh');
+          if (!/Muluzi/i.test(getOwnerMeta('MWI', 71).leader || '')) return fail('mwi_not_muluzi');
+          if (!/Aristide/i.test(getOwnerMeta('HAI', 71).leader || '')) return fail('hai_not_aristide');
+          if (!/Zéroual|Zeroual/i.test(getOwnerMeta('DZA', 71).leader || '')) return fail('dza_not_zeroual');
+
+          // 5. Full s = 0..70 Pre-1994 Delegation, Parity & Anti-Anachronism Sweep
+          const split94: Array<[string, string]> = [
+            ['BA_HIST_KUPRES', 'BA_HIST_SRPSKA'],
+            ['SOV_ADM1_AZE_HORADIZ', 'SOV_ADM1_AZE_1993_BUFFER'],
+          ];
+          for (let checkStep = 0; checkStep < 71; checkStep++) {
+            for (const [childId, parentId] of split94) {
+              const cf = findFeat(childId);
+              const pf = findFeat(parentId);
+              const rc = resolveHistoricalTruth(cf, checkStep);
+              const rp = resolveHistoricalTruth(pf, checkStep);
+              const rf = resolveFeature(cf, checkStep);
+              if (rc.o !== rp.o || rc.fac !== rp.fac) return fail(`deleg94_${childId}_s${checkStep}`);
+              if (rc.o !== rf.o || rc.name !== rf.name || (rc.adminEntity || '') !== (rf.adminEntity || '')) {
+                return fail(`parity94_${childId}_s${checkStep}`);
+              }
+              const blob = `${rc.name || ''} | ${rc.note || ''} | ${rc.adminEntity || ''} | ${rc.historicalContext || ''}`;
+              if (childId === 'BA_HIST_KUPRES') {
+                if (checkStep <= 3 && !/Vrbaska Banovina/i.test(rc.adminEntity || '')) return fail(`kupres_vrbaska_s${checkStep}`);
+                if (checkStep >= 4 && checkStep <= 7 && !/Banovina Hrvatska|Banovina di Croazia/i.test(rc.adminEntity || '')) {
+                  return fail(`kupres_hrv_s${checkStep}`);
+                }
+                if (checkStep < 71 && /Operazione Cincar|Op\. Cincar|FBiH/i.test(blob)) return fail(`kupres_pre71_leak_s${checkStep}`);
+              }
+              if (childId === 'SOV_ADM1_AZE_HORADIZ') {
+                if (checkStep === 0 && !/ZSFSR|Transcaucasica/i.test(rc.adminEntity || '')) return fail('horadiz_s0_tsfsr');
+                if (checkStep < 71 && /5 Gennaio 1994|Biškek|Protocollo di Biškek/i.test(blob)) return fail(`horadiz_pre71_leak_s${checkStep}`);
+              }
+            }
+          }
+
+          // 6. New 1994 Frontline Vectors & Historical Battles
+          for (const fId of [
+            'chechnya_grozny_assault_dec1994',
+            'bosnia_washington_kupres_front_1994',
+            'afghanistan_taliban_kandahar_front_1994',
+            'gaza_jericho_anp_perimeter_1994',
+            'nagorno_karabakh_1993_buffer_front',
+            'abkhazia_inguri_front_1993',
+          ]) {
+            const fl = HISTORICAL_FORTIFICATION_LINES.find((x: any) => x.id === fId);
+            if (!fl?.activeSteps?.includes(71)) return fail(`missing_fort71_${fId}`);
+          }
+          for (const resolvedId of [
+            'chad_aouzou_post_toyota_war_ceasefire_1987',
+            'palestine_first_intifada_uprising_1987',
+            'rwanda_kagitumba_rpf_northern_front_1990',
+            'bosnia_war_frontline_1993',
+            'angola_unita_huambo_front_1993',
+          ]) {
+            const fl = HISTORICAL_FORTIFICATION_LINES.find((x: any) => x.id === resolvedId);
+            if (fl?.activeSteps?.includes(71)) return fail(`stale_fort71_${resolvedId}`);
           }
 
           return true;

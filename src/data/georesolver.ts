@@ -2,6 +2,7 @@ import { toCanonicalCountryCode } from './countryCodes';
 import { resolveWesternSaharaRasdSplit } from './westernSaharaTimeline';
 import { SPLIT_1992_PARENTS, refineSplit1992Timeline } from './splits1992Timeline';
 import { SPLIT_1993_PARENTS, refineSplit1993Timeline } from './splits1993Timeline';
+import { SPLIT_1994_PARENTS, refineSplit1994Timeline } from './splits1994Timeline';
 import { resolveBritishCameroonsProvince } from './britishCameroonsProvinces';
 import { resolveNigeriaProvince } from './nigeriaProvinces';
 import { resolveCongoProvince } from './congoProvinces';
@@ -10102,6 +10103,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
               'United States — Wake Island Unincorporated Territory'
             );
           }
+          if (s >= 71) {
+            return makeResult(
+              'PLW',
+              'Repubblica di Palau (Indipendenza 1° Ott 1994 · COFA USA · Capitale Koror · ONU 185°)',
+              "1° Ottobre 1994: entra in vigore il Compact of Free Association (COFA) con gli Stati Uniti ponendo termine all’ultimo Territorio Fiduciario delle Nazioni Unite (TTPI). Capitale Koror (Ngerulmud solo nel 2006), Pres. Kuniwo Nakamura; ammessa all’ONU il 15 dic 1994 (185° Stato membro).",
+              'Neutrale',
+              'Repubblica di Palau — Pres. Kuniwo Nakamura (Koror · 1° Ott 1994)'
+            );
+          }
           return makeResult(
             'USA',
             'Palau — Residuo Territorio Fiduciario delle Isole del Pacifico (TTPI Amm. USA · Dic 1986)',
@@ -15423,9 +15433,359 @@ export function applyStep70Overrides(ft: any, s: number, res: ResolvedTerritory)
   return res;
 }
 
+export function applyStep71Overrides(ft: any, s: number, res: ResolvedTerritory): ResolvedTerritory {
+  if (s < 71 || !ft) return res;
+  const p = ft.properties || {};
+  const cleanId = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
+  const rawName = String(p.NAME_LATN || p.NUTS_NAME || p.NAME_ENGL || p.NAME || '').trim();
+
+  // 1. Repubblica di Palau (Indipendenza 1° Ott 1994 · COFA USA · Capitale Koror · 185° ONU 15 Dic)
+  if (cleanId === 'HIST_XX_SOUTH_SEAS_MANDATE_JAPAN_3' || p.CNTR_CODE === 'PW' || p.CNTR_CODE === 'PLW') {
+    return makeResult(
+      'PLW',
+      'Repubblica di Palau — Indipendente (1° Ott 1994 · Koror · ONU 185° · PLW_1994)',
+      '1° Ottobre 1994: entra in vigore il Compact of Free Association (COFA) con gli USA ponendo termine all’ultimo Territorio Fiduciario delle Nazioni Unite (TTPI). Capitale Koror (NON Ngerulmud, 2006), Pres. Kuniwo Nakamura; 185° membro ONU dal 15 dicembre 1994.',
+      'Neutrale',
+      'Repubblica di Palau — Pres. Kuniwo Nakamura (Koror · 1994)'
+    );
+  }
+
+  // 2. Walvis Bay retrocessa alla Namibia (1° Mar 1994)
+  if (cleanId === 'WALVIS_BAY') {
+    return makeResult(
+      'NAM',
+      'Walvis Bay & Isole del Pinguino — Namibia (Retrocessione 1° Mar 1994)',
+      '1° Marzo 1994: il Sudafrica trasferisce formalmente alla Repubblica di Namibia l’enclave portuale strategica di Walvis Bay e le 12 Isole del Pinguino, completando l’integrità territoriale namibiana.',
+      'Neutrale',
+      'Repubblica di Namibia — Pres. Sam Nujoma (Walvis Bay · 1° Mar 1994)'
+    );
+  }
+
+  // 3. Striscia di Aouzou restituita al Ciad (Sentenza CIG 3 Feb · Ritiro Libia / UNASOG 30 Mag 1994)
+  if (cleanId === 'TD_AOUZOU') {
+    return makeResult(
+      'TCD',
+      'Striscia di Aouzou — Restituita al Ciad (Sentenza CIG 3 Feb · UNASOG 30 Mag 1994)',
+      '3 Febbraio – 30 Maggio 1994: la Corte Internazionale di Giustizia assegna la Striscia di Aouzou al Ciad; la missione ONU UNASOG certifica il ritiro completo delle truppe libiche il 30 maggio 1994.',
+      'Neutrale',
+      'Repubblica del Ciad — Pres. Idriss Déby (Aouzou · 30 Mag 1994)'
+    );
+  }
+
+  // 4. Sudafrica — Fine dell'Apartheid (27 Apr), Abolizione 4 Bantustan TBVC, 9 Province, Mandela (10 Mag), SAF_1994
+  if (cleanId === 'SAF' || (p.CNTR_CODE === 'ZA' && cleanId !== 'WALVIS_BAY')) {
+    return makeResult(
+      'SAF',
+      'Repubblica del Sudafrica — Fine Apartheid, 9 Province & Mandela (27 Apr / 10 Mag 1994 · SAF_1994)',
+      '27 Aprile – 10 Maggio 1994: entra in vigore la Costituzione ad interim che abolisce definitivamente tutti i 10 bantustan (inclusi Transkei, Bophuthatswana, Venda e Ciskei) e istituisce 9 nuove province ADM1. Nelson Mandela giura come Presidente (10 mag); nuova bandiera nazionale SAF_1994 (2:3); rientro nel Commonwealth (1° giu) e piena partecipazione AG ONU (23 giu).',
+      'Neutrale',
+      'Repubblica del Sudafrica — Pres. Nelson Mandela (Pretoria · Dic 1994)'
+    );
+  }
+
+  // 5. Bosnia ed Erzegovina (Accordo di Washington 18 Mar -> FBiH, Op. Cincar Kupres 3 Nov, APZB Op. Pauk Dic, Tregua Carter 31 Dic)
+  if (cleanId === 'BA_HIST_KUPRES') {
+    return makeResult(
+      'HERCEG_BOSNA',
+      'Kupres — Riconquistata da HVO+ARBiH (Op. Cincar 3 Nov 1994 · FBiH)',
+      '3 Novembre 1994 (Operazione Cincar): prima grande offensiva congiunta croato-bosniaca dopo l’Accordo di Washington del 18 marzo. Le forze HVO e ARBiH riconquistano l’altopiano strategico di Kupres sottraendolo alla VRS.',
+      'Neutrale',
+      'Federazione di Bosnia ed Erzegovina (FBiH · HVO/ARBiH · Kupres · Dic 1994)'
+    );
+  }
+  if (cleanId === 'BA_HIST_HERCEG_BOSNA') {
+    return makeResult(
+      'HERCEG_BOSNA',
+      'Erzeg-Bosnia — Confederata nella FBiH (Accordo di Washington 18 Mar 1994 · Co-bandiera BIH)',
+      '18 Marzo 1994 (Accordo di Washington): cessa la guerra croato-bosniaca e si forma la Federazione di Bosnia ed Erzegovina (FBiH). L’HVO mantiene l’amministrazione sul terreno in coordinamento militare con l’ARBiH (Operazione Cincar a Kupres, nov 1994).',
+      'Neutrale',
+      'Federazione di Bosnia ed Erzegovina (FBiH · Componente HVO · Dic 1994)'
+    );
+  }
+  if (cleanId === 'YUG_HIST_BOSNIA') {
+    return makeResult(
+      'BIH',
+      'Repubblica / Federazione di Bosnia ed Erzegovina (FBiH · Tregua Carter 31 Dic 1994)',
+      'Marzo–Dicembre 1994: dopo l’Accordo di Washington (18 mar) ARBiH e HVO coordinano le operazioni nella FBiH (Kupres 3 nov). A nord-ovest il 5° Corpo ARBiH tiene Bihać sotto assedio; il 31 dicembre entra in vigore il cessate il fuoco di quattro mesi mediato dall’ex Presidente USA Jimmy Carter.',
+      'Neutrale',
+      'Repubblica / Federazione di Bosnia ed Erzegovina — Pres. Alija Izetbegović (Sarajevo · Dic 1994)'
+    );
+  }
+  if (cleanId === 'BA_HIST_APZB') {
+    return makeResult(
+      'APZB',
+      'Velika Kladuša — APZB Restaurata da Operazione Pauk (Nov–Dic 1994)',
+      'Agosto–Dicembre 1994: espulsa temporaneamente dal 5° Corpo ARBiH il 21 agosto, la fazione secessionista di Fikret Abdić (APZB) viene restaurata a Velika Kladuša tra novembre e dicembre 1994 grazie all’offensiva serba Operazione Pauk.',
+      'Neutrale',
+      'APZB — Fikret Abdić (Velika Kladuša · Restaurata Op. Pauk · Dic 1994)'
+    );
+  }
+  if (cleanId === 'BA_HIST_SRPSKA' || cleanId === 'BA_HIST_BRCKO' || cleanId === 'BA_HIST_CERSKA') {
+    return makeResult(
+      'SRPSKA',
+      cleanId === 'BA_HIST_BRCKO'
+        ? 'Corridoio della Posavina / Brčko — Republika Srpska (Dic 1994 · Tregua Carter)'
+        : cleanId === 'BA_HIST_CERSKA'
+          ? 'Cerska & Konjević Polje — Republika Srpska (Dic 1994 · Pre-Srebrenica 1995)'
+          : 'Republika Srpska — VRS (~68–70% · Azione NATO Banja Luka Feb · Tregua Carter 31 Dic 1994)',
+      '31 Dicembre 1994 (Republika Srpska): dopo il rifiuto del Piano del Gruppo di Contatto, la VRS controlla ancora circa il 68–70% della Bosnia (escluso l’altopiano di Kupres perso il 3 nov). Prima azione bellica NATO sopra Banja Luka (28 feb); raid a Goražde (apr) e Udbina (nov); tregua Carter dal 31 dicembre.',
+      'Neutrale',
+      'Republika Srpska — Radovan Karadžić / Gen. Ratko Mladić (Pale · Dic 1994)'
+    );
+  }
+
+  // 6. Croazia (Accordo di Zagabria 29 Mar 1994 · RSK ancora ~26% pre-Bljesak/Oluja 1995)
+  if (/^HR[A-Z0-9_]+_RSK$/.test(cleanId)) {
+    return makeResult(
+      'RSK',
+      `${rawName || cleanId} — RSK (Accordo di Zagabria 29 Mar 1994 · Pre-1995)`,
+      '29 Marzo – 31 Dicembre 1994: l’Accordo di Zagabria fissa il cessate il fuoco tra Croazia e RSK lungo la linea di separazione UNPROFOR; il 21 nov la NATO colpisce la pista di Udbina (Krajina). Nessuna operazione Bljesak/Oluja prima del 1995.',
+      'Neutrale',
+      'Repubblica Serba di Krajina (RSK) — Knin (Dic 1994)'
+    );
+  }
+
+  // 7. Nagorno-Karabakh (Horadiz 5 Gen AZE · Protocollo di Biškek 12 Mag 1994)
+  if (cleanId === 'SOV_ADM1_AZE_HORADIZ') {
+    return makeResult(
+      'AZE',
+      'Horadiz (Fizuli Sud) — Riconquistata dall’Azerbaigian (5 Gen 1994 · Protocollo Biškek)',
+      '5 Gennaio 1994: nella controffensiva invernale, l’esercito azero riconquista la cittadina ferroviaria strategica di Horadiz sul fiume Aras. Il 12 maggio il Protocollo di Biškek congela la linea del fronte.',
+      'Neutrale',
+      "Repubblica dell'Azerbaigian — Pres. Heydar Aliyev (Horadiz · Dic 1994)"
+    );
+  }
+  if (cleanId === 'SOV_ADM1_AZE_1993_BUFFER' || cleanId === 'SOV_ADM1_AZE_NKAO_LACHIN') {
+    return makeResult(
+      'NKR',
+      cleanId === 'SOV_ADM1_AZE_1993_BUFFER'
+        ? 'Cintura Esterna Nagorno-Karabakh — Tregua di Biškek (12 Mag 1994 · Escl. Horadiz)'
+        : 'Nagorno-Karabakh & Corridoio di Lachin — NKR (Tregua di Biškek 12 Mag 1994)',
+      '12 Maggio 1994 (Protocollo di Biškek): entra in vigore il cessate il fuoco mediato dalla Russia/CSI. Le forze armene e del Nagorno-Karabakh mantengono ~13–14% del territorio azero (escluso il settore di Horadiz riconquistato da Baku il 5 gen).',
+      'Neutrale',
+      'Repubblica del Nagorno-Karabakh (NKR) — Stepanakert (Dic 1994 · Non Riconosciuta)'
+    );
+  }
+
+  // 8. Abcasia (Accordo di Mosca 14 Mag 1994 -> peacekeeping CSI sull'Inguri)
+  if (cleanId === 'SOV_ADM1_GEO_105_ABKHAZIA' || cleanId === 'SOV_ADM1_GEO_105_ABKHAZIA_NW') {
+    return makeResult(
+      'ABK',
+      cleanId === 'SOV_ADM1_GEO_105_ABKHAZIA'
+        ? 'Abcasia — Peacekeeping CSI sul Fiume Inguri (Accordo di Mosca 14 Mag 1994)'
+        : 'Abcasia Nord-Occidentale — Gagra & Gudauta (ABK · Dic 1994)',
+      '14 Maggio 1994 (Accordo di Mosca): Georgia e Abcasia fissano la linea di cessate il fuoco lungo il fiume Inguri con dispiegamento della forza di peacekeeping CSI (e osservatori UNOMIG).',
+      'Neutrale',
+      'Repubblica di Abcasia — Vladislav Ardzinba (Sukhumi · Dic 1994 · Non Riconosciuta)'
+    );
+  }
+
+  // 9. Moldavia — Autonomia della Gagauzia (23 Dic 1994 · PMR ancora separata)
+  if (cleanId === 'ROM_BES_JUD_CAHUL') {
+    return makeResult(
+      'MDA',
+      'Gagauzia (Comrat / Cahul) — Statuto Speciale d’Autonomia (23 Dic 1994 · MDA)',
+      '23 Dicembre 1994: il Parlamento moldavo approva la legge sullo statuto giuridico speciale della Gagauzia (Comrat), disinnescando pacificamente il contenzioso territoriale nel sud della Moldavia (la Transnistria/PMR resta separata).',
+      'Neutrale',
+      'Repubblica di Moldavia — UTA Gagauzia (23 Dic 1994)'
+    );
+  }
+
+  // 10. Prima Guerra Cecena (11 Dic 1994 · Assalto a Groznyj nella notte di Capodanno, NON caduta!)
+  if (cleanId === 'SOV_ADM1_RUS_31_CHECHNYA') {
+    return makeResult(
+      'ICH',
+      'Cecenia (Ichkeria) — Prima Guerra Cecena (11 Dic 1994 · Assalto a Groznyj in Corso)',
+      '11–31 Dicembre 1994: le truppe federali russe invadono la Repubblica Cecena di Ichkeria dando inizio alla Prima Guerra Cecena. Nella notte del 31 dicembre è in corso l’assalto corazzato a Groznyj (città NON ancora caduta al 31 dic 1994; cadrà solo a feb–mar 1995).',
+      'Neutrale',
+      'Repubblica Cecena di Ichkeria — Džochar Dudaev (Groznyj sotto Assalto · Dic 1994)'
+    );
+  }
+
+  // 11. Angola — Huambo ripresa dall'MPLA (9 Nov 1994) & Protocollo di Lusaka (20 Nov 1994)
+  if (cleanId === 'AOHUA') {
+    return makeResult(
+      'AGO',
+      'Huambo — Riconquistata dal Governo MPLA (9 Nov 1994 · Protocollo di Lusaka)',
+      '9 Novembre 1994: le forze governative angolane (FAA/MPLA) riconquistano Huambo sottraendola all’UNITA. Il 20 novembre governo e UNITA firmano il Protocollo di Lusaka (pace fragile).',
+      'Neutrale',
+      'Repubblica di Angola — Pres. José Eduardo dos Santos (Huambo · Dic 1994)'
+    );
+  }
+  if (cleanId === 'AOCCU' || cleanId === 'AOMOX' || cleanId === 'AOUIG' || cleanId === 'AOZAI') {
+    return makeResult(
+      'AGO_UNITA',
+      `${rawName || cleanId} — Sacche Residuali UNITA (Protocollo di Lusaka 20 Nov 1994)`,
+      '20 Novembre – 31 Dicembre 1994: nonostante la firma del Protocollo di Lusaka e la perdita di Huambo (9 nov), l’UNITA conserva vaste sacche rurali nell’interno angolano.',
+      'Neutrale',
+      'UNITA — Jonas Savimbi (Sacche Residuali · Dic 1994)'
+    );
+  }
+
+  // 12. Palestina — Nascita ANP Gaza–Gerico (4 Mag 1994 · Arafat 1° Lug) · NO Oslo II 1995!
+  if (cleanId === 'PAL_GAZ') {
+    return makeResult(
+      'PSE',
+      'Striscia di Gaza — Autorità Nazionale Palestinese (Accordo Gaza–Gerico 4 Mag 1994 · PSE_1988)',
+      '4 Maggio – 31 Dicembre 1994: in attuazione dell’Accordo del Cairo (Gaza–Gerico), nasce l’Autorità Nazionale Palestinese (ANP) a Gaza e nell’enclave di Gerico; Yasser Arafat rientra a Gaza il 1° luglio 1994. Co-bandiera ISR (sicurezza esterna e insediamenti).',
+      'Neutrale',
+      'Autorità Nazionale Palestinese (ANP) — Yasser Arafat (Gaza · Dic 1994)'
+    );
+  }
+  if (cleanId === 'PAL_SAM' || cleanId === 'PAL_JRS') {
+    return makeResult(
+      'ISR',
+      cleanId === 'PAL_SAM'
+        ? 'Cisgiordania — Enclave ANP di Gerico / Controllo Militare ISR (Pre-Oslo II 1995)'
+        : 'Gerusalemme — Controllo ISR (Pace Israele–Giordania 26 Ott 1994)',
+      cleanId === 'PAL_SAM'
+        ? '4 Maggio – 31 Dicembre 1994: ad eccezione dell’enclave autonoma di Gerico trasferita all’ANP (4 mag), il resto della Cisgiordania rimane sotto occupazione militare israeliana (Oslo II e zone A/B/C solo nel set 1995).'
+        : '26 Ottobre 1994: Israele e Giordania firmano il Trattato di Pace di Wadi Araba. Gerusalemme resta sotto controllo israeliano (Yitzhak Rabin ancora PM al 31 dic 1994).',
+      'Alleati',
+      "Stato d'Israele — PM Yitzhak Rabin (Pre-Oslo II · Dic 1994)"
+    );
+  }
+
+  // 13. Afghanistan — Emersione dei Talebani a Kandahar (3–5 Nov 1994) & Zabul (NON Helmand/Herat/Kabul!)
+  if (cleanId === 'AF_KAN' || cleanId === 'AF_ZAB') {
+    return makeResult(
+      'AFG_TALIBAN',
+      cleanId === 'AF_KAN'
+        ? 'Kandahar & Spin Boldak — Conquista dei Talebani (Ott–5 Nov 1994 · Bandiera Bianca)'
+        : 'Zabul (Qalat) — Avanzata dei Talebani (Nov–Dic 1994 · Bandiera Bianca)',
+      cleanId === 'AF_KAN'
+        ? 'Ottobre – 5 Novembre 1994: il movimento dei Talebani (Mullah Omar) occupa Spin Boldak (ott) e conquista Kandahar (3–5 nov 1994) adottando il vessillo bianco privo di Shahada (la Shahada verrà aggiunta solo nel 1997).'
+        : 'Novembre–Dicembre 1994: consolidamento dei Talebani lungo la strada Kandahar–Ghazni con il controllo della provincia di Zabul (Qalat).',
+      'Neutrale',
+      'Movimento dei Talebani — Mullah Omar (Kandahar · Dic 1994 · Non Riconosciuto)'
+    );
+  }
+  if (cleanId === 'AF_HEL' || cleanId === 'AF_HER' || cleanId === 'AF_KAB') {
+    return makeResult(
+      'AFG',
+      cleanId === 'AF_KAB'
+        ? 'Kabul — Stato Islamico dell’Afghanistan (Defezione Dostum Gen · Assedio Fazioni 1994)'
+        : cleanId === 'AF_HER'
+          ? 'Herat — Governo Rabbani / Ismail Khan (NON Ancora Talebani · Dic 1994)'
+          : 'Helmand — Contesa Pre-Caduta Talebana (Gen 1995)',
+      cleanId === 'AF_KAB'
+        ? '1° Gennaio – 31 Dicembre 1994: dopo la defezione di Dostum dal governo Rabbani, Kabul subisce intensi bombardamenti e combattimenti urbani tra Massoud, Hekmatyar, Dostum e Hezb-e Wahdat.'
+        : cleanId === 'AF_HER'
+          ? '31 Dicembre 1994: Herat resta saldamente sotto Ismail Khan (Stato Islamico dell’Afghanistan; cadrà ai Talebani solo nel settembre 1995).'
+          : '31 Dicembre 1994: la provincia di Helmand non è ancora consolidata sotto il controllo talebano (cadrà nel gennaio 1995).',
+      'Neutrale',
+      "Stato Islamico dell'Afghanistan — Pres. Burhanuddin Rabbani (Dic 1994)"
+    );
+  }
+
+  // 14. Africa, Medio Oriente & Americhe (Dic 1994)
+  if (cleanId === 'HIST_XX_RWANDA_BELGIUM') {
+    return makeResult(
+      'RWA',
+      'Ruanda — Genocidio (6 Apr–Lug) & Vittoria dell’RPF (4–18 Lug 1994)',
+      '6 Aprile – 18 Luglio 1994: dopo l’abbattimento dell’aereo di Habyarimana esplode il genocidio (~800.000 vittime). Il 4 luglio l’RPF di Paul Kagame prende Kigali e forma il nuovo governo a guida Pasteur Bizimungu (19 lug).',
+      'Neutrale',
+      'Repubblica del Ruanda — Governo RPF (Kigali · Dic 1994)'
+    );
+  }
+  if (cleanId === 'CD_KIVU') {
+    return makeResult(
+      'ZAI',
+      'Kivu (Goma / Bukavu) — Crisi Rifugiati Ruandesi (1–2 Milioni · Dic 1994)',
+      'Luglio–Dicembre 1994: oltre 1–2 milioni di profughi hutu ruandesi (comprese milizie Interahamwe ed ex FAR) si riversano nei campi di Goma e Bukavu nello Zaire orientale.',
+      'Alleati',
+      'Repubblica dello Zaire — Mobutu Sese Seko (Crisi Rifugiati Kivu · Dic 1994)'
+    );
+  }
+  if (cleanId === 'HIST_XX_BURUNDI') {
+    return makeResult(
+      'BDI',
+      'Burundi — Morte Ntaryamira (6 Apr) & Guerra Civile (Dic 1994)',
+      '6 Aprile – 31 Dicembre 1994: anche il presidente burundese Cyprien Ntaryamira muore nell’attentato all’aereo di Habyarimana; prosegue la guerra civile interetnica nel Paese.',
+      'Neutrale',
+      'Repubblica del Burundi — Pres. Sylvestre Ntibantunganya (Bujumbura · Dic 1994)'
+    );
+  }
+  if (cleanId === 'HIST_XX_ITALIAN_SOMALILAND') {
+    return makeResult(
+      'SOM',
+      'Somalia — Ritiro USA (31 Mar 1994) & Smobilitazione UNOSOM II',
+      '31 Marzo – 31 Dicembre 1994: completato il ritiro delle truppe statunitensi; la missione UNOSOM II è in progressiva smobilitazione (ritiro finale previsto per mar 1995).',
+      'Neutrale',
+      'Somalia — UNOSOM II in Smobilitazione (Dic 1994)'
+    );
+  }
+  if (cleanId === 'YEAD' || cleanId === 'YEHD') {
+    return makeResult(
+      'YEM',
+      `${rawName || cleanId} — Yemen Riunificato Post-Guerra Civile (7 Lug 1994)`,
+      '27 Aprile – 7 Luglio 1994: fallisce il tentativo secessionista della Repubblica Democratica dello Yemen (DRY) al Sud; il 7 luglio le forze di Sana’a riprendono Aden consolidando la Repubblica dello Yemen unita.',
+      'Neutrale',
+      'Repubblica dello Yemen — Pres. Ali Abdullah Saleh (Sana’a · Dic 1994)'
+    );
+  }
+  if (cleanId === 'IQAR' || cleanId === 'IQSU' || cleanId === 'IQDA') {
+    return makeResult(
+      'IRQ',
+      `${rawName || cleanId} — Kurdistan Iracheno (Conflitto KDP–PUK · NFZ 36°N · Dic 1994)`,
+      'Maggio–Dicembre 1994: scoppia il conflitto armato interno tra KDP (Barzani) e PUK (Talabani) dentro la zona autonoma curda protetta dalla No-Fly Zone alleata a nord del 36°N. Il 10 nov Baghdad riconosce il Kuwait.',
+      'Neutrale',
+      'Kurdistan Iracheno — Autonomia de facto / Conflitto KDP–PUK (Dic 1994)'
+    );
+  }
+  if (cleanId === 'UK_SOUTHERN_CAMEROONS') {
+    return makeResult(
+      'CMR',
+      'Bakassi — Contenzioso Nigeria–Camerun Deferito alla CIG (29 Mar 1994)',
+      '29 Marzo 1994: dopo gli scontri armati sulla penisola di Bakassi, il Camerun deferisce ufficialmente la disputa frontaliera con la Nigeria alla Corte Internazionale di Giustizia (sentenza nel 2002).',
+      'Neutrale',
+      'Repubblica del Camerun — Contenzioso CIG Bakassi (Dic 1994)'
+    );
+  }
+  if (cleanId === 'MX_CHP') {
+    return makeResult(
+      'MEX',
+      'Chiapas — Rivolta Zapatista EZLN (1° Gen 1994 · Entrata in Vigore NAFTA)',
+      '1° Gennaio 1994: nel giorno dell’entrata in vigore del NAFTA, l’Esercito Zapatista di Liberazione Nazionale (EZLN) avvia la rivolta armata in Chiapas occupando brevemente San Cristóbal de las Casas; seguono tregua e negoziati.',
+      'Neutrale',
+      'Stati Uniti Messicani — Rivolta EZLN in Chiapas (Dic 1994)'
+    );
+  }
+  if (cleanId === 'HIST_XX_HAITI') {
+    return makeResult(
+      'HAI',
+      'Haiti — Op. Uphold Democracy (19 Set) & Rientro Aristide (15 Ott 1994)',
+      '19 Settembre – 15 Ottobre 1994: forza multinazionale guidata dagli USA (Ris. ONU 940) ristabilisce il governo legittimo; il Presidente Jean-Bertrand Aristide rientra a Port-au-Prince il 15 ottobre.',
+      'Alleati',
+      'Repubblica di Haiti — Pres. Jean-Bertrand Aristide / Presenza USA (Dic 1994)'
+    );
+  }
+
+  return res;
+}
+
 export function resolveFeature(ft: any, s: number): ResolvedTerritory {
   if (!ft) return makeResult('NEU', 'Territorio Sconosciuto');
   const preId = String(ft.id || ft.properties?.id || ft.properties?.NUTS_ID || '').toUpperCase().trim();
+  if (s < 71 && SPLIT_1994_PARENTS[preId]) {
+    const parentId = SPLIT_1994_PARENTS[preId];
+    return refineSplit1994Timeline(
+      preId,
+      s,
+      resolveFeature(
+        {
+          ...ft,
+          id: parentId,
+          properties: {
+            ...(ft.properties || {}),
+            id: parentId,
+            NUTS_ID: parentId,
+          },
+        },
+        s
+      )
+    );
+  }
   if (s < 70 && SPLIT_1993_PARENTS[preId]) {
     const parentId = SPLIT_1993_PARENTS[preId];
     return refineSplit1993Timeline(
@@ -15464,10 +15824,14 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       )
     );
   }
-  return applyStep70Overrides(
+  return applyStep71Overrides(
     ft,
     s,
-    applyStep69Overrides(ft, s, applyStep68Overrides(ft, s, resolveFeatureCore(ft, s)))
+    applyStep70Overrides(
+      ft,
+      s,
+      applyStep69Overrides(ft, s, applyStep68Overrides(ft, s, resolveFeatureCore(ft, s)))
+    )
   );
 }
 
@@ -24337,6 +24701,15 @@ function resolveFeatureCore(ft: any, s: number): ResolvedTerritory {
         }
       }
       if (cntr === 'PW' || cntr === 'PLW' || cntr === '585' || nrm.includes('palau') || nrm.includes('peleliu')) {
+        if (s >= 71) {
+          return makeResult(
+            'PLW',
+            'Repubblica di Palau (Indipendenza 1° Ott 1994 · COFA USA · Capitale Koror · ONU 185°)',
+            "1° Ottobre 1994 (Repubblica di Palau): entra in vigore il Compact of Free Association (COFA) con gli Stati Uniti ponendo termine all'ultimo Territorio Fiduciario delle Nazioni Unite (TTPI). Capitale Koror, Pres. Kuniwo Nakamura; 185° membro ONU dal 15 dicembre 1994.",
+            'Neutrale',
+            'Repubblica di Palau — Pres. Kuniwo Nakamura (Koror · 1° Ott 1994)'
+          );
+        }
         if (s >= 63) {
           return makeResult(
             'USA',

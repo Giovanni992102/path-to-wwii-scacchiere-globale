@@ -1055,6 +1055,15 @@ export const CANONICAL_COUNTRY_CODES: Record<string, string> = {
   APZB: 'APZB',
   APWB: 'APZB',
   'WESTERN BOSNIA': 'APZB',
+  PLW: 'PLW',
+  PW: 'PLW',
+  PALAU: 'PLW',
+  PSE: 'PSE',
+  PNA: 'PSE',
+  ANP: 'PSE',
+  PALESTINE: 'PSE',
+  AFG_TALIBAN: 'AFG_TALIBAN',
+  TALIBAN: 'AFG_TALIBAN',
 };
 
 /**
