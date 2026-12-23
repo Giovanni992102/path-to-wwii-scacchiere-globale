@@ -30476,18 +30476,69 @@ export default function App() {
           if (!/Abacha/i.test(getOwnerMeta('NGA', 70).leader || '')) return fail('nga_not_abacha');
           if (!/Sihanouk/i.test(getOwnerMeta('CAM', 70).leader || '')) return fail('cam_not_sihanouk');
 
-          // 8. Pre-1993 deterministic delegation of the 4 new watertight splits
+          // 8. Pre-1993 deterministic delegation + full 1936–1993 anti-anachronism & geography checks
           const split93: Array<[string, string]> = [
             ['BA_HIST_APZB', 'YUG_HIST_BOSNIA'],
             ['BA_HIST_VARES', 'BA_HIST_HERCEG_BOSNA'],
             ['BA_HIST_CERSKA', 'YUG_HIST_BOSNIA'],
             ['SOV_ADM1_AZE_1993_BUFFER', 'SOV_ADM1_AZE_129_Contiguous_Azerbaijan'],
           ];
-          for (const checkStep of [0, 52, 68, 69]) {
+          for (let checkStep = 0; checkStep < 70; checkStep++) {
             for (const [childId, parentId] of split93) {
-              const rc = resolveHistoricalTruth(findFeat(childId), checkStep);
-              const rp = resolveHistoricalTruth(findFeat(parentId), checkStep);
+              const cf = findFeat(childId);
+              const pf = findFeat(parentId);
+              const rc = resolveHistoricalTruth(cf, checkStep);
+              const rp = resolveHistoricalTruth(pf, checkStep);
+              const rf = resolveFeature(cf, checkStep);
               if (rc.o !== rp.o || rc.fac !== rp.fac) return fail(`deleg93_${childId}_s${checkStep}`);
+              if (rc.o !== rf.o || rc.name !== rf.name || (rc.adminEntity || '') !== (rf.adminEntity || '')) {
+                return fail(`parity93_${childId}_s${checkStep}`);
+              }
+              const blob = `${rc.name || ''} | ${rc.note || ''} | ${rc.adminEntity || ''} | ${rc.historicalContext || ''}`;
+              if (childId === 'BA_HIST_APZB') {
+                if (checkStep <= 7 && (!/Vrbaska Banovina/i.test(rc.adminEntity || '') || /Banovina Hrvatska|Drinska|Primorska/i.test(blob))) {
+                  return fail(`apzb_banovina_s${checkStep}`);
+                }
+                if (checkStep >= 19 && checkStep <= 68 && /Settembre 1947/i.test(blob)) {
+                  return fail(`apzb_sep47_leak_s${checkStep}`);
+                }
+                if (checkStep >= 40 && checkStep <= 68 && /NRBiH|FNRJ/i.test(blob)) {
+                  return fail(`apzb_fnrj_leak_s${checkStep}`);
+                }
+                if (checkStep < 69 && /\bAPZB\b|Fikret Abdić.*secessione|Sarajevo assediata/i.test(blob)) {
+                  return fail(`apzb_pre69_leak_s${checkStep}`);
+                }
+              }
+              if (childId === 'BA_HIST_VARES') {
+                if (checkStep >= 4 && checkStep <= 7 && (!/Drinska Banovina/i.test(rc.adminEntity || '') || /Banovina Hrvatska/i.test(rc.adminEntity || ''))) {
+                  return fail(`vares_banovina_s${checkStep}`);
+                }
+                if (checkStep >= 17 && checkStep <= 68 && /Mostar|Erzegovina occidentale|Orašje/i.test(blob)) {
+                  return fail(`vares_parent_leak_s${checkStep}`);
+                }
+              }
+              if (childId === 'BA_HIST_CERSKA') {
+                if (checkStep <= 7 && !/Drinska Banovina/i.test(rc.adminEntity || '')) {
+                  return fail(`cerska_banovina_s${checkStep}`);
+                }
+                if (checkStep === 16 && !/Usora i Soli/i.test(rc.adminEntity || '')) {
+                  return fail(`cerska_ndh44_s${checkStep}`);
+                }
+                if (checkStep >= 19 && checkStep <= 68 && /Settembre 1947/i.test(blob)) {
+                  return fail(`cerska_sep47_leak_s${checkStep}`);
+                }
+                if (checkStep >= 40 && checkStep <= 68 && /NRBiH|FNRJ/i.test(blob)) {
+                  return fail(`cerska_fnrj_leak_s${checkStep}`);
+                }
+              }
+              if (childId === 'SOV_ADM1_AZE_1993_BUFFER') {
+                if (checkStep === 0 && !/ZSFSR|Transcaucasica/i.test(rc.adminEntity || '')) {
+                  return fail('aze_buf_s0_tsfsr');
+                }
+                if (/Bagirov|Pietre Nere|Bibi-Ejbat|Azneft|KaspFlot|Neft Daşları|Shahumyan/i.test(blob)) {
+                  return fail(`aze_buf_leak_s${checkStep}`);
+                }
+              }
             }
           }
 

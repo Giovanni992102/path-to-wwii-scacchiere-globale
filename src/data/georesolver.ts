@@ -15424,23 +15424,14 @@ export function applyStep70Overrides(ft: any, s: number, res: ResolvedTerritory)
 }
 
 export function resolveFeature(ft: any, s: number): ResolvedTerritory {
-  return applyStep70Overrides(
-    ft,
-    s,
-    applyStep69Overrides(ft, s, applyStep68Overrides(ft, s, resolveFeatureCore(ft, s)))
-  );
-}
-
-function resolveFeatureCore(ft: any, s: number): ResolvedTerritory {
   if (!ft) return makeResult('NEU', 'Territorio Sconosciuto');
-  if (ft.__resolve) return ft.__resolve(s);
   const preId = String(ft.id || ft.properties?.id || ft.properties?.NUTS_ID || '').toUpperCase().trim();
   if (s < 70 && SPLIT_1993_PARENTS[preId]) {
     const parentId = SPLIT_1993_PARENTS[preId];
     return refineSplit1993Timeline(
       preId,
       s,
-      resolveFeatureCore(
+      resolveFeature(
         {
           ...ft,
           id: parentId,
@@ -15459,7 +15450,7 @@ function resolveFeatureCore(ft: any, s: number): ResolvedTerritory {
     return refineSplit1992Timeline(
       preId,
       s,
-      resolveFeatureCore(
+      resolveFeature(
         {
           ...ft,
           id: parentId,
@@ -15473,6 +15464,16 @@ function resolveFeatureCore(ft: any, s: number): ResolvedTerritory {
       )
     );
   }
+  return applyStep70Overrides(
+    ft,
+    s,
+    applyStep69Overrides(ft, s, applyStep68Overrides(ft, s, resolveFeatureCore(ft, s)))
+  );
+}
+
+function resolveFeatureCore(ft: any, s: number): ResolvedTerritory {
+  if (!ft) return makeResult('NEU', 'Territorio Sconosciuto');
+  if (ft.__resolve) return ft.__resolve(s);
   const p = ft.properties || {};
   const rawCntr = String(
     p.CNTR_CODE ||
