@@ -1623,9 +1623,9 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     entity_id: 'PRK_1948',
     match_codes: ['PRK', 'KP', 'DPRK', 'RPDC', 'NORTH_KOREA', 'COREA_DEL_NORD'],
     common_name: 'Repubblica Popolare Democratica di Corea',
-    historical_name: 'Chosŏn Minjujuŭi Inmin Konghwaguk (8 Settembre 1948 – 1992)',
+    historical_name: 'Chosŏn Minjujuŭi Inmin Konghwaguk (8 Settembre 1948 – 21 Ottobre 1992)',
     valid_from: '1948-09-08',
-    valid_to: '1992-04-08',
+    valid_to: '1992-10-21',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_North_Korea_(1948–1992).svg',
@@ -2859,9 +2859,9 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     entity_id: 'BRA_1968',
     match_codes: ['BRA', 'BR', 'BRAZIL', 'BRASILE', 'BRA_1968'],
     common_name: 'Repubblica Federativa del Brasile',
-    historical_name: 'República Federativa do Brasil (23 Stelle — 28 Mag 1968 – 1992)',
+    historical_name: 'República Federativa do Brasil (23 Stelle — 28 Mag 1968 – 10 Mag 1992)',
     valid_from: '1968-05-28',
-    valid_to: '1992-05-11',
+    valid_to: '1992-05-10',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Brazil_(1968–1992).svg',
@@ -8124,10 +8124,10 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   {
     entity_id: 'CAM_DK_1975',
     match_codes: ['CAM_DK', 'DEMOCRATIC_KAMPUCHEA', 'CAM_DK_1975'],
-    common_name: 'Kampuchea Democratica — Sacche Khmer Rossi (1975–1993)',
-    historical_name: 'Kampuchea Democratica / Khmer Rossi — Angkor Wat a 3 Torri (17 Apr 1975 – 24 Set 1993)',
+    common_name: 'Kampuchea Democratica — Sacche Khmer Rossi (1975–1998)',
+    historical_name: 'Kampuchea Democratica / Khmer Rossi — Angkor Wat a 3 Torri (17 Apr 1975 – 1998)',
     valid_from: '1975-04-17',
-    valid_to: '1993-09-24',
+    valid_to: '1998-12-31',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Democratic_Kampuchea.svg',
@@ -9493,6 +9493,66 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     fotw_url: 'https://www.crwflags.com/fotw/flags/ba-wb.html',
   },
   {
+    entity_id: 'BRA_1992',
+    match_codes: ['BRA', 'BR', 'BRAZIL', 'BRASILE', 'BRA_1992'],
+    common_name: 'Repubblica Federativa del Brasile (27 Stelle · 1992+)',
+    historical_name: 'República Federativa do Brasil — 27 Stelle (Legge nº 8.421 · 11 Maggio 1992+)',
+    valid_from: '1992-05-11',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Brazil.svg',
+    wikidata_item_id: 'Q155',
+    license: 'Public Domain',
+    historical_rationale: 'Legge Federale nº 8.421 dell’11 maggio 1992: aggiorna la sfera celeste da 23 a 27 stelle (26 Stati incl. Tocantins e Distretto Federale).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/br.html',
+  },
+  {
+    entity_id: 'PRK_1992',
+    match_codes: ['PRK', 'KP', 'DPRK', 'RPDC', 'NORTH_KOREA', 'COREA_DEL_NORD', 'PRK_1992'],
+    common_name: 'Corea del Nord — RPDC (1992–2026)',
+    historical_name: 'Chosŏn Minjujuŭi Inmin Konghwaguk — Legge Bandiera 22 Ottobre 1992 (1:2)',
+    valid_from: '1992-10-22',
+    valid_to: '2026-01-01',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_North_Korea_(1992–2026).svg',
+    wikidata_item_id: 'Q423',
+    license: 'Public Domain',
+    historical_rationale: 'Legge sulla Bandiera Nazionale del 22 ottobre 1992: standardizza proporzioni 1:2, cerchio bianco e stella rossa a cinque punte (sostituisce PRK_1948).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/kp.html',
+  },
+  {
+    entity_id: 'PAR_1990',
+    match_codes: ['PAR', 'PY', 'PRY', 'PARAGUAY', 'PAR_1990'],
+    common_name: 'Repubblica del Paraguay (1990–2013)',
+    historical_name: 'República del Paraguay — Stemma Semplificato (1990–14 Luglio 2013)',
+    valid_from: '1990-01-01',
+    valid_to: '2013-07-14',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Paraguay_(1990–2013).svg',
+    wikidata_item_id: 'Q733',
+    license: 'Public Domain',
+    historical_rationale: 'Variante semplificata dello stemma nazionale adottata de facto nel 1990 dopo la fine della dittatura di Stroessner e usata fino al Decreto 11400 del 15 luglio 2013.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/py.html',
+  },
+  {
+    entity_id: 'AND_1993',
+    match_codes: ['AND_1993'],
+    common_name: 'Principato di Andorra (1993+)',
+    historical_name: 'Principat d’Andorra — Costituzione del 1993 / Membro ONU (28 Luglio 1993+)',
+    valid_from: '1993-05-04',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Andorra.svg',
+    wikidata_item_id: 'Q228',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera ufficiale costituzionale di Andorra (proporzioni 7:10) dopo la Costituzione del 1993 e l’ammissione all’ONU del 28 luglio 1993.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ad.html',
+  },
+  {
     entity_id: 'SOS_1992',
     match_codes: ['SOS_1992', 'SOS'],
     common_name: 'Ossezia del Sud (1990/1992+)',
@@ -9708,10 +9768,16 @@ export function validateFlagAgainstAnachronism(
       reason: 'Republic of Korea flag is anachronistic before South Korean independence on August 15, 1948',
     };
   }
-  if (metadata.entity_id === 'PRK_1948' && targetDate < '1948-09-08') {
+  if (metadata.entity_id === 'PRK_1948' && (targetDate < '1948-09-08' || targetDate >= '1992-10-22')) {
     return {
       isValid: false,
-      reason: 'DPRK flag is anachronistic before its adoption on September 8, 1948',
+      reason: 'PRK_1948 applies from September 8, 1948 through October 21, 1992 (superseded by PRK_1992)',
+    };
+  }
+  if (metadata.entity_id === 'PRK_1992' && targetDate < '1992-10-22') {
+    return {
+      isValid: false,
+      reason: 'PRK_1992 standardized 1:2 flag took effect on October 22, 1992',
     };
   }
   if (metadata.entity_id === 'APG_1948' && targetDate < '1948-09-22') {
@@ -11220,8 +11286,14 @@ export function validateFlagAgainstAnachronism(
   if (metadata.entity_id === 'BRA_1960' && (targetDate < '1960-04-21' || targetDate >= '1968-05-28')) {
     return { isValid: false, reason: 'Brazil 22-star flag (Guanabara/Brasília) applies strictly from April 21, 1960 through May 27, 1968' };
   }
-  if (metadata.entity_id === 'BRA_1968' && targetDate < '1968-05-28') {
-    return { isValid: false, reason: 'Brazil 23-star flag (Acre · Law No. 5.443) took effect only on May 28, 1968' };
+  if (metadata.entity_id === 'BRA_1968' && (targetDate < '1968-05-28' || targetDate >= '1992-05-11')) {
+    return { isValid: false, reason: 'Brazil 23-star flag (Acre · Law No. 5.443) applies from May 28, 1968 through May 10, 1992 (superseded by BRA_1992 27-star flag)' };
+  }
+  if (metadata.entity_id === 'BRA_1992' && targetDate < '1992-05-11') {
+    return { isValid: false, reason: 'Brazil 27-star flag (Law No. 8.421) took effect on May 11, 1992' };
+  }
+  if (metadata.entity_id === 'PAR_1990' && targetDate < '1990-01-01') {
+    return { isValid: false, reason: 'Paraguay 1990–2013 flag applies from 1990 onward' };
   }
   // Guardrail 40: Audit Riforme Vessillologiche & Copertura Cronologica 1938–1968 (MEX 1968, BHU 1956, NEP 1962, IRN 1964, HAI 1964, ROM 1965, COD 1966, BUL 1967, TUV 1941/43, HAT, SLO)
   if (metadata.entity_id === 'MEX_1934' && targetDate >= '1968-09-16') {

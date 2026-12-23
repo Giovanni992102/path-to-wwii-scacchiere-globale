@@ -30450,13 +30450,35 @@ export default function App() {
           if (res70('PAL_GAZ', 'PAL').o !== 'ISR' || res70('PAL_SAM', 'PAL').o !== 'ISR') return fail('oslo_direct_isr');
           if (res70('KH24', 'KH').o !== 'CAM_DK') return fail('kh24_dk');
 
-          // 6. 1993 Verbatim Flags & Continuity Anti-Anachronism
+          // 6. 1993 Verbatim Flags, Visual-vs-Metadata Parity (1990–1993) & Continuity Anti-Anachronism
           if (resolveHistoricalFlag('CZE', 70)?.entity_id !== 'CZE_1993') return fail('flag_cze_1993');
           if (resolveHistoricalFlag('SVK_REP', 70)?.entity_id !== 'SVK_1993') return fail('flag_svk_1993');
           if (resolveHistoricalFlag('ERI', 70)?.entity_id !== 'ERI_1993') return fail('flag_eri_1993');
           if (resolveHistoricalFlag('CAM', 70)?.entity_id !== 'CAM_1993') return fail('flag_cam_1993');
           if (resolveHistoricalFlag('RUS_FED', 70)?.entity_id !== 'RUS_1993') return fail('flag_rus_1993');
           if (resolveHistoricalFlag('APZB', 70)?.entity_id !== 'APZB_1993') return fail('flag_apzb_1993');
+          if (resolveHistoricalFlag('BRA', 68)?.entity_id !== 'BRA_1968') return fail('flag_bra_1968');
+          if (resolveHistoricalFlag('BRA', 69)?.entity_id !== 'BRA_1992') return fail('flag_bra_1992');
+          if (resolveHistoricalFlag('BRA', 70)?.entity_id !== 'BRA_1992') return fail('flag_bra_1993');
+          if (resolveHistoricalFlag('PRK', 68)?.entity_id !== 'PRK_1948') return fail('flag_prk_1948');
+          if (resolveHistoricalFlag('PRK', 69)?.entity_id !== 'PRK_1992') return fail('flag_prk_1992');
+          if (resolveHistoricalFlag('PRK', 70)?.entity_id !== 'PRK_1992') return fail('flag_prk_1993');
+          if (resolveHistoricalFlag('PAR', 67)?.entity_id !== 'PAR_1990') return fail('flag_par_1990');
+          if (resolveHistoricalFlag('CAM_DK', 70)?.entity_id !== 'CAM_DK_1975') return fail('flag_cam_dk_1993');
+          // Actual rendered SVG parity (prevents metadata-vs-visual drift!)
+          if (getCountryFlagSvg('RUS_FED', 68) !== getCountryFlagSvg('RUS_1991', 68)) return fail('vis_rus_68');
+          if (getCountryFlagSvg('RUS_FED', 69) !== getCountryFlagSvg('RUS_1991', 69)) return fail('vis_rus_69');
+          if (getCountryFlagSvg('RUS_FED', 70) !== getCountryFlagSvg('RUS_1993', 70)) return fail('vis_rus_70');
+          if (getCountryFlagSvg('CAM', 69) !== getCountryFlagSvg('CAM_1989', 69)) return fail('vis_cam_69');
+          if (getCountryFlagSvg('CAM', 70) !== getCountryFlagSvg('CAM_1993', 70)) return fail('vis_cam_70');
+          if (getCountryFlagSvg('ERI', 29) !== getCountryFlagSvg('ERI_1952', 29)) return fail('vis_eri_29');
+          if (getCountryFlagSvg('ERI', 70) !== getCountryFlagSvg('ERI_1993', 70)) return fail('vis_eri_70');
+          if (getCountryFlagSvg('LIT', 67) !== getCountryFlagSvg('LTU_SSR_1988', 67)) return fail('vis_lit_67');
+          if (getCountryFlagSvg('BRA', 69) !== getCountryFlagSvg('BRA_1992', 69)) return fail('vis_bra_69');
+          if (getCountryFlagSvg('PRK', 69) !== getCountryFlagSvg('PRK_1992', 69)) return fail('vis_prk_69');
+          if (!getCountryFlagSvg('PRK_1992', 69).includes('viewBox="0 0 1200 600"')) return fail('vis_prk_1992_ratio');
+          if (getCountryFlagSvg('PAR', 67) !== getCountryFlagSvg('PAR_1990', 67)) return fail('vis_par_67');
+          if (getCountryFlagSvg('AND', 70) !== getCountryFlagSvg('AND_1993', 70)) return fail('vis_and_70');
           if (getSecondaryCoFlag('CAM', 70) !== null) return fail('cam_untac_ended');
           if (getSecondaryCoFlag('SOM', 70)?.code !== 'UN_1947') return fail('som_unosom2');
           if (getSecondaryCoFlag('RWA', 70)?.code !== 'UN_1947') return fail('rwa_unamir');

@@ -290,6 +290,11 @@ import {
   APZB_1993_DATA_URL,
   AND_1993_DATA_URL,
 } from './flags/flags1993';
+import {
+  BRA_1992_DATA_URL,
+  PRK_1992_DATA_URL,
+  PAR_1990_DATA_URL,
+} from './flags/flags1992_audit';
 
 const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: number }> = {
   MOZ_1975: { dataUrl: MOZ_1975_DATA_URL, width: 1023, height: 614 },
@@ -418,6 +423,9 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   RUS_1993: { dataUrl: RUS_1993_DATA_URL, width: 900, height: 600 },
   APZB_1993: { dataUrl: APZB_1993_DATA_URL, width: 1000, height: 500 },
   AND_1993: { dataUrl: AND_1993_DATA_URL, width: 1000, height: 700 },
+  BRA_1992: { dataUrl: BRA_1992_DATA_URL, width: 1000, height: 700 },
+  PRK_1992: { dataUrl: PRK_1992_DATA_URL, width: 1200, height: 600 },
+  PAR_1990: { dataUrl: PAR_1990_DATA_URL, width: 1000, height: 540 },
 };
 
 import { FLAGS_1936 } from './flags/flags1936';
@@ -549,11 +557,12 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
 
 
-  // PRINCIPATO D'ANDORRA — Bandiera ufficiale con stemma storico fornita dall'utente (1024x716)
+  // PRINCIPATO D'ANDORRA — Bandiera storica pre-1993 (PNG) vs Costituzione 1993 / ONU (AND_1993)
 
-  AND: () =>
-
-    svgWrap(
+  AND: (step?: number) =>
+    step !== undefined && step >= 70
+      ? officialSvgFlag('AND_1993', 'Principato di Andorra — Costituzione del 1993 / Membro ONU (28 Luglio 1993)')
+      : svgWrap(
 
       `<image href="${AND_FLAG_DATA_URL}" xlink:href="${AND_FLAG_DATA_URL}" width="1024" height="716" preserveAspectRatio="none" />`,
 
@@ -1360,12 +1369,17 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   KR: (s) => (s !== undefined && s >= 22 ? HISTORICAL_FLAGS['ROK'](s) : s !== undefined && s >= 18 ? HISTORICAL_FLAGS['USA'](s) : HISTORICAL_FLAGS['JAP'](s)),
   KOR: (s) => (s !== undefined && s >= 22 ? HISTORICAL_FLAGS['ROK'](s) : s !== undefined && s >= 18 ? HISTORICAL_FLAGS['USA'](s) : HISTORICAL_FLAGS['JAP'](s)),
 
-  // REPUBBLICA POPOLARE DEMOCRATICA DI COREA — COREA DEL NORD (8/9 settembre 1948: file ufficiale Wikimedia Commons Flag_of_North_Korea_(1948–1992).svg)
-  PRK: () => officialSvgFlag('PRK_1948'),
-  DPRK: () => HISTORICAL_FLAGS['PRK'](),
-  RPDC: () => HISTORICAL_FLAGS['PRK'](),
-  NORTH_KOREA: () => HISTORICAL_FLAGS['PRK'](),
-  COREA_DEL_NORD: () => HISTORICAL_FLAGS['PRK'](),
+  // REPUBBLICA POPOLARE DEMOCRATICA DI COREA — COREA DEL NORD (1948–1992 vs legge 22 ott 1992, proporzioni 1:2)
+  PRK_1992: () =>
+    officialSvgFlag('PRK_1992', 'Repubblica Popolare Democratica di Corea — Standardizzazione Legge 22 Ottobre 1992 (1:2)'),
+  PRK: (step?: number) =>
+    step !== undefined && step >= 69
+      ? officialSvgFlag('PRK_1992', 'Repubblica Popolare Democratica di Corea — Standardizzazione Legge 22 Ottobre 1992 (1:2)')
+      : officialSvgFlag('PRK_1948'),
+  DPRK: (step?: number) => HISTORICAL_FLAGS['PRK'](step),
+  RPDC: (step?: number) => HISTORICAL_FLAGS['PRK'](step),
+  NORTH_KOREA: (step?: number) => HISTORICAL_FLAGS['PRK'](step),
+  COREA_DEL_NORD: (step?: number) => HISTORICAL_FLAGS['PRK'](step),
   KP: (s) => (s !== undefined && s >= 22 ? HISTORICAL_FLAGS['PRK'](s) : s !== undefined && s >= 18 ? HISTORICAL_FLAGS['SOV'](s) : HISTORICAL_FLAGS['JAP'](s)),
 
   // GOVERNO DI TUTTO-PALESTINA — STRISCIA DI GAZA (22 settembre 1948: file ufficiale Wikimedia Commons Flag_of_the_Arab_Revolt.svg)
@@ -1459,7 +1473,9 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   CAM_1970: () =>
     officialSvgFlag('CAM_1970', 'Repubblica Khmer — Cambogia (9 Ottobre 1970 – 17 Aprile 1975 · Cantone Rosso & Tre Stelle)'),
   CAM: (step?: number) =>
-    step !== undefined && step >= 66
+    step !== undefined && step >= 70
+      ? HISTORICAL_FLAGS['CAM_1993']()
+      : step !== undefined && step >= 66
       ? HISTORICAL_FLAGS['CAM_1989']()
       : step !== undefined && step >= 56
       ? HISTORICAL_FLAGS['CAM_1979']()
@@ -1548,7 +1564,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   // LITUANIA (1918-1940) — Proporzioni ufficiali interbelliche 2:3 vs 1991+ (tricolore ripristinato 18 Nov 1988, 1:2)
 
   LIT: (step?: number) =>
-    (step ?? 0) >= 68
+    (step ?? 0) >= 67
       ? HISTORICAL_FLAGS['LTU_SSR_1988']()
       : officialSvgFlag('LIT_1918', 'Repubblica di Lituania (1918–1940, proporzioni ufficiali 2:3)'),
 
@@ -2198,8 +2214,12 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
     ),
   BRA_1960: () => officialSvgFlag('BRA_1960', 'Brasile — Bandiera a 22 Stelle (21 Aprile 1960 – 27 Maggio 1968 · Stato di Guanabara & Brasília)'),
   BRA_1968: () => officialSvgFlag('BRA_1968', 'Repubblica Federativa del Brasile — Bandiera a 23 Stelle (Legge Nº 5.443 del 28 Maggio 1968 · Acre)'),
+  BRA_1992: () => officialSvgFlag('BRA_1992', 'Repubblica Federativa del Brasile — Bandiera a 27 Stelle (Legge Nº 8.421 dell’11 Maggio 1992)'),
   BRA: (step?: number) => {
     const s = step ?? 0;
+    if (s >= 69) {
+      return officialSvgFlag('BRA_1992', 'Repubblica Federativa del Brasile — Bandiera a 27 Stelle (Legge Nº 8.421 dell’11 Maggio 1992)');
+    }
     if (s >= 45) {
       return officialSvgFlag('BRA_1968', 'Repubblica Federativa del Brasile — Bandiera a 23 Stelle (Legge Nº 5.443 del 28 Maggio 1968 · Acre)');
     }
@@ -2595,6 +2615,12 @@ HISTORICAL_FLAGS['PAR'] = (step?: number) => {
 
   const s = typeof step === 'number' ? step : 0;
 
+  if (s >= 67) {
+
+    return officialSvgFlag('PAR_1990', 'Repubblica del Paraguay — Stemma semplificato (1990–2013)');
+
+  }
+
   return s >= 31
 
     ? officialSvgFlag('PAR_1954', 'Repubblica del Paraguay (1954–1988)')
@@ -2606,6 +2632,8 @@ HISTORICAL_FLAGS['PAR'] = (step?: number) => {
 HISTORICAL_FLAGS['PAR_1842'] = () => officialSvgFlag('PAR_1842');
 
 HISTORICAL_FLAGS['PAR_1954'] = () => officialSvgFlag('PAR_1954', 'Repubblica del Paraguay (1954–1988)');
+
+HISTORICAL_FLAGS['PAR_1990'] = () => officialSvgFlag('PAR_1990', 'Repubblica del Paraguay — Stemma semplificato (1990–2013)');
 
 HISTORICAL_FLAGS['URU'] = () =>
 
@@ -4319,8 +4347,11 @@ HISTORICAL_FLAGS['NA'] = HISTORICAL_FLAGS['NAM'];
 
 // ── 1991: Dissoluzione URSS (15 Repubbliche + Ichkeria + Transnistria), Jugoslavia & Somaliland ──
 HISTORICAL_FLAGS['RUS_1991'] = () =>
-  officialSvgFlag('RUS_1991', 'Federazione Russa — Tricolore Bianco-Azzurro-Scarlatto 1:2 (22 Agosto 1991 – 1993)');
-HISTORICAL_FLAGS['RUS_FED'] = HISTORICAL_FLAGS['RUS_1991'];
+  officialSvgFlag('RUS_1991', 'Federazione Russa — Tricolore Bianco-Azzurro-Scarlatto 1:2 (22 Agosto 1991 – 10 Dicembre 1993)');
+HISTORICAL_FLAGS['RUS_FED'] = (step?: number) =>
+  step !== undefined && step >= 70
+    ? HISTORICAL_FLAGS['RUS_1993']()
+    : HISTORICAL_FLAGS['RUS_1991']();
 
 HISTORICAL_FLAGS['BLR_1991'] = () =>
   officialSvgFlag('BLR_1991', 'Repubblica di Bielorussia — Bandiera Bianco-Rosso-Bianco (19 Settembre 1991 – 1995)');
@@ -4414,7 +4445,12 @@ HISTORICAL_FLAGS['SVK_1993'] = () =>
 HISTORICAL_FLAGS['SVK_REP'] = HISTORICAL_FLAGS['SVK_1993'];
 HISTORICAL_FLAGS['ERI_1993'] = () =>
   officialSvgFlag('ERI_1993', 'Stato di Eritrea — Versione 2:3 con Ghirlanda d’Ulivo (24 Maggio 1993 – 4 Dicembre 1995)');
-HISTORICAL_FLAGS['ERI'] = HISTORICAL_FLAGS['ERI_1993'];
+HISTORICAL_FLAGS['ERI'] = (step?: number) => {
+  const s = typeof step === 'number' ? step : 29;
+  if (s >= 70) return HISTORICAL_FLAGS['ERI_1993']();
+  if (s >= 29) return officialSvgFlag('ERI_1952');
+  return HISTORICAL_FLAGS['UK'](s);
+};
 HISTORICAL_FLAGS['CAM_1993'] = () =>
   officialSvgFlag('CAM_1993', 'Regno di Cambogia — Blu-Rosso-Blu 1:2:1 con Angkor Wat Bianco (24 Settembre 1993+)');
 HISTORICAL_FLAGS['RUS_1993'] = () =>
