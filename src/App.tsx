@@ -30119,7 +30119,7 @@ export default function App() {
               if (fidUpper === 'HR034' && /Knin/i.test(tr68.name)) return fail(`hr034_68_stale_knin_${tr68.name}`);
               if (fidUpper === 'HR025' && /Baranja/i.test(tr68.name)) return fail(`hr025_68_stale_baranja_${tr68.name}`);
               if (fidUpper === 'HR026' && /Vukovar/i.test(tr68.name)) return fail(`hr026_68_stale_vukovar_${tr68.name}`);
-              if (fidUpper === 'WALVIS_BAY' && tr68.o !== 'SAF') return fail(`walvis_bay_68_not_saf_${tr68.o}`);
+              if (fidUpper === 'WALVIS_BAY' && (tr68.o !== 'SAF' || tr68.fac !== 'Neutrale' || /UNTAG|Pre-Mar 1990/i.test(tr68.name))) return fail(`walvis_bay_68_${tr68.o}_${tr68.fac}_${tr68.name}`);
               if (fidUpper === 'TD_AOUZOU' && tr68.o !== 'LBY') return fail(`td_aouzou_68_not_lby_${tr68.o}`);
               if (fidUpper === 'HIST_XX_SAHARA_BIR_LEHLOU' && (tr68.o !== 'RASD' || !/MINURSO/i.test(tr68.name))) return fail(`bir_lehlou_68_${tr68.o}_${tr68.name}`);
               if (fidUpper === 'HIST_XX_RIO_DE_ORO_NORTH_RASD') {

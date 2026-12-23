@@ -111,7 +111,9 @@ export const NAMIBIA_PROVINCES_META: Record<string, NamibiaProvinceInfo> = {
     s7: 'Autunno 1940: Potenziamento della base aerea costiera per idrovolanti e aerei da pattugliamento della SAAF (South African Air Force). Il porto gestisce l\'imbarco dei concentrati di minerali strategici e delle scorte alimentari dirette in Gran Bretagna.',
     s8: 'Aprile 1941: Roccaforte atlantica consolidata della marina e dell\'aviazione sudafricana. Walvis Bay garantisce la protezione dei convogli oceanici WS ("Winston Specials") diretti in Medio Oriente attraverso il Capo di Buona Speranza, respingendo ogni minaccia sottomarina dell\'Asse.',
     getNote(s: number): string {
+      if (s >= 68) return "31 Dicembre 1991 (Walvis Bay & 12 Isole del Pinguino — Exclave Portuale della Repubblica del Sudafrica): dopo l'indipendenza namibiana (21 mar 1990), Walvis Bay — incorporata direttamente nella Provincia del Capo dal 1977 ed esclusa dalla missione ONU UNTAG — resta exclave sovrana del Sudafrica (Pres. F. W. de Klerk). I negoziati bilaterali con Windhoek porteranno alla Joint Administrative Authority (nov 1992) e al trasferimento alla Namibia solo il 1° marzo 1994.";
       if (s >= 67) return '21 Marzo – 31 Dicembre 1990 (Walvis Bay — Exclave Portuale della Repubblica del Sudafrica): nonostante l’indipendenza della Namibia (21 mar 1990), Pretoria conserva la sovranità diretta e l’amministrazione sull’enclave portuale di Walvis Bay (incorporata nella Provincia del Capo) e sulle 12 Isole del Pinguino fino al trasferimento del 1° marzo 1994.';
+      if (s >= 54) return '1° Settembre 1977 – 1989 (Walvis Bay — Provincia del Capo, Sudafrica): con la Proclamazione R.202 del 1977 Pretoria trasferisce l’amministrazione di Walvis Bay dal South West Africa direttamente alla Provincia del Capo (escludendola anche dal mandato ONU UNTAG del 1989).';
       if (s >= 19) return '1947: Porto franco e territorio sovrano sudafricano appartenente alla Provincia del Capo, snodo commerciale atlantico per le esportazioni minerarie dell\'Africa del Sud-Ovest nel dopoguerra.';
       if (s <= 1) return this.s0_1;
       if (s <= 4) return this.s2_4;
@@ -121,7 +123,9 @@ export const NAMIBIA_PROVINCES_META: Record<string, NamibiaProvinceInfo> = {
       return this.s8;
     },
     getHistoricalName(s: number): string {
+      if (s >= 68) return 'Walvis Bay & Penguin Islands (Exclave Portuale Sovrana del Sudafrica · Dic 1991 · Esclusa da Namibia fino al 1994)';
       if (s >= 67) return 'Walvis Bay & Penguin Islands (Exclave Portuale Sovrana del Sudafrica · Esclusa da Namibia fino al 1994)';
+      if (s >= 54) return 'Walvis Bay (Exclave della Provincia del Capo — Sudafrica · Proclamazione R.202 del 1977)';
       if (s >= 19) return 'Walvis Bay (Exclave Portuale dell\'Unione Sudafricana)';
       if (s <= 3) return 'Walvis Bay (Exclave of the Union of South Africa)';
       if (s <= 5) return 'Walvis Bay Naval Station (Cape Province, South Africa)';
@@ -138,7 +142,7 @@ export const NAMIBIA_PROVINCES_META: Record<string, NamibiaProvinceInfo> = {
       return 'SAF';
     },
     getFaction(s: number): FactionType {
-      return s >= 4 ? 'Alleati' : 'Neutrale';
+      return s >= 67 ? 'Neutrale' : s >= 4 ? 'Alleati' : 'Neutrale';
     },
   },
 };
@@ -174,22 +178,23 @@ export function resolveNamibiaProvince(
 
   const sov = meta.getSovereign(s, ctx);
   const fac = meta.getFaction(s, ctx);
+  const isWalvis = meta.id === 'WALVIS_BAY';
   const histName =
-    s >= 66
+    !isWalvis && s === 66
       ? `${meta.name} — Namibia (Transizione ONU UNTAG 1° Apr & Vittoria SWAPO Nov 1989 · Sovranità SAF Pre-Mar 1990)`
-      : s >= 65
+      : !isWalvis && s === 65
       ? `${meta.name} — Africa del Sud-Ovest / Namibia (Accordi di New York 22 Dic · Ancora Amministrazione Sudafricana Pre-1990)`
       : meta.getHistoricalName(s);
   const adm =
-    s >= 66
+    !isWalvis && s === 66
       ? 'Republic of South Africa / UNTAG Transition (Res. 435 · 1 Apr 1989 · SWAPO Victory Nov 1989 · Independence 21 Mar 1990)'
-      : s >= 65
+      : !isWalvis && s === 65
       ? 'Republic of South Africa — South-West Africa / Namibia (NY Accords 22 Dec 1988 · UNTAG 1 Apr 1989 · Independence 1990)'
       : meta.getAdminTitle(s);
   const note =
-    s >= 66
+    !isWalvis && s === 66
       ? "1° Aprile – 31 Dicembre 1989 (Namibia — Transizione UNTAG Risoluzione ONU 435): in attuazione degli Accordi di New York, il 1° aprile 1989 si avvia la missione ONU UNTAG (co-bandiera UN_1947). Alle elezioni per l'Assemblea Costituente del 7–11 novembre 1989 vince la SWAPO di Sam Nujoma (57,3%). Al 31 dicembre 1989 la sovranità formale resta ancora sudafricana (SAF) fino all'indipendenza del 21 marzo 1990."
-      : s >= 65
+      : !isWalvis && s === 65
       ? "22 Dicembre – 31 Dicembre 1988 (Namibia / South-West Africa — Accordi Tripartiti di New York): con la firma degli Accordi di New York tra Angola, Cuba e Sudafrica (22 dicembre 1988), Pretoria s'impegna ad attuare la Risoluzione ONU 435 per la transizione all'indipendenza della Namibia a partire dal 1° aprile 1989 (indipendenza piena solo il 21 marzo 1990). Al 31 dicembre 1988 l'intero territorio rimane sotto sovranità e amministrazione del Sudafrica (SAF)."
       : meta.getNote(s);
 
