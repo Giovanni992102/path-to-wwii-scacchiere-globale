@@ -30327,6 +30327,32 @@ export default function App() {
               if (rc.o !== rp.o || rc.fac !== rp.fac) return fail(`delegation_${childId}_s${checkStep}`);
             }
           }
+          // 9b. Anti-anachronism & era-specific historical labels on all 4 1992 splits (Steps 0..68)
+          const hb0 = resolveHistoricalTruth(findFeat('BA_HIST_HERCEG_BOSNA'), 0);
+          const hb4 = resolveHistoricalTruth(findFeat('BA_HIST_HERCEG_BOSNA'), 4);
+          const hb40 = resolveHistoricalTruth(findFeat('BA_HIST_HERCEG_BOSNA'), 40);
+          const hb68 = resolveHistoricalTruth(findFeat('BA_HIST_HERCEG_BOSNA'), 68);
+          if (/HVO|Dic 1992/i.test(hb40.name || '') || !/Primorska/i.test(hb0.name || '') || !/Banovina Hrvatska/i.test(hb4.name || '') || !/18 Nov 1991/i.test(hb68.name || '')) {
+            return fail('herceg_bosna_timeline_labels');
+          }
+          const abk0 = resolveHistoricalTruth(findFeat('SOV_ADM1_GEO_105_Abkhazia_NW'), 0);
+          const abk66 = resolveHistoricalTruth(findFeat('SOV_ADM1_GEO_105_Abkhazia_NW'), 66);
+          const abk68 = resolveHistoricalTruth(findFeat('SOV_ADM1_GEO_105_Abkhazia_NW'), 68);
+          if (/Suchumi|Batumi/i.test(abk0.name || '') || !/Gagra/i.test(abk0.name || '') || !/Lykhny/i.test(abk66.name || '') || !/Pacifica/i.test(abk68.name || '')) {
+            return fail('abkhazia_nw_timeline_labels');
+          }
+          const sos0 = resolveHistoricalTruth(findFeat('SOV_ADM1_GEO_113_South_Ossetia'), 0);
+          const sos38 = resolveHistoricalTruth(findFeat('SOV_ADM1_GEO_113_South_Ossetia'), 38);
+          const sos67 = resolveHistoricalTruth(findFeat('SOV_ADM1_GEO_113_South_Ossetia'), 67);
+          if (/Gori/i.test(sos0.name || '') || !/Stalinir/i.test(sos0.name || '') || !/Tskhinvali/i.test(sos38.name || '') || !/11 Dic 1990/i.test(sos67.name || '')) {
+            return fail('south_ossetia_timeline_labels');
+          }
+          const nkr0 = resolveHistoricalTruth(findFeat('SOV_ADM1_AZE_NKAO_LACHIN'), 0);
+          const nkr65 = resolveHistoricalTruth(findFeat('SOV_ADM1_AZE_NKAO_LACHIN'), 65);
+          const nkr68 = resolveHistoricalTruth(findFeat('SOV_ADM1_AZE_NKAO_LACHIN'), 68);
+          if (/Petrolio|Caspio|Pietre Nere/i.test(nkr0.name || '') || !/NKAO/i.test(nkr0.name || '') || !/Sumgait/i.test(nkr65.name || '') || !/26 Nov/i.test(nkr68.name || '')) {
+            return fail('nkao_lachin_timeline_labels');
+          }
 
           // 10. New 1992 fortification lines active at Step 69
           for (const fId of [

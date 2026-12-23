@@ -9,7 +9,7 @@
  */
 
 import baData from './ba.json';
-import { makeResult } from './georesolver';
+import { makeResult, resolveFeature } from './georesolver';
 import { ResolvedTerritory } from '../types';
 
 const rawSrpska = baData.features.find((f: any) => f.properties.id === 'BASRP') || baData.features[0];
@@ -39,6 +39,9 @@ export const BOSNIA_FEDERATION_FEATURE: any = {
   __kind: 'BOSNIA',
 };
 BOSNIA_FEDERATION_FEATURE.__resolve = (s: number): ResolvedTerritory => {
+  if (s >= 19) {
+    return resolveFeature({ ...BOSNIA_FEDERATION_FEATURE, __resolve: undefined }, s);
+  }
   if (s >= 17) {
     return makeResult(
       'DFJ',
@@ -91,6 +94,9 @@ export const BOSNIA_SRPSKA_FEATURE: any = {
   __kind: 'BOSNIA',
 };
 BOSNIA_SRPSKA_FEATURE.__resolve = (s: number): ResolvedTerritory => {
+  if (s >= 19) {
+    return resolveFeature({ ...BOSNIA_SRPSKA_FEATURE, __resolve: undefined }, s);
+  }
   if (s >= 17) {
     return makeResult(
       'DFJ',
@@ -139,6 +145,9 @@ export const BOSNIA_BRCKO_FEATURE: any = {
   __kind: 'BOSNIA',
 };
 BOSNIA_BRCKO_FEATURE.__resolve = (s: number): ResolvedTerritory => {
+  if (s >= 19) {
+    return resolveFeature({ ...BOSNIA_BRCKO_FEATURE, __resolve: undefined }, s);
+  }
   if (s >= 17) {
     return makeResult(
       'DFJ',

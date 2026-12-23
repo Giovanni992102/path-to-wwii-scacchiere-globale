@@ -1,5 +1,6 @@
 import { toCanonicalCountryCode } from './countryCodes';
 import { resolveWesternSaharaRasdSplit } from './westernSaharaTimeline';
+import { SPLIT_1992_PARENTS, refineSplit1992Timeline } from './splits1992Timeline';
 import { resolveBritishCameroonsProvince } from './britishCameroonsProvinces';
 import { resolveNigeriaProvince } from './nigeriaProvinces';
 import { resolveCongoProvince } from './congoProvinces';
@@ -15086,25 +15087,23 @@ function resolveFeatureCore(ft: any, s: number): ResolvedTerritory {
   if (!ft) return makeResult('NEU', 'Territorio Sconosciuto');
   if (ft.__resolve) return ft.__resolve(s);
   const preId = String(ft.id || ft.properties?.id || ft.properties?.NUTS_ID || '').toUpperCase().trim();
-  const SPLIT_1992_PARENTS_GEO: Record<string, string> = {
-    BA_HIST_HERCEG_BOSNA: 'YUG_HIST_BOSNIA',
-    SOV_ADM1_GEO_105_ABKHAZIA_NW: 'SOV_ADM1_GEO_105_Abkhazia',
-    SOV_ADM1_GEO_113_SOUTH_OSSETIA: 'SOV_ADM1_GEO_113_Shida_Kartli',
-    SOV_ADM1_AZE_NKAO_LACHIN: 'SOV_ADM1_AZE_129_Contiguous_Azerbaijan',
-  };
-  if (s < 69 && SPLIT_1992_PARENTS_GEO[preId]) {
-    const parentId = SPLIT_1992_PARENTS_GEO[preId];
-    return resolveFeatureCore(
-      {
-        ...ft,
-        id: parentId,
-        properties: {
-          ...(ft.properties || {}),
+  if (s < 69 && SPLIT_1992_PARENTS[preId]) {
+    const parentId = SPLIT_1992_PARENTS[preId];
+    return refineSplit1992Timeline(
+      preId,
+      s,
+      resolveFeatureCore(
+        {
+          ...ft,
           id: parentId,
-          NUTS_ID: parentId,
+          properties: {
+            ...(ft.properties || {}),
+            id: parentId,
+            NUTS_ID: parentId,
+          },
         },
-      },
-      s
+        s
+      )
     );
   }
   const p = ft.properties || {};
