@@ -30931,6 +30931,35 @@ export default function App() {
             if (fl?.activeSteps?.includes(72)) return fail(`stale_fort72_${resolvedId}`);
           }
 
+          // 9. Anti-Conflation Geographic Placement Guardrail for Step 72 Events
+          const mustSeparate72: Array<[string, [number, number]]> = [
+            ['italy_dini_technocratic_government_1995', [12.5, 41.9]],
+            ['poland_kwasniewski_election_1995', [21.01, 52.23]],
+            ['usa_oklahoma_city_bombing_1995', [-97.52, 35.47]],
+            ['brazil_cardoso_inauguration_1995', [-47.93, -15.78]],
+            ['qatar_hamad_coup_1995', [51.53, 25.29]],
+            ['kazakhstan_constitution_akmola_1995', [76.89, 43.24]],
+            ['france_chirac_inauguration_1995', [2.35, 48.86]],
+            ['france_mururoa_nuclear_tests_1995', [-138.9, -21.83]],
+            ['japan_kobe_earthquake_1995', [135.2, 34.69]],
+            ['japan_tokyo_sarin_attack_1995', [139.69, 35.69]],
+          ];
+          for (const [evId, [expLon, expLat]] of mustSeparate72) {
+            const ev = HISTORICAL_BATTLES.find((b: any) => b.id === evId && b.step === 72);
+            if (!ev || Math.abs(ev.coords[0] - expLon) > 0.5 || Math.abs(ev.coords[1] - expLat) > 0.5) {
+              return fail(`battle72_geo_${evId}`);
+            }
+          }
+          for (const staleId of [
+            'italy_dini_poland_kwasniewski_1995',
+            'usa_oklahoma_city_brazil_cardoso_1995',
+            'qatar_kazakhstan_transitions_1995',
+            'france_chirac_mururoa_tests_1995',
+            'japan_kobe_earthquake_tokyo_sarin_1995',
+          ]) {
+            if (HISTORICAL_BATTLES.some((b: any) => b.id === staleId)) return fail(`stale_conflated72_${staleId}`);
+          }
+
           return true;
         },
       },
