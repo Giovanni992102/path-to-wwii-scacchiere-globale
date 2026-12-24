@@ -20912,7 +20912,9 @@ export default function App() {
             'CD_LEOPOLDVILLE',
             'CD_EQUATEUR',
             'CD_ORIENTALE',
+            'CD_ORIENTALE_ITURI',
             'CD_KIVU',
+            'CD_KIVU_EAST_AFDL',
             'CD_KATANGA',
             'CD_KASAI_WEST',
             'CD_SUD_KASAI',
@@ -20964,13 +20966,13 @@ export default function App() {
               ['Lisala', 21.51, 2.15, 'CD_EQUATEUR'],
               ['Boende', 20.87, -0.22, 'CD_EQUATEUR'],
               ['Stanleyville', 25.19, 0.52, 'CD_ORIENTALE'],
-              ['Bunia', 30.25, 1.56, 'CD_ORIENTALE'],
+              ['Bunia', 30.25, 1.56, 'CD_ORIENTALE_ITURI'],
               ['Buta', 24.73, 2.79, 'CD_ORIENTALE'],
               ['Paulis', 27.62, 2.77, 'CD_ORIENTALE'],
-              ['Bukavu', 28.83, -2.51, 'CD_KIVU'],
-              ['Goma', 29.22, -1.67, 'CD_KIVU'],
+              ['Bukavu', 28.83, -2.51, 'CD_KIVU_EAST_AFDL'],
+              ['Goma', 29.22, -1.67, 'CD_KIVU_EAST_AFDL'],
               ['Kindu', 25.92, -2.95, 'CD_KIVU'],
-              ['Uvira', 29.14, -3.40, 'CD_KIVU'],
+              ['Uvira', 29.14, -3.40, 'CD_KIVU_EAST_AFDL'],
               ['Elisabethville', 27.47, -11.66, 'CD_KATANGA'],
               ['Jadotville', 26.73, -10.98, 'CD_KATANGA'],
               ['Kolwezi', 25.47, -10.71, 'CD_KATANGA'],
@@ -21154,7 +21156,9 @@ export default function App() {
             if (Math.abs(totalCd0 - 10.1) > 0.25 || totalCd37 < 13.7 || totalCd37 > 14.4) {
               return fail(`congo_total_pop_s0_${totalCd0.toFixed(3)}_s37_${totalCd37.toFixed(3)}`);
             }
-            if (!(pops.CD_LEOPOLDVILLE > pops.CD_ORIENTALE && pops.CD_ORIENTALE > pops.CD_KIVU && pops.CD_KIVU > pops.CD_KATANGA && pops.CD_KATANGA > pops.CD_EQUATEUR && pops.CD_SUD_KASAI > 0.55)) {
+            const orientPop37 = (pops.CD_ORIENTALE || 0) + (pops.CD_ORIENTALE_ITURI || 0);
+            const kivuPop37 = (pops.CD_KIVU || 0) + (pops.CD_KIVU_EAST_AFDL || 0);
+            if (!(pops.CD_LEOPOLDVILLE > orientPop37 && orientPop37 > kivuPop37 && kivuPop37 > pops.CD_KATANGA && pops.CD_KATANGA > pops.CD_EQUATEUR && pops.CD_SUD_KASAI > 0.55)) {
               return fail(`congo_pop_order_${JSON.stringify(pops)}`);
             }
           }
@@ -24323,7 +24327,7 @@ export default function App() {
           const zaiMeta48 = getOwnerMeta('ZAI', 48);
           const siaMeta48 = getOwnerMeta('SIA', 48);
           if (
-            cdProvs.length !== 7 ||
+            cdProvs.length !== 9 ||
             cdRes47.some((o: string) => o !== 'COD') ||
             cdRes48.some((o: string) => o !== 'ZAI') ||
             !kin48 || getCityOwner(kin48, 48) !== 'ZAI' ||
@@ -30958,6 +30962,185 @@ export default function App() {
             'japan_kobe_earthquake_tokyo_sarin_1995',
           ]) {
             if (HISTORICAL_BATTLES.some((b: any) => b.id === staleId)) return fail(`stale_conflated72_${staleId}`);
+          }
+
+          return true;
+        },
+      },
+      {
+        name: 'Scenario 31 Dicembre 1996 — Step 73: CTBT, Shanghai Five, Kabul Talebani (Non Riconosciuto), Erbil/33°N, Chasavjurt (ICH), UNTAES, SFOR, Prima Guerra del Congo (AFDL), Pailin, Kilinochchi, Bandiere 1996 & Guardrail Anti-1997',
+        run: () => {
+          const fail = (tag: string) => {
+            console.error('[TEST249 FAIL]', tag);
+            return false;
+          };
+          if (STEPS[73]?.d !== 'DIC 1996') return fail('step73_label');
+          if (STEP_YEARS[73] !== 1996.98) return fail('step_years_73');
+
+          // 1. International Organizations (ONU 185 Boutros-Ghali/CTBT, UE 15, NATO 16 SFOR, CW 47 NGA sospesa, CSI 12, Shanghai Five 5)
+          const onu73 = getOrgStateAtStep(INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'onu')!, 73);
+          if (!/185/.test(onu73.statusLabel || '') || !/Boutros-Ghali/i.test(onu73.statusLabel || '') || !/CTBT/i.test(onu73.statusLabel || '')) {
+            return fail('onu73_meta');
+          }
+          const ceca73 = getOrgStateAtStep(INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'ceca')!, 73);
+          if (ceca73.activeMembers.length !== 15) return fail('ue73_not_15');
+          const nato73 = getOrgStateAtStep(INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'nato')!, 73);
+          if (!/SFOR/i.test(nato73.statusLabel || '')) return fail('nato73_not_sfor');
+          const cw73 = getOrgStateAtStep(INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'commonwealth')!, 73);
+          if (!/47/.test(cw73.statusLabel || '') || cw73.activeMembers.some((m) => m.code === 'NGA')) return fail('cw73_nga');
+          const csi73 = getOrgStateAtStep(INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'csi')!, 73);
+          if (!/12/.test(csi73.statusLabel || '')) return fail('csi73_not_12');
+          const sh5Org = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'shanghai_five');
+          if (!sh5Org) return fail('shanghai_five_missing');
+          const sh5_72 = getOrgStateAtStep(sh5Org, 72);
+          const sh5_73 = getOrgStateAtStep(sh5Org, 73);
+          if (sh5_72.status !== 'inactive') return fail('shanghai_five_active_72');
+          if (sh5_73.status !== 'active' || sh5_73.activeMembers.length !== 5) return fail('shanghai_five_73_count');
+          for (const mc of ['PRC', 'RUS_FED', 'KAZ', 'KGZ', 'TJK']) {
+            if (!sh5_73.activeMembers.some((m) => m.code === mc)) return fail(`sh5_missing_${mc}`);
+          }
+
+          const findFeat = (id: string, cntr = '') => {
+            const found = [...loadedProvs, ...loadedHbs].find(
+              (f: any) => String(f.id || f.properties?.id || '').toUpperCase() === id.toUpperCase()
+            );
+            return found || { id, properties: { id, NUTS_ID: id, CNTR_CODE: cntr } };
+          };
+          const res73 = (id: string, cntr = '') => resolveHistoricalTruth(findFeat(id, cntr), 73);
+
+          // 2. Afghanistan (19 Taliban incl. Kabul/Jalalabad vs Northern Alliance)
+          for (const id of [
+            'AF_KAN', 'AF_ZAB', 'AF_HEL', 'AF_NIM', 'AF_FRA', 'AF_HER', 'AF_URU', 'AF_GHA', 'AF_WAR',
+            'AF_LOG', 'AF_PIA', 'AF_PKA', 'AF_KHO', 'AF_KAB', 'AF_NAN', 'AF_LAG', 'AF_KNR', 'AF_GHO', 'AF_BDG',
+          ]) {
+            if (res73(id, 'AF').o !== 'AFG_TALIBAN') return fail(`taliban96_${id}`);
+          }
+          for (const id of ['AF_BAL', 'AF_PAN', 'AF_BAM', 'AF_PAR', 'AF_TAK', 'AF_BDS', 'AF_KDZ']) {
+            if (res73(id, 'AF').o !== 'AFG') return fail(`na96_${id}`);
+          }
+
+          // 3. Zaire First Congo War (AFDL eastern corridor vs Mobutu rest of Zaire)
+          for (const id of ['CD_KIVU_EAST_AFDL', 'CD_ORIENTALE_ITURI']) {
+            if (res73(id, 'CD').o !== 'AFDL') return fail(`afdl96_${id}`);
+          }
+          if (getSecondaryCoFlag('AFDL', 73)?.code !== 'RWA') return fail('afdl_coflag_not_rwa');
+          for (const id of ['CD_KIVU', 'CD_ORIENTALE', 'CD_LEOPOLDVILLE', 'CD_KATANGA', 'CD_EQUATEUR', 'CD_KASAI_WEST']) {
+            if (res73(id, 'CD').o !== 'ZAI') return fail(`zai96_lost_early_${id}`);
+          }
+
+          // 4. Chechnya (both ICH post-Khasavyurt), Croatia UNTAES, Cambodia Pailin/Anlong Veng, Iraq Erbil/33N, Palestine Hebron
+          if (res73('SOV_ADM1_RUS_31_Chechnya', 'SU').o !== 'ICH') return fail('chechnya_plains_not_ich');
+          if (res73('SOV_ADM1_RUS_31_CHECHNYA_SOUTH', 'SU').o !== 'ICH') return fail('chechnya_south_not_ich');
+          for (const id of ['HR025_RSK', 'HR026_RSK']) {
+            if (res73(id, 'HR').o !== 'UNTAES') return fail(`untaes96_${id}`);
+          }
+          if (getSecondaryCoFlag('UNTAES', 73)?.code !== 'HRV_REP') return fail('untaes_coflag_not_hrv');
+          if (res73('KH24', 'KH').o !== 'CAM') return fail('pailin96_not_cam');
+          if (res73('KH22', 'KH').o !== 'CAM_DK') return fail('anlong_veng96_not_camdk');
+          if (!/KDP/i.test(res73('IQAR', 'IQ').name || '')) return fail('erbil96_not_kdp');
+          if (!/PUK/i.test(res73('IQSU', 'IQ').name || '')) return fail('suli96_not_puk');
+          if (!/33°N/.test(res73('IQBA', 'IQ').name || '')) return fail('iqba96_not_33n');
+          if (!/Hebron/i.test(res73('PAL_SAM', 'PAL').note || '')) return fail('hebron96_guard');
+          if (res73('PAL_SAM', 'PAL').o !== 'ISR') return fail('westbank96_not_isr');
+          if (getSecondaryCoFlag('SRPSKA', 73)?.code !== 'BIH') return fail('srpska73_coflag');
+          if (!/SFOR/i.test(getSecondaryCoFlag('SRPSKA', 73)?.title || '')) return fail('srpska73_not_sfor');
+
+          // 5. 1996 Verbatim Flags, Visual Parity, Pre-1996 Non-Regression & Anti-1997 Continuity
+          for (const [owner, exp73, exp72] of [
+            ['ETH', 'ETH_1996', 'ETH_1991'],
+            ['SYC', 'SYC_1996', 'SYC_1977'],
+            ['COM', 'COM_1996', 'COM_1992'],
+            ['SML', 'SML_1996', 'SML_1991'],
+          ] as Array<[string, string, string]>) {
+            if (resolveHistoricalFlag(owner, 73)?.entity_id !== exp73) return fail(`flag73_${owner}`);
+            if (resolveHistoricalFlag(owner, 72)?.entity_id !== exp72) return fail(`flag72_reg_${owner}`);
+            if (getCountryFlagSvg(owner, 73) !== getCountryFlagSvg(exp73, 73)) return fail(`vis73_${owner}`);
+          }
+          if (resolveHistoricalFlag('TVL', 73)?.entity_id !== 'TVL_1995') return fail('tvl73_reg');
+          if (resolveHistoricalFlag('AFG_TALIBAN', 73)?.entity_id !== 'AFG_TALIBAN_1994') return fail('taliban73_flag');
+          if (resolveHistoricalFlag('ZAI', 73)?.entity_id !== 'ZAI_1971') return fail('zai73_flag');
+          if (resolveHistoricalFlag('TKM', 73)?.entity_id !== 'TKM_1992') return fail('tkm73_flag');
+          if (resolveHistoricalFlag('BIH', 73)?.entity_id !== 'BIH_1992') return fail('bih73_flag');
+          if (resolveHistoricalFlag('GEO', 73)?.entity_id !== 'GEO_1990') return fail('geo73_flag');
+          if (resolveHistoricalFlag('UNTAES', 73)?.entity_id !== 'UNTAES_1996') return fail('untaes73_flag');
+          if (getCountryFlagSvg('UNTAES', 73) !== getCountryFlagSvg('UN_1947', 73)) return fail('untaes73_vis');
+
+          // 6. Anti-1997 Leadership & Capital Guardrails
+          if (!/Prodi/i.test(getOwnerMeta('ITA', 73).leader || '')) return fail('ita73_not_prodi');
+          if (!/Aznar/i.test(getOwnerMeta('SPA', 73).leader || '')) return fail('spa73_not_aznar');
+          if (!/Netanyahu/i.test(getOwnerMeta('ISR', 73).leader || '')) return fail('isr73_not_netanyahu');
+          if (!/Hashimoto/i.test(getOwnerMeta('JAP', 73).leader || '')) return fail('jap73_not_hashimoto');
+          if (!/Deve Gowda/i.test(getOwnerMeta('IND', 73).leader || '')) return fail('ind73_not_deve_gowda');
+          if (!/Hasina/i.test(getOwnerMeta('BGD', 73).leader || '')) return fail('bgd73_not_hasina');
+          if (!/Erbakan/i.test(getOwnerMeta('TUR', 73).leader || '')) return fail('tur73_not_erbakan');
+          if (!/Buyoya/i.test(getOwnerMeta('BDI', 73).leader || '')) return fail('bdi73_not_buyoya');
+          if (!/Maïnassara|Mainassara/i.test(getOwnerMeta('NER', 73).leader || '')) return fail('ner73_not_mainassara');
+          if (!/Kabbah/i.test(getOwnerMeta('SLE', 73).leader || '')) return fail('sle73_not_kabbah');
+          if (!/Arzú|Arzu/i.test(getOwnerMeta('GTM', 73).leader || '')) return fail('gtm73_not_arzu');
+          if (!/Lee Teng-hui/i.test(getOwnerMeta('CHI', 73).leader || '')) return fail('chi73_not_lee');
+          if (!/Plavšić|Plavsic/i.test(getOwnerMeta('SRPSKA', 73).leader || '')) return fail('rs73_not_plavsic');
+          if (!/Jandarbiev/i.test(getOwnerMeta('ICH', 73).leader || '')) return fail('ich73_not_jandarbiev');
+          if (!/Major/i.test(getOwnerMeta('UK', 73).leader || '') || /Blair/i.test(getOwnerMeta('UK', 73).leader || '')) {
+            return fail('uk73_blair_early');
+          }
+          if (/Nawaz Sharif|Sharif/i.test(getOwnerMeta('PAK', 73).leader || '')) return fail('pak73_sharif_early');
+          if (getOwnerMeta('KAZ', 73).capital !== 'Almaty') return fail('kaz73_cap_not_almaty');
+
+          // 7. Full s = 0..72 Pre-1996 Delegation, Parity & Anti-Leak Sweep on 2 New Zaire Splits
+          const split96: Array<[string, string]> = [
+            ['CD_KIVU_EAST_AFDL', 'CD_KIVU'],
+            ['CD_ORIENTALE_ITURI', 'CD_ORIENTALE'],
+          ];
+          for (let checkStep = 0; checkStep < 73; checkStep++) {
+            for (const [childId, parentId] of split96) {
+              const cf = findFeat(childId);
+              const pf = findFeat(parentId);
+              const rc = resolveHistoricalTruth(cf, checkStep);
+              const rp = resolveHistoricalTruth(pf, checkStep);
+              const rf = resolveFeature(cf, checkStep);
+              if (rc.o !== rp.o || rc.fac !== rp.fac) return fail(`deleg96_${childId}_s${checkStep}`);
+              if (rc.o !== rf.o || rc.name !== rf.name || (rc.adminEntity || '') !== (rf.adminEntity || '')) {
+                return fail(`parity96_${childId}_s${checkStep}`);
+              }
+              const blob = `${rc.name || ''} | ${rc.note || ''} | ${rc.adminEntity || ''} | ${rc.historicalContext || ''}`;
+              if (/Prima Guerra del Congo|AFDL|Kabila/i.test(blob)) {
+                return fail(`pre73_leak_${childId}_s${checkStep}`);
+              }
+            }
+          }
+
+          // 8. 9 New 1996 Frontlines & 8 Closed 1995 Frontlines + Valid Events
+          for (const fId of [
+            'afghanistan_taliban_shomali_north_front_1996',
+            'zaire_first_congo_war_afdl_front_1996',
+            'iraq_southern_watch_33n_1996',
+            'iraq_kurdistan_kdp_puk_line_1996',
+            'croatia_untaes_zone_1996',
+            'bosnia_dayton_iebl_sfor_1996',
+            'cambodia_anlong_veng_kr_front_1996',
+            'sri_lanka_vanni_sath_jaya_1996',
+            'taiwan_strait_third_crisis_1996',
+          ]) {
+            const fl = HISTORICAL_FORTIFICATION_LINES.find((x: any) => x.id === fId);
+            if (!fl?.activeSteps?.includes(73)) return fail(`missing_fort73_${fId}`);
+          }
+          for (const closedId of [
+            'chechnya_mountain_front_1995',
+            'afghanistan_taliban_herat_kabul_1995',
+            'iraq_southern_watch_32n_1992',
+            'croatia_rsk_baranja_front_1991',
+            'croatia_rsk_eastern_slavonia_front_1991',
+            'cambodia_pailin_khmer_rouge_front_1989',
+            'bosnia_dayton_iebl_1995',
+            'sri_lanka_vanni_post_riviresa_1995',
+          ]) {
+            const fl = HISTORICAL_FORTIFICATION_LINES.find((x: any) => x.id === closedId);
+            if (fl?.activeSteps?.includes(73)) return fail(`stale_fort73_${closedId}`);
+          }
+          const ev73 = HISTORICAL_BATTLES.filter((b: any) => b.step === 73);
+          if (ev73.length < 30) return fail(`events73_low_${ev73.length}`);
+          for (const b of ev73) {
+            if (!Array.isArray(b.coords) || b.coords.length !== 2) return fail(`ev73_coords_${b.id}`);
           }
 
           return true;

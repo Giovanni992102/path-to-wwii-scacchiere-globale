@@ -696,12 +696,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 72,
-        toStep: 99,
+        toStep: 72,
         status: 'active',
         statusLabel: 'Attiva · 185 Stati Stabili (Nessun Nuovo Stato 1995 · Fine UNOSOM II · UNAVEM III · UNPROFOR→IFOR 20 Dic)',
         phaseTitle: '185 Membri ONU Stabili (1995) · Ritiro UNOSOM II (3 Mar), UNAVEM III, Passaggio UNPROFOR→IFOR (20 Dic) & Pre-UNTAES',
         summary:
           'Nel 1995 nessun nuovo Stato sovrano raggiunge l’indipendenza (185 membri ONU stabili). Il 3 marzo si conclude UNOSOM II in Somalia (United Shield); in Angola si avvia UNAVEM III (8 feb); in Bosnia il 20 dicembre la forza NATO IFOR subentra operativamente a UNPROFOR dopo Dayton. L’Accordo di Erdut (12 nov) prevede la futura amministrazione transitoria ONU in Slavonia Orientale (UNTAES istituita solo il 15 gen 1996).',
+      },
+      {
+        fromStep: 73,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 185 Stati Stabili (CTBT 10/24 Set · UNTAES 15 Gen · Oil-for-Food Dic · SG Boutros-Ghali Fino 31 Dic)',
+        phaseTitle: '185 Membri ONU Stabili (1996) · Adozione CTBT, UNTAES, Oil-for-Food & Nomina Kofi Annan (17 Dic)',
+        summary:
+          'Nel 1996 nessun nuovo Stato viene ammesso all’ONU (185 membri stabili). L’AG adotta il Trattato CTBT sulla messa al bando totale dei test nucleari (10/24 set, India contraria, non ancora in vigore). Il 15 gennaio la Ris. CdS 1037 istituisce UNTAES in Slavonia Orientale; a dicembre parte il programma Oil-for-Food in Iraq. Il 17 dicembre Kofi Annan viene nominato futuro Segretario Generale, ma al 31 dicembre 1996 Boutros Boutros-Ghali resta formalmente in carica (subentro 1° gen 1997).',
       },
     ],
     milestones: [
@@ -1227,12 +1236,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 72,
-        toStep: 99,
+        toStep: 72,
         status: 'active',
         statusLabel: 'Attiva · Unione Europea (UE-15) · Quarto Allargamento (+AUS, +FIN, +SWE 1° Gen) · Schengen (7 Stati, 26 Mar) & Barcellona (Nov 1995)',
         phaseTitle: 'UE-15 (1995) · Ingresso Austria, Finlandia & Svezia · Spazio Schengen Operativo (7 Stati) & Processo di Barcellona',
         summary:
           'Il 1° gennaio 1995 Austria (AUS), Finlandia (FIN) e Svezia (SWE) aderiscono ufficialmente portando l’Unione Europea a 15 Stati membri. Il 26 marzo entra in funzione operativamente lo Spazio Schengen tra i primi 7 Stati (BEL, FRA, BRD, LUX, HOL, POR, SPA; Italia, Grecia e Austria non applicano ancora i controlli soppressi). Il 27–28 novembre la Conferenza di Barcellona avvia il partenariato euro-mediterraneo.',
+      },
+      {
+        fromStep: 73,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · Unione Europea (UE-15) · CIG di Torino (Mar 1996 · Pre-Amsterdam 1997) · Schengen Ancora 7 Stati',
+        phaseTitle: 'UE-15 (1996) · Conferenza Intergovernativa di Torino & Schengen a 7 Stati',
+        summary:
+          'Nel 1996 l’Unione Europea conta ancora 15 Stati membri. A marzo si apre a Torino la Conferenza Intergovernativa (CIG) che condurrà al Trattato di Amsterdam (ottobre 1997); Italia, Austria e Grecia non hanno ancora avviato l’applicazione operativa dello Spazio Schengen.',
       },
     ],
     milestones: [
@@ -1864,12 +1882,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 72,
-        toStep: 99,
+        toStep: 72,
         status: 'active',
         statusLabel: 'Attiva · 16 Membri · Op. Deliberate Force (Ago–Set) & Forza Multinazionale IFOR in Bosnia (20 Dic 1995)',
         phaseTitle: 'NATO 1995 · Operazione Deliberate Force & Subentro IFOR in Bosnia ed Erzegovina (20 Dic)',
         summary:
           'Dopo il secondo massacro di Markale (28 ago), la NATO lancia la campagna aerea Deliberate Force (30 ago – 20 set) contro le postazioni VRS. In attuazione degli Accordi di Dayton, il 20 dicembre la forza multinazionale IFOR (~60.000 uomini) subentra operativamente a UNPROFOR in Bosnia ed Erzegovina.',
+      },
+      {
+        fromStep: 73,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 16 Membri · Transizione IFOR → SFOR in Bosnia (20 Dic 1996)',
+        phaseTitle: 'NATO 1996 · Missione di Stabilizzazione SFOR in Bosnia ed Erzegovina (20 Dic)',
+        summary:
+          'Nel 1996 la NATO resta a 16 membri (primo allargamento orientale solo nel 1999). Il 20 dicembre 1996 la forza di stabilizzazione SFOR subentra a IFOR in Bosnia ed Erzegovina per vigilare sulla linea IEBL di Dayton.',
       },
     ],
     milestones: [
@@ -4281,12 +4308,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 72,
-        toStep: 99,
+        toStep: 72,
         status: 'active',
         statusLabel: 'Attiva · 12 Membri Stabili (Referendum Bielorussia Mag · Costituzioni KAZ & AZE 1995)',
         phaseTitle: 'CSI 1995 · Integrazione Economica Bielorussia–Russia, Costituzioni KAZ & AZE',
         summary:
           'Nel 1995 la CSI resta a 12 membri (Estonia, Lettonia e Lituania fuori). Il referendum bielorusso del 14 maggio approva la parità russo-bielorussa, una più stretta integrazione con Mosca e la nuova bandiera BLR_1995 (7 giu). Kazakistan (30 ago) e Azerbaigian (12/27 nov) adottano nuove costituzioni presidenziali; proseguono le missioni CSI sull’Inguri e nel Karabakh congelato.',
+      },
+      {
+        fromStep: 73,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 12 Membri Stabili (Comunità RUS–BLR 2 Apr · Chasavjurt 31 Ago · Tregua TJK 23 Dic 1996)',
+        phaseTitle: 'CSI 1996 · Comunità Russia–Bielorussia, Referendum BLR (24 Nov) & Tregua di Mosca in Tagikistan',
+        summary:
+          'Nel 1996 la CSI resta a 12 membri (Paesi baltici fuori). Il 2 aprile Mosca e Minsk firmano il trattato della Comunità Russia–Bielorussia (precursore dello Stato dell’Unione del 1999); il 24 novembre Lukašėnka amplia i poteri presidenziali tramite referendum. Il 31 agosto gli Accordi di Chasavjurt chiudono la Prima Guerra Cecena; il 23 dicembre governo tagiko e UTO firmano a Mosca una tregua quadro (pace definitiva giu 1997).',
       },
     ],
     milestones: [
@@ -4308,6 +4344,57 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'KGZ', label: 'Kirghizistan', role: 'Fondatore', joinStep: 68 },
       { code: 'TJK', label: 'Tagikistan', role: 'Fondatore', joinStep: 68 },
       { code: 'GEO', label: 'Georgia (Dic 1993)', role: 'Membro', joinStep: 70 },
+    ],
+  },
+  {
+    id: 'shanghai_five',
+    name: 'Gruppo dei Cinque di Shanghai (Shanghai Five)',
+    officialName: 'Trattato sul Rafforzamento della Fiducia Militare nelle Regioni di Confine (Shanghai Five)',
+    acronym: 'SHANGHAI FIVE',
+    category: 'security',
+    categoryLabel: 'Sicurezza & Cooperazione Euro-Asiatica',
+    accentColor: '#0e7490',
+    headquarters: 'Shanghai (firma 1996) · Forum Regionale Itinerante',
+    foundedDate: '26 Aprile 1996',
+    treaty: 'Trattato di Shanghai sul Rafforzamento della Fiducia Militare nei Confini (26 Aprile 1996)',
+    keyFigures: 'Jiang Zemin (Cina) · Boris El’cin (Russia) · Nursultan Nazarbaev (Kazakistan) · Askar Akaev (Kirghizistan) · Emomali Rahmonov (Tagikistan)',
+    mission:
+      'Rafforzare la fiducia militare, smilitarizzare progressivamente le frontiere ex-sovietiche con la Cina e coordinare la sicurezza in Asia Centrale (nucleo originario della futura SCO del 2001).',
+    keyArticles: [
+      'Trattato di Shanghai (26 Apr 1996): misure di trasparenza militare e riduzione reciproca delle tensioni lungo le regioni di confine tra Cina e quattro repubbliche ex-URSS.',
+    ],
+    organs: [
+      { name: 'Vertice dei Capi di Stato', role: 'Riunione annuale dei cinque presidenti per delimitazione confini e sicurezza regionale.' },
+    ],
+    phases: [
+      {
+        fromStep: 0,
+        toStep: 72,
+        status: 'inactive',
+        statusLabel: 'Non Ancora Istituito',
+        phaseTitle: 'Pre-Shanghai Five (1936–1995)',
+        summary:
+          'Il Gruppo dei Cinque di Shanghai viene fondato ufficialmente solo il 26 aprile 1996 come forum multilaterale sui confini sino-ex-sovietici (precursore della SCO del 2001).',
+      },
+      {
+        fromStep: 73,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attivo · 5 Membri Fondatori (Trattato di Shanghai · 26 Apr 1996 · Pre-SCO 2001)',
+        phaseTitle: 'Trattato di Shanghai sul Rafforzamento della Fiducia Militare nei Confini (26 Apr 1996)',
+        summary:
+          'Il 26 aprile 1996 Cina (PRC), Federazione Russa (RUS_FED), Kazakistan (KAZ), Kirghizistan (KGZ) e Tagikistan (TJK) firmano a Shanghai l’accordo sulla fiducia militare lungo le regioni di confine, creando il nucleo della futura Organizzazione per la Cooperazione di Shanghai (SCO, 2001).',
+      },
+    ],
+    milestones: [
+      { step: 73, dateLabel: '26 Apr 1996', title: 'Firma del Trattato di Shanghai (5 Membri)', detail: 'PRC, RUS_FED, KAZ, KGZ e TJK inaugurano lo Shanghai Five (Uzbekistan aderirà solo alla SCO nel 2001).' },
+    ],
+    members: [
+      { code: 'PRC', label: 'Repubblica Popolare Cinese', role: 'Fondatore', joinStep: 73 },
+      { code: 'RUS_FED', label: 'Federazione Russa', role: 'Fondatore', joinStep: 73 },
+      { code: 'KAZ', label: 'Kazakistan', role: 'Fondatore', joinStep: 73 },
+      { code: 'KGZ', label: 'Kirghizistan', role: 'Fondatore', joinStep: 73 },
+      { code: 'TJK', label: 'Tagikistan', role: 'Fondatore', joinStep: 73 },
     ],
   },
 ];

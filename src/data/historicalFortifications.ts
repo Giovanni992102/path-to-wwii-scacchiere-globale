@@ -4394,7 +4394,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Marjayoun & Jezzine (Fascia di Sicurezza SLA/IDF · 1985)', coords: [35.59, 33.36], desc: 'Quartier generale dell’SLA di Antoine Lahad lungo il nuovo perimetro ridotto dopo il ritiro da Sidone e Tiro.' },
     ],
-    activeSteps: [62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72],
+    activeSteps: [62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73],
   },
   {
     id: 'mali_burkina_agacher_christmas_war_1985',
@@ -4556,7 +4556,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Centrale di Černobyl’ & Prypjat’ (Reattore 4 · 26 Apr 1986)', coords: [30.099, 51.389], desc: 'Epicentro del disastro nucleare e del sarcofago completato a novembre 1986.' },
     ],
-    activeSteps: [63, 64, 65, 66, 67, 68, 69, 70, 71, 72],
+    activeSteps: [63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73],
   },
   {
     id: 'chad_epervier_tibesti_front_1986',
@@ -5027,7 +5027,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Freeport di Monrovia (ECOMOG)', coords: [-10.80, 6.31], desc: "Base operativa della forza ECOMOG e sede dell'IGNU." },
     ],
-    activeSteps: [67, 68, 69, 70, 71, 72],
+    activeSteps: [67, 68, 69, 70, 71, 72, 73],
   },
   {
     id: 'croatia_sao_krajina_knin_barricades_1990',
@@ -5109,7 +5109,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Erbil (Settore 36°N)", coords: [44.01, 36.19], desc: "Cuore della zona protetta curda sotto ombrello aereo Provide Comfort." },
     ],
-    activeSteps: [68, 69, 70, 71, 72],
+    activeSteps: [68, 69, 70, 71, 72, 73],
   },
   {
     id: "croatia_rsk_frontline_1991",
@@ -5183,7 +5183,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Dubăsari", coords: [29.16, 47.27], desc: "Teatro dei primi scontri armati del 13 dicembre 1991." },
     ],
-    activeSteps: [68, 69, 70, 71, 72],
+    activeSteps: [68, 69, 70, 71, 72, 73],
   },
   {
     id: "nagorno_karabakh_frontline_1991",
@@ -5404,7 +5404,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: "Aghdam (23 Lug 1993)", coords: [46.93, 39.99], desc: "Città conquistata dalle forze armene nell'estate 1993." },
       { name: "Kelbajar (3 Apr 1993)", coords: [46.04, 40.11], desc: "Primo dei sei distretti esterni occupati nel 1993." },
     ],
-    activeSteps: [70, 71, 72],
+    activeSteps: [70, 71, 72, 73],
   },
   {
     id: "abkhazia_inguri_front_1993",
@@ -5420,7 +5420,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Sukhumi (ABK · 27 Set)", coords: [41.02, 43.00], desc: "Capitale abcasia espugnata dai separatisti nel settembre 1993." },
     ],
-    activeSteps: [70, 71, 72],
+    activeSteps: [70, 71, 72, 73],
   },
   {
     id: "angola_unita_huambo_front_1993",
@@ -5580,7 +5580,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: "Ramallah (27 Dic 1995)", coords: [35.20, 31.90], desc: "Sesta e ultima città Area A trasferita nel 1995." },
       { name: "Hebron (Ancora ISR)", coords: [35.10, 31.53], desc: "Resta sotto controllo militare israeliano (Protocollo gen 1997)." },
     ],
-    activeSteps: [72],
+    activeSteps: [72, 73],
   },
   {
     id: "sri_lanka_vanni_post_riviresa_1995",
@@ -5613,7 +5613,161 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Tiwinza / Base Sur", coords: [-78.27, -3.45], desc: "Epicentro degli scontri nella valle del fiume Cenepa." },
     ],
-    activeSteps: [72],
+    activeSteps: [72, 73],
+  },
+  // ==========================================
+  // STEP 73 — 31 DICEMBRE 1996 (9 NUOVE LINEE / FRONTE)
+  // ==========================================
+  {
+    id: "afghanistan_taliban_shomali_north_front_1996",
+    name: "Fronte Shomali / Salang — Emirato Talebano vs. Alleanza del Nord (1996)",
+    nation: "Talebani (AFG_TALIBAN) vs. Alleanza del Nord (AFG)",
+    builder: "Caduta di Kabul (27 Set 1996) · Difesa Massoud/Rabbani & Dostum",
+    description: "Dopo la conquista talebana di Jalalabad (11 set) e Kabul (26–27 set 1996), la linea del fronte si stabilizza nella piana di Shomali (Parwan) e lungo i passi verso il Panjshir, l'Hazarajat e Mazar-i-Sharif.",
+    type: "field",
+    color: "#d6d3d1",
+    coordinates: [
+      [63.20, 35.10], [65.30, 34.95], [67.05, 35.25], [68.85, 35.10], [69.45, 34.95], [70.60, 35.25],
+    ],
+    keyForts: [
+      { name: "Kabul (Caduta 27 Set 1996 · AFG_TALIBAN)", coords: [69.18, 34.53], desc: "Proclamato l'Emirato Islamico dell'Afghanistan (non riconosciuto)." },
+      { name: "Piana di Shomali / Bagram (Fronte Attivo)", coords: [69.27, 34.95], desc: "Prima linea tra Talebani e reparti di Ahmad Shah Massoud." },
+      { name: "Mazar-i-Sharif (Alleanza del Nord / Dostum)", coords: [67.11, 36.71], desc: "Ancora saldamente tenuta dal gen. Dostum al 31 dic 1996." },
+    ],
+    activeSteps: [73],
+  },
+  {
+    id: "zaire_first_congo_war_afdl_front_1996",
+    name: "Fronte della Prima Guerra del Congo — Corridoio Orientale AFDL (Ott–Dic 1996)",
+    nation: "AFDL (Kabila + RPA/UPDF) vs. Repubblica dello Zaire (Mobutu)",
+    builder: "Offensiva AFDL lungo i Grandi Laghi (~800 km)",
+    description: "Tra ottobre e dicembre 1996 l'AFDL conquista Uvira, Bukavu, Goma (1° nov) e Bunia (dic); Kindu, Kisangani e Lubumbashi restano ancora saldamente in mano allo Zaire di Mobutu.",
+    type: "field",
+    color: "#dc2626",
+    coordinates: [
+      [28.55, -4.60], [28.25, -2.80], [28.30, -1.20], [28.60, 0.30], [29.55, 1.45], [30.10, 2.95],
+    ],
+    keyForts: [
+      { name: "Uvira & Bukavu (AFDL · Ott 1996)", coords: [28.86, -2.51], desc: "Prime capitali regionali del Sud-Kivu cadute all'AFDL." },
+      { name: "Goma (AFDL · 1° Nov 1996)", coords: [29.23, -1.68], desc: "Quartier generale orientale e smantellamento campi rifugiati." },
+      { name: "Bunia / Ituri (AFDL · Fine Dic 1996)", coords: [30.25, 1.56], desc: "Limite settentrionale del corridoio orientale AFDL nel 1996." },
+    ],
+    activeSteps: [73],
+  },
+  {
+    id: "iraq_southern_watch_33n_1996",
+    name: "No-Fly Zone Meridionale Iraq Estesa al 33°N (Desert Strike · Set 1996)",
+    nation: "USA / Regno Unito (Op. Southern Watch) vs. Iraq (IRQ)",
+    builder: "Estensione dal 32° al 33° Parallelo Nord (3–4 Set 1996)",
+    description: "In risposta all'incursione irachena a Erbil (31 ago), Stati Uniti e Regno Unito estendono l'interdizione aerea meridionale fino al 33° parallelo nord, alle porte di Baghdad.",
+    type: "field",
+    color: "#38bdf8",
+    coordinates: [
+      [38.90, 33.00], [42.00, 33.00], [44.40, 33.00], [46.20, 33.00],
+    ],
+    keyForts: [
+      { name: "Limite 33°N (Porte Sud di Baghdad)", coords: [44.40, 33.00], desc: "Nuovo confine settentrionale della NFZ meridionale dal 3–4 set 1996." },
+    ],
+    activeSteps: [73],
+  },
+  {
+    id: "iraq_kurdistan_kdp_puk_line_1996",
+    name: "Linea di Separazione Curda KDP–PUK (Post-Erbil · Autunno 1996)",
+    nation: "KDP (Erbil / Dohuk) vs. PUK (Sulaymaniyah)",
+    builder: "Scissione del Kurdistan Iracheno (31 Ago – Ott 1996)",
+    description: "Dopo l'intervento iracheno chiamato dal KDP a Erbil (31 ago) e la riconquista PUK di Sulaymaniyah (set–ott), la regione curda è divisa de facto in due amministrazioni rivali sotto la NFZ 36°N.",
+    type: "field",
+    color: "#eab308",
+    coordinates: [
+      [44.10, 35.65], [44.65, 36.05], [45.05, 36.50],
+    ],
+    keyForts: [
+      { name: "Erbil (KDP · 31 Ago 1996)", coords: [44.01, 36.19], desc: "Controllata dal KDP di Masoud Barzani dopo il ritiro delle truppe irachene." },
+      { name: "Sulaymaniyah (PUK · Set–Ott 1996)", coords: [45.44, 35.56], desc: "Riconquistata dal PUK di Jalal Talabani." },
+    ],
+    activeSteps: [73],
+  },
+  {
+    id: "croatia_untaes_zone_1996",
+    name: "Zona Transitoria ONU UNTAES — Slavonia Orientale & Baranja (Ris. 1037 · 1996)",
+    nation: "UNTAES (ONU) · Croazia (HRV_REP) ↔ Autorità Serbe Locali",
+    builder: "Risoluzione CdS ONU 1037 (15 Gen 1996)",
+    description: "Fascia danubiana di Vukovar, Ilok e Beli Manastir posta sotto amministrazione transitoria ONU fino al trasferimento definitivo alla Croazia del 15 gennaio 1998.",
+    type: "field",
+    color: "#38bdf8",
+    coordinates: [
+      [18.45, 45.80], [18.70, 45.55], [18.92, 45.35], [19.15, 45.18], [19.37, 45.20],
+    ],
+    keyForts: [
+      { name: "Vukovar (QG UNTAES · Gen. Klein)", coords: [19.00, 45.35], desc: "Sede dell'amministrazione transitoria ONU." },
+    ],
+    activeSteps: [73],
+  },
+  {
+    id: "bosnia_dayton_iebl_sfor_1996",
+    name: "IEBL di Dayton — Sarajevo Riunificata & NATO SFOR (20 Dic 1996)",
+    nation: "NATO (SFOR) · FBiH (BIH) vs. Republika Srpska (SRPSKA)",
+    builder: "Adeguamenti Dayton Feb–Mar 1996 & Subentro SFOR (20 Dic 1996)",
+    description: "Linea inter-entità (IEBL) dopo il passaggio dei sobborghi serbi di Sarajevo alla FBiH e di Mrkonjić Grad alla RS (Brčko ancora sospeso ad arbitrato). Dal 20 dicembre la missione NATO SFOR sostituisce IFOR.",
+    type: "field",
+    color: "#60a5fa",
+    coordinates: [
+      [16.30, 44.85], [16.95, 44.45], [17.45, 44.20], [18.10, 44.55], [18.80, 44.88], [18.95, 44.35], [18.60, 43.90], [18.30, 43.55], [18.45, 42.90],
+    ],
+    keyForts: [
+      { name: "Sarajevo (Riunificata Feb–Mar 1996 · FBiH)", coords: [18.41, 43.86], desc: "Grbavica, Ilidža, Vogošća, Ilijaš e Hadžići passano alla FBiH." },
+      { name: "Brčko (Arbitrato Sospeso)", coords: [18.81, 44.87], desc: "Temporaneamente gestita da RS in attesa del lodo arbitrale." },
+    ],
+    activeSteps: [73],
+  },
+  {
+    id: "cambodia_anlong_veng_kr_front_1996",
+    name: "Ridotto Residuo Khmer Rossi ad Anlong Veng (Post-Defezione Pailin Ago 1996)",
+    nation: "Regno di Cambogia (CAM) vs. Khmer Rossi Residui (CAM_DK)",
+    builder: "Scissione di Ieng Sary a Pailin (Ago 1996)",
+    description: "Con il passaggio di Pailin e Phnom Malai a Phnom Penh (ago–set 1996), la fazione irriducibile di Pol Pot e Ta Mok resta confinata sulle alture di Anlong Veng (Oddar Meanchey).",
+    type: "field",
+    color: "#991b1b",
+    coordinates: [
+      [103.50, 14.20], [104.10, 14.25], [104.70, 14.15],
+    ],
+    keyForts: [
+      { name: "Anlong Veng (Pol Pot / Ta Mok)", coords: [104.08, 14.23], desc: "Ultima roccaforte dei Khmer Rossi dopo la perdita di Pailin." },
+    ],
+    activeSteps: [73],
+  },
+  {
+    id: "sri_lanka_vanni_sath_jaya_1996",
+    name: "Fronte del Vanni — Post-Operation Sath Jaya (Kilinochchi 29 Set 1996)",
+    nation: "Sri Lanka (CEY) vs. LTTE (Vanni)",
+    builder: "Caduta Mullaitivu (Lug) & Riconquista Kilinochchi (29 Set 1996)",
+    description: "Colombo consolida la penisola di Jaffna e riprende Kilinochchi, mentre le Tigri Tamil mantengono il controllo di Mullaitivu e delle giungle interne del Vanni.",
+    type: "field",
+    color: "#f97316",
+    coordinates: [
+      [80.05, 9.20], [80.42, 9.35], [80.80, 9.26],
+    ],
+    keyForts: [
+      { name: "Kilinochchi (CEY · 29 Set 1996)", coords: [80.40, 9.38], desc: "Riconquistata nell'Operation Sath Jaya." },
+      { name: "Mullaitivu (LTTE · Lug 1996)", coords: [80.81, 9.27], desc: "Base governativa caduta in mano alle Tigri Tamil." },
+    ],
+    activeSteps: [73],
+  },
+  {
+    id: "taiwan_strait_third_crisis_1996",
+    name: "Terza Crisi dello Stretto di Taiwan — Test Missilistici & Portaerei USA (Mar 1996)",
+    nation: "Cina RPC (PRC) ↔ Taiwan / ROC (CHI) & US 7th Fleet",
+    builder: "Esercitazioni EPL (Mar 1996) · 1ª Elezione Diretta ROC (23 Mar)",
+    description: "Al culmine delle esercitazioni missilistiche cinesi nel marzo 1996 attorno a Keelung e Kaohsiung, gli Stati Uniti schierano due gruppi portaerei nello Stretto garantendo lo svolgimento della prima elezione presidenziale diretta a Taiwan.",
+    type: "field",
+    color: "#3b82f6",
+    coordinates: [
+      [119.50, 25.35], [119.30, 23.80], [119.80, 22.30],
+    ],
+    keyForts: [
+      { name: "Taipei (Lee Teng-hui · 23 Mar 1996)", coords: [121.56, 25.03], desc: "Prima elezione presidenziale diretta nella storia della ROC." },
+    ],
+    activeSteps: [73],
   },
 ];
 

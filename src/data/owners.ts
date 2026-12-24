@@ -4244,6 +4244,32 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     aliases: ['AFG_TALIBAN', 'TALIBAN', 'TALEBANI'],
     isSubject: false,
   },
+  UNTAES: {
+    id: 'UNTAES',
+    c: '#4189dd',
+    f: 'Neutrale',
+    l: () => 'UNTAES — Amministrazione Transitoria ONU per la Slavonia Orientale, Baranja e Sirmia Occidentale (Ris. 1037 · 15 Gen 1996)',
+    shortName: 'UNTAES (ONU · Slavonia Or.)',
+    leader: 'Amministratore Transitorio ONU Gen. Jacques Paul Klein (Ris. 1037 · 15 Gen 1996)',
+    capital: 'Vukovar',
+    tier: 'mandate',
+    overlordCode: 'UN',
+    aliases: ['UNTAES', 'UNTAES_1996'],
+    isSubject: true,
+  },
+  AFDL: {
+    id: 'AFDL',
+    c: '#dc2626',
+    f: 'Neutrale',
+    l: () => 'AFDL — Alleanza delle Forze Democratiche per la Liberazione del Congo-Zaire (Ott–Dic 1996 · Prima Guerra del Congo)',
+    shortName: 'AFDL (Kabila · Zaire Est)',
+    leader: 'Laurent-Désiré Kabila (AFDL · Sostegno RPA/UPDF · Goma / Bukavu · Dic 1996)',
+    capital: 'Goma (de facto)',
+    tier: 'autonomous',
+    overlordCode: null,
+    aliases: ['AFDL', 'AFDL_1996'],
+    isSubject: false,
+  },
 
   // ==========================================
   // FALLBACK NEUTRALE GENERALE
@@ -4898,6 +4924,10 @@ export const OWNER_ALIASES: Record<string, string> = {
   PLW: 'PLW',
   PSE: 'PSE',
   AFG_TALIBAN: 'AFG_TALIBAN',
+  UNTAES: 'UNTAES',
+  UNTAES_1996: 'UNTAES',
+  AFDL: 'AFDL',
+  AFDL_1996: 'AFDL',
 };
 
 /**

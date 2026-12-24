@@ -306,6 +306,12 @@ import {
   ERI_1995_DATA_URL,
   TVL_1995_DATA_URL,
 } from './flags/flags1995';
+import {
+  ETH_1996_DATA_URL,
+  SYC_1996_DATA_URL,
+  COM_1996_DATA_URL,
+  SML_1996_DATA_URL,
+} from './flags/flags1996';
 
 const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: number }> = {
   MOZ_1975: { dataUrl: MOZ_1975_DATA_URL, width: 1023, height: 614 },
@@ -444,6 +450,10 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   MKD_1995: { dataUrl: MKD_1995_DATA_URL, width: 1200, height: 600 },
   ERI_1995: { dataUrl: ERI_1995_DATA_URL, width: 1200, height: 600 },
   TVL_1995: { dataUrl: TVL_1995_DATA_URL, width: 1000, height: 500 },
+  ETH_1996: { dataUrl: ETH_1996_DATA_URL, width: 1200, height: 600 },
+  SYC_1996: { dataUrl: SYC_1996_DATA_URL, width: 1200, height: 600 },
+  COM_1996: { dataUrl: COM_1996_DATA_URL, width: 1024, height: 768 },
+  SML_1996: { dataUrl: SML_1996_DATA_URL, width: 1200, height: 600 },
 };
 
 import { FLAGS_1936 } from './flags/flags1936';
@@ -2928,10 +2938,15 @@ HISTORICAL_FLAGS['ETH_1987'] = () =>
   officialSvgFlag('ETH_1987', 'Repubblica Democratica Popolare d’Etiopia (PDRE) — Stemma Statale (12 Settembre 1987 – 1991)');
 
 HISTORICAL_FLAGS['ETH_1991'] = () =>
-  officialSvgFlag('ETH_1991', "Governo di Transizione dell'Etiopia (EPRDF) — Tricolore Semplice (28 Maggio 1991 – 1996)");
+  officialSvgFlag('ETH_1991', "Governo di Transizione dell'Etiopia (EPRDF) — Tricolore Semplice (28 Maggio 1991 – 5 Febbraio 1996)");
+
+HISTORICAL_FLAGS['ETH_1996'] = () =>
+  officialSvgFlag('ETH_1996', "Repubblica Federale Democratica d'Etiopia — Disco Azzurro Chiaro con Pentagramma Dorato 1:2 (6 Febbraio 1996 – 2009)");
 
 HISTORICAL_FLAGS['ETH'] = (step?: number) =>
-  step !== undefined && step >= 68
+  step !== undefined && step >= 73
+    ? HISTORICAL_FLAGS['ETH_1996']()
+    : step !== undefined && step >= 68
     ? HISTORICAL_FLAGS['ETH_1991']()
     : step !== undefined && step >= 64
     ? HISTORICAL_FLAGS['ETH_1987']()
@@ -4237,9 +4252,12 @@ HISTORICAL_FLAGS['COM_1975'] = () =>
 HISTORICAL_FLAGS['COM_1978'] = () =>
   officialSvgFlag('COM_1978', 'Repubblica Federale Islamica delle Comore — Bandiera Verde con Mezzaluna e 4 Stelle (1° Ott 1978 – 1992)');
 HISTORICAL_FLAGS['COM_1992'] = () =>
-  officialSvgFlag('COM_1992', 'Repubblica Federale Islamica delle Comore — Variante 1992–1996 (7 Giugno 1992 – 1996)');
+  officialSvgFlag('COM_1992', 'Repubblica Federale Islamica delle Comore — Variante 1992–1996 (7 Giugno 1992 – Ott 1996)');
+HISTORICAL_FLAGS['COM_1996'] = () =>
+  officialSvgFlag('COM_1996', 'Repubblica Federale Islamica delle Comore — Mezzaluna a Destra, 4 Stelle & Calligrafie (Ott 1996 – 2001)');
 HISTORICAL_FLAGS['COM'] = (step?: number) => {
   if (step !== undefined && step < 52) return HISTORICAL_FLAGS['FRA'](step);
+  if (step !== undefined && step >= 73) return HISTORICAL_FLAGS['COM_1996']();
   if (step !== undefined && step >= 69) return HISTORICAL_FLAGS['COM_1992']();
   if (step !== undefined && step >= 55) return HISTORICAL_FLAGS['COM_1978']();
   return HISTORICAL_FLAGS['COM_1975']();
@@ -4289,9 +4307,12 @@ HISTORICAL_FLAGS['EAST_TIMOR'] = HISTORICAL_FLAGS['TLS'];
 HISTORICAL_FLAGS['SYC_1976'] = () =>
   officialSvgFlag('SYC_1976', 'Repubblica delle Seychelles — Croce di Sant\'Andrea (29 Giu 1976 – 28 Giu 1977)');
 HISTORICAL_FLAGS['SYC_1977'] = () =>
-  officialSvgFlag('SYC_1977', 'Repubblica delle Seychelles — Fascia Ondulata Bianca su Rosso e Verde (29 Giu 1977 – 1996)');
+  officialSvgFlag('SYC_1977', 'Repubblica delle Seychelles — Fascia Ondulata Bianca su Rosso e Verde (29 Giu 1977 – 17 Giu 1996)');
+HISTORICAL_FLAGS['SYC_1996'] = () =>
+  officialSvgFlag('SYC_1996', 'Repubblica delle Seychelles — Cinque Raggi Obliqui 1:2 (18 Giugno 1996+)');
 HISTORICAL_FLAGS['SYC'] = (step?: number) => {
   if (step !== undefined && step < 53) return HISTORICAL_FLAGS['UK'](step);
+  if (step !== undefined && step >= 73) return HISTORICAL_FLAGS['SYC_1996']();
   if (step !== undefined && step >= 54) return HISTORICAL_FLAGS['SYC_1977']();
   return HISTORICAL_FLAGS['SYC_1976']();
 };
@@ -4529,8 +4550,18 @@ HISTORICAL_FLAGS['PMR_1991'] = () => HISTORICAL_FLAGS['MDA_SSR_1952']();
 HISTORICAL_FLAGS['PMR'] = HISTORICAL_FLAGS['PMR_1991'];
 
 HISTORICAL_FLAGS['SML_1991'] = () =>
-  officialSvgFlag('SML_1991', 'Repubblica del Somaliland — Bandiera Bianca con Shahada (18 Maggio 1991 – 1996)');
-HISTORICAL_FLAGS['SML'] = HISTORICAL_FLAGS['SML_1991'];
+  officialSvgFlag('SML_1991', 'Repubblica del Somaliland — Bandiera Bianca con Shahada (18 Maggio 1991 – 13 Ott 1996)');
+HISTORICAL_FLAGS['SML_1996'] = () =>
+  officialSvgFlag('SML_1996', 'Repubblica del Somaliland — Tricolore Verde-Bianco-Rosso con Shahada e Stella Nera 1:2 (14 Ottobre 1996+)');
+HISTORICAL_FLAGS['SML'] = (step?: number) =>
+  step !== undefined && step >= 73 ? HISTORICAL_FLAGS['SML_1996']() : HISTORICAL_FLAGS['SML_1991']();
+
+HISTORICAL_FLAGS['UNTAES_1996'] = () => HISTORICAL_FLAGS['UN_1947']();
+HISTORICAL_FLAGS['UNTAES'] = HISTORICAL_FLAGS['UNTAES_1996'];
+
+HISTORICAL_FLAGS['AFDL_1996'] = () =>
+  officialSvgFlag('ZAI_1971', 'AFDL (Zaire Orientale · Prima Guerra del Congo Ott–Dic 1996 · Pre-RDC Mag 1997)');
+HISTORICAL_FLAGS['AFDL'] = HISTORICAL_FLAGS['AFDL_1996'];
 
 HISTORICAL_FLAGS['LCA_1979'] = () =>
   officialSvgFlag('LCA_1979', 'Saint Lucia — Bandiera Azzurro Ceruleo (Indipendenza 22 Feb 1979 – 2002)');
@@ -6310,7 +6341,13 @@ export function getSecondaryCoFlag(
   }
 
   if (step >= 69 && code === 'SRPSKA') {
-    return step >= 72
+    return step >= 73
+      ? {
+          code: 'BIH',
+          title: 'Accordi di Dayton — Entità Costitutiva della Bosnia ed Erzegovina (RS ~49% · Missione NATO SFOR 20 Dic 1996)',
+          openTarget: 'BIH',
+        }
+      : step >= 72
       ? {
           code: 'BIH',
           title: 'Accordi di Dayton (21 Nov / 14 Dic 1995) — Entità Costitutiva della Bosnia ed Erzegovina (RS ~49% · IFOR)',
@@ -6323,8 +6360,30 @@ export function getSecondaryCoFlag(
         };
   }
 
+  if (step >= 73 && code === 'UNTAES') {
+    return {
+      code: 'HRV_REP',
+      title: 'Reintegrazione Pacifica nella Croazia (Accordo di Erdut · Ris. ONU 1037 · Trasferimento 15 Gen 1998)',
+      openTarget: 'HRV_REP',
+    };
+  }
+
+  if (step >= 73 && code === 'AFDL') {
+    return {
+      code: 'RWA',
+      title: 'Intervento Militare Diretto di Ruanda (RPA) e Uganda (UPDF) a Sostegno dell’AFDL (Prima Guerra del Congo · Ott–Dic 1996)',
+      openTarget: 'RWA',
+    };
+  }
+
   if (step >= 71 && code === 'PSE') {
-    return step >= 72
+    return step >= 73
+      ? {
+          code: 'ISR',
+          title: 'Oslo II & Scontri Tunnel del Muro Occidentale (Set 1996) — Hebron Ancora sotto Controllo ISR (Pre-Gen 1997)',
+          openTarget: 'ISR',
+        }
+      : step >= 72
       ? {
           code: 'ISR',
           title: 'Accordo Oslo II (28 Set 1995) — Area A/B/C in Cisgiordania & Sicurezza Esterna Israeliana (Hebron Ancora ISR)',
@@ -6414,11 +6473,17 @@ export function getSecondaryCoFlag(
   }
 
   if (step >= 68 && code === 'ICH') {
-    return {
-      code: 'RUS_FED',
-      title: 'Rivendicazione di Sovranità Federazione Russa — Cecenia/Ichkeria (Secessione Nov 1991 Non Riconosciuta)',
-      openTarget: 'RUS_FED',
-    };
+    return step >= 73
+      ? {
+          code: 'RUS_FED',
+          title: 'Accordi di Chasavjurt (31 Ago 1996) — Indipendenza De Facto Post-Ritiro Russo (Status Rinviato al 2001 · Non Riconosciuta)',
+          openTarget: 'RUS_FED',
+        }
+      : {
+          code: 'RUS_FED',
+          title: 'Rivendicazione di Sovranità Federazione Russa — Cecenia/Ichkeria (Secessione Nov 1991 Non Riconosciuta)',
+          openTarget: 'RUS_FED',
+        };
   }
 
   if (step >= 68 && code === 'PMR') {

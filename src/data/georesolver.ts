@@ -4,6 +4,7 @@ import { SPLIT_1992_PARENTS, refineSplit1992Timeline } from './splits1992Timelin
 import { SPLIT_1993_PARENTS, refineSplit1993Timeline } from './splits1993Timeline';
 import { SPLIT_1994_PARENTS, refineSplit1994Timeline } from './splits1994Timeline';
 import { SPLIT_1995_PARENTS, refineSplit1995Timeline } from './splits1995Timeline';
+import { SPLIT_1996_PARENTS, refineSplit1996Timeline } from './splits1996Timeline';
 import { resolveBritishCameroonsProvince } from './britishCameroonsProvinces';
 import { resolveNigeriaProvince } from './nigeriaProvinces';
 import { resolveCongoProvince } from './congoProvinces';
@@ -16093,9 +16094,434 @@ export function applyStep72Overrides(ft: any, s: number, res: ResolvedTerritory)
   return res;
 }
 
+export function applyStep73Overrides(ft: any, s: number, res: ResolvedTerritory): ResolvedTerritory {
+  if (s < 73) return res;
+  const p = ft?.properties || {};
+  const cleanId = String(ft?.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
+  const rawName = String(p.NAME_LATN || p.NUTS_NAME || p.NAME_ENGL || p.name || '').trim();
+
+  // 1. Afghanistan — Caduta di Kabul (26–27 Set 1996) & Emirato Islamico (Non Riconosciuto · Bandiera Bianca Pre-Ott 1997)
+  if (
+    cleanId === 'AF_KAN' ||
+    cleanId === 'AF_ZAB' ||
+    cleanId === 'AF_HEL' ||
+    cleanId === 'AF_NIM' ||
+    cleanId === 'AF_FRA' ||
+    cleanId === 'AF_HER' ||
+    cleanId === 'AF_URU' ||
+    cleanId === 'AF_GHA' ||
+    cleanId === 'AF_WAR' ||
+    cleanId === 'AF_LOG' ||
+    cleanId === 'AF_PIA' ||
+    cleanId === 'AF_PKA' ||
+    cleanId === 'AF_KHO' ||
+    cleanId === 'AF_KAB' ||
+    cleanId === 'AF_NAN' ||
+    cleanId === 'AF_LAG' ||
+    cleanId === 'AF_KNR' ||
+    cleanId === 'AF_GHO' ||
+    cleanId === 'AF_BDG'
+  ) {
+    return makeResult(
+      'AFG_TALIBAN',
+      cleanId === 'AF_KAB'
+        ? 'Kabul — Emirato Islamico dell’Afghanistan (Caduta 26–27 Set 1996 · Non Riconosciuto)'
+        : cleanId === 'AF_NAN'
+        ? 'Nangarhar (Jalalabad) — Conquista Talebana (11 Set 1996 · Bandiera Bianca)'
+        : `${rawName || cleanId} — Emirato Islamico dell’Afghanistan (Talebani · Dic 1996)`,
+      cleanId === 'AF_KAB'
+        ? '26–27 Settembre 1996: i Talebani entrano a Kabul dopo il ritiro tattico di Ahmad Shah Massoud verso nord; l’ex presidente Mohammad Najibullah è ucciso nel complesso ONU. Proclamato l’Emirato Islamico dell’Afghanistan (zero riconoscimenti esteri al 31 dic 1996; bandiera bianca pura senza Shahada fino al 27 ott 1997).'
+        : cleanId === 'AF_NAN'
+        ? '11 Settembre 1996: conquista talebana di Jalalabad e delle province orientali (Laghman, Kunar), aprendo la strada verso Kabul.'
+        : '31 Dicembre 1996: l’Emirato Islamico dell’Afghanistan controlla ~65–75% del Paese (non riconosciuto neppure da Pakistan, Arabia Saudita ed EAU fino al maggio 1997; bandiera bianca semplice pre-ott 1997).',
+      'Neutrale',
+      'Emirato Islamico dell’Afghanistan — Mullah Mohammad Omar (Kabul · Non Riconosciuto · Dic 1996)'
+    );
+  }
+  if (
+    cleanId === 'AF_PAN' ||
+    cleanId === 'AF_KAP' ||
+    cleanId === 'AF_PAR' ||
+    cleanId === 'AF_TAK' ||
+    cleanId === 'AF_BDS' ||
+    cleanId === 'AF_KDZ' ||
+    cleanId === 'AF_BGL' ||
+    cleanId === 'AF_SAM' ||
+    cleanId === 'AF_BAL' ||
+    cleanId === 'AF_JOW' ||
+    cleanId === 'AF_FYB' ||
+    cleanId === 'AF_SAR' ||
+    cleanId === 'AF_BAM' ||
+    cleanId === 'AF_DAY' ||
+    cleanId === 'AF_NUR'
+  ) {
+    return makeResult(
+      'AFG',
+      cleanId === 'AF_BAL'
+        ? 'Balkh (Mazar-i-Sharif) — Alleanza del Nord / Gen. Dostum (Dic 1996)'
+        : cleanId === 'AF_PAR'
+        ? 'Parwan (Piana di Shomali / Salang) — Fronte Attivo Alleanza del Nord (Dic 1996)'
+        : `${rawName || cleanId} — Alleanza del Nord / Stato Islamico dell’Afghanistan (Seggio ONU)`,
+      cleanId === 'AF_BAL'
+        ? '31 Dicembre 1996: Mazar-i-Sharif resta saldamente controllata dal gen. Abdul Rashid Dostum (Junbish) entro l’Alleanza del Nord / Fronte Unito (prima breve caduta solo nel maggio 1997).'
+        : cleanId === 'AF_PAR'
+        ? 'Autunno–Dicembre 1996: la piana di Shomali e gli accessi al passo di Salang costituiscono la prima linea tra i Talebani a Kabul e le forze di Ahmad Shah Massoud.'
+        : '31 Dicembre 1996: territorio dell’Alleanza del Nord / Fronte Unito (Rabbani, Massoud, Dostum, Hezb-e Wahdat in Hazarajat), che conserva il seggio ONU come Stato Islamico dell’Afghanistan.',
+      'Neutrale',
+      'Stato Islamico dell’Afghanistan (Alleanza del Nord · Seggio ONU · Dic 1996)'
+    );
+  }
+
+  // 2. Zaire — Scoppio della Prima Guerra del Congo (AFDL Corridoio Orientale ~800 km vs Mobutu)
+  if (cleanId === 'CD_KIVU_EAST_AFDL' || cleanId === 'CD_ORIENTALE_ITURI') {
+    return makeResult(
+      'AFDL',
+      cleanId === 'CD_KIVU_EAST_AFDL'
+        ? 'Kivu Orientale (Goma, Bukavu, Uvira, Beni) — Offensiva AFDL (Ott–Nov 1996)'
+        : 'Ituri Orientale (Bunia) — Corridoio Orientale AFDL (Fine Dic 1996)',
+      cleanId === 'CD_KIVU_EAST_AFDL'
+        ? 'Ottobre–Dicembre 1996 (Prima Guerra del Congo): l’alleanza AFDL di Laurent-Désiré Kabila (sostenuta da Ruanda [RPA] e Uganda [UPDF]) conquista Uvira (24 ott), Bukavu (29–30 ott) e Goma (1° nov), smantellando i campi profughi hutu ruandesi.'
+        : 'Fine Dicembre 1996 (Prima Guerra del Congo): l’AFDL e forze alleate occupano Bunia nell’Ituri estendendo il corridoio orientale lungo ~800 km al confine con Uganda, Ruanda e Burundi.',
+      'Neutrale',
+      'AFDL — Laurent-Désiré Kabila (Sostegno RPA/UPDF · Corridoio Orientale · Dic 1996)'
+    );
+  }
+  if (
+    cleanId === 'CD_KIVU' ||
+    cleanId === 'CD_ORIENTALE' ||
+    cleanId === 'CD_LEOPOLDVILLE' ||
+    cleanId === 'CD_KATANGA' ||
+    cleanId === 'CD_EQUATEUR' ||
+    cleanId === 'CD_KASAI_WEST' ||
+    cleanId === 'CD_SUD_KASAI'
+  ) {
+    return makeResult(
+      'ZAI',
+      cleanId === 'CD_ORIENTALE'
+        ? 'Orientale (Kisangani / Isiro) — Controllo Zaire (Mobutu · Pre-Mar 1997)'
+        : cleanId === 'CD_KATANGA'
+        ? 'Shaba (Lubumbashi) — Controllo Zaire (Mobutu · Pre-Apr 1997)'
+        : cleanId === 'CD_KIVU'
+        ? 'Maniema & Kivu Occ. (Kindu / Walikale) — Ancora Zaire (Dic 1996)'
+        : cleanId === 'CD_LEOPOLDVILLE'
+        ? 'Kinshasa — Capitale della Repubblica dello Zaire (Mobutu · Pre-Mag 1997)'
+        : `${rawName || cleanId} — Repubblica dello Zaire (Mobutu Sese Seko · Dic 1996)`,
+      '31 Dicembre 1996: nonostante l’avanzata dell’AFDL nel corridoio orientale (Uvira, Bukavu, Goma, Bunia), Mobutu Sese Seko conserva ancora il controllo di Kinshasa, Kisangani (cadrà nel mar 1997), Lubumbashi (apr 1997) e della maggioranza dello Zaire (bandiera ZAI_1971).',
+      'Alleati',
+      'Repubblica dello Zaire — Pres. Mobutu Sese Seko (Kinshasa · ZAI_1971 · Dic 1996)'
+    );
+  }
+
+  // 3. Cecenia — Fine della Prima Guerra Cecena (Accordi di Chasavjurt 31 Ago 1996 · Tutta ICH de facto)
+  if (
+    cleanId === 'SOV_ADM1_RUS_31_Chechnya' ||
+    cleanId === 'SOV_ADM1_RUS_31_CHECHNYA' ||
+    cleanId === 'SOV_ADM1_RUS_31_CHECHNYA_SOUTH'
+  ) {
+    return makeResult(
+      'ICH',
+      cleanId === 'SOV_ADM1_RUS_31_CHECHNYA_SOUTH'
+        ? 'Cecenia Meridionale — Rilievi (ICH · Accordi di Chasavjurt 31 Ago 1996)'
+        : 'Groznyj & Pianure Cecene — Repubblica Cecena di Ichkeria (Chasavjurt · Dic 1996)',
+      'Aprile–Dicembre 1996: dopo l’uccisione di Džochar Dudaev (21 apr, succede ad interim Zelimchan Jandarbiev), l’offensiva cecena riconquista Groznyj, Argun e Gudermes (6–11 ago). Gli Accordi di Chasavjurt (31 ago, Lebed’–Maschadov) chiudono la Prima Guerra Cecena rinviando lo status al 2001; sgombero russo avviato a fine dicembre (decreto El’cin 23 nov).',
+      'Neutrale',
+      'Repubblica Cecena di Ichkeria — Zelimchan Jandarbiev (ad interim) / Aslan Maschadov (Dic 1996)'
+    );
+  }
+
+  // 4. Croazia — Istituzione Amministrazione Transitoria ONU UNTAES (Ris. 1037 · 15 Gen 1996)
+  if (cleanId === 'HR025_RSK' || cleanId === 'HR026_RSK') {
+    return makeResult(
+      'UNTAES',
+      cleanId === 'HR025_RSK'
+        ? 'Baranja — Amministrazione Transitoria ONU UNTAES (Ris. 1037 · 15 Gen 1996)'
+        : 'Vukovar & Ilok — Slavonia Orientale UNTAES (Ris. 1037 · Pre-Gen 1998)',
+      '15 Gennaio – 31 Dicembre 1996: la Risoluzione ONU 1037 istituisce ufficialmente l’amministrazione transitoria UNTAES (gen. Jacques Paul Klein) in attuazione dell’Accordo di Erdut (reintegrazione definitiva alla Croazia il 15 gennaio 1998). Il 23 agosto 1996 Croazia e RFJ normalizzano le relazioni diplomatiche.',
+      'Neutrale',
+      'UNTAES (ONU) — Amministrazione Transitoria Slavonia Orientale (Ris. 1037 · Dic 1996)'
+    );
+  }
+
+  // 5. Bosnia ed Erzegovina — Trasferimenti di Dayton (Sarajevo Riunificata, Mrkonjić Grad a RS) & NATO SFOR (20 Dic 1996)
+  if (cleanId === 'YUG_HIST_BOSNIA') {
+    return makeResult(
+      'BIH',
+      'Bosnia ed Erzegovina — FBiH (Sarajevo Riunificata · Missione SFOR 20 Dic 1996)',
+      'Febbraio–Dicembre 1996: i sobborghi serbi di Sarajevo (Grbavica, Ilidža, Vogošća, Ilijaš, Hadžići) passano alla FBiH riunificando amministrativamente la capitale. Il 20 dicembre la missione NATO SFOR subentra a IFOR lungo la linea IEBL di Dayton (bandiera gigli d’oro BIH_1992 ancora vigente).',
+      'Neutrale',
+      'Bosnia ed Erzegovina — FBiH (Sarajevo Riunificata · SFOR · Dic 1996)'
+    );
+  }
+  if (cleanId === 'BA_HIST_SRPSKA' || cleanId === 'BA_HIST_CERSKA' || cleanId === 'BA_HIST_SREBRENICA_ZEPA') {
+    return makeResult(
+      'SRPSKA',
+      cleanId === 'BA_HIST_SRPSKA'
+        ? 'Republika Srpska — Entità BiH (Biljana Plavšić · Mrkonjić Grad · SFOR 1996)'
+        : cleanId === 'BA_HIST_SREBRENICA_ZEPA'
+        ? 'Srebrenica & Žepa — Republika Srpska (Dayton · SFOR Dic 1996)'
+        : 'Cerska & Medio Podrinje — Republika Srpska (SFOR Dic 1996)',
+      '1996 (Accordi di Dayton): Mrkonjić Grad torna alla Republika Srpska dove il 18 luglio Biljana Plavšić subentra al dimissionario Radovan Karadžić. Il 20 dicembre la forza NATO SFOR sostituisce IFOR lungo la IEBL.',
+      'Neutrale',
+      'Republika Srpska — Pres. Biljana Plavšić (Entità BiH · SFOR · Dic 1996)'
+    );
+  }
+  if (cleanId === 'BA_HIST_BRCKO') {
+    return makeResult(
+      'SRPSKA',
+      'Corridoio di Brčko — Gestione RS / Arbitrato Internazionale Ancora Sospeso (1996)',
+      '31 Dicembre 1996: il corridoio di Brčko resta temporaneamente sotto amministrazione della Republika Srpska in attesa del futuro lodo arbitrale internazionale (Distretto autonomo solo dal 1999–2000).',
+      'Neutrale',
+      'Republika Srpska / Brčko — Arbitrato Dayton Sospeso (Dic 1996)'
+    );
+  }
+
+  // 6. Cambogia — Defezione di Ieng Sary a Pailin (Ago 1996) & Khmer Rossi Residui ad Anlong Veng
+  if (cleanId === 'KH24') {
+    return makeResult(
+      'CAM',
+      'Pailin — Defezione di Ieng Sary & Rientro sotto Phnom Penh (Ago–Set 1996)',
+      'Agosto–Settembre 1996: l’ex leader khmer rosso Ieng Sary diserta con migliaia di combattenti nella roccaforte mineraria di Pailin e a Phnom Malai passando dalla parte del governo di Phnom Penh (amnistia reale in settembre).',
+      'Alleati',
+      'Regno di Cambogia — Pailin Reintegrata (Post-Defezione Ieng Sary · Dic 1996)'
+    );
+  }
+  if (cleanId === 'KH22') {
+    return makeResult(
+      'CAM_DK',
+      'Oddar Meanchey (Anlong Veng) — Ultima Roccaforte Khmer Rossi (Pol Pot / Ta Mok)',
+      'Autunno–Dicembre 1996: dopo la scissione di Ieng Sary a Pailin, la fazione irriducibile dei Khmer Rossi guidata da Pol Pot e Ta Mok resta isolata lungo il confine thailandese attorno ad Anlong Veng.',
+      'Comintern',
+      'Khmer Rossi Residui — Pol Pot / Ta Mok (Anlong Veng · Dic 1996)'
+    );
+  }
+
+  // 7. Iraq — Incursione a Erbil (31 Ago), Scissione KDP/PUK & NFZ Meridionale Estesa al 33°N (Desert Strike)
+  if (cleanId === 'IQAR' || cleanId === 'IQDA') {
+    return makeResult(
+      'IRQ',
+      cleanId === 'IQAR'
+        ? 'Erbil — Incursione Irachena & KDP (31 Ago 1996 · Scissione Curda · NFZ 36°N)'
+        : 'Dohuk — Amministrazione KDP (Masoud Barzani · NFZ 36°N · Dic 1996)',
+      cleanId === 'IQAR'
+        ? '31 Agosto 1996: chiamato dal KDP di Masoud Barzani contro il PUK sostenuto dall’Iran, l’esercito iracheno espugna Erbil ritirandosi subito dopo e lasciando la città al KDP. Il Kurdistan iracheno è ora spaccato de facto tra KDP (Erbil/Dohuk) e PUK (Sulaymaniyah).'
+        : '31 Dicembre 1996: Dohuk resta saldamente controllata dal KDP di Masoud Barzani sotto protezione della No-Fly Zone settentrionale (36°N).',
+      'Neutrale',
+      'Iraq Settentrionale / KDP — Masoud Barzani (NFZ 36°N · Dic 1996)'
+    );
+  }
+  if (cleanId === 'IQSU') {
+    return makeResult(
+      'IRQ',
+      'As-Sulaymaniyah — Amministrazione PUK (Ripresa Set–Ott 1996 · NFZ 36°N)',
+      'Settembre–Ottobre 1996: dopo la perdita di Erbil, il PUK di Jalal Talabani riconquista Sulaymaniyah consolidando un’amministrazione curda rivale rispetto a quella KDP di Erbil e Dohuk.',
+      'Neutrale',
+      'Iraq Settentrionale / PUK — Jalal Talabani (NFZ 36°N · Dic 1996)'
+    );
+  }
+  if (
+    cleanId === 'IQBA' ||
+    cleanId === 'IQDQ' ||
+    cleanId === 'IQMA' ||
+    cleanId === 'IQMU' ||
+    cleanId === 'IQNA' ||
+    cleanId === 'IQQA' ||
+    cleanId === 'IQKA' ||
+    cleanId === 'IQBB' ||
+    cleanId === 'IQWA'
+  ) {
+    return makeResult(
+      'IRQ',
+      `${rawName || cleanId} — No-Fly Zone Meridionale Estesa al 33°N (Desert Strike · Dic 1996)`,
+      '3–4 Settembre / Dicembre 1996: dopo i raid missilistici USA (Operation Desert Strike), Stati Uniti e Regno Unito estendono la No-Fly Zone meridionale dal 32° al 33° parallelo nord fino alle porte di Baghdad. A dicembre diventa operativo il programma ONU Oil-for-Food.',
+      'Neutrale',
+      'Repubblica d’Iraq — Saddam Hussein (NFZ 33°N · Oil-for-Food Dic 1996)'
+    );
+  }
+
+  // 8. Libano (Operazione Furore & Qana Apr 1996) & Palestina (Elezioni ANP, Tunnel Set · Hebron Ancora ISR!)
+  if (cleanId === 'LBJA' || cleanId === 'LBNA' || cleanId === 'LBBQ') {
+    return {
+      ...res,
+      note: '11–27 Aprile 1996 (Operazione Furore / Grapes of Wrath): intensi bombardamenti israeliani contro Hezbollah culminati nella strage di civili al compound ONU di Qana (18 apr). Cessate il fuoco con l’Intesa d’Aprile; nessuna variazione territoriale (Fascia di Sicurezza IDF/SLA e tutela siriana invariate).',
+    };
+  }
+  if (cleanId === 'PAL_GAZ') {
+    return makeResult(
+      'PSE',
+      'Striscia di Gaza — Autorità Nazionale Palestinese (Elezioni 20 Gen 1996)',
+      '20 Gennaio 1996: prime elezioni generali dell’ANP con elezione di Yasser Arafat a presidente. Nessuna nuova variazione territoriale nella Striscia nel 1996.',
+      'Neutrale',
+      'Autorità Nazionale Palestinese (ANP) — Pres. Yasser Arafat (Gaza · Dic 1996)'
+    );
+  }
+  if (cleanId === 'PAL_SAM') {
+    return makeResult(
+      'ISR',
+      'Cisgiordania — Oslo II / Scontri Tunnel Set 1996 (Hebron Ancora ISR Pre-Gen 1997)',
+      '1996: nonostante le prime elezioni ANP (20 gen), dopo l’insediamento di Benjamin Netanyahu (18 giu) e gli scontri del Tunnel del Muro Occidentale (set), non avviene alcuna nuova cessione territoriale: Hebron (Al-Khalil) resta ancora sotto pieno controllo militare israeliano fino al Protocollo del gennaio 1997.',
+      'Alleati',
+      "Stato d'Israele — PM Benjamin Netanyahu (Hebron Ancora ISR · Dic 1996)"
+    );
+  }
+  if (cleanId === 'PAL_JRS') {
+    return makeResult(
+      'ISR',
+      'Gerusalemme — Controllo ISR (PM Benjamin Netanyahu · Scontri Tunnel Set 1996)',
+      '18 Giugno / Settembre 1996: insediamento del PM Benjamin Netanyahu (Likud). A settembre l’apertura del tunnel del Muro Occidentale provoca gravi scontri armati israelo-palestinesi.',
+      'Alleati',
+      "Stato d'Israele — PM Benjamin Netanyahu (Gerusalemme · Dic 1996)"
+    );
+  }
+
+  // 9. Sri Lanka (Mullaitivu Lug / Operation Sath Jaya & Kilinochchi 29 Set 1996)
+  if (cleanId === 'LK_NP') {
+    return makeResult(
+      'CEY',
+      'Provincia Settentrionale — Jaffna & Kilinochchi (Op. Sath Jaya 29 Set 1996 · Mullaitivu LTTE)',
+      'Luglio–Settembre 1996 (Eelam War III): dopo la caduta della base di Mullaitivu in mano all’LTTE (lug), l’esercito dello Sri Lanka lancia Operation Sath Jaya riconquistando Kilinochchi (29 set 1996). Colombo controlla la penisola di Jaffna mentre l’LTTE domina le foreste interne del Vanni.',
+      'Neutrale',
+      'Sri Lanka — Pres. Chandrika Kumaratunga (Jaffna & Kilinochchi · Dic 1996)'
+    );
+  }
+
+  // 10. Nuove Bandiere 1996 (ETH_1996, SYC_1996, COM_1996, SML_1996) & Continuità TVL_1995 / AND
+  if (cleanId.startsWith('ET') && res.o === 'ETH') {
+    return {
+      ...res,
+      name: `${rawName || cleanId} — Etiopia Federale (Nuova Bandiera ETH_1996 · 6 Feb 1996)`,
+      note: '6 Febbraio 1996 (Proclamazione n. 16/1996): adottata la nuova bandiera federale con disco azzurro chiaro e pentagramma dorato a cinque raggi (proporzioni 1:2, pre-modifica 2009).',
+      adminEntity: 'Repubblica Federale Democratica d’Etiopia (FDRE · ETH_1996)',
+    };
+  }
+  if (cleanId === 'SC_SEYCHELLES') {
+    return makeResult(
+      'SYC',
+      'Seychelles — Nuova Bandiera a 5 Raggi Obliqui (SYC_1996 · 18 Giu 1996)',
+      '18 Giugno 1996: le Seychelles sostituiscono la bandiera ondulata del 1977 con cinque raggi obliqui blu, giallo, rosso, bianco e verde (1:2).',
+      'Neutrale',
+      'Repubblica delle Seychelles — Pres. France-Albert René (Victoria · SYC_1996)'
+    );
+  }
+  if (cleanId === 'KM_COMOROS') {
+    return makeResult(
+      'COM',
+      'Comore — Nuova Bandiera Calligrafica (COM_1996 · Ott 1996)',
+      'Ottobre 1996: revisione costituzionale che mantiene il campo verde con mezzaluna a destra e quattro stelle verticali aggiungendo le calligrafie arabe bianche Allah e Muhammad (4 strisce solo nel dic 2001).',
+      'Neutrale',
+      'Repubblica Federale Islamica delle Comore — Pres. Mohamed Taki Abdoulkarim (COM_1996)'
+    );
+  }
+  if (cleanId === 'HIST_XX_BRITISH_SOMALILAND') {
+    return makeResult(
+      'SML',
+      'Repubblica del Somaliland — Nuova Bandiera Tricolore SML_1996 (14 Ott 1996)',
+      '14 Ottobre 1996: il Somaliland (non riconosciuto internazionalmente) adotta il tricolore verde-bianco-rosso con Shahada bianca e stella nera a cinque punte (1:2).',
+      'Neutrale',
+      'Repubblica del Somaliland — Pres. Muhammad Haji Ibrahim Egal (Hargeisa · SML_1996)'
+    );
+  }
+  if (cleanId === 'TV_ELLICE') {
+    return makeResult(
+      'TVL',
+      'Tuvalu — Bandiera Senza Union Jack con Stemma e 8 Stelle (TVL_1995 · Pre-Apr 1997)',
+      '1° Gennaio – 31 Dicembre 1996: pienamente in uso la bandiera priva di Union Jack approvata il 22 dic 1995 (stemma e 8 stelle; ripristino bandiera 1978 solo l’11 aprile 1997).',
+      'Neutrale',
+      'Tuvalu — PM Bikenibeu Paeniu / Kamuta Latasi (Funafuti · TVL_1995)'
+    );
+  }
+  if (cleanId === 'AND_HIST') {
+    return makeResult(
+      'AND',
+      'Principato di Andorra — Standardizzazione Grafica dello Stemma (1996)',
+      '1996: conferma del tricolore verticale blu-giallo-rosso con codifica grafica ufficiale dello stemma dei Coprincipi (Chirac & Martí i Alanis).',
+      'Neutrale',
+      'Principato di Andorra — Standardizzazione Araldica 1996'
+    );
+  }
+
+  // 11. Guatemala (Pace 29 Dic 1996), Perù (Lima 17 Dic), Somalia, Sierra Leone, Liberia, Kazakistan
+  if (cleanId === 'HIST_XX_GUATEMALA') {
+    return makeResult(
+      'GTM',
+      'Guatemala — Accordo per una Pace Ferma e Duratura (29 Dic 1996)',
+      '29 Dicembre 1996: il presidente Álvaro Arzú (insediato il 14 gen) e la guerriglia URNG chiudono ufficialmente 36 anni di guerra civile (1960–1996).',
+      'Alleati',
+      'Repubblica del Guatemala — Pres. Álvaro Arzú (Pace 29 Dic 1996)'
+    );
+  }
+  if (cleanId === 'HIST_XX_PERU') {
+    return makeResult(
+      'PRU',
+      'Perù — Crisi Ostaggi Ambasciata del Giappone a Lima (17 Dic 1996)',
+      '17 Dicembre 1996: un commando dell’MRTA occupa la residenza dell’Ambasciatore giapponese a Lima prendendo centinaia di ostaggi (crisi ancora aperta al 31 dic 1996; blitz militare apr 1997).',
+      'Alleati',
+      'Repubblica del Perù — Pres. Alberto Fujimori (Lima · Dic 1996)'
+    );
+  }
+  if (cleanId === 'HIST_XX_ITALIAN_SOMALILAND') {
+    return makeResult(
+      'SOM',
+      'Somalia — Morte di Aidid (1° Ago 1996) & Frammentazione Post-UNOSOM II',
+      '1° Agosto 1996: morte di Mohamed Farrah Aidid a Mogadiscio (succede il figlio Hussein Aidid). Il centro-sud resta frammentato tra fazioni rivali senza governo centrale.',
+      'Neutrale',
+      'Somalia — Fazioni Rivali (Post-Aidid · Dic 1996)'
+    );
+  }
+  if (cleanId === 'HIST_XX_SIERRA_LEONE') {
+    return makeResult(
+      'SLE',
+      'Sierra Leone — Pres. Kabbah & Accordo di Pace di Abidjan (30 Nov 1996)',
+      '16 Gennaio / 29 Marzo / 30 Novembre 1996: Julius Maada Bio depone Strasser e garantisce le elezioni vinte da Ahmad Tejan Kabbah; a fine novembre governo e RUF firmano la fragile tregua di Abidjan (pre-golpe mag 1997).',
+      'Neutrale',
+      'Repubblica della Sierra Leone — Pres. Ahmad Tejan Kabbah (Abidjan · Dic 1996)'
+    );
+  }
+  if (cleanId === 'HIST_XX_LIBERIA') {
+    return makeResult(
+      'LBR',
+      'Liberia — Accordo di Abuja II (Ago 1996 · Post-Scontri Monrovia Apr–Mag)',
+      'Agosto 1996: dopo gravi combattimenti urbani a Monrovia in primavera, le fazioni firmano Abuja II fissando disarmo ed elezioni per il 1997.',
+      'Neutrale',
+      'Repubblica di Liberia — Accordo di Abuja II (Dic 1996)'
+    );
+  }
+  if (cleanId === 'SOV_ADM1_KAZ_143_ALMATY' || cleanId === 'SOV_ADM1_KAZ_145_ASTANA') {
+    return makeResult(
+      'KAZ',
+      cleanId === 'SOV_ADM1_KAZ_143_ALMATY'
+        ? 'Almaty — Capitale Effettiva del Kazakistan (Dic 1996 · Pre-Akmola Dic 1997)'
+        : 'Akmola — Futura Capitale Designata (Trasferimento Solo Dic 1997)',
+      '1996: il Kazakistan è tra i fondatori del Gruppo dei Cinque di Shanghai (26 apr). La capitale effettiva resta ancora Almaty fino al trasferimento ad Akmola del 10 dicembre 1997.',
+      'Neutrale',
+      'Repubblica del Kazakistan — Pres. Nursultan Nazarbaev (Capitale Almaty · 1996)'
+    );
+  }
+
+  return res;
+}
+
 export function resolveFeature(ft: any, s: number): ResolvedTerritory {
   if (!ft) return makeResult('NEU', 'Territorio Sconosciuto');
   const preId = String(ft.id || ft.properties?.id || ft.properties?.NUTS_ID || '').toUpperCase().trim();
+  if (s < 73 && SPLIT_1996_PARENTS[preId]) {
+    const parentId = SPLIT_1996_PARENTS[preId];
+    return refineSplit1996Timeline(
+      preId,
+      s,
+      resolveFeature(
+        {
+          ...ft,
+          id: parentId,
+          properties: {
+            ...(ft.properties || {}),
+            id: parentId,
+            NUTS_ID: parentId,
+          },
+        },
+        s
+      )
+    );
+  }
   if (s < 72 && SPLIT_1995_PARENTS[preId]) {
     const parentId = SPLIT_1995_PARENTS[preId];
     return refineSplit1995Timeline(
@@ -16172,16 +16598,20 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       )
     );
   }
-  return applyStep72Overrides(
+  return applyStep73Overrides(
     ft,
     s,
-    applyStep71Overrides(
+    applyStep72Overrides(
       ft,
       s,
-      applyStep70Overrides(
+      applyStep71Overrides(
         ft,
         s,
-        applyStep69Overrides(ft, s, applyStep68Overrides(ft, s, resolveFeatureCore(ft, s)))
+        applyStep70Overrides(
+          ft,
+          s,
+          applyStep69Overrides(ft, s, applyStep68Overrides(ft, s, resolveFeatureCore(ft, s)))
+        )
       )
     )
   );

@@ -110,6 +110,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   70: '1993-12-31', // DIC 1993: Divorzio di Velluto (1° gen: CZE_1993 & SVK_1993 · ONU 19 gen); Eritrea indip. 24 mag (ERI_1993 2:3 · ONU 28 mag · ETH landlocked); ONU 184 (+6: CZE, SVK_REP, MKD FYROM 8 apr, ERI, MCO 28 mag, AND 28 lug); Mercato Unico 1° gen & UE a 12 Maastricht 1° nov; Oslo I 13 set (ISR controllo diretto Gaza/Cisgiordania, no ANP); Cambogia monarchia 24 set (CAM_1993, fine UNTAC); Russia crisi ott & Costituzione 12/25 dic (RUS_1993 2:3 11 dic); CSI 12 (+AZE set, +GEO dic); Bosnia 4-way (SRPSKA, HRHB, BIH, APZB_1993 27 set, Vareš BIH 3 nov, Cerska SRPSKA mar, Stari Most 9 nov); Croazia Maslenica/Medak; NKR +6 distretti AZE (~13.4% AZE); Abcasia Sukhumi 27 set (ABK fino Inguri); Angola Huambo UNITA 6 mar; Somalia UNOSOM II 4 mag & Mogadiscio 3-4 ott; Ruanda Arusha/UNAMIR; Burundi guerra civile 21 ott; Nigeria Abacha 17 nov; USA Clinton; Anti-1994 guardrails (NO NAFTA attivo, NO Chiapas EZLN, NO Walvis Bay NAM, NO Aouzou TCD, NO Mandela/nuova bandiera SAF, NO genocidio Ruanda, NO ANP/Gaza-Gerico, NO guerra Yemen, NO Horadiz AZE, NO Talebani, NO Palau, NO morte Kim Il-sung, NO guerra Cecena)
   71: '1994-12-31', // DIC 1994: Palau indip. 1° ott (PLW_1994 5:8 · Koror · ONU 15 dic 185°); Sudafrica fine apartheid 27 apr (SAF_1994 2:3 · Mandela 10 mag · 9 province · rientro Commonwealth 1° giu & AG ONU 23 giu); Walvis Bay -> NAM (1° mar); Aouzou -> TCD (30 mag UNASOG); NAFTA & SEE (1° gen · UE ancora 12, NO AUT/FIN/SWE); Marrakech/WTO firmato 15 apr (non attivo fino 1995); Eurotunnel 6 mag; Budapest/START I 5 dic; Pace Israele-Giordania 26 ott; Iraq riconosce Kuwait 10 nov; Ruanda genocidio & RPF (4–18 lug · profughi Kivu ZAI); Prima Guerra Cecena (11 dic, assalto Grozny 31 dic); Bosnia Washington (18 mar · FBiH), Kupres (3 nov), Pauk APZB (dic), tregua Carter (31 dic); Croazia Zagabria (29 mar · RSK ~26%); Nagorno-Karabakh Horadiz AZE (5 gen) & Protocollo Biškek (12 mag); Abkhazia Inguri (14 mag); Gagauzia autonomia MDA (23 dic); Gaza–Gerico ANP PSE (4 mag · resto Cisgiordania ISR pre-Oslo II); Yemen guerra civile/unità (7 lug); Afghanistan Kabul & Talebani Kandahar/Zabul (AFG_TALIBAN_1994 bianca, Helmand/Herat/Kabul AFG); Angola Huambo MPLA (9 nov) & Lusaka (20 nov); Somalia ritiro USA 31 mar; Chiapas EZLN (1° gen); Haiti Uphold Democracy / Aristide (15 ott); Kim Il-sung †8 lug -> Kim Jong-il; Kučma UKR & Lukašėnka BLR; Jammeh GMB; Muluzi MWI; Zéroual DZA; Berlusconi dimissionario ITA; Itamar Franco ancora Pres. BRA; Anti-1995 guardrails (NO UE 15, NO WTO attivo, NO Schengen attivo, NO Cardoso/Dini, NO Cenepa, NO Bljesak/Oluja/Srebrenica/Dayton, NO Oslo II/morte Rabin, NO Herat/Kabul talebani, NO presa Grozny, NO FDRE Etiopia, NO nuove bandiere BLR/MKD/ERI 1995)
   72: '1995-12-31', // DIC 1995: UE-15 (+AUS/FIN/SWE 1° gen); WTO/OMC attivo (1° gen); Schengen operativo (7 Stati, 26 mar); Barcellona (nov); Nessun nuovo Stato ONU (185 stabili); Nigeria sospesa Commonwealth (11 nov); Etiopia federale 21 ago (ETH_1991 ancora senza disco blu); Kazakistan Costituzione 30 ago & Akmola designata (Almaty ancora capitale); Bielorussia BLR_1995 (7 giu); Macedonia Accordo Interinale 13 set & MKD_1995 (5 ott); Eritrea ERI_1995 1:2 (5 dic); Tuvalu TVL_1995 (Tuvalu National Flag Act 22 dic, 8 stelle senza Union Jack); Croazia Bljesak (mag), Oluja (ago), Erdut (12 nov, pre-UNTAES 1996); Bosnia Srebrenica/Žepa (lug), APZB eliminata (7 ago), Deliberate Force, Dayton (21 nov/14 dic, 51% FBiH / 49% RS, IFOR 20 dic, Brčko sospeso); Cecenia presa Groznyj (gen–mar) vs rilievi sud ICH (Budënnovsk giu); Oslo II 28 set (6 città Area A, Hebron ancora ISR, Rabin †4 nov -> Peres); Afghanistan Talebani Herat (5 set) & assedio Kabul (Kabul ancora Rabbani/Massoud); Sri Lanka Jaffna Riviresa (dic); Somalia fine UNOSOM II (3 mar); Sierra Leone Executive Outcomes; Liberia Abuja I; Angola UNAVEM III; Cenepa Ecuador–Perù (MOMEP); Québec NO 50,58%; Cardoso BRA, Dini ITA, Chirac FRA, Hamad QAT, Kwaśniewski POL, Zéroual DZA; Anti-1996 guardrails (NO UNTAES, NO Brčko Distretto, NO bandiera ETH 1996/BIH 1998, NO Hebron ANP/Netanyahu, NO Kabul talebana, NO morte Dudaev/Chasavjurt, NO 1ª Guerra Congo/RDC, NO Hong Kong RPC, NO Astana)
+  73: '1996-12-31', // DIC 1996: Nessun nuovo Stato ONU (185 stabili · Boutros-Ghali SG fino 31 dic, Annan 1° gen 1997); CTBT adottato (10/24 set); Shanghai Five (26 apr); Comunità RUS–BLR (2 apr); UE-15 (CIG Torino · Schengen 7); Afghanistan caduta Kabul (27 set · Emirato Talebano non riconosciuto · bandiera bianca pura pre-ott 1997); Iraq Erbil (31 ago KDP/PUK) & NFZ 33°N (Desert Strike); Libano Operazione Furore/Qana; Palestina elezioni ANP & Hebron ancora ISR; Cecenia Chasavjurt (31 ago · tutta ICH); Croazia UNTAES (Ris. 1037 · 15 gen); Bosnia Sarajevo riunificata & SFOR (20 dic); Prima Guerra del Congo AFDL (Goma/Bukavu/Bunia · Kisangani/Kinshasa ancora ZAI_1971); Taiwan 1ª elezione diretta; Pailin (CAM) & Anlong Veng (CAM_DK); Sri Lanka Kilinochchi; Guatemala pace 29 dic; Lima crisi ambasciata; Paci Mindanao/Abidjan/Abuja II/Mali; Nuove bandiere ETH_1996, SYC_1996, COM_1996, SML_1996 (TVL_1995 ancora senza Union Jack); Anti-1997 guardrails (NO Hong Kong PRC, NO caduta Mobutu/RDC, NO Hebron ANP, NO Annan SG/Blair/Sharif, NO morte Deng Xiaoping, NO Shahada talebana, NO rami ulivo TKM, NO Astana)
 };
 
 /**
@@ -9093,7 +9094,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     common_name: 'Repubblica del Somaliland (1991–1996)',
     historical_name: 'Repubblica del Somaliland — Bandiera Bianca con Cerchio Verde e Shahada (18 Maggio 1991 – 14 Ottobre 1996)',
     valid_from: '1991-05-18',
-    valid_to: '1996-10-14',
+    valid_to: '1996-10-13',
     flag_status: 'de_facto',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Somaliland_until_1996.svg',
@@ -9658,6 +9659,96 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: 'Dopo una brevissima Blue Ensign provvisoria a 8 stelle (1° ott – 21 dic 1995), il Tuvalu National Flag Act del 22 dicembre 1995 (piena entrata in uso 1° gen 1996) sostituisce la Union Jack con 5 fasce orizzontali rosso-bianco-azzurro-bianco-rosso, triangolo bianco con stemma nazionale e 8 stelle bianche (ripristino del disegno 1978 l’11 apr 1997).',
     fotw_url: 'https://www.crwflags.com/fotw/flags/tv-1995.html',
+  },
+  {
+    entity_id: 'ETH_1996',
+    match_codes: ['ETH_1996', 'ETH'],
+    common_name: 'Repubblica Federale Democratica d’Etiopia (1996–2009)',
+    historical_name: 'FDRE — Tricolore con Disco Azzurro Chiaro e Pentagramma Dorato 1:2 (6 Febbraio 1996 – 2009)',
+    valid_from: '1996-02-06',
+    valid_to: '2009-08-27',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Ethiopia_(1996–2009).svg',
+    wikidata_item_id: 'Q160638',
+    license: 'Public Domain',
+    historical_rationale: 'Proclamazione n. 16/1996 del 6 febbraio 1996: inserisce sul tricolore verde-giallo-rosso un disco azzurro chiaro con il pentagramma dorato intrecciato a cinque raggi (disco ampliato e scurito nel 2009).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/et.html',
+  },
+  {
+    entity_id: 'SYC_1996',
+    match_codes: ['SYC_1996', 'SYC', 'SEY', 'SC', 'SEYCHELLES'],
+    common_name: 'Repubblica delle Seychelles (1996+)',
+    historical_name: 'Republic of Seychelles — Cinque Raggi Obliqui Blu-Giallo-Rosso-Bianco-Verde 1:2 (18 Giugno 1996+)',
+    valid_from: '1996-06-18',
+    valid_to: '2099-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Seychelles.svg',
+    wikidata_item_id: 'Q102977',
+    license: 'Public Domain',
+    historical_rationale: 'Adottata il 18 giugno 1996 in sostituzione della bandiera ondulata del 1977: cinque raggi divergenti dall’angolo inferiore all’asta (blu, giallo, rosso, bianco e verde).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/sc.html',
+  },
+  {
+    entity_id: 'COM_1996',
+    match_codes: ['COM_1996', 'COM'],
+    common_name: 'Repubblica Federale Islamica delle Comore (1996–2001)',
+    historical_name: 'Comore — Verde con Mezzaluna a Destra, 4 Stelle Verticali e Calligrafie Arabe (Ottobre 1996 – 2001)',
+    valid_from: '1996-10-06',
+    valid_to: '2001-12-22',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Comoros_(1996–2001).svg',
+    wikidata_item_id: 'Q102974',
+    license: 'Public Domain',
+    historical_rationale: 'Referendum costituzionale e revisione dell’ottobre 1996: mantiene il campo verde con la mezzaluna rivolta a destra e quattro stelle verticali, aggiungendo le calligrafie bianche diagonali Allah e Muhammad (pre-bandiera a 4 strisce del dic 2001).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/km-1996.html',
+  },
+  {
+    entity_id: 'SML_1996',
+    match_codes: ['SML_1996', 'SML'],
+    common_name: 'Repubblica del Somaliland (1996+)',
+    historical_name: 'Repubblica del Somaliland — Tricolore Verde-Bianco-Rosso con Shahada e Stella Nera 1:2 (14 Ottobre 1996+)',
+    valid_from: '1996-10-14',
+    valid_to: '2099-12-31',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Somaliland.svg',
+    wikidata_item_id: 'Q185271',
+    license: 'Public Domain',
+    historical_rationale: 'Adottata il 14 ottobre 1996 in sostituzione del vessillo bianco con cerchio verde del 1991: bande orizzontali verde (#006D29) con Shahada bianca, bianca con stella nera a 5 punte e rossa (#D21034).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/so-somal.html',
+  },
+  {
+    entity_id: 'UNTAES_1996',
+    match_codes: ['UNTAES_1996', 'UNTAES'],
+    common_name: 'UNTAES (Amministrazione Transitoria ONU · Slavonia Orientale)',
+    historical_name: 'United Nations Transitional Administration for Eastern Slavonia, Baranja and Western Sirmium (Ris. 1037 · 15 Gen 1996 – 15 Gen 1998)',
+    valid_from: '1996-01-15',
+    valid_to: '1998-01-15',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_United_Nations.svg',
+    wikidata_item_id: 'Q1065',
+    license: 'Public Domain',
+    historical_rationale: 'Istituita dalla Risoluzione 1037 del Consiglio di Sicurezza ONU il 15 gennaio 1996 in attuazione dell’Accordo di Erdut (trasferimento di sovranità alla Croazia completato il 15 gennaio 1998).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/uno.html',
+  },
+  {
+    entity_id: 'AFDL_1996',
+    match_codes: ['AFDL_1996', 'AFDL'],
+    common_name: 'AFDL (Zaire Orientale · Prima Guerra del Congo)',
+    historical_name: 'Alliance des Forces Démocratiques pour la Libération du Congo-Zaïre (Ott 1996 – 16 Mag 1997 · Bandiera ZAI_1971)',
+    valid_from: '1996-10-18',
+    valid_to: '1997-05-16',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Zaire.svg',
+    wikidata_item_id: 'Q168857',
+    license: 'Public Domain',
+    historical_rationale: 'Durante la Prima Guerra del Congo (ott 1996 – mag 1997) l’AFDL non adotta ancora la bandiera della RDC (ripristinata solo il 17 maggio 1997 alla caduta di Mobutu); mantiene la bandiera statale zairese come riferimento transitorio anti-anacronismo.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cd-1971.html',
   },
   {
     entity_id: 'SOS_1992',
@@ -11999,6 +12090,38 @@ export function validateFlagAgainstAnachronism(
   }
   if (metadata.entity_id === 'TVL_1995' && targetDate < '1995-10-01') {
     return { isValid: false, reason: 'TVL_1995 transitional flag did not apply prior to October 1995 (TVL_1978 applies prior)' };
+  }
+
+  // Guardrail 67: Transizioni & Continuità 1996 (ETH_1996, SYC_1996, COM_1996, SML_1996, UNTAES_1996, AFDL_1996; blocchi sulle versioni pre-1996)
+  if (metadata.entity_id === 'ETH_1996' && targetDate < '1996-02-06') {
+    return { isValid: false, reason: 'ETH_1996 blue-disc pentagram flag took effect on Feb 6, 1996 (ETH_1991 applies prior)' };
+  }
+  if (metadata.entity_id === 'ETH_1991' && targetDate >= '1996-02-06') {
+    return { isValid: false, reason: 'ETH_1991 plain tricolor was replaced on Feb 6, 1996 by ETH_1996' };
+  }
+  if (metadata.entity_id === 'SYC_1996' && targetDate < '1996-06-18') {
+    return { isValid: false, reason: 'SYC_1996 five-ray flag took effect on Jun 18, 1996 (SYC_1977 applies prior)' };
+  }
+  if (metadata.entity_id === 'SYC_1977' && targetDate >= '1996-06-18') {
+    return { isValid: false, reason: 'SYC_1977 wavy flag was replaced on Jun 18, 1996 by SYC_1996' };
+  }
+  if (metadata.entity_id === 'COM_1996' && targetDate < '1996-10-06') {
+    return { isValid: false, reason: 'COM_1996 calligraphy flag took effect in October 1996 (COM_1992 applies prior)' };
+  }
+  if (metadata.entity_id === 'COM_1992' && targetDate >= '1996-10-06') {
+    return { isValid: false, reason: 'COM_1992 flag was replaced in October 1996 by COM_1996' };
+  }
+  if (metadata.entity_id === 'SML_1996' && targetDate < '1996-10-14') {
+    return { isValid: false, reason: 'SML_1996 tricolor flag took effect on Oct 14, 1996 (SML_1991 applies prior)' };
+  }
+  if (metadata.entity_id === 'SML_1991' && targetDate >= '1996-10-14') {
+    return { isValid: false, reason: 'SML_1991 white flag was replaced on Oct 14, 1996 by SML_1996' };
+  }
+  if (metadata.entity_id === 'UNTAES_1996' && (targetDate < '1996-01-15' || targetDate > '1998-01-15')) {
+    return { isValid: false, reason: 'UNTAES transitional administration operated from Jan 15, 1996 to Jan 15, 1998' };
+  }
+  if (metadata.entity_id === 'AFDL_1996' && (targetDate < '1996-10-18' || targetDate >= '1997-05-17')) {
+    return { isValid: false, reason: 'AFDL First Congo War phase ran Oct 1996 to May 16, 1997 (pre-DRC restoration)' };
   }
   if (metadata.entity_id === 'RUS_1993' && targetDate < '1993-12-11') {
     return { isValid: false, reason: 'RUS_1993 2:3 dark-blue tricolor took effect with Decree 2126 on Dec 11, 1993 (RUS_1991 applies prior)' };
