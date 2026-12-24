@@ -687,12 +687,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 71,
-        toStep: 99,
+        toStep: 71,
         status: 'active',
         statusLabel: 'Attiva · 185 Stati (+PLW 15 Dic 1994 · SAF Pieno Rientro AG 23 Giu · UNASOG Aouzou · UNAMIR · Ris. 940 Haiti)',
         phaseTitle: '185 Membri ONU (1994) · Ingresso Palau (15 Dic), Fine Embargo SAF (25 Mag), Riconoscimento Kuwait da Iraq & Haiti',
         summary:
           'Il 15 dicembre 1994 entra Palau (PLW) come 185° Stato membro dopo la fine dell’ultimo mandato fiduciario ONU (TTPI, 1° ott). Dopo la fine dell’apartheid, il CdS revoca l’embargo sulle armi al Sudafrica (Ris. 919, 25 mag) e l’AG ripristina la piena partecipazione SAF (23 giu). Missione UNASOG supervisiona il ritiro libico da Aouzou (mag); la Ris. 940 autorizza la forza multinazionale ad Haiti; il 10 nov l’Iraq riconosce formalmente il Kuwait e i confini ONU.',
+      },
+      {
+        fromStep: 72,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 185 Stati Stabili (Nessun Nuovo Stato 1995 · Fine UNOSOM II · UNAVEM III · UNPROFOR→IFOR 20 Dic)',
+        phaseTitle: '185 Membri ONU Stabili (1995) · Ritiro UNOSOM II (3 Mar), UNAVEM III, Passaggio UNPROFOR→IFOR (20 Dic) & Pre-UNTAES',
+        summary:
+          'Nel 1995 nessun nuovo Stato sovrano raggiunge l’indipendenza (185 membri ONU stabili). Il 3 marzo si conclude UNOSOM II in Somalia (United Shield); in Angola si avvia UNAVEM III (8 feb); in Bosnia il 20 dicembre la forza NATO IFOR subentra operativamente a UNPROFOR dopo Dayton. L’Accordo di Erdut (12 nov) prevede la futura amministrazione transitoria ONU in Slavonia Orientale (UNTAES istituita solo il 15 gen 1996).',
       },
     ],
     milestones: [
@@ -1209,12 +1218,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 71,
-        toStep: 99,
+        toStep: 71,
         status: 'active',
         statusLabel: 'Attiva · UE Ancora a 12 Stati Membri (SEE 1° Gen · Referendum AUT/FIN/SWE Sì, NOR No · Pre-1995)',
         phaseTitle: 'UE a 12 Membri (1994) · Spazio Economico Europeo (SEE, 1° Gen) & Vigilia Quarto Allargamento (1° Gen 1995)',
         summary:
           'Dal 1° gennaio 1994 è operativo lo Spazio Economico Europeo (SEE) tra l’UE a 12 e i Paesi EFTA (esclusa la Svizzera). Al Vertice di Corfù (24 giu) Austria, Finlandia, Svezia e Norvegia firmano l’adesione, ratificata dai referendum di AUT, FIN e SWE ma respinta dalla Norvegia (28 nov): al 31 dicembre 1994 l’UE conta ancora rigorosamente 12 Stati membri (ingresso di AUT/FIN/SWE solo il 1° gen 1995). Schengen non ancora in vigore (26 mar 1995).',
+      },
+      {
+        fromStep: 72,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · Unione Europea (UE-15) · Quarto Allargamento (+AUS, +FIN, +SWE 1° Gen) · Schengen (7 Stati, 26 Mar) & Barcellona (Nov 1995)',
+        phaseTitle: 'UE-15 (1995) · Ingresso Austria, Finlandia & Svezia · Spazio Schengen Operativo (7 Stati) & Processo di Barcellona',
+        summary:
+          'Il 1° gennaio 1995 Austria (AUS), Finlandia (FIN) e Svezia (SWE) aderiscono ufficialmente portando l’Unione Europea a 15 Stati membri. Il 26 marzo entra in funzione operativamente lo Spazio Schengen tra i primi 7 Stati (BEL, FRA, BRD, LUX, HOL, POR, SPA; Italia, Grecia e Austria non applicano ancora i controlli soppressi). Il 27–28 novembre la Conferenza di Barcellona avvia il partenariato euro-mediterraneo.',
       },
     ],
     milestones: [
@@ -1241,6 +1259,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 66, dateLabel: 'Apr, Giu & 8–9 Dic 1989', title: 'Rapporto Delors, Madrid & Vertice di Strasburgo (12 Membri)', detail: 'Confermata la strada verso l’UEM (Fase 1 dal lug 1990) e varati gli aiuti PHARE a Polonia e Ungheria dopo il crollo della Cortina di Ferro.' },
       { step: 67, dateLabel: '19 Giu, 1° Lug & 3 Ott 1990', title: 'Convenzione di Schengen, UEM Fase 1 & Germania Unita nella CEE (12 Membri)', detail: 'Firmata Schengen (Italia 27 nov); libera circolazione capitali nell’UEM Fase 1; integrazione territoriale dell’ex RDT nella BRD dentro la CEE.' },
       { step: 71, dateLabel: '1° Gen, 24 Giu & 28 Nov 1994', title: 'SEE Operativo · Trattati Adesione Corfù · NO Norvegia (UE Ancora a 12)', detail: 'Nasce lo Spazio Economico Europeo (1° gen); firmato a Corfù l’allargamento (24 giu). Austria, Finlandia e Svezia votano SÌ, la Norvegia vota NO (28 nov, 52,2%). Al 31 dic 1994 restano 12 Stati membri UE.' },
+      { step: 72, dateLabel: '1° Gen, 26 Mar & 27–28 Nov 1995', title: 'Quarto Allargamento UE-15 · Schengen (7 Stati) & Processo di Barcellona', detail: 'Entrano Austria, Finlandia e Svezia (15 membri); aboliti i controlli alle frontiere tra i primi 7 Paesi Schengen (26 mar: BEL, FRA, BRD, LUX, HOL, POR, SPA; ITA/GRE/AUS ancora fuori); lanciato il Processo di Barcellona con 12 partner mediterranei.' },
     ],
     members: [
       { code: 'FRA', role: 'Fondatore', joinStep: 25 },
@@ -1255,6 +1274,9 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'GRE', label: 'Grecia (1° Gen 1981)', role: 'Membro', joinStep: 58 },
       { code: 'SPA', label: 'Spagna (1° Gen 1986)', role: 'Membro', joinStep: 63 },
       { code: 'POR', label: 'Portogallo (1° Gen 1986)', role: 'Membro', joinStep: 63 },
+      { code: 'AUS', label: 'Austria (1° Gen 1995 · UE-15)', role: 'Membro', joinStep: 72 },
+      { code: 'FIN', label: 'Finlandia (1° Gen 1995 · UE-15)', role: 'Membro', joinStep: 72 },
+      { code: 'SWE', label: 'Svezia (1° Gen 1995 · UE-15)', role: 'Membro', joinStep: 72 },
     ],
   },
 
@@ -1833,12 +1855,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 71,
-        toStep: 99,
+        toStep: 71,
         status: 'active',
         statusLabel: 'Attiva · 16 Membri (Partnership for Peace Gen · Azione Aerea Banja Luka Feb 1994)',
         phaseTitle: 'NATO 1994 · Partnership for Peace (10 Gen) & Prima Azione Bellica nei Balcani (28 Feb)',
         summary:
           'Al Vertice di Bruxelles del 10 gennaio 1994 la NATO (16 membri invariati) lancia la Partnership for Peace (PfP), a cui aderiscono nel corso dell’anno anche ex Paesi del Patto di Varsavia e la Russia (22 giu). Il 28 febbraio i caccia USA NATO abbattono quattro aerei serbo-bosniaci sopra Banja Luka (prima azione di combattimento nella storia dell’Alleanza), seguita dai raid di Goražde (apr) e Udbina (nov).',
+      },
+      {
+        fromStep: 72,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 16 Membri · Op. Deliberate Force (Ago–Set) & Forza Multinazionale IFOR in Bosnia (20 Dic 1995)',
+        phaseTitle: 'NATO 1995 · Operazione Deliberate Force & Subentro IFOR in Bosnia ed Erzegovina (20 Dic)',
+        summary:
+          'Dopo il secondo massacro di Markale (28 ago), la NATO lancia la campagna aerea Deliberate Force (30 ago – 20 set) contro le postazioni VRS. In attuazione degli Accordi di Dayton, il 20 dicembre la forza multinazionale IFOR (~60.000 uomini) subentra operativamente a UNPROFOR in Bosnia ed Erzegovina.',
       },
     ],
     milestones: [
@@ -2144,12 +2175,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 19,
-        toStep: 99,
+        toStep: 71,
         status: 'active',
         statusLabel: 'Attivo (FMI · BIRS · GATT)',
         phaseTitle: 'Operatività FMI/BIRS, GATT, Crisi di Suez (1956) & Convertibilità Esterna Valute Europee (Dic 1958)',
         summary:
           'FMI, Banca Mondiale e GATT coordinano i cambi fissi e il commercio internazionale. Dopo il maxi-pacchetto di sostegno britannico durante Suez (dic 1956), dal 27 dicembre 1958 le principali valute dell’Europa occidentale (tra cui sterlina, marco tedesco e nuovo franco francese) ripristinano la convertibilità esterna prevista dallo statuto di Bretton Woods.',
+      },
+      {
+        fromStep: 72,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attivo · WTO / OMC Operativo (1° Gen 1995) · FMI & Banca Mondiale',
+        phaseTitle: 'WTO / OMC Operativo (1° Gen 1995) · Subentro al GATT & Governance Globale Post-Uruguay Round',
+        summary:
+          'Il 1° gennaio 1995 entra ufficialmente in vigore l’Accordo di Marrakech del 1994: l’Organizzazione Mondiale del Commercio (WTO / OMC) con sede a Ginevra subentra operativamente al GATT con meccanismo vincolante di risoluzione delle controversie commerciali.',
       },
     ],
     milestones: [
@@ -2159,6 +2199,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 29, dateLabel: '13–14 Ago 1952', title: 'Adesione di Giappone e Germania Ovest a FMI e BIRS', detail: 'Dopo il Trattato di San Francisco, Giappone e RFT entrano a pieno titolo nelle istituzioni di Bretton Woods.' },
       { step: 31, dateLabel: '31 Dic 1954', title: 'Uscita Cecoslovacchia da FMI e BIRS', detail: 'A decorrere dal 31 dicembre 1954 la Cecoslovacchia cessa di essere membro delle istituzioni di Bretton Woods.' },
       { step: 71, dateLabel: '15 Apr 1994', title: 'Firma Accordo di Marrakech (Pre-OMC · Operativo 1° Gen 1995)', detail: 'Si chiude l’Uruguay Round del GATT con la firma dell’Accordo di Marrakech istitutivo dell’Organizzazione Mondiale del Commercio (OMC/WTO); fino al 31 dic 1994 resta vigente il solo GATT (OMC operativa dal 1° gen 1995).' },
+      { step: 72, dateLabel: '1° Gen 1995', title: 'Entrata in Vigore Operativa del WTO / OMC', detail: 'L’Organizzazione Mondiale del Commercio (WTO / OMC) sostituisce operativamente il GATT come istituzione permanente del commercio globale.' },
     ],
     members: [
       { code: 'USA', role: 'Fondatore', joinStep: 14 },
@@ -2992,12 +3033,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 71,
-        toStep: 99,
+        toStep: 71,
         status: 'active',
         statusLabel: 'Attiva · 48 Membri (Rientro del Sudafrica Post-Apartheid · 1° Giu 1994)',
         phaseTitle: 'Rientro del Sudafrica nel Commonwealth (1° Giu 1994 · 48 Membri)',
         summary:
           'Dopo l’abolizione dell’apartheid (27 apr) e l’insediamento del Presidente Nelson Mandela (10 mag), il 1° giugno 1994 la Repubblica del Sudafrica (SAF) rientra a pieno titolo nel Commonwealth dopo 33 anni di assenza (dal 31 maggio 1961), portando il totale dei membri modellati a 48.',
+      },
+      {
+        fromStep: 72,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 47 Membri Attivi (Sospensione della Nigeria `NGA` · 11 Nov 1995)',
+        phaseTitle: 'Sospensione della Nigeria dal Commonwealth (11 Nov 1995 · CHOGM Auckland · 47 Membri Attivi)',
+        summary:
+          'Dopo l’esecuzione di Ken Saro-Wiwa e altri otto attivisti ogoni (10 novembre 1995) da parte del regime del gen. Sani Abacha, l’11 novembre il vertice CHOGM di Auckland sospende immediatamente la Nigeria (NGA) dal Commonwealth (47 membri attivi modellati).',
       },
     ],
     milestones: [
@@ -3020,6 +3070,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 61, dateLabel: '1° Gen 1984', title: 'Adesione +Negara Brunei Darussalam (`BRN` · 48 Membri)', detail: 'Il Brunei raggiunge la piena sovranità e aderisce come 48° membro del Commonwealth.' },
       { step: 64, dateLabel: '15 Ott 1987', title: 'Uscita della Repubblica delle Figi (`FJI` · 47 Membri)', detail: 'Dopo i golpe di Rabuka e la proclamazione repubblicana (6–7 ott), le Figi decadono dal Commonwealth al CHOGM di Vancouver.' },
       { step: 71, dateLabel: '1° Giu 1994', title: 'Rientro del Sudafrica (`SAF` · 48 Membri)', detail: 'Dopo la fine dell’apartheid e l’elezione di Nelson Mandela, il Sudafrica rientra nel Commonwealth dopo 33 anni (uscita 31 mag 1961).' },
+      { step: 72, dateLabel: '11 Nov 1995', title: 'Sospensione della Nigeria (`NGA` · 47 Membri Attivi)', detail: 'All’indomani dell’esecuzione di Ken Saro-Wiwa e di otto attivisti ogoni (10 nov), il CHOGM di Auckland sospende la Nigeria dal Commonwealth.' },
     ],
     members: [
       { code: 'UK', role: 'Fondatore', joinStep: 0 },
@@ -3033,7 +3084,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'CEY', label: 'Sri Lanka (ex Ceylon)', role: 'Membro', joinStep: 21 },
       { code: 'GHA', label: 'Ghana', role: 'Membro', joinStep: 34 },
       { code: 'MAL', label: 'Federazione della Malesia', role: 'Membro', joinStep: 34 },
-      { code: 'NGA', label: 'Federazione della Nigeria', role: 'Membro', joinStep: 37 },
+      { code: 'NGA', label: 'Federazione della Nigeria', role: 'Membro', joinStep: 37, leaveStep: 72, exitType: 'Sospeso / Occupato', exitReason: 'Sospensione dal Commonwealth (11 novembre 1995) dopo l’esecuzione di Ken Saro-Wiwa e degli attivisti ogoni' },
       { code: 'CYP', label: 'Repubblica di Cipro', role: 'Membro', joinStep: 38 },
       { code: 'SLE', label: 'Sierra Leone', role: 'Membro', joinStep: 38 },
       { code: 'TGN', label: 'Tanganica', role: 'Membro', joinStep: 38, leaveStep: 41 },
@@ -4221,12 +4272,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 71,
-        toStep: 99,
+        toStep: 71,
         status: 'active',
         statusLabel: 'Attiva · 12 Membri (Peacekeeping Inguri Mag · Protocollo Biškek Mag · Memorandum Budapest Dic 1994)',
         phaseTitle: 'CSI 1994 · Peacekeeping in Abkhazia, Cessate il Fuoco nel Karabakh & Garanzie Nucleari di Budapest',
         summary:
           'Nel 1994 la CSI mantiene 12 membri (Estonia, Lettonia e Lituania fuori). Il 12 maggio il Protocollo di Biškek congela la guerra del Nagorno-Karabakh; il 14 maggio l’Accordo di Mosca avvia la missione di peacekeeping CSI sul fiume Inguri (Abkhazia); il 5 dicembre a Budapest Ucraina, Bielorussia e Kazakistan ricevono garanzie di sicurezza in cambio della rinuncia alle testate nucleari sovietiche (entrata in vigore START I).',
+      },
+      {
+        fromStep: 72,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 12 Membri Stabili (Referendum Bielorussia Mag · Costituzioni KAZ & AZE 1995)',
+        phaseTitle: 'CSI 1995 · Integrazione Economica Bielorussia–Russia, Costituzioni KAZ & AZE',
+        summary:
+          'Nel 1995 la CSI resta a 12 membri (Estonia, Lettonia e Lituania fuori). Il referendum bielorusso del 14 maggio approva la parità russo-bielorussa, una più stretta integrazione con Mosca e la nuova bandiera BLR_1995 (7 giu). Kazakistan (30 ago) e Azerbaigian (12/27 nov) adottano nuove costituzioni presidenziali; proseguono le missioni CSI sull’Inguri e nel Karabakh congelato.',
       },
     ],
     milestones: [

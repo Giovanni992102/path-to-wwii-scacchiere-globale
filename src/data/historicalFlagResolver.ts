@@ -109,6 +109,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   69: '1992-12-31', // DIC 1992: Fine RSFJ (BIH 3 mar/6 apr, SRPSKA 9 gen/12 ago, HERCEG_BOSNA, RFJ Serbia-Montenegro 27 apr); ONU 179 (+13: ARM, AZE, KAZ, KGZ, MDA, TJK, TKM, UZB, SMR, SVN_REP, HRV_REP, BIH, GEO · DFJ estinta / RFJ esclusa Ris. 777 · MKD non ancora ONU); Maastricht firmato 7 feb (UE non ancora in vigore); Cecoslovacchia unita ultimo giorno; Protocollo Lisbona START I (23 mag); Caucaso (NKR+Lachin, Abcasia fronte Gumista con Sukhumi GEO, Ossezia Sud tregua Soči, Inguscezia 4 giu); Tagikistan guerra civile; Transnistria/Bender tregua 21 lug; Algeria golpe/guerra civile; Iraq NFZ 32°N Southern Watch (27 ago) & KRG (19 mag); Somalia UNITAF (9 dic); Angola ripresa guerra (Huambo ancora AGO); Mozambico Pace Roma (4 ott); Afghanistan Rabbani/Kabul/Dostum; Cambogia UNTAC; Subic Bay evacuata; Chapultepec El Salvador; 17 nuove bandiere 1992; Anti-1993 guardrails (NO split ČSFR, NO Clinton insediato, NO Eritrea indip., NO EU in vigore, NO Maslenica/Huambo/Kelbajar/Sukhumi/Oslo/Taliban/RUS 2:3)
   70: '1993-12-31', // DIC 1993: Divorzio di Velluto (1° gen: CZE_1993 & SVK_1993 · ONU 19 gen); Eritrea indip. 24 mag (ERI_1993 2:3 · ONU 28 mag · ETH landlocked); ONU 184 (+6: CZE, SVK_REP, MKD FYROM 8 apr, ERI, MCO 28 mag, AND 28 lug); Mercato Unico 1° gen & UE a 12 Maastricht 1° nov; Oslo I 13 set (ISR controllo diretto Gaza/Cisgiordania, no ANP); Cambogia monarchia 24 set (CAM_1993, fine UNTAC); Russia crisi ott & Costituzione 12/25 dic (RUS_1993 2:3 11 dic); CSI 12 (+AZE set, +GEO dic); Bosnia 4-way (SRPSKA, HRHB, BIH, APZB_1993 27 set, Vareš BIH 3 nov, Cerska SRPSKA mar, Stari Most 9 nov); Croazia Maslenica/Medak; NKR +6 distretti AZE (~13.4% AZE); Abcasia Sukhumi 27 set (ABK fino Inguri); Angola Huambo UNITA 6 mar; Somalia UNOSOM II 4 mag & Mogadiscio 3-4 ott; Ruanda Arusha/UNAMIR; Burundi guerra civile 21 ott; Nigeria Abacha 17 nov; USA Clinton; Anti-1994 guardrails (NO NAFTA attivo, NO Chiapas EZLN, NO Walvis Bay NAM, NO Aouzou TCD, NO Mandela/nuova bandiera SAF, NO genocidio Ruanda, NO ANP/Gaza-Gerico, NO guerra Yemen, NO Horadiz AZE, NO Talebani, NO Palau, NO morte Kim Il-sung, NO guerra Cecena)
   71: '1994-12-31', // DIC 1994: Palau indip. 1° ott (PLW_1994 5:8 · Koror · ONU 15 dic 185°); Sudafrica fine apartheid 27 apr (SAF_1994 2:3 · Mandela 10 mag · 9 province · rientro Commonwealth 1° giu & AG ONU 23 giu); Walvis Bay -> NAM (1° mar); Aouzou -> TCD (30 mag UNASOG); NAFTA & SEE (1° gen · UE ancora 12, NO AUT/FIN/SWE); Marrakech/WTO firmato 15 apr (non attivo fino 1995); Eurotunnel 6 mag; Budapest/START I 5 dic; Pace Israele-Giordania 26 ott; Iraq riconosce Kuwait 10 nov; Ruanda genocidio & RPF (4–18 lug · profughi Kivu ZAI); Prima Guerra Cecena (11 dic, assalto Grozny 31 dic); Bosnia Washington (18 mar · FBiH), Kupres (3 nov), Pauk APZB (dic), tregua Carter (31 dic); Croazia Zagabria (29 mar · RSK ~26%); Nagorno-Karabakh Horadiz AZE (5 gen) & Protocollo Biškek (12 mag); Abkhazia Inguri (14 mag); Gagauzia autonomia MDA (23 dic); Gaza–Gerico ANP PSE (4 mag · resto Cisgiordania ISR pre-Oslo II); Yemen guerra civile/unità (7 lug); Afghanistan Kabul & Talebani Kandahar/Zabul (AFG_TALIBAN_1994 bianca, Helmand/Herat/Kabul AFG); Angola Huambo MPLA (9 nov) & Lusaka (20 nov); Somalia ritiro USA 31 mar; Chiapas EZLN (1° gen); Haiti Uphold Democracy / Aristide (15 ott); Kim Il-sung †8 lug -> Kim Jong-il; Kučma UKR & Lukašėnka BLR; Jammeh GMB; Muluzi MWI; Zéroual DZA; Berlusconi dimissionario ITA; Itamar Franco ancora Pres. BRA; Anti-1995 guardrails (NO UE 15, NO WTO attivo, NO Schengen attivo, NO Cardoso/Dini, NO Cenepa, NO Bljesak/Oluja/Srebrenica/Dayton, NO Oslo II/morte Rabin, NO Herat/Kabul talebani, NO presa Grozny, NO FDRE Etiopia, NO nuove bandiere BLR/MKD/ERI 1995)
+  72: '1995-12-31', // DIC 1995: UE-15 (+AUS/FIN/SWE 1° gen); WTO/OMC attivo (1° gen); Schengen operativo (7 Stati, 26 mar); Barcellona (nov); Nessun nuovo Stato ONU (185 stabili); Nigeria sospesa Commonwealth (11 nov); Etiopia federale 21 ago (ETH_1991 ancora senza disco blu); Kazakistan Costituzione 30 ago & Akmola designata (Almaty ancora capitale); Bielorussia BLR_1995 (7 giu); Macedonia Accordo Interinale 13 set & MKD_1995 (5 ott); Eritrea ERI_1995 1:2 (5 dic); Tuvalu TVL_1995 (Tuvalu National Flag Act 22 dic, 8 stelle senza Union Jack); Croazia Bljesak (mag), Oluja (ago), Erdut (12 nov, pre-UNTAES 1996); Bosnia Srebrenica/Žepa (lug), APZB eliminata (7 ago), Deliberate Force, Dayton (21 nov/14 dic, 51% FBiH / 49% RS, IFOR 20 dic, Brčko sospeso); Cecenia presa Groznyj (gen–mar) vs rilievi sud ICH (Budënnovsk giu); Oslo II 28 set (6 città Area A, Hebron ancora ISR, Rabin †4 nov -> Peres); Afghanistan Talebani Herat (5 set) & assedio Kabul (Kabul ancora Rabbani/Massoud); Sri Lanka Jaffna Riviresa (dic); Somalia fine UNOSOM II (3 mar); Sierra Leone Executive Outcomes; Liberia Abuja I; Angola UNAVEM III; Cenepa Ecuador–Perù (MOMEP); Québec NO 50,58%; Cardoso BRA, Dini ITA, Chirac FRA, Hamad QAT, Kwaśniewski POL, Zéroual DZA; Anti-1996 guardrails (NO UNTAES, NO Brčko Distretto, NO bandiera ETH 1996/BIH 1998, NO Hebron ANP/Netanyahu, NO Kabul talebana, NO morte Dudaev/Chasavjurt, NO 1ª Guerra Congo/RDC, NO Hong Kong RPC, NO Astana)
 };
 
 /**
@@ -8985,9 +8986,9 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     entity_id: 'BLR_1991',
     match_codes: ['BLR_1991', 'BLR'],
     common_name: 'Repubblica di Bielorussia (1991–1995)',
-    historical_name: 'Repubblica di Bielorussia — Bandiera Bianco-Rosso-Bianco (19 Settembre 1991 – 7 Giugno 1995)',
+    historical_name: 'Repubblica di Bielorussia — Bandiera Bianco-Rosso-Bianco (19 Settembre 1991 – 6 Giugno 1995)',
     valid_from: '1991-09-19',
-    valid_to: '1995-06-07',
+    valid_to: '1995-06-06',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Belarus_(1918,_1991–1995).svg',
@@ -9271,9 +9272,9 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     entity_id: 'MKD_1992',
     match_codes: ['MKD_1992', 'MKD'],
     common_name: 'Repubblica di Macedonia (1992–1995)',
-    historical_name: 'Repubblica di Macedonia — Sole di Verghina a 16 Raggi su Campo Rosso (11 Agosto 1992 – 1995)',
+    historical_name: 'Repubblica di Macedonia — Sole di Verghina a 16 Raggi su Campo Rosso (11 Agosto 1992 – 4 Ottobre 1995)',
     valid_from: '1992-08-11',
-    valid_to: '1995-10-05',
+    valid_to: '1995-10-04',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Macedonia_(1992–1995).svg',
@@ -9597,6 +9598,66 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: 'Bandiera bianca semplice utilizzata dal movimento dei Talebani dalla conquista di Kandahar (novembre 1994) fino all’aggiunta della Shahada nera il 27 ottobre 1997.',
     fotw_url: 'https://www.crwflags.com/fotw/flags/af_talib.html',
+  },
+  {
+    entity_id: 'BLR_1995',
+    match_codes: ['BLR_1995', 'BLR'],
+    common_name: 'Repubblica di Bielorussia (1995–2012)',
+    historical_name: 'Repubblica di Bielorussia — Rosso-Verde con Ornamento Rosso su Bianco 1:2 (7 Giugno 1995 – 2012)',
+    valid_from: '1995-06-07',
+    valid_to: '2012-05-10',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Belarus_(1995–2012).svg',
+    wikidata_item_id: 'Q160643',
+    license: 'Public Domain',
+    historical_rationale: 'Adottata a seguito del referendum promosso dal Presidente Aljaksandr Lukašėnka il 14 maggio 1995 (in vigore dal 7 giugno 1995): bande orizzontali rosso (2/3) e verde (1/3) con ornamento tradizionale rosso su fondo bianco all’asta (prima della revisione grafica del 2012).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/by.html',
+  },
+  {
+    entity_id: 'MKD_1995',
+    match_codes: ['MKD_1995', 'MKD'],
+    common_name: 'Repubblica di Macedonia / FYROM (1995+)',
+    historical_name: 'Repubblica di Macedonia — Sole Dorato a 8 Raggi su Campo Rosso 1:2 (5 Ottobre 1995+)',
+    valid_from: '1995-10-05',
+    valid_to: '2099-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_North_Macedonia.svg',
+    wikidata_item_id: 'Q165490',
+    license: 'Public Domain',
+    historical_rationale: 'Adottata il 5 ottobre 1995 in attuazione dell’Accordo Interinale Grecia–Macedonia di New York (13 settembre 1995), rimuovendo la Stella di Vergina a 16 raggi.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/mk.html',
+  },
+  {
+    entity_id: 'ERI_1995',
+    match_codes: ['ERI_1995', 'ERI'],
+    common_name: 'Stato di Eritrea (5 Dicembre 1995+)',
+    historical_name: 'Stato di Eritrea — Versione Definitiva 1:2 con Triangolo Rosso Allungato (5 Dicembre 1995+)',
+    valid_from: '1995-12-05',
+    valid_to: '2099-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Eritrea.svg',
+    wikidata_item_id: 'Q172606',
+    license: 'Public Domain',
+    historical_rationale: 'Aggiornamento proporzionale del 5 dicembre 1995: mantiene i colori e la ghirlanda d’ulivo a 30 foglie ma modifica le proporzioni da 2:3 a 1:2 allungando il triangolo rosso fino al bordo opposto.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/er.html',
+  },
+  {
+    entity_id: 'TVL_1995',
+    match_codes: ['TVL_1995', 'TVL', 'TV', 'TUVALU'],
+    common_name: 'Tuvalu — Transitoria (1995–1997)',
+    historical_name: 'Tuvalu — Bandiera Senza Union Jack con Stemma e 8 Stelle (Tuvalu National Flag Act 22 Dic 1995 – 10 Apr 1997)',
+    valid_from: '1995-10-01',
+    valid_to: '1997-04-10',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Tuvalu_(1995–1997).svg',
+    wikidata_item_id: 'Q103000',
+    license: 'Public Domain',
+    historical_rationale: 'Dopo una brevissima Blue Ensign provvisoria a 8 stelle (1° ott – 21 dic 1995), il Tuvalu National Flag Act del 22 dicembre 1995 (piena entrata in uso 1° gen 1996) sostituisce la Union Jack con 5 fasce orizzontali rosso-bianco-azzurro-bianco-rosso, triangolo bianco con stemma nazionale e 8 stelle bianche (ripristino del disegno 1978 l’11 apr 1997).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/tv-1995.html',
   },
   {
     entity_id: 'SOS_1992',
@@ -11915,6 +11976,29 @@ export function validateFlagAgainstAnachronism(
   }
   if (metadata.entity_id === 'AFG_TALIBAN_1994' && targetDate >= '1997-10-27') {
     return { isValid: false, reason: 'Plain white Taliban flag gained the Shahada on October 27, 1997' };
+  }
+
+  // Guardrail 66: Transizioni & Continuità 1995 (BLR_1995, MKD_1995, ERI_1995, TVL_1995; blocchi anti-anacronismo sulle versioni pre-1995)
+  if (metadata.entity_id === 'BLR_1995' && targetDate < '1995-06-07') {
+    return { isValid: false, reason: 'BLR_1995 red-green flag took effect on June 7, 1995 (BLR_1991 applies prior)' };
+  }
+  if (metadata.entity_id === 'BLR_1991' && targetDate >= '1995-06-07') {
+    return { isValid: false, reason: 'BLR_1991 white-red-white flag was replaced on June 7, 1995 by BLR_1995' };
+  }
+  if (metadata.entity_id === 'MKD_1995' && targetDate < '1995-10-05') {
+    return { isValid: false, reason: 'MKD_1995 8-ray sun flag took effect on October 5, 1995 (MKD_1992 Vergina Sun applies prior)' };
+  }
+  if (metadata.entity_id === 'MKD_1992' && targetDate >= '1995-10-05') {
+    return { isValid: false, reason: 'MKD_1992 Vergina Sun flag was replaced on October 5, 1995 by MKD_1995' };
+  }
+  if (metadata.entity_id === 'ERI_1995' && targetDate < '1995-12-05') {
+    return { isValid: false, reason: 'ERI_1995 1:2 flag took effect on December 5, 1995 (ERI_1993 2:3 applies prior)' };
+  }
+  if (metadata.entity_id === 'ERI_1993' && targetDate >= '1995-12-05') {
+    return { isValid: false, reason: 'ERI_1993 2:3 flag was replaced on December 5, 1995 by ERI_1995 1:2' };
+  }
+  if (metadata.entity_id === 'TVL_1995' && targetDate < '1995-10-01') {
+    return { isValid: false, reason: 'TVL_1995 transitional flag did not apply prior to October 1995 (TVL_1978 applies prior)' };
   }
   if (metadata.entity_id === 'RUS_1993' && targetDate < '1993-12-11') {
     return { isValid: false, reason: 'RUS_1993 2:3 dark-blue tricolor took effect with Decree 2126 on Dec 11, 1993 (RUS_1991 applies prior)' };

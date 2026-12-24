@@ -7430,11 +7430,11 @@ export default function App() {
 
 
 
-          // 5. Audit Geografico Database Unificato (239-246 feature del layer prov incluse Sacca di Stalingrado Kessel, Begoml'/Byahoml' BSSR, 3 split Caucaso 1992, cintura NKR 1993 & Horadiz 1994)
+          // 5. Audit Geografico Database Unificato (239-247 feature del layer prov incluse Sacca di Stalingrado Kessel, Begoml'/Byahoml' BSSR, 3 split Caucaso 1992, cintura NKR 1993, Horadiz 1994 & Cecenia Sud 1995)
 
           const sovProvs = loadedProvs.filter((f: any) => String(f.id || '').startsWith('SOV_'));
 
-          if (sovProvs.length < 239 || sovProvs.length > 246) return false;
+          if (sovProvs.length < 239 || sovProvs.length > 247) return false;
 
 
 
@@ -7462,9 +7462,9 @@ export default function App() {
 
 
 
-          if (s0Count < 237 || s0Count > 244) return false;
+          if (s0Count < 237 || s0Count > 245) return false;
 
-          if (s8Count < 238 || s8Count > 245) return false;
+          if (s8Count < 238 || s8Count > 246) return false;
 
 
 
@@ -30739,6 +30739,170 @@ export default function App() {
           ]) {
             const fl = HISTORICAL_FORTIFICATION_LINES.find((x: any) => x.id === resolvedId);
             if (fl?.activeSteps?.includes(71)) return fail(`stale_fort71_${resolvedId}`);
+          }
+
+          return true;
+        },
+      },
+      {
+        name: 'Scenario 31 Dicembre 1995 — Step 72: UE-15, WTO, Schengen, Bljesak/Oluja/Erdut, Bosnia Dayton (51/49 & IFOR), Cecenia (Groznyj vs Rilievi ICH), Oslo II, Talebani Herat, Jaffna, Etiopia Federale, Cenepa, Bandiere 1995 & Guardrail Anti-1996',
+        run: () => {
+          const fail = (tag: string) => {
+            console.error('[TEST248 FAIL]', tag);
+            return false;
+          };
+          if (STEPS[72]?.d !== 'DIC 1995') return fail('step72_label');
+          if (STEP_YEARS[72] !== 1995.98) return fail('step_years_72');
+
+          // 1. International Organizations (ONU 185, UE 15, WTO, Commonwealth 47 NGA sospesa, NATO 16 IFOR, CSI 12)
+          const onu72 = getOrgStateAtStep(INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'onu')!, 72);
+          if (!/185/.test(onu72.statusLabel || '')) return fail('onu_not_185');
+          const ceca72 = getOrgStateAtStep(INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'ceca')!, 72);
+          if (!/UE-15|15/.test(ceca72.statusLabel || '') || ceca72.activeMembers.length !== 15) return fail('ue_not_15');
+          for (const mc of ['AUS', 'FIN', 'SWE']) {
+            if (!ceca72.activeMembers.some((m) => m.code === mc)) return fail(`ue_missing_${mc}`);
+          }
+          const bw72 = getOrgStateAtStep(INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'bretton_woods')!, 72);
+          if (!/WTO/i.test(bw72.statusLabel || '')) return fail('wto_not_active');
+          const cw72 = getOrgStateAtStep(INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'commonwealth')!, 72);
+          if (!/47/.test(cw72.statusLabel || '') || cw72.activeMembers.some((m) => m.code === 'NGA')) {
+            return fail('cw_nga_not_suspended');
+          }
+          const nato72 = getOrgStateAtStep(INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'nato')!, 72);
+          if (!/16/.test(nato72.statusLabel || '') || !/IFOR/i.test(nato72.statusLabel || '')) return fail('nato_not_ifor');
+          const csi72 = getOrgStateAtStep(INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'csi')!, 72);
+          if (!/12/.test(csi72.statusLabel || '')) return fail('csi_not_12');
+
+          const findFeat = (id: string, cntr = '') => {
+            const found = loadedProvs.find(
+              (f: any) => String(f.id || f.properties?.id || '').toUpperCase() === id.toUpperCase()
+            );
+            return found || { id, properties: { id, NUTS_ID: id, CNTR_CODE: cntr } };
+          };
+          const res72 = (id: string, cntr = '') => resolveHistoricalTruth(findFeat(id, cntr), 72);
+
+          // 2. Croatia (Bljesak, Oluja, Erdut — NO UNTAES!)
+          for (const id of ['HR024_RSK', 'HR034_RSK', 'HR_HIST_ZADAR_RSK', 'HR032_RSK', 'HR027_RSK', 'HR028_RSK']) {
+            if (res72(id, 'HR').o !== 'HRV_REP') return fail(`croatia_reconq_${id}`);
+          }
+          for (const id of ['HR025_RSK', 'HR026_RSK']) {
+            if (res72(id, 'HR').o !== 'RSK') return fail(`erdut_not_rsk_${id}`);
+          }
+
+          // 3. Bosnia Dayton (51% FBiH / 49% RS, APZB gone, Srebrenica/Žepa RS, Brčko suspended)
+          for (const id of ['YUG_HIST_BOSNIA', 'BA_HIST_HERCEG_BOSNA', 'BA_HIST_KUPRES', 'BA_HIST_APZB', 'BA_HIST_VARES', 'BA_HIST_DAYTON_WEST']) {
+            if (res72(id, 'BA').o !== 'BIH') return fail(`dayton_fbih_${id}`);
+          }
+          for (const id of ['BA_HIST_SRPSKA', 'BA_HIST_SREBRENICA_ZEPA', 'BA_HIST_CERSKA', 'BA_HIST_BRCKO']) {
+            if (res72(id, 'BA').o !== 'SRPSKA') return fail(`dayton_rs_${id}`);
+          }
+
+          // 4. Chechnya (plains RUS_FED vs southern mountains ICH), Afghanistan, Oslo II, Jaffna, Somalia
+          if (res72('SOV_ADM1_RUS_31_Chechnya', 'SU').o !== 'RUS_FED') return fail('chechnya_plains_not_rus');
+          if (res72('SOV_ADM1_RUS_31_CHECHNYA_SOUTH', 'SU').o !== 'ICH') return fail('chechnya_south_not_ich');
+          for (const id of ['AF_KAN', 'AF_ZAB', 'AF_HEL', 'AF_NIM', 'AF_FRA', 'AF_HER', 'AF_URU', 'AF_GHA', 'AF_WAR', 'AF_LOG', 'AF_PIA', 'AF_PKA', 'AF_KHO']) {
+            if (res72(id, 'AF').o !== 'AFG_TALIBAN') return fail(`taliban95_${id}`);
+          }
+          if (res72('AF_KAB', 'AF').o !== 'AFG' || res72('AF_BAL', 'AF').o !== 'AFG') return fail('kabul_balkh_fell_early');
+          if (res72('PAL_GAZ', 'PAL').o !== 'PSE') return fail('gaza_not_pse_95');
+          if (res72('PAL_SAM', 'PAL').o !== 'ISR' || res72('PAL_JRS', 'PAL').o !== 'ISR') return fail('westbank_not_isr_95');
+          if (!/Hebron/i.test(res72('PAL_SAM', 'PAL').note || '')) return fail('oslo2_missing_hebron_guard');
+          if (res72('LK_NP', 'LK').o !== 'CEY' || !/Riviresa|Jaffna/i.test(res72('LK_NP', 'LK').name || '')) return fail('jaffna_riviresa');
+          if (getSecondaryCoFlag('SOM', 72) !== null) return fail('som_unosom2_not_ended');
+          if (getSecondaryCoFlag('SRPSKA', 72)?.code !== 'BIH') return fail('srpska_coflag_not_bih');
+          if (getSecondaryCoFlag('HAI', 72) !== null) return fail('hai_uphold_not_ended');
+
+          // 5. 1995 Verbatim Flags, Visual Parity, Pre-1995 Non-Regression & Anti-1996 Continuity
+          if (resolveHistoricalFlag('BLR', 72)?.entity_id !== 'BLR_1995') return fail('flag_blr_1995');
+          if (resolveHistoricalFlag('BLR', 71)?.entity_id !== 'BLR_1991') return fail('flag_blr_71_regression');
+          if (resolveHistoricalFlag('MKD', 72)?.entity_id !== 'MKD_1995') return fail('flag_mkd_1995');
+          if (resolveHistoricalFlag('MKD', 71)?.entity_id !== 'MKD_1992') return fail('flag_mkd_71_regression');
+          if (resolveHistoricalFlag('ERI', 72)?.entity_id !== 'ERI_1995') return fail('flag_eri_1995');
+          if (resolveHistoricalFlag('ERI', 71)?.entity_id !== 'ERI_1993') return fail('flag_eri_71_regression');
+          if (resolveHistoricalFlag('TVL', 72)?.entity_id !== 'TVL_1995') return fail('flag_tvl_1995');
+          if (resolveHistoricalFlag('TVL', 71)?.entity_id !== 'TVL_1978') return fail('flag_tvl_71_regression');
+          if (getCountryFlagSvg('BLR', 72) !== getCountryFlagSvg('BLR_1995', 72)) return fail('vis_blr_72');
+          if (getCountryFlagSvg('MKD', 72) !== getCountryFlagSvg('MKD_1995', 72)) return fail('vis_mkd_72');
+          if (getCountryFlagSvg('ERI', 72) !== getCountryFlagSvg('ERI_1995', 72)) return fail('vis_eri_72');
+          if (getCountryFlagSvg('TVL', 72) !== getCountryFlagSvg('TVL_1995', 72)) return fail('vis_tvl_72');
+          for (const [owner, expected] of [
+            ['ETH', 'ETH_1991'],
+            ['BIH', 'BIH_1992'],
+            ['COM', 'COM_1992'],
+            ['TKM', 'TKM_1992'],
+            ['ZAI', 'ZAI_1971'],
+            ['GEO', 'GEO_1990'],
+            ['IRQ', 'IRQ_1991'],
+            ['AFG_TALIBAN', 'AFG_TALIBAN_1994'],
+          ] as Array<[string, string]>) {
+            if (resolveHistoricalFlag(owner, 72)?.entity_id !== expected) return fail(`cont95_flag_${owner}`);
+          }
+
+          // 6. Anti-1996 Leadership & Capital Guardrails
+          if (!/Cardoso/i.test(getOwnerMeta('BRA', 72).leader || '')) return fail('bra_not_cardoso');
+          if (!/Dini/i.test(getOwnerMeta('ITA', 72).leader || '')) return fail('ita_not_dini');
+          if (!/Chirac/i.test(getOwnerMeta('FRA', 72).leader || '')) return fail('fra_not_chirac');
+          if (!/Hamad/i.test(getOwnerMeta('QAT', 72).leader || '')) return fail('qat_not_hamad');
+          if (!/Peres/i.test(getOwnerMeta('ISR', 72).leader || '') || /Netanyahu.*Primo Ministro/i.test(getOwnerMeta('ISR', 72).leader || '')) {
+            return fail('isr_not_peres');
+          }
+          if (!/Kwaśniewski|Kwasniewski/i.test(getOwnerMeta('POL', 72).leader || '')) return fail('pol_not_kwasniewski');
+          if (!/Negasso Gidada/i.test(getOwnerMeta('ETH', 72).leader || '') || !/Zenawi/i.test(getOwnerMeta('ETH', 72).leader || '')) {
+            return fail('eth_not_fdre_leaders');
+          }
+          if (getOwnerMeta('KAZ', 72).capital !== 'Almaty') return fail('kaz_cap_not_almaty');
+          if (!/Zéroual|Zeroual/i.test(getOwnerMeta('DZA', 72).leader || '')) return fail('dza_not_zeroual');
+          if (!/Dudaev/i.test(getOwnerMeta('ICH', 72).leader || '')) return fail('ich_dudaev_missing');
+
+          // 7. Full s = 0..71 Pre-1995 Delegation, Parity & Anti-Anachronism Sweep on 3 New Splits
+          const split95: Array<[string, string]> = [
+            ['BA_HIST_SREBRENICA_ZEPA', 'YUG_HIST_BOSNIA'],
+            ['BA_HIST_DAYTON_WEST', 'BA_HIST_SRPSKA'],
+            ['SOV_ADM1_RUS_31_CHECHNYA_SOUTH', 'SOV_ADM1_RUS_31_Chechnya'],
+          ];
+          for (let checkStep = 0; checkStep < 72; checkStep++) {
+            for (const [childId, parentId] of split95) {
+              const cf = findFeat(childId);
+              const pf = findFeat(parentId);
+              const rc = resolveHistoricalTruth(cf, checkStep);
+              const rp = resolveHistoricalTruth(pf, checkStep);
+              const rf = resolveFeature(cf, checkStep);
+              if (rc.o !== rp.o || rc.fac !== rp.fac) return fail(`deleg95_${childId}_s${checkStep}`);
+              if (rc.o !== rf.o || rc.name !== rf.name || (rc.adminEntity || '') !== (rf.adminEntity || '')) {
+                return fail(`parity95_${childId}_s${checkStep}`);
+              }
+              const blob = `${rc.name || ''} | ${rc.note || ''} | ${rc.adminEntity || ''} | ${rc.historicalContext || ''}`;
+              if (checkStep < 72 && /Accordi di Dayton|Mistral 2|Sana ’95|caduta di Groznyj/i.test(blob)) {
+                return fail(`pre72_leak_${childId}_s${checkStep}`);
+              }
+            }
+          }
+
+          // 8. 6 New 1995 Frontlines & 7 Closed 1994/Pre-1995 Frontlines
+          for (const fId of [
+            'bosnia_dayton_iebl_1995',
+            'chechnya_mountain_front_1995',
+            'afghanistan_taliban_herat_kabul_1995',
+            'palestine_oslo_ii_area_a_1995',
+            'sri_lanka_vanni_post_riviresa_1995',
+            'cenepa_momep_dmz_1995',
+            'croatia_rsk_baranja_front_1991',
+            'croatia_rsk_eastern_slavonia_front_1991',
+          ]) {
+            const fl = HISTORICAL_FORTIFICATION_LINES.find((x: any) => x.id === fId);
+            if (!fl?.activeSteps?.includes(72)) return fail(`missing_fort72_${fId}`);
+          }
+          for (const resolvedId of [
+            'croatia_rsk_frontline_1991',
+            'sarajevo_siege_ring_1992',
+            'bosnia_washington_kupres_front_1994',
+            'chechnya_grozny_assault_dec1994',
+            'afghanistan_taliban_kandahar_front_1994',
+            'gaza_jericho_anp_perimeter_1994',
+            'sri_lanka_eelam_war_ii_jaffna_front_1990',
+          ]) {
+            const fl = HISTORICAL_FORTIFICATION_LINES.find((x: any) => x.id === resolvedId);
+            if (fl?.activeSteps?.includes(72)) return fail(`stale_fort72_${resolvedId}`);
           }
 
           return true;

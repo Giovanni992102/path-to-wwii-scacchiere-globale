@@ -300,6 +300,12 @@ import {
   PLW_1994_DATA_URL,
   AFG_TALIBAN_1994_DATA_URL,
 } from './flags/flags1994';
+import {
+  BLR_1995_DATA_URL,
+  MKD_1995_DATA_URL,
+  ERI_1995_DATA_URL,
+  TVL_1995_DATA_URL,
+} from './flags/flags1995';
 
 const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: number }> = {
   MOZ_1975: { dataUrl: MOZ_1975_DATA_URL, width: 1023, height: 614 },
@@ -434,6 +440,10 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   SAF_1994: { dataUrl: SAF_1994_DATA_URL, width: 900, height: 600 },
   PLW_1994: { dataUrl: PLW_1994_DATA_URL, width: 800, height: 500 },
   AFG_TALIBAN_1994: { dataUrl: AFG_TALIBAN_1994_DATA_URL, width: 900, height: 600 },
+  BLR_1995: { dataUrl: BLR_1995_DATA_URL, width: 900, height: 450 },
+  MKD_1995: { dataUrl: MKD_1995_DATA_URL, width: 1200, height: 600 },
+  ERI_1995: { dataUrl: ERI_1995_DATA_URL, width: 1200, height: 600 },
+  TVL_1995: { dataUrl: TVL_1995_DATA_URL, width: 1000, height: 500 },
 };
 
 import { FLAGS_1936 } from './flags/flags1936';
@@ -4325,8 +4335,14 @@ HISTORICAL_FLAGS['SOLOMON_ISLANDS'] = HISTORICAL_FLAGS['SLB'];
 
 HISTORICAL_FLAGS['TVL_1978'] = () =>
   officialSvgFlag('TVL_1978', 'Tuvalu — Bandiera Nazionale a 9 Stelle d’Oro (Indipendenza 1° Ott 1978 – 1995)');
+HISTORICAL_FLAGS['TVL_1995'] = () =>
+  officialSvgFlag('TVL_1995', 'Tuvalu — Bandiera Transitoria Senza Union Jack con Stemma e 8 Stelle (Tuvalu National Flag Act 22 Dic 1995 – 10 Apr 1997)');
 HISTORICAL_FLAGS['TVL'] = (step?: number) =>
-  step !== undefined && step < 55 ? HISTORICAL_FLAGS['UK'](step) : HISTORICAL_FLAGS['TVL_1978']();
+  step !== undefined && step < 55
+    ? HISTORICAL_FLAGS['UK'](step)
+    : step !== undefined && step === 72
+    ? HISTORICAL_FLAGS['TVL_1995']()
+    : HISTORICAL_FLAGS['TVL_1978']();
 HISTORICAL_FLAGS['TUVALU'] = HISTORICAL_FLAGS['TVL'];
 
 HISTORICAL_FLAGS['DMA_1978'] = () =>
@@ -4365,8 +4381,13 @@ HISTORICAL_FLAGS['RUS_FED'] = (step?: number) =>
     : HISTORICAL_FLAGS['RUS_1991']();
 
 HISTORICAL_FLAGS['BLR_1991'] = () =>
-  officialSvgFlag('BLR_1991', 'Repubblica di Bielorussia — Bandiera Bianco-Rosso-Bianco (19 Settembre 1991 – 1995)');
-HISTORICAL_FLAGS['BLR'] = HISTORICAL_FLAGS['BLR_1991'];
+  officialSvgFlag('BLR_1991', 'Repubblica di Bielorussia — Bandiera Bianco-Rosso-Bianco (19 Settembre 1991 – 6 Giugno 1995)');
+HISTORICAL_FLAGS['BLR_1995'] = () =>
+  officialSvgFlag('BLR_1995', 'Repubblica di Bielorussia — Rosso-Verde con Ornamento Rosso su Bianco 1:2 (7 Giugno 1995 – 2012)');
+HISTORICAL_FLAGS['BLR'] = (step?: number) =>
+  step !== undefined && step >= 72
+    ? HISTORICAL_FLAGS['BLR_1995']()
+    : HISTORICAL_FLAGS['BLR_1991']();
 
 HISTORICAL_FLAGS['UKR_1991'] = () =>
   officialSvgFlag('UKR_1991', 'Ucraina — Bicolore Blu-Giallo (24 Agosto / 1° Dicembre 1991+)');
@@ -4411,9 +4432,15 @@ HISTORICAL_FLAGS['SVN_REP'] = HISTORICAL_FLAGS['SVN_1991'];
 
 HISTORICAL_FLAGS['HRV_REP'] = () => HISTORICAL_FLAGS['CRO_1990']();
 HISTORICAL_FLAGS['MKD_1992'] = () =>
-  officialSvgFlag('MKD_1992', 'Repubblica di Macedonia — Sole di Verghina a 16 Raggi (11 Agosto 1992 – 1995)');
+  officialSvgFlag('MKD_1992', 'Repubblica di Macedonia — Sole di Verghina a 16 Raggi (11 Agosto 1992 – 4 Ottobre 1995)');
+HISTORICAL_FLAGS['MKD_1995'] = () =>
+  officialSvgFlag('MKD_1995', 'Repubblica di Macedonia (FYROM) — Sole Dorato a 8 Raggi 1:2 (5 Ottobre 1995+)');
 HISTORICAL_FLAGS['MKD'] = (step?: number) =>
-  step !== undefined && step >= 69 ? HISTORICAL_FLAGS['MKD_1992']() : HISTORICAL_FLAGS['YUG_MKD_1946']();
+  step !== undefined && step >= 72
+    ? HISTORICAL_FLAGS['MKD_1995']()
+    : step !== undefined && step >= 69
+    ? HISTORICAL_FLAGS['MKD_1992']()
+    : HISTORICAL_FLAGS['YUG_MKD_1946']();
 
 HISTORICAL_FLAGS['MNG_1992'] = () =>
   officialSvgFlag('MNG_1992', 'Mongolia — Bandiera con Soyombo Senza Stella Comunista (12 Febbraio 1992 – 2011)');
@@ -4456,8 +4483,11 @@ HISTORICAL_FLAGS['SVK_1993'] = () =>
 HISTORICAL_FLAGS['SVK_REP'] = HISTORICAL_FLAGS['SVK_1993'];
 HISTORICAL_FLAGS['ERI_1993'] = () =>
   officialSvgFlag('ERI_1993', 'Stato di Eritrea — Versione 2:3 con Ghirlanda d’Ulivo (24 Maggio 1993 – 4 Dicembre 1995)');
+HISTORICAL_FLAGS['ERI_1995'] = () =>
+  officialSvgFlag('ERI_1995', 'Stato di Eritrea — Versione Definitiva 1:2 con Triangolo Rosso Allungato (5 Dicembre 1995+)');
 HISTORICAL_FLAGS['ERI'] = (step?: number) => {
   const s = typeof step === 'number' ? step : 29;
+  if (s >= 72) return HISTORICAL_FLAGS['ERI_1995']();
   if (s >= 70) return HISTORICAL_FLAGS['ERI_1993']();
   if (s >= 29) return officialSvgFlag('ERI_1952');
   return HISTORICAL_FLAGS['UK'](s);
@@ -6258,11 +6288,17 @@ export function getSecondaryCoFlag(
   }
 
   if (step >= 69 && code === 'RSK') {
-    return {
-      code: 'FRY',
-      title: 'Sostegno RFJ (Serbia–Montenegro) & Zone Protette UNPROFOR (Piano Vance · 4 UNPA · Dic 1992)',
-      openTarget: 'FRY',
-    };
+    return step >= 72
+      ? {
+          code: 'FRY',
+          title: 'Accordo di Erdut (12 Nov 1995 · Slavonia Orientale & Baranja · Pre-UNTAES Gen 1996)',
+          openTarget: 'FRY',
+        }
+      : {
+          code: 'FRY',
+          title: 'Sostegno RFJ (Serbia–Montenegro) & Zone Protette UNPROFOR (Piano Vance · 4 UNPA · Dic 1992)',
+          openTarget: 'FRY',
+        };
   }
 
   if (step === 68 && code === 'RSK') {
@@ -6274,19 +6310,31 @@ export function getSecondaryCoFlag(
   }
 
   if (step >= 69 && code === 'SRPSKA') {
-    return {
-      code: 'FRY',
-      title: 'Sostegno RFJ (Belgrado) — Republika Srpska (Non Riconosciuta · VRS Gen. Mladić · Dic 1992)',
-      openTarget: 'FRY',
-    };
+    return step >= 72
+      ? {
+          code: 'BIH',
+          title: 'Accordi di Dayton (21 Nov / 14 Dic 1995) — Entità Costitutiva della Bosnia ed Erzegovina (RS ~49% · IFOR)',
+          openTarget: 'BIH',
+        }
+      : {
+          code: 'FRY',
+          title: 'Sostegno RFJ (Belgrado) — Republika Srpska (Non Riconosciuta · VRS Gen. Mladić · Dic 1992)',
+          openTarget: 'FRY',
+        };
   }
 
   if (step >= 71 && code === 'PSE') {
-    return {
-      code: 'ISR',
-      title: 'Accordo Gaza–Gerico (4 Mag 1994) — Insediamenti e Corridoi Militari Israeliani Residui nella Striscia di Gaza',
-      openTarget: 'ISR',
-    };
+    return step >= 72
+      ? {
+          code: 'ISR',
+          title: 'Accordo Oslo II (28 Set 1995) — Area A/B/C in Cisgiordania & Sicurezza Esterna Israeliana (Hebron Ancora ISR)',
+          openTarget: 'ISR',
+        }
+      : {
+          code: 'ISR',
+          title: 'Accordo Gaza–Gerico (4 Mag 1994) — Insediamenti e Corridoi Militari Israeliani Residui nella Striscia di Gaza',
+          openTarget: 'ISR',
+        };
   }
 
   if (step >= 69 && code === 'HERCEG_BOSNA') {
@@ -6311,7 +6359,7 @@ export function getSecondaryCoFlag(
     };
   }
 
-  if (step >= 71 && code === 'HAI') {
+  if (step === 71 && code === 'HAI') {
     return {
       code: 'USA',
       title: 'Operation Uphold Democracy (19 Set 1994) — Forza Multinazionale USA/ONU & Ritorno di Jean-Bertrand Aristide (15 Ott)',
@@ -6319,11 +6367,11 @@ export function getSecondaryCoFlag(
     };
   }
 
-  if (step >= 70 && code === 'SOM') {
+  if ((step === 70 || step === 71) && code === 'SOM') {
     return {
       code: 'UN_1947',
       title:
-        step >= 71
+        step === 71
           ? 'UNOSOM II in Smobilitazione (USA Ritirati 31 Mar 1994 · Termine Missione Mar 1995)'
           : 'UNOSOM II (Subentrata a UNITAF il 4 Mag 1993 · Battaglia di Mogadiscio 3–4 Ott)',
       openTarget: 'UN_1947',

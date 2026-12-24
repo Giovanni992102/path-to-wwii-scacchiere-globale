@@ -4394,7 +4394,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Marjayoun & Jezzine (Fascia di Sicurezza SLA/IDF · 1985)', coords: [35.59, 33.36], desc: 'Quartier generale dell’SLA di Antoine Lahad lungo il nuovo perimetro ridotto dopo il ritiro da Sidone e Tiro.' },
     ],
-    activeSteps: [62, 63, 64, 65, 66, 67, 68, 69, 70, 71],
+    activeSteps: [62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72],
   },
   {
     id: 'mali_burkina_agacher_christmas_war_1985',
@@ -4556,7 +4556,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Centrale di Černobyl’ & Prypjat’ (Reattore 4 · 26 Apr 1986)', coords: [30.099, 51.389], desc: 'Epicentro del disastro nucleare e del sarcofago completato a novembre 1986.' },
     ],
-    activeSteps: [63, 64, 65, 66, 67, 68, 69, 70, 71],
+    activeSteps: [63, 64, 65, 66, 67, 68, 69, 70, 71, 72],
   },
   {
     id: 'chad_epervier_tibesti_front_1986',
@@ -4951,7 +4951,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Pailin (CAM_DK · 22 Ott 1989)', coords: [102.61, 12.85], desc: 'Riconquistata dai Khmer Rossi meno di un mese dopo il ritiro totale vietnamita.' },
     ],
-    activeSteps: [66, 67, 68, 69, 70, 71],
+    activeSteps: [66, 67, 68, 69, 70, 71, 72],
   },
   {
     id: 'panama_operation_just_cause_corridor_1989',
@@ -5027,7 +5027,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Freeport di Monrovia (ECOMOG)', coords: [-10.80, 6.31], desc: "Base operativa della forza ECOMOG e sede dell'IGNU." },
     ],
-    activeSteps: [67, 68, 69, 70, 71],
+    activeSteps: [67, 68, 69, 70, 71, 72],
   },
   {
     id: 'croatia_sao_krajina_knin_barricades_1990',
@@ -5109,7 +5109,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Erbil (Settore 36°N)", coords: [44.01, 36.19], desc: "Cuore della zona protetta curda sotto ombrello aereo Provide Comfort." },
     ],
-    activeSteps: [68, 69, 70, 71],
+    activeSteps: [68, 69, 70, 71, 72],
   },
   {
     id: "croatia_rsk_frontline_1991",
@@ -5152,7 +5152,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Osijek (Linea sulla Drava)", coords: [18.69, 45.55], desc: "Capoluogo slavone difeso dall'HV sul lato meridionale della Drava." },
     ],
-    activeSteps: [68, 69, 70, 71],
+    activeSteps: [68, 69, 70, 71, 72],
   },
   {
     id: "croatia_rsk_eastern_slavonia_front_1991",
@@ -5169,7 +5169,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Vukovar", coords: [19.0, 45.35], desc: "Caduta il 18 novembre 1991 dopo 87 giorni d'assedio." },
     ],
-    activeSteps: [68, 69, 70, 71],
+    activeSteps: [68, 69, 70, 71, 72],
   },
   {
     id: "transnistria_dniester_line_1991",
@@ -5183,7 +5183,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Dubăsari", coords: [29.16, 47.27], desc: "Teatro dei primi scontri armati del 13 dicembre 1991." },
     ],
-    activeSteps: [68, 69, 70, 71],
+    activeSteps: [68, 69, 70, 71, 72],
   },
   {
     id: "nagorno_karabakh_frontline_1991",
@@ -5332,7 +5332,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Bassora / Paludi Meridionali", coords: [47.78, 30.50], desc: "Cuore del settore meridionale sotto monitoraggio aereo della Coalizione." },
     ],
-    activeSteps: [69, 70, 71],
+    activeSteps: [69, 70, 71, 72],
   },
   {
     id: "somalia_unitaf_corridors_1992",
@@ -5404,7 +5404,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: "Aghdam (23 Lug 1993)", coords: [46.93, 39.99], desc: "Città conquistata dalle forze armene nell'estate 1993." },
       { name: "Kelbajar (3 Apr 1993)", coords: [46.04, 40.11], desc: "Primo dei sei distretti esterni occupati nel 1993." },
     ],
-    activeSteps: [70, 71],
+    activeSteps: [70, 71, 72],
   },
   {
     id: "abkhazia_inguri_front_1993",
@@ -5420,7 +5420,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Sukhumi (ABK · 27 Set)", coords: [41.02, 43.00], desc: "Capitale abcasia espugnata dai separatisti nel settembre 1993." },
     ],
-    activeSteps: [70, 71],
+    activeSteps: [70, 71, 72],
   },
   {
     id: "angola_unita_huambo_front_1993",
@@ -5508,6 +5508,112 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: "Gerico (Enclave ANP)", coords: [35.46, 31.87], desc: "Enclave autonoma in Cisgiordania (pre-Oslo II)." },
     ],
     activeSteps: [71],
+  },
+  // --- STEP 72: DICEMBRE 1995 ---
+  {
+    id: "bosnia_dayton_iebl_1995",
+    name: "IEBL di Dayton — FBiH (~51%) vs. Republika Srpska (~49%) · IFOR (20 Dic 1995)",
+    nation: "Bosnia ed Erzegovina (FBiH / RS) · NATO IFOR",
+    builder: "Accordi di Dayton (21 Nov / Parigi 14 Dic 1995)",
+    description: "Inter-Entity Boundary Line (IEBL) tra Federazione di Bosnia ed Erzegovina (FBiH ~51%, incl. Goražde, Kupres, Bihać, Jajce, Drvar, Sanski Most) e Republika Srpska (RS ~49%, incl. Srebrenica, Žepa, Banja Luka, Mrkonjić Grad). Brčko sospeso ad arbitrato.",
+    type: "heavy",
+    color: "#2563eb",
+    coordinates: [
+      [16.36, 44.18], [16.38, 44.56], [16.67, 44.77], [16.95, 44.60],
+      [17.19, 44.42], [17.45, 44.30], [17.95, 44.60], [18.61, 44.86],
+      [18.88, 44.68], [18.78, 44.28], [18.49, 43.82], [18.98, 43.67],
+      [18.18, 42.68],
+    ],
+    keyForts: [
+      { name: "Brčko (Arbitrato Sospeso)", coords: [18.81, 44.87], desc: "Status rinviato a futuro arbitrato internazionale (Distretto solo 1999–2000)." },
+      { name: "Srebrenica (RS · 11 Lug 1995)", coords: [19.30, 44.11], desc: "Caduta alla VRS nel luglio 1995, assegnata alla RS a Dayton." },
+    ],
+    activeSteps: [72],
+  },
+  {
+    id: "chechnya_mountain_front_1995",
+    name: "Fronte Pedemontano Ceceno (Pianure RUS_FED vs. Rilievi ICH · 1995)",
+    nation: "Federazione Russa (RUS_FED) vs. Ichkeria (ICH)",
+    builder: "Prima Guerra Cecena — Post-Caduta di Groznyj (Mar–Dic 1995)",
+    description: "Linea di separazione lungo il piedimonte caucasico tra le pianure/città occupate dalle forze federali russe (Groznyj, Argun, Gudermes, Shali) e le gole montuose meridionali tenute dai separatisti di Dudaev (Vedeno, Shatoy, Itum-Kale).",
+    type: "heavy",
+    color: "#dc2626",
+    coordinates: [
+      [44.95, 43.05], [45.45, 43.05], [45.80, 43.06], [46.08, 43.08], [46.45, 43.13],
+    ],
+    keyForts: [
+      { name: "Groznyj (RUS_FED · Gen–Mar)", coords: [45.69, 43.32], desc: "Rovine della capitale conquistate dalle truppe federali." },
+      { name: "Vedeno / Shatoy (ICH)", coords: [46.10, 42.97], desc: "Roccaforti montane meridionali dei separatisti ceceni." },
+    ],
+    activeSteps: [72],
+  },
+  {
+    id: "afghanistan_taliban_herat_kabul_1995",
+    name: "Fronte Talebano — Herat, Farah & Assedio di Kabul (Dic 1995)",
+    nation: "Talebani (AFG_TALIBAN) vs. Stato Islamico dell'Afghanistan (AFG)",
+    builder: "Espansione Talebana 1995 (Caduta di Herat 5 Set)",
+    description: "Fronte di contatto al 31 dicembre 1995 tra il blocco meridionale/occidentale controllato dai Talebani (inclusa Herat e Shindand) e il governo Rabbani/Massoud che difende ancora Kabul.",
+    type: "medium",
+    color: "#78716c",
+    coordinates: [
+      [60.90, 35.25], [62.50, 35.00], [64.40, 33.90], [66.60, 34.10],
+      [68.40, 34.25], [69.05, 34.42], [69.75, 34.15],
+    ],
+    keyForts: [
+      { name: "Herat (Talebani · 5 Set)", coords: [62.20, 34.34], desc: "Principale conquista occidentale dei Talebani nel 1995." },
+      { name: "Kabul (Ancora AFG)", coords: [69.17, 34.53], desc: "Assediata da sud/ovest ma difesa da Rabbani e Massoud." },
+    ],
+    activeSteps: [72],
+  },
+  {
+    id: "palestine_oslo_ii_area_a_1995",
+    name: "Perimetro Oslo II — Area A (6 Città ANP + Gaza/Gerico · Hebron Esclusa)",
+    nation: "Autorità Nazionale Palestinese (PSE) / Israele (ISR)",
+    builder: "Accordo Oslo II (28 Settembre 1995)",
+    description: "Estensione dell'autonomia civile e di sicurezza dell'ANP alle 6 città cisgiordane trasferite entro il 27 dicembre 1995 (Jenin, Tulkarem, Nablus, Qalqilya, Betlemme, Ramallah); Hebron resta ancora sotto controllo ISR.",
+    type: "field",
+    color: "#16a34a",
+    coordinates: [
+      [35.30, 32.46], [35.03, 32.31], [35.26, 32.22], [34.97, 32.19], [35.20, 31.90], [35.20, 31.70],
+    ],
+    keyForts: [
+      { name: "Ramallah (27 Dic 1995)", coords: [35.20, 31.90], desc: "Sesta e ultima città Area A trasferita nel 1995." },
+      { name: "Hebron (Ancora ISR)", coords: [35.10, 31.53], desc: "Resta sotto controllo militare israeliano (Protocollo gen 1997)." },
+    ],
+    activeSteps: [72],
+  },
+  {
+    id: "sri_lanka_vanni_post_riviresa_1995",
+    name: "Fronte del Vanni — Post-Operation Riviresa (Jaffna Ripresa Dic 1995)",
+    nation: "Sri Lanka (CEY) vs. LTTE",
+    builder: "Operation Riviresa (Ott–Dic 1995 · Eelam War III)",
+    description: "Dopo la riconquista governativa di Jaffna (2–5 dic 1995), il fronte si arretra nella regione forestale del Vanni (Kilinochchi e Mullaitivu).",
+    type: "medium",
+    color: "#d97706",
+    coordinates: [
+      [79.98, 9.25], [80.35, 9.20], [80.78, 9.15],
+    ],
+    keyForts: [
+      { name: "Jaffna (CEY · 5 Dic 1995)", coords: [80.02, 9.66], desc: "Riconquistata dalle forze armate dello Sri Lanka." },
+      { name: "Kilinochchi / Vanni (LTTE)", coords: [80.40, 9.38], desc: "Nuova base forestale del movimento LTTE." },
+    ],
+    activeSteps: [72],
+  },
+  {
+    id: "cenepa_momep_dmz_1995",
+    name: "Zona Smilitarizzata MOMEP — Guerra del Cenepa (Ecuador–Perù · 1995)",
+    nation: "Ecuador (ECU) / Perù (PRU) · MOMEP",
+    builder: "Dichiarazione di Itamaraty (17 Feb 1995)",
+    description: "Fascia smilitarizzata di osservazione nella Cordillera del Cóndor (~78 km non demarcati attorno a Tiwinza e Base Sur) istituita dopo il breve conflitto del gennaio–febbraio 1995 (pace definitiva 1998).",
+    type: "field",
+    color: "#eab308",
+    coordinates: [
+      [-78.42, -3.65], [-78.27, -3.45], [-78.15, -3.20],
+    ],
+    keyForts: [
+      { name: "Tiwinza / Base Sur", coords: [-78.27, -3.45], desc: "Epicentro degli scontri nella valle del fiume Cenepa." },
+    ],
+    activeSteps: [72],
   },
 ];
 

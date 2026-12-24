@@ -3,6 +3,7 @@ import { resolveWesternSaharaRasdSplit } from './westernSaharaTimeline';
 import { SPLIT_1992_PARENTS, refineSplit1992Timeline } from './splits1992Timeline';
 import { SPLIT_1993_PARENTS, refineSplit1993Timeline } from './splits1993Timeline';
 import { SPLIT_1994_PARENTS, refineSplit1994Timeline } from './splits1994Timeline';
+import { SPLIT_1995_PARENTS, refineSplit1995Timeline } from './splits1995Timeline';
 import { resolveBritishCameroonsProvince } from './britishCameroonsProvinces';
 import { resolveNigeriaProvince } from './nigeriaProvinces';
 import { resolveCongoProvince } from './congoProvinces';
@@ -15764,9 +15765,356 @@ export function applyStep71Overrides(ft: any, s: number, res: ResolvedTerritory)
   return res;
 }
 
+export function applyStep72Overrides(ft: any, s: number, res: ResolvedTerritory): ResolvedTerritory {
+  if (s < 72 || !ft) return res;
+  const p = ft.properties || {};
+  const cleanId = String(ft.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
+  const rawName = String(p.NAME_LATN || p.NUTS_NAME || p.NAME_ENGL || p.NAME || '').trim();
+
+  // 1. Croazia: Operazioni Bljesak (1–3 Mag), Oluja (4–8 Ago) & Accordo di Erdut (12 Nov 1995)
+  if (cleanId === 'HR024_RSK') {
+    return makeResult(
+      'HRV_REP',
+      'Okučani & Stara Gradiška — Riconquistata dalla Croazia (Op. Bljesak 1–3 Mag 1995)',
+      '1°–3 Maggio 1995 (Operazione Bljesak / Flash): le forze croate riconquistano integralmente la Slavonia Occidentale (UNPA West), estinguendo l’enclave serba di Okučani–Stara Gradiška.',
+      'Neutrale',
+      'Repubblica di Croazia — Pres. Franjo Tuđman (Slavonia Occidentale · Mag 1995)'
+    );
+  }
+  if (
+    cleanId === 'HR034_RSK' ||
+    cleanId === 'HR_HIST_ZADAR_RSK' ||
+    cleanId === 'HR032_RSK' ||
+    cleanId === 'HR027_RSK' ||
+    cleanId === 'HR028_RSK'
+  ) {
+    return makeResult(
+      'HRV_REP',
+      `${rawName || cleanId} — Riconquistata dalla Croazia (Op. Oluja 4–8 Ago 1995)`,
+      '4–8 Agosto 1995 (Operazione Oluja / Storm): la Croazia travolge la RSK riconquistando Knin (5 ago), Benkovac, Obrovac, Gračac, Korenica, Slunj, Glina, Petrinja, Topusko e Dvor (esodo di ~150–200.000 profughi serbi).',
+      'Neutrale',
+      'Repubblica di Croazia — Pres. Franjo Tuđman (Post-Oluja · Dic 1995)'
+    );
+  }
+  if (cleanId === 'HR025_RSK' || cleanId === 'HR026_RSK') {
+    return makeResult(
+      'RSK',
+      cleanId === 'HR025_RSK'
+        ? 'Baranja & Erdut — Slavonia Orientale (Accordo di Erdut 12 Nov 1995 · Pre-UNTAES)'
+        : 'Vukovar & Ilok — Slavonia Orientale (Accordo di Erdut 12 Nov 1995 · Pre-UNTAES)',
+      '12 Novembre 1995 (Accordo di Erdut): resta questo unico lembo residuo (~4,5% della Croazia) amministrato da autorità serbe locali in attesa del mandato transitorio ONU (UNTAES istituita solo il 15 gennaio 1996, consegna finale 15 gen 1998).',
+      'Neutrale',
+      'Slavonia Orientale, Baranja & Sirmia Occ. — Accordo di Erdut (Pre-UNTAES 1996)'
+    );
+  }
+
+  // 2. Bosnia ed Erzegovina — Accordi di Dayton (21 Nov / 14 Dic 1995: FBiH ~51% vs RS ~49% · IFOR 20 Dic)
+  if (cleanId === 'BA_HIST_DAYTON_WEST') {
+    return makeResult(
+      'BIH',
+      'Bosanska Krajina Occ. & Jajce — FBiH (Accordi di Dayton 1995)',
+      'Luglio–Dicembre 1995 (Ljeto ’95, Mistral 2, Sana ’95 & Dayton): Grahovo, Glamoč, Drvar, Bosanski Petrovac, Ključ, Sanski Most, Jajce e Donji Vakuf entrano nella Federazione di Bosnia ed Erzegovina (FBiH, ~51% dello Stato unitario). Bandiera gigli d’oro BIH_1992 ancora vigente fino al 1998.',
+      'Neutrale',
+      'Bosnia ed Erzegovina — FBiH (Dayton · IFOR 20 Dic 1995)'
+    );
+  }
+  if (cleanId === 'BA_HIST_APZB') {
+    return makeResult(
+      'BIH',
+      'Velika Kladuša — FBiH (Eliminazione APZB 7 Ago 1995)',
+      '7 Agosto 1995: simultaneamente a Operazione Oluja, il 5° Corpo dell’ARBiH elimina definitivamente la provincia secessionista APZB di Fikret Abdić e riunifica il settore di Velika Kladuša nella FBiH.',
+      'Neutrale',
+      'Bosnia ed Erzegovina — FBiH / Una-Sana (Dic 1995)'
+    );
+  }
+  if (cleanId === 'BA_HIST_HERCEG_BOSNA' || cleanId === 'BA_HIST_KUPRES' || cleanId === 'BA_HIST_VARES') {
+    return makeResult(
+      'BIH',
+      cleanId === 'BA_HIST_KUPRES'
+        ? 'Kupres — Federazione di Bosnia ed Erzegovina (FBiH · Dayton Dic 1995)'
+        : cleanId === 'BA_HIST_VARES'
+          ? 'Vareš — Federazione di Bosnia ed Erzegovina (FBiH · Dayton Dic 1995)'
+          : 'Erzegovina Occidentale, Mostar & Orašje — FBiH (Dayton Dic 1995)',
+      '21 Novembre / 14 Dicembre 1995 (Accordi di Dayton): consolidamento dell’entità costitutiva Federazione di Bosnia ed Erzegovina (FBiH ~51%) con interposizione militare NATO IFOR (20 dic). Conserva bandiera BIH_1992 ai gigli d’oro fino al feb 1998.',
+      'Neutrale',
+      'Bosnia ed Erzegovina — FBiH (Pres. Alija Izetbegović · Dayton Dic 1995)'
+    );
+  }
+  if (cleanId === 'YUG_HIST_BOSNIA') {
+    return makeResult(
+      'BIH',
+      'Bosnia ed Erzegovina — FBiH (Sarajevo, Tuzla, Zenica, Bihać & Corridoio Goražde · Dayton 1995)',
+      '21 Novembre / 14 Dicembre 1995 (Accordi di Dayton): fine della guerra dopo Markale II (28 ago) e NATO Deliberate Force (30 ago–20 set). La FBiH (~51%) include Sarajevo (riunificazione sobborghi prevista inizio 1996), Tuzla, Zenica, Bihać e Goražde con corridoio. Forza NATO IFOR dal 20 dic; bandiera gigli d’oro BIH_1992.',
+      'Neutrale',
+      'Bosnia ed Erzegovina — FBiH (Dayton · IFOR 20 Dic 1995)'
+    );
+  }
+  if (cleanId === 'BA_HIST_SREBRENICA_ZEPA') {
+    return makeResult(
+      'SRPSKA',
+      'Srebrenica & Žepa — Republika Srpska (Caduta 11/25 Lug 1995 · Dayton RS)',
+      '11–25 Luglio 1995: la VRS espugna le aree protette ONU di Srebrenica (11 lug, genocidio di oltre 8.000 bosgnacchi) e Žepa (25 lug). Gli Accordi di Dayton assegnano entrambe le località alla Republika Srpska (entità RS ~49%).',
+      'Neutrale',
+      'Republika Srpska — Entità BiH (Dayton · Podrinje Orientale · Dic 1995)'
+    );
+  }
+  if (cleanId === 'BA_HIST_BRCKO') {
+    return makeResult(
+      'SRPSKA',
+      'Corridoio di Brčko — Status Sospeso ad Arbitrato Internazionale (Dayton 1995)',
+      '21 Novembre / 14 Dicembre 1995 (Accordi di Dayton): il corridoio strategico della Posavina attorno a Brčko resta temporaneamente sotto linea RS con status sospeso rinviato a futuro arbitrato internazionale (il Distretto autonomo di Brčko nascerà solo nel 1999–2000).',
+      'Neutrale',
+      'Republika Srpska / Brčko — Arbitrato Dayton Sospeso (Pre-Distretto 1999)'
+    );
+  }
+  if (cleanId === 'BA_HIST_SRPSKA' || cleanId === 'BA_HIST_CERSKA') {
+    return makeResult(
+      'SRPSKA',
+      cleanId === 'BA_HIST_CERSKA'
+        ? 'Cerska & Medio Podrinje — Republika Srpska (Dayton ~49%)'
+        : 'Republika Srpska — Entità BiH (~49% · Banja Luka, Prijedor, Doboj, Mrkonjić Grad · Dayton 1995)',
+      '21 Novembre / 14 Dicembre 1995 (Accordi di Dayton): la Republika Srpska (~49%, inclusa Mrkonjić Grad retrocessa a Dayton) è riconosciuta come entità costitutiva interna allo Stato unitario della Bosnia ed Erzegovina (IEBL vigilata da IFOR dal 20 dic).',
+      'Neutrale',
+      'Republika Srpska — Entità Costitutiva di BiH (Dayton · Dic 1995)'
+    );
+  }
+
+  // 3. Prima Guerra Cecena: presa federale di Groznyj e pianure vs rilievi montani ICH
+  if (cleanId === 'SOV_ADM1_RUS_31_Chechnya' || cleanId === 'SOV_ADM1_RUS_31_CHECHNYA') {
+    return makeResult(
+      'RUS_FED',
+      'Cecenia Pianure — Groznyj, Argun, Gudermes & Shali (Controllo Federale Russo · 1995)',
+      'Gennaio–Dicembre 1995: dopo la sanguinosa presa di Groznyj (bandiera russa 19 gen, fine resistenza urbana mar 1995), le forze federali russe controllano le pianure e i centri principali (Argun, Gudermes, Shali). Tregua precaria post-Budënnovsk (14–19 giu) erosa da nuovi scontri a Gudermes in dicembre.',
+      'Neutrale',
+      "Federazione Russa — Pres. Boris El'cin (Groznyj · Dic 1995)"
+    );
+  }
+  if (cleanId === 'SOV_ADM1_RUS_31_CHECHNYA_SOUTH') {
+    return makeResult(
+      'ICH',
+      'Cecenia Meridionale — Rilievi di Vedeno, Shatoy & Itum-Kale (ICH · Dudaev Vivo)',
+      'Primavera–Dicembre 1995: respinti dalle pianure dopo la caduta di Groznyj, i reparti separatisti di Džochar Dudaev (ancora vivo pre-21 apr 1996) mantengono roccaforti e guerriglia nelle gole montane meridionali (Vedeno, Shatoy, Itum-Kale, Nozhay-Yurt).',
+      'Neutrale',
+      'Repubblica Cecena di Ichkeria — Džochar Dudaev (Rilievi Meridionali · Dic 1995)'
+    );
+  }
+
+  // 4. Palestina — Accordo Oslo II (28 Set 1995: Area A 6 città + Area B + Area C · Hebron ancora ISR!)
+  if (cleanId === 'PAL_GAZ') {
+    return makeResult(
+      'PSE',
+      'Striscia di Gaza — Autorità Nazionale Palestinese (Oslo II 28 Set 1995)',
+      '28 Settembre – 31 Dicembre 1995 (Oslo II): la Striscia di Gaza (con esclusione degli insediamenti e corridoi militari israeliani) resta sotto amministrazione ANP guidata da Yasser Arafat.',
+      'Neutrale',
+      'Autorità Nazionale Palestinese (ANP) — Yasser Arafat (Gaza · Dic 1995)'
+    );
+  }
+  if (cleanId === 'PAL_SAM') {
+    return makeResult(
+      'ISR',
+      'Cisgiordania — Oslo II (Area A: 6 Città ANP · Area B ~24% · Area C ~72% ISR · Hebron Ancora ISR)',
+      '28 Settembre – 31 Dicembre 1995 (Oslo II): Israele trasferisce all’ANP (Area A, ~3%) le città di Jenin (13 nov), Tulkarem (10 dic), Nablus (12 dic), Qalqilya (16 dic), Betlemme (21 dic) e Ramallah (27 dic) oltre a Gerico; Area B (~24–25%) civile ANP / sicurezza ISR; Area C (~72%) pieno controllo ISR. Hebron resta ancora sotto controllo militare israeliano (Protocollo solo gen 1997).',
+      'Alleati',
+      "Stato d'Israele — PM Shimon Peres (Pre-Netanyahu · Oslo II Dic 1995)"
+    );
+  }
+  if (cleanId === 'PAL_JRS') {
+    return makeResult(
+      'ISR',
+      'Gerusalemme — Controllo ISR (Status Finale Rinviato · PM Shimon Peres)',
+      '4 / 22 Novembre 1995: assassinio del PM Yitzhak Rabin a Tel Aviv; gli succede Shimon Peres (Netanyahu solo nel mag 1996). Gerusalemme Est resta sotto controllo amministrativo e militare israeliano.',
+      'Alleati',
+      "Stato d'Israele — PM Shimon Peres (Gerusalemme · Dic 1995)"
+    );
+  }
+
+  // 5. Afghanistan — Talebani Conquistano Herat (5 Set 1995) e Assediano Kabul (Kabul Ancora AFG!)
+  if (
+    cleanId === 'AF_KAN' ||
+    cleanId === 'AF_ZAB' ||
+    cleanId === 'AF_HEL' ||
+    cleanId === 'AF_NIM' ||
+    cleanId === 'AF_FRA' ||
+    cleanId === 'AF_HER' ||
+    cleanId === 'AF_URU' ||
+    cleanId === 'AF_GHA' ||
+    cleanId === 'AF_WAR' ||
+    cleanId === 'AF_LOG' ||
+    cleanId === 'AF_PIA' ||
+    cleanId === 'AF_PKA' ||
+    cleanId === 'AF_KHO'
+  ) {
+    return makeResult(
+      'AFG_TALIBAN',
+      cleanId === 'AF_HER'
+        ? 'Herat & Shindand — Conquista dei Talebani (5 Set 1995 · Bandiera Bianca)'
+        : `${rawName || cleanId} — Controllo dei Talebani (Sud/Ovest Afghanistan · Dic 1995)`,
+      cleanId === 'AF_HER'
+        ? '5 Settembre 1995: i Talebani del Mullah Omar espugnano Herat e la base aerea di Shindand cacciando Ismail Khan. Controllano ora circa il 40–45% del Paese con bandiera bianca pura (Shahada solo nel 1997).'
+        : 'Gennaio–Dicembre 1995: espansione talebana nel sud e ovest dell’Afghanistan (Helmand, Farah, Nimroz, Herat, Uruzgan, Ghazni, Wardak, Logar, Paktika, Paktia e Khost) fino all’assedio meridionale/occidentale di Kabul.',
+      'Neutrale',
+      'Movimento dei Talebani — Mullah Mohammad Omar (Kandahar / Herat · Dic 1995)'
+    );
+  }
+  if (cleanId === 'AF_KAB' || cleanId === 'AF_BAL') {
+    return makeResult(
+      'AFG',
+      cleanId === 'AF_KAB'
+        ? 'Kabul — Difesa da Rabbani & Massoud (Assedio Talebano · Pre-Set 1996)'
+        : 'Balkh (Mazar-i-Sharif) — Nord Autonomo Junbish / Gen. Dostum (Dic 1995)',
+      cleanId === 'AF_KAB'
+        ? '31 Dicembre 1995: i Talebani stringono d’assedio Kabul da sud e ovest, ma la capitale è ancora difesa dal governo dello Stato Islamico dell’Afghanistan (Rabbani / Ahmad Shah Massoud; cadrà solo il 27 settembre 1996).'
+        : '31 Dicembre 1995: il generale Abdul Rashid Dostum (Junbish-i Milli) conserva il controllo autonomo delle province settentrionali attorno a Mazar-i-Sharif.',
+      'Neutrale',
+      "Stato Islamico dell'Afghanistan — Pres. Burhanuddin Rabbani (Dic 1995)"
+    );
+  }
+
+  // 6. Sri Lanka — Operation Riviresa: Riconquista di Jaffna (2–5 Dic 1995)
+  if (cleanId === 'LK_NP') {
+    return makeResult(
+      'CEY',
+      'Provincia Settentrionale — Riconquista di Jaffna (Op. Riviresa 2–5 Dic 1995 · LTTE nel Vanni)',
+      'Aprile–Dicembre 1995 (Eelam War III): con l’Operation Riviresa le forze armate dello Sri Lanka riconquistano la città di Jaffna (2–5 dic 1995, persa nel 1986), costringendo l’LTTE a ripiegare nelle foreste del Vanni (Kilinochchi e Mullaitivu).',
+      'Neutrale',
+      'Sri Lanka — Pres. Chandrika Kumaratunga (Jaffna Ripresa · Dic 1995)'
+    );
+  }
+
+  // 7. Etiopia — Riorganizzazione Federale nei 9 Stati Etnici + Addis Abeba e Dire Dawa (21 Ago 1995)
+  if (cleanId.startsWith('ET') && res.o === 'ETH') {
+    return {
+      ...res,
+      name: `${rawName || cleanId} — Repubblica Federale Democratica d’Etiopia (FDRE · 21 Ago 1995)`,
+      note: '21 Agosto 1995: entra in vigore la Costituzione federale (9 Stati regionali etnici: Tigray, Afar, Amhara, Oromia, Somali, Benishangul-Gumuz, SNNPR, Gambela, Harari + Addis Abeba e Dire Dawa). Pres. Negasso Gidada, PM Meles Zenawi. Bandiera ancora tricolore semplice ETH_1991 (disco blu con stella solo dal 6 feb 1996).',
+      adminEntity: 'Repubblica Federale Democratica d’Etiopia (FDRE · 21 Ago 1995)',
+    };
+  }
+
+  // 8. Sudafrica — Ridenominazioni Provinciali ADM1 (1995)
+  if (cleanId === 'SAF' || (p.CNTR_CODE === 'ZA' && cleanId !== 'WALVIS_BAY')) {
+    return makeResult(
+      'SAF',
+      'Repubblica del Sudafrica — Ridenominazioni ADM1 (Free State, Northern Province, Mpumalanga · 1995)',
+      'Giugno–Agosto 1995: le province ex-transitorie assumono nuove denominazioni ufficiali: Free State (giu), Northern Province (giu; Limpopo solo nel 2002) e Mpumalanga (ago). Bandiera SAF_1994.',
+      'Neutrale',
+      'Repubblica del Sudafrica — Pres. Nelson Mandela (Pretoria · Dic 1995)'
+    );
+  }
+
+  // 9. Somalia (Fine UNOSOM II · 3 Mar 1995), Sierra Leone, Liberia, Angola
+  if (cleanId === 'HIST_XX_ITALIAN_SOMALILAND') {
+    return makeResult(
+      'SOM',
+      'Somalia — Ritiro Finale UNOSOM II (3 Mar 1995 · United Shield)',
+      '3 Marzo 1995: evacuazione definitiva della missione ONU UNOSOM II con operazione United Shield. Il centro-sud resta frammentato tra fazioni rivali senza governo centrale; il Somaliland resta separato de facto.',
+      'Neutrale',
+      'Somalia — Post-UNOSOM II / Fazioni Rivali (Dic 1995)'
+    );
+  }
+  if (cleanId === 'HIST_XX_SIERRA_LEONE') {
+    return makeResult(
+      'SLE',
+      'Sierra Leone — Executive Outcomes & Riconquista Kono (1995)',
+      'Aprile–Maggio 1995: il governo NPRC ingaggia la compagnia militare privata Executive Outcomes respingendo il RUF da Freetown e recuperando importanti distretti diamantiferi (Kono).',
+      'Neutrale',
+      'Repubblica della Sierra Leone — Cap. Valentine Strasser (Freetown · 1995)'
+    );
+  }
+  if (cleanId === 'HIST_XX_LIBERIA') {
+    return makeResult(
+      'LBR',
+      'Liberia — Accordo di Abuja I (19 Ago 1995 · Consiglio di Stato Transitorio)',
+      '19 Agosto 1995: firma dell’Accordo di Abuja I con insediamento di un precario Consiglio di Stato transitorio tra le fazioni (Monrovia presidiata da ECOMOG).',
+      'Neutrale',
+      'Repubblica di Liberia — Accordo di Abuja I (Dic 1995)'
+    );
+  }
+  if (cleanId === 'AOHUA' && res.o === 'AGO') {
+    return makeResult(
+      'AGO',
+      'Huambo — Governo MPLA / Missione ONU UNAVEM III (8 Feb 1995)',
+      '8 Febbraio – 31 Dicembre 1995: avvio della missione ONU UNAVEM III a sostegno del Protocollo di Lusaka; scaramucce residue nelle aree rurali angolane.',
+      'Neutrale',
+      'Repubblica di Angola — UNAVEM III / Pres. dos Santos (Dic 1995)'
+    );
+  }
+
+  // 10. Kazakistan (Costituzione 30 Ago · Capitale Effettiva Ancora Almaty!)
+  if (cleanId === 'SOV_ADM1_KAZ_143_ALMATY' || cleanId === 'SOV_ADM1_KAZ_145_ASTANA') {
+    return makeResult(
+      'KAZ',
+      cleanId === 'SOV_ADM1_KAZ_143_ALMATY'
+        ? 'Almaty — Capitale Effettiva del Kazakistan (Dic 1995 · Pre-Akmola 1997)'
+        : 'Akmola — Designata Futura Capitale (15 Set 1995 · Trasferimento Dic 1997)',
+      cleanId === 'SOV_ADM1_KAZ_143_ALMATY'
+        ? '30 Agosto / 15 Settembre 1995: approvata la nuova Costituzione presidenziale. Almaty resta ancora la capitale effettiva della Repubblica del Kazakistan (trasferimento ad Akmola solo il 10 dic 1997).'
+        : '15 Settembre 1995: decreto presidenziale che designa Akmola come futura capitale (la capitale effettiva resta ancora Almaty fino al 10 dicembre 1997).',
+      'Neutrale',
+      'Repubblica del Kazakistan — Pres. Nursultan Nazarbaev (Capitale Almaty · 1995)'
+    );
+  }
+
+  // 11. Canada (Referendum Québec), Ecuador/Perù (Guerra del Cenepa), Qatar & Tuvalu
+  if (cleanId === 'CA_QC') {
+    return makeResult(
+      'CAN',
+      'Québec — Referendum sulla Sovranità Respinto (30 Ott 1995 · 50,58% NO)',
+      '30 Ottobre 1995: l’elettorato del Québec respinge di stretta misura la sovranità (50,58% «No» vs 49,42% «Sì»); nessuna variazione dello status federale canadese.',
+      'Alleati',
+      'Canada — Provincia del Québec (Post-Referendum 30 Ott 1995)'
+    );
+  }
+  if (cleanId === 'HIST_EC_ECUADOR' || cleanId === 'HIST_EC_ORI_ECUADOR_ORIENTE' || cleanId === 'HIST_XX_PERU') {
+    return {
+      ...res,
+      note: '26 Gennaio – 28 Febbraio 1995 (Guerra del Cenepa): breve conflitto tra Ecuador e Perù sui ~78 km non demarcati della Cordillera del Cóndor (Tiwinza, Base Sur, Cueva de los Tayos), congelato dalla Dichiarazione di Itamaraty (17 feb) e dalla DMZ MOMEP (Accordo di Brasilia solo 26 ott 1998).',
+    };
+  }
+  if (cleanId === 'HIST_XX_QATAR' || cleanId === 'HIST_XX_QATAR_2') {
+    return makeResult(
+      'QAT',
+      'Qatar — Emiro Hamad bin Khalifa Al Thani (27 Giu 1995)',
+      '27 Giugno 1995: Hamad bin Khalifa Al Thani depone incruentemente il padre Khalifa bin Hamad Al Thani, assumendo la guida dell’Emirato del Qatar.',
+      'Neutrale',
+      'Stato del Qatar — Emiro Hamad bin Khalifa Al Thani (Doha · 1995)'
+    );
+  }
+  if (cleanId === 'TV_ELLICE') {
+    return makeResult(
+      'TVL',
+      'Tuvalu — Bandiera Transitoria Senza Union Jack (8 Stelle · TVL_1995)',
+      '1° Ottobre / 22 Dicembre 1995: Tuvalu National Flag Act del 22 dicembre 1995 (stemma e 8 stelle senza Union Jack; preceduto dal 1° ott da una breve Blue Ensign provvisoria a 8 stelle).',
+      'Neutrale',
+      'Tuvalu — PM Kamuta Latasi (Funafuti · TVL_1995)'
+    );
+  }
+
+  return res;
+}
+
 export function resolveFeature(ft: any, s: number): ResolvedTerritory {
   if (!ft) return makeResult('NEU', 'Territorio Sconosciuto');
   const preId = String(ft.id || ft.properties?.id || ft.properties?.NUTS_ID || '').toUpperCase().trim();
+  if (s < 72 && SPLIT_1995_PARENTS[preId]) {
+    const parentId = SPLIT_1995_PARENTS[preId];
+    return refineSplit1995Timeline(
+      preId,
+      s,
+      resolveFeature(
+        {
+          ...ft,
+          id: parentId,
+          properties: {
+            ...(ft.properties || {}),
+            id: parentId,
+            NUTS_ID: parentId,
+          },
+        },
+        s
+      )
+    );
+  }
   if (s < 71 && SPLIT_1994_PARENTS[preId]) {
     const parentId = SPLIT_1994_PARENTS[preId];
     return refineSplit1994Timeline(
@@ -15824,13 +16172,17 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
       )
     );
   }
-  return applyStep71Overrides(
+  return applyStep72Overrides(
     ft,
     s,
-    applyStep70Overrides(
+    applyStep71Overrides(
       ft,
       s,
-      applyStep69Overrides(ft, s, applyStep68Overrides(ft, s, resolveFeatureCore(ft, s)))
+      applyStep70Overrides(
+        ft,
+        s,
+        applyStep69Overrides(ft, s, applyStep68Overrides(ft, s, resolveFeatureCore(ft, s)))
+      )
     )
   );
 }
