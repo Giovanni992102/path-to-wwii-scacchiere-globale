@@ -705,12 +705,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 73,
-        toStep: 99,
+        toStep: 73,
         status: 'active',
         statusLabel: 'Attiva · 185 Stati Stabili (CTBT 10/24 Set · UNTAES 15 Gen · Oil-for-Food Dic · SG Boutros-Ghali Fino 31 Dic)',
         phaseTitle: '185 Membri ONU Stabili (1996) · Adozione CTBT, UNTAES, Oil-for-Food & Nomina Kofi Annan (17 Dic)',
         summary:
           'Nel 1996 nessun nuovo Stato viene ammesso all’ONU (185 membri stabili). L’AG adotta il Trattato CTBT sulla messa al bando totale dei test nucleari (10/24 set, India contraria, non ancora in vigore). Il 15 gennaio la Ris. CdS 1037 istituisce UNTAES in Slavonia Orientale; a dicembre parte il programma Oil-for-Food in Iraq. Il 17 dicembre Kofi Annan viene nominato futuro Segretario Generale, ma al 31 dicembre 1996 Boutros Boutros-Ghali resta formalmente in carica (subentro 1° gen 1997).',
+      },
+      {
+        fromStep: 74,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 185 Stati Stabili (SG Kofi Annan 1° Gen · CWC 29 Apr · Ottawa 3–4 Dic · Kyoto 11 Dic · RDC ex Zaire)',
+        phaseTitle: '185 Membri ONU Stabili (1997) · Kofi Annan 7° SG, CWC/OPCW, Ottawa, Kyoto & MONUA',
+        summary:
+          'Il 1° gennaio 1997 Kofi Annan entra in carica come 7° Segretario Generale ONU. Il 29 aprile entra in vigore la Convenzione sulle Armi Chimiche (CWC / OPCW); il 30 giugno MONUA subentra ad UNAVEM III in Angola; il 3–4 dicembre si apre alla firma il Trattato di Ottawa sulle mine antiuomo e l’11 dicembre viene adottato il Protocollo di Kyoto. Nessun nuovo Stato sovrano viene ammesso (185 membri; lo Zaire cambia nome in RD del Congo il 17 maggio).',
       },
     ],
     milestones: [
@@ -827,7 +836,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'TOG', label: 'Togo', role: 'Membro', joinStep: 37 },
       { code: 'MDG', label: 'Madagascar', role: 'Membro', joinStep: 37 },
       { code: 'SOM', label: 'Repubblica Somala', role: 'Membro', joinStep: 37 },
-      { code: 'COD', label: 'Congo-Léopoldville', role: 'Membro', joinStep: 37, leaveStep: 48 },
+      { code: 'COD', label: 'Congo-Léopoldville / RD del Congo (ex Zaire · 17 Mag 1997)', role: 'Membro', joinStep: 37, leaveStep: 48, rejoinStep: 74 },
       { code: 'BEN', label: 'Dahomey (Benin)', role: 'Membro', joinStep: 37 },
       { code: 'NER', label: 'Niger', role: 'Membro', joinStep: 37 },
       { code: 'HVO', label: 'Alto Volta', role: 'Membro', joinStep: 37 },
@@ -872,7 +881,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'GNQ', label: 'Guinea Equatoriale (12 Nov 1968)', role: 'Membro', joinStep: 45 },
       { code: 'FJI', label: 'Figi (13 Ott 1970)', role: 'Membro', joinStep: 47 },
       { code: 'CCP_CHI', label: 'Rep. Popolare Cinese (RPC · Ris. 2758)', role: 'P5 · Veto', joinStep: 48 },
-      { code: 'ZAI', label: 'Repubblica dello Zaire', role: 'Membro', joinStep: 48 },
+      { code: 'ZAI', label: 'Repubblica dello Zaire', role: 'Membro', joinStep: 48, leaveStep: 74, exitReason: 'Fine dello Zaire e nascita della Repubblica Democratica del Congo (COD) il 17 maggio 1997' },
       { code: 'BHU', label: 'Bhutan (21 Set 1971)', role: 'Membro', joinStep: 48 },
       { code: 'BHR', label: 'Bahrein (21 Set 1971)', role: 'Membro', joinStep: 48 },
       { code: 'QAT', label: 'Qatar (21 Set 1971)', role: 'Membro', joinStep: 48 },
@@ -1245,12 +1254,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 73,
-        toStep: 99,
+        toStep: 73,
         status: 'active',
         statusLabel: 'Attiva · Unione Europea (UE-15) · CIG di Torino (Mar 1996 · Pre-Amsterdam 1997) · Schengen Ancora 7 Stati',
         phaseTitle: 'UE-15 (1996) · Conferenza Intergovernativa di Torino & Schengen a 7 Stati',
         summary:
           'Nel 1996 l’Unione Europea conta ancora 15 Stati membri. A marzo si apre a Torino la Conferenza Intergovernativa (CIG) che condurrà al Trattato di Amsterdam (ottobre 1997); Italia, Austria e Grecia non hanno ancora avviato l’applicazione operativa dello Spazio Schengen.',
+      },
+      {
+        fromStep: 74,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · Unione Europea (UE-15) · Firma Trattato di Amsterdam (2 Ott) · Schengen Aeroporti ITA (26 Ott) & AUT (1° Dic)',
+        phaseTitle: 'UE-15 (1997) · Firma Trattato di Amsterdam (2 Ott) & Avvio Schengen Aeroporti (ITA / AUT)',
+        summary:
+          'Il 2 ottobre 1997 i 15 Stati UE firmano il Trattato di Amsterdam (in vigore solo dal 1° maggio 1999). L’Italia (26 ottobre) e l’Austria (1° dicembre) avviano la prima fase operativa di Schengen negli aeroporti (rimozione confini terrestri nella primavera 1998). Nessun Euro attivo (solo dal 1° gennaio 1999).',
       },
     ],
     milestones: [
@@ -1891,12 +1909,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 73,
-        toStep: 99,
+        toStep: 73,
         status: 'active',
         statusLabel: 'Attiva · 16 Membri · Transizione IFOR → SFOR in Bosnia (20 Dic 1996)',
         phaseTitle: 'NATO 1996 · Missione di Stabilizzazione SFOR in Bosnia ed Erzegovina (20 Dic)',
         summary:
           'Nel 1996 la NATO resta a 16 membri (primo allargamento orientale solo nel 1999). Il 20 dicembre 1996 la forza di stabilizzazione SFOR subentra a IFOR in Bosnia ed Erzegovina per vigilare sulla linea IEBL di Dayton.',
+      },
+      {
+        fromStep: 74,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 16 Membri · Atto Fondatore NATO–Russia (27 Mag) & Invito Madrid POL/CZE/HUN (8–9 Lug 1997)',
+        phaseTitle: 'NATO 1997 · Atto Fondatore NATO–Russia (Parigi) & Vertice di Madrid (Inviti Pre-1999)',
+        summary:
+          'Il 27 maggio 1997 viene firmato a Parigi l’Atto Fondatore NATO–Russia. Al Vertice di Madrid (8–9 luglio 1997) la NATO invita ufficialmente Polonia, Repubblica Ceca e Ungheria a negoziare l’adesione (ingresso effettivo solo nel marzo 1999; membri ancora 16 al 31 dicembre 1997).',
       },
     ],
     milestones: [
@@ -3936,12 +3963,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 61,
-        toStep: 99,
+        toStep: 73,
         status: 'active',
         statusLabel: 'Attiva · 50 Stati (Ingresso RASD & Ritiro del Marocco MAR · 12 Nov 1984 · Alto Volta -> Burkina Faso)',
         phaseTitle: 'XX Vertice di Addis Abeba (12 Nov 1984): Seggio alla `RASD` & Ritiro del Marocco (`MAR`) · Burkina Faso',
         summary:
           "Al XX Vertice OUA di Addis Abeba (12 novembre 1984) la Repubblica Araba Sahrawi Democratica (`RASD`) viene insediata ufficialmente provocando il ritiro del Marocco (`MAR`) dall'Organizzazione. L'Alto Volta assume la nuova denominazione Burkina Faso (4 ago 1984 · Thomas Sankara).",
+      },
+      {
+        fromStep: 74,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 50 Stati (RDC ex Zaire 17 Mag · Crisi Comore & Sierra Leone · 1997)',
+        phaseTitle: 'OUA 1997 · Subentro RD del Congo (COD), Crisi Comore & Embargo Sierra Leone',
+        summary:
+          'Il 17 maggio 1997 la Repubblica Democratica del Congo (COD) sostituisce lo Zaire nell’OUA dopo la vittoria dell’AFDL; l’organizzazione segue la crisi separatista di Anjouan/Mohéli nelle Comore e sostiene l’embargo contro la giunta AFRC/RUF in Sierra Leone.',
       },
     ],
     milestones: [
@@ -3964,7 +4000,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'CAF', role: 'Fondatore', joinStep: 40 },
       { code: 'TCD', role: 'Fondatore', joinStep: 40 },
       { code: 'COG', role: 'Fondatore', joinStep: 40 },
-      { code: 'COD', role: 'Fondatore', joinStep: 40, leaveStep: 48 },
+      { code: 'COD', label: 'RD del Congo (ex Zaire · 17 Mag 1997)', role: 'Fondatore', joinStep: 40, leaveStep: 48, rejoinStep: 74 },
       { code: 'BEN', role: 'Fondatore', joinStep: 40 },
       { code: 'UAR', label: 'RAU / Egitto', role: 'Fondatore', joinStep: 40, leaveStep: 48 },
       { code: 'ETH', role: 'Fondatore', joinStep: 40 },
@@ -4001,7 +4037,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'MUS', label: 'Mauritius', role: 'Membro', joinStep: 45 },
       { code: 'SWZ', label: 'Swaziland', role: 'Membro', joinStep: 45 },
       { code: 'GNQ', label: 'Guinea Equatoriale', role: 'Membro', joinStep: 45 },
-      { code: 'ZAI', label: 'Repubblica dello Zaire', role: 'Fondatore', joinStep: 48 },
+      { code: 'ZAI', label: 'Repubblica dello Zaire', role: 'Fondatore', joinStep: 48, leaveStep: 74, exitReason: 'Fine dello Zaire e nascita della Repubblica Democratica del Congo (COD) il 17 maggio 1997' },
       { code: 'EGY', label: "Repubblica Araba d'Egitto", role: 'Fondatore', joinStep: 48 },
       { code: 'GNB', label: 'Repubblica di Guinea-Bissau (19 Nov 1973 · UDI PAIGC)', role: 'Membro', joinStep: 50 },
       { code: 'MOZ', label: 'Repubblica Popolare del Mozambico (25 Giu 1975)', role: 'Membro', joinStep: 52 },
@@ -4068,18 +4104,38 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 61,
-        toStep: 99,
+        toStep: 71,
         status: 'active',
         statusLabel: 'Attiva · 6 Membri (+Negara Brunei Darussalam `BRN` · 7 Gen 1984)',
         phaseTitle: 'Primo Allargamento ASEAN (7 Gen 1984): Ingresso del Brunei (`BRN` · 6 Membri)',
         summary:
           "Il 7 gennaio 1984, sei giorni dopo l'indipendenza dal Regno Unito, il Negara Brunei Darussalam (`BRN`) aderisce all'ASEAN divenendone il 6° Stato membro accanto ai cinque fondatori (`IDN`, `MAL`, `PHL`, `SGP`, `SIA`).",
       },
+      {
+        fromStep: 72,
+        toStep: 73,
+        status: 'active',
+        statusLabel: 'Attiva · 7 Membri (+Vietnam `VIE` · 28 Lug 1995)',
+        phaseTitle: 'Secondo Allargamento ASEAN (28 Lug 1995): Ingresso del Vietnam (`VIE` · 7 Membri)',
+        summary:
+          'Il 28 luglio 1995 il Vietnam aderisce ufficialmente all’ASEAN portando il blocco a 7 Stati membri (`IDN`, `MAL`, `PHL`, `SGP`, `SIA`, `BRN`, `VIE`).',
+      },
+      {
+        fromStep: 74,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 9 Membri (+Laos & Myanmar 23 Lug 1997 · Cambogia Congelata Pre-Apr 1999)',
+        phaseTitle: 'Terzo Allargamento ASEAN (23 Lug 1997): Ingressi di Laos & Myanmar (9 Membri)',
+        summary:
+          'Il 23 luglio 1997 Laos (`LAO`) e Myanmar (`BUR`) aderiscono ufficialmente all’ASEAN portando gli Stati membri a 9. L’adesione della Cambogia (`CAM`) viene congelata e rinviata a causa della crisi politica di luglio (entrerà solo nell’aprile 1999).',
+      },
     ],
     milestones: [
       { step: 44, dateLabel: '8 Ago 1967', title: 'Firma della Dichiarazione di Bangkok', detail: 'I cinque ministri degli Esteri fondano l’ASEAN a Bangkok come organizzazione di cooperazione del Sud-Est asiatico.' },
       { step: 53, dateLabel: '23–24 Feb 1976', title: 'Vertice di Bali · Trattato TAC & Segretariato Permanente', detail: 'Primo vertice dei leader ASEAN a Bali: firmato il Trattato di Amicizia e Cooperazione (TAC) e istituito il Segretariato Permanente a Giacarta.' },
       { step: 61, dateLabel: '7 Gen 1984', title: 'Ingresso del Brunei (`BRN` · 6° Membro ASEAN)', detail: "Primo allargamento dalla fondazione del 1967: il Brunei entra nell'ASEAN sei giorni dopo l'indipendenza." },
+      { step: 72, dateLabel: '28 Lug 1995', title: 'Ingresso del Vietnam (`VIE` · 7° Membro ASEAN)', detail: 'Il Vietnam diventa il 7° membro dell’ASEAN.' },
+      { step: 74, dateLabel: '23 Lug 1997', title: 'Ingressi di Laos & Myanmar (9 Membri · Cambogia Congelata)', detail: 'Laos e Myanmar aderiscono all’ASEAN; ingresso della Cambogia rinviato dopo gli scontri del 5–6 luglio a Phnom Penh.' },
     ],
     members: [
       { code: 'IDN', label: 'Indonesia (Nuovo Ordine Suharto)', role: 'Fondatore', joinStep: 44 },
@@ -4088,6 +4144,9 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'SGP', label: 'Singapore', role: 'Fondatore', joinStep: 44 },
       { code: 'SIA', label: 'Thailandia', role: 'Fondatore', joinStep: 44 },
       { code: 'BRN', label: 'Negara Brunei Darussalam (7 Gen 1984)', role: 'Membro', joinStep: 61 },
+      { code: 'VIE', label: 'Vietnam (28 Lug 1995)', role: 'Membro', joinStep: 72 },
+      { code: 'LAO', label: 'Laos (23 Lug 1997)', role: 'Membro', joinStep: 74 },
+      { code: 'BUR', label: 'Myanmar (23 Lug 1997)', role: 'Membro', joinStep: 74 },
     ],
   },
 
@@ -4317,12 +4376,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 73,
-        toStep: 99,
+        toStep: 73,
         status: 'active',
         statusLabel: 'Attiva · 12 Membri Stabili (Comunità RUS–BLR 2 Apr · Chasavjurt 31 Ago · Tregua TJK 23 Dic 1996)',
         phaseTitle: 'CSI 1996 · Comunità Russia–Bielorussia, Referendum BLR (24 Nov) & Tregua di Mosca in Tagikistan',
         summary:
           'Nel 1996 la CSI resta a 12 membri (Paesi baltici fuori). Il 2 aprile Mosca e Minsk firmano il trattato della Comunità Russia–Bielorussia (precursore dello Stato dell’Unione del 1999); il 24 novembre Lukašėnka amplia i poteri presidenziali tramite referendum. Il 31 agosto gli Accordi di Chasavjurt chiudono la Prima Guerra Cecena; il 23 dicembre governo tagiko e UTO firmano a Mosca una tregua quadro (pace definitiva giu 1997).',
+      },
+      {
+        fromStep: 74,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 12 Membri (Trattato d’Unione RUS–BLR 2 Apr · Flotta Mar Nero 28–31 Mag · Pace TJK 27 Giu · Akmola 10 Dic)',
+        phaseTitle: 'CSI 1997 · Unione RUS–BLR, Accordi Crimea/Sebastopoli, Pace Tagikistan & Capitale Akmola',
+        summary:
+          'Nel 1997 la CSI resta a 12 membri (Paesi baltici fuori). Il 2 aprile Mosca e Minsk firmano il Trattato d’Unione; il 12 maggio El’cin e Maschadov firmano la pace Russia–Cecenia; il 28–31 maggio Russia e Ucraina chiudono la spartizione della Flotta del Mar Nero (locazione 20 anni di Sebastopoli) e il Trattato di Amicizia; il 27 giugno l’Accordo Generale chiude la guerra civile in Tagikistan; il 10 dicembre il Kazakistan trasferisce la capitale ad Akmola (non ancora Astana).',
       },
     ],
     milestones: [

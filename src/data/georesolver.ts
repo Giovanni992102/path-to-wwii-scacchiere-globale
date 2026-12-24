@@ -5,6 +5,7 @@ import { SPLIT_1993_PARENTS, refineSplit1993Timeline } from './splits1993Timelin
 import { SPLIT_1994_PARENTS, refineSplit1994Timeline } from './splits1994Timeline';
 import { SPLIT_1995_PARENTS, refineSplit1995Timeline } from './splits1995Timeline';
 import { SPLIT_1996_PARENTS, refineSplit1996Timeline } from './splits1996Timeline';
+import { SPLIT_1997_PARENTS, refineSplit1997Timeline } from './splits1997Timeline';
 import { resolveBritishCameroonsProvince } from './britishCameroonsProvinces';
 import { resolveNigeriaProvince } from './nigeriaProvinces';
 import { resolveCongoProvince } from './congoProvinces';
@@ -9471,7 +9472,7 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
           );
         }
         if (vicKey === 'VIC_MAD' && s >= 11) {
-          const isComoros = nid === 'KM' || nid === 'COM' || nid === 'KM_COMOROS' || nrm_hb.includes('comor');
+          const isComoros = nid === 'KM' || nid === 'COM' || nid === 'KM_COMOROS' || nid === 'KM_ANJOUAN_MOHELI' || nrm_hb.includes('comor');
           if (s >= 55 && isComoros) {
             return makeResult(
               'COM',
@@ -16500,9 +16501,445 @@ export function applyStep73Overrides(ft: any, s: number, res: ResolvedTerritory)
   return res;
 }
 
+export function applyStep74Overrides(ft: any, s: number, res: ResolvedTerritory): ResolvedTerritory {
+  if (s < 74) return res;
+  const p = ft?.properties || {};
+  const cleanId = String(ft?.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
+  const rawName = String(p.NAME_LATN || p.NUTS_NAME || p.NAME_ENGL || p.name || '').trim();
+
+  // 1. Hong Kong (1° Lug 1997 -> HKSAR / PRC) & Macao (ancora Portogallo pre-20 Dic 1999)
+  if (cleanId === 'CHN_HONGKONG') {
+    return makeResult(
+      'HKSAR',
+      'Hong Kong — Regione Amministrativa Speciale della RPC (HKSAR · 1° Lug 1997)',
+      '1° Luglio 1997 (mezzanotte 30 giu / 1° lug): cessa la colonia britannica e il Regno Unito trasferisce la sovranità sull’intero territorio di Hong Kong alla Repubblica Popolare Cinese secondo il principio “Un Paese, due sistemi” (Capo dell’Esecutivo Tung Chee-hwa; nuova bandiera Bauhinia bianca HKG_1997).',
+      'Comintern',
+      "Repubblica Popolare Cinese — HKSAR (Tung Chee-hwa · 1° Lug 1997 · HKG_1997)"
+    );
+  }
+  if (cleanId === 'CHN_MACAU') {
+    return makeResult(
+      'POR',
+      'Macao — Amministrazione Portoghese (Pre-Passaggio RPC 20 Dic 1999)',
+      '31 Dicembre 1997: mentre Hong Kong è passata alla RPC il 1° luglio 1997, Macao conserva ancora la sovranità e la bandiera del Portogallo fino al 20 dicembre 1999.',
+      'Alleati',
+      'Repubblica Portoghese — Macao (Resta POR fino al 20 Dic 1999)'
+    );
+  }
+
+  // 2. Repubblica Democratica del Congo (ex Zaire) — Vittoria totale AFDL (17 Mag 1997 · COD_1997)
+  if (
+    cleanId === 'CD_KIVU_EAST_AFDL' ||
+    cleanId === 'CD_ORIENTALE_ITURI' ||
+    cleanId === 'CD_KIVU' ||
+    cleanId === 'CD_ORIENTALE' ||
+    cleanId === 'CD_LEOPOLDVILLE' ||
+    cleanId === 'CD_KATANGA' ||
+    cleanId === 'CD_EQUATEUR' ||
+    cleanId === 'CD_KASAI_WEST' ||
+    cleanId === 'CD_SUD_KASAI'
+  ) {
+    return makeResult(
+      'COD',
+      cleanId === 'CD_LEOPOLDVILLE'
+        ? 'Kinshasa — Repubblica Democratica del Congo (Presa AFDL 17 Mag 1997 · COD_1997)'
+        : cleanId === 'CD_ORIENTALE'
+        ? 'Orientale (Kisangani) — RDC (Caduta 15 Mar 1997 · Vittoria AFDL)'
+        : cleanId === 'CD_KATANGA'
+        ? 'Katanga (Lubumbashi) — RDC (Caduta 9 Apr 1997 · Vittoria AFDL)'
+        : `${rawName || cleanId} — Repubblica Democratica del Congo (ex Zaire · Kabila 1997)`,
+      'Gennaio–Maggio 1997 (Prima Guerra del Congo): l’AFDL di Laurent-Désiré Kabila (sostenuta da Ruanda [RPA], Uganda [UPDF] e Angola) espugna Kisangani (15 mar), Lubumbashi (9 apr) e Kinshasa (17 mag; Mobutu fugge il 16 mag e muore in esilio il 7 set). Abolito lo Zaire e proclamata la RDC (bandiera COD_1997); truppe/consiglieri RPA e UPDF restano ancora alleati pre-ago 1998.',
+      'Neutrale',
+      'Repubblica Democratica del Congo — Pres. Laurent-Désiré Kabila (Kinshasa · COD_1997 · Dic 1997)'
+    );
+  }
+
+  // 3. Comore — Secessione unilaterale di Anjouan (3 Ago) e Mohéli (11 Ago) vs Grande Comore (Moroni)
+  if (cleanId === 'KM_ANJOUAN_MOHELI') {
+    return makeResult(
+      'COM_ANJ',
+      'Anjouan & Mohéli — Secessione Unilaterale dalle Comore (3 / 11 Ago 1997)',
+      '3 e 11 Agosto 1997: Anjouan (Ndzuwani) dichiara unilateralmente l’indipendenza chiedendo invano la riannessione alla Francia, seguita da Mohéli (Mwali). Fallito lo sbarco governativo di settembre; bandiera ancora COM_1996 (insegna rossa con mano bianca formalizzata solo nel feb 1998).',
+      'Neutrale',
+      'Anjouan & Mohéli — Secessione Non Riconosciuta (Foundi Abdallah Ibrahim · Ago–Dic 1997)'
+    );
+  }
+  if (cleanId === 'KM_COMOROS') {
+    return makeResult(
+      'COM',
+      'Grande Comore (Moroni) — Rep. Federale Islamica delle Comore (Crisi 1997)',
+      'Agosto–Dicembre 1997: dopo la secessione unilaterale di Anjouan (3 ago) e Mohéli (11 ago) e il fallito sbarco militare di settembre, il governo di Moroni controlla di fatto la sola isola di Grande Comore (bandiera COM_1996).',
+      'Neutrale',
+      'Repubblica Federale Islamica delle Comore — Pres. Mohamed Taki Abdoulkarim (Moroni · COM_1996)'
+    );
+  }
+
+  // 4. Congo-Brazzaville — Seconda Guerra Civile (5 Giu–15 Ott 1997 · Denis Sassou Nguesso)
+  if (cleanId === 'AEF_CG') {
+    return makeResult(
+      'COG',
+      'Repubblica del Congo (Brazzaville) — Vittoria Cobras & Intervento Angolano (Ott 1997)',
+      '5 Giugno – 25 Ottobre 1997: guerra civile tra i Cocoyes del pres. Pascal Lissouba e i Cobras dell’ex dittatore Denis Sassou Nguesso. Con il decisivo intervento militare dell’Angola (che occupa anche Pointe-Noire), i Cobras conquistano Brazzaville il 15 ottobre e Sassou Nguesso torna presidente il 25 ottobre.',
+      'Neutrale',
+      'Repubblica del Congo — Pres. Denis Sassou Nguesso (Brazzaville · 25 Ott 1997)'
+    );
+  }
+
+  // 5. Sierra Leone (Golpe AFRC/RUF 25 Mag 1997) & Liberia (Charles Taylor 2 Ago 1997)
+  if (cleanId === 'HIST_XX_SIERRA_LEONE') {
+    return makeResult(
+      'SLE',
+      'Sierra Leone — Giunta AFRC/RUF (25 Mag 1997) · ECOMOG a Lungi',
+      '25 Maggio 1997: il colpo di Stato del magg. Johnny Paul Koroma (AFRC) depone il pres. eletto Ahmad Tejan Kabbah alleandosi con il RUF. La giunta controlla Freetown e gran parte dell’entroterra sotto embargo ONU/ECOWAS, mentre l’ECOMOG presidia l’aeroporto di Lungi e il confine guineano.',
+      'Neutrale',
+      'Sierra Leone — Giunta AFRC/RUF (Magg. Johnny Paul Koroma · Freetown · Dic 1997)'
+    );
+  }
+  if (cleanId === 'HIST_XX_LIBERIA') {
+    return makeResult(
+      'LBR',
+      'Liberia — Pres. Charles Taylor (Fine Prima Guerra Civile · 2 Ago 1997)',
+      '19 Luglio / 2 Agosto 1997: Charles Taylor vince le elezioni generali e si insedia come Presidente, chiudendo formalmente la Prima Guerra Civile Liberiana (1989–1997).',
+      'Neutrale',
+      'Repubblica di Liberia — Pres. Charles Taylor (Monrovia · 2 Ago 1997)'
+    );
+  }
+
+  // 6. Algeria (massacri 1997) & Egitto (Luxor 17 Nov 1997)
+  if (cleanId === 'DZ16' || cleanId === 'HB_ALGERIA') {
+    return makeResult(
+      'DZA',
+      `${rawName || 'Algeria'} — Picco Massacri Guerra Civile (Raïs, Bentalha, Relizane · 1997)`,
+      '1997 (Guerra Civile Algerina): picco drammatico di violenze rurali contro civili con i massacri di Raïs (28–29 ago), Bentalha (22–23 set) e Relizane (30 dic 1997).',
+      'Neutrale',
+      'Repubblica Democratica Popolare di Algeria — Pres. Liamine Zéroual (Dic 1997)'
+    );
+  }
+  if (cleanId === 'EGLX') {
+    return makeResult(
+      'EGY',
+      'Luxor — Strage al Tempio di Hatshepsut (17 Nov 1997)',
+      '17 Novembre 1997: un attentato di al-Gama’a al-Islamiyya al tempio di Hatshepsut (Deir el-Bahari, Luxor) provoca 62 vittime tra turisti e forze di sicurezza egiziane.',
+      'Neutrale',
+      "Repubblica Araba d'Egitto — Pres. Hosni Mubarak (Luxor · 17 Nov 1997)"
+    );
+  }
+
+  // 7. Albania — Crisi Piramidi Finanziarie & Operazione Alba (15 Apr–12 Ago 1997)
+  if (cleanId.startsWith('AL0')) {
+    return makeResult(
+      'ALB',
+      `${rawName || cleanId} — Albania Post-Operazione Alba (Pres. Meidani · Dic 1997)`,
+      'Gennaio–Dicembre 1997: il crollo delle piramidi finanziarie scatena una rivolta armata nel sud (Valona, Saranda, Argirocastro). La forza multinazionale Operazione Alba guidata dall’Italia (15 apr–12 ago) stabilizza il Paese; dopo le elezioni di giugno–luglio Rexhep Meidani (24 lug) sostituisce Berisha e Fatos Nano guida il governo.',
+      'Neutrale',
+      "Repubblica d'Albania — Pres. Rexhep Meidani · PM Fatos Nano (Tirana · Dic 1997)"
+    );
+  }
+
+  // 8. Ex-Jugoslavia: UNTAES ancora attiva (pre-15 Gen 1998), Bosnia (Plavšić vs Pale · Brčko sospeso), RFJ & Kosovo (UÇK 28 Nov)
+  if (cleanId === 'HR025_RSK' || cleanId === 'HR026_RSK') {
+    return makeResult(
+      'UNTAES',
+      cleanId === 'HR025_RSK'
+        ? 'Baranja — Ancora Amministrazione Transitoria ONU UNTAES (Pre-15 Gen 1998)'
+        : 'Vukovar & Ilok — Slavonia Orientale UNTAES (Pre-Reintegrazione 15 Gen 1998)',
+      '31 Dicembre 1997: la Slavonia Orientale, Baranja e Sirmia Occidentale restano ancora sotto amministrazione transitoria ONU UNTAES per altri quindici giorni (reintegrazione formale alla Croazia solo il 15 gennaio 1998).',
+      'Neutrale',
+      'UNTAES (ONU) — Amministrazione Transitoria Slavonia Orientale (Fino al 15 Gen 1998)'
+    );
+  }
+  if (cleanId === 'YUG_HIST_BOSNIA') {
+    return makeResult(
+      'BIH',
+      'Bosnia ed Erzegovina — FBiH (Bandiera ai 6 Gigli BIH_1992 · SFOR · Dic 1997)',
+      '31 Dicembre 1997: la Bosnia ed Erzegovina conserva ancora la bandiera bianca con scudo blu ai sei gigli d’oro (sostituita solo il 4 febbraio 1998). La missione NATO SFOR vigila sulla IEBL di Dayton.',
+      'Neutrale',
+      'Bosnia ed Erzegovina — FBiH (BIH_1992 · SFOR · Dic 1997)'
+    );
+  }
+  if (cleanId === 'BA_HIST_SRPSKA' || cleanId === 'BA_HIST_CERSKA' || cleanId === 'BA_HIST_SREBRENICA_ZEPA') {
+    return makeResult(
+      'SRPSKA',
+      cleanId === 'BA_HIST_SRPSKA'
+        ? 'Republika Srpska — Frattura Politica Plavšić (Banja Luka) vs. Pale (1997)'
+        : `${rawName || cleanId} — Republika Srpska (SFOR · Dic 1997)`,
+      '1997 (Republika Srpska): dura crisi istituzionale tra la presidente Biljana Plavšić (sede a Banja Luka, sostenuta dall’Occidente) e i falchi leali a Pale (Momčilo Krajišnik) in vista delle elezioni parlamentari di fine anno.',
+      'Neutrale',
+      'Republika Srpska — Pres. Biljana Plavšić (Banja Luka · SFOR · Dic 1997)'
+    );
+  }
+  if (cleanId === 'BA_HIST_BRCKO') {
+    return makeResult(
+      'SRPSKA',
+      'Corridoio di Brčko — Arbitrato Internazionale Rinviato (Gestione RS · Dic 1997)',
+      '31 Dicembre 1997: l’arbitrato internazionale su Brčko è stato rinviato; il corridoio resta ancora sotto gestione della Republika Srpska con supervisione internazionale (Distretto autonomo solo nel 1999–2000).',
+      'Neutrale',
+      'Republika Srpska / Brčko — Arbitrato Rinviato (Dic 1997)'
+    );
+  }
+  if (cleanId === 'YUG_HIST_KOSOVO') {
+    return makeResult(
+      'FRY',
+      'Kosovo — Prima Apparizione Pubblica UÇK/KLA (28 Nov 1997 · Pre-Guerra 1998)',
+      '28 Novembre 1997: durante un funerale nel villaggio di Llaushë (Drenica), l’Esercito di Liberazione del Kosovo (UÇK/KLA) appare pubblicamente in uniforme per la prima volta. La guerra aperta NON è ancora iniziata (esploderà tra febbraio e marzo 1998).',
+      'Neutrale',
+      'Repubblica Federale di Jugoslavia (Serbia) — Kosovo (Pre-Guerra 1998 · Dic 1997)'
+    );
+  }
+  if (cleanId === 'ME000') {
+    return makeResult(
+      'FRY',
+      'Montenegro — Vittoria di Milo Đukanović (Ott 1997 · Giura 15 Gen 1998)',
+      'Ottobre 1997: Milo Đukanović rompe con Slobodan Milošević e vince le presidenziali montenegrine (si insedierà il 15 gennaio 1998). Il Montenegro resta parte integrante della Repubblica Federale di Jugoslavia.',
+      'Neutrale',
+      'Repubblica Federale di Jugoslavia — Montenegro (Dic 1997)'
+    );
+  }
+
+  // 9. Spazio Post-Sovietico: Cecenia, Tagikistan (Pace 27 Giu), Crimea/Sebastopoli, Kazakistan (Akmola), Turkmenistan (TKM_1997)
+  if (
+    cleanId === 'SOV_ADM1_RUS_31_Chechnya' ||
+    cleanId === 'SOV_ADM1_RUS_31_CHECHNYA' ||
+    cleanId === 'SOV_ADM1_RUS_31_CHECHNYA_SOUTH'
+  ) {
+    return makeResult(
+      'ICH',
+      cleanId === 'SOV_ADM1_RUS_31_CHECHNYA_SOUTH'
+        ? 'Cecenia Meridionale — Rilievi (ICH · Trattato Russia–Cecenia 12 Mag 1997)'
+        : 'Groznyj — Repubblica Cecena di Ichkeria (Pres. Maschadov · Trattato 12 Mag 1997)',
+      'Gennaio–Maggio 1997: completato a inizio gennaio lo sgombero militare russo, Aslan Maschadov è eletto presidente dell’Ichkeria (27 gen) e il 12 maggio firma a Mosca con Boris El’cin il trattato di pace che rinvia la questione dello status finale. Entità de facto indipendente ma non riconosciuta.',
+      'Neutrale',
+      'Repubblica Cecena di Ichkeria — Pres. Aslan Maschadov (Groznyj · De Facto · Dic 1997)'
+    );
+  }
+  if (cleanId.startsWith('SOV_ADM1_TJK_')) {
+    return makeResult(
+      'TJK',
+      `${rawName || cleanId} — Repubblica del Tagikistan (Pace Finale 27 Giu 1997)`,
+      '27 Giugno 1997: Emomali Rahmonov e il leader dell’Opposizione Tagika Unita (UTO) Said Abdullo Nuri firmano a Mosca l’Accordo Generale, chiudendo formalmente cinque anni di guerra civile tagika (1992–1997).',
+      'Neutrale',
+      'Repubblica del Tagikistan — Pres. Emomali Rahmonov (Accordo di Pace 27 Giu 1997)'
+    );
+  }
+  if (cleanId === 'SOV_ADM1_UKR_99_Sevastopol' || cleanId === 'SOV_ADM1_UKR_91_Autonomous_Republic_of_Crimea') {
+    return makeResult(
+      'UKR',
+      cleanId === 'SOV_ADM1_UKR_99_Sevastopol'
+        ? 'Sebastopoli — Accordi Flotta del Mar Nero (28 Mag 1997 · Locazione 20 Anni RUS)'
+        : 'Crimea — Ucraina (Trattato di Amicizia RUS–UKR 31 Mag 1997)',
+      '28–31 Maggio 1997: Ucraina e Russia firmano gli accordi sulla spartizione della Flotta del Mar Nero e la locazione ventennale delle basi navali di Sebastopoli (28 mag), seguiti dal Trattato di Amicizia, Cooperazione e Partenariato con mutuo riconoscimento dei confini esistenti (31 mag).',
+      'Neutrale',
+      'Ucraina — Crimea / Sebastopoli (Accordi 28–31 Mag 1997)'
+    );
+  }
+  if (cleanId === 'SOV_ADM1_KAZ_143_ALMATY' || cleanId === 'SOV_ADM1_KAZ_145_ASTANA') {
+    return makeResult(
+      'KAZ',
+      cleanId === 'SOV_ADM1_KAZ_145_ASTANA'
+        ? 'Akmola — Nuova Capitale Ufficiale del Kazakistan (10 Dic 1997 · Pre-Astana Mag 1998)'
+        : 'Almaty — Ex Capitale del Kazakistan (Trasferita ad Akmola il 10 Dic 1997)',
+      '10 Dicembre 1997: la capitale ufficiale del Kazakistan viene spostata da Almaty ad Akmola. Nota anti-anacronismo: la città si chiama ancora Akmola al 31 dicembre 1997 (verrà rinominata Astana solo il 6 maggio 1998).',
+      'Neutrale',
+      'Repubblica del Kazakistan — Pres. Nursultan Nazarbaev (Capitale Akmola · 10 Dic 1997)'
+    );
+  }
+  if (cleanId.startsWith('SOV_ADM1_TKM_')) {
+    return makeResult(
+      'TKM',
+      `${rawName || cleanId} — Turkmenistan (Nuova Bandiera TKM_1997 · 29 Gen 1997)`,
+      "29 Gennaio 1997: il Turkmenistan aggiorna la propria bandiera aggiungendo due rami d'ulivo dorati alla base della fascia ornamentale rossa (simbolo della neutralità permanente riconosciuta dall'ONU; proporzioni 1:2).",
+      'Neutrale',
+      'Turkmenistan — Pres. Saparmyrat Nyýazow (Aşgabat · TKM_1997)'
+    );
+  }
+
+  // 10. Territori Palestinesi (Protocollo di Hebron 15–17 Gen 1997: H1 ANP ~80% / H2 ISR ~20%)
+  if (cleanId === 'PAL_SAM') {
+    return makeResult(
+      'ISR',
+      'Cisgiordania — Protocollo di Hebron (15–17 Gen 1997 · H1 ~80% ANP / H2 ~20% ISR)',
+      '15–17 Gennaio 1997 (Protocollo di Hebron): Israele (Netanyahu) e OLP (Arafat) dividono Hebron (Al-Khalil) in settore H1 (~80%, amministrazione civile e sicurezza ANP con bandiera palestinese) e settore H2 (~20%, Città Vecchia, Tomba dei Patriarchi e insediamenti sotto sicurezza militare diretta ISR).',
+      'Alleati',
+      "Cisgiordania — Protocollo di Hebron (H1 ANP / H2 ISR · Gen 1997)"
+    );
+  }
+  if (cleanId === 'PAL_GAZ') {
+    return makeResult(
+      'PSE',
+      'Striscia di Gaza — Autorità Nazionale Palestinese (ANP · Dic 1997)',
+      '1997: l’ANP di Yasser Arafat mantiene il controllo di Gaza e del nuovo settore H1 di Hebron (da gen 1997).',
+      'Neutrale',
+      'Autorità Nazionale Palestinese (ANP) — Pres. Yasser Arafat (Gaza · Dic 1997)'
+    );
+  }
+
+  // 11. Afghanistan — Mazar-i-Sharif (Mag 1997), 3 Riconoscimenti Talebani & Bandiera con Shahada (27 Ott 1997)
+  if (
+    cleanId === 'AF_KAN' ||
+    cleanId === 'AF_ZAB' ||
+    cleanId === 'AF_HEL' ||
+    cleanId === 'AF_NIM' ||
+    cleanId === 'AF_FRA' ||
+    cleanId === 'AF_HER' ||
+    cleanId === 'AF_URU' ||
+    cleanId === 'AF_GHA' ||
+    cleanId === 'AF_WAR' ||
+    cleanId === 'AF_LOG' ||
+    cleanId === 'AF_PIA' ||
+    cleanId === 'AF_PKA' ||
+    cleanId === 'AF_KHO' ||
+    cleanId === 'AF_KAB' ||
+    cleanId === 'AF_NAN' ||
+    cleanId === 'AF_LAG' ||
+    cleanId === 'AF_KNR' ||
+    cleanId === 'AF_GHO' ||
+    cleanId === 'AF_BDG'
+  ) {
+    return makeResult(
+      'AFG_TALIBAN',
+      cleanId === 'AF_KAB'
+        ? 'Kabul — Emirato Islamico (AFG_TALIBAN_1997 · Shahada 27 Ott · 3 Riconoscimenti)'
+        : `${rawName || cleanId} — Emirato Islamico dell’Afghanistan (Talebani · Dic 1997)`,
+      'Maggio–Dicembre 1997: dopo un breve ingresso a Mazar-i-Sharif (24 mag) seguito da dura cacciata, i Talebani ottengono il riconoscimento diplomatico da soli tre Stati: Pakistan (25 mag), Arabia Saudita (26 mag) ed Emirati Arabi Uniti (27 mag). Il 27 ottobre adottano la bandiera bianca con Shahada nera (AFG_TALIBAN_1997). Controllo ~65–70% del Paese.',
+      'Neutrale',
+      'Emirato Islamico dell’Afghanistan — Mullah Omar (Riconosciuto solo da PAK/SAU/ARE · AFG_TALIBAN_1997)'
+    );
+  }
+  if (
+    cleanId === 'AF_PAN' ||
+    cleanId === 'AF_KAP' ||
+    cleanId === 'AF_PAR' ||
+    cleanId === 'AF_TAK' ||
+    cleanId === 'AF_BDS' ||
+    cleanId === 'AF_KDZ' ||
+    cleanId === 'AF_BGL' ||
+    cleanId === 'AF_SAM' ||
+    cleanId === 'AF_BAL' ||
+    cleanId === 'AF_JOW' ||
+    cleanId === 'AF_FYB' ||
+    cleanId === 'AF_SAR' ||
+    cleanId === 'AF_BAM' ||
+    cleanId === 'AF_DAY' ||
+    cleanId === 'AF_NUR'
+  ) {
+    return makeResult(
+      'AFG',
+      cleanId === 'AF_BAL'
+        ? 'Balkh (Mazar-i-Sharif) — Alleanza del Nord (Respinti Talebani Mag 1997)'
+        : cleanId === 'AF_PAR' || cleanId === 'AF_KDZ'
+        ? `${rawName || cleanId} — Fronte Attivo Alleanza del Nord vs. Talebani (Dic 1997)`
+        : `${rawName || cleanId} — Alleanza del Nord / Fronte Unito (Seggio ONU · Dic 1997)`,
+      cleanId === 'AF_BAL'
+        ? 'Maggio–Settembre 1997: dopo il breve tradimento di Abdul Malik (24 mag) e la sanguinosa espulsione dei Talebani, Abdul Rashid Dostum rientra dalla Turchia a settembre. Mazar-i-Sharif resta all’Alleanza del Nord (cadrà solo nell’agosto 1998).'
+        : '31 Dicembre 1997: l’Alleanza del Nord / Fronte Unito conserva il seggio ONU, Mazar-i-Sharif, Panjshir, nord-est e Hazarajat/Bamyan, con combattimenti attivi nella piana di Shomali e attorno a Kunduz.',
+      'Neutrale',
+      'Stato Islamico dell’Afghanistan (Alleanza del Nord · Seggio ONU · Dic 1997)'
+    );
+  }
+
+  // 12. Iraq — NFZ 36°N/33°N, Incursioni turche anti-PKK (Op. Martello & Alba) & Scontri KDP–PUK
+  if (cleanId === 'IQAR' || cleanId === 'IQDA' || cleanId === 'IQSU') {
+    return makeResult(
+      'IRQ',
+      cleanId === 'IQSU'
+        ? 'As-Sulaymaniyah — PUK (Scontri KDP–PUK Autunno 1997 · NFZ 36°N)'
+        : `${rawName || cleanId} — KDP & Incursioni Turche Anti-PKK (Mag–Aut 1997 · NFZ 36°N)`,
+      'Maggio–Autunno 1997: la Turchia conduce le operazioni transfrontaliere Martello e Alba contro il PKK nel nord Iraq; in autunno riprendono scontri tra KDP (Erbil, Dohuk) e PUK (Sulaymaniyah) sotto copertura della NFZ 36°N.',
+      'Neutrale',
+      `Iraq Settentrionale / ${cleanId === 'IQSU' ? 'PUK' : 'KDP'} (NFZ 36°N · Dic 1997)`
+    );
+  }
+
+  // 13. Cambogia (Hun Sen 5–6 Lug · Pol Pot arrestato da Ta Mok), Sri Lanka (Jaya Sikurui), Tuvalu, PNG, Perù, Montserrat, Messico
+  if (cleanId === 'KH22') {
+    return makeResult(
+      'CAM_DK',
+      'Oddar Meanchey (Anlong Veng) — Scissione Khmer Rossi (Pol Pot Arrestato Lug 1997)',
+      'Luglio 1997: ad Anlong Veng la fazione di Ta Mok arresta e processa Pol Pot (ancora vivo al 31 dic 1997; morirà nell’aprile 1998).',
+      'Comintern',
+      'Khmer Rossi Residui — Ta Mok (Anlong Veng · Dic 1997)'
+    );
+  }
+  if (cleanId === 'LK_NP') {
+    return makeResult(
+      'CEY',
+      'Provincia Settentrionale (Vanni) — Operation Jaya Sikurui su Arteria A9 (Mag–Dic 1997)',
+      'Maggio–Dicembre 1997 (Eelam War III): logorante offensiva governativa Operation Jaya Sikurui per riaprire la strada A9 verso Jaffna attraverso il Vanni; duri scontri con l’LTTE senza sfondamento decisivo.',
+      'Neutrale',
+      'Sri Lanka — Pres. Chandrika Kumaratunga (Vanni / A9 · Dic 1997)'
+    );
+  }
+  if (cleanId === 'TV_ELLICE') {
+    return makeResult(
+      'TVL',
+      'Tuvalu — Ripristino Bandiera del 1978 con Union Jack (TVL_1978 · 11 Apr 1997)',
+      '11 Aprile 1997: Tuvalu abolisce la bandiera transitoria del 1995–1996 e ripristina definitivamente la bandiera azzurro cielo con Union Jack nel cantone e 9 stelle d’oro.',
+      'Neutrale',
+      'Tuvalu — PM Bikenibeu Paeniu (Funafuti · TVL_1978 Ripristinata)'
+    );
+  }
+  if (cleanId === 'PGNSB') {
+    return makeResult(
+      'PNG',
+      'Bougainville — Scandalo Sandline (Mar) & Tregua di Burnham (Ott 1997)',
+      'Marzo–Ottobre 1997: dopo lo scandalo dei mercenari Sandline (mar), le parti firmano in Nuova Zelanda la Tregua di Burnham (ott) congelando temporaneamente il conflitto secessionista su Bougainville.',
+      'Neutrale',
+      'Papua Nuova Guinea — Bougainville (Tregua di Burnham · Ott 1997)'
+    );
+  }
+  if (cleanId === 'HIST_XX_PERU') {
+    return makeResult(
+      'PRU',
+      'Perù — Operazione Chavín de Huántar a Lima (22 Apr 1997)',
+      '22 Aprile 1997: blitz delle forze speciali peruviane nella residenza dell’Ambasciatore del Giappone a Lima, chiudendo la crisi degli ostaggi iniziata nel dicembre 1996.',
+      'Alleati',
+      'Repubblica del Perù — Pres. Alberto Fujimori (Lima · Dic 1997)'
+    );
+  }
+  if (cleanId === 'HIST_XX_MONTSERRAT') {
+    return makeResult(
+      'UK',
+      'Montserrat (UK) — Eruzione Soufrière Hills & Evacuazione Plymouth (Giu 1997)',
+      '25 Giugno 1997: devastanti eruzioni del vulcano Soufrière Hills impongono l’evacuazione permanente della capitale Plymouth e trasformano i due terzi meridionali dell’isola britannica in zona d’esclusione.',
+      'Alleati',
+      'Regno Unito — Montserrat (Zona Esclusione Soufrière Hills · Dic 1997)'
+    );
+  }
+  if (cleanId === 'MX_CHP') {
+    return makeResult(
+      'MEX',
+      'Chiapas — Massacro di Acteal (22 Dic 1997)',
+      '22 Dicembre 1997: paramilitari compiono il massacro di Acteal (45 civili indigeni uccisi) nel Chiapas, in un anno segnato dalla prima perdita storica della maggioranza assoluta del PRI alla Camera federale (lug 1997).',
+      'Alleati',
+      'Stati Uniti Messicani — Pres. Ernesto Zedillo (Chiapas · Dic 1997)'
+    );
+  }
+
+  return res;
+}
+
 export function resolveFeature(ft: any, s: number): ResolvedTerritory {
   if (!ft) return makeResult('NEU', 'Territorio Sconosciuto');
   const preId = String(ft.id || ft.properties?.id || ft.properties?.NUTS_ID || '').toUpperCase().trim();
+  if (s < 74 && SPLIT_1997_PARENTS[preId]) {
+    const parentId = SPLIT_1997_PARENTS[preId];
+    return refineSplit1997Timeline(
+      preId,
+      s,
+      resolveFeature(
+        {
+          ...ft,
+          id: parentId,
+          properties: {
+            ...(ft.properties || {}),
+            id: parentId,
+            NUTS_ID: parentId,
+          },
+        },
+        s
+      )
+    );
+  }
   if (s < 73 && SPLIT_1996_PARENTS[preId]) {
     const parentId = SPLIT_1996_PARENTS[preId];
     return refineSplit1996Timeline(

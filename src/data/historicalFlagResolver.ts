@@ -111,6 +111,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   71: '1994-12-31', // DIC 1994: Palau indip. 1° ott (PLW_1994 5:8 · Koror · ONU 15 dic 185°); Sudafrica fine apartheid 27 apr (SAF_1994 2:3 · Mandela 10 mag · 9 province · rientro Commonwealth 1° giu & AG ONU 23 giu); Walvis Bay -> NAM (1° mar); Aouzou -> TCD (30 mag UNASOG); NAFTA & SEE (1° gen · UE ancora 12, NO AUT/FIN/SWE); Marrakech/WTO firmato 15 apr (non attivo fino 1995); Eurotunnel 6 mag; Budapest/START I 5 dic; Pace Israele-Giordania 26 ott; Iraq riconosce Kuwait 10 nov; Ruanda genocidio & RPF (4–18 lug · profughi Kivu ZAI); Prima Guerra Cecena (11 dic, assalto Grozny 31 dic); Bosnia Washington (18 mar · FBiH), Kupres (3 nov), Pauk APZB (dic), tregua Carter (31 dic); Croazia Zagabria (29 mar · RSK ~26%); Nagorno-Karabakh Horadiz AZE (5 gen) & Protocollo Biškek (12 mag); Abkhazia Inguri (14 mag); Gagauzia autonomia MDA (23 dic); Gaza–Gerico ANP PSE (4 mag · resto Cisgiordania ISR pre-Oslo II); Yemen guerra civile/unità (7 lug); Afghanistan Kabul & Talebani Kandahar/Zabul (AFG_TALIBAN_1994 bianca, Helmand/Herat/Kabul AFG); Angola Huambo MPLA (9 nov) & Lusaka (20 nov); Somalia ritiro USA 31 mar; Chiapas EZLN (1° gen); Haiti Uphold Democracy / Aristide (15 ott); Kim Il-sung †8 lug -> Kim Jong-il; Kučma UKR & Lukašėnka BLR; Jammeh GMB; Muluzi MWI; Zéroual DZA; Berlusconi dimissionario ITA; Itamar Franco ancora Pres. BRA; Anti-1995 guardrails (NO UE 15, NO WTO attivo, NO Schengen attivo, NO Cardoso/Dini, NO Cenepa, NO Bljesak/Oluja/Srebrenica/Dayton, NO Oslo II/morte Rabin, NO Herat/Kabul talebani, NO presa Grozny, NO FDRE Etiopia, NO nuove bandiere BLR/MKD/ERI 1995)
   72: '1995-12-31', // DIC 1995: UE-15 (+AUS/FIN/SWE 1° gen); WTO/OMC attivo (1° gen); Schengen operativo (7 Stati, 26 mar); Barcellona (nov); Nessun nuovo Stato ONU (185 stabili); Nigeria sospesa Commonwealth (11 nov); Etiopia federale 21 ago (ETH_1991 ancora senza disco blu); Kazakistan Costituzione 30 ago & Akmola designata (Almaty ancora capitale); Bielorussia BLR_1995 (7 giu); Macedonia Accordo Interinale 13 set & MKD_1995 (5 ott); Eritrea ERI_1995 1:2 (5 dic); Tuvalu TVL_1995 (Tuvalu National Flag Act 22 dic, 8 stelle senza Union Jack); Croazia Bljesak (mag), Oluja (ago), Erdut (12 nov, pre-UNTAES 1996); Bosnia Srebrenica/Žepa (lug), APZB eliminata (7 ago), Deliberate Force, Dayton (21 nov/14 dic, 51% FBiH / 49% RS, IFOR 20 dic, Brčko sospeso); Cecenia presa Groznyj (gen–mar) vs rilievi sud ICH (Budënnovsk giu); Oslo II 28 set (6 città Area A, Hebron ancora ISR, Rabin †4 nov -> Peres); Afghanistan Talebani Herat (5 set) & assedio Kabul (Kabul ancora Rabbani/Massoud); Sri Lanka Jaffna Riviresa (dic); Somalia fine UNOSOM II (3 mar); Sierra Leone Executive Outcomes; Liberia Abuja I; Angola UNAVEM III; Cenepa Ecuador–Perù (MOMEP); Québec NO 50,58%; Cardoso BRA, Dini ITA, Chirac FRA, Hamad QAT, Kwaśniewski POL, Zéroual DZA; Anti-1996 guardrails (NO UNTAES, NO Brčko Distretto, NO bandiera ETH 1996/BIH 1998, NO Hebron ANP/Netanyahu, NO Kabul talebana, NO morte Dudaev/Chasavjurt, NO 1ª Guerra Congo/RDC, NO Hong Kong RPC, NO Astana)
   73: '1996-12-31', // DIC 1996: Nessun nuovo Stato ONU (185 stabili · Boutros-Ghali SG fino 31 dic, Annan 1° gen 1997); CTBT adottato (10/24 set); Shanghai Five (26 apr); Comunità RUS–BLR (2 apr); UE-15 (CIG Torino · Schengen 7); Afghanistan caduta Kabul (27 set · Emirato Talebano non riconosciuto · bandiera bianca pura pre-ott 1997); Iraq Erbil (31 ago KDP/PUK) & NFZ 33°N (Desert Strike); Libano Operazione Furore/Qana; Palestina elezioni ANP & Hebron ancora ISR; Cecenia Chasavjurt (31 ago · tutta ICH); Croazia UNTAES (Ris. 1037 · 15 gen); Bosnia Sarajevo riunificata & SFOR (20 dic); Prima Guerra del Congo AFDL (Goma/Bukavu/Bunia · Kisangani/Kinshasa ancora ZAI_1971); Taiwan 1ª elezione diretta; Pailin (CAM) & Anlong Veng (CAM_DK); Sri Lanka Kilinochchi; Guatemala pace 29 dic; Lima crisi ambasciata; Paci Mindanao/Abidjan/Abuja II/Mali; Nuove bandiere ETH_1996, SYC_1996, COM_1996, SML_1996 (TVL_1995 ancora senza Union Jack); Anti-1997 guardrails (NO Hong Kong PRC, NO caduta Mobutu/RDC, NO Hebron ANP, NO Annan SG/Blair/Sharif, NO morte Deng Xiaoping, NO Shahada talebana, NO rami ulivo TKM, NO Astana)
+  74: '1997-12-31', // DIC 1997: Nessun nuovo Stato ONU (185 stabili · Kofi Annan 7° SG dal 1° gen); Passaggio Hong Kong UK->RPC (HKSAR 1° lug · HKG_1997 · Macao ancora POR); Fine Zaire -> RD del Congo (COD_1997 17 mag · Kabila · 9/9 CD_*); Kazakistan capitale Akmola (10 dic · NON Astana); ASEAN 9 (+LAO, +BUR 23 lug · CAM congelata); Trattato Amsterdam (2 ott · Schengen aeroporti ITA 26 ott / AUT 1° dic); Atto NATO–Russia (27 mag) & Madrid (8–9 lug · invito POL/CZE/HUN pre-1999); CWC (29 apr), Ottawa (3–4 dic), Kyoto (11 dic); Pace Tagikistan (27 giu), Russia–Cecenia (12 mag), Flotta Mar Nero/Sebastopoli (28–31 mag); Congo-Brazzaville (Sassou Nguesso 25 ott); Comore secessione Anjouan/Mohéli (COM_ANJ 3/11 ago · COM_1996); Sierra Leone golpe AFRC/RUF (25 mag); Liberia Taylor (2 ago); Albania Op. Alba (15 apr–12 ago); Hebron H1/H2 (15–17 gen); Afghanistan Mazar-i-Sharif (AFG_TALIBAN_1997 Shahada 27 ott · riconosciuto solo PAK/SAU/ARE); UNTAES ancora attiva (pre-15 gen 1998); UÇK Drenica (28 nov · no guerra); Nuove bandiere TKM_1997 (29 gen), TVL_1978 ripristinata (11 apr), COD_1997 (17 mag), HKG_1997 (1° lug), AFG_TALIBAN_1997 (27 ott); Anti-1998 guardrails (NO Astana, NO BIH 1998, NO Brčko Distretto, NO fine UNTAES, NO guerra Kosovo, NO Venerdì Santo, NO Kim Dae-jung insediato, NO dimissioni Suharto, NO 2ª Guerra Congo, NO Macao RPC, NO Euro)
 };
 
 /**
@@ -9185,7 +9186,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     common_name: 'Turkmenistan (1992–1997)',
     historical_name: "Turkmenistan — Bandiera Verde 1992–1997 Senza Rami d'Ulivo (19 Febbraio 1992 – 1997)",
     valid_from: '1992-02-19',
-    valid_to: '1997-01-29',
+    valid_to: '1997-01-28',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Turkmenistan_(1992–1997).svg',
@@ -9749,6 +9750,97 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: 'Durante la Prima Guerra del Congo (ott 1996 – mag 1997) l’AFDL non adotta ancora la bandiera della RDC (ripristinata solo il 17 maggio 1997 alla caduta di Mobutu); mantiene la bandiera statale zairese come riferimento transitorio anti-anacronismo.',
     fotw_url: 'https://www.crwflags.com/fotw/flags/cd-1971.html',
+  },
+  // ── 1997 Verbatim Official Flags (step 74 · DIC 1997) ──
+  {
+    entity_id: 'TKM_1997',
+    match_codes: ['TKM_1997', 'TKM', 'TURKMENISTAN'],
+    common_name: 'Turkmenistan (1997–2001)',
+    historical_name: "Turkmenistan — Bandiera Verde 1997–2001 con Rami d'Ulivo della Neutralità 1:2 (29 Gennaio 1997 – 2001)",
+    valid_from: '1997-01-29',
+    valid_to: '2001-01-23',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Turkmenistan_(1997–2001).svg',
+    wikidata_item_id: 'Q102998',
+    license: 'Public Domain',
+    historical_rationale: "Aggiornamento del 29 gennaio 1997: aggiunge due rami d'ulivo dorati incrociati sotto i cinque guls della fascia rossa per celebrare la neutralità permanente riconosciuta dall'ONU (proporzioni 1:2).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/tm-1997.html',
+  },
+  {
+    entity_id: 'TVL_1978_RESTORED',
+    match_codes: ['TVL', 'TV', 'TUVALU', 'TVL_1978'],
+    common_name: 'Tuvalu (Ripristinata 1997+)',
+    historical_name: 'Tuvalu — Ripristino Definitivo Blue Ensign a 9 Stelle d’Oro 1:2 (11 Aprile 1997+)',
+    valid_from: '1997-04-11',
+    valid_to: '2099-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Tuvalu.svg',
+    wikidata_item_id: 'Q103000',
+    license: 'Public Domain',
+    historical_rationale: "L'11 aprile 1997 Tuvalu abolisce la bandiera transitoria priva di Union Jack del 1995–1996 e ripristina definitivamente il disegno del 1978 a campo azzurro cielo, Union Jack nel cantone e 9 stelle gialle.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/tv.html',
+  },
+  {
+    entity_id: 'COD_1997',
+    match_codes: ['COD_1997', 'COD', 'DRC', 'RDC', 'DEMOCRATIC_REPUBLIC_OF_THE_CONGO'],
+    common_name: 'Repubblica Democratica del Congo (1997–2003)',
+    historical_name: 'RDC (ex Zaire) — Campo Blu con Stella Grande e 6 Stelle all’Asta 2:3 (17 Maggio 1997 – 2003)',
+    valid_from: '1997-05-17',
+    valid_to: '2003-02-19',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Democratic_Republic_of_the_Congo_(1997–2003).svg',
+    wikidata_item_id: 'Q974',
+    license: 'Public Domain',
+    historical_rationale: 'Adottata il 17 maggio 1997 da Laurent-Désiré Kabila con l’ingresso dell’AFDL a Kinshasa e l’abolizione del nome Zaire; si ispira alla bandiera del Congo 1960–1963 (la bandiera azzurra con banda diagonale rossa arriverà solo nel feb 2006).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cd-1997.html',
+  },
+  {
+    entity_id: 'HKG_1997',
+    match_codes: ['HKG_1997', 'HKSAR', 'HKG', 'HK', 'HONG_KONG'],
+    common_name: 'Regione Amministrativa Speciale di Hong Kong (1997+)',
+    historical_name: 'HKSAR (RPC) — Bauhinia Blakeana Bianca a 5 Petali su Campo Rosso 2:3 (1° Luglio 1997+)',
+    valid_from: '1997-07-01',
+    valid_to: '2099-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Hong_Kong.svg',
+    wikidata_item_id: 'Q165620',
+    license: 'Public Domain',
+    historical_rationale: 'Innalzata alla mezzanotte del 1° luglio 1997 con il passaggio di sovranità dal Regno Unito alla Repubblica Popolare Cinese secondo il principio “Un Paese, due sistemi”.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/hk.html',
+  },
+  {
+    entity_id: 'AFG_TALIBAN_1997',
+    match_codes: ['AFG_TALIBAN_1997', 'AFG_TALIBAN', 'TALIBAN'],
+    common_name: 'Emirato Islamico dell’Afghanistan (1997–2001)',
+    historical_name: 'Emirato Islamico dell’Afghanistan — Bandiera Bianca con Shahada Nera 1:2 (27 Ottobre 1997 – 2001)',
+    valid_from: '1997-10-27',
+    valid_to: '2001-11-13',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Taliban.svg',
+    wikidata_item_id: 'Q424',
+    license: 'Public Domain',
+    historical_rationale: 'Il 27 ottobre 1997 i Talebani aggiungono la Shahada nera al campo bianco issato dal 1994/1996 (riconosciuti solo da Pakistan, Arabia Saudita ed Emirati Arabi Uniti).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/af_talib.html',
+  },
+  {
+    entity_id: 'COM_ANJ_1997',
+    match_codes: ['COM_ANJ'],
+    common_name: 'Secessione di Anjouan & Mohéli (1997 · Bandiera Federale Pre-Feb 1998)',
+    historical_name: 'Anjouan & Mohéli — Continuità Bandiera Federale COM_1996 (Ago–Dic 1997 · Pre-Feb 1998)',
+    valid_from: '1997-08-03',
+    valid_to: '1998-02-24',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Comoros_(1996–2001).svg',
+    wikidata_item_id: 'Q160257',
+    license: 'Public Domain',
+    historical_rationale: 'Durante la secessione dell’agosto 1997 la bandiera rossa con mano bianca di Anjouan non è ancora formalizzata (sarà adottata nel febbraio 1998); anti-anacronismo con COM_1996.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/km-anj.html',
   },
   {
     entity_id: 'SOS_1992',
@@ -12122,6 +12214,28 @@ export function validateFlagAgainstAnachronism(
   }
   if (metadata.entity_id === 'AFDL_1996' && (targetDate < '1996-10-18' || targetDate >= '1997-05-17')) {
     return { isValid: false, reason: 'AFDL First Congo War phase ran Oct 1996 to May 16, 1997 (pre-DRC restoration)' };
+  }
+  // Guardrail 68: Transizioni & Continuità 1997 (TKM_1997, TVL_1978_RESTORED, COD_1997, HKG_1997, AFG_TALIBAN_1997)
+  if (metadata.entity_id === 'TKM_1997' && targetDate < '1997-01-29') {
+    return { isValid: false, reason: 'TKM_1997 olive-branch flag took effect on Jan 29, 1997 (TKM_1992 applies prior)' };
+  }
+  if (metadata.entity_id === 'TKM_1992' && targetDate >= '1997-01-29') {
+    return { isValid: false, reason: 'TKM_1992 flag was replaced on Jan 29, 1997 by TKM_1997' };
+  }
+  if (metadata.entity_id === 'TVL_1995' && targetDate >= '1997-04-11') {
+    return { isValid: false, reason: 'TVL_1995 flag was abolished on Apr 11, 1997 when the 1978 Union Jack design was restored' };
+  }
+  if (metadata.entity_id === 'COD_1997' && targetDate < '1997-05-17') {
+    return { isValid: false, reason: 'COD_1997 DRC flag was adopted on May 17, 1997 (ZAI_1971 applies prior)' };
+  }
+  if (metadata.entity_id === 'HKG_1997' && targetDate < '1997-07-01') {
+    return { isValid: false, reason: 'HKG_1997 HKSAR flag took effect at midnight on Jul 1, 1997 (British Hong Kong prior)' };
+  }
+  if (metadata.entity_id === 'AFG_TALIBAN_1997' && targetDate < '1997-10-27') {
+    return { isValid: false, reason: 'AFG_TALIBAN_1997 Shahada flag was adopted on Oct 27, 1997 (plain white AFG_TALIBAN_1994 prior)' };
+  }
+  if (metadata.entity_id === 'AFG_TALIBAN_1994' && targetDate >= '1997-10-27') {
+    return { isValid: false, reason: 'AFG_TALIBAN_1994 plain white flag was updated with the black Shahada on Oct 27, 1997' };
   }
   if (metadata.entity_id === 'RUS_1993' && targetDate < '1993-12-11') {
     return { isValid: false, reason: 'RUS_1993 2:3 dark-blue tricolor took effect with Decree 2126 on Dec 11, 1993 (RUS_1991 applies prior)' };

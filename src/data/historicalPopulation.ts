@@ -93,6 +93,7 @@ export const STEP_YEARS: readonly number[] = [
   1994.98, // 71: DIC 1994
   1995.98, // 72: DIC 1995
   1996.98, // 73: DIC 1996
+  1997.98, // 74: DIC 1997
 ];
 
 type AnchorSeries = readonly [number, number][];
@@ -1056,7 +1057,7 @@ export function classifyFeatureDemographics(
   if (id === 'HIST_XX_MADAGASCAR_FRANCE' || cntr === 'F_COL' && id.includes('MADAGASCAR')) return { region: 'MDG', weight: a };
   if (id === 'ST_SAOTOME' || id === 'CV_CAPEVERDE') return { region: 'POR_ATLANTIC', weight: a };
   if (id === 'RE_REUNION') return { region: 'F_REUNION', weight: a };
-  if (id === 'KM_COMOROS') return { region: 'COMOROS', weight: a };
+  if (id === 'KM_COMOROS' || id === 'KM_ANJOUAN_MOHELI') return { region: 'COMOROS', weight: a };
 
   // 12. Americhe
   if (id === 'US_AK') return { region: 'USA_ALASKA', weight: a };

@@ -312,6 +312,12 @@ import {
   COM_1996_DATA_URL,
   SML_1996_DATA_URL,
 } from './flags/flags1996';
+import {
+  TKM_1997_DATA_URL,
+  COD_1997_DATA_URL,
+  HKG_1997_DATA_URL,
+  AFG_TALIBAN_1997_DATA_URL,
+} from './flags/flags1997';
 
 const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: number }> = {
   MOZ_1975: { dataUrl: MOZ_1975_DATA_URL, width: 1023, height: 614 },
@@ -454,6 +460,10 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   SYC_1996: { dataUrl: SYC_1996_DATA_URL, width: 1200, height: 600 },
   COM_1996: { dataUrl: COM_1996_DATA_URL, width: 1024, height: 768 },
   SML_1996: { dataUrl: SML_1996_DATA_URL, width: 1200, height: 600 },
+  TKM_1997: { dataUrl: TKM_1997_DATA_URL, width: 1200, height: 600 },
+  COD_1997: { dataUrl: COD_1997_DATA_URL, width: 900, height: 600 },
+  HKG_1997: { dataUrl: HKG_1997_DATA_URL, width: 900, height: 600 },
+  AFG_TALIBAN_1997: { dataUrl: AFG_TALIBAN_1997_DATA_URL, width: 1000, height: 500 },
 };
 
 import { FLAGS_1936 } from './flags/flags1936';
@@ -3723,6 +3733,7 @@ HISTORICAL_FLAGS['COD_1964'] = () =>
 HISTORICAL_FLAGS['COD_1966'] = () =>
   officialSvgFlag('COD_1966', 'Repubblica Democratica del Congo — Standard Mobutu (Nov 1966–1971)');
 HISTORICAL_FLAGS['COD'] = (step?: number) => {
+  if (step !== undefined && step >= 74) return HISTORICAL_FLAGS['COD_1997']();
   if (step !== undefined && step >= 48) return HISTORICAL_FLAGS['ZAI_1971']();
   if (step !== undefined && step >= 43) return HISTORICAL_FLAGS['COD_1966']();
   if (step !== undefined && step >= 41) return HISTORICAL_FLAGS['COD_1964']();
@@ -4363,6 +4374,10 @@ HISTORICAL_FLAGS['TVL'] = (step?: number) =>
     ? HISTORICAL_FLAGS['UK'](step)
     : step !== undefined && step === 72
     ? HISTORICAL_FLAGS['TVL_1995']()
+    : step !== undefined && step >= 74
+    ? HISTORICAL_FLAGS['TVL_1978']()
+    : step !== undefined && step === 73
+    ? HISTORICAL_FLAGS['TVL_1995']()
     : HISTORICAL_FLAGS['TVL_1978']();
 HISTORICAL_FLAGS['TUVALU'] = HISTORICAL_FLAGS['TVL'];
 
@@ -4432,9 +4447,15 @@ HISTORICAL_FLAGS['UZB_1991'] = () =>
 HISTORICAL_FLAGS['UZB'] = HISTORICAL_FLAGS['UZB_1991'];
 
 HISTORICAL_FLAGS['TKM_1992'] = () =>
-  officialSvgFlag('TKM_1992', "Turkmenistan — Bandiera 1992–1997 Senza Rami d'Ulivo (19 Febbraio 1992 – 1997)");
+  officialSvgFlag('TKM_1992', "Turkmenistan — Bandiera 1992–1997 Senza Rami d'Ulivo (19 Febbraio 1992 – 28 Gennaio 1997)");
+HISTORICAL_FLAGS['TKM_1997'] = () =>
+  officialSvgFlag('TKM_1997', "Turkmenistan — Bandiera 1997–2001 con Rami d'Ulivo della Neutralità 1:2 (29 Gennaio 1997 – 2001)");
 HISTORICAL_FLAGS['TKM'] = (step?: number) =>
-  step !== undefined && step >= 69 ? HISTORICAL_FLAGS['TKM_1992']() : HISTORICAL_FLAGS['TKM_SSR_1974']();
+  step !== undefined && step >= 74
+    ? HISTORICAL_FLAGS['TKM_1997']()
+    : step !== undefined && step >= 69
+    ? HISTORICAL_FLAGS['TKM_1992']()
+    : HISTORICAL_FLAGS['TKM_SSR_1974']();
 HISTORICAL_FLAGS['KGZ_1992'] = () =>
   officialSvgFlag('KGZ_1992', 'Repubblica del Kirghizistan — Bandiera Rossa con Sole a 40 Raggi e Tunduk (3 Marzo 1992 – 2023)');
 HISTORICAL_FLAGS['KGZ'] = (step?: number) =>
@@ -4542,9 +4563,24 @@ HISTORICAL_FLAGS['PLW_1994'] = () =>
 HISTORICAL_FLAGS['PLW'] = HISTORICAL_FLAGS['PLW_1994'];
 HISTORICAL_FLAGS['PALAU'] = HISTORICAL_FLAGS['PLW_1994'];
 HISTORICAL_FLAGS['AFG_TALIBAN_1994'] = () =>
-  officialSvgFlag('AFG_TALIBAN_1994', 'Movimento dei Talebani — Bandiera Bianca Pura (1994–1997 · Pre-Shahada Ott 1997)');
-HISTORICAL_FLAGS['AFG_TALIBAN'] = HISTORICAL_FLAGS['AFG_TALIBAN_1994'];
-HISTORICAL_FLAGS['TALIBAN'] = HISTORICAL_FLAGS['AFG_TALIBAN_1994'];
+  officialSvgFlag('AFG_TALIBAN_1994', 'Movimento dei Talebani — Bandiera Bianca Pura (1994–26 Ott 1997 · Pre-Shahada)');
+HISTORICAL_FLAGS['AFG_TALIBAN_1997'] = () =>
+  officialSvgFlag('AFG_TALIBAN_1997', 'Emirato Islamico dell’Afghanistan (Talebani) — Bandiera Bianca con Shahada Nera 1:2 (27 Ottobre 1997+)');
+HISTORICAL_FLAGS['AFG_TALIBAN'] = (step?: number) =>
+  step !== undefined && step >= 74
+    ? HISTORICAL_FLAGS['AFG_TALIBAN_1997']()
+    : HISTORICAL_FLAGS['AFG_TALIBAN_1994']();
+HISTORICAL_FLAGS['TALIBAN'] = HISTORICAL_FLAGS['AFG_TALIBAN'];
+
+// ── 1997 Verbatim Official Flags (step 74 · DIC 1997) ──
+HISTORICAL_FLAGS['COD_1997'] = () =>
+  officialSvgFlag('COD_1997', 'Repubblica Democratica del Congo (ex Zaire) — Campo Blu, 1 Stella Grande e 6 Stelle all’Asta 2:3 (17 Maggio 1997 – 2003)');
+HISTORICAL_FLAGS['HKG_1997'] = () =>
+  officialSvgFlag('HKG_1997', 'Regione Amministrativa Speciale di Hong Kong (HKSAR · RPC) — Bauhinia Bianca su Rosso 2:3 (1° Luglio 1997+)');
+HISTORICAL_FLAGS['HKSAR'] = HISTORICAL_FLAGS['HKG_1997'];
+HISTORICAL_FLAGS['HKG'] = (step?: number) =>
+  step !== undefined && step >= 74 ? HISTORICAL_FLAGS['HKG_1997']() : HISTORICAL_FLAGS['UK'](step);
+HISTORICAL_FLAGS['COM_ANJ'] = () => HISTORICAL_FLAGS['COM_1996']();
 
 HISTORICAL_FLAGS['PMR_1991'] = () => HISTORICAL_FLAGS['MDA_SSR_1952']();
 HISTORICAL_FLAGS['PMR'] = HISTORICAL_FLAGS['PMR_1991'];

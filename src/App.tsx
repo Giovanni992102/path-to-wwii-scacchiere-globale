@@ -31146,6 +31146,148 @@ export default function App() {
           return true;
         },
       },
+      {
+        name: 'Scenario 31 Dicembre 1997 — Step 74: Hong Kong HKSAR, RDC COD (ex Zaire), Akmola, Comore Anjouan/Mohéli, ASEAN-9, Hebron, Mazar-i-Sharif, UNTAES, Bandiere 1997 & Guardrail Anti-1998',
+        run: () => {
+          const fail = (why: string) => {
+            console.error('[TEST-250]', why);
+            return false;
+          };
+          const findFeat = (id: string, cntr = '') => {
+            const found = [...loadedProvs, ...loadedHbs].find(
+              (f: any) => String(f.id || f.properties?.id || '').toUpperCase() === id.toUpperCase()
+            );
+            return found || { id, properties: { id, NUTS_ID: id, CNTR_CODE: cntr } };
+          };
+
+          // 1. Metadata Step 74
+          if (STEPS[74]?.d !== 'DIC 1997') return fail(`step74_d_${STEPS[74]?.d}`);
+          if (STEP_YEARS[74] !== 1997.98) return fail(`step74_yr_${STEP_YEARS[74]}`);
+          if (STEP_CHRONOLOGICAL_DATES[74] !== '1997-12-31') return fail(`step74_date_${STEP_CHRONOLOGICAL_DATES[74]}`);
+
+          // 2. Hong Kong HKSAR (PRC) vs Macao ancora POR
+          const hk = resolveHistoricalTruth(findFeat('CHN_HONGKONG'), 74);
+          if (hk.o !== 'HKSAR') return fail(`hk74_${hk.o}`);
+          if (getOwnerMeta('HKSAR', 74).overlordCode !== 'PRC') return fail('hksar_overlord_not_prc');
+          const mo = resolveHistoricalTruth(findFeat('CHN_MACAU'), 74);
+          if (mo.o !== 'POR') return fail(`macau74_${mo.o}`);
+
+          // 3. RDC unificata (9/9 CD_* -> COD; zero ZAI/AFDL residui)
+          const cdIds = [
+            'CD_LEOPOLDVILLE', 'CD_KATANGA', 'CD_SUD_KASAI', 'CD_KIVU', 'CD_KIVU_EAST_AFDL',
+            'CD_ORIENTALE', 'CD_ORIENTALE_ITURI', 'CD_EQUATEUR', 'CD_KASAI_WEST',
+          ];
+          for (const cid of cdIds) {
+            const rc = resolveHistoricalTruth(findFeat(cid), 74);
+            if (rc.o !== 'COD') return fail(`cd74_${cid}_${rc.o}`);
+          }
+
+          // 4. Comore watertight split (COM vs COM_ANJ) & delegazione pre-1997
+          const kmMain = resolveHistoricalTruth(findFeat('KM_COMOROS'), 74);
+          const kmSep = resolveHistoricalTruth(findFeat('KM_ANJOUAN_MOHELI'), 74);
+          if (kmMain.o !== 'COM') return fail(`km_main74_${kmMain.o}`);
+          if (kmSep.o !== 'COM_ANJ') return fail(`km_sep74_${kmSep.o}`);
+          for (let checkStep = 0; checkStep < 74; checkStep++) {
+            const rc = resolveHistoricalTruth(findFeat('KM_ANJOUAN_MOHELI'), checkStep);
+            const rp = resolveHistoricalTruth(findFeat('KM_COMOROS'), checkStep);
+            if (rc.o !== rp.o || rc.fac !== rp.fac) return fail(`deleg97_km_s${checkStep}_${rc.o}_${rp.o}`);
+          }
+
+          // 5. UNTAES ancora attiva, Cecenia ICH, Tagikistan pace, Afghanistan, Hebron H1/H2, Albania, Congo-Brazzaville, Sierra Leone, Liberia
+          if (resolveHistoricalTruth(findFeat('HR025_RSK'), 74).o !== 'UNTAES') return fail('hr025_74_not_untaes');
+          if (resolveHistoricalTruth(findFeat('HR026_RSK'), 74).o !== 'UNTAES') return fail('hr026_74_not_untaes');
+          if (resolveHistoricalTruth(findFeat('SOV_ADM1_RUS_31_Chechnya'), 74).o !== 'ICH') return fail('ich74');
+          if (resolveHistoricalTruth(findFeat('SOV_ADM1_TJK_169_Dushanbe'), 74).o !== 'TJK') return fail('tjk74');
+          if (resolveHistoricalTruth(findFeat('AF_KAB'), 74).o !== 'AFG_TALIBAN') return fail('af_kab74');
+          if (resolveHistoricalTruth(findFeat('AF_BAL'), 74).o !== 'AFG') return fail('af_bal74_mazar');
+          if (resolveHistoricalTruth(findFeat('AF_PAN'), 74).o !== 'AFG') return fail('af_pan74');
+          if (!/H1/.test(resolveHistoricalTruth(findFeat('PAL_SAM'), 74).note || '')) return fail('hebron_h1_h2_missing');
+          if (resolveHistoricalTruth(findFeat('AEF_CG'), 74).o !== 'COG') return fail('cog74');
+          if (resolveHistoricalTruth(findFeat('HIST_XX_SIERRA_LEONE'), 74).o !== 'SLE') return fail('sle74');
+          if (resolveHistoricalTruth(findFeat('HIST_XX_LIBERIA'), 74).o !== 'LBR') return fail('lbr74');
+          if (resolveHistoricalTruth(findFeat('HIST_XX_MONTSERRAT'), 74).o !== 'UK') return fail('msr74');
+
+          // 6. 5 Bandiere verbatim 1997 & continuità anti-anacronismo
+          if (resolveHistoricalFlag('TKM', 74)?.entity_id !== 'TKM_1997') return fail('flag_tkm74');
+          if (resolveHistoricalFlag('TVL', 74)?.entity_id !== 'TVL_1978_RESTORED') return fail('flag_tvl74');
+          if (resolveHistoricalFlag('COD', 74)?.entity_id !== 'COD_1997') return fail('flag_cod74');
+          if (resolveHistoricalFlag('HKSAR', 74)?.entity_id !== 'HKG_1997') return fail('flag_hk74');
+          if (resolveHistoricalFlag('AFG_TALIBAN', 74)?.entity_id !== 'AFG_TALIBAN_1997') return fail('flag_tal74');
+          if (resolveHistoricalFlag('BIH', 74)?.entity_id !== 'BIH_1992') return fail('flag_bih74_anti1998');
+          if (resolveHistoricalFlag('GEO', 74)?.entity_id !== 'GEO_1990') return fail('flag_geo74');
+          if (resolveHistoricalFlag('COM', 74)?.entity_id !== 'COM_1996') return fail('flag_com74');
+          if (resolveHistoricalFlag('COM_ANJ', 74)?.entity_id !== 'COM_ANJ_1997') return fail('flag_com_anj74');
+          if (resolveHistoricalFlag('IRQ', 74)?.entity_id !== 'IRQ_1991') return fail('flag_irq74');
+          if (resolveHistoricalFlag('UNTAES', 74)?.entity_id !== 'UNTAES_1996') return fail('flag_untaes74');
+          // Assicura zero regressioni su step 73
+          if (resolveHistoricalFlag('TKM', 73)?.entity_id !== 'TKM_1992') return fail('flag_tkm73_reg');
+          if (resolveHistoricalFlag('AFG_TALIBAN', 73)?.entity_id !== 'AFG_TALIBAN_1994') return fail('flag_tal73_reg');
+          if (resolveHistoricalFlag('TVL', 73)?.entity_id !== 'TVL_1995') return fail('flag_tvl73_reg');
+          if (getCountryFlagSvg('COD', 74) !== getCountryFlagSvg('COD_1997', 74)) return fail('svg_cod74');
+          if (getCountryFlagSvg('HKSAR', 74) !== getCountryFlagSvg('HKG_1997', 74)) return fail('svg_hk74');
+          if (getCountryFlagSvg('TVL', 74) !== getCountryFlagSvg('TVL_1978', 74)) return fail('svg_tvl74');
+          if (getCountryFlagSvg('AFG_TALIBAN', 74) !== getCountryFlagSvg('AFG_TALIBAN_1997', 74)) return fail('svg_tal74');
+          if (getCountryFlagSvg('TKM', 74) !== getCountryFlagSvg('TKM_1997', 74)) return fail('svg_tkm74');
+
+          // 7. Leader, capitali & vincoli negativi anti-1998
+          if (getOwnerMeta('KAZ', 74).capital !== 'Akmola') return fail(`kaz74_cap_${getOwnerMeta('KAZ', 74).capital}`);
+          if (/Astana/i.test(getOwnerMeta('KAZ', 74).capital || '')) return fail('kaz74_astana_anach');
+          if (!/Kim Young-sam/i.test(getOwnerMeta('ROK', 74).leader || '')) return fail('rok74_leader');
+          if (!/Suharto/i.test(getOwnerMeta('IDN', 74).leader || '')) return fail('idn74_suharto');
+          if (!/Blair/i.test(getOwnerMeta('UK', 74).leader || '')) return fail('uk74_blair');
+          if (!/Jospin/i.test(getOwnerMeta('FRA', 74).leader || '')) return fail('fra74_jospin');
+          if (!/Khatami/i.test(getOwnerMeta('IRN', 74).leader || '')) return fail('irn74_khatami');
+          if (!/Sharif/i.test(getOwnerMeta('PAK', 74).leader || '')) return fail('pak74_sharif');
+          if (!/Yılmaz|Yilmaz/i.test(getOwnerMeta('TUR', 74).leader || '')) return fail('tur74_yilmaz');
+          if (!/Meidani/i.test(getOwnerMeta('ALB', 74).leader || '')) return fail('alb74_meidani');
+          if (!/Maschadov|Maskhadov/i.test(getOwnerMeta('ICH', 74).leader || '')) return fail('ich74_maskhadov');
+          if (!/Kabila/i.test(getOwnerMeta('COD', 74).leader || '')) return fail('cod74_kabila');
+          if (!/Sassou/i.test(getOwnerMeta('COG', 74).leader || '')) return fail('cog74_sassou');
+          if (!/Koroma/i.test(getOwnerMeta('SLE', 74).leader || '')) return fail('sle74_koroma');
+          if (!/Taylor/i.test(getOwnerMeta('LBR', 74).leader || '')) return fail('lbr74_taylor');
+
+          // 8. Organizzazioni Internazionali (ONU 185 con COD senza ZAI, ASEAN 9 con LAO/BUR senza CAM, UE 15, NATO 16)
+          const getOrg = (id: string) => INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === id);
+          const onu74 = getOrgStateAtStep(getOrg('onu')!, 74);
+          const onuCodes = new Set(onu74.activeMembers.map((m: any) => m.code));
+          if (!onuCodes.has('COD') || onuCodes.has('ZAI')) return fail('onu74_cod_zai');
+          if (!/Kofi Annan/i.test(onu74.statusLabel)) return fail('onu74_annan');
+          const asean74 = getOrgStateAtStep(getOrg('asean')!, 74);
+          const aseanCodes = new Set(asean74.activeMembers.map((m: any) => m.code));
+          if (asean74.activeMembers.length !== 9) return fail(`asean74_cnt_${asean74.activeMembers.length}`);
+          if (!aseanCodes.has('VIE') || !aseanCodes.has('LAO') || !aseanCodes.has('BUR') || aseanCodes.has('CAM')) {
+            return fail('asean74_members');
+          }
+          const nato74 = getOrgStateAtStep(getOrg('nato')!, 74);
+          const natoCodes = new Set(nato74.activeMembers.map((m: any) => m.code));
+          if (natoCodes.has('POL') || natoCodes.has('CZE') || natoCodes.has('HUN')) return fail('nato74_pre1999_anach');
+          if (!/Amsterdam/i.test(getOrgStateAtStep(getOrg('ceca')!, 74).statusLabel)) return fail('ue74_amsterdam');
+
+          // 9. Nuove linee del fronte & eventi single-location Step 74
+          for (const fId of [
+            'afghanistan_mazar_shomali_front_1997',
+            'hebron_protocol_h1_h2_1997',
+            'comoros_anjouan_moheli_secession_1997',
+            'sierra_leone_afrc_ecomog_1997',
+            'sri_lanka_jaya_sikurui_a9_1997',
+            'albania_operation_alba_1997',
+            'congo_brazzaville_1997',
+            'croatia_untaes_zone_1996',
+            'bosnia_dayton_iebl_sfor_1996',
+            'iraq_southern_watch_33n_1996',
+          ]) {
+            const fl = HISTORICAL_FORTIFICATION_LINES.find((x: any) => x.id === fId);
+            if (!fl?.activeSteps?.includes(74)) return fail(`missing_fort74_${fId}`);
+          }
+          const ev74 = HISTORICAL_BATTLES.filter((b: any) => b.step === 74);
+          if (ev74.length < 38) return fail(`events74_low_${ev74.length}`);
+          for (const b of ev74) {
+            if (!Array.isArray(b.coords) || b.coords.length !== 2) return fail(`ev74_coords_${b.id}`);
+          }
+
+          return true;
+        },
+      },
 
     ];
 

@@ -4270,6 +4270,32 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     aliases: ['AFDL', 'AFDL_1996'],
     isSubject: false,
   },
+  HKSAR: {
+    id: 'HKSAR',
+    c: '#dc2626',
+    f: 'Comintern',
+    l: () => 'Regione Amministrativa Speciale di Hong Kong (HKSAR · RPC · “Un Paese, due sistemi” · 1° Lug 1997)',
+    shortName: 'Hong Kong (HKSAR · RPC)',
+    leader: "Capo dell'Esecutivo Tung Chee-hwa (1° Luglio 1997)",
+    capital: 'Hong Kong',
+    tier: 'autonomous',
+    overlordCode: 'PRC',
+    aliases: ['HKSAR', 'HKG_1997', 'HK_SAR'],
+    isSubject: true,
+  },
+  COM_ANJ: {
+    id: 'COM_ANJ',
+    c: '#ea580c',
+    f: 'Neutrale',
+    l: () => 'Anjouan & Mohéli — Secessione Unilaterale dalle Comore (3 / 11 Ago 1997 · Non Riconosciuta)',
+    shortName: 'Anjouan & Mohéli (Comore)',
+    leader: 'Foundi Abdallah Ibrahim (Anjouan · Secessione 3 Ago / Mohéli 11 Ago 1997)',
+    capital: 'Mutsamudu (Anjouan)',
+    tier: 'autonomous',
+    overlordCode: null,
+    aliases: ['COM_ANJ', 'ANJOUAN', 'NDZUWANI'],
+    isSubject: false,
+  },
 
   // ==========================================
   // FALLBACK NEUTRALE GENERALE
@@ -4928,6 +4954,11 @@ export const OWNER_ALIASES: Record<string, string> = {
   UNTAES_1996: 'UNTAES',
   AFDL: 'AFDL',
   AFDL_1996: 'AFDL',
+  HKSAR: 'HKSAR',
+  HKG_1997: 'HKSAR',
+  HK_SAR: 'HKSAR',
+  COM_ANJ: 'COM_ANJ',
+  ANJOUAN: 'COM_ANJ',
 };
 
 /**

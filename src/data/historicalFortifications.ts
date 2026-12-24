@@ -4394,7 +4394,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Marjayoun & Jezzine (Fascia di Sicurezza SLA/IDF · 1985)', coords: [35.59, 33.36], desc: 'Quartier generale dell’SLA di Antoine Lahad lungo il nuovo perimetro ridotto dopo il ritiro da Sidone e Tiro.' },
     ],
-    activeSteps: [62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73],
+    activeSteps: [62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74],
   },
   {
     id: 'mali_burkina_agacher_christmas_war_1985',
@@ -4556,7 +4556,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Centrale di Černobyl’ & Prypjat’ (Reattore 4 · 26 Apr 1986)', coords: [30.099, 51.389], desc: 'Epicentro del disastro nucleare e del sarcofago completato a novembre 1986.' },
     ],
-    activeSteps: [63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73],
+    activeSteps: [63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74],
   },
   {
     id: 'chad_epervier_tibesti_front_1986',
@@ -5027,7 +5027,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Freeport di Monrovia (ECOMOG)', coords: [-10.80, 6.31], desc: "Base operativa della forza ECOMOG e sede dell'IGNU." },
     ],
-    activeSteps: [67, 68, 69, 70, 71, 72, 73],
+    activeSteps: [67, 68, 69, 70, 71, 72, 73, 74],
   },
   {
     id: 'croatia_sao_krajina_knin_barricades_1990',
@@ -5109,7 +5109,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Erbil (Settore 36°N)", coords: [44.01, 36.19], desc: "Cuore della zona protetta curda sotto ombrello aereo Provide Comfort." },
     ],
-    activeSteps: [68, 69, 70, 71, 72, 73],
+    activeSteps: [68, 69, 70, 71, 72, 73, 74],
   },
   {
     id: "croatia_rsk_frontline_1991",
@@ -5183,7 +5183,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Dubăsari", coords: [29.16, 47.27], desc: "Teatro dei primi scontri armati del 13 dicembre 1991." },
     ],
-    activeSteps: [68, 69, 70, 71, 72, 73],
+    activeSteps: [68, 69, 70, 71, 72, 73, 74],
   },
   {
     id: "nagorno_karabakh_frontline_1991",
@@ -5404,7 +5404,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: "Aghdam (23 Lug 1993)", coords: [46.93, 39.99], desc: "Città conquistata dalle forze armene nell'estate 1993." },
       { name: "Kelbajar (3 Apr 1993)", coords: [46.04, 40.11], desc: "Primo dei sei distretti esterni occupati nel 1993." },
     ],
-    activeSteps: [70, 71, 72, 73],
+    activeSteps: [70, 71, 72, 73, 74],
   },
   {
     id: "abkhazia_inguri_front_1993",
@@ -5420,7 +5420,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Sukhumi (ABK · 27 Set)", coords: [41.02, 43.00], desc: "Capitale abcasia espugnata dai separatisti nel settembre 1993." },
     ],
-    activeSteps: [70, 71, 72, 73],
+    activeSteps: [70, 71, 72, 73, 74],
   },
   {
     id: "angola_unita_huambo_front_1993",
@@ -5582,7 +5582,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: "Ramallah (27 Dic 1995)", coords: [35.20, 31.90], desc: "Sesta e ultima città Area A trasferita nel 1995." },
       { name: "Hebron (Ancora ISR)", coords: [35.10, 31.53], desc: "Resta sotto controllo militare israeliano (Protocollo gen 1997)." },
     ],
-    activeSteps: [72, 73],
+    activeSteps: [72, 73, 74],
   },
   {
     id: "sri_lanka_vanni_post_riviresa_1995",
@@ -5615,7 +5615,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Tiwinza / Base Sur", coords: [-78.27, -3.45], desc: "Epicentro degli scontri nella valle del fiume Cenepa." },
     ],
-    activeSteps: [72, 73],
+    activeSteps: [72, 73, 74],
   },
   // ==========================================
   // STEP 73 — 31 DICEMBRE 1996 (9 NUOVE LINEE / FRONTE)
@@ -5670,7 +5670,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Limite 33°N (Porte Sud di Baghdad)", coords: [44.40, 33.00], desc: "Nuovo confine settentrionale della NFZ meridionale dal 3–4 set 1996." },
     ],
-    activeSteps: [73],
+    activeSteps: [73, 74],
   },
   {
     id: "iraq_kurdistan_kdp_puk_line_1996",
@@ -5687,7 +5687,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: "Erbil (KDP · 31 Ago 1996)", coords: [44.01, 36.19], desc: "Controllata dal KDP di Masoud Barzani dopo il ritiro delle truppe irachene." },
       { name: "Sulaymaniyah (PUK · Set–Ott 1996)", coords: [45.44, 35.56], desc: "Riconquistata dal PUK di Jalal Talabani." },
     ],
-    activeSteps: [73],
+    activeSteps: [73, 74],
   },
   {
     id: "croatia_untaes_zone_1996",
@@ -5703,7 +5703,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Vukovar (QG UNTAES · Gen. Klein)", coords: [19.00, 45.35], desc: "Sede dell'amministrazione transitoria ONU." },
     ],
-    activeSteps: [73],
+    activeSteps: [73, 74],
   },
   {
     id: "bosnia_dayton_iebl_sfor_1996",
@@ -5725,7 +5725,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: "Sarajevo (Riunificata Feb–Mar 1996 · FBiH)", coords: [18.41, 43.86], desc: "Grbavica, Ilidža, Vogošća, Ilijaš e Hadžići passano alla FBiH." },
       { name: "Brčko (Arbitrato Sospeso)", coords: [18.81, 44.87], desc: "Temporaneamente gestita da RS in attesa del lodo arbitrale." },
     ],
-    activeSteps: [73],
+    activeSteps: [73, 74],
   },
   {
     id: "cambodia_anlong_veng_kr_front_1996",
@@ -5741,7 +5741,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Anlong Veng (Pol Pot / Ta Mok)", coords: [104.08, 14.23], desc: "Ultima roccaforte dei Khmer Rossi dopo la perdita di Pailin." },
     ],
-    activeSteps: [73],
+    activeSteps: [73, 74],
   },
   {
     id: "sri_lanka_vanni_sath_jaya_1996",
@@ -5775,6 +5775,125 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: "Taipei (Lee Teng-hui · 23 Mar 1996)", coords: [121.56, 25.03], desc: "Prima elezione presidenziale diretta nella storia della ROC." },
     ],
     activeSteps: [73],
+  },
+  // ==========================================
+  // STEP 74 — 31 DICEMBRE 1997 (7 NUOVE LINEE / FRONTE)
+  // ==========================================
+  {
+    id: "afghanistan_mazar_shomali_front_1997",
+    name: "Fronte Mazar-i-Sharif / Kunduz / Shomali — Talebani vs. Alleanza del Nord (1997)",
+    nation: "Talebani (AFG_TALIBAN) vs. Alleanza del Nord (AFG)",
+    builder: "Contrattacco a Mazar-i-Sharif (Mag 1997) & Scontri Piana di Shomali",
+    description: "Dopo il breve ingresso e la sanguinosa espulsione dei Talebani da Mazar-i-Sharif (24–28 mag), l'Alleanza del Nord (Dostum, Massoud, Rabbani, Hazarajat) mantiene ~30–35% del Paese mentre i Talebani controllano Kabul, Herat, Kandahar e Jalalabad (bandiera Shahada dal 27 ott).",
+    type: "field",
+    color: "#111827",
+    coordinates: [
+      [63.20, 35.10], [65.30, 34.95], [67.05, 35.25], [68.85, 35.10], [69.45, 34.95], [70.60, 35.25],
+    ],
+    keyForts: [
+      { name: "Mazar-i-Sharif (Alleanza del Nord · Mag–Dic 1997)", coords: [67.11, 36.71], desc: "Respinti i Talebani a maggio; rientro di Dostum a settembre." },
+      { name: "Kabul (AFG_TALIBAN_1997 · Shahada 27 Ott)", coords: [69.18, 34.53], desc: "Riconosciuta solo da PAK, SAU ed ARE." },
+    ],
+    activeSteps: [74],
+  },
+  {
+    id: "hebron_protocol_h1_h2_1997",
+    name: "Protocollo di Hebron — Divisione H1 (ANP ~80%) / H2 (ISR ~20%)",
+    nation: "ANP (PSE) ↔ Israele (ISR)",
+    builder: "Protocollo di Hebron (15–17 Gennaio 1997)",
+    description: "Linea di separazione interna nella città di Hebron (Al-Khalil): H1 (~80%) passa all'Autorità Nazionale Palestinese; H2 (~20%, Città Vecchia, Tomba dei Patriarchi e insediamenti) resta sotto controllo militare israeliano.",
+    type: "field",
+    color: "#22c55e",
+    coordinates: [
+      [35.08, 31.54], [35.10, 31.53], [35.12, 31.52],
+    ],
+    keyForts: [
+      { name: "Hebron H1 / H2 (15–17 Gen 1997)", coords: [35.10, 31.53], desc: "Città divisa tra amministrazione ANP (H1) e sicurezza IDF (H2)." },
+    ],
+    activeSteps: [74],
+  },
+  {
+    id: "comoros_anjouan_moheli_secession_1997",
+    name: "Crisi Separatista delle Comore — Anjouan & Mohéli vs. Moroni (Ago 1997)",
+    nation: "Anjouan & Mohéli (COM_ANJ) vs. Comore (COM)",
+    builder: "Secessioni Unilaterali (3 & 11 Agosto 1997)",
+    description: "Dopo la secessione unilaterale di Anjouan (3 ago) e Mohéli (11 ago) e il fallito sbarco governativo di settembre, il governo di Moroni controlla solo Grande Comore (bandiera COM_1996 ancora vigente pre-feb 1998).",
+    type: "field",
+    color: "#ea580c",
+    coordinates: [
+      [43.45, -11.95], [43.75, -12.10], [44.22, -12.18],
+    ],
+    keyForts: [
+      { name: "Mutsamudu (Anjouan · 3 Ago 1997)", coords: [44.40, -12.17], desc: "Centro della secessione comoriana." },
+      { name: "Fomboni (Mohéli · 11 Ago 1997)", coords: [43.74, -12.28], desc: "Seconda isola ribelle dell'arcipelago." },
+    ],
+    activeSteps: [74],
+  },
+  {
+    id: "sierra_leone_afrc_ecomog_1997",
+    name: "Fronte Sierra Leone — Giunta AFRC/RUF (Freetown) vs. ECOMOG (Lungi)",
+    nation: "Giunta AFRC/RUF (SLE) vs. ECOMOG (ECOWAS)",
+    builder: "Colpo di Stato del 25 Maggio 1997",
+    description: "Dopo il golpe del magg. Johnny Paul Koroma, la giunta AFRC/RUF controlla Freetown e gran parte dell'entroterra sotto embargo ONU/ECOWAS, mentre l'ECOMOG difende l'aeroporto di Lungi e il confine guineano.",
+    type: "field",
+    color: "#dc2626",
+    coordinates: [
+      [-13.28, 8.62], [-13.10, 8.58], [-12.60, 8.85], [-11.50, 9.20],
+    ],
+    keyForts: [
+      { name: "Freetown (AFRC/RUF)", coords: [-13.23, 8.48], desc: "Capitale sotto giunta Koroma." },
+      { name: "Lungi (ECOMOG)", coords: [-13.20, 8.62], desc: "Testa di ponte ECOWAS a nord dell'estuario." },
+    ],
+    activeSteps: [74],
+  },
+  {
+    id: "sri_lanka_jaya_sikurui_a9_1997",
+    name: "Fronte del Vanni — Operation Jaya Sikurui sull'Arteria A9 (Mag–Dic 1997)",
+    nation: "Sri Lanka (CEY) vs. LTTE",
+    builder: "Offensiva Governativa su Strada A9 (1997)",
+    description: "Logorante offensiva governativa per riaprire il corridoio stradale A9 attraverso il Vanni verso Jaffna; pesanti combattimenti senza sfondamento decisivo al 31 dic 1997.",
+    type: "field",
+    color: "#f97316",
+    coordinates: [
+      [80.10, 8.95], [80.49, 8.95], [80.82, 9.10],
+    ],
+    keyForts: [
+      { name: "Vavuniya / Arteria A9 (Jaya Sikurui)", coords: [80.49, 8.95], desc: "Linea di attacco governativa nel Vanni." },
+    ],
+    activeSteps: [74],
+  },
+  {
+    id: "albania_operation_alba_1997",
+    name: "Area Operazione Alba — Stabilizzazione Albania Meridionale (Apr–Ago 1997)",
+    nation: "Forza Multinazionale Alba (ITA) ↔ Albania (ALB)",
+    builder: "Crisi Piramidi Finanziarie & Mandato ONU (15 Apr–12 Ago 1997)",
+    description: "Asse di schieramento della missione multinazionale a guida italiana da Durazzo/Tirana verso Valona, Argirocastro e Saranda per ristabilire l'ordine e consentire le elezioni di giugno–luglio.",
+    type: "field",
+    color: "#0ea5e9",
+    coordinates: [
+      [19.45, 41.32], [19.49, 40.47], [20.14, 40.07], [20.00, 39.87],
+    ],
+    keyForts: [
+      { name: "Valona (Epicentro Rivolta)", coords: [19.49, 40.47], desc: "Principale snodo controllato dai comitati armati nel sud." },
+    ],
+    activeSteps: [74],
+  },
+  {
+    id: "congo_brazzaville_1997",
+    name: "Asse Guerra Civile Congo-Brazzaville (Pointe-Noire ↔ Brazzaville · 1997)",
+    nation: "Cobras (Sassou Nguesso) + Angola (AGO) vs. Cocoyes (Lissouba)",
+    builder: "Seconda Guerra Civile Congolese (5 Giu–15 Ott 1997)",
+    description: "Intervento militare angolano da Cabinda su Pointe-Noire e battaglia finale per Brazzaville (15 ott), con il ritorno al potere di Denis Sassou Nguesso (25 ott).",
+    type: "field",
+    color: "#b91c1c",
+    coordinates: [
+      [11.86, -4.77], [13.50, -4.45], [15.27, -4.27],
+    ],
+    keyForts: [
+      { name: "Brazzaville (Presa 15 Ott 1997)", coords: [15.27, -4.27], desc: "Capitale conquistata dai Cobras sostenuti dall'Angola." },
+      { name: "Pointe-Noire (Intervento AGO)", coords: [11.86, -4.77], desc: "Porto petrolifero occupato da truppe angolane." },
+    ],
+    activeSteps: [74],
   },
 ];
 

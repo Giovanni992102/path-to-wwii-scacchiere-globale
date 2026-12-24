@@ -1,7 +1,7 @@
 import { HISTORICAL_CITIES, getCityOwner } from '../components/TacticalMap';
 import * as d3 from 'd3';
 import { ResolvedTerritory, StatsStep } from '../types';
-import { resolveFeature, resolveHB, applyStep68Overrides, applyStep69Overrides, applyStep70Overrides, applyStep71Overrides, applyStep72Overrides, applyStep73Overrides } from './georesolver';
+import { resolveFeature, resolveHB, applyStep68Overrides, applyStep69Overrides, applyStep70Overrides, applyStep71Overrides, applyStep72Overrides, applyStep73Overrides, applyStep74Overrides } from './georesolver';
 import { isFrenchPacificProvince } from './frenchPacificProvinces';
 import { getOwnerMeta } from './owners';
 import { getExtendedToponym } from './historicalToponyms';
@@ -13,6 +13,7 @@ import { SPLIT_1993_PARENTS, refineSplit1993Timeline } from './splits1993Timelin
 import { SPLIT_1994_PARENTS, refineSplit1994Timeline } from './splits1994Timeline';
 import { SPLIT_1995_PARENTS, refineSplit1995Timeline } from './splits1995Timeline';
 import { SPLIT_1996_PARENTS, refineSplit1996Timeline } from './splits1996Timeline';
+import { SPLIT_1997_PARENTS, refineSplit1997Timeline } from './splits1997Timeline';
 import { resolveWesternSaharaRasdSplit, refineWesternSaharaParentLabels } from './westernSaharaTimeline';
 
 /**
@@ -296,6 +297,22 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     };
     return refineCroatiaSplitTimeline(origFidUpper, step, resolveHistoricalTruth(parentView, step));
   }
+  // Pre-1997 deterministic delegation + era-accurate labels/notes for 1997 watertight Comoros island split (Steps 0..73 ownership bit-for-bit identical to KM_COMOROS)
+  if (step < 74 && SPLIT_1997_PARENTS[origFidUpper]) {
+    const parentId = SPLIT_1997_PARENTS[origFidUpper];
+    const parentView = {
+      ...feature,
+      id: parentId,
+      properties: {
+        ...(feature.properties || {}),
+        id: parentId,
+        NUTS_ID: parentId,
+        NAME: 'Comoros',
+        NAME_ENGL: 'Comoros',
+      },
+    };
+    return refineSplit1997Timeline(origFidUpper, step, resolveHistoricalTruth(parentView, step));
+  }
   // Pre-1996 deterministic delegation + era-accurate labels/notes for 1996 watertight Zaire split polygons (Steps 0..72 ownership bit-for-bit identical to parents)
   if (step < 73 && SPLIT_1996_PARENTS[origFidUpper]) {
     const parentId = SPLIT_1996_PARENTS[origFidUpper];
@@ -406,6 +423,9 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
   }
   if (step >= 73) {
     resolved = applyStep73Overrides(feature, step, resolved);
+  }
+  if (step >= 74) {
+    resolved = applyStep74Overrides(feature, step, resolved);
   }
   resolved = refineCroatiaSplitTimeline(origFidUpper, step, resolved);
   resolved = refineWesternSaharaParentLabels(origFidUpper, step, resolved);
