@@ -155,24 +155,32 @@ export function refineSplit1995Timeline(
       return withText(
         parentRes,
         'Krajina Occidentale & Jajce (Vrbaska Banovina — Regno di Jugoslavia)',
-        '1936–1940 (Regno di Jugoslavia): settore sud-occidentale della Vrbaska Banovina (sede Banja Luka) compreso tra Drvar, Bosanski Petrovac, Ključ, Sanski Most e la valle del Vrbas a Jajce.',
+        '1936–1940 (Regno di Jugoslavia): settore sud-occidentale della Vrbaska Banovina (sede Banja Luka) compreso tra Drvar, Bosanski Petrovac, Bosansko Grahovo, Glamoč, Ključ, Sanski Most e la valle del Vrbas a Jajce.',
         'Regno di Jugoslavia — Vrbaska Banovina (Banja Luka)'
       );
     }
     if (step <= 14) {
       return withText(
         parentRes,
-        'Krajina Occ. & Jajce (NDH — Velike župe Pliva i Rama / Krbava i Psat)',
-        'Aprile 1941 – Giugno 1944 (NDH): settore montuoso compreso tra le Velike župe Pliva i Rama (sede Jajce) e Krbava i Psat, teatro chiave della resistenza partigiana (II sessione AVNOJ a Jajce, nov 1943).',
-        'Nezavisna Država Hrvatska (NDH) — Pliva i Rama / Krbava i Psat'
+        'Krajina Occ. & Jajce (NDH — Pliva i Rama / Krbava i Psat / Sana i Luka)',
+        'Aprile 1941 – Giugno 1944 (NDH): settore montuoso ripartito tra le Velike župe Pliva i Rama (Jajce, Glamoč), Krbava i Psat (Drvar, Bosanski Petrovac, Bosansko Grahovo) e Sana i Luka (Sanski Most, Ključ), teatro chiave della resistenza partigiana (II sessione AVNOJ a Jajce, nov 1943).',
+        'Nezavisna Država Hrvatska (NDH) — Pliva i Rama / Krbava i Psat / Sana i Luka'
       );
     }
-    if (step <= 16) {
+    if (step === 15) {
       return withText(
         parentRes,
-        'Krajina Occ. & Jajce (NDH — Riorganizzazione 1944 / Fronte Partigiano)',
-        'Luglio – Dicembre 1944 (NDH): dopo l’abolizione di Pliva i Rama (5 lug 1944), gran parte dei rilievi tra Drvar, Bosanski Petrovac e Jajce è contesa con le divisioni partigiane della NOVJ.',
-        'Nezavisna Država Hrvatska (NDH) — Lašva-Rama / Krbava i Psat'
+        'Krajina Occ. & Jajce (NDH — Lašva-Rama / Krbava-Psat / Sana-Luka · Ago 1944)',
+        '5 Luglio – Agosto 1944 (NDH): dopo l’abolizione di Pliva i Rama (5 lug 1944), Jajce e Glamoč rientrano temporaneamente nella nuova Velika župa Lašva-Rama (Travnik), affiancata da Krbava-Psat e Sana-Luka; gran parte dei rilievi è contesa con la NOVJ.',
+        'Nezavisna Država Hrvatska (NDH) — Lašva-Rama / Krbava-Psat / Sana-Luka'
+      );
+    }
+    if (step === 16) {
+      return withText(
+        parentRes,
+        'Krajina Occ. & Jajce (NDH — Lašva-Pliva / Krbava-Psat / Sana-Luka · Dic 1944)',
+        '7 Settembre – Dicembre 1944 (NDH): Lašva-Rama è rinominata Velika župa Lašva-Pliva (Travnik), mentre Krbava-Psat e Sana-Luka restano in stato di guerra; gran parte dei rilievi tra Drvar, Bosanski Petrovac e Jajce è contesa con le divisioni partigiane della NOVJ.',
+        'Nezavisna Država Hrvatska (NDH) — Lašva-Pliva / Krbava-Psat / Sana-Luka'
       );
     }
     if (step <= 18) {
@@ -241,11 +249,19 @@ export function refineSplit1995Timeline(
         'Repubblica Cecena di Ichkeria — Džochar Dudaev (Dic 1991)'
       );
     }
-    if (step <= 15) {
+    if (step === 0) {
+      return withText(
+        parentRes,
+        'Cecenia Meridionale — Rilievi Caucasici (Oblast’ Autonoma Ceceno-Inguscia · RSFSR)',
+        'Gennaio 1936 (RSFSR): distretti montani caucasici (Vedeno, Shatoy, Itum-Kale, Nozhay-Yurt) dell’Oblast’ Autonoma Ceceno-Inguscia (istituita il 15 gen 1934; elevata ad ASSR solo il 5 dic 1936 con la Costituzione staliniana).',
+        'URSS — RSFSR / AO Ceceno-Inguscia (Rilievi Meridionali)'
+      );
+    }
+    if (step <= 13) {
       return withText(
         parentRes,
         'Cecenia Meridionale — Rilievi Caucasici (ASSR Ceceno-Inguscia · RSFSR)',
-        '1936–Inizio 1944 (RSFSR): distretti montani caucasici (Vedeno, Shatoy, Itum-Kale, Nozhay-Yurt) dell’Oblast’ autonoma / ASSR Ceceno-Inguscia (istituita il 5 dic 1936).',
+        'Dicembre 1936 – 1943 (RSFSR): distretti montani caucasici (Vedeno, Shatoy, Itum-Kale, Nozhay-Yurt) dell’ASSR Ceceno-Inguscia (istituita il 5 dic 1936), focolaio di resistenza antisovietica (Chasan Israilov, 1940–1943).',
         'URSS — RSFSR / ASSR Ceceno-Inguscia (Rilievi Meridionali)'
       );
     }
@@ -253,7 +269,7 @@ export function refineSplit1995Timeline(
       return withText(
         parentRes,
         'Cecenia Meridionale — Oblast’ di Groznyj (Post-Deportazione 1944–1956)',
-        'Febbraio 1944 – 1956: dopo la deportazione staliniana dei popoli ceceno e inguscio (Operazione Čičevica, feb 1944), i distretti montani meridionali vengono soppressi e inclusi nell’Oblast’ di Groznyj / RSSA Daghestana e RSS Georgiana.',
+        'Marzo 1944 – 1956: dopo la deportazione staliniana dei popoli ceceno e inguscio (Operazione Čičevica, 23 feb 1944) e la liquidazione formale dell’ASSR (7 mar 1944), i distretti montani meridionali vengono soppressi e ripartiti tra l’Oblast’ di Groznyj, la RSSA Daghestana e la RSS Georgiana.',
         'URSS — RSFSR / Oblast’ di Groznyj (1944–1956)'
       );
     }

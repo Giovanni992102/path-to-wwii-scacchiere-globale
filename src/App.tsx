@@ -30877,6 +30877,32 @@ export default function App() {
               }
             }
           }
+          // 7b. Exact 1936–1957 historical jurisdiction guardrails (2026-12-24 audit)
+          const rCh0 = resolveHistoricalTruth(findFeat('SOV_ADM1_RUS_31_CHECHNYA_SOUTH'), 0);
+          if (!/AO Ceceno-Inguscia/i.test(rCh0.adminEntity || '')) return fail('chechnya_south_s0_not_ao');
+          const rCh1 = resolveHistoricalTruth(findFeat('SOV_ADM1_RUS_31_CHECHNYA_SOUTH'), 1);
+          if (!/ASSR Ceceno-Inguscia/i.test(rCh1.adminEntity || '')) return fail('chechnya_south_s1_not_assr');
+          for (const cs of [14, 15, 33]) {
+            const rCh = resolveHistoricalTruth(findFeat('SOV_ADM1_RUS_31_CHECHNYA_SOUTH'), cs);
+            if (!/Groznyj/i.test(rCh.adminEntity || '')) return fail(`chechnya_south_s${cs}_not_grozny`);
+          }
+          const rCh34 = resolveHistoricalTruth(findFeat('SOV_ADM1_RUS_31_CHECHNYA_SOUTH'), 34);
+          if (!/ASSR Ceceno-Inguscia/i.test(rCh34.adminEntity || '')) return fail('chechnya_south_s34_not_restored');
+          if (!/Vrhbosna/i.test(resolveHistoricalTruth(findFeat('BA_HIST_SREBRENICA_ZEPA'), 14).adminEntity || '')) {
+            return fail('sreb_s14_not_vrhbosna');
+          }
+          if (!/Usora i Soli/i.test(resolveHistoricalTruth(findFeat('BA_HIST_SREBRENICA_ZEPA'), 15).adminEntity || '')) {
+            return fail('sreb_s15_not_usora');
+          }
+          if (!/Lašva-Rama/i.test(resolveHistoricalTruth(findFeat('BA_HIST_DAYTON_WEST'), 15).adminEntity || '')) {
+            return fail('dw_s15_not_lasva_rama');
+          }
+          if (!/Lašva-Pliva/i.test(resolveHistoricalTruth(findFeat('BA_HIST_DAYTON_WEST'), 16).adminEntity || '')) {
+            return fail('dw_s16_not_lasva_pliva');
+          }
+          if (!/Sana i Luka/i.test(resolveHistoricalTruth(findFeat('BA_HIST_DAYTON_WEST'), 14).adminEntity || '')) {
+            return fail('dw_s14_missing_sana_luka');
+          }
 
           // 8. 6 New 1995 Frontlines & 7 Closed 1994/Pre-1995 Frontlines
           for (const fId of [
