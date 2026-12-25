@@ -1037,7 +1037,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   // Bandiera ufficiale dei Cinque Colori / Cinque Razze sotto una sola Unione (Wǔzú gōnghé qí - 五族共和旗)
 
   WJ_CHI: (step?: number) =>
-    typeof step === 'number' && (step === 81 || (step >= 6 && step <= 13))
+    typeof step === 'number' && (step === 81 || step === 82 || (step >= 6 && step <= 13))
       ? officialSvgFlag(
           'WJ_CHI_1940',
           'Governo Nazionale Riorganizzato della Repubblica di Cina — Wang Jingwei (Nanchino, 30 Mar 1940 – 1943 · Pennone giallo)'
@@ -1183,7 +1183,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   DFJ: (s: number = 0) =>
 
-    s >= 19
+    s >= 19 && s < 77
 
       ? svgWrap(
 
@@ -4868,7 +4868,12 @@ export function getCountryFlagSvg(ownerKey: string, step: number = 0): string {
                 !['BOH_1939', 'WJ_CHI', 'WJ_CHI_1940', 'KAR_SSR_1940'].includes(cleanKey) &&
                 canon !== 'WJ_CHI'
               ? 7
-              : step;
+              : step === 82 &&
+                  !['FRA', 'F_AOF', 'WJ_CHI', 'WJ_CHI_1940', 'DFJ'].includes(cleanKey) &&
+                  canon !== 'FRA' &&
+                  canon !== 'WJ_CHI'
+                ? 11
+                : step;
 
   const fn =
 
@@ -5080,6 +5085,56 @@ export function getSecondaryCoFlag(
       };
     }
     return getSecondaryCoFlag(ownerCode, 7, context);
+  }
+  // Scenario DIC 1942 (Step 82 intercalato tra NOV 1942 e LUG 1943):
+  // - Ogaden & Haud (ETSO, ETSO_SOUTH_IT): UK (BMA) + co-bandiera ETH (sovranità formale etiope, Accordo 31 Gen 1942)
+  // - Madagascar: UK + co-bandiera FFL (accordo dic 1942 di transizione alla France Libre)
+  // - Boemia e Moravia: GER + BOH_1939
+  // - Resto: delega stretta a step 11 (NOV 1942)
+  if (step === 82) {
+    const BOH_FIDS = new Set([
+      'CZE_PRAHA',
+      'CZE_BRNO',
+      'CZE_PLZEN',
+      'CZE_OSTRAVA',
+      'CZE_OLOMOUC',
+      'CZE_JIHOCESKY',
+      'CZE_KLADNO',
+      'CZE_KOLIN',
+      'CZE_HRADEC_KRALOVE',
+      'CZE_PARDUBICE',
+      'CZE_ZLIN',
+      'CZE_VYSOCINA',
+    ]);
+    if (code === 'UK' && (fidUpper === 'ETSO' || fidUpper === 'ETSO_SOUTH_IT')) {
+      return {
+        code: 'ETH',
+        title: 'Impero d’Etiopia — Sovranità Formale su Ogaden & Haud (BMA Temporanea · Accordo 31 Gen 1942)',
+        openTarget: 'ETH',
+      };
+    }
+    if (code === 'UK' && fidUpper === 'HIST_XX_MADAGASCAR_FRANCE') {
+      return {
+        code: 'FFL',
+        title: 'France Libre — Transizione Amministrativa del Madagascar (Accordo Dic 1942 · Gen. Legentilhomme)',
+        openTarget: 'FFL',
+      };
+    }
+    if (display === 'BOH_1939') {
+      return {
+        code: 'GER',
+        title: 'Reich Tedesco — Sovranità del Protettorato di Boemia e Moravia (16 Marzo 1939)',
+        openTarget: 'GER',
+      };
+    }
+    if (code === 'GER' && BOH_FIDS.has(fidUpper)) {
+      return {
+        code: 'BOH_1939',
+        title: 'Protettorato di Boemia e Moravia — Tricolore ufficiale (16 Marzo 1939 – Maggio 1945)',
+        openTarget: 'BOH_1939',
+      };
+    }
+    return getSecondaryCoFlag(ownerCode, 11, context);
   }
   if (display === 'RAJ_VICEROY') {
     return {

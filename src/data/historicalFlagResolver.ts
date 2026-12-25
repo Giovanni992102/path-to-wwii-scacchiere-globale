@@ -119,6 +119,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   79: '1938-12-31', // DIC 1938: Scenario intercalato tra OTT 1938 (<=31 Ott) e MAR 1939 · Primo Arbitrato di Vienna (Felvidék & Rutenia sud-occidentale -> HUN 2/5–10 nov), Seconda Repubblica ČSR (Legge Federale 22 nov, Emil Hácha 30 nov, Bratislava & Chust ancora CZE), Kristallnacht (9–10 nov), Accordi di Pasqua in vigore (16 nov), Leggi razziali Italia (17 nov), Morte Atatürk -> İsmet İnönü (10–11 nov), Governatorato dello Scioa AOI (R.D.L. 1857, 11 nov), Commissione Woodhead Palestina (9 nov), Fine Battaglia dell'Ebro (16 nov) & Offensiva Catalogna in corso (23–31 dic, Barcellona/Tarragona/Gerona/Menorca/Madrid/Valencia ancora SPR), Berija NKVD (25 nov), Codreanu Romania (30 nov), Dichiarazione Franco-Tedesca (6 dic), Incendio Changsha (nov, ancora CHI) & defezione Wang Jingwei ad Hanoi (dic, pre-1940), Phibun PM Siam (16 dic, ancora Siam pre-giu 1939), Aguirre Cerda Cile & Dichiarazione di Lima (24 dic), MEJ ancora MEJ_1936 (no 7 strisce set 1939), Libia ancora colonia (pre-9 gen 1939); Anti-1939 guardrails (NO Protettorato Boemia-Moravia / Slovacchia / Chust HUN mar 1939, NO Memel mar 1939, NO Albania ITA apr 1939, NO caduta Barcellona/Tarragona/Madrid/Menorca, NO Hatay->TUR, NO Hainan JAP, NO Thailandia, NO Libro Bianco Palestina, NO Patto d'Acciaio / Molotov-Ribbentrop / WWII)
   80: '1939-12-31', // DIC 1939: Scenario intercalato tra SET 1939 (<=30 Set) e GIU 1940 · Libia Italiana R.D.L. 70 (9 gen, 4 province costiere metropolitane vs Territorio Militare del Sud), Smembramento ČSR (Protettorato Boemia e Moravia BOH_1939 16 mar, Slovacchia SLO 14 mar, Rutenia HUN), Memel->GER (22-23 mar), Fine Guerra Civile Spagnola (1° apr, 100% SPA), Albania ITA (7-12 apr, ALB_1939), Thailandia (24 giu, Phibun), Hatay->TUR (29 giu/23 lug), Mengjiang 7 strisce (1° set), Spartizione Polonia (4 zone: Reich/GG 4 distretti no Galizien/URSS 1-2 nov/Vilnius->LIT/Spiš-Orava->SLO), Stati Baltici ancora indipendenti con basi URSS, Guerra d'Inverno FIN (30 nov-31 dic, Terijoki, Mannerheim regge, NO cessioni pre-mar 1940), Espulsione URSS dalla SdN (14 dic), USA cash and carry (4 nov), River Plate/Graf Spee (13-17 dic), Scapa Flow (14 ott), Phoney War statica, Pio XII (2 mar), Faisal II Iraq (4 apr), Libro Bianco Palestina (17 mag), Menzies AST (26 apr), Quintanilla BOL (ago), Cina Hainan/Spratly/Nanchang/Nanning (24 nov) vs Changsha CHI, WJ_CHI 5 strisce pre-mar 1940; Anti-1940 guardrails (NO Pace di Mosca/Viipuri mar 1940, NO annessione Baltici/Bessarabia estate 1940, NO invasione Danimarca/Norvegia/Benelux/Francia o Vichy, NO Italia in guerra 10 giu 1940, NO Galizien ago 1941, NO Wang Jingwei 30 mar 1940, NO Indocina JAP set 1940, NO 2° Arbitrato Vienna / Patto Tripartito)
   81: '1940-12-31', // DIC 1940: Scenario intercalato tra OTT 1940 (<=31 Ott) e APR 1941 · Primo Allargamento Patto Tripartito (HUN 20 nov, ROM 23 nov, SLO 24 nov · BUL e YUG ancora neutrali!), Controffensiva Greca in Albania meridionale (AL034 Korçë/Pogradec & AL033 Gjirokastër/Sarandë -> GRE; AL035 Vlorë ITA linea Himarë-Tepelenë-Klisura-Ocrida), Operazione Compass (EGMT liberato EGY; LYBU Bardia accerchiata ancora ITA!), Gabon Libreville FFL_AEF (9-12 nov), Destituzione Laval Vichy (13 dic), Corsica ancora VIC, Tangeri SPA, AOI tiene Somalia Britannica/Kassala/Gallabat/Moyale, Pace di Mosca / RSS Carelo-Finlandese KAR_SSR_1940 (31 mar), Baltici 3 RSS (EST_SSR_1940, LVA_SSR_1940, LTU_SSR_1940 + Švenčionys/Druskininkai 6 nov), RSS Moldava (MDA_SSR_1941), Wang Jingwei pennone giallo WJ_CHI_1940 (30 mar), Tonchino JAP vs Cocincina libera, scaramucce Mekong Thailandia-Indocina, FDR 3° mandato (5 nov) & Destroyers for Bases (USA ancora neutrali!), Batista Cuba (10 ott), Ávila Camacho Messico (1° dic), Blitz/Coventry & Taranto (11-12 nov); Anti-1941 guardrails (NO caduta Bardia/Tobruk/Afrika Korps, NO controffensiva AOI, NO BUL/YUG Tripartito, NO invasione Jugo/Grecia/NDH, NO Lend-Lease, NO golpe Iraq, NO Siria/Libano alleati, NO Ko Chang, NO Barbarossa/Galizien/Indocina Sud/Pearl Harbor)
+  82: '1942-12-31', // DIC 1942: Scenario intercalato tra NOV 1942 (<=30 Nov) e LUG 1943 · Dichiarazione Nazioni Unite (1° gen, 26 Stati), Protocollo di Rio Ecuador-Perù (29 gen, Maynas al Perù), Messico (22 mag) & Brasile (22 ago) in guerra (ARG/CHL ancora neutrali), Sacca di Stalingrado Kessel ancora GER, Operazione Piccolo Saturno medio Don (16-30 dic, ARMIR/3ª Romena travolte, Millerovo assediata), Wintergewitter respinto (Kotel'nikovo 29 dic, Tormošin 31 dic, Elista SOV 31 dic), Caucaso settentrionale ancora GER (ritiro autorizzato 27-30 dic), Leningrado assediata (NO Iskra), Fall Anton & Corsica ITA, Repubblica di Bihać / AVNOJ (DFJ stella rossa partigiana), Libia ritirata su Buerat/ovest Sirte (LYSR UK, Tripoli ancora ITA), Tunisia (Jendouba/Le Kef UK, Kassérine/Gafsa USA, Tozeur FRA, costa/Tunisi/Biserta/Sfax/Gabès GER, Longstop Hill), Algeri (assassinio Darlan 24 dic, Giraud 26 dic; NO CFLN fino giu 1943), Gibuti FFL (28 dic), AOF allineata ad Algeri, Madagascar transizione UK->FFL, Impero d'Etiopia sovrano (Ogaden/Haud BMA UK + co-flag ETH), Birmania Ba Maw Amm. Esecutiva (NO Stato indep. fino ago 1943), Filippine (NO indep. fino ott 1943), Arakan UK, Buna-Gona (Gona caduta 9 dic, Buna/Sanananda resistono), Guadalcanal attiva, Attu/Kiska JAP, Yunnan sul Salween, WJ_CHI conserva pennone giallo WJ_CHI_1940, Quisling NOR (1° feb), Wannsee (20 gen), Quit India (8 ago); Anti-1943 guardrails (NO resa Stalingrado/Iskra/Millerovo/Voronež/Kursk/Rostov/Charkov, NO caduta Tripoli/Tunisia/Buna/Guadalcanal/Attu/Kiska, NO Casablanca/Sicilia/25 Lug/RSI/CFLN)
 };
 
 /**
@@ -509,6 +510,21 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: "Tricolore orizzontale panslavo blu, bianco e rosso senza emblemi centrali per l'uso civile, con stemma regio delle tre tribù jugoslave per l'uso di stato.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/yu_shs.html',
+  },
+  {
+    entity_id: 'AVNOJ_1942',
+    match_codes: ['DFJ', 'AVNOJ_1942', 'TITO_JUGOSLAVIA'],
+    common_name: 'Repubblica di Bihać / Movimento Partigiano Jugoslavo (AVNOJ)',
+    historical_name: 'NOVJ / AVNOJ — 1ª Sessione di Bihać (26 Nov 1942 – 28 Nov 1943)',
+    valid_from: '1942-11-26',
+    valid_to: '1943-11-28',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Democratic_Federal_Yugoslavia.svg',
+    wikidata_item_id: 'Q1668884',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore jugoslavo blu-bianco-rosso caricato al centro dalla stella rossa partigiana a cinque punte adottato dal movimento partigiano di Tito nella Repubblica di Bihać (1ª Sessione dell'AVNOJ, 26–27 novembre 1942).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/yu_dfj.html',
   },
   {
     entity_id: 'DFJ',
@@ -4000,16 +4016,46 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     entity_id: 'WJ_CHI_1938',
     match_codes: ['WJ_CHI', 'WANG_JINGWEI', 'REFORMED_GOVERNMENT'],
     common_name: 'Governi Collaborazionisti Cinesi (Cinque Colori)',
-    historical_name: 'Wǔzú Gōnghé qí — Governo Provvisorio / Riformato / Nanchino (1937–1945)',
+    historical_name: 'Wǔzú Gōnghé qí — Governo Provvisorio / Riformato (1937–Mar 1940)',
     valid_from: '1937-12-14',
-    valid_to: '1945-08-15',
+    valid_to: '1940-03-29',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_the_Republic_of_China_(1912–1928).svg',
     wikidata_item_id: 'Q696242',
     license: 'Public Domain',
-    historical_rationale: "Bandiera a cinque strisce orizzontali rosso-giallo-blu-bianco-nero riesumata dai governi collaborazionisti filo-giapponesi in Cina dal dicembre 1937.",
+    historical_rationale: "Bandiera a cinque strisce orizzontali rosso-giallo-blu-bianco-nero riesumata dai governi collaborazionisti filo-giapponesi in Cina dal dicembre 1937 fino al 29 marzo 1940.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/cn-1912.html',
+  },
+  {
+    entity_id: 'WJ_CHI_1940',
+    match_codes: ['WJ_CHI', 'WJ_CHI_1940', 'WANG_JINGWEI'],
+    common_name: 'Governo Nazionale Riorganizzato di Nanchino (Pennone Giallo)',
+    historical_name: 'Wang Jingwei — Repubblica di Cina di Nanchino (30 Mar 1940 – 2 Feb 1943)',
+    valid_from: '1940-03-30',
+    valid_to: '1943-02-02',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Republic_of_China-Nanjing_(Peace,_Anti-Communism,_National_Construction).svg',
+    wikidata_item_id: 'Q701092',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera della Repubblica di Cina sormontata dal pennone triangolare giallo ('Pace, Anticomunismo, Costruzione Nazionale'), in vigore a Nanchino dal 30 marzo 1940 fino al 2 febbraio 1943.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cn-j_wj.html',
+  },
+  {
+    entity_id: 'WJ_CHI_1943',
+    match_codes: ['WJ_CHI', 'WANG_JINGWEI'],
+    common_name: 'Governo Nazionale Riorganizzato di Nanchino (Senza Pennone)',
+    historical_name: 'Wang Jingwei — Repubblica di Cina di Nanchino (3 Feb 1943 – 15 Ago 1945)',
+    valid_from: '1943-02-03',
+    valid_to: '1945-08-15',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Republic_of_China.svg',
+    wikidata_item_id: 'Q13426199',
+    license: 'Public Domain',
+    historical_rationale: "Dal 3 febbraio 1943 il regime collaborazionista di Wang Jingwei rimosse il pennone triangolare giallo, utilizzando la bandiera standard della Repubblica di Cina fino alla resa giapponese dell'agosto 1945.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cn-j_wj.html',
   },
 
   // AMMINISTRAZIONI COLONIALI & MANDATARIE FRANCESI (1936–1940) E CO-BANDIERE 1936

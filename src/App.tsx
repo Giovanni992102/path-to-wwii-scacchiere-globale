@@ -11,6 +11,7 @@ import {
   STEP_DIC_1938,
   STEP_DIC_1939,
   STEP_DIC_1940,
+  STEP_DIC_1942,
   TIMELINE_ORDER,
   FIRST_CHRONOLOGICAL_STEP,
   LAST_CHRONOLOGICAL_STEP,
@@ -16682,7 +16683,7 @@ export default function App() {
 
           const pipe = processHistoricalCartographyPipeline(loadedProvs || [], loadedHbs || [], [], true);
           for (let s = 18; s < STEPS.length; s++) {
-            if (s === STEP_DIC_1936 || s === STEP_DIC_1937 || s === STEP_DIC_1938 || s === STEP_DIC_1939 || s === STEP_DIC_1940) continue; // DIC 1936-1940 intercalati sono pre-1941 (non postbellici)
+            if (s === STEP_DIC_1936 || s === STEP_DIC_1937 || s === STEP_DIC_1938 || s === STEP_DIC_1939 || s === STEP_DIC_1940 || s === STEP_DIC_1942) continue; // DIC 1936-1942 intercalati sono bellici/pre-1945 (non postbellici)
             const st = pipe.stats[s];
             if ((st.facArea['Asse'] || 0) > 0 || (st.facArea['Fantoccio'] || 0) > 0) {
               return fail(`postwar_axis_or_puppet_area_s${s}`);
@@ -32335,6 +32336,111 @@ export default function App() {
           }
           for (const s of [5, 80, 11, 19]) {
             if (line.activeSteps.includes(s)) return fail(`line_leaked_step_${s}`);
+          }
+
+          return true;
+        },
+      },
+      {
+        name: "Test #259: Scenario DIC 1942 (Step 82 Intercalato — Stalingrado Kessel GER, Elista SOV, Caucaso GER, Libia Buerat/LYSR UK, Tunisia Divisa, Algeri Giraud, Gibuti FFL, Etiopia/Ogaden BMA+ETH, Bihać DFJ, Buna-Gona/Guadalcanal/Attu-Kiska JAP, WJ_CHI_1940, MEX/BRA Alleati, ARG/CHL Neutrali & Anti-1943)",
+        run: () => {
+          const fail = (reason: string) => {
+            console.error('[Test #259 FAIL]', reason);
+            return false;
+          };
+
+          // 1. Timeline intercalation & dates
+          const pos11 = TIMELINE_ORDER.indexOf(11);
+          const pos82 = TIMELINE_ORDER.indexOf(82);
+          const pos12 = TIMELINE_ORDER.indexOf(12);
+          if (pos11 < 0 || pos82 !== pos11 + 1 || pos12 !== pos82 + 1) return fail('timeline_order_82');
+          if (TIMELINE_ORDER.length !== 83) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
+          if (STEP_CHRONOLOGICAL_DATES[82] !== '1942-12-31') return fail('date_82');
+          if (STEP_YEARS[82] !== 1942.98) return fail('year_82');
+
+          const provById = new Map<string, any>();
+          for (const f of [...(loadedProvs || []), ...(loadedHbs || [])]) {
+            const id = String(f.id || f.properties?.id || '').toUpperCase().trim();
+            if (id) provById.set(id, f);
+          }
+          const oAt = (id: string, s: number) => {
+            const f = provById.get(id);
+            if (!f) return '__MISSING__';
+            return resolveHistoricalTruth(f, s).o;
+          };
+
+          // 2. Eastern Front
+          if (oAt('SOV_STALINGRAD_KESSEL', 82) !== 'GER') return fail('stalingrad_not_GER');
+          if (oAt('SOV_ADM1_RUS_70_KALMYKIA', 11) !== 'GER') return fail('kalmykia_11_not_GER');
+          if (oAt('SOV_ADM1_RUS_70_KALMYKIA', 82) !== 'SOV') return fail('kalmykia_82_not_SOV');
+          if (oAt('SOV_ADM1_RUS_17_ROSTOV_OBLAST', 82) !== 'GER') return fail('rostov_not_GER');
+          for (const cId of ['SOV_ADM1_RUS_39_KRASNODAR_KRAI', 'SOV_ADM1_RUS_19_ADYGEA', 'SOV_ADM1_RUS_54_STAVROPOL_KRAI', 'SOV_ADM1_RUS_38_KABARDINO_BALKARIA']) {
+            if (oAt(cId, 82) !== 'GER') return fail(`caucasus_${cId}_not_GER`);
+          }
+
+          // 3. North Africa & Horn
+          if (oAt('LYSR', 11) !== 'ITA') return fail('lysr_11_not_ITA');
+          if (oAt('LYSR', 82) !== 'UK') return fail('lysr_82_not_UK');
+          if (oAt('LYMI', 82) !== 'ITA' || oAt('LYTB', 82) !== 'ITA') return fail('tripoli_misurata_not_ITA');
+          for (const id of ['TN32', 'TN33']) if (oAt(id, 82) !== 'UK') return fail(`tun_${id}_not_UK`);
+          for (const id of ['TN42', 'TN71']) if (oAt(id, 82) !== 'USA') return fail(`tun_${id}_not_USA`);
+          if (oAt('TN72', 82) !== 'FRA') return fail('tun_TN72_not_FRA');
+          for (const id of ['TN11', 'TN23', 'TN51', 'TN61', 'TN81']) if (oAt(id, 82) !== 'GER') return fail(`tun_${id}_not_GER`);
+          if (oAt('HIST_XX_FRENCH_SOMALILAND', 11) !== 'VIC_SOM') return fail('djibouti_11_not_VIC_SOM');
+          if (oAt('HIST_XX_FRENCH_SOMALILAND', 82) !== 'FFL') return fail('djibouti_82_not_FFL');
+          for (const id of ['ETSO', 'ETSO_SOUTH_IT']) {
+            if (oAt(id, 82) !== 'UK') return fail(`${id}_not_UK`);
+            if (getSecondaryCoFlag('UK', 82, { fidUpper: id })?.code !== 'ETH') return fail(`${id}_missing_ETH_coflag`);
+          }
+          if (oAt('ETAA', 82) !== 'ETH' || oAt('ETOR_EAST_OGADEN', 82) !== 'ETH') return fail('ethiopia_core_not_ETH');
+          if (getSecondaryCoFlag('UK', 82, { fidUpper: 'HIST_XX_MADAGASCAR_FRANCE' })?.code !== 'FFL') return fail('madagascar_missing_FFL_coflag');
+
+          // 4. Balkans & France post-Anton
+          for (const id of ['BA_HIST_APZB', 'BA_HIST_DAYTON_WEST']) {
+            if (oAt(id, 11) !== 'CRO') return fail(`${id}_11_not_CRO`);
+            if (oAt(id, 82) !== 'DFJ') return fail(`${id}_82_not_DFJ`);
+          }
+          for (const id of ['FRK11', 'FRB03', 'FRB01_VIC']) if (oAt(id, 82) !== 'GER') return fail(`fr_${id}_not_GER`);
+          for (const id of ['FRM01', 'FRK28']) if (oAt(id, 82) !== 'ITA') return fail(`fr_${id}_not_ITA`);
+
+          // 5. Pacific & Asia
+          for (const id of ['PGNPP', 'US_AK_ALEUTIANS_WEST', 'IN_ANI', 'SG01', 'TLS', 'MM_RAN', 'PH00']) {
+            if (oAt(id, 82) !== 'JAP') return fail(`pac_${id}_not_JAP`);
+          }
+          if (oAt('CHN_YUNNAN', 82) !== 'CHI') return fail('yunnan_not_CHI');
+
+          // 6. Anti-anachronism flags
+          const wj82 = getCountryFlagSvg('WJ_CHI', 82);
+          const wj81 = getCountryFlagSvg('WJ_CHI', 81);
+          if (!wj82.includes('data:image/svg+xml;base64,') || wj82 !== wj81) return fail('wj_chi_82_not_yellow_pennant');
+          const dfj82 = getCountryFlagSvg('DFJ', 82);
+          const dfj16 = getCountryFlagSvg('DFJ', 16);
+          const dfj19 = getCountryFlagSvg('DFJ', 19);
+          if (dfj82 !== dfj16 || dfj82 === dfj19) return fail('dfj_82_wrong_flag');
+          if (getCountryFlagSvg('FRA', 82) !== getCountryFlagSvg('FRA', 0)) return fail('fra_82_not_plain_tricolor');
+          if (getCountryFlagSvg('F_AOF', 82) !== getCountryFlagSvg('FRA', 0)) return fail('faof_82_not_plain_tricolor');
+          if (!resolveHistoricalFlag('WJ_CHI', '1942-12-31')?.asset?.file_name?.includes('Nanjing')) return fail('resolve_wj_1942');
+          if (resolveHistoricalFlag('ETH', '1942-12-31')?.asset?.file_name !== 'Flag_of_Ethiopia_(1897–1974).svg') return fail('resolve_eth_1942');
+
+          // 7. Governance & ONU
+          if (!String(getOwnerMeta('FRA', 82).leader || '').includes('Giraud')) return fail('fra82_no_giraud');
+          if (!String(getOwnerMeta('VIC', 82).leader || '').includes('Laval')) return fail('vic82_no_laval');
+          if (!String(getOwnerMeta('NOR', 82).leader || '').includes('Quisling')) return fail('nor82_no_quisling');
+          if (getOwnerMeta('MEX', 82).f !== 'Alleati' || getOwnerMeta('BRA', 82).f !== 'Alleati') return fail('mex_bra_not_allies');
+          if (getOwnerMeta('ARG', 82).f !== 'Neutrale' || getOwnerMeta('CHL', 82).f !== 'Neutrale') return fail('arg_chl_not_neutral');
+          const onu = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'onu')!;
+          const onu82 = getOrgStateAtStep(onu, 82).activeMembers.map((m) => m.code);
+          for (const req of ['USA', 'UK', 'SOV', 'CHI', 'MEX', 'BRA']) if (!onu82.includes(req)) return fail(`onu82_missing_${req}`);
+          for (const forb of ['ETH', 'ARG', 'CHL']) if (onu82.includes(forb)) return fail(`onu82_leaked_${forb}`);
+
+          // 8. Events & Frontlines
+          const ev82 = new Set(HISTORICAL_BATTLES.filter((b: any) => b.step === 82).map((b: any) => b.id));
+          for (const req of ['operation_little_saturn_don_1942', 'wintergewitter_kotelnikovo_elista_1942', 'stalingrad_kessel_dec_1942', 'caucasus_withdrawal_order_dec_1942', 'bihac_republic_avnoj_1942', 'darlan_assassination_giraud_algiers_1942', 'tunisia_longstop_hill_dec_1942', 'libya_el_agheila_buerat_dec_1942', 'djibouti_ralliement_ffl_1942', 'papua_gona_buna_dec_1942', 'guadalcanal_attrition_dec_1942', 'arakan_first_offensive_dec_1942']) {
+            if (!ev82.has(req)) return fail(`ev82_missing_${req}`);
+          }
+          if (HISTORICAL_FORTIFICATION_LINES.find((fl) => fl.id === 'el_agheila_line')?.activeSteps.includes(82)) return fail('el_agheila_leaked_82');
+          for (const flId of ['stalingrad_kessel_line', 'little_saturn_don_kalmykia_dec_1942', 'caucasus_front_dec_1942', 'buerat_sirte_line_dec_1942', 'tunisia_dorsal_longstop_dec_1942', 'buna_gona_papua_dec_1942']) {
+            if (!HISTORICAL_FORTIFICATION_LINES.some((fl) => fl.id === flId && fl.activeSteps.includes(82))) return fail(`fort82_missing_${flId}`);
           }
 
           return true;

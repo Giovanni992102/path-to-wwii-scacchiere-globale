@@ -14124,6 +14124,21 @@ const DEC_1939_GOVERNANCE_RULES: readonly GovernanceRule[] = [
   { ids: ['TUR'], minStep: 80, maxStep: 80, l: 'Repubblica di Turchia (+Hatay 63ª Provincia · Giu–Lug 1939)', leader: 'Presidente İsmet İnönü (neutrale · patto mutua assistenza anglo-francese 19 Ott)', capital: 'Ankara' },
 ];
 
+const DEC_1942_GOVERNANCE_RULES: readonly GovernanceRule[] = [
+  { ids: ['FRA'], minStep: 82, maxStep: 82, f: 'Alleati', l: 'Alto Commissariato Francese in Africa (Algeri) & France Libre', leader: 'Alto Commissario Gen. Henri Giraud (Algeri · dal 26 Dic dopo assassinio Darlan 24 Dic) · Gen. Charles de Gaulle (France Libre)', capital: 'Algeri / Londra' },
+  { ids: ['F_AOF'], minStep: 82, maxStep: 82, f: 'Alleati', l: 'Africa Occidentale Francese — Allineata agli Alleati (Dakar)', leader: 'Pierre Boisson (Alto Commissario AOF — Allineato ad Algeri / Giraud, Nov–Dic 1942)', capital: 'Dakar' },
+  { ids: ['VIC'], minStep: 82, maxStep: 82, f: 'Fantoccio', l: 'État Français — Francia di Vichy (Post-Fall Anton)', leader: 'Maresciallo Philippe Pétain (Capo dello Stato) · Pierre Laval (Chef du Gouvernement dal 18 Apr 1942 · Post-Fall Anton)', capital: 'Vichy' },
+  { ids: ['NOR'], minStep: 82, maxStep: 82, f: 'Asse', leader: 'Reichskommissar Josef Terboven · Ministerpräsident Vidkun Quisling (Nasjonal Samling dal 1° Feb 1942)', capital: 'Oslo' },
+  { ids: ['MEX'], minStep: 82, maxStep: 82, f: 'Alleati', l: 'Stati Uniti Messicani — Alleati (In guerra dal 22 Mag 1942)', leader: 'Presidente Gen. Manuel Ávila Camacho (In guerra contro l’Asse dal 22 Maggio 1942)', capital: 'Città del Messico' },
+  { ids: ['BRA'], minStep: 82, maxStep: 82, f: 'Alleati', l: 'Repubblica degli Stati Uniti del Brasile — Alleati (In guerra dal 22 Ago 1942)', leader: 'Presidente Getúlio Vargas (In guerra contro Germania e Italia dal 22 Agosto 1942)', capital: 'Rio de Janeiro' },
+  { ids: ['ARG'], minStep: 82, maxStep: 82, f: 'Neutrale', leader: 'Presidente Ramón Castillo (Neutralità mantenuta nel 1942)', capital: 'Buenos Aires' },
+  { ids: ['CHL'], minStep: 82, maxStep: 82, f: 'Neutrale', leader: 'Presidente Juan Antonio Ríos (Neutrale al 31 Dic 1942 — rottura con l’Asse solo Gen 1943)', capital: 'Santiago' },
+  { ids: ['ETH'], minStep: 82, maxStep: 82, f: 'Alleati', l: 'Impero d’Etiopia — Sovranità Restaurata (Accordo Anglo-Etiope 31 Gen 1942)', leader: 'Imperatore Haile Selassie I (Accordo Anglo-Etiope del 31 Gen 1942 — Ogaden/Haud in BMA)', capital: 'Addis Abeba' },
+  { ids: ['DFJ'], minStep: 82, maxStep: 82, f: 'Alleati', l: 'Esercito Popolare di Liberazione (NOVJ / AVNOJ — Repubblica di Bihać)', leader: 'Josip Broz Tito (Comandante NOVJ) · Ivan Ribar (Presidente 1ª Sessione AVNOJ — Bihać, Nov 1942)', capital: 'Bihać' },
+  { ids: ['RAJ'], minStep: 82, maxStep: 82, f: 'Alleati', leader: 'Viceré Lord Linlithgow (Crisi Quit India Movement dall’8 Agosto 1942)', capital: 'Nuova Delhi' },
+  { ids: ['WJ_CHI'], minStep: 82, maxStep: 82, f: 'Fantoccio', leader: 'Wang Jingwei (Nanchino — Pennone giallo ancora in vigore fino Feb 1943)', capital: 'Nanchino' },
+];
+
 const DEC_1940_GOVERNANCE_RULES: readonly GovernanceRule[] = [
   { ids: ['GER'], minStep: 81, maxStep: 81, f: 'Asse', leader: 'Führer Adolf Hitler (Tripartito · Zone Occupée · GG 4 Distretti NO Galizien · Blitz)', capital: 'Berlino' },
   { ids: ['ITA'], minStep: 81, maxStep: 81, f: 'Asse', l: "Regno d'Italia — In Guerra (Taranto · Albania/Bardia · AOI Somalia Britannica)", leader: 'Re Vittorio Emanuele III · Benito Mussolini (10 Giu guerra · Patto Tripartito 27 Set)', capital: 'Roma' },
@@ -14280,6 +14295,34 @@ export function applyChronologicalStateOverrides(meta: OwnerConfig, step: number
         rule.l !== undefined
           ? typeof rule.l === 'function'
             ? () => (rule.l as (s: number, prev: OwnerConfig) => string)(81, next)
+            : () => rule.l as string
+          : next.l;
+      next = {
+        ...next,
+        ...(rule.c !== undefined ? { c: rule.c } : {}),
+        ...(rule.f !== undefined ? { f: rule.f } : {}),
+        ...(rule.shortName !== undefined ? { shortName: rule.shortName } : {}),
+        ...(resolvedLeader !== undefined ? { leader: resolvedLeader } : {}),
+        ...(rule.capital !== undefined ? { capital: rule.capital } : {}),
+        ...(rule.tier !== undefined ? { tier: rule.tier } : {}),
+        ...(rule.overlordCode !== undefined ? { overlordCode: rule.overlordCode } : {}),
+        ...(rule.isSubject !== undefined ? { isSubject: rule.isSubject } : {}),
+        l: resolvedLabel,
+      };
+    }
+    return next;
+  }
+
+  // Scenario intercalato DIC 1942 (Step 82): parte da NOV 1942 (11) + override Dic 1942 (zero leak 1943+)
+  if (step === 82) {
+    let next = applyChronologicalStateOverrides(meta, 11);
+    for (const rule of DEC_1942_GOVERNANCE_RULES as readonly InternalRule[]) {
+      if (!rule.ids.includes(id)) continue;
+      const resolvedLeader = typeof rule.leader === 'function' ? rule.leader(82) : rule.leader;
+      const resolvedLabel =
+        rule.l !== undefined
+          ? typeof rule.l === 'function'
+            ? () => (rule.l as (s: number, prev: OwnerConfig) => string)(82, next)
             : () => rule.l as string
           : next.l;
       next = {

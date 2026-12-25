@@ -1265,6 +1265,22 @@ export const STEPS: StepInfo[] = [
         "USA: Franklin D. Roosevelt rieletto per il 3° mandato (5 nov); accordo Destroyers for Bases (2 set) già firmato; USA ancora neutrali (NO Lend-Lease fino a mar 1941). Cuba: Fulgencio Batista presidente (10 ott). Messico: Manuel Ávila Camacho presidente (1° dic, succede a Cárdenas; Trockij assassinato 20–21 ago).",
     },
   },
+  {
+    d: 'DIC 1942',
+    t: 'La Grande Svolta al 31 Dicembre 1942 — Piccolo Saturno, Buerat, Tunisia, Gibuti & Bihać',
+    headline: 'Stalingrado Accerchiata, Piccolo Saturno sul Medio Don, Ritirata su Buerat, Stallo in Tunisia, Gibuti Ralliée & Repubblica di Bihać',
+    desc: 'Al 31 dicembre 1942 (evoluzione successiva a NOV 1942 ≤ 30 Nov) la morsa alleata si stringe su tutti i fronti, ma i principali capisaldi dell\'Asse resistono ancora. Sul Fronte Orientale la 6ª Armata tedesca (Paulus) è stretta nella sacca di Stalingrado senza essersi ancora arresa (capitolazione 31 gen – 2 feb 1943); l\'Operazione Piccolo Saturno (16–30 dic) travolge l\'8ª Armata italiana (ARMIR) e la 3ª Armata romena sul medio Don liberando Bogučar e Kantemirovka e stringendo d\'assedio Millerovo (contesa), mentre respinto Wintergewitter (12–23 dic) i sovietici riprendono Kotel\'nikovo (29 dic), Tormošin (31 dic) ed Elista in Calmucchia (31 dic). Nel Caucaso settentrionale Hitler ha appena autorizzato il ritiro del Gruppo d\'Armate A (27–30 dic), ma al 31 dic Krasnodar, Majkop, Stavropol\', Nal\'čik e Mozdok restano ancora in mano tedesca; Leningrado rimane assediata (NO Iskra). In Europa occidentale la Francia ex-libera è occupata dall\'Asse (Fall Anton, Corsica ed est del Rodano all\'Italia), mentre in Bosnia nord-occidentale i partigiani di Tito consolidano la Repubblica di Bihać (1ª sessione AVNOJ, 26–27 nov). In Nordafrica Rommel arretra da El Agheila alla linea di Buerat/ovest di Sirte (Tripoli ancora ITA fino al 23 gen 1943); in Tunisia l\'Asse difende la fascia costiera e Longstop Hill (22–25 dic) contro Alleati attestati sul confine algerino; ad Algeri Darlan è assassinato (24 dic) e Giraud subentra il 26 dic (NO CFLN fino a giu 1943). Gibuti aderisce alla France Libre (28 dic), l\'Etiopia di Haile Selassie è sovrana sull\'altopiano (Ogaden/Haud in BMA), Messico e Brasile sono in guerra con gli Alleati e nel Pacifico infuriano ancora Guadalcanal e Buna–Gona (Gona caduta il 9 dic).',
+    theaterEvents: {
+      europe:
+        "Fronte Orientale: Sacca di Stalingrado ancora in lotta (Paulus accerchiato da Uranus; resa solo 31 gen – 2 feb 1943). Operazione Piccolo Saturno (16–30 dic): travolta l'ARMIR e la 3ª Armata romena sul medio Don (Bogučar, Kantemirovka; Millerovo assediata ancora contesa). Respinto Wintergewitter (12–23 dic): liberate Kotel'nikovo (29 dic), Tormošin (31 dic) ed Elista (31 dic). Caucaso settentrionale ancora GER (ritiro autorizzato 27–30 dic, attuazione gen–feb 1943); Leningrado assediata (NO Iskra), Ržev/Demjansk tedeschi, Velikie Luki accerchiata. Fall Anton: Francia ex-libera occupata (GER + ITA a est del Rodano e Corsica; Laval dal 18 apr). Jugoslavia: Repubblica partigiana di Bihać e 1ª sessione AVNOJ (26–27 nov, stella rossa partigiana). Conferenza di Wannsee (20 gen), Quisling Ministerpräsident in Norvegia (1° feb), coscrizione tedesca in Lussemburgo (30 ago). Neutrali: Svizzera, Svezia, Spagna (Tangeri), Portogallo, Éire e Turchia.",
+      asia:
+        "Massima espansione imperiale giapponese: Singapore/Shōnan-tō (15 feb), Indie Orientali Olandesi (9 mar), Timor Portoghese, Filippine (Manila 2 gen, Bataan 9 apr, Corregidor 6 mag — NO Stato indipendente fino ott 1943), Birmania (Rangoon 8 mar, Mandalay mag; Amministrazione Esecutiva di Ba Maw dal 1° ago — NO Stato indipendente fino ago 1943), Andamane e Nicobare (23 mar), Attu e Kiska nelle Aleutine (giu), Yunnan occidentale fino al Salween. Fronti ancora aperti al 31 dic: Guadalcanal (Henderson Field USA vs ovest JAP; evacuazione feb 1943), Papua (Gona caduta 9 dic; Buna e Sanananda resistono ancora) e avvio limitata controffensiva britannica nell'Arakan settentrionale. India: Quit India Movement (8 ago). Cina: Wang Jingwei conserva ancora il pennone giallo (WJ_CHI_1940, rimosso feb 1943).",
+      africa:
+        "Libia: dopo El Alamein ed El Agheila (metà dic), l'8ª Armata britannica raggiunge Sirte mentre l'Asse si attesta sulla linea di Buerat (Tripoli ancora ITA fino al 23 gen 1943; colonna Leclerc avviata dal Ciad verso il Fezzan). Tunisia: Asse controlla Tunisi, Biserta, Sousse, Sfax, Gabès e Longstop Hill (22–25 dic); Alleati sull'entroterra occidentale (Jendouba/Le Kef UK, Kassérine/Gafsa USA, Tozeur FRA). Algeri: assassinio dell'amm. François Darlan (24 dic) e subentro del gen. Henri Giraud come Alto Commissario (26 dic; NO CFLN fino giu 1943). Gibuti (Côte Française des Somalis) si unisce alla France Libre (28 dic, Croix de Lorraine); AOF allineata ad Algeri; Madagascar reso il 6 nov in transizione alla France Libre. Impero d'Etiopia: Accordo Anglo-Etiope del 31 gen 1942 restaura Haile Selassie sull'altopiano (Ogaden, Haud, Eritrea e Somalia Italiana in BMA britannica).",
+      americas:
+        "Dichiarazione delle Nazioni Unite (1° gen 1942, Washington, 26 Stati). Protocollo di Rio de Janeiro (29 gen 1942): assegna al Perù il bacino amazzonico conteso (Maynas/Alto Marañón), lasciando ~78 km sulla Cordillera del Cóndor non demarcati. Messico (22 mag) e Brasile (22 ago) in guerra contro l'Asse a fianco degli Alleati; Argentina e Cile restano ancora neutrali (Cile rompe solo nel gen 1943). Residui fedeli a Vichy: Martinica, Guadalupa e Guyana Francese. Pacifico settentrionale: Attu e Kiska (Alaska) ancora occupate dal Giappone.",
+    },
+  },
 ];
 
 /** Indice stabile dello scenario intercalato 31 Dicembre 1936 (posizionato cronologicamente tra 0 e 78). */
@@ -1277,8 +1293,10 @@ export const STEP_DIC_1938 = 79;
 export const STEP_DIC_1939 = 80;
 /** Indice stabile dello scenario intercalato 31 Dicembre 1940 (posizionato cronologicamente tra 7 e 8). */
 export const STEP_DIC_1940 = 81;
+/** Indice stabile dello scenario intercalato 31 Dicembre 1942 (posizionato cronologicamente tra 11 e 12). */
+export const STEP_DIC_1942 = 82;
 
-/** Sequenza cronologica canonica dell'intera timeline: GEN 1936 (0) -> ... -> SET 1939 (5) -> DIC 1939 (80) -> GIU 1940 (6) -> OTT 1940 (7) -> DIC 1940 (81) -> APR 1941 (8) -> ... -> DIC 1999 (76). */
+/** Sequenza cronologica canonica dell'intera timeline: GEN 1936 (0) -> ... -> NOV 1942 (11) -> DIC 1942 (82) -> LUG 1943 (12) -> ... -> DIC 1999 (76). */
 export const TIMELINE_ORDER: readonly number[] = [
   0,
   STEP_DIC_1936,
@@ -1293,7 +1311,12 @@ export const TIMELINE_ORDER: readonly number[] = [
   6,
   7,
   STEP_DIC_1940,
-  ...Array.from({ length: 69 }, (_, idx) => idx + 8),
+  8,
+  9,
+  10,
+  11,
+  STEP_DIC_1942,
+  ...Array.from({ length: 65 }, (_, idx) => idx + 12),
 ];
 
 export const FIRST_CHRONOLOGICAL_STEP = TIMELINE_ORDER[0];

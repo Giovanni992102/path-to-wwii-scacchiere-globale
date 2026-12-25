@@ -97,7 +97,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Bastione di Aquisgrana (Aachen)', coords: [6.12, 50.77], desc: 'Nodo settentrionale fortificato con campi di denti di drago e bunker Regelbau.' },
       { name: 'Sbarramento della Saar (Pirmasens)', coords: [7.60, 49.20], desc: 'Settore centrale ad altissima densità difensiva lungo il Reno.' },
     ],
-    activeSteps: [1, 2, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11],
+    activeSteps: [1, 2, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11, 82],
   },
   {
     id: 'ostwall_line',
@@ -120,7 +120,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Panzerwerk 717 (Werkgruppe Scharnhorst)', coords: [15.48, 52.42], desc: 'Complesso corazzato ipogeo a tre piani con cupole d\'acciaio da 200 mm, mitragliatrici binate e lanciafiamme M19.' },
       { name: 'Burschener Schleife', coords: [15.50, 52.47], desc: 'Sistema idraulico strategico con chiuse mobili e canali allagabili per creare fossati anticarro invalicabili.' },
     ],
-    activeSteps: [0, 77, 78, 1, 2, 79, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11],
+    activeSteps: [0, 77, 78, 1, 2, 79, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11, 82],
   },
   {
     id: 'heilsberg_line',
@@ -143,7 +143,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Stützpunkt Heilsberg', coords: [20.58, 54.18], desc: 'Centro d\'arresto dell\'artiglieria pesante alla confluenza delle valli dell\'Alle e del Simser.' },
       { name: 'Sperrwerk Braunsberg', coords: [19.85, 54.42], desc: 'Sbarramento costiero di bunker e sbarre d\'acciaio a protezione dell\'accesso marittimo alla Laguna della Vistola.' },
     ],
-    activeSteps: [0, 1, 2, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11],
+    activeSteps: [0, 1, 2, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11, 82],
   },
   {
     id: 'mannerheim_line',
@@ -275,7 +275,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Forte Bramafam & Chaberton', coords: [6.75, 44.96], desc: 'Batterie corazzate a 3.130 metri di quota dominanti Briançon.' },
       { name: 'Sbarramento Passo Monte Croce', coords: [12.42, 46.68], desc: 'Opere sotterranee blindate per il blocco delle direttrici verso il Friuli.' },
     ],
-    activeSteps: [0, 1, 2, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11],
+    activeSteps: [0, 1, 2, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11, 82],
   },
   {
     id: 'benes_line',
@@ -337,7 +337,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Linea d\'Arresto del Medway', coords: [0.52, 51.35], desc: 'Bunker e fossati a protezione degli accessi meridionali all\'arsenale di Chatham e a Londra.' },
       { name: 'Wiltshire Stop Line (Kennet & Avon)', coords: [-1.98, 51.35], desc: 'Linea di pillbox scaglionata lungo il canale navigabile per tagliare fuori il South West.' },
     ],
-    activeSteps: [6, 7, 81, 8, 9, 10, 11], // Eretta nel giugno 1940 e presidiata durante la difesa della Gran Bretagna
+    activeSteps: [6, 7, 81, 8, 9, 10, 11, 82], // Eretta nel giugno 1940 e presidiata durante la difesa della Gran Bretagna
   },
 
   // --- BENELUX (Belgio, Paesi Bassi, Lussemburgo) ---
@@ -499,7 +499,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Festung Sargans', coords: [9.44, 47.05], desc: 'Forti Magletsch, Schollberg e Kastels: perno orientale del Ridotto a sbarramento della valle del Reno contro le divisioni del Terzo Reich.' },
       { name: 'Fortezza di Crestawald', coords: [9.42, 46.57], desc: 'Opera fortificata a sbarramento del Passo del San Bernardino verso il Grigioni e il Ticino.' },
     ],
-    activeSteps: [0, 1, 2, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11],
+    activeSteps: [0, 1, 2, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11, 82],
   },
   {
     id: 'limmatstellung_ch',
@@ -524,7 +524,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Posizione fortificata di Dietikon-Zurigo', coords: [8.42, 47.41], desc: 'Centinaia di bunker in calcestruzzo a protezione della periferia e delle arterie ferroviarie zurighesi.' },
       { name: 'Sbarramento della Piana della Linth', coords: [8.96, 47.19], desc: 'Casematte e canali allagabili tra il Lago di Zurigo e il Walensee per bloccare l\'avanzata verso le Prealpi.' },
     ],
-    activeSteps: [5, 80, 6, 7, 81, 8, 9, 10, 11],
+    activeSteps: [5, 80, 6, 7, 81, 8, 9, 10, 11, 82],
   },
 
   // --- REGNO D'ITALIA (Vallo Alpino del Littorio) ---
@@ -554,7 +554,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Sbarramento del Moncenisio', coords: [6.90, 45.26], desc: 'Batterie in caverna del Forte Malamot, Ronce e Varisello a protezione della discesa verso la Val di Susa.' },
       { name: 'Sbarramento di Ventimiglia e Balzi Rossi', coords: [7.53, 43.78], desc: 'Casematte e fossati anticarro a controllo della costa ligure e della via Aurelia.' },
     ],
-    activeSteps: [0, 1, 2, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11],
+    activeSteps: [0, 1, 2, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11, 82],
   },
   {
     id: 'vallo_alpino_orientale',
@@ -579,7 +579,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Sbarramento di Postumia', coords: [14.21, 45.77], desc: 'Bunker d\'arresto sulla strada maestra e sulla ferrovia Trieste-Lubiana.' },
       { name: 'Piazza di Fiume e Monte Calvario', coords: [14.44, 45.33], desc: 'Cintura fortificata a protezione dell\'enclave del Carnaro e del porto mercantile.' },
     ],
-    activeSteps: [0, 1, 2, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11],
+    activeSteps: [0, 1, 2, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11, 82],
   },
   {
     id: 'maginot_alpine',
@@ -728,7 +728,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Bastione dell\'Uadi Zigzaou', coords: [10.22, 33.52], desc: 'Profondo letto fluviale secco trasformato in imponente fossato anticarro con casematte d\'artiglieria a tiro incrociato.' },
       { name: 'Ridotta Costiera di Mareth', coords: [10.35, 33.68], desc: 'Postazioni corazzate e sbarramenti di mine a protezione del fianco marittimo della linea sul Golfo di Gabès.' },
     ],
-    activeSteps: [0, 1, 2, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11],
+    activeSteps: [0, 1, 2, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11, 82],
   },
   {
     id: 'frontier_wire_libya',
@@ -775,7 +775,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Oscarsborg Hovedfort (Kaholmen)', coords: [10.61, 59.67], desc: 'Batteria principale con cannoni pesanti da 28 cm Krupp e stazione lanciasiluri ipogea sommersa.' },
       { name: 'Kopås batteri', coords: [10.64, 59.68], desc: 'Batteria d\'appoggio rapido da 15 cm a protezione del passaggio est.' },
     ],
-    activeSteps: [0, 77, 78, 1, 2, 79, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11],
+    activeSteps: [0, 77, 78, 1, 2, 79, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11, 82],
   },
   {
     id: 'boden_fortress',
@@ -798,7 +798,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Rödbergsfortet', coords: [21.68, 65.82], desc: 'Il più grande forte ipogeo d\'artiglieria pesante in caverna granitica armato di cannoni da 15 cm.' },
       { name: 'Degerbergsfortet', coords: [21.64, 65.84], desc: 'Forte corazzato a sbarramento della ferrovia verso Luleå e la costa.' },
     ],
-    activeSteps: [0, 77, 78, 1, 2, 79, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11],
+    activeSteps: [0, 77, 78, 1, 2, 79, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11, 82],
   },
   {
     id: 'hegra_fortress',
@@ -843,7 +843,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Batteri Helsingborg', coords: [12.68, 56.05], desc: 'Batterie pesanti d\'artiglieria a sbarramento della strozzatura dell\'Øresund verso la Danimarca occupata.' },
       { name: 'Skanör-Falsterbo Kustspärr', coords: [12.85, 55.40], desc: 'Sbarramento bunker e campi minati sulla punta sud-occidentale della Scania.' },
     ],
-    activeSteps: [5, 80, 6, 7, 81, 8, 9, 10, 11],
+    activeSteps: [5, 80, 6, 7, 81, 8, 9, 10, 11, 82],
   },
   {
     id: 'salpa_line',
@@ -874,7 +874,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Sbarramento Granitico di Luumäki', coords: [27.75, 60.95], desc: 'Quattro file ininterrotte di monoliti granitici da 3 tonnellate ciascuno posizionati per bloccare i carri armati pesanti sovietici.' },
       { name: 'Caposaldo di Joensuu & Pielisjoki', coords: [29.80, 62.45], desc: 'Opere d\'arresto fluviali e bunker d\'artiglieria a protezione del corridoio della Carelia Settentrionale.' },
     ],
-    activeSteps: [6, 7, 81, 8, 9, 10, 11], // Costruita a partire dalla primavera 1940 e presidiata
+    activeSteps: [6, 7, 81, 8, 9, 10, 11, 82], // Costruita a partire dalla primavera 1940 e presidiata
   },
   {
     id: 'mozhaysk_line',
@@ -897,7 +897,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Baluardo Corazzato di Tula', coords: [37.60, 54.20], desc: 'Roccaforte operaia e anticarro che bloccò l\'accerchiamento meridionale del 2º Gruppo Corazzato di Guderian.' },
       { name: 'Sbarramento di Volokolamsk', coords: [35.95, 56.03], desc: 'Trincee e cannoni anticarro della 316ª Divisione di Panfilov lungo l\'autostrada per Mosca.' },
     ],
-    activeSteps: [9, 10, 11],
+    activeSteps: [9, 10, 11, 82],
   },
   {
     id: 'kaur_leningrad_line',
@@ -920,7 +920,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Alture di Pulkovo', coords: [30.32, 59.77], desc: 'Baluardo strategico dell\'artiglieria navale della Flotta del Baltico che impedì ai cannoni d\'assedio tedeschi di conquistare la città.' },
       { name: 'Forte Krasnaja Gorka', coords: [29.35, 59.97], desc: 'Gigantesche batterie costiere da 305 mm a protezione della sacca di Oranienbaum sul Golfo di Finlandia.' },
     ],
-    activeSteps: [9, 10, 11],
+    activeSteps: [9, 10, 11, 82],
   },
   {
     id: 'el_alamein_line',
@@ -997,7 +997,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Caposaldo Costiero di Dieppe (Widerstandsnest)', coords: [1.08, 49.93], desc: 'Falesie fortificate e bunker in cemento che il 19 agosto 1942 infransero il raid anfibio della 2ª Divisione Canadese (Operazione Jubilee).' },
       { name: 'Festung Saint-Nazaire & Chiusa Normandie', coords: [-2.21, 47.27], desc: 'Base U-Boot e grande bacino di carenaggio (Forme Joubert) assaltato dal cacciatorpediniere britannico HMS Campbeltown il 28 marzo 1942.' },
     ],
-    activeSteps: [10, 11, 12, 13, 14],
+    activeSteps: [10, 11, 12, 13, 14, 82],
   },
   {
     id: 'stalingrad_kessel_line',
@@ -1022,7 +1022,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Aeroporto Ausiliario di Gumrak', coords: [44.35, 48.78], desc: 'Base di riserva per gli Heinkel He 111 e Ju 52 e quartier generale avanzato della 6ª Armata.' },
       { name: 'Perno Difensivo di Marinovka', coords: [43.60, 48.70], desc: 'Settore occidentale della sacca presidiato dal 3º e 29º reggimento motorizzato contro il Fronte del Don sovietico.' },
     ],
-    activeSteps: [11],
+    activeSteps: [11, 82],
   },
   {
     id: 'el_agheila_line',
@@ -6666,6 +6666,97 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     ],
     activeSteps: [6, 7, 81, 8, 9, 10],
   },
+  {
+    id: "little_saturn_don_kalmykia_dec_1942",
+    name: "Fronte di Piccolo Saturno (Medio Don – Tormošin – Kotel'nikovo – Elista · Dic 1942)",
+    nation: "SOV vs GER/ITA/ROM",
+    builder: "Controffensive sovietiche del 16–31 Dicembre 1942",
+    description:
+      "Linea raggiunta dall'Armata Rossa al 31 dicembre 1942 dopo lo sfondamento sul medio Don (ARMIR e 3ª Armata romena), la respinta di Wintergewitter e la liberazione di Kotel'nikovo (29 dic), Tormošin ed Elista (31 dic). Millerovo resta accerchiata e contesa.",
+    type: "field",
+    color: "#ef4444",
+    coordinates: [
+      [39.85, 50.65], [40.25, 49.95], [40.55, 49.30], [41.25, 48.55],
+      [42.10, 48.10], [42.65, 47.65], [43.15, 47.55], [43.75, 47.10], [44.27, 46.31],
+    ],
+    keyForts: [
+      { name: "Kantemirovka / Bogučar", coords: [40.25, 49.95], desc: "Settore di sfondamento contro l'ARMIR." },
+      { name: "Kotel'nikovo", coords: [43.15, 47.55], desc: "Liberata il 29 dicembre 1942 dopo il fallimento di Wintergewitter." },
+      { name: "Elista", coords: [44.27, 46.31], desc: "Capoluogo della Calmucchia ripreso tra il 31 dic 1942 e il 1° gen 1943." },
+    ],
+    activeSteps: [82],
+  },
+  {
+    id: "caucasus_front_dec_1942",
+    name: "Fronte del Caucaso Settentrionale (Novorossijsk – Elbrus – Mozdok · Dic 1942)",
+    nation: "GER vs SOV",
+    builder: "Massima linea tedesca prima del ritiro (27–30 Dic 1942)",
+    description:
+      "Al 31 dicembre 1942 Hitler ha appena autorizzato il ritiro del Gruppo d'Armate A, ma Novorossijsk, Krasnodar, Majkop, Stavropol', Nal'čik e Mozdok sono ancora controllate dalla Wehrmacht.",
+    type: "medium",
+    color: "#f97316",
+    coordinates: [
+      [37.77, 44.72], [39.07, 44.10], [40.20, 43.95], [42.44, 43.35],
+      [43.62, 43.48], [44.65, 43.74],
+    ],
+    keyForts: [
+      { name: "Novorossijsk", coords: [37.77, 44.72], desc: "Porto del Mar Nero ancora in gran parte in mano tedesca." },
+      { name: "Mozdok / Terek", coords: [44.65, 43.74], desc: "Punto più orientale dell'avanzata tedesca sul fiume Terek." },
+    ],
+    activeSteps: [82],
+  },
+  {
+    id: "buerat_sirte_line_dec_1942",
+    name: "Linea di Buerat / Ovest di Sirte (Tripolitania Orientale · Dic 1942)",
+    nation: "ITA/GER vs UK",
+    builder: "Panzerarmee Afrika (Ripiegamento da El Agheila · Dic 1942)",
+    description:
+      "Posizione difensiva assunta dalle forze italo-tedesche dopo l'abbandono di El Agheila a metà dicembre 1942. Tripoli resta italiana fino al 23 gennaio 1943.",
+    type: "medium",
+    color: "#f59e0b",
+    coordinates: [
+      [15.72, 31.40], [15.55, 30.85], [15.35, 30.25], [15.10, 29.75],
+    ],
+    keyForts: [
+      { name: "Buerat el-Hsun", coords: [15.72, 31.40], desc: "Caposaldo costiero difeso dall'Asse fino a metà gennaio 1943." },
+    ],
+    activeSteps: [82],
+  },
+  {
+    id: "tunisia_dorsal_longstop_dec_1942",
+    name: "Linea della Dorsale & Longstop Hill (Tunisia · Dic 1942)",
+    nation: "GER/ITA vs UK/USA/FRA",
+    builder: "5. Panzerarmee vs 1ª Armata UK / II Corpo USA / XIX Corpo FRA",
+    description:
+      "Linea del fronte stabilizzata al 31 dicembre 1942 tra la testa di ponte costiera dell'Asse (Biserta, Tunisi, Sousse, Sfax, Gabès) e l'entroterra occidentale controllato dagli Alleati dopo la battaglia di Longstop Hill (22–25 dic).",
+    type: "medium",
+    color: "#ef4444",
+    coordinates: [
+      [9.42, 37.25], [9.62, 36.69], [9.45, 36.15], [9.35, 35.55],
+      [9.20, 34.80], [9.55, 34.15], [9.95, 33.75],
+    ],
+    keyForts: [
+      { name: "Longstop Hill (Medjez)", coords: [9.62, 36.69], desc: "Quota chiave difesa dall'Asse tra il 22 e il 25 dicembre 1942." },
+    ],
+    activeSteps: [82],
+  },
+  {
+    id: "buna_gona_papua_dec_1942",
+    name: "Testa di Ponte di Buna–Sanananda (Papua · Dic 1942)",
+    nation: "JAP vs AST/USA",
+    builder: "Ultima linea costiera giapponese dopo la caduta di Gona (9 Dic 1942)",
+    description:
+      "Dopo la presa australiana di Gona (9 dicembre), le forze USA e australiane assediano le residue difese giapponesi a Buna (cadrà il 2 gennaio 1943) e Sanananda (22 gennaio 1943).",
+    type: "field",
+    color: "#f97316",
+    coordinates: [
+      [148.19, -8.61], [148.27, -8.65], [148.40, -8.68],
+    ],
+    keyForts: [
+      { name: "Buna", coords: [148.40, -8.68], desc: "Caposaldo giapponese ancora in lotta al 31 dicembre 1942." },
+    ],
+    activeSteps: [82],
+  },
 ];
 
 export const HISTORICAL_NAVAL_BASES: NavalBase[] = [
@@ -7528,6 +7619,9 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
   }
   if (step === 81) {
     return getDynamicNavalBaseStatus(base, 7);
+  }
+  if (step === 82) {
+    return getDynamicNavalBaseStatus(base, 11);
   }
   let displayName: string | undefined = base.name;
   let nation = base.nation;
