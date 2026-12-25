@@ -16522,7 +16522,7 @@ export function applyStep74Overrides(ft: any, s: number, res: ResolvedTerritory)
       'POR',
       'Macao — Amministrazione Portoghese (Pre-Passaggio RPC 20 Dic 1999)',
       '31 Dicembre 1997: mentre Hong Kong è passata alla RPC il 1° luglio 1997, Macao conserva ancora la sovranità e la bandiera del Portogallo fino al 20 dicembre 1999.',
-      'Alleati',
+      'Neutrale',
       'Repubblica Portoghese — Macao (Resta POR fino al 20 Dic 1999)'
     );
   }
@@ -16547,7 +16547,7 @@ export function applyStep74Overrides(ft: any, s: number, res: ResolvedTerritory)
         ? 'Orientale (Kisangani) — RDC (Caduta 15 Mar 1997 · Vittoria AFDL)'
         : cleanId === 'CD_KATANGA'
         ? 'Katanga (Lubumbashi) — RDC (Caduta 9 Apr 1997 · Vittoria AFDL)'
-        : `${rawName || cleanId} — Repubblica Democratica del Congo (ex Zaire · Kabila 1997)`,
+        : `${({ CD_KIVU: 'Maniema & Kivu Occidentale (Kindu / Walikale)', CD_KIVU_EAST_AFDL: 'Kivu Orientale (Goma / Bukavu / Uvira / Beni)', CD_ORIENTALE_ITURI: 'Ituri Orientale (Bunia)', CD_EQUATEUR: 'Équateur (Mbandaka)', CD_KASAI_WEST: 'Kasaï Occidentale (Kananga)', CD_SUD_KASAI: 'Kasaï Orientale (Mbuji-Mayi)' } as Record<string, string>)[cleanId] || rawName || cleanId} — Repubblica Democratica del Congo (ex Zaire · Kabila 1997)`,
       'Gennaio–Maggio 1997 (Prima Guerra del Congo): l’AFDL di Laurent-Désiré Kabila (sostenuta da Ruanda [RPA], Uganda [UPDF] e Angola) espugna Kisangani (15 mar), Lubumbashi (9 apr) e Kinshasa (17 mag; Mobutu fugge il 16 mag e muore in esilio il 7 set). Abolito lo Zaire e proclamata la RDC (bandiera COD_1997); truppe/consiglieri RPA e UPDF restano ancora alleati pre-ago 1998.',
       'Neutrale',
       'Repubblica Democratica del Congo — Pres. Laurent-Désiré Kabila (Kinshasa · COD_1997 · Dic 1997)'

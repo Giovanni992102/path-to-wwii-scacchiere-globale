@@ -675,6 +675,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
       (cleanId.startsWith('AOF_') ||
         cleanId.startsWith('AEF_') ||
         cleanId === 'KM_COMOROS' ||
+        cleanId === 'KM_ANJOUAN_MOHELI' ||
         cleanId === 'RE_REUNION' ||
         cleanId === 'FRY10' ||
         cleanId === 'FRY20' ||
@@ -1289,6 +1290,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
       (cleanId === 'HIST_XX_MOZAMBIQUE_PORTUGAL' ||
         cleanId === 'CV_CAPEVERDE' ||
         cleanId === 'KM_COMOROS' ||
+        cleanId === 'KM_ANJOUAN_MOHELI' ||
         cleanId === 'FRY50' ||
         cleanId === 'ST_SAOTOME' ||
         cleanId === 'HIST_XX_SURINAME' ||
@@ -1417,6 +1419,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         cleanId === 'TV_ELLICE' ||
         cleanId === 'HIST_XX_DOMINICA' ||
         cleanId === 'KM_COMOROS' ||
+        cleanId === 'KM_ANJOUAN_MOHELI' ||
         cleanId === 'HIST_XX_NICARAGUA' ||
         cleanId === 'HIST_XX_UGANDA' ||
         cleanId === 'HIST_XX_RIO_DE_ORO' ||
@@ -2451,6 +2454,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     cleanId === 'HIST_XX_GUINEA_BISSAU_PAIGC' ||
     cleanId === 'HIST_XX_BAHAMAS' ||
     cleanId === 'KM_COMOROS' ||
+        cleanId === 'KM_ANJOUAN_MOHELI' ||
     cleanId === 'RE_REUNION' ||
     cleanId === 'FRY10' ||
     cleanId === 'FRY20' ||

@@ -31191,7 +31191,15 @@ export default function App() {
             const rc = resolveHistoricalTruth(findFeat('KM_ANJOUAN_MOHELI'), checkStep);
             const rp = resolveHistoricalTruth(findFeat('KM_COMOROS'), checkStep);
             if (rc.o !== rp.o || rc.fac !== rp.fac) return fail(`deleg97_km_s${checkStep}_${rc.o}_${rp.o}`);
+            const blob97 = `${rc.name || ''} | ${rc.note || ''} | ${rc.adminEntity || ''}`;
+            if (checkStep < 55 && /Federale Islamica/i.test(blob97)) return fail(`km_anach_rfi_s${checkStep}`);
+            if (checkStep >= 6 && checkStep <= 10 && !/Vichy/i.test(blob97)) return fail(`km_vichy_missing_s${checkStep}`);
+            if (checkStep >= 12 && checkStep <= 18 && !/Francia Libera/i.test(blob97)) return fail(`km_freefr_missing_s${checkStep}`);
+            if (/Secessione|Foundi|COM_ANJ/i.test(blob97) && !/Pre-Secessione/i.test(blob97)) return fail(`km_secession_leak_s${checkStep}`);
           }
+          if (!/Secessione/i.test(kmSep.name || '')) return fail(`km_sep74_name_${kmSep.name}`);
+          if ((resolveHistoricalTruth(findFeat('CD_KIVU'), 74).name || '').startsWith('CD_')) return fail('cd74_raw_id_name');
+          if (mo.fac !== 'Neutrale') return fail(`macau74_fac_${mo.fac}`);
 
           // 5. UNTAES ancora attiva, Cecenia ICH, Tagikistan pace, Afghanistan, Hebron H1/H2, Albania, Congo-Brazzaville, Sierra Leone, Liberia
           if (resolveHistoricalTruth(findFeat('HR025_RSK'), 74).o !== 'UNTAES') return fail('hr025_74_not_untaes');
