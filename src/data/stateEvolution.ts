@@ -13574,7 +13574,7 @@ const GOVERNANCE_RULES: readonly GovernanceRule[] = [
     capital: 'Faizabad / Taloqan',
   },
   {
-    ids: ['RAJ'],
+    ids: ['IND'],
     minStep: 75,
     maxStep: 99,
     f: 'Neutrale',

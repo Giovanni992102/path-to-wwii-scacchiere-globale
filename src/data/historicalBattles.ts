@@ -16809,7 +16809,7 @@ export const HISTORICAL_BATTLES: HistoricalBattle[] = [
     historicalDate: "11 & 13 Maggio 1998",
     coords: [71.75, 27.09],
     theater: "Asia",
-    belligerents: "Repubblica dell'India (`RAJ`)",
+    belligerents: "Repubblica dell'India (`IND`)",
     result: "L'India esegue cinque esplosioni nucleari sotterranee a Pokhran (Rajasthan) innescando sanzioni internazionali.",
     significance: "Rende palese la deterrenza nucleare in Asia Meridionale.",
     commanderA: "PM Atal Bihari Vajpayee",
@@ -16817,7 +16817,7 @@ export const HISTORICAL_BATTLES: HistoricalBattle[] = [
   },
   {
     id: "pakistan_chagai_nuclear_tests_1998",
-    name: "Test Nucleari Pakistana Chagai-I & Chagai-II",
+    name: "Test Nucleari del Pakistan Chagai-I & Chagai-II",
     step: 75,
     historicalDate: "28 & 30 Maggio 1998",
     coords: [64.4, 28.9],
@@ -16878,7 +16878,7 @@ export const HISTORICAL_BATTLES: HistoricalBattle[] = [
     result: "Primo passaggio pacifico del potere all'opposizione nella storia sudcoreana e avvio della politica di distensione verso Pyongyang.",
     significance: "Svolta democratica e diplomatica nella penisola coreana.",
     commanderA: "Kim Dae-jung (`ROK`)",
-    commanderB: "Opposizione / Crise Finanziaria",
+    commanderB: "Opposizione / Crisi Finanziaria",
   },
   {
     id: "japan_obuchi_pm_1998",

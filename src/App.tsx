@@ -31374,6 +31374,16 @@ export default function App() {
           if (resolveHistoricalTruth(findFeat('YUG_HIST_KOSOVO'), 75).o !== 'FRY') return fail('kosovo75_not_fry');
           if (resolveHistoricalTruth(findFeat('SOV_ADM1_RUS_31_Chechnya'), 75).o !== 'ICH') return fail('ich75');
 
+          // 6b. Regressioni storiche cacciate nell'audit DIC 1998 (India IND vs RAJ, Oriente Perù PRU, Réunion FRA, West Bank ISR)
+          if (resolveHistoricalTruth(findFeat('IN_RAJ'), 75).o !== 'IND') return fail('in_raj75_not_ind');
+          if (resolveHistoricalFlag('IND', 75)?.entity_id !== 'IND_REP_1950') return fail('flag_ind75');
+          if (!/Vajpayee/i.test(getOwnerMeta('IND', 75).leader || '')) return fail('ind75_vajpayee');
+          if (resolveHistoricalTruth(findFeat('HIST_EC_ORI_ECUADOR_ORIENTE'), 75).o !== 'PRU') return fail('ec_oriente75_not_pru');
+          if (resolveHistoricalTruth(findFeat('HIST_EC_ECUADOR'), 75).o !== 'ECU') return fail('ec75_not_ecu');
+          if (resolveHistoricalTruth(findFeat('RE_REUNION'), 75).o !== 'FRA') return fail('reunion75_not_fra');
+          if (resolveHistoricalTruth(findFeat('PAL_SAM'), 75).o !== 'ISR') return fail('pal_sam75_not_isr');
+          if (resolveHistoricalTruth(findFeat('PAL_GAZ'), 75).o !== 'PSE') return fail('pal_gaz75_not_pse');
+
           // 7. Nuove bandiere verbatim 1998 & continuità anti-1999
           if (resolveHistoricalFlag('BIH', 74)?.entity_id !== 'BIH_1992') return fail('flag_bih74');
           if (resolveHistoricalFlag('BIH', 75)?.entity_id !== 'BIH_1998') return fail('flag_bih75');

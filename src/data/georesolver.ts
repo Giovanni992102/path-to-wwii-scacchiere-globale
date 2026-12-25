@@ -5823,6 +5823,11 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
 
   const nid = String(P.NUTS_ID || P.CNTR_CODE || P.ISO_A2 || P.ISO3 || f.id || '');
   const cleanId = String(f.id || P.id || nid || '').toUpperCase();
+
+  // La Réunion: ensure __layer === 'hb' also rallies from Vichy to Free France / DOM (11+)
+  if (s >= 11 && (cleanId === 'RE_REUNION' || cleanId === 'FRY40' || nrm_hb.includes('reunion'))) {
+    return resolveReunion(s);
+  }
   const getTop = (owner: string) => getExtendedToponym(rawName, owner, nid, c, s);
 
   if (
@@ -17271,11 +17276,11 @@ export function applyStep75Overrides(ft: any, s: number, res: ResolvedTerritory)
   }
   if (cleanId === 'PAL_SAM') {
     return makeResult(
-      'PSE',
-      'Cisgiordania — Wye River Memorandum (23 Ott 1998 · Cessione ~2% Area A/B Poi Congelata)',
-      '23 Ottobre – Dicembre 1998: il Wye River Memorandum mediato dagli USA prevede ulteriori ritiri israeliani scaglionati in Cisgiordania; dopo una prima cessione limitata (~2% attorno a Jenin) a novembre, le fasi successive vengono congelate a dicembre.',
-      'Neutrale',
-      'Autorità Nazionale Palestinese / Controllo Misto A–B–C (Wye River · Dic 1998)'
+      'ISR',
+      'Cisgiordania — Wye River Memorandum (23 Ott 1998 · Cessione ~2% Poi Congelata)',
+      '23 Ottobre – Dicembre 1998: il Wye River Memorandum mediato dagli USA prevede ulteriori ritiri israeliani scaglionati in Cisgiordania; dopo una prima cessione limitata (~2% attorno a Jenin) a novembre, le fasi successive vengono congelate a dicembre (~60% Area C ancora sotto pieno controllo israeliano).',
+      'Alleati',
+      'Cisgiordania — Controllo Misto A–B–C / Area C ISR (Wye River · Dic 1998)'
     );
   }
 
@@ -17315,7 +17320,7 @@ export function applyStep75Overrides(ft: any, s: number, res: ResolvedTerritory)
   }
   if (cleanId === 'IN_RAJ') {
     return makeResult(
-      'RAJ',
+      'IND',
       'Rajasthan (Pokhran) — Test Nucleari Indiani Pokhran-II (11 & 13 Mag 1998)',
       '11 e 13 Maggio 1998: l’India effettua cinque test nucleari sotterranei a Pokhran (operazione Shakti / Pokhran-II), scatenando sanzioni internazionali e la risposta nucleare pakistana.',
       'Neutrale',
@@ -17372,11 +17377,13 @@ export function applyStep75Overrides(ft: any, s: number, res: ResolvedTerritory)
     );
   }
   if (cleanId === 'HIST_XX_PERU' || cleanId === 'HIST_EC_ORI_ECUADOR_ORIENTE' || cleanId === 'HIST_EC_ECUADOR') {
-    const isPer = cleanId === 'HIST_XX_PERU';
+    const isPer = cleanId === 'HIST_XX_PERU' || cleanId === 'HIST_EC_ORI_ECUADOR_ORIENTE';
     return makeResult(
       isPer ? 'PRU' : 'ECU',
-      `${isPer ? 'Perù' : 'Ecuador'} — Atto Presidenziale di Brasilia (26 Ott 1998 · Fine Disputa Cenepa)`,
-      '26 Ottobre 1998: l’Atto Presidenziale di Brasilia chiude definitivamente la disputa frontaliera dei 78 km sulla Cordillera del Cóndor (Guerra del Cenepa 1995), attribuendo all’Ecuador 1 km² in proprietà privata simbolica a Tiwinza sotto sovranità peruviana.',
+      cleanId === 'HIST_EC_ORI_ECUADOR_ORIENTE'
+        ? 'Oriente Amazzonico / Loreto (Iquitos) — Perù (Atto di Brasilia 26 Ott 1998)'
+        : `${isPer ? 'Perù' : 'Ecuador'} — Atto Presidenziale di Brasilia (26 Ott 1998 · Fine Disputa Cenepa)`,
+      '26 Ottobre 1998: l’Atto Presidenziale di Brasilia chiude definitivamente la disputa frontaliera dei 78 km sulla Cordillera del Cóndor (Protocollo di Rio 1942 / Guerra del Cenepa 1995), confermando la sovranità peruviana sull’Oriente amazzonico (Loreto/Iquitos) e attribuendo all’Ecuador 1 km² in proprietà privata simbolica a Tiwinza sotto sovranità peruviana.',
       'Alleati',
       isPer ? 'Repubblica del Perù — Pres. Alberto Fujimori (26 Ott 1998)' : 'Repubblica dell’Ecuador — Pres. Jamil Mahuad (26 Ott 1998)'
     );
