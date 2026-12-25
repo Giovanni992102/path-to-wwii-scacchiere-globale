@@ -81,7 +81,7 @@ export function refineSplit1998Timeline(
       return withText(
         parentRes,
         'Mohéli (Mwali) — Stato Comoriano (Indipendenza 6 Lug 1975 · Regime Soilih)',
-        '1975–1977: dopo la proclamazione unilaterale d’indipendenza dalla Francia (6 luglio 1975), Mohéli (Mwali) fa parte dello Stato Comoriano (Moroni).',
+        '1975–1977: dopo la proclamazione unilaterale d’indipendenza dalla Francia (6 luglio 1975, senza Mayotte rimasta francese), Mohéli (Mwali) fa parte dello Stato Comoriano governato da Moroni (Ali Soilih dal golpe del 3 agosto 1975).',
         'Stato Comoriano — Mohéli (COM_1975)'
       );
     }
@@ -103,11 +103,19 @@ export function refineSplit1998Timeline(
 
   if (fidUpper === 'SO_PUNTLAND') {
     if (step >= 75) return parentRes;
+    if (step === 0) {
+      return withText(
+        parentRes,
+        'Migiurtinia / Bari & Nugaal — Colonia della Somalia Italiana',
+        '1° Gennaio 1936: regioni nord-orientali di Migiurtinia (Bari/Bosaso), Nugaal e Mudug settentrionale amministrate dall’Italia nella Colonia della Somalia Italiana (ex Sultanato di Migiurtinia; proclamazione dell’AOI solo il 1° giugno 1936).',
+        parentRes.adminEntity || 'Regno d’Italia — Colonia della Somalia Italiana'
+      );
+    }
     if (step <= 7) {
       return withText(
         parentRes,
-        'Migiurtinia / Bari & Nugaal — Somalia Italiana (AOI)',
-        '1936–1940: regioni nord-orientali di Migiurtinia (Bari/Bosaso), Nugaal e Mudug settentrionale amministrate dall’Italia nell’ambito della Somalia Italiana / Africa Orientale Italiana (ex Sultanato di Migiurtinia).',
+        'Migiurtinia / Bari & Nugaal — Governo della Somalia (AOI)',
+        '1936–1940: regioni nord-orientali di Migiurtinia (Bari/Bosaso), Nugaal e Mudug settentrionale amministrate dall’Italia nel Governo della Somalia (Africa Orientale Italiana, ex Sultanato di Migiurtinia).',
         parentRes.adminEntity || 'Regno d’Italia — Somalia Italiana (AOI)'
       );
     }
@@ -127,18 +135,26 @@ export function refineSplit1998Timeline(
         parentRes.adminEntity || 'ONU / Italia — AFIS'
       );
     }
+    if (step <= 45) {
+      return withText(
+        parentRes,
+        'Bari, Nugaal & Mudug Nord — Repubblica Somala',
+        '1960–1968: dopo l’indipendenza e l’unificazione del 1° luglio 1960, le regioni nord-orientali (Bari, Nugaal, Mudug settentrionale) fanno parte della Repubblica Somala parlamentare civile.',
+        parentRes.adminEntity || 'Repubblica Somala'
+      );
+    }
     if (step <= 67) {
       return withText(
         parentRes,
-        'Bari, Nugaal & Mudug Nord — Repubblica Somala / RD Somala',
-        '1960–1990: regioni nord-orientali (Bari, Nugaal, Mudug settentrionale) integrate nella Repubblica Somala unitaria (dal 1969 Repubblica Democratica Somala di Siad Barre).',
-        parentRes.adminEntity || 'Repubblica Somala'
+        'Bari, Nugaal & Mudug Nord — Repubblica Democratica Somala',
+        '1969–1990: dopo il colpo di Stato militare del gen. Siad Barre (21 ottobre 1969), le regioni nord-orientali (Bari, Nugaal, Mudug settentrionale) fanno parte della Repubblica Democratica Somala.',
+        parentRes.adminEntity || 'Repubblica Democratica Somala'
       );
     }
     return withText(
       parentRes,
       'Bari, Nugaal & Mudug Nord — Somalia Nord-Orientale (Pre-Puntland Ago 1998)',
-      '1991–1997: dopo il crollo del regime di Siad Barre (gennaio 1991), il nord-est somalo (Bari, Nugaal, Mudug settentrionale) resta gestito localmente dai clan locali in seno alla Somalia; lo Stato autonomo del Puntland sarà proclamato solo il 1° agosto 1998.',
+      '1991–1997: dopo il crollo del regime di Siad Barre (gennaio 1991), il nord-est somalo (Bari, Nugaal, Mudug settentrionale) resta gestito autonomamente dai clan locali (SSDF) in seno alla Somalia; lo Stato autonomo del Puntland sarà proclamato solo il 1° agosto 1998.',
       parentRes.adminEntity || 'Somalia — Nord-Est (Pre-Puntland Ago 1998)'
     );
   }
@@ -149,7 +165,7 @@ export function refineSplit1998Timeline(
       return withText(
         parentRes,
         'Katanga Nord-Orientale (Tanganica / Albertville–Kabalo) — Congo Belga',
-        '1936–1959: distretto del Tanganica nel Katanga settentrionale (Albertville/Kalemie, Kabalo, Kongolo, Moba) amministrato dal Belgio come parte del Congo Belga.',
+        '1936–1959: distretto del Tanganica nel Katanga settentrionale (Albertville, Kabalo, Kongolo, Moba) amministrato dal Belgio come parte del Congo Belga.',
         parentRes.adminEntity || 'Regno del Belgio — Congo Belga'
       );
     }
@@ -157,23 +173,47 @@ export function refineSplit1998Timeline(
       return withText(
         parentRes,
         'Katanga Nord-Orientale (Tanganica / Albertville) — Crisi del Congo',
-        '1960–1962: settore nord-orientale del Katanga (Albertville/Kalemie, Kabalo, Kongolo) conteso tra forze secessioniste katanghesi, Balubakat e contingenti ONUC nella Crisi del Congo.',
+        '1960–1962: settore nord-orientale del Katanga (Albertville, Kabalo, Kongolo) conteso tra forze secessioniste katanghesi, Balubakat e contingenti ONUC nella Crisi del Congo.',
         parentRes.adminEntity || 'Congo — Settore Katanga Nord / Tanganica'
+      );
+    }
+    if (step === 40) {
+      return withText(
+        parentRes,
+        'Katanga Nord-Orientale (Albertville / Kabalo) — Repubblica del Congo',
+        '1963: dopo la resa del Katanga (gennaio 1963), il settore settentrionale (Albertville, Kabalo, Kongolo, Moba) è reintegrato nella Repubblica del Congo (Léopoldville).',
+        parentRes.adminEntity || 'Repubblica del Congo (Léopoldville)'
+      );
+    }
+    if (step <= 42) {
+      return withText(
+        parentRes,
+        'Katanga Nord-Orientale (Albertville / Kabalo) — Repubblica Democratica del Congo',
+        '1964–1965: settore settentrionale del Katanga (Albertville, Kabalo, Kongolo, Moba) nella Repubblica Democratica del Congo (Costituzione di Luluabourg, 1° agosto 1964).',
+        parentRes.adminEntity || 'Repubblica Democratica del Congo'
       );
     }
     if (step <= 47) {
       return withText(
         parentRes,
         'Katanga Nord-Orientale (Kalemie / Kabalo) — Repubblica Democratica del Congo',
-        '1963–1970: dopo la resa del Katanga (gennaio 1963), il settore settentrionale (Albertville, rinominata Kalemie nel 1966) fa parte della Repubblica Democratica del Congo.',
+        '1966–1970: settore settentrionale del Katanga (ex Albertville, rinominata Kalemie nel 1966) nella Repubblica Democratica del Congo.',
         parentRes.adminEntity || 'Repubblica Democratica del Congo'
+      );
+    }
+    if (step === 48) {
+      return withText(
+        parentRes,
+        'Katanga Nord-Orientale (Kalemie / Kabalo / Moba) — Repubblica dello Zaire',
+        '1971: sub-regione del Tanganica nella provincia del Katanga, Repubblica dello Zaire (Mobutu Sese Seko · Authenticité del 27 ott 1971; ridenominazione in Shaba nel gen 1972).',
+        parentRes.adminEntity || 'Repubblica dello Zaire — Katanga (Tanganica)'
       );
     }
     if (step <= 73) {
       return withText(
         parentRes,
         'Shaba Nord-Orientale (Kalemie / Kabalo / Moba) — Repubblica dello Zaire',
-        '1971–1996: sub-regione del Tanganica nella regione dello Shaba (ex Katanga), Repubblica dello Zaire (Mobutu Sese Seko).',
+        '1972–1996: sub-regione del Tanganica nella regione dello Shaba (ex Katanga, rinominata nel gennaio 1972), Repubblica dello Zaire (Mobutu Sese Seko).',
         parentRes.adminEntity || 'Repubblica dello Zaire — Shaba (Tanganica)'
       );
     }

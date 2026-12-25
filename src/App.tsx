@@ -31347,14 +31347,25 @@ export default function App() {
           if (resolveHistoricalTruth(findFeat('KM_ANJOUAN_MOHELI'), 75).o !== 'COM_ANJ') return fail('km_anj75');
           if (resolveHistoricalTruth(findFeat('KM_MOHELI'), 74).o !== 'COM_ANJ') return fail('km_moheli74_not_anj');
 
-          // 5. Delegazione pre-1998 senza regressioni (SO_PUNTLAND, CD_KATANGA_NORTH_RCD, KM_MOHELI)
+          // 5. Delegazione pre-1998 senza regressioni (SO_PUNTLAND, CD_KATANGA_NORTH_RCD, KM_MOHELI) & anti-anacronismo testuale
           for (let st = 0; st < 75; st++) {
             const pRes = resolveHistoricalTruth(findFeat('SO_PUNTLAND'), st);
             const sRes = resolveHistoricalTruth(findFeat('HIST_XX_ITALIAN_SOMALILAND'), st);
             if (pRes.o !== sRes.o || pRes.fac !== sRes.fac) return fail(`deleg98_pl_s${st}_${pRes.o}_${sRes.o}`);
+            if (st === 0 && /\bAOI\b/i.test(pRes.name || '')) return fail('pl_s0_aoi_anach');
+            if (st >= 37 && st <= 45 && /Siad Barre|1969|Repubblica Democratica Somala/i.test(`${pRes.name} ${pRes.note}`)) {
+              return fail(`pl_s${st}_siad_leak`);
+            }
+            if (st >= 46 && st <= 67 && !/Repubblica Democratica Somala/i.test(pRes.name || '')) {
+              return fail(`pl_s${st}_missing_rds`);
+            }
             const kRes = resolveHistoricalTruth(findFeat('CD_KATANGA_NORTH_RCD'), st);
             const ktRes = resolveHistoricalTruth(findFeat('CD_KATANGA'), st);
             if (kRes.o !== ktRes.o || kRes.fac !== ktRes.fac) return fail(`deleg98_kt_s${st}_${kRes.o}_${ktRes.o}`);
+            if (st <= 42 && /Kalemie/i.test(`${kRes.name} ${kRes.note}`)) return fail(`kt_s${st}_kalemie_leak`);
+            if (st === 40 && !/Repubblica del Congo/i.test(kRes.name || '')) return fail('kt_s40_name');
+            if (st === 48 && /Shaba/i.test(kRes.name || '')) return fail('kt_s48_shaba_anach');
+            if (st >= 49 && st <= 73 && !/Shaba/i.test(kRes.name || '')) return fail(`kt_s${st}_missing_shaba`);
           }
           for (let st = 0; st < 74; st++) {
             const mRes = resolveHistoricalTruth(findFeat('KM_MOHELI'), st);
