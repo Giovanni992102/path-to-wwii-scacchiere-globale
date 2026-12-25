@@ -299,7 +299,8 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
   // Stato Monastico Autonomo del Monte Athos (Agio Oros / Άγιον Όρος — Art. 105 Cost. Greca, 1936–1999)
   if (earlyFidUpper === 'EL_AGIO_OROS') {
     const isAxisOcc = (step >= 8 && step <= 15) || step === STEP_DIC_1942 || step === STEP_DIC_1943;
-    const isPost1981Eec = step >= 58 && step <= 76;
+    const isPost1993Eu = step >= 70 && step <= 76;
+    const isEec1981to1992 = step >= 58 && step <= 69;
     const isCivilWar = step === 85 || (step >= 19 && step <= 23) || step === 16;
     if (isAxisOcc) {
       const note = 'Dopo l’invasione della Grecia (aprile 1941), l’Iera Epistasia di Karyes ottiene dal Reich la tutela diretta della Wehrmacht per preservare i venti monasteri sovrani: Agio Oros resta sotto amministrazione militare tedesca fino all’ottobre 1944, separato dalla zona di occupazione bulgara.';
@@ -316,8 +317,10 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     const greBase = resolveHistoricalTruth(baseGreView, step);
     const note = isCivilWar
       ? 'Autogoverno monastico della Hiera Koinotita (Karyes) sotto sovranità greca (Art. 105 Cost. greca e Carta del 1926). Durante il ritiro tedesco (ott 1944) e la Guerra Civile Greca (1946–1949) il Monte Athos mantiene rigorosamente la neutralità sacra (avaton), restando estraneo al controllo ELAS/DSE.'
-      : isPost1981Eec
-      ? 'Stato Monastico Autonomo del Monte Athos (Hiera Koinotita, Karyes · Art. 105 Cost. greca). Dal 1° gennaio 1981 (adesione della Grecia alla CEE/UE) è tutelato dal Protocollo n. 4 sullo statuto speciale e sull’avaton millenario.'
+      : isPost1993Eu
+      ? 'Stato Monastico Autonomo del Monte Athos (Hiera Koinotita, Karyes · Art. 105 Cost. greca). All’interno dell’Unione Europea (Maastricht 1993) conserva il Protocollo n. 4 sullo statuto speciale e sull’avaton millenario.'
+      : isEec1981to1992
+      ? 'Stato Monastico Autonomo del Monte Athos (Hiera Koinotita, Karyes · Art. 105 Cost. greca). Dal 1° gennaio 1981 (adesione della Grecia alla CEE) è tutelato dal Protocollo n. 4 sullo statuto speciale e sull’avaton millenario.'
       : 'Stato Monastico Autonomo del Monte Athos (Agion Oros · Carta Costituzionale del 1926, Art. 105 Cost. greca): territorio autonomo sotto sovranità ellenica amministrato dai venti monasteri sovrani riuniti nella Hiera Koinotita di Karyes.';
     return {
       ...greBase,
@@ -325,7 +328,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
       fac: step >= 29 && step <= 76 ? 'Alleati' : greBase.fac === 'Asse' || greBase.fac === 'Comintern' ? 'Alleati' : greBase.fac,
       name: 'Agio Oros — Monte Athos (Stato Monastico Autonomo)',
       adminEntity:
-        step >= 51 && step <= 76
+        step >= 50 && step <= 76
           ? 'Repubblica Ellenica — Hiera Koinotita di Karyes (Agion Oros)'
           : 'Regno di Grecia — Hiera Koinotita di Karyes (Agion Oros)',
       note,

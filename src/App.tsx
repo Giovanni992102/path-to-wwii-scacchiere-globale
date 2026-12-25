@@ -32864,7 +32864,11 @@ export default function App() {
           for (const s of [16, 17, 18, 84, 85, 19, 22, 24, 58, 76]) {
             if (athos(s).o !== 'GRE') return fail(`post44_s${s}_not_GRE`);
           }
-          if (!/Protocollo n\. 4/i.test(athos(58).note || '')) return fail('eec_1981_protocol_missing');
+          if (!/Regno di Grecia/i.test(athos(49).adminEntity || '')) return fail('gre_1972_not_kingdom');
+          if (!/Repubblica Ellenica/i.test(athos(50).adminEntity || '')) return fail('gre_1973_not_republic');
+          if (!/Protocollo n\. 4/i.test(athos(58).note || '') || /CEE\/UE/.test(athos(58).note || '')) return fail('eec_1981_protocol_invalid');
+          if (!/Unione Europea/i.test(athos(70).note || '')) return fail('eu_1993_note_missing');
+          if (athos(16).o !== 'GRE') return fail('dec44_athos_not_GRE');
           return true;
         },
       },
