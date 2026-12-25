@@ -32768,6 +32768,73 @@ export default function App() {
           return true;
         },
       },
+      {
+        name: 'Self-Test #263: Confini Geostorici Manciukuò (14 Province) & Mengjiang (Kalgan/Datong/Alxa) 1936–1946',
+        run: () => {
+          const fail = (msg: string) => {
+            console.error('[Self-Test #263 FAIL]', msg);
+            return false;
+          };
+          const resId = (id: string, s: number) =>
+            resolveHistoricalTruth({ id, properties: { id, NUTS_ID: id, CNTR_CODE: 'CN' } }, s);
+
+          const man14 = [
+            'CHN_MANCHUKUO_XINGAN_NORTH',
+            'CHN_MAN_HSINGAN_EAST',
+            'CHN_MAN_HSINGAN_WEST',
+            'CHN_MANCHUKUO_XINGAN_SOUTH',
+            'CHN_MAN_HEIHO',
+            'CHN_MAN_LUNGKIANG',
+            'CHN_MAN_SZANKIANG',
+            'CHN_HEILONGJIANG',
+            'CHN_JILIN',
+            'CHN_MAN_CHIENTAO',
+            'CHN_LIAONING',
+            'CHN_MAN_ANTUNG',
+            'CHN_MAN_CHINCHOW',
+            'CHN_MAN_JEHOL',
+          ];
+          // 1. Tutte le 14 province del Manciukuò: MAN (1936–Apr 1945), SOV (Set/Dic 1945)
+          for (const id of man14) {
+            for (const s of [0, 77, 78, 79, 5, 80, 17]) {
+              if (resId(id, s).o !== 'MAN') return fail(`${id}_s${s}_not_MAN`);
+            }
+            for (const s of [18, 84]) {
+              if (resId(id, s).o !== 'SOV') return fail(`${id}_s${s}_not_SOV`);
+            }
+          }
+          // 2. Dic 1946: KMT a Jinzhou/Antung/Jehol/Liaoning/Jilin vs PCC a Harbin/Yanbian(Chientao)/Heiho/Lungkiang/Szankiang
+          for (const id of ['CHN_LIAONING', 'CHN_JILIN', 'CHN_MAN_CHINCHOW', 'CHN_MAN_ANTUNG', 'CHN_MAN_JEHOL']) {
+            if (resId(id, 85).o !== 'CHI') return fail(`dec46_${id}_not_CHI`);
+          }
+          for (const id of ['CHN_HEILONGJIANG', 'CHN_MAN_HEIHO', 'CHN_MAN_LUNGKIANG', 'CHN_MAN_SZANKIANG', 'CHN_MAN_CHIENTAO']) {
+            if (resId(id, 85).o !== 'CCP_CHI') return fail(`dec46_${id}_not_CCP_CHI`);
+          }
+          // 3. Mengjiang: South Chahar (Kalgan) & North Shanxi (Datong) = CHI nel 1936, MEJ 1937–Apr 1945
+          for (const id of ['CHN_MEJ_CHAHAR_SOUTH', 'CHN_MEJ_SHANXI_NORTH']) {
+            if (resId(id, 0).o !== 'CHI' || resId(id, 77).o !== 'CHI') return fail(`${id}_1936_not_CHI`);
+            for (const s of [78, 1, 79, 5, 80, 81, 17]) {
+              if (resId(id, s).o !== 'MEJ') return fail(`${id}_s${s}_not_MEJ`);
+            }
+          }
+          if (resId('CHN_MEJ_CHAHAR_SOUTH', 84).o !== 'CCP_CHI') return fail('kalgan_dec45_not_CCP_CHI');
+          if (resId('CHN_MEJ_CHAHAR_SOUTH', 85).o !== 'CHI') return fail('kalgan_dec46_not_CHI');
+          if (resId('CHN_MEJ_SHANXI_NORTH', 84).o !== 'CHI' || resId('CHN_MEJ_SHANXI_NORTH', 85).o !== 'CHI') return fail('datong_post45_not_CHI');
+          // 4. Alxa/Ejin/Wuyuan (CHN_INNER_MONGOLIA_WEST): SEMPRE CHI 1936–1946 (mai Mengjiang!)
+          for (const s of [0, 77, 78, 79, 5, 80, 81, 17, 18, 84, 85]) {
+            if (resId('CHN_INNER_MONGOLIA_WEST', s).o !== 'CHI') return fail(`west_im_s${s}_not_CHI`);
+          }
+          // 5. Kwantung Leased Territory (JP_KANTO_SHU): JAP 1936–Apr 1945, SOV Set 1945–1954
+          if (resId('JP_KANTO_SHU', 0).o !== 'JAP' || resId('JP_KANTO_SHU', 17).o !== 'JAP') return fail('kanto_not_JAP');
+          if (resId('JP_KANTO_SHU', 18).o !== 'SOV' || resId('JP_KANTO_SHU', 84).o !== 'SOV') return fail('kanto_not_SOV');
+          // 6. Anti-anacronismo postbellico: nessuna etichetta Manciukuò nel 1949 (step 24)
+          for (const id of man14) {
+            const r24 = resId(id, 24);
+            if (r24.o !== 'CCP_CHI' || /Manciukuò|Damanzhoudiguo/i.test(r24.name || '')) return fail(`post49_${id}_${r24.o}_${r24.name}`);
+          }
+          return true;
+        },
+      },
 
     ];
 

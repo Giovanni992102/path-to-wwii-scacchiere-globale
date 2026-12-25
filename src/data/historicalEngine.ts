@@ -27,6 +27,7 @@ import { SPLIT_1998_PARENTS, refineSplit1998Timeline } from './splits1998Timelin
 import { SPLIT_1999_PARENTS, refineSplit1999Timeline } from './splits1999Timeline';
 import { resolveWesternSaharaRasdSplit, refineWesternSaharaParentLabels } from './westernSaharaTimeline';
 import { FR_DEMARC_SPLIT_PARENTS, refineFranceDemarcationSplit } from './franceDemarcationSplits';
+import { MAN_MEJ_SPLIT_PARENTS, refineManMejSplitTimeline } from './manchukuoMengjiangSplits';
 
 /**
  * HISTORICAL CARTOGRAPHY BACKEND ENGINE
@@ -292,6 +293,21 @@ export function healOrphanTerritory(feature: any, step: number): ResolvedTerrito
 export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerritory {
   if (!feature) {
     return { o: 'NEU', name: 'Territorio Sconosciuto', fac: 'Neutrale' };
+  }
+  // Pre-resolution watertight delegation for Manchukuo 14-province & Mengjiang/Alxa splits across ALL 86 steps (0..85)
+  const earlyFidUpper = String(feature.id || feature.properties?.id || '').toUpperCase().trim();
+  if (MAN_MEJ_SPLIT_PARENTS[earlyFidUpper]) {
+    const parentId = MAN_MEJ_SPLIT_PARENTS[earlyFidUpper];
+    const parentView = {
+      ...feature,
+      id: parentId,
+      properties: {
+        ...(feature.properties || {}),
+        id: parentId,
+        NUTS_ID: parentId,
+      },
+    };
+    return refineManMejSplitTimeline(earlyFidUpper, step, resolveHistoricalTruth(parentView, step));
   }
   // Scenario intercalato DIC 1936 (Step 77): parte sempre dallo stato puro GEN 1936 (step = 0) + override Feb-Dic 1936
   if (step === STEP_DIC_1936) {

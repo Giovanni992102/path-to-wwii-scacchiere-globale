@@ -1,0 +1,304 @@
+/**
+ * Partizione topologica watertight di Manciukuò (14 province storiche 1934–1945),
+ * Mengjiang (Chahar + Suiyuan centrale + Kalgan/Chanan + Datong/Jinbei) e
+ * Mongolia Interna Occidentale (Alxa/Ejin/Hetao — sempre Repubblica di Cina).
+ *
+ * Geometrie costruite con Shapely a partire dai reali confini distrettuali ADM2
+ * cinesi (geoBoundaries CHN ADM2) clippati in modo watertight al perimetro
+ * dell'unione delle 8 province originali (scarto d'area ~1e-12, overlap ~2e-15).
+ */
+
+import { ResolvedTerritory } from '../types';
+import {
+  STEP_DIC_1936,
+  STEP_DIC_1937,
+  STEP_DIC_1938,
+  STEP_DIC_1939,
+  STEP_DIC_1940,
+  STEP_DIC_1942,
+  STEP_DIC_1943,
+  STEP_DIC_1945,
+  STEP_DIC_1946,
+} from './historySteps';
+
+export const MAN_MEJ_SPLIT_PARENTS: Record<string, string> = {
+  // 9 nuove province del Manciukuò (completano la mappa canonica a 14 province)
+  CHN_MAN_HEIHO: 'CHN_HEILONGJIANG',
+  CHN_MAN_LUNGKIANG: 'CHN_HEILONGJIANG',
+  CHN_MAN_SZANKIANG: 'CHN_HEILONGJIANG',
+  CHN_MAN_HSINGAN_EAST: 'CHN_MANCHUKUO_XINGAN_NORTH',
+  CHN_MAN_HSINGAN_WEST: 'CHN_MANCHUKUO_XINGAN_SOUTH',
+  CHN_MAN_CHIENTAO: 'CHN_JILIN',
+  CHN_MAN_ANTUNG: 'CHN_LIAONING',
+  CHN_MAN_CHINCHOW: 'CHN_LIAONING',
+  CHN_MAN_JEHOL: 'CHN_MANCHUKUO_XINGAN_SOUTH',
+  // 3 nuove entità sovrane per i confini esatti del Mengjiang (1936–1945)
+  CHN_MEJ_CHAHAR_SOUTH: 'CHN_HEBEI',
+  CHN_MEJ_SHANXI_NORTH: 'CHN_SHANXI',
+  CHN_INNER_MONGOLIA_WEST: 'CHN_INNER_MONGOLIA',
+};
+
+const MAN_NEW_PROVINCE_META: Record<
+  string,
+  { name: string; adminEntity: string; note: string; post1945Label: string; dec1946Owner?: 'CHI' | 'CCP_CHI'; dec1946Note?: string }
+> = {
+  CHN_MAN_HEIHO: {
+    name: 'Damanzhoudiguo — Heiho Sheng (Heihe / Amur)',
+    adminEntity: 'Impero del Grande Manciukuò — Provincia di Heiho (Capitale Heihe)',
+    note: 'Provincia settentrionale del Manciukuò lungo il fiume Amur di fronte a Blagoveščensk (URSS); zona frontaliera altamente militarizzata dall’Armata del Kwantung (1934–1945).',
+    post1945Label: 'Heilongjiang Settentrionale (Heihe / Da Hinggan Ling)',
+  },
+  CHN_MAN_LUNGKIANG: {
+    name: 'Damanzhoudiguo — Lungkiang Sheng (Qiqihar)',
+    adminEntity: 'Impero del Grande Manciukuò — Provincia di Lungkiang (Capitale Qiqihar / Tsitsihar)',
+    note: 'Storica provincia occidentale lungo il fiume Nen con capitale Qiqihar (Tsitsihar), snodo ferroviario strategico verso il Grande Khingan e il fiume Amur.',
+    post1945Label: 'Heilongjiang Occidentale / Qiqihar (Longjiang)',
+  },
+  CHN_MAN_SZANKIANG: {
+    name: 'Damanzhoudiguo — Szankiang Sheng (Jiamusi / Sanjiang)',
+    adminEntity: 'Impero del Grande Manciukuò — Provincia di Szankiang (Capitale Jiamusi)',
+    note: 'Provincia nord-orientale (“Tre Fiumi”: Amur, Songhua e Ussuri) con capoluogo Jiamusi, frontiera fluviale diretta con il Krai di Chabarovsk sovietico.',
+    post1945Label: 'Heilongjiang Orientale (Jiamusi / Sanjiang)',
+  },
+  CHN_MAN_HSINGAN_EAST: {
+    name: "Damanzhoudiguo — Dongxing'an Sheng (East Hsingan · Zalantun)",
+    adminEntity: "Impero del Grande Manciukuò — Provincia dell'Hsingan Orientale (Zalantun)",
+    note: "Una delle quattro province mongole autonome dell'Hsingan istituite dal Manciukuò sul versante orientale dei monti Grande Khingan (capoluogo Zalantun / Buteha).",
+    post1945Label: 'Hulunbuir Orientale / Zalantun (Nei Mongol)',
+  },
+  CHN_MAN_HSINGAN_WEST: {
+    name: "Damanzhoudiguo — Xixing'an Sheng (West Hsingan · Linxi / Bairin)",
+    adminEntity: "Impero del Grande Manciukuò — Provincia dell'Hsingan Occidentale (Linxi / Kailu)",
+    note: "Provincia mongola occidentale del Manciukuò tra il fiume Xar Moron e i monti Grande Khingan (Bairin, Linxi, Hexigten, Ar Horqin), affacciata direttamente sul Mengjiang.",
+    post1945Label: 'Chifeng Settentrionale / Linxi & Bairin (Nei Mongol)',
+  },
+  CHN_MAN_CHIENTAO: {
+    name: 'Damanzhoudiguo — Chientao Sheng (Jiandao · Yanji)',
+    adminEntity: 'Impero del Grande Manciukuò — Provincia di Chientao (Capitale Yanji)',
+    note: 'Provincia di confine lungo il fiume Tumen a contatto diretto con la Corea giapponese (Chōsen) e il Primorje sovietico, a forte presenza etnica coreana (oggi Yanbian).',
+    post1945Label: 'Yanbian / Jiandao (Jilin Orientale · Yanji)',
+    dec1946Owner: 'CCP_CHI',
+    dec1946Note: "31 Dicembre 1946: la prefettura di Yanbian (ex Chientao) è una delle principali basi consolidate dal PCC (Lin Biao) nella Manciuria orientale.",
+  },
+  CHN_MAN_ANTUNG: {
+    name: 'Damanzhoudiguo — Antung Sheng (Dandong / Yalu)',
+    adminEntity: 'Impero del Grande Manciukuò — Provincia di Antung (Capitale Antung / Dandong)',
+    note: 'Provincia sud-orientale lungo il fiume Yalu di fronte alla Corea giapponese; comprende Dandong, Kuandian, Fengcheng e il corridoio alpino di Tonghua (dal 1937 in parte Tunghua Sheng).',
+    post1945Label: 'Liaoning Sud-Orientale / Dandong & Tonghua',
+    dec1946Owner: 'CHI',
+    dec1946Note: "31 Dicembre 1946: dopo l'offensiva autunnale del KMT nel Liaodong orientale, Dandong (Andong) e gran parte dell'area costiera dello Yalu passano sotto controllo nazionalista.",
+  },
+  CHN_MAN_CHINCHOW: {
+    name: 'Damanzhoudiguo — Chinchow Sheng (Jinzhou / Liaoxi)',
+    adminEntity: 'Impero del Grande Manciukuò — Provincia di Chinchow (Capitale Jinzhou)',
+    note: 'Corridoio strategico di Liaoxi lungo il Golfo di Bohai (Jinzhou, Chaoyang, Fuxin, Suizhong), collegato alla Cina settentrionale attraverso il passo costiero della Grande Muraglia a Shanhaiguan.',
+    post1945Label: 'Liaoxi / Jinzhou & Fuxin (Liaoning Occidentale)',
+    dec1946Owner: 'CHI',
+    dec1946Note: "31 Dicembre 1946: il corridoio ferroviario di Liaoxi (Jinzhou–Shanhaiguan) è il principale asse logistico del Kuomintang verso la Manciuria meridionale.",
+  },
+  CHN_MAN_JEHOL: {
+    name: 'Damanzhoudiguo — Rehe Sheng / Jehol (Chengde & Chifeng)',
+    adminEntity: 'Impero del Grande Manciukuò — Provincia di Jehol (Capitale Chengde)',
+    note: 'Storica provincia montuosa di Rehe (Jehol) a nord della Grande Muraglia (Chengde, Pingquan, Fengning, Weichang, Chifeng), conquistata dall’Armata del Kwantung nel febbraio–marzo 1933 e annessa al Manciukuò (1933–1945).',
+    post1945Label: 'Rehe / Chengde & Chifeng (Hebei Nord / Nei Mongol)',
+    dec1946Owner: 'CHI',
+    dec1946Note: "31 Dicembre 1946: dopo la riconquista nazionalista di Chengde (agosto 1946), la parte meridionale del Rehe/Jehol è controllata dal Kuomintang.",
+  },
+};
+
+function is1936Step(step: number): boolean {
+  return step === 0 || step === STEP_DIC_1936;
+}
+
+function isWar1937to1945Step(step: number): boolean {
+  return (
+    (step >= 1 && step <= 17) ||
+    step === STEP_DIC_1937 ||
+    step === STEP_DIC_1938 ||
+    step === STEP_DIC_1939 ||
+    step === STEP_DIC_1940 ||
+    step === STEP_DIC_1942 ||
+    step === STEP_DIC_1943
+  );
+}
+
+function isSovietManchuriaStep(step: number): boolean {
+  return step === 18 || step === STEP_DIC_1945;
+}
+
+export function refineManMejSplitTimeline(
+  fidUpper: string,
+  step: number,
+  parentRes: ResolvedTerritory
+): ResolvedTerritory {
+  // 1. 9 nuove province del Manciukuò (1936–1945 -> MAN; Set/Dic 1945 -> SOV; Dic 1946+ -> padre o delta 1946)
+  const manMeta = MAN_NEW_PROVINCE_META[fidUpper];
+  if (manMeta) {
+    if (is1936Step(step) || isWar1937to1945Step(step)) {
+      return {
+        ...parentRes,
+        o: 'MAN',
+        fac: 'Fantoccio',
+        name: manMeta.name,
+        adminEntity: manMeta.adminEntity,
+        note: manMeta.note,
+        historicalContext: manMeta.note,
+      };
+    }
+    if (isSovietManchuriaStep(step)) {
+      return {
+        ...parentRes,
+        o: 'SOV',
+        fac: 'Comintern',
+        name: `${manMeta.post1945Label} (Occupazione Sovietica della Manciuria)`,
+        adminEntity: "URSS — Armata Rossa · Comando dell'Estremo Oriente (Tempesta d'Agosto 1945)",
+        note: "Agosto–Dicembre 1945: crollo dell'Impero del Manciukuò; la regione è ancora presidiata dall'Armata Rossa sovietica fino all'evacuazione della primavera 1946.",
+        historicalContext: "Agosto–Dicembre 1945: amministrazione militare sovietica transitoria post-Manciukuò.",
+      };
+    }
+    if (step === STEP_DIC_1946 && manMeta.dec1946Owner) {
+      return {
+        ...parentRes,
+        o: manMeta.dec1946Owner,
+        fac: manMeta.dec1946Owner === 'CCP_CHI' ? 'Comintern' : 'Alleati',
+        name: manMeta.post1945Label,
+        adminEntity:
+          manMeta.dec1946Owner === 'CCP_CHI'
+            ? 'Partito Comunista Cinese (PCC — Manciuria Orientale 1946)'
+            : 'Repubblica di Cina (KMT — Manciuria Meridionale / Rehe 1946)',
+        note: manMeta.dec1946Note || parentRes.note,
+        historicalContext: manMeta.dec1946Note || parentRes.note,
+      };
+    }
+    return {
+      ...parentRes,
+      name: manMeta.post1945Label,
+    };
+  }
+
+  // 2. South Chahar / Chanan (Kalgan / Zhangjiakou — capitale del Mengjiang 1937–1945!)
+  if (fidUpper === 'CHN_MEJ_CHAHAR_SOUTH') {
+    if (is1936Step(step)) {
+      return {
+        ...parentRes,
+        o: 'CHI',
+        fac: 'Alleati',
+        name: 'Chahar Meridionale (Kalgan / Zhangjiakou — Repubblica di Cina)',
+        adminEntity: 'Repubblica di Cina — Provincia di Chahar (Song Zheyuan · Pre-Ago 1937)',
+        note: 'Nel 1936 Kalgan (Zhangjiakou) e le contee meridionali dello Chahar restano sotto giurisdizione della Repubblica di Cina (Consiglio Politico Hebei–Chahar), prima dell’occupazione giapponese dell’agosto 1937.',
+        historicalContext: 'Chahar meridionale ancora sotto la Repubblica di Cina prima del luglio 1937.',
+      };
+    }
+    if (isWar1937to1945Step(step)) {
+      const isUnited = step >= 5 && step !== STEP_DIC_1937 && step !== STEP_DIC_1938;
+      return {
+        ...parentRes,
+        o: 'MEJ',
+        fac: 'Fantoccio',
+        name: isUnited
+          ? 'Chahar Meridionale / Chanan (Kalgan — Capitale del Mengjiang)'
+          : 'Governo Autonomo del Chahar Meridionale (Chanan · Kalgan)',
+        adminEntity: isUnited
+          ? 'Mengjiang Lianhe Zizhi Zhengfu — Capitale Kalgan / Zhangjiakou (De Wang)'
+          : 'Governo Autonomo del Chahar Meridionale / Comitato Unito del Mengjiang (Kalgan)',
+        note: isUnited
+          ? 'Dal 1° settembre 1939 Kalgan (Zhangjiakou) è la capitale del Governo Autonomo Unito del Mengjiang (bandiera a 7 strisce), cuore amministrativo e ferroviario dello Chahar meridionale (Chanan).'
+          : 'Conquistata dall’esercito giapponese nell’agosto 1937, Kalgan (Zhangjiakou) diviene sede del Governo Autonomo del Chahar Meridionale (set 1937) e del Comitato Unito del Mengjiang (nov 1937).',
+        historicalContext: 'Kalgan / Zhangjiakou — capitale storica del Mengjiang (1937–1945).',
+      };
+    }
+    if (isSovietManchuriaStep(step)) {
+      return {
+        ...parentRes,
+        o: 'CCP_CHI',
+        fac: 'Comintern',
+        name: 'Zhangjiakou / Kalgan (Base Liberata PCC · Ago 1945)',
+        adminEntity: 'Partito Comunista Cinese (PCC — 8ª Armata della Strada · Liberazione 23 Ago 1945)',
+        note: "Il 23 agosto 1945 l'8ª Armata della Strada (PCC) conquista Zhangjiakou (Kalgan) scacciando i presidi giapponesi e del Mengjiang; sarà uno dei principali centri urbani comunisti fino alla controffensiva KMT dell'ottobre 1946.",
+        historicalContext: 'Zhangjiakou liberata dal PCC nell’agosto 1945.',
+      };
+    }
+    if (step === STEP_DIC_1946) {
+      return {
+        ...parentRes,
+        o: 'CHI',
+        fac: 'Alleati',
+        name: 'Zhangjiakou / Kalgan (Riconquista KMT · 11 Ott 1946)',
+        adminEntity: 'Repubblica di Cina (KMT — Armata di Fu Zuoyi)',
+        note: "11 Ottobre 1946: le forze nazionaliste di Fu Zuoyi riconquistano Zhangjiakou (Kalgan) strappandola al PCC nella fase acuta della guerra civile cinese.",
+        historicalContext: 'Kalgan riconquistata dal KMT l’11 ottobre 1946.',
+      };
+    }
+    return {
+      ...parentRes,
+      name: 'Zhangjiakou / Hebei Nord-Occidentale (ex Chahar Meridionale)',
+    };
+  }
+
+  // 3. North Shanxi / Jinbei (Datong & Shuozhou — nord della Grande Muraglia Interna / Passo Yanmen)
+  if (fidUpper === 'CHN_MEJ_SHANXI_NORTH') {
+    if (is1936Step(step)) {
+      return {
+        ...parentRes,
+        o: 'CHI',
+        fac: 'Alleati',
+        name: 'Shanxi Settentrionale / Jinbei (Datong — Repubblica di Cina)',
+        adminEntity: 'Repubblica di Cina — Provincia dello Shanxi (Yan Xishan)',
+        note: 'Nel 1936 Datong, Shuozhou e le contee a nord del passo di Yanmen rientrano pienamente nella provincia cinese dello Shanxi amministrata da Yan Xishan.',
+        historicalContext: 'Shanxi settentrionale (Datong) sotto la Repubblica di Cina nel 1936.',
+      };
+    }
+    if (isWar1937to1945Step(step)) {
+      const isUnited = step >= 5 && step !== STEP_DIC_1937 && step !== STEP_DIC_1938;
+      return {
+        ...parentRes,
+        o: 'MEJ',
+        fac: 'Fantoccio',
+        name: isUnited
+          ? 'Shanxi Settentrionale / Jinbei (Datong — Mengjiang)'
+          : 'Governo Autonomo dello Shanxi Settentrionale (Jinbei · Datong)',
+        adminEntity: isUnited
+          ? 'Mengjiang Lianhe Zizhi Zhengfu — Distretto di Jinbei / Datong (Nord Passo Yanmen)'
+          : 'Governo Autonomo dello Shanxi Settentrionale (Jinbei · 15 Ott 1937)',
+        note: 'Dopo la caduta di Datong (13 settembre 1937), le 13 contee settentrionali dello Shanxi a nord del passo di Yanmen costituiscono il Governo Autonomo di Jinbei (15 ott 1937), poi fuso nel Governo Autonomo Unito del Mengjiang (1° set 1939).',
+        historicalContext: 'Jinbei / Datong — regione costituente del Mengjiang (1937–1945).',
+      };
+    }
+    if (isSovietManchuriaStep(step) || step === STEP_DIC_1946) {
+      return {
+        ...parentRes,
+        o: 'CHI',
+        fac: 'Alleati',
+        name: 'Datong / Shanxi Settentrionale (Presidio KMT)',
+        adminEntity: 'Repubblica di Cina — Shanxi Settentrionale (Yan Xishan / Fu Zuoyi)',
+        note: "Dopo la resa giapponese dell'agosto 1945, Datong resta un caposaldo nazionalista dello Shanxi settentrionale assediato invano dal PCC nell'estate 1946.",
+        historicalContext: 'Datong difesa dal KMT nel 1945–1946.',
+      };
+    }
+    return {
+      ...parentRes,
+      name: 'Datong & Shuozhou (Shanxi Settentrionale)',
+    };
+  }
+
+  // 4. Alxa, Ejin & Western Suiyuan / Hetao (MAI conquistato dal Mengjiang né dal Giappone!)
+  if (fidUpper === 'CHN_INNER_MONGOLIA_WEST') {
+    if (is1936Step(step) || isWar1937to1945Step(step) || isSovietManchuriaStep(step) || step === STEP_DIC_1946) {
+      return {
+        ...parentRes,
+        o: 'CHI',
+        fac: 'Alleati',
+        name: 'Alxa, Ejin & Hetao Occidentale (Wuyuan / Linhe — Repubblica di Cina)',
+        adminEntity: 'Repubblica di Cina — Suiyuan Occidentale & Leghe di Alxa/Ejin (Fu Zuoyi / Cricca Ma)',
+        note: 'Anti-anacronismo geografico critico: Alxa, Ejin, l’ansa occidentale di Hetao (Linhe e Wuyuan, roccaforte di Fu Zuoyi) e l’Ordos occidentale NON furono mai conquistati dal Mengjiang né dal Giappone tra il 1936 e il 1945, restando sotto controllo della Repubblica di Cina.',
+        historicalContext: 'Mongolia Interna occidentale (Alxa, Ejin, Wuyuan/Hetao) mai controllata dal Mengjiang (1936–1945).',
+      };
+    }
+    return {
+      ...parentRes,
+      name: 'Nei Mongol Occidentale (Alxa, Ejin & Bayannur)',
+    };
+  }
+
+  return parentRes;
+}

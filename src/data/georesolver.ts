@@ -2698,9 +2698,9 @@ export function resolveChinaProvince(
     CHN_HEILONGJIANG: 'Heilongjiang (Harbin)',
     CHN_JILIN: 'Jilin (Changchun)',
     CHN_LIAONING: 'Liaoning (Shenyang / Mukden)',
-    CHN_MANCHUKUO_XINGAN_NORTH: 'Hulunbuir / Heilongjiang Occidentale (Hailar)',
-    CHN_MANCHUKUO_XINGAN_SOUTH: 'Rehe / Liaoxi (Chengde & Chifeng)',
-    CHN_INNER_MONGOLIA: 'Nei Mongol / Mongolia Interna (Chahar & Suiyuan)',
+    CHN_MANCHUKUO_XINGAN_NORTH: 'Hulunbuir (Hailar)',
+    CHN_MANCHUKUO_XINGAN_SOUTH: 'Hinggan & Tongliao (Ulanhot)',
+    CHN_INNER_MONGOLIA: 'Nei Mongol Centrale (Hohhot, Baotou & Xilingol)',
   };
   const histName =
     s >= 18 && MANCHURIA_INNER_MONGOLIA_POSTWAR_NAMES[chnId]
@@ -4798,8 +4798,8 @@ export function resolveChinaProvince(
         CHN_HEILONGJIANG: 'Heilongjiang (Harbin)',
         CHN_JILIN: 'Jilin (Changchun)',
         CHN_LIAONING: 'Liaoning (Shenyang / Mukden)',
-        CHN_MANCHUKUO_XINGAN_NORTH: 'Hulunbuir / Heilongjiang Occidentale (Hailar)',
-        CHN_MANCHUKUO_XINGAN_SOUTH: 'Rehe / Liaoxi (Chengde & Chifeng)',
+        CHN_MANCHUKUO_XINGAN_NORTH: 'Hulunbuir (Hailar)',
+        CHN_MANCHUKUO_XINGAN_SOUTH: 'Hinggan & Tongliao (Ulanhot)',
       };
       return makeResult(
         'SOV',
