@@ -538,17 +538,17 @@ export const FRANCE_PROVINCES_META: Record<string, FranceProvinceInfo> = {
     cheflieu: "Châteauroux",
     region: "Centre-Val de Loire",
     deptNum: '36',
-    partition1940: 'zone_occupee',
-    armisticeName: "Indre (Châteauroux)",
-    repAdminTitle: "Troisième République française — Département de l\\",
-    armisticeAdminTitle: "Zone occupée — Militärbefehlshaber in Frankreich",
+    partition1940: 'zone_libre',
+    armisticeName: "Indre (Châteauroux — Zone Libre)",
+    repAdminTitle: "Troisième République française — Département de l'Indre",
+    armisticeAdminTitle: "État français (Vichy) — Zone libre (Indre)",
     keys: ["indre", "chateauroux", "issoudun"],
     s0_1: "Dipartimento di Indre (Châteauroux). Territorio della regione Centre-Val de Loire con capoluogo Châteauroux. Sotto la Terza Repubblica e durante la stagione del Fronte Popolare (1936-1937), il dipartimento beneficia delle conquiste sindacali degli accordi di Matignon e dello sviluppo economico e infrastrutturale locale.",
     s2_4: "Dipartimento di Indre (Châteauroux). Nel 1938-1939, di fronte all'incombere della minaccia bellica in Europa, il distretto di Châteauroux adegua le proprie strutture di protezione civile, potenzia la difesa passiva e intensifica la produzione agricola e industriale per sostenere la difesa nazionale.",
     s5: "Dipartimento di Indre (Châteauroux). Settembre 1939 - maggio 1940: allo scoppio delle ostilità, la popolazione vive i mesi della 'Drôle de guerre' tra rigido oscuramento e tesseramento dei consumi, mentre le caserme e gli snodi di trasporto garantiscono il flusso di uomini verso il fronte.",
-    s6: "Dipartimento di Indre (Châteauroux). Giugno 1940: investito dall'offensiva della Wehrmacht e dall'esodo disperato dei profughi. Con l'armistizio del 22 giugno 1940, il dipartimento è pienamente incorporato nella Zone occupée sotto l'amministrazione militare tedesca (Militärbefehlshaber in Frankreich a Parigi), con l'imposizione del coprifuoco e di pesanti costi di occupazione.",
-    s7: "Dipartimento di Indre (Châteauroux). Ottobre 1940: territorio rigidamente presidiato dalle truppe d'occupazione tedesche e dalla Feldgendarmerie; dopo il colloquio di Montoire tra Hitler e Pétain, le autorità collaborazioniste applicano il primo Statuto degli Ebrei e intensificano la sorveglianza poliziesca.",
-    s8: "Dipartimento di Indre (Châteauroux). Aprile 1941: il rigido inverno aggrava la penuria di viveri e combustibili a Châteauroux; la Ligne de Démarcation isola ermeticamente il territorio dalla zona meridionale. Si organizzano le prime filiere di evasione per prigionieri fuggiaschi e i primi nuclei di resistenza della zona nord.",
+    s6: "Dipartimento di Indre (Châteauroux). Giugno 1940: l'armistizio del 22 giugno 1940 fissa la Ligne de Démarcation lungo il fiume Cher a nord del dipartimento: l'Indre (Châteauroux, Issoudun, Le Blanc) resta interamente in Zone libre sotto il governo di Vichy, diventando meta di rifugiati dalla zona nord.",
+    s7: "Dipartimento di Indre (Châteauroux). Ottobre 1940: situato in Zone libre lungo il confine settentrionale dello Cher, il dipartimento accoglie profughi e funzionari espulsi dalla zona occupata e osserva il rigoroso controllo dei passi verso il Loir-et-Cher.",
+    s8: "Dipartimento di Indre (Châteauroux). Aprile 1941: l'Indre resta in Zone libre sotto l'autorità di Vichy (l'occupazione tedesca della zona sud avverrà solo con l'Operazione Anton del novembre 1942); Châteauroux è snodo cruciale dei primi collegamenti clandestini oltre la Ligne de Démarcation.",
     getNote: (s: number) => {
       if (s >= 8) return FRANCE_PROVINCES_META['FRB03'].s8;
       if (s >= 7) return FRANCE_PROVINCES_META['FRB03'].s7;
@@ -569,11 +569,11 @@ export const FRANCE_PROVINCES_META: Record<string, FranceProvinceInfo> = {
       if (s < 6) {
         return 'FRA';
       }
-      return 'GER';
+      return 'VIC';
     },
     getFaction: (s: number) => {
       if (s < 6) return 'Alleati' as FactionType;
-      return 'Asse' as FactionType;
+      return 'Fantoccio' as FactionType;
     },
   },
   'FRB04': {

@@ -22,6 +22,7 @@ import { SPLIT_1997_PARENTS, refineSplit1997Timeline } from './splits1997Timelin
 import { SPLIT_1998_PARENTS, refineSplit1998Timeline } from './splits1998Timeline';
 import { SPLIT_1999_PARENTS, refineSplit1999Timeline } from './splits1999Timeline';
 import { resolveWesternSaharaRasdSplit, refineWesternSaharaParentLabels } from './westernSaharaTimeline';
+import { FR_DEMARC_SPLIT_PARENTS, refineFranceDemarcationSplit } from './franceDemarcationSplits';
 
 /**
  * HISTORICAL CARTOGRAPHY BACKEND ENGINE
@@ -336,6 +337,20 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
   // Pre-1991 delegation + historical refinement for _RSK split sub-polygons across Steps 0..67
   const origFidStr = String(feature.id || feature.properties?.id || '');
   const origFidUpper = origFidStr.toUpperCase().trim();
+  // Watertight Ligne de Démarcation (1940–1942) split sub-polygons: delegate outside Jun 1940–Oct 1942 & refine during Armistice
+  if (FR_DEMARC_SPLIT_PARENTS[origFidUpper]) {
+    const parentId = FR_DEMARC_SPLIT_PARENTS[origFidUpper];
+    const parentView = {
+      ...feature,
+      id: parentId,
+      properties: {
+        ...(feature.properties || {}),
+        id: parentId,
+        NUTS_ID: parentId,
+      },
+    };
+    return refineFranceDemarcationSplit(origFidUpper, step, resolveHistoricalTruth(parentView, step));
+  }
   if (step < 68 && /^HR[A-Z0-9_]+_RSK$/i.test(origFidStr)) {
     const parentId = origFidStr.replace(/_RSK$/i, '');
     const parentView = {
@@ -521,6 +536,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
   }
   resolved = refineCroatiaSplitTimeline(origFidUpper, step, resolved);
   resolved = refineWesternSaharaParentLabels(origFidUpper, step, resolved);
+  resolved = refineFranceDemarcationSplit(origFidUpper, step, resolved);
 
   // E. Arricchimento toponomastico dinamico rigoroso (lingua dell'occupante/sovrano al tempo t)
   const p = feature.properties || {};

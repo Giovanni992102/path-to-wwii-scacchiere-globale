@@ -24782,8 +24782,10 @@ function resolveFeatureCore(ft: any, s: number): ResolvedTerritory {
         );
       }
 
-      // 3. Set standardizzato dei 38 Dipartimenti della Zone Libre (Vichy)
+      // 3. Set standardizzato dei 39 Dipartimenti della Zone Libre (Vichy)
       const VICHY_NUTS_SET = new Set([
+        // Centre-Val de Loire (Zone Libre)
+        'FRB03', // Indre (Châteauroux)
         // Auvergne & Massiccio Centrale
         'FRK11', // Allier (Sede del Governo: Vichy)
         'FRK12', // Cantal (Aurillac)
@@ -24839,6 +24841,8 @@ function resolveFeatureCore(ft: any, s: number): ResolvedTerritory {
         const tokens = ' ' + rawName.toLowerCase().replace(/[^a-z0-9]/g, ' ') + ' ';
         isVichyZone =
           tokens.includes(' allier ') ||
+          (tokens.includes(' indre ') && !tokens.includes(' indre et loire ')) ||
+          tokens.includes(' chateauroux ') ||
           tokens.includes(' vichy ') ||
           tokens.includes(' puy de dome ') ||
           tokens.includes(' clermont ') ||

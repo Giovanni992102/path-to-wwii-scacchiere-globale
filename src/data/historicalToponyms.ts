@@ -3907,10 +3907,10 @@ export const FRANCE_DEPARTMENTS_CATALOG: FranceDeptDef[] = [
     name: 'Indre (Châteauroux)',
     cheflieu: 'Châteauroux',
     keys: ['indre', 'chateauroux', 'issoudun'],
-    partition1940: 'zone_occupee',
+    partition1940: 'zone_libre',
     repAdminTitle: 'Troisième République française — Département de l\'Indre (Châteauroux)',
     repNote: 'Région du Berry. Chef-lieu Châteauroux.',
-    armisticeAdminTitle: 'Zone occupée — Militärbefehlshaber in Frankreich',
+    armisticeAdminTitle: 'État français — Zone libre (Indre)',
   },
   {
     nuts: 'FRB04',

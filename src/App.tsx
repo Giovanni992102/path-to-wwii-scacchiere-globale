@@ -13218,7 +13218,7 @@ export default function App() {
 
             const fid = String(f.id || f.properties?.NUTS_ID || '');
 
-            return f.properties?.CNTR_CODE === 'FR' && fid.startsWith('FR') && !fid.startsWith('FR_HIST_') && !fid.startsWith('FRY');
+            return f.properties?.CNTR_CODE === 'FR' && fid.startsWith('FR') && !fid.startsWith('FR_HIST_') && !fid.startsWith('FRY') && !/_(VIC|OCC)$/.test(fid);
 
           });
 
@@ -32251,6 +32251,90 @@ export default function App() {
           }
           for (const flId of ['greco_albanian_front_dec_1940', 'compass_bardia_front_dec_1940', 'mekong_thai_indochina_dec_1940']) {
             if (!HISTORICAL_FORTIFICATION_LINES.some((fl) => fl.id === flId && fl.activeSteps.includes(81))) return fail(`fort81_missing_${flId}`);
+          }
+
+          return true;
+        },
+      },
+      {
+        name: "Test #258: Ligne de démarcation 1940–1942 (13 Split Watertight IGN/BAN in 13 Dipartimenti + Indre FRB03 VIC + Delega Pre/Post-Armistizio + Linea 92 punti)",
+        run: () => {
+          const fail = (reason: string) => {
+            console.error('[Test #258 FAIL]', reason);
+            return false;
+          };
+
+          const splitMap: Record<string, { parent: string; childSide: 'VIC' | 'OCC'; parentSide: 'VIC' | 'OCC' }> = {
+            FRB01_VIC: { parent: 'FRB01', childSide: 'VIC', parentSide: 'OCC' },
+            FRB04_VIC: { parent: 'FRB04', childSide: 'VIC', parentSide: 'OCC' },
+            FRB05_VIC: { parent: 'FRB05', childSide: 'VIC', parentSide: 'OCC' },
+            FRC13_VIC: { parent: 'FRC13', childSide: 'VIC', parentSide: 'OCC' },
+            FRC22_VIC: { parent: 'FRC22', childSide: 'VIC', parentSide: 'OCC' },
+            FRI11_OCC: { parent: 'FRI11', childSide: 'OCC', parentSide: 'VIC' },
+            FRI12_VIC: { parent: 'FRI12', childSide: 'VIC', parentSide: 'OCC' },
+            FRI13_VIC: { parent: 'FRI13', childSide: 'VIC', parentSide: 'OCC' },
+            FRI15_VIC: { parent: 'FRI15', childSide: 'VIC', parentSide: 'OCC' },
+            FRI31_VIC: { parent: 'FRI31', childSide: 'VIC', parentSide: 'OCC' },
+            FRI34_VIC: { parent: 'FRI34', childSide: 'VIC', parentSide: 'OCC' },
+            FRK11_OCC: { parent: 'FRK11', childSide: 'OCC', parentSide: 'VIC' },
+            FRK21_OCC: { parent: 'FRK21', childSide: 'OCC', parentSide: 'VIC' },
+          };
+
+          // 1. All 13 watertight sub-polygons & parents exist in GeoJSON dataset
+          const provById = new Map<string, any>();
+          for (const f of loadedProvs || []) {
+            const id = String(f.id || f.properties?.id || '').toUpperCase();
+            if (id) provById.set(id, f);
+          }
+          for (const [childId, spec] of Object.entries(splitMap)) {
+            if (!provById.has(childId)) return fail(`missing_child_${childId}`);
+            if (!provById.has(spec.parent)) return fail(`missing_parent_${spec.parent}`);
+          }
+          for (const wholeId of ['FRB03', 'FRI14', 'FRK28', 'FRM01', 'FRM02']) {
+            if (!provById.has(wholeId)) return fail(`missing_whole_${wholeId}`);
+          }
+
+          // 2. Active armistice window (Jun 1940 – Aug 1942: steps 6, 7, 81, 8, 9, 10)
+          const activeSteps = [6, 7, 81, 8, 9, 10];
+          for (const s of activeSteps) {
+            for (const [childId, spec] of Object.entries(splitMap)) {
+              const childOwner = resolveHistoricalTruth(provById.get(childId), s).o;
+              const parentOwner = resolveHistoricalTruth(provById.get(spec.parent), s).o;
+              const expChild = spec.childSide === 'OCC' ? 'GER' : 'VIC';
+              const expParent = spec.parentSide === 'OCC' ? 'GER' : 'VIC';
+              if (childOwner !== expChild) return fail(`s${s}_${childId}_${childOwner}!=${expChild}`);
+              if (parentOwner !== expParent) return fail(`s${s}_${spec.parent}_${parentOwner}!=${expParent}`);
+            }
+            for (const vicWhole of ['FRB03', 'FRI14', 'FRK28', 'FRM01', 'FRM02']) {
+              const o = resolveHistoricalTruth(provById.get(vicWhole), s).o;
+              if (o !== 'VIC') return fail(`s${s}_${vicWhole}_${o}!=VIC`);
+            }
+          }
+
+          // 3. Pre-armistice & post-Operazione Anton / postwar delegation: child === parent!
+          for (const s of [0, 77, 78, 79, 5, 80, 11, 19]) {
+            for (const [childId, spec] of Object.entries(splitMap)) {
+              const childOwner = resolveHistoricalTruth(provById.get(childId), s).o;
+              const parentOwner = resolveHistoricalTruth(provById.get(spec.parent), s).o;
+              if (childOwner !== parentOwner) return fail(`s${s}_divergent_${childId}_${childOwner}!=${parentOwner}`);
+            }
+          }
+          // Indre (FRB03) must be FRA pre-armistice and GER at step 11 (Op. Anton)
+          for (const s of [0, 77, 78, 79, 5, 80]) {
+            const o = resolveHistoricalTruth(provById.get('FRB03'), s).o;
+            if (o !== 'FRA') return fail(`pre_s${s}_FRB03_${o}!=FRA`);
+          }
+          if (resolveHistoricalTruth(provById.get('FRB03'), 11).o !== 'GER') return fail('s11_FRB03_not_GER');
+
+          // 4. Canonical 92-point fortification line active strictly in [6, 7, 81, 8, 9, 10]
+          const line = HISTORICAL_FORTIFICATION_LINES.find((fl) => fl.id === 'france_ligne_demarcation_1940');
+          if (!line) return fail('missing_france_ligne_demarcation_1940');
+          if (line.coordinates.length !== 92) return fail(`line_pts_${line.coordinates.length}!=92`);
+          for (const s of activeSteps) {
+            if (!line.activeSteps.includes(s)) return fail(`line_missing_step_${s}`);
+          }
+          for (const s of [5, 80, 11, 19]) {
+            if (line.activeSteps.includes(s)) return fail(`line_leaked_step_${s}`);
           }
 
           return true;
