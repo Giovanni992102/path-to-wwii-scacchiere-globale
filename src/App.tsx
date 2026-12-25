@@ -31561,7 +31561,7 @@ export default function App() {
           const cwCodes76 = new Set(cw76.activeMembers.map((m: any) => m.code));
           if (!cwCodes76.has('NGA')) return fail('cw76_missing_nga');
 
-          // 6. Governance & Anti-2000 Guardrails
+          // 6. Governance & Anti-2000 Guardrails (inclusa parità anti-collisione AUS/AST, CCP_CHI/CHI & RCD-Goma/RCD-ML)
           const leadChecks: Array<[string, RegExp]> = [
             ['RUS_FED', /Putin.*interim/i],
             ['VEN', /Chávez/i],
@@ -31579,9 +31579,22 @@ export default function App() {
             ['ARG', /de la Rúa/i],
             ['CIV', /Guéï/i],
             ['PAN', /Moscoso/i],
+            ['AUS', /Klima|Klestil/i],
+            ['AST', /Howard/i],
+            ['CCP_CHI', /Jiang Zemin/i],
+            ['RCD', /Ilunga/i],
+            ['RCD_ML', /Wamba/i],
           ];
           for (const [code, rx] of leadChecks) {
             if (!rx.test(getOwnerMeta(code, 76).leader || '')) return fail(`leader76_${code}_${getOwnerMeta(code, 76).leader}`);
+          }
+          if (getOwnerMeta('AUS', 76).capital !== 'Vienna') return fail(`aus76_cap_${getOwnerMeta('AUS', 76).capital}`);
+          if (getOwnerMeta('AST', 76).capital !== 'Canberra') return fail(`ast76_cap_${getOwnerMeta('AST', 76).capital}`);
+          if (getOwnerMeta('CHI', 76).capital !== 'Taipei') return fail(`chi76_cap_${getOwnerMeta('CHI', 76).capital}`);
+          if (getSecondaryCoFlag('UNTAET', 76)?.code !== 'AST') return fail(`untaet76_coflag_${getSecondaryCoFlag('UNTAET', 76)?.code}`);
+          if (resolveHistoricalFlag('AST', 76)?.entity_id !== 'AST_FLAGS_ACT_1954') return fail('flag_ast76');
+          if (!/Jiang Zemin/i.test(getOwnerMeta('CCP_CHI', 74).leader || '') || /1992/.test(getOwnerMeta('CCP_CHI', 74).shortName || '')) {
+            return fail(`prc74_stale_${getOwnerMeta('CCP_CHI', 74).shortName}`);
           }
 
           // 7. Fronti & Eventi Step 76

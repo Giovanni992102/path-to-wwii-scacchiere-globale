@@ -17395,7 +17395,7 @@ export const HISTORICAL_BATTLES: HistoricalBattle[] = [
     historicalDate: "6 Novembre 1999",
     coords: [149.13, -35.28],
     theater: "Asia",
-    belligerents: "Monarchici vs. Repubblicani (`AUS`)",
+    belligerents: "Monarchici vs. Repubblicani (`AST`)",
     result: "Circa il 55% respinge la proposta repubblicana; l'Australia resta un Reame del Commonwealth.",
     significance: "Conferma la corona britannica nel nuovo millennio.",
     commanderA: "PM John Howard",

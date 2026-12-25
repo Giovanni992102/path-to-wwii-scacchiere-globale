@@ -4303,7 +4303,10 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     id: 'RCD',
     c: '#d97706',
     f: 'Neutrale',
-    l: () => 'Ribelli RCD / MLC & Forze Ruandesi-Ugandesi (Seconda Guerra del Congo · Ago–Dic 1998)',
+    l: (s) =>
+      s !== undefined && s >= 76
+        ? 'RCD-Goma (Sostenuto da Ruanda / RPA · Accordo di Lusaka · Scissione Mag 1999)'
+        : 'Ribelli RCD / MLC & Forze Ruandesi-Ugandesi (Seconda Guerra del Congo · Ago–Dic 1998)',
     shortName: 'RCD / Ribelli Est RDC',
     leader: 'Ernest Wamba dia Wamba (RCD · Goma) / RPA (Ruanda) & UPDF (Uganda)',
     capital: 'Goma / Kisangani',

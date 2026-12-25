@@ -6106,7 +6106,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
   {
     id: "timor_east_untaet_1999",
     name: "Confine Timor Est — Amministrazione Transitoria UNTAET / INTERFET",
-    nation: "UNTAET / INTERFET (AUS) vs. Timor Occidentale (IDN)",
+    nation: "UNTAET / INTERFET (AST) vs. Timor Occidentale (IDN)",
     builder: "Referendum 30 Ago 1999 · Ris. ONU 1272 (25 Ott 1999)",
     description: "Presidio lungo la linea di frontiera tra Timor Est sotto amministrazione transitoria ONU (UNTAET, Dili) e il Timor Occidentale indonesiano (Kupang/Atambua).",
     type: "field",

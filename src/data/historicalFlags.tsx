@@ -6491,9 +6491,9 @@ export function getSecondaryCoFlag(
   }
   if (step >= 76 && code === 'UNTAET') {
     return {
-      code: 'AUS',
+      code: 'AST',
       title: 'Forza Multinazionale INTERFET a Guida Australiana (Timor Est · Set 1999 – Feb 2000)',
-      openTarget: 'AUS',
+      openTarget: 'AST',
     };
   }
 

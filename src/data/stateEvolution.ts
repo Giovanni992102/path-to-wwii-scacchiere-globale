@@ -9207,7 +9207,7 @@ const GOVERNANCE_RULES: readonly GovernanceRule[] = [
     capital: 'Taipei',
   },
   {
-    ids: ['PRC', 'CHN'],
+    ids: ['CCP_CHI'],
     minStep: 64,
     maxStep: 99,
     f: 'Neutrale',
@@ -9669,7 +9669,7 @@ const GOVERNANCE_RULES: readonly GovernanceRule[] = [
     capital: 'Addis Abeba',
   },
   {
-    ids: ['PRC', 'CHN'],
+    ids: ['CCP_CHI'],
     minStep: 65,
     maxStep: 99,
     f: 'Neutrale',
@@ -13044,7 +13044,7 @@ const GOVERNANCE_RULES: readonly GovernanceRule[] = [
     capital: 'Almaty',
   },
   {
-    ids: ['PRC'],
+    ids: ['CCP_CHI'],
     minStep: 73,
     maxStep: 99,
     f: 'Comintern',
@@ -13110,7 +13110,7 @@ const GOVERNANCE_RULES: readonly GovernanceRule[] = [
     capital: 'Akmola',
   },
   {
-    ids: ['PRC'],
+    ids: ['CCP_CHI'],
     minStep: 74,
     maxStep: 99,
     f: 'Comintern',
@@ -13658,7 +13658,7 @@ const GOVERNANCE_RULES: readonly GovernanceRule[] = [
   // STEP 76 — DIC 1999 (31 DICEMBRE 1999): CHIUSURA XX SECOLO
   // =========================================================================
   {
-    ids: ['RUS_FED', 'RUS'],
+    ids: ['RUS_FED'],
     minStep: 76,
     maxStep: 99,
     f: 'Neutrale',
@@ -13818,7 +13818,7 @@ const GOVERNANCE_RULES: readonly GovernanceRule[] = [
     capital: 'Washington, D.C.',
   },
   {
-    ids: ['FRY', 'YUG'],
+    ids: ['FRY'],
     minStep: 76,
     maxStep: 99,
     f: 'Neutrale',
@@ -13828,7 +13828,7 @@ const GOVERNANCE_RULES: readonly GovernanceRule[] = [
     capital: 'Belgrado',
   },
   {
-    ids: ['UK', 'GBR'],
+    ids: ['UK'],
     minStep: 76,
     maxStep: 99,
     f: 'Alleati',
@@ -13838,7 +13838,7 @@ const GOVERNANCE_RULES: readonly GovernanceRule[] = [
     capital: 'Londra',
   },
   {
-    ids: ['PRC', 'CHN'],
+    ids: ['CCP_CHI'],
     minStep: 76,
     maxStep: 99,
     f: 'Comintern',
@@ -13858,7 +13858,7 @@ const GOVERNANCE_RULES: readonly GovernanceRule[] = [
     capital: 'Lisbona',
   },
   {
-    ids: ['AUS'],
+    ids: ['AST'],
     minStep: 76,
     maxStep: 99,
     f: 'Alleati',
@@ -13866,6 +13866,26 @@ const GOVERNANCE_RULES: readonly GovernanceRule[] = [
     l: 'Commonwealth d’Australia (Referendum 6 Nov ~55% No Repubblica · Guida INTERFET)',
     leader: 'Regina Elisabetta II / PM John Howard',
     capital: 'Canberra',
+  },
+  {
+    ids: ['AUS'],
+    minStep: 76,
+    maxStep: 99,
+    f: 'Neutrale',
+    shortName: 'Austria (UE-15 · Euro-11)',
+    l: 'Repubblica d’Austria (UE-15 · Euro Scritturale dal 1° Gen 1999 · Schengen Operativo)',
+    leader: 'Presidente Thomas Klestil · Cancelliere Viktor Klima (Vienna · 1999)',
+    capital: 'Vienna',
+  },
+  {
+    ids: ['RCD'],
+    minStep: 76,
+    maxStep: 99,
+    f: 'Neutrale',
+    shortName: 'RCD-Goma (Ruanda / RPA)',
+    l: 'RCD-Goma — Seconda Guerra del Congo (Accordo di Lusaka · Scontri RPA–UPDF a Kisangani Ago 1999)',
+    leader: 'Émile Ilunga (RCD-Goma · da Mag 1999 · Sostegno RPA Ruanda)',
+    capital: 'Goma / Kisangani',
   },
   {
     ids: ['COM'],
