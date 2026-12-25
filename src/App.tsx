@@ -31695,7 +31695,7 @@ export default function App() {
           };
 
           // 3. Spain Civil War ADM1 (31 Dec 1936)
-          for (const spaId of ['ES412', 'ES111', 'ES220', 'ES211', 'ES212', 'ES431', 'ES425', 'ES618', 'ES532', 'ES531', 'ES709', 'ES_RIF', 'ES_IFNI', 'ES241', 'ES242', 'ES243', 'HIST_XX_EQUATORIAL_GUINEA']) {
+          for (const spaId of ['ES412', 'ES111', 'ES220', 'ES211', 'ES212', 'ES431', 'ES425', 'ES618', 'ES532', 'ES531', 'ES709', 'ES_RIF', 'ES_IFNI', 'ES_TARFAYA', 'HIST_XX_SPANISH_SAHARA', 'HIST_XX_SAHARA_BIR_LEHLOU', 'HIST_XX_RIO_DE_ORO', 'HIST_XX_RIO_DE_ORO_NORTH', 'HIST_XX_RIO_DE_ORO_RASD', 'HIST_XX_RIO_DE_ORO_NORTH_RASD', 'ES241', 'ES242', 'ES243', 'HIST_XX_EQUATORIAL_GUINEA']) {
             const r = resolveId(spaId, 77);
             if (!r || r.o !== 'SPA') return fail(`spain_spa_${spaId}_${r?.o}`);
           }

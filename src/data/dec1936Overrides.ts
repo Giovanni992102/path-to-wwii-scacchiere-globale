@@ -61,6 +61,7 @@ const SPA_NUTS_DEC_1936: Record<string, { label: string; detail: string }> = {
   ES_RIF: { label: 'Protettorato del Marocco Spagnolo (Tetuán / Rif)', detail: 'Interamente sotto controllo del Bando Nacional dal 17–19 luglio 1936; reclutamento dei Regulares.' },
   ES_IFNI: { label: 'Territorio di Ifni (Sidi Ifni)', detail: 'Schierato con il Bando Nacional dal luglio 1936.' },
   ES_TARFAYA: { label: 'Cabo Juby / Tarfaya (Zona Sur)', detail: 'Sotto controllo del Bando Nacional.' },
+  HIST_XX_SPANISH_SAHARA: { label: 'Sahara Spagnolo (Saguia el-Hamra / El Aaiún & Smara)', detail: 'Interamente sotto controllo del Bando Nacional dal luglio 1936 (insieme a Cabo Juby/Tarfaya, Ifni e Río de Oro).' },
   HIST_XX_SAHARA_BIR_LEHLOU: { label: 'Sahara Spagnolo (Saguia el-Hamra Orientale)', detail: 'Sotto controllo del Bando Nacional.' },
   HIST_XX_RIO_DE_ORO: { label: 'Sahara Spagnolo (Río de Oro)', detail: 'Sotto controllo del Bando Nacional.' },
   HIST_XX_RIO_DE_ORO_NORTH: { label: 'Sahara Spagnolo (Río de Oro Nord / Boujdour)', detail: 'Sotto controllo del Bando Nacional.' },
