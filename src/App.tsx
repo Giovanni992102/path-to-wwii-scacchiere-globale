@@ -32512,6 +32512,9 @@ export default function App() {
           const rsi13 = getCountryFlagSvg('RSI', 13);
           const rsi14 = getCountryFlagSvg('RSI', 14);
           if (rsi83 !== rsi13 || rsi83 === rsi14) return fail('rsi_83_eagle_leak');
+          if (getSecondaryCoFlag('RSI', 83)?.code !== 'GER' || getSecondaryCoFlag('RSI', 13)?.code !== 'GER') return fail('rsi_83_dup_civil_coflag');
+          if (getOwnerMeta('GER', 83).shortName !== 'Germania' || getOwnerMeta('GER', 83).l(83).includes('SBZ')) return fail('ger_83_sbz_leak');
+          if (getOwnerMeta('GER', 82).shortName !== 'Germania' || getOwnerMeta('GER', 82).l(82).includes('SBZ')) return fail('ger_82_sbz_leak');
           if (getCountryFlagSvg('WJ_CHI', 83) !== getCountryFlagSvg('CHI', 83) || getCountryFlagSvg('WJ_CHI', 83) === getCountryFlagSvg('WJ_CHI', 82)) return fail('wj_chi_83_pennant_leak');
           if (!getCountryFlagSvg('BUR', 83).includes('data:image/svg+xml;base64,') || getCountryFlagSvg('BUR', 83) === getCountryFlagSvg('BUR', 20)) return fail('bur_83_flag_invalid');
           if (!getCountryFlagSvg('AZAD_HIND_1943', 83).includes('data:image/svg+xml;base64,')) return fail('azad_hind_flag_invalid');

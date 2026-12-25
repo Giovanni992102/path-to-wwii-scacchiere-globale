@@ -5600,7 +5600,16 @@ export function getSecondaryCoFlag(
       openTarget: 'CHI',
     };
   }
-  if (code === 'RSI' && step >= 13 && step <= 16) {
+  if (code === 'RSI' && (step === 13 || step === 83 || (step >= 14 && step <= 16))) {
+    // A Set/Dic 1943 la bandiera primaria RSI è già RSI_CIVIL (tricolore senza stemma e senza aquila):
+    // evitare il duplicato mostrando invece la co-bandiera del Reich Tedesco occupante.
+    if (step === 13 || step === 83) {
+      return {
+        code: 'GER',
+        title: 'Reich Tedesco — Occupazione Militare dell’Italia Centro-Settentrionale (Set 1943 – Apr 1945)',
+        openTarget: 'GER',
+      };
+    }
     return {
       code: 'RSI_CIVIL',
       title: 'Repubblica Sociale Italiana — Tricolore Civile di Stato senza stemma sabaudo (1943–1945)',

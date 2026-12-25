@@ -5126,15 +5126,32 @@ export const OWN_FALLBACK: OwnerConfig = {
 };
 
 /**
+ * Mappa gli step intercalati (DIC 1936..DIC 1943, codici 77..83) al rispettivo
+ * step base (0..13) così che le regole post-belliche (>= 18) in resolveOwnerMetaBase
+ * e canonicalizeOwnerCode non producano leak cronologici (es. Germania Est SBZ nel 1943).
+ */
+function mapIntercalatedStep(step?: number): number | undefined {
+  if (step === undefined) return undefined;
+  if (step === 77 || step === 78) return 0;
+  if (step === 79) return 2;
+  if (step === 80) return 5;
+  if (step === 81) return 7;
+  if (step === 82) return 11;
+  if (step === 83) return 13;
+  return step;
+}
+
+/**
  * Risolve un qualsiasi codice, acronimo o toponimo nel suo codice proprietario canonico.
  */
 export function canonicalizeOwnerCode(o: string, _step?: number): string {
   if (!o) return 'NEU';
   const cleanKey = o.trim().toUpperCase();
-  if (_step !== undefined && _step < 19 && (cleanKey === 'IND' || cleanKey === 'IN' || cleanKey === 'PK' || cleanKey === 'PAK')) {
+  const baseStep = mapIntercalatedStep(_step);
+  if (baseStep !== undefined && baseStep < 19 && (cleanKey === 'IND' || cleanKey === 'IN' || cleanKey === 'PK' || cleanKey === 'PAK')) {
     return 'RAJ';
   }
-  if (_step !== undefined && _step >= 19) {
+  if (baseStep !== undefined && baseStep >= 19) {
     if (cleanKey === 'IND' || cleanKey === 'IN') return 'IND';
     if (cleanKey === 'PAK' || cleanKey === 'PK') return 'PAK';
   }
@@ -5147,8 +5164,18 @@ export function canonicalizeOwnerCode(o: string, _step?: number): string {
  * Restituisce i metadati storici dell'owner garantendo zero eccezioni e fallback pulito.
  */
 export function getOwnerMeta(o: string, _step?: number): OwnerConfig {
-  const raw = resolveOwnerMetaBase(o, _step);
-  return _step !== undefined ? applyChronologicalStateOverrides(raw, _step) : raw;
+  const baseStep = mapIntercalatedStep(_step);
+  const raw = resolveOwnerMetaBase(o, baseStep);
+  if (_step === undefined) return raw;
+  const out = applyChronologicalStateOverrides(raw, _step);
+  if (baseStep !== _step) {
+    const origL = out.l;
+    return {
+      ...out,
+      l: (s: number) => origL(mapIntercalatedStep(s) ?? s),
+    };
+  }
+  return out;
 }
 
 function resolveOwnerMetaBase(o: string, _step?: number): OwnerConfig {
