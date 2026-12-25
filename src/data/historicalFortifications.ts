@@ -67,7 +67,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Ouvrage Fermont', coords: [5.73, 49.47], desc: 'Grosso sbarramento d\'arresto del settore fortificato della Crusnes.' },
       { name: 'Ouvrage Schoenenbourg', coords: [7.91, 48.97], desc: 'Forte d\'artiglieria protagonista di intensi duelli di fuoco nel 1940.' },
     ],
-    activeSteps: [0, 77, 1, 2, 3, 4, 5, 6, 7],
+    activeSteps: [0, 77, 78, 1, 2, 3, 4, 5, 6, 7],
   },
   {
     id: 'siegfried_line',
@@ -120,7 +120,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Panzerwerk 717 (Werkgruppe Scharnhorst)', coords: [15.48, 52.42], desc: 'Complesso corazzato ipogeo a tre piani con cupole d\'acciaio da 200 mm, mitragliatrici binate e lanciafiamme M19.' },
       { name: 'Burschener Schleife', coords: [15.50, 52.47], desc: 'Sistema idraulico strategico con chiuse mobili e canali allagabili per creare fossati anticarro invalicabili.' },
     ],
-    activeSteps: [0, 77, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    activeSteps: [0, 77, 78, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
   },
   {
     id: 'heilsberg_line',
@@ -166,7 +166,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Forte Summa (Settore Lähde)', coords: [29.12, 60.54], desc: 'Epicentro delle più violente offensive sovietiche durante la Guerra d\'Inverno.' },
       { name: 'Forte Taipale', coords: [30.48, 60.61], desc: 'Pilastro orientale della linea sul Lago Ladoga; resistette intatto fino alla pace.' },
     ],
-    activeSteps: [0, 77, 1, 2, 3, 4, 5, 6],
+    activeSteps: [0, 77, 78, 1, 2, 3, 4, 5, 6],
   },
   {
     id: 'metaxas_line',
@@ -189,7 +189,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Fort Roupel', coords: [23.37, 41.34], desc: 'Fortezza leggendaria a controllo del varco della Valle dello Strimone.' },
       { name: 'Forte Nymfaia', coords: [25.42, 41.36], desc: 'Sbarramento fortificato della Tracia orientale verso la Bulgaria.' },
     ],
-    activeSteps: [0, 77, 1, 2, 3, 4, 5, 6, 7, 8],
+    activeSteps: [0, 77, 78, 1, 2, 3, 4, 5, 6, 7, 8],
   },
   {
     id: 'stalin_line',
@@ -217,7 +217,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Distretto Fortificato di Minsk', coords: [27.42, 53.92], desc: 'Oltre 300 bunker in cemento a protezione della direttrice verso Mosca.' },
       { name: 'Distretto Fortificato di Kiev (KiUR)', coords: [30.38, 50.48], desc: 'Cintura fortificata sul fiume Dnepr a difesa della capitale ucraina.' },
     ],
-    activeSteps: [0, 77, 1, 2, 3, 4, 5, 6, 7, 8],
+    activeSteps: [0, 77, 78, 1, 2, 3, 4, 5, 6, 7, 8],
   },
   {
     id: 'molotov_line',
@@ -406,7 +406,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Grebbeberg (Rhenen)', coords: [5.58, 51.95], desc: 'Colle fortificato chiave lungo il Basso Reno, perno della resistenza olandese contro le truppe scelte tedesche.' },
       { name: 'Sbarramento di Amersfoort', coords: [5.40, 52.16], desc: 'Postazioni di casematte e chiuse idrauliche per l\'allagamento a nord della linea.' },
     ],
-    activeSteps: [0, 77, 1, 2, 3, 4, 5, 6],
+    activeSteps: [0, 77, 78, 1, 2, 3, 4, 5, 6],
   },
   {
     id: 'waterlinie',
@@ -608,7 +608,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Ouvrage de Mont Agel (Peille)', coords: [7.42, 43.77], desc: 'Perno d\'artiglieria pesante del settore Alpi Marittime a 1.140 m a dominare il Principato di Monaco e la costa ligure.' },
       { name: 'Ouvrage Cap Martin (Menton)', coords: [7.48, 43.75], desc: 'Opera costiera avanzata a Roquebrune-Cap-Martin; bloccò l\'avanzata della divisione Cosseria lungo la litoranea dei Balzi Rossi.' },
     ],
-    activeSteps: [0, 77, 1, 2, 3, 4, 5, 6, 7],
+    activeSteps: [0, 77, 78, 1, 2, 3, 4, 5, 6, 7],
   },
   {
     id: 'rupnik_line',
@@ -775,7 +775,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Oscarsborg Hovedfort (Kaholmen)', coords: [10.61, 59.67], desc: 'Batteria principale con cannoni pesanti da 28 cm Krupp e stazione lanciasiluri ipogea sommersa.' },
       { name: 'Kopås batteri', coords: [10.64, 59.68], desc: 'Batteria d\'appoggio rapido da 15 cm a protezione del passaggio est.' },
     ],
-    activeSteps: [0, 77, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    activeSteps: [0, 77, 78, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
   },
   {
     id: 'boden_fortress',
@@ -798,7 +798,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Rödbergsfortet', coords: [21.68, 65.82], desc: 'Il più grande forte ipogeo d\'artiglieria pesante in caverna granitica armato di cannoni da 15 cm.' },
       { name: 'Degerbergsfortet', coords: [21.64, 65.84], desc: 'Forte corazzato a sbarramento della ferrovia verso Luleå e la costa.' },
     ],
-    activeSteps: [0, 77, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    activeSteps: [0, 77, 78, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
   },
   {
     id: 'hegra_fortress',
@@ -6308,7 +6308,101 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Ismailia (QG Suez)", coords: [32.27, 30.59], desc: "Quartier generale della Zona del Canale britannica." },
     ],
-    activeSteps: [77],
+    activeSteps: [77, 78],
+  },
+  // --- SCENARIO DIC 1937 (STEP 78) ---
+  {
+    id: "spain_civil_war_front_1937",
+    name: "Fronte della Guerra Civile Spagnola (31 Dic 1937 · No Frente Norte)",
+    nation: "SPA / SPR",
+    builder: "Bando Nacional vs Seconda Repubblica Spagnola",
+    description:
+      "Dopo la liquidazione integrale del Frente Norte (ott 1937) e la caduta di Málaga (feb), il fronte corre continuo dai Pirenei lungo l’Aragona e il saliente assediato di Teruel fino alla Sierra de Guadarrama, Madrid, Estremadura, Córdoba, Granada e la costa ad est di Málaga.",
+    type: "field",
+    color: "#d97706",
+    coordinates: [
+      [0.35, 42.65], [0.05, 41.95], [-0.45, 41.30], [-1.11, 40.34], [-1.85, 40.35],
+      [-2.85, 40.75], [-3.73, 40.44], [-4.35, 39.85], [-5.25, 39.05], [-4.85, 38.00],
+      [-4.10, 37.35], [-3.55, 36.75],
+    ],
+    keyForts: [
+      { name: "Teruel (Battaglia Urbana in Corso)", coords: [-1.11, 40.34], desc: "Offensiva invernale repubblicana del 15–31 dic 1937; sacche nazionaliste ancora assediate nel centro." },
+      { name: "Madrid (Fronte del Centro)", coords: [-3.73, 40.44], desc: "Saldamente repubblicana dopo Jarama, Guadalajara e Brunete." },
+      { name: "Málaga (SPA · 8 Feb 1937)", coords: [-4.42, 36.72], desc: "Conquistata dal Bando Nacional e dal CTV italiano." },
+    ],
+    activeSteps: [78],
+  },
+  {
+    id: "china_north_front_1937",
+    name: "Fronte Seconda Guerra Sino-Giapponese — Cina del Nord (31 Dic 1937)",
+    nation: "JAP / CHI_PROV / MEJ vs CHI / CCP_CHI",
+    builder: "Armata della Cina del Nord Giapponese vs Repubblica di Cina & 8ª Armata",
+    description:
+      "Al 31 dicembre 1937 il fronte settentrionale corre dal Mengjiang (Hohhot/Baotou) allo Shanxi (Taiyuan caduta l’8 nov), Hebei meridionale (Shijiazhuang) e Shandong lungo il Fiume Giallo fino a Jinan (27 dic), lasciando Qingdao ad est ancora sotto controllo cinese.",
+    type: "field",
+    color: "#dc2626",
+    coordinates: [
+      [110.15, 40.65], [111.55, 39.55], [112.55, 37.87], [114.48, 37.05], [115.90, 36.75],
+      [117.00, 36.65], [117.75, 36.90], [118.60, 37.15],
+    ],
+    keyForts: [
+      { name: "Taiyuan (Caduta 8 Nov 1937)", coords: [112.55, 37.87], desc: "Capoluogo dello Shanxi occupato; resistenza rurale Jin-Cha-Ji." },
+      { name: "Jinan (Caduta 27 Dic 1937)", coords: [117.00, 36.65], desc: "Qingdao più ad est resta ancora cinese fino al 10 gen 1938." },
+    ],
+    activeSteps: [78],
+  },
+  {
+    id: "china_yangtze_front_1937",
+    name: "Fronte Basso Yangtze (Shanghai – Nanchino – Hangzhou · 31 Dic 1937)",
+    nation: "JAP vs CHI",
+    builder: "Armata della Cina Centrale Giapponese vs Repubblica di Cina",
+    description:
+      "Dopo Shanghai (nov), Nanchino (13 dic) e Hangzhou (24 dic), il perimetro nipponico sul basso Yangtze si arresta a ovest di Nanchino e a nord dello Zhejiang meridionale, lasciando liberi Wuhan e Canton.",
+    type: "field",
+    color: "#b91c1c",
+    coordinates: [
+      [118.35, 32.35], [118.80, 32.06], [119.35, 31.35], [119.85, 30.75], [120.15, 30.27],
+      [120.85, 30.05],
+    ],
+    keyForts: [
+      { name: "Nanchino (13 Dic 1937)", coords: [118.80, 32.06], desc: "Capitale KMT caduta; massacro in corso al 31 dic 1937." },
+      { name: "Hangzhou (24 Dic 1937)", coords: [120.15, 30.27], desc: "Zhejiang settentrionale occupato; sud ancora CHI." },
+    ],
+    activeSteps: [78],
+  },
+  {
+    id: "aoi_arbegnoch_guerrilla_1937",
+    name: "Resistenza Arbegnoch negli Altopiani Centrali (AOI · Dic 1937)",
+    nation: "ETH (Resistenza)",
+    builder: "Patrioti Etiopi (Arbegnoch)",
+    description:
+      "Nonostante Yekatit 12 (feb), la fucilazione di Ras Desta Damtew (24 feb) e il cambio di Viceré (Amedeo d’Aosta, nov), persistono focolai Arbegnoch nello Scioa/Goggiam e nel Bale.",
+    type: "field",
+    color: "#16a34a",
+    coordinates: [
+      [37.10, 10.75], [38.30, 10.45], [39.25, 9.65], [39.95, 7.60],
+    ],
+    keyForts: [
+      { name: "Goggiam (Arbegnoch)", coords: [37.75, 10.35], desc: "Resistenza partigiana ancora attiva al 31 dic 1937." },
+    ],
+    activeSteps: [78],
+  },
+  {
+    id: "palestine_arab_revolt_1937",
+    name: "Grande Rivolta Araba & Piano Peel (Palestina · Autunno 1937)",
+    nation: "UK (Mandato) vs Rivolta Araba",
+    builder: "Autorità Mandatarie Britanniche",
+    description:
+      "Dopo la pubblicazione del Piano Peel (7 luglio 1937) e l’omicidio di Lewis Andrews a Nazaret (26 set), la rivolta si riaccende soprattutto in Galilea e sulle alture centrali.",
+    type: "field",
+    color: "#ca8a04",
+    coordinates: [
+      [35.10, 33.05], [35.30, 32.70], [35.25, 32.25], [35.22, 31.78],
+    ],
+    keyForts: [
+      { name: "Gerusalemme (Piano Peel)", coords: [35.22, 31.78], desc: "Corridoio britannico proposto dal Piano Peel (non attuato)." },
+    ],
+    activeSteps: [78],
   },
 ];
 
@@ -7161,7 +7255,7 @@ export const HISTORICAL_NAVAL_BASES: NavalBase[] = [
 ];
 
 export function getDynamicNavalBaseStatus(base: NavalBase, step: number): DynamicBaseStatus {
-  if (step === 77) {
+  if (step === 77 || step === 78) {
     return getDynamicNavalBaseStatus(base, 0);
   }
   let displayName: string | undefined = base.name;

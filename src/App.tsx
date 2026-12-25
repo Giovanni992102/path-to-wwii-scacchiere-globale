@@ -7,6 +7,7 @@ import { StatsStep } from './types';
 import {
   STEPS,
   STEP_DIC_1936,
+  STEP_DIC_1937,
   TIMELINE_ORDER,
   FIRST_CHRONOLOGICAL_STEP,
   LAST_CHRONOLOGICAL_STEP,
@@ -16564,7 +16565,7 @@ export default function App() {
           const byId = new Map(INTERNATIONAL_ORGANIZATIONS.map((o) => [o.id, o]));
           for (const org of INTERNATIONAL_ORGANIZATIONS) {
             for (let s = 0; s < STEPS.length; s++) {
-              const evalS = s === STEP_DIC_1936 ? 0.5 : s;
+              const evalS = s === STEP_DIC_1936 ? 0.5 : s === STEP_DIC_1937 ? 0.75 : s;
               const covered = org.phases.some((ph) => evalS >= ph.fromStep && evalS <= ph.toStep);
               if (!covered) return fail(`${org.id}_gap_s${s}`);
             }
@@ -16672,7 +16673,7 @@ export default function App() {
 
           const pipe = processHistoricalCartographyPipeline(loadedProvs || [], loadedHbs || [], [], true);
           for (let s = 18; s < STEPS.length; s++) {
-            if (s === STEP_DIC_1936) continue; // DIC 1936 intercalato è prebellico (non postbellico)
+            if (s === STEP_DIC_1936 || s === STEP_DIC_1937) continue; // DIC 1936 / DIC 1937 intercalati sono prebellici (non postbellici)
             const st = pipe.stats[s];
             if ((st.facArea['Asse'] || 0) > 0 || (st.facArea['Fantoccio'] || 0) > 0) {
               return fail(`postwar_axis_or_puppet_area_s${s}`);
@@ -27051,7 +27052,7 @@ export default function App() {
 
           // Audit di tutti i 57 step (0..56) su tutte e 5 le province del Sinai
           for (let s = 0; s < STEPS.length; s++) {
-            if (s === STEP_DIC_1936) continue; // DIC 1936 verificato da Test #253 via resolveHistoricalTruth
+            if (s === STEP_DIC_1936 || s === STEP_DIC_1937) continue; // DIC 1936 / DIC 1937 verificati da Test #253 / #254 via resolveHistoricalTruth
             for (const id of ids) {
               const r = resolveFeature(feats[id], s);
               const expOwner =
@@ -31658,9 +31659,11 @@ export default function App() {
           // 1. Timeline intercalation & dates
           if (
             STEP_DIC_1936 !== 77 ||
+            STEP_DIC_1937 !== 78 ||
             TIMELINE_ORDER[0] !== 0 ||
             TIMELINE_ORDER[1] !== 77 ||
-            TIMELINE_ORDER[2] !== 1 ||
+            TIMELINE_ORDER[2] !== 78 ||
+            TIMELINE_ORDER[3] !== 1 ||
             TIMELINE_ORDER[TIMELINE_ORDER.length - 1] !== 76 ||
             STEPS[77]?.d !== 'DIC 1936' ||
             STEP_YEARS[77] !== 1936.98 ||
@@ -31784,6 +31787,142 @@ export default function App() {
           if (!String(getOwnerMeta('IRE', 77).l(77) || '').includes('Stato Libero')) return fail('ire77_republic_early');
           if (!HISTORICAL_FORTIFICATION_LINES.some((fl) => fl.id === 'spain_civil_war_front_1936' && fl.activeSteps.includes(77))) return fail('fort_spain77_missing');
           if (!HISTORICAL_FORTIFICATION_LINES.some((fl) => fl.id === 'rhineland_demilitarized_jan1936' && fl.activeSteps.includes(0) && !fl.activeSteps.includes(77))) return fail('fort_rhine0_invalid');
+
+          return true;
+        },
+      },
+      {
+        name: "Test #254: Scenario DIC 1937 (Step 78 Intercalato — Birmania/Aden, Seconda Guerra Sino-Giapponese, Caduta Frente Norte, Teruel in Corso, Éire, Anti-Comintern ITA & Anti-1938)",
+        run: () => {
+          const fail = (reason: string) => {
+            console.error('[Test #254 FAIL]', reason);
+            return false;
+          };
+
+          // 1. Timeline intercalation & dates
+          if (
+            STEP_DIC_1937 !== 78 ||
+            TIMELINE_ORDER[0] !== 0 ||
+            TIMELINE_ORDER[1] !== 77 ||
+            TIMELINE_ORDER[2] !== 78 ||
+            TIMELINE_ORDER[3] !== 1 ||
+            TIMELINE_ORDER[TIMELINE_ORDER.length - 1] !== 76 ||
+            STEPS[78]?.d !== 'DIC 1937' ||
+            STEP_YEARS[78] !== 1937.98 ||
+            STEP_CHRONOLOGICAL_DATES[78] !== '1937-12-31'
+          ) {
+            return fail('timeline_intercalation_78_invalid');
+          }
+
+          const allLoaded = [...loadedProvs, ...loadedHbs];
+          const byId = new Map<string, any>();
+          for (const ft of allLoaded) {
+            const k = String(ft.id || ft.properties?.id || ft.properties?.NUTS_ID || '').toUpperCase().trim();
+            if (k) byId.set(k, ft);
+          }
+          const resolveId = (id: string, s: number) => {
+            const ft = byId.get(id.toUpperCase());
+            if (!ft) return null;
+            return resolveHistoricalTruth(ft, s);
+          };
+
+          // 2. Burma & Aden separated from British India on 1 Apr 1937 (still RAJ at 77!)
+          for (const mmId of ['MM_RAN', 'MM_MDY', 'MM_SHA']) {
+            if (resolveId(mmId, 77)?.o !== 'RAJ') return fail(`burma_77_not_raj_${mmId}`);
+            if (resolveId(mmId, 78)?.o !== 'UK') return fail(`burma_78_not_uk_${mmId}`);
+            const co = getSecondaryCoFlag('UK', 78, { fidUpper: mmId });
+            if (!co || co.code !== 'BUR_1939') return fail(`burma_78_coflag_${mmId}_${co?.code}`);
+          }
+          if (resolveId('YEAD', 78)?.o !== 'UK') return fail('yead_78_not_uk');
+          if (getSecondaryCoFlag('UK', 78, { fidUpper: 'YEAD' })?.code !== 'ADEN_1937') return fail('yead_78_coflag');
+          if (resolveId('IN_DEL', 78)?.o !== 'RAJ') return fail('india_78_not_raj');
+
+          // 3. Second Sino-Japanese War ADM1 (31 Dec 1937)
+          for (const provId of ['CHN_BEIJING', 'CHN_TIANJIN', 'CHN_HEBEI']) {
+            if (resolveId(provId, 78)?.o !== 'CHI_PROV') return fail(`china_prov_78_${provId}`);
+          }
+          if (getCountryFlagSvg('CHI_PROV', 78) !== getCountryFlagSvg('CHI_PROV_1937', 78)) {
+            return fail('chi_prov_flag_mismatch');
+          }
+          if (resolveId('CHN_INNER_MONGOLIA', 78)?.o !== 'MEJ') return fail('mengjiang_78_not_mej');
+          if (getCountryFlagSvg('MEJ', 78) !== getCountryFlagSvg('MEJ_1936', 78)) {
+            return fail('mej_78_must_be_mej1936');
+          }
+          for (const japId of ['CHN_SHANXI', 'CHN_SHANDONG', 'CHN_SHANGHAI', 'CHN_JIANGSU', 'CHN_ZHEJIANG']) {
+            if (resolveId(japId, 78)?.o !== 'JAP') return fail(`china_jap_78_${japId}`);
+          }
+          if (!String(resolveId('CHN_SHANDONG', 78)?.note || '').includes('Qingdao')) return fail('shandong_missing_qingdao_note');
+          if (!String(resolveId('CHN_JIANGSU', 78)?.note || '').includes('Nanchino')) return fail('jiangsu_missing_nanchino_note');
+          if (resolveId('CHN_SHAANXI', 78)?.o !== 'CCP_CHI' || !String(resolveId('CHN_SHAANXI', 78)?.note || '').includes("Yan'an")) {
+            return fail('shaanxi_78_yanan');
+          }
+          for (const chiId of ['CHN_HUBEI', 'CHN_CHONGQING', 'CHN_SICHUAN', 'CHN_GUANGDONG']) {
+            if (resolveId(chiId, 78)?.o !== 'CHI') return fail(`china_chi_78_${chiId}`);
+          }
+
+          // 4. Spain Civil War ADM1 (31 Dec 1937): Málaga + entire Frente Norte -> SPA; Teruel in progress; Barcelona SPR capital
+          for (const spaId of ['ES617', 'ES213', 'ES130', 'ES120', 'ES412', 'ES242']) {
+            if (resolveId(spaId, 78)?.o !== 'SPA') return fail(`spain_78_spa_${spaId}`);
+          }
+          // Vizcaya (ES213) fell 19 Jun 1937 -> NO EUS_1936 co-flag!
+          const es213Co = getSecondaryCoFlag('SPA', 78, { fidUpper: 'ES213' });
+          if (es213Co && es213Co.code === 'EUS_1936') return fail('es213_78_eus_coflag_leak');
+          // SPA flag STILL SPA_1936 (NO Eagle of St. John until 2 Feb 1938!)
+          if (getCountryFlagSvg('SPA', 78) !== getCountryFlagSvg('SPA_1936', 78)) return fail('spa78_eagle_anachronism');
+          // Teruel battle ongoing (NOT surrendered until Jan 1938!)
+          const teruel78 = resolveId('ES242', 78);
+          if (!teruel78 || !String(teruel78.name || '').includes('Teruel') || !String(teruel78.note || '').includes('7–8 gennaio 1938')) {
+            return fail('teruel_78_note_invalid');
+          }
+          for (const sprId of ['ES511', 'ES523', 'ES300', 'ES533']) {
+            if (resolveId(sprId, 78)?.o !== 'SPR') return fail(`spain_78_spr_${sprId}`);
+          }
+          if (getOwnerMeta('SPR', 78).capital !== 'Barcellona') return fail('spr78_capital_not_barcelona');
+
+          // 5. Organizations: SdN (EGY joined 26 May, ITA left 11 Dec, AUS still active) & Anti-Comintern (ITA joined 6 Nov)
+          const sdn = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'sdn')!;
+          const tri = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'tripartito')!;
+          const sdn78 = getOrgStateAtStep(sdn, 78);
+          const tri78 = getOrgStateAtStep(tri, 78);
+          if (!sdn78.activeMembers.some((m) => m.code === 'EGY')) return fail('sdn78_missing_egy');
+          if (sdn78.activeMembers.some((m) => m.code === 'ITA')) return fail('sdn78_ita_not_exited');
+          if (!sdn78.formerMembers.some((m) => m.code === 'ITA')) return fail('sdn78_ita_not_in_former');
+          if (!sdn78.activeMembers.some((m) => m.code === 'AUS')) return fail('sdn78_aus_exited_early');
+          if (!tri78.activeMembers.some((m) => m.code === 'ITA')) return fail('tri78_missing_ita');
+
+          // 6. Anti-1938 Guardrails & USSR 5 SSRs 1937 Co-Flags
+          if (resolveId('AT130', 78)?.o !== 'AUS') return fail('austria_78_anschluss_leak');
+          if (resolveId('TR631', 78)?.o !== 'F_SYR') return fail('hatay_78_left_syria_early');
+          const etaa78 = resolveId('ETAA', 78);
+          if (!etaa78 || etaa78.o !== 'ITA' || !etaa78.name.includes('Addis Abeba') || String(etaa78.adminEntity || '').includes('Scioa')) {
+            return fail('etaa_78_scioa_anachronism');
+          }
+          const ie78 = resolveId('IE061', 78);
+          if (!ie78 || ie78.o !== 'IRE' || !String(ie78.adminEntity || '').includes('Éire')) return fail('ire_78_eire');
+          if (!String(getOwnerMeta('TUR', 78).leader || '').includes('Atatürk')) return fail('tur_78_ataturk');
+          if (!String(getOwnerMeta('UK', 78).leader || '').includes('Chamberlain')) return fail('uk_78_chamberlain');
+          if (!String(getOwnerMeta('BRA', 78).l(78) || '').includes('Estado Novo')) return fail('bra_78_estado_novo');
+          const ssrCoChecks: [string, string][] = [
+            ['SOV_ADM1_ARM_126_Yerevan', 'ARM_SSR_1937'],
+            ['SOV_ADM1_AZE_129_Contiguous_Azerbaijan', 'AZE_SSR_1937'],
+            ['SOV_ADM1_GEO_108_Tbilisi', 'GEO_SSR_1937'],
+            ['SOV_ADM1_KAZ_143_Almaty', 'KAZ_SSR_1937'],
+            ['SOV_ADM1_KGZ_175_Chuy_Region', 'KGZ_SSR_1937'],
+          ];
+          for (const [ssrFid, expCode] of ssrCoChecks) {
+            const co = getSecondaryCoFlag('SOV', 78, { fidUpper: ssrFid });
+            if (!co || co.code !== expCode) return fail(`ssr78_coflag_${ssrFid}_got_${co?.code}`);
+          }
+
+          // 7. Events & Frontlines for step 78
+          const ev78 = new Set(HISTORICAL_BATTLES.filter((b: any) => b.step === 78).map((b: any) => b.id));
+          for (const req of ['marco_polo_bridge_1937_d78', 'nanjing_massacre_1937_d78', 'bilbao_fall_1937_d78', 'teruel_1937_d78', 'burma_separation_1937_d78', 'eire_constitution_1937_d78']) {
+            if (!ev78.has(req)) return fail(`ev78_missing_${req}`);
+          }
+          if (ev78.size < 30) return fail(`ev78_too_few_${ev78.size}`);
+          if (!HISTORICAL_FORTIFICATION_LINES.some((fl) => fl.id === 'spain_civil_war_front_1937' && fl.activeSteps.includes(78))) return fail('fort_spain78_missing');
+          if (!HISTORICAL_FORTIFICATION_LINES.some((fl) => fl.id === 'china_north_front_1937' && fl.activeSteps.includes(78))) return fail('fort_china78_missing');
+          if (HISTORICAL_FORTIFICATION_LINES.some((fl) => fl.id === 'spain_frente_norte_1936' && fl.activeSteps.includes(78))) return fail('fort_frente_norte_leaked_78');
 
           return true;
         },

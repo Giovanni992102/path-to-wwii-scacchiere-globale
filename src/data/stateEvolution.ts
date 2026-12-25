@@ -14052,6 +14052,32 @@ const DEC_1936_GOVERNANCE_RULES: readonly GovernanceRule[] = [
   { ids: ['IRE'], minStep: 77, maxStep: 77, l: "Stato Libero d'Irlanda (Saorstát Éireann · Pre-Bunreacht 29 Dic 1937)", leader: 'Presidente del Consiglio Esecutivo Éamon de Valera', capital: 'Dublino' },
 ];
 
+const DEC_1937_GOVERNANCE_RULES: readonly GovernanceRule[] = [
+  { ids: ['UK'], minStep: 78, maxStep: 78, leader: 'Re Giorgio VI (incoronato 12 Mag 1937) · P.M. Neville Chamberlain (dal 28 Mag 1937)', capital: 'Londra' },
+  { ids: ['FRA'], minStep: 78, maxStep: 78, leader: 'Presidente Albert Lebrun · Pres. del Consiglio Camille Chautemps (dal 22 Giu 1937)', capital: 'Parigi' },
+  { ids: ['GER'], minStep: 78, maxStep: 78, f: 'Asse', leader: 'Führer Adolf Hitler (Patto Anti-Comintern con JAP + ITA dal 6 Nov 1937 · pre-Anschluss Mar 1938)', capital: 'Berlino' },
+  { ids: ['ITA'], minStep: 78, maxStep: 78, f: 'Asse', l: "Regno d'Italia — Impero (AOI · Viceré Amedeo d'Aosta)", leader: "Re Vittorio Emanuele III · Benito Mussolini (Patto Anti-Comintern 6 Nov · uscita SdN 11 Dic 1937)", capital: 'Roma' },
+  { ids: ['AUS'], minStep: 78, maxStep: 78, l: "Stato Federale d'Austria (Ancora Indipendente · Pre-Anschluss Mar 1938)", leader: 'Cancelliere Kurt Schuschnigg', capital: 'Vienna' },
+  { ids: ['SPA'], minStep: 78, maxStep: 78, f: 'Asse', l: 'Bando Nacional — Estado Español (FET y de las JONS · SPA_1936 senza Aquila)', leader: 'Generalísimo Francisco Franco (Unificazione FET y de las JONS 19 Apr 1937)', capital: 'Burgos' },
+  { ids: ['SPR'], minStep: 78, maxStep: 78, f: 'Comintern', l: 'Seconda Repubblica Spagnola (Capitale a Barcellona dal 31 Ott 1937)', leader: 'Pres. Manuel Azaña · P.M. Juan Negrín (dal 17 Mag 1937)', capital: 'Barcellona' },
+  { ids: ['IRE'], minStep: 78, maxStep: 78, l: 'Éire / Irlanda (Bunreacht na hÉireann · 29 Dic 1937 · Presidenza Vacante)', leader: 'Taoiseach Éamon de Valera (Presidente vacante fino a Douglas Hyde, 25 Giu 1938)', capital: 'Dublino' },
+  { ids: ['SOV'], minStep: 78, maxStep: 78, f: 'Comintern', l: 'Unione delle Repubbliche Socialiste Sovietiche (11 RSS · Costituzioni 1937)', leader: 'Iosif Stalin · NKVD Nikolaj Ežov (Apice Grande Terrore · Tuchačevskij giu, Ordine 00447 lug)', capital: 'Mosca' },
+  { ids: ['EGY'], minStep: 78, maxStep: 78, l: "Regno d'Egitto (Montreux 8 Mag · Membro SdN 26 Mag 1937 · Zona Canale UK)", leader: 'Re Faruq I (pieni poteri 29 Lug 1937) · P.M. Mustafa al-Nahhas', capital: 'Il Cairo' },
+  { ids: ['TUR'], minStep: 78, maxStep: 78, l: 'Repubblica di Turchia (Patto di Saadabad 8 Lug · Pre-Morte Atatürk Nov 1938)', leader: 'Presidente Mustafa Kemal Atatürk (ancora in carica fino al 10 Nov 1938)', capital: 'Ankara' },
+  { ids: ['ROM'], minStep: 78, maxStep: 78, leader: 'Re Carlo II · P.M. Octavian Goga (dal 28 Dic 1937)', capital: 'Bucarest' },
+  { ids: ['IRQ'], minStep: 78, maxStep: 78, leader: 'Re Ghazi I · P.M. Jamil al-Midfai (dopo assassinio Bakr Sidqi, 11 Ago 1937)', capital: 'Baghdad' },
+  { ids: ['JAP'], minStep: 78, maxStep: 78, f: 'Asse', leader: 'Imperatore Hirohito · P.M. Fumimaro Konoe (Seconda Guerra Sino-Giapponese dal 7 Lug 1937)', capital: 'Tokyo' },
+  { ids: ['CHI'], minStep: 78, maxStep: 78, f: 'Alleati', l: 'Repubblica di Cina (QG Operativo Wuhan · Capitale Provvisoria Chongqing 20 Nov)', leader: 'Generalissimo Chiang Kai-shek (Secondo Fronte Unito 22 Set · Patto Sino-Sovietico 21 Ago 1937)', capital: 'Wuhan / Chongqing (provvisoria)' },
+  { ids: ['CCP_CHI'], minStep: 78, maxStep: 78, f: 'Comintern', l: "Partito Comunista Cinese (Yan'an · Regione di Frontiera Shaan-Gan-Ning)", leader: "Mao Zedong / Zhu De (8ª Armata della Strada · Secondo Fronte Unito)", capital: "Yan'an" },
+  { ids: ['CHI_PROV'], minStep: 78, maxStep: 78, f: 'Asse', l: 'Governo Provvisorio della Repubblica di Cina (Pechino · 14 Dic 1937 · CHI_PROV_1937)', leader: 'Wang Kemin (Pres. Commissione Esecutiva · Fantoccio JAP)', capital: 'Pechino (Beiping)' },
+  { ids: ['MEJ'], minStep: 78, maxStep: 78, f: 'Asse', l: 'Comitato Unito del Mengjiang (22 Nov 1937 · MEJ_1936 transitoria)', leader: 'Principe Demchugdongrub (De Wang)', capital: 'Kalgan (Zhangjiakou)' },
+  { ids: ['BRA'], minStep: 78, maxStep: 78, l: 'Stati Uniti del Brasile — Estado Novo (Autogolpe 10 Nov 1937)', leader: 'Presidente Getúlio Vargas (Estado Novo)', capital: 'Rio de Janeiro' },
+  { ids: ['BOL'], minStep: 78, maxStep: 78, leader: 'Col. Germán Busch (golpe del 13 Lug 1937 contro David Toro)', capital: 'La Paz' },
+  { ids: ['PRY', 'PAR'], minStep: 78, maxStep: 78, leader: 'Pres. Félix Paiva (dopo golpe contro Rafael Franco, 13 Ago 1937)', capital: 'Asunción' },
+  { ids: ['NIC'], minStep: 78, maxStep: 78, leader: 'Presidente Anastasio Somoza García (insediato 1° Gen 1937)', capital: 'Managua' },
+  { ids: ['USA'], minStep: 78, maxStep: 78, leader: 'Franklin Delano Roosevelt (2° mandato 20 Gen · Neutrality Act 1° Mag · Crisi USS Panay 12 Dic 1937)', capital: 'Washington' },
+];
+
 type DynamicLeader = string | ((s?: number) => string);
 
 interface InternalRule extends Omit<GovernanceRule, 'leader'> {
@@ -14072,6 +14098,34 @@ export function applyChronologicalStateOverrides(meta: OwnerConfig, step: number
         rule.l !== undefined
           ? typeof rule.l === 'function'
             ? () => (rule.l as (s: number, prev: OwnerConfig) => string)(77, next)
+            : () => rule.l as string
+          : next.l;
+      next = {
+        ...next,
+        ...(rule.c !== undefined ? { c: rule.c } : {}),
+        ...(rule.f !== undefined ? { f: rule.f } : {}),
+        ...(rule.shortName !== undefined ? { shortName: rule.shortName } : {}),
+        ...(resolvedLeader !== undefined ? { leader: resolvedLeader } : {}),
+        ...(rule.capital !== undefined ? { capital: rule.capital } : {}),
+        ...(rule.tier !== undefined ? { tier: rule.tier } : {}),
+        ...(rule.overlordCode !== undefined ? { overlordCode: rule.overlordCode } : {}),
+        ...(rule.isSubject !== undefined ? { isSubject: rule.isSubject } : {}),
+        l: resolvedLabel,
+      };
+    }
+    return next;
+  }
+
+  // Scenario intercalato DIC 1937 (Step 78): parte da DIC 1936 (77) + override Gen-Dic 1937
+  if (step === 78) {
+    let next = applyChronologicalStateOverrides(meta, 77);
+    for (const rule of DEC_1937_GOVERNANCE_RULES as readonly InternalRule[]) {
+      if (!rule.ids.includes(id)) continue;
+      const resolvedLeader = typeof rule.leader === 'function' ? rule.leader(78) : rule.leader;
+      const resolvedLabel =
+        rule.l !== undefined
+          ? typeof rule.l === 'function'
+            ? () => (rule.l as (s: number, prev: OwnerConfig) => string)(78, next)
             : () => rule.l as string
           : next.l;
       next = {

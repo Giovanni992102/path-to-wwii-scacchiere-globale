@@ -183,6 +183,16 @@ export function getCityIsCapital(city: HistoricalCity, step: number): boolean {
     if (nm.includes("yan'an") || nm.includes('yanan')) return false;
     return getCityIsCapital(city, 0);
   }
+  if (step === 78) {
+    const nm = String(city.name || '').toLowerCase();
+    if (nm.includes('barcelona') || nm.includes('barcellona')) return true;
+    if (nm.includes('valencia') || nm.includes('madrid')) return false;
+    if (nm.includes('burgos')) return true;
+    if (nm.includes('chongqing') || nm.includes('wuhan')) return true;
+    if (nm.includes('nanjing') || nm.includes('nanchino')) return false;
+    if (nm.includes("yan'an") || nm.includes('yanan')) return true;
+    return getCityIsCapital(city, 0);
+  }
   if (typeof city.isCapital === 'function') {
     return city.isCapital(step);
   }
@@ -196,6 +206,18 @@ export function getCityOwner(city: HistoricalCity, step: number): string {
     if (nm.includes('madrid') || nm.includes('valencia') || nm.includes('barcelona') || nm.includes('barcellona') || nm.includes('bilbao') || nm.includes('malaga') || nm.includes('málaga') || nm.includes('santander') || nm.includes('gij') || nm.includes('cartagena') || nm.includes('murcia') || nm.includes('almer') || nm.includes('alicante')) return 'SPR';
     if (nm.includes('addis') || nm.includes('gondar') || nm.includes('harar') || nm.includes('mogadisc') || nm.includes('asmara')) return 'ITA';
     if (nm.includes('rangoon') || nm.includes('yangon')) return 'RAJ';
+    return getCityOwner(city, 0);
+  }
+  if (step === 78) {
+    const nm = String(city.name || '').toLowerCase();
+    if (nm.includes('barcelona') || nm.includes('barcellona') || nm.includes('valencia') || nm.includes('madrid') || nm.includes('cartagena') || nm.includes('murcia') || nm.includes('almer') || nm.includes('alicante')) return 'SPR';
+    if (nm.includes('bilbao') || nm.includes('santander') || nm.includes('gij') || nm.includes('malaga') || nm.includes('málaga') || nm.includes('sevilla') || nm.includes('siviglia') || nm.includes('burgos') || nm.includes('zaragoza') || nm.includes('saragozza') || nm.includes('palma') || nm.includes('tetu') || nm.includes('melilla') || nm.includes('ceuta') || nm.includes('toledo') || nm.includes('badajoz') || nm.includes('san sebasti') || nm.includes('coru') || nm.includes('salamanca') || nm.includes('valladolid') || nm.includes('pamplona')) return 'SPA';
+    if (nm.includes('beijing') || nm.includes('beiping') || nm.includes('pechino') || nm.includes('tianjin')) return 'CHI_PROV';
+    if (nm.includes('shanghai') || nm.includes('nanjing') || nm.includes('nanchino') || nm.includes('hangzhou') || nm.includes('jinan') || nm.includes('taiyuan')) return 'JAP';
+    if (nm.includes('wuhan') || nm.includes('chongqing') || nm.includes('qingdao') || nm.includes('canton') || nm.includes('guangzhou')) return 'CHI';
+    if (nm.includes("yan'an") || nm.includes('yanan')) return 'CCP_CHI';
+    if (nm.includes('rangoon') || nm.includes('yangon') || nm.includes('aden')) return 'UK';
+    if (nm.includes('addis') || nm.includes('gondar') || nm.includes('harar') || nm.includes('mogadisc') || nm.includes('asmara')) return 'ITA';
     return getCityOwner(city, 0);
   }
   if (city.owners) {

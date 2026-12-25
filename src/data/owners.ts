@@ -839,6 +839,19 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     aliases: ['WANG_JINGWEI', 'CINA_COLLABORAZIONISTA', 'NANKING_GOVERNMENT'],
     isSubject: true,
   },
+  CHI_PROV: {
+    id: 'CHI_PROV',
+    c: '#c89b54',
+    f: 'Asse',
+    l: () => 'Governo Provvisorio della Repubblica di Cina (Pechino · 14 Dic 1937)',
+    shortName: 'Gov. Provvisorio Cina',
+    leader: 'Wang Kemin (Pres. Commissione Esecutiva)',
+    capital: 'Pechino (Beiping)',
+    tier: 'puppet',
+    overlordCode: 'JAP',
+    aliases: ['PROVISIONAL_GOV_CHINA', 'GOVERNO_PROVVISORIO_PECHINO', 'WANG_KEMIN'],
+    isSubject: true,
+  },
 
   // ==========================================
   // NAZIONI EUROPEE ORIENTALI, BALCANICHE E BALTICHE

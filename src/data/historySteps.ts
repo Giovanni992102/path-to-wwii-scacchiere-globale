@@ -1193,15 +1193,36 @@ export const STEPS: StepInfo[] = [
         "Paraguay Revolución Febrerista del Col. Rafael Franco (17 Feb); Bolivia golpe militare del Col. David Toro (17 Mag); Nicaragua Anastasio Somoza forza le dimissioni di Sacasa (Giu) e vince le elezioni di Dicembre (insediamento 1° gen 1937); Stati Uniti Franklin D. Roosevelt rieletto il 3 novembre (2° mandato dal 20 gen 1937).",
     },
   },
+  {
+    d: 'DIC 1937',
+    t: "GUERRA SINO-GIAPPONESE, CADUTA FRENTE NORTE, BIRMANIA/ADEN, ÉIRE, ANTI-COMINTERN ITA & ESTADO NOVO",
+    headline:
+      "Scenario al 31 Dicembre 1937 (1 Gen – 31 Dic 1937) · Seconda Guerra Sino-Giapponese (Ponte Marco Polo 7 Lug · Pechino/Tianjin/Hebei CHI_PROV 5 Colori 14 Dic · Mengjiang 22 Nov · Shanghai Nov · Taiyuan 8 Nov · Nanchino 13 Dic · Hangzhou 24 Dic · Jinan 27 Dic con Qingdao Ancora CHI · PCC Yan'an & KMT Wuhan/Chongqing) · Spagna (Málaga 8 Feb, Bilbao 19 Giu senza Ikurriña, Santander 26 Ago, Gijón 21 Ott → SPA_1936 senza Aquila · Teruel in Corso · Capitale SPR Barcellona 31 Ott) · Birmania & Aden Separate dal Raj (1° Apr) · Éire (29 Dic) · Alessandretta Autonoma in F_SYR (29 Nov) · Egitto SdN (26 Mag) & Italia Anti-Comintern (6 Nov) / Fuori SdN (11 Dic) · Piano Peel, AOI Amedeo d'Aosta (Addis Abeba non Scioa) & Estado Novo Brasile",
+    desc:
+      "Nel corso del 1937 la crisi internazionale precipita su due grandi teatri bellici. In Asia orientale il 7 luglio l'Incidente del Ponte Marco Polo apre la Seconda Guerra Sino-Giapponese: entro fine dicembre cadono Beiping/Tianjin e lo Hebei (dove il 14 dicembre Wang Kemin insedia il Governo Provvisorio collaborazionista con bandiera a cinque colori), la Mongolia Interna (Comitato Unito del Mengjiang, 22 novembre), Taiyuan nello Shanxi (8 novembre), Shanghai (novembre), Nanchino (13 dicembre, con il massacro ancora in corso al 31 dicembre), Hangzhou (24 dicembre) e Jinan nello Shandong (27 dicembre; Qingdao resta ancora cinese fino al 10 gennaio 1938). Il Kuomintang trasferisce la sede operativa a Wuhan e designa Chongqing capitale provvisoria (20 novembre), mentre il PCC sposta il quartier generale da Bao'an a Yan'an (gennaio) e stringe con il KMT il Secondo Fronte Unito (settembre) dopo il patto sino-sovietico d'agosto. In Spagna il Bando Nacional conquista Málaga (8 febbraio) e liquida l'intero Frente Norte (Guernica 26 aprile, Bilbao 19 giugno con fine sul terreno di Euzkadi, Santander 26 agosto, Gijón 21 ottobre), mantenendo ancora la bandiera bicolore SPA_1936 senza Aquila di San Giovanni; la Repubblica sposta la capitale a Barcellona (31 ottobre, PM Juan Negrín) e lancia a dicembre l'offensiva di Teruel (battaglia urbana ancora in corso con sacche nazionaliste assediate al 31 dicembre). Il 1° aprile Birmania Britannica e Aden sono separate definitivamente dall'India Britannica come Colonie della Corona. In Europa l'Italia aderisce al Patto Anti-Comintern (6 novembre) e lascia la Società delle Nazioni (11 dicembre), mentre l'Egitto entra nella SdN (26 maggio) e Re Faruq I assume pieni poteri (29 luglio). Nasce Éire con la nuova Costituzione irlandese (29 dicembre, presidenza vacante), entra in vigore lo Statuto autonomo di Alessandretta nella Siria mandataria (29 novembre), il Brasile instaura l'Estado Novo di Getúlio Vargas (10 novembre), in URSS il Grande Terrore raggiunge il culmine mentre cinque RSS ricevono le costituzioni del 1937.",
+    theaterEvents: {
+      europe:
+        "Spagna: caduta di Málaga (8 Feb), Jarama/Guadalajara (Feb–Mar), bombardamento di Guernica (26 Apr), Hechos de Mayo a Barcellona (3–8 Mag) e PM Juan Negrín (17 Mag), Decreto di Unificazione FET y de las JONS di Franco (19 Apr, SPA_1936 ancora senza Aquila), caduta dell'intero Frente Norte (Bilbao 19 Giu fine Euzkadi/Ikurriña, Santander 26 Ago, Gijón 21 Ott sblocco Oviedo), capitale repubblicana trasferita da Valencia a Barcellona (31 Ott), offensiva repubblicana e battaglia urbana di Teruel ancora in corso (15–31 Dic). Regno Unito: incoronazione Re Giorgio VI (12 Mag) e PM Neville Chamberlain (28 Mag). Francia: PM Camille Chautemps (22 Giu). Irlanda: Costituzione Éire / Bunreacht na hÉireann (29 Dic · Presidenza vacante pre-Giu 1938). Italia: adesione al Patto Anti-Comintern (6 Nov) e uscita dalla Società delle Nazioni (11 Dic). Romania: PM Octavian Goga (28 Dic). URSS: apice Grande Terrore (Tuchačevskij 11–12 Giu, Ordine NKVD 00447 30 Lug) e Costituzioni 1937 nelle RSS Armena, Azera, Georgiana, Kazaka e Kirghisa. Austria ancora indipendente (pre-Anschluss Mar 1938).",
+      asia:
+        "Seconda Guerra Sino-Giapponese (7 Lug – 31 Dic): Incidente del Ponte Marco Polo (7 Lug); caduta di Beiping (29 Lug), Tianjin (30 Lug) e Hebei → Governo Provvisorio della Repubblica di Cina di Wang Kemin (14 Dic, CHI_PROV_1937 cinque colori); Mongolia Interna → Comitato Unito del Mengjiang (22 Nov, MEJ_1936 transitoria); caduta di Taiyuan nello Shanxi (8 Nov), Shanghai (9–12 Nov, Concessioni neutrali), Nanchino (13 Dic, massacro in corso · NO Gov. Riformato mar 1938), Hangzhou (24 Dic) e Jinan (27 Dic · Qingdao ancora CHI fino 10 gen 1938). Affondamento USS Panay (12 Dic). Patto di non aggressione Sino-Sovietico (21 Ago) e Secondo Fronte Unito KMT–PCC (22–23 Set); QG PCC a Yan'an (Gen), sede operativa KMT a Wuhan e capitale provvisoria Chongqing (20 Nov). Birmania Britannica (Rangoon) e Colonia di Aden separate dall'India Britannica (1° Apr · BUR_1939 e ADEN_1937). Palestina: Piano Peel (7 Lug) e recrudescenza Rivolta Araba. Sangiaccato di Alessandretta: Statuto autonomo SdN (29 Nov, ancora F_SYR). Patto di Saadabad (8 Lug). Assassinio Bakr Sidqi in Iraq (11 Ago → al-Midfai).",
+      africa:
+        "Egitto: Convenzione di Montreux sulle Capitolazioni (8 Mag), ammissione alla Società delle Nazioni (26 Mag) e pieni poteri a Re Faruq I (29 Lug); Zona Militare del Canale di Suez resta britannica. Africa Orientale Italiana: attentato a Graziani e strage di Yekatit 12 (19 Feb), cattura e fucilazione di Ras Desta Damtew (24 Feb), nomina del Viceré Amedeo di Savoia-Aosta (Nov). Restano 6 Governatorati con Governatorato di Addis Abeba (anti-anacronismo: non Scioa fino nov 1938) e persistente resistenza Arbegnoch sugli altopiani centrali.",
+      americas:
+        "Stati Uniti: secondo mandato FDR (20 Gen), Neutrality Act (1° Mag) e crisi diplomatica per l'affondamento della USS Panay (12 Dic). Brasile: autogolpe Estado Novo di Getúlio Vargas (10 Nov). Bolivia: colpo di Stato del Col. Germán Busch (13 Lug). Paraguay: caduta di Rafael Franco (13 Ago → Félix Paiva). Nicaragua: insediamento di Anastasio Somoza (1° Gen). Confine Haiti–Repubblica Dominicana: Massacro del Prezzemolo (Ott, nessun cambio di confine).",
+    },
+  },
 ];
 
-/** Indice stabile dello scenario intercalato 31 Dicembre 1936 (posizionato cronologicamente tra 0 e 1). */
+/** Indice stabile dello scenario intercalato 31 Dicembre 1936 (posizionato cronologicamente tra 0 e 78). */
 export const STEP_DIC_1936 = 77;
+/** Indice stabile dello scenario intercalato 31 Dicembre 1937 (posizionato cronologicamente tra 77 e 1). */
+export const STEP_DIC_1937 = 78;
 
-/** Sequenza cronologica canonica dell'intera timeline: GEN 1936 (0) -> DIC 1936 (77) -> MAR 1938 (1) -> ... -> DIC 1999 (76). */
+/** Sequenza cronologica canonica dell'intera timeline: GEN 1936 (0) -> DIC 1936 (77) -> DIC 1937 (78) -> MAR 1938 (1) -> ... -> DIC 1999 (76). */
 export const TIMELINE_ORDER: readonly number[] = [
   0,
   STEP_DIC_1936,
+  STEP_DIC_1937,
   ...Array.from({ length: 76 }, (_, idx) => idx + 1),
 ];
 

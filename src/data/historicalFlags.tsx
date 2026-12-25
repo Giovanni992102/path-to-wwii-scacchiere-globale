@@ -484,9 +484,11 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   JAP_1999: { dataUrl: JAP_1999_DATA_URL, width: 900, height: 600 },
   EUS_1936: { dataUrl: EUS_1936_DATA_URL, width: 1000, height: 560 },
   ZSFSR_1936: { dataUrl: ZSFSR_1936_DATA_URL, width: 1200, height: 600 },
+  CHI_PROV_1937: { dataUrl: CHI_PROV_1937_DATA_URL, width: 960, height: 600 },
 };
 
 import { EUS_1936_DATA_URL, ZSFSR_1936_DATA_URL } from './flags/flags1936Dec';
+import { CHI_PROV_1937_DATA_URL } from './flags/flags1937Dec';
 import { FLAGS_1936 } from './flags/flags1936';
 
 import { canonicalizeOwnerCode } from './owners';
@@ -991,9 +993,9 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   MEJ: (step?: number) =>
 
-    typeof step === 'number' && step === 0
+    typeof step === 'number' && (step === 0 || step === 77 || step === 78)
 
-      ? officialSvgFlag('MEJ_1936', 'Governo Militare Mongolo (Mengjiang, 12 Mag 1936 – 22 Nov 1937)')
+      ? officialSvgFlag('MEJ_1936', 'Governo Militare Mongolo / Comitato Unito del Mengjiang (12 Mag 1936 – 31 Ago 1939)')
 
       : svgWrap(
 
@@ -1003,7 +1005,19 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
         ),
 
-  MEJ_1936: () => officialSvgFlag('MEJ_1936', 'Governo Militare Mongolo (Mengjiang, 12 Mag 1936 – 22 Nov 1937)'),
+  MEJ_1936: () => officialSvgFlag('MEJ_1936', 'Governo Militare Mongolo / Comitato Unito del Mengjiang (12 Mag 1936 – 31 Ago 1939)'),
+
+  CHI_PROV: () =>
+    officialSvgFlag(
+      'CHI_PROV_1937',
+      'Governo Provvisorio della Repubblica di Cina (Pechino, 14 Dic 1937 – 30 Mar 1940 · Bandiera a Cinque Colori)'
+    ),
+
+  CHI_PROV_1937: () =>
+    officialSvgFlag(
+      'CHI_PROV_1937',
+      'Governo Provvisorio della Repubblica di Cina (Pechino, 14 Dic 1937 – 30 Mar 1940 · Bandiera a Cinque Colori)'
+    ),
 
 
 
@@ -1067,9 +1081,9 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
     const s = typeof step === 'number' ? step : 0;
 
-    if (s === 77) {
+    if (s === 77 || s === 78) {
 
-      return officialSvgFlag('SPA_1936', 'Spagna Nazionalista — Bando Nacional (Decreto 29 Ago 1936 – 1° Feb 1938 · Senza Aquila di San Giovanni)');
+      return officialSvgFlag('SPA_1936', 'Spagna Nazionalista — Bando Nacional (29 Ago 1936 – 1° Feb 1938)');
 
     }
 
@@ -4796,13 +4810,33 @@ export function getCountryFlagSvg(ownerKey: string, step: number = 0): string {
 
   const canon = canonicalizeOwnerCode(cleanKey);
 
-  // Scenario DIC 1936 (Step 77 intercalato): nessuna insegna 1937-1999 può mai trapelare
+  // Scenario DIC 1936 (Step 77) / DIC 1937 (Step 78) intercalati: nessuna insegna 1938-1999 può mai trapelare
   const effectiveStep =
     step === 77 &&
     !['SPA', 'SPA_1936', 'EUS', 'EUS_1936', 'IKURRINA', 'ZSFSR_1936'].includes(cleanKey) &&
     canon !== 'SPA'
       ? 0
-      : step;
+      : step === 78 &&
+          ![
+            'SPA',
+            'SPA_1936',
+            'CHI_PROV',
+            'CHI_PROV_1937',
+            'MEJ',
+            'MEJ_1936',
+            'ADEN_1937',
+            'BUR_1939',
+            'ARM_SSR_1937',
+            'AZE_SSR_1937',
+            'GEO_SSR_1937',
+            'KAZ_SSR_1937',
+            'KGZ_SSR_1937',
+          ].includes(cleanKey) &&
+          canon !== 'SPA' &&
+          canon !== 'CHI_PROV' &&
+          canon !== 'MEJ'
+        ? 0
+        : step;
 
   const fn =
 
@@ -4841,6 +4875,71 @@ export function getSecondaryCoFlag(
         code: 'EUS_1936',
         title: 'Governo Autonomo di Euzkadi (Paesi Baschi) — Ikurriña ufficiale (19 Ottobre 1936)',
         openTarget: 'EUS_1936',
+      };
+    }
+    if (code === 'EGY' && (fidUpper === 'EGPTS' || fidUpper === 'EGIS' || fidUpper === 'EGSUZ')) {
+      return {
+        code: 'UK',
+        title: 'Zona Militare Britannica del Canale di Suez — Trattato Anglo-Egiziano (26 Agosto 1936)',
+        openTarget: 'UK',
+      };
+    }
+    return getSecondaryCoFlag(ownerCode, 0, context);
+  }
+
+  // Scenario DIC 1937 (Step 78 intercalato tra DIC 1936 e MAR 1938):
+  // - ES213 (Vizcaya/Bilbao) ora è SPA -> NESSUN co-flag EUS_1936 (Bilbao caduta il 19 Giu 1937)
+  // - Birmania (MM_*) e Aden (YEAD / HB_ADEN) separate dal Raj (1° Apr 1937) -> BUR_1939 / ADEN_1937
+  // - 5 RSS URSS (Costituzioni 1937) -> ARM/AZE/GEO/KAZ/KGZ_SSR_1937
+  // - Zona Canale di Suez (EGY) -> UK
+  if (step === 78) {
+    if (code === 'UK' && (fidUpper === 'YEAD' || fidUpper === 'HB_ADEN')) {
+      return {
+        code: 'ADEN_1937',
+        title: "Colonia della Corona di Aden — Colonial Blue Ensign (Separata dall'India Britannica, 1° Aprile 1937)",
+        openTarget: 'ADEN_1937',
+      };
+    }
+    if (code === 'UK' && fidUpper.startsWith('MM_')) {
+      return {
+        code: 'BUR_1939',
+        title: "Birmania Britannica — British Burma Blue Ensign con Pavone (Separata dall'India Britannica, 1° Aprile 1937 · Rangoon)",
+        openTarget: 'BUR_1939',
+      };
+    }
+    if (code === 'SOV' && fidUpper.startsWith('SOV_ADM1_ARM_')) {
+      return {
+        code: 'ARM_SSR_1937',
+        title: 'RSS Armena — Costituzione Sovietica 1937 (URSS)',
+        openTarget: 'ARM_SSR_1937',
+      };
+    }
+    if (code === 'SOV' && fidUpper.startsWith('SOV_ADM1_AZE_')) {
+      return {
+        code: 'AZE_SSR_1937',
+        title: 'RSS Azera — Costituzione Sovietica 1937 (URSS)',
+        openTarget: 'AZE_SSR_1937',
+      };
+    }
+    if (code === 'SOV' && fidUpper.startsWith('SOV_ADM1_GEO_')) {
+      return {
+        code: 'GEO_SSR_1937',
+        title: 'RSS Georgiana — Costituzione Sovietica 1937 (URSS)',
+        openTarget: 'GEO_SSR_1937',
+      };
+    }
+    if (code === 'SOV' && fidUpper.startsWith('SOV_ADM1_KAZ_')) {
+      return {
+        code: 'KAZ_SSR_1937',
+        title: 'RSS Kazaka — Costituzione Sovietica 26 Marzo 1937 (URSS)',
+        openTarget: 'KAZ_SSR_1937',
+      };
+    }
+    if (code === 'SOV' && fidUpper.startsWith('SOV_ADM1_KGZ_')) {
+      return {
+        code: 'KGZ_SSR_1937',
+        title: 'RSS Kirghisa — Costituzione Sovietica 1937 (URSS)',
+        openTarget: 'KGZ_SSR_1937',
       };
     }
     if (code === 'EGY' && (fidUpper === 'EGPTS' || fidUpper === 'EGIS' || fidUpper === 'EGSUZ')) {

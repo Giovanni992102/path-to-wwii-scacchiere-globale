@@ -728,11 +728,13 @@ export const InternationalOrgsModal: React.FC<InternationalOrgsModalProps> = ({
                   <div className="space-y-1">
                     {activeSelection.phases.map((ph, i) => {
                       const curPos = getTimelinePosition(currentStep);
-                      const fromPos = getTimelinePosition(ph.fromStep === 0.5 ? 77 : ph.fromStep);
-                      const toPos = getTimelinePosition(ph.toStep === 0.5 ? 77 : ph.toStep);
+                      const fromStepNorm = ph.fromStep === 0.5 ? 77 : ph.fromStep === 0.75 ? 78 : ph.fromStep;
+                      const toStepNorm = ph.toStep === 0.5 ? 77 : ph.toStep === 0.75 ? 78 : ph.toStep;
+                      const fromPos = getTimelinePosition(fromStepNorm);
+                      const toPos = getTimelinePosition(toStepNorm);
                       const isIn = curPos >= fromPos && curPos <= toPos;
-                      const fromLabel = ph.fromStep === 0.5 ? 'DIC 1936' : STEPS[ph.fromStep]?.d;
-                      const toLabel = ph.toStep === 0.5 ? 'DIC 1936' : STEPS[ph.toStep]?.d;
+                      const fromLabel = ph.fromStep === 0.5 ? 'DIC 1936' : ph.fromStep === 0.75 ? 'DIC 1937' : STEPS[ph.fromStep]?.d;
+                      const toLabel = ph.toStep === 0.5 ? 'DIC 1936' : ph.toStep === 0.75 ? 'DIC 1937' : STEPS[ph.toStep]?.d;
                       return (
                         <div
                           key={i}

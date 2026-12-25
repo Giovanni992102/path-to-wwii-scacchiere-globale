@@ -142,6 +142,15 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
           'Dopo l’annessione de facto dell’Etiopia (maggio 1936), il 15 luglio la SdN revoca le sanzioni contro l’Italia ma la maggioranza degli Stati non riconosce l’Impero Italiano. L’Italia resta membro fino all’11 dic 1937.',
       },
       {
+        fromStep: 0.75,
+        toStep: 0.75,
+        status: 'crisis',
+        statusLabel: 'Uscita Italia (11 Dic 1937)',
+        phaseTitle: 'Ingresso Egitto (26 Mag) & Uscita dell’Italia (11 Dic 1937)',
+        summary:
+          'Il 26 maggio 1937 l’Egitto è ammesso alla Società delle Nazioni dopo la Convenzione di Montreux. L’11 dicembre 1937 l’Italia notifica l’uscita da Ginevra (dopo aver aderito al Patto Anti-Comintern il 6 nov); l’Austria resta ancora membro fino all’Anschluss del marzo 1938.',
+      },
+      {
         fromStep: 1,
         toStep: 1,
         status: 'crisis',
@@ -189,7 +198,8 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     milestones: [
       { step: 0, dateLabel: 'Lug 1936', title: 'Fine delle Sanzioni all’Italia', detail: 'La SdN revoca le sanzioni economiche dopo la conquista italiana di Addis Abeba.' },
-      { step: 1, dateLabel: '11 Dic 1937', title: 'L’Italia lascia Ginevra', detail: 'Dopo Germania e Giappone (1933), anche il Regno d’Italia notifica il ritiro.' },
+      { step: 78, dateLabel: '26 Mag 1937', title: 'Ammissione del Regno d’Egitto', detail: 'Dopo il Trattato Anglo-Egiziano (1936) e l’abolizione delle Capitolazioni (Montreux, 8 mag), l’Egitto entra nella SdN.' },
+      { step: 78, dateLabel: '11 Dic 1937', title: 'L’Italia lascia Ginevra', detail: 'Dopo Germania e Giappone (1933), anche il Regno d’Italia notifica il ritiro dalla Società delle Nazioni.' },
       { step: 5, dateLabel: '14 Dic 1939', title: 'Espulsione dell’URSS', detail: 'Per l’aggressione alla Finlandia, l’Unione Sovietica viene espulsa ai sensi dell’Art. 16.' },
       { step: 18, dateLabel: '20 Apr 1946', title: 'Scioglimento Ufficiale', detail: 'La 21ª Assemblea chiude la Società delle Nazioni trasferendo beni e mandati all’ONU.' },
     ],
@@ -197,7 +207,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'UK', role: 'Consiglio Permanente', joinStep: 0, leaveStep: 19, exitReason: 'Scioglimento SdN (1946)' },
       { code: 'FRA', role: 'Consiglio Permanente', joinStep: 0, leaveStep: 19, exitReason: 'Scioglimento SdN (1946)' },
       { code: 'SOV', role: 'Consiglio Permanente', joinStep: 0, leaveStep: 6, exitType: 'Espulso', exitReason: 'Espulsa il 14 dicembre 1939 per l’invasione della Finlandia' },
-      { code: 'ITA', role: 'Consiglio Permanente', joinStep: 0, leaveStep: 1, exitType: 'Uscito', exitReason: 'Ritiro notificato l’11 dicembre 1937' },
+      { code: 'ITA', role: 'Consiglio Permanente', joinStep: 0, leaveStep: 0.75, exitType: 'Uscito', exitReason: 'Ritiro notificato l’11 dicembre 1937' },
       { code: 'CHI', role: 'Membro', joinStep: 0, leaveStep: 19 },
       { code: 'POL', role: 'Membro', joinStep: 0, leaveStep: 19 },
       { code: 'RAJ', label: 'India Britannica', role: 'Membro', joinStep: 0, leaveStep: 19 },
@@ -234,7 +244,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'COL', role: 'Membro', joinStep: 0, leaveStep: 19 },
       { code: 'PRU', role: 'Membro', joinStep: 0, leaveStep: 5, exitType: 'Uscito', exitReason: 'Ritiro del Perù (1939)' },
       { code: 'VEN', role: 'Membro', joinStep: 0, leaveStep: 3, exitType: 'Uscito', exitReason: 'Ritiro del Venezuela (1938/40)' },
-      { code: 'EGY', role: 'Membro', joinStep: 1, leaveStep: 19 },
+      { code: 'EGY', role: 'Membro', joinStep: 0.75, leaveStep: 19 },
       { code: 'IRQ', role: 'Membro', joinStep: 0, leaveStep: 19 },
       { code: 'IRN', role: 'Membro', joinStep: 0, leaveStep: 19 },
       { code: 'AFG', role: 'Membro', joinStep: 0, leaveStep: 19 },
@@ -3295,6 +3305,24 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 0,
+        toStep: 0.5,
+        status: 'forming',
+        statusLabel: 'Asse & Anticomintern',
+        phaseTitle: 'Asse Roma-Berlino (Nov 1936) & Patto Anticomintern GER+JAP',
+        summary:
+          'Germania e Giappone firmano il Patto Anticomintern nel novembre 1936 (senza l’Italia, che vi aderirà solo il 6 novembre 1937).',
+      },
+      {
+        fromStep: 0.75,
+        toStep: 0.75,
+        status: 'forming',
+        statusLabel: 'Anti-Comintern Tripartito',
+        phaseTitle: 'Patto Anti-Comintern Tripartito (GER + JAP + ITA · 6 Nov 1937)',
+        summary:
+          'Il 6 novembre 1937 l’Italia aderisce formalmente al Patto Anti-Comintern con Germania e Giappone, formando il nucleo triangolare Roma–Berlino–Tokyo (pre-Patto d’Acciaio mag 1939 e Patto Tripartito set 1940).',
+      },
+      {
+        fromStep: 1,
         toStep: 3,
         status: 'forming',
         statusLabel: 'Asse & Anticomintern',
@@ -3341,13 +3369,14 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     milestones: [
       { step: 77, dateLabel: '25 Nov 1936', title: 'Patto Anti-Comintern (GER + JAP)', detail: 'Germania e Giappone firmano a Berlino il Patto Anti-Comintern (dopo l’annuncio dell’Asse Roma–Berlino del 1° nov; Italia aderirà solo il 6 nov 1937).' },
+      { step: 78, dateLabel: '6 Nov 1937', title: 'Adesione Italiana al Patto Anti-Comintern', detail: 'Il Regno d’Italia aderisce formalmente al Patto Anti-Comintern con Germania e Giappone a Roma.' },
       { step: 4, dateLabel: '22 Mag 1939', title: 'Firma del Patto d’Acciaio', detail: 'Alleanza militare totale tra Terzo Reich e Regno d’Italia.' },
       { step: 7, dateLabel: '27 Set 1940', title: 'Patto Tripartito a Berlino', detail: 'Germania, Italia e Giappone formalizzano l’alleanza tripolare, seguiti dagli Stati balcanici.' },
       { step: 13, dateLabel: '8 Set 1943', title: 'Defezione del Regno d’Italia', detail: 'L’Armistizio di Cassibile spezza il nucleo europeo dell’Asse (nasce la RSI al Nord).' },
     ],
     members: [
       { code: 'GER', role: 'Fondatore', joinStep: 0, leaveStep: 18 },
-      { code: 'ITA', role: 'Fondatore', joinStep: 1, leaveStep: 13, exitType: 'Uscito', exitReason: 'Armistizio di Cassibile (8 settembre 1943)' },
+      { code: 'ITA', role: 'Fondatore', joinStep: 0.75, leaveStep: 13, exitType: 'Uscito', exitReason: 'Armistizio di Cassibile (8 settembre 1943)' },
       { code: 'JAP', role: 'Fondatore', joinStep: 0, leaveStep: 18 },
       { code: 'MAN', role: 'Membro', joinStep: 3, leaveStep: 18 },
       { code: 'HUN', role: 'Membro', joinStep: 3, leaveStep: 17, exitType: 'Uscito', exitReason: 'Occupazione sovietica / Governo provvisorio (1944–45)' },
@@ -4612,7 +4641,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
 
 export function getOrgStateAtStep(org: InternationalOrganization, step: number): ResolvedOrgState {
   // Scenario intercalato DIC 1936 (step 77) mappato sulla coordinata cronologica 0.5 (tra 0 e 1)
-  const evalStep = step === 77 ? 0.5 : step;
+  const evalStep = step === 77 ? 0.5 : step === 78 ? 0.75 : step;
   let activePhase = org.phases[0];
   for (const ph of org.phases) {
     if (evalStep >= ph.fromStep && evalStep <= ph.toStep) {
