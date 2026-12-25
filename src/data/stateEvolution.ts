@@ -14029,6 +14029,29 @@ const GOVERNANCE_RULES: readonly GovernanceRule[] = [
   },
 ];
 
+const DEC_1936_GOVERNANCE_RULES: readonly GovernanceRule[] = [
+  { ids: ['UK'], minStep: 77, maxStep: 77, leader: 'Re Giorgio VI (dall’11 dic 1936, abdicazione Edoardo VIII) · P.M. Stanley Baldwin', capital: 'Londra' },
+  { ids: ['FRA'], minStep: 77, maxStep: 77, leader: 'Presidente Albert Lebrun · Pres. del Consiglio Léon Blum (Front Populaire, 4 Giu 1936)', capital: 'Parigi' },
+  { ids: ['GER'], minStep: 77, maxStep: 77, f: 'Asse', leader: 'Führer Adolf Hitler (Renania rimilitarizzata 7 Mar · Asse Roma–Berlino 1° Nov · Patto Anti-Comintern 25 Nov)', capital: 'Berlino' },
+  { ids: ['ITA'], minStep: 77, maxStep: 77, f: 'Asse', l: "Regno d'Italia — Impero (AOI · 9 Mag 1936)", leader: "Re Vittorio Emanuele III (Imperatore d'Etiopia) · Benito Mussolini (Asse Roma–Berlino 1° Nov · pre-Anti-Comintern Nov 1937)", capital: 'Roma' },
+  { ids: ['AUS'], minStep: 77, maxStep: 77, l: "Stato Federale d'Austria (Accordo di Luglio · Indipendente)", leader: 'Cancelliere Kurt Schuschnigg (Accordo di Luglio, 11 Lug 1936)', capital: 'Vienna' },
+  { ids: ['GRE'], minStep: 77, maxStep: 77, leader: 'Re Giorgio II · Gen. Ioannis Metaxas (Regime del 4 Agosto 1936)', capital: 'Atene' },
+  { ids: ['SPA'], minStep: 77, maxStep: 77, f: 'Asse', l: 'Bando Nacional — Junta de Defensa Nacional / Estado Español (SPA_1936)', leader: 'Generalísimo Francisco Franco (Jefe del Estado dal 1° Ott 1936)', capital: 'Burgos' },
+  { ids: ['SPR'], minStep: 77, maxStep: 77, f: 'Comintern', l: 'Seconda Repubblica Spagnola (Governo a Valencia dal 6 Nov 1936)', leader: 'Pres. Manuel Azaña · Pres. del Consiglio Francisco Largo Caballero', capital: 'Valencia' },
+  { ids: ['SOV'], minStep: 77, maxStep: 77, f: 'Comintern', l: 'Unione delle Repubbliche Socialiste Sovietiche (Costituzione 5 Dic 1936 · 11 RSS)', leader: 'Iosif Stalin · NKVD Nikolaj Ežov (Grandi Purghe)', capital: 'Mosca' },
+  { ids: ['EGY'], minStep: 77, maxStep: 77, l: "Regno d'Egitto (Trattato Anglo-Egiziano 26 Ago 1936 · Zona Canale UK)", leader: 'Re Faruq I (Consiglio di Reggenza dal 28 Apr) · P.M. Mustafa al-Nahhas', capital: 'Il Cairo' },
+  { ids: ['TUR'], minStep: 77, maxStep: 77, l: 'Repubblica di Turchia (Convenzione di Montreux, 20 Lug 1936)', leader: 'Presidente Mustafa Kemal Atatürk', capital: 'Ankara' },
+  { ids: ['IRQ'], minStep: 77, maxStep: 77, leader: 'Re Ghazi I · P.M. Hikmat Sulayman / Gen. Bakr Sidqi (Golpe 29 Ott 1936)', capital: 'Baghdad' },
+  { ids: ['JAP'], minStep: 77, maxStep: 77, f: 'Asse', leader: 'Imperatore Hirohito · P.M. Kōki Hirota (post-Incidente 26 Feb · Patto Anti-Comintern 25 Nov)', capital: 'Tokyo' },
+  { ids: ['CHI'], minStep: 77, maxStep: 77, leader: "Generalissimo Chiang Kai-shek (Incidente di Xi'an 12–25 Dic 1936 · pre-2° Fronte Unito 1937)", capital: 'Nanchino' },
+  { ids: ['CCP_CHI'], minStep: 77, maxStep: 77, f: 'Comintern', l: "Base Comunista Cinese (Shaanxi Nord · Capitale ancora Bao'an)", leader: "Mao Zedong (trasferimento a Yan'an solo nel Gen 1937)", capital: "Bao'an" },
+  { ids: ['PRY', 'PAR'], minStep: 77, maxStep: 77, leader: 'Col. Rafael Franco (Revolución Febrerista, 17 Feb 1936)', capital: 'Asunción' },
+  { ids: ['BOL'], minStep: 77, maxStep: 77, leader: 'Col. David Toro (Golpe del 17 Mag 1936 — Socialismo Militare)', capital: 'La Paz' },
+  { ids: ['NIC'], minStep: 77, maxStep: 77, leader: 'Pres. Carlos Brenes Jarquín / Pres. eletto Anastasio Somoza García (insediamento 1° Gen 1937)', capital: 'Managua' },
+  { ids: ['USA'], minStep: 77, maxStep: 77, leader: 'Franklin Delano Roosevelt (rieletto 3 Nov 1936 · 2° mandato 20 Gen 1937)', capital: 'Washington' },
+  { ids: ['IRE'], minStep: 77, maxStep: 77, l: "Stato Libero d'Irlanda (Saorstát Éireann · Pre-Bunreacht 29 Dic 1937)", leader: 'Presidente del Consiglio Esecutivo Éamon de Valera', capital: 'Dublino' },
+];
+
 type DynamicLeader = string | ((s?: number) => string);
 
 interface InternalRule extends Omit<GovernanceRule, 'leader'> {
@@ -14038,6 +14061,34 @@ interface InternalRule extends Omit<GovernanceRule, 'leader'> {
 export function applyChronologicalStateOverrides(meta: OwnerConfig, step: number): OwnerConfig {
   const id = (meta.id || '').toUpperCase();
   if (!id) return meta;
+
+  // Scenario intercalato DIC 1936 (Step 77): parte sempre dallo stato puro GEN 1936 (0) + override Feb-Dic 1936
+  if (step === 77) {
+    let next = applyChronologicalStateOverrides(meta, 0);
+    for (const rule of DEC_1936_GOVERNANCE_RULES as readonly InternalRule[]) {
+      if (!rule.ids.includes(id)) continue;
+      const resolvedLeader = typeof rule.leader === 'function' ? rule.leader(77) : rule.leader;
+      const resolvedLabel =
+        rule.l !== undefined
+          ? typeof rule.l === 'function'
+            ? () => (rule.l as (s: number, prev: OwnerConfig) => string)(77, next)
+            : () => rule.l as string
+          : next.l;
+      next = {
+        ...next,
+        ...(rule.c !== undefined ? { c: rule.c } : {}),
+        ...(rule.f !== undefined ? { f: rule.f } : {}),
+        ...(rule.shortName !== undefined ? { shortName: rule.shortName } : {}),
+        ...(resolvedLeader !== undefined ? { leader: resolvedLeader } : {}),
+        ...(rule.capital !== undefined ? { capital: rule.capital } : {}),
+        ...(rule.tier !== undefined ? { tier: rule.tier } : {}),
+        ...(rule.overlordCode !== undefined ? { overlordCode: rule.overlordCode } : {}),
+        ...(rule.isSubject !== undefined ? { isSubject: rule.isSubject } : {}),
+        l: resolvedLabel,
+      };
+    }
+    return next;
+  }
 
   let next = meta;
   for (const rule of GOVERNANCE_RULES as readonly InternalRule[]) {

@@ -9,7 +9,16 @@ import {
   ChevronRight,
   Swords,
 } from 'lucide-react';
-import { STEPS } from '../data/historySteps';
+import {
+  STEPS,
+  TIMELINE_ORDER,
+  FIRST_CHRONOLOGICAL_STEP,
+  LAST_CHRONOLOGICAL_STEP,
+  getTimelinePosition,
+  getStepAtTimelinePosition,
+  getPrevChronologicalStep,
+  getNextChronologicalStep,
+} from '../data/historySteps';
 import { HISTORICAL_BATTLES } from '../data/historicalBattles';
 import { tacticalAudio } from '../data/audioSynthesizer';
 import { renderRichHistoricalText, stripHistoricalMarkdown } from '../utils/formatHistoricalText';
@@ -87,7 +96,8 @@ export const TimelineController: React.FC<TimelineControllerProps> = ({
     const eras: EraGroup[] = [];
     const eraIndexMap = new Map<string, number>();
 
-    const metas: ParsedStepMeta[] = STEPS.map((st, idx) => {
+    const metas: ParsedStepMeta[] = TIMELINE_ORDER.map((stepId, pos) => {
+      const st = STEPS[stepId];
       const parts = st.d.trim().split(/\s+/);
       const month = parts[0] || st.d;
       const year = parts[1] || '';
@@ -102,12 +112,12 @@ export const TimelineController: React.FC<TimelineControllerProps> = ({
           id: era.id,
           label: era.label,
           shortLabel: era.shortLabel,
-          startStep: idx,
-          endStep: idx,
+          startStep: pos,
+          endStep: pos,
         });
       } else {
         const gIdx = eraIndexMap.get(era.id)!;
-        eras[gIdx].endStep = idx;
+        eras[gIdx].endStep = pos;
       }
 
       return {
@@ -115,7 +125,7 @@ export const TimelineController: React.FC<TimelineControllerProps> = ({
         year,
         yearNum,
         isYearStart,
-        battleCount: counts[idx],
+        battleCount: counts[stepId],
         eraId: era.id,
       };
     });
@@ -123,9 +133,9 @@ export const TimelineController: React.FC<TimelineControllerProps> = ({
     return { stepMetaList: metas, eraGroups: eras };
   }, []);
 
-  const trackWidthPx = Math.max(680, (STEPS.length - 1) * STEP_SLOT_PX + TRACK_PAD_PX * 2);
+  const trackWidthPx = Math.max(680, (TIMELINE_ORDER.length - 1) * STEP_SLOT_PX + TRACK_PAD_PX * 2);
 
-  const getStepCenterX = useCallback((idx: number) => TRACK_PAD_PX + idx * STEP_SLOT_PX, []);
+  const getStepCenterX = useCallback((pos: number) => TRACK_PAD_PX + pos * STEP_SLOT_PX, []);
 
   const syncScrollMetrics = useCallback(() => {
     const el = scrollContainerRef.current;
@@ -136,16 +146,18 @@ export const TimelineController: React.FC<TimelineControllerProps> = ({
     });
   }, []);
 
+  const activePos = getTimelinePosition(currentStep);
+
   // Auto-center the active step whenever it changes or viewport resizes
   useEffect(() => {
     const container = scrollContainerRef.current;
     if (!container) return;
-    const centerX = getStepCenterX(currentStep);
+    const centerX = getStepCenterX(activePos);
     const targetScrollLeft = Math.max(0, Math.min(container.scrollWidth - container.clientWidth, centerX - container.clientWidth / 2));
     container.scrollTo({ left: targetScrollLeft, behavior: 'smooth' });
     const timer = window.setTimeout(syncScrollMetrics, 280);
     return () => window.clearTimeout(timer);
-  }, [currentStep, getStepCenterX, syncScrollMetrics]);
+  }, [activePos, getStepCenterX, syncScrollMetrics]);
 
   useEffect(() => {
     syncScrollMetrics();
@@ -158,11 +170,11 @@ export const TimelineController: React.FC<TimelineControllerProps> = ({
     if (!container) return;
     const rect = container.getBoundingClientRect();
     const localX = e.clientX - rect.left + container.scrollLeft;
-    const usable = Math.max(1, (STEPS.length - 1) * STEP_SLOT_PX);
+    const usable = Math.max(1, (TIMELINE_ORDER.length - 1) * STEP_SLOT_PX);
     const t = Math.max(0, Math.min(1, (localX - TRACK_PAD_PX) / usable));
-    const s = Math.round(t * (STEPS.length - 1));
+    const pos = Math.round(t * (TIMELINE_ORDER.length - 1));
     tacticalAudio.playClick();
-    onSelectStep(s);
+    onSelectStep(getStepAtTimelinePosition(pos));
   };
 
   const handleTrackWheel = (e: React.WheelEvent<HTMLDivElement>) => {
@@ -194,14 +206,14 @@ export const TimelineController: React.FC<TimelineControllerProps> = ({
     return step.desc;
   };
 
-  const activeMeta = stepMetaList[currentStep];
+  const activeMeta = stepMetaList[activePos];
   const activeEraId = activeMeta?.eraId;
   const activeBattles = activeMeta?.battleCount || 0;
-  const activeCenterX = getStepCenterX(currentStep);
-  const trackSpanPx = Math.max(1, (STEPS.length - 1) * STEP_SLOT_PX);
+  const activeCenterX = getStepCenterX(activePos);
+  const trackSpanPx = Math.max(1, (TIMELINE_ORDER.length - 1) * STEP_SLOT_PX);
   const progressPx = Math.max(0, Math.min(trackSpanPx, activeCenterX - TRACK_PAD_PX));
 
-  const hoveredStepData = hoveredStep !== null ? STEPS[hoveredStep] : null;
+  const hoveredStepData = hoveredStep !== null ? STEPS[getStepAtTimelinePosition(hoveredStep)] : null;
   const hoveredBattles = hoveredStep !== null ? stepMetaList[hoveredStep]?.battleCount || 0 : 0;
 
   // Compute viewport-accurate X for hover preview card even when rail is scrolled
@@ -258,18 +270,18 @@ export const TimelineController: React.FC<TimelineControllerProps> = ({
             </span>
             {eraGroups.map((era) => {
               const isEraActive = era.id === activeEraId;
-              const eraStepRange = `${STEPS[era.startStep]?.d} → ${STEPS[era.endStep]?.d}`;
+              const eraStepRange = `${STEPS[getStepAtTimelinePosition(era.startStep)]?.d} → ${STEPS[getStepAtTimelinePosition(era.endStep)]?.d}`;
               return (
                 <button
                   key={era.id}
                   type="button"
                   onClick={() => {
                     tacticalAudio.playClick();
-                    const target = isEraActive ? currentStep : era.startStep;
+                    const target = isEraActive ? currentStep : getStepAtTimelinePosition(era.startStep);
                     if (target !== currentStep) {
                       onSelectStep(target);
                     } else if (scrollContainerRef.current) {
-                      const cx = getStepCenterX(currentStep);
+                      const cx = getStepCenterX(activePos);
                       scrollContainerRef.current.scrollTo({
                         left: Math.max(0, cx - scrollContainerRef.current.clientWidth / 2),
                         behavior: 'smooth',
@@ -293,7 +305,7 @@ export const TimelineController: React.FC<TimelineControllerProps> = ({
           <div className="flex items-center gap-2 flex-none font-mono-tech text-[10px] text-[#8b9298]">
             <span className="hidden lg:inline text-[#6e767d]">SCORRI RUOTA / ERE PER NAVIGARE</span>
             <span className="px-1.5 py-[1px] bg-black/45 border border-[#3a3420] text-[#c9a557] tracking-wider">
-              FASE {currentStep + 1}/{STEPS.length}
+              FASE {activePos + 1}/{TIMELINE_ORDER.length}
             </span>
           </div>
         </div>
@@ -304,12 +316,12 @@ export const TimelineController: React.FC<TimelineControllerProps> = ({
           <div className="flex items-center gap-1 flex-none">
             <button
               onClick={() => {
-                if (currentStep > 0) {
+                if (currentStep !== FIRST_CHRONOLOGICAL_STEP) {
                   tacticalAudio.playClick();
-                  onSelectStep(currentStep - 1);
+                  onSelectStep(getPrevChronologicalStep(currentStep));
                 }
               }}
-              disabled={currentStep === 0}
+              disabled={currentStep === FIRST_CHRONOLOGICAL_STEP}
               title="Fase precedente (Freccia Sinistra)"
               aria-label="Fase precedente"
               className="w-7 h-9 flex items-center justify-center border border-[#4a3f22] bg-black/55 text-[#c9a557] hover:border-[#e8c979] hover:text-[#e8c979] hover:bg-[#c9a557]/12 disabled:opacity-30 disabled:pointer-events-none transition-colors"
@@ -335,12 +347,12 @@ export const TimelineController: React.FC<TimelineControllerProps> = ({
 
             <button
               onClick={() => {
-                if (currentStep < STEPS.length - 1) {
+                if (currentStep !== LAST_CHRONOLOGICAL_STEP) {
                   tacticalAudio.playClick();
-                  onSelectStep(currentStep + 1);
+                  onSelectStep(getNextChronologicalStep(currentStep));
                 }
               }}
-              disabled={currentStep === STEPS.length - 1}
+              disabled={currentStep === LAST_CHRONOLOGICAL_STEP}
               title="Fase successiva (Freccia Destra)"
               aria-label="Fase successiva"
               className="w-7 h-9 flex items-center justify-center border border-[#4a3f22] bg-black/55 text-[#c9a557] hover:border-[#e8c979] hover:text-[#e8c979] hover:bg-[#c9a557]/12 disabled:opacity-30 disabled:pointer-events-none transition-colors"
@@ -432,22 +444,23 @@ export const TimelineController: React.FC<TimelineControllerProps> = ({
                 />
 
                 {/* Step Ticks with Fixed 54px Slots (Zero Collision Guaranteed) */}
-                {STEPS.map((st, i) => {
+                {TIMELINE_ORDER.map((stepId, i) => {
+                  const st = STEPS[stepId];
                   const meta = stepMetaList[i];
-                  const isActive = i === currentStep;
-                  const isPast = i < currentStep;
+                  const isActive = stepId === currentStep;
+                  const isPast = i < activePos;
                   const centerX = getStepCenterX(i);
 
                   return (
                     <button
-                      key={st.d || i}
+                      key={st.d || stepId}
                       type="button"
                       onPointerEnter={() => setHoveredStep(i)}
                       onPointerLeave={() => setHoveredStep((prev) => (prev === i ? null : prev))}
                       onClick={(e) => {
                         e.stopPropagation();
                         tacticalAudio.playClick();
-                        onSelectStep(i);
+                        onSelectStep(stepId);
                       }}
                       title={stripHistoricalMarkdown(`${st.d} — ${st.t}`)}
                       className="absolute top-[2px] -translate-x-1/2 w-[50px] h-[54px] bg-transparent border-0 p-0 cursor-pointer group focus:outline-none"

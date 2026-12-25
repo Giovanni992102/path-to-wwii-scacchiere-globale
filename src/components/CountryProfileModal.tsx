@@ -21,7 +21,14 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import { StatsStep } from '../types';
-import { STEPS } from '../data/historySteps';
+import {
+  STEPS,
+  FIRST_CHRONOLOGICAL_STEP,
+  LAST_CHRONOLOGICAL_STEP,
+  getTimelinePosition,
+  getPrevChronologicalStep,
+  getNextChronologicalStep,
+} from '../data/historySteps';
 import { FACTION_COLORS } from '../data/owners';
 import { renderRichHistoricalText, stripHistoricalMarkdown } from '../utils/formatHistoricalText';
 import { CountryFlag, getSecondaryCoFlag } from '../data/historicalFlags';
@@ -145,7 +152,7 @@ export const CountryProfileModal: React.FC<CountryProfileModalProps> = ({
     const y = padY + plotH - (pt.popMillions / maxPopSeries) * plotH;
     return `${x.toFixed(1)},${y.toFixed(1)}`;
   });
-  const curChartX = padX + (currentStep / lastIdx) * plotW;
+  const curChartX = padX + (getTimelinePosition(currentStep) / lastIdx) * plotW;
 
   return (
     <div
@@ -186,10 +193,10 @@ export const CountryProfileModal: React.FC<CountryProfileModalProps> = ({
             {/* Step Scrubber right inside Country Viz */}
             <div className="flex items-center border border-[#4a4128] bg-black/50 rounded-sm overflow-hidden">
               <button
-                disabled={currentStep <= 0}
+                disabled={currentStep === FIRST_CHRONOLOGICAL_STEP}
                 onClick={() => {
                   tacticalAudio.playClick();
-                  onSelectStep(Math.max(0, currentStep - 1));
+                  onSelectStep(getPrevChronologicalStep(currentStep));
                 }}
                 className="p-1 text-[#c9a557] hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none transition-colors"
                 title="Step precedente"
@@ -200,10 +207,10 @@ export const CountryProfileModal: React.FC<CountryProfileModalProps> = ({
                 {stepInfo.d}
               </span>
               <button
-                disabled={currentStep >= STEPS.length - 1}
+                disabled={currentStep === LAST_CHRONOLOGICAL_STEP}
                 onClick={() => {
                   tacticalAudio.playClick();
-                  onSelectStep(Math.min(STEPS.length - 1, currentStep + 1));
+                  onSelectStep(getNextChronologicalStep(currentStep));
                 }}
                 className="p-1 text-[#c9a557] hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none transition-colors"
                 title="Step successivo"
@@ -410,7 +417,7 @@ export const CountryProfileModal: React.FC<CountryProfileModalProps> = ({
             },
             {
               id: 'evolution' as CountryTab,
-              label: `Evoluzione 1936–${STEPS[STEPS.length - 1]?.d.slice(-4) || '1954'} (${profile.transitions.length})`,
+              label: `Evoluzione 1936–${STEPS[LAST_CHRONOLOGICAL_STEP]?.d.slice(-4) || '1999'} (${profile.transitions.length})`,
               Icon: Flag,
             },
           ].map(({ id, label, Icon }) => {
@@ -867,7 +874,7 @@ export const CountryProfileModal: React.FC<CountryProfileModalProps> = ({
               <div className="border border-[#3a3420] bg-black/40 p-3 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="font-oswald text-xs font-bold uppercase tracking-[1.2px] text-[#e8c979]">
-                    Traiettoria Storica Superficie & Popolazione (1936–{STEPS[STEPS.length - 1]?.d.slice(-4)})
+                    Traiettoria Storica Superficie & Popolazione (1936–{STEPS[LAST_CHRONOLOGICAL_STEP]?.d.slice(-4)})
                   </div>
                   <div className="flex items-center gap-3 text-[10.5px] font-mono-tech">
                     <span className="inline-flex items-center gap-1 text-[#e8c979]">
@@ -932,14 +939,14 @@ export const CountryProfileModal: React.FC<CountryProfileModalProps> = ({
                     {profile.timelineSeries.map((pt, i) => {
                       const x = padX + (i / lastIdx) * plotW;
                       const yArea = padY + plotH - (pt.areaKm2 / maxAreaSeries) * plotH;
-                      const isCur = i === currentStep;
+                      const isCur = pt.step === currentStep;
                       return (
                         <g
                           key={pt.step}
                           className="cursor-pointer"
                           onClick={() => {
                             tacticalAudio.playClick();
-                            onSelectStep(i);
+                            onSelectStep(pt.step);
                           }}
                         >
                           <circle
@@ -957,7 +964,7 @@ export const CountryProfileModal: React.FC<CountryProfileModalProps> = ({
 
                     {/* Axis Endpoints */}
                     <text x={padX} y={chartHeight - 3} fill="#8b9298" fontSize="9.5" fontFamily="monospace">
-                      {STEPS[0]?.d}
+                      {STEPS[FIRST_CHRONOLOGICAL_STEP]?.d}
                     </text>
                     <text
                       x={chartWidth - padX}
@@ -967,7 +974,7 @@ export const CountryProfileModal: React.FC<CountryProfileModalProps> = ({
                       fontFamily="monospace"
                       textAnchor="end"
                     >
-                      {STEPS[STEPS.length - 1]?.d}
+                      {STEPS[LAST_CHRONOLOGICAL_STEP]?.d}
                     </text>
                   </svg>
                 </div>

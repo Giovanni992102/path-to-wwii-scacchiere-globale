@@ -3,14 +3,14 @@ import { StepInfo } from '../types';
 export const STEPS: StepInfo[] = [
   {
     d: 'GEN 1936',
-    t: 'Status Quo — Versailles & Riarmo',
-    headline: 'Il Mondo Interbellico alla vigilia delle Grandi Tensioni',
-    desc: 'L\'ordine stabilito a Versailles è ancora formalmente in vigore. La Renania è smilitarizzata. L\'Italia combatte in Etiopia; in Medio Oriente infuria la Rivolta Araba in Palestina contro il Mandato Britannico; il Sangiaccato di Alessandretta (Hatay) è sotto Mandato Francese di Siria; in Spagna si profilano le tensioni che porteranno alla Guerra Civile.',
+    t: 'Status Quo — Versailles & Riarmo (≤ 31 Gen 1936)',
+    headline: 'Il Mondo Interbellico al 31 Gennaio 1936 (Morte di Re Giorgio V & Guerra d’Etiopia)',
+    desc: 'L\'ordine stabilito a Versailles è ancora formalmente in vigore al 31 gennaio 1936. La Renania è smilitarizzata, gli Stretti turchi sono regolati da Losanna e la Spagna è ancora unita sotto la Seconda Repubblica (prima delle elezioni di febbraio e del golpe di luglio). Nel Corno d\'Africa infuria la Guerra d\'Etiopia (Prima Battaglia del Tembien e conquista italiana di Neghelli sul Ganale Doria); il 20 gennaio muore Re Giorgio V e sale al trono Edoardo VIII. In Cina il PCC presidia la base di Bao\'an nello Shaanxi settentrionale.',
     theaterEvents: {
-      europe: 'Germania avvia il riarmo clandestino; la Renania rimane zona smilitarizzata. Seconda Repubblica Spagnola prima del golpe.',
-      asia: 'Giappone consolida il Manciukuò; nel nord della Cina operano il Consiglio Hebei-Chahar e il movimento autonomista mongolo del Principe De Wang nel Mengjiang. La base comunista di Yan\'an si riorganizza dopo la Lunga Marcia.',
-      africa: 'Guerra d\'Etiopia in corso: l\'esercito italiano avanza verso Addis Abeba.',
-      americas: 'Stati Uniti in isolazionismo (Neutrality Acts); nazioni sudamericane neutrali.',
+      europe: 'Germania avvia il riarmo clandestino; la Renania rimane zona smilitarizzata (fino al 7 mar). Regno Unito: il 20 gennaio muore Re Giorgio V, gli succede Re Edoardo VIII (PM Stanley Baldwin). Seconda Repubblica Spagnola ancora unita prima delle elezioni del 16 febbraio.',
+      asia: 'Giappone consolida il Manciukuò; nel nord della Cina operano il Consiglio Hebei-Chahar e i movimenti autonomisti mongoli. Dopo la Lunga Marcia il PCC ha sede a Bao\'an (Shaanxi settentrionale, prima del trasferimento a Yan\'an nel gen 1937). La Birmania fa parte dell\'India Britannica; Sind e Orissa non sono ancora separate.',
+      africa: 'Guerra d\'Etiopia in corso (esclusivamente fatti ≤ 31 gen 1936): sul fronte nord Prima Battaglia del Tembien (20–24 gen); sul fronte sud sfondamento italiano sul Ganale Doria e presa di Neghelli (20 gen). Sanzioni della Società delle Nazioni attive contro l\'Italia. Egitto ancora sotto Re Fu\'ad I e occupazione britannica pre-trattato d\'agosto.',
+      americas: 'Stati Uniti in isolazionismo (Neutrality Acts, Presidenza FDR); nazioni sudamericane neutrali. In Paraguay e Bolivia governi civili pre-colpi di febbraio e maggio 1936.',
     },
   },
   {
@@ -1175,5 +1175,58 @@ export const STEPS: StepInfo[] = [
         "Trasferimento Finale Canale di Panama USA→PAN (31 Dic Mezzogiorno · Mireya Moscoso), Venezuela Costituzione Bolivariana (15–30 Dic · Hugo Chávez dal 2 Feb · Alluvioni Vargas · Ancora 7 Stelle), Stati Uniti Clinton Assolto Impeachment (12 Feb) & Vertice WTO Seattle (30 Nov–3 Dic), Argentina Insediamento de la Rúa (10 Dic), Colombia Stallo Zona de Distensión, Nuove Bandiere Falkland (UK_FK_1999 25 Gen) & Georgia del Sud (UK_GS_1999 14 Feb), Messico (PRI/Zedillo) & Perù (Fujimori) Ancora Stabili.",
     },
   },
+  {
+    d: 'DIC 1936',
+    t: "GUERRA CIVILE SPAGNOLA, AOI, RENANIA, MONTREUX, SUEZ, URSS 11 RSS, SIND/ORISSA & XI'AN",
+    headline:
+      "Scenario al 31 Dicembre 1936 (1 Feb – 31 Dic 1936) · Spagna Spaccata (Bando Nacional Burgos SPA_1936 senza Aquila vs Repubblica Valencia/Madrid/Málaga/Menorca/Frente Norte & Euzkadi Ikurriña) · Impero Italiano & AOI (6 Governatorati, Addis Abeba non Scioa, Arbegnoch) · Rimilitarizzazione Renania (7 Mar) · Montreux Stretti Turchi (20 Lug) · Trattato Anglo-Egiziano & Zona di Suez (26 Ago) · Costituzione URSS 5 Dic (7→11 RSS) · Sind & Orissa (1° Apr · Birmania Ancora RAJ) · Asse Roma–Berlino (1° Nov) & Patto Anti-Comintern GER+JAP (25 Nov · NO ITA) · Re Giorgio VI (11 Dic), Blum FRA, Metaxas GRE, Bakr Sidqi IRQ & Incidente di Xi'an (Bao'an PCC)",
+    desc:
+      "Nel corso del 1936 (1° febbraio – 31 dicembre) l'ordine di Versailles si sgretola. In Europa Hitler rimilitarizza la Renania (7 marzo), il Front Populaire di Léon Blum governa la Francia (4 giugno), l'Austria firma l'Accordo di Luglio (11 luglio), Metaxas instaura il Regime del 4 Agosto in Grecia, Edoardo VIII abdica lasciando il trono a Re Giorgio VI (11 dicembre), Mussolini proclama l'Asse Roma–Berlino (1° novembre) e Germania e Giappone firmano il Patto Anti-Comintern (25 novembre; l'Italia vi aderirà solo nel novembre 1937). In Spagna il golpe militare del 17–18 luglio spacca il Paese tra il Bando Nacional di Franco (Burgos, circa metà del territorio, bicolore SPA_1936 senza Aquila di San Giovanni) e la Seconda Repubblica (governo trasferito a Valencia il 6 novembre, Madrid assediata, Málaga e Menorca ancora repubblicane, Frente Norte isolato con Euzkadi e l'Ikurriña). In Africa l'Italia occupa Addis Abeba (5 maggio), proclama l'Impero (9 maggio) e istituisce l'AOI in 6 Governatorati (1° giugno; Addis Abeba non Scioa, guerriglia Arbegnoch attiva). La Convenzione di Montreux (20 luglio) ripristina la sovranità militare turca sugli Stretti; il Trattato Anglo-Egiziano (26 agosto) riconosce la sovranità dell'Egitto di Re Faruq I lasciando ai britannici la sola Zona del Canale di Suez; la nuova Costituzione sovietica del 5 dicembre scioglie la RSFS Transcaucasica e porta l'URSS da 7 a 11 repubbliche (ARM, AZE, GEO, KAZ, KGZ). In India nascono le province autonome di Sind e Orissa (1° aprile), mentre la Birmania resta parte del Raj britannico fino all'aprile 1937. In Cina Fu Zuoyi respinge i filogiapponesi nel Suiyuan (Bailingmiao, 24 nov), Nanchino riassorbe il Guangdong, scoppia l'Incidente di Xi'an (12–25 dic) con capitale del PCC ancora a Bao'an.",
+    theaterEvents: {
+      europe:
+        "Rimilitarizzazione della Renania (7 Mar · fine zona smilitarizzata). Guerra Civile Spagnola (17–18 Lug – 31 Dic): Bando Nacional (Franco Jefe del Estado 1° Ott, Burgos, Galizia/León/Vecchia Castiglia/Navarra/Álava/Guipúzcoa/Badajoz/Toledo/Aragona occ./Andalusia occ./Canarie/Mallorca-Ibiza, bicolore SPA_1936 senza aquila) vs Repubblica (Valencia capitale 6 Nov, Madrid assediata, Catalogna, Levante, Murcia, Málaga ancora SPR, Menorca, Frente Norte Vizcaya/Euzkadi Ikurriña 19 Ott, Santander, Asturie minus Oviedo). Francia Front Populaire di Léon Blum (4 Giu); Austria Accordo di Luglio (11 Lug); Grecia Regime del 4 Agosto Metaxas; UK abdicazione Edoardo VIII → Re Giorgio VI (11 Dic); Asse Roma–Berlino (1° Nov); Patto Anti-Comintern GER+JAP (25 Nov · senza ITA); URSS Primo Processo di Mosca (Ago), Ežov NKVD (26 Set) e Costituzione 5 Dic (7→11 RSS).",
+      asia:
+        "Turchia Convenzione di Montreux (20 Lug · fine smilitarizzazione Bosforo e Dardanelli); Palestina Grande Rivolta Araba (Apr–Dic · Commissione Peel avviata Nov senza spartizione); Siria & Libano trattati franco-siriano/libanese non ratificati (Hatay resta in Siria); Iraq golpe militare di Bakr Sidqi (29 Ott · Re Ghazi / PM Hikmat Sulayman); India Britannica nuove province di Sind e Orissa (1° Apr · Birmania ancora parte del Raj fino ad apr 1937); Giappone Incidente del 26 Febbraio; Cina riassorbimento Guangdong (Lug), vittoria cinese a Bailingmiao nel Suiyuan (24 Nov) e Incidente di Xi'an (12–25 Dic · QG PCC ancora a Bao'an; nessuna Seconda Guerra Sino-Giapponese fino al 7 lug 1937).",
+      africa:
+        "Africa Orientale Italiana (R.D.L. 1019, 1° Giu): vittoria di Mai Ceu (31 Mar), ingresso di Badoglio ad Addis Abeba (5 Mag), proclamazione Impero (9 Mag) e revoca sanzioni SdN (15 Lug · annessione non riconosciuta). Fusione in 6 Governatorati AOI: Eritrea (+Tigrai), Somalia (+Ogaden), Amara, Harar, Galla e Sidama (Gore ott), Governatorato di Addis Abeba (non Scioa fino nov 1938). Guerriglia Arbegnoch attiva in Sidamo (Ras Desta Damtew), Bale e Goggiam. Egitto: morte Re Fu'ad I (28 Apr) → Re Faruq I; Trattato Anglo-Egiziano (26 Ago, ratificato Dic): sovranità egiziana tranne Zona del Canale di Suez e condominio anglo-egiziano sul Sudan. Marocco Spagnolo, Ifni, Sahara Spagnolo e Guinea Spagnola al Bando Nacional (SPA).",
+      americas:
+        "Paraguay Revolución Febrerista del Col. Rafael Franco (17 Feb); Bolivia golpe militare del Col. David Toro (17 Mag); Nicaragua Anastasio Somoza forza le dimissioni di Sacasa (Giu) e vince le elezioni di Dicembre (insediamento 1° gen 1937); Stati Uniti Franklin D. Roosevelt rieletto il 3 novembre (2° mandato dal 20 gen 1937).",
+    },
+  },
 ];
+
+/** Indice stabile dello scenario intercalato 31 Dicembre 1936 (posizionato cronologicamente tra 0 e 1). */
+export const STEP_DIC_1936 = 77;
+
+/** Sequenza cronologica canonica dell'intera timeline: GEN 1936 (0) -> DIC 1936 (77) -> MAR 1938 (1) -> ... -> DIC 1999 (76). */
+export const TIMELINE_ORDER: readonly number[] = [
+  0,
+  STEP_DIC_1936,
+  ...Array.from({ length: 76 }, (_, idx) => idx + 1),
+];
+
+export const FIRST_CHRONOLOGICAL_STEP = TIMELINE_ORDER[0];
+export const LAST_CHRONOLOGICAL_STEP = TIMELINE_ORDER[TIMELINE_ORDER.length - 1];
+
+export function getTimelinePosition(step: number): number {
+  const pos = TIMELINE_ORDER.indexOf(step);
+  return pos >= 0 ? pos : 0;
+}
+
+export function getStepAtTimelinePosition(pos: number): number {
+  const safe = Math.max(0, Math.min(TIMELINE_ORDER.length - 1, pos));
+  return TIMELINE_ORDER[safe];
+}
+
+export function getPrevChronologicalStep(step: number): number {
+  const pos = getTimelinePosition(step);
+  return pos > 0 ? TIMELINE_ORDER[pos - 1] : TIMELINE_ORDER[0];
+}
+
+export function getNextChronologicalStep(step: number): number {
+  const pos = getTimelinePosition(step);
+  return pos < TIMELINE_ORDER.length - 1
+    ? TIMELINE_ORDER[pos + 1]
+    : TIMELINE_ORDER[TIMELINE_ORDER.length - 1];
+}
 

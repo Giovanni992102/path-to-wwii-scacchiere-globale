@@ -1,6 +1,6 @@
 import * as d3 from 'd3';
 import { FactionType, OwnerConfig, StatsStep } from '../types';
-import { STEPS } from './historySteps';
+import { STEPS, TIMELINE_ORDER, getPrevChronologicalStep } from './historySteps';
 import {
   canonicalizeOwnerCode,
   formatHierarchyBadge,
@@ -1328,7 +1328,8 @@ export function buildCountryProfile(
   const flagMeta = resolveHistoricalFlag(displayFlagCode, safeStep) || resolveHistoricalFlag(code, safeStep);
 
   const curStats = stats[safeStep];
-  const prevStats = safeStep > 0 ? stats[safeStep - 1] : undefined;
+  const prevChronoStep = safeStep === 0 ? undefined : getPrevChronologicalStep(safeStep);
+  const prevStats = prevChronoStep !== undefined ? stats[prevChronoStep] : undefined;
 
   const totalArea = curStats ? sumRecord(curStats.ownArea) : 148_940_000;
   const totalPop = curStats ? sumRecord(curStats.ownPop) : 2_000;
@@ -1470,7 +1471,8 @@ export function buildCountryProfile(
   const transitions: CountryTransitionItem[] = [];
   let prevSig = '';
 
-  for (let i = 0; i < STEPS.length; i++) {
+  for (let idx = 0; idx < TIMELINE_ORDER.length; idx++) {
+    const i = TIMELINE_ORDER[idx];
     const sMeta = getOwnerMeta(code, i);
     const sFlag = resolveHistoricalFlag(code, i);
     const st = stats[i];
@@ -1493,14 +1495,15 @@ export function buildCountryProfile(
     });
 
     const sig = `${sLabel}|${sMeta.f}|${sMeta.tier || ''}|${fId || ''}`;
-    if (i === 0 || sig !== prevSig) {
-      let reason = i === 0 ? 'Assetto Iniziale (Gen 1936)' : 'Evoluzione Storica';
-      if (i > 0) {
-        const prevMeta = getOwnerMeta(code, i - 1);
-        const prevFlag = resolveHistoricalFlag(code, i - 1);
+    if (idx === 0 || sig !== prevSig) {
+      let reason = idx === 0 ? 'Assetto Iniziale (Gen 1936)' : 'Evoluzione Storica';
+      if (idx > 0) {
+        const prevStepId = TIMELINE_ORDER[idx - 1];
+        const prevMeta = getOwnerMeta(code, prevStepId);
+        const prevFlag = resolveHistoricalFlag(code, prevStepId);
         const reasons: string[] = [];
         if ((prevFlag?.entity_id || null) !== fId) reasons.push('Cambio Bandiera');
-        if (prevMeta.l(i - 1) !== sLabel || prevMeta.tier !== sMeta.tier) reasons.push('Assetto Statuale');
+        if (prevMeta.l(prevStepId) !== sLabel || prevMeta.tier !== sMeta.tier) reasons.push('Assetto Statuale');
         if (prevMeta.f !== sMeta.f) reasons.push('Cambio Fazione');
         if (reasons.length > 0) reason = reasons.join(' · ');
       }

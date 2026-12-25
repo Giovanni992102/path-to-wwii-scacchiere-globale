@@ -1,6 +1,10 @@
 import React from 'react';
 import { Search, Info, Volume2, VolumeX, Crosshair, Landmark } from 'lucide-react';
-import { STEPS } from '../data/historySteps';
+import {
+  STEPS,
+  FIRST_CHRONOLOGICAL_STEP,
+  LAST_CHRONOLOGICAL_STEP,
+} from '../data/historySteps';
 import { HISTORICAL_BATTLES } from '../data/historicalBattles';
 import { countActiveOrgsAtStep } from '../data/internationalOrganizations';
 import { tacticalAudio } from '../data/audioSynthesizer';
@@ -25,8 +29,8 @@ export const TopBar: React.FC<TopBarProps> = ({
   onExportMap,
 }) => {
   const step = STEPS[currentStep] || STEPS[0];
-  const firstYear = STEPS[0]?.d.trim().split(/\s+/).pop() || '1936';
-  const lastYear = STEPS[STEPS.length - 1]?.d.trim().split(/\s+/).pop() || '1966';
+  const firstYear = STEPS[FIRST_CHRONOLOGICAL_STEP]?.d.trim().split(/\s+/).pop() || '1936';
+  const lastYear = STEPS[LAST_CHRONOLOGICAL_STEP]?.d.trim().split(/\s+/).pop() || '1999';
   const stepBattlesCount = HISTORICAL_BATTLES.filter((b) => b.step === currentStep).length;
   const activeOrgsCount = countActiveOrgsAtStep(currentStep);
 

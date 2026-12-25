@@ -9,7 +9,14 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
-import { STEPS } from '../data/historySteps';
+import {
+  STEPS,
+  FIRST_CHRONOLOGICAL_STEP,
+  LAST_CHRONOLOGICAL_STEP,
+  getTimelinePosition,
+  getPrevChronologicalStep,
+  getNextChronologicalStep,
+} from '../data/historySteps';
 import { CountryFlag, getCountryFlagSvg, resolveHistoricalFlag } from '../data/historicalFlags';
 import { tacticalAudio } from '../data/audioSynthesizer';
 
@@ -83,11 +90,11 @@ export const FlagLightboxModal: React.FC<FlagLightboxModalProps> = ({
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         e.stopImmediatePropagation();
-        setInspectStep((s) => Math.max(0, s - 1));
+        setInspectStep((s) => getPrevChronologicalStep(s));
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
         e.stopImmediatePropagation();
-        setInspectStep((s) => Math.min(STEPS.length - 1, s + 1));
+        setInspectStep((s) => getNextChronologicalStep(s));
       }
     };
     window.addEventListener('keydown', handleKey, true);
@@ -356,10 +363,10 @@ export const FlagLightboxModal: React.FC<FlagLightboxModalProps> = ({
           <div className="flex flex-wrap items-center gap-1.5 flex-none font-mono-tech text-[10.5px]">
             <button
               type="button"
-              disabled={inspectStep <= 0}
+              disabled={inspectStep === FIRST_CHRONOLOGICAL_STEP}
               onClick={() => {
                 tacticalAudio.playClick();
-                setInspectStep((s) => Math.max(0, s - 1));
+                setInspectStep((s) => getPrevChronologicalStep(s));
               }}
               className="px-2 py-1 bg-black/50 border border-[#3a3420] text-[#cfd3d6] hover:border-[#c9a557] disabled:opacity-35 inline-flex items-center gap-1"
             >
@@ -367,14 +374,14 @@ export const FlagLightboxModal: React.FC<FlagLightboxModalProps> = ({
               <span>Prec.</span>
             </button>
             <div className="px-2.5 py-1 bg-[#181d25] border border-[#5a4e2e] text-[#e8c979] font-bold">
-              Step {inspectStep + 1}/{STEPS.length} · {stepMeta.d}
+              Step {getTimelinePosition(inspectStep) + 1}/{STEPS.length} · {stepMeta.d}
             </div>
             <button
               type="button"
-              disabled={inspectStep >= STEPS.length - 1}
+              disabled={inspectStep === LAST_CHRONOLOGICAL_STEP}
               onClick={() => {
                 tacticalAudio.playClick();
-                setInspectStep((s) => Math.min(STEPS.length - 1, s + 1));
+                setInspectStep((s) => getNextChronologicalStep(s));
               }}
               className="px-2 py-1 bg-black/50 border border-[#3a3420] text-[#cfd3d6] hover:border-[#c9a557] disabled:opacity-35 inline-flex items-center gap-1"
             >

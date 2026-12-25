@@ -5,7 +5,8 @@ import { resolveFeature, resolveHB, applyStep68Overrides, applyStep69Overrides, 
 import { isFrenchPacificProvince } from './frenchPacificProvinces';
 import { getOwnerMeta } from './owners';
 import { getExtendedToponym } from './historicalToponyms';
-import { STEPS } from './historySteps';
+import { STEPS, STEP_DIC_1936 } from './historySteps';
+import { applyDec1936Overrides, cleanJan1936Truth } from './dec1936Overrides';
 import { buildFeaturePopulationContext } from './historicalPopulation';
 import { refineCroatiaSplitTimeline } from './croatiaSplitTimeline';
 import { SPLIT_1992_PARENTS, refineSplit1992Timeline } from './splits1992Timeline';
@@ -282,6 +283,11 @@ export function healOrphanTerritory(feature: any, step: number): ResolvedTerrito
 export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerritory {
   if (!feature) {
     return { o: 'NEU', name: 'Territorio Sconosciuto', fac: 'Neutrale' };
+  }
+  // Scenario intercalato DIC 1936 (Step 77): parte sempre dallo stato puro GEN 1936 (step = 0) + override Feb-Dic 1936
+  if (step === STEP_DIC_1936) {
+    const base0 = resolveHistoricalTruth(feature, 0);
+    return applyDec1936Overrides(feature, base0);
   }
   // Pre-1991 delegation + historical refinement for _RSK split sub-polygons across Steps 0..67
   const origFidStr = String(feature.id || feature.properties?.id || '');
@@ -2580,6 +2586,11 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
   // F. Assegnazione fazione coerente
   if (!resolved.fac) {
     resolved.fac = getOwnerMeta(resolved.o, step).f;
+  }
+
+  // Sanitizzazione temporale stretta GEN 1936 (esclusivamente fatti <= 31 Gen 1936)
+  if (step === 0) {
+    resolved = cleanJan1936Truth(feature, resolved);
   }
 
   return resolved;

@@ -16,7 +16,12 @@ import {
   Ban,
 } from 'lucide-react';
 import { StatsStep } from '../types';
-import { STEPS } from '../data/historySteps';
+import {
+  STEPS,
+  FIRST_CHRONOLOGICAL_STEP,
+  LAST_CHRONOLOGICAL_STEP,
+  getTimelinePosition,
+} from '../data/historySteps';
 import { getOwnerMeta } from '../data/owners';
 import { CountryFlag } from '../data/historicalFlags';
 import { tacticalAudio } from '../data/audioSynthesizer';
@@ -486,7 +491,7 @@ export const InternationalOrgsModal: React.FC<InternationalOrgsModalProps> = ({
                 },
                 {
                   id: 'timeline' as InspectorTab,
-                  label: `Cronologia ${STEPS[0]?.d.trim().split(/\s+/).pop() || '1936'}–${STEPS[STEPS.length - 1]?.d.trim().split(/\s+/).pop() || '1966'} (${activeSelection.milestones.length})`,
+                  label: `Cronologia ${STEPS[FIRST_CHRONOLOGICAL_STEP]?.d.trim().split(/\s+/).pop() || '1936'}–${STEPS[LAST_CHRONOLOGICAL_STEP]?.d.trim().split(/\s+/).pop() || '1999'} (${activeSelection.milestones.length})`,
                   Icon: Clock,
                 },
               ].map(({ id, label, Icon }) => (
@@ -718,11 +723,16 @@ export const InternationalOrgsModal: React.FC<InternationalOrgsModalProps> = ({
 
                 <div>
                   <div className="text-[10px] uppercase tracking-[1.5px] text-[#c9a557] font-semibold mb-1.5">
-                    Ciclo Storico Completo ({STEPS[0]?.d.trim().split(/\s+/).pop() || '1936'}–{STEPS[STEPS.length - 1]?.d.trim().split(/\s+/).pop() || '1966'})
+                    Ciclo Storico Completo ({STEPS[FIRST_CHRONOLOGICAL_STEP]?.d.trim().split(/\s+/).pop() || '1936'}–{STEPS[LAST_CHRONOLOGICAL_STEP]?.d.trim().split(/\s+/).pop() || '1999'})
                   </div>
                   <div className="space-y-1">
                     {activeSelection.phases.map((ph, i) => {
-                      const isIn = currentStep >= ph.fromStep && currentStep <= ph.toStep;
+                      const curPos = getTimelinePosition(currentStep);
+                      const fromPos = getTimelinePosition(ph.fromStep === 0.5 ? 77 : ph.fromStep);
+                      const toPos = getTimelinePosition(ph.toStep === 0.5 ? 77 : ph.toStep);
+                      const isIn = curPos >= fromPos && curPos <= toPos;
+                      const fromLabel = ph.fromStep === 0.5 ? 'DIC 1936' : STEPS[ph.fromStep]?.d;
+                      const toLabel = ph.toStep === 0.5 ? 'DIC 1936' : STEPS[ph.toStep]?.d;
                       return (
                         <div
                           key={i}
@@ -736,7 +746,7 @@ export const InternationalOrgsModal: React.FC<InternationalOrgsModalProps> = ({
                             <b>{renderRichHistoricalText(ph.statusLabel)}:</b> {renderRichHistoricalText(ph.phaseTitle)}
                           </span>
                           <span className="font-mono-tech text-[10px] flex-none">
-                            {STEPS[ph.fromStep]?.d} → {STEPS[ph.toStep]?.d}
+                            {fromLabel} → {toLabel}
                           </span>
                         </div>
                       );

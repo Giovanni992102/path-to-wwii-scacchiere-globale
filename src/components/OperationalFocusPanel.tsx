@@ -1,6 +1,6 @@
 import React from 'react';
 import { X, Crosshair, User, Landmark, Crown, Globe } from 'lucide-react';
-import { STEPS } from '../data/historySteps';
+import { STEPS, TIMELINE_ORDER, LAST_CHRONOLOGICAL_STEP } from '../data/historySteps';
 import { getOwnerMeta, FACTION_COLORS, formatHierarchyBadge } from '../data/owners';
 import { HISTORICAL_BATTLES } from '../data/historicalBattles';
 import { getOwnerMembershipsAtStep } from '../data/internationalOrganizations';
@@ -288,11 +288,12 @@ export const OperationalFocusPanel: React.FC<OperationalFocusPanelProps> = ({
         {/* Historical Evolution Timeline List */}
         <div>
           <div className="text-[10px] tracking-[2px] text-[#8b9298] uppercase font-semibold mb-1">
-            Evoluzione del possesso • 1936–{STEPS[STEPS.length - 1]?.d ? STEPS[STEPS.length - 1].d.slice(-4) : '1947'}
+            Evoluzione del possesso • 1936–{STEPS[LAST_CHRONOLOGICAL_STEP]?.d ? STEPS[LAST_CHRONOLOGICAL_STEP].d.slice(-4) : '1999'}
           </div>
 
           <div className="border border-[#2c2a20] divide-y divide-white/5 bg-black/20">
-            {STEPS.map((st, i) => {
+            {TIMELINE_ORDER.map((i) => {
+              const st = STEPS[i];
               const stepRes = feature.__res ? feature.__res[i] : null;
               if (!stepRes) return null;
               const stepMeta = getOwnerMeta(stepRes.o, i);

@@ -67,7 +67,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Ouvrage Fermont', coords: [5.73, 49.47], desc: 'Grosso sbarramento d\'arresto del settore fortificato della Crusnes.' },
       { name: 'Ouvrage Schoenenbourg', coords: [7.91, 48.97], desc: 'Forte d\'artiglieria protagonista di intensi duelli di fuoco nel 1940.' },
     ],
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7],
+    activeSteps: [0, 77, 1, 2, 3, 4, 5, 6, 7],
   },
   {
     id: 'siegfried_line',
@@ -120,7 +120,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Panzerwerk 717 (Werkgruppe Scharnhorst)', coords: [15.48, 52.42], desc: 'Complesso corazzato ipogeo a tre piani con cupole d\'acciaio da 200 mm, mitragliatrici binate e lanciafiamme M19.' },
       { name: 'Burschener Schleife', coords: [15.50, 52.47], desc: 'Sistema idraulico strategico con chiuse mobili e canali allagabili per creare fossati anticarro invalicabili.' },
     ],
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    activeSteps: [0, 77, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
   },
   {
     id: 'heilsberg_line',
@@ -166,7 +166,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Forte Summa (Settore Lähde)', coords: [29.12, 60.54], desc: 'Epicentro delle più violente offensive sovietiche durante la Guerra d\'Inverno.' },
       { name: 'Forte Taipale', coords: [30.48, 60.61], desc: 'Pilastro orientale della linea sul Lago Ladoga; resistette intatto fino alla pace.' },
     ],
-    activeSteps: [0, 1, 2, 3, 4, 5, 6],
+    activeSteps: [0, 77, 1, 2, 3, 4, 5, 6],
   },
   {
     id: 'metaxas_line',
@@ -189,7 +189,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Fort Roupel', coords: [23.37, 41.34], desc: 'Fortezza leggendaria a controllo del varco della Valle dello Strimone.' },
       { name: 'Forte Nymfaia', coords: [25.42, 41.36], desc: 'Sbarramento fortificato della Tracia orientale verso la Bulgaria.' },
     ],
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+    activeSteps: [0, 77, 1, 2, 3, 4, 5, 6, 7, 8],
   },
   {
     id: 'stalin_line',
@@ -217,7 +217,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Distretto Fortificato di Minsk', coords: [27.42, 53.92], desc: 'Oltre 300 bunker in cemento a protezione della direttrice verso Mosca.' },
       { name: 'Distretto Fortificato di Kiev (KiUR)', coords: [30.38, 50.48], desc: 'Cintura fortificata sul fiume Dnepr a difesa della capitale ucraina.' },
     ],
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+    activeSteps: [0, 77, 1, 2, 3, 4, 5, 6, 7, 8],
   },
   {
     id: 'molotov_line',
@@ -406,7 +406,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Grebbeberg (Rhenen)', coords: [5.58, 51.95], desc: 'Colle fortificato chiave lungo il Basso Reno, perno della resistenza olandese contro le truppe scelte tedesche.' },
       { name: 'Sbarramento di Amersfoort', coords: [5.40, 52.16], desc: 'Postazioni di casematte e chiuse idrauliche per l\'allagamento a nord della linea.' },
     ],
-    activeSteps: [0, 1, 2, 3, 4, 5, 6],
+    activeSteps: [0, 77, 1, 2, 3, 4, 5, 6],
   },
   {
     id: 'waterlinie',
@@ -608,7 +608,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Ouvrage de Mont Agel (Peille)', coords: [7.42, 43.77], desc: 'Perno d\'artiglieria pesante del settore Alpi Marittime a 1.140 m a dominare il Principato di Monaco e la costa ligure.' },
       { name: 'Ouvrage Cap Martin (Menton)', coords: [7.48, 43.75], desc: 'Opera costiera avanzata a Roquebrune-Cap-Martin; bloccò l\'avanzata della divisione Cosseria lungo la litoranea dei Balzi Rossi.' },
     ],
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7],
+    activeSteps: [0, 77, 1, 2, 3, 4, 5, 6, 7],
   },
   {
     id: 'rupnik_line',
@@ -775,7 +775,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Oscarsborg Hovedfort (Kaholmen)', coords: [10.61, 59.67], desc: 'Batteria principale con cannoni pesanti da 28 cm Krupp e stazione lanciasiluri ipogea sommersa.' },
       { name: 'Kopås batteri', coords: [10.64, 59.68], desc: 'Batteria d\'appoggio rapido da 15 cm a protezione del passaggio est.' },
     ],
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    activeSteps: [0, 77, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
   },
   {
     id: 'boden_fortress',
@@ -798,7 +798,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Rödbergsfortet', coords: [21.68, 65.82], desc: 'Il più grande forte ipogeo d\'artiglieria pesante in caverna granitica armato di cannoni da 15 cm.' },
       { name: 'Degerbergsfortet', coords: [21.64, 65.84], desc: 'Forte corazzato a sbarramento della ferrovia verso Luleå e la costa.' },
     ],
-    activeSteps: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    activeSteps: [0, 77, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
   },
   {
     id: 'hegra_fortress',
@@ -6218,6 +6218,98 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     ],
     activeSteps: [76],
   },
+  // ---------------- SCENARIO DIC 1936 (Step 77) ----------------
+  {
+    id: "spain_civil_war_front_1936",
+    name: "Fronte della Guerra Civile Spagnola (Dic 1936)",
+    nation: "SPA / SPR",
+    builder: "Linee del Fronte Peninsular (31 Dicembre 1936)",
+    description:
+      "Linea approssimata che separa il Bando Nacional (ovest, Burgos, Badajoz, Toledo, Siviglia, Granada, Aragona occidentale) dalla Seconda Repubblica (Catalogna, Levante/Valencia, Madrid assediata, Málaga ancora SPR).",
+    type: "field",
+    color: "#dc2626",
+    coordinates: [
+      [-1.78, 43.35], [-2.52, 42.95], [-1.95, 42.15], [-0.45, 42.10],
+      [-0.55, 41.35], [-0.75, 40.35], [-2.30, 40.60], [-3.74, 40.42],
+      [-4.05, 39.85], [-5.10, 38.90], [-4.50, 38.10], [-3.90, 37.35],
+      [-3.55, 36.75],
+    ],
+    keyForts: [
+      { name: "Madrid (Casa de Campo / Ciudad Univ.)", coords: [-3.73, 40.44], desc: "Fronte urbano dell’assedio di Madrid (nov–dic 1936)." },
+      { name: "Alcázar di Toledo", coords: [-4.02, 39.86], desc: "Liberato dai nazionalisti il 27 settembre 1936." },
+      { name: "Badajoz", coords: [-6.97, 38.88], desc: "Espugnata il 14 ago 1936: saldatura dei fronti nord e sud." },
+    ],
+    activeSteps: [77],
+  },
+  {
+    id: "spain_frente_norte_1936",
+    name: "Frente Norte Isolato (Euzkadi · Santander · Asturie)",
+    nation: "SPR / Euzkadi",
+    builder: "Repubblica Spagnola / Governo Autonomo di Euzkadi",
+    description:
+      "Fascia repubblicana isolata dalla Francia dopo la caduta di Irún e San Sebastián (settembre 1936); comprende Vizcaya (Bilbao), Santander e quasi tutte le Asturie (esclusa l’enclave assediata di Oviedo).",
+    type: "field",
+    color: "#2563eb",
+    coordinates: [
+      [-2.35, 43.30], [-2.70, 43.00], [-3.65, 42.95], [-4.75, 43.05], [-5.85, 43.25], [-6.65, 43.45],
+    ],
+    keyForts: [
+      { name: "Bilbao (Euzkadi · Ikurriña)", coords: [-2.93, 43.26], desc: "Capitale del Governo Autonomo Basco (1° ott 1936); cade solo il 19 giu 1937." },
+      { name: "Oviedo (Enclave Assediata SPA)", coords: [-5.85, 43.36], desc: "Rifornita dal corridoio aperto da León nell’ottobre 1936." },
+    ],
+    activeSteps: [77],
+  },
+  {
+    id: "rhineland_demilitarized_jan1936",
+    name: "Zona Smilitarizzata della Renania (Pre-7 Mar 1936)",
+    nation: "Versailles / Locarno",
+    builder: "Trattati di Versailles (1919) e Locarno (1925)",
+    description:
+      "Al 31 gennaio 1936 la riva sinistra del Reno e una fascia di 50 km sulla riva destra restano formalmente smilitarizzate (rimilitarizzazione tedesca il 7 marzo 1936).",
+    type: "medium",
+    color: "#eab308",
+    coordinates: [
+      [6.15, 51.75], [6.65, 51.40], [7.20, 50.90], [7.85, 50.25], [8.55, 49.45], [8.35, 48.55], [7.95, 47.65],
+    ],
+    keyForts: [
+      { name: "Colonia (Reno)", coords: [6.96, 50.94], desc: "Ingresso della Wehrmacht il 7 marzo 1936 (su DIC 1936 rimossa)." },
+    ],
+    activeSteps: [0],
+  },
+  {
+    id: "aoi_arbegnoch_guerrilla_1936",
+    name: "Sacche di Guerriglia Arbegnoch (AOI · Dic 1936)",
+    nation: "ETH (Resistenza)",
+    builder: "Patrioti Etiopi (Arbegnoch / Ras Desta Damtew)",
+    description:
+      "Nonostante il controllo italiano su capoluoghi e arterie dell’AOI (6 Governatorati), vaste zone rurali del Sidamo, Bale e Goggiam restano teatro di attiva resistenza armata al 31 dicembre 1936.",
+    type: "field",
+    color: "#16a34a",
+    coordinates: [
+      [37.20, 10.60], [38.20, 10.30], [39.60, 7.30], [38.50, 6.40], [40.20, 6.50],
+    ],
+    keyForts: [
+      { name: "Sidamo (Ras Desta Damtew)", coords: [38.48, 6.85], desc: "Armata patriota ancora attiva al 31 dicembre 1936." },
+    ],
+    activeSteps: [77],
+  },
+  {
+    id: "suez_canal_zone_1936",
+    name: "Zona Militare Britannica del Canale di Suez (Trattato 26 Ago 1936)",
+    nation: "UK / EGY",
+    builder: "Trattato Anglo-Egiziano (26 Agosto 1936)",
+    description:
+      "Dopo il Trattato Anglo-Egiziano, le forze britanniche si concentrano esclusivamente in questo perimetro strategico lungo il Canale di Suez (Porto Said – Ismailia – Suez).",
+    type: "medium",
+    color: "#0284c7",
+    coordinates: [
+      [32.30, 31.26], [32.32, 30.86], [32.27, 30.59], [32.42, 30.28], [32.55, 29.97],
+    ],
+    keyForts: [
+      { name: "Ismailia (QG Suez)", coords: [32.27, 30.59], desc: "Quartier generale della Zona del Canale britannica." },
+    ],
+    activeSteps: [77],
+  },
 ];
 
 export const HISTORICAL_NAVAL_BASES: NavalBase[] = [
@@ -7069,6 +7161,9 @@ export const HISTORICAL_NAVAL_BASES: NavalBase[] = [
 ];
 
 export function getDynamicNavalBaseStatus(base: NavalBase, step: number): DynamicBaseStatus {
+  if (step === 77) {
+    return getDynamicNavalBaseStatus(base, 0);
+  }
   let displayName: string | undefined = base.name;
   let nation = base.nation;
   let historicalName = base.historicalName;

@@ -482,8 +482,11 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   UK_GS_1999: { dataUrl: UK_GS_1999_DATA_URL, width: 750, height: 375 },
   TUN_1999: { dataUrl: TUN_1999_DATA_URL, width: 1200, height: 800 },
   JAP_1999: { dataUrl: JAP_1999_DATA_URL, width: 900, height: 600 },
+  EUS_1936: { dataUrl: EUS_1936_DATA_URL, width: 1000, height: 560 },
+  ZSFSR_1936: { dataUrl: ZSFSR_1936_DATA_URL, width: 1200, height: 600 },
 };
 
+import { EUS_1936_DATA_URL, ZSFSR_1936_DATA_URL } from './flags/flags1936Dec';
 import { FLAGS_1936 } from './flags/flags1936';
 
 import { canonicalizeOwnerCode } from './owners';
@@ -1063,6 +1066,12 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   SPA: (step?: number) => {
 
     const s = typeof step === 'number' ? step : 0;
+
+    if (s === 77) {
+
+      return officialSvgFlag('SPA_1936', 'Spagna Nazionalista — Bando Nacional (Decreto 29 Ago 1936 – 1° Feb 1938 · Senza Aquila di San Giovanni)');
+
+    }
 
     if (s >= 58) {
 
@@ -3435,6 +3444,12 @@ HISTORICAL_FLAGS['LIE_1921'] = () =>
   officialSvgFlag('LIE_1921', 'Principato del Liechtenstein (Bicolore 1921–24 Giu 1937, senza corona)');
 HISTORICAL_FLAGS['SPA_1936'] = () =>
   officialSvgFlag('SPA_1936', 'Spagna Nazionalista — Bando Nacional (29 Ago 1936 – 1° Feb 1938)');
+HISTORICAL_FLAGS['EUS_1936'] = () =>
+  officialSvgFlag('EUS_1936', 'Governo Autonomo di Euzkadi — Ikurriña (19 Ott 1936 – 19 Giu 1937)');
+HISTORICAL_FLAGS['EUS'] = HISTORICAL_FLAGS['EUS_1936'];
+HISTORICAL_FLAGS['IKURRINA'] = HISTORICAL_FLAGS['EUS_1936'];
+HISTORICAL_FLAGS['ZSFSR_1936'] = () =>
+  officialSvgFlag('ZSFSR_1936', 'RSFS Transcaucasica (ZSFSR — sciolta dalla Costituzione URSS del 5 Dicembre 1936)');
 HISTORICAL_FLAGS['TUV_1935'] = () =>
   officialSvgFlag('TUV_1935', 'Repubblica Popolare di Tannu Tuva (1935–1941)');
 HISTORICAL_FLAGS['SYR_1932'] = () =>
@@ -4781,6 +4796,14 @@ export function getCountryFlagSvg(ownerKey: string, step: number = 0): string {
 
   const canon = canonicalizeOwnerCode(cleanKey);
 
+  // Scenario DIC 1936 (Step 77 intercalato): nessuna insegna 1937-1999 può mai trapelare
+  const effectiveStep =
+    step === 77 &&
+    !['SPA', 'SPA_1936', 'EUS', 'EUS_1936', 'IKURRINA', 'ZSFSR_1936'].includes(cleanKey) &&
+    canon !== 'SPA'
+      ? 0
+      : step;
+
   const fn =
 
     HISTORICAL_FLAGS[cleanKey] ||
@@ -4793,7 +4816,7 @@ export function getCountryFlagSvg(ownerKey: string, step: number = 0): string {
 
     HISTORICAL_FLAGS['NEU'];
 
-  return fn(step);
+  return fn(effectiveStep);
 
 }
 
@@ -4810,6 +4833,25 @@ export function getSecondaryCoFlag(
   const display = String(context?.displayFlagCode || '').trim().toUpperCase();
   const fidUpper = String(context?.fidUpper || '').trim().toUpperCase();
   const resNameLower = String(context?.resNameLower || '').trim().toLowerCase();
+
+  // Scenario DIC 1936 (Step 77 intercalato tra GEN 1936 e MAR 1938): sole co-bandiere storiche 1936 + delega a step 0
+  if (step === 77) {
+    if (code === 'SPR' && (fidUpper === 'ES213' || fidUpper === 'ES2130')) {
+      return {
+        code: 'EUS_1936',
+        title: 'Governo Autonomo di Euzkadi (Paesi Baschi) — Ikurriña ufficiale (19 Ottobre 1936)',
+        openTarget: 'EUS_1936',
+      };
+    }
+    if (code === 'EGY' && (fidUpper === 'EGPTS' || fidUpper === 'EGIS' || fidUpper === 'EGSUZ')) {
+      return {
+        code: 'UK',
+        title: 'Zona Militare Britannica del Canale di Suez — Trattato Anglo-Egiziano (26 Agosto 1936)',
+        openTarget: 'UK',
+      };
+    }
+    return getSecondaryCoFlag(ownerCode, 0, context);
+  }
 
   // Insegne autonome aperte in Country Viz -> mostra la bandiera dello Stato sovrano nel 2° riquadro
   if (display === 'RAJ_VICEROY') {

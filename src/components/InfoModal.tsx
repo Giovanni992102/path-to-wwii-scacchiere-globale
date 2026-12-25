@@ -1,7 +1,11 @@
 import React from 'react';
 import { X, BookOpen, Layers, Keyboard, Award, Shield, Crosshair, Anchor, Navigation } from 'lucide-react';
 import { tacticalAudio } from '../data/audioSynthesizer';
-import { STEPS } from '../data/historySteps';
+import {
+  STEPS,
+  FIRST_CHRONOLOGICAL_STEP,
+  LAST_CHRONOLOGICAL_STEP,
+} from '../data/historySteps';
 
 interface InfoModalProps {
   isOpen: boolean;
@@ -10,8 +14,8 @@ interface InfoModalProps {
 
 export const InfoModal: React.FC<InfoModalProps> = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
-  const firstYear = STEPS[0]?.d.trim().split(/\s+/).pop() || '1936';
-  const lastYear = STEPS[STEPS.length - 1]?.d.trim().split(/\s+/).pop() || '1973';
+  const firstYear = STEPS[FIRST_CHRONOLOGICAL_STEP]?.d.trim().split(/\s+/).pop() || '1936';
+  const lastYear = STEPS[LAST_CHRONOLOGICAL_STEP]?.d.trim().split(/\s+/).pop() || '1999';
 
   return (
     <div

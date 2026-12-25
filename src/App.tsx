@@ -4,7 +4,15 @@ import * as d3 from 'd3';
 
 import { StatsStep } from './types';
 
-import { STEPS } from './data/historySteps';
+import {
+  STEPS,
+  STEP_DIC_1936,
+  TIMELINE_ORDER,
+  FIRST_CHRONOLOGICAL_STEP,
+  LAST_CHRONOLOGICAL_STEP,
+  getPrevChronologicalStep,
+  getNextChronologicalStep,
+} from './data/historySteps';
 
 import {
 
@@ -16556,7 +16564,8 @@ export default function App() {
           const byId = new Map(INTERNATIONAL_ORGANIZATIONS.map((o) => [o.id, o]));
           for (const org of INTERNATIONAL_ORGANIZATIONS) {
             for (let s = 0; s < STEPS.length; s++) {
-              const covered = org.phases.some((ph) => s >= ph.fromStep && s <= ph.toStep);
+              const evalS = s === STEP_DIC_1936 ? 0.5 : s;
+              const covered = org.phases.some((ph) => evalS >= ph.fromStep && evalS <= ph.toStep);
               if (!covered) return fail(`${org.id}_gap_s${s}`);
             }
           }
@@ -16663,6 +16672,7 @@ export default function App() {
 
           const pipe = processHistoricalCartographyPipeline(loadedProvs || [], loadedHbs || [], [], true);
           for (let s = 18; s < STEPS.length; s++) {
+            if (s === STEP_DIC_1936) continue; // DIC 1936 intercalato è prebellico (non postbellico)
             const st = pipe.stats[s];
             if ((st.facArea['Asse'] || 0) > 0 || (st.facArea['Fantoccio'] || 0) > 0) {
               return fail(`postwar_axis_or_puppet_area_s${s}`);
@@ -25177,12 +25187,14 @@ export default function App() {
             return fail('eth_forts_step0_mismatch');
           }
 
-          // Battles at Step 0
+          // Battles at Step 0 (strictly <= 31 Jan 1936; Maychew 31 Mar moved to DIC 1936 / step 77)
           const bat0Ids = new Set(HISTORICAL_BATTLES.filter((b) => b.step === 0).map((b) => b.id));
+          const bat77Ids = new Set(HISTORICAL_BATTLES.filter((b) => b.step === STEP_DIC_1936).map((b) => b.id));
           if (
             !bat0Ids.has('prima_battaglia_tembien_1936') ||
             !bat0Ids.has('battaglia_ganale_doria_neghelli_1936') ||
-            !bat0Ids.has('maychew_1936')
+            bat0Ids.has('maychew_1936') ||
+            !bat77Ids.has('maychew_1936')
           ) {
             return fail('eth_battles_step0_missing');
           }
@@ -27039,6 +27051,7 @@ export default function App() {
 
           // Audit di tutti i 57 step (0..56) su tutte e 5 le province del Sinai
           for (let s = 0; s < STEPS.length; s++) {
+            if (s === STEP_DIC_1936) continue; // DIC 1936 verificato da Test #253 via resolveHistoricalTruth
             for (const id of ids) {
               const r = resolveFeature(feats[id], s);
               const expOwner =
@@ -31634,6 +31647,148 @@ export default function App() {
         },
       },
 
+      {
+        name: "Test #253: Scenario DIC 1936 (Step 77 Intercalato — Guerra Civile Spagnola, AOI 6 Governatorati, Renania, Montreux, Suez, URSS 11 RSS, Sind/Orissa, Xi'an & Anti-1937)",
+        run: () => {
+          const fail = (reason: string) => {
+            console.error('[Test #253 FAIL]', reason);
+            return false;
+          };
+
+          // 1. Timeline intercalation & dates
+          if (
+            STEP_DIC_1936 !== 77 ||
+            TIMELINE_ORDER[0] !== 0 ||
+            TIMELINE_ORDER[1] !== 77 ||
+            TIMELINE_ORDER[2] !== 1 ||
+            TIMELINE_ORDER[TIMELINE_ORDER.length - 1] !== 76 ||
+            STEPS[77]?.d !== 'DIC 1936' ||
+            STEP_YEARS[77] !== 1936.98 ||
+            STEP_CHRONOLOGICAL_DATES[77] !== '1936-12-31' ||
+            STEP_CHRONOLOGICAL_DATES[0] !== '1936-01-31'
+          ) {
+            return fail('timeline_intercalation_invalid');
+          }
+
+          // 2. Strict GEN 1936 (<= 31 Jan) vs DIC 1936 (1 Feb - 31 Dec) event partition
+          const ev0 = new Set(HISTORICAL_BATTLES.filter((b: any) => b.step === 0).map((b: any) => b.id));
+          const ev77 = new Set(HISTORICAL_BATTLES.filter((b: any) => b.step === 77).map((b: any) => b.id));
+          if (!ev0.has('morte_re_giorgio_v_1936') || !ev0.has('prima_battaglia_tembien_1936') || !ev0.has('battaglia_ganale_doria_neghelli_1936')) {
+            return fail('ev0_jan1936_missing');
+          }
+          for (const moved of ['rhineland_1936', 'maychew_1936', 'alzamiento_1936']) {
+            if (ev0.has(moved)) return fail(`ev0_leak_${moved}`);
+            if (!ev77.has(moved)) return fail(`ev77_missing_${moved}`);
+          }
+          if (ev77.size < 28) return fail(`ev77_too_few_${ev77.size}`);
+
+          const allLoaded = [...loadedProvs, ...loadedHbs];
+          const byId = new Map<string, any>();
+          for (const ft of allLoaded) {
+            const k = String(ft.id || ft.properties?.id || ft.properties?.NUTS_ID || '').toUpperCase().trim();
+            if (k) byId.set(k, ft);
+          }
+          const resolveId = (id: string, s: number) => {
+            const ft = byId.get(id.toUpperCase());
+            if (!ft) return null;
+            return resolveHistoricalTruth(ft, s);
+          };
+
+          // 3. Spain Civil War ADM1 (31 Dec 1936)
+          for (const spaId of ['ES412', 'ES111', 'ES220', 'ES211', 'ES212', 'ES431', 'ES425', 'ES618', 'ES532', 'ES531', 'ES709', 'ES_RIF', 'ES_IFNI', 'ES241', 'ES242', 'ES243', 'HIST_XX_EQUATORIAL_GUINEA']) {
+            const r = resolveId(spaId, 77);
+            if (!r || r.o !== 'SPA') return fail(`spain_spa_${spaId}_${r?.o}`);
+          }
+          for (const sprId of ['ES300', 'ES523', 'ES511', 'ES533', 'ES617', 'ES611', 'ES616', 'ES213', 'ES130', 'ES120']) {
+            const r = resolveId(sprId, 77);
+            if (!r || r.o !== 'SPR') return fail(`spain_spr_${sprId}_${r?.o}`);
+          }
+          // Step 0 Spain MUST be 100% SPR
+          for (const id of ['ES412', 'ES212', 'ES618', 'ES_RIF']) {
+            const r0 = resolveId(id, 0);
+            if (!r0 || r0.o !== 'SPR') return fail(`spain_s0_not_spr_${id}_${r0?.o}`);
+          }
+
+          // 4. Flags & Co-flags 1936 (SPA_1936 without eagle, EUS_1936 Ikurriña on ES213, UK on Suez)
+          const spa77Svg = getCountryFlagSvg('SPA', 77);
+          if (!spa77Svg.includes('Bando Nacional') && !spa77Svg.includes('SPA_1936')) {
+            // Check exact match against SPA_1936 asset
+            if (spa77Svg !== getCountryFlagSvg('SPA_1936', 77)) return fail('spa77_flag_not_spa1936');
+          }
+          if (getCountryFlagSvg('SPA', 1) === getCountryFlagSvg('SPA', 77)) {
+            return fail('spa1_should_differ_from_spa77_eagle');
+          }
+          const eusCo = getSecondaryCoFlag('SPR', 77, { fidUpper: 'ES213' });
+          if (!eusCo || eusCo.code !== 'EUS_1936') return fail(`eus_coflag_${eusCo?.code}`);
+          const suezCo = getSecondaryCoFlag('EGY', 77, { fidUpper: 'EGIS' });
+          if (!suezCo || suezCo.code !== 'UK') return fail(`suez_coflag_${suezCo?.code}`);
+          const spaMeta77 = resolveHistoricalFlag('SPA_1936', 77);
+          if (!spaMeta77 || !validateFlagAgainstAnachronism(spaMeta77, '1936-12-31').isValid) return fail('spa1936_date_invalid');
+
+          // 5. AOI 6 Governorates (Addis Abeba NOT Scioa, Arbegnoch)
+          for (const aoiId of ['ETAA', 'ETAM', 'ETHA', 'ETSN', 'ETSI', 'ETTI', 'ETSO', 'ETDD', 'HIST_XX_ERITREA_ITALY', 'HIST_XX_ITALIAN_SOMALILAND']) {
+            const r = resolveId(aoiId, 77);
+            if (!r || r.o !== 'ITA') return fail(`aoi_not_ita_${aoiId}_${r?.o}`);
+          }
+          const etaa77 = resolveId('ETAA', 77);
+          if (!etaa77 || !etaa77.name.includes('Addis Abeba') || etaa77.adminEntity?.includes('Governatorato dello Scioa')) {
+            return fail(`etaa77_scioa_anachronism_${etaa77?.name}`);
+          }
+          const etsi77 = resolveId('ETSI', 77);
+          if (!etsi77 || !String(etsi77.note || '').includes('Arbegnoch')) return fail('etsi77_missing_arbegnoch');
+          // British Somaliland & French Somaliland stay UK / F_SOM
+          if (resolveId('HIST_XX_BRITISH_SOMALILAND', 77)?.o !== 'UK') return fail('brit_somaliland_changed');
+          if (resolveId('HIST_XX_FRENCH_SOMALILAND', 77)?.o !== 'F_COL') return fail('fr_somaliland_changed');
+
+          // 6. Rhineland, Montreux, Suez, Palestine, Hatay
+          if (!String(resolveId('DEA23', 77)?.adminEntity || '').includes('Rimilitarizzata')) return fail('rhineland_77_not_remil');
+          if (!String(resolveId('DEB11', 0)?.adminEntity || '').includes('Smilitarizzata')) return fail('rhineland_0_not_demil');
+          if (!String(resolveId('TR100', 77)?.adminEntity || '').includes('Montreux')) return fail('montreux_tr100');
+          if (!String(resolveId('TR222', 77)?.adminEntity || '').includes('Montreux')) return fail('montreux_tr222');
+          if (resolveId('TR631', 77)?.o !== 'F_SYR') return fail('hatay_leaked_out_of_syria');
+          if (resolveId('PAL_JRS', 77)?.o !== 'UK' || !String(resolveId('PAL_JRS', 77)?.note || '').includes('Peel')) return fail('palestine_77');
+
+          // 7. USSR 7 -> 11 SSRs (5 Dec 1936)
+          for (const ssrId of ['SOV_ADM1_ARM_126_Yerevan', 'SOV_ADM1_AZE_129_Contiguous_Azerbaijan', 'SOV_ADM1_GEO_108_Tbilisi', 'SOV_ADM1_KAZ_143_Almaty', 'SOV_ADM1_KGZ_175_Chuy_Region']) {
+            const r0 = resolveId(ssrId, 0);
+            const r77 = resolveId(ssrId, 77);
+            if (!r0 || !r77 || r77.o !== 'SOV') return fail(`ussr_ssr_${ssrId}`);
+            if (!String(r77.adminEntity || '').includes('11 RSS') && !String(r77.adminEntity || '').includes('Elevata da RSSA')) return fail(`ussr77_not_elevated_${ssrId}`);
+            if (!String(r0.adminEntity || '').includes('pre-Costituzione 5 Dic 1936')) return fail(`ussr0_not_pre_dec_${ssrId}`);
+          }
+
+          // 8. India (Sind/Orissa + Burma STILL RAJ!) & China (no 1937 war, Bao'an)
+          if (resolveId('PK_SIN', 77)?.o !== 'RAJ' || !String(resolveId('PK_SIN', 77)?.name || '').includes('Sind')) return fail('sind_77');
+          if (resolveId('IN_ORI', 77)?.o !== 'RAJ' || !String(resolveId('IN_ORI', 77)?.name || '').includes('Orissa')) return fail('orissa_77');
+          if (!String(resolveId('PK_SIN', 0)?.name || '').includes('Bombay')) return fail('sind_0_pre_apr36');
+          for (const mmId of ['MM_RAN', 'MM_MDY', 'MM_SHA']) {
+            if (byId.has(mmId) && resolveId(mmId, 77)?.o !== 'RAJ') return fail(`burma_separated_early_${mmId}`);
+          }
+          for (const chId of ['CHN_INNER_MONGOLIA', 'CHN_GUANGDONG', 'CHN_SHAANXI', 'CHN_BEIJING', 'CHN_SHANGHAI', 'CHN_JIANGSU']) {
+            if (resolveId(chId, 77)?.o !== 'CHI') return fail(`china_77_not_chi_${chId}`);
+          }
+          if (!String(resolveId('CHN_SHAANXI', 77)?.note || '').includes("Bao'an")) return fail('shaanxi_missing_baoan');
+
+          // 9. Orgs & Leadership Anti-1937/1938
+          const sdn = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'sdn')!;
+          const tri = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'tripartito')!;
+          const sdn77 = getOrgStateAtStep(sdn, 77);
+          const tri77 = getOrgStateAtStep(tri, 77);
+          if (!sdn77.activeMembers.some((m) => m.code === 'ITA')) return fail('sdn77_missing_ita');
+          if (!tri77.activeMembers.some((m) => m.code === 'GER') || !tri77.activeMembers.some((m) => m.code === 'JAP')) return fail('tri77_missing_ger_jap');
+          if (tri77.activeMembers.some((m) => m.code === 'ITA')) return fail('tri77_ita_joined_anticomintern_early');
+          if (resolveId('AT130', 77)?.o !== 'AUS') return fail('austria_anschluss_early');
+          if (!String(getOwnerMeta('UK', 77).leader || '').includes('Giorgio VI')) return fail('uk77_leader');
+          if (!String(getOwnerMeta('FRA', 77).leader || '').includes('Léon Blum')) return fail('fra77_leader');
+          if (!String(getOwnerMeta('GRE', 77).leader || '').includes('Metaxas')) return fail('gre77_leader');
+          if (!String(getOwnerMeta('IRE', 77).l(77) || '').includes('Stato Libero')) return fail('ire77_republic_early');
+          if (!HISTORICAL_FORTIFICATION_LINES.some((fl) => fl.id === 'spain_civil_war_front_1936' && fl.activeSteps.includes(77))) return fail('fort_spain77_missing');
+          if (!HISTORICAL_FORTIFICATION_LINES.some((fl) => fl.id === 'rhineland_demilitarized_jan1936' && fl.activeSteps.includes(0) && !fl.activeSteps.includes(77))) return fail('fort_rhine0_invalid');
+
+          return true;
+        },
+      },
+
     ];
 
 
@@ -31681,7 +31836,7 @@ export default function App() {
 
       setLoadProgress(15);
 
-      addLog(`Inizializzazione sala operativa globale (Cartografia Storica ${STEPS[0]?.d.trim().split(/\s+/).pop() || '1936'}–${STEPS[STEPS.length - 1]?.d.trim().split(/\s+/).pop() || '1966'})…`, 'ok');
+      addLog(`Inizializzazione sala operativa globale (Cartografia Storica ${STEPS[FIRST_CHRONOLOGICAL_STEP]?.d.trim().split(/\s+/).pop() || '1936'}–${STEPS[LAST_CHRONOLOGICAL_STEP]?.d.trim().split(/\s+/).pop() || '1999'})…`, 'ok');
 
 
 
@@ -31819,7 +31974,7 @@ export default function App() {
 
         setCurrentStep((prev) => {
 
-          if (prev >= STEPS.length - 1) {
+          if (prev === LAST_CHRONOLOGICAL_STEP) {
 
             setIsPlaying(false);
 
@@ -31827,7 +31982,7 @@ export default function App() {
 
           }
 
-          const next = prev + 1;
+          const next = getNextChronologicalStep(prev);
 
           setToastData({
 
@@ -31895,13 +32050,13 @@ export default function App() {
 
         e.preventDefault();
 
-        handleSelectStep(Math.min(STEPS.length - 1, currentStep + 1));
+        handleSelectStep(getNextChronologicalStep(currentStep));
 
       } else if (e.key === 'ArrowLeft') {
 
         e.preventDefault();
 
-        handleSelectStep(Math.max(0, currentStep - 1));
+        handleSelectStep(getPrevChronologicalStep(currentStep));
 
       } else if (e.key === 'Escape') {
 
@@ -32285,7 +32440,7 @@ export default function App() {
 
           <div className="absolute left-3.5 bottom-1.5 z-20 text-[10px] text-[#5c6268] tracking-[0.5px] font-mono-tech hidden 2xl:block pointer-events-none">
 
-            DATI: EUROSTAT NUTS-3 + HISTORICAL-BASEMAPS · RICOSTRUZIONE TOPONOMASTICA DINAMICA {STEPS[0]?.d.trim().split(/\s+/).pop() || '1936'}–{STEPS[STEPS.length - 1]?.d.trim().split(/\s+/).pop() || '1966'}
+            DATI: EUROSTAT NUTS-3 + HISTORICAL-BASEMAPS · RICOSTRUZIONE TOPONOMASTICA DINAMICA {STEPS[FIRST_CHRONOLOGICAL_STEP]?.d.trim().split(/\s+/).pop() || '1936'}–{STEPS[LAST_CHRONOLOGICAL_STEP]?.d.trim().split(/\s+/).pop() || '1999'}
 
           </div>
 

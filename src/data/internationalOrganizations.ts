@@ -125,10 +125,28 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     phases: [
       {
         fromStep: 0,
+        toStep: 0,
+        status: 'crisis',
+        statusLabel: 'Sanzioni Attive',
+        phaseTitle: 'Sanzioni SdN contro l’Italia (Guerra d’Etiopia)',
+        summary:
+          'Al 31 gennaio 1936 sono attive le sanzioni economiche della SdN contro l’Italia (dal nov 1935) per l’invasione dell’Etiopia. Germania e Giappone sono già usciti (1933).',
+      },
+      {
+        fromStep: 0.5,
+        toStep: 0.5,
+        status: 'crisis',
+        statusLabel: 'Sanzioni Revocate',
+        phaseTitle: 'Revoca Sanzioni (15 Lug 1936) · Italia Ancora Membro',
+        summary:
+          'Dopo l’annessione de facto dell’Etiopia (maggio 1936), il 15 luglio la SdN revoca le sanzioni contro l’Italia ma la maggioranza degli Stati non riconosce l’Impero Italiano. L’Italia resta membro fino all’11 dic 1937.',
+      },
+      {
+        fromStep: 1,
         toStep: 1,
         status: 'crisis',
         statusLabel: 'In Crisi',
-        phaseTitle: 'Sanzioni all’Italia, Guerra d’Etiopia & Ritiro Italo-Tedesco',
+        phaseTitle: 'Ritiro Italo-Tedesco & Anschluss',
         summary:
           'Dopo l’uscita di Germania e Giappone (1933) e il fallimento delle sanzioni contro l’Italia per l’Etiopia (revocate nel luglio 1936), l’Italia lascia la SdN l’11 dicembre 1937 e l’Anschluss del marzo 1938 cancella l’Austria senza reazioni di Ginevra.',
       },
@@ -3267,6 +3285,15 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
+        fromStep: 0.5,
+        toStep: 0.5,
+        status: 'forming',
+        statusLabel: 'Asse & Anticomintern',
+        phaseTitle: 'Asse Roma–Berlino (1° Nov 1936) & Patto Anti-Comintern GER+JAP (25 Nov 1936)',
+        summary:
+          'Il 1° novembre Mussolini annuncia a Milano l’Asse Roma–Berlino. Il 25 novembre Germania e Giappone firmano a Berlino il Patto Anti-Comintern (l’Italia vi aderirà solo il 6 novembre 1937).',
+      },
+      {
         fromStep: 0,
         toStep: 3,
         status: 'forming',
@@ -3313,6 +3340,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
     ],
     milestones: [
+      { step: 77, dateLabel: '25 Nov 1936', title: 'Patto Anti-Comintern (GER + JAP)', detail: 'Germania e Giappone firmano a Berlino il Patto Anti-Comintern (dopo l’annuncio dell’Asse Roma–Berlino del 1° nov; Italia aderirà solo il 6 nov 1937).' },
       { step: 4, dateLabel: '22 Mag 1939', title: 'Firma del Patto d’Acciaio', detail: 'Alleanza militare totale tra Terzo Reich e Regno d’Italia.' },
       { step: 7, dateLabel: '27 Set 1940', title: 'Patto Tripartito a Berlino', detail: 'Germania, Italia e Giappone formalizzano l’alleanza tripolare, seguiti dagli Stati balcanici.' },
       { step: 13, dateLabel: '8 Set 1943', title: 'Defezione del Regno d’Italia', detail: 'L’Armistizio di Cassibile spezza il nucleo europeo dell’Asse (nasce la RSI al Nord).' },
@@ -4583,9 +4611,11 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
 ];
 
 export function getOrgStateAtStep(org: InternationalOrganization, step: number): ResolvedOrgState {
+  // Scenario intercalato DIC 1936 (step 77) mappato sulla coordinata cronologica 0.5 (tra 0 e 1)
+  const evalStep = step === 77 ? 0.5 : step;
   let activePhase = org.phases[0];
   for (const ph of org.phases) {
-    if (step >= ph.fromStep && step <= ph.toStep) {
+    if (evalStep >= ph.fromStep && evalStep <= ph.toStep) {
       activePhase = ph;
       break;
     }
@@ -4595,11 +4625,11 @@ export function getOrgStateAtStep(org: InternationalOrganization, step: number):
   const formerMembers: OrgMemberEntry[] = [];
 
   for (const m of org.members) {
-    if (step >= m.joinStep) {
+    if (evalStep >= m.joinStep) {
       if (
         m.leaveStep !== undefined &&
-        step >= m.leaveStep &&
-        (m.rejoinStep === undefined || step < m.rejoinStep)
+        evalStep >= m.leaveStep &&
+        (m.rejoinStep === undefined || evalStep < m.rejoinStep)
       ) {
         if (m.exitType) {
           formerMembers.push(m);
