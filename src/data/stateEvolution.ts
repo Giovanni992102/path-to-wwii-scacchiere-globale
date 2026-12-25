@@ -14078,6 +14078,30 @@ const DEC_1937_GOVERNANCE_RULES: readonly GovernanceRule[] = [
   { ids: ['USA'], minStep: 78, maxStep: 78, leader: 'Franklin Delano Roosevelt (2° mandato 20 Gen · Neutrality Act 1° Mag · Crisi USS Panay 12 Dic 1937)', capital: 'Washington' },
 ];
 
+const DEC_1938_GOVERNANCE_RULES: readonly GovernanceRule[] = [
+  { ids: ['GER'], minStep: 79, maxStep: 79, f: 'Asse', leader: 'Führer Adolf Hitler (OKW 4 Feb · Ribbentrop Esteri · Anschluss Mar · Sudeti Ott · Kristallnacht 9–10 Nov)', capital: 'Berlino' },
+  { ids: ['CZE'], minStep: 79, maxStep: 79, l: 'Česko-Slovenská republika (Seconda Repubblica · Legge Federale 22 Nov 1938)', leader: 'Presidente Emil Hácha (30 Nov) · Jozef Tiso (Slovacchia) · Avgustyn Voloshyn (Chust)', capital: 'Praga' },
+  { ids: ['HUN'], minStep: 79, maxStep: 79, leader: 'Reggente Miklós Horthy · P.M. Béla Imrédy (Primo Arbitrato di Vienna · 2 Nov 1938)', capital: 'Budapest' },
+  { ids: ['POL'], minStep: 79, maxStep: 79, leader: 'Pres. Ignacy Mościcki · Est. Józef Beck (Annessione Zaolzie · 2 Ott 1938)', capital: 'Varsavia' },
+  { ids: ['TUR'], minStep: 79, maxStep: 79, l: 'Repubblica di Turchia (Presidenza İsmet İnönü · Pre-Hatay Giu 1939)', leader: 'Presidente İsmet İnönü (dall’11 Nov 1938 · morte Atatürk 10 Nov)', capital: 'Ankara' },
+  { ids: ['HAT'], minStep: 79, maxStep: 79, l: 'Stato di Hatay (Hatay Devleti · 2 Set 1938 · Pre-Annessione TUR 1939)', leader: 'Presidente Tayfur Sökmen · P.M. Abdurrahman Melek', capital: 'Antakya' },
+  { ids: ['IRE'], minStep: 79, maxStep: 79, l: 'Éire / Irlanda (Treaty Ports Restituiti Lug–Ott 1938)', leader: 'Presidente Douglas Hyde (25 Giu 1938) · Taoiseach Éamon de Valera', capital: 'Dublino' },
+  { ids: ['FRA'], minStep: 79, maxStep: 79, leader: 'Presidente Albert Lebrun · P.M. Édouard Daladier (10 Apr · Dich. Franco-Tedesca 6 Dic 1938)', capital: 'Parigi' },
+  { ids: ['UK'], minStep: 79, maxStep: 79, leader: 'Re Giorgio VI · P.M. Neville Chamberlain · Esteri Lord Halifax (Accordi Pasqua in vigore 16 Nov)', capital: 'Londra' },
+  { ids: ['ITA'], minStep: 79, maxStep: 79, f: 'Asse', l: "Regno d'Italia — Impero (Scioa 11 Nov · Accordi di Pasqua 16 Nov)", leader: 'Re Vittorio Emanuele III · Benito Mussolini (Leggi razziali 17 Nov · Camera 30 Nov 1938)', capital: 'Roma' },
+  { ids: ['SPA'], minStep: 79, maxStep: 79, f: 'Asse', l: 'Estado Español — Bando Nacional (Aquila di San Giovanni · 2 Feb 1938)', leader: 'Generalísimo Francisco Franco (Vinaròs 15 Apr · Fine Ebro 16 Nov · Catalogna 23 Dic)', capital: 'Burgos' },
+  { ids: ['SPR'], minStep: 79, maxStep: 79, f: 'Comintern', l: 'Seconda Repubblica Spagnola (Divisa in Due Sacche · Barcellona)', leader: 'Pres. Manuel Azaña · P.M. Juan Negrín', capital: 'Barcellona' },
+  { ids: ['ROM'], minStep: 79, maxStep: 79, l: 'Regno di Romania (Dittatura Reale · Costituzione Feb 1938)', leader: 'Re Carlo II (eliminazione Codreanu · 30 Nov 1938)', capital: 'Bucarest' },
+  { ids: ['SOV'], minStep: 79, maxStep: 79, f: 'Comintern', leader: 'Iosif Stalin · NKVD Lavrentij Berija (dal 25 Nov 1938 · post-Ežovščina)', capital: 'Mosca' },
+  { ids: ['SIA'], minStep: 79, maxStep: 79, l: 'Regno del Siam (Pre-Thailandia Giu 1939)', leader: 'P.M. Feldm. Plaek Phibunsongkhram / Phibun (dal 16 Dic 1938)', capital: 'Bangkok' },
+  { ids: ['CHI'], minStep: 79, maxStep: 79, f: 'Alleati', l: 'Repubblica di Cina (Capitale di Guerra a Chongqing)', leader: 'Generalissimo Chiang Kai-shek (post-Wuhan/Canton Ott · defezione Wang Jingwei Dic)', capital: 'Chongqing' },
+  { ids: ['WJ_CHI'], minStep: 79, maxStep: 79, f: 'Fantoccio', l: 'Governo Riformato (Nanchino, 28 Mar 1938) & Provvisorio (Pechino) · 5 Colori', leader: 'Liang Hongzhi (Nanchino) / Wang Kemin (Pechino) · pre-Wang Jingwei Mar 1940', capital: 'Nanchino / Pechino' },
+  { ids: ['MEX'], minStep: 79, maxStep: 79, leader: 'Presidente Lázaro Cárdenas (Nazionalizzazione Petrolio / Pemex · 18 Mar 1938)', capital: 'Città del Messico' },
+  { ids: ['ARG'], minStep: 79, maxStep: 79, leader: 'Presidente Roberto María Ortiz (dal 20 Feb 1938)', capital: 'Buenos Aires' },
+  { ids: ['URU'], minStep: 79, maxStep: 79, leader: 'Presidente Alfredo Baldomir (da Giu 1938)', capital: 'Montevideo' },
+  { ids: ['CHL'], minStep: 79, maxStep: 79, leader: 'Presidente Pedro Aguirre Cerda (Frente Popular · dal 24 Dic 1938)', capital: 'Santiago' },
+];
+
 type DynamicLeader = string | ((s?: number) => string);
 
 interface InternalRule extends Omit<GovernanceRule, 'leader'> {
@@ -14145,6 +14169,34 @@ export function applyChronologicalStateOverrides(meta: OwnerConfig, step: number
   }
 
   let next = meta;
+  // Scenario intercalato DIC 1938 (Step 79): parte da OTT 1938 (2) + override Nov-Dic 1938
+  if (step === 79) {
+    let next = applyChronologicalStateOverrides(meta, 2);
+    for (const rule of DEC_1938_GOVERNANCE_RULES as readonly InternalRule[]) {
+      if (!rule.ids.includes(id)) continue;
+      const resolvedLeader = typeof rule.leader === 'function' ? rule.leader(79) : rule.leader;
+      const resolvedLabel =
+        rule.l !== undefined
+          ? typeof rule.l === 'function'
+            ? () => (rule.l as (s: number, prev: OwnerConfig) => string)(79, next)
+            : () => rule.l as string
+          : next.l;
+      next = {
+        ...next,
+        ...(rule.c !== undefined ? { c: rule.c } : {}),
+        ...(rule.f !== undefined ? { f: rule.f } : {}),
+        ...(rule.shortName !== undefined ? { shortName: rule.shortName } : {}),
+        ...(resolvedLeader !== undefined ? { leader: resolvedLeader } : {}),
+        ...(rule.capital !== undefined ? { capital: rule.capital } : {}),
+        ...(rule.tier !== undefined ? { tier: rule.tier } : {}),
+        ...(rule.overlordCode !== undefined ? { overlordCode: rule.overlordCode } : {}),
+        ...(rule.isSubject !== undefined ? { isSubject: rule.isSubject } : {}),
+        l: resolvedLabel,
+      };
+    }
+    return next;
+  }
+
   for (const rule of GOVERNANCE_RULES as readonly InternalRule[]) {
     if (step < rule.minStep || step > rule.maxStep) continue;
     if (!rule.ids.includes(id)) continue;

@@ -993,7 +993,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   MEJ: (step?: number) =>
 
-    typeof step === 'number' && (step === 0 || step === 77 || step === 78)
+    typeof step === 'number' && (step === 0 || step === 77 || step === 78 || step === 79)
 
       ? officialSvgFlag('MEJ_1936', 'Governo Militare Mongolo / Comitato Unito del Mengjiang (12 Mag 1936 – 31 Ago 1939)')
 
@@ -4810,7 +4810,7 @@ export function getCountryFlagSvg(ownerKey: string, step: number = 0): string {
 
   const canon = canonicalizeOwnerCode(cleanKey);
 
-  // Scenario DIC 1936 (Step 77) / DIC 1937 (Step 78) intercalati: nessuna insegna 1938-1999 può mai trapelare
+  // Scenario DIC 1936 (77) / DIC 1937 (78) / DIC 1938 (79) intercalati: nessuna insegna futura può mai trapelare
   const effectiveStep =
     step === 77 &&
     !['SPA', 'SPA_1936', 'EUS', 'EUS_1936', 'IKURRINA', 'ZSFSR_1936'].includes(cleanKey) &&
@@ -4836,7 +4836,9 @@ export function getCountryFlagSvg(ownerKey: string, step: number = 0): string {
           canon !== 'CHI_PROV' &&
           canon !== 'MEJ'
         ? 0
-        : step;
+        : step === 79 && !['MEJ', 'MEJ_1936'].includes(cleanKey) && canon !== 'MEJ'
+          ? 2
+          : step;
 
   const fn =
 
@@ -4952,7 +4954,10 @@ export function getSecondaryCoFlag(
     return getSecondaryCoFlag(ownerCode, 0, context);
   }
 
-  // Insegne autonome aperte in Country Viz -> mostra la bandiera dello Stato sovrano nel 2° riquadro
+  // Scenario DIC 1938 (Step 79 intercalato tra OTT 1938 e MAR 1939): delega stretta a step 2 (zero leak 1939+)
+  if (step === 79) {
+    return getSecondaryCoFlag(ownerCode, 2, context);
+  }
   if (display === 'RAJ_VICEROY') {
     return {
       code: 'RAJ',

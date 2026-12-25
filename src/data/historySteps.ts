@@ -27,14 +27,14 @@ export const STEPS: StepInfo[] = [
   },
   {
     d: 'OTT 1938',
-    t: 'Patto di Monaco & Arbitrato di Vienna',
-    headline: 'La Crisi dei Sudeti e la Cessione Territoriale',
-    desc: 'La Conferenza di Monaco sancisce la cessione del territorio dei Sudeti al Reich tedesco. Con il Primo Arbitrato di Vienna l\'Ungheria ottiene la Slovacchia meridionale; la Polonia occupa Cieszyn. In Cina, dopo l\'allagamento del Fiume Giallo a Huayuankou e la caduta di Wuhan e Canton, Chiang Kai-shek stabilisce la capitale di guerra a Chongqing.',
+    t: 'Patto di Monaco, Sudeti, Zaolzie, Hatay, Vinaròs, Wuhan, Canton & Pace del Chaco (Mar – 31 Ott 1938)',
+    headline: 'La Crisi dei Sudeti, la Spaccatura della Repubblica Spagnola e la Caduta di Wuhan e Canton',
+    desc: 'Al 31 ottobre 1938 (prima del Primo Arbitrato di Vienna del 2 novembre) gli Accordi di Monaco hanno sancito la cessione dei Sudeti al Reich tedesco (1–10 ott) e di Zaolzie alla Polonia (2 ott), mentre l’Accordo di Žilina (6 ott) avvia l’autonomia slovacca; la Slovacchia meridionale e la Rutenia meridionale restano ancora cecoslovacche fino al 2 novembre. Nasce lo Stato di Hatay (2 set, Antakya). In Spagna i nazionalisti riconquistano Teruel (22 feb), raggiungono il Mediterraneo a Vinaròs (15 apr) spaccando in due la Repubblica e combattono la fase culminante della Battaglia dell’Ebro (in corso). In Cina cadono Xuzhou (19 mag), Canton (21 ott) e Wuhan (25–27 ott), con la deviazione del Fiume Giallo a Huayuankou (9 giu); sul confine sovietico-mancese si chiude il Lago Khasan (lug–ago). Bolivia e Paraguay firmano la Pace del Chaco (21 lug / lodo 10 ott); l’Irlanda recupera i Treaty Ports (lug–ott) ed elegge Douglas Hyde (25 giu).',
     theaterEvents: {
-      europe: 'La Cecoslovacchia perde le fortificazioni nei Sudeti. Nasce lo Stato di Hatay (Repubblica di Hatay) con capitale Antakya sotto la presidenza di Tayfur Sökmen.',
-      asia: 'Battaglia di Wuhan e caduta di Canton: le forze nipponiche occupano lo Hubei e bloccano le coste meridionali. Chiang Kai-shek trasferisce la Capitale di Guerra a Chongqing, rifornita dalla Strada della Birmania.',
-      africa: 'Rafforzamento delle basi navali britanniche ad Alessandria e Aden; l\'Italia fortifica la Libia.',
-      americas: 'Conferenza Panamericana di Lima: riaffermazione della solidarietà continentale.',
+      europe: 'Accordi di Monaco e occupazione dei Sudeti (1–10 ott), Zaolzie alla Polonia (2 ott), dimissioni di Beneš (5 ott) e Accordo di Žilina (6 ott) — Primo Arbitrato di Vienna solo il 2 nov (in DIC 1938). Francia: PM Édouard Daladier (10 apr). Irlanda (Éire): Treaty Ports restituiti (lug–ott) e Pres. Douglas Hyde (25 giu). Spagna: spaccatura a Vinaròs (15 apr), caduta Castellón (14 giu), Battaglia dell’Ebro in corso al 31 ott. Nasce lo Stato di Hatay (2 set, Antakya). Turchia ancora sotto Atatürk.',
+      asia: 'Seconda Guerra Sino-Giapponese: caduta di Xuzhou (19 mag), deviazione del Fiume Giallo a Huayuankou (9 giu), Xiamen (mag), Jiujiang (26 lug), Canton (21 ott) e Wuhan (25–27 ott); capitale KMT a Chongqing. Lago Khasan (29 lug – 11 ago): cessate il fuoco status quo. Arabia Saudita: petrolio al pozzo Dammam n. 7 (3 mar).',
+      africa: 'AOI: ancora Governatorato di Addis Abeba al 31 ott 1938 (diventa Scioa solo l’11 nov 1938). Accordi di Pasqua anglo-italiani firmati il 16 apr (in vigore il 16 nov). Culmine Grande Rivolta Araba in Palestina (ott).',
+      americas: 'Messico: nazionalizzazione petrolifera / Pemex (18 mar). Bolivia e Paraguay: Pace della Guerra del Chaco (21 lug) e lodo arbitrale definitivo (10 ott 1938). Insediamenti di Roberto M. Ortiz (ARG, 20 feb) e Alfredo Baldomir (URU, giu).',
     },
   },
   {
@@ -1211,19 +1211,42 @@ export const STEPS: StepInfo[] = [
         "Stati Uniti: secondo mandato FDR (20 Gen), Neutrality Act (1° Mag) e crisi diplomatica per l'affondamento della USS Panay (12 Dic). Brasile: autogolpe Estado Novo di Getúlio Vargas (10 Nov). Bolivia: colpo di Stato del Col. Germán Busch (13 Lug). Paraguay: caduta di Rafael Franco (13 Ago → Félix Paiva). Nicaragua: insediamento di Anastasio Somoza (1° Gen). Confine Haiti–Repubblica Dominicana: Massacro del Prezzemolo (Ott, nessun cambio di confine).",
     },
   },
+  {
+    d: 'DIC 1938',
+    t: "PRIMO ARBITRATO DI VIENNA, KRISTALLNACHT, SCIOA, İNÖNÜ, FINE EBRO, OFFENSIVA CATALOGNA & ANTI-1939",
+    headline:
+      "Scenario al 31 Dicembre 1938 (1 Nov – 31 Dic 1938) · Primo Arbitrato di Vienna (Felvidék & Užhorod/Mukačevo → HUN 2/5–10 Nov) · Seconda Repubblica ČSR (Emil Hácha 30 Nov · Bratislava & Chust CZE) · Kristallnacht (9–10 Nov) · Leggi Razziali ITA (17 Nov) & Accordi di Pasqua (16 Nov) · Morte Atatürk → İnönü (10–11 Nov) · Governatorato dello Scioa AOI (11 Nov) · Fine Ebro (16 Nov) & Offensiva Catalogna in Corso (23–31 Dic · Barcellona/Tarragona/Madrid/Menorca Ancora SPR) · Woodhead Palestina (9 Nov), Berija NKVD (25 Nov), Changsha & Defezione Wang Jingwei (Hanoi), Phibun Siam & Dichiarazione di Lima (24 Dic)",
+    desc:
+      "Negli ultimi due mesi del 1938 si consolida l’ordine prebellico europeo e asiatico. Il 2 novembre il Primo Arbitrato di Vienna assegna all’Ungheria ~12.000 km² della Slovacchia meridionale (Felvidék: Komárno, Nové Zámky, Levice, Lučenec, Rimavská Sobota, Rožňava, Košice) e della Rutenia sud-occidentale (Užhorod, Mukačevo, Berehovo), occupati tra il 5 e il 10 novembre; la Seconda Repubblica Cecoslovacca (Legge Federale 22 nov, Pres. Emil Hácha 30 nov) conserva Boemia-Moravia, Slovacchia autonoma (Jozef Tiso, Bratislava) e Carpato-Ucraina (Avgustyn Voloshyn, Chust). Nella notte del 9–10 novembre si consuma la Kristallnacht su tutto il Reich (incluse ex Austria e Sudeti); il 17 novembre l’Italia promulga le leggi razziali (R.D.L. 1728), il 16 novembre entrano in vigore gli Accordi di Pasqua anglo-italiani (riconoscimento britannico dell’AOI) e il 30 novembre esplodono alla Camera le rivendicazioni irredentiste verso la Francia (Dichiarazione Franco-Tedesca il 6 dic). Il 10 novembre muore Atatürk e gli succede İsmet İnönü (11 nov); il 9 novembre la Commissione Woodhead dichiara impraticabile il Piano Peel; l’11 novembre nasce il Governatorato dello Scioa in AOI (R.D.L. 1857). In Spagna la Battaglia dell’Ebro termina il 16 novembre e il 23 dicembre scatta l’Offensiva di Catalogna (in corso al 31 dic: Lérida/Segre sfondati, ma Tarragona, Barcellona, Gerona, Menorca, Madrid e Valencia restano repubblicane). In URSS Berija sostituisce Ežov all’NKVD (25 nov); in Romania eliminato Codreanu (30 nov); in Cina incendio di Changsha (nov, città ancora CHI) e fuga di Wang Jingwei ad Hanoi (dic, regime solo nel 1940); in Siam Phibun diventa PM (16 dic, nome ancora Siam fino al 24 giu 1939); nelle Americhe Aguirre Cerda in Cile e Dichiarazione di Lima (24 dic).",
+    theaterEvents: {
+      europe:
+        "Primo Arbitrato di Vienna (2 nov · occupazione 5–10 nov): Felvidék e Rutenia sud-occidentale (Košice, Užhorod, Mukačevo) ceduti all’Ungheria. Seconda Repubblica Cecoslovacca (Legge Federale 22 nov · Pres. Emil Hácha 30 nov · Bratislava & Chust ancora CZE). Reich Tedesco: Kristallnacht (9–10 nov). Italia: Accordi di Pasqua in vigore (16 nov), leggi razziali R.D.L. 1728 (17 nov) e rivendicazioni irredentiste alla Camera (30 nov). Dichiarazione Franco-Tedesca (6 dic). Romania: eliminazione Codreanu (30 nov). URSS: Lavrentij Berija all’NKVD (25 nov). Spagna: fine Battaglia dell’Ebro (16 nov) e avvio Offensiva di Catalogna (23–31 dic · Barcellona, Tarragona, Gerona, Menorca, Madrid e Valencia ancora SPR). Anti-1939: Memel ancora LIT, Albania ancora ALB, Cecoslovacchia non ancora smembrata.",
+      asia:
+        "Turchia: morte di Mustafa Kemal Atatürk (10 nov) ed elezione di İsmet İnönü (11 nov). Stato di Hatay ancora entità autonoma separata dalla Turchia (pre-giu/lug 1939). Palestina Britannica: Commissione Woodhead (9 nov) dichiara impraticabile il Piano Peel. Cina: incendio di Changsha (nov, ancora CHI); a dicembre Wang Jingwei fugge da Chongqing ad Hanoi lanciando un appello di pace col Giappone (regime a Nanchino solo mar 1940); Hainan ancora CHI. Siam: feldmaresciallo Phibun primo ministro (16 dic · nome ancora Siam fino al 24 giu 1939).",
+      africa:
+        "Africa Orientale Italiana (AOI): R.D.L. n. 1857 dell’11 novembre 1938 sopprime il Governatorato di Addis Abeba istituendo il più ampio Governatorato dello Scioa; riconoscimento britannico dell’AOI con l’entrata in vigore degli Accordi di Pasqua (16 nov). Libia Italiana ancora colonia separata al 31 dic 1938 (integrazione 4 province costiere solo con R.D.L. 9 gennaio 1939).",
+      americas:
+        "VIII Conferenza Panamericana — Dichiarazione di Lima sulla solidarietà continentale (24 dic). Cile: insediamento del Presidente Pedro Aguirre Cerda (Frente Popular, 24 dic). Chaco Boreal: confini definitivi ratificati dal lodo arbitrale del 10 ottobre 1938.",
+    },
+  },
 ];
 
 /** Indice stabile dello scenario intercalato 31 Dicembre 1936 (posizionato cronologicamente tra 0 e 78). */
 export const STEP_DIC_1936 = 77;
 /** Indice stabile dello scenario intercalato 31 Dicembre 1937 (posizionato cronologicamente tra 77 e 1). */
 export const STEP_DIC_1937 = 78;
+/** Indice stabile dello scenario intercalato 31 Dicembre 1938 (posizionato cronologicamente tra 2 e 3). */
+export const STEP_DIC_1938 = 79;
 
-/** Sequenza cronologica canonica dell'intera timeline: GEN 1936 (0) -> DIC 1936 (77) -> DIC 1937 (78) -> MAR 1938 (1) -> ... -> DIC 1999 (76). */
+/** Sequenza cronologica canonica dell'intera timeline: GEN 1936 (0) -> DIC 1936 (77) -> DIC 1937 (78) -> MAR 1938 (1) -> OTT 1938 (2) -> DIC 1938 (79) -> MAR 1939 (3) -> ... -> DIC 1999 (76). */
 export const TIMELINE_ORDER: readonly number[] = [
   0,
   STEP_DIC_1936,
   STEP_DIC_1937,
-  ...Array.from({ length: 76 }, (_, idx) => idx + 1),
+  1,
+  2,
+  STEP_DIC_1938,
+  ...Array.from({ length: 74 }, (_, idx) => idx + 3),
 ];
 
 export const FIRST_CHRONOLOGICAL_STEP = TIMELINE_ORDER[0];

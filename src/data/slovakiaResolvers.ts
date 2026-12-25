@@ -178,13 +178,33 @@ export function resolveFelvidek(
   const isSouthRuthenia =
     low.includes('ruthenia') || low.includes('karpatalja') || low.includes('uzhorod') || low.includes('mukacevo');
 
-  if (s < 2) {
+  // Step 79 (DIC 1938): Primo Arbitrato di Vienna (2 Nov / 5–10 Nov 1938) — Felvidék & Kárpátalja Meridionale a HUN
+  if (s === 79) {
+    return res(
+      'HUN',
+      name,
+      isSouthRuthenia
+        ? 'Kárpátalja Meridionale / Užhorod, Mukačevo & Berehovo — Primo Arbitrato di Vienna (2/5–10 Nov 1938)'
+        : `${name} — Felvidék / Slovacchia Meridionale (Primo Arbitrato di Vienna, 2/5–10 Nov 1938)`,
+      'Neutrale',
+      isSouthRuthenia
+        ? 'Magyar Királyság — Visszatért Kárpátalja (Primo Arbitrato di Vienna · Nov 1938)'
+        : 'Magyar Királyság — Felvidék (Primo Arbitrato di Vienna · Nov 1938)'
+    );
+  }
+
+  // Steps 0, 1, 2 (GEN 1936 – 31 OTT 1938): ancora cecoslovacche prima del Primo Arbitrato di Vienna (2 nov 1938)!
+  if (s <= 2) {
     return res(
       'CZE',
       name,
-      _note ? `${_note} — Československá republika (Južné Slovensko / Podkarpatsko)` : 'Krajina Slovenská (Československá republika)',
+      s === 2
+        ? `${_note ? _note + ' — ' : ''}Seconda Repubblica Cecoslovacca (post-Žilina 6 ott · pre-Primo Arbitrato di Vienna 2 nov 1938)`
+        : _note
+          ? `${_note} — Československá republika (Južné Slovensko / Podkarpatsko)`
+          : 'Krajina Slovenská (Československá republika)',
       undefined,
-      isSouthRuthenia ? 'Československá republika — Podkarpatská Rus' : 'Československá republika — Južné Slovensko'
+      isSouthRuthenia ? 'Československá republika — Podkarpatská Rus (pre-2 Nov 1938)' : 'Československá republika — Južné Slovensko (pre-2 Nov 1938)'
     );
   }
 

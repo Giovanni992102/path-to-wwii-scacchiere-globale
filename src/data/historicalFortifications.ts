@@ -67,7 +67,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Ouvrage Fermont', coords: [5.73, 49.47], desc: 'Grosso sbarramento d\'arresto del settore fortificato della Crusnes.' },
       { name: 'Ouvrage Schoenenbourg', coords: [7.91, 48.97], desc: 'Forte d\'artiglieria protagonista di intensi duelli di fuoco nel 1940.' },
     ],
-    activeSteps: [0, 77, 78, 1, 2, 3, 4, 5, 6, 7],
+    activeSteps: [0, 77, 78, 1, 2, 79, 3, 4, 5, 6, 7],
   },
   {
     id: 'siegfried_line',
@@ -120,7 +120,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Panzerwerk 717 (Werkgruppe Scharnhorst)', coords: [15.48, 52.42], desc: 'Complesso corazzato ipogeo a tre piani con cupole d\'acciaio da 200 mm, mitragliatrici binate e lanciafiamme M19.' },
       { name: 'Burschener Schleife', coords: [15.50, 52.47], desc: 'Sistema idraulico strategico con chiuse mobili e canali allagabili per creare fossati anticarro invalicabili.' },
     ],
-    activeSteps: [0, 77, 78, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    activeSteps: [0, 77, 78, 1, 2, 79, 3, 4, 5, 6, 7, 8, 9, 10, 11],
   },
   {
     id: 'heilsberg_line',
@@ -166,7 +166,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Forte Summa (Settore Lähde)', coords: [29.12, 60.54], desc: 'Epicentro delle più violente offensive sovietiche durante la Guerra d\'Inverno.' },
       { name: 'Forte Taipale', coords: [30.48, 60.61], desc: 'Pilastro orientale della linea sul Lago Ladoga; resistette intatto fino alla pace.' },
     ],
-    activeSteps: [0, 77, 78, 1, 2, 3, 4, 5, 6],
+    activeSteps: [0, 77, 78, 1, 2, 79, 3, 4, 5, 6],
   },
   {
     id: 'metaxas_line',
@@ -189,7 +189,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Fort Roupel', coords: [23.37, 41.34], desc: 'Fortezza leggendaria a controllo del varco della Valle dello Strimone.' },
       { name: 'Forte Nymfaia', coords: [25.42, 41.36], desc: 'Sbarramento fortificato della Tracia orientale verso la Bulgaria.' },
     ],
-    activeSteps: [0, 77, 78, 1, 2, 3, 4, 5, 6, 7, 8],
+    activeSteps: [0, 77, 78, 1, 2, 79, 3, 4, 5, 6, 7, 8],
   },
   {
     id: 'stalin_line',
@@ -217,7 +217,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Distretto Fortificato di Minsk', coords: [27.42, 53.92], desc: 'Oltre 300 bunker in cemento a protezione della direttrice verso Mosca.' },
       { name: 'Distretto Fortificato di Kiev (KiUR)', coords: [30.38, 50.48], desc: 'Cintura fortificata sul fiume Dnepr a difesa della capitale ucraina.' },
     ],
-    activeSteps: [0, 77, 78, 1, 2, 3, 4, 5, 6, 7, 8],
+    activeSteps: [0, 77, 78, 1, 2, 79, 3, 4, 5, 6, 7, 8],
   },
   {
     id: 'molotov_line',
@@ -406,7 +406,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Grebbeberg (Rhenen)', coords: [5.58, 51.95], desc: 'Colle fortificato chiave lungo il Basso Reno, perno della resistenza olandese contro le truppe scelte tedesche.' },
       { name: 'Sbarramento di Amersfoort', coords: [5.40, 52.16], desc: 'Postazioni di casematte e chiuse idrauliche per l\'allagamento a nord della linea.' },
     ],
-    activeSteps: [0, 77, 78, 1, 2, 3, 4, 5, 6],
+    activeSteps: [0, 77, 78, 1, 2, 79, 3, 4, 5, 6],
   },
   {
     id: 'waterlinie',
@@ -608,7 +608,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Ouvrage de Mont Agel (Peille)', coords: [7.42, 43.77], desc: 'Perno d\'artiglieria pesante del settore Alpi Marittime a 1.140 m a dominare il Principato di Monaco e la costa ligure.' },
       { name: 'Ouvrage Cap Martin (Menton)', coords: [7.48, 43.75], desc: 'Opera costiera avanzata a Roquebrune-Cap-Martin; bloccò l\'avanzata della divisione Cosseria lungo la litoranea dei Balzi Rossi.' },
     ],
-    activeSteps: [0, 77, 78, 1, 2, 3, 4, 5, 6, 7],
+    activeSteps: [0, 77, 78, 1, 2, 79, 3, 4, 5, 6, 7],
   },
   {
     id: 'rupnik_line',
@@ -775,7 +775,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Oscarsborg Hovedfort (Kaholmen)', coords: [10.61, 59.67], desc: 'Batteria principale con cannoni pesanti da 28 cm Krupp e stazione lanciasiluri ipogea sommersa.' },
       { name: 'Kopås batteri', coords: [10.64, 59.68], desc: 'Batteria d\'appoggio rapido da 15 cm a protezione del passaggio est.' },
     ],
-    activeSteps: [0, 77, 78, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    activeSteps: [0, 77, 78, 1, 2, 79, 3, 4, 5, 6, 7, 8, 9, 10, 11],
   },
   {
     id: 'boden_fortress',
@@ -798,7 +798,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Rödbergsfortet', coords: [21.68, 65.82], desc: 'Il più grande forte ipogeo d\'artiglieria pesante in caverna granitica armato di cannoni da 15 cm.' },
       { name: 'Degerbergsfortet', coords: [21.64, 65.84], desc: 'Forte corazzato a sbarramento della ferrovia verso Luleå e la costa.' },
     ],
-    activeSteps: [0, 77, 78, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    activeSteps: [0, 77, 78, 1, 2, 79, 3, 4, 5, 6, 7, 8, 9, 10, 11],
   },
   {
     id: 'hegra_fortress',
@@ -6404,6 +6404,99 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     ],
     activeSteps: [78],
   },
+  // --- SCENARIO DIC 1938 (STEP 79) ---
+  {
+    id: "spain_catalonia_front_1938",
+    name: "Offensiva di Catalogna — Fronte Segre / Basso Ebro (31 Dic 1938)",
+    nation: "SPA vs SPR",
+    builder: "Bando Nacional & CTV vs Seconda Repubblica (Sacca Catalana)",
+    description:
+      "Dopo la fine della Battaglia dell’Ebro (16 nov 1938), dal 23 dicembre le colonne franchiste sfondano sul Segre e il basso Ebro (Lérida occidentale / NO Tarragona). Tarragona (15 gen) e Barcellona (26 gen 1939) restano ancora repubblicane.",
+    type: "field",
+    color: "#d97706",
+    coordinates: [
+      [0.95, 42.65], [0.85, 42.10], [0.78, 41.65], [0.65, 41.20], [0.55, 40.80], [0.70, 40.55],
+    ],
+    keyForts: [
+      { name: "Lérida / Segre (Offensiva in Corso)", coords: [0.62, 41.62], desc: "Sfondamento franchista del 23–31 dicembre 1938." },
+      { name: "Vinaròs (15 Apr 1938)", coords: [0.47, 40.47], desc: "Spaccatura della Repubblica Spagnola in due sacche." },
+    ],
+    activeSteps: [79],
+  },
+  {
+    id: "spain_center_south_front_1938",
+    name: "Fronte Centro-Meridionale della Repubblica Spagnola (31 Dic 1938)",
+    nation: "SPA vs SPR",
+    builder: "Bando Nacional vs Seconda Repubblica (Zona Centro-Levante)",
+    description:
+      "Dopo la presa di Castellón (14 giu) e la riduzione di La Serena (lug), la sacca centro-meridionale (Madrid, Valencia, Alicante, Murcia, Almería) è separata dalla Catalogna.",
+    type: "field",
+    color: "#b45309",
+    coordinates: [
+      [-0.04, 40.00], [-0.85, 40.15], [-1.70, 40.35], [-2.85, 40.75], [-3.73, 40.44],
+      [-4.35, 39.85], [-5.45, 38.90], [-4.85, 38.00], [-4.10, 37.35], [-3.55, 36.75],
+    ],
+    keyForts: [
+      { name: "Teruel (Riconquistata SPA · 22 Feb)", coords: [-1.11, 40.34], desc: "Saldamento del fronte d’Aragona." },
+      { name: "Madrid (Ancora SPR)", coords: [-3.73, 40.44], desc: "Resiste fino al marzo 1939." },
+    ],
+    activeSteps: [79],
+  },
+  {
+    id: "china_front_dec1938",
+    name: "Fronte Seconda Guerra Sino-Giapponese (31 Dic 1938)",
+    nation: "JAP / WJ_CHI vs CHI / CCP_CHI",
+    builder: "Impero del Giappone vs Repubblica di Cina (Chongqing)",
+    description:
+      "Fronte saldato lungo Xuzhou (19 mag) e allagamento del Fiume Giallo (Huayuankou, 9 giu); cadute Wuhan (25–27 ott) e Canton (21 ott). Changsha e Hainan restano ancora cinesi.",
+    type: "field",
+    color: "#dc2626",
+    coordinates: [
+      [111.50, 40.10], [112.10, 37.90], [113.79, 34.91], [113.20, 32.50], [114.30, 30.59],
+      [116.00, 29.70], [118.40, 29.85], [120.15, 30.27],
+    ],
+    keyForts: [
+      { name: "Huayuankou (9 Giu 1938)", coords: [113.79, 34.91], desc: "Deviazione del Fiume Giallo verso sud." },
+      { name: "Wuhan (25–27 Ott 1938)", coords: [114.30, 30.59], desc: "Capitale KMT spostata interamente a Chongqing." },
+    ],
+    activeSteps: [79],
+  },
+  {
+    id: "first_vienna_award_border_1938",
+    name: "Nuova Frontiera Ungheria–Cecoslovacchia (Primo Arbitrato di Vienna · 2 Nov 1938)",
+    nation: "HUN / CZE",
+    builder: "Arbitrato Italo-Tedesco di Vienna (2 Nov / 5–10 Nov 1938)",
+    description:
+      "Linea di cessione del Felvidék meridionale (Komárno, Nové Zámky, Levice, Lučenec, Rimavská Sobota, Rožňava, Košice) e della Rutenia sud-occidentale (Užhorod, Mukačevo, Berehovo) all’Ungheria. Chust e Bratislava restano in CZE.",
+    type: "medium",
+    color: "#16a34a",
+    coordinates: [
+      [17.30, 48.22], [18.16, 48.08], [18.61, 48.26], [19.67, 48.36], [20.53, 48.70],
+      [21.26, 48.76], [22.29, 48.66], [22.71, 48.49],
+    ],
+    keyForts: [
+      { name: "Košice / Kassa (HUN)", coords: [21.26, 48.72], desc: "Ingresso di Horthy (nov 1938)." },
+      { name: "Chust (Cap. Carpato-Ucraina CZE)", coords: [23.30, 48.17], desc: "Resta cecoslovacca fino al marzo 1939." },
+    ],
+    activeSteps: [79],
+  },
+  {
+    id: "chaco_final_border_1938",
+    name: "Frontiera Definitiva del Chaco Boreal (Lodo 10 Ott 1938)",
+    nation: "PRY / BOL",
+    builder: "Trattato di Buenos Aires (21 Lug) & Lodo Arbitrale (10 Ott 1938)",
+    description:
+      "Demarcazione finale post-Guerra del Chaco: circa tre quarti al Paraguay, fascia nord-occidentale con Puerto Suárez alla Bolivia.",
+    type: "medium",
+    color: "#eab308",
+    coordinates: [
+      [-62.65, -22.25], [-61.80, -20.85], [-60.35, -19.85], [-58.15, -20.15],
+    ],
+    keyForts: [
+      { name: "Puerto Suárez (BOL)", coords: [-57.80, -18.97], desc: "Accesso fluviale boliviano al fiume Paraguay." },
+    ],
+    activeSteps: [2, 79],
+  },
 ];
 
 export const HISTORICAL_NAVAL_BASES: NavalBase[] = [
@@ -7257,6 +7350,9 @@ export const HISTORICAL_NAVAL_BASES: NavalBase[] = [
 export function getDynamicNavalBaseStatus(base: NavalBase, step: number): DynamicBaseStatus {
   if (step === 77 || step === 78) {
     return getDynamicNavalBaseStatus(base, 0);
+  }
+  if (step === 79) {
+    return getDynamicNavalBaseStatus(base, 2);
   }
   let displayName: string | undefined = base.name;
   let nation = base.nation;

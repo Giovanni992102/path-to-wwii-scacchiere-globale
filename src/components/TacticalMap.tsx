@@ -193,6 +193,16 @@ export function getCityIsCapital(city: HistoricalCity, step: number): boolean {
     if (nm.includes("yan'an") || nm.includes('yanan')) return true;
     return getCityIsCapital(city, 0);
   }
+  if (step === 79) {
+    const nm = String(city.name || '').toLowerCase();
+    if (nm.includes('barcelona') || nm.includes('barcellona')) return true;
+    if (nm.includes('chongqing')) return true;
+    if (nm.includes('wuhan')) return false;
+    if (nm.includes('antakya')) return true;
+    if (nm.includes('chust')) return true;
+    if (nm.includes('bratislava') || nm.includes('praga') || nm.includes('praha')) return true;
+    return getCityIsCapital(city, 2);
+  }
   if (typeof city.isCapital === 'function') {
     return city.isCapital(step);
   }
@@ -219,6 +229,19 @@ export function getCityOwner(city: HistoricalCity, step: number): string {
     if (nm.includes('rangoon') || nm.includes('yangon') || nm.includes('aden')) return 'UK';
     if (nm.includes('addis') || nm.includes('gondar') || nm.includes('harar') || nm.includes('mogadisc') || nm.includes('asmara')) return 'ITA';
     return getCityOwner(city, 0);
+  }
+  if (step === 79) {
+    const nm = String(city.name || '').toLowerCase();
+    if (nm.includes('košice') || nm.includes('kosice') || nm.includes('užhorod') || nm.includes('uzhorod') || nm.includes('komárno') || nm.includes('komarno')) return 'HUN';
+    if (nm.includes('chust') || nm.includes('bratislava') || nm.includes('praga') || nm.includes('praha')) return 'CZE';
+    if (nm.includes('wien') || nm.includes('vienna')) return 'GER';
+    if (nm.includes('antakya')) return 'HAT';
+    if (nm.includes('wuhan') || nm.includes('canton') || nm.includes('guangzhou') || nm.includes('qingdao')) return 'JAP';
+    if (nm.includes('nanjing') || nm.includes('nanchino')) return 'WJ_CHI';
+    if (nm.includes('chongqing') || nm.includes('changsha')) return 'CHI';
+    if (nm.includes('castell') || nm.includes('lérida') || nm.includes('lerida') || nm.includes('teruel')) return 'SPA';
+    if (nm.includes('barcelona') || nm.includes('barcellona') || nm.includes('tarragona') || nm.includes('madrid') || nm.includes('valencia')) return 'SPR';
+    return getCityOwner(city, 2);
   }
   if (city.owners) {
     for (let st = step; st >= 0; st--) {

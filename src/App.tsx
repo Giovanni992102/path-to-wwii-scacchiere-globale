@@ -8,6 +8,7 @@ import {
   STEPS,
   STEP_DIC_1936,
   STEP_DIC_1937,
+  STEP_DIC_1938,
   TIMELINE_ORDER,
   FIRST_CHRONOLOGICAL_STEP,
   LAST_CHRONOLOGICAL_STEP,
@@ -1104,11 +1105,15 @@ export default function App() {
 
           resolveFeature({ properties: { CNTR_CODE: 'SK', NUTS_ID: 'SK010', NAME: 'Bratislava' } }, 0).o === 'CZE' &&
 
-          // Step 2 (Ott 1938 / Primo Arbitrato di Vienna nov 1938): Nitra e Košice all'Ungheria, Bratislava a CZE
+          // Step 2 (Ott 1938 <= 31 Ott: pre-Primo Arbitrato di Vienna del 2 Nov -> ancora CZE!) e Step 79 (DIC 1938 -> HUN!)
 
-          resolveFeature({ properties: { CNTR_CODE: 'SK', NUTS_ID: 'SK023', NAME: 'Nitra' } }, 2).o === 'HUN' &&
+          resolveFeature({ properties: { CNTR_CODE: 'SK', NUTS_ID: 'SK023', NAME: 'Nitra' } }, 2).o === 'CZE' &&
 
-          resolveFeature({ properties: { CNTR_CODE: 'SK', NUTS_ID: 'SK042', NAME: 'Košice' } }, 2).o === 'HUN' &&
+          resolveFeature({ properties: { CNTR_CODE: 'SK', NUTS_ID: 'SK042', NAME: 'Košice' } }, 2).o === 'CZE' &&
+
+          resolveFeature({ properties: { CNTR_CODE: 'SK', NUTS_ID: 'SK023', NAME: 'Nitra' } }, 79).o === 'HUN' &&
+
+          resolveFeature({ properties: { CNTR_CODE: 'SK', NUTS_ID: 'SK042', NAME: 'Košice' } }, 79).o === 'HUN' &&
 
           resolveFeature({ properties: { CNTR_CODE: 'SK', NUTS_ID: 'SK010', NAME: 'Bratislava' } }, 2).o === 'CZE' &&
 
@@ -1200,7 +1205,7 @@ export default function App() {
 
             ruthNorth.__resolve(0).o === 'CZE' &&
 
-            // Step 2 (Patto di Monaco & Primo Arbitrato di Vienna): Sudeti a GER, Zaolzie a POL, Felvidék a HUN, Praga e Bratislava a CZE
+            // Step 2 (Patto di Monaco <= 31 Ott 1938): Sudeti a GER, Zaolzie a POL, Felvidék ancora CZE (Arbitrato Vienna 2 Nov -> Step 79 HUN)
 
             eger.__resolve(2).o === 'GER' &&
 
@@ -1214,9 +1219,11 @@ export default function App() {
 
             zaolzie.__resolve(2).adminEntity?.includes('Województwo Śląskie') &&
 
-            felKosice.__resolve(2).o === 'HUN' &&
+            felKosice.__resolve(2).o === 'CZE' &&
 
-            felKosice.__resolve(2).adminEntity?.includes('Felvidék') &&
+            felKosice.__resolve(3).o === 'HUN' &&
+
+            felKosice.__resolve(3).adminEntity?.includes('Felvidék') &&
 
             praha.__resolve(2).o === 'CZE' &&
 
@@ -16120,9 +16127,9 @@ export default function App() {
             return fail('brat_kraj_s23');
           }
 
-          // First Vienna Award (Nov 1938 -> Step 2-16 HUN -> Step 17+ CZE)
+          // First Vienna Award (2 Nov 1938 -> Step 2 still CZE, Step 79/3-16 HUN -> Step 17+ CZE)
           for (const fel of [csal, nz, luc, kos]) {
-            if (fel.__resolve(1).o !== 'CZE' || fel.__resolve(2).o !== 'HUN' || fel.__resolve(6).o !== 'HUN' || fel.__resolve(16).o !== 'HUN' || fel.__resolve(17).o !== 'CZE') {
+            if (fel.__resolve(1).o !== 'CZE' || fel.__resolve(2).o !== 'CZE' || fel.__resolve(3).o !== 'HUN' || fel.__resolve(6).o !== 'HUN' || fel.__resolve(16).o !== 'HUN' || fel.__resolve(17).o !== 'CZE') {
               return fail(`fel_${fel.id}_timeline`);
             }
             if (fel.__resolve(7).fac !== 'Asse' || fel.__resolve(21).fac !== 'Comintern') {
@@ -16144,8 +16151,8 @@ export default function App() {
             return fail('lw_timeline');
           }
 
-          // Subcarpathian Ruthenia South (Step 2 HUN) vs North Chust (Step 2 CZE -> Step 3 HUN -> Step 16 SOV)
-          if (rs.__resolve(2).o !== 'HUN' || rs.__resolve(15).o !== 'HUN' || rs.__resolve(16).o !== 'SOV') return fail('rs_timeline');
+          // Subcarpathian Ruthenia South (Step 2 CZE pre-2 Nov -> Step 79/3-15 HUN) vs North Chust (Step 2/79 CZE -> Step 3 HUN -> Step 16 SOV)
+          if (rs.__resolve(2).o !== 'CZE' || rs.__resolve(3).o !== 'HUN' || rs.__resolve(15).o !== 'HUN' || rs.__resolve(16).o !== 'SOV') return fail('rs_timeline');
           if (rn.__resolve(2).o !== 'CZE' || rn.__resolve(3).o !== 'HUN' || rn.__resolve(15).o !== 'HUN' || rn.__resolve(16).o !== 'SOV') return fail('rn_timeline');
 
           // Zaolzie (Munich Polish cession): CZE 0-1 -> POL 2-4 -> GER 5-17 -> CZE 18-26
@@ -16565,7 +16572,7 @@ export default function App() {
           const byId = new Map(INTERNATIONAL_ORGANIZATIONS.map((o) => [o.id, o]));
           for (const org of INTERNATIONAL_ORGANIZATIONS) {
             for (let s = 0; s < STEPS.length; s++) {
-              const evalS = s === STEP_DIC_1936 ? 0.5 : s === STEP_DIC_1937 ? 0.75 : s;
+              const evalS = s === STEP_DIC_1936 ? 0.5 : s === STEP_DIC_1937 ? 0.75 : s === STEP_DIC_1938 ? 2.5 : s;
               const covered = org.phases.some((ph) => evalS >= ph.fromStep && evalS <= ph.toStep);
               if (!covered) return fail(`${org.id}_gap_s${s}`);
             }
@@ -16673,7 +16680,7 @@ export default function App() {
 
           const pipe = processHistoricalCartographyPipeline(loadedProvs || [], loadedHbs || [], [], true);
           for (let s = 18; s < STEPS.length; s++) {
-            if (s === STEP_DIC_1936 || s === STEP_DIC_1937) continue; // DIC 1936 / DIC 1937 intercalati sono prebellici (non postbellici)
+            if (s === STEP_DIC_1936 || s === STEP_DIC_1937 || s === STEP_DIC_1938) continue; // DIC 1936/1937/1938 intercalati sono prebellici (non postbellici)
             const st = pipe.stats[s];
             if ((st.facArea['Asse'] || 0) > 0 || (st.facArea['Fantoccio'] || 0) > 0) {
               return fail(`postwar_axis_or_puppet_area_s${s}`);
@@ -21644,14 +21651,16 @@ export default function App() {
           };
           // Step 0 (GEN 1936): Cecoslovacchia integra
           for (const id of reqIds) if (!check(id, 0, 'CZE')) return false;
-          // Step 2 (OTT 1938): Sudeti/Hlucinsko GER, Zaolzie POL, Felvidek/South Ruthenia HUN, Nucleo/Slovacchia/Chust CZE
+          // Step 2 (OTT 1938 <= 31 Ott): Sudeti/Hlucinsko GER, Zaolzie POL, Felvidék/South Ruthenia ancora CZE (Arbitrato Vienna 2 Nov -> Step 79 HUN)
           if (
             !check('CZE_SUD_EGER', 2, 'GER') ||
             !check('CZE_SUD_KRUMMAU', 2, 'GER') ||
             !check('CZE_HLUCINSKO', 2, 'GER') ||
             !check('CZE_ZAOLZIE', 2, 'POL') ||
-            !check('CZE_FEL_KOSICE', 2, 'HUN') ||
-            !check('CZE_RUTHENIA_SOUTH', 2, 'HUN') ||
+            !check('CZE_FEL_KOSICE', 2, 'CZE') ||
+            !check('CZE_RUTHENIA_SOUTH', 2, 'CZE') ||
+            !check('CZE_FEL_KOSICE', 79, 'HUN') ||
+            !check('CZE_RUTHENIA_SOUTH', 79, 'HUN') ||
             !check('CZE_PRAHA', 2, 'CZE') ||
             !check('CZE_SLO_BRATISLAVA', 2, 'CZE') ||
             !check('CZE_RUTHENIA_NORTH', 2, 'CZE')
@@ -27052,7 +27061,7 @@ export default function App() {
 
           // Audit di tutti i 57 step (0..56) su tutte e 5 le province del Sinai
           for (let s = 0; s < STEPS.length; s++) {
-            if (s === STEP_DIC_1936 || s === STEP_DIC_1937) continue; // DIC 1936 / DIC 1937 verificati da Test #253 / #254 via resolveHistoricalTruth
+            if (s === STEP_DIC_1936 || s === STEP_DIC_1937 || s === STEP_DIC_1938) continue; // DIC 1936 / 1937 / 1938 verificati da Test #253 / #254 / #255 via resolveHistoricalTruth
             for (const id of ids) {
               const r = resolveFeature(feats[id], s);
               const expOwner =
@@ -31923,6 +31932,119 @@ export default function App() {
           if (!HISTORICAL_FORTIFICATION_LINES.some((fl) => fl.id === 'spain_civil_war_front_1937' && fl.activeSteps.includes(78))) return fail('fort_spain78_missing');
           if (!HISTORICAL_FORTIFICATION_LINES.some((fl) => fl.id === 'china_north_front_1937' && fl.activeSteps.includes(78))) return fail('fort_china78_missing');
           if (HISTORICAL_FORTIFICATION_LINES.some((fl) => fl.id === 'spain_frente_norte_1936' && fl.activeSteps.includes(78))) return fail('fort_frente_norte_leaked_78');
+
+          return true;
+        },
+      },
+      {
+        name: "Test #255: Scenario DIC 1938 (Step 79 Intercalato — Primo Arbitrato di Vienna, Seconda Rep. ČSR, Scioa, İnönü, Fine Ebro, Catalogna, Cina, Hatay, Chaco & Anti-1939) + OTT 1938 ≤ 31 Ott",
+        run: () => {
+          const fail = (reason: string) => {
+            console.error('[Test #255 FAIL]', reason);
+            return false;
+          };
+
+          // 1. Timeline intercalation & dates
+          if (
+            STEP_DIC_1938 !== 79 ||
+            TIMELINE_ORDER[0] !== 0 ||
+            TIMELINE_ORDER[1] !== 77 ||
+            TIMELINE_ORDER[2] !== 78 ||
+            TIMELINE_ORDER[3] !== 1 ||
+            TIMELINE_ORDER[4] !== 2 ||
+            TIMELINE_ORDER[5] !== 79 ||
+            TIMELINE_ORDER[6] !== 3 ||
+            TIMELINE_ORDER[TIMELINE_ORDER.length - 1] !== 76 ||
+            STEPS[79]?.d !== 'DIC 1938' ||
+            STEP_YEARS[79] !== 1938.98 ||
+            STEP_CHRONOLOGICAL_DATES[2] !== '1938-10-31' ||
+            STEP_CHRONOLOGICAL_DATES[79] !== '1938-12-31'
+          ) {
+            return fail('timeline_intercalation_79_invalid');
+          }
+
+          const allLoaded = [...loadedProvs, ...loadedHbs];
+          const byId = new Map<string, any>();
+          for (const ft of allLoaded) {
+            const k = String(ft.id || ft.properties?.id || ft.properties?.NUTS_ID || '').toUpperCase().trim();
+            if (k) byId.set(k, ft);
+          }
+          const resolveId = (id: string, s: number) => {
+            const ft = byId.get(id.toUpperCase());
+            if (!ft) return null;
+            return resolveHistoricalTruth(ft, s);
+          };
+
+          // 2. Clean chronological split OTT 1938 (<=31 Ott) vs DIC 1938 (Nov-Dic)
+          for (const felId of ['CZE_FEL_CSALLOKOZ', 'CZE_FEL_NOVE_ZAMKY', 'CZE_FEL_LUCENEC', 'CZE_FEL_KOSICE', 'CZE_RUTHENIA_SOUTH']) {
+            if (resolveId(felId, 2)?.o !== 'CZE') return fail(`fel_s2_not_cze_${felId}`);
+            if (resolveId(felId, 79)?.o !== 'HUN') return fail(`fel_s79_not_hun_${felId}`);
+          }
+          for (const cze79 of ['CZE_PRAHA', 'CZE_SLO_BRATISLAVA', 'CZE_RUTHENIA_NORTH', 'CZE_FEL_STAKCIN_SOBRANCE']) {
+            if (resolveId(cze79, 79)?.o !== 'CZE') return fail(`cze79_dismembered_early_${cze79}`);
+          }
+          if (resolveId('CZE_SUD_EGER', 2)?.o !== 'GER' || resolveId('CZE_SUD_EGER', 79)?.o !== 'GER') return fail('sudeten_ger');
+          if (resolveId('AT130', 2)?.o !== 'GER' || resolveId('AT130', 79)?.o !== 'GER') return fail('austria_ger');
+          if (resolveId('CZE_ZAOLZIE', 2)?.o !== 'POL' || resolveId('CZE_ZAOLZIE', 79)?.o !== 'POL') return fail('zaolzie_pol');
+
+          // AOI Addis Abeba (2) vs Scioa (79, R.D.L. 11 Nov 1938)
+          const etaa2 = resolveId('ETAA', 2);
+          const etaa79 = resolveId('ETAA', 79);
+          if (!etaa2 || String(etaa2.name || '').includes('Scioa')) return fail('etaa2_scioa_early');
+          if (!etaa79 || etaa79.o !== 'ITA' || !String(etaa79.name || '').includes('Scioa')) return fail('etaa79_not_scioa');
+
+          // Turkey President Atatürk (2) vs President İsmet İnönü (79, 11 Nov 1938)
+          if (!String(getOwnerMeta('TUR', 79).leader || '').includes('Presidente İsmet İnönü')) return fail('tur79_not_inonu');
+          if (!String(getOwnerMeta('TUR', 2).leader || '').includes('Presidente Mustafa Kemal Atatürk')) return fail('tur2_not_ataturk');
+
+          // 3. Spain DIC 1938 (split at Vinaròs, Catalonia offensive in progress, Eagle flag!)
+          for (const spaId of ['ES522', 'ES513', 'ES242', 'ES431']) {
+            if (resolveId(spaId, 79)?.o !== 'SPA') return fail(`spain79_spa_${spaId}`);
+          }
+          if (getCountryFlagSvg('SPA', 79) === getCountryFlagSvg('SPA_1936', 79)) {
+            return fail('spa79_missing_eagle');
+          }
+          for (const sprId of ['ES511', 'ES514', 'ES512', 'ES533', 'ES300', 'ES523', 'ES521', 'ES620']) {
+            if (resolveId(sprId, 79)?.o !== 'SPR') return fail(`spain79_spr_${sprId}`);
+          }
+
+          // 4. China DIC 1938 (Wuhan/Canton/Henan JAP; Shandong/Jiangsu/Anhui/Zhejiang WJ_CHI; MEJ_1936; Changsha/Hainan CHI)
+          for (const japId of ['CHN_HUBEI', 'CHN_GUANGDONG', 'CHN_HENAN']) {
+            if (resolveId(japId, 79)?.o !== 'JAP') return fail(`china79_jap_${japId}`);
+          }
+          for (const wjId of ['CHN_JIANGSU', 'CHN_SHANDONG', 'CHN_ANHUI', 'CHN_ZHEJIANG']) {
+            if (resolveId(wjId, 79)?.o !== 'WJ_CHI') return fail(`china79_wj_${wjId}`);
+          }
+          if (resolveId('CHN_INNER_MONGOLIA', 79)?.o !== 'MEJ') return fail('mej79_owner');
+          if (getCountryFlagSvg('MEJ', 79) !== getCountryFlagSvg('MEJ_1936', 79)) return fail('mej79_7stripe_anachronism');
+          for (const chiId of ['CHN_HUNAN', 'CHN_HAINAN', 'CHN_CHONGQING', 'CHN_SICHUAN']) {
+            if (resolveId(chiId, 79)?.o !== 'CHI') return fail(`china79_chi_${chiId}`);
+          }
+
+          // 5. Hatay, Libya, Ireland, Siam, Palestine, Chaco
+          if (resolveId('TR631', 79)?.o !== 'HAT') return fail('hatay79_not_hat');
+          if (!String(resolveId('LYTB', 79)?.note || '').includes('9 gennaio 1939')) return fail('libya79_missing_anti1939');
+          if (!String(resolveId('IE061', 79)?.adminEntity || '').includes('Douglas Hyde')) return fail('ire79_missing_hyde');
+          if (!String(getOwnerMeta('SIA', 79).leader || '').includes('Phibun') || !String(getOwnerMeta('SIA', 79).l(79) || '').includes('Siam')) return fail('sia79_invalid');
+          if (!String(resolveId('PAL_JRS', 79)?.note || '').includes('Woodhead')) return fail('pal79_missing_woodhead');
+          if (!String(resolveId('HIST_XX_PARAGUAY', 79)?.note || '').includes('Chaco')) return fail('par79_missing_chaco');
+
+          // 6. Anti-1939 Guardrails
+          if (resolveId('LT023', 79)?.o !== 'LIT' && byId.has('LT023')) return fail('memel79_ger_early');
+          if (resolveId('AL011', 79)?.o !== 'ALB' && byId.has('AL011')) return fail('albania79_ita_early');
+          if (resolveId('TR631', 79)?.o === 'TUR') return fail('hatay79_tur_early');
+
+          // 7. Events & Frontlines partition
+          const ev2 = new Set(HISTORICAL_BATTLES.filter((b: any) => b.step === 2).map((b: any) => b.id));
+          const ev79 = new Set(HISTORICAL_BATTLES.filter((b: any) => b.step === 79).map((b: any) => b.id));
+          if (ev2.has('first_vienna_award_1938')) return fail('vienna_award_leaked_on_s2');
+          if (!ev79.has('first_vienna_award_1938')) return fail('vienna_award_missing_on_s79');
+          for (const req of ['kristallnacht_1938_d79', 'ataturk_inonu_1938_d79', 'scioa_aoi_1938_d79', 'ebro_end_1938_d79', 'catalonia_offensive_1938_d79', 'lima_declaration_1938_d79']) {
+            if (!ev79.has(req)) return fail(`ev79_missing_${req}`);
+          }
+          if (ev79.size < 16) return fail(`ev79_too_few_${ev79.size}`);
+          if (!HISTORICAL_FORTIFICATION_LINES.some((fl) => fl.id === 'spain_catalonia_front_1938' && fl.activeSteps.includes(79))) return fail('fort_spain79_missing');
+          if (!HISTORICAL_FORTIFICATION_LINES.some((fl) => fl.id === 'first_vienna_award_border_1938' && fl.activeSteps.includes(79))) return fail('fort_vienna79_missing');
 
           return true;
         },

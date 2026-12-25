@@ -22326,6 +22326,23 @@ function resolveFeatureCore(ft: any, s: number): ResolvedTerritory {
     }
 
     case 'SK': {
+      // Step 79 (DIC 1938): Primo Arbitrato di Vienna (2/5–10 Nov 1938) -> SK023/SK042 HUN, resto CZE (pre-14 mar 1939)
+      if (s === 79) {
+        if (nid === 'SK023' || nid === 'SK042') {
+          const hTop = getTop('HUN');
+          return makeResult(
+            'HUN',
+            hTop.name,
+            nid === 'SK023'
+              ? 'Felvidék / Érsekújvár és Komárom (Primo Arbitrato di Vienna, 2/5–10 nov 1938)'
+              : 'Kassa és Abaúj-Torna (Primo Arbitrato di Vienna, 2/5–10 nov 1938)',
+            'Neutrale'
+          );
+        }
+        const cTop = getTop('CZE');
+        return makeResult('CZE', cTop.name || rawName, 'Slovenská krajina (Autonómna vláda, Druhá republika · Legge 22 Nov 1938)');
+      }
+
       // Step 0 & 1 (Gen 1936, Mar 1938): Cecoslovacchia unita (Krajina Slovenská)
       if (s < 2) {
         const cTop = getTop('CZE');
@@ -22419,18 +22436,19 @@ function resolveFeatureCore(ft: any, s: number): ResolvedTerritory {
         );
       }
 
-      // Step 2+ (Ott 1938 - Giu 1940): Primo Arbitrato di Vienna (2 novembre 1938)
+      // Step 79 (DIC 1938) e 3+ (Nov 1938 – 1944): Primo Arbitrato di Vienna (2 novembre 1938)
       // Cessione della fascia meridionale a maggioranza magiara al Regno d'Ungheria:
       // Nitra / Érsekújvár / Komárom (SK023), Košice / Kassa / Rožňava (SK042)
-      const hungarian_claim = nid === 'SK023' || nid === 'SK042';
+      const hungarian_claim = (nid === 'SK023' || nid === 'SK042') && s !== 2;
       if (hungarian_claim) {
         const hTop = getTop('HUN');
         return makeResult(
           'HUN',
           hTop.name,
           nid === 'SK023'
-            ? 'Felvidék / Érsekújvár és Komárom (Primo Arbitrato di Vienna, nov 1938)'
-            : 'Kassa és Abaúj-Torna (Primo Arbitrato di Vienna, nov 1938)'
+            ? 'Felvidék / Érsekújvár és Komárom (Primo Arbitrato di Vienna, 2/5–10 nov 1938)'
+            : 'Kassa és Abaúj-Torna (Primo Arbitrato di Vienna, 2/5–10 nov 1938)',
+          s >= 7 ? 'Asse' : 'Neutrale'
         );
       }
 
