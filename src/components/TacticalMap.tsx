@@ -213,6 +213,9 @@ export function getCityIsCapital(city: HistoricalCity, step: number): boolean {
     if (nm.includes('kaunas')) return true;
     return getCityIsCapital(city, 5);
   }
+  if (step === 81) {
+    return getCityIsCapital(city, 7);
+  }
   if (typeof city.isCapital === 'function') {
     return city.isCapital(step);
   }
@@ -264,6 +267,15 @@ export function getCityOwner(city: HistoricalCity, step: number): string {
     if (nm.includes('changsha') || nm.includes('chongqing')) return 'CHI';
     if (nm.includes('madrid') || nm.includes('barcelona') || nm.includes('barcellona') || nm.includes('valencia')) return 'SPA';
     return getCityOwner(city, 5);
+  }
+  if (step === 81) {
+    const nm = String(city.name || '').toLowerCase();
+    if (nm.includes('kor') || nm.includes('gjirokast') || nm.includes('sarand') || nm.includes('pogradec')) return 'GRE';
+    if (nm.includes('sidi barrani') || nm.includes('sollum')) return 'EGY';
+    if (nm.includes('bardia') || nm.includes('tobruk') || nm.includes('berbera')) return 'ITA';
+    if (nm.includes('libreville')) return 'FFL_AEF';
+    if (nm.includes('tanger') || nm.includes('tangier')) return 'SPA';
+    return getCityOwner(city, 7);
   }
   if (city.owners) {
     for (let st = step; st >= 0; st--) {

@@ -14124,6 +14124,29 @@ const DEC_1939_GOVERNANCE_RULES: readonly GovernanceRule[] = [
   { ids: ['TUR'], minStep: 80, maxStep: 80, l: 'Repubblica di Turchia (+Hatay 63ª Provincia · Giu–Lug 1939)', leader: 'Presidente İsmet İnönü (neutrale · patto mutua assistenza anglo-francese 19 Ott)', capital: 'Ankara' },
 ];
 
+const DEC_1940_GOVERNANCE_RULES: readonly GovernanceRule[] = [
+  { ids: ['GER'], minStep: 81, maxStep: 81, f: 'Asse', leader: 'Führer Adolf Hitler (Tripartito · Zone Occupée · GG 4 Distretti NO Galizien · Blitz)', capital: 'Berlino' },
+  { ids: ['ITA'], minStep: 81, maxStep: 81, f: 'Asse', l: "Regno d'Italia — In Guerra (Taranto · Albania/Bardia · AOI Somalia Britannica)", leader: 'Re Vittorio Emanuele III · Benito Mussolini (10 Giu guerra · Patto Tripartito 27 Set)', capital: 'Roma' },
+  { ids: ['UK'], minStep: 81, maxStep: 81, f: 'Alleati', leader: 'Re Giorgio VI · P.M. Winston Churchill (dal 10 Mag · Blitz · Op. Compass)', capital: 'Londra' },
+  { ids: ['VIC'], minStep: 81, maxStep: 81, f: 'Fantoccio', l: 'État Français — Francia di Vichy (Zone Libre & Corsica)', leader: 'Maresciallo Philippe Pétain (Pierre Laval destituito il 13 Dic 1940)', capital: 'Vichy' },
+  { ids: ['FFL_AEF'], minStep: 81, maxStep: 81, f: 'Alleati', l: 'France Libre — Africa Equatoriale, Camerun, Gabon & Pacifico (Croce di Lorena)', leader: 'Gen. Charles de Gaulle · Gov. Gen. Félix Éboué (Gabon 9–12 Nov 1940)', capital: 'Brazzaville / Londra' },
+  { ids: ['SPA'], minStep: 81, maxStep: 81, f: 'Asse', l: 'Estado Español — Non Belligerante (Hendaye 23 Ott · Tangeri Nov 1940)', leader: 'Generalísimo Francisco Franco (non belligeranza 12 Giu · fuori dal conflitto)', capital: 'Madrid' },
+  { ids: ['USA'], minStep: 81, maxStep: 81, f: 'Neutrale', leader: 'Franklin Delano Roosevelt (3° mandato 5 Nov · Destroyers for Bases 2 Set · Neutrale, NO Lend-Lease)', capital: 'Washington' },
+  { ids: ['SOV'], minStep: 81, maxStep: 81, f: 'Comintern', l: 'Unione Sovietica (URSS · 16 RSS incl. Carelo-Finlandese, Moldava & 3 Baltiche)', leader: 'Iosif Stalin · Molotov (Pace di Mosca · Baltici Ago · Švenčionys/Druskininkai 6 Nov)', capital: 'Mosca' },
+  { ids: ['GRE'], minStep: 81, maxStep: 81, f: 'Alleati', l: 'Regno di Grecia (Controffensiva in Albania Meridionale)', leader: 'Re Giorgio II · P.M. Ioannis Metaxas · Gen. Alexandros Papagos', capital: 'Atene' },
+  { ids: ['ROM'], minStep: 81, maxStep: 81, f: 'Asse', l: 'Stato Nazionale Legionario (Patto Tripartito · 23 Nov 1940)', leader: 'Re Michele I · Conducător Gen. Ion Antonescu (dal 6/14 Set)', capital: 'Bucarest' },
+  { ids: ['HUN'], minStep: 81, maxStep: 81, f: 'Asse', l: "Regno d'Ungheria (Transilvania Sett. · Patto Tripartito 20 Nov 1940)", leader: 'Reggente Miklós Horthy · P.M. Pál Teleki', capital: 'Budapest' },
+  { ids: ['SLO'], minStep: 81, maxStep: 81, f: 'Fantoccio', l: 'Repubblica Slovacca (Patto Tripartito · 24 Nov 1940)', leader: 'Presidente Jozef Tiso', capital: 'Bratislava' },
+  { ids: ['BUL'], minStep: 81, maxStep: 81, f: 'Neutrale', l: 'Regno di Bulgaria (Neutrale · Cadrilater 7 Set · Fuori dal Tripartito)', leader: 'Zar Boris III · P.M. Bogdan Filov (anti-1941: adesione solo 1° Mar 1941)', capital: 'Sofia' },
+  { ids: ['YUG'], minStep: 81, maxStep: 81, f: 'Neutrale', l: 'Regno di Jugoslavia (Neutrale · Fuori dal Tripartito)', leader: 'Principe Reggente Paolo · P.M. Dragiša Cvetković (anti-1941: adesione solo 25 Mar 1941)', capital: 'Belgrado' },
+  { ids: ['JAP'], minStep: 81, maxStep: 81, f: 'Asse', l: 'Impero del Giappone (Patto Tripartito · Tonchino Set · Taisei Yokusankai)', leader: 'Imperatore Hirohito · P.M. Fumimaro Konoe (da Lug · Taisei Yokusankai Ott)', capital: 'Tokyo' },
+  { ids: ['WJ_CHI'], minStep: 81, maxStep: 81, f: 'Fantoccio', l: 'Governo Nazionale Riorganizzato della Cina (Wang Jingwei · 30 Mar 1940 · Pennone Giallo)', leader: 'Wang Jingwei (Nanchino · assorbe Riformato e federa Cina del Nord)', capital: 'Nanchino' },
+  { ids: ['IRQ'], minStep: 81, maxStep: 81, leader: 'Re Faisal II · P.M. Rashid Ali al-Gaylani (da Mar 1940 · pre-golpe Apr 1941)', capital: 'Baghdad' },
+  { ids: ['CUB'], minStep: 81, maxStep: 81, leader: 'Presidente Fulgencio Batista (insediato 10 Ott 1940)', capital: "L'Avana" },
+  { ids: ['MEX'], minStep: 81, maxStep: 81, leader: 'Presidente Manuel Ávila Camacho (insediato 1° Dic 1940 · succede a Cárdenas)', capital: 'Città del Messico' },
+  { ids: ['NOR'], minStep: 81, maxStep: 81, leader: 'Re Haakon VII (esilio Londra) · Reichskommissar Josef Terboven (Quisling NON PM fino Feb 1942)', capital: 'Oslo / Londra (esilio)' },
+];
+
 type DynamicLeader = string | ((s?: number) => string);
 
 interface InternalRule extends Omit<GovernanceRule, 'leader'> {
@@ -14229,6 +14252,34 @@ export function applyChronologicalStateOverrides(meta: OwnerConfig, step: number
         rule.l !== undefined
           ? typeof rule.l === 'function'
             ? () => (rule.l as (s: number, prev: OwnerConfig) => string)(80, next)
+            : () => rule.l as string
+          : next.l;
+      next = {
+        ...next,
+        ...(rule.c !== undefined ? { c: rule.c } : {}),
+        ...(rule.f !== undefined ? { f: rule.f } : {}),
+        ...(rule.shortName !== undefined ? { shortName: rule.shortName } : {}),
+        ...(resolvedLeader !== undefined ? { leader: resolvedLeader } : {}),
+        ...(rule.capital !== undefined ? { capital: rule.capital } : {}),
+        ...(rule.tier !== undefined ? { tier: rule.tier } : {}),
+        ...(rule.overlordCode !== undefined ? { overlordCode: rule.overlordCode } : {}),
+        ...(rule.isSubject !== undefined ? { isSubject: rule.isSubject } : {}),
+        l: resolvedLabel,
+      };
+    }
+    return next;
+  }
+
+  // Scenario intercalato DIC 1940 (Step 81): parte da OTT 1940 (7) + override Nov-Dic 1940
+  if (step === 81) {
+    let next = applyChronologicalStateOverrides(meta, 7);
+    for (const rule of DEC_1940_GOVERNANCE_RULES as readonly InternalRule[]) {
+      if (!rule.ids.includes(id)) continue;
+      const resolvedLeader = typeof rule.leader === 'function' ? rule.leader(81) : rule.leader;
+      const resolvedLabel =
+        rule.l !== undefined
+          ? typeof rule.l === 'function'
+            ? () => (rule.l as (s: number, prev: OwnerConfig) => string)(81, next)
             : () => rule.l as string
           : next.l;
       next = {

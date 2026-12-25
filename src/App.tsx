@@ -10,6 +10,7 @@ import {
   STEP_DIC_1937,
   STEP_DIC_1938,
   STEP_DIC_1939,
+  STEP_DIC_1940,
   TIMELINE_ORDER,
   FIRST_CHRONOLOGICAL_STEP,
   LAST_CHRONOLOGICAL_STEP,
@@ -16573,7 +16574,7 @@ export default function App() {
           const byId = new Map(INTERNATIONAL_ORGANIZATIONS.map((o) => [o.id, o]));
           for (const org of INTERNATIONAL_ORGANIZATIONS) {
             for (let s = 0; s < STEPS.length; s++) {
-              const evalS = s === STEP_DIC_1936 ? 0.5 : s === STEP_DIC_1937 ? 0.75 : s === STEP_DIC_1938 ? 2.5 : s === STEP_DIC_1939 ? 5.5 : s;
+              const evalS = s === STEP_DIC_1936 ? 0.5 : s === STEP_DIC_1937 ? 0.75 : s === STEP_DIC_1938 ? 2.5 : s === STEP_DIC_1939 ? 5.5 : s === STEP_DIC_1940 ? 7.5 : s;
               const covered = org.phases.some((ph) => evalS >= ph.fromStep && evalS <= ph.toStep);
               if (!covered) return fail(`${org.id}_gap_s${s}`);
             }
@@ -16681,7 +16682,7 @@ export default function App() {
 
           const pipe = processHistoricalCartographyPipeline(loadedProvs || [], loadedHbs || [], [], true);
           for (let s = 18; s < STEPS.length; s++) {
-            if (s === STEP_DIC_1936 || s === STEP_DIC_1937 || s === STEP_DIC_1938 || s === STEP_DIC_1939) continue; // DIC 1936/1937/1938/1939 intercalati sono pre-1940 (non postbellici)
+            if (s === STEP_DIC_1936 || s === STEP_DIC_1937 || s === STEP_DIC_1938 || s === STEP_DIC_1939 || s === STEP_DIC_1940) continue; // DIC 1936-1940 intercalati sono pre-1941 (non postbellici)
             const st = pipe.stats[s];
             if ((st.facArea['Asse'] || 0) > 0 || (st.facArea['Fantoccio'] || 0) > 0) {
               return fail(`postwar_axis_or_puppet_area_s${s}`);
@@ -27062,7 +27063,7 @@ export default function App() {
 
           // Audit di tutti i 57 step (0..56) su tutte e 5 le province del Sinai
           for (let s = 0; s < STEPS.length; s++) {
-            if (s === STEP_DIC_1936 || s === STEP_DIC_1937 || s === STEP_DIC_1938 || s === STEP_DIC_1939) continue; // DIC 1936 / 1937 / 1938 / 1939 verificati da Test #253 / #254 / #255 / #256 via resolveHistoricalTruth
+            if (s === STEP_DIC_1936 || s === STEP_DIC_1937 || s === STEP_DIC_1938 || s === STEP_DIC_1939 || s === STEP_DIC_1940) continue; // DIC 1936-1940 verificati da Test #253-#257 via resolveHistoricalTruth
             for (const id of ids) {
               const r = resolveFeature(feats[id], s);
               const expOwner =
@@ -32144,6 +32145,112 @@ export default function App() {
           }
           for (const flId of ['winter_war_karelia_1939', 'winter_war_north_1939', 'poland_molotov_ribbentrop_1939', 'china_nanning_1939']) {
             if (!HISTORICAL_FORTIFICATION_LINES.some((fl) => fl.id === flId && fl.activeSteps.includes(80))) return fail(`fort80_missing_${flId}`);
+          }
+
+          return true;
+        },
+      },
+      {
+        name: "Test #257: Scenario DIC 1940 (Step 81 Intercalato — Tripartito +HUN/ROM/SLO, BUL/YUG Neutrali, Albania Greca AL034/AL033, Op. Compass EGMT/Bardia ITA, Gabon FFL_AEF, Corsica VIC, Tangeri SPA, AOI Somaliland ITA, KAR_SSR_1940, Baltici+Švenčionys, WJ_CHI_1940 Pennone Giallo, Tonchino vs Cocincina, Mekong & Anti-1941)",
+        run: () => {
+          const fail = (reason: string) => {
+            console.error('[Test #257 FAIL]', reason);
+            return false;
+          };
+
+          // 1. Timeline intercalation & dates
+          if (
+            STEP_DIC_1940 !== 81 ||
+            TIMELINE_ORDER.indexOf(7) !== 11 ||
+            TIMELINE_ORDER.indexOf(81) !== 12 ||
+            TIMELINE_ORDER.indexOf(8) !== 13 ||
+            TIMELINE_ORDER[TIMELINE_ORDER.length - 1] !== 76 ||
+            STEPS[81]?.d !== 'DIC 1940' ||
+            STEP_YEARS[81] !== 1940.98 ||
+            STEP_CHRONOLOGICAL_DATES[7] !== '1940-10-31' ||
+            STEP_CHRONOLOGICAL_DATES[81] !== '1940-12-31'
+          ) {
+            return fail('timeline_intercalation_81_invalid');
+          }
+
+          const allLoaded = [...loadedProvs, ...loadedHbs];
+          const byId = new Map<string, any>();
+          for (const ft of allLoaded) {
+            const k = String(ft.id || ft.properties?.id || ft.properties?.NUTS_ID || '').toUpperCase().trim();
+            if (k) byId.set(k, ft);
+          }
+          const resolveId = (id: string, s: number) => {
+            const ft = byId.get(id.toUpperCase());
+            if (!ft) return null;
+            return resolveHistoricalTruth(ft, s);
+          };
+
+          // 2. Verbatim 1940 flags (WJ_CHI_1940 yellow pennant vs 5-stripe 1939; KAR_SSR_1940; BOH_1939; FFL_AEF; Baltic/Moldavian SSRs)
+          const wj80 = getCountryFlagSvg('WJ_CHI', 80);
+          const wj81 = getCountryFlagSvg('WJ_CHI', 81);
+          if (!wj81.includes('data:image/svg+xml;base64,') || wj80 === wj81) return fail('wj_chi_1940_flag_not_switched');
+          const karCo = getSecondaryCoFlag('SOV', 81, { fidUpper: 'FIN_HIST_259_VYBORGSKY_DISTRICT' });
+          if (karCo?.code !== 'KAR_SSR_1940') return fail('kar_ssr_1940_coflag_missing');
+          const karPet = getSecondaryCoFlag('SOV', 81, { fidUpper: 'SOV_NW_RUS_261_PETROSKOI_DISTRICT' });
+          if (karPet?.code !== 'KAR_SSR_1940') return fail('kar_petroskoi_coflag_missing');
+          const ltuSv = getSecondaryCoFlag('SOV', 81, { fidUpper: 'LT_SVENCIONYS_WILNO' });
+          if (ltuSv?.code !== 'LTU_SSR_1940') return fail('svencionys_ltu_coflag_missing');
+          const bohCo = getSecondaryCoFlag('GER', 81, { fidUpper: 'CZE_PRAHA' });
+          if (bohCo?.code !== 'BOH_1939') return fail('boh1939_81_missing');
+          if (!getCountryFlagSvg('KAR_SSR_1940', 81).includes('data:image/svg+xml;base64,')) return fail('kar_svg_missing');
+
+          // 3. Greek counteroffensive in S. Albania vs OTT 1940
+          if (resolveId('AL034', 7)?.o !== 'ITA' || resolveId('AL034', 81)?.o !== 'GRE') return fail('al034_split');
+          if (resolveId('AL033', 7)?.o !== 'ITA' || resolveId('AL033', 81)?.o !== 'GRE') return fail('al033_split');
+          if (resolveId('AL035', 81)?.o !== 'ITA' || !String(resolveId('AL035', 81)?.note || '').includes('Himarë')) return fail('al035_vlore');
+
+          // 4. Operation Compass (EGMT liberated EGY; LYBU Bardia still ITA!)
+          if (resolveId('EGMT', 81)?.o !== 'EGY') return fail('egmt81_not_egy');
+          if (resolveId('LYBU', 81)?.o !== 'ITA' || !String(resolveId('LYBU', 81)?.note || '').includes('Bardia')) return fail('lybu81_bardia_fell_early');
+
+          // 5. AOI (British Somaliland ITA), Free France (Gabon FFL_AEF), Corsica (VIC), Tangier (SPA), Channel Islands (GER)
+          if (resolveId('HIST_XX_BRITISH_SOMALILAND', 81)?.o !== 'ITA') return fail('somaliland81_lost_early');
+          if (resolveId('AEF_GA', 81)?.o !== 'FFL_AEF') return fail('gabon81_not_ffl');
+          if (resolveId('FRM01', 81)?.o !== 'VIC') return fail('corsica81_not_vichy');
+          if (resolveId('TANGER', 81)?.o !== 'SPA') return fail('tangier81_not_spa');
+          if (resolveId('JE', 81)?.o !== 'GER' || resolveId('GG', 81)?.o !== 'GER') return fail('channel_islands81_not_ger');
+          if (resolveId('NO0B1', 81)?.o !== 'NOR' || resolveId('NO0B2', 81)?.o !== 'NOR') return fail('svalbard_jan_mayen81_not_nor');
+
+          // 6. Moscow Treaty & Baltic SSRs
+          if (resolveId('FIN_HIST_259_VYBORGSKY_DISTRICT', 81)?.o !== 'SOV') return fail('viipuri81_not_sov');
+          if (resolveId('FIN_HIST_HANKO', 81)?.o !== 'SOV') return fail('hanko81_not_sov');
+          if (resolveId('LT_SVENCIONYS_WILNO', 81)?.o !== 'SOV' || resolveId('LT_DZUKIJA_PL_DRUSKININKAI', 81)?.o !== 'SOV') return fail('lt_nov6_not_sov');
+          if (resolveId('EE001', 81)?.o !== 'SOV' || resolveId('LV005', 81)?.o !== 'SOV' || resolveId('LT022', 81)?.o !== 'SOV') return fail('baltics81_not_sov');
+
+          // 7. Tripartite Pact Nov 1940 expansion (ROM/SLO absent at 7, active at 81; BUL/YUG absent at 81)
+          const tri = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'tripartito')!;
+          const tri7 = getOrgStateAtStep(tri, 7).activeMembers.map((m) => m.code);
+          const tri81 = getOrgStateAtStep(tri, 81).activeMembers.map((m) => m.code);
+          if (tri7.includes('ROM') || tri7.includes('SLO')) return fail('tri7_rom_slo_early');
+          if (!tri81.includes('ROM') || !tri81.includes('SLO') || !tri81.includes('HUN')) return fail('tri81_missing_nov_joins');
+          if (tri81.includes('BUL') || tri81.includes('YUG')) return fail('tri81_bul_yug_early');
+
+          // 8. Governance checks
+          if (!String(getOwnerMeta('UK', 81).leader || '').includes('Churchill')) return fail('uk81_no_churchill');
+          if (!String(getOwnerMeta('VIC', 81).leader || '').includes('Laval')) return fail('vic81_no_laval');
+          if (getOwnerMeta('USA', 81).f !== 'Neutrale' || !String(getOwnerMeta('USA', 81).leader || '').includes('3° mandato')) return fail('usa81_invalid');
+          if (!String(getOwnerMeta('ROM', 81).leader || '').includes('Antonescu')) return fail('rom81_no_antonescu');
+          if (!String(getOwnerMeta('CUB', 81).leader || '').includes('Batista')) return fail('cub81_no_batista');
+          if (!String(getOwnerMeta('MEX', 81).leader || '').includes('Ávila Camacho')) return fail('mex81_no_camacho');
+          if (!String(getOwnerMeta('WJ_CHI', 81).leader || '').includes('Wang Jingwei')) return fail('wj81_no_wang');
+          if (!String(getOwnerMeta('IRQ', 81).leader || '').includes('Rashid Ali')) return fail('irq81_no_rashid');
+          if (!String(getOwnerMeta('NOR', 81).leader || '').includes('Terboven')) return fail('nor81_no_terboven');
+
+          // 9. Events & Frontlines
+          const ev81 = new Set(HISTORICAL_BATTLES.filter((b: any) => b.step === 81).map((b: any) => b.id));
+          for (const req of ['taranto_raid_1940', 'greek_counteroffensive_albania_1940', 'operation_compass_sidi_barrani_1940', 'battle_of_gabon_libreville_1940', 'tripartite_expansion_nov_1940', 'coventry_blitz_1940', 'thailand_indochina_skirmishes_1940', 'us_election_fdr_third_term_1940', 'mexico_avila_camacho_1940', 'vichy_laval_dismissal_1940']) {
+            if (!ev81.has(req)) return fail(`ev81_missing_${req}`);
+          }
+          for (const forbidden of ['battle_of_ko_chang_1941', 'invasion_of_yugoslavia_1941', 'operation_barbarossa_1941']) {
+            if (ev81.has(forbidden)) return fail(`ev81_leaked_${forbidden}`);
+          }
+          for (const flId of ['greco_albanian_front_dec_1940', 'compass_bardia_front_dec_1940', 'mekong_thai_indochina_dec_1940']) {
+            if (!HISTORICAL_FORTIFICATION_LINES.some((fl) => fl.id === flId && fl.activeSteps.includes(81))) return fail(`fort81_missing_${flId}`);
           }
 
           return true;

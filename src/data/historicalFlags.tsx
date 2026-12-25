@@ -486,11 +486,14 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   ZSFSR_1936: { dataUrl: ZSFSR_1936_DATA_URL, width: 1200, height: 600 },
   CHI_PROV_1937: { dataUrl: CHI_PROV_1937_DATA_URL, width: 960, height: 600 },
   BOH_1939: { dataUrl: BOH_1939_DATA_URL, width: 900, height: 600 },
+  WJ_CHI_1940: { dataUrl: WJ_CHI_1940_DATA_URL, width: 640, height: 587 },
+  KAR_SSR_1940: { dataUrl: KAR_SSR_1940_DATA_URL, width: 600, height: 300 },
 };
 
 import { EUS_1936_DATA_URL, ZSFSR_1936_DATA_URL } from './flags/flags1936Dec';
 import { CHI_PROV_1937_DATA_URL } from './flags/flags1937Dec';
 import { BOH_1939_DATA_URL } from './flags/flags1939Dec';
+import { WJ_CHI_1940_DATA_URL, KAR_SSR_1940_DATA_URL } from './flags/flags1940Dec';
 import { FLAGS_1936 } from './flags/flags1936';
 
 import { canonicalizeOwnerCode } from './owners';
@@ -1033,14 +1036,27 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   // Bandiera ufficiale dei Cinque Colori / Cinque Razze sotto una sola Unione (Wǔzú gōnghé qí - 五族共和旗)
 
-  WJ_CHI: () =>
+  WJ_CHI: (step?: number) =>
+    typeof step === 'number' && (step === 81 || (step >= 6 && step <= 13))
+      ? officialSvgFlag(
+          'WJ_CHI_1940',
+          'Governo Nazionale Riorganizzato della Repubblica di Cina — Wang Jingwei (Nanchino, 30 Mar 1940 – 1943 · Pennone giallo)'
+        )
+      : svgWrap(
+          `<image href="${WJ_CHI_FLAG_DATA_URL}" xlink:href="${WJ_CHI_FLAG_DATA_URL}" width="1024" height="716" preserveAspectRatio="none" />`,
+          '0 0 1024 716'
+        ),
 
-    svgWrap(
+  WJ_CHI_1940: () =>
+    officialSvgFlag(
+      'WJ_CHI_1940',
+      'Governo Nazionale Riorganizzato della Repubblica di Cina — Wang Jingwei (Nanchino, 30 Mar 1940 – 1943 · Pennone giallo)'
+    ),
 
-      `<image href="${WJ_CHI_FLAG_DATA_URL}" xlink:href="${WJ_CHI_FLAG_DATA_URL}" width="1024" height="716" preserveAspectRatio="none" />`,
-
-      '0 0 1024 716'
-
+  KAR_SSR_1940: () =>
+    officialSvgFlag(
+      'KAR_SSR_1940',
+      'RSS Carelo-Finlandese (URSS, 31 Mar 1940 – 1953 · Bandiera rossa con iscrizione bilingue cirillico-finlandese)'
     ),
 
 
@@ -4848,7 +4864,11 @@ export function getCountryFlagSvg(ownerKey: string, step: number = 0): string {
           ? 2
           : step === 80 && !['BOH_1939'].includes(cleanKey)
             ? 5
-            : step;
+            : step === 81 &&
+                !['BOH_1939', 'WJ_CHI', 'WJ_CHI_1940', 'KAR_SSR_1940'].includes(cleanKey) &&
+                canon !== 'WJ_CHI'
+              ? 7
+              : step;
 
   const fn =
 
@@ -5001,6 +5021,65 @@ export function getSecondaryCoFlag(
       };
     }
     return getSecondaryCoFlag(ownerCode, 5, context);
+  }
+  // Scenario DIC 1940 (Step 81 intercalato tra OTT 1940 e APR 1941):
+  // - Protettorato di Boemia e Moravia: GER + BOH_1939
+  // - RSS Carelo-Finlandese (31 Mar 1940): SOV + KAR_SSR_1940
+  // - Švenčionys & Druskininkai (trasferiti dalla BSSR alla RSS Lituana il 6 Nov 1940): SOV + LTU_SSR_1940
+  // - Resto: delega stretta a step 7 (OTT 1940) -> zero leak 1941+ (include già EST/LVA/LTU_SSR_1940 e MDA_SSR_1941)
+  if (step === 81) {
+    const BOH_FIDS = new Set([
+      'CZE_PRAHA',
+      'CZE_BRNO',
+      'CZE_PLZEN',
+      'CZE_OSTRAVA',
+      'CZE_OLOMOUC',
+      'CZE_JIHOCESKY',
+      'CZE_KLADNO',
+      'CZE_KOLIN',
+      'CZE_HRADEC_KRALOVE',
+      'CZE_PARDUBICE',
+      'CZE_ZLIN',
+      'CZE_VYSOCINA',
+    ]);
+    const KAR_FIDS = new Set([
+      'SOV_NW_RUS_261_PETROSKOI_DISTRICT',
+      'FIN_HIST_259_VYBORGSKY_DISTRICT',
+      'FIN_HIST_289_SORTAVALA_DISTRICT',
+      'FIN_HIST_274_K_KISALMI_DISTRICT',
+      'FIN_HIST_270_PITK_RANTA_DISTRICT',
+      'FIN_HIST_283_LAHDENPOHJA_DISTRICT',
+      'FIN_HIST_290_SUOJ_RVI_DISTRICT',
+    ]);
+    if (display === 'BOH_1939') {
+      return {
+        code: 'GER',
+        title: 'Reich Tedesco — Sovranità del Protettorato di Boemia e Moravia (16 Marzo 1939)',
+        openTarget: 'GER',
+      };
+    }
+    if (code === 'GER' && BOH_FIDS.has(fidUpper)) {
+      return {
+        code: 'BOH_1939',
+        title: 'Protettorato di Boemia e Moravia — Tricolore ufficiale (16 Marzo 1939 – Maggio 1945)',
+        openTarget: 'BOH_1939',
+      };
+    }
+    if (code === 'SOV' && KAR_FIDS.has(fidUpper)) {
+      return {
+        code: 'KAR_SSR_1940',
+        title: 'RSS Carelo-Finlandese — Bandiera rossa bilingue (31 Marzo 1940 – 1953 · URSS)',
+        openTarget: 'KAR_SSR_1940',
+      };
+    }
+    if (code === 'SOV' && (fidUpper === 'LT_SVENCIONYS_WILNO' || fidUpper === 'LT_DZUKIJA_PL_DRUSKININKAI')) {
+      return {
+        code: 'LTU_SSR_1940',
+        title: 'RSS Lituana — Švenčionys & Druskininkai (Trasferiti dalla BSSR il 6 Novembre 1940)',
+        openTarget: 'LTU_SSR_1940',
+      };
+    }
+    return getSecondaryCoFlag(ownerCode, 7, context);
   }
   if (display === 'RAJ_VICEROY') {
     return {

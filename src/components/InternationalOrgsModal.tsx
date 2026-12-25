@@ -728,13 +728,13 @@ export const InternationalOrgsModal: React.FC<InternationalOrgsModalProps> = ({
                   <div className="space-y-1">
                     {activeSelection.phases.map((ph, i) => {
                       const curPos = getTimelinePosition(currentStep);
-                      const fromStepNorm = ph.fromStep === 0.5 ? 77 : ph.fromStep === 0.75 ? 78 : ph.fromStep === 2.5 ? 79 : ph.fromStep === 5.5 ? 80 : ph.fromStep;
-                      const toStepNorm = ph.toStep === 0.5 ? 77 : ph.toStep === 0.75 ? 78 : ph.toStep === 2.5 ? 79 : ph.toStep === 5.5 ? 80 : ph.toStep;
+                      const fromStepNorm = ph.fromStep === 0.5 ? 77 : ph.fromStep === 0.75 ? 78 : ph.fromStep === 2.5 ? 79 : ph.fromStep === 5.5 ? 80 : ph.fromStep === 7.5 ? 81 : ph.fromStep;
+                      const toStepNorm = ph.toStep === 0.5 ? 77 : ph.toStep === 0.75 ? 78 : ph.toStep === 2.5 ? 79 : ph.toStep === 5.5 ? 80 : ph.toStep === 7.5 ? 81 : ph.toStep;
                       const fromPos = getTimelinePosition(fromStepNorm);
                       const toPos = getTimelinePosition(toStepNorm);
                       const isIn = curPos >= fromPos && curPos <= toPos;
-                      const fromLabel = ph.fromStep === 0.5 ? 'DIC 1936' : ph.fromStep === 0.75 ? 'DIC 1937' : ph.fromStep === 2.5 ? 'DIC 1938' : ph.fromStep === 5.5 ? 'DIC 1939' : STEPS[ph.fromStep]?.d;
-                      const toLabel = ph.toStep === 0.5 ? 'DIC 1936' : ph.toStep === 0.75 ? 'DIC 1937' : ph.toStep === 2.5 ? 'DIC 1938' : ph.toStep === 5.5 ? 'DIC 1939' : STEPS[ph.toStep]?.d;
+                      const fromLabel = ph.fromStep === 0.5 ? 'DIC 1936' : ph.fromStep === 0.75 ? 'DIC 1937' : ph.fromStep === 2.5 ? 'DIC 1938' : ph.fromStep === 5.5 ? 'DIC 1939' : ph.fromStep === 7.5 ? 'DIC 1940' : STEPS[ph.fromStep]?.d;
+                      const toLabel = ph.toStep === 0.5 ? 'DIC 1936' : ph.toStep === 0.75 ? 'DIC 1937' : ph.toStep === 2.5 ? 'DIC 1938' : ph.toStep === 5.5 ? 'DIC 1939' : ph.toStep === 7.5 ? 'DIC 1940' : STEPS[ph.toStep]?.d;
                       return (
                         <div
                           key={i}

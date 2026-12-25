@@ -3350,12 +3350,30 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 7,
+        toStep: 7,
+        status: 'active',
+        statusLabel: 'Patto Tripartito (27 Set 1940)',
+        phaseTitle: 'Firma a Berlino — GER, ITA & JAP (≤ 31 Ott 1940)',
+        summary:
+          'Il 27 settembre 1940 Germania, Italia e Giappone firmano il Patto Tripartito a Berlino. Al 31 ottobre Romania, Slovacchia, Bulgaria e Jugoslavia non hanno ancora aderito.',
+      },
+      {
+        fromStep: 7.5,
+        toStep: 7.5,
+        status: 'active',
+        statusLabel: 'Primo Allargamento (Nov 1940)',
+        phaseTitle: 'Adesioni di Ungheria, Romania e Slovacchia (20–24 Nov 1940)',
+        summary:
+          'Ungheria (20 nov), Romania (23 nov) e Slovacchia (24 nov 1940) aderiscono formalmente al Patto Tripartito; Bulgaria e Jugoslavia restano ancora neutrali.',
+      },
+      {
+        fromStep: 8,
         toStep: 12,
         status: 'active',
         statusLabel: 'Patto Tripartito',
-        phaseTitle: 'Allargamento Balcanico & Apogeo 1940–42',
+        phaseTitle: 'Allargamento Balcanico & Apogeo 1941–42',
         summary:
-          'Firmato il 27 settembre 1940, si estende a Ungheria, Romania, Slovacchia (nov 1940), Bulgaria (mar 1941) e Croazia NDH (giu 1941).',
+          'Nel 1941 aderiscono Bulgaria (1° mar 1941) e Croazia NDH (giu 1941), consolidando l’apogeo territoriale dell’Asse fino al 1942.',
       },
       {
         fromStep: 13,
@@ -3380,7 +3398,8 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 77, dateLabel: '25 Nov 1936', title: 'Patto Anti-Comintern (GER + JAP)', detail: 'Germania e Giappone firmano a Berlino il Patto Anti-Comintern (dopo l’annuncio dell’Asse Roma–Berlino del 1° nov; Italia aderirà solo il 6 nov 1937).' },
       { step: 78, dateLabel: '6 Nov 1937', title: 'Adesione Italiana al Patto Anti-Comintern', detail: 'Il Regno d’Italia aderisce formalmente al Patto Anti-Comintern con Germania e Giappone a Roma.' },
       { step: 4, dateLabel: '22 Mag 1939', title: 'Firma del Patto d’Acciaio', detail: 'Alleanza militare totale tra Terzo Reich e Regno d’Italia.' },
-      { step: 7, dateLabel: '27 Set 1940', title: 'Patto Tripartito a Berlino', detail: 'Germania, Italia e Giappone formalizzano l’alleanza tripolare, seguiti dagli Stati balcanici.' },
+      { step: 7, dateLabel: '27 Set 1940', title: 'Patto Tripartito a Berlino', detail: 'Germania, Italia e Giappone formalizzano l’alleanza tripolare a Berlino.' },
+      { step: 81, dateLabel: '20–24 Nov 1940', title: 'Adesioni di Ungheria, Romania e Slovacchia', detail: 'Ungheria (20 nov), Romania (23 nov) e Slovacchia (24 nov) aderiscono al Patto Tripartito; Bulgaria e Jugoslavia restano neutrali.' },
       { step: 13, dateLabel: '8 Set 1943', title: 'Defezione del Regno d’Italia', detail: 'L’Armistizio di Cassibile spezza il nucleo europeo dell’Asse (nasce la RSI al Nord).' },
     ],
     members: [
@@ -3389,8 +3408,8 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'JAP', role: 'Fondatore', joinStep: 0, leaveStep: 18 },
       { code: 'MAN', role: 'Membro', joinStep: 3, leaveStep: 18 },
       { code: 'HUN', role: 'Membro', joinStep: 3, leaveStep: 17, exitType: 'Uscito', exitReason: 'Occupazione sovietica / Governo provvisorio (1944–45)' },
-      { code: 'ROM', role: 'Membro', joinStep: 7, leaveStep: 16, exitType: 'Uscito', exitReason: 'Colpo di Stato di Re Michele e passaggio agli Alleati (23 ago 1944)' },
-      { code: 'SLO', role: 'Membro', joinStep: 7, leaveStep: 17 },
+      { code: 'ROM', role: 'Membro', joinStep: 7.5, leaveStep: 16, exitType: 'Uscito', exitReason: 'Colpo di Stato di Re Michele e passaggio agli Alleati (23 ago 1944)' },
+      { code: 'SLO', role: 'Membro', joinStep: 7.5, leaveStep: 17 },
       { code: 'BUL', role: 'Membro', joinStep: 8, leaveStep: 16, exitType: 'Uscito', exitReason: 'Rivoluzione del 9 settembre 1944' },
       { code: 'CRO', role: 'Membro', joinStep: 8, leaveStep: 18 },
       { code: 'RSI', role: 'Membro', joinStep: 13, leaveStep: 17 },
@@ -4650,7 +4669,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
 
 export function getOrgStateAtStep(org: InternationalOrganization, step: number): ResolvedOrgState {
   // Scenario intercalato DIC 1936 (step 77) mappato sulla coordinata cronologica 0.5 (tra 0 e 1)
-  const evalStep = step === 77 ? 0.5 : step === 78 ? 0.75 : step === 79 ? 2.5 : step === 80 ? 5.5 : step;
+  const evalStep = step === 77 ? 0.5 : step === 78 ? 0.75 : step === 79 ? 2.5 : step === 80 ? 5.5 : step === 81 ? 7.5 : step;
   let activePhase = org.phases[0];
   for (const ph of org.phases) {
     if (evalStep >= ph.fromStep && evalStep <= ph.toStep) {

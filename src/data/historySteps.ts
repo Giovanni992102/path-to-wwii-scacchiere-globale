@@ -87,14 +87,14 @@ export const STEPS: StepInfo[] = [
   },
   {
     d: 'OTT 1940',
-    t: 'Patto Tripartito, Arbitrati Balcanici e Invasione della Grecia',
-    headline: 'Asse Roma-Berlino-Tokyo, Cessione della Transilvania e "Giorno dell\'Oxi"',
-    desc: 'Il 27 settembre Germania, Italia e Giappone firmano a Berlino il Patto Tripartito. Nei Balcani il Secondo Arbitrato di Vienna (30 agosto) assegna la Transilvania Settentrionale all\'Ungheria e il Trattato di Craiova (7 settembre) cede la Dobrugia Meridionale alla Bulgaria; in Romania abdica Re Carlo II e nasce lo Stato Nazionale Legionario del Gen. Ion Antonescu con missione militare tedesca. Il 28 ottobre l\'Italia invade la Grecia dall\'Albania, ma l\'esercito ellenico di Ioannis Metaxas respinge l\'offensiva in Epiro e sul Pindo schierandosi con gli Alleati. In Africa il Regio Esercito conquista la Somalia Britannica e avanza in Egitto fino a Sidi Barrani; in Asia l\'Impero Giapponese occupa il Tonchino settentrionale nell\'Indocina Francese.',
+    t: 'Patto Tripartito, Arbitrati Balcanici e Invasione della Grecia (Giu – 31 Ott 1940)',
+    headline: 'Asse Roma-Berlino-Tokyo, Cessione della Transilvania e "Giorno dell\'Oxi" (≤ 31 Ott 1940)',
+    desc: 'Al 31 ottobre 1940 (prima dell\'allargamento balcanico del Patto Tripartito a novembre, della controffensiva greca in Albania e dell\'Operazione Compass di dicembre), Germania, Italia e Giappone hanno firmato il Patto Tripartito a Berlino (27 settembre). Nei Balcani il Secondo Arbitrato di Vienna (30 agosto) assegna la Transilvania Settentrionale all\'Ungheria e il Trattato di Craiova (7 settembre) cede la Dobrugia Meridionale alla Bulgaria; in Romania abdica Re Carlo II e nasce lo Stato Nazionale Legionario del Gen. Ion Antonescu con missione militare tedesca. Il 28 ottobre l\'Italia invade la Grecia dall\'Albania, venendo fermata sulla linea di Kalpaki e del Pindo (la controffensiva greca nell\'Albania meridionale inizierà solo il 14 novembre). In Africa il Regio Esercito conquista la Somalia Britannica e si attesta a Sidi Barrani; in Asia il Giappone entra nel Tonchino settentrionale.',
     theaterEvents: {
-      europe: 'Patto Tripartito (27 set). Battaglia d\'Inghilterra (Adlertag e Blitz su Londra). Secondo Arbitrato di Vienna (Transilvania del Nord a Budapest) e Trattato di Craiova (Cadrilater a Sofia). Stato Nazionale Legionario di Antonescu a Bucarest. Il 28 ottobre ("Giorno dell\'Oxi") l\'Italia attacca la Grecia dall\'Albania ma viene fermata a Kalpaki e sul Pindo.',
-      asia: 'Accordo franco-giapponese di Hanoi (22 settembre): la 5ª Divisione dell\'Esercito Imperiale Giapponese entra nel Tonchino settentrionale (Lạng Sơn, Haiphong) per bloccare i rifornimenti a Chongqing. Nel nord della Cina l\'Ottava Armata della Strada comunista lancia l\'Offensiva dei Cento Reggimenti.',
-      africa: 'Il Regio Esercito (Gen. Nasi) conquista la Somalia Britannica occupando Berbera (agosto 1940). In Nordafrica la 10ª Armata italiana (Maresciallo Graziani) penetra in Egitto attestandosi nei campi trincerati di Sidi Barrani. Fallisce il tentativo anglo-gollista su Dakar (Operazione Menace), mentre la Francia Libera consolida il Gabon.',
-      americas: 'Gli Stati Uniti istituiscono la coscrizione obbligatoria in tempo di pace (Selective Training and Service Act) e rafforzano l\'embargo strategico contro il Giappone.',
+      europe: 'Patto Tripartito (27 set · soli GER/ITA/JAP al 31 ott; adesioni HUN/ROM/SLO solo a nov 1940). Battaglia d\'Inghilterra (Adlertag e Blitz su Londra). Secondo Arbitrato di Vienna (Transilvania del Nord a Budapest) e Trattato di Craiova (Cadrilater a Sofia). Stato Nazionale Legionario di Antonescu a Bucarest. Il 28 ottobre ("Giorno dell\'Oxi") l\'Italia attacca la Grecia dall\'Albania ma viene fermata a Kalpaki e sul Pindo (prima della controffensiva greca di novembre).',
+      asia: 'Accordo franco-giapponese di Hanoi (22 settembre): la 5ª Divisione dell\'Esercito Imperiale Giapponese entra nel Tonchino settentrionale (Lạng Sơn, Haiphong) per bloccare i rifornimenti a Chongqing (Cocincina ancora libera fino al lug 1941). Nel nord della Cina l\'Ottava Armata della Strada comunista lancia l\'Offensiva dei Cento Reggimenti.',
+      africa: 'Il Regio Esercito (Gen. Nasi) conquista la Somalia Britannica occupando Berbera (agosto 1940). In Nordafrica la 10ª Armata italiana (Maresciallo Graziani) penetra in Egitto attestandosi nei campi trincerati di Sidi Barrani (prima dell\'Operazione Compass di dicembre). Fallisce il tentativo anglo-gollista su Dakar (Operazione Menace), mentre la Francia Libera consolida l\'AEF (Gabon ancora in campagna fino a nov 1940).',
+      americas: 'Gli Stati Uniti istituiscono la coscrizione obbligatoria in tempo di pace (Selective Training and Service Act), firmano l\'accordo Destroyers for Bases (2 set) e rafforzano l\'embargo strategico contro il Giappone (USA ancora neutrali).',
     },
   },
   {
@@ -1247,6 +1247,24 @@ export const STEPS: StepInfo[] = [
         "USA: revisione Neutrality Act con clausola cash and carry (4 nov 1939). Dichiarazione di Panama (3 ott · zona di sicurezza emisferica). Battaglia del Río de la Plata (13 dic) e autoaffondamento della Admiral Graf Spee a Montevideo (17 dic). Bolivia: colpo militare di Carlos Quintanilla (ago).",
     },
   },
+  {
+    d: 'DIC 1940',
+    t: "ALLARGAMENTO TRIPARTITO, ALBANIA GRECA, COMPASS/BARDIA, GABON FFL, BALTICI RSS, WANG JINGWEI & ANTI-1941",
+    headline:
+      "Scenario al 31 Dicembre 1940 (1 Nov – 31 Dic 1940) · Patto Tripartito (+HUN 20 Nov, +ROM 23 Nov, +SLO 24 Nov · BUL & YUG Ancora Neutrali) · Controffensiva Greca in Albania Meridionale (Korçë/Pogradec & Gjirokastër/Sarandë → GRE · Vlorë/Himarë Fronte) · Operazione Compass (Sidi Barrani/Sollum/Halfaya Liberati EGY · Bardia Accerchiata Ancora ITA!) · Gabon Libreville (9–12 Nov → FFL_AEF) · Vichy (Laval Destituito 13 Dic · Corsica Ancora VIC) · Tangeri SPA · AOI Tiene Somalia Britannica/Kassala/Gallabat/Moyale · Pace di Mosca & RSS Carelo-Finlandese (KAR_SSR_1940) · 3 RSS Baltiche (+Švenčionys/Druskininkai 6 Nov) & RSS Moldava · Wang Jingwei Pennone Giallo (WJ_CHI_1940) · Tonchino JAP vs Cocincina Libera & Scaramucce Mekong Thailandia · FDR 3° Mandato (USA Neutrali), Batista (CUB) & Ávila Camacho (MEX)",
+    desc:
+      "Al 31 dicembre 1940 il Patto Tripartito si è appena allargato a Ungheria (20 nov), Romania (23 nov) e Slovacchia (24 nov), mentre Bulgaria e Jugoslavia restano neutrali. Sul fronte greco-albanese la controffensiva ellenica (dal 14 nov) ha occupato circa un quarto dell'Albania meridionale (Korçë 22 nov, Pogradec 30 nov, Sarandë 6 dic, Gjirokastër 8 dic, Himarë ~22 dic), attestandosi lungo la linea Himarë–Tepelenë–Klisura–Ocrida. In Nordafrica l'Operazione Compass (8–31 dic) libera interamente l'Egitto occidentale (Sidi Barrani, Sollum, Halfaya, Forte Capuzzo) e accerchia Bardia, ancora in mano italiana (cadrà solo il 3–5 gen 1941; zero Afrika Korps fino a feb 1941). A Taranto (11–12 nov) gli aerosiluranti britannici dimezzano la flotta italiana. In Africa Equatoriale la Francia Libera completa la conquista del Gabon (9–12 nov); a Vichy Pétain destituisce Laval (13 dic) conservando Corsica e Zone Libre. L'URSS integra 16 repubbliche: RSS Carelo-Finlandese (31 mar, KAR_SSR_1940), RSS Moldava (2 ago) e le tre RSS Baltiche (3–6 ago + Švenčionys/Druskininkai 6 nov). In Cina Wang Jingwei governa a Nanchino con il pennone giallo (WJ_CHI_1940, 30 mar); in Indocina i giapponesi presidiano solo il Tonchino (Cocincina libera fino a lug 1941) mentre sul Mekong si accendono scaramucce con la Thailandia. Nelle Americhe FDR vince il 3° mandato (5 nov, USA ancora neutrali), Batista è presidente di Cuba (10 ott) e Ávila Camacho del Messico (1° dic).",
+    theaterEvents: {
+      europe:
+        "Primo allargamento del Patto Tripartito: Ungheria (20 nov), Romania (23 nov, Antonescu / Michele I), Slovacchia (24 nov, Tiso); Bulgaria e Jugoslavia ancora neutrali. Controffensiva greca in Albania meridionale: cadute Korçë (22 nov), Pogradec (30 nov), Sarandë (6 dic), Gjirokastër (8 dic), Himarë (~22 dic); fronte su Himarë–Tepelenë–Klisura–Ocrida. Notte di Taranto (11–12 nov). Blitz su Coventry (14–15 nov) e Londra. Vichy: Pétain destituisce Laval (13 dic); Corsica e costa mediterranea ancora VIC (anti-1942). URSS: cessione Švenčionys/Druskininkai dalla BSSR alla RSS Lituana (6 nov); RSS Carelo-Finlandese (KAR_SSR_1940); 3 RSS Baltiche; RSS Moldava. Boemia-Moravia (BOH_1939), GG 4 distretti (NO Galizien), Isole del Canale (GER), Islanda/Fær Øer (UK).",
+      asia:
+        "Cina: Governo Nazionale Riorganizzato di Wang Jingwei a Nanchino (30 mar 1940, nuova bandiera con pennone giallo WJ_CHI_1940); Yichang occupata nello Hubei (12 giu); Offensiva dei Cento Reggimenti PCC; Burma Road riaperta (18 ott). Indocina: truppe giapponesi nel solo Tonchino (set 1940; Cocincina libera fino al lug 1941). Scaramucce armate sul Mekong tra Thailandia e Indocina di Vichy (nov–dic, pre-Ko Chang gen 1941). Giappone: PM Konoe e Taisei Yokusankai (ott). Iraq: PM Rashid Ali (mar, pre-golpe apr 1941).",
+      africa:
+        "Operazione Compass (8–31 dic 1940): Western Desert Force libera Sidi Barrani (10–11 dic), Sollum, Halfaya e Forte Capuzzo; Egitto occidentale 100% liberato (EGY), Bardia accerchiata ma ANCORA in mano italiana al 31 dic (cade 3–5 gen 1941; zero Afrika Korps). Gabon: caduta di Libreville (9–12 nov) → tutta l'AEF con France Libre (FFL_AEF). Tangeri: formalizzazione amministrazione spagnola (nov, SPA). AOI: Italia controlla ancora Somalia Britannica, Kassala, Gallabat e Moyale (controffensiva UK solo da gen 1941).",
+      americas:
+        "USA: Franklin D. Roosevelt rieletto per il 3° mandato (5 nov); accordo Destroyers for Bases (2 set) già firmato; USA ancora neutrali (NO Lend-Lease fino a mar 1941). Cuba: Fulgencio Batista presidente (10 ott). Messico: Manuel Ávila Camacho presidente (1° dic, succede a Cárdenas; Trockij assassinato 20–21 ago).",
+    },
+  },
 ];
 
 /** Indice stabile dello scenario intercalato 31 Dicembre 1936 (posizionato cronologicamente tra 0 e 78). */
@@ -1257,8 +1275,10 @@ export const STEP_DIC_1937 = 78;
 export const STEP_DIC_1938 = 79;
 /** Indice stabile dello scenario intercalato 31 Dicembre 1939 (posizionato cronologicamente tra 5 e 6). */
 export const STEP_DIC_1939 = 80;
+/** Indice stabile dello scenario intercalato 31 Dicembre 1940 (posizionato cronologicamente tra 7 e 8). */
+export const STEP_DIC_1940 = 81;
 
-/** Sequenza cronologica canonica dell'intera timeline: GEN 1936 (0) -> DIC 1936 (77) -> DIC 1937 (78) -> MAR 1938 (1) -> OTT 1938 (2) -> DIC 1938 (79) -> MAR 1939 (3) -> ... -> SET 1939 (5) -> DIC 1939 (80) -> GIU 1940 (6) -> ... -> DIC 1999 (76). */
+/** Sequenza cronologica canonica dell'intera timeline: GEN 1936 (0) -> ... -> SET 1939 (5) -> DIC 1939 (80) -> GIU 1940 (6) -> OTT 1940 (7) -> DIC 1940 (81) -> APR 1941 (8) -> ... -> DIC 1999 (76). */
 export const TIMELINE_ORDER: readonly number[] = [
   0,
   STEP_DIC_1936,
@@ -1270,7 +1290,10 @@ export const TIMELINE_ORDER: readonly number[] = [
   4,
   5,
   STEP_DIC_1939,
-  ...Array.from({ length: 71 }, (_, idx) => idx + 6),
+  6,
+  7,
+  STEP_DIC_1940,
+  ...Array.from({ length: 69 }, (_, idx) => idx + 8),
 ];
 
 export const FIRST_CHRONOLOGICAL_STEP = TIMELINE_ORDER[0];
