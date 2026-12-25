@@ -14216,6 +14216,43 @@ const DEC_1945_GOVERNANCE_RULES: readonly GovernanceRule[] = [
   { ids: ['TANGER'], minStep: 84, maxStep: 84, f: 'Neutrale', l: 'Zona Internazionale di Tangeri (Restaurata l’11 Ottobre 1945 — Evacuazione Spagnola)', leader: 'Comité de Contrôle · Adm. Luís Magalhães Correia', capital: 'Tanger' },
 ];
 
+// --- GOVERNANCE RULES: SCENARIO INTERCALATO DIC 1946 (Step 85, Gen–Dic 1946 · zero leak 1947+) ---
+const DEC_1946_GOVERNANCE_RULES: readonly GovernanceRule[] = [
+  { ids: ['ITA'], minStep: 85, maxStep: 85, f: 'Alleati', shortName: 'Italia', l: 'Repubblica Italiana (Referendum 2 Giu 1946 — Assemblea Costituente · Pre-Costituzione 1948)', leader: 'Capo Provvisorio dello Stato Enrico De Nicola (dal 1° Lug 1946) · P.M. Alcide De Gasperi', capital: 'Roma' },
+  { ids: ['ALB'], minStep: 85, maxStep: 85, f: 'Comintern', l: "Repubblica Popolare d'Albania (Proclamata 11 Gen 1946 · Costituzione 14 Mar 1946)", leader: 'Enver Hoxha (Primo Ministro) · Omer Nishani (Presidium)', capital: 'Tirana' },
+  { ids: ['HUN'], minStep: 85, maxStep: 85, f: 'Comintern', l: "Seconda Repubblica d'Ungheria (Proclamata 1° Feb 1946 — Stemma Kossuth · Pre-Rep. Popolare 1949)", leader: 'Presidente Zoltán Tildy · Primo Ministro Ferenc Nagy (FKGP)', capital: 'Budapest' },
+  { ids: ['BUL'], minStep: 85, maxStep: 85, f: 'Comintern', l: 'Repubblica Popolare di Bulgaria (Proclamata 15 Set 1946 · Referendum 8 Set · Pre-Costituzione Dimitrov 1947)', leader: 'Vasil Kolarov (Pres. Provvisorio) · Primo Ministro Georgi Dimitrov (da Nov 1946)', capital: 'Sofia' },
+  { ids: ['FRA'], minStep: 85, maxStep: 85, f: 'Alleati', l: 'Quarta Repubblica Francese & Unione Francese (Costituzione in Vigore 24 Dic 1946 · DOM 19 Mar)', leader: 'Léon Blum (Governo Provvisorio Dic 1946 · Elezione Vincent Auriol 16 Gen 1947)', capital: 'Parigi' },
+  { ids: ['DFJ', 'YUG'], minStep: 85, maxStep: 85, f: 'Comintern', shortName: 'Jugoslavia (RFPJ)', l: 'Repubblica Federativa Popolare di Jugoslavia (Costituzione Federale 31 Gen 1946 — 6 Repubbliche)', leader: 'Maresciallo Josip Broz Tito · Ivan Ribar (Presidium)', capital: 'Belgrado' },
+  { ids: ['ROM'], minStep: 85, maxStep: 85, f: 'Comintern', l: 'Regno di Romania (Re Michele I ancora sul trono · Elezioni 19 Nov 1946 · Pre-RPR Dic 1947)', leader: 'Re Michele I · Primo Ministro Petru Groza', capital: 'Bucarest' },
+  { ids: ['POL'], minStep: 85, maxStep: 85, f: 'Comintern', l: 'Repubblica di Polonia (TRJN — Referendum «Tre Volte Sì» 30 Giu 1946 · Linea Oder–Neisse)', leader: 'Bolesław Bierut (KRN) · Edward Osóbka-Morawski', capital: 'Varsavia' },
+  { ids: ['GRE'], minStep: 85, maxStep: 85, f: 'Alleati', l: 'Regno di Grecia (Ritorno Re Giorgio II 1° Set 1946 — Guerra Civile contro il DSE)', leader: 'Re Giorgio II · Primo Ministro Konstantinos Tsaldaris', capital: 'Atene' },
+  { ids: ['DSE'], minStep: 85, maxStep: 85, f: 'Comintern', l: 'Esercito Democratico Greco (DSE — Guerra Civile sulle Montagne del Nord · Ott–Dic 1946)', leader: 'Markos Vafiadis (Comandante DSE)', capital: 'Monti del Nord (Grammos / Macedonia)' },
+  { ids: ['JOR'], minStep: 85, maxStep: 85, f: 'Neutrale', shortName: 'Transgiordania', l: 'Regno Hascemita di Transgiordania (Indipendenza 25 Mag 1946 · Trattato di Londra · Pre-Giordania 1949)', leader: 'Re Abdullah I bin al-Hussein', capital: 'Amman', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['PHL', 'PHI'], minStep: 85, maxStep: 85, f: 'Alleati', l: 'Repubblica delle Filippine (Terza Repubblica — Indipendenza 4 Lug 1946 · Trattato di Manila)', leader: 'Presidente Manuel Roxas', capital: 'Manila', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['MON', 'MNG'], minStep: 85, maxStep: 85, f: 'Comintern', l: 'Repubblica Popolare di Mongolia (Riconoscimento Diplomatico ROC 5 Gen 1946 · Fuori ONU fino 1961)', leader: 'Maresciallo Horloogijn Čojbalsan', capital: 'Ulaanbaatar' },
+  { ids: ['SIA'], minStep: 85, maxStep: 85, f: 'Neutrale', shortName: 'Siam', l: 'Regno del Siam (Ammesso ONU 16 Dic 1946 · Restituzioni 1943/1941)', leader: 'Re Bhumibol Adulyadej (Rama IX dal 9 Giu 1946) · P.M. Thawan Thamrongnawasawat', capital: 'Bangkok' },
+  { ids: ['IRN'], minStep: 85, maxStep: 85, f: 'Neutrale', l: "Impero dell'Iran (Ritiro URSS 9 Mag · Riconquista Tabriz & Mahabad Dic 1946)", leader: 'Scià Mohammad Reza Pahlavi · P.M. Ahmad Qavam', capital: 'Teheran' },
+  { ids: ['SYR'], minStep: 85, maxStep: 85, f: 'Neutrale', l: 'Repubblica Siriana (Evacuazione Totale Truppe Straniere 17 Apr 1946)', leader: 'Presidente Shukri al-Quwatli · P.M. Jamil Mardam Bey', capital: 'Damasco' },
+  { ids: ['LEB', 'LBN'], minStep: 85, maxStep: 85, f: 'Neutrale', l: 'Repubblica Libanese (Evacuazione Finale Truppe Straniere 31 Dic 1946)', leader: 'Presidente Béchara El Khoury · P.M. Riad Al Solh', capital: 'Beirut' },
+  { ids: ['RAJ'], minStep: 85, maxStep: 85, f: 'Alleati', l: 'Impero Anglo-Indiano (Governo ad Interim Nehru 2 Set 1946 · Direct Action Day · Pre-Partizione 1947)', leader: 'Viceré Lord Wavell · Vicepres. Governo ad Interim Jawaharlal Nehru', capital: 'Nuova Delhi' },
+  { ids: ['CHI'], minStep: 85, maxStep: 85, f: 'Alleati', l: 'Repubblica di Cina (Guerra Civile Piena · Costituzione Adottata 25 Dic — In Vigore Dic 1947)', leader: 'Presidente Chiang Kai-shek · P.M. T.V. Soong', capital: 'Nanchino' },
+  { ids: ['CCP_CHI'], minStep: 85, maxStep: 85, f: 'Comintern', l: 'Partito Comunista Cinese (Harbin, Manciuria Nord & Yan’an ancora Rosso · Pre-Mar 1947)', leader: 'Mao Zedong · Zhu De · Lin Biao (Manciuria Nord)', capital: "Yan'an" },
+  { ids: ['VIE'], minStep: 85, maxStep: 85, f: 'Comintern', l: "Repubblica Democratica del Vietnam (Scoppio Prima Guerra d'Indocina ad Hanoi 19 Dic 1946)", leader: 'Presidente Hồ Chí Minh · Võ Nguyên Giáp', capital: 'Hà Nội / Việt Bắc' },
+  { ids: ['IDN'], minStep: 85, maxStep: 85, f: 'Neutrale', l: "Repubblica d'Indonesia (Capitale Yogyakarta 4 Gen · Intesa Linggadjati 15 Nov · Pre-Op. Product 1947)", leader: 'Presidente Sukarno · Mohammad Hatta · P.M. Sutan Sjahrir', capital: 'Yogyakarta' },
+  { ids: ['JAP'], minStep: 85, maxStep: 85, f: 'Alleati', l: 'Giappone (Occupazione SCAP · Costituzione Promulgata 3 Nov 1946 — In Vigore 3 Mag 1947)', leader: 'Gen. Douglas MacArthur (SCAP) · Imperatore Hirohito · P.M. Shigeru Yoshida', capital: 'Tokyo' },
+  { ids: ['SOV'], minStep: 85, maxStep: 85, f: 'Comintern', l: 'Unione delle Repubbliche Socialiste Sovietiche (Consiglio dei Ministri dal 15 Mar 1946 · Kaliningrad 4 Lug)', leader: 'I.V. Stalin (Pres. Consiglio dei Ministri) · N. Švernik (Presidium)', capital: 'Mosca' },
+  { ids: ['GER'], minStep: 85, maxStep: 85, f: 'Alleati', shortName: 'Germania (ACC)', l: 'Germania Occupata (4 Zone Distinte · Accordo Bizona 2 Dic — Operativa 1° Gen 1947 · Pre-Abolizione Prussia Feb 1947)', leader: 'Allied Control Council (USA, URSS, UK, Francia)', capital: 'Berlino' },
+  { ids: ['AUS', 'AUT'], minStep: 85, maxStep: 85, f: 'Neutrale', l: "Seconda Repubblica d'Austria (Occupazione Quadripartita ACA · Accordo De Gasperi–Gruber 5 Set 1946)", leader: 'Presidente Karl Renner · Cancelliere Leopold Figl (ÖVP)', capital: 'Vienna' },
+  { ids: ['USA'], minStep: 85, maxStep: 85, f: 'Alleati', l: "Stati Uniti d'America (Fulton · Operazione Crossroads Bikini · Accordo Bizona 2 Dic 1946)", leader: 'Presidente Harry S. Truman · Segr. Stato James F. Byrnes', capital: 'Washington D.C.' },
+  { ids: ['UK'], minStep: 85, maxStep: 85, f: 'Alleati', l: 'Regno Unito (Governo Attlee · Trattato Transgiordania · Malayan Union & Singapore 1946)', leader: 'Re Giorgio VI · Primo Ministro Clement Attlee · Ernest Bevin', capital: 'Londra' },
+  { ids: ['BRA'], minStep: 85, maxStep: 85, f: 'Alleati', l: 'Stati Uniti del Brasile (Costituzione Democratica 18 Set 1946 — Presidenza Dutra)', leader: 'Presidente Gen. Eurico Gaspar Dutra (insediato 31 Gen 1946)', capital: 'Rio de Janeiro' },
+  { ids: ['ARG'], minStep: 85, maxStep: 85, f: 'Alleati', l: 'Repubblica Argentina (Primo Governo Perón — Insediato 4 Giu 1946)', leader: 'Presidente Gen. Juan Domingo Perón', capital: 'Buenos Aires' },
+  { ids: ['BOL'], minStep: 85, maxStep: 85, f: 'Alleati', l: 'Repubblica di Bolivia (Caduta e Uccisione Villarroel 21 Lug 1946 — Giunta Monje Gutiérrez)', leader: 'Tomás Monje Gutiérrez (Pres. Giunta Provvisoria)', capital: 'La Paz' },
+  { ids: ['CHL'], minStep: 85, maxStep: 85, f: 'Alleati', l: 'Repubblica del Cile (Presidenza Gabriel González Videla — Insediato 3 Nov 1946)', leader: 'Presidente Gabriel González Videla', capital: 'Santiago' },
+  { ids: ['MEX'], minStep: 85, maxStep: 85, f: 'Alleati', l: 'Stati Uniti Messicani (Presidenza Miguel Alemán Valdés — Insediato 1° Dic 1946)', leader: 'Presidente Miguel Alemán Valdés', capital: 'Città del Messico' },
+];
+
 type DynamicLeader = string | ((s?: number) => string);
 
 interface InternalRule extends Omit<GovernanceRule, 'leader'> {
@@ -14433,6 +14470,34 @@ export function applyChronologicalStateOverrides(meta: OwnerConfig, step: number
         rule.l !== undefined
           ? typeof rule.l === 'function'
             ? () => (rule.l as (s: number, prev: OwnerConfig) => string)(84, next)
+            : () => rule.l as string
+          : next.l;
+      next = {
+        ...next,
+        ...(rule.c !== undefined ? { c: rule.c } : {}),
+        ...(rule.f !== undefined ? { f: rule.f } : {}),
+        ...(rule.shortName !== undefined ? { shortName: rule.shortName } : {}),
+        ...(resolvedLeader !== undefined ? { leader: resolvedLeader } : {}),
+        ...(rule.capital !== undefined ? { capital: rule.capital } : {}),
+        ...(rule.tier !== undefined ? { tier: rule.tier } : {}),
+        ...(rule.overlordCode !== undefined ? { overlordCode: rule.overlordCode } : {}),
+        ...(rule.isSubject !== undefined ? { isSubject: rule.isSubject } : {}),
+        l: resolvedLabel,
+      };
+    }
+    return next;
+  }
+
+  // Scenario intercalato DIC 1946 (Step 85): parte da SET 1945 (18) + override 1946 (zero leak 1947+)
+  if (step === 85) {
+    let next = applyChronologicalStateOverrides(meta, 18);
+    for (const rule of DEC_1946_GOVERNANCE_RULES as readonly InternalRule[]) {
+      if (!rule.ids.includes(id)) continue;
+      const resolvedLeader = typeof rule.leader === 'function' ? rule.leader(85) : rule.leader;
+      const resolvedLabel =
+        rule.l !== undefined
+          ? typeof rule.l === 'function'
+            ? () => (rule.l as (s: number, prev: OwnerConfig) => string)(85, next)
             : () => rule.l as string
           : next.l;
       next = {

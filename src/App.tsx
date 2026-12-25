@@ -32560,8 +32560,8 @@ export default function App() {
           const pos18 = TIMELINE_ORDER.indexOf(18);
           const pos84 = TIMELINE_ORDER.indexOf(84);
           const pos19 = TIMELINE_ORDER.indexOf(19);
-          if (pos18 < 0 || pos84 !== pos18 + 1 || pos19 !== pos84 + 1) return fail('timeline_order_84');
-          if (TIMELINE_ORDER.length !== 85) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
+          if (pos18 < 0 || pos84 !== pos18 + 1 || (pos19 !== pos84 + 1 && TIMELINE_ORDER[pos84 + 1] !== 85)) return fail('timeline_order_84');
+          if (TIMELINE_ORDER.length < 85) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
           if (STEP_CHRONOLOGICAL_DATES[84] !== '1945-12-31') return fail('date_84');
           if (STEP_YEARS[84] !== 1945.98) return fail('year_84');
 
@@ -32649,6 +32649,121 @@ export default function App() {
             if (!HISTORICAL_FORTIFICATION_LINES.some((fl) => fl.id === flId && fl.activeSteps.includes(84))) return fail(`fort84_missing_${flId}`);
           }
           if (HISTORICAL_SEA_LANES.filter((sl) => sl.activeSteps.includes(84)).length === 0) return fail('sealanes84_empty');
+
+          return true;
+        },
+      },
+      {
+        name: "Test #262: Scenario DIC 1946 (Step 85 Intercalato — Transgiordania JOR, Filippine PHL, Nuove Repubbliche ITA/ALB/HUN/BUL/FRA-IV, Fine SdN & ONU-55, Iran 100%, Manciuria KMT/PCC, Siam->FRA, Hanoi 19 Dic, Yogyakarta/NIT, Kaliningrad, Saar, DSE Grecia, Linea Morgan & Anti-1947)",
+        run: () => {
+          const fail = (reason: string) => {
+            console.error('[Test #262 FAIL]', reason);
+            return false;
+          };
+
+          // 1. Timeline intercalation & dates
+          const pos84 = TIMELINE_ORDER.indexOf(84);
+          const pos85 = TIMELINE_ORDER.indexOf(85);
+          const pos19 = TIMELINE_ORDER.indexOf(19);
+          if (pos84 < 0 || pos85 !== pos84 + 1 || pos19 !== pos85 + 1) return fail('timeline_order_85');
+          if (TIMELINE_ORDER.length !== 86) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
+          if (STEP_CHRONOLOGICAL_DATES[85] !== '1946-12-31') return fail('date_85');
+          if (STEP_YEARS[85] !== 1946.98) return fail('year_85');
+
+          const provById = new Map<string, any>();
+          for (const f of [...(loadedProvs || []), ...(loadedHbs || [])]) {
+            const id = String(f.id || f.properties?.id || '').toUpperCase().trim();
+            if (id) provById.set(id, f);
+          }
+          const oAt = (id: string, s: number) => {
+            const f = provById.get(id);
+            if (!f) return '__MISSING__';
+            return resolveHistoricalTruth(f, s).o;
+          };
+          const resAt = (id: string, s: number) => {
+            const f = provById.get(id);
+            return f ? resolveHistoricalTruth(f, s) : null;
+          };
+
+          // 2. Territorial ADM1
+          for (const id of ['IRN_EAZ', 'IRN_WAZ', 'IRN_ARD', 'IRN_ZAN', 'IRN_GIL', 'IRN_KHZ']) {
+            if (oAt(id, 85) !== 'IRN') return fail(`irn_${id}_not_IRN`);
+          }
+          if (oAt('HB_TRANSJORDAN', 85) !== 'JOR') return fail('transjordan_not_JOR');
+          if (oAt('PAL_JRS', 85) !== 'UK') return fail('pal_not_UK');
+          for (const id of ['PH00', 'PH03']) if (oAt(id, 85) !== 'PHL') return fail(`phl_${id}`);
+          for (const id of ['CHN_LIAONING', 'CHN_JILIN']) if (oAt(id, 85) !== 'CHI') return fail(`kmt_${id}`);
+          for (const id of ['CHN_HEILONGJIANG', 'CHN_SHAANXI', 'CHN_SHANDONG']) if (oAt(id, 85) !== 'CCP_CHI') return fail(`ccp_${id}`);
+          for (const id of ['KH1', 'KH2', 'LACH', 'LAXA']) if (oAt(id, 85) !== 'FRA') return fail(`siam_ret_${id}`);
+          for (const id of ['VNHP', 'VNSG']) if (oAt(id, 85) !== 'FRA') return fail(`vn_fra_${id}`);
+          for (const id of ['VNHN', 'VN03']) if (oAt(id, 85) !== 'VIE') return fail(`vn_vie_${id}`);
+          if (oAt('IDJK', 85) !== 'HOL' || oAt('IDSN', 85) !== 'HOL') return fail('idn_hol_invalid');
+          if (oAt('IDYO', 85) !== 'IDN' || oAt('IDJI', 85) !== 'IDN') return fail('idn_rep_invalid');
+          if (oAt('EL531', 85) !== 'DSE' || oAt('EL532', 85) !== 'DSE') return fail('dse_invalid');
+          if (oAt('EL421', 85) !== 'UK') return fail('dodecanese_not_UK');
+          const kon85 = resAt('DE_HIST_KONIGSBERG', 85);
+          if (!kon85 || kon85.o !== 'SOV' || !kon85.name.includes('Kaliningrad')) return fail('kaliningrad_85_invalid');
+          if (oAt('ITH44', 85) !== 'AMG' || oAt('HR036', 85) !== 'AMG') return fail('morgan_85_invalid');
+          if (oAt('IN_UP', 85) !== 'RAJ' || oAt('IN_BIH', 85) !== 'RAJ' || oAt('PK_PUN', 85) !== 'RAJ') return fail('raj_85_invalid');
+          for (const id of ['SG01', 'MY12', 'MY13', 'MY02']) if (oAt(id, 85) !== 'UK') return fail(`uk_sea_${id}`);
+
+          // 3. Verbatim Flags & Co-Flags (zero duplicates)
+          if (getCountryFlagSvg('ITA', 85) !== getCountryFlagSvg('ITA', 19) || getCountryFlagSvg('ITA', 85) === getCountryFlagSvg('ITA', 18)) return fail('ita_85_flag_invalid');
+          if (getCountryFlagSvg('ALB', 85) !== getCountryFlagSvg('ALB', 19) || getCountryFlagSvg('ALB', 85) === getCountryFlagSvg('ALB', 18)) return fail('alb_85_flag_invalid');
+          if (getCountryFlagSvg('HUN', 85) !== getCountryFlagSvg('HUN', 19) || getCountryFlagSvg('HUN', 85) === getCountryFlagSvg('HUN', 18) || getCountryFlagSvg('HUN', 85) === getCountryFlagSvg('HUN', 24)) return fail('hun_85_flag_invalid');
+          if (getCountryFlagSvg('BUL', 85) !== getCountryFlagSvg('BUL', 18) || getCountryFlagSvg('BUL', 85) === getCountryFlagSvg('BUL', 20)) return fail('bul_85_flag_invalid');
+          if (getCountryFlagSvg('ROM', 85) !== getCountryFlagSvg('ROM', 18) || getCountryFlagSvg('ROM', 85) === getCountryFlagSvg('ROM', 20)) return fail('rom_85_flag_invalid');
+          if (getSecondaryCoFlag('PHL', 85) !== null) return fail('phl_85_still_has_USA_coflag');
+          if (getSecondaryCoFlag('SYR', 85) !== null || getSecondaryCoFlag('LEB', 85) !== null) return fail('syr_leb_85_still_has_FRA_coflag');
+          if (getSecondaryCoFlag('VIE', 85, { fidUpper: 'VNHN' }) !== null) return fail('vie_85_still_has_CHI_coflag');
+          if (getSecondaryCoFlag('UK', 85, { fidUpper: 'SG01' })?.code !== 'SGP_1946') return fail('sgp_85_missing_SGP_1946');
+          if (getSecondaryCoFlag('UK', 85, { fidUpper: 'MY13' }) !== null || getSecondaryCoFlag('UK', 85, { fidUpper: 'MY12' }) !== null) return fail('borneo_85_old_coflag');
+          for (const k of ['ITA', 'ALB', 'HUN', 'BUL', 'ROM', 'DFJ', 'YUG', 'FRA', 'UK', 'USA', 'SOV', 'JOR', 'PHL', 'MON', 'SIA', 'IRN', 'SYR', 'LEB', 'RAJ', 'CHI', 'CCP_CHI', 'VIE', 'IDN', 'HOL', 'DSE', 'GER', 'AUS', 'BRA', 'ARG', 'BOL', 'CHL', 'MEX']) {
+            const cf = getSecondaryCoFlag(k, 85, k === 'UK' ? { fidUpper: 'SG01' } : undefined);
+            if (!cf) continue;
+            const pSvg = getCountryFlagSvg(k, 85);
+            const sSvg = getCountryFlagSvg(cf.code, 85);
+            if (pSvg && sSvg && pSvg === sSvg) return fail(`dup_svg_85_${k}_${cf.code}`);
+          }
+
+          // 4. Governance & Anti-1947
+          const itaM = getOwnerMeta('ITA', 85);
+          if (!itaM.l(85).includes('Repubblica Italiana') || !String(itaM.leader || '').includes('De Nicola') || !String(itaM.leader || '').includes('De Gasperi')) return fail('ita85_invalid');
+          if (!getOwnerMeta('ALB', 85).l(85).includes('Repubblica Popolare') || !String(getOwnerMeta('ALB', 85).leader || '').includes('Hoxha')) return fail('alb85_invalid');
+          if (!getOwnerMeta('HUN', 85).l(85).includes('Seconda Repubblica') || !String(getOwnerMeta('HUN', 85).leader || '').includes('Tildy')) return fail('hun85_invalid');
+          if (!getOwnerMeta('BUL', 85).l(85).includes('Repubblica Popolare') || !String(getOwnerMeta('BUL', 85).leader || '').includes('Dimitrov')) return fail('bul85_invalid');
+          if (!getOwnerMeta('FRA', 85).l(85).includes('Quarta Repubblica') || !String(getOwnerMeta('FRA', 85).leader || '').includes('Blum')) return fail('fra85_invalid');
+          const jorM = getOwnerMeta('JOR', 85);
+          if (jorM.shortName !== 'Transgiordania' || !String(jorM.leader || '').includes('Abdullah I') || jorM.overlordCode !== null) return fail('jor85_invalid');
+          const phlM = getOwnerMeta('PHL', 85);
+          if (!String(phlM.leader || '').includes('Roxas') || phlM.overlordCode !== null) return fail('phl85_invalid');
+          if (getOwnerMeta('SIA', 85).shortName !== 'Siam' || !String(getOwnerMeta('SIA', 85).leader || '').includes('Bhumibol')) return fail('sia85_invalid');
+          if (!String(getOwnerMeta('BRA', 85).leader || '').includes('Dutra')) return fail('bra85_no_dutra');
+          if (!String(getOwnerMeta('ARG', 85).leader || '').includes('Perón')) return fail('arg85_no_peron');
+          if (!String(getOwnerMeta('BOL', 85).leader || '').includes('Monje')) return fail('bol85_no_monje');
+          if (!String(getOwnerMeta('CHL', 85).leader || '').includes('Videla')) return fail('chl85_no_videla');
+          if (!String(getOwnerMeta('MEX', 85).leader || '').includes('Alemán')) return fail('mex85_no_aleman');
+          const gerM = getOwnerMeta('GER', 85);
+          if (gerM.shortName !== 'Germania (ACC)' || gerM.l(85).includes('SBZ') || gerM.l(85).includes('RDT')) return fail('ger85_leak');
+
+          // 5. Orgs, Battles, Forts & Sea Lanes
+          const sdnOrg = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'sdn');
+          const onuOrg = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'onu');
+          const arabOrg = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'lega_araba');
+          if (!sdnOrg || !onuOrg || !arabOrg) return fail('orgs_missing');
+          if (getOrgStateAtStep(sdnOrg, 84).status === 'dissolved') return fail('sdn84_premature_dissolve');
+          if (getOrgStateAtStep(sdnOrg, 85).status !== 'dissolved') return fail('sdn85_not_dissolved');
+          const onu85 = getOrgStateAtStep(onuOrg, 85);
+          if (onu85.status !== 'active' || !onu85.statusLabel.includes('55 Membri')) return fail('onu85_invalid');
+          const onuCodes = new Set(onu85.activeMembers.map((m) => m.code));
+          for (const c of ['AFG', 'ICE', 'SWE', 'SIA']) if (!onuCodes.has(c)) return fail(`onu85_missing_${c}`);
+          for (const c of ['PAK', 'YEM', 'JOR']) if (onuCodes.has(c)) return fail(`onu85_leaked_${c}`);
+          if (getOrgStateAtStep(arabOrg, 85).status !== 'active') return fail('arab85_not_active');
+          if (HISTORICAL_BATTLES.filter((b: any) => b.step === 85).length < 14) return fail('ev85_len');
+          for (const flId of ['oder_neisse_line_1945', 'morgan_line_1945', 'korea_38th_parallel_1945', 'saar_customs_barrier_dec_1946', 'manchuria_kmt_ccp_front_dec_1946', 'indochina_hanoi_haiphong_war_dec_1946']) {
+            if (!HISTORICAL_FORTIFICATION_LINES.some((fl) => fl.id === flId && fl.activeSteps.includes(85))) return fail(`fort85_missing_${flId}`);
+          }
+          if (HISTORICAL_SEA_LANES.filter((sl) => sl.activeSteps.includes(85)).length === 0) return fail('sealanes85_empty');
 
           return true;
         },

@@ -1313,6 +1313,22 @@ export const STEPS: StepInfo[] = [
         "24 ottobre 1945: entra in vigore a Washington/San Francisco la Carta delle Nazioni Unite (51 fondatori). Venezuela: colpo di Stato del 18 ottobre e Giunta Rivoluzionaria di Rómulo Betancourt. Brasile: deposizione di Getúlio Vargas (29 ott, fine Estado Novo) e presidenza ad interim José Linhares (elezioni 2 dic vinte da Eurico Gaspar Dutra). Argentina: governo militare Farrell (membro fondatore ONU). USA: 48 stelle, Presidente Harry S. Truman.",
     },
   },
+  {
+    d: 'DIC 1946',
+    t: "Le Nuove Repubbliche, Transgiordania, Filippine, Fine SdN, Iran 100%, Manciuria & 1ª Guerra d'Indocina",
+    headline: 'Transgiordania (25 Mag) & Filippine (4 Lug), ITA/ALB/HUN/BUL/FRA-IV, Fine SdN (20 Apr) & ONU-55, Kaliningrad, Saar, Grecia DSE, Iran 100%, Manciuria KMT/PCC, Siam->FRA, Hanoi 19 Dic & Yogyakarta/NIT',
+    desc: "Al 31 dicembre 1946 si compie la grande riorganizzazione istituzionale e geopolitica del primo dopoguerra. Nel campo diplomatico e globale: la Repubblica di Cina riconosce formalmente l'indipendenza della Mongolia Esterna (5 gennaio, ancora fuori ONU fino al 1961); si scioglie ufficialmente la Società delle Nazioni (18–20 aprile); l'ONU passa da 51 a 55 membri con Afghanistan, Islanda e Svezia (19 novembre) e Siam (16 dicembre); il 5 marzo Churchill pronuncia a Fulton il discorso sulla «Cortina di ferro»; il 15 marzo il Sovnarkom diventa Consiglio dei Ministri dell'URSS; la Conferenza di Pace di Parigi (29 lug–15 ott) redige le bozze dei trattati ma NON sono ancora firmati né in vigore al 31 dicembre (firma 10 feb 1947). Nascono due nuovi Stati indipendenti: il Regno Hascemita di Transgiordania (25 maggio, Re Abdullah I, capitale Amman, ancora fuori ONU per veto sovietico) e la Repubblica delle Filippine (4 luglio, Manuel Roxas, già membro fondatore ONU). Si affermano nuove Repubbliche: Albania (11 gen, bandiera ALB_1946 14 mar), Ungheria (1° feb, stemma Kossuth senza corona), Jugoslavia RFPJ (Costituzione 31 gen, 6 repubbliche), Italia (referendum 2 giu, tricolore senza stemma sabaudo dal 19 giu, Enrico De Nicola / Alcide De Gasperi, pre-Costituzione 1948), Bulgaria (15 set, tricolore semplice, Dimitrov da nov) e Quarta Repubblica Francese / Unione Francese (Costituzione in vigore 24 dic; DOM 19 mar per Martinica, Guadalupa, Guyana, Riunione), mentre la Romania conserva ancora Re Michele I e la corona fino al 30 dicembre 1947. In Europa: Germania ancora su 4 zone distinte (accordo Bizona 2 dic operativo solo dal 1° gen 1947; nuovi Länder NRW/Rheinland-Pfalz/Niedersachsen; barriera doganale francese sulla Saar 22 dic; Prussia non ancora abolita); Königsberg rinominata ufficialmente Kaliningrad (4 lug); Austria quadripartita (Accordo De Gasperi–Gruber sull'Alto Adige 5 set); Venezia Giulia invariata sulla Linea Morgan (Zona A AMG / Zona B RFPJ — NO TLT 1947); Dodecaneso ancora UK e Briga/Tenda ancora ITA; in Grecia esplode la guerra civile contro il DSE (Litochoro 30 mar, ritorno Re Giorgio II 1° set). In Medio Oriente: completato il ritiro sovietico dall'Iran (9 mag), crollano in dicembre sia il Governo Popolare dell'Azerbaigian a Tabriz (12–13 dic) sia la Repubblica curda di Mahabad (nata il 22 gen, caduta il 15–17 dic) riportando l'intero Iran sotto sovranità imperiale; evacuazione straniera completata in Siria (17 apr) e Libano (31 dic); Palestina ancora Mandato UK (King David Hotel 22 lug). In Asia: ritiro sovietico dalla Manciuria (3 mag, conservati Port Arthur/Dairen) ed esplosione della Guerra Civile Cinese (KMT prende Changchun/Siping/Jilin e Kalgan; PCC tiene Harbin, Heilongjiang, Shandong e Yan'an fino a mar 1947); il Siam restituisce gli Stati malesi/Shan a UK (1° gen) e 9 province cambogiane/laotiane all'Indocina Francese (Trattato di Washington 17 nov); nascono Malayan Union, Singapore (SGP_1946, 1° apr), Sarawak (1° lug) e North Borneo/Labuan (15 lug); dopo Haiphong (23 nov), il 19 dicembre esplode ad Hanoi la Prima Guerra d'Indocina; in Indonesia capitale a Yogyakarta (4 gen), ritiro AFNEI (30 nov, Batavia agli olandesi), intesa di Linggadjati (15 nov) e Stato NIT (24 dic); India Britannica ancora unita (Direct Action Day 16 ago, governo ad interim Nehru 2 set). Nelle Americhe: Eurico Gaspar Dutra in Brasile (31 gen, Costituzione 18 set), Juan Domingo Perón in Argentina (4 giu), caduta di Villarroel in Bolivia (21 lug), González Videla in Cile (3 nov) e Miguel Alemán in Messico (1° dic).",
+    theaterEvents: {
+      europe:
+        "Scioglimento della Società delle Nazioni (18–20 apr) & sentenze di Norimberga (1°–16 ott). Nuove Repubbliche: Albania (11 gen, ALB_1946), Ungheria (1° feb, Kossuth), Italia (2/19 giu, De Nicola/De Gasperi, tricolore senza Savoia), Bulgaria (15 set, Dimitrov) e Quarta Repubblica Francese (24 dic; DOM 19 mar). RFPJ Costituzione federale (31 gen); Romania ancora Regno (elezioni 19 nov, Michele I). Germania 4 zone distinte (Bizona firmata 2 dic, operativa 1° gen 1947; barriera doganale francese Saar 22 dic; NRW/RP/NI); Königsberg diventa Kaliningrad (4 lug); Austria quadripartita; Accordo De Gasperi–Gruber (5 set); Linea Morgan AMG invariata (NO TLT 1947); Dodecaneso UK; Briga/Tenda ITA. Conferenza di Pace di Parigi (bozze non firmate). Scoppio Guerra Civile Greca (Litochoro 30 mar, DSE nord, Re Giorgio II 1° set). Referendum Fær Øer annullato (14 set).",
+      asia:
+        "Indipendenza Transgiordania (25 mag, Re Abdullah I, NO ONU veto URSS) e Filippine (4 lug, Roxas, guerriglia Huk). Riconoscimento ROC Mongolia (5 gen). Iran 100% IRN: ritiro URSS (9 mag), crollo Tabriz (12–13 dic) e Repubblica curda di Mahabad (22 gen – 17 dic). Evacuazione totale Siria (17 apr) e Libano (31 dic). Palestina Mandato UK (King David Hotel 22 lug). Ritiro URSS dalla Manciuria (3 mag, restano Port Arthur/Dairen) e Guerra Civile Cinese piena (KMT Liaoning/Jilin/Kalgan vs PCC Harbin/Heilongjiang/Shandong/Yan'an ancora rosso). Restituzioni Siam: Malesia/Shan a UK (1° gen) e 9 province KH/LA a FRA (17 nov). Malayan Union e Singapore (SGP_1946, 1° apr), Sarawak (1° lug), North Borneo (15 lug). Prima Guerra d'Indocina: Haiphong (23 nov), Hanoi (19 dic). Indonesia: Yogyakarta (4 gen), ritiro AFNEI (30 nov, IDJK->HOL), Linggadjati (15 nov), NIT (24 dic). RAJ ancora unito (Direct Action Day 16 ago, Nehru 2 set). Costituzioni Giappone (3 nov) e ROC (25 dic) non ancora in vigore. Test Bikini (Operation Crossroads, lug).",
+      africa:
+        "Ex colonie italiane (Tripolitania, Cirenaica, Eritrea, Somalia Italiana, oltre a Ogaden e Haud) ancora sotto Amministrazione Militare Britannica (BMA); Fezzan sotto amministrazione militare francese. Riunione elevata a Dipartimento d'Oltremare francese (DOM, 19 mar 1946). Tangeri prosegue come Zona Internazionale. Nessuna rivolta in Madagascar prima del marzo 1947.",
+      americas:
+        "Discorso di Churchill sulla «Cortina di ferro» a Fulton, Missouri (5 mar 1946). ONU passa da 51 a 55 membri (+AFG, ICE, SWE 19 nov; +Siam 16 dic). Martinica, Guadalupa e Guyana Francese elevate a DOM francesi (19 mar 1946). Brasile: Eurico Gaspar Dutra (31 gen) e Costituzione democratica (18 set). Argentina: Juan Domingo Perón (4 giu). Bolivia: uccisione di Gualberto Villarroel (21 lug). Cile: Gabriel González Videla (3 nov). Messico: Miguel Alemán Valdés (1° dic). USA: 48 stelle, Harry S. Truman.",
+    },
+  },
 ];
 
 /** Indice stabile dello scenario intercalato 31 Dicembre 1936 (posizionato cronologicamente tra 0 e 78). */
@@ -1329,10 +1345,12 @@ export const STEP_DIC_1940 = 81;
 export const STEP_DIC_1942 = 82;
 /** Indice stabile dello scenario intercalato 31 Dicembre 1943 (posizionato cronologicamente tra 13 e 14). */
 export const STEP_DIC_1943 = 83;
-/** Indice stabile dello scenario intercalato 31 Dicembre 1945 (posizionato cronologicamente tra 18 e 19). */
+/** Indice stabile dello scenario intercalato 31 Dicembre 1945 (posizionato cronologicamente tra 18 e 85). */
 export const STEP_DIC_1945 = 84;
+/** Indice stabile dello scenario intercalato 31 Dicembre 1946 (posizionato cronologicamente tra 84 e 19). */
+export const STEP_DIC_1946 = 85;
 
-/** Sequenza cronologica canonica dell'intera timeline: GEN 1936 (0) -> ... -> SET 1943 (13) -> DIC 1943 (83) -> GIU 1944 (14) -> ... -> SET 1945 (18) -> DIC 1945 (84) -> SET 1947 (19) -> ... -> DIC 1999 (76). */
+/** Sequenza cronologica canonica dell'intera timeline: GEN 1936 (0) -> ... -> SET 1945 (18) -> DIC 1945 (84) -> DIC 1946 (85) -> SET 1947 (19) -> ... -> DIC 1999 (76). */
 export const TIMELINE_ORDER: readonly number[] = [
   0,
   STEP_DIC_1936,
@@ -1361,6 +1379,7 @@ export const TIMELINE_ORDER: readonly number[] = [
   17,
   18,
   STEP_DIC_1945,
+  STEP_DIC_1946,
   ...Array.from({ length: 58 }, (_, idx) => idx + 19),
 ];
 

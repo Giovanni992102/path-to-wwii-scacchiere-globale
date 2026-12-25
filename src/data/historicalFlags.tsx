@@ -675,7 +675,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   ITA: (s: number = 0) =>
 
-    s >= 19
+    (s >= 19 && s < 77) || s === 85
 
       ? svgWrap(
 
@@ -1154,7 +1154,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
     const s = typeof step === 'number' ? step : 0;
 
-    if ((s >= 19 && s < 77) || s === 84) {
+    if ((s >= 19 && s < 77) || s === 84 || s === 85) {
 
       return svgWrap(
 
@@ -1190,7 +1190,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   DFJ: (s: number = 0) =>
 
-    (s >= 19 && s < 77) || s === 84
+    (s >= 19 && s < 77) || s === 84 || s === 85
 
       ? svgWrap(
 
@@ -1233,15 +1233,15 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   // UNGHERIA — Regno d'Ungheria (fino al 31 gen 1946) -> Stemma Kossuth (1946-1949) -> Stemma Rákosi (1949-ott 1956) -> Tricolore senza stemma Rákosi (da ott-nov 1956)
   HUN: (step?: number) => {
     const s = typeof step === 'number' ? step : 0;
-    if (s >= 33) {
+    if (s >= 33 && s < 77) {
       // 23 Ottobre / Novembre 1956: Tricolore ungherese privo dello stemma Rákosi (Wikimedia Commons Flag_of_Hungary.svg)
       return officialSvgFlag('HUN_1956', "Repubblica Popolare Ungherese (Tricolore post-Rivoluzione d'Ottobre 1956 — Senza stemma Rákosi)");
     }
-    if (s >= 24) {
+    if (s >= 24 && s < 77) {
       // 20 Agosto 1949: Repubblica Popolare Ungherese — File ufficiale Wikimedia Commons Flag_of_Hungary_(1949-1956).svg (Stemma di Rákosi)
       return officialSvgFlag('HUN_1949');
     }
-    if (s >= 19) {
+    if ((s >= 19 && s < 77) || s === 85) {
       // 1 Febbraio 1946 – 19 Agosto 1949: Seconda Repubblica Ungherese — File ufficiale Wikimedia Commons con Stemma di Kossuth
       return officialSvgFlag('HUN_1946');
     }
@@ -2925,13 +2925,13 @@ HISTORICAL_FLAGS['ALB'] = (step?: number) => {
 
   const s = typeof step === 'number' ? step : 0;
 
-  if (s >= 69) {
+  if (s >= 69 && s < 77) {
 
     return officialSvgFlag('ALB_1992', "Repubblica d'Albania — Aquila Bicipite Senza Stella Rossa (7 Aprile 1992 – 2002)");
 
   }
 
-  if (s >= 19) {
+  if ((s >= 19 && s < 77) || s === 85) {
 
     return officialSvgFlag('ALB_1946');
 
@@ -4905,7 +4905,15 @@ export function getCountryFlagSvg(ownerKey: string, step: number = 0): string {
                       canon !== 'DFJ' &&
                       canon !== 'YUG'
                     ? 18
-                    : step;
+                    : step === 85 &&
+                        !['ITA', 'ALB', 'HUN', 'DFJ', 'YUG', 'FNRJ', 'RFPJ'].includes(cleanKey) &&
+                        canon !== 'ITA' &&
+                        canon !== 'ALB' &&
+                        canon !== 'HUN' &&
+                        canon !== 'DFJ' &&
+                        canon !== 'YUG'
+                      ? 18
+                      : step;
 
   const fn =
 
@@ -5254,6 +5262,28 @@ export function getSecondaryCoFlag(
         title: 'Paesi Bassi (NICA) — Rientro Civile-Militare a Batavia/Giacarta sotto Copertura AFNEI Britannica (Dic 1945)',
         openTarget: 'HOL',
       };
+    }
+    return getSecondaryCoFlag(ownerCode, 18, context);
+  }
+  // Scenario DIC 1946 (Step 85 intercalato tra DIC 1945 e SET 1947):
+  if (step === 85) {
+    if (code === 'PHL' || code === 'PHI') return null; // Repubblica indipendente dal 4 Lug 1946
+    if (code === 'SYR' || code === 'LEB' || code === 'LBN') return null; // Evacuazione anglo-francese completata (Apr/Dic 1946)
+    if (code === 'VIE' || code === 'DRV') return null; // Truppe KMT cinesi evacuate a metà 1946
+    if (code === 'FRA' && fidUpper.startsWith('VN')) return null; // SEAC britannico ritirato; CEFEO nella 1ª Guerra d'Indocina
+    if (code === 'HOL' && fidUpper === 'IDJK') return null; // AFNEI britannico ritirato il 30 Nov 1946
+    if (code === 'UK' && (fidUpper === 'SG01' || resNameLower.includes('singapore'))) {
+      return {
+        code: 'SGP_1946',
+        title: 'Colonia della Corona di Singapore — Blue Ensign Coloniale (1° Aprile 1946 – 1959)',
+        openTarget: 'SGP_1946',
+      };
+    }
+    if (
+      code === 'UK' &&
+      ['MY01', 'MY02', 'MY03', 'MY05', 'MY06', 'MY08', 'MY09', 'MY10', 'MY11', 'MY12', 'MY13', 'MY14', 'MY16'].includes(fidUpper)
+    ) {
+      return null; // Malayan Union (1° Apr 1946) & Colonie della Corona Sarawak (1° Lug) / North Borneo (15 Lug 1946)
     }
     return getSecondaryCoFlag(ownerCode, 18, context);
   }

@@ -1327,7 +1327,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Confluenza Oder-Neisse a Ratzdorf', coords: [14.73, 52.05], desc: "Punto nevralgico di confluenza tra l'Oder e la Neisse Lusaziana a delimitazione della zona di occupazione sovietica e dei territori polacchi." },
       { name: 'Triplice Frontiera di Zittau', coords: [14.82, 50.88], desc: "Caposaldo meridionale della linea di confine all'intersezione tra Germania, Polonia e Cecoslovacchia." },
     ],
-    activeSteps: [18, 84, 19, 20],
+    activeSteps: [18, 84, 85, 19, 20],
   },
   {
     id: 'morgan_line_1945',
@@ -1350,7 +1350,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Posto di Blocco di San Giovanni di Duino', coords: [13.60, 45.77], desc: 'Varco di confine e controllo congiunto della polizia militare alleata lungo la Strada Statale 14 costiera.' },
       { name: 'Check-Point di Opicina / Villa Opicina', coords: [13.82, 45.68], desc: 'Presidio anglo-americano e jugoslavo lungo la ferrovia Transalpina e le alture sovrastanti la città di Trieste.' },
     ],
-    activeSteps: [18, 84],
+    activeSteps: [18, 84, 85],
   },
   {
     id: 'ftt_trieste_line_1947',
@@ -1395,7 +1395,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Snodo di Kaesong (Sud 38°)', coords: [126.55, 37.97], desc: "Antica capitale reale coreana situata a sud del 38° parallelo, presidiata dall'US Army." },
       { name: 'Fronte dell\'Imjin / Yeoncheon (Nord 38°)', coords: [127.05, 38.08], desc: "Fascia fluviale fortificata a nord del parallelo pattugliata dai reparti di frontiera dell'Armata Rossa." },
     ],
-    activeSteps: [18, 84, 19, 20, 21, 22, 23, 24],
+    activeSteps: [18, 84, 85, 19, 20, 21, 22, 23, 24],
   },
   {
     id: 'van_mook_line_1947',
@@ -6866,6 +6866,60 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: "Zanjan", coords: [48.48, 36.67], desc: "Presidio meridionale del governo di Pishevari." },
     ],
     activeSteps: [84],
+  },
+  // ── SCENARIO DIC 1946 (STEP 85): SAAR, MANCIURIA & 1ª GUERRA D'INDOCINA ──
+  {
+    id: "saar_customs_barrier_dec_1946",
+    name: "Barriera Doganale Francese attorno alla Saar (22 Dic 1946)",
+    nation: "Francia (GPRF / Quarta Repubblica)",
+    builder: "Governo Francese — Separazione Economica dalla Zona d'Occupazione",
+    description:
+      "Il 22 dicembre 1946 la Francia erige una barriera doganale attorno al bacino carbonifero e siderurgico della Saar, separandola economicamente dal resto della zona francese (la Costituzione del Protettorato entrerà in vigore nel dicembre 1947).",
+    type: "medium",
+    color: "#3b82f6",
+    coordinates: [
+      [6.36, 49.48], [6.65, 49.60], [7.05, 49.62], [7.38, 49.44], [7.36, 49.18], [6.95, 49.12], [6.58, 49.26], [6.36, 49.48],
+    ],
+    keyForts: [
+      { name: "Saarbrücken", coords: [6.99, 49.24], desc: "Capoluogo del bacino della Saar." },
+    ],
+    activeSteps: [85],
+  },
+  {
+    id: "manchuria_kmt_ccp_front_dec_1946",
+    name: "Fronte della Manciuria — KMT vs PCC dopo il Ritiro URSS (Dic 1946)",
+    nation: "CHI (KMT) vs CCP_CHI (PCC)",
+    builder: "Guerra Civile Cinese — Fiume Songhua (Changchun/Jilin vs Harbin)",
+    description:
+      "Dopo l'evacuazione sovietica del 3 maggio 1946, il fronte manciuriano corre a nord di Changchun e Jilin (KMT) di fronte alle basi comuniste di Harbin e dell'Heilongjiang (PCC).",
+    type: "heavy",
+    color: "#ef4444",
+    coordinates: [
+      [121.8, 45.2], [124.2, 45.0], [126.0, 44.7], [128.4, 44.4], [130.6, 44.2],
+    ],
+    keyForts: [
+      { name: "Changchun (KMT)", coords: [125.32, 43.88], desc: "Avamposto settentrionale nazionalista." },
+      { name: "Harbin (PCC)", coords: [126.63, 45.75], desc: "Roccaforte comunista di Lin Biao." },
+    ],
+    activeSteps: [85],
+  },
+  {
+    id: "indochina_hanoi_haiphong_war_dec_1946",
+    name: "Fronte Hanoi–Haiphong — Scoppio Prima Guerra d'Indocina (Dic 1946)",
+    nation: "VIE (DRV) vs FRA (CEFEO)",
+    builder: "Bombardamento di Haiphong (23 Nov) & Battaglia di Hanoi (19 Dic 1946)",
+    description:
+      "Prima linea dello scontro aperto tra le forze francesi sbarcate ad Haiphong e il Việt Minh arroccato ad Hanoi e in ripiegamento verso le montagne del Việt Bắc.",
+    type: "heavy",
+    color: "#38bdf8",
+    coordinates: [
+      [105.50, 21.30], [105.84, 21.03], [106.25, 20.92], [106.68, 20.85],
+    ],
+    keyForts: [
+      { name: "Hà Nội", coords: [105.84, 21.03], desc: "Combattimenti urbani dal 19 dicembre 1946." },
+      { name: "Hải Phòng", coords: [106.68, 20.85], desc: "Porto occupato dai francesi dopo il 23 novembre 1946." },
+    ],
+    activeSteps: [85],
   },
 ];
 

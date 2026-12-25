@@ -227,6 +227,11 @@ export function getCityIsCapital(city: HistoricalCity, step: number): boolean {
     if (nm.includes('tabriz') || nm.includes('yogyakarta') || nm.includes('jogjakarta')) return true;
     return getCityIsCapital(city, 18);
   }
+  if (step === 85) {
+    const nm = String(city.name || '').toLowerCase();
+    if (nm.includes('amman') || nm.includes('yogyakarta') || nm.includes('jogjakarta') || nm.includes('manila')) return true;
+    return getCityIsCapital(city, 18);
+  }
   if (typeof city.isCapital === 'function') {
     return city.isCapital(step);
   }
@@ -317,6 +322,21 @@ export function getCityOwner(city: HistoricalCity, step: number): string {
     if (nm.includes('tanger') || nm.includes('tangier')) return 'TANGER';
     if (nm.includes('taipei')) return 'CHI';
     if (nm.includes('königsberg') || nm.includes('konigsberg') || nm.includes('kaliningrad') || nm.includes('harbin') || nm.includes('mukden') || nm.includes('shenyang') || nm.includes('pyongyang')) return 'SOV';
+    return getCityOwner(city, 18);
+  }
+  if (step === 85) {
+    const nm = String(city.name || '').toLowerCase();
+    if (nm.includes('tabriz') || nm.includes('mahabad')) return 'IRN';
+    if (nm.includes('amman')) return 'JOR';
+    if (nm.includes('manila')) return 'PHL';
+    if (nm.includes('batavia') || nm.includes('jakarta') || nm.includes('giacarta')) return 'HOL';
+    if (nm.includes('yogyakarta') || nm.includes('jogjakarta') || nm.includes('surabaya')) return 'IDN';
+    if (nm.includes('haiphong') || nm.includes('saigon') || nm.includes('ho chi minh')) return 'FRA';
+    if (nm.includes('hanoi')) return 'VIE';
+    if (nm.includes('harbin') || nm.includes("yan'an") || nm.includes('yanan')) return 'CCP_CHI';
+    if (nm.includes('mukden') || nm.includes('shenyang') || nm.includes('changchun') || nm.includes('taipei')) return 'CHI';
+    if (nm.includes('kaliningrad') || nm.includes('königsberg') || nm.includes('konigsberg')) return 'SOV';
+    if (nm.includes('belgrad') || nm.includes('beograd')) return 'DFJ';
     return getCityOwner(city, 18);
   }
   if (city.owners) {

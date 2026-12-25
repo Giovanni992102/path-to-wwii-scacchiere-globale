@@ -1297,7 +1297,7 @@ export function resolveCanonicalCountryInput(rawCode: string, step: number): {
                 ? 11
                 : step === 83
                   ? 13
-                  : step === 84
+                  : step === 84 || step === 85
                     ? 18
                     : step;
     let effSov = alias.sovereign;

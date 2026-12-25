@@ -5142,9 +5142,9 @@ export const OWN_FALLBACK: OwnerConfig = {
 };
 
 /**
- * Mappa gli step intercalati (DIC 1936..DIC 1945, codici 77..84) al rispettivo
+ * Mappa gli step intercalati (DIC 1936..DIC 1946, codici 77..85) al rispettivo
  * step base (0..18) così che le regole post-belliche (>= 18/19) in resolveOwnerMetaBase
- * e canonicalizeOwnerCode non producano leak cronologici (es. Germania Est SBZ nel 1943 o post-1945 nel DIC 1945).
+ * e canonicalizeOwnerCode non producano leak cronologici (es. Germania Est SBZ nel 1943 o post-1946 nel DIC 1946).
  */
 function mapIntercalatedStep(step?: number): number | undefined {
   if (step === undefined) return undefined;
@@ -5154,7 +5154,7 @@ function mapIntercalatedStep(step?: number): number | undefined {
   if (step === 81) return 7;
   if (step === 82) return 11;
   if (step === 83) return 13;
-  if (step === 84) return 18;
+  if (step === 84 || step === 85) return 18;
   return step;
 }
 
