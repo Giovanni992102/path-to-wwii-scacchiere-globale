@@ -32460,7 +32460,7 @@ export default function App() {
           const pos83 = TIMELINE_ORDER.indexOf(83);
           const pos14 = TIMELINE_ORDER.indexOf(14);
           if (pos13 < 0 || pos83 !== pos13 + 1 || pos14 !== pos83 + 1) return fail('timeline_order_83');
-          if (TIMELINE_ORDER.length !== 84) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
+          if (TIMELINE_ORDER.length < 84) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
           if (STEP_CHRONOLOGICAL_DATES[83] !== '1943-12-31') return fail('date_83');
           if (STEP_YEARS[83] !== 1943.98) return fail('year_83');
 
@@ -32544,6 +32544,111 @@ export default function App() {
           for (const forb of ['gotenkopf_kuban_line', 'volturno_line_1943', 'panther_wotan_line_1943']) {
             if (HISTORICAL_FORTIFICATION_LINES.find((fl) => fl.id === forb)?.activeSteps.includes(83)) return fail(`fort83_leaked_${forb}`);
           }
+
+          return true;
+        },
+      },
+      {
+        name: "Test #261: Scenario DIC 1945 (Step 84 Intercalato — Carta ONU 24 Ott, RFPJ, Tabriz AZR_1945 NO Mahabad, Vietnam 16°N DRV/FRA, Indonesia Batavia UK/Yogyakarta/Surabaya, Taiwan ROC, Manciuria SOV, Königsberg NO Kaliningrad, Linea Morgan NO TLT, Dodecaneso UK, Tangeri, Governi De Gasperi/Renner-Figl/Tildy/Linhares/Betancourt & Anti-1946)",
+        run: () => {
+          const fail = (reason: string) => {
+            console.error('[Test #261 FAIL]', reason);
+            return false;
+          };
+
+          // 1. Timeline intercalation & dates
+          const pos18 = TIMELINE_ORDER.indexOf(18);
+          const pos84 = TIMELINE_ORDER.indexOf(84);
+          const pos19 = TIMELINE_ORDER.indexOf(19);
+          if (pos18 < 0 || pos84 !== pos18 + 1 || pos19 !== pos84 + 1) return fail('timeline_order_84');
+          if (TIMELINE_ORDER.length !== 85) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
+          if (STEP_CHRONOLOGICAL_DATES[84] !== '1945-12-31') return fail('date_84');
+          if (STEP_YEARS[84] !== 1945.98) return fail('year_84');
+
+          const provById = new Map<string, any>();
+          for (const f of [...(loadedProvs || []), ...(loadedHbs || [])]) {
+            const id = String(f.id || f.properties?.id || '').toUpperCase().trim();
+            if (id) provById.set(id, f);
+          }
+          const oAt = (id: string, s: number) => {
+            const f = provById.get(id);
+            if (!f) return '__MISSING__';
+            return resolveHistoricalTruth(f, s).o;
+          };
+          const resAt = (id: string, s: number) => {
+            const f = provById.get(id);
+            return f ? resolveHistoricalTruth(f, s) : null;
+          };
+
+          // 2. Territorial ADM1
+          for (const id of ['IRN_EAZ', 'IRN_ARD', 'IRN_ZAN']) if (oAt(id, 84) !== 'AZR_1945') return fail(`azr_${id}`);
+          for (const id of ['IRN_WAZ', 'IRN_GIL']) if (oAt(id, 84) !== 'SOV') return fail(`irn_sov_${id}`);
+          if (String(resAt('IRN_WAZ', 84)?.note || '').includes('NON è ancora proclamata') === false) return fail('irn_waz_mahabad_guard');
+          for (const id of ['VNHN', 'VNDN']) if (oAt(id, 84) !== 'VIE') return fail(`vn_north_${id}`);
+          for (const id of ['VNSG', 'VNCT']) if (oAt(id, 84) !== 'FRA') return fail(`vn_south_${id}`);
+          if (oAt('IDJK', 84) !== 'UK') return fail('idjk_not_UK');
+          for (const id of ['IDYO', 'IDJI']) if (oAt(id, 84) !== 'IDN') return fail(`idn_${id}`);
+          for (const id of ['IDKU', 'IDPA']) if (oAt(id, 84) !== 'HOL') return fail(`hol_${id}`);
+          if (oAt('TLS', 84) !== 'POR') return fail('tls_not_POR');
+          if (oAt('CHN_TAIWAN', 84) !== 'CHI') return fail('taiwan_not_CHI');
+          for (const id of ['CHN_LIAONING', 'CHN_HEILONGJIANG']) if (oAt(id, 84) !== 'SOV') return fail(`manch_${id}`);
+          const kon84 = resAt('DE_HIST_KONIGSBERG', 84);
+          if (!kon84 || kon84.o !== 'SOV' || !kon84.name.includes('Königsberg') || kon84.name.includes('Kaliningrad')) return fail('konigsberg_84_invalid');
+          if (oAt('ITH44', 84) !== 'AMG' || oAt('HR036', 84) !== 'AMG') return fail('morgan_84_invalid');
+          if (oAt('EL421', 84) !== 'UK') return fail('dodecanese_84_not_UK');
+          if (oAt('TANGER', 84) !== 'TANGER') return fail('tanger_84_invalid');
+          if (oAt('KH1', 84) !== 'SIA') return fail('kh1_84_not_SIA');
+          if (oAt('KP04', 84) !== 'SOV' || oAt('KR44', 84) !== 'USA') return fail('korea_38_84_invalid');
+
+          // 3. Verbatim Flags & Co-Flags (zero duplicates)
+          if (!getCountryFlagSvg('AZR_1945', 84).includes('data:image/svg+xml;base64,')) return fail('azr_flag_svg_invalid');
+          if (resolveHistoricalFlag('AZR_1945', '1945-12-31')?.asset?.file_name !== "Flag_of_the_Azerbaijan_People's_Government.svg") return fail('azr_flag_resolver_invalid');
+          if (getSecondaryCoFlag('AZR_1945', 84)?.code !== 'SOV') return fail('azr_missing_SOV_coflag');
+          if (getCountryFlagSvg('DFJ', 84) !== getCountryFlagSvg('DFJ', 19) || getCountryFlagSvg('DFJ', 84) === getCountryFlagSvg('DFJ', 18)) return fail('dfj_84_rfpj_flag_invalid');
+          if (getCountryFlagSvg('PHL', 84) !== getCountryFlagSvg('PHL', 18)) return fail('phl_84_flag_leak');
+          if (getCountryFlagSvg('ITA', 84) !== getCountryFlagSvg('ITA', 18)) return fail('ita_84_savoy_leak');
+          if (getSecondaryCoFlag('VIE', 84, { fidUpper: 'VNHN' })?.code !== 'CHI') return fail('vie_84_missing_CHI_coflag');
+          if (getSecondaryCoFlag('FRA', 84, { fidUpper: 'VNSG' })?.code !== 'UK') return fail('fra_84_missing_UK_coflag');
+          if (getSecondaryCoFlag('UK', 84, { fidUpper: 'IDJK' })?.code !== 'HOL') return fail('uk_idjk_84_missing_HOL_coflag');
+          for (const k of ['AZR_1945', 'DFJ', 'YUG', 'ITA', 'AUT', 'GER', 'HUN', 'BUL', 'ROM', 'ALB', 'POL', 'FRA', 'UK', 'USA', 'SOV', 'CHI', 'MNG', 'JAP', 'PHL', 'IDN', 'VIE', 'SIA', 'SYR', 'LBN', 'TANGER', 'BRA', 'VEN', 'ARG', 'AMG']) {
+            const cf = getSecondaryCoFlag(k, 84, k === 'VIE' ? { fidUpper: 'VNHN' } : k === 'FRA' ? { fidUpper: 'VNSG' } : k === 'UK' ? { fidUpper: 'IDJK' } : undefined);
+            if (!cf) continue;
+            const pSvg = getCountryFlagSvg(k, 84);
+            const sSvg = getCountryFlagSvg(cf.code, 84);
+            if (pSvg && sSvg && pSvg === sSvg) return fail(`dup_svg_84_${k}_${cf.code}`);
+          }
+
+          // 4. Governance & Anti-1946
+          const dfjM = getOwnerMeta('DFJ', 84);
+          if (!dfjM.l(84).includes('RFPJ') || !String(dfjM.leader || '').includes('Tito')) return fail('dfj84_invalid');
+          const itaM = getOwnerMeta('ITA', 84);
+          if (!itaM.l(84).includes('Regno') || !String(itaM.leader || '').includes('De Gasperi')) return fail('ita84_invalid');
+          const autM = getOwnerMeta('AUT', 84);
+          if (!String(autM.leader || '').includes('Renner') || !String(autM.leader || '').includes('Figl')) return fail('aut84_invalid');
+          const hunM = getOwnerMeta('HUN', 84);
+          if (!hunM.l(84).includes('Regno') || !String(hunM.leader || '').includes('Tildy')) return fail('hun84_invalid');
+          if (!String(getOwnerMeta('BRA', 84).leader || '').includes('Linhares')) return fail('bra84_no_linhares');
+          if (!String(getOwnerMeta('VEN', 84).leader || '').includes('Betancourt')) return fail('ven84_no_betancourt');
+          const azrM = getOwnerMeta('AZR_1945', 84);
+          if (!String(azrM.leader || '').includes('Pishevari') || azrM.overlordCode !== 'SOV') return fail('azr84_invalid');
+          const gerM = getOwnerMeta('GER', 84);
+          if (gerM.shortName !== 'Germania (ACC)' || gerM.l(84).includes('SBZ') || gerM.l(84).includes('RDT')) return fail('ger84_leak');
+
+          // 5. Orgs, Battles, Forts & Sea Lanes
+          const onuOrg = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'onu');
+          const sdnOrg = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'sdn');
+          const arabOrg = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'lega_araba');
+          if (!onuOrg || !sdnOrg || !arabOrg) return fail('orgs_missing');
+          const onu84 = getOrgStateAtStep(onuOrg, 84);
+          if (onu84.status !== 'active' || !onu84.statusLabel.includes('24 Ott 1945')) return fail('onu84_invalid');
+          if (getOrgStateAtStep(sdnOrg, 84).status === 'dissolved') return fail('sdn84_premature_dissolve');
+          if (getOrgStateAtStep(arabOrg, 84).status !== 'active') return fail('arab84_not_active');
+          const ev84 = HISTORICAL_BATTLES.filter((b: any) => b.step === 84);
+          if (ev84.length < 14) return fail(`ev84_len_${ev84.length}`);
+          for (const flId of ['oder_neisse_line_1945', 'morgan_line_1945', 'korea_38th_parallel_1945', 'indochina_16th_parallel_dec_1945', 'iran_azerbaijan_soviet_line_dec_1945']) {
+            if (!HISTORICAL_FORTIFICATION_LINES.some((fl) => fl.id === flId && fl.activeSteps.includes(84))) return fail(`fort84_missing_${flId}`);
+          }
+          if (HISTORICAL_SEA_LANES.filter((sl) => sl.activeSteps.includes(84)).length === 0) return fail('sealanes84_empty');
 
           return true;
         },

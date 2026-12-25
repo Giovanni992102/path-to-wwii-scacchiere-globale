@@ -1327,7 +1327,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Confluenza Oder-Neisse a Ratzdorf', coords: [14.73, 52.05], desc: "Punto nevralgico di confluenza tra l'Oder e la Neisse Lusaziana a delimitazione della zona di occupazione sovietica e dei territori polacchi." },
       { name: 'Triplice Frontiera di Zittau', coords: [14.82, 50.88], desc: "Caposaldo meridionale della linea di confine all'intersezione tra Germania, Polonia e Cecoslovacchia." },
     ],
-    activeSteps: [18, 19, 20],
+    activeSteps: [18, 84, 19, 20],
   },
   {
     id: 'morgan_line_1945',
@@ -1350,7 +1350,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Posto di Blocco di San Giovanni di Duino', coords: [13.60, 45.77], desc: 'Varco di confine e controllo congiunto della polizia militare alleata lungo la Strada Statale 14 costiera.' },
       { name: 'Check-Point di Opicina / Villa Opicina', coords: [13.82, 45.68], desc: 'Presidio anglo-americano e jugoslavo lungo la ferrovia Transalpina e le alture sovrastanti la città di Trieste.' },
     ],
-    activeSteps: [18],
+    activeSteps: [18, 84],
   },
   {
     id: 'ftt_trieste_line_1947',
@@ -1395,7 +1395,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Snodo di Kaesong (Sud 38°)', coords: [126.55, 37.97], desc: "Antica capitale reale coreana situata a sud del 38° parallelo, presidiata dall'US Army." },
       { name: 'Fronte dell\'Imjin / Yeoncheon (Nord 38°)', coords: [127.05, 38.08], desc: "Fascia fluviale fortificata a nord del parallelo pattugliata dai reparti di frontiera dell'Armata Rossa." },
     ],
-    activeSteps: [18, 19, 20, 21, 22, 23, 24],
+    activeSteps: [18, 84, 19, 20, 21, 22, 23, 24],
   },
   {
     id: 'van_mook_line_1947',
@@ -6829,6 +6829,43 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: "Cape Torokina", coords: [155.03, -6.24], desc: "Testa di ponte USA a Bougainville dal 1° novembre 1943." },
     ],
     activeSteps: [83],
+  },
+  // ── SCENARIO DIC 1945 (STEP 84): LINEA DEL 16° PARALLELO & FRONTE AZERBAIGIAN / URSS ──
+  {
+    id: "indochina_16th_parallel_dec_1945",
+    name: "Linea del 16° Parallelo in Indocina (Set–Dic 1945)",
+    nation: "DRV/KMT (Nord) vs SEAC/FRA (Sud)",
+    builder: "Conferenza di Potsdam (Disarmo Giapponese — Set 1945)",
+    description:
+      "Demarcazione provvisoria lungo il 16° parallelo nord tra il Vietnam settentrionale (Repubblica Democratica del Vietnam di Hồ Chí Minh e presidio cinese KMT di disarmo) e il meridione (forze britanniche SEAC e Corpo di Spedizione francese Leclerc a Saigon).",
+    type: "medium",
+    color: "#38bdf8",
+    coordinates: [
+      [105.75, 16.00], [106.85, 16.00], [107.60, 16.00], [108.30, 16.00],
+    ],
+    keyForts: [
+      { name: "Đà Nẵng / Tourane", coords: [108.22, 16.05], desc: "Immediatamente a nord del 16° parallelo." },
+      { name: "Savannakhet / Mekong", coords: [104.75, 16.55], desc: "Snodo occidentale lungo il confine lao-vietnamita." },
+    ],
+    activeSteps: [84],
+  },
+  {
+    id: "iran_azerbaijan_soviet_line_dec_1945",
+    name: "Linea del Governo Popolare dell'Azerbaigian & Zona URSS (Iran Nord — Dic 1945)",
+    nation: "AZR_1945 / URSS vs IRN",
+    builder: "Partito Democratico dell'Azerbaigian (12 Dic 1945) & Presidio Armata Rossa",
+    description:
+      "Fronte meridionale del Governo Popolare dell'Azerbaigian (Tabriz, Ardabil, Zanjan) sotto protezione sovietica nell'Iran settentrionale. La Repubblica curda di Mahabad non è ancora proclamata al 31 dicembre 1945 (22 gen 1946).",
+    type: "medium",
+    color: "#2E7D5B",
+    coordinates: [
+      [45.10, 36.25], [46.50, 36.35], [48.50, 36.15], [49.40, 36.85], [49.85, 37.45],
+    ],
+    keyForts: [
+      { name: "Tabriz", coords: [46.29, 38.08], desc: "Capitale del Governo Popolare dell'Azerbaigian (12 dic 1945)." },
+      { name: "Zanjan", coords: [48.48, 36.67], desc: "Presidio meridionale del governo di Pishevari." },
+    ],
+    activeSteps: [84],
   },
 ];
 

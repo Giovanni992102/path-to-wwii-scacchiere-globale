@@ -103,6 +103,7 @@ export const STEP_YEARS: readonly number[] = [
   1940.98, // 81: DIC 1940 (intercalato tra OTT 1940 e APR 1941)
   1942.98, // 82: DIC 1942 (intercalato tra NOV 1942 e LUG 1943)
   1943.98, // 83: DIC 1943 (intercalato tra SET 1943 e GIU 1944)
+  1945.98, // 84: DIC 1945 (intercalato tra SET 1945 e SET 1947)
 ];
 
 type AnchorSeries = readonly [number, number][];

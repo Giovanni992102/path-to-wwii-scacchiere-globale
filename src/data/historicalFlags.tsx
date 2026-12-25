@@ -489,6 +489,7 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   WJ_CHI_1940: { dataUrl: WJ_CHI_1940_DATA_URL, width: 640, height: 587 },
   BUR_1943: { dataUrl: BUR_1943_DATA_URL, width: 2000, height: 1333 },
   AZAD_HIND_1943: { dataUrl: AZAD_HIND_1943_DATA_URL, width: 238, height: 217 },
+  AZR_1945: { dataUrl: AZR_1945_FLAG_DATA_URL, width: 900, height: 600 },
   KAR_SSR_1940: { dataUrl: KAR_SSR_1940_DATA_URL, width: 600, height: 300 },
 };
 
@@ -497,6 +498,7 @@ import { CHI_PROV_1937_DATA_URL } from './flags/flags1937Dec';
 import { BOH_1939_DATA_URL } from './flags/flags1939Dec';
 import { WJ_CHI_1940_DATA_URL, KAR_SSR_1940_DATA_URL } from './flags/flags1940Dec';
 import { BUR_1943_DATA_URL, AZAD_HIND_1943_DATA_URL } from './flags/flags1943Dec';
+import { AZR_1945_FLAG_DATA_URL, AZR_1945_FLAG_VIEWBOX } from './flags/flags1945Dec';
 import { FLAGS_1936 } from './flags/flags1936';
 
 import { canonicalizeOwnerCode } from './owners';
@@ -1152,7 +1154,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
     const s = typeof step === 'number' ? step : 0;
 
-    if (s >= 19) {
+    if ((s >= 19 && s < 77) || s === 84) {
 
       return svgWrap(
 
@@ -1188,7 +1190,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   DFJ: (s: number = 0) =>
 
-    s >= 19 && s < 77
+    (s >= 19 && s < 77) || s === 84
 
       ? svgWrap(
 
@@ -1401,6 +1403,11 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
     officialSvgFlag('AZAD_HIND_1943', "Governo Provvisorio dell'India Libera (Azad Hind — Subhas Chandra Bose, 21 Ott 1943)"),
   AZAD_HIND: () =>
     officialSvgFlag('AZAD_HIND_1943', "Governo Provvisorio dell'India Libera (Azad Hind — Subhas Chandra Bose, 21 Ott 1943)"),
+  AZR_1945: () =>
+    svgWrap(
+      `<image href="${AZR_1945_FLAG_DATA_URL}" xlink:href="${AZR_1945_FLAG_DATA_URL}" x="29" y="-2.7" width="900" height="600" preserveAspectRatio="none" />`,
+      AZR_1945_FLAG_VIEWBOX
+    ),
   BURMA: (step?: number) => HISTORICAL_FLAGS['BUR'](step),
   BIRMANIA: (step?: number) => HISTORICAL_FLAGS['BUR'](step),
   UNIONE_DELLA_BIRMANIA: (step?: number) => HISTORICAL_FLAGS['BUR'](step),
@@ -4892,7 +4899,13 @@ export function getCountryFlagSvg(ownerKey: string, step: number = 0): string {
                     canon !== 'RSI' &&
                     canon !== 'WJ_CHI'
                   ? 13
-                  : step;
+                  : step === 84 &&
+                      !['AZR_1945', 'DFJ', 'YUG', 'FNRJ', 'RFPJ'].includes(cleanKey) &&
+                      canon !== 'AZR_1945' &&
+                      canon !== 'DFJ' &&
+                      canon !== 'YUG'
+                    ? 18
+                    : step;
 
   const fn =
 
@@ -5204,6 +5217,45 @@ export function getSecondaryCoFlag(
       };
     }
     return getSecondaryCoFlag(ownerCode, 13, context);
+  }
+  // Scenario DIC 1945 (Step 84 intercalato tra SET 1945 e SET 1947):
+  if (step === 84) {
+    if (code === 'AZR_1945') {
+      return {
+        code: 'SOV',
+        title: "Unione Sovietica — Presidio Militare nell'Iran Settentrionale & Protezione del Governo di Tabriz (Dic 1945)",
+        openTarget: 'SOV',
+      };
+    }
+    if ((code === 'VIE' || code === 'DRV') && fidUpper.startsWith('VN')) {
+      return {
+        code: 'CHI',
+        title: 'Repubblica di Cina (KMT) — Presidio Alleato di Disarmo a Nord del 16° Parallelo (Set 1945 – Mar 1946)',
+        openTarget: 'CHI',
+      };
+    }
+    if (code === 'FRA' && fidUpper.startsWith('VN')) {
+      return {
+        code: 'UK',
+        title: 'Regno Unito (Forze SEAC / Gen. Gracey) — Presidio Congiunto Anglo-Francese a Sud del 16° Parallelo (Set 1945 – Gen 1946)',
+        openTarget: 'UK',
+      };
+    }
+    if (code === 'SYR' || code === 'LEB' || code === 'LBN') {
+      return {
+        code: 'FRA',
+        title: 'Francia (GPRF) — Truppe Residue in Attesa di Evacuazione (Accordo 13 Dic 1945 · Ritiro 1946)',
+        openTarget: 'FRA',
+      };
+    }
+    if (code === 'UK' && fidUpper === 'IDJK') {
+      return {
+        code: 'HOL',
+        title: 'Paesi Bassi (NICA) — Rientro Civile-Militare a Batavia/Giacarta sotto Copertura AFNEI Britannica (Dic 1945)',
+        openTarget: 'HOL',
+      };
+    }
+    return getSecondaryCoFlag(ownerCode, 18, context);
   }
   if (display === 'RAJ_VICEROY') {
     return {

@@ -958,6 +958,19 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     aliases: ['INDONESIA', 'IDN', 'INA', 'RIS', 'REPUBLIK_INDONESIA', 'REPUBLIK_INDONESIA_SERIKAT'],
     isSubject: false,
   },
+  AZR_1945: {
+    id: 'AZR_1945',
+    c: '#2E7D5B',
+    f: 'Comintern',
+    l: () => "Governo Popolare dell'Azerbaigian (Tabriz — 12 Dic 1945 · Protettorato URSS)",
+    shortName: 'Azerbaigian (Tabriz)',
+    leader: "Ja'far Pishevari (Partito Democratico dell'Azerbaigian — Tabriz)",
+    capital: 'Tabriz',
+    tier: 'puppet',
+    overlordCode: 'SOV',
+    aliases: ['AZR_1945', 'AZERBAIJAN_PEOPLES_GOV', 'TABRIZ_1945'],
+    isSubject: true,
+  },
   AMG: {
     id: 'AMG',
     c: '#466888',
@@ -4469,6 +4482,9 @@ export const OWNER_ALIASES: Record<string, string> = {
   IDN: 'IDN',
   INA: 'IDN',
   INDONESIA: 'IDN',
+  AZR_1945: 'AZR_1945',
+  AZERBAIJAN_PEOPLES_GOV: 'AZR_1945',
+  TABRIZ_1945: 'AZR_1945',
   AMG: 'AMG',
   AMG_VG: 'AMG',
   AMG_FTT: 'AMG',
@@ -5126,9 +5142,9 @@ export const OWN_FALLBACK: OwnerConfig = {
 };
 
 /**
- * Mappa gli step intercalati (DIC 1936..DIC 1943, codici 77..83) al rispettivo
- * step base (0..13) così che le regole post-belliche (>= 18) in resolveOwnerMetaBase
- * e canonicalizeOwnerCode non producano leak cronologici (es. Germania Est SBZ nel 1943).
+ * Mappa gli step intercalati (DIC 1936..DIC 1945, codici 77..84) al rispettivo
+ * step base (0..18) così che le regole post-belliche (>= 18/19) in resolveOwnerMetaBase
+ * e canonicalizeOwnerCode non producano leak cronologici (es. Germania Est SBZ nel 1943 o post-1945 nel DIC 1945).
  */
 function mapIntercalatedStep(step?: number): number | undefined {
   if (step === undefined) return undefined;
@@ -5138,6 +5154,7 @@ function mapIntercalatedStep(step?: number): number | undefined {
   if (step === 81) return 7;
   if (step === 82) return 11;
   if (step === 83) return 13;
+  if (step === 84) return 18;
   return step;
 }
 
@@ -6547,7 +6564,7 @@ function resolveOwnerMetaBase(o: string, _step?: number): OwnerConfig {
       l: () => _step >= 19
         ? 'Seconda Repubblica Ungherese (Trattato di Pace di Parigi 1947)'
         : 'Ungheria (Governo Provvisorio Nazionale — Post-Armistizio 1945)',
-      leader: _step >= 19 ? 'Zoltán Tildy · Lajos Dinnyés' : 'Béla Miklós · Zoltán Tildy',
+      leader: _step >= 19 ? 'Zoltán Tildy · Lajos Dinnyés' : 'Gen. Béla Miklós (Governo Provvisorio Nazionale)',
     };
   }
   if (_step !== undefined && _step >= 18 && (meta.id === 'OZAV' || meta.id === 'OZAK' || meta.id === 'RSI' || meta.id === 'CRO' || meta.id === 'VIC' || meta.id === 'VIC_COL')) {

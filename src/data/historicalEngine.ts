@@ -5,7 +5,7 @@ import { resolveFeature, resolveHB, applyStep68Overrides, applyStep69Overrides, 
 import { isFrenchPacificProvince } from './frenchPacificProvinces';
 import { getOwnerMeta } from './owners';
 import { getExtendedToponym } from './historicalToponyms';
-import { STEPS, STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938, STEP_DIC_1939, STEP_DIC_1940, STEP_DIC_1942, STEP_DIC_1943 } from './historySteps';
+import { STEPS, STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938, STEP_DIC_1939, STEP_DIC_1940, STEP_DIC_1942, STEP_DIC_1943, STEP_DIC_1945 } from './historySteps';
 import { applyDec1936Overrides, cleanJan1936Truth } from './dec1936Overrides';
 import { applyDec1937Overrides } from './dec1937Overrides';
 import { applyDec1938Overrides } from './dec1938Overrides';
@@ -13,6 +13,7 @@ import { applyDec1939Overrides } from './dec1939Overrides';
 import { applyDec1940Overrides } from './dec1940Overrides';
 import { applyDec1942Overrides } from './dec1942Overrides';
 import { applyDec1943Overrides } from './dec1943Overrides';
+import { applyDec1945Overrides } from './dec1945Overrides';
 import { buildFeaturePopulationContext } from './historicalPopulation';
 import { refineCroatiaSplitTimeline } from './croatiaSplitTimeline';
 import { SPLIT_1992_PARENTS, refineSplit1992Timeline } from './splits1992Timeline';
@@ -350,6 +351,15 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     const base13 = resolveHistoricalTruth(feature, 13);
     const over = applyDec1943Overrides(feature, base13);
     if (over.note && over.note !== base13.note) {
+      return { ...over, historicalContext: over.note };
+    }
+    return over;
+  }
+  // Scenario intercalato DIC 1945 (Step 84): parte sempre da SET 1945 (step = 18, <= 30 Set) + override Ott-Dic 1945 (zero leak 1946+)
+  if (step === STEP_DIC_1945) {
+    const base18 = resolveHistoricalTruth(feature, 18);
+    const over = applyDec1945Overrides(feature, base18);
+    if (over.note && over.note !== base18.note) {
       return { ...over, historicalContext: over.note };
     }
     return over;

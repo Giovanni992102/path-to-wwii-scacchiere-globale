@@ -222,6 +222,11 @@ export function getCityIsCapital(city: HistoricalCity, step: number): boolean {
   if (step === 83) {
     return getCityIsCapital(city, 13);
   }
+  if (step === 84) {
+    const nm = String(city.name || '').toLowerCase();
+    if (nm.includes('tabriz') || nm.includes('yogyakarta') || nm.includes('jogjakarta')) return true;
+    return getCityIsCapital(city, 18);
+  }
   if (typeof city.isCapital === 'function') {
     return city.isCapital(step);
   }
@@ -301,6 +306,18 @@ export function getCityOwner(city: HistoricalCity, step: number): string {
     if (nm.includes('jajce')) return 'DFJ';
     if (nm.includes('ortona') || nm.includes('napoli') || nm.includes('naples')) return 'ITA';
     return getCityOwner(city, 13);
+  }
+  if (step === 84) {
+    const nm = String(city.name || '').toLowerCase();
+    if (nm.includes('tabriz')) return 'AZR_1945';
+    if (nm.includes('saigon') || nm.includes('ho chi minh')) return 'FRA';
+    if (nm.includes('batavia') || nm.includes('jakarta') || nm.includes('giacarta')) return 'UK';
+    if (nm.includes('yogyakarta') || nm.includes('jogjakarta') || nm.includes('surabaya')) return 'IDN';
+    if (nm.includes('belgrad') || nm.includes('beograd')) return 'DFJ';
+    if (nm.includes('tanger') || nm.includes('tangier')) return 'TANGER';
+    if (nm.includes('taipei')) return 'CHI';
+    if (nm.includes('königsberg') || nm.includes('konigsberg') || nm.includes('kaliningrad') || nm.includes('harbin') || nm.includes('mukden') || nm.includes('shenyang') || nm.includes('pyongyang')) return 'SOV';
+    return getCityOwner(city, 18);
   }
   if (city.owners) {
     for (let st = step; st >= 0; st--) {

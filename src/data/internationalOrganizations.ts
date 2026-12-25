@@ -188,7 +188,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 6,
-        toStep: 18,
+        toStep: 18.5,
         status: 'crisis',
         statusLabel: 'Sospesa / Dormiente',
         phaseTitle: 'Ginevra Isolata — Trasferimento Uffici Economici a Princeton',
@@ -310,12 +310,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 18,
+        toStep: 18,
+        status: 'active',
+        statusLabel: 'Carta Firmata (San Francisco 26 Giu · Ratifica)',
+        phaseTitle: 'Carta di San Francisco in Ratifica (Entrata in Vigore 24 Ott 1945)',
+        summary:
+          'Firmata a San Francisco il 26 giugno 1945 da 50 Stati (la Polonia firmerà il 15 ottobre). Al 30 settembre 1945 è in corso il processo di ratifica in vista dell’entrata in vigore del 24 ottobre 1945.',
+      },
+      {
+        fromStep: 18.5,
         toStep: 24,
         status: 'active',
-        statusLabel: 'Attiva (Carta 1945)',
-        phaseTitle: 'Entrata in Vigore della Carta, Partizione Palestina & Diritti Umani',
+        statusLabel: 'Attiva · 51 Fondatori (Carta 24 Ott 1945)',
+        phaseTitle: 'Entrata in Vigore della Carta ONU (24 Ott 1945) · 51 Membri Fondatori',
         summary:
-          'Attiva dal 24 ottobre 1945 con 51 membri fondatori. L’ONU vara la Risoluzione 181 sulla Palestina (nov 1947), la Dichiarazione Universale dei Diritti Umani (dic 1948) e ammette Pakistan, Yemen, Birmania e Israele (1947–49).',
+          'Attiva dal 24 ottobre 1945 con 51 membri fondatori (inclusa la Polonia dal 15 ott) e 5 membri permanenti P5 (USA, URSS, UK, Francia, Repubblica di Cina). L’ONU vara la Risoluzione 181 sulla Palestina (nov 1947), la Dichiarazione Universale dei Diritti Umani (dic 1948) e ammette Pakistan, Yemen, Birmania e Israele (1947–49).',
       },
       {
         fromStep: 25,
@@ -779,7 +788,8 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     milestones: [
       { step: 10, dateLabel: '1° Gen 1942', title: 'Dichiarazione delle Nazioni Unite', detail: '26 nazioni alleate firmano a Washington la Carta dell’alleanza contro il Patto Tripartito.' },
-      { step: 18, dateLabel: '24 Ott 1945', title: 'Entrata in Vigore della Carta ONU', detail: 'Ratificata da 51 Stati originari tra cui i 5 permanenti del Consiglio di Sicurezza.' },
+      { step: 18, dateLabel: '26 Giu 1945', title: 'Firma della Carta di San Francisco', detail: '50 Stati firmano la Carta ONU a San Francisco; ratifiche in corso fino al 24 ottobre 1945.' },
+      { step: 84, dateLabel: '24 Ott 1945', title: 'Entrata in Vigore della Carta delle Nazioni Unite (51 Fondatori)', detail: 'Con le ratifiche dei 5 membri permanenti P5 e della maggioranza dei firmatari (inclusa la Polonia il 15 ott), nasce formalmente l’ONU.' },
       { step: 20, dateLabel: '29 Nov 1947', title: 'Risoluzione 181 sulla Palestina', detail: 'L’Assemblea Generale approva il piano di spartizione del Mandato britannico.' },
       { step: 22, dateLabel: '10 Dic 1948', title: 'Dichiarazione Universale dei Diritti Umani', detail: 'Adottata a Parigi (Palais de Chaillot) su impulso della commissione di Eleanor Roosevelt.' },
       { step: 25, dateLabel: '25 Giu – 7 Lug 1950', title: 'Risoluzioni 82–84 · Comando ONU (UNC)', detail: 'In assenza del delegato sovietico Malik, il CdS condanna l’invasione della Corea del Sud e lancia la forza ONU.' },
@@ -4668,8 +4678,8 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
 ];
 
 export function getOrgStateAtStep(org: InternationalOrganization, step: number): ResolvedOrgState {
-  // Scenario intercalato DIC 1936 (step 77) mappato sulla coordinata cronologica 0.5 (tra 0 e 1)
-  const evalStep = step === 77 ? 0.5 : step === 78 ? 0.75 : step === 79 ? 2.5 : step === 80 ? 5.5 : step === 81 ? 7.5 : step === 82 ? 11.5 : step === 83 ? 13.5 : step;
+  // Scenario intercalato DIC 1936..DIC 1945 (step 77..84) mappato su coordinate cronologiche intermedie
+  const evalStep = step === 77 ? 0.5 : step === 78 ? 0.75 : step === 79 ? 2.5 : step === 80 ? 5.5 : step === 81 ? 7.5 : step === 82 ? 11.5 : step === 83 ? 13.5 : step === 84 ? 18.5 : step;
   let activePhase = org.phases[0];
   for (const ph of org.phases) {
     if (evalStep >= ph.fromStep && evalStep <= ph.toStep) {

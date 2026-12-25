@@ -1284,13 +1284,29 @@ export function resolveCanonicalCountryInput(rawCode: string, step: number): {
   const upper = (rawCode || 'NEU').trim().toUpperCase();
   const alias = AUTONOMOUS_DISPLAY_ALIASES[upper];
   if (alias) {
+    const evalStep =
+      step === 77 || step === 78
+        ? 0
+        : step === 79
+          ? 2
+          : step === 80
+            ? 5
+            : step === 81
+              ? 7
+              : step === 82
+                ? 11
+                : step === 83
+                  ? 13
+                  : step === 84
+                    ? 18
+                    : step;
     let effSov = alias.sovereign;
     if (effSov === 'F_IND') {
-      effSov = step >= 7 && step < 19 ? 'VIC_IND' : step >= 19 ? 'FRA' : 'F_IND';
+      effSov = evalStep >= 7 && evalStep < 19 ? 'VIC_IND' : evalStep >= 19 ? 'FRA' : 'F_IND';
     } else if (effSov === 'F_NAF') {
-      effSov = step >= 6 && step < 12 ? 'VIC_NAF' : step >= 12 ? 'FRA' : 'F_NAF';
+      effSov = evalStep >= 6 && evalStep < 12 ? 'VIC_NAF' : evalStep >= 12 ? 'FRA' : 'F_NAF';
     } else if (effSov === 'F_SYR') {
-      effSov = step >= 6 && step < 9 ? 'VIC_SYR' : 'F_SYR';
+      effSov = evalStep >= 6 && evalStep < 9 ? 'VIC_SYR' : 'F_SYR';
     }
     return {
       code: canonicalizeOwnerCode(effSov, step),

@@ -910,7 +910,13 @@ const GOVERNANCE_RULES: readonly GovernanceRule[] = [
     maxStep: 18,
     f: 'Alleati',
     l: 'Stati Uniti del Brasile (Fine Estado Novo & Forza di Spedizione FEB)',
-    leader: 'Presidente Getúlio Vargas (fino al 29 ott 1945) / José Linhares',
+    leader: 'Presidente Getúlio Vargas (Estado Novo · Smobilitazione FEB)',
+  },
+  {
+    ids: ['VEN'],
+    minStep: 9,
+    maxStep: 18,
+    leader: 'Presidente Gen. Isaías Medina Angarita',
   },
   {
     ids: ['BRA'],
@@ -14180,6 +14186,36 @@ const DEC_1940_GOVERNANCE_RULES: readonly GovernanceRule[] = [
   { ids: ['NOR'], minStep: 81, maxStep: 81, leader: 'Re Haakon VII (esilio Londra) · Reichskommissar Josef Terboven (Quisling NON PM fino Feb 1942)', capital: 'Oslo / Londra (esilio)' },
 ];
 
+// --- GOVERNANCE RULES: SCENARIO INTERCALATO DIC 1945 (Step 84, Ott–Dic 1945 · zero leak 1946+) ---
+const DEC_1945_GOVERNANCE_RULES: readonly GovernanceRule[] = [
+  { ids: ['DFJ', 'YUG'], minStep: 84, maxStep: 84, f: 'Comintern', shortName: 'Jugoslavia (RFPJ)', l: 'Repubblica Federativa Popolare di Jugoslavia (RFPJ — Proclamata il 29 Novembre 1945)', leader: 'Maresciallo Josip Broz Tito (Primo Ministro) · Ivan Ribar (Presidium)', capital: 'Belgrado' },
+  { ids: ['ITA'], minStep: 84, maxStep: 84, f: 'Alleati', l: "Regno d'Italia (1° Governo De Gasperi — Luogotenenza di Umberto di Savoia · Pre-Referendum 1946)", leader: 'Umberto di Savoia (Luogotenente Generale) · Alcide De Gasperi (Pres. Consiglio dal 10 Dic 1945)', capital: 'Roma' },
+  { ids: ['AUS', 'AUT'], minStep: 84, maxStep: 84, f: 'Neutrale', l: "Seconda Repubblica d'Austria (Commissione Alleata ACA · Elezioni Libere 25 Nov 1945)", leader: 'Presidente Karl Renner (dal 20 Dic 1945) · Cancelliere Leopold Figl (ÖVP)', capital: 'Vienna' },
+  { ids: ['FRA'], minStep: 84, maxStep: 84, f: 'Alleati', l: 'Governo Provvisorio della Repubblica Francese (GPRF — Referendum Costituzionale 21 Ott 1945)', leader: 'Général Charles de Gaulle (Président du GPRF — Assemblea Costituente)', capital: 'Parigi' },
+  { ids: ['HUN'], minStep: 84, maxStep: 84, f: 'Comintern', l: "Regno d'Ungheria (Governo di Coalizione Tildy — Pre-Repubblica 1° Feb 1946)", leader: 'Primo Ministro Zoltán Tildy (FKGP — Elezioni 4 Nov 1945) · Alto Consiglio Nazionale', capital: 'Budapest' },
+  { ids: ['BUL'], minStep: 84, maxStep: 84, f: 'Comintern', l: 'Regno di Bulgaria (Reggenza Simeone II & Fronte Patriottico — Pre-Repubblica Set 1946)', leader: 'Reggenza per Re Simeone II · Primo Ministro Kimon Georgiev', capital: 'Sofia' },
+  { ids: ['ROM'], minStep: 84, maxStep: 84, f: 'Comintern', l: 'Regno di Romania (Re Michele I · Governo Petru Groza — Pre-RPR Dic 1947)', leader: 'Re Michele I · Primo Ministro Petru Groza', capital: 'Bucarest' },
+  { ids: ['ALB'], minStep: 84, maxStep: 84, f: 'Comintern', l: 'Albania (Governo Democratico Provvisorio FNÇ — Pre-Repubblica Popolare 11 Gen 1946)', leader: 'Gen. Enver Hoxha (Primo Ministro — Elezioni Costituente 2 Dic 1945)', capital: 'Tirana' },
+  { ids: ['POL'], minStep: 84, maxStep: 84, f: 'Comintern', l: 'Repubblica di Polonia (TRJN — 51° Membro Fondatore ONU 15 Ott 1945 · Linea Oder–Neisse)', leader: 'Bolesław Bierut (KRN) · Edward Osóbka-Morawski (TRJN)', capital: 'Varsavia' },
+  { ids: ['USA'], minStep: 84, maxStep: 84, f: 'Alleati', l: "Stati Uniti d'America (Carta ONU 24 Ott · Conferenza di Mosca Dic 1945)", leader: 'Presidente Harry S. Truman · Segr. Stato James F. Byrnes', capital: 'Washington D.C.' },
+  { ids: ['UK'], minStep: 84, maxStep: 84, f: 'Alleati', l: 'Regno Unito di Gran Bretagna e Irlanda del Nord (Governo Attlee · P5 ONU & Conferenza di Mosca)', leader: 'Re Giorgio VI · Primo Ministro Clement Attlee · Ernest Bevin', capital: 'Londra' },
+  { ids: ['SOV'], minStep: 84, maxStep: 84, f: 'Comintern', l: "Unione delle Repubbliche Socialiste Sovietiche (P5 ONU · Manciuria, Corea Nord, Iran Nord & Königsberg)", leader: 'I.V. Stalin (Presidente Sovnarkom) · V.M. Molotov · M. Kalinin', capital: 'Mosca' },
+  { ids: ['CHI'], minStep: 84, maxStep: 84, f: 'Alleati', l: 'Repubblica di Cina (KMT — P5 ONU, Ritorno di Taiwan 25 Ott & Mediazione Marshall · Pre-Ric. Mongolia Gen 1946)', leader: 'Presidente Chiang Kai-shek · P.M. T.V. Soong', capital: 'Nanchino' },
+  { ids: ['MON', 'MNG'], minStep: 84, maxStep: 84, f: 'Comintern', l: 'Repubblica Popolare Mongola (Referendum 20 Ott 1945 · Riconoscimento ROC solo 5 Gen 1946)', leader: 'Maresciallo Horloogijn Čojbalsan', capital: 'Ulaanbaatar' },
+  { ids: ['JAP'], minStep: 84, maxStep: 84, f: 'Alleati', l: 'Giappone (Occupazione Alleata SCAP — Far Eastern Commission & Allied Council concordati a Mosca 27 Dic 1945)', leader: 'Gen. Douglas MacArthur (SCAP) · Imperatore Hirohito · P.M. Kijūrō Shidehara', capital: 'Tokyo' },
+  { ids: ['PHL', 'PHI'], minStep: 84, maxStep: 84, f: 'Alleati', l: 'Commonwealth delle Filippine (Sovranità USA — Pre-Indipendenza 4 Lug 1946)', leader: 'Presidente Sergio Osmeña (Commonwealth)', capital: 'Manila' },
+  { ids: ['IDN'], minStep: 84, maxStep: 84, f: 'Neutrale', l: "Repubblica d'Indonesia (Rivoluzione Nazionale — Trasferimento Capitale a Yogyakarta Dic 1945)", leader: 'Presidente Sukarno · Vicepresidente Mohammad Hatta · P.M. Sutan Sjahrir', capital: 'Yogyakarta (transizione da Giacarta)' },
+  { ids: ['VIE'], minStep: 84, maxStep: 84, f: 'Comintern', l: 'Repubblica Democratica del Vietnam (DRV — Nord 16° Parallelo · Presidio KMT)', leader: 'Presidente Hồ Chí Minh (Governo Provvisorio DRV — Hanoi)', capital: 'Hà Nội' },
+  { ids: ['SIA'], minStep: 84, maxStep: 84, f: 'Neutrale', l: 'Regno di Thailandia (Rinuncia Annessioni 1943 · Conserva Fasce Indocinesi 1941 fino Nov 1946)', leader: 'Re Ananda Mahidol (Rama VIII) · Reggente Pridi Banomyong · P.M. Seni Pramoj', capital: 'Bangkok' },
+  { ids: ['AZR_1945'], minStep: 84, maxStep: 84, f: 'Comintern', shortName: 'Azerbaigian (Tabriz)', l: "Governo Popolare dell'Azerbaigian (Tabriz — 12 Dic 1945 · Protettorato URSS)", leader: "Ja'far Pishevari (Governo Popolare dell'Azerbaigian · 12 Dic 1945)", capital: 'Tabriz', tier: 'puppet', overlordCode: 'SOV', isSubject: true },
+  { ids: ['BRA'], minStep: 84, maxStep: 84, f: 'Alleati', l: 'Stati Uniti del Brasile (Fine Estado Novo — Deposizione Vargas 29 Ott 1945)', leader: 'Presidente ad interim José Linhares (Eletto Eurico Gaspar Dutra 2 Dic 1945)', capital: 'Rio de Janeiro' },
+  { ids: ['VEN'], minStep: 84, maxStep: 84, f: 'Alleati', l: 'Stati Uniti del Venezuela (Giunta Rivoluzionaria di Governo — Golpe 18 Ott 1945)', leader: 'Presidente Rómulo Betancourt (Giunta Rivoluzionaria · Acción Democrática)', capital: 'Caracas' },
+  { ids: ['ARG'], minStep: 84, maxStep: 84, f: 'Alleati', l: 'Repubblica Argentina (Membro Fondatore ONU — Governo Militare Farrell)', leader: 'Gen. Edelmiro Julián Farrell', capital: 'Buenos Aires' },
+  { ids: ['SYR'], minStep: 84, maxStep: 84, f: 'Neutrale', l: 'Repubblica Siriana (Membro Fondatore ONU & Lega Araba — Accordo Evacuazione 13 Dic 1945)', leader: 'Presidente Shukri al-Quwatli · P.M. Saadallah al-Jabiri', capital: 'Damasco' },
+  { ids: ['LBN', 'LEB'], minStep: 84, maxStep: 84, f: 'Neutrale', l: 'Repubblica Libanese (Membro Fondatore ONU & Lega Araba — Accordo Evacuazione 13 Dic 1945)', leader: 'Presidente Béchara El Khoury · P.M. Sami al-Solh', capital: 'Beirut' },
+  { ids: ['TANGER'], minStep: 84, maxStep: 84, f: 'Neutrale', l: 'Zona Internazionale di Tangeri (Restaurata l’11 Ottobre 1945 — Evacuazione Spagnola)', leader: 'Comité de Contrôle · Adm. Luís Magalhães Correia', capital: 'Tanger' },
+];
+
 type DynamicLeader = string | ((s?: number) => string);
 
 interface InternalRule extends Omit<GovernanceRule, 'leader'> {
@@ -14369,6 +14405,34 @@ export function applyChronologicalStateOverrides(meta: OwnerConfig, step: number
         rule.l !== undefined
           ? typeof rule.l === 'function'
             ? () => (rule.l as (s: number, prev: OwnerConfig) => string)(83, next)
+            : () => rule.l as string
+          : next.l;
+      next = {
+        ...next,
+        ...(rule.c !== undefined ? { c: rule.c } : {}),
+        ...(rule.f !== undefined ? { f: rule.f } : {}),
+        ...(rule.shortName !== undefined ? { shortName: rule.shortName } : {}),
+        ...(resolvedLeader !== undefined ? { leader: resolvedLeader } : {}),
+        ...(rule.capital !== undefined ? { capital: rule.capital } : {}),
+        ...(rule.tier !== undefined ? { tier: rule.tier } : {}),
+        ...(rule.overlordCode !== undefined ? { overlordCode: rule.overlordCode } : {}),
+        ...(rule.isSubject !== undefined ? { isSubject: rule.isSubject } : {}),
+        l: resolvedLabel,
+      };
+    }
+    return next;
+  }
+
+  // Scenario intercalato DIC 1945 (Step 84): parte da SET 1945 (18) + override Ott-Dic 1945 (zero leak 1946+)
+  if (step === 84) {
+    let next = applyChronologicalStateOverrides(meta, 18);
+    for (const rule of DEC_1945_GOVERNANCE_RULES as readonly InternalRule[]) {
+      if (!rule.ids.includes(id)) continue;
+      const resolvedLeader = typeof rule.leader === 'function' ? rule.leader(84) : rule.leader;
+      const resolvedLabel =
+        rule.l !== undefined
+          ? typeof rule.l === 'function'
+            ? () => (rule.l as (s: number, prev: OwnerConfig) => string)(84, next)
             : () => rule.l as string
           : next.l;
       next = {
