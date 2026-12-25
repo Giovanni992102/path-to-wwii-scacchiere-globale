@@ -40,7 +40,15 @@ export const MAN_MEJ_SPLIT_PARENTS: Record<string, string> = {
 
 const MAN_NEW_PROVINCE_META: Record<
   string,
-  { name: string; adminEntity: string; note: string; post1945Label: string; dec1946Owner?: 'CHI' | 'CCP_CHI'; dec1946Note?: string }
+  {
+    name: string;
+    adminEntity: string;
+    note: string;
+    post1945Label: string;
+    post1955Label?: string;
+    dec1946Owner?: 'CHI' | 'CCP_CHI';
+    dec1946Note?: string;
+  }
 > = {
   CHN_MAN_HEIHO: {
     name: 'Damanzhoudiguo — Heiho Sheng (Heihe / Amur)',
@@ -101,6 +109,7 @@ const MAN_NEW_PROVINCE_META: Record<
     adminEntity: 'Impero del Grande Manciukuò — Provincia di Jehol (Capitale Chengde)',
     note: 'Storica provincia montuosa di Rehe (Jehol) a nord della Grande Muraglia (Chengde, Pingquan, Fengning, Weichang, Chifeng), conquistata dall’Armata del Kwantung nel febbraio–marzo 1933 e annessa al Manciukuò (1933–1945).',
     post1945Label: 'Rehe / Chengde & Chifeng (Hebei Nord / Nei Mongol)',
+    post1955Label: 'Chengde & Chifeng (Hebei Nord / Nei Mongol)',
     dec1946Owner: 'CHI',
     dec1946Note: "31 Dicembre 1946: dopo la riconquista nazionalista di Chengde (agosto 1946), la parte meridionale del Rehe/Jehol è controllata dal Kuomintang.",
   },
@@ -170,9 +179,56 @@ export function refineManMejSplitTimeline(
         historicalContext: manMeta.dec1946Note || parentRes.note,
       };
     }
+    // Correzioni storiche Guerra Civile Cinese 1947–1948 (Campagna Estiva 1947 & Campagna di Liaoshen 1948)
+    if (fidUpper === 'CHN_MAN_ANTUNG' && step === 19) {
+      const n = 'Giugno 1947 (Offensiva Estiva di Lin Biao): l’Esercito Popolare di Liberazione conquista Andong / Dandong (10 giugno 1947), consolidando la frontiera orientale sul fiume Yalu.';
+      return {
+        ...parentRes,
+        o: 'CCP_CHI',
+        fac: 'Comintern',
+        name: manMeta.post1945Label,
+        adminEntity: 'Esercito Popolare di Liberazione (EPL — Andong Liberata, 10 Giu 1947)',
+        note: n,
+        historicalContext: n,
+      };
+    }
+    if (fidUpper === 'CHN_MAN_CHINCHOW' && (step === 19 || step === 20 || step === 21)) {
+      const n = 'Fino all’ottobre 1948 il corridoio ferroviario di Jinzhou (Chinchow) rimane il caposaldo vitale del Kuomintang in Manciuria meridionale; cadrà all’EPL solo il 14–15 ottobre 1948 nella decisiva Battaglia di Jinzhou (Campagna di Liaoshen).';
+      return {
+        ...parentRes,
+        o: 'CHI',
+        fac: 'Alleati',
+        name: manMeta.post1945Label,
+        adminEntity: 'Repubblica di Cina (KMT — Presidio di Jinzhou / Corridoio di Liaoxi)',
+        note: n,
+        historicalContext: n,
+      };
+    }
+    if (fidUpper === 'CHN_MAN_JEHOL' && (step === 19 || step === 20 || step === 21)) {
+      const n = 'Riconquistata dal Kuomintang nell’agosto 1946, Chengde (capoluogo meridionale del Rehe/Jehol) resta sotto controllo nazionalista fino alla caduta finale del 12 novembre 1948 (chiusura della Campagna di Liaoshen).';
+      return {
+        ...parentRes,
+        o: 'CHI',
+        fac: 'Alleati',
+        name: manMeta.post1945Label,
+        adminEntity: 'Repubblica di Cina (KMT — Provincia del Rehe / Chengde)',
+        note: n,
+        historicalContext: n,
+      };
+    }
+    // Abolizione formale della provincia del Rehe (30 luglio 1955 · effettiva dal 1956, step >= 33)
+    const label =
+      step >= 33 && manMeta.post1955Label
+        ? manMeta.post1955Label
+        : manMeta.post1945Label;
+    const noteOut =
+      fidUpper === 'CHN_MAN_JEHOL' && step >= 33
+        ? `Provincia storica del Rehe abolita il 30 luglio 1955 e ripartita tra Hebei (Chengde), Liaoning e Regione Autonoma della Mongolia Interna (Chifeng). ${parentRes.note || ''}`.trim()
+        : parentRes.note;
     return {
       ...parentRes,
-      name: manMeta.post1945Label,
+      name: label,
+      note: noteOut,
     };
   }
 
@@ -218,20 +274,31 @@ export function refineManMejSplitTimeline(
         historicalContext: 'Zhangjiakou liberata dal PCC nell’agosto 1945.',
       };
     }
-    if (step === STEP_DIC_1946) {
+    if (step === STEP_DIC_1946 || step === 19 || step === 20 || step === 21) {
+      const n =
+        step === STEP_DIC_1946
+          ? "11 Ottobre 1946: le forze nazionaliste di Fu Zuoyi riconquistano Zhangjiakou (Kalgan) strappandola al PCC nella fase acuta della guerra civile cinese."
+          : "Zhangjiakou (Kalgan) resta caposaldo chiave delle forze nazionaliste di Fu Zuoyi fino alla Campagna di Pingjin (cadrà all’EPL solo il 24 dicembre 1948).";
       return {
         ...parentRes,
         o: 'CHI',
         fac: 'Alleati',
-        name: 'Zhangjiakou / Kalgan (Riconquista KMT · 11 Ott 1946)',
+        name: step === STEP_DIC_1946 ? 'Zhangjiakou / Kalgan (Riconquista KMT · 11 Ott 1946)' : 'Zhangjiakou / Kalgan (Presidio KMT — Fu Zuoyi)',
         adminEntity: 'Repubblica di Cina (KMT — Armata di Fu Zuoyi)',
-        note: "11 Ottobre 1946: le forze nazionaliste di Fu Zuoyi riconquistano Zhangjiakou (Kalgan) strappandola al PCC nella fase acuta della guerra civile cinese.",
-        historicalContext: 'Kalgan riconquistata dal KMT l’11 ottobre 1946.',
+        note: n,
+        historicalContext: n,
       };
     }
     return {
       ...parentRes,
-      name: 'Zhangjiakou / Hebei Nord-Occidentale (ex Chahar Meridionale)',
+      name:
+        step >= 30
+          ? 'Zhangjiakou (Hebei Nord-Occidentale)'
+          : 'Zhangjiakou / Hebei Nord-Occidentale (ex Chahar Meridionale)',
+      note:
+        step >= 30
+          ? `Ex provincia di Chahar (abolita il 15 novembre 1952 e integrata nello Hebei e nella Mongolia Interna). ${parentRes.note || ''}`.trim()
+          : parentRes.note,
     };
   }
 
@@ -264,15 +331,15 @@ export function refineManMejSplitTimeline(
         historicalContext: 'Jinbei / Datong — regione costituente del Mengjiang (1937–1945).',
       };
     }
-    if (isSovietManchuriaStep(step) || step === STEP_DIC_1946) {
+    if (isSovietManchuriaStep(step) || step === STEP_DIC_1946 || (step >= 19 && step <= 22)) {
       return {
         ...parentRes,
         o: 'CHI',
         fac: 'Alleati',
         name: 'Datong / Shanxi Settentrionale (Presidio KMT)',
         adminEntity: 'Repubblica di Cina — Shanxi Settentrionale (Yan Xishan / Fu Zuoyi)',
-        note: "Dopo la resa giapponese dell'agosto 1945, Datong resta un caposaldo nazionalista dello Shanxi settentrionale assediato invano dal PCC nell'estate 1946.",
-        historicalContext: 'Datong difesa dal KMT nel 1945–1946.',
+        note: "Dopo la resa giapponese dell'agosto 1945, Datong resiste come roccaforte nazionalista isolata nello Shanxi settentrionale fino alla resa pacifica all’EPL il 1° maggio 1949.",
+        historicalContext: 'Datong difesa dal KMT fino al 1° maggio 1949.',
       };
     }
     return {
@@ -283,15 +350,25 @@ export function refineManMejSplitTimeline(
 
   // 4. Alxa, Ejin & Western Suiyuan / Hetao (MAI conquistato dal Mengjiang né dal Giappone!)
   if (fidUpper === 'CHN_INNER_MONGOLIA_WEST') {
-    if (is1936Step(step) || isWar1937to1945Step(step) || isSovietManchuriaStep(step) || step === STEP_DIC_1946) {
+    if (is1936Step(step) || isWar1937to1945Step(step) || isSovietManchuriaStep(step) || step === STEP_DIC_1946 || (step >= 19 && step <= 23)) {
+      const isCW = step >= 19 && step <= 23;
+      const n = isCW
+        ? 'Guerra Civile Cinese (1947–1949): l’area occidentale del Suiyuan (Hetao / Wuyuan / Linhe, Dong Qiwu) e le leghe desertiche di Alxa ed Ejin restano sotto la Repubblica di Cina (KMT) fino alla rivolta pacifica del Suiyuan (19 settembre 1949) e alla Campagna del Ningxia.'
+        : 'Anti-anacronismo geografico critico: Alxa, Ejin, l’ansa occidentale di Hetao (Linhe e Wuyuan, roccaforte di Fu Zuoyi) e l’Ordos occidentale NON furono mai conquistati dal Mengjiang né dal Giappone tra il 1936 e il 1945, restando sotto controllo della Repubblica di Cina.';
       return {
         ...parentRes,
         o: 'CHI',
         fac: 'Alleati',
-        name: 'Alxa, Ejin & Hetao Occidentale (Wuyuan / Linhe — Repubblica di Cina)',
-        adminEntity: 'Repubblica di Cina — Suiyuan Occidentale & Leghe di Alxa/Ejin (Fu Zuoyi / Cricca Ma)',
-        note: 'Anti-anacronismo geografico critico: Alxa, Ejin, l’ansa occidentale di Hetao (Linhe e Wuyuan, roccaforte di Fu Zuoyi) e l’Ordos occidentale NON furono mai conquistati dal Mengjiang né dal Giappone tra il 1936 e il 1945, restando sotto controllo della Repubblica di Cina.',
-        historicalContext: 'Mongolia Interna occidentale (Alxa, Ejin, Wuyuan/Hetao) mai controllata dal Mengjiang (1936–1945).',
+        name: isCW
+          ? 'Alxa, Ejin & Hetao Occidentale (Wuyuan / Linhe — KMT fino a Set 1949)'
+          : 'Alxa, Ejin & Hetao Occidentale (Wuyuan / Linhe — Repubblica di Cina)',
+        adminEntity: isCW
+          ? 'Repubblica di Cina (KMT — Suiyuan Occidentale · Dong Qiwu / Alxa · Cricca Ma)'
+          : 'Repubblica di Cina — Suiyuan Occidentale & Leghe di Alxa/Ejin (Fu Zuoyi / Cricca Ma)',
+        note: n,
+        historicalContext: isCW
+          ? 'Alxa, Ejin e Hetao occidentale passano alla RPC solo nel settembre 1949.'
+          : 'Mongolia Interna occidentale (Alxa, Ejin, Wuyuan/Hetao) mai controllata dal Mengjiang (1936–1945).',
       };
     }
     return {

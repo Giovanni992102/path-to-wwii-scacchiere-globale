@@ -32827,11 +32827,21 @@ export default function App() {
           // 5. Kwantung Leased Territory (JP_KANTO_SHU): JAP 1936–Apr 1945, SOV Set 1945–1954
           if (resId('JP_KANTO_SHU', 0).o !== 'JAP' || resId('JP_KANTO_SHU', 17).o !== 'JAP') return fail('kanto_not_JAP');
           if (resId('JP_KANTO_SHU', 18).o !== 'SOV' || resId('JP_KANTO_SHU', 84).o !== 'SOV') return fail('kanto_not_SOV');
-          // 6. Anti-anacronismo postbellico: nessuna etichetta Manciukuò nel 1949 (step 24)
+          // 6. Guerra Civile Cinese 1947–1949: date reali di caduta (Andong 10 Giu 1947, Jinzhou 15 Ott 1948, Chengde 12 Nov 1948, Kalgan 24 Dic 1948, Datong 1 Mag 1949, Suiyuan Ovest/Alxa Set 1949)
+          if (resId('CHN_MAN_ANTUNG', 19).o !== 'CCP_CHI') return fail('cw_antung_sep47_not_CCP');
+          for (const id of ['CHN_MAN_CHINCHOW', 'CHN_MAN_JEHOL', 'CHN_MEJ_CHAHAR_SOUTH']) {
+            if (resId(id, 19).o !== 'CHI' || resId(id, 21).o !== 'CHI') return fail(`cw_${id}_premature_CCP`);
+            if (resId(id, 22).o !== 'CCP_CHI') return fail(`cw_${id}_dec48_not_CCP`);
+          }
+          if (resId('CHN_MEJ_SHANXI_NORTH', 22).o !== 'CHI' || resId('CHN_MEJ_SHANXI_NORTH', 23).o !== 'CCP_CHI') return fail('cw_datong_may49_invalid');
+          if (resId('CHN_INNER_MONGOLIA_WEST', 23).o !== 'CHI' || resId('CHN_INNER_MONGOLIA_WEST', 24).o !== 'CCP_CHI') return fail('cw_west_im_sep49_invalid');
+          // 7. Anti-anacronismo postbellico: nessuna etichetta Manciukuò nel 1949 né Rehe nel 1956+
           for (const id of man14) {
             const r24 = resId(id, 24);
             if (r24.o !== 'CCP_CHI' || /Manciukuò|Damanzhoudiguo/i.test(r24.name || '')) return fail(`post49_${id}_${r24.o}_${r24.name}`);
           }
+          if (/\bRehe\b/i.test(resId('CHN_MAN_JEHOL', 33).name || '')) return fail('post55_rehe_label_leak');
+          if (/Chahar/i.test(resId('CHN_MEJ_CHAHAR_SOUTH', 30).name || '')) return fail('post52_chahar_label_leak');
           return true;
         },
       },
