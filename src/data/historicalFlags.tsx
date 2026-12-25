@@ -487,6 +487,8 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   CHI_PROV_1937: { dataUrl: CHI_PROV_1937_DATA_URL, width: 960, height: 600 },
   BOH_1939: { dataUrl: BOH_1939_DATA_URL, width: 900, height: 600 },
   WJ_CHI_1940: { dataUrl: WJ_CHI_1940_DATA_URL, width: 640, height: 587 },
+  BUR_1943: { dataUrl: BUR_1943_DATA_URL, width: 2000, height: 1333 },
+  AZAD_HIND_1943: { dataUrl: AZAD_HIND_1943_DATA_URL, width: 238, height: 217 },
   KAR_SSR_1940: { dataUrl: KAR_SSR_1940_DATA_URL, width: 600, height: 300 },
 };
 
@@ -494,6 +496,7 @@ import { EUS_1936_DATA_URL, ZSFSR_1936_DATA_URL } from './flags/flags1936Dec';
 import { CHI_PROV_1937_DATA_URL } from './flags/flags1937Dec';
 import { BOH_1939_DATA_URL } from './flags/flags1939Dec';
 import { WJ_CHI_1940_DATA_URL, KAR_SSR_1940_DATA_URL } from './flags/flags1940Dec';
+import { BUR_1943_DATA_URL, AZAD_HIND_1943_DATA_URL } from './flags/flags1943Dec';
 import { FLAGS_1936 } from './flags/flags1936';
 
 import { canonicalizeOwnerCode } from './owners';
@@ -1037,11 +1040,13 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   // Bandiera ufficiale dei Cinque Colori / Cinque Razze sotto una sola Unione (Wǔzú gōnghé qí - 五族共和旗)
 
   WJ_CHI: (step?: number) =>
-    typeof step === 'number' && (step === 81 || step === 82 || (step >= 6 && step <= 13))
-      ? officialSvgFlag(
-          'WJ_CHI_1940',
-          'Governo Nazionale Riorganizzato della Repubblica di Cina — Wang Jingwei (Nanchino, 30 Mar 1940 – 1943 · Pennone giallo)'
-        )
+    step === 83
+      ? HISTORICAL_FLAGS['CHI'](83)
+      : typeof step === 'number' && (step === 81 || step === 82 || (step >= 6 && step <= 13))
+        ? officialSvgFlag(
+            'WJ_CHI_1940',
+            'Governo Nazionale Riorganizzato della Repubblica di Cina — Wang Jingwei (Nanchino, 30 Mar 1940 – 1943 · Pennone giallo)'
+          )
       : svgWrap(
           `<image href="${WJ_CHI_FLAG_DATA_URL}" xlink:href="${WJ_CHI_FLAG_DATA_URL}" width="1024" height="716" preserveAspectRatio="none" />`,
           '0 0 1024 716'
@@ -1385,9 +1390,17 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   BUR_1974: () =>
     officialSvgFlag('BUR_1974', 'Repubblica Socialista dell’Unione della Birmania — Ruota Dentata, Spiga di Riso & 14 Stelle (3 Gen 1974 – 2010)'),
   BUR: (step?: number) =>
-    step !== undefined && step >= 51
-      ? officialSvgFlag('BUR_1974', 'Repubblica Socialista dell’Unione della Birmania — Ruota Dentata, Spiga di Riso & 14 Stelle (3 Gen 1974 – 2010)')
-      : officialSvgFlag('BUR_1948'),
+    step === 83
+      ? officialSvgFlag('BUR_1943', 'Stato di Birmania — Ba Maw (1° Ago 1943 – 1945 · Tricolore Giallo-Verde-Rosso con Pavone)')
+      : step !== undefined && step >= 51 && step < 77
+        ? officialSvgFlag('BUR_1974', 'Repubblica Socialista dell’Unione della Birmania — Ruota Dentata, Spiga di Riso & 14 Stelle (3 Gen 1974 – 2010)')
+        : officialSvgFlag('BUR_1948'),
+  BUR_1943: () =>
+    officialSvgFlag('BUR_1943', 'Stato di Birmania — Ba Maw (1° Ago 1943 – 1945 · Tricolore Giallo-Verde-Rosso con Pavone)'),
+  AZAD_HIND_1943: () =>
+    officialSvgFlag('AZAD_HIND_1943', "Governo Provvisorio dell'India Libera (Azad Hind — Subhas Chandra Bose, 21 Ott 1943)"),
+  AZAD_HIND: () =>
+    officialSvgFlag('AZAD_HIND_1943', "Governo Provvisorio dell'India Libera (Azad Hind — Subhas Chandra Bose, 21 Ott 1943)"),
   BURMA: (step?: number) => HISTORICAL_FLAGS['BUR'](step),
   BIRMANIA: (step?: number) => HISTORICAL_FLAGS['BUR'](step),
   UNIONE_DELLA_BIRMANIA: (step?: number) => HISTORICAL_FLAGS['BUR'](step),
@@ -2114,7 +2127,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   RSI: (step?: number) => {
     const s = typeof step === 'number' ? step : 14;
-    if (s === 13) {
+    if (s === 13 || s === 83) {
       return officialSvgFlag('RSI_CIVIL', 'Repubblica Sociale Italiana — Fase Costitutiva (Set 1943 – Gen 1944 · Tricolore senza stemma sabaudo)');
     }
     return svgWrap(
@@ -4873,7 +4886,13 @@ export function getCountryFlagSvg(ownerKey: string, step: number = 0): string {
                   canon !== 'FRA' &&
                   canon !== 'WJ_CHI'
                 ? 11
-                : step;
+                : step === 83 &&
+                    !['BUR', 'BUR_1943', 'RSI', 'WJ_CHI', 'AZAD_HIND', 'AZAD_HIND_1943', 'LBN', 'LEB', 'DFJ'].includes(cleanKey) &&
+                    canon !== 'BUR' &&
+                    canon !== 'RSI' &&
+                    canon !== 'WJ_CHI'
+                  ? 13
+                  : step;
 
   const fn =
 
@@ -5135,6 +5154,56 @@ export function getSecondaryCoFlag(
       };
     }
     return getSecondaryCoFlag(ownerCode, 11, context);
+  }
+  // Scenario DIC 1943 (Step 83 intercalato tra SET 1943 e GIU 1944):
+  if (step === 83) {
+    const BOH_FIDS = new Set([
+      'CZE_PRAHA', 'CZE_BRNO', 'CZE_PLZEN', 'CZE_OSTRAVA', 'CZE_OLOMOUC', 'CZE_JIHOCESKY',
+      'CZE_KLADNO', 'CZE_KOLIN', 'CZE_HRADEC_KRALOVE', 'CZE_PARDUBICE', 'CZE_ZLIN', 'CZE_VYSOCINA',
+    ]);
+    if (code === 'BUR') {
+      return {
+        code: 'JAP',
+        title: 'Impero del Giappone — Occupazione Militare dello Stato di Birmania (1943–1945)',
+        openTarget: 'JAP',
+      };
+    }
+    if (code === 'PHI') {
+      return {
+        code: 'JAP',
+        title: 'Impero del Giappone — Occupazione Militare della Seconda Repubblica delle Filippine (1943–1945)',
+        openTarget: 'JAP',
+      };
+    }
+    if (code === 'JAP' && fidUpper === 'IN_ANI') {
+      return {
+        code: 'AZAD_HIND_1943',
+        title: "Governo Provvisorio dell'India Libera (Azad Hind — Subhas Chandra Bose, 29 Dic 1943)",
+        openTarget: 'AZAD_HIND_1943',
+      };
+    }
+    if (code === 'LBN') {
+      return {
+        code: 'FRA',
+        title: 'CFLN (Francia) — Presenza Militare Residua in Libano fino al 1946',
+        openTarget: 'FRA',
+      };
+    }
+    if (code === 'GER' && fidUpper.startsWith('AL')) {
+      return {
+        code: 'ALB_1943',
+        title: "Regno d'Albania — Aquila Bicipite Pre-1939 sotto Occupazione Tedesca (Set 1943 – Nov 1944)",
+        openTarget: 'ALB_1943',
+      };
+    }
+    if (code === 'GER' && BOH_FIDS.has(fidUpper)) {
+      return {
+        code: 'BOH_1939',
+        title: 'Protettorato di Boemia e Moravia — Tricolore ufficiale (16 Marzo 1939 – Maggio 1945)',
+        openTarget: 'BOH_1939',
+      };
+    }
+    return getSecondaryCoFlag(ownerCode, 13, context);
   }
   if (display === 'RAJ_VICEROY') {
     return {

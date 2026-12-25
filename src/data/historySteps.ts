@@ -1281,6 +1281,22 @@ export const STEPS: StepInfo[] = [
         "Dichiarazione delle Nazioni Unite (1° gen 1942, Washington, 26 Stati). Protocollo di Rio de Janeiro (29 gen 1942): assegna al Perù il bacino amazzonico conteso (Maynas/Alto Marañón), lasciando ~78 km sulla Cordillera del Cóndor non demarcati. Messico (22 mag) e Brasile (22 ago) in guerra contro l'Asse a fianco degli Alleati; Argentina e Cile restano ancora neutrali (Cile rompe solo nel gen 1943). Residui fedeli a Vichy: Martinica, Guadalupa e Guyana Francese. Pacifico settentrionale: Attu e Kiska (Alaska) ancora occupate dal Giappone.",
     },
   },
+  {
+    d: 'DIC 1943',
+    t: 'La Controffensiva Globale al 31 Dicembre 1943 — Linea Gustav, Kiev/Žitomir, Libano, AVNOJ, Birmania & Gilbert',
+    headline: 'Regno del Sud Cobelligerante & Linea Gustav (Ortona), Kiev e Žitomir Liberate, Libano Indipendente, Jajce AVNOJ, Tarawa & Birmania/Filippine',
+    desc: 'Al 31 dicembre 1943 (evoluzione successiva a SET 1943 ≤ 30 Set) le potenze dell\'Asse arretrano su tutti i fronti. Sul Fronte Orientale, dopo Stalingrado, Kursk e lo sgombero del Kuban\'/Novorossijsk (9 ott), l\'Armata Rossa libera Dnipropetrovs\'k (25 ott), Kiev (6 nov), Gomel\' (26 nov), Čerkasy (14 dic) e Žitomir (31 dic); Crimea (Sebastopoli), Nikopol\', Odessa (Transnistria romena), Ucraina occidentale e gran parte della Bielorussia restano ancora dell\'Asse, mentre Leningrado dispone solo del corridoio Iskra (assedio rotto il 27 gen 1944). In Italia, dopo l\'armistizio (8 set), la liberazione di Napoli (1° ott) e la cobelligeranza del Regno del Sud (13 ott), gli Alleati si attestano sulla Linea Gustav (Garigliano–Cassino–Sangro–Ortona, espugnata il 20–28 dic); Roma, Cassino e il centro-nord restano RSI/GER (tricolore RSI privo di stemma sabaudo e SENZA aquila fino al 28 gen 1944), con OZAV e OZAK sotto amministrazione diretta tedesca. La Corsica è liberata (4 ott, CFLN); ex zone italiane in Francia, Albania (aquila nera pre-1939), Montenegro, Grecia e Dodecaneso (Coo 4 ott, Lero 16 nov, Samo 22 nov) passano alla Germania; la II sessione AVNOJ a Jajce (29 nov) fonda il governo NKOJ di Tito. In Medio Oriente il Libano ottiene l\'indipendenza (22 nov, bandiera col cedro 7 dic; truppe francesi fino al 1946). Nel Pacifico gli USA riprendono Attu/Kiska, Tarawa e Makin (20–23 nov; Marshall/Kwajalein ancora JAP) e stabiliscono teste di ponte a Bougainville (1° nov), Arawe (15 dic) e Cape Gloucester (26 dic); il Giappone patrocina lo Stato di Birmania (Ba Maw, 1° ago), la Seconda Repubblica delle Filippine (Laurel, 14 ott) e Azad Hind (Bose, 21 ott), mentre la Thailandia annette quattro Stati malesi e due Shan (ott). Sciolto il Comintern (15 mag); Conferenze di Casablanca, Mosca, Cairo e Teheran; Trattato cecoslovacco-sovietico (12 dic).',
+    theaterEvents: {
+      europe:
+        "Fronte Orientale: dopo Stalingrado, Kursk e la liberazione del Kuban'/Novorossijsk (9 ott), cadono Dnipropetrovs'k (25 ott), Kiev (6 nov), Gomel' (26 nov), Čerkasy (14 dic) e Žitomir (31 dic). Restano Asse: Crimea/Sebastopoli (isolata, testa di ponte sovietica a Kerč'), Nikopol', Odessa (Transnistria ROM), Ucraina occ., Vitebsk/Mogilëv/Minsk e Baltici; Leningrado con solo corridoio Iskra (NO sblocco fino 27 gen 1944). Italia: Regno del Sud cobelligerante (13 ott), Napoli (1° ott), Molise e Chieti/Ortona (20–28 dic) liberati; Linea Gustav (Garigliano–Cassino–Sangro–Ortona; NO Anzio/Montecassino/Roma 1944); OZAV e OZAK tedesche; RSI ancora con tricolore semplice senza aquila (decreto 28 gen 1944). Corsica liberata (4 ott, CFLN); ex zona italiana in Francia, Albania (aquila pre-1939), Montenegro, Grecia e Dodecaneso (Coo/Lero/Samo) sotto GER. Jugoslavia: II Sessione AVNOJ a Jajce (29 nov, NKOJ). Danimarca sotto occupazione militare diretta GER (29 ago); morte Boris III in Bulgaria (28 ago, Reggenza Simeone II); basi alleate alle Azzorre (ott, Portogallo neutrale); scioglimento Comintern (15 mag), Mosca (Austria), Teheran (28 nov–1° dic) e Trattato ČSR–URSS (12 dic).",
+      asia:
+        "Medio Oriente: indipendenza del Libano (22 nov; nuova bandiera con cedro 7 dic 1943; truppe francesi fino al 1946) e presidenza Shukri al-Quwatli in Siria (ago). Asia & Pacifico: Conferenza del Cairo (22–26 nov). Aleutine interamente liberate (Attu mag, Kiska 15 ago); Operazione Galvanic alle Gilbert (Tarawa e Makin USA, 20–23 nov; Marshall/Kwajalein ancora JAP). Papua/Nuova Guinea (Lae/Salamaua set, Finschhafen ott AST), Bougainville (Cape Torokina USA 1° nov, interno JAP), Nuova Britannia (Arawe 15 dic, Cape Gloucester 26 dic; Rabaul isolata JAP). Annessioni thailandesi (ott: Kedah, Perlis, Kelantan, Terengganu + Kengtung/Mongpan). Stati collaborazionisti sotto egida JAP: Stato di Birmania (Ba Maw, 1° ago, bandiera pavone BUR_1943), Seconda Repubblica delle Filippine (José P. Laurel, 14 ott) e Azad Hind (Subhas Chandra Bose, 21 ott, visita Andamane 29 dic). Cina: fine extraterritorialità (11 gen), concessioni Shanghai a Wang Jingwei (pennone giallo rimosso feb 1943), Changde ripresa dal KMT (9 dic).",
+      africa:
+        "Intero Nordafrica liberato e saldamente sotto controllo degli Alleati (Tripoli 23 gen, resa Asse in Tunisia 13 mag) e del Comitato Francese di Liberazione Nazionale (CFLN) unificato ad Algeri (3 giu 1943; Charles de Gaulle presidente unico da novembre). Conferenza del Cairo (22–26 nov).",
+      americas:
+        "Conferenza di Casablanca (14–24 gen: resa incondizionata). Guyana Francese (mar), Martinica e Guadalupa (lug) si uniscono tutte al CFLN: nessun residuo coloniale di Vichy nelle Americhe. Cile rompe con l'Asse (20 gen, non belligerante); Bolivia dichiara guerra (7 apr) e golpe Villarroel (20 dic); Colombia belligerante contro la Germania (27 nov). Argentina (golpe GOU 4 giu, Gen. Ramírez) ancora neutrale al 31 dic 1943 (rottura solo 26 gen 1944).",
+    },
+  },
 ];
 
 /** Indice stabile dello scenario intercalato 31 Dicembre 1936 (posizionato cronologicamente tra 0 e 78). */
@@ -1295,8 +1311,10 @@ export const STEP_DIC_1939 = 80;
 export const STEP_DIC_1940 = 81;
 /** Indice stabile dello scenario intercalato 31 Dicembre 1942 (posizionato cronologicamente tra 11 e 12). */
 export const STEP_DIC_1942 = 82;
+/** Indice stabile dello scenario intercalato 31 Dicembre 1943 (posizionato cronologicamente tra 13 e 14). */
+export const STEP_DIC_1943 = 83;
 
-/** Sequenza cronologica canonica dell'intera timeline: GEN 1936 (0) -> ... -> NOV 1942 (11) -> DIC 1942 (82) -> LUG 1943 (12) -> ... -> DIC 1999 (76). */
+/** Sequenza cronologica canonica dell'intera timeline: GEN 1936 (0) -> ... -> NOV 1942 (11) -> DIC 1942 (82) -> LUG 1943 (12) -> SET 1943 (13) -> DIC 1943 (83) -> GIU 1944 (14) -> ... -> DIC 1999 (76). */
 export const TIMELINE_ORDER: readonly number[] = [
   0,
   STEP_DIC_1936,
@@ -1316,7 +1334,10 @@ export const TIMELINE_ORDER: readonly number[] = [
   10,
   11,
   STEP_DIC_1942,
-  ...Array.from({ length: 65 }, (_, idx) => idx + 12),
+  12,
+  13,
+  STEP_DIC_1943,
+  ...Array.from({ length: 63 }, (_, idx) => idx + 14),
 ];
 
 export const FIRST_CHRONOLOGICAL_STEP = TIMELINE_ORDER[0];

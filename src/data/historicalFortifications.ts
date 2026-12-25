@@ -997,7 +997,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: 'Caposaldo Costiero di Dieppe (Widerstandsnest)', coords: [1.08, 49.93], desc: 'Falesie fortificate e bunker in cemento che il 19 agosto 1942 infransero il raid anfibio della 2ª Divisione Canadese (Operazione Jubilee).' },
       { name: 'Festung Saint-Nazaire & Chiusa Normandie', coords: [-2.21, 47.27], desc: 'Base U-Boot e grande bacino di carenaggio (Forme Joubert) assaltato dal cacciatorpediniere britannico HMS Campbeltown il 28 marzo 1942.' },
     ],
-    activeSteps: [10, 11, 12, 13, 14, 82],
+    activeSteps: [10, 11, 12, 13, 14, 82, 83],
   },
   {
     id: 'stalingrad_kessel_line',
@@ -6757,6 +6757,79 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     ],
     activeSteps: [82],
   },
+  {
+    id: "gustav_winter_line_dec_1943",
+    name: "Linea Gustav / Winter Line (Garigliano – Cassino – Sangro – Ortona · Dic 1943)",
+    nation: "GER/RSI vs Alleati/ITA",
+    builder: "Feldm. Albert Kesselring (10. Armee — Oto-Dic 1943)",
+    description:
+      "Principale cintura fortificata tedesca attraverso l'Appennino italiano al 31 dicembre 1943: corre dalla foce del Garigliano, a sud di Cassino (ancora in mano tedesca), lungo il fiume Sangro fino a Ortona (espugnata dai canadesi il 20–28 dic).",
+    type: "heavy",
+    color: "#ef4444",
+    coordinates: [
+      [13.76, 41.22], [13.84, 41.48], [14.08, 41.68], [14.28, 41.98], [14.40, 42.35],
+    ],
+    keyForts: [
+      { name: "Cassino", coords: [13.84, 41.48], desc: "Caposaldo centrale ancora tedesco (bombardamento solo 15 feb 1944)." },
+      { name: "Ortona", coords: [14.40, 42.35], desc: "Città adriatica espugnata dai canadesi il 20–28 dicembre 1943." },
+    ],
+    activeSteps: [83],
+  },
+  {
+    id: "eastern_front_zhytomyr_dnieper_dec_1943",
+    name: "Fronte Orientale (Nevel' – Est Vitebsk/Mogilëv – Mozyr' – Žitomir – Čerkasy – Cherson · Dic 1943)",
+    nation: "SOV vs GER/ROM",
+    builder: "Assetto del Fronte Orientale dopo Kiev e Žitomir (31 Dic 1943)",
+    description:
+      "Linea raggiunta dall'Armata Rossa al 31 dicembre 1943 dopo la liberazione di Gomel' (26 nov), Kiev (6 nov), Čerkasy (14 dic) e Žitomir (31 dic). Bielorussia occidentale, Ucraina occidentale, Nikopol' e Odessa restano dell'Asse.",
+    type: "medium",
+    color: "#ef4444",
+    coordinates: [
+      [29.93, 56.02], [30.75, 55.15], [30.90, 53.90], [29.27, 52.05],
+      [28.64, 50.95], [28.66, 50.25], [30.05, 49.45], [32.06, 49.44],
+      [33.40, 48.20], [34.40, 47.55], [32.62, 46.63],
+    ],
+    keyForts: [
+      { name: "Žitomir", coords: [28.66, 50.25], desc: "Liberata dal 1° Fronte Ucraino proprio il 31 dicembre 1943." },
+      { name: "Nikopol' (testa di ponte GER)", coords: [34.40, 47.55], desc: "Saliente tedesco sulla riva sinistra del Dnieper (cade feb 1944)." },
+    ],
+    activeSteps: [83],
+  },
+  {
+    id: "crimea_perekop_kerch_dec_1943",
+    name: "Isolamento della Crimea (Istmo di Perekop & Testa di Ponte di Kerč' · Dic 1943)",
+    nation: "GER/ROM vs SOV",
+    builder: "17. Armee tedesca isolata via terra (Nov–Dic 1943)",
+    description:
+      "Crimea e Sebastopoli restano ancora in mano tedesca/romena ma completamente isolate via terra dopo l'avanzata sovietica sul basso Dnieper, con una piccola testa di ponte sovietica a Kerč'.",
+    type: "medium",
+    color: "#f97316",
+    coordinates: [
+      [33.70, 46.15], [34.65, 45.95], [36.45, 45.35],
+    ],
+    keyForts: [
+      { name: "Istmo di Perekop", coords: [33.70, 46.15], desc: "Blocco terrestre della Crimea tedesca (liberata apr–mag 1944)." },
+    ],
+    activeSteps: [83],
+  },
+  {
+    id: "new_britain_bougainville_dec_1943",
+    name: "Teste di Ponte Alleate — Nuova Britannia & Bougainville (Dic 1943)",
+    nation: "USA/AST vs JAP",
+    builder: "Operazione Cartwheel (Nov–Dic 1943)",
+    description:
+      "Posizioni alleate a Cape Gloucester (26 dic), Arawe (15 dic) e Cape Torokina / Bougainville (1° nov 1943), mentre la grande base giapponese di Rabaul resta presidiata ma isolata.",
+    type: "field",
+    color: "#f59e0b",
+    coordinates: [
+      [148.42, -5.45], [149.03, -6.16], [152.17, -4.20], [155.03, -6.24],
+    ],
+    keyForts: [
+      { name: "Cape Gloucester", coords: [148.42, -5.45], desc: "Sbarco USA del 26 dicembre 1943." },
+      { name: "Cape Torokina", coords: [155.03, -6.24], desc: "Testa di ponte USA a Bougainville dal 1° novembre 1943." },
+    ],
+    activeSteps: [83],
+  },
 ];
 
 export const HISTORICAL_NAVAL_BASES: NavalBase[] = [
@@ -7622,6 +7695,9 @@ export function getDynamicNavalBaseStatus(base: NavalBase, step: number): Dynami
   }
   if (step === 82) {
     return getDynamicNavalBaseStatus(base, 11);
+  }
+  if (step === 83) {
+    return getDynamicNavalBaseStatus(base, 13);
   }
   let displayName: string | undefined = base.name;
   let nation = base.nation;

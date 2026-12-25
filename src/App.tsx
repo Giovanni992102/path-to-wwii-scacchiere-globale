@@ -12,6 +12,7 @@ import {
   STEP_DIC_1939,
   STEP_DIC_1940,
   STEP_DIC_1942,
+  STEP_DIC_1943,
   TIMELINE_ORDER,
   FIRST_CHRONOLOGICAL_STEP,
   LAST_CHRONOLOGICAL_STEP,
@@ -16683,7 +16684,7 @@ export default function App() {
 
           const pipe = processHistoricalCartographyPipeline(loadedProvs || [], loadedHbs || [], [], true);
           for (let s = 18; s < STEPS.length; s++) {
-            if (s === STEP_DIC_1936 || s === STEP_DIC_1937 || s === STEP_DIC_1938 || s === STEP_DIC_1939 || s === STEP_DIC_1940 || s === STEP_DIC_1942) continue; // DIC 1936-1942 intercalati sono bellici/pre-1945 (non postbellici)
+            if (s === STEP_DIC_1936 || s === STEP_DIC_1937 || s === STEP_DIC_1938 || s === STEP_DIC_1939 || s === STEP_DIC_1940 || s === STEP_DIC_1942 || s === STEP_DIC_1943) continue; // DIC 1936-1943 intercalati sono bellici/pre-1945 (non postbellici)
             const st = pipe.stats[s];
             if ((st.facArea['Asse'] || 0) > 0 || (st.facArea['Fantoccio'] || 0) > 0) {
               return fail(`postwar_axis_or_puppet_area_s${s}`);
@@ -32354,7 +32355,7 @@ export default function App() {
           const pos82 = TIMELINE_ORDER.indexOf(82);
           const pos12 = TIMELINE_ORDER.indexOf(12);
           if (pos11 < 0 || pos82 !== pos11 + 1 || pos12 !== pos82 + 1) return fail('timeline_order_82');
-          if (TIMELINE_ORDER.length !== 83) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
+          if (TIMELINE_ORDER.length < 83) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
           if (STEP_CHRONOLOGICAL_DATES[82] !== '1942-12-31') return fail('date_82');
           if (STEP_YEARS[82] !== 1942.98) return fail('year_82');
 
@@ -32441,6 +32442,104 @@ export default function App() {
           if (HISTORICAL_FORTIFICATION_LINES.find((fl) => fl.id === 'el_agheila_line')?.activeSteps.includes(82)) return fail('el_agheila_leaked_82');
           for (const flId of ['stalingrad_kessel_line', 'little_saturn_don_kalmykia_dec_1942', 'caucasus_front_dec_1942', 'buerat_sirte_line_dec_1942', 'tunisia_dorsal_longstop_dec_1942', 'buna_gona_papua_dec_1942']) {
             if (!HISTORICAL_FORTIFICATION_LINES.some((fl) => fl.id === flId && fl.activeSteps.includes(82))) return fail(`fort82_missing_${flId}`);
+          }
+
+          return true;
+        },
+      },
+      {
+        name: "Test #260: Scenario DIC 1943 (Step 83 Intercalato — Kiev/Žitomir/Gomel'/Kuban' SOV vs Crimea/Odessa, Italia Cobelligerante & Linea Gustav/Ortona, OZAV/OZAK, Corsica CFLN, Dodecaneso GER, AVNOJ Jajce DFJ, Libano Cedro LBN, Thailandia +6, BUR_1943, PHI, Azad Hind, Tarawa USA, RSI senza Aquila & Anti-1944)",
+        run: () => {
+          const fail = (reason: string) => {
+            console.error('[Test #260 FAIL]', reason);
+            return false;
+          };
+
+          // 1. Timeline intercalation & dates
+          const pos13 = TIMELINE_ORDER.indexOf(13);
+          const pos83 = TIMELINE_ORDER.indexOf(83);
+          const pos14 = TIMELINE_ORDER.indexOf(14);
+          if (pos13 < 0 || pos83 !== pos13 + 1 || pos14 !== pos83 + 1) return fail('timeline_order_83');
+          if (TIMELINE_ORDER.length !== 84) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
+          if (STEP_CHRONOLOGICAL_DATES[83] !== '1943-12-31') return fail('date_83');
+          if (STEP_YEARS[83] !== 1943.98) return fail('year_83');
+
+          const provById = new Map<string, any>();
+          for (const f of [...(loadedProvs || []), ...(loadedHbs || [])]) {
+            const id = String(f.id || f.properties?.id || '').toUpperCase().trim();
+            if (id) provById.set(id, f);
+          }
+          const oAt = (id: string, s: number) => {
+            const f = provById.get(id);
+            if (!f) return '__MISSING__';
+            return resolveHistoricalTruth(f, s).o;
+          };
+
+          // 2. Eastern Front
+          for (const id of ['SOV_ADM1_RUS_39_KRASNODAR_KRAI', 'SOV_ADM1_BLR_100_GOMEL', 'SOV_ADM1_UKR_96_DNIPROPETROVSK_OBLAST', 'SOV_ADM1_UKR_98_KYIV', 'SOV_ADM1_UKR_94_CHERKASY_OBLAST', 'SOV_ADM1_UKR_81_ZHYTOMYR_OBLAST', 'SOV_ADM1_UKR_80_KHERSON_OBLAST']) {
+            if (oAt(id, 83) !== 'SOV') return fail(`sov_${id}_not_SOV`);
+          }
+          for (const id of ['SOV_ADM1_UKR_91_AUTONOMOUS_REPUBLIC_OF_CRIMEA', 'SOV_ADM1_UKR_99_SEVASTOPOL', 'SOV_ADM1_UKR_90_MYKOLAIV_OBLAST', 'SOV_ADM1_UKR_92_VINNYTSIA_OBLAST', 'SOV_ADM1_BLR_103_MINSK']) {
+            if (oAt(id, 83) !== 'GER') return fail(`ger_${id}_not_GER`);
+          }
+          if (oAt('SOV_ADM1_UKR_195_ODESSA_CITY', 83) !== 'ROM') return fail('odessa_not_ROM');
+
+          // 3. Italy, Mediterranean & Balkans
+          for (const id of ['ITF31', 'ITF35', 'ITF21', 'ITF22', 'ITF14', 'ITF33']) if (oAt(id, 83) !== 'ITA') return fail(`it_${id}_not_ITA`);
+          for (const id of ['ITF11', 'ITF13', 'ITI45', 'ITI43']) if (oAt(id, 83) !== 'RSI') return fail(`rsi_${id}_not_RSI`);
+          if (oAt('ITH10', 83) !== 'OZAV' || oAt('ITH43', 83) !== 'OZAK') return fail('ozav_ozak_invalid');
+          if (oAt('FRM01', 83) !== 'FRA' || oAt('EL421', 83) !== 'GER') return fail('corsica_dodecanese_invalid');
+          if (oAt('BA_HIST_APZB', 83) !== 'DFJ' || oAt('BA_HIST_DAYTON_WEST', 83) !== 'DFJ') return fail('avnoj_not_DFJ');
+          if (oAt('LBBA', 83) !== 'LBN') return fail('lebanon_not_LBN');
+          if (getSecondaryCoFlag('LBN', 83, { fidUpper: 'LBBA' })?.code !== 'FRA') return fail('lebanon_missing_FRA_coflag');
+          if (getSecondaryCoFlag('GER', 83, { fidUpper: 'AL022' })?.code !== 'ALB_1943') return fail('albania_missing_ALB_1943_coflag');
+
+          // 4. Pacific, Asia & Thailand annexations
+          for (const id of ['MY02', 'MY09', 'MY03', 'MY11', 'MM_SHA']) if (oAt(id, 83) !== 'SIA') return fail(`sia_${id}_not_SIA`);
+          for (const id of ['MM_RAN', 'MM_MDY']) {
+            if (oAt(id, 83) !== 'BUR') return fail(`bur_${id}_not_BUR`);
+            if (getSecondaryCoFlag('BUR', 83, { fidUpper: id })?.code !== 'JAP') return fail(`bur_${id}_missing_JAP_coflag`);
+          }
+          if (oAt('PH00', 83) !== 'PHI' || getSecondaryCoFlag('PHI', 83, { fidUpper: 'PH00' })?.code !== 'JAP') return fail('phi_invalid');
+          if (oAt('IN_ANI', 83) !== 'JAP' || getSecondaryCoFlag('JAP', 83, { fidUpper: 'IN_ANI' })?.code !== 'AZAD_HIND_1943') return fail('andaman_azad_hind_invalid');
+          if (oAt('KI_GILBERT', 83) !== 'USA' || oAt('US_AK_ALEUTIANS_WEST', 83) !== 'USA') return fail('gilbert_aleutians_not_USA');
+          if (oAt('HIST_XX_SOUTH_SEAS_MANDATE_JAPAN', 83) !== 'JAP' || oAt('HIST_XX_SAIPAN', 83) !== 'JAP') return fail('marshall_saipan_not_JAP');
+          if (oAt('PGMPL', 83) !== 'AST' || oAt('PGNSB', 83) !== 'JAP' || oAt('PGEBR', 83) !== 'JAP') return fail('png_rabaul_invalid');
+          if (oAt('CHN_HUNAN', 83) !== 'CHI') return fail('changde_not_CHI');
+
+          // 5. Anti-anachronism verbatim flags
+          const rsi83 = getCountryFlagSvg('RSI', 83);
+          const rsi13 = getCountryFlagSvg('RSI', 13);
+          const rsi14 = getCountryFlagSvg('RSI', 14);
+          if (rsi83 !== rsi13 || rsi83 === rsi14) return fail('rsi_83_eagle_leak');
+          if (getCountryFlagSvg('WJ_CHI', 83) !== getCountryFlagSvg('CHI', 83) || getCountryFlagSvg('WJ_CHI', 83) === getCountryFlagSvg('WJ_CHI', 82)) return fail('wj_chi_83_pennant_leak');
+          if (!getCountryFlagSvg('BUR', 83).includes('data:image/svg+xml;base64,') || getCountryFlagSvg('BUR', 83) === getCountryFlagSvg('BUR', 20)) return fail('bur_83_flag_invalid');
+          if (!getCountryFlagSvg('AZAD_HIND_1943', 83).includes('data:image/svg+xml;base64,')) return fail('azad_hind_flag_invalid');
+          if (resolveHistoricalFlag('LBN', '1943-12-31')?.asset?.file_name !== 'Flag_of_Lebanon.svg') return fail('lbn_flag_invalid');
+          if (resolveHistoricalFlag('BUR', '1943-12-31')?.asset?.file_name !== 'Flag_of_Burma_1943.svg') return fail('bur_resolve_invalid');
+          if (resolveHistoricalFlag('AZAD_HIND', '1943-12-31')?.asset?.file_name !== 'Flag_of_the_Indian_Legion.svg') return fail('azad_resolve_invalid');
+
+          // 6. Governance
+          if (getOwnerMeta('ITA', 83).f !== 'Alleati' || !String(getOwnerMeta('ITA', 83).leader || '').includes('Badoglio')) return fail('ita83_invalid');
+          if (!String(getOwnerMeta('FRA', 83).leader || '').includes('de Gaulle')) return fail('fra83_no_degaulle');
+          if (!String(getOwnerMeta('DFJ', 83).leader || '').includes('AVNOJ')) return fail('dfj83_no_avnoj');
+          if (!String(getOwnerMeta('BUR', 83).leader || '').includes('Ba Maw')) return fail('bur83_no_bamaw');
+          if (!String(getOwnerMeta('PHI', 83).leader || '').includes('Laurel')) return fail('phi83_no_laurel');
+          if (!String(getOwnerMeta('LBN', 83).leader || '').includes('El Khoury')) return fail('lbn83_no_elkhoury');
+          if (!String(getOwnerMeta('BUL', 83).leader || '').includes('Simeone II')) return fail('bul83_no_simeon');
+          if (getOwnerMeta('BOL', 83).f !== 'Alleati' || getOwnerMeta('COL', 83).f !== 'Alleati') return fail('bol_col_not_allies');
+          if (getOwnerMeta('ARG', 83).f !== 'Neutrale' || getOwnerMeta('CHL', 83).f !== 'Neutrale') return fail('arg_chl_not_neutral');
+
+          // 7. Events & Frontlines
+          const ev83 = new Set(HISTORICAL_BATTLES.filter((b: any) => b.step === 83).map((b: any) => b.id));
+          for (const req of ['liberation_of_kiev_zhytomyr_1943', 'taman_kuban_evacuation_1943', 'gomel_rechitsa_offensive_1943', 'battle_of_ortona_gustav_line_1943', 'italy_cobelligerency_brindisi_1943', 'second_avnoj_session_jajce_1943', 'dodecanese_leros_samos_1943', 'azores_allied_bases_1943', 'cairo_conference_1943', 'moscow_tehran_conferences_1943', 'lebanon_independence_crisis_1943', 'operation_galvanic_tarawa_1943', 'bougainville_cape_gloucester_1943', 'battle_of_changde_1943']) {
+            if (!ev83.has(req)) return fail(`ev83_missing_${req}`);
+          }
+          for (const flId of ['gustav_winter_line_dec_1943', 'eastern_front_zhytomyr_dnieper_dec_1943', 'crimea_perekop_kerch_dec_1943', 'new_britain_bougainville_dec_1943', 'atlantic_wall_1942']) {
+            if (!HISTORICAL_FORTIFICATION_LINES.some((fl) => fl.id === flId && fl.activeSteps.includes(83))) return fail(`fort83_missing_${flId}`);
+          }
+          for (const forb of ['gotenkopf_kuban_line', 'volturno_line_1943', 'panther_wotan_line_1943']) {
+            if (HISTORICAL_FORTIFICATION_LINES.find((fl) => fl.id === forb)?.activeSteps.includes(83)) return fail(`fort83_leaked_${forb}`);
           }
 
           return true;

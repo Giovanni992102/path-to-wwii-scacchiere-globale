@@ -41,7 +41,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [-3.00, 53.40],  // Liverpool
     ],
     description: 'La fondamentale linea di rifornimento vitale per la sopravvivenza della Gran Bretagna (armi, petrolio, cibo) e successiva arteria postbellica.',
-    activeSteps: [0, 77, 78, 1, 2, 79, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 82],
+    activeSteps: [0, 77, 78, 1, 2, 79, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 82, 83],
   },
   {
     id: 'mediterranean_suez_lifeline',
@@ -63,7 +63,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [45.00, 12.80],  // Aden (Oceano Indiano)
     ],
     description: 'Il corridoio imperiale britannico più rapido per collegare la madrepatria con l\'India Britannica, il Medio Oriente e l\'Estremo Oriente.',
-    activeSteps: [0, 77, 78, 1, 2, 79, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 82],
+    activeSteps: [0, 77, 78, 1, 2, 79, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 82, 83],
   },
   {
     id: 'cape_route',
@@ -85,7 +85,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [72.85, 18.95],  // Bombay (India)
     ],
     description: 'Rotta strategica oceanica dell\'Atlantico meridionale e dell\'Oceano Indiano lungo il Capo di Buona Speranza.',
-    activeSteps: [0, 77, 78, 1, 2, 79, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 82],
+    activeSteps: [0, 77, 78, 1, 2, 79, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 82, 83],
   },
   {
     id: 'pacific_singapore_tokyo',
@@ -104,7 +104,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [139.70, 35.65], // Tokyo
     ],
     description: 'L\'arteria vitale per l\'Impero Giapponese: trasporto di gomma, petrolio, bauxite e riso verso le industrie della madrepatria.',
-    activeSteps: [0, 77, 78, 1, 2, 79, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 82],
+    activeSteps: [0, 77, 78, 1, 2, 79, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 82, 83],
   },
   {
     id: 'transpacific_us_hawaii',
@@ -128,7 +128,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       ],
     ],
     description: 'La fondamentale linea di comunicazione aeronavale e mercantile che unisce la costa pacifica statunitense a Pearl Harbor, Guam e alle Filippine attraverso l\'Oceano Pacifico.',
-    activeSteps: [0, 77, 78, 1, 2, 79, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 82],
+    activeSteps: [0, 77, 78, 1, 2, 79, 3, 4, 5, 80, 6, 7, 81, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 82, 83],
   },
 
   // Nuove rotte strategiche per il conflitto bellico (1940-1945)
@@ -148,7 +148,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [40.50, 64.55],  // Arcangelo (Golfo di Dvina / Mar Bianco)
     ],
     description: 'La via navale più estrema della guerra: convogli alleati carichi di carri armati, aerei e munizioni affrontano ghiacci polari, tempeste e gli attacchi di U-Boot e bombardieri della Luftwaffe dai fiordi norvegesi per rifornire l\'URSS.',
-    activeSteps: [9, 10, 11, 12, 13, 14, 15, 16, 17, 82],
+    activeSteps: [9, 10, 11, 12, 13, 14, 15, 16, 17, 82, 83],
   },
   {
     id: 'axis_libya_convoy',
@@ -185,7 +185,7 @@ export const HISTORICAL_SEA_LANES: SeaLane[] = [
       [47.80, 30.50],  // Bassora (Iraq)
     ],
     description: 'Arteria marittima oceanica aperta dagli Alleati dopo l\'invasione congiunta anglo-sovietica dell\'Iran nell\'agosto-settembre 1941. Convogliava autocarri Studebaker, munizioni e materiale bellico del Lend-Lease verso la Russia tramite la Ferrovia Trans-Iraniana.',
-    activeSteps: [9, 10, 11, 12, 13, 14, 15, 16, 17, 82],
+    activeSteps: [9, 10, 11, 12, 13, 14, 15, 16, 17, 82, 83],
   },
   {
     id: "persian_gulf_post_desert_storm_1991",
@@ -224,6 +224,9 @@ export function getDynamicSeaLaneStatus(lane: SeaLane, step: number): DynamicSea
   }
   if (step === 82) {
     return getDynamicSeaLaneStatus(lane, 11);
+  }
+  if (step === 83) {
+    return getDynamicSeaLaneStatus(lane, 13);
   }
   let name = lane.name;
   let historicalName = lane.historicalName;

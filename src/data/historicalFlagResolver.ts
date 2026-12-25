@@ -120,6 +120,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   80: '1939-12-31', // DIC 1939: Scenario intercalato tra SET 1939 (<=30 Set) e GIU 1940 · Libia Italiana R.D.L. 70 (9 gen, 4 province costiere metropolitane vs Territorio Militare del Sud), Smembramento ČSR (Protettorato Boemia e Moravia BOH_1939 16 mar, Slovacchia SLO 14 mar, Rutenia HUN), Memel->GER (22-23 mar), Fine Guerra Civile Spagnola (1° apr, 100% SPA), Albania ITA (7-12 apr, ALB_1939), Thailandia (24 giu, Phibun), Hatay->TUR (29 giu/23 lug), Mengjiang 7 strisce (1° set), Spartizione Polonia (4 zone: Reich/GG 4 distretti no Galizien/URSS 1-2 nov/Vilnius->LIT/Spiš-Orava->SLO), Stati Baltici ancora indipendenti con basi URSS, Guerra d'Inverno FIN (30 nov-31 dic, Terijoki, Mannerheim regge, NO cessioni pre-mar 1940), Espulsione URSS dalla SdN (14 dic), USA cash and carry (4 nov), River Plate/Graf Spee (13-17 dic), Scapa Flow (14 ott), Phoney War statica, Pio XII (2 mar), Faisal II Iraq (4 apr), Libro Bianco Palestina (17 mag), Menzies AST (26 apr), Quintanilla BOL (ago), Cina Hainan/Spratly/Nanchang/Nanning (24 nov) vs Changsha CHI, WJ_CHI 5 strisce pre-mar 1940; Anti-1940 guardrails (NO Pace di Mosca/Viipuri mar 1940, NO annessione Baltici/Bessarabia estate 1940, NO invasione Danimarca/Norvegia/Benelux/Francia o Vichy, NO Italia in guerra 10 giu 1940, NO Galizien ago 1941, NO Wang Jingwei 30 mar 1940, NO Indocina JAP set 1940, NO 2° Arbitrato Vienna / Patto Tripartito)
   81: '1940-12-31', // DIC 1940: Scenario intercalato tra OTT 1940 (<=31 Ott) e APR 1941 · Primo Allargamento Patto Tripartito (HUN 20 nov, ROM 23 nov, SLO 24 nov · BUL e YUG ancora neutrali!), Controffensiva Greca in Albania meridionale (AL034 Korçë/Pogradec & AL033 Gjirokastër/Sarandë -> GRE; AL035 Vlorë ITA linea Himarë-Tepelenë-Klisura-Ocrida), Operazione Compass (EGMT liberato EGY; LYBU Bardia accerchiata ancora ITA!), Gabon Libreville FFL_AEF (9-12 nov), Destituzione Laval Vichy (13 dic), Corsica ancora VIC, Tangeri SPA, AOI tiene Somalia Britannica/Kassala/Gallabat/Moyale, Pace di Mosca / RSS Carelo-Finlandese KAR_SSR_1940 (31 mar), Baltici 3 RSS (EST_SSR_1940, LVA_SSR_1940, LTU_SSR_1940 + Švenčionys/Druskininkai 6 nov), RSS Moldava (MDA_SSR_1941), Wang Jingwei pennone giallo WJ_CHI_1940 (30 mar), Tonchino JAP vs Cocincina libera, scaramucce Mekong Thailandia-Indocina, FDR 3° mandato (5 nov) & Destroyers for Bases (USA ancora neutrali!), Batista Cuba (10 ott), Ávila Camacho Messico (1° dic), Blitz/Coventry & Taranto (11-12 nov); Anti-1941 guardrails (NO caduta Bardia/Tobruk/Afrika Korps, NO controffensiva AOI, NO BUL/YUG Tripartito, NO invasione Jugo/Grecia/NDH, NO Lend-Lease, NO golpe Iraq, NO Siria/Libano alleati, NO Ko Chang, NO Barbarossa/Galizien/Indocina Sud/Pearl Harbor)
   82: '1942-12-31', // DIC 1942: Scenario intercalato tra NOV 1942 (<=30 Nov) e LUG 1943 · Dichiarazione Nazioni Unite (1° gen, 26 Stati), Protocollo di Rio Ecuador-Perù (29 gen, Maynas al Perù), Messico (22 mag) & Brasile (22 ago) in guerra (ARG/CHL ancora neutrali), Sacca di Stalingrado Kessel ancora GER, Operazione Piccolo Saturno medio Don (16-30 dic, ARMIR/3ª Romena travolte, Millerovo assediata), Wintergewitter respinto (Kotel'nikovo 29 dic, Tormošin 31 dic, Elista SOV 31 dic), Caucaso settentrionale ancora GER (ritiro autorizzato 27-30 dic), Leningrado assediata (NO Iskra), Fall Anton & Corsica ITA, Repubblica di Bihać / AVNOJ (DFJ stella rossa partigiana), Libia ritirata su Buerat/ovest Sirte (LYSR UK, Tripoli ancora ITA), Tunisia (Jendouba/Le Kef UK, Kassérine/Gafsa USA, Tozeur FRA, costa/Tunisi/Biserta/Sfax/Gabès GER, Longstop Hill), Algeri (assassinio Darlan 24 dic, Giraud 26 dic; NO CFLN fino giu 1943), Gibuti FFL (28 dic), AOF allineata ad Algeri, Madagascar transizione UK->FFL, Impero d'Etiopia sovrano (Ogaden/Haud BMA UK + co-flag ETH), Birmania Ba Maw Amm. Esecutiva (NO Stato indep. fino ago 1943), Filippine (NO indep. fino ott 1943), Arakan UK, Buna-Gona (Gona caduta 9 dic, Buna/Sanananda resistono), Guadalcanal attiva, Attu/Kiska JAP, Yunnan sul Salween, WJ_CHI conserva pennone giallo WJ_CHI_1940, Quisling NOR (1° feb), Wannsee (20 gen), Quit India (8 ago); Anti-1943 guardrails (NO resa Stalingrado/Iskra/Millerovo/Voronež/Kursk/Rostov/Charkov, NO caduta Tripoli/Tunisia/Buna/Guadalcanal/Attu/Kiska, NO Casablanca/Sicilia/25 Lug/RSI/CFLN)
+  83: '1943-12-31', // DIC 1943: Scenario intercalato tra SET 1943 (<=30 Set) e GIU 1944 · Conferenze Casablanca/Mosca/Cairo/Teheran, scioglimento Comintern (15 mag), Trattato ČSR-URSS (12 dic); Italia cobelligerante (13 ott, Napoli 1° ott, Molise/Chieti/Ortona 20-28 dic ITA) vs Linea Gustav/Cassino/Roma (RSI tricolore semplice senza aquila) + OZAV/OZAK; Corsica CFLN (4 ott); ex zone ITA Francia/Balcani/Albania (aquila pre-1939)/Dodecaneso (Coo/Lero/Samo) GER; II Sessione AVNOJ Jajce (29 nov, DFJ/NKOJ); Danimarca occup. diretta GER (29 ago); Bulgaria Simeone II; Azzorre basi UK (POR neutrale); Fronte Orientale Kuban'/Novorossijsk (9 ott), Dnipro (25 ott), Kiev (6 nov), Gomel' (26 nov), Čerkasy (14 dic), Žitomir (31 dic), riva sin. Cherson SOV vs Crimea/Nikopol'/Odessa ROM/Bielorussia GER; Libano indip. (22 nov, cedro 7 dic, co-flag FRA); Aleutine USA, Gilbert Tarawa/Makin USA (Marshall/Saipan ancora JAP), Lae/Finschhafen AST, Bougainville/Cape Gloucester teste di ponte USA vs Rabaul JAP; Thailandia +4 Malesia/+2 Shan (ott); Stato di Birmania (BUR_1943 pavone, 1° ago), Filippine Laurel (14 ott), Azad Hind (21 ott, Andamane 29 dic), WJ_CHI senza pennone giallo, Changde CHI; BOL/COL belligeranti, ARG ancora neutrale (golpe GOU), CHL rotto rapporti; Anti-1944 guardrails (NO Iskra finale/Nikopol'/Odessa/Crimea/Bagration, NO Anzio/Montecassino/Roma/D-Day, NO aquila RSI 28 gen 1944, NO Repubblica Islanda, NO Margarethe/Varsavia/Marshall/Saipan/Leyte/Imphal/Ichi-Go/ARG rottura)
 };
 
 /**
@@ -7691,6 +7692,36 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: "Adottata ufficialmente il 9 maggio 1974 dalla Repubblica dell'Afghanistan di Mohammed Daoud Khan (2:3): tricolore orizzontale nero (1/4), rosso (1/4) e verde (1/2) caricato nel cantone dall'emblema dorato dell'aquila repubblicana con spighe di grano, raggi solari e data 26 Saratan 1352.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/af-1974.html',
+  },
+  {
+    entity_id: 'BUR_1943',
+    match_codes: ['BUR', 'BUR_1943', 'STATE_OF_BURMA'],
+    common_name: 'Stato di Birmania (Ba Maw, 1943–1945)',
+    historical_name: 'State of Burma — Bama Naingngandaw (1° Ago 1943 – 3 Mag 1945)',
+    valid_from: '1943-08-01',
+    valid_to: '1945-05-03',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Burma_1943.svg',
+    wikidata_item_id: 'Q717056',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore orizzontale giallo-verde-rosso con disco bianco centrale contenente il pavone a ruota spiegata, adottato dallo Stato di Birmania guidato da Ba Maw sotto egida giapponese il 1° agosto 1943.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/mm_1943.html',
+  },
+  {
+    entity_id: 'AZAD_HIND_1943',
+    match_codes: ['AZAD_HIND', 'AZAD_HIND_1943', 'INDIAN_LEGION'],
+    common_name: "Governo Provvisorio dell'India Libera (Azad Hind)",
+    historical_name: 'Arzi Hukumat-e-Azad Hind — Subhas Chandra Bose (21 Ott 1943 – 18 Ago 1945)',
+    valid_from: '1943-10-21',
+    valid_to: '1945-08-18',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Indian_Legion.svg',
+    wikidata_item_id: 'Q258665',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore orizzontale zafferano-bianco-verde con tigre rampante in balzo al centro, simbolo del Governo Provvisorio Azad Hind di Subhas Chandra Bose proclamato a Singapore il 21 ottobre 1943.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/in-azad.html',
   },
   {
     entity_id: 'BUR_1974',

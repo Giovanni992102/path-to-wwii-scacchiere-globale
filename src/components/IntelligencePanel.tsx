@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronDown, ChevronUp, BarChart2, Globe, Crown, Users, Landmark, X } from 'lucide-react';
 import { StatsStep, FactionType } from '../types';
-import { STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938, STEP_DIC_1939, STEP_DIC_1940, STEP_DIC_1942 } from '../data/historySteps';
+import { STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938, STEP_DIC_1939, STEP_DIC_1940, STEP_DIC_1942, STEP_DIC_1943 } from '../data/historySteps';
 import { getOwnerMeta, FACTION_COLORS, getOverlord, getRootSovereign } from '../data/owners';
 import { CountryFlag } from '../data/historicalFlags';
 import { tacticalAudio } from '../data/audioSynthesizer';
@@ -15,7 +15,7 @@ interface IntelligencePanelProps {
 export type IntelligenceMetric = 'area' | 'pop' | 'cities';
 
 export function getFactionEraBadge(step: number): string {
-  const s = step === STEP_DIC_1936 || step === STEP_DIC_1937 ? 0 : step === STEP_DIC_1938 ? 2 : step === STEP_DIC_1939 ? 5 : step === STEP_DIC_1940 ? 7 : step === STEP_DIC_1942 ? 11 : step;
+  const s = step === STEP_DIC_1936 || step === STEP_DIC_1937 ? 0 : step === STEP_DIC_1938 ? 2 : step === STEP_DIC_1939 ? 5 : step === STEP_DIC_1940 ? 7 : step === STEP_DIC_1942 ? 11 : step === STEP_DIC_1943 ? 13 : step;
   if (s <= 3) return 'EQUILIBRIO INTERBELLICO (1936–39)';
   if (s <= 11) return 'BLOCCHI GUERRA MONDIALE';
   if (s <= 17) return 'GRANDE ALLEANZA (1943–45)';
@@ -27,7 +27,7 @@ export function getChronologicalFactionLabel(fac: FactionType, step: number): {
   short: string;
   full: string;
 } {
-  const s = step === STEP_DIC_1936 || step === STEP_DIC_1937 ? 0 : step === STEP_DIC_1938 ? 2 : step === STEP_DIC_1939 ? 5 : step === STEP_DIC_1940 ? 7 : step === STEP_DIC_1942 ? 11 : step;
+  const s = step === STEP_DIC_1936 || step === STEP_DIC_1937 ? 0 : step === STEP_DIC_1938 ? 2 : step === STEP_DIC_1939 ? 5 : step === STEP_DIC_1940 ? 7 : step === STEP_DIC_1942 ? 11 : step === STEP_DIC_1943 ? 13 : step;
   if (s <= 3) {
     switch (fac) {
       case 'Alleati':
@@ -62,7 +62,7 @@ export function getChronologicalFactionLabel(fac: FactionType, step: number): {
         return { short: 'Neutrali', full: 'Stati Neutrali' };
     }
   }
-  if (step <= 17) {
+  if (s <= 17) {
     switch (fac) {
       case 'Alleati':
         return { short: 'Alleati Occ.', full: 'Alleati Occidentali (Nazioni Unite)' };

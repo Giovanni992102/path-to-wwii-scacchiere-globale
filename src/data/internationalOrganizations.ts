@@ -4669,7 +4669,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
 
 export function getOrgStateAtStep(org: InternationalOrganization, step: number): ResolvedOrgState {
   // Scenario intercalato DIC 1936 (step 77) mappato sulla coordinata cronologica 0.5 (tra 0 e 1)
-  const evalStep = step === 77 ? 0.5 : step === 78 ? 0.75 : step === 79 ? 2.5 : step === 80 ? 5.5 : step === 81 ? 7.5 : step === 82 ? 11.5 : step;
+  const evalStep = step === 77 ? 0.5 : step === 78 ? 0.75 : step === 79 ? 2.5 : step === 80 ? 5.5 : step === 81 ? 7.5 : step === 82 ? 11.5 : step === 83 ? 13.5 : step;
   let activePhase = org.phases[0];
   for (const ph of org.phases) {
     if (evalStep >= ph.fromStep && evalStep <= ph.toStep) {

@@ -14124,6 +14124,24 @@ const DEC_1939_GOVERNANCE_RULES: readonly GovernanceRule[] = [
   { ids: ['TUR'], minStep: 80, maxStep: 80, l: 'Repubblica di Turchia (+Hatay 63ª Provincia · Giu–Lug 1939)', leader: 'Presidente İsmet İnönü (neutrale · patto mutua assistenza anglo-francese 19 Ott)', capital: 'Ankara' },
 ];
 
+const DEC_1943_GOVERNANCE_RULES: readonly GovernanceRule[] = [
+  { ids: ['ITA'], minStep: 83, maxStep: 83, f: 'Alleati', l: "Regno d'Italia (Regno del Sud — Cobelligerante dal 13 Ott 1943)", leader: 'Re Vittorio Emanuele III · Maresciallo Pietro Badoglio (Cobelligeranza 13 Ott 1943)', capital: 'Brindisi' },
+  { ids: ['RSI'], minStep: 83, maxStep: 83, f: 'Fantoccio', l: 'Repubblica Sociale Italiana (RSI — Fase Costitutiva)', leader: 'Benito Mussolini (Capo della RSI · Salò · 23 Set 1943)', capital: 'Salò / Nord Italia' },
+  { ids: ['FRA'], minStep: 83, maxStep: 83, f: 'Alleati', l: 'Comitato Francese di Liberazione Nazionale (CFLN — Algeri)', leader: 'Gén. Charles de Gaulle (Presidente Unico CFLN da Nov 1943)', capital: 'Algeri' },
+  { ids: ['DFJ'], minStep: 83, maxStep: 83, f: 'Alleati', l: 'Jugoslavia Partigiana — II Sessione AVNOJ & NKOJ (Jajce)', leader: 'Maresciallo Josip Broz Tito (Presidente NKOJ · II Sessione AVNOJ — 29 Nov 1943)', capital: 'Jajce' },
+  { ids: ['LBN'], minStep: 83, maxStep: 83, f: 'Alleati', l: 'Repubblica del Libano (Indipendenza 22 Nov · Bandiera Cedro 7 Dic 1943)', leader: 'Presidente Béchara El Khoury · PM Riad Al Solh', capital: 'Beirut' },
+  { ids: ['BUR'], minStep: 83, maxStep: 83, f: 'Fantoccio', l: 'Stato di Birmania (Indipendenza formale 1° Ago 1943 sotto JAP)', leader: 'Adipadi Ba Maw (Stato di Birmania · Bandiera Pavone BUR_1943)', capital: 'Rangoon' },
+  { ids: ['PHL', 'PHI'], minStep: 83, maxStep: 83, f: 'Fantoccio', l: 'Seconda Repubblica delle Filippine (14 Ott 1943 sotto JAP)', leader: 'Presidente José P. Laurel (Sotto occupazione giapponese)', capital: 'Manila' },
+  { ids: ['WJ_CHI'], minStep: 83, maxStep: 83, f: 'Fantoccio', leader: 'Wang Jingwei (Nanchino — Concessioni Shanghai · Senza pennone giallo da Feb 1943)', capital: 'Nanchino' },
+  { ids: ['BUL'], minStep: 83, maxStep: 83, f: 'Asse', leader: 'Zar Simeone II · Consiglio di Reggenza (Morte di Re Boris III, 28 Ago 1943)', capital: 'Sofia' },
+  { ids: ['DEN'], minStep: 83, maxStep: 83, f: 'Asse', leader: 'Occupazione Militare Diretta Tedesca (Werner Best · Scioglimento governo 29 Ago 1943)', capital: 'Copenaghen' },
+  { ids: ['BOL'], minStep: 83, maxStep: 83, f: 'Alleati', leader: 'Magg. Gualberto Villarroel (Golpe 20 Dic 1943 · In guerra contro l’Asse da Apr)', capital: 'La Paz' },
+  { ids: ['COL'], minStep: 83, maxStep: 83, f: 'Alleati', leader: 'Presidente Alfonso López Pumarejo (Belligeranza contro la Germania dal 27 Nov 1943)', capital: 'Bogotá' },
+  { ids: ['ARG'], minStep: 83, maxStep: 83, f: 'Neutrale', leader: 'Gen. Pedro Pablo Ramírez (Golpe GOU 4 Giu 1943 — Ancora Neutrale al 31 Dic)', capital: 'Buenos Aires' },
+  { ids: ['CHL'], minStep: 83, maxStep: 83, f: 'Neutrale', leader: 'Presidente Juan Antonio Ríos (Relazioni rotte con l’Asse 20 Gen 1943 · Non belligerante)', capital: 'Santiago' },
+  { ids: ['SOV'], minStep: 83, maxStep: 83, leader: 'I.V. Stalin (Teheran · Scioglimento Comintern 15 Mag 1943 · Liberazione Kiev & Žitomir)', capital: 'Mosca' },
+];
+
 const DEC_1942_GOVERNANCE_RULES: readonly GovernanceRule[] = [
   { ids: ['FRA'], minStep: 82, maxStep: 82, f: 'Alleati', l: 'Alto Commissariato Francese in Africa (Algeri) & France Libre', leader: 'Alto Commissario Gen. Henri Giraud (Algeri · dal 26 Dic dopo assassinio Darlan 24 Dic) · Gen. Charles de Gaulle (France Libre)', capital: 'Algeri / Londra' },
   { ids: ['F_AOF'], minStep: 82, maxStep: 82, f: 'Alleati', l: 'Africa Occidentale Francese — Allineata agli Alleati (Dakar)', leader: 'Pierre Boisson (Alto Commissario AOF — Allineato ad Algeri / Giraud, Nov–Dic 1942)', capital: 'Dakar' },
@@ -14323,6 +14341,34 @@ export function applyChronologicalStateOverrides(meta: OwnerConfig, step: number
         rule.l !== undefined
           ? typeof rule.l === 'function'
             ? () => (rule.l as (s: number, prev: OwnerConfig) => string)(82, next)
+            : () => rule.l as string
+          : next.l;
+      next = {
+        ...next,
+        ...(rule.c !== undefined ? { c: rule.c } : {}),
+        ...(rule.f !== undefined ? { f: rule.f } : {}),
+        ...(rule.shortName !== undefined ? { shortName: rule.shortName } : {}),
+        ...(resolvedLeader !== undefined ? { leader: resolvedLeader } : {}),
+        ...(rule.capital !== undefined ? { capital: rule.capital } : {}),
+        ...(rule.tier !== undefined ? { tier: rule.tier } : {}),
+        ...(rule.overlordCode !== undefined ? { overlordCode: rule.overlordCode } : {}),
+        ...(rule.isSubject !== undefined ? { isSubject: rule.isSubject } : {}),
+        l: resolvedLabel,
+      };
+    }
+    return next;
+  }
+
+  // Scenario intercalato DIC 1943 (Step 83): parte da SET 1943 (13) + override Ott-Dic 1943 (zero leak 1944+)
+  if (step === 83) {
+    let next = applyChronologicalStateOverrides(meta, 13);
+    for (const rule of DEC_1943_GOVERNANCE_RULES as readonly InternalRule[]) {
+      if (!rule.ids.includes(id)) continue;
+      const resolvedLeader = typeof rule.leader === 'function' ? rule.leader(83) : rule.leader;
+      const resolvedLabel =
+        rule.l !== undefined
+          ? typeof rule.l === 'function'
+            ? () => (rule.l as (s: number, prev: OwnerConfig) => string)(83, next)
             : () => rule.l as string
           : next.l;
       next = {
