@@ -4287,14 +4287,43 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     id: 'COM_ANJ',
     c: '#ea580c',
     f: 'Neutrale',
-    l: () => 'Anjouan & Mohéli — Secessione Unilaterale dalle Comore (3 / 11 Ago 1997 · Non Riconosciuta)',
-    shortName: 'Anjouan & Mohéli (Comore)',
-    leader: 'Foundi Abdallah Ibrahim (Anjouan · Secessione 3 Ago / Mohéli 11 Ago 1997)',
+    l: (s) =>
+      s !== undefined && s >= 75
+        ? 'Anjouan (Ndzuwani) — Secessione de facto dalle Comore (Bandiera 25 Feb 1998 · Mohéli in Rientro)'
+        : 'Anjouan & Mohéli — Secessione Unilaterale dalle Comore (3 / 11 Ago 1997 · Non Riconosciuta)',
+    shortName: 'Anjouan (Comore)',
+    leader: 'Foundi Abdallah Ibrahim (Anjouan · Secessione 3 Ago 1997 · Scontri Fazioni Dic 1998)',
     capital: 'Mutsamudu (Anjouan)',
     tier: 'autonomous',
     overlordCode: null,
     aliases: ['COM_ANJ', 'ANJOUAN', 'NDZUWANI'],
     isSubject: false,
+  },
+  RCD: {
+    id: 'RCD',
+    c: '#d97706',
+    f: 'Neutrale',
+    l: () => 'Ribelli RCD / MLC & Forze Ruandesi-Ugandesi (Seconda Guerra del Congo · Ago–Dic 1998)',
+    shortName: 'RCD / Ribelli Est RDC',
+    leader: 'Ernest Wamba dia Wamba (RCD · Goma) / RPA (Ruanda) & UPDF (Uganda)',
+    capital: 'Goma / Kisangani',
+    tier: 'autonomous',
+    overlordCode: null,
+    aliases: ['RCD', 'RCD_1998', 'RCD_GOMA'],
+    isSubject: false,
+  },
+  PUNTLAND: {
+    id: 'PUNTLAND',
+    c: '#0284c7',
+    f: 'Neutrale',
+    l: () => 'Stato del Puntland di Somalia (Regione Autonoma Federale · 1° Ago 1998 · Non Secessionista)',
+    shortName: 'Puntland (Somalia Auton.)',
+    leader: 'Pres. Abdullahi Yusuf Ahmed (1° Agosto 1998)',
+    capital: 'Garowe',
+    tier: 'autonomous',
+    overlordCode: 'SOM',
+    aliases: ['PUNTLAND', 'SO_PUNTLAND'],
+    isSubject: true,
   },
 
   // ==========================================
@@ -4959,6 +4988,11 @@ export const OWNER_ALIASES: Record<string, string> = {
   HK_SAR: 'HKSAR',
   COM_ANJ: 'COM_ANJ',
   ANJOUAN: 'COM_ANJ',
+  RCD: 'RCD',
+  RCD_1998: 'RCD',
+  RCD_GOMA: 'RCD',
+  PUNTLAND: 'PUNTLAND',
+  SO_PUNTLAND: 'PUNTLAND',
 };
 
 /**

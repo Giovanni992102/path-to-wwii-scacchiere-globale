@@ -4394,7 +4394,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Marjayoun & Jezzine (Fascia di Sicurezza SLA/IDF · 1985)', coords: [35.59, 33.36], desc: 'Quartier generale dell’SLA di Antoine Lahad lungo il nuovo perimetro ridotto dopo il ritiro da Sidone e Tiro.' },
     ],
-    activeSteps: [62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74],
+    activeSteps: [62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75],
   },
   {
     id: 'mali_burkina_agacher_christmas_war_1985',
@@ -4556,7 +4556,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Centrale di Černobyl’ & Prypjat’ (Reattore 4 · 26 Apr 1986)', coords: [30.099, 51.389], desc: 'Epicentro del disastro nucleare e del sarcofago completato a novembre 1986.' },
     ],
-    activeSteps: [63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74],
+    activeSteps: [63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75],
   },
   {
     id: 'chad_epervier_tibesti_front_1986',
@@ -5109,7 +5109,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Erbil (Settore 36°N)", coords: [44.01, 36.19], desc: "Cuore della zona protetta curda sotto ombrello aereo Provide Comfort." },
     ],
-    activeSteps: [68, 69, 70, 71, 72, 73, 74],
+    activeSteps: [68, 69, 70, 71, 72, 73, 74, 75],
   },
   {
     id: "croatia_rsk_frontline_1991",
@@ -5183,7 +5183,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Dubăsari", coords: [29.16, 47.27], desc: "Teatro dei primi scontri armati del 13 dicembre 1991." },
     ],
-    activeSteps: [68, 69, 70, 71, 72, 73, 74],
+    activeSteps: [68, 69, 70, 71, 72, 73, 74, 75],
   },
   {
     id: "nagorno_karabakh_frontline_1991",
@@ -5404,7 +5404,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: "Aghdam (23 Lug 1993)", coords: [46.93, 39.99], desc: "Città conquistata dalle forze armene nell'estate 1993." },
       { name: "Kelbajar (3 Apr 1993)", coords: [46.04, 40.11], desc: "Primo dei sei distretti esterni occupati nel 1993." },
     ],
-    activeSteps: [70, 71, 72, 73, 74],
+    activeSteps: [70, 71, 72, 73, 74, 75],
   },
   {
     id: "abkhazia_inguri_front_1993",
@@ -5420,7 +5420,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Sukhumi (ABK · 27 Set)", coords: [41.02, 43.00], desc: "Capitale abcasia espugnata dai separatisti nel settembre 1993." },
     ],
-    activeSteps: [70, 71, 72, 73, 74],
+    activeSteps: [70, 71, 72, 73, 74, 75],
   },
   {
     id: "angola_unita_huambo_front_1993",
@@ -5582,7 +5582,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: "Ramallah (27 Dic 1995)", coords: [35.20, 31.90], desc: "Sesta e ultima città Area A trasferita nel 1995." },
       { name: "Hebron (Ancora ISR)", coords: [35.10, 31.53], desc: "Resta sotto controllo militare israeliano (Protocollo gen 1997)." },
     ],
-    activeSteps: [72, 73, 74],
+    activeSteps: [72, 73, 74, 75],
   },
   {
     id: "sri_lanka_vanni_post_riviresa_1995",
@@ -5670,7 +5670,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Limite 33°N (Porte Sud di Baghdad)", coords: [44.40, 33.00], desc: "Nuovo confine settentrionale della NFZ meridionale dal 3–4 set 1996." },
     ],
-    activeSteps: [73, 74],
+    activeSteps: [73, 74, 75],
   },
   {
     id: "iraq_kurdistan_kdp_puk_line_1996",
@@ -5687,7 +5687,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: "Erbil (KDP · 31 Ago 1996)", coords: [44.01, 36.19], desc: "Controllata dal KDP di Masoud Barzani dopo il ritiro delle truppe irachene." },
       { name: "Sulaymaniyah (PUK · Set–Ott 1996)", coords: [45.44, 35.56], desc: "Riconquistata dal PUK di Jalal Talabani." },
     ],
-    activeSteps: [73, 74],
+    activeSteps: [73, 74, 75],
   },
   {
     id: "croatia_untaes_zone_1996",
@@ -5725,7 +5725,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: "Sarajevo (Riunificata Feb–Mar 1996 · FBiH)", coords: [18.41, 43.86], desc: "Grbavica, Ilidža, Vogošća, Ilijaš e Hadžići passano alla FBiH." },
       { name: "Brčko (Arbitrato Sospeso)", coords: [18.81, 44.87], desc: "Temporaneamente gestita da RS in attesa del lodo arbitrale." },
     ],
-    activeSteps: [73, 74],
+    activeSteps: [73, 74, 75],
   },
   {
     id: "cambodia_anlong_veng_kr_front_1996",
@@ -5894,6 +5894,161 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: "Pointe-Noire (Intervento AGO)", coords: [11.86, -4.77], desc: "Porto petrolifero occupato da truppe angolane." },
     ],
     activeSteps: [74],
+  },
+  {
+    id: "kosovo_war_uck_kvm_front_1998",
+    name: "Guerra del Kosovo — Sacche UÇK & Missione OSCE KVM (Mar–Dic 1998)",
+    nation: "RFJ / Serbia (`FRY` · VJ/MUP) vs. Esercito di Liberazione del Kosovo (`UÇK` / `KLA`)",
+    builder: "Offensiva Estiva Serba & Accordo Holbrooke–Milošević (13 Ott 1998)",
+    description: "Dopo l'attacco a Prekaz (5–7 mar 1998), la guerriglia degenera in guerra aperta. Al 31 dic la RFJ controlla Priština e le principali direttrici stradali mentre l'UÇK mantiene sacche rurali (Drenica, Podujevo, Dukagjini, Nerodime); scontri a Podujevo a fine dicembre. Osservatori disarmati OSCE KVM e sorveglianza aerea NATO Eagle Eye (pre-Račak gen 1999 & pre-Allied Force mar 1999).",
+    type: "field",
+    color: "#ef4444",
+    coordinates: [
+      [20.28, 42.52], [20.66, 42.45], [20.85, 42.68], [21.19, 42.91], [21.02, 42.42], [20.72, 42.38],
+    ],
+    keyForts: [
+      { name: "Prekaz / Drenica (5–7 Mar 1998)", coords: [20.90, 42.75], desc: "Epicentro dell'esplosione della Guerra del Kosovo." },
+      { name: "Podujevo (Scontri Dic 1998)", coords: [21.19, 42.91], desc: "Gravi scontri a fine dicembre lungo la direttrice verso la Serbia." },
+      { name: "Priština (Controllo RFJ · HQ OSCE KVM)", coords: [21.16, 42.66], desc: "Sede della missione disarmata di verifica OSCE KVM." },
+    ],
+    activeSteps: [75],
+  },
+  {
+    id: "drc_second_congo_war_front_1998",
+    name: "Seconda Guerra del Congo — Fronte RCD / RPA / UPDF vs. RDC & SADC (Ago–Dic 1998)",
+    nation: "Ribelli `RCD` (+ Ruanda `RPA` / Uganda `UPDF`) vs. Governo `COD` (+ `AGO`, `ZWE`, `NAM`, `TCD`)",
+    builder: "Insurrezione del 2 Agosto 1998 & Intervento SADC",
+    description: "Linea del fronte che spacca la Repubblica Democratica del Congo dopo la caduta di Goma, Bukavu, Kisangani (23 ago), Bunia, Kindu (ott) e del Katanga nord-orientale (Kalemie, Kabalo). Il ponte aereo su Kitona viene fermato alle porte di Kinshasa ad agosto; prime teste di ponte MLC nel nord Équateur (Gbadolite cade solo nel lug 1999).",
+    type: "field",
+    color: "#d97706",
+    coordinates: [
+      [21.50, 2.80], [23.80, 1.50], [24.60, 0.20], [25.10, -2.50], [25.60, -5.50], [26.80, -7.80], [29.20, -8.20], [30.60, -8.30],
+    ],
+    keyForts: [
+      { name: "Goma (Quartier Generale RCD · 2 Ago 1998)", coords: [29.22, -1.68], desc: "Centro politico-militare della ribellione RCD sostenuta da Kigali." },
+      { name: "Kisangani (Caduta 23 Ago 1998)", coords: [25.20, 0.52], desc: "Snodo strategico sul fiume Congo preso da RCD/RPA/UPDF." },
+      { name: "Kalemie (Katanga NE · RCD)", coords: [29.19, -5.94], desc: "Porto sul Lago Tanganica in mano ribelle." },
+      { name: "Kindu (Caduta Ott 1998)", coords: [25.92, -2.95], desc: "Capoluogo del Maniema conquistato ad ottobre." },
+    ],
+    activeSteps: [75],
+  },
+  {
+    id: "eritrea_ethiopia_badme_zalambessa_front_1998",
+    name: "Guerra di Confine Eritrea–Etiopia — Fronti di Badme, Zalambessa & Bure (Mag–Dic 1998)",
+    nation: "Stato di Eritrea (`ERI`) vs. Repubblica Federale Democratica d'Etiopia (`ETH`)",
+    builder: "Scontri di Badme (6–12 Mag 1998) & Stallo di Trincea",
+    description: "Dopo gli scontri per Badme (6–12 mag) e i raid aerei su Macallè e Asmara (5 giu), il fronte si congela in trincea lungo Badme, Zalambessa e Bure con l'Eritrea che detiene Badme e Zalambessa al 31 dic 1998 (pre-Operation Sunset feb 1999).",
+    type: "field",
+    color: "#dc2626",
+    coordinates: [
+      [37.82, 14.72], [38.60, 14.55], [39.38, 14.52], [40.90, 13.60], [42.18, 12.60],
+    ],
+    keyForts: [
+      { name: "Badme (Eritrea · Mag–Dic 1998)", coords: [37.82, 14.72], desc: "Cittadina contesa tenuta dall'Eritrea fino al feb 1999." },
+      { name: "Zalambessa (Fronte Centrale)", coords: [39.38, 14.52], desc: "Settore di trincea sull'altopiano tigrino." },
+      { name: "Bure (Direttrice Assab)", coords: [42.18, 12.60], desc: "Fronte orientale a difesa del porto di Assab." },
+    ],
+    activeSteps: [75],
+  },
+  {
+    id: "afghanistan_taliban_ne_front_1998",
+    name: "Fronte Nord-Orientale Afghanistan — Talebani (~85%) vs. Alleanza del Nord (Ago–Dic 1998)",
+    nation: "Emirato Islamico dell'Afghanistan (`AFG_TALIBAN`) vs. Fronte Unito / Alleanza del Nord (`AFG`)",
+    builder: "Caduta di Mazar-i-Sharif (8 Ago) e Bamyan (13 Set 1998)",
+    description: "Dopo le conquiste talebane del nord e dell'Hazarajat, il Fronte Unito (seggio ONU) è ridotto alla roccaforte nord-orientale tra Panjshir, Taloqan (riconquistata da Massoud in ottobre) e Badakhshan.",
+    type: "field",
+    color: "#15803d",
+    coordinates: [
+      [68.78, 36.73], [69.25, 36.74], [69.40, 35.85], [69.20, 35.15], [69.70, 34.95], [70.60, 35.30],
+    ],
+    keyForts: [
+      { name: "Taloqan (Ripresa da Massoud Ott 1998)", coords: [69.53, 36.74], desc: "Roccaforte strategica del Takhar contesa ad agosto–ottobre." },
+      { name: "Panjshir (HQ Alleanza del Nord)", coords: [69.79, 35.44], desc: "Valle fortificata di Ahmad Shah Massoud." },
+    ],
+    activeSteps: [75],
+  },
+  {
+    id: "sierra_leone_ruf_advance_1998",
+    name: "Sierra Leone — Controffensiva RUF/AFRC su Kono, Makeni & Porte di Freetown (Dic 1998)",
+    nation: "Governo Sierra Leone (`SLE` · Kabbah) & `ECOMOG` vs. `RUF` / `AFRC`",
+    builder: "Controffensiva RUF Dicembre 1998 (Pre-Assalto 6 Gen 1999)",
+    description: "Cacciata la giunta da Freetown (feb 1998), a dicembre i ribelli RUF/AFRC riconquistano Koidu (Kono) e Makeni avanzando fino alla periferia orientale di Freetown (assalto al centro il 6 gen 1999).",
+    type: "field",
+    color: "#f59e0b",
+    coordinates: [
+      [-10.97, 8.64], [-11.50, 8.75], [-12.04, 8.88], [-12.60, 8.60], [-13.10, 8.45],
+    ],
+    keyForts: [
+      { name: "Koidu / Kono (Distretto Diamanti)", coords: [-10.97, 8.64], desc: "Area mineraria ripresa dal RUF a dicembre 1998." },
+      { name: "Makeni (Caduta Dic 1998)", coords: [-12.04, 8.88], desc: "Snodo centrale sulla via verso la capitale." },
+    ],
+    activeSteps: [75],
+  },
+  {
+    id: "angola_lusaka_collapse_front_1998",
+    name: "Angola — Collasso Protocollo di Lusaka & Altopiano Centrale (Dic 1998)",
+    nation: "Governo Angola (`AGO` · MPLA) vs. `UNITA` (Jonas Savimbi)",
+    builder: "Ripresa Guerra Civile Aperta (Dicembre 1998)",
+    description: "Con il crollo definitivo del Protocollo di Lusaka, riprendono pesanti combattimenti nell'altopiano centrale attorno a Kuito e Huambo mentre l'UNITA mantiene Bailundo e Andulo.",
+    type: "field",
+    color: "#ea580c",
+    coordinates: [
+      [15.65, -12.20], [16.25, -12.05], [16.95, -11.95], [17.10, -12.40], [16.85, -12.65],
+    ],
+    keyForts: [
+      { name: "Bailundo (Roccaforte UNITA)", coords: [15.86, -12.20], desc: "Quartier generale politico-militare di Savimbi." },
+      { name: "Kuito (Combattimenti Dic 1998)", coords: [16.94, -12.38], desc: "Capoluogo del Bié nuovamente sotto fuoco." },
+    ],
+    activeSteps: [75],
+  },
+  {
+    id: "guinea_bissau_civil_war_front_1998",
+    name: "Guinea-Bissau — Perimetro di Bissau (Rivolta Gen. Mané vs. Vieira · Giu–Dic 1998)",
+    nation: "Pres. Vieira (`GNB` + Senegal/Guinea) vs. Giunta Militare Gen. Ansumane Mané",
+    builder: "Scoppio Guerra Civile (7 Giu 1998) & Tregua di Abuja (1° Nov)",
+    description: "La rivolta militare del gen. Mané divide Bissau e il Paese; nonostante la tregua firmata ad Abuja il 1° novembre, il territorio resta frammentato sul terreno.",
+    type: "field",
+    color: "#eab308",
+    coordinates: [
+      [-15.72, 11.92], [-15.58, 11.93], [-15.46, 11.84], [-15.55, 11.77],
+    ],
+    keyForts: [
+      { name: "Bissau (Fronte Urbano)", coords: [-15.59, 11.86], desc: "Capitale divisa tra forze lealiste/senegalesi e ribelli." },
+    ],
+    activeSteps: [75],
+  },
+  {
+    id: "colombia_zona_distension_1998",
+    name: "Colombia — Zona de Distensión (San Vicente del Caguán · 7 Nov 1998)",
+    nation: "Repubblica di Colombia (`COL` · Pres. Pastrana) / Area Smilitarizzata Colloqui `FARC`",
+    builder: "Decreto Governativo 7 Novembre 1998 (~42.000 km²)",
+    description: "Area smilitarizzata istituita tra Caquetá e Meta attorno a San Vicente del Caguán per avviare i colloqui di pace con le FARC-EP.",
+    type: "heavy",
+    color: "#0ea5e9",
+    coordinates: [
+      [-74.95, 2.75], [-73.70, 2.70], [-73.45, 1.85], [-74.30, 1.55], [-75.15, 2.05], [-74.95, 2.75],
+    ],
+    keyForts: [
+      { name: "San Vicente del Caguán", coords: [-74.77, 2.11], desc: "Sede dei colloqui di pace e fulcro della Zona de Distensión." },
+    ],
+    activeSteps: [75],
+  },
+  {
+    id: "sri_lanka_vanni_kilinochchi_1998",
+    name: "Sri Lanka — Fronte del Vanni Post-Jaya Sikurui (Kilinochchi / Mankulam · Dic 1998)",
+    nation: "Governo Sri Lanka (`CEY` · SLA) vs. `LTTE`",
+    builder: "Riconquista LTTE di Kilinochchi (Set) & Fine Jaya Sikurui (Dic 1998)",
+    description: "A fine settembre 1998 l'LTTE riprende Kilinochchi mentre l'esercito occupa Mankulam; a dicembre Colombo chiude Operation Jaya Sikurui mantenendo Jaffna.",
+    type: "field",
+    color: "#a855f7",
+    coordinates: [
+      [80.15, 9.35], [80.40, 9.38], [80.70, 9.25], [80.60, 9.10], [80.40, 9.12],
+    ],
+    keyForts: [
+      { name: "Kilinochchi (LTTE · Fine Set 1998)", coords: [80.40, 9.38], desc: "Riconquistata dalle Tigri Tamil nell'operazione Unceasing Waves II." },
+      { name: "Mankulam (SLA)", coords: [80.45, 9.13], desc: "Nodo stradale sulla A9 conquistato dall'esercito governativo." },
+    ],
+    activeSteps: [75],
   },
 ];
 

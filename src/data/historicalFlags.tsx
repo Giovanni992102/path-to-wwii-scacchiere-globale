@@ -318,6 +318,10 @@ import {
   HKG_1997_DATA_URL,
   AFG_TALIBAN_1997_DATA_URL,
 } from './flags/flags1997';
+import {
+  BIH_1998_DATA_URL,
+  COM_ANJ_1998_DATA_URL,
+} from './flags/flags1998';
 
 const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: number }> = {
   MOZ_1975: { dataUrl: MOZ_1975_DATA_URL, width: 1023, height: 614 },
@@ -464,6 +468,8 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   COD_1997: { dataUrl: COD_1997_DATA_URL, width: 900, height: 600 },
   HKG_1997: { dataUrl: HKG_1997_DATA_URL, width: 900, height: 600 },
   AFG_TALIBAN_1997: { dataUrl: AFG_TALIBAN_1997_DATA_URL, width: 1000, height: 500 },
+  BIH_1998: { dataUrl: BIH_1998_DATA_URL, width: 800, height: 400 },
+  COM_ANJ_1998: { dataUrl: COM_ANJ_1998_DATA_URL, width: 450, height: 300 },
 };
 
 import { FLAGS_1936 } from './flags/flags1936';
@@ -4494,8 +4500,11 @@ HISTORICAL_FLAGS['FRY_1992'] = () =>
 HISTORICAL_FLAGS['FRY'] = HISTORICAL_FLAGS['FRY_1992'];
 
 HISTORICAL_FLAGS['BIH_1992'] = () =>
-  officialSvgFlag('BIH_1992', 'Repubblica di Bosnia ed Erzegovina — Bandiera Bianca con Scudo dei 6 Gigli d’Oro (4 Maggio 1992 – 1998)');
-HISTORICAL_FLAGS['BIH'] = HISTORICAL_FLAGS['BIH_1992'];
+  officialSvgFlag('BIH_1992', 'Repubblica di Bosnia ed Erzegovina — Bandiera Bianca con Scudo dei 6 Gigli d’Oro (4 Maggio 1992 – 3 Febbraio 1998)');
+HISTORICAL_FLAGS['BIH_1998'] = () =>
+  officialSvgFlag('BIH_1998', 'Bosnia ed Erzegovina — Bandiera Westendorp Blu/Triangolo Giallo/Stelle Bianche 1:2 (4 Febbraio 1998+)');
+HISTORICAL_FLAGS['BIH'] = (step?: number) =>
+  step !== undefined && step >= 75 ? HISTORICAL_FLAGS['BIH_1998']() : HISTORICAL_FLAGS['BIH_1992']();
 
 HISTORICAL_FLAGS['SRPSKA_1992'] = () =>
   officialSvgFlag('SRPSKA_1992', 'Republika Srpska — Tricolore Serbo Rosso-Blu-Bianco 1:2 (12 Maggio 1992+)');
@@ -4580,7 +4589,14 @@ HISTORICAL_FLAGS['HKG_1997'] = () =>
 HISTORICAL_FLAGS['HKSAR'] = HISTORICAL_FLAGS['HKG_1997'];
 HISTORICAL_FLAGS['HKG'] = (step?: number) =>
   step !== undefined && step >= 74 ? HISTORICAL_FLAGS['HKG_1997']() : HISTORICAL_FLAGS['UK'](step);
-HISTORICAL_FLAGS['COM_ANJ'] = () => HISTORICAL_FLAGS['COM_1996']();
+HISTORICAL_FLAGS['COM_ANJ_1998'] = () =>
+  officialSvgFlag('COM_ANJ_1998', 'Anjouan (Ndzuwani) — Bandiera Rossa con Mano Bianca e Mezzaluna (25 Febbraio 1998 – 2012)');
+HISTORICAL_FLAGS['COM_ANJ'] = (step?: number) =>
+  step !== undefined && step >= 75 ? HISTORICAL_FLAGS['COM_ANJ_1998']() : HISTORICAL_FLAGS['COM_1996']();
+HISTORICAL_FLAGS['PUNTLAND'] = () => HISTORICAL_FLAGS['SOM_1960']();
+HISTORICAL_FLAGS['RCD_1998'] = () =>
+  officialSvgFlag('COD_1997', 'RCD (Seconda Guerra del Congo · Ribellione RDC Orientale & Nord-Orientale · Ago–Dic 1998)');
+HISTORICAL_FLAGS['RCD'] = HISTORICAL_FLAGS['RCD_1998'];
 
 HISTORICAL_FLAGS['PMR_1991'] = () => HISTORICAL_FLAGS['MDA_SSR_1952']();
 HISTORICAL_FLAGS['PMR'] = HISTORICAL_FLAGS['PMR_1991'];
@@ -6408,6 +6424,14 @@ export function getSecondaryCoFlag(
     return {
       code: 'RWA',
       title: 'Intervento Militare Diretto di Ruanda (RPA) e Uganda (UPDF) a Sostegno dell’AFDL (Prima Guerra del Congo · Ott–Dic 1996)',
+      openTarget: 'RWA',
+    };
+  }
+
+  if (step >= 75 && code === 'RCD') {
+    return {
+      code: 'RWA',
+      title: 'Intervento Militare Diretto di Ruanda (RPA) e Uganda (UPDF) a Sostegno di RCD/MLC (Seconda Guerra del Congo · Ago–Dic 1998)',
       openTarget: 'RWA',
     };
   }

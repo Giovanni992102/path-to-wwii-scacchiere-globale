@@ -6,6 +6,7 @@ import { SPLIT_1994_PARENTS, refineSplit1994Timeline } from './splits1994Timelin
 import { SPLIT_1995_PARENTS, refineSplit1995Timeline } from './splits1995Timeline';
 import { SPLIT_1996_PARENTS, refineSplit1996Timeline } from './splits1996Timeline';
 import { SPLIT_1997_PARENTS, refineSplit1997Timeline } from './splits1997Timeline';
+import { SPLIT_1998_PARENTS, refineSplit1998Timeline } from './splits1998Timeline';
 import { resolveBritishCameroonsProvince } from './britishCameroonsProvinces';
 import { resolveNigeriaProvince } from './nigeriaProvinces';
 import { resolveCongoProvince } from './congoProvinces';
@@ -9472,7 +9473,7 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
           );
         }
         if (vicKey === 'VIC_MAD' && s >= 11) {
-          const isComoros = nid === 'KM' || nid === 'COM' || nid === 'KM_COMOROS' || nid === 'KM_ANJOUAN_MOHELI' || nrm_hb.includes('comor');
+          const isComoros = nid === 'KM' || nid === 'COM' || nid === 'KM_COMOROS' || nid === 'KM_ANJOUAN_MOHELI' || nid === 'KM_MOHELI' || nrm_hb.includes('comor');
           if (s >= 55 && isComoros) {
             return makeResult(
               'COM',
@@ -16555,11 +16556,13 @@ export function applyStep74Overrides(ft: any, s: number, res: ResolvedTerritory)
   }
 
   // 3. Comore — Secessione unilaterale di Anjouan (3 Ago) e Mohéli (11 Ago) vs Grande Comore (Moroni)
-  if (cleanId === 'KM_ANJOUAN_MOHELI') {
+  if (cleanId === 'KM_ANJOUAN_MOHELI' || cleanId === 'KM_MOHELI') {
     return makeResult(
       'COM_ANJ',
-      'Anjouan & Mohéli — Secessione Unilaterale dalle Comore (3 / 11 Ago 1997)',
-      '3 e 11 Agosto 1997: Anjouan (Ndzuwani) dichiara unilateralmente l’indipendenza chiedendo invano la riannessione alla Francia, seguita da Mohéli (Mwali). Fallito lo sbarco governativo di settembre; bandiera ancora COM_1996 (insegna rossa con mano bianca formalizzata solo nel feb 1998).',
+      cleanId === 'KM_MOHELI'
+        ? 'Mohéli (Mwali) — Secessione Unilaterale dalle Comore (11 Ago 1997)'
+        : 'Anjouan (Ndzuwani) — Secessione Unilaterale dalle Comore (3 Ago 1997)',
+      '3 e 11 Agosto 1997: Anjouan (Ndzuwani) dichiara unilateralmente l’indipendenza chiedendo invano la riannessione alla Francia, seguita da Mohéli (Mwali). Fallito lo sbarco governativo di settembre; bandiera ancora COM_1996 (insegna rossa con mano bianca di Anjouan formalizzata solo il 25 feb 1998).',
       'Neutrale',
       'Anjouan & Mohéli — Secessione Non Riconosciuta (Foundi Abdallah Ibrahim · Ago–Dic 1997)'
     );
@@ -16918,9 +16921,515 @@ export function applyStep74Overrides(ft: any, s: number, res: ResolvedTerritory)
   return res;
 }
 
+export function applyStep75Overrides(ft: any, s: number, res: ResolvedTerritory): ResolvedTerritory {
+  if (s < 75) return res;
+  const p = ft?.properties || {};
+  const cleanId = String(ft?.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
+  const rawName = String(p.NAME_LATN || p.NUTS_NAME || p.NAME_ENGL || p.name || '').trim();
+
+  // 1. Croazia — Fine UNTAES (15 Gen 1998): piena reintegrazione Slavonia Orientale, Baranja e Sirmia Occ. (100% HRV_REP)
+  if (cleanId === 'HR025_RSK' || cleanId === 'HR026_RSK') {
+    return makeResult(
+      'HRV_REP',
+      cleanId === 'HR025_RSK'
+        ? 'Baranja (Beli Manastir) — Repubblica di Croazia (Fine UNTAES 15 Gen 1998)'
+        : 'Vukovar & Sirmia Occ. (Ilok) — Repubblica di Croazia (Fine UNTAES 15 Gen 1998)',
+      '15 Gennaio 1998: si conclude pacificamente il mandato transitorio ONU UNTAES (Accordo di Erdut). La Slavonia Orientale, la Baranja e la Sirmia Occidentale tornano al 100% sotto la piena sovranità e bandiera della Repubblica di Croazia (rimane solo la smilitarizzazione ONU UNMOP sulla penisola di Prevlaka).',
+      'Neutrale',
+      'Repubblica di Croazia — Pres. Franjo Tuđman (100% Sovranità Reintegrata · 15 Gen 1998)'
+    );
+  }
+
+  // 2. RFJ / Kosovo — Scoppio della Guerra del Kosovo (Mar–Dic 1998 · Pre-Račak & Pre-Allied Force 1999)
+  if (cleanId === 'YUG_HIST_KOSOVO') {
+    return makeResult(
+      'FRY',
+      'Kosovo & Metohija — Guerra del Kosovo (UÇK vs VJ/MUP · Missione OSCE KVM 13 Ott 1998)',
+      'Febbraio–Dicembre 1998: dopo l’attacco a Prekaz nella Drenica (5–7 mar), lo scontro tra UÇK/KLA e forze serbo-jugoslave (VJ/MUP) degenera in guerra aperta. Offensiva estiva serba (Junik, Malisheva, Orahovac) e Accordo Holbrooke–Milošević (13 ott) con osservatori disarmati OSCE KVM e sorveglianza aerea NATO Operation Eagle Eye. Al 31 dic la RFJ controlla Priština e le direttrici stradali; sacche UÇK in Drenica, Podujevo, Dukagjini e Nerodime (scontri a Podujevo a fine dicembre). Anti-1999: NO massacro di Račak (15 gen 1999), NO raid NATO (24 mar 1999), NO UNMIK.',
+      'Neutrale',
+      'RFJ / Serbia (Priština & Città) vs Sacche Rurali UÇK (OSCE KVM · Dic 1998)'
+    );
+  }
+
+  // 3. Bosnia ed Erzegovina — Nuova Bandiera Westendorp BIH_1998 (4 Feb 1998) & Brčko rinviato
+  if (cleanId === 'BA_HIST_BRCKO') {
+    return makeResult(
+      'SRPSKA',
+      'Brčko — Arbitrato Internazionale Rinviato (Supervisione · Pre-Distretto Mar 1999)',
+      '31 Dicembre 1998: l’arbitrato finale sul corridoio di Brčko resta ulteriormente rinviato sotto supervisione internazionale; la città rimane ancora amministrata dalla Republika Srpska (il Distretto autonomo sarà deciso nel marzo 1999 e attivato nel marzo 2000).',
+      'Neutrale',
+      'Bosnia ed Erzegovina (BIH_1998) — Republika Srpska / Supervisione Internazionale Brčko'
+    );
+  }
+  if (
+    cleanId === 'BA_HIST_SRPSKA' ||
+    cleanId === 'BA_HIST_CERSKA' ||
+    cleanId === 'BA_HIST_SREBRENICA_ZEPA'
+  ) {
+    return makeResult(
+      'SRPSKA',
+      cleanId === 'BA_HIST_SRPSKA'
+        ? 'Republika Srpska (Banja Luka) — PM Dodik & Pres. Poplašen (BiH · BIH_1998)'
+        : `${rawName || cleanId} — Republika Srpska (Bosnia ed Erzegovina · BIH_1998)`,
+      '4 Febbraio / Dicembre 1998: l’Alto Rappresentante Carlos Westendorp impone la nuova bandiera statale della Bosnia ed Erzegovina (BIH_1998). Nella Republika Srpska la sede effettiva del governo si consolida a Banja Luka (PM Milorad Dodik da gen; Pres. RS Nikola Poplašen eletto a set).',
+      'Neutrale',
+      'Bosnia ed Erzegovina (BIH_1998) — Republika Srpska (Banja Luka · SFOR)'
+    );
+  }
+  if (
+    cleanId === 'YUG_HIST_BOSNIA' ||
+    cleanId === 'BA_HIST_HERCEG_BOSNA' ||
+    cleanId === 'BA_HIST_DAYTON_WEST' ||
+    cleanId === 'BA_HIST_APZB' ||
+    cleanId === 'BA_HIST_VARES' ||
+    cleanId === 'BA_HIST_KUPRES'
+  ) {
+    return makeResult(
+      'BIH',
+      `${rawName || 'Bosnia ed Erzegovina'} — FBiH / Nuova Bandiera BIH_1998 (4 Feb 1998)`,
+      '4 Febbraio 1998: entra in vigore la nuova bandiera blu con triangolo giallo e stelle bianche imposta da Carlos Westendorp (BIH_1998), sostituendo la bandiera bianca coi 6 gigli (1992–1998). Missione NATO SFOR attiva su tutto il Paese.',
+      'Neutrale',
+      'Bosnia ed Erzegovina (FBiH · Sarajevo · BIH_1998 · SFOR)'
+    );
+  }
+
+  // 4. Cecenia — Indipendente de facto sotto Maschadov, faide interne (Gudermes Lug 1998)
+  if (cleanId === 'SOV_ADM1_RUS_31_CHECHNYA' || cleanId === 'SOV_ADM1_RUS_31_CHECHNYA_SOUTH') {
+    return makeResult(
+      'ICH',
+      cleanId === 'SOV_ADM1_RUS_31_CHECHNYA'
+        ? 'Cecenia (Groznyj / Gudermes) — ICH de facto & Scontri Interni (Lug 1998)'
+        : 'Cecenia Meridionale (Vedeno / Shatoy) — ICH de facto (Pre-1999)',
+      'Luglio–Dicembre 1998: la Repubblica Cecena di Ichkeria (Aslan Maschadov) resta de facto indipendente dopo la pace del maggio 1997, ma attraversata da scontri armati interni tra governo e fazioni radicali (battaglia di Gudermes, luglio 1998). Pre-Seconda Guerra Cecena (ago–set 1999).',
+      'Neutrale',
+      'Repubblica Cecena di Ichkeria (de facto) — Pres. Aslan Maschadov (Dic 1998)'
+    );
+  }
+
+  // 5. Repubblica Democratica del Congo — Seconda Guerra del Congo (2 Ago – 31 Dic 1998)
+  if (
+    cleanId === 'CD_KIVU_EAST_AFDL' ||
+    cleanId === 'CD_KIVU' ||
+    cleanId === 'CD_ORIENTALE' ||
+    cleanId === 'CD_ORIENTALE_ITURI' ||
+    cleanId === 'CD_KATANGA_NORTH_RCD'
+  ) {
+    const rcdNames: Record<string, string> = {
+      CD_KIVU_EAST_AFDL: 'Kivu Orientale (Goma / Bukavu) — Roccaforte RCD & RPA (Ago 1998)',
+      CD_KIVU: 'Maniema & Kivu Occ. (Kindu) — RCD / RPA (Caduta Ott 1998)',
+      CD_ORIENTALE: 'Orientale (Kisangani) — RCD / RPA & UPDF (Caduta 23 Ago 1998)',
+      CD_ORIENTALE_ITURI: 'Ituri (Bunia) — Sfera UPDF Uganda / RCD (Ago–Dic 1998)',
+      CD_KATANGA_NORTH_RCD: 'Katanga Nord-Orientale (Kalemie / Kabalo) — Fronte RCD / RPA (Dic 1998)',
+    };
+    return makeResult(
+      'RCD',
+      rcdNames[cleanId] || `${rawName || cleanId} — Ribelli RCD (Seconda Guerra del Congo)`,
+      '2 Agosto – 31 Dicembre 1998 (Seconda Guerra del Congo): dopo l’espulsione di RPA/UPDF ordinata da Kabila (27 lug), esplode la ribellione dell’RCD sostenuta da Ruanda (RPA) e Uganda (UPDF). Cadono Goma, Bukavu, Kisangani (23 ago), Bunia, Kindu (ott) e il Katanga nord-orientale (Kalemie, Kabalo). Paese spaccato in due lungo un fronte ~38–42% ribelli vs ~58–62% governo Kinshasa.',
+      'Neutrale',
+      'RCD (Ernest Wamba dia Wamba) + Ruanda (RPA) & Uganda (UPDF) · Dic 1998'
+    );
+  }
+  if (
+    cleanId === 'CD_LEOPOLDVILLE' ||
+    cleanId === 'CD_KATANGA' ||
+    cleanId === 'CD_EQUATEUR' ||
+    cleanId === 'CD_KASAI_WEST' ||
+    cleanId === 'CD_SUD_KASAI'
+  ) {
+    const codNames: Record<string, string> = {
+      CD_LEOPOLDVILLE: 'Kinshasa & Bas-Congo — RDC Salvata da Angola/Zimbabwe/Namibia (Ago 1998)',
+      CD_KATANGA: 'Katanga Centro-Sud (Lubumbashi / Kamina) — RDC & Alleati SADC (Dic 1998)',
+      CD_EQUATEUR: 'Équateur (Mbandaka) — RDC (Prime Teste di Ponte MLC a Nord · Gbadolite Ancora COD)',
+      CD_KASAI_WEST: 'Kasaï Occidentale (Kananga) — Repubblica Democratica del Congo (COD)',
+      CD_SUD_KASAI: 'Kasaï Orientale (Mbuji-Mayi) — Repubblica Democratica del Congo (COD)',
+    };
+    return makeResult(
+      'COD',
+      codNames[cleanId] || `${rawName || cleanId} — Repubblica Democratica del Congo (COD)`,
+      'Agosto–Dicembre 1998 (Seconda Guerra del Congo): il ponte aereo ribelle su Kitona viene fermato alle porte di Kinshasa dall’intervento militare di Angola, Zimbabwe e Namibia (seguiti in autunno dal Ciad). Nell’estremo nord dell’Équateur emerge l’MLC di Jean-Pierre Bemba (sostenuto dall’Uganda), ma Gbadolite cadrà solo nel luglio 1999.',
+      'Neutrale',
+      'Repubblica Democratica del Congo — Pres. Laurent-Désiré Kabila (COD_1997 · Alleati AGO/ZWE/NAM)'
+    );
+  }
+
+  // 6. Somalia — Proclamazione dello Stato Autonomo del Puntland (1° Ago 1998 · Non Secessionista)
+  if (cleanId === 'SO_PUNTLAND') {
+    return makeResult(
+      'PUNTLAND',
+      'Puntland (Bari, Nugaal & Mudug Nord · Garowe) — Stato Autonomo (1° Ago 1998)',
+      '1° Agosto 1998: nel nord-est della Somalia viene proclamato lo Stato del Puntland (capitale Garowe, Pres. Abdullahi Yusuf Ahmed) come regione autonoma all’interno di una futura Somalia federale (NON secessionista, a differenza del Somaliland). Mantiene la bandiera azzurra somala a stella bianca (il tricolore del Puntland verrà adottato solo il 22 dic 2009).',
+      'Neutrale',
+      'Stato Autonomo del Puntland (Somalia Federale) — Pres. Abdullahi Yusuf Ahmed (SOM_1960)'
+    );
+  }
+  if (cleanId === 'HIST_XX_ITALIAN_SOMALILAND') {
+    return makeResult(
+      'SOM',
+      'Somalia Centro-Meridionale (Mogadiscio) — Frammentazione Post-1991',
+      '31 Dicembre 1998: dopo la nascita dello Stato autonomo del Puntland a nord-est (1° ago 1998), la Somalia centro-meridionale resta priva di un governo centrale effettivo e frammentata tra fazioni e signori della guerra.',
+      'Neutrale',
+      'Somalia Centro-Meridionale (Nessun Governo Centrale Unificato · SOM_1960)'
+    );
+  }
+
+  // 7. Comore — Rientro negoziale di Mohéli (COM) vs Secessione Anjouan (COM_ANJ_1998 · 25 Feb 1998)
+  if (cleanId === 'KM_MOHELI') {
+    return makeResult(
+      'COM',
+      'Mohéli (Mwali · Fomboni) — Rientro Negoziale nelle Comore (1998)',
+      '1998: dopo la secessione unilaterale dell’agosto 1997, l’isola di Mohéli (Mwali) avvia il rientro negoziale nell’alveo della Repubblica Federale Islamica delle Comore (Moroni · bandiera COM_1996).',
+      'Neutrale',
+      'Repubblica Federale Islamica delle Comore — Mohéli in Rientro Negoziale (COM_1996)'
+    );
+  }
+  if (cleanId === 'KM_ANJOUAN_MOHELI') {
+    return makeResult(
+      'COM_ANJ',
+      'Anjouan (Ndzuwani · Mutsamudu) — Secessione de facto & Bandiera 25 Feb 1998',
+      '25 Febbraio – Dicembre 1998: Anjouan resta in stato di secessione de facto non riconosciuta dalle Comore, segnata a dicembre da scontri tra fazioni interne. Dal 25 febbraio 1998 issa la bandiera rossa con mano destra bianca aperta e mezzaluna bianca (COM_ANJ_1998).',
+      'Neutrale',
+      'Anjouan (Ndzuwani) — Secessione de facto (COM_ANJ_1998 · Dic 1998)'
+    );
+  }
+  if (cleanId === 'KM_COMOROS') {
+    return makeResult(
+      'COM',
+      'Grande Comore (Moroni) — Rep. Federale Islamica delle Comore (COM_1996)',
+      '31 Dicembre 1998: Moroni mantiene la bandiera verde del 1996 (nuova bandiera a quattro strisce solo nel dic 2001) mentre Mohéli avvia il rientro negoziale e Anjouan resta separata de facto.',
+      'Neutrale',
+      'Repubblica Federale Islamica delle Comore — Moroni (COM_1996)'
+    );
+  }
+
+  // 8. Eritrea ed Etiopia — Guerra di Confine (Badme, Zalambessa, Bure · Mag–Dic 1998) & Isole Hanish
+  if (cleanId === 'HIST_XX_ERITREA_ITALY' || cleanId === 'HIST_XX_ERITREA_ASSAB_ENCLAVE') {
+    return makeResult(
+      'ERI',
+      cleanId === 'HIST_XX_ERITREA_ASSAB_ENCLAVE'
+        ? 'Eritrea (Assab / Bure) — Fronte di Bure & Lodo Isole Hanish (1998)'
+        : 'Eritrea (Asmara / Gash-Barka) — Guerra Eritrea–Etiopia (Badme & Zalambessa · 1998)',
+      'Maggio–Dicembre 1998: esplode la guerra di confine per Badme (6–12 mag), estesa a giugno ai fronti di Zalambessa e Bure con raid aerei su Macallè e Asmara (5 giu). Al 31 dic l’Eritrea mantiene il controllo di Badme e Zalambessa (pre-Operation Sunset feb 1999). Il 9 ott / 1° nov la PCA assegna ad Asmara solo gli isolotti occidentali delle Isole Hanish (isole maggiori allo Yemen).',
+      'Neutrale',
+      'Stato di Eritrea — Pres. Isaias Afwerki (Detiene Badme & Zalambessa · Dic 1998)'
+    );
+  }
+  if (cleanId === 'ETTI' || cleanId === 'ETTI_NORTH_IT') {
+    return makeResult(
+      'ETH',
+      cleanId === 'ETTI_NORTH_IT'
+        ? 'Tigray Settentrionale (Badme / Zalambessa) — Fronte di Trincea vs Eritrea (Dic 1998)'
+        : 'Tigray (Macallè) — Guerra di Confine vs Eritrea (Raid 5 Giu 1998)',
+      'Maggio–Dicembre 1998: scontri di trincea contro l’Eritrea per Badme (6–12 mag) e Zalambessa (giu), con raid aereo eritreo su Macallè il 5 giugno. Al 31 dic persiste lo stallo con Badme e Zalambessa ancora in mano eritrea (controffensiva etiope Operation Sunset nel feb 1999).',
+      'Neutrale',
+      'Repubblica Federale Democratica d’Etiopia — PM Meles Zenawi (Dic 1998)'
+    );
+  }
+
+  // 9. Sierra Leone, Angola, Guinea-Bissau & Lesotho
+  if (cleanId === 'HIST_XX_SIERRA_LEONE') {
+    return makeResult(
+      'SLE',
+      'Sierra Leone — Kabbah Rientrato (Mar) & Controffensiva RUF (Kono / Makeni · Dic 1998)',
+      'Febbraio–Dicembre 1998: l’ECOMOG caccia la giunta AFRC/RUF da Freetown (feb) consentendo il ritorno del pres. Ahmad Tejan Kabbah (10 mar). A dicembre però il RUF/AFRC riconquista Kono (Koidu) e Makeni spingendosi alle porte orientali di Freetown (l’assalto devastante al centro avverrà il 6 gen 1999).',
+      'Neutrale',
+      'Sierra Leone — Pres. Ahmad Tejan Kabbah / ECOMOG vs Offensiva RUF (Dic 1998)'
+    );
+  }
+  if (cleanId === 'AOHUA' || cleanId === 'AOBIE') {
+    return makeResult(
+      'AGO',
+      cleanId === 'AOHUA'
+        ? 'Huambo (Bailundo) — Ripresa Guerra Civile Angola (Dic 1998)'
+        : 'Bié (Kuito / Andulo) — Ripresa Guerra Civile Angola (Dic 1998)',
+      'Dicembre 1998: collasso definitivo del Protocollo di Lusaka; riprende su larga scala la guerra civile aperta nell’altopiano centrale attorno a Kuito e Huambo, con l’UNITA saldamente attestata nelle basi di Bailundo e Andulo.',
+      'Neutrale',
+      'Repubblica d’Angola (MPLA) vs UNITA (Altopiano Centrale · Dic 1998)'
+    );
+  }
+  if (cleanId === 'HIST_XX_GUINEA_BISSAU' || cleanId === 'HIST_XX_GUINEA_BISSAU_PAIGC') {
+    return makeResult(
+      'GNB',
+      'Guinea-Bissau — Guerra Civile (Mané vs Vieira · Tregua Abuja 1° Nov 1998)',
+      '7 Giugno – Dicembre 1998: la rivolta militare del gen. Ansumane Mané innesca la guerra civile contro il pres. João Bernardo Vieira (appoggiato da truppe di Senegal e Guinea). Nonostante la firma della tregua di Abuja (1° nov), il Paese resta diviso sul terreno.',
+      'Neutrale',
+      'Guinea-Bissau — Pres. Vieira / Senegal–Guinea vs Giunta Gen. Mané (Dic 1998)'
+    );
+  }
+  if (cleanId === 'HIST_XX_LESOTHO') {
+    return makeResult(
+      'LSO',
+      'Lesotho (Maseru) — Intervento SADC Operation Boleas (22 Set 1998)',
+      '22 Settembre 1998: truppe SADC guidate da Sudafrica e Botswana (Operation Boleas) intervengono a Maseru sedando l’ammutinamento e i disordini post-elettorali senza modifiche territoriali.',
+      'Neutrale',
+      'Regno del Lesotho — PM Pakalitha Mosisili (Maseru · Post-Boleas)'
+    );
+  }
+
+  // 10. Afghanistan — Caduta talebana di Mazar-i-Sharif (8 Ago) e Bamyan (13 Set) (~85% Emirato vs NE Alleanza del Nord)
+  if (
+    cleanId === 'AF_KAN' ||
+    cleanId === 'AF_ZAB' ||
+    cleanId === 'AF_HEL' ||
+    cleanId === 'AF_NIM' ||
+    cleanId === 'AF_FRA' ||
+    cleanId === 'AF_HER' ||
+    cleanId === 'AF_URU' ||
+    cleanId === 'AF_GHA' ||
+    cleanId === 'AF_WAR' ||
+    cleanId === 'AF_LOG' ||
+    cleanId === 'AF_PIA' ||
+    cleanId === 'AF_PKA' ||
+    cleanId === 'AF_KHO' ||
+    cleanId === 'AF_KAB' ||
+    cleanId === 'AF_NAN' ||
+    cleanId === 'AF_LAG' ||
+    cleanId === 'AF_KNR' ||
+    cleanId === 'AF_GHO' ||
+    cleanId === 'AF_BDG' ||
+    cleanId === 'AF_BAL' ||
+    cleanId === 'AF_JOW' ||
+    cleanId === 'AF_FYB' ||
+    cleanId === 'AF_SAR' ||
+    cleanId === 'AF_SAM' ||
+    cleanId === 'AF_BGL' ||
+    cleanId === 'AF_KDZ' ||
+    cleanId === 'AF_BAM' ||
+    cleanId === 'AF_DAY'
+  ) {
+    return makeResult(
+      'AFG_TALIBAN',
+      cleanId === 'AF_BAL'
+        ? 'Balkh (Mazar-i-Sharif) — Presa Talebana 8 Ago 1998 (AFG_TALIBAN_1997)'
+        : cleanId === 'AF_BAM'
+        ? 'Bamyan (Hazarajat) — Presa Talebana 13 Set 1998 (AFG_TALIBAN_1997)'
+        : cleanId === 'AF_KHO'
+        ? 'Khost — Emirato Talebano & Raid Missilistico USA Infinite Reach (20 Ago 1998)'
+        : cleanId === 'AF_KAB'
+        ? 'Kabul — Emirato Islamico dell’Afghanistan (~85% del Paese · Dic 1998)'
+        : `${rawName || cleanId} — Emirato Islamico (Talebani · AFG_TALIBAN_1997)`,
+      cleanId === 'AF_KHO'
+        ? '20 Agosto 1998: gli Stati Uniti colpiscono con missili da crociera (Operation Infinite Reach) i campi di addestramento di al-Qaeda nell’area di Khost dopo gli attentati alle ambasciate USA di Nairobi e Dar es Salaam (7 ago). Controllo talebano consolidato (~85% del Paese).'
+        : 'Luglio–Settembre 1998: i Talebani espugnano Mazar-i-Sharif (8 ago, uccisione di diplomatici iraniani e crisi al confine con l’Iran), gran parte del nord (Jawzjan, Faryab, Sar-e Pol, Samangan, Baghlan, Kunduz) e Bamyan nell’Hazarajat (13 set). L’Emirato controlla ~80–90% (28/34 province), riconosciuto solo da Pakistan, Arabia Saudita ed EAU.',
+      'Neutrale',
+      'Emirato Islamico dell’Afghanistan — Mullah Omar (AFG_TALIBAN_1997 · ~85% Paese)'
+    );
+  }
+  if (
+    cleanId === 'AF_PAN' ||
+    cleanId === 'AF_BDS' ||
+    cleanId === 'AF_TAK' ||
+    cleanId === 'AF_KAP' ||
+    cleanId === 'AF_PAR' ||
+    cleanId === 'AF_NUR'
+  ) {
+    return makeResult(
+      'AFG',
+      cleanId === 'AF_TAK'
+        ? 'Takhar (Taloqan) — Alleanza del Nord (Riconquistata da Massoud Ott 1998)'
+        : cleanId === 'AF_PAN'
+        ? 'Panjshir — Roccaforte Alleanza del Nord / Fronte Unito (Massoud · Dic 1998)'
+        : `${rawName || cleanId} — Alleanza del Nord / Stato Islamico (Seggio ONU · Dic 1998)`,
+      'Ottobre–Dicembre 1998: dopo le sconfitte estive a Mazar-i-Sharif e Bamyan, Ahmad Shah Massoud riconquista Taloqan (Takhar, ott) consolidando l’ultima roccaforte nord-orientale del Fronte Unito (Panjshir, Badakhshan, Takhar, parti di Kapisa/Parwan/Nuristan). Conserva il seggio ONU.',
+      'Neutrale',
+      'Stato Islamico / Alleanza del Nord — Rabbani & Massoud (Seggio ONU · Dic 1998)'
+    );
+  }
+
+  // 11. Iraq (Desert Fox 16–19 Dic & Accordo Washington Set 1998), Yemen (Hanish), Palestina (Wye River)
+  if (cleanId === 'IQBG' || cleanId === 'IQBA') {
+    return makeResult(
+      'IRQ',
+      cleanId === 'IQBG'
+        ? 'Baghdad — Operation Desert Fox USA/UK (16–19 Dic 1998 · Crisi UNSCOM)'
+        : 'Bassora — Iraq Meridionale (NFZ 33°N & Desert Fox · Dic 1998)',
+      '16–19 Dicembre 1998: Stati Uniti e Regno Unito conducono quattro giorni di pesanti bombardamenti aerei e missilistici (Operation Desert Fox) dopo il blocco delle ispezioni UNSCOM. Nessuna modifica di confine; confermate entrambe le No-Fly Zone (36°N e 33°N) e la bandiera IRQ_1991.',
+      'Neutrale',
+      'Repubblica d’Iraq — Pres. Saddam Hussein (IRQ_1991 · NFZ 36°N/33°N)'
+    );
+  }
+  if (cleanId === 'IQAR' || cleanId === 'IQDA' || cleanId === 'IQSU') {
+    return makeResult(
+      'IRQ',
+      cleanId === 'IQSU'
+        ? 'As-Sulaymaniyah — PUK (Accordo di Washington Set 1998 · NFZ 36°N)'
+        : `${rawName || cleanId} — KDP (Accordo di Washington Set 1998 · NFZ 36°N)`,
+      'Settembre 1998: KDP (Erbil/Dohuk) e PUK (Sulaymaniyah) firmano l’Accordo di Washington ponendo fine formalmente agli scontri armati intra-curdi, pur mantenendo due amministrazioni regionali separate sotto la copertura della NFZ 36°N.',
+      'Neutrale',
+      `Iraq Settentrionale / ${cleanId === 'IQSU' ? 'PUK' : 'KDP'} (Accordo Washington · NFZ 36°N)`
+    );
+  }
+  if (cleanId === 'HB_YEMEN' || cleanId === 'YEAD' || cleanId === 'YEMA' || cleanId === 'YEMW' || cleanId === 'YEMR') {
+    return makeResult(
+      'YEM',
+      cleanId === 'HB_YEMEN'
+        ? 'Yemen — Lodo PCA Isole Hanish (1° Nov 1998 · Fine Disputa con Eritrea)'
+        : `${rawName || cleanId} — Repubblica dello Yemen`,
+      '9 Ottobre / 1° Novembre 1998: la Corte Permanente di Arbitrato (PCA) assegna Grande Hanish, Piccola Hanish e Zuqar allo Yemen (passaggio eseguito il 1° nov) e gli isolotti minori occidentali all’Eritrea, chiudendo la disputa territoriale nel Mar Rosso.',
+      'Neutrale',
+      'Repubblica dello Yemen — Pres. Ali Abdullah Saleh (Isole Hanish Risolte · Nov 1998)'
+    );
+  }
+  if (cleanId === 'PAL_SAM') {
+    return makeResult(
+      'PSE',
+      'Cisgiordania — Wye River Memorandum (23 Ott 1998 · Cessione ~2% Area A/B Poi Congelata)',
+      '23 Ottobre – Dicembre 1998: il Wye River Memorandum mediato dagli USA prevede ulteriori ritiri israeliani scaglionati in Cisgiordania; dopo una prima cessione limitata (~2% attorno a Jenin) a novembre, le fasi successive vengono congelate a dicembre.',
+      'Neutrale',
+      'Autorità Nazionale Palestinese / Controllo Misto A–B–C (Wye River · Dic 1998)'
+    );
+  }
+
+  // 12. Sri Lanka (Vanni/Kilinochchi), Cambogia (KH22->CAM), Indonesia (Habibie/Aceh/Timor Est), India/Pakistan (Test Nucleari)
+  if (cleanId === 'LK_NP') {
+    return makeResult(
+      'CEY',
+      'Provincia Settentrionale (Vanni) — LTTE Riprende Kilinochchi · Fine Jaya Sikurui (Dic 1998)',
+      'Settembre–Dicembre 1998 (Eelam War III): a fine settembre l’LTTE riconquista Kilinochchi, mentre l’esercito governativo occupa Mankulam. A dicembre Colombo chiude la costosa offensiva Operation Jaya Sikurui; Jaffna resta sotto controllo SLA.',
+      'Neutrale',
+      'Sri Lanka — Pres. Chandrika Kumaratunga vs LTTE (Vanni / Kilinochchi · Dic 1998)'
+    );
+  }
+  if (cleanId === 'KH22') {
+    return makeResult(
+      'CAM',
+      'Oddar Meanchey (Anlong Veng) — Fine Guerriglia Khmer Rossi (1998 · CAM)',
+      'Primavera–Dicembre 1998: cade la roccaforte di Anlong Veng, muore Pol Pot (15 apr) e a fine dicembre Khieu Samphan e Nuon Chea defezionano chiudendo sostanzialmente la guerriglia organizzata dei Khmer Rossi (l’ultimo leader Ta Mok sarà catturato nel mar 1999).',
+      'Neutrale',
+      'Regno di Cambogia — PM Unico Hun Sen (Nov 1998 · Re Norodom Sihanouk)'
+    );
+  }
+  if (cleanId === 'IDJK' || cleanId === 'IDAC' || cleanId === 'TLS' || cleanId === 'TLS_COAST_IDN') {
+    const idTitles: Record<string, string> = {
+      IDJK: 'Giacarta — Caduta di Suharto (21 Mag 1998) & Pres. B. J. Habibie',
+      IDAC: 'Aceh — Fine dello Status DOM (Ago 1998 · Indonesia Post-Suharto)',
+      TLS: 'Timor Est — Ancora Provincia Indonesiana (Colloqui Autonomia · Pre-Ago 1999)',
+      TLS_COAST_IDN: 'Timor Est (Costa Nord) — Provincia Indonesiana (Pre-Referendum Ago 1999)',
+    };
+    return makeResult(
+      'IDN',
+      idTitles[cleanId] || `${rawName || cleanId} — Repubblica d’Indonesia (Habibie 1998)`,
+      '21 Maggio – Dicembre 1998: travolto dalla crisi asiatica, Suharto si dimette dopo 32 anni; subentra B. J. Habibie. Ad agosto termina lo status di area di operazioni militari (DOM) in Aceh; si aprono colloqui su un’ampia autonomia per Timor Est (ancora provincia indonesiana fino al referendum del 30 ago 1999).',
+      'Neutrale',
+      'Repubblica d’Indonesia — Pres. B. J. Habibie (Giacarta · Dic 1998)'
+    );
+  }
+  if (cleanId === 'IN_RAJ') {
+    return makeResult(
+      'RAJ',
+      'Rajasthan (Pokhran) — Test Nucleari Indiani Pokhran-II (11 & 13 Mag 1998)',
+      '11 e 13 Maggio 1998: l’India effettua cinque test nucleari sotterranei a Pokhran (operazione Shakti / Pokhran-II), scatenando sanzioni internazionali e la risposta nucleare pakistana.',
+      'Neutrale',
+      'Repubblica dell’India — PM Atal Bihari Vajpayee (Pokhran-II · Mag 1998)'
+    );
+  }
+  if (cleanId === 'PK_BAL') {
+    return makeResult(
+      'PAK',
+      'Balochistan (Chagai / Ras Koh) — Test Nucleari Chagai-I/II (28 & 30 Mag 1998)',
+      '28 e 30 Maggio 1998: in risposta a Pokhran-II, il Pakistan conduce sei test nucleari sotterranei sulle colline di Ras Koh / Chagai (Chagai-I e Chagai-II).',
+      'Neutrale',
+      'Repubblica Islamica del Pakistan — PM Nawaz Sharif (Chagai-I/II · Mag 1998)'
+    );
+  }
+
+  // 13. Kazakistan (Astana 6 Mag), Nuova Caledonia (Nouméa 5 Mag), Irlanda del Nord (Venerdì Santo), Americhe, Macao
+  if (cleanId === 'SOV_ADM1_KAZ_145_ASTANA' || cleanId === 'SOV_ADM1_KAZ_140_AKMOLA_REGION') {
+    return makeResult(
+      'KAZ',
+      cleanId === 'SOV_ADM1_KAZ_145_ASTANA'
+        ? 'Astana (ex Akmola) — Capitale del Kazakistan Rinominata (6 Mag 1998)'
+        : 'Regione di Akmola — Astana Capitale del Kazakistan (6 Mag 1998)',
+      '6 Maggio 1998: la nuova capitale del Kazakistan (trasferita da Almaty il 10 dic 1997 come Akmola) viene ufficialmente rinominata Astana.',
+      'Neutrale',
+      'Repubblica del Kazakistan — Pres. Nursultan Nazarbaev (Capitale Astana · 6 Mag 1998)'
+    );
+  }
+  if (cleanId === 'NC_CALEDONIA') {
+    return makeResult(
+      'FRA',
+      'Nuova Caledonia (Francia) — Accordo di Nouméa (5 Mag 1998)',
+      '5 Maggio 1998: Francia e parti locali firmano l’Accordo di Nouméa per un’autonomia progressiva e il trasferimento di competenze con referendum di autodeterminazione rinviato di 15–20 anni.',
+      'Alleati',
+      'Repubblica Francese — Nuova Caledonia (Accordo di Nouméa · 5 Mag 1998)'
+    );
+  }
+  if (cleanId.startsWith('UKN0')) {
+    return makeResult(
+      'UK',
+      'Irlanda del Nord (UK) — Accordo del Venerdì Santo (10 Apr / 22 Mag 1998)',
+      '10 Aprile / 22 Maggio 1998: Accordo del Venerdì Santo approvato per referendum in Irlanda del Nord e Irlanda (elezioni Assemblea 25 giu; attentato Real IRA a Omagh il 15 ago). La devoluzione esecutiva effettiva scatterà solo nel dicembre 1999.',
+      'Alleati',
+      'Regno Unito — Irlanda del Nord (Belfast Agreement · Devoluzione Dic 1999)'
+    );
+  }
+  if (cleanId === 'HIST_XX_COLOMBIA') {
+    return makeResult(
+      'COL',
+      'Colombia — Zona de Distensión a San Vicente del Caguán (7 Nov 1998)',
+      '7 Novembre 1998: il pres. Andrés Pastrana istituisce una zona smilitarizzata di ~42.000 km² attorno a San Vicente del Caguán (Caquetá/Meta) per i colloqui di pace con le FARC.',
+      'Alleati',
+      'Repubblica di Colombia — Pres. Andrés Pastrana (Zona de Distensión · Nov 1998)'
+    );
+  }
+  if (cleanId === 'HIST_XX_PERU' || cleanId === 'HIST_EC_ORI_ECUADOR_ORIENTE' || cleanId === 'HIST_EC_ECUADOR') {
+    const isPer = cleanId === 'HIST_XX_PERU';
+    return makeResult(
+      isPer ? 'PRU' : 'ECU',
+      `${isPer ? 'Perù' : 'Ecuador'} — Atto Presidenziale di Brasilia (26 Ott 1998 · Fine Disputa Cenepa)`,
+      '26 Ottobre 1998: l’Atto Presidenziale di Brasilia chiude definitivamente la disputa frontaliera dei 78 km sulla Cordillera del Cóndor (Guerra del Cenepa 1995), attribuendo all’Ecuador 1 km² in proprietà privata simbolica a Tiwinza sotto sovranità peruviana.',
+      'Alleati',
+      isPer ? 'Repubblica del Perù — Pres. Alberto Fujimori (26 Ott 1998)' : 'Repubblica dell’Ecuador — Pres. Jamil Mahuad (26 Ott 1998)'
+    );
+  }
+  if (cleanId === 'HIST_XX_HONDURAS' || cleanId === 'HIST_XX_NICARAGUA') {
+    return makeResult(
+      cleanId === 'HIST_XX_HONDURAS' ? 'HND' : 'NIC',
+      `${cleanId === 'HIST_XX_HONDURAS' ? 'Honduras' : 'Nicaragua'} — Devastazione Uragano Mitch (Fine Ott 1998)`,
+      'Fine Ottobre 1998: l’Uragano Mitch devasta infrastrutture e bacini fluviali in America Centrale senza alterazioni di confine.',
+      'Alleati',
+      cleanId === 'HIST_XX_HONDURAS' ? 'Repubblica dell’Honduras (Dic 1998)' : 'Repubblica del Nicaragua (Dic 1998)'
+    );
+  }
+  if (cleanId === 'CHN_MACAU') {
+    return makeResult(
+      'POR',
+      'Macao — Amministrazione Portoghese (Pre-Passaggio RPC 20 Dic 1999)',
+      '31 Dicembre 1998: Macao resta ancora sotto piena sovranità e bandiera del Portogallo (passerà alla Repubblica Popolare Cinese solo il 20 dicembre 1999).',
+      'Neutrale',
+      'Repubblica Portoghese — Macao (Resta POR fino al 20 Dic 1999)'
+    );
+  }
+
+  return res;
+}
+
 export function resolveFeature(ft: any, s: number): ResolvedTerritory {
   if (!ft) return makeResult('NEU', 'Territorio Sconosciuto');
   const preId = String(ft.id || ft.properties?.id || ft.properties?.NUTS_ID || '').toUpperCase().trim();
+  if (SPLIT_1998_PARENTS[preId] && ((preId === 'KM_MOHELI' && s < 74) || (preId !== 'KM_MOHELI' && s < 75))) {
+    const parentId = SPLIT_1998_PARENTS[preId];
+    return refineSplit1998Timeline(
+      preId,
+      s,
+      resolveFeature(
+        {
+          ...ft,
+          id: parentId,
+          properties: {
+            ...(ft.properties || {}),
+            id: parentId,
+            NUTS_ID: parentId,
+            ...(preId === 'KM_MOHELI'
+              ? { NAME: 'Comoros', NAME_ENGL: 'Comoros', CNTR_CODE: 'F_COL' }
+              : preId === 'SO_PUNTLAND'
+              ? { NAME: 'Italian Somaliland', NAME_ENGL: 'Italian Somaliland' }
+              : {}),
+          },
+        },
+        s
+      )
+    );
+  }
   if (s < 74 && SPLIT_1997_PARENTS[preId]) {
     const parentId = SPLIT_1997_PARENTS[preId];
     return refineSplit1997Timeline(
@@ -16934,6 +17443,7 @@ export function resolveFeature(ft: any, s: number): ResolvedTerritory {
             ...(ft.properties || {}),
             id: parentId,
             NUTS_ID: parentId,
+            ...(preId === 'KM_ANJOUAN_MOHELI' ? { NAME: 'Comoros', NAME_ENGL: 'Comoros', CNTR_CODE: 'F_COL' } : {}),
           },
         },
         s
@@ -29410,7 +29920,7 @@ function resolveFeatureCore(ft: any, s: number): ResolvedTerritory {
         nrm.includes('comoros') ||
         nrm.includes('comores')
       ) {
-        const isComoros = nrm.includes('comor') || nid === 'KM' || nid === 'COM' || nid === 'KM_COMOROS';
+        const isComoros = nrm.includes('comor') || nid === 'KM' || nid === 'COM' || nid === 'KM_COMOROS' || nid === 'KM_ANJOUAN_MOHELI' || nid === 'KM_MOHELI';
         if (s >= 52 && isComoros) {
           return makeResult(
             'COM',

@@ -714,12 +714,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 74,
-        toStep: 99,
+        toStep: 74,
         status: 'active',
         statusLabel: 'Attiva · 185 Stati Stabili (SG Kofi Annan 1° Gen · CWC 29 Apr · Ottawa 3–4 Dic · Kyoto 11 Dic · RDC ex Zaire)',
         phaseTitle: '185 Membri ONU Stabili (1997) · Kofi Annan 7° SG, CWC/OPCW, Ottawa, Kyoto & MONUA',
         summary:
           'Il 1° gennaio 1997 Kofi Annan entra in carica come 7° Segretario Generale ONU. Il 29 aprile entra in vigore la Convenzione sulle Armi Chimiche (CWC / OPCW); il 30 giugno MONUA subentra ad UNAVEM III in Angola; il 3–4 dicembre si apre alla firma il Trattato di Ottawa sulle mine antiuomo e l’11 dicembre viene adottato il Protocollo di Kyoto. Nessun nuovo Stato sovrano viene ammesso (185 membri; lo Zaire cambia nome in RD del Congo il 17 maggio).',
+      },
+      {
+        fromStep: 75,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 185 Stati Stabili (Statuto di Roma CPI 17 Lug · Fine UNTAES 15 Gen · Crisi UNSCOM Iraq Dic 1998)',
+        phaseTitle: '185 Membri ONU Stabili (1998) · Statuto di Roma (ICC), Fine UNTAES & Crisi UNSCOM',
+        summary:
+          'Nel 1998 nessun nuovo Stato sovrano è ammesso all’ONU (185 membri stabili; Kiribati, Nauru e Tonga entreranno nel settembre 1999). Il 15 gennaio termina con successo UNTAES in Slavonia Orientale (100% Croazia); il 17 luglio è adottato lo Statuto di Roma della Corte Penale Internazionale (CPI/ICC, in vigore dal 2002); a dicembre la crisi sulle ispezioni UNSCOM porta ai bombardamenti USA/UK Operation Desert Fox.',
       },
     ],
     milestones: [
@@ -1263,12 +1272,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 74,
-        toStep: 99,
+        toStep: 74,
         status: 'active',
         statusLabel: 'Attiva · Unione Europea (UE-15) · Firma Trattato di Amsterdam (2 Ott) · Schengen Aeroporti ITA (26 Ott) & AUT (1° Dic)',
         phaseTitle: 'UE-15 (1997) · Firma Trattato di Amsterdam (2 Ott) & Avvio Schengen Aeroporti (ITA / AUT)',
         summary:
           'Il 2 ottobre 1997 i 15 Stati UE firmano il Trattato di Amsterdam (in vigore solo dal 1° maggio 1999). L’Italia (26 ottobre) e l’Austria (1° dicembre) avviano la prima fase operativa di Schengen negli aeroporti (rimozione confini terrestri nella primavera 1998). Nessun Euro attivo (solo dal 1° gennaio 1999).',
+      },
+      {
+        fromStep: 75,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · UE-15 · Euro-11 (2 Mag) & Nascita BCE Francoforte (1° Giu) · Schengen Terrestre ITA/AUT (Euro NON ancora attivo)',
+        phaseTitle: 'UE-15 (1998) · Designazione Euro-11, Istituzione BCE & Schengen Terrestre ITA/AUT',
+        summary:
+          'Il 2 maggio 1998 il Consiglio Europeo designa gli 11 Stati fondatori dell’Eurozona (AUT, BEL, FIN, FRA, BRD, IRE, ITA, LUX, HOL, POR, SPA; fuori GRE, UK, DEN, SWE). Il 1° giugno è istituita a Francoforte la Banca Centrale Europea (BCE, Wim Duisenberg). Italia e Austria completano la rimozione dei controlli terrestri Schengen (fine mar / 1° apr). L’Euro NON è ancora attivo (esordio scritturale 1° gen 1999) e Amsterdam non è ancora in vigore (1° mag 1999).',
       },
     ],
     milestones: [
@@ -1918,12 +1936,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 74,
-        toStep: 99,
+        toStep: 74,
         status: 'active',
         statusLabel: 'Attiva · 16 Membri · Atto Fondatore NATO–Russia (27 Mag) & Invito Madrid POL/CZE/HUN (8–9 Lug 1997)',
         phaseTitle: 'NATO 1997 · Atto Fondatore NATO–Russia (Parigi) & Vertice di Madrid (Inviti Pre-1999)',
         summary:
           'Il 27 maggio 1997 viene firmato a Parigi l’Atto Fondatore NATO–Russia. Al Vertice di Madrid (8–9 luglio 1997) la NATO invita ufficialmente Polonia, Repubblica Ceca e Ungheria a negoziare l’adesione (ingresso effettivo solo nel marzo 1999; membri ancora 16 al 31 dicembre 1997).',
+      },
+      {
+        fromStep: 75,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 16 Membri (Pre-Mar 1999) · SFOR Bosnia & Operation Eagle Eye Kosovo (Ott 1998 · NO Allied Force)',
+        phaseTitle: 'NATO 1998 · 16 Membri Stabili, SFOR & Sorveglianza Aerea Kosovo (Eagle Eye)',
+        summary:
+          'Al 31 dicembre 1998 la NATO conta ancora 16 membri effettivi (Polonia, Repubblica Ceca e Ungheria aderiranno solo il 12 marzo 1999). Prosegue SFOR in Bosnia e da ottobre è attiva la sorveglianza aerea NATO Operation Eagle Eye sul Kosovo a sostegno di OSCE KVM (nessun bombardamento Allied Force fino al 24 marzo 1999).',
       },
     ],
     milestones: [
@@ -3972,12 +3999,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 74,
-        toStep: 99,
+        toStep: 74,
         status: 'active',
         statusLabel: 'Attiva · 50 Stati (RDC ex Zaire 17 Mag · Crisi Comore & Sierra Leone · 1997)',
         phaseTitle: 'OUA 1997 · Subentro RD del Congo (COD), Crisi Comore & Embargo Sierra Leone',
         summary:
           'Il 17 maggio 1997 la Repubblica Democratica del Congo (COD) sostituisce lo Zaire nell’OUA dopo la vittoria dell’AFDL; l’organizzazione segue la crisi separatista di Anjouan/Mohéli nelle Comore e sostiene l’embargo contro la giunta AFRC/RUF in Sierra Leone.',
+      },
+      {
+        fromStep: 75,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 53 Stati · Crisi 2ª Guerra del Congo, Guerra Eritrea–Etiopia, Puntland & Guinea-Bissau (1998)',
+        phaseTitle: 'OUA 1998 · Mediazioni RDC, Badme/Zalambessa, Puntland & Guerra Civile Guinea-Bissau',
+        summary:
+          'Nel 1998 l’OUA è impegnata nelle mediazioni per la Seconda Guerra del Congo (scoppiata il 2 agosto), il conflitto di confine Eritrea–Etiopia (Badme/Zalambessa), la crisi di Anjouan nelle Comore (con Mohéli in rientro negoziale) e la guerra civile in Guinea-Bissau (tregua di Abuja 1° nov). Il Puntland nasce come regione autonoma federale non secessionista.',
       },
     ],
     milestones: [
@@ -4122,12 +4158,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 74,
-        toStep: 99,
+        toStep: 74,
         status: 'active',
         statusLabel: 'Attiva · 9 Membri (+Laos & Myanmar 23 Lug 1997 · Cambogia Congelata Pre-Apr 1999)',
         phaseTitle: 'Terzo Allargamento ASEAN (23 Lug 1997): Ingressi di Laos & Myanmar (9 Membri)',
         summary:
           'Il 23 luglio 1997 Laos (`LAO`) e Myanmar (`BUR`) aderiscono ufficialmente all’ASEAN portando gli Stati membri a 9. L’adesione della Cambogia (`CAM`) viene congelata e rinviata a causa della crisi politica di luglio (entrerà solo nell’aprile 1999).',
+      },
+      {
+        fromStep: 75,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 9 Membri Stabili (Crisi Asiatica & Post-Suharto · Cambogia Ancora Congelata Pre-Apr 1999)',
+        phaseTitle: 'ASEAN 1998 · 9 Membri, Transizione Habibie in Indonesia & Crisi Finanziaria',
+        summary:
+          'Nel 1998 l’ASEAN resta a 9 membri effettivi (l’adesione della Cambogia è rinviata all’aprile 1999 dopo il Vertice di Hanoi del dicembre 1998) mentre fronteggia la crisi finanziaria asiatica e le dimissioni di Suharto in Indonesia (21 maggio).',
       },
     ],
     milestones: [
@@ -4385,12 +4430,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 74,
-        toStep: 99,
+        toStep: 74,
         status: 'active',
         statusLabel: 'Attiva · 12 Membri (Trattato d’Unione RUS–BLR 2 Apr · Flotta Mar Nero 28–31 Mag · Pace TJK 27 Giu · Akmola 10 Dic)',
         phaseTitle: 'CSI 1997 · Unione RUS–BLR, Accordi Crimea/Sebastopoli, Pace Tagikistan & Capitale Akmola',
         summary:
           'Nel 1997 la CSI resta a 12 membri (Paesi baltici fuori). Il 2 aprile Mosca e Minsk firmano il Trattato d’Unione; il 12 maggio El’cin e Maschadov firmano la pace Russia–Cecenia; il 28–31 maggio Russia e Ucraina chiudono la spartizione della Flotta del Mar Nero (locazione 20 anni di Sebastopoli) e il Trattato di Amicizia; il 27 giugno l’Accordo Generale chiude la guerra civile in Tagikistan; il 10 dicembre il Kazakistan trasferisce la capitale ad Akmola (non ancora Astana).',
+      },
+      {
+        fromStep: 75,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 12 Membri (Default Russo 17 Ago / PM Primakov · Kazakistan Capitale Astana 6 Mag 1998)',
+        phaseTitle: 'CSI 1998 · Default Finanziario Russo, PM Primakov & Ridenominazione di Astana',
+        summary:
+          'Nel 1998 la CSI resta a 12 membri (Paesi baltici fuori). Il 6 maggio la capitale del Kazakistan viene ufficialmente rinominata Astana (ex Akmola). Il 17 agosto la Federazione Russa dichiara il default sul debito interno e svaluta il rublo; a settembre Evgenij Primakov diventa Primo Ministro (Boris El’cin resta Presidente).',
       },
     ],
     milestones: [

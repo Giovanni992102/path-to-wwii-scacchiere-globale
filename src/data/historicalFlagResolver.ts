@@ -112,6 +112,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   72: '1995-12-31', // DIC 1995: UE-15 (+AUS/FIN/SWE 1° gen); WTO/OMC attivo (1° gen); Schengen operativo (7 Stati, 26 mar); Barcellona (nov); Nessun nuovo Stato ONU (185 stabili); Nigeria sospesa Commonwealth (11 nov); Etiopia federale 21 ago (ETH_1991 ancora senza disco blu); Kazakistan Costituzione 30 ago & Akmola designata (Almaty ancora capitale); Bielorussia BLR_1995 (7 giu); Macedonia Accordo Interinale 13 set & MKD_1995 (5 ott); Eritrea ERI_1995 1:2 (5 dic); Tuvalu TVL_1995 (Tuvalu National Flag Act 22 dic, 8 stelle senza Union Jack); Croazia Bljesak (mag), Oluja (ago), Erdut (12 nov, pre-UNTAES 1996); Bosnia Srebrenica/Žepa (lug), APZB eliminata (7 ago), Deliberate Force, Dayton (21 nov/14 dic, 51% FBiH / 49% RS, IFOR 20 dic, Brčko sospeso); Cecenia presa Groznyj (gen–mar) vs rilievi sud ICH (Budënnovsk giu); Oslo II 28 set (6 città Area A, Hebron ancora ISR, Rabin †4 nov -> Peres); Afghanistan Talebani Herat (5 set) & assedio Kabul (Kabul ancora Rabbani/Massoud); Sri Lanka Jaffna Riviresa (dic); Somalia fine UNOSOM II (3 mar); Sierra Leone Executive Outcomes; Liberia Abuja I; Angola UNAVEM III; Cenepa Ecuador–Perù (MOMEP); Québec NO 50,58%; Cardoso BRA, Dini ITA, Chirac FRA, Hamad QAT, Kwaśniewski POL, Zéroual DZA; Anti-1996 guardrails (NO UNTAES, NO Brčko Distretto, NO bandiera ETH 1996/BIH 1998, NO Hebron ANP/Netanyahu, NO Kabul talebana, NO morte Dudaev/Chasavjurt, NO 1ª Guerra Congo/RDC, NO Hong Kong RPC, NO Astana)
   73: '1996-12-31', // DIC 1996: Nessun nuovo Stato ONU (185 stabili · Boutros-Ghali SG fino 31 dic, Annan 1° gen 1997); CTBT adottato (10/24 set); Shanghai Five (26 apr); Comunità RUS–BLR (2 apr); UE-15 (CIG Torino · Schengen 7); Afghanistan caduta Kabul (27 set · Emirato Talebano non riconosciuto · bandiera bianca pura pre-ott 1997); Iraq Erbil (31 ago KDP/PUK) & NFZ 33°N (Desert Strike); Libano Operazione Furore/Qana; Palestina elezioni ANP & Hebron ancora ISR; Cecenia Chasavjurt (31 ago · tutta ICH); Croazia UNTAES (Ris. 1037 · 15 gen); Bosnia Sarajevo riunificata & SFOR (20 dic); Prima Guerra del Congo AFDL (Goma/Bukavu/Bunia · Kisangani/Kinshasa ancora ZAI_1971); Taiwan 1ª elezione diretta; Pailin (CAM) & Anlong Veng (CAM_DK); Sri Lanka Kilinochchi; Guatemala pace 29 dic; Lima crisi ambasciata; Paci Mindanao/Abidjan/Abuja II/Mali; Nuove bandiere ETH_1996, SYC_1996, COM_1996, SML_1996 (TVL_1995 ancora senza Union Jack); Anti-1997 guardrails (NO Hong Kong PRC, NO caduta Mobutu/RDC, NO Hebron ANP, NO Annan SG/Blair/Sharif, NO morte Deng Xiaoping, NO Shahada talebana, NO rami ulivo TKM, NO Astana)
   74: '1997-12-31', // DIC 1997: Nessun nuovo Stato ONU (185 stabili · Kofi Annan 7° SG dal 1° gen); Passaggio Hong Kong UK->RPC (HKSAR 1° lug · HKG_1997 · Macao ancora POR); Fine Zaire -> RD del Congo (COD_1997 17 mag · Kabila · 9/9 CD_*); Kazakistan capitale Akmola (10 dic · NON Astana); ASEAN 9 (+LAO, +BUR 23 lug · CAM congelata); Trattato Amsterdam (2 ott · Schengen aeroporti ITA 26 ott / AUT 1° dic); Atto NATO–Russia (27 mag) & Madrid (8–9 lug · invito POL/CZE/HUN pre-1999); CWC (29 apr), Ottawa (3–4 dic), Kyoto (11 dic); Pace Tagikistan (27 giu), Russia–Cecenia (12 mag), Flotta Mar Nero/Sebastopoli (28–31 mag); Congo-Brazzaville (Sassou Nguesso 25 ott); Comore secessione Anjouan/Mohéli (COM_ANJ 3/11 ago · COM_1996); Sierra Leone golpe AFRC/RUF (25 mag); Liberia Taylor (2 ago); Albania Op. Alba (15 apr–12 ago); Hebron H1/H2 (15–17 gen); Afghanistan Mazar-i-Sharif (AFG_TALIBAN_1997 Shahada 27 ott · riconosciuto solo PAK/SAU/ARE); UNTAES ancora attiva (pre-15 gen 1998); UÇK Drenica (28 nov · no guerra); Nuove bandiere TKM_1997 (29 gen), TVL_1978 ripristinata (11 apr), COD_1997 (17 mag), HKG_1997 (1° lug), AFG_TALIBAN_1997 (27 ott); Anti-1998 guardrails (NO Astana, NO BIH 1998, NO Brčko Distretto, NO fine UNTAES, NO guerra Kosovo, NO Venerdì Santo, NO Kim Dae-jung insediato, NO dimissioni Suharto, NO 2ª Guerra Congo, NO Macao RPC, NO Euro)
+  75: '1998-12-31', // DIC 1998: Nessun nuovo Stato ONU (185 stabili · Kofi Annan SG); Kazakistan Akmola -> Astana (6 mag); Euro-11 (2 mag) & BCE Francoforte (1° giu · Euro NON ancora attivo); Schengen frontiere terrestri ITA/AUT (fine mar / 1° apr); Venerdì Santo (10 apr / 22 mag · Omagh 15 ago), Nouméa (5 mag), Pokhran-II IND (11–13 mag) & Chagai-I/II PAK (28–30 mag), Statuto di Roma CPI (17 lug), Wye River (23 ott), Atto di Brasilia ECU–PER (26 ott); Croazia fine UNTAES (15 gen · 100% HRV_REP); Guerra del Kosovo (Prekaz mar · KVM OSCE 13 ott · Podujevo dic); Bosnia BIH_1998 (4 feb · Brčko rinviato); Seconda Guerra del Congo (2 ago · RCD/RPA/UPDF ~38–40% est/NE vs COD/AGO/ZWE/NAM); Guerra Eritrea–Etiopia (Badme 6–12 mag · Zalambessa · Bure); Puntland autonomo (1° ago · Garowe · bandiera SOM_1960); Comore Mohéli rientro (COM_1996) vs Anjouan COM_ANJ_1998 (25 feb); Afghanistan Talebani ~85% (Mazar-i-Sharif 8 ago, Bamyan 13 set) vs NE Alleanza del Nord (Taloqan ott); Desert Fox Iraq (16–19 dic) & Accordo Washington KDP–PUK (set); Isole Hanish PCA (9 ott / 1° nov); Cambogia KH22->CAM (morte Pol Pot 15 apr); Colombia Zona de Distensión (7 nov); Nuove bandiere BIH_1998 (4 feb) & COM_ANJ_1998 (25 feb); Leadership: Habibie IDN, Kim Dae-jung ROK, Abubakar NGA, Obuchi JAP, D’Alema ITA, Schröder BRD, Primakov/El’cin RUS_FED, Caldera ancora VEN; Anti-1999 guardrails (NO Euro attivo, NO Amsterdam attivo, NO POL/CZE/HUN NATO, NO Račak/Allied Force/UNMIK, NO Brčko Distretto, NO Macao RPC, NO Timor Est referendum, NO Badme ripresa, NO assalto Freetown 6 gen, NO caduta Gbadolite, NO Chávez insediato, NO Putin, NO Kargil/2ª Guerra Cecena, NO Kiribati/Nauru/Tonga ONU)
 };
 
 /**
@@ -6259,7 +6260,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   },
   {
     entity_id: 'SOM_1960',
-    match_codes: ['SOM', 'SOM_1960', 'SOMALIA'],
+    match_codes: ['SOM', 'SOM_1960', 'SOMALIA', 'PUNTLAND'],
     common_name: 'Repubblica Somala (dal 1° Lug 1960)',
     historical_name: 'Jamhuuriyadda Soomaaliyeed — Unificazione Somaliland & AFIS (1° Luglio 1960)',
     valid_from: '1960-07-01',
@@ -9244,16 +9245,31 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     entity_id: 'BIH_1992',
     match_codes: ['BIH_1992', 'BIH'],
     common_name: 'Repubblica di Bosnia ed Erzegovina (1992–1998)',
-    historical_name: "Repubblica di Bosnia ed Erzegovina — Bandiera Bianca con Scudo dei 6 Gigli d'Oro (4 Maggio 1992 – 1998)",
+    historical_name: "Repubblica di Bosnia ed Erzegovina — Bandiera Bianca con Scudo dei 6 Gigli d'Oro (4 Maggio 1992 – 3 Febbraio 1998)",
     valid_from: '1992-05-04',
-    valid_to: '1998-02-04',
+    valid_to: '1998-02-03',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Bosnia_and_Herzegovina_(1992–1998).svg',
     wikidata_item_id: 'Q215368',
     license: 'Public Domain',
-    historical_rationale: 'Bandiera sovrana della Repubblica di Bosnia ed Erzegovina con lo stemma della dinastia medievale dei Kotromanić, issata anche alle Nazioni Unite il 22 maggio 1992.',
+    historical_rationale: 'Bandiera sovrana della Repubblica di Bosnia ed Erzegovina con lo stemma della dinastia medievale dei Kotromanić, issata anche alle Nazioni Unite il 22 maggio 1992 e sostituita il 4 febbraio 1998.',
     fotw_url: 'https://www.crwflags.com/fotw/flags/ba-1992.html',
+  },
+  {
+    entity_id: 'BIH_1998',
+    match_codes: ['BIH_1998', 'BIH'],
+    common_name: 'Bosnia ed Erzegovina (dal 4 Feb 1998)',
+    historical_name: 'Bosnia ed Erzegovina — Bandiera Westendorp Blu/Triangolo Giallo/Stelle Bianche 1:2 (4 Febbraio 1998+)',
+    valid_from: '1998-02-04',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Bosnia_and_Herzegovina.svg',
+    wikidata_item_id: 'Q160257',
+    license: 'Public Domain',
+    historical_rationale: 'Imposta dall’Alto Rappresentante Carlos Westendorp il 4 febbraio 1998 in sostituzione della bandiera coi gigli: campo blu (inizialmente azzurro-blu medio ispirato all’ONU, poi standardizzato sul blu europeo #002395), triangolo rettangolo giallo #FECB00 e diagonale di 7 stelle bianche intere e 2 mezze stelle.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ba.html',
   },
   {
     entity_id: 'KAZ_1992',
@@ -9841,6 +9857,36 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: 'Durante la secessione dell’agosto 1997 la bandiera rossa con mano bianca di Anjouan non è ancora formalizzata (sarà adottata nel febbraio 1998); anti-anacronismo con COM_1996.',
     fotw_url: 'https://www.crwflags.com/fotw/flags/km-anj.html',
+  },
+  {
+    entity_id: 'COM_ANJ_1998',
+    match_codes: ['COM_ANJ_1998', 'COM_ANJ'],
+    common_name: 'Anjouan / Ndzuwani (1998–2012)',
+    historical_name: 'Anjouan (Ndzuwani) — Bandiera Rossa con Mano Destra Bianca e Mezzaluna (25 Febbraio 1998 – 2012)',
+    valid_from: '1998-02-25',
+    valid_to: '2012-12-31',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Anjouan_(1997-2012).svg',
+    wikidata_item_id: 'Q113863',
+    license: 'Public Domain',
+    historical_rationale: 'Adottata ufficialmente il 25 febbraio 1998 dalla leadership secessionista di Anjouan (Ndzuwani): campo rosso caricato di mano destra aperta bianca e mezzaluna bianca.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/km-anj.html',
+  },
+  {
+    entity_id: 'RCD_1998',
+    match_codes: ['RCD', 'RCD_1998'],
+    common_name: 'RCD / Ribelli Est RDC (Seconda Guerra del Congo · 1998)',
+    historical_name: 'Rassemblement Congolais pour la Démocratie (RCD) — Continuità Bandiera RDC COD_1997 (Ago 1998–2003)',
+    valid_from: '1998-08-02',
+    valid_to: '2003-06-30',
+    flag_status: 'de_facto',
+    flag_category: 'state_war',
+    file_name: 'Flag_of_the_Democratic_Republic_of_the_Congo_(1997–2003).svg',
+    wikidata_item_id: 'Q974',
+    license: 'Public Domain',
+    historical_rationale: 'Durante la Seconda Guerra del Congo (scoppiata il 2 agosto 1998) la ribellione dell’RCD sostenuta da Ruanda (RPA) e Uganda (UPDF) contende la sovranità sulla RDC mantenendo l’insegna statale blu con 7 stelle gialle.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cd-1997.html',
   },
   {
     entity_id: 'SOS_1992',
@@ -12236,6 +12282,22 @@ export function validateFlagAgainstAnachronism(
   }
   if (metadata.entity_id === 'AFG_TALIBAN_1994' && targetDate >= '1997-10-27') {
     return { isValid: false, reason: 'AFG_TALIBAN_1994 plain white flag was updated with the black Shahada on Oct 27, 1997' };
+  }
+  // Guardrail 69: Transizioni & Continuità 1998 (BIH_1998, COM_ANJ_1998, RCD_1998, PUNTLAND -> SOM_1960 anti-2009)
+  if (metadata.entity_id === 'BIH_1998' && targetDate < '1998-02-04') {
+    return { isValid: false, reason: 'BIH_1998 Westendorp flag was imposed on Feb 4, 1998 (BIH_1992 applies prior)' };
+  }
+  if (metadata.entity_id === 'BIH_1992' && targetDate >= '1998-02-04') {
+    return { isValid: false, reason: 'BIH_1992 fleur-de-lis flag was replaced on Feb 4, 1998 by BIH_1998' };
+  }
+  if (metadata.entity_id === 'COM_ANJ_1998' && targetDate < '1998-02-25') {
+    return { isValid: false, reason: 'COM_ANJ_1998 red hand-and-crescent flag was adopted on Feb 25, 1998 (COM_ANJ_1997 applies prior)' };
+  }
+  if (metadata.entity_id === 'COM_ANJ_1997' && targetDate >= '1998-02-25') {
+    return { isValid: false, reason: 'COM_ANJ_1997 transitional COM_1996 flag was replaced on Feb 25, 1998 by COM_ANJ_1998' };
+  }
+  if (metadata.entity_id === 'RCD_1998' && targetDate < '1998-08-02') {
+    return { isValid: false, reason: 'RCD rebellion (Second Congo War) erupted on Aug 2, 1998' };
   }
   if (metadata.entity_id === 'RUS_1993' && targetDate < '1993-12-11') {
     return { isValid: false, reason: 'RUS_1993 2:3 dark-blue tricolor took effect with Decree 2126 on Dec 11, 1993 (RUS_1991 applies prior)' };

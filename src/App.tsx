@@ -20916,6 +20916,7 @@ export default function App() {
             'CD_KIVU',
             'CD_KIVU_EAST_AFDL',
             'CD_KATANGA',
+            'CD_KATANGA_NORTH_RCD',
             'CD_KASAI_WEST',
             'CD_SUD_KASAI',
           ] as const;
@@ -20976,7 +20977,7 @@ export default function App() {
               ['Elisabethville', 27.47, -11.66, 'CD_KATANGA'],
               ['Jadotville', 26.73, -10.98, 'CD_KATANGA'],
               ['Kolwezi', 25.47, -10.71, 'CD_KATANGA'],
-              ['Albertville', 29.19, -5.94, 'CD_KATANGA'],
+              ['Albertville', 29.19, -5.94, 'CD_KATANGA_NORTH_RCD'],
               ['Kamina', 24.99, -8.74, 'CD_KATANGA'],
               ['Luluabourg', 22.41, -5.89, 'CD_KASAI_WEST'],
               ['Tshikapa', 20.80, -6.42, 'CD_KASAI_WEST'],
@@ -21158,7 +21159,8 @@ export default function App() {
             }
             const orientPop37 = (pops.CD_ORIENTALE || 0) + (pops.CD_ORIENTALE_ITURI || 0);
             const kivuPop37 = (pops.CD_KIVU || 0) + (pops.CD_KIVU_EAST_AFDL || 0);
-            if (!(pops.CD_LEOPOLDVILLE > orientPop37 && orientPop37 > kivuPop37 && kivuPop37 > pops.CD_KATANGA && pops.CD_KATANGA > pops.CD_EQUATEUR && pops.CD_SUD_KASAI > 0.55)) {
+            const katangaPop37 = (pops.CD_KATANGA || 0) + (pops.CD_KATANGA_NORTH_RCD || 0);
+            if (!(pops.CD_LEOPOLDVILLE > orientPop37 && orientPop37 > kivuPop37 && kivuPop37 > katangaPop37 && katangaPop37 > pops.CD_EQUATEUR && pops.CD_SUD_KASAI > 0.55)) {
               return fail(`congo_pop_order_${JSON.stringify(pops)}`);
             }
           }
@@ -24327,7 +24329,7 @@ export default function App() {
           const zaiMeta48 = getOwnerMeta('ZAI', 48);
           const siaMeta48 = getOwnerMeta('SIA', 48);
           if (
-            cdProvs.length !== 9 ||
+            cdProvs.length !== 10 ||
             cdRes47.some((o: string) => o !== 'COD') ||
             cdRes48.some((o: string) => o !== 'ZAI') ||
             !kin48 || getCityOwner(kin48, 48) !== 'ZAI' ||
@@ -31291,6 +31293,142 @@ export default function App() {
           if (ev74.length < 38) return fail(`events74_low_${ev74.length}`);
           for (const b of ev74) {
             if (!Array.isArray(b.coords) || b.coords.length !== 2) return fail(`ev74_coords_${b.id}`);
+          }
+
+          return true;
+        },
+      },
+      {
+        name: 'Scenario 31 Dicembre 1998 — Step 75: Croazia 100%, Kosovo, BIH_1998, 2ª Guerra Congo (RCD), Badme, Puntland (SOM_1960), Comore (COM_ANJ_1998 vs Mohéli), Talebani ~85%, Astana, BCE/Euro-11 & Anti-1999',
+        run: () => {
+          const fail = (why: string) => {
+            console.error('[TEST-251]', why);
+            return false;
+          };
+          const findFeat = (id: string, cntr = '') => {
+            const found = [...loadedProvs, ...loadedHbs].find(
+              (f: any) => String(f.id || f.properties?.id || '').toUpperCase() === id.toUpperCase()
+            );
+            return found || { id, properties: { id, NUTS_ID: id, CNTR_CODE: cntr } };
+          };
+
+          // 1. Metadata Step 75
+          if (STEPS[75]?.d !== 'DIC 1998') return fail(`step75_d_${STEPS[75]?.d}`);
+          if (STEP_YEARS[75] !== 1998.98) return fail(`step75_yr_${STEP_YEARS[75]}`);
+          if (STEP_CHRONOLOGICAL_DATES[75] !== '1998-12-31') return fail(`step75_date_${STEP_CHRONOLOGICAL_DATES[75]}`);
+
+          // 2. Croazia 100% (fine UNTAES 15 gen) & Cambogia KH22 -> CAM
+          if (resolveHistoricalTruth(findFeat('HR025_RSK'), 75).o !== 'HRV_REP') return fail('hr025_75_not_hrv');
+          if (resolveHistoricalTruth(findFeat('HR026_RSK'), 75).o !== 'HRV_REP') return fail('hr026_75_not_hrv');
+          if (resolveHistoricalTruth(findFeat('KH22'), 75).o !== 'CAM') return fail('kh22_75_not_cam');
+
+          // 3. Seconda Guerra del Congo — 5 RCD vs 5 COD
+          const rcdIds = ['CD_KIVU_EAST_AFDL', 'CD_KIVU', 'CD_ORIENTALE', 'CD_ORIENTALE_ITURI', 'CD_KATANGA_NORTH_RCD'];
+          const codIds = ['CD_LEOPOLDVILLE', 'CD_KASAI_WEST', 'CD_SUD_KASAI', 'CD_KATANGA', 'CD_EQUATEUR'];
+          for (const id of rcdIds) {
+            const r = resolveHistoricalTruth(findFeat(id), 75);
+            if (r.o !== 'RCD') return fail(`drc75_rcd_${id}_${r.o}`);
+          }
+          for (const id of codIds) {
+            const r = resolveHistoricalTruth(findFeat(id), 75);
+            if (r.o !== 'COD') return fail(`drc75_cod_${id}_${r.o}`);
+          }
+
+          // 4. Somalia Puntland (autonomo, bandiera SOM_1960 anti-2009) & Comore (Mohéli COM vs Anjouan COM_ANJ)
+          const pl = resolveHistoricalTruth(findFeat('SO_PUNTLAND'), 75);
+          if (pl.o !== 'PUNTLAND') return fail(`pl75_${pl.o}`);
+          if (getOwnerMeta('PUNTLAND', 75).overlordCode !== 'SOM') return fail('puntland_overlord_not_som');
+          if (resolveHistoricalFlag('PUNTLAND', 75)?.entity_id !== 'SOM_1960') return fail('puntland_flag_not_som1960');
+          if (resolveHistoricalTruth(findFeat('HIST_XX_ITALIAN_SOMALILAND'), 75).o !== 'SOM') return fail('som75');
+          if (resolveHistoricalTruth(findFeat('HIST_XX_BRITISH_SOMALILAND'), 75).o !== 'SML') return fail('sml75');
+
+          if (resolveHistoricalTruth(findFeat('KM_COMOROS'), 75).o !== 'COM') return fail('km_main75');
+          if (resolveHistoricalTruth(findFeat('KM_MOHELI'), 75).o !== 'COM') return fail('km_moheli75');
+          if (resolveHistoricalTruth(findFeat('KM_ANJOUAN_MOHELI'), 75).o !== 'COM_ANJ') return fail('km_anj75');
+          if (resolveHistoricalTruth(findFeat('KM_MOHELI'), 74).o !== 'COM_ANJ') return fail('km_moheli74_not_anj');
+
+          // 5. Delegazione pre-1998 senza regressioni (SO_PUNTLAND, CD_KATANGA_NORTH_RCD, KM_MOHELI)
+          for (let st = 0; st < 75; st++) {
+            const pRes = resolveHistoricalTruth(findFeat('SO_PUNTLAND'), st);
+            const sRes = resolveHistoricalTruth(findFeat('HIST_XX_ITALIAN_SOMALILAND'), st);
+            if (pRes.o !== sRes.o || pRes.fac !== sRes.fac) return fail(`deleg98_pl_s${st}_${pRes.o}_${sRes.o}`);
+            const kRes = resolveHistoricalTruth(findFeat('CD_KATANGA_NORTH_RCD'), st);
+            const ktRes = resolveHistoricalTruth(findFeat('CD_KATANGA'), st);
+            if (kRes.o !== ktRes.o || kRes.fac !== ktRes.fac) return fail(`deleg98_kt_s${st}_${kRes.o}_${ktRes.o}`);
+          }
+          for (let st = 0; st < 74; st++) {
+            const mRes = resolveHistoricalTruth(findFeat('KM_MOHELI'), st);
+            const cRes = resolveHistoricalTruth(findFeat('KM_COMOROS'), st);
+            if (mRes.o !== cRes.o || mRes.fac !== cRes.fac) return fail(`deleg98_km_s${st}_${mRes.o}_${cRes.o}`);
+          }
+
+          // 6. Afghanistan ~85% Talebani (28) vs NE Alleanza del Nord (6) & Macao POR & Brčko RS
+          for (const id of ['AF_BAL', 'AF_BAM', 'AF_JOW', 'AF_FYB', 'AF_SAR', 'AF_SAM', 'AF_BGL', 'AF_KDZ', 'AF_DAY', 'AF_KAB', 'AF_KHO']) {
+            if (resolveHistoricalTruth(findFeat(id), 75).o !== 'AFG_TALIBAN') return fail(`af75_tal_${id}`);
+          }
+          for (const id of ['AF_PAN', 'AF_BDS', 'AF_TAK', 'AF_KAP', 'AF_PAR', 'AF_NUR']) {
+            if (resolveHistoricalTruth(findFeat(id), 75).o !== 'AFG') return fail(`af75_na_${id}`);
+          }
+          if (resolveHistoricalTruth(findFeat('CHN_MACAU'), 75).o !== 'POR') return fail('macau75_not_por');
+          if (resolveHistoricalTruth(findFeat('BA_HIST_BRCKO'), 75).o !== 'SRPSKA') return fail('brcko75_not_rs');
+          if (resolveHistoricalTruth(findFeat('YUG_HIST_KOSOVO'), 75).o !== 'FRY') return fail('kosovo75_not_fry');
+          if (resolveHistoricalTruth(findFeat('SOV_ADM1_RUS_31_Chechnya'), 75).o !== 'ICH') return fail('ich75');
+
+          // 7. Nuove bandiere verbatim 1998 & continuità anti-1999
+          if (resolveHistoricalFlag('BIH', 74)?.entity_id !== 'BIH_1992') return fail('flag_bih74');
+          if (resolveHistoricalFlag('BIH', 75)?.entity_id !== 'BIH_1998') return fail('flag_bih75');
+          if (resolveHistoricalFlag('COM_ANJ', 74)?.entity_id !== 'COM_ANJ_1997') return fail('flag_anj74');
+          if (resolveHistoricalFlag('COM_ANJ', 75)?.entity_id !== 'COM_ANJ_1998') return fail('flag_anj75');
+          if (!getCountryFlagSvg('BIH', 75) || !getCountryFlagSvg('COM_ANJ', 75)) return fail('flag_svg_75_empty');
+          if (resolveHistoricalFlag('COM', 75)?.entity_id !== 'COM_1996') return fail('flag_com75');
+          if (resolveHistoricalFlag('COD', 75)?.entity_id !== 'COD_1997') return fail('flag_cod75');
+          if (resolveHistoricalFlag('AFG_TALIBAN', 75)?.entity_id !== 'AFG_TALIBAN_1997') return fail('flag_tal75');
+
+          // 8. Governance & Organizzazioni (Anti-1999 guardrails)
+          if (getOwnerMeta('KAZ', 75).capital !== 'Astana') return fail(`kaz75_cap_${getOwnerMeta('KAZ', 75).capital}`);
+          if (!/Habibie/i.test(getOwnerMeta('IDN', 75).leader || '')) return fail('idn75_habibie');
+          if (!/Kim Dae-jung/i.test(getOwnerMeta('ROK', 75).leader || '')) return fail('rok75_kdj');
+          if (!/Abubakar/i.test(getOwnerMeta('NGA', 75).leader || '')) return fail('nga75_abubakar');
+          if (!/Obuchi/i.test(getOwnerMeta('JAP', 75).leader || '')) return fail('jap75_obuchi');
+          if (!/D'Alema/i.test(getOwnerMeta('ITA', 75).leader || '')) return fail('ita75_dalema');
+          if (!/Schröder/i.test(getOwnerMeta('BRD', 75).leader || '')) return fail('brd75_schroeder');
+          if (!/Caldera/i.test(getOwnerMeta('VEN', 75).leader || '')) return fail('ven75_caldera');
+          if (!/Primakov/i.test(getOwnerMeta('RUS_FED', 75).leader || '')) return fail('rus75_primakov');
+          if (/Putin/i.test(getOwnerMeta('RUS_FED', 75).leader || '') && !/No Putin/i.test(getOwnerMeta('RUS_FED', 75).leader || '')) {
+            return fail('rus75_putin_anach');
+          }
+
+          const getOrg = (oid: string) => INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === oid);
+          const nato75 = getOrgStateAtStep(getOrg('nato')!, 75);
+          const natoCodes75 = new Set(nato75.activeMembers.map((m: any) => m.code));
+          if (natoCodes75.has('POL') || natoCodes75.has('CZE') || natoCodes75.has('HUN')) return fail('nato75_pre1999_anach');
+          const ceca75 = getOrgStateAtStep(getOrg('ceca')!, 75);
+          if (!/BCE/i.test(ceca75.statusLabel) || !/Euro-11/i.test(ceca75.statusLabel)) return fail('ue75_bce');
+
+          // 9. Linee del fronte aperte / chiuse & eventi Step 75
+          for (const closedId of ['croatia_untaes_zone_1996', 'cenepa_momep_dmz_1995', 'cambodia_anlong_veng_kr_front_1996']) {
+            const cl = HISTORICAL_FORTIFICATION_LINES.find((x: any) => x.id === closedId);
+            if (cl?.activeSteps?.includes(75)) return fail(`closed_fort_still_75_${closedId}`);
+          }
+          for (const openId of [
+            'kosovo_war_uck_kvm_front_1998',
+            'drc_second_congo_war_front_1998',
+            'eritrea_ethiopia_badme_zalambessa_front_1998',
+            'afghanistan_taliban_ne_front_1998',
+            'sierra_leone_ruf_advance_1998',
+            'angola_lusaka_collapse_front_1998',
+            'guinea_bissau_civil_war_front_1998',
+            'colombia_zona_distension_1998',
+            'sri_lanka_vanni_kilinochchi_1998',
+            'bosnia_dayton_iebl_sfor_1996',
+          ]) {
+            const op = HISTORICAL_FORTIFICATION_LINES.find((x: any) => x.id === openId);
+            if (!op?.activeSteps?.includes(75)) return fail(`missing_fort75_${openId}`);
+          }
+          const ev75 = HISTORICAL_BATTLES.filter((b: any) => b.step === 75);
+          if (ev75.length < 48) return fail(`events75_low_${ev75.length}`);
+          for (const b of ev75) {
+            if (!Array.isArray(b.coords) || b.coords.length !== 2) return fail(`ev75_coords_${b.id}`);
           }
 
           return true;
