@@ -5,10 +5,11 @@ import { resolveFeature, resolveHB, applyStep68Overrides, applyStep69Overrides, 
 import { isFrenchPacificProvince } from './frenchPacificProvinces';
 import { getOwnerMeta } from './owners';
 import { getExtendedToponym } from './historicalToponyms';
-import { STEPS, STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938 } from './historySteps';
+import { STEPS, STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938, STEP_DIC_1939 } from './historySteps';
 import { applyDec1936Overrides, cleanJan1936Truth } from './dec1936Overrides';
 import { applyDec1937Overrides } from './dec1937Overrides';
 import { applyDec1938Overrides } from './dec1938Overrides';
+import { applyDec1939Overrides } from './dec1939Overrides';
 import { buildFeaturePopulationContext } from './historicalPopulation';
 import { refineCroatiaSplitTimeline } from './croatiaSplitTimeline';
 import { SPLIT_1992_PARENTS, refineSplit1992Timeline } from './splits1992Timeline';
@@ -309,6 +310,15 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     const base2 = resolveHistoricalTruth(feature, 2);
     const over = applyDec1938Overrides(feature, base2);
     if (over.note && over.note !== base2.note) {
+      return { ...over, historicalContext: over.note };
+    }
+    return over;
+  }
+  // Scenario intercalato DIC 1939 (Step 80): parte sempre da SET 1939 (step = 5, <= 30 Set) + override Ott-Dic 1939 (zero leak 1940+)
+  if (step === STEP_DIC_1939) {
+    const base5 = resolveHistoricalTruth(feature, 5);
+    const over = applyDec1939Overrides(feature, base5);
+    if (over.note && over.note !== base5.note) {
       return { ...over, historicalContext: over.note };
     }
     return over;

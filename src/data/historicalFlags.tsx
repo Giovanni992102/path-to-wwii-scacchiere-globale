@@ -485,10 +485,12 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   EUS_1936: { dataUrl: EUS_1936_DATA_URL, width: 1000, height: 560 },
   ZSFSR_1936: { dataUrl: ZSFSR_1936_DATA_URL, width: 1200, height: 600 },
   CHI_PROV_1937: { dataUrl: CHI_PROV_1937_DATA_URL, width: 960, height: 600 },
+  BOH_1939: { dataUrl: BOH_1939_DATA_URL, width: 900, height: 600 },
 };
 
 import { EUS_1936_DATA_URL, ZSFSR_1936_DATA_URL } from './flags/flags1936Dec';
 import { CHI_PROV_1937_DATA_URL } from './flags/flags1937Dec';
+import { BOH_1939_DATA_URL } from './flags/flags1939Dec';
 import { FLAGS_1936 } from './flags/flags1936';
 
 import { canonicalizeOwnerCode } from './owners';
@@ -1017,6 +1019,12 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
     officialSvgFlag(
       'CHI_PROV_1937',
       'Governo Provvisorio della Repubblica di Cina (Pechino, 14 Dic 1937 – 30 Mar 1940 · Bandiera a Cinque Colori)'
+    ),
+
+  BOH_1939: () =>
+    officialSvgFlag(
+      'BOH_1939',
+      'Protettorato di Boemia e Moravia — Tricolore ufficiale (16 Mar 1939 – Mag 1945 · Reich Tedesco)'
     ),
 
 
@@ -4838,7 +4846,9 @@ export function getCountryFlagSvg(ownerKey: string, step: number = 0): string {
         ? 0
         : step === 79 && !['MEJ', 'MEJ_1936'].includes(cleanKey) && canon !== 'MEJ'
           ? 2
-          : step;
+          : step === 80 && !['BOH_1939'].includes(cleanKey)
+            ? 5
+            : step;
 
   const fn =
 
@@ -4957,6 +4967,40 @@ export function getSecondaryCoFlag(
   // Scenario DIC 1938 (Step 79 intercalato tra OTT 1938 e MAR 1939): delega stretta a step 2 (zero leak 1939+)
   if (step === 79) {
     return getSecondaryCoFlag(ownerCode, 2, context);
+  }
+  // Scenario DIC 1939 (Step 80 intercalato tra SET 1939 e GIU 1940):
+  // - Protettorato di Boemia e Moravia: doppia insegna GER + BOH_1939 (tricolore ufficiale dal 16 mar 1939)
+  // - Resto: delega stretta a step 5 (SET 1939) -> zero leak 1940+
+  if (step === 80) {
+    const BOH_FIDS = new Set([
+      'CZE_PRAHA',
+      'CZE_BRNO',
+      'CZE_PLZEN',
+      'CZE_OSTRAVA',
+      'CZE_OLOMOUC',
+      'CZE_JIHOCESKY',
+      'CZE_KLADNO',
+      'CZE_KOLIN',
+      'CZE_HRADEC_KRALOVE',
+      'CZE_PARDUBICE',
+      'CZE_ZLIN',
+      'CZE_VYSOCINA',
+    ]);
+    if (display === 'BOH_1939') {
+      return {
+        code: 'GER',
+        title: 'Reich Tedesco — Sovranità del Protettorato di Boemia e Moravia (16 Marzo 1939)',
+        openTarget: 'GER',
+      };
+    }
+    if (code === 'GER' && BOH_FIDS.has(fidUpper)) {
+      return {
+        code: 'BOH_1939',
+        title: 'Protettorato di Boemia e Moravia — Tricolore ufficiale (16 Marzo 1939 – Maggio 1945)',
+        openTarget: 'BOH_1939',
+      };
+    }
+    return getSecondaryCoFlag(ownerCode, 5, context);
   }
   if (display === 'RAJ_VICEROY') {
     return {

@@ -14102,6 +14102,28 @@ const DEC_1938_GOVERNANCE_RULES: readonly GovernanceRule[] = [
   { ids: ['CHL'], minStep: 79, maxStep: 79, leader: 'Presidente Pedro Aguirre Cerda (Frente Popular · dal 24 Dic 1938)', capital: 'Santiago' },
 ];
 
+const DEC_1939_GOVERNANCE_RULES: readonly GovernanceRule[] = [
+  { ids: ['GER'], minStep: 80, maxStep: 80, f: 'Asse', leader: 'Führer Adolf Hitler (Polonia · GG 4 Distretti NO Galizien · Danzica & Memel · Phoney War)', capital: 'Berlino' },
+  { ids: ['ITA'], minStep: 80, maxStep: 80, f: 'Asse', l: "Regno d'Italia — Non Belligerante (Albania ALB_1939 · Libia 4 Prov. Metropolitane)", leader: 'Re Vittorio Emanuele III · Benito Mussolini (Patto d’Acciaio 22 Mag · Non Belligeranza Set 1939)', capital: 'Roma' },
+  { ids: ['SOV'], minStep: 80, maxStep: 80, f: 'Comintern', l: 'Unione Sovietica (URSS · Espulsa dalla SdN il 14 Dic 1939)', leader: 'Iosif Stalin · Molotov (Esteri) · Kresy annessi 1–2 Nov · Guerra d’Inverno 30 Nov 1939', capital: 'Mosca' },
+  { ids: ['FIN'], minStep: 80, maxStep: 80, f: 'Neutrale', l: 'Repubblica di Finlandia (Guerra d’Inverno · ZERO Cessioni Pre-Mar 1940)', leader: 'Pres. Kyösti Kallio · P.M. Risto Ryti (1° Dic) · Maresc. C.G. Mannerheim', capital: 'Helsinki' },
+  { ids: ['POL'], minStep: 80, maxStep: 80, f: 'Alleati', l: 'Repubblica di Polonia — Governo in Esilio ad Angers (Francia)', leader: 'Pres. Władysław Raczkiewicz · P.M. Gen. Władysław Sikorski (post-Kock 6 Ott 1939)', capital: 'Angers (in esilio)' },
+  { ids: ['SLO'], minStep: 80, maxStep: 80, f: 'Fantoccio', l: 'Repubblica Slovacca (14 Mar 1939 · Spiš/Orava/Čadca)', leader: 'Presidente Jozef Tiso (dal 26 Ott 1939)', capital: 'Bratislava' },
+  { ids: ['SPA'], minStep: 80, maxStep: 80, f: 'Asse', l: 'Estado Español — Guerra Civile Conclusa (1° Apr 1939 · Neutrale)', leader: 'Generalísimo Francisco Franco (100% SPA · Aquila di San Giovanni)', capital: 'Madrid' },
+  { ids: ['SIA', 'THA'], minStep: 80, maxStep: 80, l: 'Regno di Thailandia (ex Siam · Ridenominazione 24 Giu 1939)', leader: 'P.M. Feldm. Plaek Phibunsongkhram (Phibun)', capital: 'Bangkok' },
+  { ids: ['VAT'], minStep: 80, maxStep: 80, leader: 'Papa Pio XII (Eugenio Pacelli · eletto 2 Mar 1939)', capital: 'Città del Vaticano' },
+  { ids: ['IRQ'], minStep: 80, maxStep: 80, leader: 'Re Faisal II (minorenne · Reggente ‘Abd al-Ilah · dal 4 Apr 1939)', capital: 'Baghdad' },
+  { ids: ['AST'], minStep: 80, maxStep: 80, leader: 'Re Giorgio VI · P.M. Robert Menzies (dal 26 Apr 1939 · in guerra 3 Set)', capital: 'Canberra' },
+  { ids: ['BOL'], minStep: 80, maxStep: 80, leader: 'Gen. Carlos Quintanilla (dal 23 Ago 1939 · morte Germán Busch)', capital: 'La Paz' },
+  { ids: ['USA'], minStep: 80, maxStep: 80, leader: 'Franklin Delano Roosevelt (Neutrality Act Cash & Carry · 4 Nov 1939)', capital: 'Washington' },
+  { ids: ['EST'], minStep: 80, maxStep: 80, f: 'Neutrale', l: 'Repubblica d’Estonia (Indipendente · Basi URSS dal 28 Set 1939)', leader: 'Presidente Konstantin Päts (anti-1940: ancora sovrana)', capital: 'Tallinn' },
+  { ids: ['LAT'], minStep: 80, maxStep: 80, f: 'Neutrale', l: 'Repubblica di Lettonia (Indipendente · Basi URSS dal 5 Ott 1939)', leader: 'Presidente Kārlis Ulmanis (anti-1940: ancora sovrana)', capital: 'Riga' },
+  { ids: ['LIT'], minStep: 80, maxStep: 80, f: 'Neutrale', l: 'Repubblica di Lituania (Indipendente · Vilnius 10 Ott 1939)', leader: 'Presidente Antanas Smetona (basi URSS · Memel ceduta al Reich Mar 1939)', capital: 'Kaunas' },
+  { ids: ['WJ_CHI'], minStep: 80, maxStep: 80, f: 'Fantoccio', l: 'Governi Provvisorio (Pechino) & Riformato (Nanchino) · 5 Colori', leader: 'Wang Kemin / Liang Hongzhi (NO Wang Jingwei fino al 30 Mar 1940)', capital: 'Nanchino / Pechino' },
+  { ids: ['MEJ'], minStep: 80, maxStep: 80, f: 'Fantoccio', l: 'Governo Autonomo Unito del Mengjiang (1° Set 1939 · 7 Strisce)', leader: 'Principe Demchugdongrub (De Wang)', capital: 'Kalgan' },
+  { ids: ['TUR'], minStep: 80, maxStep: 80, l: 'Repubblica di Turchia (+Hatay 63ª Provincia · Giu–Lug 1939)', leader: 'Presidente İsmet İnönü (neutrale · patto mutua assistenza anglo-francese 19 Ott)', capital: 'Ankara' },
+];
+
 type DynamicLeader = string | ((s?: number) => string);
 
 interface InternalRule extends Omit<GovernanceRule, 'leader'> {
@@ -14179,6 +14201,34 @@ export function applyChronologicalStateOverrides(meta: OwnerConfig, step: number
         rule.l !== undefined
           ? typeof rule.l === 'function'
             ? () => (rule.l as (s: number, prev: OwnerConfig) => string)(79, next)
+            : () => rule.l as string
+          : next.l;
+      next = {
+        ...next,
+        ...(rule.c !== undefined ? { c: rule.c } : {}),
+        ...(rule.f !== undefined ? { f: rule.f } : {}),
+        ...(rule.shortName !== undefined ? { shortName: rule.shortName } : {}),
+        ...(resolvedLeader !== undefined ? { leader: resolvedLeader } : {}),
+        ...(rule.capital !== undefined ? { capital: rule.capital } : {}),
+        ...(rule.tier !== undefined ? { tier: rule.tier } : {}),
+        ...(rule.overlordCode !== undefined ? { overlordCode: rule.overlordCode } : {}),
+        ...(rule.isSubject !== undefined ? { isSubject: rule.isSubject } : {}),
+        l: resolvedLabel,
+      };
+    }
+    return next;
+  }
+
+  // Scenario intercalato DIC 1939 (Step 80): parte da SET 1939 (5) + override Ott-Dic 1939
+  if (step === 80) {
+    let next = applyChronologicalStateOverrides(meta, 5);
+    for (const rule of DEC_1939_GOVERNANCE_RULES as readonly InternalRule[]) {
+      if (!rule.ids.includes(id)) continue;
+      const resolvedLeader = typeof rule.leader === 'function' ? rule.leader(80) : rule.leader;
+      const resolvedLabel =
+        rule.l !== undefined
+          ? typeof rule.l === 'function'
+            ? () => (rule.l as (s: number, prev: OwnerConfig) => string)(80, next)
             : () => rule.l as string
           : next.l;
       next = {

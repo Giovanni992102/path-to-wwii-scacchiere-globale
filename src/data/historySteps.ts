@@ -63,14 +63,14 @@ export const STEPS: StepInfo[] = [
   },
   {
     d: 'SET 1939',
-    t: 'Invasione della Polonia — Scoppio della WWII',
-    headline: 'La Guerra Totale si Infrange sull\'Europa',
-    desc: 'Il 1° settembre la Wehrmacht invade la Polonia; il 3 settembre Gran Bretagna e Francia dichiarano guerra alla Germania. Il 17 settembre l\'Unione Sovietica invade la Polonia orientale (Kresy). In Cina le armate nazionaliste ottengono una clamorosa vittoria difensiva respingendo l\'offensiva giapponese nella Prima Battaglia di Changsha nello Hunan.',
+    t: 'Invasione della Polonia — Scoppio della WWII (Apr – 30 Set 1939)',
+    headline: 'La Guerra Totale si Infrange sull\'Europa (fino al 30 Settembre 1939)',
+    desc: 'Al 30 settembre 1939 (prima dell\'assorbimento sovietico formale dei Kresy e dell\'istituzione del Governatorato Generale) la Wehrmacht e l\'Armata Rossa hanno travolto la Polonia: Varsavia ha capitolato il 27–28 settembre e il Trattato tedesco-sovietico di amicizia e frontiera del 28 settembre delinea la spartizione lungo il Bug e il Narew. Regno Unito e Francia (3 set), Sudafrica (6 set) e Canada (10 set) hanno dichiarato guerra alla Germania; l\'Italia dichiara la "non belligeranza". In aprile l\'Italia ha invaso l\'Albania, in giugno il Siam è stato rinominato Thailandia e Hatay si è riunito alla Turchia; il 1° settembre nasce il Governo Autonomo Unito del Mengjiang (7 strisce). A est Zhukov vince a Khalkhin Gol (tregua 15–16 set) e la Cina respinge la Prima Offensiva su Changsha.',
     theaterEvents: {
-      europe: 'La Polonia è spartita tra Germania e URSS. Inizia la "Strana Guerra" (Phoney War) sul fronte occidentale.',
-      asia: 'Prima Battaglia di Changsha: il Generale cinese Xue Yue respinge l\'11ª Armata giapponese nello Hunan. Al Passo di Kunlun (Guangxi) le truppe cinesi lanciano un contrattacco vittorioso.',
-      africa: 'I Dominions britannici (Sudafrica, Australia, Canada, Nuova Zelanda) dichiarano guerra alla Germania.',
-      americas: 'Stati Uniti dichiarano la neutralità formale ma avviano il programma Cash and Carry.',
+      europe: 'Patto d\'Acciaio (22 mag), Patto Molotov-Ribbentrop (23 ago) e scoppio della WWII (1° set Polonia/Danzica, 3 set UK/FRA/AST/NZL, 17 set invasione URSS, 27–28 set resa di Varsavia e Trattato GER–URSS). Patto di mutua assistenza URSS–Estonia (28 set). "Strana Guerra" statica sul fronte occidentale.',
+      asia: 'Thailandia (ex Siam, 24 giu, PM Phibun); annessione di Hatay alla Turchia (29 giu / 23 lug); Libro Bianco britannico sulla Palestina (17 mag); unificazione del Mengjiang (1° set, 7 strisce). Tregua di Khalkhin Gol/Nomonhan (15–16 set) e Prima Battaglia di Changsha (set–ott) nello Hunan.',
+      africa: 'Libia Italiana: 4 province costiere integrate nel Regno d\'Italia (R.D.L. 70, 9 gen). I Dominions britannici (Sudafrica 6 set, Australia, Nuova Zelanda) entrano in guerra.',
+      americas: 'Canada in guerra (10 set). Conferenza di Panama (23 set – 3 ott): zona di sicurezza emisferica. USA neutrali.',
     },
   },
   {
@@ -1229,6 +1229,24 @@ export const STEPS: StepInfo[] = [
         "VIII Conferenza Panamericana — Dichiarazione di Lima sulla solidarietà continentale (24 dic). Cile: insediamento del Presidente Pedro Aguirre Cerda (Frente Popular, 24 dic). Chaco Boreal: confini definitivi ratificati dal lodo arbitrale del 10 ottobre 1938.",
     },
   },
+  {
+    d: 'DIC 1939',
+    t: "SPARTIZIONE POLONIA (4 ZONE), GUERRA D'INVERNO, URSS FUORI SdN, GRAF SPEE, CASH & CARRY, NANNING & ANTI-1940",
+    headline:
+      "Scenario al 31 Dicembre 1939 (1 Ott – 31 Dic 1939) · Polonia in 4 Zone (Annessioni Reich Ott, Governatorato Generale 4 Distretti NO Galizien, URSS 1–2 Nov, Vilnius→LIT 10 Ott, Spiš/Orava→SLO) · Gov. in Esilio POL ad Angers · Lettonia (5 Ott) & Lituania (10 Ott) Basi URSS (3 Baltici ANCORA Indipendenti) · Guerra d'Inverno FIN (30 Nov–31 Dic · Terijoki · Mannerheim/Summa Regge · Suomussalmi · Petsamo · NO Cessioni Pre-Mar 1940) · Espulsione URSS dalla SdN (14 Dic) · Scapa Flow (14 Ott) & Phoney War Statica · Battaglia del Río de la Plata / Graf Spee (13–17 Dic) · USA Neutrality Act Cash & Carry (4 Nov) · Cina: Nanning (24 Nov) vs Changsha CHI, Hainan/Spratly/Nanchang JAP, Mengjiang 7 Strisce, WJ_CHI 5 Strisce Pre-Mar 1940 · Libia 4 Province Metropolitane vs Territorio Militare del Sud · Albania ALB_1939 & Italia Non Belligerante",
+    desc:
+      "Al 31 dicembre 1939 la Seconda Guerra Mondiale ha ridisegnato l'Europa orientale e acceso due nuovi fronti, restando però statica ad occidente (\"Strana Guerra\"). Dopo l'ultima resistenza polacca a Kock (6 ottobre) e la formazione del governo in esilio a Angers (Sikorski/Raczkiewicz), la Polonia è divisa in quattro entità: territori annessi direttamente al Reich tedesco (Warthegau, Danzica-Prussia Occ., Alta Slesia, Zichenau), Governatorato Generale (4 distretti originari: Cracovia, Varsavia, Radom, Lublino — NO Galizien fino all'agosto 1941), Kresy annessi formalmente alle RSS Bielorussa e Ucraina (1–2 nov), Vilnius ceduta alla Lituania (10 ott) e Spiš/Orava/Čadca alla Slovacchia. Lettonia (5 ott) e Lituania (10 ott) seguono l'Estonia nei patti sulle basi militari sovietiche ma tutti e tre gli Stati baltici restano ancora sovrani e indipendenti. Il 30 novembre l'URSS attacca la Finlandia (Guerra d'Inverno), insediando il governo fantoccio di Terijoki (Kuusinen): al 31 dicembre la Linea Mannerheim/Summa regge, Suomussalmi volge alla disfatta sovietica e l'Armata Rossa occupa Petsamo e porzioni di confine senza alcuna cessione formale (Pace di Mosca solo il 12 marzo 1940). Il 14 dicembre l'URSS viene espulsa dalla Società delle Nazioni. In Atlantico il 14 ottobre l'U-47 affonda la HMS Royal Oak a Scapa Flow; il 13–17 dicembre la corazzata tascabile Admiral Graf Spee è messa alle strette al Río de la Plata e si autoaffonda a Montevideo. Il 4 novembre gli USA approvano la clausola cash and carry. In Cina cadono Nanning (24 nov) nel Guangxi mentre Changsha resta cinese;Hainan, Spratly e Nanchang sono giapponesi; nessun regime Wang Jingwei fino al marzo 1940.",
+    theaterEvents: {
+      europe:
+        "Polonia: resa di Kock (6 ott), governo in esilio ad Angers (Raczkiewicz/Sikorski), annessioni dirette Reich (8–26 ott), Governatorato Generale (4 distretti: Krakau, Warschau, Radom, Lublin — NO Galizien), annessione sovietica formale dei Kresy (1–2 nov), Vilnius alla Lituania (10 ott), Spiš/Orava alla Slovacchia. Stati Baltici ancora indipendenti con basi sovietiche (EST 28 set, LAT 5 ott, LIT 10 ott). Guerra d'Inverno FIN (30 nov–31 dic): Terijoki/Kuusinen, Linea Mannerheim/Summa tiene (16–22 dic), Suomussalmi/Salla/Ladoga/Petsamo attivi (nessuna cessione pre-12 mar 1940). Espulsione URSS dalla SdN (14 dic). Scapa Flow / HMS Royal Oak (14 ott). Strana Guerra statica ad ovest; Italia non belligerante; Protettorato di Boemia e Moravia (BOH_1939); Spagna 100% SPA; Albania ALB_1939.",
+      asia:
+        "Cina: occupazione giapponese di Nanning nel Guangxi (24 nov · Kunlunguan in corso dic 1939); Hainan (10 feb), Spratly/Shinnan Guntō (30–31 mar) e Nanchang (27 mar) occupate; Changsha vittoriosamente difesa da Xue Yue (CHI). Mengjiang unito (7 strisce, 1° set); governi collaborazionisti ancora a 5 strisce (WJ_CHI, NO Wang Jingwei fino al 30 mar 1940). Tregua di Khalkhin Gol (set status quo). Hatay integrata in Turchia (29 giu/23 lug); Thailandia (ex Siam, PM Phibun); dimissioni dei governi provinciali del Congresso in India (autunno); Libro Bianco Palestina (17 mag); Re Faisal II in Iraq (4 apr).",
+      africa:
+        "Libia Italiana: 4 province costiere (Tripoli, Misurata, Bengasi, Derna) integrate nel territorio metropolitano del Regno d'Italia (R.D.L. 70, 9 gen 1939); Territorio Militare del Sud resta amministrazione separata. Dominions britannici mobilitati; Africa italiana non belligerante fino al 10 giu 1940.",
+      americas:
+        "USA: revisione Neutrality Act con clausola cash and carry (4 nov 1939). Dichiarazione di Panama (3 ott · zona di sicurezza emisferica). Battaglia del Río de la Plata (13 dic) e autoaffondamento della Admiral Graf Spee a Montevideo (17 dic). Bolivia: colpo militare di Carlos Quintanilla (ago).",
+    },
+  },
 ];
 
 /** Indice stabile dello scenario intercalato 31 Dicembre 1936 (posizionato cronologicamente tra 0 e 78). */
@@ -1237,8 +1255,10 @@ export const STEP_DIC_1936 = 77;
 export const STEP_DIC_1937 = 78;
 /** Indice stabile dello scenario intercalato 31 Dicembre 1938 (posizionato cronologicamente tra 2 e 3). */
 export const STEP_DIC_1938 = 79;
+/** Indice stabile dello scenario intercalato 31 Dicembre 1939 (posizionato cronologicamente tra 5 e 6). */
+export const STEP_DIC_1939 = 80;
 
-/** Sequenza cronologica canonica dell'intera timeline: GEN 1936 (0) -> DIC 1936 (77) -> DIC 1937 (78) -> MAR 1938 (1) -> OTT 1938 (2) -> DIC 1938 (79) -> MAR 1939 (3) -> ... -> DIC 1999 (76). */
+/** Sequenza cronologica canonica dell'intera timeline: GEN 1936 (0) -> DIC 1936 (77) -> DIC 1937 (78) -> MAR 1938 (1) -> OTT 1938 (2) -> DIC 1938 (79) -> MAR 1939 (3) -> ... -> SET 1939 (5) -> DIC 1939 (80) -> GIU 1940 (6) -> ... -> DIC 1999 (76). */
 export const TIMELINE_ORDER: readonly number[] = [
   0,
   STEP_DIC_1936,
@@ -1246,7 +1266,11 @@ export const TIMELINE_ORDER: readonly number[] = [
   1,
   2,
   STEP_DIC_1938,
-  ...Array.from({ length: 74 }, (_, idx) => idx + 3),
+  3,
+  4,
+  5,
+  STEP_DIC_1939,
+  ...Array.from({ length: 71 }, (_, idx) => idx + 6),
 ];
 
 export const FIRST_CHRONOLOGICAL_STEP = TIMELINE_ORDER[0];

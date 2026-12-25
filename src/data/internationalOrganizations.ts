@@ -173,9 +173,18 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
         toStep: 5,
         status: 'crisis',
         statusLabel: 'Crollo Operativo',
-        phaseTitle: 'Scoppio della WWII — Espulsione dell’URSS (Dicembre 1939)',
+        phaseTitle: 'Scoppio della WWII — Polonia Spartita (Set 1939)',
         summary:
-          'Con l’invasione di Polonia e Finlandia il sistema di sicurezza collettiva collassa. Il 14 dicembre 1939 l’Assemblea approva l’unico atto punitivo estremo dell’ente: l’espulsione dell’Unione Sovietica per la Guerra d’Inverno.',
+          'Con l’invasione di Polonia (1°/17 set 1939) il sistema di sicurezza collettiva collassa. Al 30 settembre 1939 l’URSS siede ancora nel Consiglio Permanente (espulsione solo il 14 dicembre per la Guerra d’Inverno).',
+      },
+      {
+        fromStep: 5.5,
+        toStep: 5.5,
+        status: 'crisis',
+        statusLabel: 'URSS Espulsa (14 Dic 1939)',
+        phaseTitle: 'Guerra d’Inverno — Espulsione dell’URSS dalla SdN (14 Dic 1939)',
+        summary:
+          'A seguito dell’aggressione sovietica alla Finlandia (30 novembre 1939), il 14 dicembre 1939 l’Assemblea approva l’unico atto punitivo estremo dell’ente: l’espulsione dell’Unione Sovietica ai sensi dell’Art. 16.',
       },
       {
         fromStep: 6,
@@ -200,13 +209,13 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 0, dateLabel: 'Lug 1936', title: 'Fine delle Sanzioni all’Italia', detail: 'La SdN revoca le sanzioni economiche dopo la conquista italiana di Addis Abeba.' },
       { step: 78, dateLabel: '26 Mag 1937', title: 'Ammissione del Regno d’Egitto', detail: 'Dopo il Trattato Anglo-Egiziano (1936) e l’abolizione delle Capitolazioni (Montreux, 8 mag), l’Egitto entra nella SdN.' },
       { step: 78, dateLabel: '11 Dic 1937', title: 'L’Italia lascia Ginevra', detail: 'Dopo Germania e Giappone (1933), anche il Regno d’Italia notifica il ritiro dalla Società delle Nazioni.' },
-      { step: 5, dateLabel: '14 Dic 1939', title: 'Espulsione dell’URSS', detail: 'Per l’aggressione alla Finlandia, l’Unione Sovietica viene espulsa ai sensi dell’Art. 16.' },
+      { step: 80, dateLabel: '14 Dic 1939', title: 'Espulsione dell’URSS', detail: 'Per l’aggressione alla Finlandia, l’Unione Sovietica viene espulsa ai sensi dell’Art. 16.' },
       { step: 18, dateLabel: '20 Apr 1946', title: 'Scioglimento Ufficiale', detail: 'La 21ª Assemblea chiude la Società delle Nazioni trasferendo beni e mandati all’ONU.' },
     ],
     members: [
       { code: 'UK', role: 'Consiglio Permanente', joinStep: 0, leaveStep: 19, exitReason: 'Scioglimento SdN (1946)' },
       { code: 'FRA', role: 'Consiglio Permanente', joinStep: 0, leaveStep: 19, exitReason: 'Scioglimento SdN (1946)' },
-      { code: 'SOV', role: 'Consiglio Permanente', joinStep: 0, leaveStep: 6, exitType: 'Espulso', exitReason: 'Espulsa il 14 dicembre 1939 per l’invasione della Finlandia' },
+      { code: 'SOV', role: 'Consiglio Permanente', joinStep: 0, leaveStep: 5.5, exitType: 'Espulso', exitReason: 'Espulsa il 14 dicembre 1939 per l’invasione della Finlandia' },
       { code: 'ITA', role: 'Consiglio Permanente', joinStep: 0, leaveStep: 0.75, exitType: 'Uscito', exitReason: 'Ritiro notificato l’11 dicembre 1937' },
       { code: 'CHI', role: 'Membro', joinStep: 0, leaveStep: 19 },
       { code: 'POL', role: 'Membro', joinStep: 0, leaveStep: 19 },
@@ -4641,7 +4650,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
 
 export function getOrgStateAtStep(org: InternationalOrganization, step: number): ResolvedOrgState {
   // Scenario intercalato DIC 1936 (step 77) mappato sulla coordinata cronologica 0.5 (tra 0 e 1)
-  const evalStep = step === 77 ? 0.5 : step === 78 ? 0.75 : step === 79 ? 2.5 : step;
+  const evalStep = step === 77 ? 0.5 : step === 78 ? 0.75 : step === 79 ? 2.5 : step === 80 ? 5.5 : step;
   let activePhase = org.phases[0];
   for (const ph of org.phases) {
     if (evalStep >= ph.fromStep && evalStep <= ph.toStep) {

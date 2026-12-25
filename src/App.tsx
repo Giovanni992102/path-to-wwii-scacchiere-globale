@@ -9,6 +9,7 @@ import {
   STEP_DIC_1936,
   STEP_DIC_1937,
   STEP_DIC_1938,
+  STEP_DIC_1939,
   TIMELINE_ORDER,
   FIRST_CHRONOLOGICAL_STEP,
   LAST_CHRONOLOGICAL_STEP,
@@ -16572,7 +16573,7 @@ export default function App() {
           const byId = new Map(INTERNATIONAL_ORGANIZATIONS.map((o) => [o.id, o]));
           for (const org of INTERNATIONAL_ORGANIZATIONS) {
             for (let s = 0; s < STEPS.length; s++) {
-              const evalS = s === STEP_DIC_1936 ? 0.5 : s === STEP_DIC_1937 ? 0.75 : s === STEP_DIC_1938 ? 2.5 : s;
+              const evalS = s === STEP_DIC_1936 ? 0.5 : s === STEP_DIC_1937 ? 0.75 : s === STEP_DIC_1938 ? 2.5 : s === STEP_DIC_1939 ? 5.5 : s;
               const covered = org.phases.some((ph) => evalS >= ph.fromStep && evalS <= ph.toStep);
               if (!covered) return fail(`${org.id}_gap_s${s}`);
             }
@@ -16680,7 +16681,7 @@ export default function App() {
 
           const pipe = processHistoricalCartographyPipeline(loadedProvs || [], loadedHbs || [], [], true);
           for (let s = 18; s < STEPS.length; s++) {
-            if (s === STEP_DIC_1936 || s === STEP_DIC_1937 || s === STEP_DIC_1938) continue; // DIC 1936/1937/1938 intercalati sono prebellici (non postbellici)
+            if (s === STEP_DIC_1936 || s === STEP_DIC_1937 || s === STEP_DIC_1938 || s === STEP_DIC_1939) continue; // DIC 1936/1937/1938/1939 intercalati sono pre-1940 (non postbellici)
             const st = pipe.stats[s];
             if ((st.facArea['Asse'] || 0) > 0 || (st.facArea['Fantoccio'] || 0) > 0) {
               return fail(`postwar_axis_or_puppet_area_s${s}`);
@@ -27061,7 +27062,7 @@ export default function App() {
 
           // Audit di tutti i 57 step (0..56) su tutte e 5 le province del Sinai
           for (let s = 0; s < STEPS.length; s++) {
-            if (s === STEP_DIC_1936 || s === STEP_DIC_1937 || s === STEP_DIC_1938) continue; // DIC 1936 / 1937 / 1938 verificati da Test #253 / #254 / #255 via resolveHistoricalTruth
+            if (s === STEP_DIC_1936 || s === STEP_DIC_1937 || s === STEP_DIC_1938 || s === STEP_DIC_1939) continue; // DIC 1936 / 1937 / 1938 / 1939 verificati da Test #253 / #254 / #255 / #256 via resolveHistoricalTruth
             for (const id of ids) {
               const r = resolveFeature(feats[id], s);
               const expOwner =
@@ -32045,6 +32046,105 @@ export default function App() {
           if (ev79.size < 16) return fail(`ev79_too_few_${ev79.size}`);
           if (!HISTORICAL_FORTIFICATION_LINES.some((fl) => fl.id === 'spain_catalonia_front_1938' && fl.activeSteps.includes(79))) return fail('fort_spain79_missing');
           if (!HISTORICAL_FORTIFICATION_LINES.some((fl) => fl.id === 'first_vienna_award_border_1938' && fl.activeSteps.includes(79))) return fail('fort_vienna79_missing');
+
+          return true;
+        },
+      },
+      {
+        name: "Test #256: Scenario DIC 1939 (Step 80 Intercalato — Polonia 4 Zone, Boemia-Moravia BOH_1939, Danzica/Memel GER, Baltici Indipendenti, Guerra d'Inverno FIN Zero Cessioni, URSS Espulsa SdN 14 Dic, Graf Spee, Scapa Flow, Cash & Carry, Nanning & Anti-1940)",
+        run: () => {
+          const fail = (reason: string) => {
+            console.error('[Test #256 FAIL]', reason);
+            return false;
+          };
+
+          // 1. Timeline intercalation & chronological dates
+          if (
+            STEP_DIC_1939 !== 80 ||
+            TIMELINE_ORDER.indexOf(5) !== 8 ||
+            TIMELINE_ORDER.indexOf(80) !== 9 ||
+            TIMELINE_ORDER.indexOf(6) !== 10 ||
+            STEPS[80]?.d !== 'DIC 1939' ||
+            STEP_YEARS[80] !== 1939.98 ||
+            STEP_CHRONOLOGICAL_DATES[5] !== '1939-09-30' ||
+            STEP_CHRONOLOGICAL_DATES[80] !== '1939-12-31'
+          ) {
+            return fail('timeline_intercalation_80_invalid');
+          }
+
+          const allLoaded = [...loadedProvs, ...loadedHbs];
+          const byId = new Map<string, any>();
+          for (const ft of allLoaded) {
+            const k = String(ft.id || ft.properties?.id || ft.properties?.NUTS_ID || '').toUpperCase().trim();
+            if (k) byId.set(k, ft);
+          }
+          const resolveId = (id: string, s: number) => {
+            const ft = byId.get(id.toUpperCase());
+            if (!ft) return null;
+            return resolveHistoricalTruth(ft, s);
+          };
+
+          // 2. Danzig & Memel fixed to GER; Bohemia-Moravia Protectorate + BOH_1939 verbatim flag
+          if (resolveId('DANZIG', 80)?.o !== 'GER') return fail('danzig80_not_ger');
+          if (resolveId('MEMEL_HIST_TERRITORY', 80)?.o !== 'GER') return fail('memel80_not_ger');
+          if (resolveId('CZE_PRAHA', 80)?.o !== 'GER') return fail('praha80_not_ger');
+          const bohSvg = getCountryFlagSvg('BOH_1939', 80);
+          if (!bohSvg || !bohSvg.includes('data:image/svg+xml;base64,')) return fail('boh1939_flag_missing');
+          const prahaCo = getSecondaryCoFlag('GER', 80, { fidUpper: 'CZE_PRAHA' });
+          if (prahaCo?.code !== 'BOH_1939') return fail('praha80_missing_boh_coflag');
+          const bohRev = getSecondaryCoFlag('GER', 80, { displayFlagCode: 'BOH_1939' });
+          if (bohRev?.code !== 'GER') return fail('boh1939_missing_ger_overlord');
+
+          // 3. Poland 4 zones (GG 4 districts no Galizien, USSR Kresy, Vilnius->LIT, Spiš->SLO)
+          for (const gg of ['PL213', 'PL911', 'PL814', 'PL721']) {
+            const r = resolveId(gg, 80);
+            if (r?.o !== 'GER' || !String(r?.note || '').includes('4 distretti originari')) return fail(`gg80_${gg}`);
+          }
+          if (resolveId('PL_KRESY_BLR_1_GRODNO', 80)?.o !== 'SOV') return fail('kresy_blr80_not_sov');
+          if (resolveId('PL_KRESY_UKR_63_RIVNE', 80)?.o !== 'SOV') return fail('kresy_ukr80_not_sov');
+          if (resolveId('LT011', 80)?.o !== 'LIT') return fail('vilnius80_not_lit');
+          if (resolveId('CZE_SLO_SPIS', 80)?.o !== 'SLO') return fail('spis80_not_slo');
+          if (!String(getOwnerMeta('POL', 80).capital || '').includes('Angers')) return fail('pol80_not_angers');
+
+          // 4. Baltics STILL independent (anti-1940)
+          if (resolveId('EE001', 80)?.o !== 'EST') return fail('est80_not_indep');
+          if (resolveId('LV005', 80)?.o !== 'LAT') return fail('lat80_not_indep');
+          if (resolveId('LT022', 80)?.o !== 'LIT') return fail('lit80_not_indep');
+
+          // 5. Finland Winter War — ZERO border cessions pre-Mar 1940!
+          for (const fid of ['FIN_HIST_259_VYBORGSKY_DISTRICT', 'FIN_HIST_262_PETSAMO_DISTRICT', 'FIN_HIST_290_SUOJ_RVI_DISTRICT', 'FIN_HIST_HANKO', 'FI1D8']) {
+            if (resolveId(fid, 80)?.o !== 'FIN') return fail(`fin80_lost_early_${fid}`);
+          }
+
+          // 6. Spain 100% SPA, Hatay TUR, Libya 4 metro provinces, Thailandia, China (Nanning note, Changsha CHI, Hainan JAP, MEJ 7-stripe)
+          if (resolveId('ES511', 80)?.o !== 'SPA' || resolveId('ES300', 80)?.o !== 'SPA') return fail('spain80_not_100_spa');
+          if (resolveId('TR631', 80)?.o !== 'TUR') return fail('hatay80_not_tur');
+          if (!String(resolveId('LYTB', 80)?.note || '').includes('R.D.L. n. 70')) return fail('lytb80_missing_rdl70');
+          if (!String(getOwnerMeta('SIA', 80).l(80) || '').includes('Thailandia')) return fail('sia80_not_thailand');
+          if (!String(getOwnerMeta('ITA', 80).l(80) || '').includes('Non Belligerante')) return fail('ita80_not_nonbell');
+          if (resolveId('CHN_GUANGXI', 80)?.o !== 'CHI' || !String(resolveId('CHN_GUANGXI', 80)?.note || '').includes('Nanning')) return fail('guangxi80_invalid');
+          if (resolveId('CHN_HUNAN', 80)?.o !== 'CHI') return fail('hunan80_not_chi');
+          if (resolveId('CHN_HAINAN', 80)?.o !== 'JAP') return fail('hainan80_not_jap');
+          if (getCountryFlagSvg('MEJ', 80) === getCountryFlagSvg('MEJ_1936', 80)) return fail('mej80_still_1936_flag');
+
+          // 7. SdN expulsion split: SOV active at step 5 (30 Sep), EXPELLED at step 80 (14 Dec)!
+          const sdn = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'sdn')!;
+          if (!getOrgStateAtStep(sdn, 5).activeMembers.some((m) => m.code === 'SOV')) return fail('sdn5_sov_expelled_early');
+          if (getOrgStateAtStep(sdn, 80).activeMembers.some((m) => m.code === 'SOV')) return fail('sdn80_sov_still_active');
+
+          // 8. Events & Frontlines partition
+          const ev5 = new Set(HISTORICAL_BATTLES.filter((b: any) => b.step === 5).map((b: any) => b.id));
+          const ev80 = new Set(HISTORICAL_BATTLES.filter((b: any) => b.step === 80).map((b: any) => b.id));
+          const ev6 = new Set(HISTORICAL_BATTLES.filter((b: any) => b.step === 6).map((b: any) => b.id));
+          if (ev5.has('scapa_flow_1939') || ev5.has('suomussalmi_1939') || ev5.has('river_plate_1939')) return fail('dec1939_events_leaked_on_s5');
+          if (ev5.has('mannerheim_breakthrough_1940')) return fail('feb1940_event_leaked_on_s5');
+          if (!ev6.has('mannerheim_breakthrough_1940')) return fail('mannerheim_missing_on_s6');
+          for (const req of ['kock_1939', 'suomussalmi_1939', 'summa_mannerheim_1939', 'petsamo_1939', 'scapa_flow_1939', 'river_plate_1939', 'nanning_1939', 'sdn_expulsion_ussr_1939', 'us_cash_and_carry_1939']) {
+            if (!ev80.has(req)) return fail(`ev80_missing_${req}`);
+          }
+          for (const flId of ['winter_war_karelia_1939', 'winter_war_north_1939', 'poland_molotov_ribbentrop_1939', 'china_nanning_1939']) {
+            if (!HISTORICAL_FORTIFICATION_LINES.some((fl) => fl.id === flId && fl.activeSteps.includes(80))) return fail(`fort80_missing_${flId}`);
+          }
 
           return true;
         },
