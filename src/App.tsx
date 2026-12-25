@@ -13074,11 +13074,11 @@ export default function App() {
 
 
 
-          // 2. Copertura integrale delle 52 province NUTS-3 greche nel GeoDB
+          // 2. Copertura integrale delle 52 province NUTS-3 greche + Agio Oros (EL_AGIO_OROS) = 53 nel GeoDB
 
           const elProvs = loadedProvs.filter((f: any) => String(f.id || '').startsWith('EL'));
 
-          if (elProvs.length !== 52) return false;
+          if (elProvs.length !== 53) return false;
 
 
 
@@ -32842,6 +32842,29 @@ export default function App() {
           }
           if (/\bRehe\b/i.test(resId('CHN_MAN_JEHOL', 33).name || '')) return fail('post55_rehe_label_leak');
           if (/Chahar/i.test(resId('CHN_MEJ_CHAHAR_SOUTH', 30).name || '')) return fail('post52_chahar_label_leak');
+          return true;
+        },
+      },
+      {
+        name: 'Self-Test #264: Agio Oros / Monte Athos (EL_AGIO_OROS) — Autonomia Monastica & Timeline 1936–1999',
+        run: () => {
+          const fail = (msg: string) => {
+            console.error('[Self-Test #264 FAIL]', msg);
+            return false;
+          };
+          const athos = (s: number) =>
+            resolveHistoricalTruth({ id: 'EL_AGIO_OROS', properties: { id: 'EL_AGIO_OROS', NUTS_ID: 'EL_AGIO_OROS', CNTR_CODE: 'EL' } }, s);
+          for (const s of [0, 77, 78, 79, 5, 80, 81]) {
+            const r = athos(s);
+            if (r.o !== 'GRE' || !/Agio Oros|Athos/i.test(r.name || '')) return fail(`pre41_s${s}_${r.o}_${r.name}`);
+          }
+          for (const s of [8, 9, 10, 11, 82, 13, 83, 15]) {
+            if (athos(s).o !== 'GER') return fail(`axis_s${s}_not_GER`);
+          }
+          for (const s of [16, 17, 18, 84, 85, 19, 22, 24, 58, 76]) {
+            if (athos(s).o !== 'GRE') return fail(`post44_s${s}_not_GRE`);
+          }
+          if (!/Protocollo n\. 4/i.test(athos(58).note || '')) return fail('eec_1981_protocol_missing');
           return true;
         },
       },

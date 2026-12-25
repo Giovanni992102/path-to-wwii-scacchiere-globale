@@ -2194,21 +2194,19 @@ export const BALKAN_DISTRICTS_CATALOG: BalkanDistrictDef[] = [
     "nuts": "EL527",
     "country": "EL",
     "defaultOwner": "GRE",
-    "name": "Chalkidiki (Penisola Calcidica & Monte Athos)",
-    "capitalOrChefLieu": "Poligyros / Karyes",
+    "name": "Chalkidiki (Penisola Calcidica — Kassandra & Sithonia)",
+    "capitalOrChefLieu": "Poligyros",
     "historicalRegion": "Kentriki Makedonia",
     "keys": [
       "chalkidiki",
       "calcidica",
       "poligyros",
-      "athos",
-      "agion_oros",
       "kassandra",
       "sithonia",
       "el527"
     ],
-    "preAdminTitle": "Vasileion tis Ellados — Nomos Chalkidikis kai Agion Oros",
-    "preNote": "Penisola a tre dita (Kassandra, Sithonia, Athos); la penisola orientale ospita lo Stato Monastico Autonomo del Monte Athos (Agion Oros), millenario centro spirituale dell'Ortodossia mondiale retto da venti monasteri sovrani."
+    "preAdminTitle": "Vasileion tis Ellados — Nomos Chalkidikis",
+    "preNote": "Penisola calcidica comprendente le due dita occidentali di Kassandra e Sithonia; la terza penisola orientale costituisce l'entità autonoma separata del Monte Athos (EL_AGIO_OROS / Agio Oros)."
   },
   {
     "nuts": "EL531",
