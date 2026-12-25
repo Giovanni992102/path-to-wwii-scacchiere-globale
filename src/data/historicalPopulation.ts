@@ -95,6 +95,7 @@ export const STEP_YEARS: readonly number[] = [
   1996.98, // 73: DIC 1996
   1997.98, // 74: DIC 1997
   1998.98, // 75: DIC 1998
+  1999.98, // 76: DIC 1999
 ];
 
 type AnchorSeries = readonly [number, number][];
@@ -1020,7 +1021,7 @@ export function classifyFeatureDemographics(
   if (id === 'CD_ORIENTALE') return { region: 'BEL_CONGO', weight: a * 0.88 };
   if (id === 'CD_KIVU') return { region: 'BEL_CONGO', weight: a * 1.45 };
   if (id === 'CD_KATANGA' || id === 'CD_KATANGA_NORTH_RCD') return { region: 'BEL_CONGO', weight: a * 0.62 };
-  if (id === 'CD_EQUATEUR') return { region: 'BEL_CONGO', weight: a * 0.72 };
+  if (id === 'CD_EQUATEUR' || id === 'CD_EQUATEUR_NORTH_MLC') return { region: 'BEL_CONGO', weight: a * 0.72 };
   if (id === 'CD_KASAI_WEST') return { region: 'BEL_CONGO', weight: a * 0.85 };
   if (id === 'CD_SUD_KASAI') return { region: 'BEL_CONGO', weight: a * 5.10 };
   if (id === 'HIST_XX_BELGIAN_CONGO' || id.startsWith('CD_')) return { region: 'BEL_CONGO', weight: a };

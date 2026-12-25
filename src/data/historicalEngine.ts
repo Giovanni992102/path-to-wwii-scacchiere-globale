@@ -1,7 +1,7 @@
 import { HISTORICAL_CITIES, getCityOwner } from '../components/TacticalMap';
 import * as d3 from 'd3';
 import { ResolvedTerritory, StatsStep } from '../types';
-import { resolveFeature, resolveHB, applyStep68Overrides, applyStep69Overrides, applyStep70Overrides, applyStep71Overrides, applyStep72Overrides, applyStep73Overrides, applyStep74Overrides, applyStep75Overrides } from './georesolver';
+import { resolveFeature, resolveHB, applyStep68Overrides, applyStep69Overrides, applyStep70Overrides, applyStep71Overrides, applyStep72Overrides, applyStep73Overrides, applyStep74Overrides, applyStep75Overrides, applyStep76Overrides } from './georesolver';
 import { isFrenchPacificProvince } from './frenchPacificProvinces';
 import { getOwnerMeta } from './owners';
 import { getExtendedToponym } from './historicalToponyms';
@@ -15,6 +15,7 @@ import { SPLIT_1995_PARENTS, refineSplit1995Timeline } from './splits1995Timelin
 import { SPLIT_1996_PARENTS, refineSplit1996Timeline } from './splits1996Timeline';
 import { SPLIT_1997_PARENTS, refineSplit1997Timeline } from './splits1997Timeline';
 import { SPLIT_1998_PARENTS, refineSplit1998Timeline } from './splits1998Timeline';
+import { SPLIT_1999_PARENTS, refineSplit1999Timeline } from './splits1999Timeline';
 import { resolveWesternSaharaRasdSplit, refineWesternSaharaParentLabels } from './westernSaharaTimeline';
 
 /**
@@ -298,6 +299,20 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     };
     return refineCroatiaSplitTimeline(origFidUpper, step, resolveHistoricalTruth(parentView, step));
   }
+  // Pre-1999 deterministic delegation + era-accurate labels/notes for 1999 watertight split (CD_EQUATEUR_NORTH_MLC)
+  if (step < 76 && SPLIT_1999_PARENTS[origFidUpper]) {
+    const parentId = SPLIT_1999_PARENTS[origFidUpper];
+    const parentView = {
+      ...feature,
+      id: parentId,
+      properties: {
+        ...(feature.properties || {}),
+        id: parentId,
+        NUTS_ID: parentId,
+      },
+    };
+    return refineSplit1999Timeline(origFidUpper, step, resolveHistoricalTruth(parentView, step));
+  }
   // Pre-1998 deterministic delegation + era-accurate labels/notes for 1998 watertight splits
   if (SPLIT_1998_PARENTS[origFidUpper] && ((origFidUpper === 'KM_MOHELI' && step < 74) || (origFidUpper !== 'KM_MOHELI' && step < 75))) {
     const parentId = SPLIT_1998_PARENTS[origFidUpper];
@@ -450,6 +465,9 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
   }
   if (step >= 75) {
     resolved = applyStep75Overrides(feature, step, resolved);
+  }
+  if (step >= 76) {
+    resolved = applyStep76Overrides(feature, step, resolved);
   }
   resolved = refineCroatiaSplitTimeline(origFidUpper, step, resolved);
   resolved = refineWesternSaharaParentLabels(origFidUpper, step, resolved);
@@ -703,6 +721,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         cleanId === 'KM_MOHELI' ||
         cleanId === 'SO_PUNTLAND' ||
         cleanId === 'CD_KATANGA_NORTH_RCD' ||
+        cleanId === 'CD_EQUATEUR_NORTH_MLC' ||
         cleanId === 'RE_REUNION' ||
         cleanId === 'FRY10' ||
         cleanId === 'FRY20' ||
@@ -1321,6 +1340,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         cleanId === 'KM_MOHELI' ||
         cleanId === 'SO_PUNTLAND' ||
         cleanId === 'CD_KATANGA_NORTH_RCD' ||
+        cleanId === 'CD_EQUATEUR_NORTH_MLC' ||
         cleanId === 'FRY50' ||
         cleanId === 'ST_SAOTOME' ||
         cleanId === 'HIST_XX_SURINAME' ||
@@ -1453,6 +1473,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         cleanId === 'KM_MOHELI' ||
         cleanId === 'SO_PUNTLAND' ||
         cleanId === 'CD_KATANGA_NORTH_RCD' ||
+        cleanId === 'CD_EQUATEUR_NORTH_MLC' ||
         cleanId === 'HIST_XX_NICARAGUA' ||
         cleanId === 'HIST_XX_UGANDA' ||
         cleanId === 'HIST_XX_RIO_DE_ORO' ||

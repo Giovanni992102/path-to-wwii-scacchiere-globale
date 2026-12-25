@@ -113,6 +113,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   73: '1996-12-31', // DIC 1996: Nessun nuovo Stato ONU (185 stabili · Boutros-Ghali SG fino 31 dic, Annan 1° gen 1997); CTBT adottato (10/24 set); Shanghai Five (26 apr); Comunità RUS–BLR (2 apr); UE-15 (CIG Torino · Schengen 7); Afghanistan caduta Kabul (27 set · Emirato Talebano non riconosciuto · bandiera bianca pura pre-ott 1997); Iraq Erbil (31 ago KDP/PUK) & NFZ 33°N (Desert Strike); Libano Operazione Furore/Qana; Palestina elezioni ANP & Hebron ancora ISR; Cecenia Chasavjurt (31 ago · tutta ICH); Croazia UNTAES (Ris. 1037 · 15 gen); Bosnia Sarajevo riunificata & SFOR (20 dic); Prima Guerra del Congo AFDL (Goma/Bukavu/Bunia · Kisangani/Kinshasa ancora ZAI_1971); Taiwan 1ª elezione diretta; Pailin (CAM) & Anlong Veng (CAM_DK); Sri Lanka Kilinochchi; Guatemala pace 29 dic; Lima crisi ambasciata; Paci Mindanao/Abidjan/Abuja II/Mali; Nuove bandiere ETH_1996, SYC_1996, COM_1996, SML_1996 (TVL_1995 ancora senza Union Jack); Anti-1997 guardrails (NO Hong Kong PRC, NO caduta Mobutu/RDC, NO Hebron ANP, NO Annan SG/Blair/Sharif, NO morte Deng Xiaoping, NO Shahada talebana, NO rami ulivo TKM, NO Astana)
   74: '1997-12-31', // DIC 1997: Nessun nuovo Stato ONU (185 stabili · Kofi Annan 7° SG dal 1° gen); Passaggio Hong Kong UK->RPC (HKSAR 1° lug · HKG_1997 · Macao ancora POR); Fine Zaire -> RD del Congo (COD_1997 17 mag · Kabila · 9/9 CD_*); Kazakistan capitale Akmola (10 dic · NON Astana); ASEAN 9 (+LAO, +BUR 23 lug · CAM congelata); Trattato Amsterdam (2 ott · Schengen aeroporti ITA 26 ott / AUT 1° dic); Atto NATO–Russia (27 mag) & Madrid (8–9 lug · invito POL/CZE/HUN pre-1999); CWC (29 apr), Ottawa (3–4 dic), Kyoto (11 dic); Pace Tagikistan (27 giu), Russia–Cecenia (12 mag), Flotta Mar Nero/Sebastopoli (28–31 mag); Congo-Brazzaville (Sassou Nguesso 25 ott); Comore secessione Anjouan/Mohéli (COM_ANJ 3/11 ago · COM_1996); Sierra Leone golpe AFRC/RUF (25 mag); Liberia Taylor (2 ago); Albania Op. Alba (15 apr–12 ago); Hebron H1/H2 (15–17 gen); Afghanistan Mazar-i-Sharif (AFG_TALIBAN_1997 Shahada 27 ott · riconosciuto solo PAK/SAU/ARE); UNTAES ancora attiva (pre-15 gen 1998); UÇK Drenica (28 nov · no guerra); Nuove bandiere TKM_1997 (29 gen), TVL_1978 ripristinata (11 apr), COD_1997 (17 mag), HKG_1997 (1° lug), AFG_TALIBAN_1997 (27 ott); Anti-1998 guardrails (NO Astana, NO BIH 1998, NO Brčko Distretto, NO fine UNTAES, NO guerra Kosovo, NO Venerdì Santo, NO Kim Dae-jung insediato, NO dimissioni Suharto, NO 2ª Guerra Congo, NO Macao RPC, NO Euro)
   75: '1998-12-31', // DIC 1998: Nessun nuovo Stato ONU (185 stabili · Kofi Annan SG); Kazakistan Akmola -> Astana (6 mag); Euro-11 (2 mag) & BCE Francoforte (1° giu · Euro NON ancora attivo); Schengen frontiere terrestri ITA/AUT (fine mar / 1° apr); Venerdì Santo (10 apr / 22 mag · Omagh 15 ago), Nouméa (5 mag), Pokhran-II IND (11–13 mag) & Chagai-I/II PAK (28–30 mag), Statuto di Roma CPI (17 lug), Wye River (23 ott), Atto di Brasilia ECU–PER (26 ott); Croazia fine UNTAES (15 gen · 100% HRV_REP); Guerra del Kosovo (Prekaz mar · KVM OSCE 13 ott · Podujevo dic); Bosnia BIH_1998 (4 feb · Brčko rinviato); Seconda Guerra del Congo (2 ago · RCD/RPA/UPDF ~38–40% est/NE vs COD/AGO/ZWE/NAM); Guerra Eritrea–Etiopia (Badme 6–12 mag · Zalambessa · Bure); Puntland autonomo (1° ago · Garowe · bandiera SOM_1960); Comore Mohéli rientro (COM_1996) vs Anjouan COM_ANJ_1998 (25 feb); Afghanistan Talebani ~85% (Mazar-i-Sharif 8 ago, Bamyan 13 set) vs NE Alleanza del Nord (Taloqan ott); Desert Fox Iraq (16–19 dic) & Accordo Washington KDP–PUK (set); Isole Hanish PCA (9 ott / 1° nov); Cambogia KH22->CAM (morte Pol Pot 15 apr); Colombia Zona de Distensión (7 nov); Nuove bandiere BIH_1998 (4 feb) & COM_ANJ_1998 (25 feb); Leadership: Habibie IDN, Kim Dae-jung ROK, Abubakar NGA, Obuchi JAP, D’Alema ITA, Schröder BRD, Primakov/El’cin RUS_FED, Caldera ancora VEN; Anti-1999 guardrails (NO Euro attivo, NO Amsterdam attivo, NO POL/CZE/HUN NATO, NO Račak/Allied Force/UNMIK, NO Brčko Distretto, NO Macao RPC, NO Timor Est referendum, NO Badme ripresa, NO assalto Freetown 6 gen, NO caduta Gbadolite, NO Chávez insediato, NO Putin, NO Kargil/2ª Guerra Cecena, NO Kiribati/Nauru/Tonga ONU)
+  76: '1999-12-31', // DIC 1999: Chiusura XX secolo · Nessun nuovo Stato indipendente (ONU 188: +KIR, +NRU, +TON 14 set); Passaggio Macao POR->PRC (MSAR 20 dic · Edmund Ho · MAC_1999); Canale di Panama 100% PAN (31 dic · Moscoso); Euro scritturale in 11 Stati (1° gen · NO GRE / NO banconote fino 2002); NATO 19 (+POL, +CZE, +HUN 12 mar); ASEAN 10 (+CAM 30 apr); Trattato di Amsterdam attivo (1° mag · Schengen GRE non ancora attivo); Devoluzione UK (Scozia/Galles 1° lug · NI 2 dic); Stato dell’Unione RUS–BLR (8 dic); Costituzione Bolivariana VEN (dic · Chávez · ancora 7 stelle); Kosovo UNMIK/KFOR (Ris. 1244 · 10 giu · Milošević ancora FRY); Brčko lodo arbitrale (5 mar · BIH · insediamento formale solo 8 mar 2000); Seconda Guerra Cecena (Dagestan ago–set · assedio Grozny in corso al 31 dic vs ICH sud); Kirghizistan Batken (13 ott); Skrunda chiusa (ott); Timor Est UNTAET (Ris. 1272 · 25 ott · referendum 30 ago 78,5% · INTERFET); North Maluku IDMU (4 ott · NO Banten/Gorontalo/Bangka); Kargil LoC ripristinata (26 lug); Badme ETH (feb) vs Zalambessa ERI; RDC 4-way Lusaka/MONUC (RCD-Goma, RCD-ML Ituri, MLC Gbadolite vs COD); Angola caduta Bailundo/Andulo (ott) & Jamba (dic); Sierra Leone Lomé (7 lug) & UNAMSIL; Libano evacuazione Jezzine (LBJA->LEB giu · LBNA ancora ISR fino mag 2000); Sharm el-Sheikh (set); Nuove bandiere MAC_1999 (20 dic), UK_FK_1999 (25 gen), UK_GS_1999 (14 feb), TUN_1999 (3 lug), JAP_1999 (13 ago); Leadership: Putin ad interim RUS_FED (31 dic), Musharraf PAK (12 ott), Wahid IDN (20 ott), Obasanjo NGA (29 mag · +CW), Mbeki SAF (16 giu), Barak ISR (6 lug), Abdullah II JOR (7 feb), Hamad Al Khalifa BHR (6 mar), Mohammed VI MAR (23 lug), Bouteflika DZA (27 apr), Tandja NER (22 dic), de la Rúa ARG (10 dic), Guéï CIV (24 dic), Mané GNB (7 mag), Azali COM (30 apr), Clinton USA (assolto 12 feb); Anti-2000 guardrails (NO Euro fisico, NO Grecia Euro/Schengen, NO caduta Grozny, NO insediamento Brčko 8 mar 2000, NO caduta Milošević, NO ritiro Israele Libano mag 2000, NO 2ª Intifada, NO Timor Est indip. 2002, NO elezione Putin mar 2000, NO fine guerra Eritrea-Etiopia, NO caduta Elephant Pass, NO Banten/Gorontalo/Bangka, NO Bush/Fox/fine Fujimori)
 };
 
 /**
@@ -3446,14 +3447,14 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     fotw_url: 'https://www.crwflags.com/fotw/flags/ma.html',
   },
 
-  // REGNO DI TUNISIA (Indipendenza: 20 marzo 1956)
+  // REGNO DI TUNISIA (Indipendenza: 20 marzo 1956 – 2 luglio 1999 pre-standardizzazione legge organica)
   {
     entity_id: 'TUN_1956',
     match_codes: ['TUN', 'TN', 'TUNISIA', 'KINGDOM_OF_TUNISIA', 'TUN_1956'],
     common_name: 'Regno di Tunisia',
     historical_name: 'Regno di Tunisia (Al-Mamlakah at-Tūnisiyyah — Indipendenza del 20 Marzo 1956)',
     valid_from: '1956-03-20',
-    valid_to: '9999-12-31',
+    valid_to: '1999-07-02',
     flag_status: 'official',
     flag_category: 'state_and_national',
     file_name: 'Flag_of_Tunisia.svg',
@@ -3652,7 +3653,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   // NAZIONI UNITE — BANDIERA UFFICIALE ONU & AMMINISTRAZIONI FIDUCIARIE (20 ottobre 1947+)
   {
     entity_id: 'UN_1947',
-    match_codes: ['UN', 'ONU', 'UN_1947', 'UNITED_NATIONS'],
+    match_codes: ['UN', 'ONU', 'UN_1947', 'UNITED_NATIONS', 'UNTAET', 'UNMIK'],
     common_name: 'Organizzazione delle Nazioni Unite (ONU)',
     historical_name: 'United Nations / ONU (Risoluzione Assemblea Generale 167 (II) del 20 Ottobre 1947)',
     valid_from: '1947-10-20',
@@ -9875,9 +9876,9 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   },
   {
     entity_id: 'RCD_1998',
-    match_codes: ['RCD', 'RCD_1998'],
-    common_name: 'RCD / Ribelli Est RDC (Seconda Guerra del Congo · 1998)',
-    historical_name: 'Rassemblement Congolais pour la Démocratie (RCD) — Continuità Bandiera RDC COD_1997 (Ago 1998–2003)',
+    match_codes: ['RCD', 'RCD_1998', 'RCD_ML', 'MLC'],
+    common_name: 'RCD / MLC / Ribelli Est RDC (Seconda Guerra del Congo · 1998–2003)',
+    historical_name: 'Rassemblement Congolais pour la Démocratie / MLC — Continuità Bandiera RDC COD_1997 (Ago 1998–2003)',
     valid_from: '1998-08-02',
     valid_to: '2003-06-30',
     flag_status: 'de_facto',
@@ -9885,8 +9886,84 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     file_name: 'Flag_of_the_Democratic_Republic_of_the_Congo_(1997–2003).svg',
     wikidata_item_id: 'Q974',
     license: 'Public Domain',
-    historical_rationale: 'Durante la Seconda Guerra del Congo (scoppiata il 2 agosto 1998) la ribellione dell’RCD sostenuta da Ruanda (RPA) e Uganda (UPDF) contende la sovranità sulla RDC mantenendo l’insegna statale blu con 7 stelle gialle.',
+    historical_rationale: 'Durante la Seconda Guerra del Congo (scoppiata il 2 agosto 1998) le fazioni ribelli RCD-Goma (Ruanda), RCD-ML (Uganda) e MLC (Jean-Pierre Bemba / Uganda) contendono la sovranità sulla RDC mantenendo l’insegna statale blu con 7 stelle gialle.',
     fotw_url: 'https://www.crwflags.com/fotw/flags/cd-1997.html',
+  },
+  // ── 1999: ISOLE FALKLAND, GEORGIA DEL SUD, TUNISIA, GIAPPONE & MACAO (MSAR) ───────────────────────────────
+  {
+    entity_id: 'UK_FK_1999',
+    match_codes: ['UK_FK_1999', 'FK_FALKLAND', 'FALKLAND', 'FALKLAND_ISLANDS'],
+    common_name: 'Isole Falkland (Blue Ensign · 1999+)',
+    historical_name: 'Falkland Islands — Blue Ensign con Stemma Ingrandito Senza Disco Bianco (25 Gennaio 1999+)',
+    valid_from: '1999-01-25',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Falkland_Islands.svg',
+    wikidata_item_id: 'Q189779',
+    license: 'Public Domain',
+    historical_rationale: 'Adottata il 25 gennaio 1999: rimuove il disco bianco attorno allo stemma coloniale e lo ingrandisce direttamente sul campo blu scuro (1:2, nave Desire, montone e motto Desire the Right).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/fk.html',
+  },
+  {
+    entity_id: 'UK_GS_1999',
+    match_codes: ['UK_GS_1999', 'SGSSI', 'SOUTH_GEORGIA'],
+    common_name: 'Georgia del Sud e Isole Sandwich Australi (1999+)',
+    historical_name: 'South Georgia and the South Sandwich Islands — Blue Ensign con Stemma Ingrandito (14 Febbraio 1999+)',
+    valid_from: '1999-02-14',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_South_Georgia_and_the_South_Sandwich_Islands.svg',
+    wikidata_item_id: 'Q35086',
+    license: 'Public Domain',
+    historical_rationale: 'Adottata il 14 febbraio 1999 (modificata nel 2002 solo per dettagli marginali): rimuove il disco bianco e ingrandisce lo scudo con leone, foca e pinguino sul campo blu scuro (1:2).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gs.html',
+  },
+  {
+    entity_id: 'TUN_1999',
+    match_codes: ['TUN_1999', 'TUN', 'TN', 'TUNISIA'],
+    common_name: 'Repubblica Tunisina (Standardizzazione 1999+)',
+    historical_name: 'Al-Jumhūriyyah at-Tūnisiyyah — Proporzioni Geometriche Codificate (3 Luglio 1999+)',
+    valid_from: '1999-07-03',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Tunisia.svg',
+    wikidata_item_id: 'Q948',
+    license: 'Public Domain',
+    historical_rationale: 'La legge organica n. 99-56 del 30 giugno 1999 (pubblicata il 3 luglio 1999) codifica con precisione geometrica le proporzioni del disco bianco, della mezzaluna e della stella rossa sul campo rosso (2:3).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/tn.html',
+  },
+  {
+    entity_id: 'JAP_1999',
+    match_codes: ['JAP_1999', 'JAP', 'JP', 'JAPAN', 'GIAPPONE', 'NIHON_KOKU'],
+    common_name: 'Giappone (Nisshōki — Legge 13 Ago 1999+)',
+    historical_name: 'Nihon-koku — Hinomaru / Nisshōki Codificato (Act on National Flag and Anthem, 13 Agosto 1999+)',
+    valid_from: '1999-08-13',
+    valid_to: '9999-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Japan.svg',
+    wikidata_item_id: 'Q17',
+    license: 'Public Domain',
+    historical_rationale: 'Con la Legge sulla Bandiera e l’Inno Nazionale del 13 agosto 1999 il Giappone codifica formalmente il Nisshōki / Hinomaru in proporzioni 2:3 con disco solare rosso cremisi (#BC002D) esattamente centrato (sostituendo il vecchio rapporto 7:10 decentrato del 1870).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/jp.html',
+  },
+  {
+    entity_id: 'MAC_1999',
+    match_codes: ['MAC_1999', 'MSAR', 'MACAU', 'MAC', 'MO'],
+    common_name: 'Regione Amministrativa Speciale di Macao (MSAR · 1999+)',
+    historical_name: 'MSAR (RPC) — Fiore di Loto Bianco, Ponte Nobre de Carvalho e 5 Stelle Dorate 2:3 (20 Dicembre 1999+)',
+    valid_from: '1999-12-20',
+    valid_to: '2099-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Macau.svg',
+    wikidata_item_id: 'Q14773',
+    license: 'Public Domain',
+    historical_rationale: 'Innalzata alla mezzanotte tra il 19 e il 20 dicembre 1999 con il passaggio di sovranità dal Portogallo alla Repubblica Popolare Cinese secondo il principio “Un Paese, due sistemi” (Capo dell’Esecutivo Edmund Ho).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/mo.html',
   },
   {
     entity_id: 'SOS_1992',
@@ -12298,6 +12375,28 @@ export function validateFlagAgainstAnachronism(
   }
   if (metadata.entity_id === 'RCD_1998' && targetDate < '1998-08-02') {
     return { isValid: false, reason: 'RCD rebellion (Second Congo War) erupted on Aug 2, 1998' };
+  }
+  // Guardrail 70: Transizioni & Continuità 1999 (MAC_1999, UK_FK_1999, UK_GS_1999, TUN_1999, JAP_1999, UNTAET/UNMIK -> UN_1947, anti-2000)
+  if (metadata.entity_id === 'UK_FK_1999' && targetDate < '1999-01-25') {
+    return { isValid: false, reason: 'UK_FK_1999 enlarged-arms Blue Ensign was adopted on Jan 25, 1999 (UK_FK_1948 applies prior)' };
+  }
+  if (metadata.entity_id === 'UK_FK_1948' && targetDate >= '1999-01-25') {
+    return { isValid: false, reason: 'UK_FK_1948 white-disc Blue Ensign was superseded on Jan 25, 1999 by UK_FK_1999' };
+  }
+  if (metadata.entity_id === 'UK_GS_1999' && targetDate < '1999-02-14') {
+    return { isValid: false, reason: 'UK_GS_1999 enlarged-arms Blue Ensign was adopted on Feb 14, 1999' };
+  }
+  if (metadata.entity_id === 'TUN_1999' && targetDate < '1999-07-03') {
+    return { isValid: false, reason: 'TUN_1999 organic-law standardized flag took effect on Jul 3, 1999 (TUN_1956 applies prior)' };
+  }
+  if (metadata.entity_id === 'JAP_1999' && targetDate < '1999-08-13') {
+    return { isValid: false, reason: 'JAP_1999 Act on National Flag and Anthem took effect on Aug 13, 1999 (JAP_SOVEREIGN_1952 applies prior)' };
+  }
+  if (metadata.entity_id === 'JAP_SOVEREIGN_1952' && targetDate >= '1999-08-13') {
+    return { isValid: false, reason: 'JAP_SOVEREIGN_1952 (1870–1999) was superseded on Aug 13, 1999 by JAP_1999' };
+  }
+  if (metadata.entity_id === 'MAC_1999' && targetDate < '1999-12-20') {
+    return { isValid: false, reason: 'MAC_1999 MSAR lotus flag took effect at midnight on Dec 20, 1999 (Portuguese Macau prior)' };
   }
   if (metadata.entity_id === 'RUS_1993' && targetDate < '1993-12-11') {
     return { isValid: false, reason: 'RUS_1993 2:3 dark-blue tricolor took effect with Decree 2126 on Dec 11, 1993 (RUS_1991 applies prior)' };

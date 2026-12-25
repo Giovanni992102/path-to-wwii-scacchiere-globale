@@ -7,6 +7,7 @@ import { SPLIT_1995_PARENTS, refineSplit1995Timeline } from './splits1995Timelin
 import { SPLIT_1996_PARENTS, refineSplit1996Timeline } from './splits1996Timeline';
 import { SPLIT_1997_PARENTS, refineSplit1997Timeline } from './splits1997Timeline';
 import { SPLIT_1998_PARENTS, refineSplit1998Timeline } from './splits1998Timeline';
+import { SPLIT_1999_PARENTS, refineSplit1999Timeline } from './splits1999Timeline';
 import { resolveBritishCameroonsProvince } from './britishCameroonsProvinces';
 import { resolveNigeriaProvince } from './nigeriaProvinces';
 import { resolveCongoProvince } from './congoProvinces';
@@ -17410,9 +17411,433 @@ export function applyStep75Overrides(ft: any, s: number, res: ResolvedTerritory)
   return res;
 }
 
+/**
+ * Step 76 — Scenario Geopolitico 31 Dicembre 1999 (Chiusura del XX Secolo):
+ * Macao MSAR (PRC), Canale di Panama 100% PAN, Kosovo UNMIK/KFOR (FRY de jure),
+ * Brčko Arbitrato BIH, Seconda Guerra Cecena (Grozny assediata vs ICH sud),
+ * Timor Est UNTAET, North Maluku (IDMU), Batken (KGZ), Kargil LoC, Badme ETH vs Zalambessa ERI,
+ * RDC 4-way (RCD-Goma, RCD-ML, MLC vs COD), Angola (Bailundo/Andulo/Jamba),
+ * Sierra Leone Lomé/UNAMSIL, Libano Jezzine (LBJA->LEB vs LBNA->ISR), Sharm el-Sheikh,
+ * Devoluzione UK & Costituzione Bolivariana VEN.
+ */
+export function applyStep76Overrides(ft: any, s: number, res: ResolvedTerritory): ResolvedTerritory {
+  if (s < 76) return res;
+  const p = ft?.properties || {};
+  const cleanId = String(ft?.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
+  const rawName = String(p.NAME_LATN || p.NUTS_NAME || p.NAME_ENGL || p.name || '').trim();
+
+  // 1. Passaggio di Sovranità di Macao (20 Dic 1999 -> MSAR / PRC)
+  if (cleanId === 'CHN_MACAU') {
+    return makeResult(
+      'MSAR',
+      'Macao — Regione Amministrativa Speciale della RPC (MSAR · 20 Dic 1999)',
+      '20 Dicembre 1999 (mezzanotte 19/20 dic): cessa l’amministrazione portoghese (ultimo territorio europeo residuo in Asia orientale) e il Portogallo trasferisce la sovranità di Macao alla Repubblica Popolare Cinese secondo il principio “Un Paese, due sistemi” (Capo dell’Esecutivo Edmund Ho; nuova bandiera del loto verde MAC_1999).',
+      'Comintern',
+      'Repubblica Popolare Cinese — MSAR Macao (Edmund Ho · 20 Dic 1999 · MAC_1999)'
+    );
+  }
+
+  // 2. Trasferimento Finale del Canale di Panama (31 Dic 1999 mezzogiorno -> 100% PAN)
+  if (cleanId === 'HIST_US_PCZ_PANAMA_CANAL_ZONE' || cleanId === 'HIST_XX_PANAMA') {
+    return makeResult(
+      'PAN',
+      cleanId === 'HIST_US_PCZ_PANAMA_CANAL_ZONE'
+        ? 'Canale di Panama — Piena Sovranità Panamense (31 Dic 1999 · Fine Presenza USA)'
+        : 'Panama — Trasferimento Finale del Canale di Panama (31 Dic 1999)',
+      '31 Dicembre 1999 (mezzogiorno): in attuazione definitiva dei Trattati Torrijos–Carter del 1977, gli Stati Uniti cedono la piena gestione operativa del Canale di Panama e restituiscono tutte le basi militari residue alla Repubblica di Panama (Pres. Mireya Moscoso, insediata il 1° set 1999). Rimossa definitivamente la bandiera statunitense.',
+      'Alleati',
+      'Repubblica di Panama — Pres. Mireya Moscoso (Canale 100% Sovrano · 31 Dic 1999)'
+    );
+  }
+
+  // 3. Kosovo — Operation Allied Force (24 Mar–10 Giu) & Amministrazione UNMIK / KFOR (Ris. ONU 1244)
+  if (cleanId === 'YUG_HIST_KOSOVO') {
+    return makeResult(
+      'UNMIK',
+      'Kosovo — Amministrazione Provvisoria ONU (UNMIK) & NATO KFOR (Ris. 1244 · Dic 1999)',
+      'Dopo il massacro di Račak (15 gen), i 78 giorni di bombardamenti NATO (Operation Allied Force, 24 mar–10 giu), l’Accordo di Kumanovo (9 giu) e la Risoluzione ONU 1244 (10 giu 1999), VJ/MUP serbi si ritirano totalmente. Il Kosovo resta de jure sovranità RFJ ma è amministrato da UNMIK (Bernard Kouchner) con forza KFOR. Oltre ~800.000 profughi albanesi rientrano; Mitrovica Nord resta tesa e separata de facto; UÇK smilitarizzato a settembre.',
+      'Neutrale',
+      'UNMIK / NATO KFOR (De jure RFJ · Ris. ONU 1244 · UN_1947)'
+    );
+  }
+
+  // 4. Bosnia ed Erzegovina — Arbitrato Finale su Brčko (5 Mar 1999 · Insediamento Formale solo 8 Mar 2000)
+  if (cleanId === 'BA_HIST_BRCKO') {
+    return makeResult(
+      'BIH',
+      'Brčko — Lodo Arbitrale Internazionale (5 Mar 1999 · Pre-Insediamento Mar 2000)',
+      '5 Marzo 1999: il lodo arbitrale internazionale sottrae il corridoio strategico di Brčko al controllo esclusivo della Republika Srpska, istituendo lo status di condominio neutrale autogovernato sotto la sovranità dello Stato centrale di Bosnia ed Erzegovina (l’insediamento formale del Distretto di Brčko avverrà solo l’8 marzo 2000).',
+      'Neutrale',
+      'Bosnia ed Erzegovina — Condominio Neutrale Brčko (Lodo 5 Mar 1999 · BIH_1998)'
+    );
+  }
+
+  // 5. Seconda Guerra Cecena (Dagestan ago–set, Assedio Grozny in corso al 31 dic vs ICH sud)
+  if (cleanId === 'SOV_ADM1_RUS_31_Chechnya' || cleanId === 'SOV_ADM1_RUS_31_CHECHNYA') {
+    return makeResult(
+      'RUS_FED',
+      'Cecenia Nord & Pianure — Assedio e Battaglia di Grozny in Corso (Dic 1999)',
+      'Ottobre–Dicembre 1999 (Seconda Guerra Cecena): dopo le incursioni islamiste in Dagestan e gli attentati di settembre, le truppe federali russe (1° ott) riprendono il nord del Terek, Gudermes (nov), Argun e Shali. Al 31 dicembre 1999 è in pieno svolgimento la sanguinosa Battaglia di Grozny (la città cadrà ai russi solo a inizio febbraio 2000).',
+      'Neutrale',
+      'Federazione Russa — Pres. ad interim Vladimir Putin (31 Dic 1999 · Grozny Assediata)'
+    );
+  }
+  if (cleanId === 'SOV_ADM1_RUS_31_CHECHNYA_SOUTH') {
+    return makeResult(
+      'ICH',
+      'Cecenia Meridionale — Rilievi di Vedeno, Shatoy & Itum-Kale (ICH · Dic 1999)',
+      '31 Dicembre 1999: mentre i federali russi assediano Grozny, i separatisti della Repubblica Cecena di Ichkeria difendono ancora settori urbani di Grozny e le valli montuose meridionali (Vedeno, Shatoy, Itum-Kale).',
+      'Neutrale',
+      'Repubblica Cecena di Ichkeria — Rilievi Montani Meridionali (Dic 1999)'
+    );
+  }
+  if (cleanId === 'SOV_ADM1_RUS_76_Dagestan') {
+    return makeResult(
+      'RUS_FED',
+      'Dagestan — Invasione Islamista Respinta (Botlikh / Tsumada / Novolakskoye · Ago–Set 1999)',
+      'Agosto–Settembre 1999: reparti islamisti provenienti dalla Cecenia (Basaev, al-Khattab) invadono i distretti occidentali del Dagestan (Botlikh, Tsumada, Novolakskoye) venendo respinti dalle forze federali russe alla vigilia della Seconda Guerra Cecena.',
+      'Neutrale',
+      'Federazione Russa — Repubblica del Dagestan (Riconquistato Set 1999)'
+    );
+  }
+
+  // 6. Kirghizistan (Batken 13 Ott 1999), Lettonia (Skrunda Ott 1999), Armenia (Parlamento 27 Ott 1999)
+  if (cleanId === 'SOV_ADM1_KGZ_170_Batken_Region' || cleanId === 'SOV_ADM1_KGZ_171_Osh_Region') {
+    return makeResult(
+      'KGZ',
+      cleanId === 'SOV_ADM1_KGZ_170_Batken_Region'
+        ? 'Regione di Batken — Nuova Provincia ADM1 Istituita (13 Ott 1999 · Crisi IMU)'
+        : 'Regione di Osh — Scorporo Sud-Occidentale di Batken (13 Ott 1999)',
+      'Dopo le incursioni armate dei militanti del Movimento Islamico dell’Uzbekistan (IMU, ago–ott 1999), il 13 ottobre 1999 il Kirghizistan scorpora la parte sud-occidentale di Osh istituendo la nuova provincia ADM1 di Batken.',
+      'Neutrale',
+      'Repubblica del Kirghizistan — Pres. Askar Akayev (Batken · 13 Ott 1999)'
+    );
+  }
+  if (cleanId.startsWith('LV0') || cleanId === 'HIST_XX_LATVIA') {
+    return {
+      ...res,
+      note: 'Ottobre 1999: la Federazione Russa completa la chiusura e lo smantellamento della stazione radar residua di Skrunda, restituendo il sito alla Lettonia.',
+    };
+  }
+  if (cleanId.startsWith('SOV_ADM1_ARM_') || cleanId === 'HIST_XX_ARMENIA') {
+    return {
+      ...res,
+      note: '27 Ottobre 1999: un commando armato assalta il Parlamento armeno a Yerevan uccidendo il primo ministro Vazgen Sargsyan; il fronte del Nagorno-Karabakh resta congelato.',
+    };
+  }
+
+  // 7. Timor Est — Referendum 30 Ago, INTERFET Set & UNTAET (Ris. ONU 1272 · 25 Ott 1999)
+  if (cleanId === 'TLS' || cleanId === 'TLS_COAST_IDN') {
+    return makeResult(
+      'UNTAET',
+      cleanId === 'TLS_COAST_IDN'
+        ? 'Timor Est (Dili / Costa Nord) — Amministrazione Transitoria ONU (UNTAET · Ott 1999)'
+        : 'Timor Est (Entroterra) — Amministrazione Transitoria ONU (UNTAET · Ris. 1272)',
+      '30 Agosto 1999: ~78,5% vota per l’indipendenza dall’Indonesia. Dopo violenze di milizie filo-indonesiane e lo sbarco INTERFET a guida australiana (19–20 set), Giacarta revoca l’annessione del 1976 (19–20 ott) e la Risoluzione ONU 1272 (25 ott) istituisce UNTAET (bandiera ONU UN_1947). Piena indipendenza solo il 20 maggio 2002.',
+      'Neutrale',
+      'ONU — UNTAET (Sérgio Vieira de Mello · INTERFET · Pre-Indip. 20 Mag 2002)'
+    );
+  }
+
+  // 8. Indonesia — North Maluku (IDMU · 4 Ott 1999), Ambon/Maluku, Aceh, Giacarta (Wahid)
+  if (cleanId === 'IDMU') {
+    return makeResult(
+      'IDN',
+      'Maluku Utara (North Maluku) — Nuova Provincia ADM1 Istituita (4 Ott 1999)',
+      '4 Ottobre 1999: l’Indonesia scorpora le isole settentrionali delle Molucche (Ternate, Tidore, Halmahera) da Maluku istituendo la nuova provincia ADM1 di North Maluku (Maluku Utara). Banten, Gorontalo e Bangka Belitung nasceranno solo a fine 2000.',
+      'Neutrale',
+      'Repubblica d’Indonesia — Pres. Abdurrahman Wahid (North Maluku · 4 Ott 1999)'
+    );
+  }
+  if (cleanId === 'IDMA' || cleanId === 'IDAC' || cleanId === 'IDJK') {
+    const idNames: Record<string, string> = {
+      IDMA: 'Maluku (Ambon) — Gravi Scontri Settari (1999 · Indonesia)',
+      IDAC: 'Aceh — Escalation Insurrezione Separatista GAM (1999 · Indonesia)',
+      IDJK: 'Giacarta — Pres. Abdurrahman Wahid & VP Megawati (20 Ott 1999)',
+    };
+    return makeResult(
+      'IDN',
+      idNames[cleanId] || `${rawName || cleanId} — Repubblica d’Indonesia (1999)`,
+      cleanId === 'IDMA'
+        ? '1999: violenti scontri settari inter-religiosi sconvolgono Ambon e le Molucche centrali; a ottobre viene scorporata la nuova provincia di North Maluku (Maluku Utara).'
+        : cleanId === 'IDAC'
+        ? '1999: crescita dell’insurrezione separatista del GAM e mobilitazioni referendarie in Aceh sotto la presidenza Wahid.'
+        : '20 Ottobre 1999: l’Assemblea Consultiva del Popolo elegge Abdurrahman Wahid Presidente (Megawati Sukarnoputri Vicepresidente), succedendo a B. J. Habibie. Il parlamento revoca l’annessione di Timor Est.',
+      'Neutrale',
+      'Repubblica d’Indonesia — Pres. Abdurrahman Wahid (20 Ott 1999)'
+    );
+  }
+
+  // 9. India & Pakistan — Guerra di Kargil (Mag–Lug 1999 · LoC Ripristinata Integralmente)
+  if (cleanId === 'IN_JK' || cleanId === 'PK_JK') {
+    return makeResult(
+      cleanId === 'IN_JK' ? 'IND' : 'PAK',
+      cleanId === 'IN_JK'
+        ? 'Jammu & Kashmir (Kargil) — Operation Vijay & Ripristino LoC (26 Lug 1999)'
+        : 'Azad Kashmir / Aree Settentrionali — Ritiro Post-Kargil (26 Lug 1999)',
+      'Maggio–26 Luglio 1999 (Guerra di Kargil): infiltrazioni pakistane nei settori alpini di Kargil, Dras e Batalik sul versante indiano della Linea di Controllo (LoC). Dopo la controffensiva indiana (Operation Vijay) e l’intesa USA–Pakistan del 4 luglio, il conflitto si chiude con il ripristino integrale della precedente LoC senza modifiche territoriali.',
+      'Neutrale',
+      cleanId === 'IN_JK'
+        ? 'Repubblica dell’India — PM Atal Bihari Vajpayee (LoC Ripristinata · Lug 1999)'
+        : 'Repubblica Islamica del Pakistan — Gen. Pervez Musharraf (Golpe 12 Ott 1999)'
+    );
+  }
+
+  // 10. Sri Lanka — Unceasing Waves III nel Vanni (Elephant Pass & Jaffna Ancora Colombo)
+  if (cleanId === 'LK_NP') {
+    return makeResult(
+      'CEY',
+      'Provincia Settentrionale (Vanni) — LTTE Unceasing Waves III (Nov 1999 · Jaffna/Elephant Pass Ancora SLA)',
+      'Novembre 1999: con l’offensiva Unceasing Waves III le Tigri Tamil (LTTE) travolgono vari presidi nel Vanni (Oddusuddan, Mankulam, Puliyankulam) minacciando Elephant Pass (che cadrà solo nell’aprile 2000; Jaffna resta sotto controllo governativo di Colombo).',
+      'Neutrale',
+      'Sri Lanka — Pres. Chandrika Kumaratunga vs LTTE (Vanni · Dic 1999)'
+    );
+  }
+
+  // 11. Afghanistan — Talebani ~85–90% (Dirottamento IC-814 a Kandahar Dic 1999) vs Alleanza del Nord NE
+  if (cleanId === 'AF_KAN') {
+    return makeResult(
+      'AFG_TALIBAN',
+      'Kandahar — Capitale Emirato Talebano & Dirottamento Indian Airlines 814 (24–31 Dic 1999)',
+      '24–31 Dicembre 1999: si consuma all’aeroporto di Kandahar il dirottamento del volo Indian Airlines 814 (IC-814). L’Emirato Islamico controlla ~85–90% del Paese (AFG_TALIBAN_1997).',
+      'Neutrale',
+      'Emirato Islamico dell’Afghanistan — Mullah Omar (Kandahar · Dic 1999)'
+    );
+  }
+  if (cleanId === 'AF_KAB') {
+    return makeResult(
+      'AFG_TALIBAN',
+      'Kabul & Piana di Shomali — Emirato Islamico (~85–90% del Paese · Dic 1999)',
+      '1999: i Talebani consolidano ~85–90% dell’Afghanistan (inclusa gran parte della piana di Shomali), mantenendo la bandiera bianca con Shahada nera (AFG_TALIBAN_1997).',
+      'Neutrale',
+      'Emirato Islamico dell’Afghanistan — Mullah Omar (AFG_TALIBAN_1997)'
+    );
+  }
+
+  // 12. Eritrea & Etiopia — Riconquista Etiope di Badme (Operation Sunset Feb 1999) vs Zalambessa ERI
+  if (cleanId === 'ETTI_NORTH_IT' || cleanId === 'ETTI') {
+    return makeResult(
+      'ETH',
+      cleanId === 'ETTI_NORTH_IT'
+        ? 'Tigray Settentrionale (Badme Riconquistata Feb 1999) — Fronte vs Eritrea'
+        : 'Tigray (Macallè) — Guerra Eritrea–Etiopia (Post-Operation Sunset 1999)',
+      '23–26 Febbraio 1999 (Operation Sunset): l’Etiopia sfonda le trincee eritree e riconquista la cittadina contesa di Badme. Seguono duri scontri a Tsorona (mar) e Bure; al 31 dicembre 1999 l’Etiopia detiene Badme mentre l’Eritrea conserva ancora Zalambessa (spallata finale e Accordo di Algeri solo nel 2000).',
+      'Neutrale',
+      'Repubblica Federale Democratica d’Etiopia — PM Meles Zenawi (Detiene Badme · Dic 1999)'
+    );
+  }
+  if (cleanId === 'HIST_XX_ERITREA_ITALY' || cleanId === 'HIST_XX_ERITREA_ASSAB_ENCLAVE') {
+    return makeResult(
+      'ERI',
+      cleanId === 'HIST_XX_ERITREA_ASSAB_ENCLAVE'
+        ? 'Eritrea (Assab / Fronte di Bure) — Guerra Eritrea–Etiopia (Dic 1999)'
+        : 'Eritrea — Badme Persa (Feb 1999) · Conserva Zalambessa (Pre-Mag 2000)',
+      'Febbraio–Dicembre 1999: persa Badme durante Operation Sunset (23–26 feb), l’Eritrea mantiene ancora Zalambessa e respinge gli assalti su Tsorona e Bure (offensiva finale etiope solo a maggio 2000).',
+      'Neutrale',
+      'Stato di Eritrea — Pres. Isaias Afwerki (Conserva Zalambessa · Dic 1999)'
+    );
+  }
+
+  // 13. RDC — Scissione 4-Way (RCD-Goma, RCD-ML Ituri, MLC Gbadolite vs COD), Lusaka & MONUC
+  if (cleanId === 'CD_EQUATEUR_NORTH_MLC') {
+    return makeResult(
+      'MLC',
+      'Équateur Nord (Gbadolite / Gemena / Lisala / Bumba) — MLC / Uganda (Lug–Dic 1999)',
+      'Luglio–Dicembre 1999 (Seconda Guerra del Congo): l’MLC di Jean-Pierre Bemba (sostenuto dall’Uganda) conquista Gbadolite (lug 1999) e consolida il nord dell’Équateur. Accordo di Lusaka (10 lug / ago) e missione ONU MONUC (Ris. 1279, 30 nov 1999).',
+      'Neutrale',
+      'MLC — Jean-Pierre Bemba (Sostenuto da UPDF Uganda · Gbadolite · 1999)'
+    );
+  }
+  if (cleanId === 'CD_ORIENTALE_ITURI') {
+    return makeResult(
+      'RCD_ML',
+      'Ituri (Bunia / Beni) — RCD-ML / Uganda (Scissione Mag 1999)',
+      'Maggio–Dicembre 1999: dopo la scissione del movimento ribelle RCD (mag 1999) e gli scontri diretti tra eserciti ruandese e ugandese dentro Kisangani (ago 1999), la fazione RCD-ML sostenuta dall’Uganda si sposta a Bunia / Ituri e Beni.',
+      'Neutrale',
+      'RCD-ML — Ernest Wamba dia Wamba (Sostenuto da UPDF Uganda · Ituri · 1999)'
+    );
+  }
+  if (
+    cleanId === 'CD_KIVU_EAST_AFDL' ||
+    cleanId === 'CD_KIVU' ||
+    cleanId === 'CD_ORIENTALE' ||
+    cleanId === 'CD_KATANGA_NORTH_RCD'
+  ) {
+    const rcd99Names: Record<string, string> = {
+      CD_KIVU_EAST_AFDL: 'Kivu Orientale (Goma / Bukavu) — RCD-Goma / Ruanda (Lusaka 1999)',
+      CD_KIVU: 'Maniema & Kivu Occ. (Kindu) — RCD-Goma / Ruanda (Dic 1999)',
+      CD_ORIENTALE: 'Orientale (Kisangani) — RCD-Goma / Scontri RPA–UPDF (Ago 1999)',
+      CD_KATANGA_NORTH_RCD: 'Katanga Nord-Orientale (Kalemie / Kabalo) — RCD-Goma (Dic 1999)',
+    };
+    return makeResult(
+      'RCD',
+      rcd99Names[cleanId] || `${rawName || cleanId} — RCD-Goma / Ruanda (1999)`,
+      'Maggio–Dicembre 1999: dopo la scissione dell’RCD (mag) e gli scontri ruandesi–ugandesi dentro Kisangani (ago), RCD-Goma (sostenuto dal Ruanda) conserva Goma, Bukavu, Kindu, Kisangani e il Katanga nord-orientale nonostante l’Accordo di Lusaka (10 lug) e MONUC (30 nov 1999).',
+      'Neutrale',
+      'RCD-Goma + Ruanda (RPA) — Accordo di Lusaka / MONUC (Dic 1999)'
+    );
+  }
+  if (
+    cleanId === 'CD_LEOPOLDVILLE' ||
+    cleanId === 'CD_KATANGA' ||
+    cleanId === 'CD_EQUATEUR' ||
+    cleanId === 'CD_KASAI_WEST' ||
+    cleanId === 'CD_SUD_KASAI'
+  ) {
+    const cod99Names: Record<string, string> = {
+      CD_LEOPOLDVILLE: 'Kinshasa & Bas-Congo — RDC / Alleati SADC (Lusaka 1999)',
+      CD_KATANGA: 'Katanga Centro-Sud (Lubumbashi) — RDC / SADC (Dic 1999)',
+      CD_EQUATEUR: 'Équateur Sud (Mbandaka / Boende) — RDC (Nord Perso a MLC Lug 1999)',
+      CD_KASAI_WEST: 'Kasaï Occidentale (Kananga) — RDC (Dic 1999)',
+      CD_SUD_KASAI: 'Kasaï Orientale (Mbuji-Mayi) — RDC (Dic 1999)',
+    };
+    return makeResult(
+      'COD',
+      cod99Names[cleanId] || `${rawName || cleanId} — Repubblica Democratica del Congo (1999)`,
+      'Luglio–Dicembre 1999: nonostante l’Accordo di Cessate il Fuoco di Lusaka (10 lug) e l’istituzione di MONUC (30 nov, Ris. 1279), la RDC resta spaccata de facto tra il governo Kabila (sostenuto da Zimbabwe, Angola e Namibia) e le fazioni RCD-Goma, RCD-ML e MLC.',
+      'Neutrale',
+      'Repubblica Democratica del Congo — Pres. Laurent-Désiré Kabila (COD_1997 · Alleati SADC)'
+    );
+  }
+
+  // 14. Angola — Caduta delle Roccaforti UNITA (Bailundo/Andulo Ott & Jamba Dic 1999)
+  if (cleanId === 'AOHUA' || cleanId === 'AOBIE' || cleanId === 'AOCCU') {
+    return makeResult(
+      'AGO',
+      cleanId === 'AOHUA'
+        ? 'Huambo (Bailundo Espugnata Ott 1999) — Offensiva FAA vs UNITA'
+        : cleanId === 'AOBIE'
+        ? 'Bié (Andulo Espugnata Ott 1999) — Offensiva FAA vs UNITA'
+        : 'Cuando Cubango (Jamba Espugnata Fine Dic 1999) — Offensiva FAA',
+      'Settembre–Dicembre 1999: decisiva offensiva delle forze governative angolane (FAA) che conquistano le storiche capitali ribelli dell’UNITA: Bailundo e Andulo nell’altopiano centrale (ott 1999) e il quartier generale storico di Jamba nel Cuando Cubango (fine dic 1999). L’UNITA ripiega alla guerriglia rurale mobile.',
+      'Neutrale',
+      'Repubblica d’Angola — FAA (Bailundo, Andulo & Jamba Riconquistate · Dic 1999)'
+    );
+  }
+
+  // 15. Sierra Leone (Freetown 6 Gen, Accordo Lomé 7 Lug, UNAMSIL 22 Ott), Guinea-Bissau, Comore, Congo
+  if (cleanId === 'HIST_XX_SIERRA_LEONE') {
+    return makeResult(
+      'SLE',
+      'Sierra Leone — Accordo di Lomé (7 Lug) & UNAMSIL (22 Ott 1999 · RUF a Kono/Makeni)',
+      '6 Gennaio 1999: assalto devastante di RUF/AFRC a Freetown (Operation No Living Thing), respinto dall’ECOMOG tra fine gennaio e febbraio. Il 7 luglio viene firmato l’Accordo di Pace di Lomé e il 22 ottobre (Ris. 1270) nasce UNAMSIL; al 31 dicembre il RUF resta radicato nelle aree diamantifere (Kono, Makeni).',
+      'Neutrale',
+      'Sierra Leone — Pres. Kabbah / UNAMSIL (Tregua Precaria Lomé · Dic 1999)'
+    );
+  }
+  if (cleanId === 'HIST_XX_GUINEA_BISSAU' || cleanId === 'HIST_XX_GUINEA_BISSAU_PAIGC') {
+    return makeResult(
+      'GNB',
+      'Guinea-Bissau — Deposizione di Vieira (7 Mag 1999 · Giunta Gen. Mané)',
+      'Marzo–Maggio 1999: dopo il ritiro delle truppe senegalesi e guineane (mar), il 7 maggio 1999 la giunta del gen. Ansumane Mané depone il pres. João Bernardo Vieira; governo di transizione in attesa del ballottaggio di gennaio 2000.',
+      'Neutrale',
+      'Guinea-Bissau — Giunta Gen. Mané / Transizione Civile (Dic 1999)'
+    );
+  }
+  if (cleanId === 'KM_COMOROS') {
+    return makeResult(
+      'COM',
+      'Grande Comore (Moroni) — Golpe Col. Azali Assoumani (30 Apr 1999 · COM_1996)',
+      '30 Aprile 1999: il col. Azali Assoumani prende il potere con un colpo di Stato a Moroni (Grande Comore). L’isola conserva la bandiera COM_1996 mentre Anjouan respinge l’Accordo di Antananarivo restando separata de facto.',
+      'Neutrale',
+      'Repubblica Federale Islamica delle Comore — Col. Azali Assoumani (30 Apr 1999)'
+    );
+  }
+  if (cleanId === 'AEF_CG') {
+    return makeResult(
+      'COG',
+      'Repubblica del Congo (Brazzaville) — Cessate il Fuoco nel Pool (Nov–Dic 1999)',
+      'Dopo mesi di scontri nella regione del Pool, tra novembre e dicembre 1999 vengono firmati accordi di cessate il fuoco tra il governo Sassou Nguesso e le milizie ribelli.',
+      'Neutrale',
+      'Repubblica del Congo — Pres. Denis Sassou Nguesso (Tregua Pool · Dic 1999)'
+    );
+  }
+
+  // 16. Libano Meridionale — Evacuazione SLA di Jezzine (LBJA->LEB Giu 1999) vs Fascia Sicurezza (LBNA->ISR)
+  if (cleanId === 'LBJA') {
+    return makeResult(
+      'LEB',
+      'Libano Meridionale / Enclave di Jezzine — Evacuazione SLA (1–3 Giu 1999 · Esercito Libanese)',
+      '1°–3 Giugno 1999: sotto la pressione di Hezbollah, la milizia filo-israeliana SLA evacua l’enclave cristiana di Jezzine, che passa sotto controllo dell’esercito regolare libanese. Anti-anacronismo: la principale Fascia di Sicurezza meridionale (LBNA) resta occupata da Israele/SLA fino al maggio 2000.',
+      'Neutrale',
+      'Repubblica del Libano — Esercito Libanese (Jezzine Ripresa Giu 1999)'
+    );
+  }
+  if (cleanId === 'LBNA') {
+    return makeResult(
+      'ISR',
+      'Libano Meridionale — Fascia di Sicurezza ISR/SLA Ancora Occupata (Pre-Mag 2000)',
+      '31 Dicembre 1999: dopo l’evacuazione dell’enclave di Jezzine (giu 1999), Israele (PM Ehud Barak) e la milizia SLA mantengono ancora il controllo della principale “Fascia di Sicurezza” meridionale (il ritiro totale avverrà solo nel maggio 2000).',
+      'Alleati',
+      'Israele / SLA — Fascia di Sicurezza Meridionale (Pre-Ritiro Mag 2000)'
+    );
+  }
+
+  // 17. Cisgiordania — Memorandum di Sharm el-Sheikh (4 Set 1999)
+  if (cleanId === 'PAL_SAM') {
+    return makeResult(
+      'ISR',
+      'Cisgiordania — Memorandum di Sharm el-Sheikh (4 Set 1999 · +7% Area C→B)',
+      '4 Settembre 1999: il PM israeliano Ehud Barak e Yasser Arafat firmano il Memorandum di Sharm el-Sheikh; a settembre Israele cede un’ulteriore limitata quota (~7% da Area C ad Area B). La seconda fase prevista a novembre viene rinviata a inizio 2000 (nessuna 2ª Intifada prima del 28 set 2000).',
+      'Alleati',
+      'Cisgiordania — Controllo Misto A–B–C / Area C ISR (Sharm el-Sheikh · Dic 1999)'
+    );
+  }
+
+  // 18. UK Devoluzione (Scozia/Galles 1° Lug, Irlanda del Nord 2 Dic 1999) & Venezuela (Cost. Bolivariana / Vargas)
+  if (cleanId.startsWith('UKM')) {
+    return {
+      ...res,
+      note: '1° Luglio 1999: entrano formalmente in esercizio i poteri devoluti al Parlamento scozzese a Edimburgo nell’ambito del Regno Unito.',
+    };
+  }
+  if (cleanId.startsWith('UKL')) {
+    return {
+      ...res,
+      note: '1° Luglio 1999: entrano formalmente in esercizio i poteri devoluti all’Assemblea del Galles a Cardiff nell’ambito del Regno Unito.',
+    };
+  }
+  if (cleanId.startsWith('UKN0')) {
+    return makeResult(
+      'UK',
+      'Irlanda del Nord (UK) — Devoluzione Esecutiva & Assemblea (2 Dic 1999)',
+      '2 Dicembre 1999: in attuazione dell’Accordo del Venerdì Santo avviene il trasferimento formale dei poteri all’esecutivo e all’Assemblea dell’Irlanda del Nord, contestualmente alla rimozione degli articoli 2 e 3 (rivendicazione territoriale) dalla Costituzione irlandese.',
+      'Alleati',
+      'Regno Unito — Irlanda del Nord (Devoluzione 2 Dic 1999)'
+    );
+  }
+  if (cleanId === 'HIST_XX_VENEZUELA' || cleanId.startsWith('VE_')) {
+    return {
+      ...res,
+      note: '15–30 Dicembre 1999: entra in vigore la nuova Costituzione voluta da Hugo Chávez (Repubblica Bolivariana del Venezuela; bandiera ancora a 7 stelle fino al mar 2006). A metà dicembre devastanti alluvioni colpiscono lo Stato costiero di Vargas.',
+    };
+  }
+
+  return res;
+}
+
 export function resolveFeature(ft: any, s: number): ResolvedTerritory {
   if (!ft) return makeResult('NEU', 'Territorio Sconosciuto');
   const preId = String(ft.id || ft.properties?.id || ft.properties?.NUTS_ID || '').toUpperCase().trim();
+  if (s < 76 && SPLIT_1999_PARENTS[preId]) {
+    const parentId = SPLIT_1999_PARENTS[preId];
+    return refineSplit1999Timeline(
+      preId,
+      s,
+      resolveFeature(
+        {
+          ...ft,
+          id: parentId,
+          properties: {
+            ...(ft.properties || {}),
+            id: parentId,
+            NUTS_ID: parentId,
+          },
+        },
+        s
+      )
+    );
+  }
   if (SPLIT_1998_PARENTS[preId] && ((preId === 'KM_MOHELI' && s < 74) || (preId !== 'KM_MOHELI' && s < 75))) {
     const parentId = SPLIT_1998_PARENTS[preId];
     return refineSplit1998Timeline(

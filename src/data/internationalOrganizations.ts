@@ -723,12 +723,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 75,
-        toStep: 99,
+        toStep: 75,
         status: 'active',
         statusLabel: 'Attiva · 185 Stati Stabili (Statuto di Roma CPI 17 Lug · Fine UNTAES 15 Gen · Crisi UNSCOM Iraq Dic 1998)',
         phaseTitle: '185 Membri ONU Stabili (1998) · Statuto di Roma (ICC), Fine UNTAES & Crisi UNSCOM',
         summary:
           'Nel 1998 nessun nuovo Stato sovrano è ammesso all’ONU (185 membri stabili; Kiribati, Nauru e Tonga entreranno nel settembre 1999). Il 15 gennaio termina con successo UNTAES in Slavonia Orientale (100% Croazia); il 17 luglio è adottato lo Statuto di Roma della Corte Penale Internazionale (CPI/ICC, in vigore dal 2002); a dicembre la crisi sulle ispezioni UNSCOM porta ai bombardamenti USA/UK Operation Desert Fox.',
+      },
+      {
+        fromStep: 76,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 188 Stati (+KIR, +NRU, +TON 14 Set 1999) · UNMIK/KFOR, UNTAET, MONUC & UNAMSIL',
+        phaseTitle: '188 Membri ONU (1999) · +Kiribati, Nauru & Tonga · Missioni UNMIK, UNTAET, MONUC & UNAMSIL',
+        summary:
+          'Il 14 settembre 1999 Kiribati, Nauru e Tonga vengono ammessi a pieno titolo all’ONU portando i membri da 185 a 188 (nessun nuovo Stato indipendente nel 1999). L’ONU attiva quattro missioni storiche: UNMIK in Kosovo (Ris. 1244, 10 giu), UNAMSIL in Sierra Leone (Ris. 1270, 22 ott), UNTAET a Timor Est (Ris. 1272, 25 ott) e MONUC nella RDC (Ris. 1279, 30 nov).',
       },
     ],
     milestones: [
@@ -953,6 +962,9 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'MCO', label: 'Principato di Monaco (28 Mag 1993)', role: 'Membro', joinStep: 70 },
       { code: 'AND', label: 'Principato di Andorra (28 Lug 1993)', role: 'Membro', joinStep: 70 },
       { code: 'PLW', label: 'Repubblica di Palau (15 Dic 1994 · 185°)', role: 'Membro', joinStep: 71 },
+      { code: 'KIR', label: 'Repubblica di Kiribati (14 Set 1999)', role: 'Membro', joinStep: 76 },
+      { code: 'NRU', label: 'Repubblica di Nauru (14 Set 1999)', role: 'Membro', joinStep: 76 },
+      { code: 'TON', label: 'Regno di Tonga (14 Set 1999 · 188°)', role: 'Membro', joinStep: 76 },
     ],
   },
 
@@ -1281,12 +1293,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 75,
-        toStep: 99,
+        toStep: 75,
         status: 'active',
         statusLabel: 'Attiva · UE-15 · Euro-11 (2 Mag) & Nascita BCE Francoforte (1° Giu) · Schengen Terrestre ITA/AUT (Euro NON ancora attivo)',
         phaseTitle: 'UE-15 (1998) · Designazione Euro-11, Istituzione BCE & Schengen Terrestre ITA/AUT',
         summary:
           'Il 2 maggio 1998 il Consiglio Europeo designa gli 11 Stati fondatori dell’Eurozona (AUT, BEL, FIN, FRA, BRD, IRE, ITA, LUX, HOL, POR, SPA; fuori GRE, UK, DEN, SWE). Il 1° giugno è istituita a Francoforte la Banca Centrale Europea (BCE, Wim Duisenberg). Italia e Austria completano la rimozione dei controlli terrestri Schengen (fine mar / 1° apr). L’Euro NON è ancora attivo (esordio scritturale 1° gen 1999) e Amsterdam non è ancora in vigore (1° mag 1999).',
+      },
+      {
+        fromStep: 76,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · UE-15 · Euro Scritturale in 11 Stati (1° Gen · NO Banconote Fino 2002 · NO Grecia) · Trattato di Amsterdam (1° Mag 1999)',
+        phaseTitle: 'UE-15 (1999) · Lancio Euro Scritturale (11 Stati) & Entrata in Vigore di Amsterdam',
+        summary:
+          'Il 1° gennaio 1999 esordisce l’Euro come moneta scritturale ed elettronica (cambi irrevocabili) in 11 Stati membri (AUT, BEL, FIN, FRA, BRD, IRE, ITA, LUX, HOL, POR, SPA; Grecia ancora fuori fino al 2001; monete e banconote fisiche solo dal 1° gen 2002). Il 1° maggio entra in vigore il Trattato di Amsterdam (Schengen Grecia ancora non operativo fino al 2000).',
       },
     ],
     milestones: [
@@ -1945,12 +1966,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 75,
-        toStep: 99,
+        toStep: 75,
         status: 'active',
         statusLabel: 'Attiva · 16 Membri (Pre-Mar 1999) · SFOR Bosnia & Operation Eagle Eye Kosovo (Ott 1998 · NO Allied Force)',
         phaseTitle: 'NATO 1998 · 16 Membri Stabili, SFOR & Sorveglianza Aerea Kosovo (Eagle Eye)',
         summary:
           'Al 31 dicembre 1998 la NATO conta ancora 16 membri effettivi (Polonia, Repubblica Ceca e Ungheria aderiranno solo il 12 marzo 1999). Prosegue SFOR in Bosnia e da ottobre è attiva la sorveglianza aerea NATO Operation Eagle Eye sul Kosovo a sostegno di OSCE KVM (nessun bombardamento Allied Force fino al 24 marzo 1999).',
+      },
+      {
+        fromStep: 76,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 19 Membri (+POL, +CZE, +HUN 12 Mar 1999) · Allied Force & KFOR Kosovo',
+        phaseTitle: 'NATO 1999 · Quarto Allargamento (19 Membri) · Allied Force & KFOR Kosovo',
+        summary:
+          'Il 12 marzo 1999 Polonia, Repubblica Ceca e Ungheria aderiscono alla NATO portando i membri da 16 a 19. Dal 24 marzo al 10 giugno la NATO conduce Operation Allied Force contro la RFJ (bombardamento Ambasciata RPC a Belgrado 7 mag); dopo l’Accordo di Kumanovo e la Ris. ONU 1244 guida la forza KFOR in Kosovo.',
       },
     ],
     milestones: [
@@ -1991,6 +2021,9 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'TUR', role: 'Membro', joinStep: 29 },
       { code: 'BRD', label: 'Germania Ovest (RFT)', role: 'Membro', joinStep: 32 },
       { code: 'SPA', label: 'Spagna (30 Mag 1982 · 16° Membro)', role: 'Membro', joinStep: 59 },
+      { code: 'POL', label: 'Polonia (12 Mar 1999 · 17° Membro)', role: 'Membro', joinStep: 76 },
+      { code: 'CZE', label: 'Repubblica Ceca (12 Mar 1999 · 18° Membro)', role: 'Membro', joinStep: 76 },
+      { code: 'HUN', label: 'Ungheria (12 Mar 1999 · 19° Membro)', role: 'Membro', joinStep: 76 },
     ],
   },
 
@@ -3165,7 +3198,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'CEY', label: 'Sri Lanka (ex Ceylon)', role: 'Membro', joinStep: 21 },
       { code: 'GHA', label: 'Ghana', role: 'Membro', joinStep: 34 },
       { code: 'MAL', label: 'Federazione della Malesia', role: 'Membro', joinStep: 34 },
-      { code: 'NGA', label: 'Federazione della Nigeria', role: 'Membro', joinStep: 37, leaveStep: 72, exitType: 'Sospeso / Occupato', exitReason: 'Sospensione dal Commonwealth (11 novembre 1995) dopo l’esecuzione di Ken Saro-Wiwa e degli attivisti ogoni' },
+      { code: 'NGA', label: 'Federazione della Nigeria (Riammessa Mag 1999 · Quarta Repubblica)', role: 'Membro', joinStep: 37, leaveStep: 72, rejoinStep: 76, exitType: 'Sospeso / Occupato', exitReason: 'Sospensione dal Commonwealth (11 novembre 1995) dopo l’esecuzione di Ken Saro-Wiwa e degli attivisti ogoni; riammessa il 29 maggio 1999' },
       { code: 'CYP', label: 'Repubblica di Cipro', role: 'Membro', joinStep: 38 },
       { code: 'SLE', label: 'Sierra Leone', role: 'Membro', joinStep: 38 },
       { code: 'TGN', label: 'Tanganica', role: 'Membro', joinStep: 38, leaveStep: 41 },
@@ -4008,12 +4041,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 75,
-        toStep: 99,
+        toStep: 75,
         status: 'active',
         statusLabel: 'Attiva · 53 Stati · Crisi 2ª Guerra del Congo, Guerra Eritrea–Etiopia, Puntland & Guinea-Bissau (1998)',
         phaseTitle: 'OUA 1998 · Mediazioni RDC, Badme/Zalambessa, Puntland & Guerra Civile Guinea-Bissau',
         summary:
           'Nel 1998 l’OUA è impegnata nelle mediazioni per la Seconda Guerra del Congo (scoppiata il 2 agosto), il conflitto di confine Eritrea–Etiopia (Badme/Zalambessa), la crisi di Anjouan nelle Comore (con Mohéli in rientro negoziale) e la guerra civile in Guinea-Bissau (tregua di Abuja 1° nov). Il Puntland nasce come regione autonoma federale non secessionista.',
+      },
+      {
+        fromStep: 76,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 53 Stati · Vertice di Sirte (9 Set 1999) · Lusaka RDC, Badme/Zalambessa, Golpe CIV/GNB/COM',
+        phaseTitle: 'OUA 1999 · Dichiarazione di Sirte, Accordo di Lusaka RDC & Crisi Comore/Sierra Leone',
+        summary:
+          'Nel 1999 l’OUA sostiene l’Accordo di Cessate il Fuoco di Lusaka sulla RDC (10 lug), la mediazione Eritrea–Etiopia dopo Operation Sunset (feb), l’Accordo di Lomé in Sierra Leone (7 lug) e condanna i colpi di Stato in Comore (30 apr), Guinea-Bissau (7 mag) e Costa d’Avorio (24 dic). Vertice di Sirte (9 set 1999) avvia il percorso verso la futura Unione Africana.',
       },
     ],
     milestones: [
@@ -4167,12 +4209,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 75,
-        toStep: 99,
+        toStep: 75,
         status: 'active',
         statusLabel: 'Attiva · 9 Membri Stabili (Crisi Asiatica & Post-Suharto · Cambogia Ancora Congelata Pre-Apr 1999)',
         phaseTitle: 'ASEAN 1998 · 9 Membri, Transizione Habibie in Indonesia & Crisi Finanziaria',
         summary:
           'Nel 1998 l’ASEAN resta a 9 membri effettivi (l’adesione della Cambogia è rinviata all’aprile 1999 dopo il Vertice di Hanoi del dicembre 1998) mentre fronteggia la crisi finanziaria asiatica e le dimissioni di Suharto in Indonesia (21 maggio).',
+      },
+      {
+        fromStep: 76,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 10 Membri (+CAM 30 Apr 1999) · Crisi Timor Est & Transizione Wahid',
+        phaseTitle: 'ASEAN 1999 · Decimo Membro Cambogia (30 Apr 1999) & Assetto Completo a Dieci',
+        summary:
+          'Il 30 aprile 1999 la Cambogia (`CAM`) aderisce ufficialmente all’ASEAN completando per la prima volta l’assetto a 10 Stati membri del Sud-Est asiatico.',
       },
     ],
     milestones: [
@@ -4192,6 +4243,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'VIE', label: 'Vietnam (28 Lug 1995)', role: 'Membro', joinStep: 72 },
       { code: 'LAO', label: 'Laos (23 Lug 1997)', role: 'Membro', joinStep: 74 },
       { code: 'BUR', label: 'Myanmar (23 Lug 1997)', role: 'Membro', joinStep: 74 },
+      { code: 'CAM', label: 'Cambogia (30 Apr 1999 · 10° Membro)', role: 'Membro', joinStep: 76 },
     ],
   },
 
@@ -4439,12 +4491,21 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
       {
         fromStep: 75,
-        toStep: 99,
+        toStep: 75,
         status: 'active',
         statusLabel: 'Attiva · 12 Membri (Default Russo 17 Ago / PM Primakov · Kazakistan Capitale Astana 6 Mag 1998)',
         phaseTitle: 'CSI 1998 · Default Finanziario Russo, PM Primakov & Ridenominazione di Astana',
         summary:
           'Nel 1998 la CSI resta a 12 membri (Paesi baltici fuori). Il 6 maggio la capitale del Kazakistan viene ufficialmente rinominata Astana (ex Akmola). Il 17 agosto la Federazione Russa dichiara il default sul debito interno e svaluta il rublo; a settembre Evgenij Primakov diventa Primo Ministro (Boris El’cin resta Presidente).',
+      },
+      {
+        fromStep: 76,
+        toStep: 99,
+        status: 'active',
+        statusLabel: 'Attiva · 12 Membri · Stato dell’Unione RUS–BLR (8 Dic) · Putin ad Interim (31 Dic 1999) · Batken KGZ',
+        phaseTitle: 'CSI 1999 · Stato dell’Unione RUS–BLR, Ascesa di Putin, 2ª Guerra Cecena & Batken',
+        summary:
+          'L’8 dicembre 1999 Russia e Bielorussia firmano il trattato che istituisce formalmente lo Stato dell’Unione. Il 31 dicembre Boris El’cin si dimette e Vladimir Putin assume la presidenza ad interim della Federazione Russa nel pieno della Battaglia di Grozny. In Asia centrale il Kirghizistan crea la regione di Batken (13 ott) dopo le incursioni IMU; a Istanbul (nov) la Russia promette il ritiro da basi residue in Georgia e Moldavia; a Yerevan (27 ott) un attentato colpisce il Parlamento armeno.',
       },
     ],
     milestones: [

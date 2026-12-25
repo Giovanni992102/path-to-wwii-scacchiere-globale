@@ -20911,6 +20911,7 @@ export default function App() {
           const cdIds = [
             'CD_LEOPOLDVILLE',
             'CD_EQUATEUR',
+            'CD_EQUATEUR_NORTH_MLC',
             'CD_ORIENTALE',
             'CD_ORIENTALE_ITURI',
             'CD_KIVU',
@@ -20928,7 +20929,11 @@ export default function App() {
               const ft = loadedHbs.find((f) => f.id === fid || f.properties?.id === fid);
               if (!ft) return fail(`missing_hb_${fid}`);
               if (fid.startsWith('CD_') && ft.__layer !== 'hb') return fail(`missing_layer_hb_${fid}`);
-              if (fid.startsWith('CD_') && ft.geometry?.type !== 'Polygon') {
+              if (
+                fid.startsWith('CD_') &&
+                ft.geometry?.type !== 'Polygon' &&
+                !(fid === 'CD_EQUATEUR_NORTH_MLC' && ft.geometry?.type === 'MultiPolygon')
+              ) {
                 return fail(`cd_not_single_polygon_${fid}_${ft.geometry?.type}`);
               }
               feats[fid] = ft;
@@ -20963,8 +20968,8 @@ export default function App() {
               ['Kikwit', 18.82, -5.04, 'CD_LEOPOLDVILLE'],
               ['Banningville', 17.37, -3.32, 'CD_LEOPOLDVILLE'],
               ['Coquilhatville', 18.26, 0.05, 'CD_EQUATEUR'],
-              ['Gemena', 19.77, 3.25, 'CD_EQUATEUR'],
-              ['Lisala', 21.51, 2.15, 'CD_EQUATEUR'],
+              ['Gemena', 19.77, 3.25, 'CD_EQUATEUR_NORTH_MLC'],
+              ['Lisala', 21.51, 2.15, 'CD_EQUATEUR_NORTH_MLC'],
               ['Boende', 20.87, -0.22, 'CD_EQUATEUR'],
               ['Stanleyville', 25.19, 0.52, 'CD_ORIENTALE'],
               ['Bunia', 30.25, 1.56, 'CD_ORIENTALE_ITURI'],
@@ -21160,7 +21165,8 @@ export default function App() {
             const orientPop37 = (pops.CD_ORIENTALE || 0) + (pops.CD_ORIENTALE_ITURI || 0);
             const kivuPop37 = (pops.CD_KIVU || 0) + (pops.CD_KIVU_EAST_AFDL || 0);
             const katangaPop37 = (pops.CD_KATANGA || 0) + (pops.CD_KATANGA_NORTH_RCD || 0);
-            if (!(pops.CD_LEOPOLDVILLE > orientPop37 && orientPop37 > kivuPop37 && kivuPop37 > katangaPop37 && katangaPop37 > pops.CD_EQUATEUR && pops.CD_SUD_KASAI > 0.55)) {
+            const equateurPop37 = (pops.CD_EQUATEUR || 0) + (pops.CD_EQUATEUR_NORTH_MLC || 0);
+            if (!(pops.CD_LEOPOLDVILLE > orientPop37 && orientPop37 > kivuPop37 && kivuPop37 > katangaPop37 && katangaPop37 > equateurPop37 && pops.CD_SUD_KASAI > 0.55)) {
               return fail(`congo_pop_order_${JSON.stringify(pops)}`);
             }
           }
@@ -24329,7 +24335,7 @@ export default function App() {
           const zaiMeta48 = getOwnerMeta('ZAI', 48);
           const siaMeta48 = getOwnerMeta('SIA', 48);
           if (
-            cdProvs.length !== 10 ||
+            cdProvs.length !== 11 ||
             cdRes47.some((o: string) => o !== 'COD') ||
             cdRes48.some((o: string) => o !== 'ZAI') ||
             !kin48 || getCityOwner(kin48, 48) !== 'ZAI' ||
@@ -31451,6 +31457,152 @@ export default function App() {
           for (const b of ev75) {
             if (!Array.isArray(b.coords) || b.coords.length !== 2) return fail(`ev75_coords_${b.id}`);
           }
+
+          return true;
+        },
+      },
+      {
+        id: 252,
+        name: 'Scenario 31 Dicembre 1999 — Step 76: Macao MSAR, Canale Panama PAN, Timor UNTAET, Kosovo UNMIK, Brčko BIH, Grozny Assediata, RDC 4-Way, NATO-19, ASEAN-10, ONU-188, Putin ad interim & Anti-2000',
+        run: () => {
+          const fail = (reason: string) => {
+            console.error('[Test #252 FAIL]', reason);
+            return false;
+          };
+          const findFeat = (id: string, cntr = '') => {
+            const found = [...loadedProvs, ...loadedHbs].find(
+              (f: any) => String(f.id || f.properties?.id || '').toUpperCase() === id.toUpperCase()
+            );
+            return found || { id, properties: { id, NUTS_ID: id, CNTR_CODE: cntr } };
+          };
+
+          // 0. Metadata Step 76
+          if (STEPS[76]?.d !== 'DIC 1999') return fail(`step76_d_${STEPS[76]?.d}`);
+          if (STEP_YEARS[76] !== 1999.98) return fail(`step76_yr_${STEP_YEARS[76]}`);
+          if (STEP_CHRONOLOGICAL_DATES[76] !== '1999-12-31') return fail(`step76_date_${STEP_CHRONOLOGICAL_DATES[76]}`);
+
+          // 1. Nuovi asset & trasferimenti sovranità 1999
+          if (resolveHistoricalTruth(findFeat('CHN_MACAU'), 76).o !== 'MSAR') return fail('macau76_not_msar');
+          if (getOwnerMeta('MSAR', 76).overlordCode !== 'PRC') return fail('msar_overlord_not_prc');
+          if (resolveHistoricalTruth(findFeat('HIST_US_PCZ_PANAMA_CANAL_ZONE'), 76).o !== 'PAN') return fail('panama_canal76_not_pan');
+          if (resolveHistoricalTruth(findFeat('TLS'), 76).o !== 'UNTAET') return fail('tls76_not_untaet');
+          if (resolveHistoricalTruth(findFeat('TLS_COAST_IDN'), 76).o !== 'UNTAET') return fail('tls_coast76_not_untaet');
+          if (resolveHistoricalTruth(findFeat('YUG_HIST_KOSOVO'), 76).o !== 'UNMIK') return fail('kosovo76_not_unmik');
+          if (getOwnerMeta('UNMIK', 76).overlordCode !== 'FRY') return fail('unmik_overlord_not_fry');
+          if (resolveHistoricalTruth(findFeat('BA_HIST_BRCKO'), 76).o !== 'BIH') return fail('brcko76_not_bih');
+
+          // 2. Seconda Guerra Cecena (Grozny assediata, non ancora caduta), Libano (Jezzine vs Fascia Sicurezza), Badme/Zalambessa
+          const ch76 = resolveHistoricalTruth(findFeat('SOV_ADM1_RUS_31_Chechnya'), 76);
+          if (ch76.o !== 'RUS_FED') return fail('chechnya_n76_not_rus');
+          if (!/in corso|assediata|febbraio 2000/i.test(`${ch76.name} ${ch76.note}`)) return fail('chechnya_grozny_note');
+          if (resolveHistoricalTruth(findFeat('SOV_ADM1_RUS_31_CHECHNYA_SOUTH'), 76).o !== 'ICH') return fail('chechnya_s76_not_ich');
+          if (resolveHistoricalTruth(findFeat('LBJA'), 76).o !== 'LEB') return fail('lbja76_not_leb');
+          if (resolveHistoricalTruth(findFeat('LBNA'), 76).o !== 'ISR') return fail('lbna76_not_isr');
+          if (resolveHistoricalTruth(findFeat('ETTI_NORTH_IT'), 76).o !== 'ETH') return fail('badme76_not_eth');
+          if (resolveHistoricalTruth(findFeat('HIST_XX_ERITREA_ITALY'), 76).o !== 'ERI') return fail('eri76_not_eri');
+          if (resolveHistoricalTruth(findFeat('IDMU'), 76).o !== 'IDN') return fail('idmu76_not_idn');
+          if (resolveHistoricalTruth(findFeat('SOV_ADM1_KGZ_170_Batken_Region'), 76).o !== 'KGZ') return fail('batken76_not_kgz');
+          if (resolveHistoricalTruth(findFeat('KM_COMOROS'), 76).o !== 'COM') return fail('km76_com');
+          if (resolveHistoricalTruth(findFeat('KM_ANJOUAN_MOHELI'), 76).o !== 'COM_ANJ') return fail('km76_anj');
+          if (resolveHistoricalTruth(findFeat('KM_MOHELI'), 76).o !== 'COM') return fail('km76_moheli');
+
+          // 3. RDC 4-way & delegazione pre-1999 (CD_EQUATEUR_NORTH_MLC)
+          if (resolveHistoricalTruth(findFeat('CD_EQUATEUR_NORTH_MLC'), 76).o !== 'MLC') return fail('eq_n76_not_mlc');
+          if (resolveHistoricalTruth(findFeat('CD_ORIENTALE_ITURI'), 76).o !== 'RCD_ML') return fail('ituri76_not_rcd_ml');
+          for (const id of ['CD_KIVU_EAST_AFDL', 'CD_KIVU', 'CD_ORIENTALE', 'CD_KATANGA_NORTH_RCD']) {
+            if (resolveHistoricalTruth(findFeat(id), 76).o !== 'RCD') return fail(`rcd76_${id}`);
+          }
+          for (const id of ['CD_EQUATEUR', 'CD_KATANGA', 'CD_LEOPOLDVILLE', 'CD_KASAI_WEST', 'CD_SUD_KASAI']) {
+            if (resolveHistoricalTruth(findFeat(id), 76).o !== 'COD') return fail(`cod76_${id}`);
+          }
+          for (let st = 0; st < 76; st++) {
+            const mRes = resolveHistoricalTruth(findFeat('CD_EQUATEUR_NORTH_MLC'), st);
+            const eRes = resolveHistoricalTruth(findFeat('CD_EQUATEUR'), st);
+            if (mRes.o !== eRes.o || mRes.fac !== eRes.fac) return fail(`deleg99_eq_s${st}_${mRes.o}_${eRes.o}`);
+            if (st <= 73 && /\bMLC\b|Bemba/i.test(`${mRes.name} ${mRes.note}`)) return fail(`eq_mlc_leak_s${st}`);
+            if (st <= 47 && /Gbadolite|Zaire/i.test(`${mRes.name} ${mRes.note}`)) return fail(`eq_gbadolite_leak_s${st}`);
+          }
+
+          // 4. Bandiere verbatim 1999 & continuità anti-2000
+          if (resolveHistoricalFlag('MSAR', 76)?.entity_id !== 'MAC_1999') return fail('flag_msar76');
+          if (resolveHistoricalFlag('FK_FALKLAND', 76)?.entity_id !== 'UK_FK_1999') return fail('flag_fk76');
+          if (resolveHistoricalFlag('SGSSI', 76)?.entity_id !== 'UK_GS_1999') return fail('flag_gs76');
+          if (resolveHistoricalFlag('TUN', 76)?.entity_id !== 'TUN_1999') return fail('flag_tun76');
+          if (resolveHistoricalFlag('JAP', 76)?.entity_id !== 'JAP_1999') return fail('flag_jap76');
+          if (resolveHistoricalFlag('UNTAET', 76)?.entity_id !== 'UN_1947') return fail('flag_untaet76');
+          if (resolveHistoricalFlag('UNMIK', 76)?.entity_id !== 'UN_1947') return fail('flag_unmik76');
+          for (const k of ['MSAR', 'UK_FK_1999', 'UK_GS_1999', 'TUN_1999', 'JAP_1999', 'UNTAET', 'UNMIK', 'MLC', 'RCD_ML']) {
+            if (!getCountryFlagSvg(k, 76)) return fail(`flag_svg_76_empty_${k}`);
+          }
+          if (resolveHistoricalFlag('COM', 76)?.entity_id !== 'COM_1996') return fail('flag_com76');
+          if (resolveHistoricalFlag('COM_ANJ', 76)?.entity_id !== 'COM_ANJ_1998') return fail('flag_anj76');
+          if (resolveHistoricalFlag('COD', 76)?.entity_id !== 'COD_1997') return fail('flag_cod76');
+          if (resolveHistoricalFlag('IRQ', 76)?.entity_id !== 'IRQ_1991') return fail('flag_irq76');
+          if (resolveHistoricalFlag('TKM', 76)?.entity_id !== 'TKM_1997') return fail('flag_tkm76');
+          if (resolveHistoricalFlag('AFG_TALIBAN', 76)?.entity_id !== 'AFG_TALIBAN_1997') return fail('flag_tal76');
+          if (resolveHistoricalFlag('VEN', 76)?.entity_id !== 'VEN_1954') return fail('flag_ven76_7stars');
+          if (resolveHistoricalFlag('RWA', 76)?.entity_id !== 'RWA_1962') return fail('flag_rwa76');
+          if (resolveHistoricalFlag('GEO', 76)?.entity_id !== 'GEO_1990') return fail('flag_geo76');
+          if (resolveHistoricalFlag('BHR', 76)?.entity_id !== 'BHR_1972') return fail('flag_bhr76');
+
+          // 5. Organizzazioni Internazionali Step 76 (ONU 188, NATO 19, ASEAN 10, Commonwealth +NGA)
+          const getOrg = (oid: string) => INTERNATIONAL_ORGANIZATIONS.find((o: any) => o.id === oid);
+          const onu76 = getOrgStateAtStep(getOrg('onu')!, 76);
+          const onuCodes76 = new Set(onu76.activeMembers.map((m: any) => m.code));
+          if (!onuCodes76.has('KIR') || !onuCodes76.has('NRU') || !onuCodes76.has('TON')) return fail('onu76_missing_pac');
+          if (!/188/.test(onu76.statusLabel)) return fail(`onu76_label_${onu76.statusLabel}`);
+          const nato76 = getOrgStateAtStep(getOrg('nato')!, 76);
+          const natoCodes76 = new Set(nato76.activeMembers.map((m: any) => m.code));
+          if (!natoCodes76.has('POL') || !natoCodes76.has('CZE') || !natoCodes76.has('HUN')) return fail('nato76_missing_v4');
+          const asean76 = getOrgStateAtStep(getOrg('asean')!, 76);
+          const aseanCodes76 = new Set(asean76.activeMembers.map((m: any) => m.code));
+          if (!aseanCodes76.has('CAM')) return fail('asean76_missing_cam');
+          const cw76 = getOrgStateAtStep(getOrg('commonwealth')!, 76);
+          const cwCodes76 = new Set(cw76.activeMembers.map((m: any) => m.code));
+          if (!cwCodes76.has('NGA')) return fail('cw76_missing_nga');
+
+          // 6. Governance & Anti-2000 Guardrails
+          const leadChecks: Array<[string, RegExp]> = [
+            ['RUS_FED', /Putin.*interim/i],
+            ['VEN', /Chávez/i],
+            ['FRY', /Milošević/i],
+            ['USA', /Clinton/i],
+            ['ISR', /Barak/i],
+            ['PAK', /Musharraf/i],
+            ['IDN', /Wahid/i],
+            ['NGA', /Obasanjo/i],
+            ['SAF', /Mbeki/i],
+            ['JOR', /Abdullah II/i],
+            ['BHR', /Hamad.*Al Khalifa/i],
+            ['MAR', /Mohammed VI/i],
+            ['DZA', /Bouteflika/i],
+            ['ARG', /de la Rúa/i],
+            ['CIV', /Guéï/i],
+            ['PAN', /Moscoso/i],
+          ];
+          for (const [code, rx] of leadChecks) {
+            if (!rx.test(getOwnerMeta(code, 76).leader || '')) return fail(`leader76_${code}_${getOwnerMeta(code, 76).leader}`);
+          }
+
+          // 7. Fronti & Eventi Step 76
+          for (const fid of [
+            'kosovo_ibar_mitrovica_1999',
+            'chechnya_grozny_siege_1999',
+            'drc_lusaka_four_way_1999',
+            'timor_east_untaet_1999',
+            'kargil_loc_restored_1999',
+            'eritrea_ethiopia_badme_1999',
+            'angola_bailundo_jamba_1999',
+            'lebanon_security_zone_post_jezzine_1999',
+            'sri_lanka_vanni_1999',
+            'afghanistan_front_1999',
+            'bosnia_dayton_iebl_sfor_1996',
+          ]) {
+            const fl = HISTORICAL_FORTIFICATION_LINES.find((x: any) => x.id === fid);
+            if (!fl?.activeSteps?.includes(76)) return fail(`missing_fort76_${fid}`);
+          }
+          const ev76 = HISTORICAL_BATTLES.filter((b: any) => b.step === 76);
+          if (ev76.length < 44) return fail(`events76_low_${ev76.length}`);
 
           return true;
         },

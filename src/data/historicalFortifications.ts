@@ -4394,7 +4394,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Marjayoun & Jezzine (Fascia di Sicurezza SLA/IDF · 1985)', coords: [35.59, 33.36], desc: 'Quartier generale dell’SLA di Antoine Lahad lungo il nuovo perimetro ridotto dopo il ritiro da Sidone e Tiro.' },
     ],
-    activeSteps: [62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75],
+    activeSteps: [62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76],
   },
   {
     id: 'mali_burkina_agacher_christmas_war_1985',
@@ -4556,7 +4556,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: 'Centrale di Černobyl’ & Prypjat’ (Reattore 4 · 26 Apr 1986)', coords: [30.099, 51.389], desc: 'Epicentro del disastro nucleare e del sarcofago completato a novembre 1986.' },
     ],
-    activeSteps: [63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75],
+    activeSteps: [63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76],
   },
   {
     id: 'chad_epervier_tibesti_front_1986',
@@ -5109,7 +5109,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Erbil (Settore 36°N)", coords: [44.01, 36.19], desc: "Cuore della zona protetta curda sotto ombrello aereo Provide Comfort." },
     ],
-    activeSteps: [68, 69, 70, 71, 72, 73, 74, 75],
+    activeSteps: [68, 69, 70, 71, 72, 73, 74, 75, 76],
   },
   {
     id: "croatia_rsk_frontline_1991",
@@ -5183,7 +5183,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Dubăsari", coords: [29.16, 47.27], desc: "Teatro dei primi scontri armati del 13 dicembre 1991." },
     ],
-    activeSteps: [68, 69, 70, 71, 72, 73, 74, 75],
+    activeSteps: [68, 69, 70, 71, 72, 73, 74, 75, 76],
   },
   {
     id: "nagorno_karabakh_frontline_1991",
@@ -5404,7 +5404,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: "Aghdam (23 Lug 1993)", coords: [46.93, 39.99], desc: "Città conquistata dalle forze armene nell'estate 1993." },
       { name: "Kelbajar (3 Apr 1993)", coords: [46.04, 40.11], desc: "Primo dei sei distretti esterni occupati nel 1993." },
     ],
-    activeSteps: [70, 71, 72, 73, 74, 75],
+    activeSteps: [70, 71, 72, 73, 74, 75, 76],
   },
   {
     id: "abkhazia_inguri_front_1993",
@@ -5420,7 +5420,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Sukhumi (ABK · 27 Set)", coords: [41.02, 43.00], desc: "Capitale abcasia espugnata dai separatisti nel settembre 1993." },
     ],
-    activeSteps: [70, 71, 72, 73, 74, 75],
+    activeSteps: [70, 71, 72, 73, 74, 75, 76],
   },
   {
     id: "angola_unita_huambo_front_1993",
@@ -5582,7 +5582,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: "Ramallah (27 Dic 1995)", coords: [35.20, 31.90], desc: "Sesta e ultima città Area A trasferita nel 1995." },
       { name: "Hebron (Ancora ISR)", coords: [35.10, 31.53], desc: "Resta sotto controllo militare israeliano (Protocollo gen 1997)." },
     ],
-    activeSteps: [72, 73, 74, 75],
+    activeSteps: [72, 73, 74, 75, 76],
   },
   {
     id: "sri_lanka_vanni_post_riviresa_1995",
@@ -5670,7 +5670,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Limite 33°N (Porte Sud di Baghdad)", coords: [44.40, 33.00], desc: "Nuovo confine settentrionale della NFZ meridionale dal 3–4 set 1996." },
     ],
-    activeSteps: [73, 74, 75],
+    activeSteps: [73, 74, 75, 76],
   },
   {
     id: "iraq_kurdistan_kdp_puk_line_1996",
@@ -5687,7 +5687,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: "Erbil (KDP · 31 Ago 1996)", coords: [44.01, 36.19], desc: "Controllata dal KDP di Masoud Barzani dopo il ritiro delle truppe irachene." },
       { name: "Sulaymaniyah (PUK · Set–Ott 1996)", coords: [45.44, 35.56], desc: "Riconquistata dal PUK di Jalal Talabani." },
     ],
-    activeSteps: [73, 74, 75],
+    activeSteps: [73, 74, 75, 76],
   },
   {
     id: "croatia_untaes_zone_1996",
@@ -5725,7 +5725,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: "Sarajevo (Riunificata Feb–Mar 1996 · FBiH)", coords: [18.41, 43.86], desc: "Grbavica, Ilidža, Vogošća, Ilijaš e Hadžići passano alla FBiH." },
       { name: "Brčko (Arbitrato Sospeso)", coords: [18.81, 44.87], desc: "Temporaneamente gestita da RS in attesa del lodo arbitrale." },
     ],
-    activeSteps: [73, 74, 75],
+    activeSteps: [73, 74, 75, 76],
   },
   {
     id: "cambodia_anlong_veng_kr_front_1996",
@@ -6049,6 +6049,174 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: "Mankulam (SLA)", coords: [80.45, 9.13], desc: "Nodo stradale sulla A9 conquistato dall'esercito governativo." },
     ],
     activeSteps: [75],
+  },
+  // ── STEP 76 (31 DIC 1999) — FRONTI CHIUSURA XX SECOLO ──────────────────────
+  {
+    id: "kosovo_ibar_mitrovica_1999",
+    name: "Linea del Fiume Ibar — Mitrovica Nord (UNMIK / KFOR)",
+    nation: "UNMIK / NATO KFOR vs. Enclave Serba Nord (RFJ de jure)",
+    builder: "Risoluzione ONU 1244 (10 Giu 1999) & Accordo di Kumanovo",
+    description: "Dopo i 78 giorni di Operation Allied Force e il ritiro VJ/MUP, il Kosovo è amministrato da UNMIK con forza KFOR. Il ponte sull'Ibar a Mitrovica resta il punto più teso di separazione de facto con il nord serbo.",
+    type: "field",
+    color: "#60a5fa",
+    coordinates: [
+      [20.52, 42.93], [20.72, 42.89], [20.87, 42.89], [21.02, 42.96], [21.14, 43.05],
+    ],
+    keyForts: [
+      { name: "Mitrovica — Ponte sull'Ibar (Dic 1999)", coords: [20.87, 42.89], desc: "Separazione de facto tra la comunità albanese a sud e la maggioranza serba a nord." },
+      { name: "Priština / Aeroporto di Slatina", coords: [21.04, 42.57], desc: "Sede UNMIK (Bernard Kouchner) e arrivo dei paracadutisti russi l'11–12 giu." },
+    ],
+    activeSteps: [76],
+  },
+  {
+    id: "chechnya_grozny_siege_1999",
+    name: "Assedio e Battaglia di Grozny — Fronte Cecenia Meridionale (Dic 1999)",
+    nation: "Federazione Russa vs. Repubblica Cecena di Ichkeria (ICH)",
+    builder: "Seconda Guerra Cecena (1° Ott – 31 Dic 1999)",
+    description: "Le forze federali russe hanno ripreso il nord del Terek, Gudermes, Argun e Shali. Al 31 dicembre 1999 infuria la sanguinosa Battaglia di Grozny (cadrà solo a inizio febbraio 2000), mentre ICH resiste nei rilievi meridionali.",
+    type: "heavy",
+    color: "#ef4444",
+    coordinates: [
+      [45.10, 43.18], [45.45, 43.25], [45.69, 43.32], [46.02, 43.24], [46.45, 43.16],
+    ],
+    keyForts: [
+      { name: "Grozny (Battaglia Urbana in Corso · 31 Dic 1999)", coords: [45.69, 43.32], desc: "Assediata dai federali russi; ancora non caduta (cadrà a inizio feb 2000)." },
+      { name: "Vedeno / Shatoy (Rilievi ICH)", coords: [46.10, 42.97], desc: "Valli montuose meridionali ancora difese dai separatisti ceceni." },
+    ],
+    activeSteps: [76],
+  },
+  {
+    id: "drc_lusaka_four_way_1999",
+    name: "Fronte 4-Way RDC — Accordo di Lusaka & MONUC (Dic 1999)",
+    nation: "COD (Kabila/SADC) vs. RCD-Goma (RWA), RCD-ML (UGA) & MLC (UGA)",
+    builder: "Accordo di Lusaka (10 Lug 1999) & Ris. ONU 1279 (30 Nov)",
+    description: "Linea di cessate il fuoco che cristallizza la spaccatura della RDC tra governo Kinshasa, RCD-Goma (Goma/Bukavu/Kindu/Kisangani/NE Katanga), RCD-ML (Bunia/Ituri) e MLC (nord Équateur/Gbadolite).",
+    type: "field",
+    color: "#f59e0b",
+    coordinates: [
+      [18.70, 1.65], [20.50, 1.85], [22.80, 1.72], [24.20, 0.25], [24.55, -2.10], [25.10, -5.05], [26.80, -7.85], [29.40, -8.35],
+    ],
+    keyForts: [
+      { name: "Gbadolite (MLC · Presa Lug 1999)", coords: [21.00, 4.28], desc: "Quartier generale di Jean-Pierre Bemba nel nord dell'Équateur." },
+      { name: "Kisangani (RCD-Goma · Scontri RPA–UPDF Ago 1999)", coords: [25.19, 0.52], desc: "Teatro di scontri diretti tra gli eserciti di Ruanda e Uganda ad agosto." },
+      { name: "Bunia / Ituri (RCD-ML)", coords: [30.25, 1.56], desc: "Nuova base nord-orientale della fazione RCD-ML sostenuta dall'Uganda." },
+    ],
+    activeSteps: [76],
+  },
+  {
+    id: "timor_east_untaet_1999",
+    name: "Confine Timor Est — Amministrazione Transitoria UNTAET / INTERFET",
+    nation: "UNTAET / INTERFET (AUS) vs. Timor Occidentale (IDN)",
+    builder: "Referendum 30 Ago 1999 · Ris. ONU 1272 (25 Ott 1999)",
+    description: "Presidio lungo la linea di frontiera tra Timor Est sotto amministrazione transitoria ONU (UNTAET, Dili) e il Timor Occidentale indonesiano (Kupang/Atambua).",
+    type: "field",
+    color: "#38bdf8",
+    coordinates: [
+      [124.95, -9.45], [125.10, -9.05], [125.18, -8.90], [124.97, -8.95],
+    ],
+    keyForts: [
+      { name: "Dili (QG UNTAET / INTERFET)", coords: [125.57, -8.56], desc: "Capitale dell'amministrazione transitoria ONU fino al 20 maggio 2002." },
+    ],
+    activeSteps: [76],
+  },
+  {
+    id: "kargil_loc_restored_1999",
+    name: "Linea di Controllo (LoC) — Settore Kargil Ripristinato (Lug 1999)",
+    nation: "India (Operation Vijay) vs. Pakistan",
+    builder: "Guerra di Kargil (Mag – 26 Lug 1999)",
+    description: "Dopo i combattimenti alpini a Kargil, Dras e Batalik, il 26 luglio 1999 viene integralmente ripristinata la precedente Linea di Controllo senza modifiche territoriali permanenti.",
+    type: "medium",
+    color: "#f97316",
+    coordinates: [
+      [75.40, 34.42], [75.78, 34.48], [76.13, 34.56], [76.45, 34.58], [76.85, 34.62],
+    ],
+    keyForts: [
+      { name: "Kargil / Tololing / Tiger Hill", coords: [76.13, 34.56], desc: "Cime alpine riconquistate dall'India nell'Operation Vijay." },
+    ],
+    activeSteps: [76],
+  },
+  {
+    id: "eritrea_ethiopia_badme_1999",
+    name: "Fronte Eritrea–Etiopia Post-Operation Sunset (Badme ETH / Zalambessa ERI)",
+    nation: "Etiopia (ETH) vs. Eritrea (ERI)",
+    builder: "Operation Sunset (23–26 Feb 1999)",
+    description: "Al 31 dicembre 1999 l'Etiopia controlla nuovamente Badme mentre l'Eritrea conserva Zalambessa e le difese sul fronte di Bure (offensiva finale solo nel maggio 2000).",
+    type: "medium",
+    color: "#eab308",
+    coordinates: [
+      [37.80, 14.73], [38.30, 14.62], [38.90, 14.52], [39.38, 14.51], [42.20, 12.60],
+    ],
+    keyForts: [
+      { name: "Badme (Ripresa da ETH · Feb 1999)", coords: [37.80, 14.73], desc: "Riconquistata dall'Etiopia durante l'Operation Sunset." },
+      { name: "Zalambessa (Ancora ERI · Dic 1999)", coords: [39.38, 14.51], desc: "Conservata dall'Eritrea fino all'offensiva etiope del maggio 2000." },
+    ],
+    activeSteps: [76],
+  },
+  {
+    id: "angola_bailundo_jamba_1999",
+    name: "Offensiva Governativa FAA — Caduta Roccaforti UNITA (Ott–Dic 1999)",
+    nation: "Angola (FAA / MPLA) vs. UNITA",
+    builder: "Campagna FAA Altopiano Centrale & Cuando Cubango (1999)",
+    description: "Le forze governative angolane espugnano Bailundo e Andulo (ott) e il quartier generale storico di Jamba (fine dic), costringendo l'UNITA alla guerriglia mobile.",
+    type: "field",
+    color: "#16a34a",
+    coordinates: [
+      [15.86, -12.19], [16.70, -11.48], [18.50, -13.60], [20.40, -15.60], [22.62, -17.39],
+    ],
+    keyForts: [
+      { name: "Bailundo & Andulo (Cadute Ott 1999)", coords: [15.86, -12.19], desc: "Storiche capitali politiche e logistiche UNITA nell'altopiano centrale." },
+      { name: "Jamba (Caduta Fine Dic 1999)", coords: [22.62, -17.39], desc: "Ex quartier generale storico di Jonas Savimbi nel Cuando Cubango." },
+    ],
+    activeSteps: [76],
+  },
+  {
+    id: "lebanon_security_zone_post_jezzine_1999",
+    name: "Fascia di Sicurezza Libano Meridionale (Post-Evacuazione Jezzine Giu 1999)",
+    nation: "Israele / SLA vs. Esercito Libanese / Hezbollah",
+    builder: "Evacuazione SLA di Jezzine (1–3 Giu 1999)",
+    description: "Evacuata l'enclave cristiana di Jezzine (LBJA -> LEB), Israele e SLA mantengono ancora la principale Fascia di Sicurezza meridionale (LBNA) fino al ritiro del maggio 2000.",
+    type: "medium",
+    color: "#0ea5e9",
+    coordinates: [
+      [35.12, 33.24], [35.35, 33.36], [35.58, 33.42], [35.79, 33.36],
+    ],
+    keyForts: [
+      { name: "Jezzine (Ripresa LEB · Giu 1999)", coords: [35.58, 33.54], desc: "Evacuata dall'SLA il 1°–3 giugno 1999." },
+      { name: "Marjayoun / Khiam (Ancora ISR/SLA)", coords: [35.59, 33.36], desc: "Nucleo residuo della Fascia di Sicurezza fino al maggio 2000." },
+    ],
+    activeSteps: [76],
+  },
+  {
+    id: "sri_lanka_vanni_1999",
+    name: "Fronte Vanni — Offensiva LTTE Unceasing Waves III (Nov 1999)",
+    nation: "Sri Lanka (SLA) vs. LTTE",
+    builder: "Unceasing Waves III (Nov 1999)",
+    description: "Le Tigri Tamil travolgono Oddusuddan, Mankulam e Puliyankulam minacciando Elephant Pass (cadrà solo nell'aprile 2000; Jaffna resta governativa).",
+    type: "field",
+    color: "#a855f7",
+    coordinates: [
+      [80.18, 9.48], [80.40, 9.54], [80.68, 9.42], [80.58, 9.10], [80.32, 9.02],
+    ],
+    keyForts: [
+      { name: "Elephant Pass (Ancora SLA · Dic 1999)", coords: [80.41, 9.54], desc: "Base strategica assediata; cadrà solo nell'aprile 2000." },
+    ],
+    activeSteps: [76],
+  },
+  {
+    id: "afghanistan_front_1999",
+    name: "Linea Talebani (~85–90%) vs. Alleanza del Nord (NE Afghanistan 1999)",
+    nation: "Emirato Islamico (AFG_TALIBAN) vs. Alleanza del Nord (AFG)",
+    builder: "Fronte Piana di Shomali & Panjshir (1999)",
+    description: "I Talebani consolidano ~85–90% del territorio inclusa gran parte della piana di Shomali; l'Alleanza del Nord resiste in Panjshir, Badakhshan, Takhar e Kapisa.",
+    type: "field",
+    color: "#64748b",
+    coordinates: [
+      [69.10, 35.10], [69.45, 35.25], [69.55, 35.75], [69.52, 36.73], [70.20, 37.10],
+    ],
+    keyForts: [
+      { name: "Panjshir (Massoud)", coords: [69.85, 35.43], desc: "Roccaforte inespugnata del Fronte Unito / Alleanza del Nord." },
+    ],
+    activeSteps: [76],
   },
 ];
 

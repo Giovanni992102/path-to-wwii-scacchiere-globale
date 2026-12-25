@@ -322,6 +322,13 @@ import {
   BIH_1998_DATA_URL,
   COM_ANJ_1998_DATA_URL,
 } from './flags/flags1998';
+import {
+  MAC_1999_DATA_URL,
+  UK_FK_1999_DATA_URL,
+  UK_GS_1999_DATA_URL,
+  TUN_1999_DATA_URL,
+  JAP_1999_DATA_URL,
+} from './flags/flags1999';
 
 const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: number }> = {
   MOZ_1975: { dataUrl: MOZ_1975_DATA_URL, width: 1023, height: 614 },
@@ -470,6 +477,11 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   AFG_TALIBAN_1997: { dataUrl: AFG_TALIBAN_1997_DATA_URL, width: 1000, height: 500 },
   BIH_1998: { dataUrl: BIH_1998_DATA_URL, width: 800, height: 400 },
   COM_ANJ_1998: { dataUrl: COM_ANJ_1998_DATA_URL, width: 450, height: 300 },
+  MAC_1999: { dataUrl: MAC_1999_DATA_URL, width: 900, height: 600 },
+  UK_FK_1999: { dataUrl: UK_FK_1999_DATA_URL, width: 1200, height: 600 },
+  UK_GS_1999: { dataUrl: UK_GS_1999_DATA_URL, width: 750, height: 375 },
+  TUN_1999: { dataUrl: TUN_1999_DATA_URL, width: 1200, height: 800 },
+  JAP_1999: { dataUrl: JAP_1999_DATA_URL, width: 900, height: 600 },
 };
 
 import { FLAGS_1936 } from './flags/flags1936';
@@ -903,7 +915,11 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   JAP: (s) =>
 
-    s !== undefined && s >= 29
+    s !== undefined && s >= 76
+
+      ? officialSvgFlag('JAP_1999', 'Giappone (Nisshōki — Legge 13 Agosto 1999, 2:3 centrato)')
+
+      : s !== undefined && s >= 29
 
       ? officialSvgFlag('JAP_1952')
 
@@ -3356,8 +3372,12 @@ HISTORICAL_FLAGS['MAR'] = (step?: number) =>
 HISTORICAL_FLAGS['MOR'] = HISTORICAL_FLAGS['MAR'];
 HISTORICAL_FLAGS['TUN_1956'] = () =>
   officialSvgFlag('TUN_1956', 'Regno di Tunisia (Indipendenza del 20 Marzo 1956)');
+HISTORICAL_FLAGS['TUN_1999'] = () =>
+  officialSvgFlag('TUN_1999', 'Repubblica Tunisina — Proporzioni Standardizzate (3 Luglio 1999+)');
 HISTORICAL_FLAGS['TUN'] = (step?: number) =>
-  typeof step === 'number' && step >= 33
+  typeof step === 'number' && step >= 76
+    ? HISTORICAL_FLAGS['TUN_1999']()
+    : typeof step === 'number' && step >= 33
     ? officialSvgFlag(
         'TUN_1956',
         step >= 34
@@ -4597,6 +4617,23 @@ HISTORICAL_FLAGS['PUNTLAND'] = () => HISTORICAL_FLAGS['SOM_1960']();
 HISTORICAL_FLAGS['RCD_1998'] = () =>
   officialSvgFlag('COD_1997', 'RCD (Seconda Guerra del Congo · Ribellione RDC Orientale & Nord-Orientale · Ago–Dic 1998)');
 HISTORICAL_FLAGS['RCD'] = HISTORICAL_FLAGS['RCD_1998'];
+HISTORICAL_FLAGS['RCD_ML'] = () =>
+  officialSvgFlag('COD_1997', 'RCD-ML (Bunia / Ituri · Sostenuto da Uganda · Seconda Guerra del Congo 1999)');
+HISTORICAL_FLAGS['MLC'] = () =>
+  officialSvgFlag('COD_1997', 'MLC (Jean-Pierre Bemba · Nord Équateur / Gbadolite · Sostenuto da Uganda 1999)');
+HISTORICAL_FLAGS['MAC_1999'] = () =>
+  officialSvgFlag('MAC_1999', 'Regione Amministrativa Speciale di Macao (MSAR · RPC) — Loto Bianco & 5 Stelle 2:3 (20 Dic 1999+)');
+HISTORICAL_FLAGS['MSAR'] = HISTORICAL_FLAGS['MAC_1999'];
+HISTORICAL_FLAGS['UK_FK_1999'] = () =>
+  officialSvgFlag('UK_FK_1999', 'Isole Falkland — Blue Ensign con Stemma Ingrandito Senza Disco Bianco (25 Gen 1999+)');
+HISTORICAL_FLAGS['UK_GS_1999'] = () =>
+  officialSvgFlag('UK_GS_1999', 'Georgia del Sud e Isole Sandwich Australi — Blue Ensign con Stemma Ingrandito (14 Feb 1999+)');
+HISTORICAL_FLAGS['JAP_1999'] = () =>
+  officialSvgFlag('JAP_1999', 'Giappone — Nisshōki / Hinomaru 2:3 (Act on National Flag and Anthem, 13 Ago 1999+)');
+HISTORICAL_FLAGS['UNTAET'] = () =>
+  officialSvgFlag('UN_1947', 'UNTAET — Amministrazione Transitoria ONU per Timor Est (Ris. 1272 · 25 Ott 1999)');
+HISTORICAL_FLAGS['UNMIK'] = () =>
+  officialSvgFlag('UN_1947', 'UNMIK — Amministrazione Provvisoria ONU per il Kosovo (Ris. 1244 · 10 Giu 1999)');
 
 HISTORICAL_FLAGS['PMR_1991'] = () => HISTORICAL_FLAGS['MDA_SSR_1952']();
 HISTORICAL_FLAGS['PMR'] = HISTORICAL_FLAGS['PMR_1991'];
@@ -6186,13 +6223,19 @@ export function getSecondaryCoFlag(
       };
     }
     if (step >= 22 && (fidUpper === 'FK_FALKLAND' || resNameLower.includes('falkland') || resNameLower.includes('malvinas'))) {
-      return {
-        code: 'UK_FK_1948',
-        title: step >= 59
-          ? 'Isole Falkland / Malvinas — Blue Ensign 1948–1999 Restaurata dopo Resa Argentina (14 Giu 1982)'
-          : 'Isole Falkland — Blue Ensign Coloniale (29 Set 1948 – 1999)',
-        openTarget: 'UK_FK_1948',
-      };
+      return step >= 76
+        ? {
+            code: 'UK_FK_1999',
+            title: 'Isole Falkland — Blue Ensign con Stemma Ingrandito Senza Disco Bianco (25 Gen 1999+)',
+            openTarget: 'UK_FK_1999',
+          }
+        : {
+            code: 'UK_FK_1948',
+            title: step >= 59
+              ? 'Isole Falkland / Malvinas — Blue Ensign 1948–1999 Restaurata dopo Resa Argentina (14 Giu 1982)'
+              : 'Isole Falkland — Blue Ensign Coloniale (29 Set 1948 – 1999)',
+            openTarget: 'UK_FK_1948',
+          };
     }
     const ukProvMeta = UK_PROVINCES_META[fidUpper];
     const ukCountry = ukProvMeta?.country
@@ -6431,8 +6474,26 @@ export function getSecondaryCoFlag(
   if (step >= 75 && code === 'RCD') {
     return {
       code: 'RWA',
-      title: 'Intervento Militare Diretto di Ruanda (RPA) e Uganda (UPDF) a Sostegno di RCD/MLC (Seconda Guerra del Congo · Ago–Dic 1998)',
+      title: step >= 76
+        ? 'Sostegno Militare Ruandese (RPA) a RCD-Goma (Seconda Guerra del Congo · Accordo di Lusaka 1999)'
+        : 'Intervento Militare Diretto di Ruanda (RPA) e Uganda (UPDF) a Sostegno di RCD/MLC (Seconda Guerra del Congo · Ago–Dic 1998)',
       openTarget: 'RWA',
+    };
+  }
+  if (step >= 76 && (code === 'RCD_ML' || code === 'MLC')) {
+    return {
+      code: 'UGA',
+      title: code === 'MLC'
+        ? 'Sostegno Militare Ugandese (UPDF) all’MLC di Jean-Pierre Bemba (Nord Équateur / Gbadolite · 1999)'
+        : 'Sostegno Militare Ugandese (UPDF) a RCD-ML (Ituri / Bunia · 1999)',
+      openTarget: 'UGA',
+    };
+  }
+  if (step >= 76 && code === 'UNTAET') {
+    return {
+      code: 'AUS',
+      title: 'Forza Multinazionale INTERFET a Guida Australiana (Timor Est · Set 1999 – Feb 2000)',
+      openTarget: 'AUS',
     };
   }
 
