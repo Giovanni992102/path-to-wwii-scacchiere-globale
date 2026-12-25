@@ -32,11 +32,27 @@ export function refineSplit1999Timeline(
 ): ResolvedTerritory {
   if (fidUpper !== 'CD_EQUATEUR_NORTH_MLC' || step >= 76) return parentRes;
 
+  if (step <= 5) {
+    return withText(
+      parentRes,
+      'Équateur Settentrionale (Ubangi / Mongala · Lisala–Banzyville) — Congo Belga',
+      '1936–1939: distretti dell’Ubangi e della Mongala (Lisala, Gemena, Bumba, Banzyville) nella provincia di Coquilhatville del Congo Belga (Belgio neutrale).',
+      parentRes.adminEntity || 'Regno del Belgio — Congo Belga'
+    );
+  }
+  if (step <= 18) {
+    return withText(
+      parentRes,
+      'Équateur Settentrionale (Ubangi / Mongala · Lisala–Banzyville) — Congo Belga Libre',
+      '1940–1945: distretti dell’Ubangi e della Mongala lungo il confine fluviale con l’AEF della Francia Libera, nel Congo Belga schierato con gli Alleati.',
+      parentRes.adminEntity || 'Congo Belga Libre — Provincia di Coquilhatville'
+    );
+  }
   if (step <= 36) {
     return withText(
       parentRes,
       'Équateur Settentrionale (Ubangi / Mongala · Lisala–Banzyville) — Congo Belga',
-      '1936–1959: distretti dell’Ubangi e della Mongala (Lisala, Gemena, Bumba, Banzyville) nella provincia di Coquilhatville / Équateur del Congo Belga.',
+      '1947–1959: distretti dell’Ubangi e della Mongala (Lisala, Gemena, Bumba, Banzyville) nella provincia dell’Équateur (capoluogo Coquilhatville) del Congo Belga.',
       parentRes.adminEntity || 'Regno del Belgio — Congo Belga'
     );
   }
@@ -56,27 +72,43 @@ export function refineSplit1999Timeline(
       parentRes.adminEntity || 'Repubblica del Congo (Léopoldville)'
     );
   }
-  if (step <= 42) {
+  if (step === 41) {
     return withText(
       parentRes,
       'Équateur Settentrionale (Ubangi / Mongala · Lisala–Gemena) — Repubblica Democratica del Congo',
-      '1964–1965: settore settentrionale dell’Équateur (Lisala, Gemena, Bumba, Banzyville) nella Repubblica Democratica del Congo (Costituzione di Luluabourg, 1° agosto 1964).',
+      '1964: settore settentrionale dell’Équateur (Lisala, Gemena, Bumba, Banzyville) nella Repubblica Democratica del Congo (Costituzione di Luluabourg, 1° agosto 1964 · governo Tshombe).',
       parentRes.adminEntity || 'Repubblica Democratica del Congo'
+    );
+  }
+  if (step === 42) {
+    return withText(
+      parentRes,
+      'Équateur Settentrionale (Ubangi / Mongala · Lisala–Gemena) — Repubblica Democratica del Congo',
+      'Dicembre 1965: settore settentrionale dell’Équateur (Lisala, Gemena, Bumba, Banzyville) nella Repubblica Democratica del Congo dopo il secondo golpe del gen. Joseph-Désiré Mobutu (24–25 nov 1965).',
+      parentRes.adminEntity || 'Repubblica Democratica del Congo — Regime Mobutu'
     );
   }
   if (step <= 47) {
     return withText(
       parentRes,
       'Équateur Settentrionale (Ubangi / Mongala · Lisala–Gemena) — Repubblica Democratica del Congo',
-      '1966–1970: settore settentrionale dell’Équateur (Lisala, Gemena, Bumba, Banzyville) nella Repubblica Democratica del Congo sotto il regime del gen. Joseph-Désiré Mobutu.',
+      '1966–1970: settore settentrionale dell’Équateur (Lisala, Gemena, Bumba, Banzyville; capoluogo provinciale Mbandaka ex Coquilhatville dal 1966) nella Repubblica Democratica del Congo.',
       parentRes.adminEntity || 'Repubblica Democratica del Congo — Regime Mobutu'
+    );
+  }
+  if (step === 48) {
+    return withText(
+      parentRes,
+      'Équateur Nord (Mobayi-Mbongo / Gemena / Lisala / Bumba) — Repubblica dello Zaire',
+      '1971: sub-regioni Nord-Ubangi, Sud-Ubangi e Mongala nella Repubblica dello Zaire (Authenticité del 27 ott 1971 · Banzyville rinominata Mobayi-Mbongo; il complesso residenziale di Gbadolite si svilupperà dagli anni ’70).',
+      parentRes.adminEntity || 'Repubblica dello Zaire — Équateur Nord'
     );
   }
   if (step <= 73) {
     return withText(
       parentRes,
       'Équateur Nord (Gbadolite / Gemena / Lisala / Bumba) — Repubblica dello Zaire',
-      '1971–1996: sub-regioni Nord-Ubangi, Sud-Ubangi e Mongala nella Repubblica dello Zaire. Gbadolite (ex Banzyville) diventa il feudo residenziale e politico di Mobutu Sese Seko.',
+      '1972–1996: sub-regioni Nord-Ubangi, Sud-Ubangi e Mongala nella Repubblica dello Zaire. Gbadolite diventa il feudo residenziale e politico di Mobutu Sese Seko.',
       parentRes.adminEntity || 'Repubblica dello Zaire — Équateur Nord (Gbadolite)'
     );
   }

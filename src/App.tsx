@@ -31521,6 +31521,19 @@ export default function App() {
             if (mRes.o !== eRes.o || mRes.fac !== eRes.fac) return fail(`deleg99_eq_s${st}_${mRes.o}_${eRes.o}`);
             if (st <= 73 && /\bMLC\b|Bemba/i.test(`${mRes.name} ${mRes.note}`)) return fail(`eq_mlc_leak_s${st}`);
             if (st <= 47 && /Gbadolite|Zaire/i.test(`${mRes.name} ${mRes.note}`)) return fail(`eq_gbadolite_leak_s${st}`);
+            if (st === 48 && !/Mobayi-Mbongo/i.test(mRes.name || '')) return fail('eq_s48_mobayi');
+            if (st >= 49 && st <= 73 && !/Gbadolite/i.test(mRes.name || '')) return fail(`eq_s${st}_missing_gbadolite`);
+            if (st <= 75) {
+              const bk = resolveHistoricalTruth(findFeat('SOV_ADM1_KGZ_170_Batken_Region'), st);
+              if (/Regione di Batken/i.test(bk.name || '')) return fail(`batken_pre99_region_s${st}`);
+              if (st >= 68 && /Era Brežnev|Piano Quinquennale/i.test(bk.name || '')) return fail(`batken_stale_sov_s${st}`);
+              if (st >= 69 && /KGZ_SSR_1952/i.test(`${bk.name} ${bk.note}`)) return fail(`batken_stale_flag_s${st}`);
+              const im = resolveHistoricalTruth(findFeat('IDMU'), st);
+              if (/Maluku Utara|North Maluku/i.test(`${im.name} ${im.note}`)) return fail(`idmu_pre99_leak_s${st}`);
+            }
+          }
+          if (/Gbadolite|Gemena|Lisala|Bumba/i.test(`${resolveHistoricalTruth(findFeat('CD_EQUATEUR'), 76).name} ${resolveHistoricalTruth(findFeat('CD_EQUATEUR'), 76).note}`)) {
+            return fail('eq_south76_north_city_leak');
           }
 
           // 4. Bandiere verbatim 1999 & continuità anti-2000

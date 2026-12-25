@@ -16730,10 +16730,10 @@ export function applyStep74Overrides(ft: any, s: number, res: ResolvedTerritory)
       'Repubblica del Tagikistan — Pres. Emomali Rahmonov (Accordo di Pace 27 Giu 1997)'
     );
   }
-  if (cleanId === 'SOV_ADM1_UKR_99_Sevastopol' || cleanId === 'SOV_ADM1_UKR_91_Autonomous_Republic_of_Crimea') {
+  if (cleanId === 'SOV_ADM1_UKR_99_SEVASTOPOL' || cleanId === 'SOV_ADM1_UKR_91_AUTONOMOUS_REPUBLIC_OF_CRIMEA') {
     return makeResult(
       'UKR',
-      cleanId === 'SOV_ADM1_UKR_99_Sevastopol'
+      cleanId === 'SOV_ADM1_UKR_99_SEVASTOPOL'
         ? 'Sebastopoli — Accordi Flotta del Mar Nero (28 Mag 1997 · Locazione 20 Anni RUS)'
         : 'Crimea — Ucraina (Trattato di Amicizia RUS–UKR 31 Mag 1997)',
       '28–31 Maggio 1997: Ucraina e Russia firmano gli accordi sulla spartizione della Flotta del Mar Nero e la locazione ventennale delle basi navali di Sebastopoli (28 mag), seguiti dal Trattato di Amicizia, Cooperazione e Partenariato con mutuo riconoscimento dei confini esistenti (31 mag).',
@@ -17491,7 +17491,7 @@ export function applyStep76Overrides(ft: any, s: number, res: ResolvedTerritory)
       'Repubblica Cecena di Ichkeria — Rilievi Montani Meridionali (Dic 1999)'
     );
   }
-  if (cleanId === 'SOV_ADM1_RUS_76_Dagestan') {
+  if (cleanId === 'SOV_ADM1_RUS_76_DAGESTAN') {
     return makeResult(
       'RUS_FED',
       'Dagestan — Invasione Islamista Respinta (Botlikh / Tsumada / Novolakskoye · Ago–Set 1999)',
@@ -17502,10 +17502,10 @@ export function applyStep76Overrides(ft: any, s: number, res: ResolvedTerritory)
   }
 
   // 6. Kirghizistan (Batken 13 Ott 1999), Lettonia (Skrunda Ott 1999), Armenia (Parlamento 27 Ott 1999)
-  if (cleanId === 'SOV_ADM1_KGZ_170_Batken_Region' || cleanId === 'SOV_ADM1_KGZ_171_Osh_Region') {
+  if (cleanId === 'SOV_ADM1_KGZ_170_BATKEN_REGION' || cleanId === 'SOV_ADM1_KGZ_171_OSH_REGION') {
     return makeResult(
       'KGZ',
-      cleanId === 'SOV_ADM1_KGZ_170_Batken_Region'
+      cleanId === 'SOV_ADM1_KGZ_170_BATKEN_REGION'
         ? 'Regione di Batken — Nuova Provincia ADM1 Istituita (13 Ott 1999 · Crisi IMU)'
         : 'Regione di Osh — Scorporo Sud-Occidentale di Batken (13 Ott 1999)',
       'Dopo le incursioni armate dei militanti del Movimento Islamico dell’Uzbekistan (IMU, ago–ott 1999), il 13 ottobre 1999 il Kirghizistan scorpora la parte sud-occidentale di Osh istituendo la nuova provincia ADM1 di Batken.',

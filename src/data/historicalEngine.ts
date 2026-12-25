@@ -2558,6 +2558,25 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     resolved.historicalContext = resolved.note;
   }
 
+  // Clean pre-1999 Batken ADM1 naming (Batken was part of Osh Oblast until 13 Oct 1999; runs after getExtendedToponym!)
+  if (origFidUpper === 'SOV_ADM1_KGZ_170_BATKEN_REGION' && step < 76) {
+    if (step >= 68) {
+      const flagTag = step === 68 ? 'KGZ_SSR_1952' : 'KGZ_1992';
+      resolved = {
+        ...resolved,
+        name: 'Distretto di Batken (Oblast’ di Osh · Pre-Scorporo Ott 1999) — Repubblica del Kirghizistan',
+        note: `Area sud-occidentale della regione (Oblast’) di Osh nella Repubblica del Kirghizistan indipendente (bandiera ${flagTag}). La nuova provincia ADM1 di Batken sarà scorporata solo il 13 ottobre 1999 dopo le incursioni IMU.`,
+        adminEntity: 'Repubblica del Kirghizistan — Oblast’ di Osh (Pre-Batken Ott 1999)',
+        historicalContext: 'Distretto di Batken nell’Oblast’ di Osh prima dello scorporo del 13 ottobre 1999.',
+      };
+    } else if (step >= 18 && resolved.name && /Regione di Batken/i.test(resolved.name)) {
+      resolved = {
+        ...resolved,
+        name: resolved.name.replace(/Regione di Batken/gi, 'Oblast’ di Osh · Distretto di Batken'),
+      };
+    }
+  }
+
   // F. Assegnazione fazione coerente
   if (!resolved.fac) {
     resolved.fac = getOwnerMeta(resolved.o, step).f;
