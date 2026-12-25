@@ -287,7 +287,11 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
   // Scenario intercalato DIC 1936 (Step 77): parte sempre dallo stato puro GEN 1936 (step = 0) + override Feb-Dic 1936
   if (step === STEP_DIC_1936) {
     const base0 = resolveHistoricalTruth(feature, 0);
-    return applyDec1936Overrides(feature, base0);
+    const over = applyDec1936Overrides(feature, base0);
+    if (over.note && over.note !== base0.note) {
+      return { ...over, historicalContext: over.note };
+    }
+    return over;
   }
   // Pre-1991 delegation + historical refinement for _RSK split sub-polygons across Steps 0..67
   const origFidStr = String(feature.id || feature.properties?.id || '');
@@ -2590,7 +2594,11 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
 
   // Sanitizzazione temporale stretta GEN 1936 (esclusivamente fatti <= 31 Gen 1936)
   if (step === 0) {
-    resolved = cleanJan1936Truth(feature, resolved);
+    const cleaned = cleanJan1936Truth(feature, resolved);
+    if (cleaned.note && cleaned.note !== resolved.note) {
+      return { ...cleaned, historicalContext: cleaned.note };
+    }
+    return cleaned;
   }
 
   return resolved;
