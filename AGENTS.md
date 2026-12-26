@@ -35,3 +35,8 @@ Per evitare deviazioni in task complessi, l'agente segue rigorosamente questa ma
 ## Regola Obbligatoria Risoluzione Bandiere Storiche (historicalflagskill.md)
 - Per qualsiasi risoluzione, aggiunta, verifica cronologica o aggiornamento di bandiere e insegne di stato per entità o tappe della timeline, l'agente DEVE seguire rigorosamente i principi e i guardrail definiti in `historicalflagskill.md` (`historical-flag-resolver`).
 - Obbligo di verifica temporale (start time / end time), selezione della variante di stato (State/War flag), e divieto assoluto di anacronismi (es. stelle premature, stemmi comunisti ante-costituzione, repubbliche ante-decreto) o file araldici di fantasia/utopici.
+
+## Guardrail Build Rollup/Vite (Step Intercalati)
+- Per gli step intercalati (`77..86+`), **vietato** introdurre chiamate auto-ricorsive (es. `return fn(owner, BASE, ctx)`) o catene di ternari annidati profondi che fanno esplodere l'analisi del grafo di Rollup in `vite build`.
+- Usare sempre `switch` piatti con fallthrough (`step = BASE; break;`) o lookup map statiche, sul modello di `resolveEffectiveFlagStep`, `getSecondaryCoFlag` ([historicalFlags.tsx](src/data/historicalFlags.tsx)), `INTERCALATED_ORG_STEP` ([internationalOrganizations.ts](src/data/internationalOrganizations.ts)) e `mapEraStep` ([IntelligencePanel.tsx](src/components/IntelligencePanel.tsx)).
+- Per nuovi codici bandiera o co-bandiere, aggiornare sempre contestualmente `HISTORICAL_FLAG_REGISTRY` ([historicalFlagResolver.ts](src/data/historicalFlagResolver.ts)) e mantenere verde `Self-Test #266` (100% copertura vessillologica e 0 anacronismi).
