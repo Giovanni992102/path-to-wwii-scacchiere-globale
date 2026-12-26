@@ -206,6 +206,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
     ],
     milestones: [
+      { step: 87, dateLabel: 'Set 1934', title: 'Ingresso URSS, Afghanistan ed Ecuador', detail: "L'Unione Sovietica entra nella SdN il 18 settembre 1934 con seggio permanente nel Consiglio; seguono Afghanistan (27 set) ed Ecuador (28 set)." },
       { step: 0, dateLabel: 'Lug 1936', title: 'Fine delle Sanzioni all’Italia', detail: 'La SdN revoca le sanzioni economiche dopo la conquista italiana di Addis Abeba.' },
       { step: 78, dateLabel: '26 Mag 1937', title: 'Ammissione del Regno d’Egitto', detail: 'Dopo il Trattato Anglo-Egiziano (1936) e l’abolizione delle Capitolazioni (Montreux, 8 mag), l’Egitto entra nella SdN.' },
       { step: 78, dateLabel: '11 Dic 1937', title: 'L’Italia lascia Ginevra', detail: 'Dopo Germania e Giappone (1933), anche il Regno d’Italia notifica il ritiro dalla Società delle Nazioni.' },
@@ -251,6 +252,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { code: 'ARG', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
       { code: 'CHL', role: 'Membro', joinStep: 0, leaveStep: 7, exitType: 'Uscito', exitReason: 'Ritiro del Cile (1938/40)' },
       { code: 'COL', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
+      { code: 'ECU', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
       { code: 'PRU', role: 'Membro', joinStep: 0, leaveStep: 5, exitType: 'Uscito', exitReason: 'Ritiro del Perù (1939)' },
       { code: 'VEN', role: 'Membro', joinStep: 0, leaveStep: 3, exitType: 'Uscito', exitReason: 'Ritiro del Venezuela (1938/40)' },
       { code: 'EGY', role: 'Membro', joinStep: 0.75, leaveStep: 18.75 },
@@ -4697,6 +4699,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
 ];
 
 const INTERCALATED_ORG_STEP: Record<number, number> = {
+  87: 0,
   86: 0,
   77: 0.5,
   78: 0.75,

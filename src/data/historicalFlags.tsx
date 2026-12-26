@@ -491,7 +491,12 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   AZAD_HIND_1943: { dataUrl: AZAD_HIND_1943_DATA_URL, width: 238, height: 217 },
   AZR_1945: { dataUrl: AZR_1945_FLAG_DATA_URL, width: 900, height: 600 },
   KAR_SSR_1940: { dataUrl: KAR_SSR_1940_DATA_URL, width: 600, height: 300 },
+  SAAR_1920: { dataUrl: SAAR_1920_DATA_URL, width: 1200, height: 800 },
+  GER_1933: { dataUrl: GER_1933_DATA_URL, width: 900, height: 600 },
+  GRE_1924: { dataUrl: GRE_1924_DATA_URL, width: 900, height: 600 },
 };
+
+import { SAAR_1920_DATA_URL, GER_1933_DATA_URL, GRE_1924_DATA_URL } from './flags/flags1934Dec';
 
 import { EUS_1936_DATA_URL, ZSFSR_1936_DATA_URL } from './flags/flags1936Dec';
 import { CHI_PROV_1937_DATA_URL } from './flags/flags1937Dec';
@@ -1315,8 +1320,11 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   // FINLANDIA — Bandiera di Stato ufficiale con stemma del leone (Wikimedia Commons)
   FIN: () => officialSvgFlag('FIN_STATE'),
 
-  // REGNO DI GRECIA — Croce bianca su campo blu con corona reale ellenica dorata (1935–1970) & Bandiera Giunta dei Colonnelli (dal 18 Ago 1970)
+  // REGNO DI GRECIA (1935–1970) · SECONDA REPUBBLICA ELLENICA (step 87, senza corona) & GIUNTA (1970–1978)
   GRE: (step?: number) => {
+    if (step === 87) {
+      return officialSvgFlag('GRE_1924', 'Seconda Repubblica Ellenica — Bandiera Nazionale senza Corona (25 Mar 1924 – 3 Nov 1935)');
+    }
     if (step !== undefined && step >= 55) {
       return officialSvgFlag('GRE_1978', 'Repubblica Ellenica — Bandiera Nazionale Ripristinata (Legge 851 · 22 Dic 1978+)');
     }
@@ -1333,6 +1341,8 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   },
   GRE_1978: () => officialSvgFlag('GRE_1978', 'Repubblica Ellenica — Bandiera Nazionale Ripristinata (Legge 851 · 22 Dic 1978+)'),
   GRE_1970: () => officialSvgFlag('GRE_1970', 'Grecia — Giunta Militare (Decreto 48/1970 · 18 Ago 1970 – 7 Giu 1975)'),
+  GRE_1924: () => officialSvgFlag('GRE_1924', 'Seconda Repubblica Ellenica — Bandiera Nazionale senza Corona (25 Mar 1924 – 3 Nov 1935)'),
+  GER_1933: () => officialSvgFlag('GER_1933', 'Reich Tedesco — Tricolore Imperiale Nero-Bianco-Rosso (Co-ufficiale 12 Mar 1933 – 15 Set 1935)'),
   // ESERCITO DEMOCRATICO DI GRECIA (DSE 1946–49) & EAM-ELAS (1942–45)
   DSE: (step?: number) => {
     const s = typeof step === 'number' ? step : 19;
@@ -2001,9 +2011,13 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
 
 
-  // PROTETTORATO DELLA SAAR (1947-1956) — Croce Bianca Scandinava su Campi Blu e Rossi
-  SAAR: () =>
-    svgWrap(`
+  // TERRITORIO DEL BACINO DELLA SAAR (Mandato SdN 1920–1935, step 87) vs PROTETTORATO DELLA SAAR (1947–1956)
+  SAAR_1920: () =>
+    officialSvgFlag('SAAR_1920', 'Territorio del Bacino della Saar — Mandato SdN (Blu-Bianco-Nero, 28 Lug 1920 – 1° Mar 1935)'),
+  SAAR: (step?: number) =>
+    step === 87
+      ? officialSvgFlag('SAAR_1920', 'Territorio del Bacino della Saar — Mandato SdN (Blu-Bianco-Nero, 28 Lug 1920 – 1° Mar 1935)')
+      : svgWrap(`
       <rect width="1024" height="682" fill="#FFFFFF"/>
       <rect x="0" y="0" width="342" height="273" fill="#002654"/>
       <rect x="0" y="409" width="342" height="273" fill="#002654"/>
@@ -4850,6 +4864,12 @@ HISTORICAL_FLAGS['US_MNP_1986'] = () =>
  */
 function resolveEffectiveFlagStep(step: number, cleanKey: string, canon: string): number {
   switch (step) {
+    case 87:
+      return ['SAAR', 'SAAR_1920', 'GRE', 'GRE_1924', 'GER_1933', 'PHL'].includes(cleanKey) ||
+        canon === 'SAAR' ||
+        canon === 'GRE'
+        ? step
+        : 0;
     case 86:
       return ['EAST_HEBEI', 'CHI_PROV_1937'].includes(cleanKey) || canon === 'EAST_HEBEI'
         ? step
@@ -5007,8 +5027,35 @@ export function getSecondaryCoFlag(
   const fidUpper = String(context?.fidUpper || '').trim().toUpperCase();
   const resNameLower = String(context?.resNameLower || '').trim().toLowerCase();
 
-  // Flat non-recursive dispatch for intercalated steps (86, 77..85) to prevent Rollup call-graph OOM.
+  // Flat non-recursive dispatch for intercalated steps (87, 86, 77..85) to prevent Rollup call-graph OOM.
   switch (step) {
+    case 87: {
+      // Scenario DIC 1934 (Step 87 — prima tappa cronologica assoluta): co-bandiere storiche 1934 + fallback a step 0
+      if (code === 'SAAR') return null; // Mandato SdN, NON protettorato francese
+      if (display === 'GER_1933') {
+        return {
+          code: 'GER',
+          title: 'Reich Tedesco — Bandiera con Svastica Co-Ufficiale (12 Mar 1933 – 15 Set 1935)',
+          openTarget: 'GER',
+        };
+      }
+      if (code === 'GER') {
+        return {
+          code: 'GER_1933',
+          title: 'Reich Tedesco — Tricolore Imperiale Nero-Bianco-Rosso (Bandiera Co-Ufficiale 12 Mar 1933 – 15 Set 1935)',
+          openTarget: 'GER_1933',
+        };
+      }
+      if (code === 'USA' && fidUpper.startsWith('PH')) {
+        return {
+          code: 'PHL',
+          title: 'Governo Insulare delle Isole Filippine (Tydings–McDuffie Act 24 Mar 1934 · Sovranità USA Pre-Commonwealth)',
+          openTarget: 'PHL',
+        };
+      }
+      step = 0;
+      break;
+    }
     case 86: {
       // Scenario DIC 1935 (Step 86 — prima tappa cronologica assoluta): co-bandiere storiche 1935 + fallback a step 0
       if (code === 'EAST_HEBEI') {

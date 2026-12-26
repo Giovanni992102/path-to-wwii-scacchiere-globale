@@ -10,6 +10,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1934,
   STEP_DIC_1935,
   STEP_DIC_1936,
   STEP_DIC_1937,
@@ -119,7 +120,7 @@ const MAN_NEW_PROVINCE_META: Record<
 };
 
 function is1936Step(step: number): boolean {
-  return step === STEP_DIC_1935 || step === 0 || step === STEP_DIC_1936;
+  return step === STEP_DIC_1934 || step === STEP_DIC_1935 || step === 0 || step === STEP_DIC_1936;
 }
 
 function isWar1937to1945Step(step: number): boolean {
@@ -380,8 +381,21 @@ export function refineManMejSplitTimeline(
     };
   }
 
-  // 5. Hebei Orientale (Consiglio Autonomo Anticomunista 25 Nov 1935 – 1° Feb 1938 -> poi fuso in CHI_PROV / CHN_HEBEI)
+  // 5. Hebei Orientale (ROC Zona Smilitarizzata di Tanggu nel 1934 -> Consiglio Autonomo Anticomunista 25 Nov 1935 – 1° Feb 1938 -> poi fuso in CHI_PROV / CHN_HEBEI)
   if (fidUpper === 'CHN_EAST_HEBEI') {
+    if (step === STEP_DIC_1934) {
+      const note =
+        '31 Dicembre 1934 (anti-anacronismo): ancora sotto sovranità della Repubblica di Cina nella zona smilitarizzata della Tregua di Tanggu (mag 1933); il Consiglio Autonomo Anticomunista nasce il 25 novembre 1935.';
+      return {
+        ...parentRes,
+        o: 'CHI',
+        fac: 'Neutrale',
+        name: 'Hebei Orientale — Zona Smilitarizzata di Tanggu (ROC · Pre-Consiglio Nov 1935)',
+        adminEntity: 'Repubblica di Cina — Zona Smilitarizzata di Tanggu (Maggio 1933)',
+        note,
+        historicalContext: note,
+      };
+    }
     if (step === STEP_DIC_1935 || step === 0 || step === STEP_DIC_1936 || step === STEP_DIC_1937) {
       const note =
         "25 Novembre 1935: istituito a Tongzhou da Yin Rugeng il Consiglio Autonomo Anticomunista dell'Hebei Orientale (~22 contee demilitarizzate fino a Shanhaiguan, bandiera a Cinque Colori), fuso nel Governo Provvisorio di Pechino il 1° febbraio 1938.";

@@ -175,6 +175,13 @@ export interface HistoricalCity {
 }
 
 export function getCityIsCapital(city: HistoricalCity, step: number): boolean {
+  if (step === 87) {
+    const nm = String(city.name || '').toLowerCase();
+    if (nm.includes("yan'an") || nm.includes('yanan') || nm.includes("bao'an") || nm.includes('baoan') || nm.includes('ruijin')) return false;
+    if (nm.includes('kharkov') || nm.includes('kharkiv') || nm.includes('charkov')) return false;
+    if (nm.includes('kiev') || nm.includes('kyiv') || nm.includes('saar')) return true;
+    return getCityIsCapital(city, 0);
+  }
   if (step === 86) {
     const nm = String(city.name || '').toLowerCase();
     if (nm.includes("yan'an") || nm.includes('yanan') || nm.includes("bao'an") || nm.includes('baoan')) return false;
@@ -245,6 +252,14 @@ export function getCityIsCapital(city: HistoricalCity, step: number): boolean {
 }
 
 export function getCityOwner(city: HistoricalCity, step: number): string {
+  if (step === 87) {
+    const nm = String(city.name || '').toLowerCase();
+    if (nm.includes('saar')) return 'SAAR';
+    if (nm.includes('addis') || nm.includes('gondar') || nm.includes('harar') || nm.includes('adwa') || nm.includes('makall')) return 'ETH';
+    if (nm.includes('manila')) return 'USA';
+    if (nm.includes('rangoon') || nm.includes('yangon') || nm.includes('aden')) return 'RAJ';
+    return getCityOwner(city, 0);
+  }
   if (step === 86) {
     const nm = String(city.name || '').toLowerCase();
     if (nm.includes('addis') || nm.includes('gondar') || nm.includes('harar')) return 'ETH';

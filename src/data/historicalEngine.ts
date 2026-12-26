@@ -5,7 +5,8 @@ import { resolveFeature, resolveHB, applyStep68Overrides, applyStep69Overrides, 
 import { isFrenchPacificProvince } from './frenchPacificProvinces';
 import { getOwnerMeta } from './owners';
 import { getExtendedToponym } from './historicalToponyms';
-import { STEPS, STEP_DIC_1935, STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938, STEP_DIC_1939, STEP_DIC_1940, STEP_DIC_1942, STEP_DIC_1943, STEP_DIC_1945, STEP_DIC_1946 } from './historySteps';
+import { STEPS, STEP_DIC_1934, STEP_DIC_1935, STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938, STEP_DIC_1939, STEP_DIC_1940, STEP_DIC_1942, STEP_DIC_1943, STEP_DIC_1945, STEP_DIC_1946 } from './historySteps';
+import { applyDec1934Overrides } from './dec1934Overrides';
 import { applyDec1935Overrides } from './dec1935Overrides';
 import { applyDec1936Overrides, cleanJan1936Truth } from './dec1936Overrides';
 import { applyDec1937Overrides } from './dec1937Overrides';
@@ -349,7 +350,16 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     };
     return refineManMejSplitTimeline(earlyFidUpper, step, resolveHistoricalTruth(parentView, step));
   }
-  // Scenario intercalato DIC 1935 (Step 86 — prima tappa cronologica assoluta): parte da base 0 + override 1935 anti-1936
+  // Scenario intercalato DIC 1934 (Step 87 — prima tappa cronologica assoluta): parte da base 0 + override 1934 anti-1935
+  if (step === STEP_DIC_1934) {
+    const base0 = resolveHistoricalTruth(feature, 0);
+    const over = applyDec1934Overrides(feature, base0);
+    if (over.note && over.note !== base0.note) {
+      return { ...over, historicalContext: over.note };
+    }
+    return over;
+  }
+  // Scenario intercalato DIC 1935 (Step 86): parte da base 0 + override 1935 anti-1936
   if (step === STEP_DIC_1935) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyDec1935Overrides(feature, base0);

@@ -6274,7 +6274,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Colonia (Reno)", coords: [6.96, 50.94], desc: "Ingresso della Wehrmacht il 7 marzo 1936 (su DIC 1936 rimossa)." },
     ],
-    activeSteps: [86, 0],
+    activeSteps: [87, 86, 0],
   },
   {
     id: "aoi_arbegnoch_guerrilla_1936",
@@ -6972,6 +6972,58 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: "Villa Montes / Parapití", coords: [-63.46, -21.26], desc: "Estremo limite dell’avanzata paraguayana al 14 giugno 1935." },
     ],
     activeSteps: [86],
+  },
+  {
+    id: "long_march_guizhou_dec_1934",
+    name: "Direttrice della Lunga Marcia — Ruijin → Guizhou (Ott–Dic 1934)",
+    nation: "CCP_CHI vs CHI",
+    builder: "Prima Armata del PCC (Bo Gu / Otto Braun / Mao Zedong)",
+    description:
+      "Ripiegamento strategico comunista dopo l'abbandono dello Jiangxi (ott 1934) e la caduta di Ruijin (10 nov) verso il fiume Wu e Zunyi nel Guizhou (Conferenza di Zunyi solo a metà gen 1935).",
+    type: "field",
+    color: "#ef4444",
+    coordinates: [
+      [116.03, 25.88], [113.60, 25.60], [110.95, 25.92], [108.95, 27.15], [106.92, 27.73],
+    ],
+    keyForts: [
+      { name: "Ruijin (caduta 10 nov 1934)", coords: [116.03, 25.88], desc: "Ex capitale del Soviet dello Jiangxi." },
+      { name: "Zunyi (obiettivo gen 1935)", coords: [106.92, 27.73], desc: "La Conferenza si terrà solo a metà gennaio 1935." },
+    ],
+    activeSteps: [87],
+  },
+  {
+    id: "chaco_active_front_dec_1934",
+    name: "Fronte Attivo della Guerra del Chaco — Offensiva Paraguayana (Dic 1934)",
+    nation: "PAR vs BOL",
+    builder: "Esercito del Paraguay (Gen. José Félix Estigarribia)",
+    description:
+      "Fronte mobile attivo dopo le vittorie paraguayane di Ballivián, El Carmen e Yrendagüé/Picuiba (nov–dic 1934); nessun cessate il fuoco prima del giugno 1935.",
+    type: "field",
+    color: "#f97316",
+    coordinates: [
+      [-62.45, -22.35], [-62.05, -21.70], [-61.80, -20.65], [-62.10, -19.85],
+    ],
+    keyForts: [
+      { name: "Ballivián / El Carmen", coords: [-62.05, -21.70], desc: "Battaglie decisive del novembre 1934." },
+    ],
+    activeSteps: [87],
+  },
+  {
+    id: "walwal_ogaden_crisis_dec_1934",
+    name: "Crisi Diplomatica dell'Incidente di Walwal / Ual-Ual (5 Dic 1934)",
+    nation: "ETH vs ITA",
+    builder: "Pozzi contesi dell'Ogaden (Pre-Guerra d'Etiopia)",
+    description:
+      "Area dello scontro armato del 5 dicembre 1934 tra presidio italiano della Somalia Italiana e scorta etiope. Grave tensione diplomatica, ma NESSUNA invasione italiana aperta al 31 dicembre 1934.",
+    type: "field",
+    color: "#eab308",
+    coordinates: [
+      [44.65, 6.20], [45.28, 6.97], [46.05, 7.55],
+    ],
+    keyForts: [
+      { name: "Walwal (Ual-Ual)", coords: [45.28, 6.97], desc: "Incidente del 5 dicembre 1934 (invasione solo 3 ott 1935)." },
+    ],
+    activeSteps: [87],
   },
 ];
 
@@ -7824,7 +7876,7 @@ export const HISTORICAL_NAVAL_BASES: NavalBase[] = [
 ];
 
 export function getDynamicNavalBaseStatus(base: NavalBase, step: number): DynamicBaseStatus {
-  if (step === 86 || step === 77 || step === 78) {
+  if (step === 87 || step === 86 || step === 77 || step === 78) {
     return getDynamicNavalBaseStatus(base, 0);
   }
   if (step === 79) {
