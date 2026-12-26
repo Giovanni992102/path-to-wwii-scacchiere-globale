@@ -5044,6 +5044,28 @@ export function getSecondaryCoFlag(
           openTarget: 'UK',
         };
       }
+      // Dopo il 5 dicembre 1936 la RSFS Transcaucasica è sciolta: Georgia, Armenia e Azerbaigian sono RSS distinte
+      if (code === 'SOV' && fidUpper.startsWith('SOV_ADM1_GEO_')) {
+        return {
+          code: 'GEO_SSR_1937',
+          title: 'RSS Georgiana — Elevata a RSS diretta (Costituzione URSS 5 Dic 1936)',
+          openTarget: 'GEO_SSR_1937',
+        };
+      }
+      if (code === 'SOV' && fidUpper.startsWith('SOV_ADM1_ARM_')) {
+        return {
+          code: 'ARM_SSR_1937',
+          title: 'RSS Armena — Elevata a RSS diretta (Costituzione URSS 5 Dic 1936)',
+          openTarget: 'ARM_SSR_1937',
+        };
+      }
+      if (code === 'SOV' && fidUpper.startsWith('SOV_ADM1_AZE_')) {
+        return {
+          code: 'AZE_SSR_1937',
+          title: 'RSS Azera — Elevata a RSS diretta (Costituzione URSS 5 Dic 1936)',
+          openTarget: 'AZE_SSR_1937',
+        };
+      }
       step = 0;
       break;
     }
@@ -5102,6 +5124,20 @@ export function getSecondaryCoFlag(
           openTarget: 'KGZ_SSR_1937',
         };
       }
+      if (code === 'SOV' && fidUpper.startsWith('SOV_ADM1_UZB_')) {
+        return {
+          code: 'UZB_SSR_1937',
+          title: 'RSS Uzbeka — Bandiera costituzionale 14 Feb 1937 (URSS)',
+          openTarget: 'UZB_SSR_1937',
+        };
+      }
+      if (code === 'SOV' && fidUpper.startsWith('SOV_ADM1_TKM_')) {
+        return {
+          code: 'TKM_SSR_1937',
+          title: 'RSS Turkmena — Bandiera costituzionale 2 Mar 1937 (URSS)',
+          openTarget: 'TKM_SSR_1937',
+        };
+      }
       if (code === 'EGY' && (fidUpper === 'EGPTS' || fidUpper === 'EGIS' || fidUpper === 'EGSUZ')) {
         return {
           code: 'UK',
@@ -5133,6 +5169,13 @@ export function getSecondaryCoFlag(
           code: 'BOH_1939',
           title: 'Protettorato di Boemia e Moravia — Tricolore ufficiale (16 Marzo 1939 – Maggio 1945)',
           openTarget: 'BOH_1939',
+        };
+      }
+      if (code === 'UK' && fidUpper === 'YEHD') {
+        return {
+          code: 'ADEN_QUAITI_1939',
+          title: "Sultanato Qu'aiti di Shihr e Mukalla — Nuovo Tricolore (2 Ottobre 1939)",
+          openTarget: 'ADEN_QUAITI_1939',
         };
       }
       step = 5;
@@ -5170,6 +5213,13 @@ export function getSecondaryCoFlag(
           code: 'LTU_SSR_1940',
           title: 'RSS Lituana — Švenčionys & Druskininkai (Trasferiti dalla BSSR il 6 Novembre 1940)',
           openTarget: 'LTU_SSR_1940',
+        };
+      }
+      if (code === 'SOV' && fidUpper.startsWith('SOV_ADM1_KAZ_')) {
+        return {
+          code: 'KAZ_SSR_1940',
+          title: 'RSS Kazaka — Bandiera statale cirillica (10 Novembre 1940 – Gen 1953)',
+          openTarget: 'KAZ_SSR_1940',
         };
       }
       step = 7;
@@ -5252,6 +5302,13 @@ export function getSecondaryCoFlag(
           openTarget: 'BOH_1939',
         };
       }
+      if (code === 'UK' && fidUpper.startsWith('MT')) {
+        return {
+          code: 'MLT_1943',
+          title: 'Colonia della Corona di Malta — Blue Ensign con George Cross (28 Dicembre 1943)',
+          openTarget: 'MLT_1943',
+        };
+      }
       step = 13;
       break;
     }
@@ -5311,9 +5368,9 @@ export function getSecondaryCoFlag(
       }
       if (
         code === 'UK' &&
-        ['MY01', 'MY02', 'MY03', 'MY05', 'MY06', 'MY08', 'MY09', 'MY10', 'MY11', 'MY12', 'MY13', 'MY14', 'MY16'].includes(fidUpper)
+        ['MY01', 'MY02', 'MY03', 'MY04', 'MY05', 'MY06', 'MY07', 'MY08', 'MY09', 'MY10', 'MY11', 'MY12', 'MY13', 'MY14', 'MY15', 'MY16'].includes(fidUpper)
       ) {
-        return null; // Malayan Union (1° Apr 1946) & Colonie della Corona Sarawak (1° Lug) / North Borneo (15 Lug 1946)
+        return null; // Malayan Union (1° Apr 1946), scioglimento Straits Settlements (31 Mar 1946) & Colonie Sarawak/North Borneo
       }
       step = 18;
       break;
@@ -6609,12 +6666,12 @@ export function getSecondaryCoFlag(
         resNameLower.includes('hargeisa'))
     ) {
       return {
-        code: step >= 28 ? 'SOM_1952' : 'SOM_1903',
+        code: step >= 27 ? 'SOM_1952' : 'SOM_1903',
         title:
-          step >= 28
+          step >= 27
             ? 'Protettorato del Somaliland Britannico — Blue Ensign (1950/1952–1960)'
             : 'Protettorato del Somaliland Britannico — Blue Ensign (1903–1950)',
-        openTarget: step >= 28 ? 'SOM_1952' : 'SOM_1903',
+        openTarget: step >= 27 ? 'SOM_1952' : 'SOM_1903',
       };
     }
     if (
@@ -7678,6 +7735,13 @@ export function getSecondaryCoFlag(
       fidUpper === 'MEMEL_HIST_TERRITORY' ||
       fidUpper === 'MEMEL_TERRITORY_FEATURE'
     ) {
+      if (step < 7) {
+        return {
+          code: 'BLR_SSR_1937',
+          title: 'RSS Bielorussa — Distretto di Švenčionys / Wilno (Nov 1939 – 6 Nov 1940 · Pre-annessione baltica)',
+          openTarget: 'BLR_SSR_1937',
+        };
+      }
       return {
         code: step >= 65 ? 'LTU_SSR_1988' : step >= 30 ? 'LTU_SSR_1953' : 'LTU_SSR_1940',
         title:

@@ -32997,6 +32997,57 @@ export default function App() {
           return true;
         },
       },
+      {
+        name: 'Self-Test #266: Copertura Vessillologica Completa (100% Schede Primarie & Co-Bandiere, 0 Anacronismi su Tutti gli 87 Step)',
+        run: () => {
+          const fail = (msg: string) => {
+            console.error('[Self-Test #266 FAIL]', msg);
+            return false;
+          };
+          const allLoaded = [...loadedProvs, ...loadedHbs];
+          const neuSvg = getCountryFlagSvg('NEU', 0);
+          for (const step of TIMELINE_ORDER) {
+            const date = STEP_CHRONOLOGICAL_DATES[step] || '';
+            const seenP = new Set<string>();
+            const seenS = new Set<string>();
+            for (const ft of allLoaded) {
+              const fidUpper = String(ft.id || ft.properties?.id || ft.properties?.NUTS_ID || '').toUpperCase().trim();
+              const res = resolveHistoricalTruth(ft, step);
+              const owner = String(res?.o || '').toUpperCase().trim();
+              if (!owner || owner === 'NEU') continue;
+              if (!seenP.has(owner)) {
+                seenP.add(owner);
+                const svg = getCountryFlagSvg(owner, step);
+                if (!svg || svg === neuSvg) return fail(`neu_svg_${owner}_s${step}`);
+                const meta = resolveHistoricalFlag(owner, step);
+                if (!meta) return fail(`missing_primary_meta_${owner}_s${step}`);
+                if (String(meta.historical_rationale || '').trim().length < 40) return fail(`short_primary_rat_${owner}_s${step}`);
+                const check = validateFlagAgainstAnachronism(meta, date);
+                if (!check.isValid) return fail(`anachronism_${owner}_s${step}_${check.reason}`);
+              }
+              const co = getSecondaryCoFlag(owner, step, { fidUpper, resNameLower: String(res?.name || '').toLowerCase() });
+              if (co?.code && !seenS.has(`${owner}|${co.code}`)) {
+                seenS.add(`${owner}|${co.code}`);
+                const coMeta = resolveHistoricalFlag(co.code, step);
+                if (!coMeta) return fail(`missing_secondary_meta_${co.code}_owner_${owner}_s${step}`);
+                if (String(coMeta.historical_rationale || '').trim().length < 40) return fail(`short_secondary_rat_${co.code}_s${step}`);
+              }
+            }
+          }
+          // Spot checks for fixed chronological co-flags
+          if (getSecondaryCoFlag('SOV', 5, { fidUpper: 'LT_SVENCIONYS_WILNO' })?.code !== 'BLR_SSR_1937') return fail('lt_s5_not_blr');
+          if (getSecondaryCoFlag('SOV', 80, { fidUpper: 'LT_SVENCIONYS_WILNO' })?.code !== 'BLR_SSR_1937') return fail('lt_s80_not_blr');
+          if (getSecondaryCoFlag('SOV', 77, { fidUpper: 'SOV_ADM1_GEO_105_ABKHAZIA' })?.code !== 'GEO_SSR_1937') return fail('geo_s77_tsfsr_leak');
+          if (getSecondaryCoFlag('SOV', 78, { fidUpper: 'SOV_ADM1_UZB_146_ANDIJAN_REGION' })?.code !== 'UZB_SSR_1937') return fail('uzb_s78_old');
+          if (getSecondaryCoFlag('SOV', 78, { fidUpper: 'SOV_ADM1_TKM_160_BALKAN' })?.code !== 'TKM_SSR_1937') return fail('tkm_s78_old');
+          if (getSecondaryCoFlag('UK', 80, { fidUpper: 'YEHD' })?.code !== 'ADEN_QUAITI_1939') return fail('yehd_s80_old');
+          if (getSecondaryCoFlag('SOV', 81, { fidUpper: 'SOV_ADM1_KAZ_130_PAVLODAR_REGION' })?.code !== 'KAZ_SSR_1940') return fail('kaz_s81_old');
+          if (getSecondaryCoFlag('UK', 83, { fidUpper: 'MT001' })?.code !== 'MLT_1943') return fail('mt_s83_old');
+          if (getSecondaryCoFlag('UK', 85, { fidUpper: 'MY07' }) !== null) return fail('my07_s85_straits_leak');
+          if (getSecondaryCoFlag('UK', 27, { fidUpper: 'HIST_XX_BRITISH_SOMALILAND' })?.code !== 'SOM_1952') return fail('som_s27_old');
+          return true;
+        },
+      },
 
     ];
 
