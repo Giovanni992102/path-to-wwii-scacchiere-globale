@@ -1029,6 +1029,12 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
       'Governo Provvisorio della Repubblica di Cina (Pechino, 14 Dic 1937 – 30 Mar 1940 · Bandiera a Cinque Colori)'
     ),
 
+  EAST_HEBEI: () =>
+    officialSvgFlag(
+      'CHI_PROV_1937',
+      "Consiglio / Governo Autonomo dell'Hebei Orientale (Tongzhou, 25 Nov 1935 – 1° Feb 1938 · Bandiera a Cinque Colori 1912–1928)"
+    ),
+
   BOH_1939: () =>
     officialSvgFlag(
       'BOH_1939',
@@ -4839,6 +4845,95 @@ HISTORICAL_FLAGS['US_MNP_1986'] = () =>
 
 
 /**
+ * Flat switch mapping intercalated steps (DIC 1935..DIC 1946) to their safe fallback flag step
+ * without deep nested ternaries (avoids Rollup O(2^N) tree-shaker memory blowup).
+ */
+function resolveEffectiveFlagStep(step: number, cleanKey: string, canon: string): number {
+  switch (step) {
+    case 86:
+      return ['EAST_HEBEI', 'CHI_PROV_1937'].includes(cleanKey) || canon === 'EAST_HEBEI'
+        ? step
+        : 0;
+    case 77:
+      return ['SPA', 'SPA_1936', 'EUS', 'EUS_1936', 'IKURRINA', 'ZSFSR_1936'].includes(cleanKey) ||
+        canon === 'SPA'
+        ? step
+        : 0;
+    case 78:
+      return [
+        'SPA',
+        'SPA_1936',
+        'CHI_PROV',
+        'CHI_PROV_1937',
+        'MEJ',
+        'MEJ_1936',
+        'ADEN_1937',
+        'BUR_1939',
+        'ARM_SSR_1937',
+        'AZE_SSR_1937',
+        'GEO_SSR_1937',
+        'KAZ_SSR_1937',
+        'KGZ_SSR_1937',
+      ].includes(cleanKey) ||
+        canon === 'SPA' ||
+        canon === 'CHI_PROV' ||
+        canon === 'MEJ'
+        ? step
+        : 0;
+    case 79:
+      return ['MEJ', 'MEJ_1936'].includes(cleanKey) || canon === 'MEJ' ? step : 2;
+    case 80:
+      return ['BOH_1939'].includes(cleanKey) ? step : 5;
+    case 81:
+      return ['BOH_1939', 'WJ_CHI', 'WJ_CHI_1940', 'KAR_SSR_1940'].includes(cleanKey) ||
+        canon === 'WJ_CHI'
+        ? step
+        : 7;
+    case 82:
+      return ['FRA', 'F_AOF', 'WJ_CHI', 'WJ_CHI_1940', 'DFJ'].includes(cleanKey) ||
+        canon === 'FRA' ||
+        canon === 'WJ_CHI'
+        ? step
+        : 11;
+    case 83:
+      return [
+        'BUR',
+        'BUR_1943',
+        'RSI',
+        'WJ_CHI',
+        'AZAD_HIND',
+        'AZAD_HIND_1943',
+        'LBN',
+        'LEB',
+        'DFJ',
+      ].includes(cleanKey) ||
+        canon === 'BUR' ||
+        canon === 'RSI' ||
+        canon === 'WJ_CHI'
+        ? step
+        : 13;
+    case 84:
+      return ['AZR_1945', 'DFJ', 'YUG', 'FNRJ', 'RFPJ'].includes(cleanKey) ||
+        canon === 'AZR_1945' ||
+        canon === 'DFJ' ||
+        canon === 'YUG'
+        ? step
+        : 18;
+    case 85:
+      return ['ITA', 'ALB', 'HUN', 'DFJ', 'YUG', 'FNRJ', 'RFPJ'].includes(cleanKey) ||
+        canon === 'ITA' ||
+        canon === 'ALB' ||
+        canon === 'HUN' ||
+        canon === 'DFJ' ||
+        canon === 'YUG'
+        ? step
+        : 18;
+    default:
+      return step;
+  }
+}
+
+/**
 
  * Returns raw SVG string of the historical flag for an owner/nation at a specific timeline step.
 
@@ -4854,66 +4949,8 @@ export function getCountryFlagSvg(ownerKey: string, step: number = 0): string {
 
   const canon = canonicalizeOwnerCode(cleanKey);
 
-  // Scenario DIC 1936 (77) / DIC 1937 (78) / DIC 1938 (79) intercalati: nessuna insegna futura può mai trapelare
-  const effectiveStep =
-    step === 77 &&
-    !['SPA', 'SPA_1936', 'EUS', 'EUS_1936', 'IKURRINA', 'ZSFSR_1936'].includes(cleanKey) &&
-    canon !== 'SPA'
-      ? 0
-      : step === 78 &&
-          ![
-            'SPA',
-            'SPA_1936',
-            'CHI_PROV',
-            'CHI_PROV_1937',
-            'MEJ',
-            'MEJ_1936',
-            'ADEN_1937',
-            'BUR_1939',
-            'ARM_SSR_1937',
-            'AZE_SSR_1937',
-            'GEO_SSR_1937',
-            'KAZ_SSR_1937',
-            'KGZ_SSR_1937',
-          ].includes(cleanKey) &&
-          canon !== 'SPA' &&
-          canon !== 'CHI_PROV' &&
-          canon !== 'MEJ'
-        ? 0
-        : step === 79 && !['MEJ', 'MEJ_1936'].includes(cleanKey) && canon !== 'MEJ'
-          ? 2
-          : step === 80 && !['BOH_1939'].includes(cleanKey)
-            ? 5
-            : step === 81 &&
-                !['BOH_1939', 'WJ_CHI', 'WJ_CHI_1940', 'KAR_SSR_1940'].includes(cleanKey) &&
-                canon !== 'WJ_CHI'
-              ? 7
-              : step === 82 &&
-                  !['FRA', 'F_AOF', 'WJ_CHI', 'WJ_CHI_1940', 'DFJ'].includes(cleanKey) &&
-                  canon !== 'FRA' &&
-                  canon !== 'WJ_CHI'
-                ? 11
-                : step === 83 &&
-                    !['BUR', 'BUR_1943', 'RSI', 'WJ_CHI', 'AZAD_HIND', 'AZAD_HIND_1943', 'LBN', 'LEB', 'DFJ'].includes(cleanKey) &&
-                    canon !== 'BUR' &&
-                    canon !== 'RSI' &&
-                    canon !== 'WJ_CHI'
-                  ? 13
-                  : step === 84 &&
-                      !['AZR_1945', 'DFJ', 'YUG', 'FNRJ', 'RFPJ'].includes(cleanKey) &&
-                      canon !== 'AZR_1945' &&
-                      canon !== 'DFJ' &&
-                      canon !== 'YUG'
-                    ? 18
-                    : step === 85 &&
-                        !['ITA', 'ALB', 'HUN', 'DFJ', 'YUG', 'FNRJ', 'RFPJ'].includes(cleanKey) &&
-                        canon !== 'ITA' &&
-                        canon !== 'ALB' &&
-                        canon !== 'HUN' &&
-                        canon !== 'DFJ' &&
-                        canon !== 'YUG'
-                      ? 18
-                      : step;
+  // Scenario DIC 1935 (86) / DIC 1936..1946 (77..85) intercalati: nessuna insegna futura può mai trapelare
+  const effectiveStep = resolveEffectiveFlagStep(step, cleanKey, canon);
 
   const fn =
 
@@ -4931,6 +4968,31 @@ export function getCountryFlagSvg(ownerKey: string, step: number = 0): string {
 
 }
 
+const BOH_PROTECTORATE_FIDS = new Set([
+  'CZE_PRAHA',
+  'CZE_BRNO',
+  'CZE_PLZEN',
+  'CZE_OSTRAVA',
+  'CZE_OLOMOUC',
+  'CZE_JIHOCESKY',
+  'CZE_KLADNO',
+  'CZE_KOLIN',
+  'CZE_HRADEC_KRALOVE',
+  'CZE_PARDUBICE',
+  'CZE_ZLIN',
+  'CZE_VYSOCINA',
+]);
+
+const KAR_SSR_1940_FIDS = new Set([
+  'SOV_NW_RUS_261_PETROSKOI_DISTRICT',
+  'FIN_HIST_259_VYBORGSKY_DISTRICT',
+  'FIN_HIST_289_SORTAVALA_DISTRICT',
+  'FIN_HIST_274_K_KISALMI_DISTRICT',
+  'FIN_HIST_270_PITK_RANTA_DISTRICT',
+  'FIN_HIST_283_LAHDENPOHJA_DISTRICT',
+  'FIN_HIST_290_SUOJ_RVI_DISTRICT',
+]);
+
 /**
  * Restituisce un eventuale secondo vessillo co-esistente da rendere sempre
  * in un riquadro separato (mai fuso nello stesso SVG del vessillo primario).
@@ -4945,347 +5007,317 @@ export function getSecondaryCoFlag(
   const fidUpper = String(context?.fidUpper || '').trim().toUpperCase();
   const resNameLower = String(context?.resNameLower || '').trim().toLowerCase();
 
-  // Scenario DIC 1936 (Step 77 intercalato tra GEN 1936 e MAR 1938): sole co-bandiere storiche 1936 + delega a step 0
-  if (step === 77) {
-    if (code === 'SPR' && (fidUpper === 'ES213' || fidUpper === 'ES2130')) {
-      return {
-        code: 'EUS_1936',
-        title: 'Governo Autonomo di Euzkadi (Paesi Baschi) — Ikurriña ufficiale (19 Ottobre 1936)',
-        openTarget: 'EUS_1936',
-      };
+  // Flat non-recursive dispatch for intercalated steps (86, 77..85) to prevent Rollup call-graph OOM.
+  switch (step) {
+    case 86: {
+      // Scenario DIC 1935 (Step 86 — prima tappa cronologica assoluta): co-bandiere storiche 1935 + fallback a step 0
+      if (code === 'EAST_HEBEI') {
+        return {
+          code: 'JAP',
+          title: "Impero del Giappone — Tutela Militare sull'Hebei Orientale (Accordo He–Umezu / Armata del Kwantung)",
+          openTarget: 'JAP',
+        };
+      }
+      if (code === 'PHL') {
+        return {
+          code: 'USA',
+          title: "Stati Uniti d'America (Sovranità sul Commonwealth delle Filippine · 15 Novembre 1935)",
+          openTarget: 'USA',
+        };
+      }
+      step = 0;
+      break;
     }
-    if (code === 'EGY' && (fidUpper === 'EGPTS' || fidUpper === 'EGIS' || fidUpper === 'EGSUZ')) {
-      return {
-        code: 'UK',
-        title: 'Zona Militare Britannica del Canale di Suez — Trattato Anglo-Egiziano (26 Agosto 1936)',
-        openTarget: 'UK',
-      };
+    case 77: {
+      // Scenario DIC 1936 (Step 77 intercalato tra GEN 1936 e MAR 1938): sole co-bandiere storiche 1936 + fallback a step 0
+      if (code === 'SPR' && (fidUpper === 'ES213' || fidUpper === 'ES2130')) {
+        return {
+          code: 'EUS_1936',
+          title: 'Governo Autonomo di Euzkadi (Paesi Baschi) — Ikurriña ufficiale (19 Ottobre 1936)',
+          openTarget: 'EUS_1936',
+        };
+      }
+      if (code === 'EGY' && (fidUpper === 'EGPTS' || fidUpper === 'EGIS' || fidUpper === 'EGSUZ')) {
+        return {
+          code: 'UK',
+          title: 'Zona Militare Britannica del Canale di Suez — Trattato Anglo-Egiziano (26 Agosto 1936)',
+          openTarget: 'UK',
+        };
+      }
+      step = 0;
+      break;
     }
-    return getSecondaryCoFlag(ownerCode, 0, context);
-  }
-
-  // Scenario DIC 1937 (Step 78 intercalato tra DIC 1936 e MAR 1938):
-  // - ES213 (Vizcaya/Bilbao) ora è SPA -> NESSUN co-flag EUS_1936 (Bilbao caduta il 19 Giu 1937)
-  // - Birmania (MM_*) e Aden (YEAD / HB_ADEN) separate dal Raj (1° Apr 1937) -> BUR_1939 / ADEN_1937
-  // - 5 RSS URSS (Costituzioni 1937) -> ARM/AZE/GEO/KAZ/KGZ_SSR_1937
-  // - Zona Canale di Suez (EGY) -> UK
-  if (step === 78) {
-    if (code === 'UK' && (fidUpper === 'YEAD' || fidUpper === 'HB_ADEN')) {
-      return {
-        code: 'ADEN_1937',
-        title: "Colonia della Corona di Aden — Colonial Blue Ensign (Separata dall'India Britannica, 1° Aprile 1937)",
-        openTarget: 'ADEN_1937',
-      };
+    case 78: {
+      // Scenario DIC 1937 (Step 78 intercalato tra DIC 1936 e MAR 1938):
+      // - ES213 (Vizcaya/Bilbao) ora è SPA -> NESSUN co-flag EUS_1936 (Bilbao caduta il 19 Giu 1937)
+      // - Birmania (MM_*) e Aden (YEAD / HB_ADEN) separate dal Raj (1° Apr 1937) -> BUR_1939 / ADEN_1937
+      // - 5 RSS URSS (Costituzioni 1937) -> ARM/AZE/GEO/KAZ/KGZ_SSR_1937
+      // - Zona Canale di Suez (EGY) -> UK
+      if (code === 'UK' && (fidUpper === 'YEAD' || fidUpper === 'HB_ADEN')) {
+        return {
+          code: 'ADEN_1937',
+          title: "Colonia della Corona di Aden — Colonial Blue Ensign (Separata dall'India Britannica, 1° Aprile 1937)",
+          openTarget: 'ADEN_1937',
+        };
+      }
+      if (code === 'UK' && fidUpper.startsWith('MM_')) {
+        return {
+          code: 'BUR_1939',
+          title: "Birmania Britannica — British Burma Blue Ensign con Pavone (Separata dall'India Britannica, 1° Aprile 1937 · Rangoon)",
+          openTarget: 'BUR_1939',
+        };
+      }
+      if (code === 'SOV' && fidUpper.startsWith('SOV_ADM1_ARM_')) {
+        return {
+          code: 'ARM_SSR_1937',
+          title: 'RSS Armena — Costituzione Sovietica 1937 (URSS)',
+          openTarget: 'ARM_SSR_1937',
+        };
+      }
+      if (code === 'SOV' && fidUpper.startsWith('SOV_ADM1_AZE_')) {
+        return {
+          code: 'AZE_SSR_1937',
+          title: 'RSS Azera — Costituzione Sovietica 1937 (URSS)',
+          openTarget: 'AZE_SSR_1937',
+        };
+      }
+      if (code === 'SOV' && fidUpper.startsWith('SOV_ADM1_GEO_')) {
+        return {
+          code: 'GEO_SSR_1937',
+          title: 'RSS Georgiana — Costituzione Sovietica 1937 (URSS)',
+          openTarget: 'GEO_SSR_1937',
+        };
+      }
+      if (code === 'SOV' && fidUpper.startsWith('SOV_ADM1_KAZ_')) {
+        return {
+          code: 'KAZ_SSR_1937',
+          title: 'RSS Kazaka — Costituzione Sovietica 26 Marzo 1937 (URSS)',
+          openTarget: 'KAZ_SSR_1937',
+        };
+      }
+      if (code === 'SOV' && fidUpper.startsWith('SOV_ADM1_KGZ_')) {
+        return {
+          code: 'KGZ_SSR_1937',
+          title: 'RSS Kirghisa — Costituzione Sovietica 1937 (URSS)',
+          openTarget: 'KGZ_SSR_1937',
+        };
+      }
+      if (code === 'EGY' && (fidUpper === 'EGPTS' || fidUpper === 'EGIS' || fidUpper === 'EGSUZ')) {
+        return {
+          code: 'UK',
+          title: 'Zona Militare Britannica del Canale di Suez — Trattato Anglo-Egiziano (26 Agosto 1936)',
+          openTarget: 'UK',
+        };
+      }
+      step = 0;
+      break;
     }
-    if (code === 'UK' && fidUpper.startsWith('MM_')) {
-      return {
-        code: 'BUR_1939',
-        title: "Birmania Britannica — British Burma Blue Ensign con Pavone (Separata dall'India Britannica, 1° Aprile 1937 · Rangoon)",
-        openTarget: 'BUR_1939',
-      };
+    case 79: {
+      // Scenario DIC 1938 (Step 79 intercalato tra OTT 1938 e MAR 1939): fallback a step 2 (zero leak 1939+)
+      step = 2;
+      break;
     }
-    if (code === 'SOV' && fidUpper.startsWith('SOV_ADM1_ARM_')) {
-      return {
-        code: 'ARM_SSR_1937',
-        title: 'RSS Armena — Costituzione Sovietica 1937 (URSS)',
-        openTarget: 'ARM_SSR_1937',
-      };
+    case 80: {
+      // Scenario DIC 1939 (Step 80 intercalato tra SET 1939 e GIU 1940):
+      // - Protettorato di Boemia e Moravia: doppia insegna GER + BOH_1939 (tricolore ufficiale dal 16 mar 1939)
+      // - Resto: fallback a step 5 (SET 1939) -> zero leak 1940+
+      if (display === 'BOH_1939') {
+        return {
+          code: 'GER',
+          title: 'Reich Tedesco — Sovranità del Protettorato di Boemia e Moravia (16 Marzo 1939)',
+          openTarget: 'GER',
+        };
+      }
+      if (code === 'GER' && BOH_PROTECTORATE_FIDS.has(fidUpper)) {
+        return {
+          code: 'BOH_1939',
+          title: 'Protettorato di Boemia e Moravia — Tricolore ufficiale (16 Marzo 1939 – Maggio 1945)',
+          openTarget: 'BOH_1939',
+        };
+      }
+      step = 5;
+      break;
     }
-    if (code === 'SOV' && fidUpper.startsWith('SOV_ADM1_AZE_')) {
-      return {
-        code: 'AZE_SSR_1937',
-        title: 'RSS Azera — Costituzione Sovietica 1937 (URSS)',
-        openTarget: 'AZE_SSR_1937',
-      };
+    case 81: {
+      // Scenario DIC 1940 (Step 81 intercalato tra OTT 1940 e APR 1941):
+      // - Protettorato di Boemia e Moravia: GER + BOH_1939
+      // - RSS Carelo-Finlandese (31 Mar 1940): SOV + KAR_SSR_1940
+      // - Švenčionys & Druskininkai (trasferiti dalla BSSR alla RSS Lituana il 6 Nov 1940): SOV + LTU_SSR_1940
+      // - Resto: fallback a step 7 (OTT 1940) -> zero leak 1941+
+      if (display === 'BOH_1939') {
+        return {
+          code: 'GER',
+          title: 'Reich Tedesco — Sovranità del Protettorato di Boemia e Moravia (16 Marzo 1939)',
+          openTarget: 'GER',
+        };
+      }
+      if (code === 'GER' && BOH_PROTECTORATE_FIDS.has(fidUpper)) {
+        return {
+          code: 'BOH_1939',
+          title: 'Protettorato di Boemia e Moravia — Tricolore ufficiale (16 Marzo 1939 – Maggio 1945)',
+          openTarget: 'BOH_1939',
+        };
+      }
+      if (code === 'SOV' && KAR_SSR_1940_FIDS.has(fidUpper)) {
+        return {
+          code: 'KAR_SSR_1940',
+          title: 'RSS Carelo-Finlandese — Bandiera rossa bilingue (31 Marzo 1940 – 1953 · URSS)',
+          openTarget: 'KAR_SSR_1940',
+        };
+      }
+      if (code === 'SOV' && (fidUpper === 'LT_SVENCIONYS_WILNO' || fidUpper === 'LT_DZUKIJA_PL_DRUSKININKAI')) {
+        return {
+          code: 'LTU_SSR_1940',
+          title: 'RSS Lituana — Švenčionys & Druskininkai (Trasferiti dalla BSSR il 6 Novembre 1940)',
+          openTarget: 'LTU_SSR_1940',
+        };
+      }
+      step = 7;
+      break;
     }
-    if (code === 'SOV' && fidUpper.startsWith('SOV_ADM1_GEO_')) {
-      return {
-        code: 'GEO_SSR_1937',
-        title: 'RSS Georgiana — Costituzione Sovietica 1937 (URSS)',
-        openTarget: 'GEO_SSR_1937',
-      };
+    case 82: {
+      // Scenario DIC 1942 (Step 82 intercalato tra NOV 1942 e LUG 1943)
+      if (code === 'UK' && (fidUpper === 'ETSO' || fidUpper === 'ETSO_SOUTH_IT')) {
+        return {
+          code: 'ETH',
+          title: 'Impero d’Etiopia — Sovranità Formale su Ogaden & Haud (BMA Temporanea · Accordo 31 Gen 1942)',
+          openTarget: 'ETH',
+        };
+      }
+      if (code === 'UK' && fidUpper === 'HIST_XX_MADAGASCAR_FRANCE') {
+        return {
+          code: 'FFL',
+          title: 'France Libre — Transizione Amministrativa del Madagascar (Accordo Dic 1942 · Gen. Legentilhomme)',
+          openTarget: 'FFL',
+        };
+      }
+      if (display === 'BOH_1939') {
+        return {
+          code: 'GER',
+          title: 'Reich Tedesco — Sovranità del Protettorato di Boemia e Moravia (16 Marzo 1939)',
+          openTarget: 'GER',
+        };
+      }
+      if (code === 'GER' && BOH_PROTECTORATE_FIDS.has(fidUpper)) {
+        return {
+          code: 'BOH_1939',
+          title: 'Protettorato di Boemia e Moravia — Tricolore ufficiale (16 Marzo 1939 – Maggio 1945)',
+          openTarget: 'BOH_1939',
+        };
+      }
+      step = 11;
+      break;
     }
-    if (code === 'SOV' && fidUpper.startsWith('SOV_ADM1_KAZ_')) {
-      return {
-        code: 'KAZ_SSR_1937',
-        title: 'RSS Kazaka — Costituzione Sovietica 26 Marzo 1937 (URSS)',
-        openTarget: 'KAZ_SSR_1937',
-      };
+    case 83: {
+      // Scenario DIC 1943 (Step 83 intercalato tra SET 1943 e GIU 1944)
+      if (code === 'BUR') {
+        return {
+          code: 'JAP',
+          title: 'Impero del Giappone — Occupazione Militare dello Stato di Birmania (1943–1945)',
+          openTarget: 'JAP',
+        };
+      }
+      if (code === 'PHI') {
+        return {
+          code: 'JAP',
+          title: 'Impero del Giappone — Occupazione Militare della Seconda Repubblica delle Filippine (1943–1945)',
+          openTarget: 'JAP',
+        };
+      }
+      if (code === 'JAP' && fidUpper === 'IN_ANI') {
+        return {
+          code: 'AZAD_HIND_1943',
+          title: "Governo Provvisorio dell'India Libera (Azad Hind — Subhas Chandra Bose, 29 Dic 1943)",
+          openTarget: 'AZAD_HIND_1943',
+        };
+      }
+      if (code === 'LBN') {
+        return {
+          code: 'FRA',
+          title: 'CFLN (Francia) — Presenza Militare Residua in Libano fino al 1946',
+          openTarget: 'FRA',
+        };
+      }
+      if (code === 'GER' && fidUpper.startsWith('AL')) {
+        return {
+          code: 'ALB_1943',
+          title: "Regno d'Albania — Aquila Bicipite Pre-1939 sotto Occupazione Tedesca (Set 1943 – Nov 1944)",
+          openTarget: 'ALB_1943',
+        };
+      }
+      if (code === 'GER' && BOH_PROTECTORATE_FIDS.has(fidUpper)) {
+        return {
+          code: 'BOH_1939',
+          title: 'Protettorato di Boemia e Moravia — Tricolore ufficiale (16 Marzo 1939 – Maggio 1945)',
+          openTarget: 'BOH_1939',
+        };
+      }
+      step = 13;
+      break;
     }
-    if (code === 'SOV' && fidUpper.startsWith('SOV_ADM1_KGZ_')) {
-      return {
-        code: 'KGZ_SSR_1937',
-        title: 'RSS Kirghisa — Costituzione Sovietica 1937 (URSS)',
-        openTarget: 'KGZ_SSR_1937',
-      };
+    case 84: {
+      // Scenario DIC 1945 (Step 84 intercalato tra SET 1945 e SET 1947)
+      if (code === 'AZR_1945') {
+        return {
+          code: 'SOV',
+          title: "Unione Sovietica — Presidio Militare nell'Iran Settentrionale & Protezione del Governo di Tabriz (Dic 1945)",
+          openTarget: 'SOV',
+        };
+      }
+      if ((code === 'VIE' || code === 'DRV') && fidUpper.startsWith('VN')) {
+        return {
+          code: 'CHI',
+          title: 'Repubblica di Cina (KMT) — Presidio Alleato di Disarmo a Nord del 16° Parallelo (Set 1945 – Mar 1946)',
+          openTarget: 'CHI',
+        };
+      }
+      if (code === 'FRA' && fidUpper.startsWith('VN')) {
+        return {
+          code: 'UK',
+          title: 'Regno Unito (Forze SEAC / Gen. Gracey) — Presidio Congiunto Anglo-Francese a Sud del 16° Parallelo (Set 1945 – Gen 1946)',
+          openTarget: 'UK',
+        };
+      }
+      if (code === 'SYR' || code === 'LEB' || code === 'LBN') {
+        return {
+          code: 'FRA',
+          title: 'Francia (GPRF) — Truppe Residue in Attesa di Evacuazione (Accordo 13 Dic 1945 · Ritiro 1946)',
+          openTarget: 'FRA',
+        };
+      }
+      if (code === 'UK' && fidUpper === 'IDJK') {
+        return {
+          code: 'HOL',
+          title: 'Paesi Bassi (NICA) — Rientro Civile-Militare a Batavia/Giacarta sotto Copertura AFNEI Britannica (Dic 1945)',
+          openTarget: 'HOL',
+        };
+      }
+      step = 18;
+      break;
     }
-    if (code === 'EGY' && (fidUpper === 'EGPTS' || fidUpper === 'EGIS' || fidUpper === 'EGSUZ')) {
-      return {
-        code: 'UK',
-        title: 'Zona Militare Britannica del Canale di Suez — Trattato Anglo-Egiziano (26 Agosto 1936)',
-        openTarget: 'UK',
-      };
+    case 85: {
+      // Scenario DIC 1946 (Step 85 intercalato tra DIC 1945 e SET 1947)
+      if (code === 'PHL' || code === 'PHI') return null; // Repubblica indipendente dal 4 Lug 1946
+      if (code === 'SYR' || code === 'LEB' || code === 'LBN') return null; // Evacuazione anglo-francese completata (Apr/Dic 1946)
+      if (code === 'VIE' || code === 'DRV') return null; // Truppe KMT cinesi evacuate a metà 1946
+      if (code === 'FRA' && fidUpper.startsWith('VN')) return null; // SEAC britannico ritirato; CEFEO nella 1ª Guerra d'Indocina
+      if (code === 'HOL' && fidUpper === 'IDJK') return null; // AFNEI britannico ritirato il 30 Nov 1946
+      if (code === 'UK' && (fidUpper === 'SG01' || resNameLower.includes('singapore'))) {
+        return {
+          code: 'SGP_1946',
+          title: 'Colonia della Corona di Singapore — Blue Ensign Coloniale (1° Aprile 1946 – 1959)',
+          openTarget: 'SGP_1946',
+        };
+      }
+      if (
+        code === 'UK' &&
+        ['MY01', 'MY02', 'MY03', 'MY05', 'MY06', 'MY08', 'MY09', 'MY10', 'MY11', 'MY12', 'MY13', 'MY14', 'MY16'].includes(fidUpper)
+      ) {
+        return null; // Malayan Union (1° Apr 1946) & Colonie della Corona Sarawak (1° Lug) / North Borneo (15 Lug 1946)
+      }
+      step = 18;
+      break;
     }
-    return getSecondaryCoFlag(ownerCode, 0, context);
-  }
-
-  // Scenario DIC 1938 (Step 79 intercalato tra OTT 1938 e MAR 1939): delega stretta a step 2 (zero leak 1939+)
-  if (step === 79) {
-    return getSecondaryCoFlag(ownerCode, 2, context);
-  }
-  // Scenario DIC 1939 (Step 80 intercalato tra SET 1939 e GIU 1940):
-  // - Protettorato di Boemia e Moravia: doppia insegna GER + BOH_1939 (tricolore ufficiale dal 16 mar 1939)
-  // - Resto: delega stretta a step 5 (SET 1939) -> zero leak 1940+
-  if (step === 80) {
-    const BOH_FIDS = new Set([
-      'CZE_PRAHA',
-      'CZE_BRNO',
-      'CZE_PLZEN',
-      'CZE_OSTRAVA',
-      'CZE_OLOMOUC',
-      'CZE_JIHOCESKY',
-      'CZE_KLADNO',
-      'CZE_KOLIN',
-      'CZE_HRADEC_KRALOVE',
-      'CZE_PARDUBICE',
-      'CZE_ZLIN',
-      'CZE_VYSOCINA',
-    ]);
-    if (display === 'BOH_1939') {
-      return {
-        code: 'GER',
-        title: 'Reich Tedesco — Sovranità del Protettorato di Boemia e Moravia (16 Marzo 1939)',
-        openTarget: 'GER',
-      };
-    }
-    if (code === 'GER' && BOH_FIDS.has(fidUpper)) {
-      return {
-        code: 'BOH_1939',
-        title: 'Protettorato di Boemia e Moravia — Tricolore ufficiale (16 Marzo 1939 – Maggio 1945)',
-        openTarget: 'BOH_1939',
-      };
-    }
-    return getSecondaryCoFlag(ownerCode, 5, context);
-  }
-  // Scenario DIC 1940 (Step 81 intercalato tra OTT 1940 e APR 1941):
-  // - Protettorato di Boemia e Moravia: GER + BOH_1939
-  // - RSS Carelo-Finlandese (31 Mar 1940): SOV + KAR_SSR_1940
-  // - Švenčionys & Druskininkai (trasferiti dalla BSSR alla RSS Lituana il 6 Nov 1940): SOV + LTU_SSR_1940
-  // - Resto: delega stretta a step 7 (OTT 1940) -> zero leak 1941+ (include già EST/LVA/LTU_SSR_1940 e MDA_SSR_1941)
-  if (step === 81) {
-    const BOH_FIDS = new Set([
-      'CZE_PRAHA',
-      'CZE_BRNO',
-      'CZE_PLZEN',
-      'CZE_OSTRAVA',
-      'CZE_OLOMOUC',
-      'CZE_JIHOCESKY',
-      'CZE_KLADNO',
-      'CZE_KOLIN',
-      'CZE_HRADEC_KRALOVE',
-      'CZE_PARDUBICE',
-      'CZE_ZLIN',
-      'CZE_VYSOCINA',
-    ]);
-    const KAR_FIDS = new Set([
-      'SOV_NW_RUS_261_PETROSKOI_DISTRICT',
-      'FIN_HIST_259_VYBORGSKY_DISTRICT',
-      'FIN_HIST_289_SORTAVALA_DISTRICT',
-      'FIN_HIST_274_K_KISALMI_DISTRICT',
-      'FIN_HIST_270_PITK_RANTA_DISTRICT',
-      'FIN_HIST_283_LAHDENPOHJA_DISTRICT',
-      'FIN_HIST_290_SUOJ_RVI_DISTRICT',
-    ]);
-    if (display === 'BOH_1939') {
-      return {
-        code: 'GER',
-        title: 'Reich Tedesco — Sovranità del Protettorato di Boemia e Moravia (16 Marzo 1939)',
-        openTarget: 'GER',
-      };
-    }
-    if (code === 'GER' && BOH_FIDS.has(fidUpper)) {
-      return {
-        code: 'BOH_1939',
-        title: 'Protettorato di Boemia e Moravia — Tricolore ufficiale (16 Marzo 1939 – Maggio 1945)',
-        openTarget: 'BOH_1939',
-      };
-    }
-    if (code === 'SOV' && KAR_FIDS.has(fidUpper)) {
-      return {
-        code: 'KAR_SSR_1940',
-        title: 'RSS Carelo-Finlandese — Bandiera rossa bilingue (31 Marzo 1940 – 1953 · URSS)',
-        openTarget: 'KAR_SSR_1940',
-      };
-    }
-    if (code === 'SOV' && (fidUpper === 'LT_SVENCIONYS_WILNO' || fidUpper === 'LT_DZUKIJA_PL_DRUSKININKAI')) {
-      return {
-        code: 'LTU_SSR_1940',
-        title: 'RSS Lituana — Švenčionys & Druskininkai (Trasferiti dalla BSSR il 6 Novembre 1940)',
-        openTarget: 'LTU_SSR_1940',
-      };
-    }
-    return getSecondaryCoFlag(ownerCode, 7, context);
-  }
-  // Scenario DIC 1942 (Step 82 intercalato tra NOV 1942 e LUG 1943):
-  // - Ogaden & Haud (ETSO, ETSO_SOUTH_IT): UK (BMA) + co-bandiera ETH (sovranità formale etiope, Accordo 31 Gen 1942)
-  // - Madagascar: UK + co-bandiera FFL (accordo dic 1942 di transizione alla France Libre)
-  // - Boemia e Moravia: GER + BOH_1939
-  // - Resto: delega stretta a step 11 (NOV 1942)
-  if (step === 82) {
-    const BOH_FIDS = new Set([
-      'CZE_PRAHA',
-      'CZE_BRNO',
-      'CZE_PLZEN',
-      'CZE_OSTRAVA',
-      'CZE_OLOMOUC',
-      'CZE_JIHOCESKY',
-      'CZE_KLADNO',
-      'CZE_KOLIN',
-      'CZE_HRADEC_KRALOVE',
-      'CZE_PARDUBICE',
-      'CZE_ZLIN',
-      'CZE_VYSOCINA',
-    ]);
-    if (code === 'UK' && (fidUpper === 'ETSO' || fidUpper === 'ETSO_SOUTH_IT')) {
-      return {
-        code: 'ETH',
-        title: 'Impero d’Etiopia — Sovranità Formale su Ogaden & Haud (BMA Temporanea · Accordo 31 Gen 1942)',
-        openTarget: 'ETH',
-      };
-    }
-    if (code === 'UK' && fidUpper === 'HIST_XX_MADAGASCAR_FRANCE') {
-      return {
-        code: 'FFL',
-        title: 'France Libre — Transizione Amministrativa del Madagascar (Accordo Dic 1942 · Gen. Legentilhomme)',
-        openTarget: 'FFL',
-      };
-    }
-    if (display === 'BOH_1939') {
-      return {
-        code: 'GER',
-        title: 'Reich Tedesco — Sovranità del Protettorato di Boemia e Moravia (16 Marzo 1939)',
-        openTarget: 'GER',
-      };
-    }
-    if (code === 'GER' && BOH_FIDS.has(fidUpper)) {
-      return {
-        code: 'BOH_1939',
-        title: 'Protettorato di Boemia e Moravia — Tricolore ufficiale (16 Marzo 1939 – Maggio 1945)',
-        openTarget: 'BOH_1939',
-      };
-    }
-    return getSecondaryCoFlag(ownerCode, 11, context);
-  }
-  // Scenario DIC 1943 (Step 83 intercalato tra SET 1943 e GIU 1944):
-  if (step === 83) {
-    const BOH_FIDS = new Set([
-      'CZE_PRAHA', 'CZE_BRNO', 'CZE_PLZEN', 'CZE_OSTRAVA', 'CZE_OLOMOUC', 'CZE_JIHOCESKY',
-      'CZE_KLADNO', 'CZE_KOLIN', 'CZE_HRADEC_KRALOVE', 'CZE_PARDUBICE', 'CZE_ZLIN', 'CZE_VYSOCINA',
-    ]);
-    if (code === 'BUR') {
-      return {
-        code: 'JAP',
-        title: 'Impero del Giappone — Occupazione Militare dello Stato di Birmania (1943–1945)',
-        openTarget: 'JAP',
-      };
-    }
-    if (code === 'PHI') {
-      return {
-        code: 'JAP',
-        title: 'Impero del Giappone — Occupazione Militare della Seconda Repubblica delle Filippine (1943–1945)',
-        openTarget: 'JAP',
-      };
-    }
-    if (code === 'JAP' && fidUpper === 'IN_ANI') {
-      return {
-        code: 'AZAD_HIND_1943',
-        title: "Governo Provvisorio dell'India Libera (Azad Hind — Subhas Chandra Bose, 29 Dic 1943)",
-        openTarget: 'AZAD_HIND_1943',
-      };
-    }
-    if (code === 'LBN') {
-      return {
-        code: 'FRA',
-        title: 'CFLN (Francia) — Presenza Militare Residua in Libano fino al 1946',
-        openTarget: 'FRA',
-      };
-    }
-    if (code === 'GER' && fidUpper.startsWith('AL')) {
-      return {
-        code: 'ALB_1943',
-        title: "Regno d'Albania — Aquila Bicipite Pre-1939 sotto Occupazione Tedesca (Set 1943 – Nov 1944)",
-        openTarget: 'ALB_1943',
-      };
-    }
-    if (code === 'GER' && BOH_FIDS.has(fidUpper)) {
-      return {
-        code: 'BOH_1939',
-        title: 'Protettorato di Boemia e Moravia — Tricolore ufficiale (16 Marzo 1939 – Maggio 1945)',
-        openTarget: 'BOH_1939',
-      };
-    }
-    return getSecondaryCoFlag(ownerCode, 13, context);
-  }
-  // Scenario DIC 1945 (Step 84 intercalato tra SET 1945 e SET 1947):
-  if (step === 84) {
-    if (code === 'AZR_1945') {
-      return {
-        code: 'SOV',
-        title: "Unione Sovietica — Presidio Militare nell'Iran Settentrionale & Protezione del Governo di Tabriz (Dic 1945)",
-        openTarget: 'SOV',
-      };
-    }
-    if ((code === 'VIE' || code === 'DRV') && fidUpper.startsWith('VN')) {
-      return {
-        code: 'CHI',
-        title: 'Repubblica di Cina (KMT) — Presidio Alleato di Disarmo a Nord del 16° Parallelo (Set 1945 – Mar 1946)',
-        openTarget: 'CHI',
-      };
-    }
-    if (code === 'FRA' && fidUpper.startsWith('VN')) {
-      return {
-        code: 'UK',
-        title: 'Regno Unito (Forze SEAC / Gen. Gracey) — Presidio Congiunto Anglo-Francese a Sud del 16° Parallelo (Set 1945 – Gen 1946)',
-        openTarget: 'UK',
-      };
-    }
-    if (code === 'SYR' || code === 'LEB' || code === 'LBN') {
-      return {
-        code: 'FRA',
-        title: 'Francia (GPRF) — Truppe Residue in Attesa di Evacuazione (Accordo 13 Dic 1945 · Ritiro 1946)',
-        openTarget: 'FRA',
-      };
-    }
-    if (code === 'UK' && fidUpper === 'IDJK') {
-      return {
-        code: 'HOL',
-        title: 'Paesi Bassi (NICA) — Rientro Civile-Militare a Batavia/Giacarta sotto Copertura AFNEI Britannica (Dic 1945)',
-        openTarget: 'HOL',
-      };
-    }
-    return getSecondaryCoFlag(ownerCode, 18, context);
-  }
-  // Scenario DIC 1946 (Step 85 intercalato tra DIC 1945 e SET 1947):
-  if (step === 85) {
-    if (code === 'PHL' || code === 'PHI') return null; // Repubblica indipendente dal 4 Lug 1946
-    if (code === 'SYR' || code === 'LEB' || code === 'LBN') return null; // Evacuazione anglo-francese completata (Apr/Dic 1946)
-    if (code === 'VIE' || code === 'DRV') return null; // Truppe KMT cinesi evacuate a metà 1946
-    if (code === 'FRA' && fidUpper.startsWith('VN')) return null; // SEAC britannico ritirato; CEFEO nella 1ª Guerra d'Indocina
-    if (code === 'HOL' && fidUpper === 'IDJK') return null; // AFNEI britannico ritirato il 30 Nov 1946
-    if (code === 'UK' && (fidUpper === 'SG01' || resNameLower.includes('singapore'))) {
-      return {
-        code: 'SGP_1946',
-        title: 'Colonia della Corona di Singapore — Blue Ensign Coloniale (1° Aprile 1946 – 1959)',
-        openTarget: 'SGP_1946',
-      };
-    }
-    if (
-      code === 'UK' &&
-      ['MY01', 'MY02', 'MY03', 'MY05', 'MY06', 'MY08', 'MY09', 'MY10', 'MY11', 'MY12', 'MY13', 'MY14', 'MY16'].includes(fidUpper)
-    ) {
-      return null; // Malayan Union (1° Apr 1946) & Colonie della Corona Sarawak (1° Lug) / North Borneo (15 Lug 1946)
-    }
-    return getSecondaryCoFlag(ownerCode, 18, context);
   }
   if (display === 'RAJ_VICEROY') {
     return {

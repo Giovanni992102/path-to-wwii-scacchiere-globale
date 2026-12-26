@@ -6274,7 +6274,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Colonia (Reno)", coords: [6.96, 50.94], desc: "Ingresso della Wehrmacht il 7 marzo 1936 (su DIC 1936 rimossa)." },
     ],
-    activeSteps: [0],
+    activeSteps: [86, 0],
   },
   {
     id: "aoi_arbegnoch_guerrilla_1936",
@@ -6920,6 +6920,58 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: "Hải Phòng", coords: [106.68, 20.85], desc: "Porto occupato dai francesi dopo il 23 novembre 1946." },
     ],
     activeSteps: [85],
+  },
+  {
+    id: "ethiopia_north_front_dec_1935",
+    name: "Fronte Settentrionale — Guerra d'Etiopia (Adwa / Makallé / Tembien · Dic 1935)",
+    nation: "ITA vs ETH",
+    builder: "Invasione Italiana (3 Ott) & Controffensiva Etiope di Natale (Dic 1935)",
+    description:
+      "Linea del fronte nel Tigrai tra le posizioni italiane (Adwa, Adigrat, Aksum, Makallé) e la controffensiva imperiale etiope nel Tembien e nello Shire (passo Dembeguina).",
+    type: "heavy",
+    color: "#ef4444",
+    coordinates: [
+      [38.30, 14.12], [38.72, 14.13], [38.90, 14.16], [39.15, 13.70], [39.47, 13.50], [39.75, 13.35],
+    ],
+    keyForts: [
+      { name: "Adwa / Aksum", coords: [38.89, 14.16], desc: "Occupate il 6 e 15 ottobre 1935." },
+      { name: "Makallé (Mekelle)", coords: [39.47, 13.50], desc: "Presidio italiano dall’8 novembre 1935." },
+    ],
+    activeSteps: [86],
+  },
+  {
+    id: "ethiopia_ogaden_front_dec_1935",
+    name: "Fronte Meridionale dell'Ogaden (Gorrahai · Dic 1935)",
+    nation: "ITA vs ETH",
+    builder: "Colonne del Gen. Rodolfo Graziani (Fronte Somalo)",
+    description:
+      "Linea avanzata italiana nel basso Ogaden dopo la conquista di Gorrahai (inizio novembre 1935) verso Gabredarre; Harar, Jijiga e Neghelli restano etiopi.",
+    type: "heavy",
+    color: "#f97316",
+    coordinates: [
+      [41.80, 4.95], [43.20, 5.85], [44.27, 6.75], [45.25, 7.15],
+    ],
+    keyForts: [
+      { name: "Gorrahai", coords: [44.27, 6.75], desc: "Caposaldo etiope caduto a inizio novembre 1935." },
+    ],
+    activeSteps: [86],
+  },
+  {
+    id: "chaco_boreal_ceasefire_dec_1935",
+    name: "Linea di Cessate il Fuoco del Chaco Boreal (14 Giugno 1935)",
+    nation: "PAR vs BOL",
+    builder: "Protocollo di Buenos Aires (12–14 Giugno 1935)",
+    description:
+      "Linea di sospensione delle ostilità tra le posizioni avanzate paraguayane ai piedi delle Ande / fiume Parapití (Villa Montes) e i capisaldi boliviani occidentali; trattato di pace definitivo solo nel 1938.",
+    type: "field",
+    color: "#eab308",
+    coordinates: [
+      [-63.48, -21.95], [-63.46, -21.26], [-63.20, -20.15], [-62.35, -19.25], [-59.90, -19.10],
+    ],
+    keyForts: [
+      { name: "Villa Montes / Parapití", coords: [-63.46, -21.26], desc: "Estremo limite dell’avanzata paraguayana al 14 giugno 1935." },
+    ],
+    activeSteps: [86],
   },
 ];
 
@@ -7772,7 +7824,7 @@ export const HISTORICAL_NAVAL_BASES: NavalBase[] = [
 ];
 
 export function getDynamicNavalBaseStatus(base: NavalBase, step: number): DynamicBaseStatus {
-  if (step === 77 || step === 78) {
+  if (step === 86 || step === 77 || step === 78) {
     return getDynamicNavalBaseStatus(base, 0);
   }
   if (step === 79) {

@@ -4696,9 +4696,22 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
   },
 ];
 
+const INTERCALATED_ORG_STEP: Record<number, number> = {
+  86: 0,
+  77: 0.5,
+  78: 0.75,
+  79: 2.5,
+  80: 5.5,
+  81: 7.5,
+  82: 11.5,
+  83: 13.5,
+  84: 18.5,
+  85: 18.75,
+};
+
 export function getOrgStateAtStep(org: InternationalOrganization, step: number): ResolvedOrgState {
-  // Scenario intercalato DIC 1936..DIC 1946 (step 77..85) mappato su coordinate cronologiche intermedie
-  const evalStep = step === 77 ? 0.5 : step === 78 ? 0.75 : step === 79 ? 2.5 : step === 80 ? 5.5 : step === 81 ? 7.5 : step === 82 ? 11.5 : step === 83 ? 13.5 : step === 84 ? 18.5 : step === 85 ? 18.75 : step;
+  // Scenario intercalato DIC 1935..DIC 1946 (step 86, 77..85) mappato su coordinate cronologiche intermedie
+  const evalStep = INTERCALATED_ORG_STEP[step] ?? step;
   let activePhase = org.phases[0];
   for (const ph of org.phases) {
     if (evalStep >= ph.fromStep && evalStep <= ph.toStep) {

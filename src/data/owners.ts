@@ -852,6 +852,19 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     aliases: ['PROVISIONAL_GOV_CHINA', 'GOVERNO_PROVVISORIO_PECHINO', 'WANG_KEMIN'],
     isSubject: true,
   },
+  EAST_HEBEI: {
+    id: 'EAST_HEBEI',
+    c: '#b98c4a',
+    f: 'Fantoccio',
+    l: () => "Consiglio / Governo Autonomo dell'Hebei Orientale (Tongzhou · Protettorato Giapponese · Bandiera a 5 Colori)",
+    shortName: 'Hebei Orientale',
+    leader: "Yin Rugeng (Consiglio Autonomo Anticomunista dell'Hebei Orientale · 25 Nov 1935)",
+    capital: 'Tongzhou',
+    tier: 'puppet',
+    overlordCode: 'JAP',
+    aliases: ['EAST_HEBEI_COUNCIL', 'JIDONG', 'HEBEI_ORIENTALE'],
+    isSubject: true,
+  },
 
   // ==========================================
   // NAZIONI EUROPEE ORIENTALI, BALCANICHE E BALTICHE
@@ -5148,7 +5161,7 @@ export const OWN_FALLBACK: OwnerConfig = {
  */
 function mapIntercalatedStep(step?: number): number | undefined {
   if (step === undefined) return undefined;
-  if (step === 77 || step === 78) return 0;
+  if (step === 86 || step === 77 || step === 78) return 0;
   if (step === 79) return 2;
   if (step === 80) return 5;
   if (step === 81) return 7;

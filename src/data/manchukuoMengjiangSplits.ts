@@ -10,6 +10,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1935,
   STEP_DIC_1936,
   STEP_DIC_1937,
   STEP_DIC_1938,
@@ -36,6 +37,8 @@ export const MAN_MEJ_SPLIT_PARENTS: Record<string, string> = {
   CHN_MEJ_CHAHAR_SOUTH: 'CHN_HEBEI',
   CHN_MEJ_SHANXI_NORTH: 'CHN_SHANXI',
   CHN_INNER_MONGOLIA_WEST: 'CHN_INNER_MONGOLIA',
+  // Consiglio Autonomo Anticomunista dell'Hebei Orientale (25 Nov 1935 – 1° Feb 1938)
+  CHN_EAST_HEBEI: 'CHN_HEBEI',
 };
 
 const MAN_NEW_PROVINCE_META: Record<
@@ -116,7 +119,7 @@ const MAN_NEW_PROVINCE_META: Record<
 };
 
 function is1936Step(step: number): boolean {
-  return step === 0 || step === STEP_DIC_1936;
+  return step === STEP_DIC_1935 || step === 0 || step === STEP_DIC_1936;
 }
 
 function isWar1937to1945Step(step: number): boolean {
@@ -374,6 +377,27 @@ export function refineManMejSplitTimeline(
     return {
       ...parentRes,
       name: 'Nei Mongol Occidentale (Alxa, Ejin & Bayannur)',
+    };
+  }
+
+  // 5. Hebei Orientale (Consiglio Autonomo Anticomunista 25 Nov 1935 – 1° Feb 1938 -> poi fuso in CHI_PROV / CHN_HEBEI)
+  if (fidUpper === 'CHN_EAST_HEBEI') {
+    if (step === STEP_DIC_1935 || step === 0 || step === STEP_DIC_1936 || step === STEP_DIC_1937) {
+      const note =
+        "25 Novembre 1935: istituito a Tongzhou da Yin Rugeng il Consiglio Autonomo Anticomunista dell'Hebei Orientale (~22 contee demilitarizzate fino a Shanhaiguan, bandiera a Cinque Colori), fuso nel Governo Provvisorio di Pechino il 1° febbraio 1938.";
+      return {
+        ...parentRes,
+        o: 'EAST_HEBEI',
+        fac: 'Fantoccio',
+        name: 'Hebei Orientale (Jìdōng — Tongzhou / Tangshan / Shanhaiguan)',
+        adminEntity: "Consiglio Autonomo dell'Hebei Orientale (Yin Rugeng · Protettorato JAP)",
+        note,
+        historicalContext: note,
+      };
+    }
+    return {
+      ...parentRes,
+      name: 'Hebei Orientale (Tangshan & Qinhuangdao)',
     };
   }
 

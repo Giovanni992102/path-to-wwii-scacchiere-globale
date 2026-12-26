@@ -175,6 +175,12 @@ export interface HistoricalCity {
 }
 
 export function getCityIsCapital(city: HistoricalCity, step: number): boolean {
+  if (step === 86) {
+    const nm = String(city.name || '').toLowerCase();
+    if (nm.includes("yan'an") || nm.includes('yanan') || nm.includes("bao'an") || nm.includes('baoan')) return false;
+    if (nm.includes('manila')) return true;
+    return getCityIsCapital(city, 0);
+  }
   if (step === 77) {
     const nm = String(city.name || '').toLowerCase();
     if (nm.includes('valencia')) return true;
@@ -239,6 +245,14 @@ export function getCityIsCapital(city: HistoricalCity, step: number): boolean {
 }
 
 export function getCityOwner(city: HistoricalCity, step: number): string {
+  if (step === 86) {
+    const nm = String(city.name || '').toLowerCase();
+    if (nm.includes('addis') || nm.includes('gondar') || nm.includes('harar')) return 'ETH';
+    if (nm.includes('saar')) return 'GER';
+    if (nm.includes('manila')) return 'PHL';
+    if (nm.includes('rangoon') || nm.includes('yangon') || nm.includes('aden')) return 'RAJ';
+    return getCityOwner(city, 0);
+  }
   if (step === 77) {
     const nm = String(city.name || '').toLowerCase();
     if (nm.includes('sevilla') || nm.includes('siviglia') || nm.includes('burgos') || nm.includes('zaragoza') || nm.includes('saragozza') || nm.includes('palma') || nm.includes('tetu') || nm.includes('melilla') || nm.includes('ceuta') || nm.includes('toledo') || nm.includes('badajoz') || nm.includes('san sebasti') || nm.includes('coru') || nm.includes('salamanca') || nm.includes('valladolid') || nm.includes('pamplona')) return 'SPA';

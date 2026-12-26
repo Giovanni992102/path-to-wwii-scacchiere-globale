@@ -14216,6 +14216,34 @@ const DEC_1945_GOVERNANCE_RULES: readonly GovernanceRule[] = [
   { ids: ['TANGER'], minStep: 84, maxStep: 84, f: 'Neutrale', l: 'Zona Internazionale di Tangeri (Restaurata l’11 Ottobre 1945 — Evacuazione Spagnola)', leader: 'Comité de Contrôle · Adm. Luís Magalhães Correia', capital: 'Tanger' },
 ];
 
+// --- GOVERNANCE RULES: SCENARIO INTERCALATO DIC 1935 (Step 86, prima tappa cronologica assoluta · zero leak 1936+) ---
+const DEC_1935_GOVERNANCE_RULES: readonly GovernanceRule[] = [
+  { ids: ['UK'], minStep: 86, maxStep: 86, f: 'Alleati', l: 'Regno Unito di Gran Bretagna e Irlanda del Nord (Accordo Navale Anglo-Tedesco 18 Giu · Fronte di Stresa)', leader: 'Re Giorgio V · Primo Ministro Stanley Baldwin (dal 7 Giu 1935 · Elezioni Nov)', capital: 'Londra' },
+  { ids: ['GRE'], minStep: 86, maxStep: 86, f: 'Neutrale', l: 'Regno di Grecia (Monarchia Restaurata 25 Nov 1935 · Bandiera Reale con Corona — Pre-Metaxas 1936)', leader: 'Re Giorgio II (rientrato 25 Nov 1935) · Primo Ministro Konstantinos Demertzis', capital: 'Atene' },
+  { ids: ['EGY'], minStep: 86, maxStep: 86, f: 'Neutrale', l: "Regno d'Egitto (Costituzione del 1923 Ripristinata 12 Dic 1935 — Pre-Trattato Anglo-Egiziano 1936)", leader: "Re Fu'ad I · Primo Ministro Muhammad Tawfiq Nasim Pascià", capital: 'Il Cairo' },
+  { ids: ['SPR'], minStep: 86, maxStep: 86, f: 'Neutrale', l: 'Seconda Repubblica Spagnola (Bienio Negro — Pre-Elezioni Feb 1936 & Pre-Guerra Civile)', leader: 'Presidente Niceto Alcalá-Zamora · Pres. del Consiglio Manuel Portela Valladares', capital: 'Madrid' },
+  { ids: ['FRA'], minStep: 86, maxStep: 86, f: 'Alleati', l: 'Terza Repubblica Francese (Fronte di Stresa · Patto Franco-Sovietico 2 Mag 1935 — Pre-Fronte Popolare)', leader: 'Presidente Albert Lebrun · Pres. del Consiglio Pierre Laval', capital: 'Parigi' },
+  { ids: ['RAJ'], minStep: 86, maxStep: 86, f: 'Alleati', l: 'Impero Anglo-Indiano (Government of India Act 2 Ago 1935 Non Ancora Operativo — Incl. Sind, Orissa, Birmania & Aden)', leader: "Lord Willingdon (Viceré dell'India)", capital: 'Nuova Delhi' },
+  { ids: ['GER'], minStep: 86, maxStep: 86, f: 'Asse', l: 'Reich Tedesco (Saarland 1° Mar · Coscrizione 16 Mar · Leggi di Norimberga & Svastica Unica 15 Set 1935 · Renania Smilitarizzata)', leader: 'Führer und Reichskanzler Adolf Hitler', capital: 'Berlino' },
+  { ids: ['ITA'], minStep: 86, maxStep: 86, f: 'Asse', l: "Regno d'Italia (Invasione d'Etiopia 3 Ott · Sanzioni SdN 18 Nov 1935 — Pre-Impero/AOI)", leader: 'Re Vittorio Emanuele III · Capo del Governo Benito Mussolini', capital: 'Roma' },
+  { ids: ['ETH'], minStep: 86, maxStep: 86, f: 'Neutrale', l: "Impero d'Etiopia (Stato Sovrano Indipendente — Controffensiva di Natale Dic 1935)", leader: 'Imperatore Haile Selassie I (Negus Neghesti)', capital: 'Addis Abeba' },
+  { ids: ['SOV'], minStep: 86, maxStep: 86, f: 'Comintern', l: 'Unione delle Repubbliche Socialiste Sovietiche (Assetto a 7 SSR · Vendita CER 23 Mar — Pre-Costituzione 1936)', leader: 'I.V. Stalin (Segr. Gen.) · V. Molotov (Sovnarkom)', capital: 'Mosca' },
+  { ids: ['POL'], minStep: 86, maxStep: 86, f: 'Neutrale', l: 'Seconda Repubblica di Polonia (Costituzione di Aprile 23 Apr · Sanacja Post-Piłsudski)', leader: 'Presidente Ignacy Mościcki · Ispettore Gen. Edward Rydz-Śmigły (m. Piłsudski 12 Mag 1935)', capital: 'Varsavia' },
+  { ids: ['CZE'], minStep: 86, maxStep: 86, f: 'Neutrale', l: 'Prima Repubblica Cecoslovacca (Patto CZE–URSS 16 Mag 1935 · Elezione Beneš 18 Dic)', leader: 'Presidente Edvard Beneš (succede a T.G. Masaryk, 18 Dic 1935) · P.M. Milan Hodža', capital: 'Praga' },
+  { ids: ['IRN'], minStep: 86, maxStep: 86, f: 'Neutrale', l: "Impero dell'Iran (Ridenominato Ufficialmente da Persia il 21 Marzo 1935)", leader: 'Scià Reza Pahlavi', capital: 'Teheran' },
+  { ids: ['PHL', 'PHI'], minStep: 86, maxStep: 86, f: 'Alleati', l: 'Commonwealth delle Filippine (Inaugurato 15 Nov 1935 — Semi-Autonomo sotto Sovranità USA)', leader: 'Presidente Manuel L. Quezon (Alto Commissario USA Frank Murphy)', capital: 'Manila', tier: 'protectorate', overlordCode: 'USA', isSubject: true },
+  { ids: ['PAR'], minStep: 86, maxStep: 86, f: 'Neutrale', l: 'Repubblica del Paraguay (Cessate il Fuoco Guerra del Chaco 14 Giu 1935 — Pre-Pace 1938)', leader: 'Presidente Eusebio Ayala', capital: 'Asunción' },
+  { ids: ['BOL'], minStep: 86, maxStep: 86, f: 'Neutrale', l: 'Repubblica di Bolivia (Cessate il Fuoco Guerra del Chaco 14 Giu 1935 — Pre-Pace 1938)', leader: 'Presidente José Luis Tejada Sorzano', capital: 'La Paz' },
+  { ids: ['CAN'], minStep: 86, maxStep: 86, f: 'Alleati', l: 'Dominion del Canada (Vittoria Liberale 14 Ott — Ritorno Mackenzie King 23 Ott 1935)', leader: 'Re Giorgio V · Primo Ministro William Lyon Mackenzie King', capital: 'Ottawa' },
+  { ids: ['VEN'], minStep: 86, maxStep: 86, f: 'Neutrale', l: 'Stati Uniti del Venezuela (Transizione Post-Gómez 17 Dic 1935)', leader: 'Presidente Eleazar López Contreras (succede a J.V. Gómez, m. 17 Dic 1935)', capital: 'Caracas' },
+  { ids: ['BRA'], minStep: 86, maxStep: 86, f: 'Neutrale', l: 'Repubblica degli Stati Uniti del Brasile (Stato d’Emergenza Post-Intentona Comunista Nov 1935)', leader: 'Presidente Getúlio Vargas', capital: 'Rio de Janeiro' },
+  { ids: ['USA'], minStep: 86, maxStep: 86, f: 'Neutrale', l: "Stati Uniti d'America (Social Security Act 14 Ago & 1° Neutrality Act 31 Ago 1935 · 48 Stelle)", leader: 'Presidente Franklin Delano Roosevelt', capital: 'Washington D.C.' },
+  { ids: ['MAN'], minStep: 86, maxStep: 86, f: 'Fantoccio', l: 'Impero del Grande Manciukuò (Acquisizione Ferrovia Orientale Cinese dall’URSS 23 Mar 1935)', leader: 'Imperatore Kangde (Aisin-Gioro Puyi)', capital: 'Hsinking (Xinjing)' },
+  { ids: ['EAST_HEBEI'], minStep: 86, maxStep: 86, f: 'Fantoccio', l: "Consiglio / Governo Autonomo Anticomunista dell'Hebei Orientale (25 Nov 1935 · Bandiera a 5 Colori)", leader: 'Yin Rugeng (Capo Esecutivo · Tongzhou)', capital: 'Tongzhou', tier: 'puppet', overlordCode: 'JAP', isSubject: true },
+  { ids: ['CHI'], minStep: 86, maxStep: 86, f: 'Neutrale', l: 'Repubblica di Cina (Consiglio Politico Hebei–Chahar 18 Dic 1935 · Accordi He–Umezu)', leader: 'Generalissimo Chiang Kai-shek · Lin Sen (Presidente)', capital: 'Nanchino' },
+  { ids: ['CCP_CHI'], minStep: 86, maxStep: 86, f: 'Comintern', l: 'Repubblica Sovietica Cinese (Fine Lunga Marcia — Wuqi Ott / Sede Provvisoria Wayaobao Nov 1935)', leader: 'Mao Zedong (Conferenza di Zunyi, Gen 1935) · Zhu De', capital: 'Wayaobao (Shaanxi Nord)' },
+];
+
 // --- GOVERNANCE RULES: SCENARIO INTERCALATO DIC 1946 (Step 85, Gen–Dic 1946 · zero leak 1947+) ---
 const DEC_1946_GOVERNANCE_RULES: readonly GovernanceRule[] = [
   { ids: ['ITA'], minStep: 85, maxStep: 85, f: 'Alleati', shortName: 'Italia', l: 'Repubblica Italiana (Referendum 2 Giu 1946 — Assemblea Costituente · Pre-Costituzione 1948)', leader: 'Capo Provvisorio dello Stato Enrico De Nicola (dal 1° Lug 1946) · P.M. Alcide De Gasperi', capital: 'Roma' },
@@ -14262,6 +14290,34 @@ interface InternalRule extends Omit<GovernanceRule, 'leader'> {
 export function applyChronologicalStateOverrides(meta: OwnerConfig, step: number): OwnerConfig {
   const id = (meta.id || '').toUpperCase();
   if (!id) return meta;
+
+  // Scenario intercalato DIC 1935 (Step 86 — prima tappa cronologica assoluta): parte da base 0 + override 1935 anti-1936
+  if (step === 86) {
+    let next = applyChronologicalStateOverrides(meta, 0);
+    for (const rule of DEC_1935_GOVERNANCE_RULES as readonly InternalRule[]) {
+      if (!rule.ids.includes(id)) continue;
+      const resolvedLeader = typeof rule.leader === 'function' ? rule.leader(86) : rule.leader;
+      const resolvedLabel =
+        rule.l !== undefined
+          ? typeof rule.l === 'function'
+            ? () => (rule.l as (s: number, prev: OwnerConfig) => string)(86, next)
+            : () => rule.l as string
+          : next.l;
+      next = {
+        ...next,
+        ...(rule.c !== undefined ? { c: rule.c } : {}),
+        ...(rule.f !== undefined ? { f: rule.f } : {}),
+        ...(rule.shortName !== undefined ? { shortName: rule.shortName } : {}),
+        ...(resolvedLeader !== undefined ? { leader: resolvedLeader } : {}),
+        ...(rule.capital !== undefined ? { capital: rule.capital } : {}),
+        ...(rule.tier !== undefined ? { tier: rule.tier } : {}),
+        ...(rule.overlordCode !== undefined ? { overlordCode: rule.overlordCode } : {}),
+        ...(rule.isSubject !== undefined ? { isSubject: rule.isSubject } : {}),
+        l: resolvedLabel,
+      };
+    }
+    return next;
+  }
 
   // Scenario intercalato DIC 1936 (Step 77): parte sempre dallo stato puro GEN 1936 (0) + override Feb-Dic 1936
   if (step === 77) {

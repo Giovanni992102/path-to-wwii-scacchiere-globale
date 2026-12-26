@@ -1285,7 +1285,7 @@ export function resolveCanonicalCountryInput(rawCode: string, step: number): {
   const alias = AUTONOMOUS_DISPLAY_ALIASES[upper];
   if (alias) {
     const evalStep =
-      step === 77 || step === 78
+      step === 86 || step === 77 || step === 78
         ? 0
         : step === 79
           ? 2
