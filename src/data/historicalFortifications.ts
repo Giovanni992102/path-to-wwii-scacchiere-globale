@@ -6274,7 +6274,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Colonia (Reno)", coords: [6.96, 50.94], desc: "Ingresso della Wehrmacht il 7 marzo 1936 (su DIC 1936 rimossa)." },
     ],
-    activeSteps: [87, 86, 0],
+    activeSteps: [88, 87, 86, 0],
   },
   {
     id: "aoi_arbegnoch_guerrilla_1936",
@@ -7024,6 +7024,75 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: "Walwal (Ual-Ual)", coords: [45.28, 6.97], desc: "Incidente del 5 dicembre 1934 (invasione solo 3 ott 1935)." },
     ],
     activeSteps: [87],
+  },
+  {
+    id: "tanggu_truce_dmz_dec_1933",
+    name: "Zona Smilitarizzata della Tregua di Tanggu (31 Mag 1933)",
+    nation: "CHI / JAP",
+    builder: "Armistizio di Tanggu (Pre-Consiglio Hebei Orientale 1935)",
+    description:
+      "Fascia smilitarizzata nel nord-est dell'Hebei a sud della Grande Muraglia fino a Beiping e Tianjin (31 maggio 1933).",
+    type: "field",
+    color: "#eab308",
+    coordinates: [
+      [116.30, 40.45], [117.45, 40.20], [118.45, 39.85], [119.75, 39.95],
+    ],
+    keyForts: [
+      { name: "Shanhaiguan", coords: [119.75, 39.95], desc: "Valico orientale della Grande Muraglia occupato a gennaio 1933." },
+      { name: "Tanggu", coords: [117.65, 39.02], desc: "Sede dell'armistizio sino-giapponese del 31 maggio 1933." },
+    ],
+    activeSteps: [88],
+  },
+  {
+    id: "jiangxi_encirclement_dec_1933",
+    name: "Quinta Campagna di Accerchiamento — Soviet di Ruijin (Dic 1933)",
+    nation: "CHI vs CCP_CHI",
+    builder: "Sistema dei Fortini KMT (Pre-Lunga Marcia Ott 1934)",
+    description:
+      "Perimetro difensivo della Repubblica Sovietica Cinese attorno a Ruijin al 31 dicembre 1933 sotto la pressione della Quinta Campagna di Accerchiamento nazionalista.",
+    type: "field",
+    color: "#dc2626",
+    coordinates: [
+      [115.20, 26.85], [116.35, 26.80], [116.80, 25.55], [115.70, 25.05], [114.95, 25.95], [115.20, 26.85],
+    ],
+    keyForts: [
+      { name: "Ruijin (Capitale RSC)", coords: [116.03, 25.88], desc: "Ancora intatta al 31 dicembre 1933 (evacuazione ott 1934)." },
+    ],
+    activeSteps: [88],
+  },
+  {
+    id: "chaco_campo_via_truce_dec_1933",
+    name: "Fronte di Campo Vía & Tregua Natalizia nel Chaco (Dic 1933)",
+    nation: "PAR vs BOL",
+    builder: "Offensiva Paraguayana (Gen. Estigarribia)",
+    description:
+      "Linea avanzata paraguayana nel Chaco Boreal dopo la vittoria di Campo Vía (10–11 dic 1933) congelata dalla breve tregua natalizia (~19 dic).",
+    type: "field",
+    color: "#16a34a",
+    coordinates: [
+      [-61.55, -20.55], [-60.95, -21.40], [-60.35, -21.95], [-59.95, -22.60],
+    ],
+    keyForts: [
+      { name: "Campo Vía", coords: [-60.35, -21.95], desc: "Accerchiamento di due divisioni boliviane (10–11 dic 1933)." },
+    ],
+    activeSteps: [88],
+  },
+  {
+    id: "haiti_us_occupation_dec_1933",
+    name: "Occupazione Militare USA di Haiti (1915 – 15 Ago 1934)",
+    nation: "USA / HAI",
+    builder: "Presidio Marines USA a Port-au-Prince",
+    description:
+      "Al 31 dicembre 1933 la Repubblica di Haiti è ancora soggetta all'occupazione militare statunitense (chiusura definitiva il 15 agosto 1934).",
+    type: "field",
+    color: "#3b82f6",
+    coordinates: [
+      [-73.20, 18.25], [-72.34, 18.54], [-71.85, 19.15],
+    ],
+    keyForts: [
+      { name: "Port-au-Prince", coords: [-72.34, 18.54], desc: "Ultimo presidio militare USA nei Caraibi dopo l'evacuazione del Nicaragua (2 gen 1933)." },
+    ],
+    activeSteps: [88],
   },
 ];
 
@@ -7876,7 +7945,7 @@ export const HISTORICAL_NAVAL_BASES: NavalBase[] = [
 ];
 
 export function getDynamicNavalBaseStatus(base: NavalBase, step: number): DynamicBaseStatus {
-  if (step === 87 || step === 86 || step === 77 || step === 78) {
+  if (step === 88 || step === 87 || step === 86 || step === 77 || step === 78) {
     return getDynamicNavalBaseStatus(base, 0);
   }
   if (step === 79) {

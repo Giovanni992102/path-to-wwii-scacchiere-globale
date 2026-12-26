@@ -2839,6 +2839,7 @@ export function resolveChinaProvince(
             'Repubblica Popolare Cinese (RPC — 100% · Dic 1958)'
           );
         case 'CHN_XINJIANG':
+        case 'CHN_XINJIANG_KASHGAR':
           if (s >= 46) {
             return makeResult(
               'CCP_CHI',
@@ -3125,6 +3126,7 @@ export function resolveChinaProvince(
             'Zhōnghuá Mínguó (ROC — Taipei · Pres. Chiang Kai-shek · Dic 1956)'
           );
         case 'CHN_XINJIANG':
+        case 'CHN_XINJIANG_KASHGAR':
           if (s >= 41) {
             return makeResult(
               'CCP_CHI',
@@ -3207,6 +3209,7 @@ export function resolveChinaProvince(
             'Zhōnghuá Mínguó (ROC — Taipei · Taiwan, Penghu & Isole Fujian Kinmen/Matsu/Wuqiu · Trattato USA–ROC)'
           );
         case 'CHN_XINJIANG':
+        case 'CHN_XINJIANG_KASHGAR':
           return makeResult(
             'CCP_CHI',
             'Xinjiang (100% RPC — Istituzione della Regione Autonoma Uyghura dello Xinjiang, 1° Ottobre 1955)',
@@ -3726,6 +3729,7 @@ export function resolveChinaProvince(
         case 'CHN_QINGHAI':
         case 'CHN_SHAANXI':
         case 'CHN_XINJIANG':
+        case 'CHN_XINJIANG_KASHGAR':
         case 'CHN_XINJIANG_ETR':
         case 'CHN_HUBEI':
         case 'CHN_HUNAN':
@@ -3883,6 +3887,7 @@ export function resolveChinaProvince(
             'Repubblica Popolare Cinese — Cina Nord-Occidentale (100% RPC)'
           );
         case 'CHN_XINJIANG':
+        case 'CHN_XINJIANG_KASHGAR':
           return makeResult(
             'CCP_CHI',
             'Xinjiang / Ürümqi (100% RPC — Resa Pacifica del 25–26 Settembre 1949)',
@@ -4585,6 +4590,7 @@ export function resolveChinaProvince(
             'Shärqiy Türkistan Jumhuriyiti — Consiglio dei Tre Distretti (Ehmetjan Qasimi · Ghulja)'
           );
         case 'CHN_XINJIANG':
+        case 'CHN_XINJIANG_KASHGAR':
           return makeResult(
             'CHI',
             'Xinjiang / Ürümqi & Bacino del Tarim (Governo Nazionalista ROC — Masud Sabri)',
@@ -4714,6 +4720,7 @@ export function resolveChinaProvince(
           'Shärqiy Türkistan Jumhuriyiti — Consiglio dei Tre Distretti (Ehmetjan Qasimi · Ghulja)'
         );
       case 'CHN_XINJIANG':
+      case 'CHN_XINJIANG_KASHGAR':
         return makeResult(
           'CHI',
           'Xinjiang / Ürümqi & Bacino del Tarim (Governo Nazionalista KMT)',
@@ -4749,7 +4756,7 @@ export function resolveChinaProvince(
         'Shärqiy Türkistan Jumhuriyiti — Alikhan Töre / Ehmetjan Qasimi (Ghulja)'
       );
     }
-    if (nid === 'CHN_XINJIANG') {
+    if (nid === 'CHN_XINJIANG' || nid === 'CHN_XINJIANG_KASHGAR') {
       return makeResult(
         'CHI',
         'Xinjiang / Ürümqi & Bacino del Tarim (Presidio Nazionalista KMT)',
@@ -5055,6 +5062,7 @@ export function resolveChinaProvince(
       break;
 
     case 'CHN_XINJIANG':
+    case 'CHN_XINJIANG_KASHGAR':
       if (s >= 14) {
         owner = 'CHI';
         faction = 'Alleati';
@@ -15411,7 +15419,7 @@ export function applyStep70Overrides(ft: any, s: number, res: ResolvedTerritory)
       'Principato di Monaco — Membro ONU (28 Mag 1993)'
     );
   }
-  if (cleanId === 'HIST_XX_COLOMBIA') {
+  if (cleanId === 'HIST_XX_COLOMBIA' || cleanId === 'COL_LETICIA') {
     return makeResult(
       'COL',
       'Colombia — Morte di Pablo Escobar a Medellín (2 Dic 1993)',
@@ -17368,7 +17376,7 @@ export function applyStep75Overrides(ft: any, s: number, res: ResolvedTerritory)
       'Regno Unito — Irlanda del Nord (Belfast Agreement · Devoluzione Dic 1999)'
     );
   }
-  if (cleanId === 'HIST_XX_COLOMBIA') {
+  if (cleanId === 'HIST_XX_COLOMBIA' || cleanId === 'COL_LETICIA') {
     return makeResult(
       'COL',
       'Colombia — Zona de Distensión a San Vicente del Caguán (7 Nov 1998)',

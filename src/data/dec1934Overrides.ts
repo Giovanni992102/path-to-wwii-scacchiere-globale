@@ -289,12 +289,12 @@ export function applyDec1934Overrides(feature: any, res: ResolvedTerritory): Res
       note: "31 Dicembre 1934 (anti-anacronismo): la Prima Armata del PCC è ancora nel Guizhou; arriverà nello Shaanxi settentrionale (Wuqi/Wayaobao) solo nell'ottobre 1935.",
     };
   }
-  if (fid === 'CHN_XINJIANG' || fid === 'CHN_XINJIANG_ETR') {
+  if (fid === 'CHN_XINJIANG' || fid === 'CHN_XINJIANG_ETR' || fid === 'CHN_XINJIANG_KASHGAR') {
     return {
       ...res,
       o: 'XIN',
       fac: 'Neutrale',
-      name: fid === 'CHN_XINJIANG_ETR' ? 'Xinjiang Meridionale / Kashgar (Post-Crollo 1ª Rep. ETR, Feb 1934)' : 'Xinjiang — Sheng Shicai (Supporto Sovietico, 1934)',
+      name: fid === 'CHN_XINJIANG_ETR' || fid === 'CHN_XINJIANG_KASHGAR' ? 'Xinjiang Meridionale / Kashgar (Post-Crollo 1ª Rep. ETR, Feb 1934)' : 'Xinjiang — Sheng Shicai (Supporto Sovietico, 1934)',
       adminEntity: 'Provincia Autonoma del Xinjiang (Gov. Sheng Shicai · Supporto URSS)',
       note: "Febbraio 1934: la 36ª Divisione Hui (Ma Zhongying) abbatte la breve Prima Repubblica del Turkestan Orientale a Kashgar (nata nel nov 1933). Con intervento militare e aereo segreto dell'URSS, Sheng Shicai consolida quasi tutto lo Xinjiang entro l'estate 1934 (residui Hui presso Hotan).",
     };
@@ -362,7 +362,7 @@ export function applyDec1934Overrides(feature: any, res: ResolvedTerritory): Res
       note: '15 Agosto 1934: gli Stati Uniti completano il ritiro delle truppe d’occupazione (presenti dal 1915); resta solo una supervisione fiscale residua sulle dogane fino al 1941.',
     };
   }
-  if (fid === 'HIST_XX_COLOMBIA') {
+  if (fid === 'HIST_XX_COLOMBIA' || fid === 'COL_LETICIA') {
     return {
       ...res,
       o: 'COL',

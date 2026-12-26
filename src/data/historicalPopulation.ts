@@ -106,7 +106,8 @@ export const STEP_YEARS: readonly number[] = [
   1945.98, // 84: DIC 1945 (intercalato tra SET 1945 e DIC 1946)
   1946.98, // 85: DIC 1946 (intercalato tra DIC 1945 e SET 1947)
   1935.98, // 86: DIC 1935 (intercalato tra DIC 1934 e GEN 1936)
-  1934.98, // 87: DIC 1934 (prima tappa cronologica assoluta, prima di DIC 1935)
+  1934.98, // 87: DIC 1934 (intercalato tra DIC 1933 e DIC 1935)
+  1933.98, // 88: DIC 1933 (prima tappa cronologica assoluta, prima di DIC 1934)
 ];
 
 type AnchorSeries = readonly [number, number][];
@@ -748,7 +749,7 @@ export function classifyFeatureDemographics(
   if (id === 'CHN_TIBET') return { region: 'TIB', weight: a };
   if (id === 'CHN_HONGKONG') return { region: 'HKG', weight: a };
   if (id === 'CHN_MACAU') return { region: 'MACAU', weight: a };
-  if (id === 'CHN_XINJIANG' || id === 'CHN_XINJIANG_ETR') return { region: 'XINJIANG', weight: a };
+  if (id === 'CHN_XINJIANG' || id === 'CHN_XINJIANG_ETR' || id === 'CHN_XINJIANG_KASHGAR') return { region: 'XINJIANG', weight: a };
   if (id === 'CHN_INNER_MONGOLIA') return { region: 'INNER_MONGOLIA', weight: a };
   if (id === 'CHN_LIAONING' || id === 'CHN_JILIN' || id === 'CHN_HEILONGJIANG' || id.startsWith('CHN_MANCHUKUO')) {
     const manW = id === 'CHN_LIAONING' ? 19.0 : id === 'CHN_JILIN' ? 11.5 : id === 'CHN_HEILONGJIANG' ? 9.5 : 3.5;
@@ -1102,7 +1103,7 @@ export function classifyFeatureDemographics(
   if (id === 'HIST_XX_SURINAME' || id === 'HIST_XX_NETHERLANDS_ANTILLES') return { region: 'HOL_AMER', weight: a };
   if (id === 'HIST_XX_BRAZIL') return { region: 'BRA', weight: a };
   if (id === 'HIST_XX_ARGENTINA') return { region: 'ARG', weight: a };
-  if (id === 'HIST_XX_COLOMBIA') return { region: 'COL', weight: a };
+  if (id === 'HIST_XX_COLOMBIA' || id === 'COL_LETICIA') return { region: 'COL', weight: a };
   if (id === 'HIST_XX_PERU') return { region: 'PRU', weight: a };
   if (id === 'HIST_XX_VENEZUELA') return { region: 'VEN', weight: a };
   if (id === 'HIST_XX_CHILE') return { region: 'CHL', weight: a };

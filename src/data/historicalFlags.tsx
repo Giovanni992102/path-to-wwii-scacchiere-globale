@@ -494,8 +494,12 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   SAAR_1920: { dataUrl: SAAR_1920_DATA_URL, width: 1200, height: 800 },
   GER_1933: { dataUrl: GER_1933_DATA_URL, width: 900, height: 600 },
   GRE_1924: { dataUrl: GRE_1924_DATA_URL, width: 900, height: 600 },
+  FPG_1933: { dataUrl: FPG_1933_DATA_URL, width: 512, height: 341 },
+  ETR_1933: { dataUrl: ETR_1933_DATA_URL, width: 900, height: 600 },
+  SDN_1933: { dataUrl: SDN_1933_DATA_URL, width: 900, height: 600 },
 };
 
+import { FPG_1933_DATA_URL, ETR_1933_DATA_URL, SDN_1933_DATA_URL } from './flags/flags1933Dec';
 import { SAAR_1920_DATA_URL, GER_1933_DATA_URL, GRE_1924_DATA_URL } from './flags/flags1934Dec';
 
 import { EUS_1936_DATA_URL, ZSFSR_1936_DATA_URL } from './flags/flags1936Dec';
@@ -1091,6 +1095,17 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
     ),
 
+  // SCENARIO 31 DICEMBRE 1933 — FUJIAN (FPG), 1ª REPUBBLICA TURKESTAN ORIENTALE (ETR_1933), LETICIA (SDN_LETICIA)
+  FPG_1933: () =>
+    officialSvgFlag('FPG_1933', 'Repubblica Popolare del Fujian — Bicolore Rosso–Blu con Stella Gialla (20 Nov 1933 – Gen 1934)'),
+  FPG: () =>
+    officialSvgFlag('FPG_1933', 'Repubblica Popolare del Fujian — Bicolore Rosso–Blu con Stella Gialla (20 Nov 1933 – Gen 1934)'),
+  ETR_1933: () =>
+    officialSvgFlag('ETR_1933', 'Prima Repubblica del Turkestan Orientale — Kökbayraq Azzurro Cielo (Kashgar · 12 Nov 1933 – Feb 1934)'),
+  SDN_LETICIA: () =>
+    officialSvgFlag('SDN_1933', 'Società delle Nazioni — Commissione Amministrativa di Leticia (23 Giu 1933 – 19 Giu 1934)'),
+  SDN_1933: () =>
+    officialSvgFlag('SDN_1933', 'Società delle Nazioni — Emblema Ufficiale (1933–1941)'),
   // SECONDA REPUBBLICA DEL TURKESTAN ORIENTALE (1944-1949) — Mezzaluna e stella bianca su campo verde
   ETR: () =>
     svgWrap(
@@ -1320,9 +1335,9 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   // FINLANDIA — Bandiera di Stato ufficiale con stemma del leone (Wikimedia Commons)
   FIN: () => officialSvgFlag('FIN_STATE'),
 
-  // REGNO DI GRECIA (1935–1970) · SECONDA REPUBBLICA ELLENICA (step 87, senza corona) & GIUNTA (1970–1978)
+  // REGNO DI GRECIA (1935–1970) · SECONDA REPUBBLICA ELLENICA (step 87/88, senza corona) & GIUNTA (1970–1978)
   GRE: (step?: number) => {
-    if (step === 87) {
+    if (step === 87 || step === 88) {
       return officialSvgFlag('GRE_1924', 'Seconda Repubblica Ellenica — Bandiera Nazionale senza Corona (25 Mar 1924 – 3 Nov 1935)');
     }
     if (step !== undefined && step >= 55) {
@@ -2011,11 +2026,11 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
 
 
-  // TERRITORIO DEL BACINO DELLA SAAR (Mandato SdN 1920–1935, step 87) vs PROTETTORATO DELLA SAAR (1947–1956)
+  // TERRITORIO DEL BACINO DELLA SAAR (Mandato SdN 1920–1935, step 87/88) vs PROTETTORATO DELLA SAAR (1947–1956)
   SAAR_1920: () =>
     officialSvgFlag('SAAR_1920', 'Territorio del Bacino della Saar — Mandato SdN (Blu-Bianco-Nero, 28 Lug 1920 – 1° Mar 1935)'),
   SAAR: (step?: number) =>
-    step === 87
+    step === 87 || step === 88
       ? officialSvgFlag('SAAR_1920', 'Territorio del Bacino della Saar — Mandato SdN (Blu-Bianco-Nero, 28 Lug 1920 – 1° Mar 1935)')
       : svgWrap(`
       <rect width="1024" height="682" fill="#FFFFFF"/>
@@ -3615,6 +3630,8 @@ HISTORICAL_FLAGS['SRHOD_1924'] = () =>
   officialSvgFlag('SRHOD_1924', 'Colonia Autonoma della Rhodesia Meridionale (1924–1953)');
 HISTORICAL_FLAGS['NFLD_1904'] = () =>
   officialSvgFlag('NFLD_1904', 'Dominion di Terranova — Red Ensign (1904–1949)');
+HISTORICAL_FLAGS['NFLD'] = () =>
+  officialSvgFlag('NFLD_1904', 'Dominion di Terranova — Red Ensign (1904–1949)');
 HISTORICAL_FLAGS['BUR_1939'] = () =>
   officialSvgFlag('BUR_1939', 'Birmania Britannica — British Burma Blue Ensign (1939–1948)');
 HISTORICAL_FLAGS['CEY_1875'] = () =>
@@ -4864,6 +4881,19 @@ HISTORICAL_FLAGS['US_MNP_1986'] = () =>
  */
 function resolveEffectiveFlagStep(step: number, cleanKey: string, canon: string): number {
   switch (step) {
+    case 88:
+      return [
+        'SAAR', 'SAAR_1920', 'GRE', 'GRE_1924', 'GER_1933', 'PHL',
+        'FPG', 'FPG_1933', 'ETR_1933', 'SDN_LETICIA', 'SDN_1933', 'NFLD', 'NFLD_1904', 'HAI', 'NIC',
+      ].includes(cleanKey) ||
+        canon === 'SAAR' ||
+        canon === 'GRE' ||
+        canon === 'FPG' ||
+        canon === 'ETR_1933' ||
+        canon === 'SDN_LETICIA' ||
+        canon === 'NFLD'
+        ? step
+        : 0;
     case 87:
       return ['SAAR', 'SAAR_1920', 'GRE', 'GRE_1924', 'GER_1933', 'PHL'].includes(cleanKey) ||
         canon === 'SAAR' ||
@@ -5027,8 +5057,51 @@ export function getSecondaryCoFlag(
   const fidUpper = String(context?.fidUpper || '').trim().toUpperCase();
   const resNameLower = String(context?.resNameLower || '').trim().toLowerCase();
 
-  // Flat non-recursive dispatch for intercalated steps (87, 86, 77..85) to prevent Rollup call-graph OOM.
+  // Flat non-recursive dispatch for intercalated steps (88, 87, 86, 77..85) to prevent Rollup call-graph OOM.
   switch (step) {
+    case 88: {
+      // Scenario DIC 1933 (Step 88 — nuova prima tappa cronologica assoluta): co-bandiere storiche 1933 + fallback a step 0
+      if (code === 'SAAR' || code === 'SDN_LETICIA' || code === 'FPG' || code === 'ETR_1933' || code === 'NIC') {
+        return null;
+      }
+      if (code === 'NFLD') {
+        return {
+          code: 'UK',
+          title: 'Impero Britannico — Dominion Autonomo di Terranova (Pre-Commission of Government 16 Feb 1934)',
+          openTarget: 'UK',
+        };
+      }
+      if (code === 'HAI') {
+        return {
+          code: 'USA',
+          title: 'Stati Uniti — Occupazione Militare di Haiti (1915 – 15 Ago 1934)',
+          openTarget: 'USA',
+        };
+      }
+      if (display === 'GER_1933') {
+        return {
+          code: 'GER',
+          title: 'Reich Tedesco — Bandiera con Svastica Co-Ufficiale (12 Mar 1933 – 15 Set 1935)',
+          openTarget: 'GER',
+        };
+      }
+      if (code === 'GER') {
+        return {
+          code: 'GER_1933',
+          title: 'Reich Tedesco — Tricolore Imperiale Nero-Bianco-Rosso (Bandiera Co-Ufficiale 12 Mar 1933 – 15 Set 1935)',
+          openTarget: 'GER_1933',
+        };
+      }
+      if (code === 'USA' && fidUpper.startsWith('PH')) {
+        return {
+          code: 'PHL',
+          title: 'Governo Insulare delle Isole Filippine (Sovranità USA · Pre-Tydings–McDuffie Mar 1934)',
+          openTarget: 'PHL',
+        };
+      }
+      step = 0;
+      break;
+    }
     case 87: {
       // Scenario DIC 1934 (Step 87 — prima tappa cronologica assoluta): co-bandiere storiche 1934 + fallback a step 0
       if (code === 'SAAR') return null; // Mandato SdN, NON protettorato francese

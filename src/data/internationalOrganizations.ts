@@ -124,6 +124,15 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
+        fromStep: -1,
+        toStep: -1,
+        status: 'crisis',
+        statusLabel: 'Uscite Giappone & Germania (1933)',
+        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
+        summary:
+          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
+      },
+      {
         fromStep: 0,
         toStep: 0,
         status: 'crisis',
@@ -206,6 +215,9 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
     ],
     milestones: [
+      { step: 88, dateLabel: '27 Mar 1933', title: 'Ritiro del Giappone dalla SdN', detail: "Dopo l'adozione del Rapporto Lytton (24 feb) sulla Manciuria, l'Impero del Giappone notifica l'uscita dalla Società delle Nazioni." },
+      { step: 88, dateLabel: '23 Giu 1933', title: 'Commissione Amministrativa SdN a Leticia', detail: "Dopo l'accordo di Ginevra del 25 maggio tra Colombia e Perù, una Commissione della SdN assume il controllo provvisorio del Trapezio di Leticia (fino al 19 giu 1934)." },
+      { step: 88, dateLabel: '14 Ott 1933', title: 'Uscita della Germania dalla SdN', detail: 'La Germania nazista lascia la Conferenza sul Disarmo di Ginevra e la Società delle Nazioni (plebiscito del 12 novembre 1933).' },
       { step: 87, dateLabel: 'Set 1934', title: 'Ingresso URSS, Afghanistan ed Ecuador', detail: "L'Unione Sovietica entra nella SdN il 18 settembre 1934 con seggio permanente nel Consiglio; seguono Afghanistan (27 set) ed Ecuador (28 set)." },
       { step: 0, dateLabel: 'Lug 1936', title: 'Fine delle Sanzioni all’Italia', detail: 'La SdN revoca le sanzioni economiche dopo la conquista italiana di Addis Abeba.' },
       { step: 78, dateLabel: '26 Mag 1937', title: 'Ammissione del Regno d’Egitto', detail: 'Dopo il Trattato Anglo-Egiziano (1936) e l’abolizione delle Capitolazioni (Montreux, 8 mag), l’Egitto entra nella SdN.' },
@@ -214,54 +226,56 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 85, dateLabel: '20 Apr 1946', title: 'Scioglimento Ufficiale', detail: 'La 21ª Assemblea chiude la Società delle Nazioni trasferendo beni e mandati all’ONU.' },
     ],
     members: [
-      { code: 'UK', role: 'Consiglio Permanente', joinStep: 0, leaveStep: 18.75, exitReason: 'Scioglimento SdN (1946)' },
-      { code: 'FRA', role: 'Consiglio Permanente', joinStep: 0, leaveStep: 18.75, exitReason: 'Scioglimento SdN (1946)' },
+      { code: 'UK', role: 'Consiglio Permanente', joinStep: -1, leaveStep: 18.75, exitReason: 'Scioglimento SdN (1946)' },
+      { code: 'FRA', role: 'Consiglio Permanente', joinStep: -1, leaveStep: 18.75, exitReason: 'Scioglimento SdN (1946)' },
       { code: 'SOV', role: 'Consiglio Permanente', joinStep: 0, leaveStep: 5.5, exitType: 'Espulso', exitReason: 'Espulsa il 14 dicembre 1939 per l’invasione della Finlandia' },
-      { code: 'ITA', role: 'Consiglio Permanente', joinStep: 0, leaveStep: 0.75, exitType: 'Uscito', exitReason: 'Ritiro notificato l’11 dicembre 1937' },
-      { code: 'CHI', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'POL', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'RAJ', label: 'India Britannica', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'CAN', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'AST', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'NZL', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'SAF', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'IRE', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'AUS', role: 'Membro', joinStep: 0, leaveStep: 1, exitType: 'Sospeso / Occupato', exitReason: 'Anschluss al Reich (marzo 1938)' },
-      { code: 'CZE', role: 'Membro', joinStep: 0, leaveStep: 3, exitType: 'Sospeso / Occupato', exitReason: 'Smembramento cecoslovacco (marzo 1939)' },
-      { code: 'SPR', label: 'Spagna', role: 'Membro', joinStep: 0, leaveStep: 5, exitType: 'Uscito', exitReason: 'Ritiro della Spagna franchista (aprile/maggio 1939)' },
-      { code: 'HUN', role: 'Membro', joinStep: 0, leaveStep: 4, exitType: 'Uscito', exitReason: 'Notifica di ritiro (aprile 1939)' },
-      { code: 'ROM', role: 'Membro', joinStep: 0, leaveStep: 7, exitType: 'Uscito', exitReason: 'Ritiro romeno sotto regime Antonescu (luglio 1940)' },
-      { code: 'BUL', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'YUG', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'GRE', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'ALB', role: 'Membro', joinStep: 0, leaveStep: 4, exitType: 'Sospeso / Occupato', exitReason: 'Annessione italiana (aprile 1939)' },
-      { code: 'BEL', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'HOL', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'LUX', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'SWI', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'SWE', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'NOR', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'DEN', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'FIN', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'POR', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'TUR', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'EST', role: 'Membro', joinStep: 0, leaveStep: 6, exitType: 'Sospeso / Occupato', exitReason: 'Annessione sovietica (1940)' },
-      { code: 'LAT', role: 'Membro', joinStep: 0, leaveStep: 6, exitType: 'Sospeso / Occupato', exitReason: 'Annessione sovietica (1940)' },
-      { code: 'LIT', role: 'Membro', joinStep: 0, leaveStep: 6, exitType: 'Sospeso / Occupato', exitReason: 'Annessione sovietica (1940)' },
-      { code: 'MEX', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'ARG', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'CHL', role: 'Membro', joinStep: 0, leaveStep: 7, exitType: 'Uscito', exitReason: 'Ritiro del Cile (1938/40)' },
-      { code: 'COL', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
+      { code: 'ITA', role: 'Consiglio Permanente', joinStep: -1, leaveStep: 0.75, exitType: 'Uscito', exitReason: 'Ritiro notificato l’11 dicembre 1937' },
+      { code: 'JAP', label: 'Impero del Giappone', role: 'Uscito', joinStep: -2, leaveStep: -1, exitType: 'Uscito', exitReason: 'Ritiro notificato il 27 marzo 1933 dopo il Rapporto Lytton' },
+      { code: 'GER', label: 'Germania', role: 'Uscito', joinStep: -2, leaveStep: -1, exitType: 'Uscito', exitReason: 'Annuncio di ritiro dalla SdN e dal Disarmo il 14 ottobre 1933' },
+      { code: 'CHI', role: 'Membro', joinStep: -1, leaveStep: 18.75 },
+      { code: 'POL', role: 'Membro', joinStep: -1, leaveStep: 18.75 },
+      { code: 'RAJ', label: 'India Britannica', role: 'Membro', joinStep: -1, leaveStep: 18.75 },
+      { code: 'CAN', role: 'Membro', joinStep: -1, leaveStep: 18.75 },
+      { code: 'AST', role: 'Membro', joinStep: -1, leaveStep: 18.75 },
+      { code: 'NZL', role: 'Membro', joinStep: -1, leaveStep: 18.75 },
+      { code: 'SAF', role: 'Membro', joinStep: -1, leaveStep: 18.75 },
+      { code: 'IRE', role: 'Membro', joinStep: -1, leaveStep: 18.75 },
+      { code: 'AUS', role: 'Membro', joinStep: -1, leaveStep: 1, exitType: 'Sospeso / Occupato', exitReason: 'Anschluss al Reich (marzo 1938)' },
+      { code: 'CZE', role: 'Membro', joinStep: -1, leaveStep: 3, exitType: 'Sospeso / Occupato', exitReason: 'Smembramento cecoslovacco (marzo 1939)' },
+      { code: 'SPR', label: 'Spagna', role: 'Membro', joinStep: -1, leaveStep: 5, exitType: 'Uscito', exitReason: 'Ritiro della Spagna franchista (aprile/maggio 1939)' },
+      { code: 'HUN', role: 'Membro', joinStep: -1, leaveStep: 4, exitType: 'Uscito', exitReason: 'Notifica di ritiro (aprile 1939)' },
+      { code: 'ROM', role: 'Membro', joinStep: -1, leaveStep: 7, exitType: 'Uscito', exitReason: 'Ritiro romeno sotto regime Antonescu (luglio 1940)' },
+      { code: 'BUL', role: 'Membro', joinStep: -1, leaveStep: 18.75 },
+      { code: 'YUG', role: 'Membro', joinStep: -1, leaveStep: 18.75 },
+      { code: 'GRE', role: 'Membro', joinStep: -1, leaveStep: 18.75 },
+      { code: 'ALB', role: 'Membro', joinStep: -1, leaveStep: 4, exitType: 'Sospeso / Occupato', exitReason: 'Annessione italiana (aprile 1939)' },
+      { code: 'BEL', role: 'Membro', joinStep: -1, leaveStep: 18.75 },
+      { code: 'HOL', role: 'Membro', joinStep: -1, leaveStep: 18.75 },
+      { code: 'LUX', role: 'Membro', joinStep: -1, leaveStep: 18.75 },
+      { code: 'SWI', role: 'Membro', joinStep: -1, leaveStep: 18.75 },
+      { code: 'SWE', role: 'Membro', joinStep: -1, leaveStep: 18.75 },
+      { code: 'NOR', role: 'Membro', joinStep: -1, leaveStep: 18.75 },
+      { code: 'DEN', role: 'Membro', joinStep: -1, leaveStep: 18.75 },
+      { code: 'FIN', role: 'Membro', joinStep: -1, leaveStep: 18.75 },
+      { code: 'POR', role: 'Membro', joinStep: -1, leaveStep: 18.75 },
+      { code: 'TUR', role: 'Membro', joinStep: -1, leaveStep: 18.75 },
+      { code: 'EST', role: 'Membro', joinStep: -1, leaveStep: 6, exitType: 'Sospeso / Occupato', exitReason: 'Annessione sovietica (1940)' },
+      { code: 'LAT', role: 'Membro', joinStep: -1, leaveStep: 6, exitType: 'Sospeso / Occupato', exitReason: 'Annessione sovietica (1940)' },
+      { code: 'LIT', role: 'Membro', joinStep: -1, leaveStep: 6, exitType: 'Sospeso / Occupato', exitReason: 'Annessione sovietica (1940)' },
+      { code: 'MEX', role: 'Membro', joinStep: -1, leaveStep: 18.75 },
+      { code: 'ARG', role: 'Membro', joinStep: -1, leaveStep: 18.75 },
+      { code: 'CHL', role: 'Membro', joinStep: -1, leaveStep: 7, exitType: 'Uscito', exitReason: 'Ritiro del Cile (1938/40)' },
+      { code: 'COL', role: 'Membro', joinStep: -1, leaveStep: 18.75 },
       { code: 'ECU', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'PRU', role: 'Membro', joinStep: 0, leaveStep: 5, exitType: 'Uscito', exitReason: 'Ritiro del Perù (1939)' },
-      { code: 'VEN', role: 'Membro', joinStep: 0, leaveStep: 3, exitType: 'Uscito', exitReason: 'Ritiro del Venezuela (1938/40)' },
+      { code: 'PRU', role: 'Membro', joinStep: -1, leaveStep: 5, exitType: 'Uscito', exitReason: 'Ritiro del Perù (1939)' },
+      { code: 'VEN', role: 'Membro', joinStep: -1, leaveStep: 3, exitType: 'Uscito', exitReason: 'Ritiro del Venezuela (1938/40)' },
       { code: 'EGY', role: 'Membro', joinStep: 0.75, leaveStep: 18.75 },
-      { code: 'IRQ', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'IRN', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
+      { code: 'IRQ', role: 'Membro', joinStep: -1, leaveStep: 18.75 },
+      { code: 'IRN', role: 'Membro', joinStep: -1, leaveStep: 18.75 },
       { code: 'AFG', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'SIA', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'ETH', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'LBR', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
+      { code: 'SIA', role: 'Membro', joinStep: -1, leaveStep: 18.75 },
+      { code: 'ETH', role: 'Membro', joinStep: -1, leaveStep: 18.75 },
+      { code: 'LBR', role: 'Membro', joinStep: -1, leaveStep: 18.75 },
     ],
   },
 
@@ -292,6 +306,15 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { name: 'Consiglio di Tutela (Trusteeship Council)', role: 'Supervisiona i territori in amministrazione fiduciaria (Somalia AFIS, Pacifico, Camerun, Togo, Tanganica).' },
     ],
     phases: [
+      {
+        fromStep: -1,
+        toStep: -1,
+        status: 'crisis',
+        statusLabel: 'Uscite Giappone & Germania (1933)',
+        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
+        summary:
+          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
+      },
       {
         fromStep: 0,
         toStep: 9,
@@ -1063,6 +1086,15 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
+        fromStep: -1,
+        toStep: -1,
+        status: 'crisis',
+        statusLabel: 'Uscite Giappone & Germania (1933)',
+        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
+        summary:
+          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
+      },
+      {
         fromStep: 0,
         toStep: 23,
         status: 'inactive',
@@ -1449,6 +1481,15 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
+        fromStep: -1,
+        toStep: -1,
+        status: 'crisis',
+        statusLabel: 'Uscite Giappone & Germania (1933)',
+        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
+        summary:
+          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
+      },
+      {
         fromStep: 0,
         toStep: 22,
         status: 'inactive',
@@ -1520,6 +1561,15 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { name: 'Unione Europea dei Pagamenti (1950)', role: 'Camera di compensazione presso la BRI di Basilea per sbloccare il commercio intraeuropeo.' },
     ],
     phases: [
+      {
+        fromStep: -1,
+        toStep: -1,
+        status: 'crisis',
+        statusLabel: 'Uscite Giappone & Germania (1933)',
+        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
+        summary:
+          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
+      },
       {
         fromStep: 0,
         toStep: 19,
@@ -1621,6 +1671,15 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
+        fromStep: -1,
+        toStep: -1,
+        status: 'crisis',
+        statusLabel: 'Uscite Giappone & Germania (1933)',
+        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
+        summary:
+          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
+      },
+      {
         fromStep: 0,
         toStep: 20,
         status: 'inactive',
@@ -1699,6 +1758,15 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { name: 'SHAPE (Rocquencourt, Parigi)', role: 'Comando Supremo Alleato in Europa: guidato da Dwight D. Eisenhower (dic 1950 – mag 1952) e poi da Matthew Ridgway (dal mag 1952).' },
     ],
     phases: [
+      {
+        fromStep: -1,
+        toStep: -1,
+        status: 'crisis',
+        statusLabel: 'Uscite Giappone & Germania (1933)',
+        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
+        summary:
+          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
+      },
       {
         fromStep: 0,
         toStep: 22,
@@ -2120,6 +2188,15 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
+        fromStep: -1,
+        toStep: -1,
+        status: 'crisis',
+        statusLabel: 'Uscite Giappone & Germania (1933)',
+        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
+        summary:
+          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
+      },
+      {
         fromStep: 0,
         toStep: 22,
         status: 'inactive',
@@ -2217,6 +2294,15 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { name: 'Ufficio d’Informazione (Cominform, dal Set 1947)', role: 'Coordinamento tra URSS, 6 Paesi dell’Est, PCI italiano e PCF francese.' },
     ],
     phases: [
+      {
+        fromStep: -1,
+        toStep: -1,
+        status: 'crisis',
+        statusLabel: 'Uscite Giappone & Germania (1933)',
+        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
+        summary:
+          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
+      },
       {
         fromStep: 0,
         toStep: 11,
@@ -2338,6 +2424,15 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
+        fromStep: -1,
+        toStep: -1,
+        status: 'crisis',
+        statusLabel: 'Uscite Giappone & Germania (1933)',
+        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
+        summary:
+          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
+      },
+      {
         fromStep: 0,
         toStep: 13,
         status: 'inactive',
@@ -2436,6 +2531,15 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { name: 'Segretariato Generale', role: 'Guidato da Azzam Pasha (1945–52) e dal settembre 1952 da Abdel Khalek Hassouna con sede al Cairo.' },
     ],
     phases: [
+      {
+        fromStep: -1,
+        toStep: -1,
+        status: 'crisis',
+        statusLabel: 'Uscite Giappone & Germania (1933)',
+        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
+        summary:
+          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
+      },
       {
         fromStep: 0,
         toStep: 16,
@@ -2733,6 +2837,15 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
+        fromStep: -1,
+        toStep: -1,
+        status: 'crisis',
+        statusLabel: 'Uscite Giappone & Germania (1933)',
+        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
+        summary:
+          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
+      },
+      {
         fromStep: 0,
         toStep: 16,
         status: 'active',
@@ -2943,6 +3056,15 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { name: 'Piano di Colombo (Gen 1950)', role: 'Programma di cooperazione economica e sviluppo tecnico nel Sud e Sud-Est Asiatico.' },
     ],
     phases: [
+      {
+        fromStep: -1,
+        toStep: -1,
+        status: 'crisis',
+        statusLabel: 'Uscite Giappone & Germania (1933)',
+        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
+        summary:
+          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
+      },
       {
         fromStep: 0,
         toStep: 18,
@@ -3473,6 +3595,15 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
+        fromStep: -1,
+        toStep: -1,
+        status: 'crisis',
+        statusLabel: 'Uscite Giappone & Germania (1933)',
+        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
+        summary:
+          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
+      },
+      {
         fromStep: 0,
         toStep: 30,
         status: 'inactive',
@@ -3577,6 +3708,15 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { name: 'Comando Unificato delle Forze Armate', role: 'Direzione strategica congiunta guidata dal Maresciallo sovietico Ivan Konev.' },
     ],
     phases: [
+      {
+        fromStep: -1,
+        toStep: -1,
+        status: 'crisis',
+        statusLabel: 'Uscite Giappone & Germania (1933)',
+        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
+        summary:
+          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
+      },
       {
         fromStep: 0,
         toStep: 31,
@@ -3789,6 +3929,15 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
+        fromStep: -1,
+        toStep: -1,
+        status: 'crisis',
+        statusLabel: 'Uscite Giappone & Germania (1933)',
+        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
+        summary:
+          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
+      },
+      {
         fromStep: 0,
         toStep: 31,
         status: 'inactive',
@@ -3874,6 +4023,15 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { name: 'Segretariato Provvisorio', role: 'Struttura tecnico-statistica istituita dopo il vertice di Baghdad per coordinare la difesa dei posted prices.' },
     ],
     phases: [
+      {
+        fromStep: -1,
+        toStep: -1,
+        status: 'crisis',
+        statusLabel: 'Uscite Giappone & Germania (1933)',
+        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
+        summary:
+          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
+      },
       {
         fromStep: 0,
         toStep: 36,
@@ -3984,6 +4142,15 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { name: 'Comitato di Liberazione (Dar es Salaam)', role: 'Organo incaricato di coordinare il supporto politico e materiale ai movimenti anticoloniali.' },
     ],
     phases: [
+      {
+        fromStep: -1,
+        toStep: -1,
+        status: 'crisis',
+        statusLabel: 'Uscite Giappone & Germania (1933)',
+        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
+        summary:
+          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
+      },
       {
         fromStep: 0,
         toStep: 39,
@@ -4270,6 +4437,15 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
+        fromStep: -1,
+        toStep: -1,
+        status: 'crisis',
+        statusLabel: 'Uscite Giappone & Germania (1933)',
+        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
+        summary:
+          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
+      },
+      {
         fromStep: 0,
         toStep: 43,
         status: 'inactive',
@@ -4387,6 +4563,15 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
+        fromStep: -1,
+        toStep: -1,
+        status: 'crisis',
+        statusLabel: 'Uscite Giappone & Germania (1933)',
+        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
+        summary:
+          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
+      },
+      {
         fromStep: 0,
         toStep: 51,
         status: 'inactive',
@@ -4478,6 +4663,15 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
+        fromStep: -1,
+        toStep: -1,
+        status: 'crisis',
+        statusLabel: 'Uscite Giappone & Germania (1933)',
+        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
+        summary:
+          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
+      },
+      {
         fromStep: 0,
         toStep: 57,
         status: 'inactive',
@@ -4533,6 +4727,15 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { name: 'Segretariato / Coordinamento di Minsk', role: 'Struttura amministrativa con sede esecutiva nella capitale bielorussa.' },
     ],
     phases: [
+      {
+        fromStep: -1,
+        toStep: -1,
+        status: 'crisis',
+        statusLabel: 'Uscite Giappone & Germania (1933)',
+        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
+        summary:
+          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
+      },
       {
         fromStep: 0,
         toStep: 67,
@@ -4667,6 +4870,15 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
+        fromStep: -1,
+        toStep: -1,
+        status: 'crisis',
+        statusLabel: 'Uscite Giappone & Germania (1933)',
+        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
+        summary:
+          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
+      },
+      {
         fromStep: 0,
         toStep: 72,
         status: 'inactive',
@@ -4699,6 +4911,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
 ];
 
 const INTERCALATED_ORG_STEP: Record<number, number> = {
+  88: -1,
   87: 0,
   86: 0,
   77: 0.5,

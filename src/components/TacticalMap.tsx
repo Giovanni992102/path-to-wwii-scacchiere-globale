@@ -175,6 +175,17 @@ export interface HistoricalCity {
 }
 
 export function getCityIsCapital(city: HistoricalCity, step: number): boolean {
+  if (step === 88) {
+    const nm = String(city.name || '').toLowerCase();
+    if (nm.includes("yan'an") || nm.includes('yanan') || nm.includes("bao'an") || nm.includes('baoan')) return false;
+    if (nm.includes('kiev') || nm.includes('kyiv')) return false;
+    if (
+      nm.includes('kharkov') || nm.includes('kharkiv') || nm.includes('charkov') ||
+      nm.includes('ruijin') || nm.includes('fuzhou') || nm.includes('kashgar') ||
+      nm.includes('saar') || nm.includes("st. john") || nm.includes('leticia')
+    ) return true;
+    return getCityIsCapital(city, 0);
+  }
   if (step === 87) {
     const nm = String(city.name || '').toLowerCase();
     if (nm.includes("yan'an") || nm.includes('yanan') || nm.includes("bao'an") || nm.includes('baoan') || nm.includes('ruijin')) return false;
@@ -252,6 +263,20 @@ export function getCityIsCapital(city: HistoricalCity, step: number): boolean {
 }
 
 export function getCityOwner(city: HistoricalCity, step: number): string {
+  if (step === 88) {
+    const nm = String(city.name || '').toLowerCase();
+    if (nm.includes('saar')) return 'SAAR';
+    if (nm.includes('fuzhou')) return 'FPG';
+    if (nm.includes('kashgar')) return 'ETR_1933';
+    if (nm.includes('ruijin')) return 'CCP_CHI';
+    if (nm.includes('chengde') || nm.includes('jehol') || nm.includes('rehe')) return 'MAN';
+    if (nm.includes('leticia')) return 'SDN_LETICIA';
+    if (nm.includes("st. john")) return 'NFLD';
+    if (nm.includes('addis') || nm.includes('gondar') || nm.includes('harar') || nm.includes('adwa') || nm.includes('makall')) return 'ETH';
+    if (nm.includes('manila')) return 'USA';
+    if (nm.includes('rangoon') || nm.includes('yangon') || nm.includes('aden')) return 'RAJ';
+    return getCityOwner(city, 0);
+  }
   if (step === 87) {
     const nm = String(city.name || '').toLowerCase();
     if (nm.includes('saar')) return 'SAAR';

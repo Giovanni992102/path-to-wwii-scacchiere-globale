@@ -252,6 +252,58 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     aliases: ['ETR', 'EAST_TURKESTAN', 'SECOND_ETR', 'TURKESTAN_ORIENTALE', 'THREE_DISTRICTS', 'ILI_REPUBLIC'],
     isSubject: false,
   },
+  ETR_1933: {
+    id: 'ETR_1933',
+    c: '#3f8fc4',
+    f: 'Neutrale',
+    l: () => 'Prima Repubblica del Turkestan Orientale (Kashgar · 12 Nov 1933 – Feb 1934)',
+    shortName: 'Turkestan Or. (1ª ETR)',
+    leader: 'Khoja Niyaz (Presidente) · Sabit Damulla (Primo Ministro)',
+    capital: 'Kashgar',
+    tier: 'autonomous',
+    overlordCode: null,
+    aliases: ['ETR_1933', 'FIRST_ETR', 'KASHGAR_REPUBLIC', 'ISLAMIC_REPUBLIC_EAST_TURKESTAN'],
+    isSubject: false,
+  },
+  FPG: {
+    id: 'FPG',
+    c: '#b85c38',
+    f: 'Neutrale',
+    l: () => 'Repubblica Popolare del Fujian (Governo Rivoluzionario Popolare · 20 Nov 1933 – Gen 1934)',
+    shortName: 'Fujian (FPG)',
+    leader: 'Li Jishen (Presidente) · Chen Mingshu / 19ª Armata della Strada',
+    capital: 'Fuzhou',
+    tier: 'autonomous',
+    overlordCode: null,
+    aliases: ['FPG', 'FPG_1933', 'FUJIAN_PEOPLES_GOVERNMENT', 'FUJIAN_REPUBLIC'],
+    isSubject: false,
+  },
+  NFLD: {
+    id: 'NFLD',
+    c: '#9d4d5a',
+    f: 'Alleati',
+    l: () => 'Dominion di Terranova (Pre-Commission of Government 16 Feb 1934)',
+    shortName: 'Terranova (Dominion)',
+    leader: 'Frederick C. Alderdice (Primo Ministro · Re Giorgio V)',
+    capital: "St. John's",
+    tier: 'dominion',
+    overlordCode: 'UK',
+    aliases: ['NFLD', 'NEWFOUNDLAND', 'DOMINION_OF_NEWFOUNDLAND', 'TERRANOVA'],
+    isSubject: true,
+  },
+  SDN_LETICIA: {
+    id: 'SDN_LETICIA',
+    c: '#5aa0c2',
+    f: 'Neutrale',
+    l: () => 'Trapezio di Leticia — Commissione Amministrativa della Società delle Nazioni (23 Giu 1933 – 19 Giu 1934)',
+    shortName: 'Leticia (SdN)',
+    leader: 'Commissione Amministrativa SdN (Ginevra · Colombia / Perù)',
+    capital: 'Leticia',
+    tier: 'autonomous',
+    overlordCode: null,
+    aliases: ['SDN_LETICIA', 'LETICIA_LON', 'LETICIA'],
+    isSubject: false,
+  },
 
   // ==========================================
   // COMMONWEALTH BRITANNICO & POSSEDIMENTI (UK)
@@ -5161,7 +5213,7 @@ export const OWN_FALLBACK: OwnerConfig = {
  */
 function mapIntercalatedStep(step?: number): number | undefined {
   if (step === undefined) return undefined;
-  if (step === 87 || step === 86 || step === 77 || step === 78) return 0;
+  if (step === 88 || step === 87 || step === 86 || step === 77 || step === 78) return 0;
   if (step === 79) return 2;
   if (step === 80) return 5;
   if (step === 81) return 7;

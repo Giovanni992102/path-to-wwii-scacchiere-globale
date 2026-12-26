@@ -5,7 +5,8 @@ import { resolveFeature, resolveHB, applyStep68Overrides, applyStep69Overrides, 
 import { isFrenchPacificProvince } from './frenchPacificProvinces';
 import { getOwnerMeta } from './owners';
 import { getExtendedToponym } from './historicalToponyms';
-import { STEPS, STEP_DIC_1934, STEP_DIC_1935, STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938, STEP_DIC_1939, STEP_DIC_1940, STEP_DIC_1942, STEP_DIC_1943, STEP_DIC_1945, STEP_DIC_1946 } from './historySteps';
+import { STEPS, STEP_DIC_1933, STEP_DIC_1934, STEP_DIC_1935, STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938, STEP_DIC_1939, STEP_DIC_1940, STEP_DIC_1942, STEP_DIC_1943, STEP_DIC_1945, STEP_DIC_1946 } from './historySteps';
+import { applyDec1933Overrides } from './dec1933Overrides';
 import { applyDec1934Overrides } from './dec1934Overrides';
 import { applyDec1935Overrides } from './dec1935Overrides';
 import { applyDec1936Overrides, cleanJan1936Truth } from './dec1936Overrides';
@@ -350,7 +351,16 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     };
     return refineManMejSplitTimeline(earlyFidUpper, step, resolveHistoricalTruth(parentView, step));
   }
-  // Scenario intercalato DIC 1934 (Step 87 — prima tappa cronologica assoluta): parte da base 0 + override 1934 anti-1935
+  // Scenario intercalato DIC 1933 (Step 88 — nuova prima tappa cronologica assoluta): parte da base 0 + override 1933 anti-1934
+  if (step === STEP_DIC_1933) {
+    const base0 = resolveHistoricalTruth(feature, 0);
+    const over = applyDec1933Overrides(feature, base0);
+    if (over.note && over.note !== base0.note) {
+      return { ...over, historicalContext: over.note };
+    }
+    return over;
+  }
+  // Scenario intercalato DIC 1934 (Step 87): parte da base 0 + override 1934 anti-1935
   if (step === STEP_DIC_1934) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyDec1934Overrides(feature, base0);
@@ -823,6 +833,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         cleanId === 'HIST_XX_NORTHERN_RHODESIA' ||
         cleanId === 'HIST_XX_MALAWI' ||
         cleanId === 'HIST_XX_COLOMBIA' ||
+        cleanId === 'COL_LETICIA' ||
         cleanId === 'HIST_XX_EGYPT' ||
         cleanId === 'ITH44' ||
         cleanId === 'SI_HIST_POSTUMIA' ||
@@ -1102,6 +1113,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         cleanId === 'HIST_XX_GUYANA' ||
         cleanId === 'HIST_US_PCZ_PANAMA_CANAL_ZONE' ||
         cleanId === 'CHN_XINJIANG' ||
+        cleanId === 'CHN_XINJIANG_KASHGAR' ||
         cleanId === 'MY01' ||
         cleanId === 'MY12' ||
         cleanId === 'MY13' ||

@@ -6,6 +6,7 @@ import { StatsStep } from './types';
 
 import {
   STEPS,
+  STEP_DIC_1933,
   STEP_DIC_1934,
   STEP_DIC_1935,
   STEP_DIC_1936,
@@ -16686,7 +16687,7 @@ export default function App() {
 
           const pipe = processHistoricalCartographyPipeline(loadedProvs || [], loadedHbs || [], [], true);
           for (let s = 18; s < STEPS.length; s++) {
-            if (s === STEP_DIC_1934 || s === STEP_DIC_1935 || s === STEP_DIC_1936 || s === STEP_DIC_1937 || s === STEP_DIC_1938 || s === STEP_DIC_1939 || s === STEP_DIC_1940 || s === STEP_DIC_1942 || s === STEP_DIC_1943) continue; // DIC 1934-1943 intercalati sono bellici/pre-1945 (non postbellici)
+            if (s === STEP_DIC_1933 || s === STEP_DIC_1934 || s === STEP_DIC_1935 || s === STEP_DIC_1936 || s === STEP_DIC_1937 || s === STEP_DIC_1938 || s === STEP_DIC_1939 || s === STEP_DIC_1940 || s === STEP_DIC_1942 || s === STEP_DIC_1943) continue; // DIC 1933-1943 intercalati sono bellici/pre-1945 (non postbellici)
             const st = pipe.stats[s];
             if ((st.facArea['Asse'] || 0) > 0 || (st.facArea['Fantoccio'] || 0) > 0) {
               return fail(`postwar_axis_or_puppet_area_s${s}`);
@@ -32663,7 +32664,7 @@ export default function App() {
           const pos85 = TIMELINE_ORDER.indexOf(85);
           const pos19 = TIMELINE_ORDER.indexOf(19);
           if (pos84 < 0 || pos85 !== pos84 + 1 || pos19 !== pos85 + 1) return fail('timeline_order_85');
-          if (TIMELINE_ORDER.length !== 88) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
+          if (TIMELINE_ORDER.length !== 89) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
           if (STEP_CHRONOLOGICAL_DATES[85] !== '1946-12-31') return fail('date_85');
           if (STEP_YEARS[85] !== 1946.98) return fail('year_85');
 
@@ -32880,7 +32881,7 @@ export default function App() {
             STEP_DIC_1935 !== 86 ||
             TIMELINE_ORDER.indexOf(86) !== TIMELINE_ORDER.indexOf(87) + 1 ||
             TIMELINE_ORDER.indexOf(0) !== TIMELINE_ORDER.indexOf(86) + 1 ||
-            TIMELINE_ORDER.length !== 88 ||
+            TIMELINE_ORDER.length !== 89 ||
             STEPS[86]?.d !== 'DIC 1935' ||
             STEP_YEARS[86] !== 1935.98 ||
             STEP_CHRONOLOGICAL_DATES[86] !== '1935-12-31'
@@ -33054,11 +33055,12 @@ export default function App() {
           };
           if (
             STEP_DIC_1934 !== 87 ||
-            FIRST_CHRONOLOGICAL_STEP !== 87 ||
-            TIMELINE_ORDER[0] !== 87 ||
-            TIMELINE_ORDER[1] !== 86 ||
-            TIMELINE_ORDER[2] !== 0 ||
-            TIMELINE_ORDER.length !== 88 ||
+            FIRST_CHRONOLOGICAL_STEP !== 88 ||
+            TIMELINE_ORDER[0] !== 88 ||
+            TIMELINE_ORDER[1] !== 87 ||
+            TIMELINE_ORDER[2] !== 86 ||
+            TIMELINE_ORDER[3] !== 0 ||
+            TIMELINE_ORDER.length !== 89 ||
             STEPS[87]?.d !== 'DIC 1934' ||
             STEP_YEARS[87] !== 1934.98 ||
             STEP_CHRONOLOGICAL_DATES[87] !== '1934-12-31'
@@ -33166,6 +33168,135 @@ export default function App() {
             if (!HISTORICAL_FORTIFICATION_LINES.some((fl) => fl.id === flId && fl.activeSteps.includes(87))) return fail(`fort87_missing_${flId}`);
           }
           if (HISTORICAL_SEA_LANES.filter((sl) => sl.activeSteps.includes(87)).length === 0) return fail('sealanes87_empty');
+
+          return true;
+        },
+      },
+      {
+        name: "Self-Test #268: Scenario DIC 1933 (Step 88 — Nuova Prima Tappa Cronologica, FPG, ETR_1933, NFLD, SDN_LETICIA, Rehe/Jehol, Ruijin, Uscite SdN JAP/GER & Anti-1934)",
+        run: () => {
+          const fail = (msg: string) => {
+            console.error('[Self-Test #268 FAIL]', msg);
+            return false;
+          };
+          if (
+            STEP_DIC_1933 !== 88 ||
+            FIRST_CHRONOLOGICAL_STEP !== 88 ||
+            TIMELINE_ORDER[0] !== 88 ||
+            TIMELINE_ORDER[1] !== 87 ||
+            TIMELINE_ORDER[2] !== 86 ||
+            TIMELINE_ORDER[3] !== 0 ||
+            TIMELINE_ORDER.length !== 89 ||
+            STEPS[88]?.d !== 'DIC 1933' ||
+            STEP_YEARS[88] !== 1933.98 ||
+            STEP_CHRONOLOGICAL_DATES[88] !== '1933-12-31'
+          ) {
+            return fail(`timeline88_invalid len=${TIMELINE_ORDER.length} first=${FIRST_CHRONOLOGICAL_STEP}`);
+          }
+
+          const allFt = [...loadedProvs, ...loadedHbs];
+          const findF = (id: string) =>
+            allFt.find((ft: any) => String(ft.id || ft.properties?.id || ft.properties?.NUTS_ID || '').toUpperCase().trim() === id);
+          const own88 = (id: string) => {
+            const ft = findF(id);
+            if (!ft) return '__MISSING__';
+            return resolveHistoricalTruth(ft, 88).o;
+          };
+
+          // 1. Key territorial owners al 31 dicembre 1933
+          const expected: Record<string, string> = {
+            CHN_FUJIAN: 'FPG',
+            CHN_XINJIANG_KASHGAR: 'ETR_1933',
+            CHN_XINJIANG: 'XIN',
+            CHN_XINJIANG_ETR: 'XIN',
+            CHN_JIANGXI: 'CCP_CHI',
+            CHN_GUIZHOU: 'CHI',
+            CHN_SHAANXI: 'CHI',
+            CHN_EAST_HEBEI: 'CHI',
+            CHN_MAN_JEHOL: 'MAN',
+            CA_NL: 'NFLD',
+            COL_LETICIA: 'SDN_LETICIA',
+            HIST_XX_COLOMBIA: 'COL',
+            HIST_XX_PERU: 'PRU',
+            HIST_XX_NICARAGUA: 'NIC',
+            HIST_XX_HAITI: 'HAI',
+            GL_GREENLAND: 'DEN',
+            DEC01: 'SAAR',
+            ETTI_NORTH_IT: 'ETH',
+            ETSO_SOUTH_IT: 'ETH',
+            ETAF_AUSSA: 'AUSSA',
+            PH00: 'USA',
+            YEHU: 'YEM',
+          };
+          for (const [fid, exp] of Object.entries(expected)) {
+            const got = own88(fid);
+            if (got !== exp) return fail(`${fid}=${got} expected ${exp}`);
+          }
+
+          // 2. Full 89-step continuity for CHN_XINJIANG_KASHGAR & COL_LETICIA (mirror parent when step !== 88)
+          const ftKashgar = findF('CHN_XINJIANG_KASHGAR');
+          const ftXin = findF('CHN_XINJIANG');
+          const ftLet = findF('COL_LETICIA');
+          const ftCol = findF('HIST_XX_COLOMBIA');
+          if (!ftKashgar || !ftXin || !ftLet || !ftCol) return fail('split_features_missing');
+          for (const s of TIMELINE_ORDER) {
+            if (s === 88) continue;
+            if (resolveHistoricalTruth(ftKashgar, s).o !== resolveHistoricalTruth(ftXin, s).o) {
+              return fail(`kashgar_drift_s${s}`);
+            }
+            if (resolveHistoricalTruth(ftLet, s).o !== resolveHistoricalTruth(ftCol, s).o) {
+              return fail(`leticia_drift_s${s}`);
+            }
+          }
+
+          // 3. Flags & co-flags (anti-1934)
+          for (const code of ['FPG', 'ETR_1933', 'NFLD', 'SDN_LETICIA', 'SAAR', 'GRE', 'GER_1933']) {
+            if (!getCountryFlagSvg(code, 88).includes('data:image/svg+xml;base64,')) {
+              return fail(`flag_missing_${code}`);
+            }
+          }
+          if (!getCountryFlagSvg('GER', 88).includes('<svg')) return fail('flag_missing_GER');
+          if (getCountryFlagSvg('GER', 88) === getCountryFlagSvg('GER_1933', 88)) return fail('ger88_dup_svg');
+          if (getSecondaryCoFlag('GER', 88)?.code !== 'GER_1933') return fail('ger88_no_coflag');
+          if (getSecondaryCoFlag('NFLD', 88)?.code !== 'UK') return fail('nfld88_no_uk_coflag');
+          if (getSecondaryCoFlag('HAI', 88)?.code !== 'USA') return fail('hai88_no_usa_coflag');
+          if (getSecondaryCoFlag('NIC', 88) !== null) return fail('nic88_still_has_usa');
+          if (getSecondaryCoFlag('SAAR', 88) !== null) return fail('saar88_has_coflag');
+          if (getSecondaryCoFlag('SDN_LETICIA', 88) !== null) return fail('leticia88_has_coflag');
+          if (getSecondaryCoFlag('USA', 88, { fidUpper: 'PH00' })?.code !== 'PHL') return fail('ph88_no_phl_coflag');
+
+          // 4. Governance anti-1934 guardrails
+          if (!String(getOwnerMeta('GER', 88).leader || '').includes('Hindenburg')) return fail('ger88_no_hindenburg');
+          if (!String(getOwnerMeta('MAN', 88).leader || '').includes('Capo Esecutivo')) return fail('man88_emperor_early');
+          if (!String(getOwnerMeta('AUS', 88).leader || '').includes('Dollfuss')) return fail('aus88_no_dollfuss');
+          if (!String(getOwnerMeta('YUG', 88).leader || '').includes('Alessandro I')) return fail('yug88_no_alexander');
+          if (!String(getOwnerMeta('BEL', 88).leader || '').includes('Alberto I')) return fail('bel88_no_albert');
+          if (getOwnerMeta('IRN', 88).shortName !== 'Persia') return fail('irn88_not_persia');
+          if (!String(getOwnerMeta('BOL', 88).leader || '').includes('Salamanca')) return fail('bol88_no_salamanca');
+          if (!String(getOwnerMeta('MEX', 88).leader || '').includes('Rodríguez')) return fail('mex88_no_rodriguez');
+
+          // 5. SdN: URSS/AFG/ECU NOT members yet; JAP & GER in formerMembers
+          const sdn = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'sdn');
+          if (!sdn) return fail('sdn_missing');
+          const sdn88 = getOrgStateAtStep(sdn, 88);
+          const active88 = new Set(sdn88.activeMembers.map((m) => m.code));
+          const former88 = new Set(sdn88.formerMembers.map((m) => m.code));
+          if (active88.has('SOV') || active88.has('AFG') || active88.has('ECU')) return fail('sdn88_early_members');
+          if (active88.has('JAP') || active88.has('GER')) return fail('sdn88_jap_ger_still_active');
+          if (!former88.has('JAP') || !former88.has('GER')) return fail('sdn88_jap_ger_not_former');
+
+          // 6. Battles, lines & sea lanes
+          if (HISTORICAL_BATTLES.filter((b: any) => b.step === 88).length < 20) return fail('ev88_too_few');
+          for (const flId of ['rhineland_demilitarized_jan1936', 'tanggu_truce_dmz_dec_1933', 'jiangxi_encirclement_dec_1933', 'chaco_campo_via_truce_dec_1933', 'haiti_us_occupation_dec_1933']) {
+            if (!HISTORICAL_FORTIFICATION_LINES.some((fl) => fl.id === flId && fl.activeSteps.includes(88))) return fail(`fort88_missing_${flId}`);
+          }
+          if (HISTORICAL_SEA_LANES.filter((sl) => sl.activeSteps.includes(88)).length === 0) return fail('sealanes88_empty');
+
+          // 7. Capitals check (Kharkiv active, Kiev not; Ruijin/Fuzhou/Kashgar/St. John's/Leticia)
+          const kharkiv = HISTORICAL_CITIES.find((c: any) => String(c.name || '').toLowerCase().includes('kharkiv') || String(c.name || '').toLowerCase().includes('kharkov'));
+          const kiev = HISTORICAL_CITIES.find((c: any) => String(c.name || '').toLowerCase().includes('kyiv') || String(c.name || '').toLowerCase().includes('kiev'));
+          if (kharkiv && !getCityIsCapital(kharkiv, 88)) return fail('kharkiv88_not_cap');
+          if (kiev && getCityIsCapital(kiev, 88)) return fail('kiev88_is_cap');
 
           return true;
         },

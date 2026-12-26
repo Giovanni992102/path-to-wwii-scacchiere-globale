@@ -11275,6 +11275,46 @@ export const CHINA_PROVINCES_CATALOG: ChinaProvDef[] = [
         : "Vasto territorio del Turkestan orientale governato con pugno di ferro dal signore della guerra Sheng Shicai sotto stretta protezione e influenza politica e militare dell'Unione Sovietica.",
   },
   {
+    id: 'CHN_XINJIANG_KASHGAR',
+    name: 'Kashgar & Bacino Occidentale del Tarim (Xinjiang Sud-Occidentale)',
+    keys: ['chn_xinjiang_kashgar', 'kashgar', 'kashgaria', 'khotan', 'hotan', 'yarkand', 'artux', 'aksu', 'prima_repubblica_del_turkestan_orientale'],
+    dynamicName: (s: number) =>
+      s === 88
+        ? 'Prima Repubblica del Turkestan Orientale (Kashgar / Bacino Occidentale del Tarim)'
+        : s >= 16
+        ? 'Xinjiang Sud-Occidentale (Kashgar, Yarkand & Hotan — KMT)'
+        : s >= 14
+        ? 'Xinjiang Sud-Occidentale (Kashgar — Transizione al Governo KMT)'
+        : 'Xinjiang Sud-Occidentale (Kashgar, Yarkand & Hotan — Sheng Shicai)',
+    dynamicAdminTitle: (s: number) =>
+      s === 88
+        ? 'Repubblica Islamica del Turkestan Orientale (Sabit Damulla / Khoja Niyaz · Kashgar)'
+        : s >= 14
+        ? 'Zhōnghuá Mínguó — Governo Provinciale dello Xinjiang (Kashgar / Hotan)'
+        : "Xinjiang Duban Gongshu (Sheng Shicai — Allineato all'URSS)",
+    dynamicNote: (s: number) =>
+      s === 88
+        ? '12 novembre 1933: proclamazione a Kashgar della Prima Repubblica del Turkestan Orientale (Kökbayraq azzurro cielo con mezzaluna e stella bianca). Crollerà nel febbraio 1934 sotto l’offensiva della 36ª Divisione Hui (Ma Zhongying).'
+        : 'Settore sud-occidentale dello Xinjiang (oasi di Kashgar, Artux, Yarkand, Aksu e Hotan) riunificato con la provincia di Dihua/Ürümqi dal febbraio 1934 in poi.',
+  },
+  {
+    id: 'COL_LETICIA',
+    name: 'Trapezio di Leticia (Amazonas)',
+    keys: ['col_leticia', 'leticia', 'tarapaca', 'trapezio_di_leticia'],
+    dynamicName: (s: number) =>
+      s === 88
+        ? 'Trapezio di Leticia (Amministrazione Provvisoria SdN)'
+        : 'Trapezio di Leticia (Repubblica di Colombia — Amazonas)',
+    dynamicAdminTitle: (s: number) =>
+      s === 88
+        ? 'Società delle Nazioni — Commissione Amministrativa di Leticia (23 Giu 1933 – 19 Giu 1934)'
+        : 'República de Colombia — Comisaría del Amazonas (Leticia)',
+    dynamicNote: (s: number) =>
+      s === 88
+        ? 'Dopo la guerra colombiana-peruviana (1932–1933), l’accordo di Ginevra del 25 maggio 1933 pone il Trapezio di Leticia sotto amministrazione provvisoria della Società delle Nazioni dal 23 giugno 1933 fino alla restituzione alla Colombia nel giugno 1934.'
+        : 'Trapezio amazzonico colombiano restituito definitivamente a Bogotà il 19 giugno 1934 in base al Protocollo di Rio de Janeiro.',
+  },
+  {
     id: 'CHN_XINJIANG_ETR',
     name: 'Tre Distretti del Nord-Ovest (Ili, Tarbagatay & Altay — Ghulja)',
     keys: ['chn_xinjiang_etr', 'ili', 'ghulja', 'yining', 'tarbagatay', 'tacheng', 'altay', 'seconda_repubblica_del_turkestan_orientale'],
@@ -11398,7 +11438,7 @@ function resolvePostWarChinaProvince(
   owner: string,
   step: number
 ): { name: string; adminTitle: string; note?: string } | null {
-  if (provId === 'CHN_XINJIANG' || provId === 'CHN_XINJIANG_ETR' || provId === 'CHN_TIBET' || provId === 'CHN_MACAU') {
+  if (provId === 'CHN_XINJIANG' || provId === 'CHN_XINJIANG_ETR' || provId === 'CHN_XINJIANG_KASHGAR' || provId === 'CHN_TIBET' || provId === 'CHN_MACAU') {
     return null;
   }
   const entry = POSTWAR_CHINA_PROVINCE_LABELS[provId];
