@@ -14,6 +14,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1928,
   STEP_DIC_1929,
   STEP_DIC_1930,
   STEP_DIC_1931,
@@ -166,6 +167,24 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   const fid = String(feature?.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
   const meta = SAUDI_PROVINCE_META[fid];
   if (!meta) return base;
+
+  if (step === STEP_DIC_1928) {
+    const isAsir = fid === 'SA09' || fid === 'SA14';
+    const note = isAsir
+      ? "31 Dicembre 1928 (anti-anacronismo): l'Asir resta un PROTETTORATO del Regno del Hejaz e del Nejd (amministrazione diretta saudita solo dal novembre 1930)."
+      : "31 Dicembre 1928: Regno del Hejaz e del Nejd e sue Dipendenze (incursioni tribali Ikhwan ai confini; battaglia di Sabilla nel marzo 1929; «Arabia Saudita» solo dal 23 set 1932).";
+    return {
+      ...base,
+      o: 'SAU',
+      fac: 'Neutrale',
+      name: meta.hist1931Name,
+      adminEntity: isAsir
+        ? "Regno del Hejaz e del Nejd — Protettorato dell'Asir (Pre-Amm. Diretta Nov 1930)"
+        : "Regno del Hejaz e del Nejd e sue Dipendenze (Pre-Sabilla Mar 1929)",
+      note,
+      historicalContext: note,
+    };
+  }
 
   if (step === STEP_DIC_1929) {
     const isAsir = fid === 'SA09' || fid === 'SA14';

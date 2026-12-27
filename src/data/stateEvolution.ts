@@ -14287,7 +14287,64 @@ interface InternalRule extends Omit<GovernanceRule, 'leader'> {
   leader?: DynamicLeader;
 }
 
-// --- GOVERNANCE RULES: SCENARIO INTERCALATO DIC 1929 (Step 92 — nuova prima tappa cronologica assoluta · zero leak 1930+) ---
+// --- GOVERNANCE RULES: SCENARIO INTERCALATO DIC 1928 (Step 93 — nuova prima tappa cronologica assoluta · zero leak 1929+) ---
+const DEC_1928_GOVERNANCE_RULES: readonly GovernanceRule[] = [
+  { ids: ['YUG'], minStep: 93, maxStep: 93, f: 'Neutrale', shortName: 'Regno SCS', l: "Regno dei Serbi, Croati e Sloveni (33 Oblast' · Crisi Skupština — Pre-Dittatura 6 Gen & Pre-Banovine 3 Ott 1929)", leader: 'Re Alessandro I Karađorđević', capital: 'Belgrado' },
+  { ids: ['ALB'], minStep: 93, maxStep: 93, f: 'Neutrale', l: "Regno d'Albania (Re Zog I — Proclamato 1° Set 1928 · Bandiera ALB_1928)", leader: 'Re Zog I degli Albanesi (ex Ahmet Zogu)', capital: 'Tirana' },
+  { ids: ['SAAR'], minStep: 93, maxStep: 93, f: 'Neutrale', shortName: 'Saar (SdN)', l: 'Territorio del Bacino della Saar (Mandato SdN · Tricolore Blu-Bianco-Nero)', leader: 'Sir Ernest Wilton (Presidente Commissione di Governo SdN)', capital: 'Saarbrücken', tier: 'mandate', overlordCode: null, isSubject: false },
+  { ids: ['GER'], minStep: 93, maxStep: 93, f: 'Neutrale', shortName: 'Germania (Weimar)', l: 'Repubblica di Weimar (Canc. Hermann Müller SPD 28 Giu · Stresemann Vivo · NSDAP 12 Seggi · Renania Zone 2+3 Occupate!)', leader: 'Presidente Paul von Hindenburg · Cancelliere Hermann Müller (SPD)', capital: 'Berlino' },
+  { ids: ['SPR'], minStep: 93, maxStep: 93, f: 'Neutrale', shortName: 'Regno di Spagna', l: 'Regno di Spagna (Re Alfonso XIII · Gen. Miguel Primo de Rivera · Rientro Attivo SdN Set 1928 · SPR_1785)', leader: 'Re Alfonso XIII · Capo del Governo Gen. Miguel Primo de Rivera', capital: 'Madrid' },
+  { ids: ['ROM'], minStep: 93, maxStep: 93, f: 'Neutrale', l: 'Regno di Romania (Reggenza per Re Michele I · P.M. Iuliu Maniu Nov 1928 — Pre-Carol II Giu 1930)', leader: 'Re Michele I (Reggenza) · P.M. Iuliu Maniu', capital: 'Bucarest' },
+  { ids: ['ETH'], minStep: 93, maxStep: 93, f: 'Neutrale', l: "Impero d'Etiopia (Imperatrice Zewditu · Ras Tafari Negus Ott 1928 · Trattato Italo-Etiope 2 Ago)", leader: 'Imperatrice Zewditu · Negus Ras Tafari Makonnen', capital: 'Addis Abeba' },
+  { ids: ['TUR'], minStep: 93, maxStep: 93, f: 'Neutrale', l: 'Repubblica di Turchia (Alfabeto Latino 1° Nov · Islam Rimosso 10 Apr · Rep. di Ararat Attiva · Fuori SdN)', leader: 'Presidente Mustafa Kemal · P.M. İsmet İnönü', capital: 'Ankara' },
+  { ids: ['ARARAT'], minStep: 93, maxStep: 93, f: 'Neutrale', shortName: 'Rep. di Ararat', l: 'Repubblica Curda di Ararat (Xoybûn — Monte Ağrı · Attiva fino al Set 1930)', leader: 'Ibrahim Heski · Gen. Ihsan Nuri Pasha (Xoybûn)', capital: 'Kurdava (Monte Ararat)', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['SOV'], minStep: 93, maxStep: 93, f: 'Comintern', l: 'Unione delle Repubbliche Socialiste Sovietiche (6 SSR — RSSA Tagika in RSS Uzbeka! · 1° Piano Quinquennale 1° Ott · Šachty · Trockij ad Alma-Ata · OGPU · Fuori SdN)', leader: 'I.V. Stalin (Segr. Gen.) · A.I. Rykov (Sovnarkom)', capital: 'Mosca' },
+  { ids: ['UK'], minStep: 93, maxStep: 93, f: 'Alleati', l: 'Regno Unito di Gran Bretagna e Irlanda del Nord (P.M. Stanley Baldwin · Suffragio Femminile Paritario Lug 1928 · BAOR Wiesbaden)', leader: 'Re Giorgio V · Primo Ministro Stanley Baldwin', capital: 'Londra' },
+  { ids: ['FRA'], minStep: 93, maxStep: 93, f: 'Alleati', l: 'Terza Repubblica Francese (P.M. Raymond Poincaré · Franc Poincaré · Patto Briand–Kellogg 27 Ago · Renania Zone 2+3)', leader: 'Presidente Gaston Doumergue · P.M. Raymond Poincaré', capital: 'Parigi' },
+  { ids: ['USA'], minStep: 93, maxStep: 93, f: 'Neutrale', l: "Stati Uniti d'America (30° Pres. Calvin Coolidge ANCORA in Carica · Hoover Eletto 6 Nov · NO Wall Street Crash! · Occupazioni NIC & HAI)", leader: 'Presidente Calvin Coolidge (Hoover insediato 4 Mar 1929)', capital: 'Washington D.C.' },
+  { ids: ['JAP'], minStep: 93, maxStep: 93, f: 'Asse', l: 'Impero del Giappone (P.M. Tanaka Giichi · Intronazione Hirohito 10 Nov · Incidente Jinan — Pre-Hamaguchi Lug 1929)', leader: 'Imperatore Hirohito · P.M. Tanaka Giichi', capital: 'Tokyo' },
+  { ids: ['AST'], minStep: 93, maxStep: 93, f: 'Alleati', l: "Commonwealth d'Australia (P.M. Stanley Bruce — Pre-Scullin Ott 1929)", leader: 'Re Giorgio V · P.M. Stanley Bruce', capital: 'Canberra' },
+  { ids: ['CAN'], minStep: 93, maxStep: 93, f: 'Alleati', l: 'Dominion del Canada (P.M. W.L. Mackenzie King — Sverdrup ancora Contese)', leader: 'Re Giorgio V · P.M. W.L. Mackenzie King', capital: 'Ottawa' },
+  { ids: ['NFLD'], minStep: 93, maxStep: 93, f: 'Alleati', shortName: 'Terranova (Dominion)', l: 'Dominion di Terranova (Governo Responsabile)', leader: 'Sir Richard Squires (Primo Ministro · Re Giorgio V)', capital: "St. John's", tier: 'dominion', overlordCode: 'UK', isSubject: true },
+  { ids: ['NZL'], minStep: 93, maxStep: 93, f: 'Alleati', l: 'Dominion della Nuova Zelanda (P.M. Sir Joseph Ward — Dic 1928)', leader: 'Re Giorgio V · P.M. Sir Joseph Ward', capital: 'Wellington' },
+  { ids: ['SAF'], minStep: 93, maxStep: 93, f: 'Alleati', l: 'Unione Sudafricana (Nuova Bandiera Oranje, Blanje, Blou 31 Mag 1928)', leader: 'Re Giorgio V · P.M. Gen. J.B.M. Hertzog', capital: 'Pretoria / Città del Capo' },
+  { ids: ['IRE'], minStep: 93, maxStep: 93, f: 'Alleati', l: "Stato Libero d'Irlanda (W.T. Cosgrave — Pre-Westminster)", leader: 'W.T. Cosgrave (Presidente del Consiglio Esecutivo)', capital: 'Dublino' },
+  { ids: ['GRE'], minStep: 93, maxStep: 93, f: 'Neutrale', l: 'Seconda Repubblica Ellenica (Pres. Pavlos Kountouriotis · P.M. Eleftherios Venizelos 4 Lug 1928)', leader: 'Presidente Pavlos Kountouriotis · P.M. Eleftherios Venizelos', capital: 'Atene' },
+  { ids: ['ITA'], minStep: 93, maxStep: 93, f: 'Asse', l: "Regno d'Italia (Gran Consiglio 9 Dic · Tangeri 25 Lug · Libia 29° Parallelo · NO Patti Lateranensi / NO Vaticano!)", leader: 'Re Vittorio Emanuele III · Capo del Governo Benito Mussolini', capital: 'Roma' },
+  { ids: ['AUS'], minStep: 93, maxStep: 93, f: 'Neutrale', l: "Prima Repubblica d'Austria (Pres. Wilhelm Miklas Dic 1928 · Canc. Ignaz Seipel)", leader: 'Presidente Wilhelm Miklas · Cancelliere Ignaz Seipel', capital: 'Vienna' },
+  { ids: ['AFG'], minStep: 93, maxStep: 93, f: 'Neutrale', l: "Regno dell'Afghanistan (Re Amanullah Khan ANCORA sul Trono · Rivolta Shinwari/Kalakani · Bandiera AFG_1928)", leader: 'Re Amanullah Khan (abdicherà il 14 Gen 1929)', capital: 'Kabul' },
+  { ids: ['SAU'], minStep: 93, maxStep: 93, f: 'Neutrale', shortName: 'Hejaz e Nejd', l: 'Regno del Hejaz e del Nejd (Asir Protettorato · Incursioni Ikhwan — Pre-Sabilla Mar 1929)', leader: "Re Abd al-Aziz Al Sa'ud (Ibn Saud)", capital: 'Riad / La Mecca' },
+  { ids: ['IRQ'], minStep: 93, maxStep: 93, f: 'Alleati', shortName: 'Iraq (Mandato UK)', l: "Regno d'Iraq — Mandato Britannico SdN (Red Line Agreement 31 Lug 1928)", leader: 'Re Faysal I · Alto Commissario Sir Henry Dobbs', capital: 'Baghdad', tier: 'mandate', overlordCode: 'UK', isSubject: true },
+  { ids: ['RAJ'], minStep: 93, maxStep: 93, f: 'Alleati', l: 'Impero Anglo-Indiano (Commissione Simon & Rapporto Nehru 1928 — Pre-Purna Swaraj Lahore 1929)', leader: "Lord Irwin (Viceré dell'India)", capital: 'Nuova Delhi' },
+  { ids: ['CHI'], minStep: 93, maxStep: 93, f: 'Neutrale', l: 'Repubblica di Cina (Riunificazione Nominale KMT · Beiping 28 Giu · Nanchino 10 Ott · Manciuria 29 Dic · Jinan JAP Temp.)', leader: 'Chiang Kai-shek (Presidente Governo Nazionale)', capital: 'Nanchino' },
+  { ids: ['CCP_CHI'], minStep: 93, maxStep: 93, f: 'Comintern', l: 'Partito Comunista Cinese / Armata Rossa — Base Montana di Jinggangshan (Confine Hunan–Jiangxi)', leader: 'Mao Zedong · Zhu De (Jinggangshan — Pre-Ruijin 1931)', capital: 'Jinggangshan (Jiangxi)' },
+  { ids: ['XIN'], minStep: 93, maxStep: 93, f: 'Neutrale', l: 'Xinjiang / Turkestan Cinese (Jin Shuren dopo Assassinio Yang Zengxin 7 Lug 1928)', leader: 'Governatore Jin Shuren (dal 7 Lug 1928)', capital: 'Ürümqi' },
+  { ids: ['SENUSSI'], minStep: 93, maxStep: 93, f: 'Neutrale', shortName: 'Senussia (Fezzan/Kufra)', l: 'Resistenza Senussita & Fezzan Libero (6 Province · Fezzan fino Gen–Feb 1930 · Kufra fino Gen 1931)', leader: 'Omar al-Mukhtar · Ordine Senussita', capital: 'Kufra / Murzuq' },
+  { ids: ['MEX'], minStep: 93, maxStep: 93, f: 'Neutrale', l: 'Stati Uniti Messicani (Pres. ad interim Portes Gil 1° Dic · Obregón Assassinato 17 Lug · Guerra Cristera ATTIVA! · Fuori SdN)', leader: 'Presidente ad interim Emilio Portes Gil (Maximato)', capital: 'Città del Messico' },
+  { ids: ['ARG'], minStep: 93, maxStep: 93, f: 'Neutrale', l: 'Repubblica Argentina (Pres. Hipólito Yrigoyen dal 12 Ott 1928)', leader: 'Presidente Hipólito Yrigoyen', capital: 'Buenos Aires' },
+  { ids: ['BRA'], minStep: 93, maxStep: 93, f: 'Neutrale', l: 'Repubblica degli Stati Uniti del Brasile (República Velha · Ritiro Effettivo SdN Giu 1928)', leader: 'Presidente Washington Luís', capital: 'Rio de Janeiro' },
+  { ids: ['PRU'], minStep: 93, maxStep: 93, f: 'Neutrale', l: 'Repubblica del Perù (Pres. Augusto B. Leguía · Leticia ancora PRU · Pre-Trattato di Lima 1929)', leader: 'Presidente Augusto B. Leguía', capital: 'Lima' },
+  { ids: ['CHL'], minStep: 93, maxStep: 93, f: 'Neutrale', l: 'Repubblica del Cile (Tacna & Arica ENTRAMBE ancora Cilene — Pre-Trattato di Lima 1929)', leader: 'Presidente Carlos Ibáñez del Campo', capital: 'Santiago' },
+  { ids: ['BOL'], minStep: 93, maxStep: 93, f: 'Neutrale', l: 'Repubblica di Bolivia (Crisi Chaco: Fortín Vanguardia 5 Dic & Boquerón ~14 Dic 1928)', leader: 'Presidente Hernando Siles Reyes', capital: 'La Paz' },
+  { ids: ['PAR'], minStep: 93, maxStep: 93, f: 'Neutrale', l: 'Repubblica del Paraguay (Crisi Chaco: Fortín Vanguardia 5 Dic 1928 · Rottura Diplomatica)', leader: 'Presidente José Patricio Guggiari', capital: 'Asunción' },
+  { ids: ['COL'], minStep: 93, maxStep: 93, f: 'Neutrale', l: 'Repubblica di Colombia (Ratifica Salomón–Lozano 19 Mar · Leticia Consegna Ago 1930)', leader: 'Presidente Miguel Abadía Méndez', capital: 'Bogotà' },
+  { ids: ['HAI'], minStep: 93, maxStep: 93, f: 'Neutrale', l: 'Repubblica di Haiti (Occupazione Militare USA Attiva)', leader: 'Presidente Louis Borno (sotto occupazione USA)', capital: 'Port-au-Prince' },
+  { ids: ['NIC'], minStep: 93, maxStep: 93, f: 'Neutrale', l: 'Repubblica del Nicaragua (Elez. Moncada 4 Nov · Occupazione Marines USA & Guerriglia Sandino)', leader: 'Adolfo Díaz (Moncada eletto 4 Nov, insediato 1° Gen 1929)', capital: 'Managua' },
+  { ids: ['NOR'], minStep: 93, maxStep: 93, f: 'Neutrale', l: 'Regno di Norvegia (Isola Bouvet Gen/Nov · NO Jan Mayen Mag 1929 · NO Pietro I Feb 1929)', leader: 'Re Haakon VII · P.M. Johan Ludwig Mowinckel', capital: 'Oslo' },
+  { ids: ['DEN'], minStep: 93, maxStep: 93, f: 'Neutrale', l: 'Regno di Danimarca (Groenlandia al 100% Danese)', leader: 'Re Cristiano X · P.M. Thomas Madsen-Mygdal', capital: 'Copenaghen' },
+  { ids: ['VEN'], minStep: 93, maxStep: 93, f: 'Neutrale', l: 'Stati Uniti del Venezuela (Bandiera a 7 Stelle in Cerchio VEN_1905)', leader: 'Juan Vicente Gómez', capital: 'Caracas' },
+  { ids: ['MON'], minStep: 93, maxStep: 93, f: 'Comintern', l: 'Repubblica Popolare Mongola (Bandiera MON_1924)', leader: 'Anandyn Amar / Jamtsangiin Damdinsüren', capital: 'Ulaanbaatar' },
+  { ids: ['TUV'], minStep: 93, maxStep: 93, f: 'Comintern', l: 'Repubblica Popolare di Tannu Tuva (Bandiera TUV_1926)', leader: 'Donduk Kuular', capital: 'Kyzyl' },
+  { ids: ['IRN'], minStep: 93, maxStep: 93, f: 'Neutrale', shortName: 'Persia', l: 'Stato Imperiale di Persia (Nome «Persia» · Bandiera Leone e Sole)', leader: 'Scià Reza Pahlavi', capital: 'Teheran' },
+  { ids: ['SIA'], minStep: 93, maxStep: 93, f: 'Neutrale', shortName: 'Siam', l: 'Regno del Siam (Monarchia Assoluta)', leader: 'Re Prajadhipok (Rama VII)', capital: 'Bangkok' },
+  { ids: ['POR'], minStep: 93, maxStep: 93, f: 'Neutrale', l: 'Repubblica Portoghese — Ditadura Nacional (Salazar Ministro delle Finanze 27 Apr 1928 — Pre-P.M. Lug 1932)', leader: 'Presidente Óscar Carmona · Min. Finanze António de Oliveira Salazar', capital: 'Lisbona' },
+  { ids: ['POL'], minStep: 93, maxStep: 93, f: 'Neutrale', l: 'Seconda Repubblica di Polonia (Regime Sanacja — Pre-Protocollo Litvinov Feb 1929)', leader: 'Maresciallo Józef Piłsudski · Presidente Ignacy Mościcki', capital: 'Varsavia' },
+  { ids: ['CZE'], minStep: 93, maxStep: 93, f: 'Neutrale', l: 'Prima Repubblica Cecoslovacca', leader: 'Presidente Tomáš Garrigue Masaryk', capital: 'Praga' },
+  { ids: ['CUB'], minStep: 93, maxStep: 93, f: 'Neutrale', l: 'Repubblica di Cuba (Regime di Gerardo Machado)', leader: 'Presidente Gerardo Machado', capital: "L'Avana" },
+  { ids: ['HOL'], minStep: 93, maxStep: 93, f: 'Alleati', l: 'Regno dei Paesi Bassi (Indie Orientali: Sumpah Pemuda 28 Ott 1928)', leader: 'Regina Guglielmina · P.M. Dirk Jan de Geer', capital: "L'Aia / Amsterdam" },
+];
+
+// --- GOVERNANCE RULES: SCENARIO INTERCALATO DIC 1929 (Step 92 · zero leak 1930+) ---
 const DEC_1929_GOVERNANCE_RULES: readonly GovernanceRule[] = [
   { ids: ['VAT'], minStep: 92, maxStep: 92, f: 'Neutrale', shortName: 'Vaticano', l: 'Stato della Città del Vaticano (Patti Lateranensi 11 Feb / 7 Giu 1929 · Papa Pio XI)', leader: 'Papa Pio XI (Sovrano dello Stato della Città del Vaticano)', capital: 'Città del Vaticano', tier: 'sovereign', overlordCode: null, isSubject: false },
   { ids: ['YUG'], minStep: 92, maxStep: 92, f: 'Neutrale', l: 'Regno di Jugoslavia (Dittatura del 6 Gennaio · Ridenominazione & 9 Banovine 3 Ott 1929)', leader: 'Re Alessandro I Karađorđević', capital: 'Belgrado' },
@@ -14606,7 +14663,35 @@ export function applyChronologicalStateOverrides(meta: OwnerConfig, step: number
   const id = (meta.id || '').toUpperCase();
   if (!id) return meta;
 
-  // Scenario intercalato DIC 1929 (Step 92 — nuova prima tappa cronologica assoluta): parte da base 0 + override 1929 anti-1930
+  // Scenario intercalato DIC 1928 (Step 93 — nuova prima tappa cronologica assoluta): parte da base 0 + override 1928 anti-1929
+  if (step === 93) {
+    let next = applyChronologicalStateOverrides(meta, 0);
+    for (const rule of DEC_1928_GOVERNANCE_RULES as readonly InternalRule[]) {
+      if (!rule.ids.includes(id)) continue;
+      const resolvedLeader = typeof rule.leader === 'function' ? rule.leader(93) : rule.leader;
+      const resolvedLabel =
+        rule.l !== undefined
+          ? typeof rule.l === 'function'
+            ? () => (rule.l as (s: number, prev: OwnerConfig) => string)(93, next)
+            : () => rule.l as string
+          : next.l;
+      next = {
+        ...next,
+        ...(rule.c !== undefined ? { c: rule.c } : {}),
+        ...(rule.f !== undefined ? { f: rule.f } : {}),
+        ...(rule.shortName !== undefined ? { shortName: rule.shortName } : {}),
+        ...(resolvedLeader !== undefined ? { leader: resolvedLeader } : {}),
+        ...(rule.capital !== undefined ? { capital: rule.capital } : {}),
+        ...(rule.tier !== undefined ? { tier: rule.tier } : {}),
+        ...(rule.overlordCode !== undefined ? { overlordCode: rule.overlordCode } : {}),
+        ...(rule.isSubject !== undefined ? { isSubject: rule.isSubject } : {}),
+        l: resolvedLabel,
+      };
+    }
+    return next;
+  }
+
+  // Scenario intercalato DIC 1929 (Step 92): parte da base 0 + override 1929 anti-1930
   if (step === 92) {
     let next = applyChronologicalStateOverrides(meta, 0);
     for (const rule of DEC_1929_GOVERNANCE_RULES as readonly InternalRule[]) {

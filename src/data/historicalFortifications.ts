@@ -7386,7 +7386,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Monte Ararat / Kurdava", coords: [44.30, 39.70], desc: "Roccaforte curda attiva fino al settembre 1930." },
     ],
-    activeSteps: [92],
+    activeSteps: [93, 92],
   },
   {
     id: "libya_fezzan_kufra_senussi_front_1929",
@@ -7422,6 +7422,96 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: "Gutian (Fujian Occ.)", coords: [116.82, 25.23], desc: "Sede della storica Conferenza di fine dicembre 1929." },
     ],
     activeSteps: [92],
+  },
+  // --- LINEE STORICHE 31 DICEMBRE 1928 (STEP_DIC_1928 = 93) ---
+  {
+    id: "rhineland_zones2_3_allied_occupation_1928",
+    name: "2ª & 3ª Zona d'Occupazione Alleata della Renania (Coblenza, Wiesbaden, Magonza · Dic 1928)",
+    nation: "FRA / UK / GER",
+    builder: "Armée du Rhin (FRA) & BAOR (UK)",
+    description:
+      "Al 31 dicembre 1928 sono ENTRAMBE ancora attive sia la 2ª Zona renana (Coblenza/Treviri FRA, Wiesbaden UK — evacuate nov–dic 1929) sia la 3ª Zona francese (Magonza e Palatinato — evacuata il 30 giu 1930).",
+    type: "medium",
+    color: "#3b82f6",
+    coordinates: [
+      [6.45, 50.65], [7.60, 50.36], [8.24, 50.08], [8.48, 49.48], [8.22, 49.02], [7.15, 49.25], [6.45, 50.65],
+    ],
+    keyForts: [
+      { name: "Koblenz (2ª Zona FRA)", coords: [7.60, 50.36], desc: "Sgomberata solo il 30 nov 1929." },
+      { name: "Wiesbaden (2ª Zona UK / BAOR)", coords: [8.24, 50.08], desc: "Sgomberata solo a metà dic 1929." },
+      { name: "Mainz (3ª Zona FRA)", coords: [8.27, 50.00], desc: "Ultimo presidio in Renania fino al 30 giu 1930." },
+    ],
+    activeSteps: [93],
+  },
+  {
+    id: "shandong_jinan_incident_jap_1928",
+    name: "Corridoio Occupato dal Giappone nello Shandong (Incidente di Jinan · 1928–1929)",
+    nation: "JAP vs CHI",
+    builder: "Esercito Imperiale Giapponese (6ª Divisione)",
+    description:
+      "Dopo gli scontri del maggio 1928, il Giappone occupa temporaneamente Jinan e il corridoio ferroviario Jiaoji fino a Qingdao (evacuazione nel maggio 1929).",
+    type: "field",
+    color: "#dc2626",
+    coordinates: [
+      [116.85, 36.70], [117.00, 36.65], [118.10, 36.82], [119.15, 36.71], [120.38, 36.07],
+    ],
+    keyForts: [
+      { name: "Jinan (Occupata JAP)", coords: [117.00, 36.65], desc: "Presidio temporaneo fino al maggio 1929." },
+    ],
+    activeSteps: [93],
+  },
+  {
+    id: "jinggangshan_ccp_mountain_base_1928",
+    name: "Rocca Montana PCC di Jinggangshan (Confine Hunan–Jiangxi · Dic 1928)",
+    nation: "CCP_CHI vs CHI",
+    builder: "IV Armata Rossa Cinese (Mao Zedong / Zhu De)",
+    description:
+      "Base rivoluzionaria del PCC stabilita da Mao Zedong e Zhu De sul confine Hunan–Jiangxi nell'aprile 1928 (evacuazione verso lo Jiangxi meridionale/Ruijin a inizio 1929).",
+    type: "field",
+    color: "#b91c1c",
+    coordinates: [
+      [113.85, 26.85], [114.45, 26.90], [114.55, 26.30], [113.90, 26.25], [113.85, 26.85],
+    ],
+    keyForts: [
+      { name: "Ciping / Jinggangshan", coords: [114.17, 26.57], desc: "Quartier generale della IV Armata Rossa nel 1928." },
+    ],
+    activeSteps: [93],
+  },
+  {
+    id: "chaco_fortin_vanguardia_crisis_1928",
+    name: "Frontiera del Chaco Boreal — Crisi Fortín Vanguardia / Boquerón (Dic 1928)",
+    nation: "PAR vs BOL",
+    builder: "Posti Avanzati Boliviani e Paraguayani",
+    description:
+      "Dopo l'attacco paraguayano a Fortín Vanguardia (5 dic) e la rappresaglia boliviana a Fortín Boquerón (~14 dic), la frontiera del Chaco Boreal entra in crisi diplomatica aperta (nessuna guerra dichiarata fino al 1932).",
+    type: "field",
+    color: "#ea580c",
+    coordinates: [
+      [-58.15, -19.20], [-58.85, -19.65], [-59.45, -20.50], [-59.84, -21.94],
+    ],
+    keyForts: [
+      { name: "Fortín Vanguardia (5 Dic)", coords: [-58.85, -19.65], desc: "Distrutto da reparto paraguayano il 5 dicembre 1928." },
+      { name: "Fortín Boquerón (~14 Dic)", coords: [-59.84, -21.94], desc: "Rappresaglia militare boliviana." },
+    ],
+    activeSteps: [93],
+  },
+  {
+    id: "libya_29th_parallel_fezzan_1928",
+    name: "Linea Italiana del 29° Parallelo in Libia (Fezzan & Kufra Liberi · Dic 1928)",
+    nation: "ITA vs SENUSSI",
+    builder: "Truppe Coloniali Italiane vs Resistenza Senussita",
+    description:
+      "Con le operazioni del 1928 l'Italia raggiunge il 29° parallelo (Sirtica, Giofra, Zella), saldando Tripolitania e Cirenaica. L'intero Fezzan (5 province) e Kufra restano liberi.",
+    type: "field",
+    color: "#1f2937",
+    coordinates: [
+      [9.50, 29.00], [15.95, 29.12], [17.55, 28.55], [21.50, 28.00], [25.00, 27.50],
+    ],
+    keyForts: [
+      { name: "Giofra / Hon (Occupata 1928)", coords: [15.95, 29.12], desc: "Caposaldo dell'avanzata al 29° parallelo." },
+      { name: "Murzuq & Kufra (Liberi)", coords: [23.30, 24.20], desc: "Riconquistati solo nel 1930/1931." },
+    ],
+    activeSteps: [93],
   },
 ];
 

@@ -175,6 +175,20 @@ export interface HistoricalCity {
 }
 
 export function getCityIsCapital(city: HistoricalCity, step: number): boolean {
+  if (step === 93) {
+    const nm = String(city.name || '').toLowerCase();
+    if (
+      nm.includes("yan'an") || nm.includes('yanan') || nm.includes("bao'an") || nm.includes('baoan') || nm.includes('ruijin') ||
+      nm.includes('kiev') || nm.includes('kyiv') || nm.includes('fuzhou') || nm.includes('kashgar') || nm.includes('leticia') ||
+      nm.includes('vatican') || nm.includes('dushanbe') || nm.includes('stalinabad') ||
+      nm.includes('beijing') || nm.includes('beiping') || nm.includes('pechino')
+    ) return false;
+    if (
+      nm.includes('kharkov') || nm.includes('kharkiv') || nm.includes('charkov') ||
+      nm.includes('saar') || nm.includes("st. john") || nm.includes('madrid') || nm.includes('kufra')
+    ) return true;
+    return getCityIsCapital(city, 0);
+  }
   if (step === 92) {
     const nm = String(city.name || '').toLowerCase();
     if (nm.includes("yan'an") || nm.includes('yanan') || nm.includes("bao'an") || nm.includes('baoan') || nm.includes('ruijin')) return false;
@@ -304,6 +318,28 @@ export function getCityIsCapital(city: HistoricalCity, step: number): boolean {
 }
 
 export function getCityOwner(city: HistoricalCity, step: number): string {
+  if (step === 93) {
+    const nm = String(city.name || '').toLowerCase();
+    if (nm.includes('vatican')) return 'ITA';
+    if (nm.includes('saar')) return 'SAAR';
+    if (
+      nm.includes('mukden') || nm.includes('shenyang') || nm.includes('changchun') ||
+      nm.includes('hsinking') || nm.includes('xinjing') || nm.includes('jilin') ||
+      nm.includes('kirin') || nm.includes('qiqihar') || nm.includes('tsitsihar') ||
+      nm.includes('harbin') || nm.includes('jinzhou') || nm.includes('chinchow') ||
+      nm.includes('fuzhou') || nm.includes('chengde') || nm.includes('jehol') || nm.includes('rehe')
+    ) return 'CHI';
+    if (nm.includes('kashgar')) return 'XIN';
+    if (nm.includes('kufra') || nm.includes('murzuq') || nm.includes('sabha') || nm.includes('sebha')) return 'SENUSSI';
+    if (nm.includes('ruijin')) return 'CCP_CHI';
+    if (nm.includes('leticia')) return 'PRU';
+    if (nm.includes("st. john")) return 'NFLD';
+    if (nm.includes('baghdad')) return 'UK';
+    if (nm.includes('addis') || nm.includes('gondar') || nm.includes('harar') || nm.includes('adwa') || nm.includes('makall')) return 'ETH';
+    if (nm.includes('manila')) return 'USA';
+    if (nm.includes('rangoon') || nm.includes('yangon') || nm.includes('aden')) return 'RAJ';
+    return getCityOwner(city, 0);
+  }
   if (step === 92) {
     const nm = String(city.name || '').toLowerCase();
     if (nm.includes('vatican')) return 'VAT';

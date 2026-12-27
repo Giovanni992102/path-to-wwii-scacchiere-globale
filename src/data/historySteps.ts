@@ -1444,9 +1444,27 @@ export const STEPS: StepInfo[] = [
         "Crollo di Wall Street (Giovedì Nero 24 ott & Martedì Nero 29 ott) e avvio della Grande Depressione (NO Smoot–Hawley fino al 17 giu 1930). USA: 31° Pres. Herbert Hoover (4 mar). Messico: accordi los Arreglos (21 giu) chiudono la Guerra Cristera (ancora FUORI SdN fino al 12 set 1931). Trattato di Lima (3 giu / 28 ago): Tacna restituita al Perù, Arica al Cile. Leticia (COL_LETICIA): ancora amministrata dal Perù (consegna fisica alla Colombia nell'ago 1930, co-flag COL). Chaco Boreal: conciliazione panamericana set 1929 (nessuna guerra aperta). Haiti: massacro di Les Cayes (6 dic) & occupazione USA attiva (come Nicaragua). Canada: P.M. Mackenzie King (Isole Sverdrup ancora rivendicate dalla Norvegia fino nov 1930). Australia: P.M. James Scullin (22 ott). Venezuela: bandiera a 7 stelle in cerchio VEN_1905. Zero colpi di Stato del 1930: in carica Yrigoyen (ARG), Washington Luís (BRA), Leguía (PRU), Siles Reyes (BOL), Vásquez (DOM), Abadía Méndez (COL).",
     },
   },
+  {
+    d: 'DIC 1928',
+    t: 'Riunificazione Cinese (Manciuria 29 Dic), Regno d’Albania (Zog I), Patto Briand–Kellogg & URSS 6 SSR (≤ 31 Dic 1928)',
+    headline: 'Bandiera KMT in Manciuria, Regno SCS (33 Oblast’), NO Vaticano, Renania Zone 2+3 Occupate & Crisi Fortín Vanguardia',
+    desc: "Al 31 dicembre 1928 (nuova prima tappa cronologica assoluta) nessun nuovo Stato sovrano consegue l'ammissione alla SdN. La Cina raggiunge la riunificazione nominale sotto il KMT (Spedizione del Nord, Pechino rinominata Beiping 28 giu, Legge Organica Nanchino 10 ott e adesione della Manciuria di Zhang Xueliang il 29 dic dopo l'assassinio di Zhang Zuolin). Ahmet Zogu è proclamato Re Zog I d'Albania (1° set, ALB_1928). I Patti Lateranensi NON sono ancora firmati (nessuna Città del Vaticano: VAT_HIST = ITA!). Il Regno dei Serbi, Croati e Sloveni conserva ancora le 33 oblast' (pre-dittatura 6 gen / 9 Banovine ott 1929). Il Patto Briand–Kellogg è firmato (27 ago) ma non ancora in vigore (24 lug 1929). L'URSS conta ancora 6 SSR (RSSA Tagika dentro RSS Uzbeka fino al 5 dic 1929), lancia il 1° Piano Quinquennale (1° ott) e tiene Trockij ad Alma-Ata. La 2ª e la 3ª Zona della Renania sono entrambe ancora occupate; in Afghanistan Re Amanullah Khan siede ancora sul trono tra la rivolta Shinwari/Kalakani; negli USA governa ancora Calvin Coolidge e in America Latina esplode la crisi di Fortín Vanguardia nel Chaco Boreal (5 dic).",
+    theaterEvents: {
+      europe:
+        "NO Città del Vaticano (Questione Romana aperta fino al 7 giu 1929 — VAT_HIST è ITA!). Regno d'Albania: Re Zog I (1° set, bandiera verbatim ALB_1928). Regno SCS (YUG): ancora 33 oblast' storiche e crisi post-attentato alla Skupština (20 giu, morte Radić 8 ago; pre-dittatura 6 gen e pre-Jugoslavia/Banovine 3 ott 1929!). Renania: sia la 2ª Zona (Coblenza FRA / Wiesbaden UK) sia la 3ª Zona (Magonza & Palatinato FRA) ancora occupate; Saar Mandato SdN. Weimar: Canc. Hermann Müller (SPD, 28 giu), Stresemann vivo, NSDAP 12 seggi (elez. 20 mag), solo tricolore nero–rosso–oro. Italia: Gran Consiglio costituzionalizzato (9 dic). Francia: Poincaré (franc Poincaré giu) e firma Patto Briand–Kellogg (27 ago, non ancora in vigore). UK: Stanley Baldwin (suffragio femminile paritario lug). Portogallo: Salazar Min. Finanze (27 apr). Grecia: Venizelos (4 lug) & Kountouriotis. Romania: Maniu (nov) & reggenza Michele I. Spagna: Alfonso XIII & Primo de Rivera (rientra attiva SdN set). Turchia: alfabeto latino (1° nov), Islam rimosso (10 apr), Repubblica curda di Ararat attiva su Ağrı. Norvegia: Isola Bouvet (gen/nov), NO Jan Mayen (mag 1929) e NO Pietro I (feb 1929); Groenlandia 100% DEN. URSS: ancora 6 SSR (RSSA Tagika nella RSS Uzbeka), Charkov cap. RSSU (UKR_SSR_1919), 1° Piano Quinquennale (1° ott), Processo Šachty, Trockij ad Alma-Ata.",
+      asia:
+        "Cina (riunificazione nominale KMT): Spedizione del Nord a Beiping (giu), Legge Organica Nanchino (10 ott), adesione della Manciuria di Zhang Xueliang (29 dic, Fengtian pre-Liaoning — 100% CHI, zero MAN e zero JAP mainland eccetto Kwantung!). Occupazione temporanea giapponese di Jinan/Shandong (mag 1928 – mag 1929, co-flag JAP). Nuove province di frontiera (Qinghai, Ningxia, Chahar, Suiyuan, Rehe). PCC arroccato a Jinggangshan (Jiangxi, pre-Ruijin 1931). Concessioni UK ancora a Weihaiwei, Zhenjiang e Amoy. Xinjiang: Jin Shuren (7 lug). Giappone: P.M. Tanaka Giichi, intronazione Hirohito (10 nov). Afghanistan: Re Amanullah Khan ancora sul trono a Kabul (AFG_1928) durante la rivolta Shinwari/Kalakani. India Britannica unita (Commissione Simon & Rapporto Nehru). Iraq: Red Line Agreement (31 lug). Transgiordania: Accordo Anglo-Transgiordano (20 feb). Palestina: incidente Muro Occidentale (24 set). Hejaz e Nejd: Asir protettorato, incursioni Ikhwan (pre-Sabilla mar 1929). Mongolia (MON_1924) e Tannu Tuva (TUV_1926).",
+      africa:
+        "Libia Italiana: avanzata al 29° parallelo (Giofra/Zella/Sirtica = ITA), mentre l'intero Fezzan (5 province) e l'oasi di Kufra (LYKF) restano ancora liberi sotto l'Ordine Senussita (6 province SENUSSI). Tangeri: Italia ammessa alla Zona Internazionale (25 lug). Unione Sudafricana: nuova bandiera Oranje, Blanje, Blou (31 mag). Etiopia: Imperatrice Zewditu & Ras Tafari (Negus ott, trattato italo-etiope 2 ago). Colonie spagnole con bandiera reale SPR_1785.",
+      americas:
+        "USA: Calvin Coolidge ancora Presidente al 31 dic 1928 (Herbert Hoover eletto 6 nov, insediato 4 mar 1929; NO crollo di Wall Street!). Brasile: ritiro effettivo dalla SdN (giu 1928). Messico: assassinio pres.-eletto Obregón (17 lug), Emilio Portes Gil ad interim (1° dic, Maximato) e Guerra Cristera ancora pienamente attiva! Colombia/Perù: ratifica Trattato Salomón–Lozano (19 mar), ma Leticia (COL_LETICIA) resta ancora PRU (consegna ago 1930). Cile/Perù: sia Tacna sia Arica ancora cilene (CHL — Trattato di Lima giu–ago 1929!). Chaco Boreal: incidenti Fortín Vanguardia (5 dic) e Fortín Boquerón (~14 dic), rottura diplomatica pre-guerra aperta. Nicaragua (elez. Moncada 4 nov, Marines USA & Sandino) e Haiti (Marines USA attivi). Canada (Mackenzie King, Sverdrup contese), Australia (Stanley Bruce), Venezuela (VEN_1905).",
+    },
+  },
 ];
 
-/** Indice stabile dello scenario intercalato 31 Dicembre 1929 (nuova prima tappa cronologica assoluta, prima di DIC 1930). */
+/** Indice stabile dello scenario intercalato 31 Dicembre 1928 (nuova prima tappa cronologica assoluta, prima di DIC 1929). */
+export const STEP_DIC_1928 = 93;
+/** Indice stabile dello scenario intercalato 31 Dicembre 1929 (posizionato cronologicamente tra 93 e 91). */
 export const STEP_DIC_1929 = 92;
 /** Indice stabile dello scenario intercalato 31 Dicembre 1930 (posizionato cronologicamente tra 92 e 90). */
 export const STEP_DIC_1930 = 91;
@@ -1479,8 +1497,9 @@ export const STEP_DIC_1945 = 84;
 /** Indice stabile dello scenario intercalato 31 Dicembre 1946 (posizionato cronologicamente tra 84 e 19). */
 export const STEP_DIC_1946 = 85;
 
-/** Sequenza cronologica canonica dell'intera timeline: DIC 1929 (92) -> ... -> DIC 1999 (76). */
+/** Sequenza cronologica canonica dell'intera timeline: DIC 1928 (93) -> ... -> DIC 1999 (76). */
 export const TIMELINE_ORDER: readonly number[] = [
+  STEP_DIC_1928,
   STEP_DIC_1929,
   STEP_DIC_1930,
   STEP_DIC_1931,

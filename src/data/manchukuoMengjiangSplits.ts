@@ -10,6 +10,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1928,
   STEP_DIC_1929,
   STEP_DIC_1930,
   STEP_DIC_1931,
@@ -149,7 +150,21 @@ export function refineManMejSplitTimeline(
   step: number,
   parentRes: ResolvedTerritory
 ): ResolvedTerritory {
-  // 0. Scenario DIC 1929 (Step 92) & DIC 1930 (Step 91): TUTTA la Manciuria, l'Hebei Orientale e il Mengjiang sono 100% Repubblica di Cina!
+  // 0. Scenario DIC 1928 (Step 93), DIC 1929 (Step 92) & DIC 1930 (Step 91): TUTTA la Manciuria, l'Hebei Orientale e il Mengjiang sono 100% Repubblica di Cina!
+  if (step === STEP_DIC_1928) {
+    if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
+      const note =
+        '29 Dicembre 1928 (Sostituzione della Bandiera nel Nord-Est): Zhang Xueliang allinea la Manciuria al Governo Nazionale di Nanchino (KMT). Territorio al 100% sotto sovranità della Repubblica di Cina (ZERO Manciukuò, ZERO occupazione JAP sulla terraferma eccetto Kwantung!).';
+      return {
+        ...parentRes,
+        o: 'CHI',
+        fac: 'Neutrale',
+        adminEntity: 'Repubblica di Cina — Adesione del Nord-Est (Zhang Xueliang · 29 Dic 1928)',
+        note,
+        historicalContext: note,
+      };
+    }
+  }
   if (step === STEP_DIC_1929) {
     if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
       const note =

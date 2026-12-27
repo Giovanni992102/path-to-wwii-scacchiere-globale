@@ -129,7 +129,8 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   89: '1932-12-31', // DIC 1932: Intercalato tra DIC 1931 e DIC 1933 · Regno dell'Iraq indipendente & SdN (3 ott, Re Faysal I); Regno dell'Arabia Saudita unificato (23 set, SAU_1932 con banda bianca); Stato del Manciukuò (1° mar, Puyi Capo Esecutivo, Harbin 5 feb, Rapporto Lytton 2 ott — Rehe/Jehol ANCORA cinese!); Siam monarchia costituzionale (24 giu / 10 dic); Turchia nella SdN (18 lug); Repubblica di Weimar (GER_WEIMAR nero-rosso-oro, Hindenburg rieletto 10 apr, Preußenschlag 20 lug, Kurt von Schleicher 3 dic, NO Hitler/svastica, ancora nella SdN); USA Hoover presidente in carica (FDR eletto 8 nov -> 4 mar 1933); Portogallo PM Salazar (5 lug, pre-Estado Novo); Irlanda de Valera (9 mar); Spagna Catalogna autonoma (9 set); URSS 7 SSR fuori SdN (OGPU, Charkov cap. RSSU, Holodomor, passaporti interni 27 dic, patti non aggressione FIN/LAT/EST/POL/FRA); Groenlandia E/SE occupata NOR (contesa CPGI); Leticia occupata de facto PRU (1° set); Marines USA ancora in Nicaragua & Haiti; Guerra del Chaco non dichiarata (Pitiantuta/Boquerón/Saavedra); Brasile São Paulo repressa (2 ott); Shanghai DMZ (5 mag) & Kham/Jinsha tregua; Cirenaica pacificata (gen, separata Tripolitania) & Tafilalt occupato (gen).
   90: '1931-12-31', // DIC 1931: Nuova prima tappa cronologica assoluta (prima di DIC 1932) · Statuto di Westminster (11 dic: CAN/IRE/SAF); Seconda Repubblica Spagnola (14 apr / 9 dic, Alcalá-Zamora/Azaña, tricolore rosso-giallo-viola); Incidente di Mukden (18 set, JAP occupa Mukden/Changchun/Jilin/Qiqihar · NO Manciukuò · Jinzhou/Harbin/Rehe ANCORA CHI); Repubblica Sovietica Cinese a Ruijin (7 nov, CCP_CHI_1931); Xinjiang Kumul/Hami; Regno del Hejaz e del Nejd (SAU_HEJAZ_NEJD, 13 province ADM1 SA01..SA14, pre-Arabia Saudita 23 set 1932); Iraq ancora Mandato britannico (co-flag IRQ 1924); Siria 1925–1931 (SYR_MANDATE_1925) & Bahrein pre-1932 (BHR_1820); Groenlandia solo Eirik Raudes Land NOR (SE ancora DEN); Leticia COL; Messico nella SdN (12 set · TUR & IRQ fuori); Clipperton->FRA (28 gen); Libia Kufra (gen) & Omar al-Mukhtar (set); Cipro Rivolta d'Ottobre; Germania Weimar (Brüning, Fronte Harzburg, Prussia Braun, GER_WEIMAR); Austria Creditanstalt & stop Unione Doganale; UK fine Gold Standard; USA Hoover (Moratoria), NIC/HAI occupati USA; AST Scullin, IRE Cosgrave, POR pre-Salazar, SIA monarchia assoluta.
   91: '1930-12-31', // DIC 1930: Nuova prima tappa cronologica assoluta (prima di DIC 1931) · Regno di Spagna Alfonso XIII (SPR_1785, Berenguer dictablanda, Jaca 12 dic); Germania Weimar (Brüning, elezioni 14 set NSDAP 107, Renania evacuata 30 giu ma DMZ, GER_WEIMAR); Piano Young & BRI Basilea; Trattato Navale Londra; Manciuria 100% CHI (pre-Mukden 18 set 1931, zero MAN/zero JAP mainland); Cina Pianure Centrali vinta, Weihaiwei/Amoy restituiti, Jiangxi base rurale CCP_CHI_1927 (pre-Ruijin 7 nov 1931); Taiwan Incidente Musha; Indocina Soviet Nghệ-Tĩnh; India Marcia del Sale, Allahabad & Saya San Birmania; Iraq Trattato Anglo-Iracheno (ancora Mandato UK); Regno del Hejaz e del Nejd (SAU_HEJAZ_NEJD, amm. diretta Asir nov); Libia Fezzan ITA vs Kufra SENUSSI (fino 20 gen 1931); Etiopia incoronazione Haile Selassie I (2 nov, pre-Costituzione 1931); Afghanistan Nadir Shah (AFG_1929); Turchia İstanbul/Ankara/İzmir, Ararat repressa & amicizia GRE; Groenlandia 100% DEN; Canada Isole Sverdrup (pre-Westminster); Messico fuori SdN; Leticia consegnata a COL (ago); USA Smoot-Hawley, NIC/HAI occupati; Ondata golpista LatAm 1930 (ARG Uriburu, BRA Vargas, PER Sánchez Cerro, BOL Blanco Galindo, DOM Trujillo); URSS 7 SSR (UZB_SSR_1929, TJK_SSR_1929), Charkov cap. RSSU, OGPU.
-  92: '1929-12-31', // DIC 1929: Nuova prima tappa cronologica assoluta (prima di DIC 1930) · Patti Lateranensi / Stato della Città del Vaticano (11 feb / 7 giu, Pio XI, VAT); Regno di Jugoslavia & 9 Banovine (6 gen / 3 ott, Alessandro I); URSS 7 SSR (+RSS Tagika 5 dic, Stalinabad, TJK_SSR_1929, Grande Svolta, collettivizzazione 27 dic, Trockij espulso, Charkov cap. RSSU, OGPU); Patto Briand-Kellogg (24 lug), Protocollo Litvinov (9 feb), 1ª Conf. Aia / Piano Young; Crollo Wall Street (24–29 ott, Hoover, NO Smoot-Hawley); Renania 2ª Zona evacuata (Coblenza 30 nov / Wiesbaden UK) ma 3ª Zona (Magonza/Palatinato DEB3*) ANCORA FRA; Weimar Hermann Müller (morte Stresemann 3 ott, NSDAP 12 seggi, GER_WEIMAR); Regno di Spagna Alfonso XIII & Primo de Rivera (SPR_1785); Romania Reggenza Michele I; Turchia Ararat attiva (TRA21 = ARARAT, ARARAT_1927) & pre-ridenominazioni mar 1930; Jan Mayen NOR (8 mag) & Isola Pietro I; Groenlandia 100% DEN; Sverdrup ancora contese; Conflitto CER sino-sovietico / Chabarovsk (22 dic, Manciuria 100% CHI); Zhenjiang restituita nov (Weihaiwei & Amoy ancora UK); Conferenza Gutian PCC (CCP_CHI_1927); Mongolia MON_1924 & Tuva TUV_1926; Afghanistan Nadir Shah (ott, AFG_1929); Palestina disordini ago & Commissione Shaw; Sabilla vs Ikhwan (Asir ancora protettorato); Iraq Mandato UK (pre-trattato giu 1930); Libia Badoglio (Fezzan + Kufra ancora SENUSSI = 6 prov.!); Etiopia Imperatrice Zewditu; India Lahore Purna Swaraj (31 dic); Indie Olandesi arresto Sukarno; Trattato di Lima Tacna->PRU (28 ago), Leticia ancora PRU (co-flag COL); Chaco conciliazione set; Messico fine Guerra Cristera (21 giu, fuori SdN); Haiti Les Cayes (6 dic, USA); Venezuela VEN_1905; Zero golpe 1930 (Yrigoyen, Washington Luís, Leguía, Siles, Vásquez).
+  92: '1929-12-31', // DIC 1929: Patti Lateranensi / Stato della Città del Vaticano (11 feb / 7 giu, Pio XI, VAT); Regno di Jugoslavia & 9 Banovine (6 gen / 3 ott, Alessandro I); URSS 7 SSR (+RSS Tagika 5 dic, Stalinabad, TJK_SSR_1929, Grande Svolta, collettivizzazione 27 dic, Trockij espulso, Charkov cap. RSSU, OGPU); Patto Briand-Kellogg (24 lug), Protocollo Litvinov (9 feb), 1ª Conf. Aia / Piano Young; Crollo Wall Street (24–29 ott, Hoover, NO Smoot-Hawley); Renania 2ª Zona evacuata (Coblenza 30 nov / Wiesbaden UK) ma 3ª Zona (Magonza/Palatinato DEB3*) ANCORA FRA; Weimar Hermann Müller (morte Stresemann 3 ott, NSDAP 12 seggi, GER_WEIMAR); Regno di Spagna Alfonso XIII & Primo de Rivera (SPR_1785); Romania Reggenza Michele I; Turchia Ararat attiva (TRA21 = ARARAT, ARARAT_1927) & pre-ridenominazioni mar 1930; Jan Mayen NOR (8 mag) & Isola Pietro I; Groenlandia 100% DEN; Sverdrup ancora contese; Conflitto CER sino-sovietico / Chabarovsk (22 dic, Manciuria 100% CHI); Zhenjiang restituita nov (Weihaiwei & Amoy ancora UK); Conferenza Gutian PCC (CCP_CHI_1927); Mongolia MON_1924 & Tuva TUV_1926; Afghanistan Nadir Shah (ott, AFG_1929); Palestina disordini ago & Commissione Shaw; Sabilla vs Ikhwan (Asir ancora protettorato); Iraq Mandato UK (pre-trattato giu 1930); Libia Badoglio (Fezzan + Kufra ancora SENUSSI = 6 prov.!); Etiopia Imperatrice Zewditu; India Lahore Purna Swaraj (31 dic); Indie Olandesi arresto Sukarno; Trattato di Lima Tacna->PRU (28 ago), Leticia ancora PRU (co-flag COL); Chaco conciliazione set; Messico fine Guerra Cristera (21 giu, fuori SdN); Haiti Les Cayes (6 dic, USA); Venezuela VEN_1905; Zero golpe 1930 (Yrigoyen, Washington Luís, Leguía, Siles, Vásquez).
+  93: '1928-12-31', // DIC 1928: Nuova prima tappa cronologica assoluta (prima di DIC 1929) · ZERO nuovi Stati SdN; NO Città del Vaticano (VAT_HIST = ITA, Questione Romana aperta pre-Patti Lateranensi 1929!); Regno SCS (YUG) ancora 33 oblast' (pre-dittatura 6 gen / 9 Banovine 3 ott 1929!); Regno d'Albania (Re Zog I, 1° set, ALB_1928 verbatim); Riunificazione nominale Cina KMT (Beiping 28 giu, Nanchino 10 ott, Manciuria Zhang Xueliang 29 dic — 100% CHI, Fengtian pre-Liaoning, ZERO MAN/JAP mainland eccetto Kwantung); Occupazione temp. JAP Jinan/Shandong (co-flag JAP); PCC Jinggangshan (CCP_CHI_1927); Concessioni UK Weihaiwei/Zhenjiang/Amoy ancora attive; Xinjiang Jin Shuren; Renania Zone 2+3 ENTRAMBE occupate (DEB1/2/3 FRA, DE714 UK); Saar SdN; Weimar Hermann Müller (Stresemann vivo, NSDAP 12 seggi, GER_WEIMAR); URSS ancora 6 SSR (RSSA Tagika nella RSS Uzbeka -> UZB_SSR_1927 PNG verbatim 1927-1929 su UZB+TJK; UKR_SSR_1919 su UKR, Charkov cap. RSSU; 1° Piano Quinquennale 1° ott; Trockij ad Alma-Ata; Šachty); Afghanistan Re Amanullah Khan ancora sul trono (AFG_1928 SVG verbatim, rivolta Shinwari/Kalakani); NO UK_IOM (pre-27 ago 1929); Turchia alfabeto latino (1° nov) & Ararat attiva (ARARAT_1927); Libia 29° parallelo (6 prov. SENUSSI libere); Tangeri Italia (25 lug); SAF Oranje-Blanje-Blou (31 mag); Norvegia Bouvet (NO Jan Mayen mag 1929, NO Pietro I feb 1929); Groenlandia 100% DEN; USA Calvin Coolidge ancora Presidente (NO Wall Street Crash!); Brasile ritirato SdN (giu 1928); Spagna attiva SdN (set, SPR_1785); Messico Portes Gil / Obregón assassinato / Guerra Cristera attiva; Leticia PRU (ratifica 19 mar, co-flag COL); Tacna+Arica entrambe CHL; Chaco Fortín Vanguardia (5 dic); NIC & HAI occupati USA; Venezuela VEN_1905, MON_1924, TUV_1926.
 };
 
 /**
@@ -10541,7 +10542,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   },
   {
     entity_id: 'ALB_1928_1934',
-    match_codes: ['ALB', 'AL', 'ALBANIA'],
+    match_codes: ['ALB', 'AL', 'ALBANIA', 'ALB_1928'],
     common_name: "Regno d'Albania (Re Zog I, 1928–1934)",
     historical_name: 'Mbretëria Shqiptare (1° Set 1928 – 27 Giu 1934)',
     valid_from: '1928-09-01',
@@ -10659,6 +10660,52 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: "Bandiera storica del Sultanato di Terengganu in vigore al 31 dicembre 1932 prima dell'aggiornamento grafico del 1933.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/my-tr.html',
+  },
+  // --- SCENARIO 31 DICEMBRE 1928 (STEP_DIC_1928 = 93) ---
+  {
+    entity_id: 'AFG_1928',
+    match_codes: ['AFG', 'AF', 'AFGHANISTAN', 'AFG_1928'],
+    common_name: "Regno dell'Afghanistan (Amanullah Khan, 1928–1929)",
+    historical_name: 'Tricolore Verticale di Re Amanullah Khan (2 Set 1928 – 17 Gen 1929)',
+    valid_from: '1928-09-02',
+    valid_to: '1929-01-17',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Afghanistan_(1928–1929).svg',
+    wikidata_item_id: 'Q180758',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore verticale nero–rosso–verde adottato da Re Amanullah Khan nel settembre 1928 durante le riforme modernizzatrici e vigente al 31 dicembre 1928 (prima dell'abdicazione del 14 gennaio 1929).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/af-1928.html',
+  },
+  {
+    entity_id: 'UKR_SSR_1919',
+    match_codes: ['UKR_SSR_1919'],
+    common_name: 'RSS Ucraina (1919–1929)',
+    historical_name: 'Repubblica Socialista Sovietica Ucraina — Bandiera Costituzionale (10 Mar 1919 – 14 Mag 1929)',
+    valid_from: '1919-03-10',
+    valid_to: '1929-05-14',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Ukrainian_Soviet_Socialist_Republic_(1919–1929).svg',
+    wikidata_item_id: 'Q215719',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera costituzionale della RSS Ucraina (capitale Charkov) vigente al 31 dicembre 1928, prima dell'emendamento costituzionale del 15 maggio 1929.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-ua23.html',
+  },
+  {
+    entity_id: 'UZB_SSR_1927',
+    match_codes: ['UZB_SSR_1927'],
+    common_name: 'RSS Uzbeka (1927–1929 · Incl. RSSA Tagika)',
+    historical_name: 'Repubblica Socialista Sovietica Uzbeka — Costituzione 1927 (31 Mar 1927 – 8 Mag 1929)',
+    valid_from: '1927-03-31',
+    valid_to: '1929-05-08',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Uzbek_Soviet_Socialist_Republic(1927-1929).png',
+    wikidata_item_id: 'Q215719',
+    license: 'Public Domain',
+    historical_rationale: "Seconda bandiera della RSS Uzbeka (Art. 113 Costituzione 1927, valida fino al 9 maggio 1929), applicata anche alla RSSA Tagika ancora inclusa nella RSS Uzbeka al 31 dicembre 1928 (URSS a 6 SSR).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-uz25.html',
   },
   // --- SCENARIO 31 DICEMBRE 1929 (STEP_DIC_1929 = 92) ---
   {
