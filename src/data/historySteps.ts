@@ -1460,9 +1460,27 @@ export const STEPS: StepInfo[] = [
         "USA: Calvin Coolidge ancora Presidente al 31 dic 1928 (Herbert Hoover eletto 6 nov, insediato 4 mar 1929; NO crollo di Wall Street!). Brasile: ritiro effettivo dalla SdN (giu 1928). Messico: assassinio pres.-eletto Obregón (17 lug), Emilio Portes Gil ad interim (1° dic, Maximato) e Guerra Cristera ancora pienamente attiva! Colombia/Perù: ratifica Trattato Salomón–Lozano (19 mar), ma Leticia (COL_LETICIA) resta ancora PRU (consegna ago 1930). Cile/Perù: sia Tacna sia Arica ancora cilene (CHL — Trattato di Lima giu–ago 1929!). Chaco Boreal: incidenti Fortín Vanguardia (5 dic) e Fortín Boquerón (~14 dic), rottura diplomatica pre-guerra aperta. Nicaragua (elez. Moncada 4 nov, Marines USA & Sandino) e Haiti (Marines USA attivi). Canada (Mackenzie King, Sverdrup contese), Australia (Stanley Bruce), Venezuela (VEN_1905).",
     },
   },
+  {
+    d: 'DIC 1927',
+    t: 'Cina Spaccata (Nanchino vs Beiyang), Guerra Civile PCC, Trattato di Gedda, Canberra, Labrador & Ararat (≤ 31 Dic 1927)',
+    headline: 'KMT vs Beiyang a Cinque Colori, Jinggangshan, Hejaz–Nejd Indipendente, Regno Unito (Irlanda del Nord), XV Congresso PCUS(b) & Bouvet',
+    desc: "Al 31 dicembre 1927 (nuova prima tappa cronologica assoluta) non nascono nuovi membri SdN, ma la Cina si spacca tra il Governo Nazionale KMT di Nanchino (Shanghai 21–22 mar, Nanchino 18 apr, restituzioni UK di Hankou e Jiujiang) e il Governo Beiyang di Zhang Zuolin a Pechino (ancora non rinominata Beiping; bandiera a 5 colori su Zhili, Shandong, Rehe e Manciuria). La rottura KMT–PCC (12 apr) apre la guerra civile (Nanchang 1° ago, Raccolto d'Autunno, Comune di Canton 11–13 dic, base Jinggangshan da ott). Il Trattato di Gedda (20 mag) riconosce l'indipendenza del Regno del Hejaz e del Nejd; il Regno Unito adotta il nome ufficiale con Irlanda del Nord (12 apr) e rompe con l'URSS (Caso Arcos, 27 mag); Canberra diventa capitale australiana (9 mag); il Privy Council assegna il Labrador a Terranova (1° mar). In Europa: fine IMCC in Germania (Canc. Wilhelm Marx), Rivolta di Luglio a Vienna (15 lug), morte di Ferdinando I in Romania, II Trattato di Tirana (22 nov, Albania ancora Repubblica), XV Congresso PCUS(b) (espulsione Trockij pre-Alma-Ata e pre-1° Piano Quinquennale). Nasce la Repubblica di Ararat (28 ott), finiscono Grande Rivolta Siriana e guerra del Rif (10 lug), proseguono Guerra Cristera (Calles) e guerriglia di Sandino (Espino Negro/Ocotal) e la Norvegia sbarca sull'Isola Bouvet (1° dic).",
+    theaterEvents: {
+      europe:
+        "NO Città del Vaticano (VAT_HIST = ITA). Regno Unito di Gran Bretagna e Irlanda del Nord (Royal Titles Act 12 apr, Caso Arcos 27 mag, Trattato di Gedda 20 mag). Germania (Weimar): Canc. Wilhelm Marx (Zentrum+DNVP, fine IMCC 31 gen, pre-Müller giu 1928), Renania Zone 2+3 occupate, Saar SdN. Regno SCS (YUG): 33 oblast' & trattato difensivo con la Francia (11 nov, pre-Skupština 1928). Repubblica d'Albania: Pres. Ahmet Zogu (II Trattato di Tirana 22 nov, ALB_1926 senza elmo — pre-Regno set 1928!). Romania: morte Re Ferdinando I (20 lug) -> Michele I sotto Reggenza (morte Brătianu 24 nov). Austria: Rivolta di Luglio a Vienna (15 lug, Seipel). Irlanda: assassinio O'Higgins (10 lug) e ingresso Fianna Fáil al Dáil (ago). Italia: Carta del Lavoro (21 apr) & Quota 90 (21 dic). Portogallo: Ditadura Nacional (rivolta feb repressa, NO Salazar fino apr 1928). Polonia: POL_1919. Turchia: pre-rimozione Islam e pre-alfabeto latino 1928; Repubblica di Ararat proclamata 28 ott (ARARAT_MT_1927). URSS: 6 SSR, XV Congresso PCUS(b) (espulsione Trockij & Zinov'ev — pre-Alma-Ata gen 1928 e pre-1° Piano ott 1928!), OGPU, Charkov cap. RSSU.",
+      asia:
+        "Cina spaccata (pre-riunificazione 1928!): Governo Nazionale KMT a Nanchino (Shanghai, Nanchino, Hankou/Jiujiang restituite da UK, Guangdong, Guangxi, Fujian, Zhejiang, Anhui sud, Hunan, Hubei, Guizhou, Yunnan, Shanxi Yan Xishan, Henan/Shaanxi Feng Yuxiang) vs Governo Beiyang di Zhang Zuolin a Pechino (NON Beiping; bandiera a 5 colori BEIYANG_1912 su Zhili/Hebei, Shandong, Rehe e Manciuria — ZERO Manciukuò, ZERO Jinan JAP!). Guerra Civile PCC: Nanchang 1° ago, Raccolto d'Autunno set, Comune di Canton 11–13 dic, base Jinggangshan (Jiangxi, ott). Xinjiang: Yang Zengxin (5 colori, pre-lug 1928). Tibet de facto indipendente. Giappone: P.M. Tanaka Giichi (apr, pre-intronazione Hirohito nov 1928). Penisola Arabica: Regno del Hejaz e del Nejd (titolo 29 gen, Trattato di Gedda 20 mag, Asir protettorato). Siria: fine Grande Rivolta Siriana (metà 1927). Transgiordania: JOR_1921 (pre-stella apr 1928). Afghanistan: Re Amanullah Khan (viaggio diplomatico dic, AFG_1926 nera, nessuna rivolta!). India Britannica unita: Commissione Simon (nov, pre-Nehru 1928). Indie Olandesi: moti PKI Sumatra (gen) e fondazione PNI di Sukarno (4 lug). Australia: nuova capitale Canberra (9 mag!).",
+      africa:
+        "Libia Italiana: Tripolitania e Cirenaica separate; controllo costiero pre-avanzata 29° parallelo (1928), quindi ben 7 province libiche libere sotto SENUSSI (Fezzan + Kufra + Giofra LYJU!). Marocco Spagnolo: Rif e Jebala pacificati (10 lug). Tangeri: Zona Internazionale FRA/SPA/UK (NO Italia fino a lug 1928!). Unione Sudafricana: Flag Act (nov) ma ancora Red Ensign SAF_1912 (Oranje-Blanje-Blou solo il 31 mag 1928!). Egitto: morte Saad Zaghlul (23 ago). Etiopia: Imperatrice Zewditu.",
+      americas:
+        "Labrador (1° mar 1927): sentenza Privy Council assegna l'entroterra al Dominion di Terranova (CA_NL = NFLD) vs Québec. USA: Pres. Calvin Coolidge (pre-elezione Hoover nov 1928!). Brasile: ancora membro formale della SdN (ritiro effettivo giu 1928!). Messico: Pres. Plutarco Elías Calles (Guerra Cristera attiva, pre-assassinio Obregón lug 1928!). Nicaragua: Patto Espino Negro (4 mag) & guerriglia Sandino/Ocotal (lug), Marines USA. Perù/Colombia: Congresso peruviano approva Salomón–Lozano (dic, ratifiche mar 1928, Leticia ancora PRU). Cile: Pres. Carlos Ibáñez del Campo (mag), Tacna e Arica entrambe cilene. Argentina: Pres. Marcelo T. de Alvear (pre-Yrigoyen ott 1928). Chaco Boreal senza scontri (pre-Fortín Vanguardia dic 1928). Isola Bouvet: sbarco spedizione Norvegia (1° dic, disputa UK fino al 1928).",
+    },
+  },
 ];
 
-/** Indice stabile dello scenario intercalato 31 Dicembre 1928 (nuova prima tappa cronologica assoluta, prima di DIC 1929). */
+/** Indice stabile dello scenario intercalato 31 Dicembre 1927 (nuova prima tappa cronologica assoluta, prima di DIC 1928). */
+export const STEP_DIC_1927 = 94;
+/** Indice stabile dello scenario intercalato 31 Dicembre 1928 (posizionato cronologicamente tra 94 e 92). */
 export const STEP_DIC_1928 = 93;
 /** Indice stabile dello scenario intercalato 31 Dicembre 1929 (posizionato cronologicamente tra 93 e 91). */
 export const STEP_DIC_1929 = 92;
@@ -1497,8 +1515,9 @@ export const STEP_DIC_1945 = 84;
 /** Indice stabile dello scenario intercalato 31 Dicembre 1946 (posizionato cronologicamente tra 84 e 19). */
 export const STEP_DIC_1946 = 85;
 
-/** Sequenza cronologica canonica dell'intera timeline: DIC 1928 (93) -> ... -> DIC 1999 (76). */
+/** Sequenza cronologica canonica dell'intera timeline: DIC 1927 (94) -> ... -> DIC 1999 (76). */
 export const TIMELINE_ORDER: readonly number[] = [
+  STEP_DIC_1927,
   STEP_DIC_1928,
   STEP_DIC_1929,
   STEP_DIC_1930,

@@ -7386,7 +7386,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Monte Ararat / Kurdava", coords: [44.30, 39.70], desc: "Roccaforte curda attiva fino al settembre 1930." },
     ],
-    activeSteps: [93, 92],
+    activeSteps: [94, 93, 92],
   },
   {
     id: "libya_fezzan_kufra_senussi_front_1929",
@@ -7512,6 +7512,94 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: "Murzuq & Kufra (Liberi)", coords: [23.30, 24.20], desc: "Riconquistati solo nel 1930/1931." },
     ],
     activeSteps: [93],
+  },
+  // --- LINEE STORICHE 31 DICEMBRE 1927 (STEP_DIC_1927 = 94) ---
+  {
+    id: "china_nanjing_vs_beiyang_front_1927",
+    name: "Frattura Cina 1927: Governo Nazionale KMT (Nanchino) vs Governo Beiyang (Pechino)",
+    nation: "CHI vs BEIYANG",
+    builder: "Fronte della Spedizione del Nord (Sospesa tra Nanchino e Pechino)",
+    description:
+      "Al 31 dicembre 1927 la Cina è spaccata lungo la linea Shandong–Hebei–Henan–Shanxi: a nord il Governo Beiyang (Zhang Zuolin, bandiera a 5 colori BEIYANG_1912); a sud e lungo lo Yangtze il Governo Nazionale KMT (Nanchino).",
+    type: "field",
+    color: "#f59e0b",
+    coordinates: [
+      [110.50, 40.30], [114.20, 36.10], [117.10, 34.30], [119.30, 34.60], [120.40, 35.90],
+    ],
+    keyForts: [
+      { name: "Pechino (Capitale Beiyang)", coords: [116.40, 39.90], desc: "Ancora chiamata Pechino (Beiping solo nel giu 1928)." },
+      { name: "Nanchino (Capitale KMT)", coords: [118.79, 32.06], desc: "Sede del Governo Nazionale dal 18 aprile 1927." },
+    ],
+    activeSteps: [94],
+  },
+  {
+    id: "jinggangshan_nanchang_ccp_1927",
+    name: "Guerra Civile Cinese — Arco Nanchang / Jinggangshan (PCC · 1927)",
+    nation: "CCP_CHI vs CHI",
+    builder: "Armata Rossa Cinese (Mao Zedong / Zhu De)",
+    description:
+      "Dopo la Rivolta di Nanchang (1° ago) e il Raccolto d'Autunno (set), il PCC stabilisce ad ottobre 1927 la prima base rurale montuosa sui monti Jinggangshan (confine Hunan–Jiangxi).",
+    type: "field",
+    color: "#b91c1c",
+    coordinates: [
+      [115.86, 28.68], [114.95, 27.60], [114.17, 26.57], [114.55, 26.30],
+    ],
+    keyForts: [
+      { name: "Nanchang (1° Ago 1927)", coords: [115.86, 28.68], desc: "Scoppio dell'insurrezione armata del PCC." },
+      { name: "Jinggangshan (Ott 1927)", coords: [114.17, 26.57], desc: "Prima base rurale di Mao Zedong." },
+    ],
+    activeSteps: [94],
+  },
+  {
+    id: "labrador_privy_council_border_1927",
+    name: "Confine del Labrador — Sentenza Privy Council (1° Mar 1927)",
+    nation: "NFLD vs CAN",
+    builder: "Comitato Giudiziario del Privy Council (Londra)",
+    description:
+      "Il 1° marzo 1927 il Privy Council assegna l'intero bacino idrografico interno del Labrador al Dominion di Terranova (CA_NL = NFLD) respingendo le rivendicazioni del Québec.",
+    type: "medium",
+    color: "#38bdf8",
+    coordinates: [
+      [-64.50, 60.20], [-66.50, 55.00], [-65.50, 52.00], [-57.10, 51.40],
+    ],
+    keyForts: [
+      { name: "Labrador Interno (NFLD)", coords: [-60.32, 53.30], desc: "Assegnato al Dominion di Terranova nel 1927." },
+    ],
+    activeSteps: [94],
+  },
+  {
+    id: "rhineland_zones2_3_allied_occupation_1927",
+    name: "2ª & 3ª Zona d'Occupazione Alleata della Renania (Dic 1927)",
+    nation: "FRA / UK / BEL / GER",
+    builder: "Armée du Rhin & BAOR (Colonia già evacuata 1926)",
+    description:
+      "Al 31 dicembre 1927 restano occupate la 2ª Zona (Coblenza/Treviri FRA+BEL, Wiesbaden UK) e la 3ª Zona (Magonza/Palatinato FRA).",
+    type: "medium",
+    color: "#3b82f6",
+    coordinates: [
+      [6.45, 50.65], [7.60, 50.36], [8.24, 50.08], [8.48, 49.48], [8.22, 49.02], [7.15, 49.25], [6.45, 50.65],
+    ],
+    keyForts: [
+      { name: "Coblenza & Wiesbaden (2ª Zona)", coords: [7.60, 50.36], desc: "Evacuate solo nel nov–dic 1929." },
+    ],
+    activeSteps: [94],
+  },
+  {
+    id: "libya_coastal_hold_vs_interior_1927",
+    name: "Controllo Costiero Italiano in Libia (7 Province SENUSSI Libere · Dic 1927)",
+    nation: "ITA vs SENUSSI",
+    builder: "Tripolitania e Cirenaica Italiane vs Resistenza Senussita",
+    description:
+      "Prima dell'avanzata del 1928 sul 29° parallelo, l'Italia controlla soltanto la fascia settentrionale costiera: Giofra (LYJU), l'intero Fezzan e Kufra (7 province) restano liberi.",
+    type: "field",
+    color: "#1f2937",
+    coordinates: [
+      [9.50, 30.80], [15.10, 31.15], [18.50, 30.30], [22.00, 29.80], [25.00, 29.50],
+    ],
+    keyForts: [
+      { name: "Giofra / LYJU (Libera nel 1927)", coords: [15.95, 29.12], desc: "Occupata dagli italiani solo nel 1928." },
+    ],
+    activeSteps: [94],
   },
 ];
 

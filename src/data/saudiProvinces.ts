@@ -14,6 +14,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1927,
   STEP_DIC_1928,
   STEP_DIC_1929,
   STEP_DIC_1930,
@@ -167,6 +168,24 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   const fid = String(feature?.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
   const meta = SAUDI_PROVINCE_META[fid];
   if (!meta) return base;
+
+  if (step === STEP_DIC_1927) {
+    const isAsir = fid === 'SA09' || fid === 'SA14';
+    const note = isAsir
+      ? "31 Dicembre 1927: l'Asir resta un PROTETTORATO del Regno del Hejaz e del Nejd (dal 1926; amministrazione diretta solo nel nov 1930)."
+      : "29 Gennaio / 20 Maggio 1927 (Trattato di Gedda): Ibn Saud unifica i titoli nel Regno del Hejaz e del Nejd e ottiene dal Regno Unito il pieno riconoscimento formale d'indipendenza (pre-«Arabia Saudita» 1932).";
+    return {
+      ...base,
+      o: 'SAU',
+      fac: 'Neutrale',
+      name: meta.hist1931Name,
+      adminEntity: isAsir
+        ? "Regno del Hejaz e del Nejd — Protettorato dell'Asir (1926–1930)"
+        : "Regno del Hejaz e del Nejd — Trattato di Gedda (20 Mag 1927)",
+      note,
+      historicalContext: note,
+    };
+  }
 
   if (step === STEP_DIC_1928) {
     const isAsir = fid === 'SA09' || fid === 'SA14';

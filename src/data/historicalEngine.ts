@@ -5,7 +5,8 @@ import { resolveFeature, resolveHB, applyStep68Overrides, applyStep69Overrides, 
 import { isFrenchPacificProvince } from './frenchPacificProvinces';
 import { getOwnerMeta } from './owners';
 import { getExtendedToponym } from './historicalToponyms';
-import { STEPS, STEP_DIC_1928, STEP_DIC_1929, STEP_DIC_1930, STEP_DIC_1931, STEP_DIC_1932, STEP_DIC_1933, STEP_DIC_1934, STEP_DIC_1935, STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938, STEP_DIC_1939, STEP_DIC_1940, STEP_DIC_1942, STEP_DIC_1943, STEP_DIC_1945, STEP_DIC_1946 } from './historySteps';
+import { STEPS, STEP_DIC_1927, STEP_DIC_1928, STEP_DIC_1929, STEP_DIC_1930, STEP_DIC_1931, STEP_DIC_1932, STEP_DIC_1933, STEP_DIC_1934, STEP_DIC_1935, STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938, STEP_DIC_1939, STEP_DIC_1940, STEP_DIC_1942, STEP_DIC_1943, STEP_DIC_1945, STEP_DIC_1946 } from './historySteps';
+import { applyDec1927Overrides } from './dec1927Overrides';
 import { applyDec1928Overrides } from './dec1928Overrides';
 import { applyDec1929Overrides } from './dec1929Overrides';
 import { applyDec1930Overrides } from './dec1930Overrides';
@@ -361,7 +362,16 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     };
     return refineManMejSplitTimeline(earlyFidUpper, step, resolveHistoricalTruth(parentView, step));
   }
-  // Scenario intercalato DIC 1928 (Step 93 — nuova prima tappa cronologica assoluta): parte da base 0 + override 1928 anti-1929
+  // Scenario intercalato DIC 1927 (Step 94 — nuova prima tappa cronologica assoluta): parte da base 0 + override 1927 anti-1928
+  if (step === STEP_DIC_1927) {
+    const base0 = resolveHistoricalTruth(feature, 0);
+    const over = applyDec1927Overrides(feature, base0);
+    if (over.note && over.note !== base0.note) {
+      return { ...over, historicalContext: over.note };
+    }
+    return over;
+  }
+  // Scenario intercalato DIC 1928 (Step 93): parte da base 0 + override 1928 anti-1929
   if (step === STEP_DIC_1928) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyDec1928Overrides(feature, base0);

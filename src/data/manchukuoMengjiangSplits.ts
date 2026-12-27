@@ -10,6 +10,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1927,
   STEP_DIC_1928,
   STEP_DIC_1929,
   STEP_DIC_1930,
@@ -150,7 +151,37 @@ export function refineManMejSplitTimeline(
   step: number,
   parentRes: ResolvedTerritory
 ): ResolvedTerritory {
-  // 0. Scenario DIC 1928 (Step 93), DIC 1929 (Step 92) & DIC 1930 (Step 91): TUTTA la Manciuria, l'Hebei Orientale e il Mengjiang sono 100% Repubblica di Cina!
+  // 0. Scenario DIC 1927 (Step 94): Manciuria/Rehe/Hebei Or./Chahar Sud = BEIYANG (5 colori), Shanxi Nord = CHI (Yan Xishan)!
+  if (step === STEP_DIC_1927) {
+    if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
+      if (fidUpper === 'CHN_MEJ_SHANXI_NORTH' || fidUpper === 'CHN_INNER_MONGOLIA_WEST') {
+        const note = fidUpper === 'CHN_MEJ_SHANXI_NORTH'
+          ? '31 Dicembre 1927: Shanxi settentrionale controllato da Yan Xishan, allineato nel 1927 al Governo Nazionale KMT di Nanchino.'
+          : '31 Dicembre 1927: Alxa, Ejin e Suiyuan occidentale (Hetao) sotto la sfera di Feng Yuxiang / Ma clan, allineati nel 1927 al Governo Nazionale KMT di Nanchino.';
+        return {
+          ...parentRes,
+          o: 'CHI',
+          fac: 'Neutrale',
+          adminEntity: fidUpper === 'CHN_MEJ_SHANXI_NORTH'
+            ? 'Repubblica di Cina — Governo Nazionale KMT (Yan Xishan · Shanxi)'
+            : 'Repubblica di Cina — Governo Nazionale KMT (Feng Yuxiang / Ma · Alxa–Hetao)',
+          note,
+          historicalContext: note,
+        };
+      }
+      const note =
+        '31 Dicembre 1927 (anti-anacronismo critico): territorio del Governo Beiyang di Zhang Zuolin (Pechino) sotto bandiera a cinque colori BEIYANG_1912 (sostituzione della bandiera solo il 29 dic 1928; ZERO Manciukuò!).';
+      return {
+        ...parentRes,
+        o: 'BEIYANG',
+        fac: 'Neutrale',
+        adminEntity: 'Repubblica di Cina — Governo Beiyang (Zhang Zuolin · 5 Colori BEIYANG_1912)',
+        note,
+        historicalContext: note,
+      };
+    }
+  }
+  // 0b. Scenario DIC 1928 (Step 93), DIC 1929 (Step 92) & DIC 1930 (Step 91): TUTTA la Manciuria, l'Hebei Orientale e il Mengjiang sono 100% Repubblica di Cina!
   if (step === STEP_DIC_1928) {
     if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
       const note =

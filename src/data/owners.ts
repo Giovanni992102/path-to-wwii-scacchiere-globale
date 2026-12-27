@@ -4510,6 +4510,19 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     aliases: ['ARARAT', 'REPUBLIC_OF_ARARAT', 'KOMARA_AGIRIYE'],
     isSubject: false,
   },
+  BEIYANG: {
+    id: 'BEIYANG',
+    c: '#c99b49',
+    f: 'Neutrale',
+    l: () => 'Repubblica di Cina — Governo Beiyang (Pechino · Bandiera a Cinque Colori)',
+    shortName: 'Cina (Beiyang)',
+    leader: 'Generalissimo Zhang Zuolin (Dayuanshuai)',
+    capital: 'Pechino',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['BEIYANG', 'BEIYANG_1912', 'CHI_BEIYANG', 'BEIYANG_GOVERNMENT'],
+    isSubject: false,
+  },
 
   // ==========================================
   // FALLBACK NEUTRALE GENERALE
