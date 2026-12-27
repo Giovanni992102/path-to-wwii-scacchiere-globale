@@ -10,6 +10,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1924,
   STEP_DIC_1925,
   STEP_DIC_1926,
   STEP_DIC_1927,
@@ -153,6 +154,22 @@ export function refineManMejSplitTimeline(
   step: number,
   parentRes: ResolvedTerritory
 ): ResolvedTerritory {
+  // 0c. Scenario DIC 1924 (Step 97): TUTTE le split Manciuria/Rehe/Hebei/Shanxi/Alxa-Hetao = BEIYANG (5 colori)
+  if (step === STEP_DIC_1924) {
+    if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
+      const note =
+        '31 Dicembre 1924: Cina frammentata tra Beiyang (Duan Qirui), Feng Yuxiang (Guominjun) e Zhang Zuolin (Fengtian · Accordo Mukden 20 set 1924). Bandiera a cinque colori BEIYANG_1912.';
+      return {
+        ...parentRes,
+        o: 'BEIYANG',
+        fac: 'Neutrale',
+        adminEntity: 'Repubblica di Cina — Governo Beiyang / Warlords (5 Colori BEIYANG_1912)',
+        note,
+        historicalContext: note,
+      };
+    }
+  }
+
   // 0b. Scenario DIC 1925 (Step 96): TUTTE le split Manciuria/Rehe/Hebei/Shanxi/Alxa-Hetao = BEIYANG (5 colori · pre-Spedizione del Nord!)
   if (step === STEP_DIC_1925) {
     if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {

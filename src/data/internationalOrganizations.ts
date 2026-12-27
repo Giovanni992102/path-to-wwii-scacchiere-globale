@@ -124,6 +124,15 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
+        fromStep: -10,
+        toStep: -10,
+        status: 'active',
+        statusLabel: 'Ingresso Rep. Dominicana · Linea Bruxelles Mosul · Protocollo Ginevra',
+        phaseTitle: 'Ammissione Rep. Dominicana (29 Set) · Protocollo di Ginevra (2 Ott) · Linea di Bruxelles (29 Ott 1924)',
+        summary:
+          'Il 29 settembre 1924 la Repubblica Dominicana entra nella Società delle Nazioni (unico nuovo membro dell’anno) dopo la fine dell’occupazione USA. Il 2 ottobre è approvato il Protocollo di Ginevra sull’arbitrato e il 29 ottobre viene tracciata la Linea di Bruxelles su Mosul. La Germania NON è ancora membro (entrerà l’8 settembre 1926); Brasile e Spagna sono membri attivi senza preavviso di recesso.',
+      },
+      {
         fromStep: -9,
         toStep: -9,
         status: 'active',
@@ -287,6 +296,9 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
     ],
     milestones: [
+      { step: 97, dateLabel: '29 Set 1924', title: 'Ammissione della Repubblica Dominicana', detail: 'Dopo il ritiro dei Marines USA (settembre), la Repubblica Dominicana diviene l’unico nuovo Stato membro ammesso nella SdN nel 1924.' },
+      { step: 97, dateLabel: '2 Ott 1924', title: 'Protocollo di Ginevra sull’Arbitrato', detail: 'Approvato dall’Assemblea della SdN per l’arbitrato obbligatorio nelle controversie internazionali (non entrerà in vigore per il veto britannico).' },
+      { step: 97, dateLabel: '29 Ott 1924', title: 'Linea di Bruxelles su Mosul', detail: 'Il Consiglio traccia una frontiera provvisoria mantenendo Mosul sotto amministrazione iracheno-britannica in attesa del lodo definitivo (dic 1925).' },
       { step: 96, dateLabel: '19–29 Ott 1925', title: 'Incidente di Petrich (Mediazione SdN)', detail: 'Il Consiglio della SdN impone il ritiro greco dal territorio bulgaro di Petrich e stabilisce un indennizzo a carico di Atene.' },
       { step: 96, dateLabel: '1° Dic 1925', title: 'Firma degli Accordi di Locarno', detail: 'Germania, Francia, Belgio, Regno Unito e Italia firmano a Londra i patti di garanzia renana (in vigore solo nel settembre 1926).' },
       { step: 96, dateLabel: '16 Dic 1925', title: 'Lodo SdN sulla Questione di Mosul', detail: 'Il Consiglio assegna Mosul al Mandato britannico dell’Iraq; la Turchia contesta ancora la decisione fino al Trattato di Ankara (5 giu 1926).' },
@@ -325,57 +337,58 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 85, dateLabel: '20 Apr 1946', title: 'Scioglimento Ufficiale', detail: 'La 21ª Assemblea chiude la Società delle Nazioni trasferendo beni e mandati all’ONU.' },
     ],
     members: [
-      { code: 'UK', role: 'Consiglio Permanente', joinStep: -9, leaveStep: 18.75, exitReason: 'Scioglimento SdN (1946)' },
-      { code: 'FRA', role: 'Consiglio Permanente', joinStep: -9, leaveStep: 18.75, exitReason: 'Scioglimento SdN (1946)' },
+      { code: 'UK', role: 'Consiglio Permanente', joinStep: -10, leaveStep: 18.75, exitReason: 'Scioglimento SdN (1946)' },
+      { code: 'FRA', role: 'Consiglio Permanente', joinStep: -10, leaveStep: 18.75, exitReason: 'Scioglimento SdN (1946)' },
       { code: 'SOV', role: 'Consiglio Permanente', joinStep: 0, leaveStep: 5.5, exitType: 'Espulso', exitReason: 'Espulsa il 14 dicembre 1939 per l’invasione della Finlandia' },
-      { code: 'ITA', role: 'Consiglio Permanente', joinStep: -9, leaveStep: 0.75, exitType: 'Uscito', exitReason: 'Ritiro notificato l’11 dicembre 1937' },
-      { code: 'JAP', label: 'Impero del Giappone', role: 'Consiglio Permanente', joinStep: -9, leaveStep: -1, exitType: 'Uscito', exitReason: 'Ritiro notificato il 27 marzo 1933 dopo il Rapporto Lytton' },
+      { code: 'ITA', role: 'Consiglio Permanente', joinStep: -10, leaveStep: 0.75, exitType: 'Uscito', exitReason: 'Ritiro notificato l’11 dicembre 1937' },
+      { code: 'JAP', label: 'Impero del Giappone', role: 'Consiglio Permanente', joinStep: -10, leaveStep: -1, exitType: 'Uscito', exitReason: 'Ritiro notificato il 27 marzo 1933 dopo il Rapporto Lytton' },
       { code: 'GER', label: 'Germania', role: 'Consiglio Permanente', joinStep: -8, leaveStep: -1, exitType: 'Uscito', exitReason: 'Annuncio di ritiro dalla SdN e dal Disarmo il 14 ottobre 1933' },
-      { code: 'CHI', role: 'Membro', joinStep: -9, leaveStep: 18.75 },
-      { code: 'POL', role: 'Membro', joinStep: -9, leaveStep: 18.75 },
-      { code: 'RAJ', label: 'India Britannica', role: 'Membro', joinStep: -9, leaveStep: 18.75 },
-      { code: 'CAN', role: 'Membro', joinStep: -9, leaveStep: 18.75 },
-      { code: 'AST', role: 'Membro', joinStep: -9, leaveStep: 18.75 },
-      { code: 'NZL', role: 'Membro', joinStep: -9, leaveStep: 18.75 },
-      { code: 'SAF', role: 'Membro', joinStep: -9, leaveStep: 18.75 },
-      { code: 'IRE', role: 'Membro', joinStep: -9, leaveStep: 18.75 },
-      { code: 'AUS', role: 'Membro', joinStep: -9, leaveStep: 1, exitType: 'Sospeso / Occupato', exitReason: 'Anschluss al Reich (marzo 1938)' },
-      { code: 'CZE', role: 'Membro', joinStep: -9, leaveStep: 3, exitType: 'Sospeso / Occupato', exitReason: 'Smembramento cecoslovacco (marzo 1939)' },
-      { code: 'SPR', label: 'Spagna', role: 'Membro', joinStep: -9, leaveStep: 5, exitType: 'Uscito', exitReason: 'Ritiro della Spagna franchista (aprile/maggio 1939)' },
-      { code: 'HUN', role: 'Membro', joinStep: -9, leaveStep: 4, exitType: 'Uscito', exitReason: 'Notifica di ritiro (aprile 1939)' },
-      { code: 'ROM', role: 'Membro', joinStep: -9, leaveStep: 7, exitType: 'Uscito', exitReason: 'Ritiro romeno sotto regime Antonescu (luglio 1940)' },
-      { code: 'BUL', role: 'Membro', joinStep: -9, leaveStep: 18.75 },
-      { code: 'YUG', role: 'Membro', joinStep: -9, leaveStep: 18.75 },
-      { code: 'GRE', role: 'Membro', joinStep: -9, leaveStep: 18.75 },
-      { code: 'ALB', role: 'Membro', joinStep: -9, leaveStep: 4, exitType: 'Sospeso / Occupato', exitReason: 'Annessione italiana (aprile 1939)' },
-      { code: 'BEL', role: 'Membro', joinStep: -9, leaveStep: 18.75 },
-      { code: 'HOL', role: 'Membro', joinStep: -9, leaveStep: 18.75 },
-      { code: 'LUX', role: 'Membro', joinStep: -9, leaveStep: 18.75 },
-      { code: 'SWI', role: 'Membro', joinStep: -9, leaveStep: 18.75 },
-      { code: 'SWE', role: 'Membro', joinStep: -9, leaveStep: 18.75 },
-      { code: 'NOR', role: 'Membro', joinStep: -9, leaveStep: 18.75 },
-      { code: 'DEN', role: 'Membro', joinStep: -9, leaveStep: 18.75 },
-      { code: 'FIN', role: 'Membro', joinStep: -9, leaveStep: 18.75 },
-      { code: 'POR', role: 'Membro', joinStep: -9, leaveStep: 18.75 },
+      { code: 'CHI', role: 'Membro', joinStep: -10, leaveStep: 18.75 },
+      { code: 'POL', role: 'Membro', joinStep: -10, leaveStep: 18.75 },
+      { code: 'RAJ', label: 'India Britannica', role: 'Membro', joinStep: -10, leaveStep: 18.75 },
+      { code: 'CAN', role: 'Membro', joinStep: -10, leaveStep: 18.75 },
+      { code: 'AST', role: 'Membro', joinStep: -10, leaveStep: 18.75 },
+      { code: 'NZL', role: 'Membro', joinStep: -10, leaveStep: 18.75 },
+      { code: 'SAF', role: 'Membro', joinStep: -10, leaveStep: 18.75 },
+      { code: 'IRE', role: 'Membro', joinStep: -10, leaveStep: 18.75 },
+      { code: 'AUS', role: 'Membro', joinStep: -10, leaveStep: 1, exitType: 'Sospeso / Occupato', exitReason: 'Anschluss al Reich (marzo 1938)' },
+      { code: 'CZE', role: 'Membro', joinStep: -10, leaveStep: 3, exitType: 'Sospeso / Occupato', exitReason: 'Smembramento cecoslovacco (marzo 1939)' },
+      { code: 'SPR', label: 'Spagna', role: 'Membro', joinStep: -10, leaveStep: 5, exitType: 'Uscito', exitReason: 'Ritiro della Spagna franchista (aprile/maggio 1939)' },
+      { code: 'HUN', role: 'Membro', joinStep: -10, leaveStep: 4, exitType: 'Uscito', exitReason: 'Notifica di ritiro (aprile 1939)' },
+      { code: 'ROM', role: 'Membro', joinStep: -10, leaveStep: 7, exitType: 'Uscito', exitReason: 'Ritiro romeno sotto regime Antonescu (luglio 1940)' },
+      { code: 'BUL', role: 'Membro', joinStep: -10, leaveStep: 18.75 },
+      { code: 'YUG', role: 'Membro', joinStep: -10, leaveStep: 18.75 },
+      { code: 'GRE', role: 'Membro', joinStep: -10, leaveStep: 18.75 },
+      { code: 'ALB', role: 'Membro', joinStep: -10, leaveStep: 4, exitType: 'Sospeso / Occupato', exitReason: 'Annessione italiana (aprile 1939)' },
+      { code: 'BEL', role: 'Membro', joinStep: -10, leaveStep: 18.75 },
+      { code: 'HOL', role: 'Membro', joinStep: -10, leaveStep: 18.75 },
+      { code: 'LUX', role: 'Membro', joinStep: -10, leaveStep: 18.75 },
+      { code: 'SWI', role: 'Membro', joinStep: -10, leaveStep: 18.75 },
+      { code: 'SWE', role: 'Membro', joinStep: -10, leaveStep: 18.75 },
+      { code: 'NOR', role: 'Membro', joinStep: -10, leaveStep: 18.75 },
+      { code: 'DEN', role: 'Membro', joinStep: -10, leaveStep: 18.75 },
+      { code: 'FIN', role: 'Membro', joinStep: -10, leaveStep: 18.75 },
+      { code: 'POR', role: 'Membro', joinStep: -10, leaveStep: 18.75 },
       { code: 'TUR', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
-      { code: 'EST', role: 'Membro', joinStep: -9, leaveStep: 6, exitType: 'Sospeso / Occupato', exitReason: 'Annessione sovietica (1940)' },
-      { code: 'LAT', role: 'Membro', joinStep: -9, leaveStep: 6, exitType: 'Sospeso / Occupato', exitReason: 'Annessione sovietica (1940)' },
-      { code: 'LIT', role: 'Membro', joinStep: -9, leaveStep: 6, exitType: 'Sospeso / Occupato', exitReason: 'Annessione sovietica (1940)' },
+      { code: 'EST', role: 'Membro', joinStep: -10, leaveStep: 6, exitType: 'Sospeso / Occupato', exitReason: 'Annessione sovietica (1940)' },
+      { code: 'LAT', role: 'Membro', joinStep: -10, leaveStep: 6, exitType: 'Sospeso / Occupato', exitReason: 'Annessione sovietica (1940)' },
+      { code: 'LIT', role: 'Membro', joinStep: -10, leaveStep: 6, exitType: 'Sospeso / Occupato', exitReason: 'Annessione sovietica (1940)' },
       { code: 'MEX', role: 'Membro', joinStep: -3, leaveStep: 18.75 },
-      { code: 'ARG', role: 'Membro', joinStep: -9, leaveStep: 18.75 },
-      { code: 'CHL', role: 'Membro', joinStep: -9, leaveStep: 7, exitType: 'Uscito', exitReason: 'Ritiro del Cile (1938/40)' },
-      { code: 'COL', role: 'Membro', joinStep: -9, leaveStep: 18.75 },
+      { code: 'ARG', role: 'Membro', joinStep: -10, leaveStep: 18.75 },
+      { code: 'CHL', role: 'Membro', joinStep: -10, leaveStep: 7, exitType: 'Uscito', exitReason: 'Ritiro del Cile (1938/40)' },
+      { code: 'COL', role: 'Membro', joinStep: -10, leaveStep: 18.75 },
       { code: 'ECU', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'PRU', role: 'Membro', joinStep: -9, leaveStep: 5, exitType: 'Uscito', exitReason: 'Ritiro del Perù (1939)' },
-      { code: 'VEN', role: 'Membro', joinStep: -9, leaveStep: 3, exitType: 'Uscito', exitReason: 'Ritiro del Venezuela (1938/40)' },
+      { code: 'PRU', role: 'Membro', joinStep: -10, leaveStep: 5, exitType: 'Uscito', exitReason: 'Ritiro del Perù (1939)' },
+      { code: 'VEN', role: 'Membro', joinStep: -10, leaveStep: 3, exitType: 'Uscito', exitReason: 'Ritiro del Venezuela (1938/40)' },
       { code: 'EGY', role: 'Membro', joinStep: 0.75, leaveStep: 18.75 },
       { code: 'IRQ', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
-      { code: 'IRN', role: 'Membro', joinStep: -9, leaveStep: 18.75 },
+      { code: 'IRN', role: 'Membro', joinStep: -10, leaveStep: 18.75 },
       { code: 'AFG', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'SIA', role: 'Membro', joinStep: -9, leaveStep: 18.75 },
-      { code: 'ETH', role: 'Membro', joinStep: -9, leaveStep: 18.75 },
-      { code: 'LBR', role: 'Membro', joinStep: -9, leaveStep: 18.75 },
-      { code: 'BRA', role: 'Fondatore', joinStep: -9, leaveStep: -6, exitType: 'Uscito', exitReason: 'Ritiro effettivo nel giugno 1928 (notifica 1926)' },
+      { code: 'SIA', role: 'Membro', joinStep: -10, leaveStep: 18.75 },
+      { code: 'ETH', role: 'Membro', joinStep: -10, leaveStep: 18.75 },
+      { code: 'LBR', role: 'Membro', joinStep: -10, leaveStep: 18.75 },
+      { code: 'DOM', label: 'Repubblica Dominicana', role: 'Membro', joinStep: -10, leaveStep: 18.75 },
+      { code: 'BRA', role: 'Fondatore', joinStep: -10, leaveStep: -6, exitType: 'Uscito', exitReason: 'Ritiro effettivo nel giugno 1928 (notifica 1926)' },
     ],
   },
 
@@ -407,7 +420,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -9,
+        fromStep: -10,
         toStep: 9,
         status: 'inactive',
         statusLabel: 'Pre-Fondazione',
@@ -1177,7 +1190,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -9,
+        fromStep: -10,
         toStep: 23,
         status: 'inactive',
         statusLabel: 'Non Istituita',
@@ -1563,7 +1576,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -9,
+        fromStep: -10,
         toStep: 22,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -1635,7 +1648,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -9,
+        fromStep: -10,
         toStep: 19,
         status: 'inactive',
         statusLabel: 'Non Istituita',
@@ -1735,7 +1748,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -9,
+        fromStep: -10,
         toStep: 20,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -1814,7 +1827,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -9,
+        fromStep: -10,
         toStep: 22,
         status: 'inactive',
         statusLabel: 'Non Istituita',
@@ -2234,7 +2247,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -9,
+        fromStep: -10,
         toStep: 22,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -2332,7 +2345,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -9,
+        fromStep: -10,
         toStep: 11,
         status: 'active',
         statusLabel: 'Comintern Attivo',
@@ -2452,7 +2465,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -9,
+        fromStep: -10,
         toStep: 13,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -2551,7 +2564,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -9,
+        fromStep: -10,
         toStep: 16,
         status: 'inactive',
         statusLabel: 'Pre-Fondazione',
@@ -2847,7 +2860,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -9,
+        fromStep: -10,
         toStep: 16,
         status: 'active',
         statusLabel: 'Unione Panamericana',
@@ -3058,7 +3071,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -9,
+        fromStep: -10,
         toStep: -4,
         status: 'forming',
         statusLabel: 'Conferenza Imperiale (Pre-Westminster)',
@@ -3614,7 +3627,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -9,
+        fromStep: -10,
         toStep: 30,
         status: 'inactive',
         statusLabel: 'Non Istituita',
@@ -3719,7 +3732,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -9,
+        fromStep: -10,
         toStep: 31,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -3930,7 +3943,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -9,
+        fromStep: -10,
         toStep: 31,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -4016,7 +4029,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -9,
+        fromStep: -10,
         toStep: 36,
         status: 'inactive',
         statusLabel: 'Non Istituita',
@@ -4126,7 +4139,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -9,
+        fromStep: -10,
         toStep: 39,
         status: 'inactive',
         statusLabel: 'Non Ancora Istituita (Fondata il 25 Maggio 1963)',
@@ -4411,7 +4424,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -9,
+        fromStep: -10,
         toStep: 43,
         status: 'inactive',
         statusLabel: 'Non Ancora Istituita (Fondata l’8 Agosto 1967)',
@@ -4528,7 +4541,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -9,
+        fromStep: -10,
         toStep: 51,
         status: 'inactive',
         statusLabel: 'Non Ancora Sottoscritta (Consultazioni Dipoli 1972–73 · Ginevra 1973–75)',
@@ -4619,7 +4632,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -9,
+        fromStep: -10,
         toStep: 57,
         status: 'inactive',
         statusLabel: 'Non Ancora Istituito',
@@ -4675,7 +4688,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -9,
+        fromStep: -10,
         toStep: 67,
         status: 'inactive',
         statusLabel: 'Non Ancora Istituita',
@@ -4808,7 +4821,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -9,
+        fromStep: -10,
         toStep: 72,
         status: 'inactive',
         statusLabel: 'Non Ancora Istituito',
@@ -4840,6 +4853,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
 ];
 
 const INTERCALATED_ORG_STEP: Record<number, number> = {
+  97: -10,
   96: -9,
   95: -8,
   94: -7,

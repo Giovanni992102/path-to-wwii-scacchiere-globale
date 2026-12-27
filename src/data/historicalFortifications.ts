@@ -7808,6 +7808,111 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     ],
     activeSteps: [96],
   },
+  // ── 97: SCENARIO 31 DICEMBRE 1924 (6 LINEE TATTICHE) ──
+  {
+    id: "ruhr_and_all_rhineland_zones_occupied_1924",
+    name: "Ruhr, Düsseldorf & Tutte e 3 le Zone Renane Ancora Occupate (Dic 1924)",
+    nation: "FRA/BEL/UK vs GER",
+    builder: "Trattato di Versailles & Occupazione della Ruhr (1923–1925)",
+    description:
+      "Nonostante il Piano Dawes, al 31 dicembre 1924 Francia e Belgio occupano ancora Ruhr (Essen/Bochum/Dortmund) e Düsseldorf/Duisburg, oltre a tutte e tre le zone renane.",
+    type: "field",
+    color: "#ef4444",
+    coordinates: [
+      [6.10, 51.60], [7.60, 51.60], [7.80, 51.20], [7.60, 50.36], [8.24, 50.08], [8.48, 49.48], [8.22, 49.02], [7.15, 49.25], [6.10, 51.60],
+    ],
+    keyForts: [
+      { name: "Essen (Ruhr)", coords: [7.01, 51.45], desc: "Evacuata solo il 31 lug 1925." },
+      { name: "Colonia (1ª Zona)", coords: [6.96, 50.94], desc: "Evacuata solo il 31 gen 1926." },
+    ],
+    activeSteps: [97],
+  },
+  {
+    id: "hejaz_split_mecca_nejd_vs_medina_jeddah_1924",
+    name: "Hejaz Spaccato (Nejd a La Mecca/Ta'if vs Re Ali a Medina/Gedda · Dic 1924)",
+    nation: "SAU (Nejd) vs HEJAZ",
+    builder: "Seconda Guerra Saudita–Hascemita",
+    description:
+      "Dopo la presa di Ta'if (5 set) e La Mecca (13 ott), il Hejaz è spaccato tra Sultanato del Nejd e il Regno hascemita di Re Ali che conserva Medina, Gedda, Yanbu, Ma'an e Aqaba.",
+    type: "field",
+    color: "#16a34a",
+    coordinates: [
+      [38.50, 22.90], [39.83, 22.40], [41.20, 21.60], [41.00, 19.80],
+    ],
+    keyForts: [
+      { name: "La Mecca (Nejd · 13 Ott)", coords: [39.83, 21.39], desc: "Presa dalle milizie Ikhwan." },
+      { name: "Medina (Hejaz)", coords: [39.61, 24.47], desc: "Cade solo il 5 dic 1925." },
+    ],
+    activeSteps: [97],
+  },
+  {
+    id: "rif_republic_max_expansion_xauen_1924",
+    name: "Massima Espansione della Repubblica del Rif (Post-Xauen Nov 1924)",
+    nation: "RIF vs SPR",
+    builder: "Abd el-Krim — Ritiro Spagnolo dall'Entroterra",
+    description:
+      "Dopo lo sgombero spagnolo di Xauen (Chefchaouen) nel novembre 1924, la Repubblica del Rif raggiunge la massima estensione montuosa nel nord del Marocco.",
+    type: "field",
+    color: "#dc2626",
+    coordinates: [
+      [-5.45, 35.10], [-4.30, 35.35], [-3.30, 35.10], [-2.80, 34.70], [-4.90, 34.55],
+    ],
+    keyForts: [
+      { name: "Xauen / Chefchaouen", coords: [-5.26, 35.17], desc: "Evacuata dagli spagnoli nel nov 1924." },
+    ],
+    activeSteps: [97],
+  },
+  {
+    id: "sakhalin_north_japanese_occupation_1924",
+    name: "Occupazione Giapponese di Sakhalin Settentrionale (Pre-Mag 1925)",
+    nation: "JAP vs SOV",
+    builder: "Intervento Giapponese in Siberia (1920–1925)",
+    description:
+      "Al 31 dicembre 1924 il Giappone occupa ancora la metà settentrionale di Sakhalin a nord del 50° parallelo (evacuata il 15 maggio 1925 dopo il Trattato di Pechino).",
+    type: "field",
+    color: "#f97316",
+    coordinates: [
+      [142.00, 50.00], [144.20, 50.00], [143.20, 54.20], [141.90, 53.30],
+    ],
+    keyForts: [
+      { name: "Aleksandrovsk-Sachalinskij", coords: [142.16, 50.90], desc: "Restituita all'URSS il 15 mag 1925." },
+    ],
+    activeSteps: [97],
+  },
+  {
+    id: "central_asia_national_delimitation_1924",
+    name: "Delimitazione Nazionale dell'Asia Centrale (27 Ott 1924)",
+    nation: "SOV",
+    builder: "CEC URSS — Fine Bukhara, Khorezm & Turkestan ASSR",
+    description:
+      "Ricomposizione etno-nazionale che sostituisce Turkestan ASSR, Bukhara e Khorezm con RSS Uzbeka (incl. RSSA Tagika), RSS Turkmena e O.A. Kara-Kirghisa (ratifica unionale 13 mag 1925).",
+    type: "field",
+    color: "#b91c1c",
+    coordinates: [
+      [54.00, 41.50], [60.00, 42.50], [66.50, 43.00], [72.50, 41.00], [70.00, 38.00], [62.00, 36.50],
+    ],
+    keyForts: [
+      { name: "Bukhara / Samarcanda", coords: [64.42, 39.77], desc: "Nucleo della nuova RSS Uzbeka." },
+    ],
+    activeSteps: [97],
+  },
+  {
+    id: "mosul_brussels_line_1924",
+    name: "Linea di Bruxelles su Mosul (29 Ott 1924)",
+    nation: "UK/IRQ vs TUR",
+    builder: "Consiglio della Società delle Nazioni",
+    description:
+      "Frontiera provvisoria tracciata dal Consiglio SdN mantenendo il vilayet conteso di Mosul sotto amministrazione britannico-irachena in attesa del lodo definitivo (dic 1925).",
+    type: "field",
+    color: "#38bdf8",
+    coordinates: [
+      [41.30, 37.10], [42.60, 37.35], [44.00, 37.25], [44.80, 36.90],
+    ],
+    keyForts: [
+      { name: "Mosul", coords: [43.13, 36.34], desc: "Contesa fino al Trattato di Ankara (giu 1926)." },
+    ],
+    activeSteps: [97],
+  },
 ];
 
 export const HISTORICAL_NAVAL_BASES: NavalBase[] = [

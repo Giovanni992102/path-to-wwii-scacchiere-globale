@@ -14,6 +14,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1924,
   STEP_DIC_1925,
   STEP_DIC_1926,
   STEP_DIC_1927,
@@ -170,6 +171,50 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   const fid = String(feature?.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
   const meta = SAUDI_PROVINCE_META[fid];
   if (!meta) return base;
+
+  if (step === STEP_DIC_1924) {
+    if (fid === 'SA03' || fid === 'SA07') {
+      const note =
+        "31 Dicembre 1924: dopo la caduta di Ta'if (5 set) e La Mecca (13 ott), il Regno hascemita del Hejaz (Re Ali bin Hussein) conserva ancora Medina, Yanbu, Tabuk, Gedda, Ma'an e Aqaba (cadranno solo nel 1925!).";
+      return {
+        ...base,
+        o: 'HEJAZ',
+        fac: 'Neutrale',
+        name: `${meta.hist1931Name} — Regno del Hejaz (Re Ali bin Hussein)`,
+        adminEntity: 'Regno Hascemita del Hejaz (HEJAZ_1917 · Resiste a Medina/Gedda)',
+        note,
+        historicalContext: note,
+      };
+    }
+    if (fid === 'SA09' || fid === 'SA14') {
+      const note =
+        "31 Dicembre 1924: l'Emirato idrisita dell'Asir (Sabya / Jizan) è pienamente indipendente (protettorato saudita solo il 21 ott 1926).";
+      return {
+        ...base,
+        o: 'ASIR',
+        fac: 'Neutrale',
+        name: "Emirato Idrisita dell'Asir (Indipendente fino al 21 Ott 1926)",
+        adminEntity: "Emirato Idrisita dell'Asir — Sabya",
+        note,
+        historicalContext: note,
+      };
+    }
+    const isMecca = fid === 'SA02';
+    const note = isMecca
+      ? "5 Settembre / 13 Ottobre 1924: le milizie Ikhwan del Sultanato del Nejd conquistano Ta'if e La Mecca (abdicazione di Sharif Hussein a favore del figlio Ali). Gedda e Medina restano ancora hascemite!"
+      : "31 Dicembre 1924: Sultanato del Nejd e sue Dipendenze (Ibn Saud · invasione del Hejaz in corso).";
+    return {
+      ...base,
+      o: 'SAU',
+      fac: 'Neutrale',
+      name: isMecca ? "Makkah / La Mecca & Ta'if (Conquistate dal Nejd · Ott 1924)" : meta.hist1931Name,
+      adminEntity: isMecca
+        ? 'Sultanato del Nejd — Occupazione de facto di La Mecca e Ta’if (NEJD_1921)'
+        : 'Sultanato del Nejd e sue Dipendenze (NEJD_1921)',
+      note,
+      historicalContext: note,
+    };
+  }
 
   if (step === STEP_DIC_1925) {
     if (fid === 'SA09' || fid === 'SA14') {

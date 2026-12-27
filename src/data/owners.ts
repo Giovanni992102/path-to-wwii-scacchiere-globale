@@ -4549,6 +4549,19 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     aliases: ['ASIR', 'ASIR_1909', 'IDRISID_EMIRATE_OF_ASIR'],
     isSubject: false,
   },
+  HEJAZ: {
+    id: 'HEJAZ',
+    c: '#15803d',
+    f: 'Neutrale',
+    l: () => 'Regno Hascemita del Hejaz (Re Ali bin Hussein · Gedda & Medina fino a Dic 1925)',
+    shortName: 'Regno del Hejaz',
+    leader: 'Re Ali bin Hussein (Dinastia Hascemita)',
+    capital: 'Gedda / Medina',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['HEJAZ', 'HEJAZ_1917', 'KINGDOM_OF_HEJAZ', 'REGNO_DEL_HEJAZ'],
+    isSubject: false,
+  },
 
   // ==========================================
   // FALLBACK NEUTRALE GENERALE

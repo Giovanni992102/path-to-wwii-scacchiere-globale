@@ -1510,9 +1510,28 @@ export const STEPS: StepInfo[] = [
         "USA: Pres. Calvin Coolidge (mandato pieno eletto 4 mar; Alaska pre-1927). Nicaragua: truppe USA ritirate ad ago 1925 (NO Marines al 31 dic!), golpe Chamorro (El Lomazo 25 ott). Haiti: occupazione USA. Messico: Calles (pre-Legge Calles / Cristera 1926). Brasile: Pres. Artur Bernardes (Coluna Prestes, membro SdN senza preavviso). Cile: Costituzione (set) & Pres. Emiliano Figueroa (23 dic), Tacna+Arica cilene. Ecuador: Revolución Juliana (9 lug). Labrador ancora conteso tra Québec e Terranova. Leticia PRU. Chaco Boreal senza guerra.",
     },
   },
+  // ── 97: DIC 1924 (NUOVA PRIMA TAPPA CRONOLOGICA ASSOLUTA — PRIMA DI DIC 1925) ──
+  {
+    d: 'DIC 1924',
+    t: 'Fine Stato Libero di Fiume, 1ª Costituzione URSS, Mongolia Popolare, Rep. Ellenica, Losanna, Dawes, Crisi Matteotti & Hejaz Spaccato (≤ 31 Dic 1924)',
+    headline: 'Ingresso DOM nella SdN, Ruhr & Sakhalin Nord Occupate, Kristiania, Principato Albania, La Mecca Nejd vs Medina Hejaz & Rif dopo Xauen',
+    desc: "Al 31 dicembre 1924 (nuova prima tappa cronologica assoluta) il Trattato di Roma (27 gen / 22 feb) estingue lo Stato Libero di Fiume (Fiume all'Italia, Sušak al Regno SCS). Muore Lenin (21 gen -> Leningrado 26 gen), viene ratificata la 1ª Costituzione URSS (31 gen, 4 SSR costituenti; delimitazione Asia Centrale 27 ott in attesa ratifica 13 mag 1925; RSSA Moldava 12 ott; 1° allargamento RSSB mar). In Turchia sono aboliti il Califfato (3 mar) ed entra in vigore il Trattato di Losanna (6 ago); nasce la Seconda Repubblica Ellenica (25 mar); viene proclamata la Repubblica Popolare di Mongolia (26 nov, Ulan Bator). La Repubblica Dominicana (fine occupazione USA set) entra nella SdN (29 set, unico nuovo membro 1924; Germania ancora FUORI!). Il Piano Dawes stabilizza il marco (Reichsmark), ma Ruhr, Düsseldorf e le 3 zone renane restano ancora occupate. In Italia esplode la Crisi Matteotti (NO discorso 3 gen 1925!); in UK torna Baldwin (4 nov); in Francia governa il Cartel des Gauches (Herriot); in Germania Ebert vivo e Marx ad interim; in Albania Zogu riprende Tirana il 24 dic (ancora Principato!); Norvegia ancora Kristiania; Oltre Giuba ancora Kenya UK; Sakhalin Nord ancora JAP. In Arabia il Nejd prende Ta'if (5 set) e La Mecca (13 ott), spaccando il Hejaz (Re Ali tiene Medina, Gedda, Ma'an e Aqaba); Asir indipendente; Rif alla massima espansione dopo Xauen; Khuzestan sottomesso da Reza Khan (Ahmad Shah Qajar titolare). In Cina Colpo di Pechino (23 ott, Puyi espulso 5 nov, Duan Qirui), mentre Sun Yat-sen (vivo!) guida la base KMT di Canton (Whampoa).",
+    theaterEvents: {
+      europe:
+        "Estinto Stato Libero di Fiume (Tr. Roma 27 gen / 22 feb: Fiume ITA, Sušak YUG). Italia: Crisi Matteotti (10 giu) & Aventino — NO discorso 3 gen 1925! Germania (Weimar, FUORI SdN): Pres. Ebert vivo, Canc. Marx ad interim, scarcerazione Hitler (20 dic), Piano Dawes / Reichsmark, ma Ruhr, Düsseldorf e tutte e 3 le zone renane ANCORA occupate! UK: MacDonald (gen) -> 2° Baldwin (4 nov, lettera Zinov'ev), riconoscimento URSS (1° feb). Francia: Cartel des Gauches (Doumergue/Herriot, riconoscimento URSS 28 ott, Terre Adélie). Seconda Repubblica Ellenica (25 mar, GRE_1924). Albania: Rivoluzione Fan Noli (giu) -> ritorno Zogu (24 dic, ancora Principato ALB_1920!). Norvegia: capitale ancora Kristiania (Oslo il 1° gen 1925!). Estonia: fallito golpe comunista a Tallinn (1° dic). URSS: morte Lenin (21 gen), Leningrado (26 gen), 1ª Costituzione (31 gen, 4 SSR), 1° allargamento RSSB (Vitebsk/Mogilëv, Gomel' ancora RUS_SFSR_1918), RSSA Moldava (12 ott), Rivolta d'Agosto in Georgia, delimitazione Asia Centrale (27 ott).",
+      asia:
+        "Cina: Colpo di Pechino (23 ott, Feng Yuxiang), Puyi espulso (5 nov), Duan Qirui (24 nov); Sun Yat-sen vivo a Canton (Whampoa, base KMT Guangdong/Hainan — NO Governo Nazionale fino a lug 1925!). Repubblica Popolare di Mongolia proclamata (26 nov, Ulan Bator, MON_1924). Sakhalin Settentrionale ANCORA occupata JAP (fino a mag 1925!). Giappone: Imperatore Taishō & Katō Takaaki (11 giu). Medio Oriente: abolizione Califfato (3 mar), Costituzione turca (20 apr), Losanna in vigore (6 ago), Linea di Bruxelles su Mosul (29 ott); Hejaz spaccato (SA02 La Mecca/Ta'if -> Nejd SAU; SA03/SA07 Medina/Gedda/Aqaba -> HEJAZ Re Ali); Asir indipendente (ASIR); Khuzestan sottomesso da Reza Khan (Ahmad Shah Qajar ancora Scià!). Afghanistan Emirato (AFG_1921). Tannu Tuva (TUV_1921). Australia capitale Melbourne.",
+      africa:
+        "Repubblica del Rif (ES_RIF = RIF) alla massima espansione dopo il ritiro spagnolo da Xauen (nov 1924). Tangeri avvia regime internazionale tripartito. Egitto: assassinio Sir Lee Stack (19 nov) -> dimissioni Zaghlul, ultimatum UK sul Sudan; Giarabub ancora Egitto! Oltre Giuba (firmato 15 lug) ANCORA parte del Kenya britannico (consegna giu 1925!). Libia: 7 province SENUSSI libere. Sudafrica: Red Ensign SAF_1912.",
+      americas:
+        "Repubblica Dominicana: fine occupazione USA (set 1924, Horacio Vásquez) e ammissione nella SdN (29 set — unico nuovo membro 1924!). Haiti ancora occupata USA; Nicaragua con guardia di legazione USA a Managua. USA: Immigration Act & Indian Citizenship Act; Coolidge rieletto (4 nov). Messico: Calles (1° dic). Brasile: Artur Bernardes (Revolta Paulista lug 1924). Cile: Giunta Militare (Ruido de Sables set 1924). Labrador conteso. Leticia PRU.",
+    },
+  },
 ];
 
-/** Indice stabile dello scenario intercalato 31 Dicembre 1925 (nuova prima tappa cronologica assoluta, prima di DIC 1926). */
+/** Indice stabile dello scenario intercalato 31 Dicembre 1924 (nuova prima tappa cronologica assoluta, prima di DIC 1925). */
+export const STEP_DIC_1924 = 97;
+/** Indice stabile dello scenario intercalato 31 Dicembre 1925 (posizionato cronologicamente tra 97 e 95). */
 export const STEP_DIC_1925 = 96;
 /** Indice stabile dello scenario intercalato 31 Dicembre 1926 (posizionato cronologicamente tra 96 e 94). */
 export const STEP_DIC_1926 = 95;
@@ -1553,8 +1572,9 @@ export const STEP_DIC_1945 = 84;
 /** Indice stabile dello scenario intercalato 31 Dicembre 1946 (posizionato cronologicamente tra 84 e 19). */
 export const STEP_DIC_1946 = 85;
 
-/** Sequenza cronologica canonica dell'intera timeline: DIC 1925 (96) -> ... -> DIC 1999 (76). */
+/** Sequenza cronologica canonica dell'intera timeline: DIC 1924 (97) -> ... -> DIC 1999 (76). */
 export const TIMELINE_ORDER: readonly number[] = [
+  STEP_DIC_1924,
   STEP_DIC_1925,
   STEP_DIC_1926,
   STEP_DIC_1927,
