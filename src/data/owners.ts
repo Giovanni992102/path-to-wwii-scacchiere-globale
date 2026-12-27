@@ -4523,6 +4523,32 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     aliases: ['BEIYANG', 'BEIYANG_1912', 'CHI_BEIYANG', 'BEIYANG_GOVERNMENT'],
     isSubject: false,
   },
+  RIF: {
+    id: 'RIF',
+    c: '#b91c1c',
+    f: 'Neutrale',
+    l: () => 'Repubblica Confederata delle Tribù del Rif (1921 – 27 Mag 1926)',
+    shortName: 'Rep. del Rif',
+    leader: 'Muhammad ibn Abd al-Karim (Abd el-Krim)',
+    capital: 'Ajdir / Rif',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['RIF', 'RIF_1921', 'REPUBLIC_OF_THE_RIF', 'REPUBBLICA_DEL_RIF'],
+    isSubject: false,
+  },
+  ASIR: {
+    id: 'ASIR',
+    c: '#0f766e',
+    f: 'Neutrale',
+    l: () => "Emirato Idrisita dell'Asir (Indipendente fino al 21 Ott 1926)",
+    shortName: "Emirato dell'Asir",
+    leader: 'Ali ibn Muhammad al-Idrisi (Emirato Idrisita)',
+    capital: 'Sabya',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['ASIR', 'ASIR_1909', 'IDRISID_EMIRATE_OF_ASIR'],
+    isSubject: false,
+  },
 
   // ==========================================
   // FALLBACK NEUTRALE GENERALE

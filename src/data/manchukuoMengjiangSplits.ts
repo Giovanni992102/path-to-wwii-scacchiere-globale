@@ -10,6 +10,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1925,
   STEP_DIC_1926,
   STEP_DIC_1927,
   STEP_DIC_1928,
@@ -152,6 +153,24 @@ export function refineManMejSplitTimeline(
   step: number,
   parentRes: ResolvedTerritory
 ): ResolvedTerritory {
+  // 0b. Scenario DIC 1925 (Step 96): TUTTE le split Manciuria/Rehe/Hebei/Shanxi/Alxa-Hetao = BEIYANG (5 colori · pre-Spedizione del Nord!)
+  if (step === STEP_DIC_1925) {
+    if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
+      const note =
+        fidUpper === 'CHN_INNER_MONGOLIA_WEST'
+          ? '31 Dicembre 1925: Alxa, Ejin e Suiyuan occidentale sotto il Guominjun di Feng Yuxiang (5 colori BEIYANG_1912; si allineerà al KMT solo nel settembre 1926).'
+          : '31 Dicembre 1925: territorio sotto bandiera a cinque colori (Governo Beiyang / Zhang Zuolin / Yan Xishan; ZERO Spedizione del Nord, ZERO Manciukuò).';
+      return {
+        ...parentRes,
+        o: 'BEIYANG',
+        fac: 'Neutrale',
+        adminEntity: 'Repubblica di Cina — Governo Beiyang / Warlords (5 Colori BEIYANG_1912)',
+        note,
+        historicalContext: note,
+      };
+    }
+  }
+
   // 0a. Scenario DIC 1926 (Step 95): Manciuria/Rehe/Hebei Or./Chahar Sud/Shanxi Nord (Yan Xishan) = BEIYANG (5 colori),
   //     solo CHN_INNER_MONGOLIA_WEST (Guominjun / Feng Yuxiang) = CHI!
   if (step === STEP_DIC_1926) {

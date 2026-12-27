@@ -7705,6 +7705,109 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     ],
     activeSteps: [95],
   },
+  // ── 96: SCENARIO 31 DICEMBRE 1925 (6 LINEE TATTICHE) ──
+  {
+    id: "rhineland_all_3_zones_occupied_ruhr_evacuated_1925",
+    name: "Renania Tutte e 3 le Zone Occupate (Colonia Inclusa · Ruhr Evacuata Lug–Ago 1925)",
+    nation: "UK/FRA/BEL vs GER",
+    builder: "Trattato di Versailles & Piano Dawes",
+    description:
+      "Dopo l'evacuazione della Ruhr e di Düsseldorf/Duisburg (lug–ago 1925), tutte e tre le zone renane di Versailles restano ancora occupate, inclusa la 1ª Zona (Colonia, evacuata il 31 gen 1926).",
+    type: "field",
+    color: "#ef4444",
+    coordinates: [
+      [6.10, 51.35], [7.25, 51.05], [7.60, 50.36], [8.24, 50.08], [8.48, 49.48], [8.22, 49.02], [7.15, 49.25], [6.10, 51.35],
+    ],
+    keyForts: [
+      { name: "Colonia (1ª Zona · Ancora UK/BEL)", coords: [6.96, 50.94], desc: "Evacuata solo il 31 gennaio 1926." },
+    ],
+    activeSteps: [96],
+  },
+  {
+    id: "rif_republic_alhucemas_besieged_1925",
+    name: "Repubblica del Rif Accerchiata (Post-Alhucemas Set 1925)",
+    nation: "SPR/FRA vs RIF",
+    builder: "Offensiva Congiunta Franco-Spagnola vs Abd el-Krim",
+    description:
+      "Dopo lo sbarco spagnolo di Alhucemas (8 set) e la presa di Ajdir (2 ott), la Repubblica del Rif resiste ancora nelle zone montuose interne fino al 27 maggio 1926.",
+    type: "field",
+    color: "#b91c1c",
+    coordinates: [
+      [-5.10, 35.10], [-4.30, 35.25], [-3.75, 35.15], [-3.10, 34.80], [-4.40, 34.65],
+    ],
+    keyForts: [
+      { name: "Alhucemas / Ajdir", coords: [-3.90, 35.20], desc: "Sbarco spagnolo dell'8 settembre 1925." },
+    ],
+    activeSteps: [96],
+  },
+  {
+    id: "great_syrian_revolt_peak_1925",
+    name: "Grande Rivolta Siriana al Culmine (Jabal al-Druze / Damasco Ott 1925)",
+    nation: "FRA vs Insorti Siriani",
+    builder: "Mandato Francese della Siria vs Movimento Druso-Nazionalista",
+    description:
+      "Al 31 dicembre 1925 la Grande Rivolta Siriana divampa tra Jabal al-Druze, Ghuta e Damasco (bombardata dall'artiglieria francese il 18–20 ottobre).",
+    type: "field",
+    color: "#dc2626",
+    coordinates: [
+      [35.75, 32.55], [36.56, 32.71], [36.45, 33.50], [36.00, 33.70],
+    ],
+    keyForts: [
+      { name: "Damasco (18–20 Ott 1925)", coords: [36.28, 33.51], desc: "Bombardamento francese della capitale siriana." },
+    ],
+    activeSteps: [96],
+  },
+  {
+    id: "hejaz_nejd_medina_jeddah_fall_1925",
+    name: "Conquista de facto del Hejaz (Medina 5 Dic & Gedda 17 Dic · Asir Indip.)",
+    nation: "SAU (Nejd) vs Hejaz / ASIR",
+    builder: "Sultanato del Nejd di Ibn Saud",
+    description:
+      "Dopo la presa di Medina e Gedda il Hejaz cade sotto controllo de facto del Nejd (titolo Re del Hejaz solo l'8 gen 1926); l'Emirato idrisita dell'Asir resta indipendente a sud.",
+    type: "field",
+    color: "#16a34a",
+    coordinates: [
+      [39.61, 24.47], [39.17, 21.54], [40.40, 19.60], [42.63, 17.15],
+    ],
+    keyForts: [
+      { name: "Gedda (17 Dic 1925)", coords: [39.17, 21.54], desc: "Caduta ultima roccaforte hascemita." },
+    ],
+    activeSteps: [96],
+  },
+  {
+    id: "china_canton_kmt_base_pre_expedition_1925",
+    name: "Base KMT di Canton (Pre-Spedizione del Nord 1926)",
+    nation: "CHI vs BEIYANG",
+    builder: "Governo Nazionale KMT (1° Lug 1925)",
+    description:
+      "Confine settentrionale della base rivoluzionaria KMT–PCC nel Guangdong/Guangxi al 31 dicembre 1925: la Spedizione del Nord partirà soltanto il 9 luglio 1926.",
+    type: "field",
+    color: "#3b82f6",
+    coordinates: [
+      [108.50, 24.90], [111.50, 25.30], [113.80, 25.00], [116.80, 24.40],
+    ],
+    keyForts: [
+      { name: "Canton (1° Lug 1925)", coords: [113.26, 23.13], desc: "Sede del Governo Nazionale KMT." },
+    ],
+    activeSteps: [96],
+  },
+  {
+    id: "oltre_giuba_and_somaliland_1925",
+    name: "Oltre Giuba (Colonia Separata 29 Giu 1925) & Operazioni De Vecchi",
+    nation: "ITA vs Sultanati Somali",
+    builder: "Regno d'Italia — Corno d'Africa",
+    description:
+      "Cessione britannica dell'Oltre Giuba (Chisimaio, colonia italiana separata fino al 30 giu 1926) e campagne di sottomissione dei sultanati di Obbia e Migiurtinia (ott 1925).",
+    type: "field",
+    color: "#0ea5e9",
+    coordinates: [
+      [41.00, 2.20], [42.55, -0.36], [45.34, 2.04], [48.52, 5.35], [50.80, 10.50],
+    ],
+    keyForts: [
+      { name: "Chisimaio / Oltre Giuba", coords: [42.55, -0.36], desc: "Ceduta dal Kenya UK il 29 giugno 1925." },
+    ],
+    activeSteps: [96],
+  },
 ];
 
 export const HISTORICAL_NAVAL_BASES: NavalBase[] = [

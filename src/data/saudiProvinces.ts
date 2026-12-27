@@ -14,6 +14,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1925,
   STEP_DIC_1926,
   STEP_DIC_1927,
   STEP_DIC_1928,
@@ -169,6 +170,37 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   const fid = String(feature?.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
   const meta = SAUDI_PROVINCE_META[fid];
   if (!meta) return base;
+
+  if (step === STEP_DIC_1925) {
+    if (fid === 'SA09' || fid === 'SA14') {
+      const note =
+        "31 Dicembre 1925 (anti-anacronismo critico): l'Emirato idrisita dell'Asir (Sabya / Jizan) è ANCORA INDIPENDENTE! Diventerà protettorato saudita solo con il Trattato di La Mecca del 21 ottobre 1926.";
+      return {
+        ...base,
+        o: 'ASIR',
+        fac: 'Neutrale',
+        name: "Emirato Idrisita dell'Asir (Indipendente fino al 21 Ott 1926)",
+        adminEntity: "Emirato Idrisita dell'Asir — Sabya (Indipendente)",
+        note,
+        historicalContext: note,
+      };
+    }
+    const isHejaz = fid === 'SA02' || fid === 'SA03' || fid === 'SA07';
+    const note = isHejaz
+      ? "Dicembre 1925: dopo Medina (5 dic) e Gedda (17 dic), il Regno hascemita del Hejaz crolla de facto sotto il Sultanato del Nejd (Ibn Saud). La proclamazione formale a Re del Hejaz avverrà solo l'8 gennaio 1926!"
+      : "31 Dicembre 1925: Sultanato del Nejd e sue Dipendenze (Ibn Saud; Trattati di Bahra e Hadda 1–2 nov 1925 con UK su Wadi Sirhan, Iraq e Transgiordania).";
+    return {
+      ...base,
+      o: 'SAU',
+      fac: 'Neutrale',
+      name: isHejaz ? `${meta.hist1931Name} (Conquista de facto Nejd Dic 1925)` : meta.hist1931Name,
+      adminEntity: isHejaz
+        ? 'Sultanato del Nejd — Hejaz Conquistato de facto (Pre-Proclamazione 8 Gen 1926)'
+        : 'Sultanato del Nejd e sue Dipendenze (NEJD_1921 · Pre-1926)',
+      note,
+      historicalContext: note,
+    };
+  }
 
   if (step === STEP_DIC_1926) {
     const isAsir = fid === 'SA09' || fid === 'SA14';

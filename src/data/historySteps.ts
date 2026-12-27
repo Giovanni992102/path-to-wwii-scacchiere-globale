@@ -1493,9 +1493,28 @@ export const STEPS: StepInfo[] = [
         "USA: Pres. Calvin Coolidge (Alaska pre-US_ALASKA_1927). Canada: crisi King–Byng (giu), ritorno Mackenzie King (set). Labrador ancora conteso tra Québec (CAN) e Terranova (NFLD, pre-sentenza 1° mar 1927!). Brasile: Pres. Washington Luís (15 nov, Coluna Prestes, ancora membro SdN nonostante preavviso di giu 1926!). Messico: Legge Calles (31 lug) e scoppio della Guerra Cristera. Nicaragua: guerra civile costituzionalista e sbarco Marines USA (dic 1926, pre-Espino Negro/Sandino 1927). Haiti: occupazione USA. Tacna–Arica: plebiscito fallito (giu), entrambe cilene (CHL). Leticia: amministrata dal Perù (PRU). Chaco Boreal senza scontri. Isola Bouvet non ancora rivendicata dalla Norvegia (dic 1927).",
     },
   },
+  // ── 96: DIC 1925 (NUOVA PRIMA TAPPA CRONOLOGICA ASSOLUTA — PRIMA DI DIC 1926) ──
+  {
+    d: 'DIC 1925',
+    t: 'Locarno Firmato, Evacuazione Ruhr, Repubblica d’Albania, Dinastia Pahlavi, URSS 6 SSR, Sakhalin Nord, Oltre Giuba, Rif & Canton KMT (≤ 31 Dic 1925)',
+    headline: 'Caduta Hejaz (Medina/Gedda), Asir Indipendente, Colonia Occupata, Gomel’ RSFSR, Svalbard NOR, Petrich & Governo Nazionale Canton',
+    desc: "Al 31 dicembre 1925 (nuova prima tappa cronologica assoluta) non entrano nuovi membri SdN (Germania ancora FUORI fino all'8 set 1926!). Gli Accordi di Locarno sono firmati (1° dic, non ancora in vigore); Francia e Belgio hanno evacuato la Ruhr e Düsseldorf/Duisburg (lug–ago), ma restano occupate tutte e tre le zone renane inclusa Colonia (1ª Zona, fino al 31 gen 1926). Nasce la Repubblica d'Albania (Ahmet Zogu, gen), in Persia cadono i Qajar e sale al trono Reza Shah Pahlavi (dic, pre-incoronazione apr 1926), in Italia il discorso del 3 gennaio apre la dittatura aperta (NO scioglimento partiti fino a nov 1926). L'URSS sale da 4 a 6 SSR (13 mag: RSS Uzbeka e Turkmena; Gomel' ancora in RSFSR), riprende Sakhalin settentrionale dal Giappone (15 mag, Trattato di Pechino) e celebra il XIV Congresso PCUS(b). Entrano in vigore il Trattato delle Svalbard (NOR, 14 ago) e lo status di Colonia della Corona per Cipro (1° mag). In Medio Oriente e Africa: caduta de facto del Hejaz (Medina 5 dic, Gedda 17 dic -> Nejd di Ibn Saud; NO Re del Hejaz fino all'8 gen 1926; Emirato dell'Asir ancora indipendente), Ma'an/Aqaba incorporate in Transgiordania (giu), trattati di Bahra/Hadda (nov), lodo SdN su Mosul all'Iraq (16 dic, contestato da Turchia), rivolta di Sheikh Said repressa, Grande Rivolta Siriana al culmine (bombardamento Damasco ott), Repubblica del Rif ancora attiva dopo Alhucemas, Oltre Giuba ceduto all'Italia (29 giu, colonia separata) e accordo su Giarabub (6 dic). In Cina nasce il Governo Nazionale KMT a Canton (1° lug; ZERO Spedizione del Nord), mentre il resto del Paese è diviso tra Beiyang, Feng Yuxiang, Zhang Zuolin e Sun Chuanfang.",
+    theaterEvents: {
+      europe:
+        "NO Città del Vaticano e NO Ararat. Germania (Weimar, FUORI SdN!): Pres. Hindenburg (12 mag dopo morte Ebert), Canc. Hans Luther; evacuate Ruhr (31 lug) e Düsseldorf/Duisburg (25 ago), ma ANCORA occupate tutte e 3 le zone renane inclusa Colonia 1ª Zona (DEA2* UK/BEL fino al 31 gen 1926!); firma Locarno (1° dic). Regno Unito di Gran Bretagna e Irlanda (Baldwin; Cipro Colonia della Corona 1° mag; Accordo confine irlandese 3 dic). Francia: Briand (28 nov, Cartel des Gauches). Italia: discorso 3 gennaio & legge 24 dic sul Capo del Governo (NO Tribunale Speciale). Albania: Repubblica (21/31 gen, Ahmet Zogu, ALB_1925, NO 1° Tirana). Grecia: dittatura Gen. Pangalos (25 giu). Bulgaria: attentato Santa Nedelya (16 apr) & incidente Petrich (ott, mediazione SdN). Norvegia: Oslo (1° gen) & Trattato delle Svalbard (NO0B2 = NOR, 14 ago). Polonia (pre-Piłsudski mag 1926), Portogallo (Prima Repubblica, pre-28 mag 1926), Lituania (pre-Smetona dic 1926). URSS: 6 SSR (13 mag: +Uzbeka UZB_SSR_1925 & Turkmena TKM_SSR_1925), Gomel' ANCORA RSFSR (RUS_SFSR_1925), XIV Congresso PCUS(b) (dic), Trockij rimosso da Affari Militari (gen).",
+      asia:
+        "Cina pre-Spedizione del Nord: Governo Nazionale KMT a Canton (1° lug, Guangdong/Hainan/Guangxi — Wang Jingwei / Chiang Kai-shek; ZERO Spedizione del Nord fino a lug 1926!), resto della Cina sotto Beiyang (Duan Qirui), Guominjun (Feng Yuxiang), Zhang Zuolin (ammutinamento Guo Songling nov–dic) e Sun Chuanfang (Movimento 30 Maggio a Shanghai). Sakhalin settentrionale restituita dal Giappone all'URSS (15 mag, Trattato di Pechino 20 gen). Giappone: Imperatore Taishō ANCORA VIVO (Chian Ijiho 22 apr, suffragio maschile 5 mag). Medio Oriente: caduta Medina (5 dic) e Gedda (17 dic) al Sultanato del Nejd (NEJD_1921; NO titolo Re del Hejaz fino all'8 gen 1926!), Emirato idrisita dell'Asir ANCORA INDIPENDENTE (SA09/SA14 = ASIR), Ma'an/Aqaba in Transgiordania (giu), trattati Bahra/Hadda (1–2 nov), Mosul assegnata all'Iraq dalla SdN (16 dic, ancora contestata da Turchia!), Grande Rivolta Siriana al culmine (bombardamento Damasco ott), rivolta Sheikh Said repressa (feb–apr). Persia: deposizione Qajar (31 ott), Reza Shah Pahlavi (dic, pre-incoronazione apr 1926). Afghanistan: ancora Emirato (AFG_1921). Tannu Tuva: TUV_1921. India Britannica: Lord Reading. Australia: capitale Melbourne.",
+      africa:
+        "Repubblica del Rif (ES_RIF = RIF) ANCORA VIVA sul terreno nonostante lo sbarco spagnolo di Alhucemas (8 set) e la presa di Ajdir (2 ott)! Tangeri Zona Internazionale. Corno d'Africa: Oltre Giuba ceduto da UK all'Italia (29 giu, colonia separata pre-giu 1926) & offensive De Vecchi su Obbia/Migiurtinia (ott). Libia: accordo Giarabub firmato con l'Egitto (6 dic, consegna fisica feb 1926); 7 province SENUSSI libere. Unione Sudafricana: Red Ensign SAF_1912. Etiopia: Imperatrice Zewditu.",
+      americas:
+        "USA: Pres. Calvin Coolidge (mandato pieno eletto 4 mar; Alaska pre-1927). Nicaragua: truppe USA ritirate ad ago 1925 (NO Marines al 31 dic!), golpe Chamorro (El Lomazo 25 ott). Haiti: occupazione USA. Messico: Calles (pre-Legge Calles / Cristera 1926). Brasile: Pres. Artur Bernardes (Coluna Prestes, membro SdN senza preavviso). Cile: Costituzione (set) & Pres. Emiliano Figueroa (23 dic), Tacna+Arica cilene. Ecuador: Revolución Juliana (9 lug). Labrador ancora conteso tra Québec e Terranova. Leticia PRU. Chaco Boreal senza guerra.",
+    },
+  },
 ];
 
-/** Indice stabile dello scenario intercalato 31 Dicembre 1926 (nuova prima tappa cronologica assoluta, prima di DIC 1927). */
+/** Indice stabile dello scenario intercalato 31 Dicembre 1925 (nuova prima tappa cronologica assoluta, prima di DIC 1926). */
+export const STEP_DIC_1925 = 96;
+/** Indice stabile dello scenario intercalato 31 Dicembre 1926 (posizionato cronologicamente tra 96 e 94). */
 export const STEP_DIC_1926 = 95;
 /** Indice stabile dello scenario intercalato 31 Dicembre 1927 (posizionato cronologicamente tra 95 e 93). */
 export const STEP_DIC_1927 = 94;
@@ -1534,8 +1553,9 @@ export const STEP_DIC_1945 = 84;
 /** Indice stabile dello scenario intercalato 31 Dicembre 1946 (posizionato cronologicamente tra 84 e 19). */
 export const STEP_DIC_1946 = 85;
 
-/** Sequenza cronologica canonica dell'intera timeline: DIC 1926 (95) -> ... -> DIC 1999 (76). */
+/** Sequenza cronologica canonica dell'intera timeline: DIC 1925 (96) -> ... -> DIC 1999 (76). */
 export const TIMELINE_ORDER: readonly number[] = [
+  STEP_DIC_1925,
   STEP_DIC_1926,
   STEP_DIC_1927,
   STEP_DIC_1928,
