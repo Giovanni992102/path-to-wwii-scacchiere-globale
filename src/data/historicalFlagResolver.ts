@@ -128,6 +128,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   88: '1933-12-31', // DIC 1933: Intercalato tra DIC 1932 e DIC 1934 · Germania Hitler Canc. (30 gen), monopartitismo NSDAP (14 lug), Hindenburg vivo, doppia bandiera co-ufficiale (GER + GER_1933 12 mar), uscita SdN (14 ott); Giappone Rapporto Lytton & uscita SdN (27 mar), Op. Nekka / Rehe-Jehol annesso allo Stato del Manciukuò (mar, pre-Impero 1934), Tregua di Tanggu (31 mag); Repubblica Popolare del Fujian (FPG_1933, 20 nov); 1ª Repubblica del Turkestan Orientale a Kashgar (ETR_1933, Kökbayraq, 12 nov) vs Sheng Shicai Ürümqi (12 apr); Soviet Jiangxi/Ruijin attivo (5ª Campagna, NO Lunga Marcia); Saar SdN (SAAR_1920), Renania smilitarizzata, Grecia 2ª Rep. (GRE_1924), Austria decreti Dollfuss (4 mar), Portogallo Estado Novo (11 apr), Spagna Bienio Negro (voto femminile 19 nov), Romania Duca assassinato (29 dic), Groenlandia Orientale->DEN (5 apr); URSS fuori dalla SdN (OGPU, 7 SSR, Charkov cap. RSSU, Holodomor, riconoscimento USA 16 nov); USA New Deal (4 mar), XXI Emendamento (5 dic); Nicaragua libero (2 gen, Sandino vivo), Haiti occupata USA, Trapezio di Leticia sotto Commissione SdN (SDN_LETICIA, 23 giu), Cuba caduta Machado/Batista, Perù Benavides, Uruguay Terra, Chaco Campo Vía & tregua natalizia, Terranova ancora Dominion autonomo (NFLD_1904); Tibet morte 13° Dalai Lama, Iraq Simele/Re Ghazi, Arabia Saudita SOCAL, Etiopia 100% sovrana pre-Walwal, Tripolitania & Cirenaica separate.
   89: '1932-12-31', // DIC 1932: Intercalato tra DIC 1931 e DIC 1933 · Regno dell'Iraq indipendente & SdN (3 ott, Re Faysal I); Regno dell'Arabia Saudita unificato (23 set, SAU_1932 con banda bianca); Stato del Manciukuò (1° mar, Puyi Capo Esecutivo, Harbin 5 feb, Rapporto Lytton 2 ott — Rehe/Jehol ANCORA cinese!); Siam monarchia costituzionale (24 giu / 10 dic); Turchia nella SdN (18 lug); Repubblica di Weimar (GER_WEIMAR nero-rosso-oro, Hindenburg rieletto 10 apr, Preußenschlag 20 lug, Kurt von Schleicher 3 dic, NO Hitler/svastica, ancora nella SdN); USA Hoover presidente in carica (FDR eletto 8 nov -> 4 mar 1933); Portogallo PM Salazar (5 lug, pre-Estado Novo); Irlanda de Valera (9 mar); Spagna Catalogna autonoma (9 set); URSS 7 SSR fuori SdN (OGPU, Charkov cap. RSSU, Holodomor, passaporti interni 27 dic, patti non aggressione FIN/LAT/EST/POL/FRA); Groenlandia E/SE occupata NOR (contesa CPGI); Leticia occupata de facto PRU (1° set); Marines USA ancora in Nicaragua & Haiti; Guerra del Chaco non dichiarata (Pitiantuta/Boquerón/Saavedra); Brasile São Paulo repressa (2 ott); Shanghai DMZ (5 mag) & Kham/Jinsha tregua; Cirenaica pacificata (gen, separata Tripolitania) & Tafilalt occupato (gen).
   90: '1931-12-31', // DIC 1931: Nuova prima tappa cronologica assoluta (prima di DIC 1932) · Statuto di Westminster (11 dic: CAN/IRE/SAF); Seconda Repubblica Spagnola (14 apr / 9 dic, Alcalá-Zamora/Azaña, tricolore rosso-giallo-viola); Incidente di Mukden (18 set, JAP occupa Mukden/Changchun/Jilin/Qiqihar · NO Manciukuò · Jinzhou/Harbin/Rehe ANCORA CHI); Repubblica Sovietica Cinese a Ruijin (7 nov, CCP_CHI_1931); Xinjiang Kumul/Hami; Regno del Hejaz e del Nejd (SAU_HEJAZ_NEJD, 13 province ADM1 SA01..SA14, pre-Arabia Saudita 23 set 1932); Iraq ancora Mandato britannico (co-flag IRQ 1924); Siria 1925–1931 (SYR_MANDATE_1925) & Bahrein pre-1932 (BHR_1820); Groenlandia solo Eirik Raudes Land NOR (SE ancora DEN); Leticia COL; Messico nella SdN (12 set · TUR & IRQ fuori); Clipperton->FRA (28 gen); Libia Kufra (gen) & Omar al-Mukhtar (set); Cipro Rivolta d'Ottobre; Germania Weimar (Brüning, Fronte Harzburg, Prussia Braun, GER_WEIMAR); Austria Creditanstalt & stop Unione Doganale; UK fine Gold Standard; USA Hoover (Moratoria), NIC/HAI occupati USA; AST Scullin, IRE Cosgrave, POR pre-Salazar, SIA monarchia assoluta.
+  91: '1930-12-31', // DIC 1930: Nuova prima tappa cronologica assoluta (prima di DIC 1931) · Regno di Spagna Alfonso XIII (SPR_1785, Berenguer dictablanda, Jaca 12 dic); Germania Weimar (Brüning, elezioni 14 set NSDAP 107, Renania evacuata 30 giu ma DMZ, GER_WEIMAR); Piano Young & BRI Basilea; Trattato Navale Londra; Manciuria 100% CHI (pre-Mukden 18 set 1931, zero MAN/zero JAP mainland); Cina Pianure Centrali vinta, Weihaiwei/Amoy restituiti, Jiangxi base rurale CCP_CHI_1927 (pre-Ruijin 7 nov 1931); Taiwan Incidente Musha; Indocina Soviet Nghệ-Tĩnh; India Marcia del Sale, Allahabad & Saya San Birmania; Iraq Trattato Anglo-Iracheno (ancora Mandato UK); Regno del Hejaz e del Nejd (SAU_HEJAZ_NEJD, amm. diretta Asir nov); Libia Fezzan ITA vs Kufra SENUSSI (fino 20 gen 1931); Etiopia incoronazione Haile Selassie I (2 nov, pre-Costituzione 1931); Afghanistan Nadir Shah (AFG_1929); Turchia İstanbul/Ankara/İzmir, Ararat repressa & amicizia GRE; Groenlandia 100% DEN; Canada Isole Sverdrup (pre-Westminster); Messico fuori SdN; Leticia consegnata a COL (ago); USA Smoot-Hawley, NIC/HAI occupati; Ondata golpista LatAm 1930 (ARG Uriburu, BRA Vargas, PER Sánchez Cerro, BOL Blanco Galindo, DOM Trujillo); URSS 7 SSR (UZB_SSR_1929, TJK_SSR_1929), Charkov cap. RSSU, OGPU.
 };
 
 /**
@@ -10658,6 +10659,97 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     historical_rationale: "Bandiera storica del Sultanato di Terengganu in vigore al 31 dicembre 1932 prima dell'aggiornamento grafico del 1933.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/my-tr.html',
   },
+  // --- SCENARIO 31 DICEMBRE 1930 (STEP_DIC_1930 = 91) ---
+  {
+    entity_id: 'SPR_1785',
+    match_codes: ['SPR', 'SPR_1785', 'KINGDOM_OF_SPAIN', 'REINO_DE_ESPANA'],
+    common_name: 'Regno di Spagna (1785–1931)',
+    historical_name: 'Reino de España — Bandiera Reale Rosso-Giallo-Rosso (Alfonso XIII, fino al 13 Apr 1931)',
+    valid_from: '1785-05-28',
+    valid_to: '1931-04-13',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Spain_(1785–1873,_1875–1931).svg',
+    wikidata_item_id: 'Q160260',
+    license: 'Public Domain',
+    historical_rationale: 'Insegna nazionale e reale del Regno di Spagna sotto Re Alfonso XIII (dictablanda del Gen. Dámaso Berenguer) in vigore fino alla proclamazione della Seconda Repubblica Spagnola il 14 aprile 1931.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/es-1875.html',
+  },
+  {
+    entity_id: 'SENUSSI',
+    match_codes: ['SENUSSI', 'SENUSSIA', 'KUFRA', 'CYRENAICA_SENUSSI'],
+    common_name: 'Ordine Senussita — Resistenza di Kufra (1918–1931)',
+    historical_name: 'Senussia / Emirato e Resistenza Cirenaica di Kufra (fino al 20 Gen 1931)',
+    valid_from: '1918-01-01',
+    valid_to: '1931-01-20',
+    flag_status: 'de_facto',
+    flag_category: 'state_war',
+    file_name: 'Flag_of_Cyrenaica.svg',
+    wikidata_item_id: 'Q180758',
+    license: 'Public Domain',
+    historical_rationale: "Drappo nero con mezzaluna e stella bianca dell'Ordine Senussita e della resistenza cirenaica guidata da Omar al-Mukhtar; l'oasi di Kufra cadde sotto controllo italiano soltanto il 19–20 gennaio 1931.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ly-cyren.html',
+  },
+  {
+    entity_id: 'CCP_CHI_1927',
+    match_codes: ['CCP_CHI', 'CCP', 'CCP_CHI_1927'],
+    common_name: 'Partito Comunista Cinese / Armata Rossa (1927–1931)',
+    historical_name: 'Base Rurale dello Jiangxi — Prima Campagna di Accerchiamento (Pre-Ruijin 7 Nov 1931)',
+    valid_from: '1927-08-01',
+    valid_to: '1931-11-06',
+    flag_status: 'de_facto',
+    flag_category: 'state_war',
+    file_name: 'Flag_of_the_Chinese_Communist_Party.svg',
+    wikidata_item_id: 'Q17427',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera rossa del Partito Comunista Cinese impiegata nelle basi rurali sovietiche (Jiangxi) prima della proclamazione formale della Repubblica Sovietica Cinese a Ruijin il 7 novembre 1931.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cn-ccp.html',
+  },
+  {
+    entity_id: 'AFG_1929',
+    match_codes: ['AFG', 'AF', 'AFGHANISTAN', 'AFG_1929'],
+    common_name: "Regno dell'Afghanistan (1929–1931)",
+    historical_name: 'Da Afghānistān Shāhī Dawlat — Re Mohammed Nadir Shah (Nov 1929 – Ott 1931)',
+    valid_from: '1929-11-01',
+    valid_to: '1931-10-30',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Afghanistan_(1929–1931).svg',
+    wikidata_item_id: 'Q160257',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore verticale nero–rosso–verde con sigillo ottagonale bianco introdotto da Mohammed Nadir Shah dopo la conquista di Kabul (ottobre 1929) e sostituito dal nuovo emblema costituzionale il 31 ottobre 1931.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/af-1929.html',
+  },
+  {
+    entity_id: 'UZB_SSR_1929',
+    match_codes: ['UZB_SSR_1929'],
+    common_name: 'RSS Uzbeka (1929–1931)',
+    historical_name: 'Repubblica Socialista Sovietica Uzbeka — Vessillo 1929–1931',
+    valid_from: '1929-05-09',
+    valid_to: '1931-02-22',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Uzbek_Soviet_Socialist_Republic_(1929–1931).svg',
+    wikidata_item_id: 'Q842209',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera costituzionale rossa della RSS Uzbeka con sigle dorate in arabo, latino e cirillico, in vigore dal 9 maggio 1929 al 22 febbraio 1931.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-uz_29.html',
+  },
+  {
+    entity_id: 'TJK_SSR_1929',
+    match_codes: ['TJK_SSR_1929'],
+    common_name: 'RSS Tagika (1929–1931)',
+    historical_name: 'Repubblica Socialista Sovietica Tagika — Prima Bandiera SSR (Ott 1929 – Feb 1931)',
+    valid_from: '1929-10-16',
+    valid_to: '1931-02-24',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Tajik_Soviet_Socialist_Republic_(1929–1931).svg',
+    wikidata_item_id: 'Q856091',
+    license: 'Public Domain',
+    historical_rationale: "Prima bandiera della Repubblica Socialista Sovietica Tagika (elevata a settima SSR dell'Unione il 16 ottobre 1929), sostituita il 25 febbraio 1931.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-tj_29.html',
+  },
   // --- SCENARIO 31 DICEMBRE 1931 (STEP_DIC_1931 = 90) ---
   {
     entity_id: 'CCP_CHI_1931',
@@ -12412,6 +12504,15 @@ export function validateFlagAgainstAnachronism(
     return { isValid: false, reason: 'Anti-1973 Guardrail: Cameroon 2-star flag remained in force until May 20, 1975' };
   }
   // Guardrail 44: Anti-1974 rigoroso al 31 Dicembre 1973 (NO AFG 1974 aquila prima del 9 mag 1974, NO BHS_1964 dopo ind. 10 lug 1973, NO GNQ_1968 dopo stemma Nguema 12 lug 1973)
+  if (metadata.entity_id === 'SPR' && targetDate < '1931-04-14') {
+    return { isValid: false, reason: 'Anti-1931 Guardrail: Second Spanish Republic tricolor adopted on April 14/27, 1931 (Kingdom of Spain SPR_1785 on Dec 31, 1930)' };
+  }
+  if (metadata.entity_id === 'CCP_CHI_1931' && targetDate < '1931-11-07') {
+    return { isValid: false, reason: 'Anti-1931 Guardrail: Chinese Soviet Republic flag adopted at Ruijin on November 7, 1931 (use CCP_CHI_1927 prior)' };
+  }
+  if (metadata.entity_id === 'AFG_KINGDOM' && targetDate < '1931-10-31') {
+    return { isValid: false, reason: 'Anti-1931 Guardrail: Afghanistan 1931–1973 seal adopted October 31, 1931 (use AFG_1929 prior)' };
+  }
   if (metadata.entity_id === 'AFG_KINGDOM' && targetDate >= '1973-07-17') {
     return { isValid: false, reason: 'Kingdom of Afghanistan ended on July 17, 1973 (Daoud Khan Republic)' };
   }

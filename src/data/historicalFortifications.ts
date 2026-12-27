@@ -6274,7 +6274,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Colonia (Reno)", coords: [6.96, 50.94], desc: "Ingresso della Wehrmacht il 7 marzo 1936 (su DIC 1936 rimossa)." },
     ],
-    activeSteps: [90, 89, 88, 87, 86, 0],
+    activeSteps: [91, 90, 89, 88, 87, 86, 0],
   },
   {
     id: "aoi_arbegnoch_guerrilla_1936",
@@ -7092,7 +7092,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Port-au-Prince", coords: [-72.34, 18.54], desc: "Ultimo presidio militare USA nei Caraibi dopo l'evacuazione del Nicaragua (2 gen 1933)." },
     ],
-    activeSteps: [90, 89, 88],
+    activeSteps: [91, 90, 89, 88],
   },
   {
     id: "shanghai_dmz_truce_1932",
@@ -7160,7 +7160,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Managua", coords: [-86.25, 12.14], desc: "Juan Bautista Sacasa eletto presidente; ritiro USA il 2 gen 1933." },
     ],
-    activeSteps: [90, 89],
+    activeSteps: [91, 90, 89],
   },
   {
     id: "manchuria_mukden_jinzhou_harbin_front_1931",
@@ -7247,6 +7247,92 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: "Chamdo / Confine Kham", coords: [97.18, 31.14], desc: "Settore avanzato tibetano al confine orientale." },
     ],
     activeSteps: [90],
+  },
+  // --- LINEE STORICHE 31 DICEMBRE 1930 (STEP_DIC_1930 = 91) ---
+  {
+    id: "jiangxi_first_encirclement_1930",
+    name: "Prima Campagna di Accerchiamento nello Jiangxi (Dic 1930 · Pre-Ruijin)",
+    nation: "CCP_CHI vs CHI",
+    builder: "Armata Rossa Cinese (Mao Zedong / Zhu De) vs KMT",
+    description:
+      "Al 31 dicembre 1930 la base rurale del PCC nello Jiangxi meridionale respinge la Prima Campagna di Accerchiamento nazionalista (e affronta l'Incidente di Futian). La Repubblica Sovietica Cinese di Ruijin nascerà solo il 7 nov 1931.",
+    type: "field",
+    color: "#dc2626",
+    coordinates: [
+      [115.10, 26.85], [116.10, 26.95], [116.50, 26.15], [115.70, 25.55], [114.95, 26.05], [115.10, 26.85],
+    ],
+    keyForts: [
+      { name: "Ningdu / Donggu (Jiangxi)", coords: [116.01, 26.47], desc: "Epicentro della difesa dell'Armata Rossa nella 1ª Campagna." },
+    ],
+    activeSteps: [91],
+  },
+  {
+    id: "kufra_senussi_holdout_fezzan_1930",
+    name: "Roccaforte Senussita di Kufra vs Fezzan Riconquistato (Dic 1930)",
+    nation: "SENUSSI vs ITA",
+    builder: "Ordine Senussita (Kufra) vs Regio Esercito (Graziani)",
+    description:
+      "Dopo la riconquista italiana del Fezzan (gen–feb 1930), l'oasi di Kufra (LYKF) resiste ancora saldamente in mano all'Ordine Senussita al 31 dicembre 1930 (cadrà soltanto il 19–20 gennaio 1931).",
+    type: "field",
+    color: "#1f2937",
+    coordinates: [
+      [21.60, 25.80], [23.30, 25.95], [24.85, 24.85], [24.45, 22.90], [22.25, 22.80], [21.60, 25.80],
+    ],
+    keyForts: [
+      { name: "Kufra (Al-Jawf)", coords: [23.30, 24.20], desc: "Ultima roccaforte senussita libera fino al 19–20 gennaio 1931." },
+    ],
+    activeSteps: [91],
+  },
+  {
+    id: "nghe_tinh_soviets_annam_1930",
+    name: "Soviet Contadini di Nghệ-Tĩnh (Annam · Dic 1930)",
+    nation: "F_IND (Insurrezione)",
+    builder: "Comitati Contadini di Nghệ An e Hà Tĩnh",
+    description:
+      "Dopo la repressione di Yên Bái (feb 1930), i Soviet di Nghệ-Tĩnh restano attivi nell'Annam centro-settentrionale (Vinh / Hà Tĩnh) contro l'amministrazione coloniale francese.",
+    type: "field",
+    color: "#b91c1c",
+    coordinates: [
+      [104.85, 19.35], [105.70, 18.67], [106.10, 18.10],
+    ],
+    keyForts: [
+      { name: "Vinh / Nghệ An", coords: [105.68, 18.67], desc: "Cuore della rivolta contadina del 1930–1931." },
+    ],
+    activeSteps: [91],
+  },
+  {
+    id: "saya_san_tharrawaddy_burma_1930",
+    name: "Insurrezione di Saya San in Birmania (Tharrawaddy · 22 Dic 1930)",
+    nation: "RAJ (Birmania)",
+    builder: "Movimento Galon / Saya San",
+    description:
+      "Il 22 dicembre 1930 esplode nel distretto rurale di Tharrawaddy la vasta rivolta anticoloniale birmana guidata da Saya San contro il British Raj.",
+    type: "field",
+    color: "#d97706",
+    coordinates: [
+      [95.30, 18.15], [95.80, 17.65], [96.25, 17.10],
+    ],
+    keyForts: [
+      { name: "Tharrawaddy", coords: [95.79, 17.65], desc: "Focolaio iniziale dell'insurrezione birmana (22 dic 1930)." },
+    ],
+    activeSteps: [91],
+  },
+  {
+    id: "kham_tibet_sichuan_1930",
+    name: "Scontri di Confine nello Kham (Tibet vs Sichuan · 1930)",
+    nation: "TIB vs CHI",
+    builder: "Frontiera Contesa Sino-Tibetana",
+    description:
+      "Scontri locali lungo il confine orientale tibetano nello Kham nel corso del 1930.",
+    type: "field",
+    color: "#eab308",
+    coordinates: [
+      [96.80, 32.80], [97.90, 31.90], [98.40, 30.80], [98.70, 29.60],
+    ],
+    keyForts: [
+      { name: "Chamdo", coords: [97.18, 31.14], desc: "Caposaldo orientale del Tibet nello Kham." },
+    ],
+    activeSteps: [91],
   },
 ];
 

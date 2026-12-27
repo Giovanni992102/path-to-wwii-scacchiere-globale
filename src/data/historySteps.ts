@@ -1412,9 +1412,27 @@ export const STEPS: StepInfo[] = [
         "Isola di Clipperton assegnata alla Francia (28 gen 1931, lodo Vittorio Emanuele III). Messico ammesso alla Società delle Nazioni (12 set 1931). USA: Presidente Herbert Hoover (Moratoria Hoover 1° lug). Occupazioni militari USA attive sia in Nicaragua (guerriglia Sandino) sia ad Haiti. Trapezio di Leticia pienamente colombiano (pre-set 1932). Chaco Boreal: nessuna guerra aperta (pre-Pitiantuta giu 1932). Brasile: pre-rivolta São Paulo (lug 1932). Golpe a Panama (2 gen) ed El Salvador (2 dic, Hernández Martínez); insediamenti di Jorge Ubico (GUA, 14 feb), Montero (CHL, dic) e Sánchez Cerro (PRU, dic). Cuba sotto Machado. Terranova ancora Dominion autonomo.",
     },
   },
+  {
+    d: 'DIC 1930',
+    t: 'Evacuazione Renania, Piano Young, Incoronazione di Haile Selassie & Ondata Golpista del 1930 (≤ 31 Dic 1930)',
+    headline: 'Renania Evacuata (Resta DMZ), Regno di Spagna (Alfonso XIII), Manciuria 100% Cinese, Kufra Senussita & Colpi del 1930',
+    desc: "Al 31 dicembre 1930 (nuova prima tappa cronologica assoluta) nessun nuovo Stato sovrano viene ammesso alla Società delle Nazioni. Il Piano Young e la Banca dei Regolamenti Internazionali (BRI, 17 mag) ristrutturano le riparazioni tedesche mentre la Francia evacua definitivamente la terza zona della Renania (30 giu), che resta però zona smilitarizzata. In Germania governa Heinrich Brüning (30 mar) dopo l'ascesa elettorale della NSDAP (14 set, 107 seggi); in Spagna regna ancora Alfonso XIII con la dictablanda del Gen. Berenguer (bandiera reale rosso–giallo–rosso; moto di Jaca fallito il 12 dic). La Manciuria è al 100% cinese (pre-Mukden), la Groenlandia al 100% danese, e a Kufra resiste ancora l'Ordine Senussita (cadrà solo il 19–20 gen 1931) mentre l'Italia ha riconquistato il Fezzan. Il 2 novembre Haile Selassie I è incoronato Imperatore d'Etiopia; in India e Birmania esplodono la Marcia del Sale, il discorso di Allahabad e la rivolta di Saya San; in Sudamerica e Caraibi si abbatte l'ondata di colpi di Stato del 1930 (Argentina, Brasile, Perù, Bolivia, Rep. Dominicana).",
+    theaterEvents: {
+      europe:
+        "Evacuazione alleata (francese) della 3ª zona della Renania completata (30 giu 1930 — resta Zona Smilitarizzata Versailles/Locarno). Piano Young e BRI/BIS a Basilea (17 mag); Trattato Navale di Londra (22 apr). Germania (Weimar): Canc. Heinrich Brüning (30 mar) sotto Hindenburg, elezioni 14 set (NSDAP 12→107 seggi, ~18,3%), solo tricolore nero–rosso–oro; Saar Mandato SdN. Spagna (Regno di Spagna · Alfonso XIII): caduta Primo de Rivera (28 gen), dictablanda Gen. Dámaso Berenguer, Patto di San Sebastián (17 ago), moto di Jaca (12 dic) — bandiera reale rosso–giallo–rosso con corona! Romania: ritorno di Re Carol II (8 giu). Polonia: Sanacja e arresti di Brest (set). Finlandia: P.M. Svinhufvud (lug) e Movimento di Lapua. Portogallo: Acto Colonial (8 lug, pre-Salazar). Austria: Giuramento di Korneuburg (mag) e Canc. Otto Ender (dic). Turchia: ridenominazioni ufficiali İstanbul/Ankara/İzmir (28 mar), repressione della Repubblica curda di Ararat (set), Trattato di amicizia greco-turco (30 ott). Groenlandia 100% danese! URSS: 7 SSR (RSS Tagika elevata ott 1929), Charkov capitale RSSU, OGPU, collettivizzazione forzata e processo Prompartija.",
+      asia:
+        "Manciuria 100% Repubblica di Cina (pre-Incidente di Mukden 18 set 1931): ZERO Manciukuò e ZERO occupazione giapponese sulla terraferma (solo Kwantung/JP_KANTO_SHU è JAP). Cina: Chiang Kai-shek vince la Guerra delle Pianure Centrali (mag–nov); Regno Unito restituisce Weihaiwei (1° ott) e la concessione di Amoy (set); nello Jiangxi infuria la Prima Campagna di Accerchiamento contro la base rurale del PCC (e incidente di Futian, dic — NO Ruijin fino al 7 nov 1931!). Xinjiang (Jin Shuren) pre-Kumul; Tibet–Kham scontri locali. Giappone: P.M. Hamaguchi ferito (14 nov), Shidehara ad interim; Taiwan: Incidente di Musha (ott–dic). Indocina Francese: Soviet di Nghệ-Tĩnh attivi ad Annam (Yên Bái represso a feb). India Britannica: Marcia del Sale (12 mar–6 apr), Rapporto Simon, 1ª Tavola Rotonda (12 nov), Discorso di Allahabad (Muhammad Iqbal, 29–30 dic) e rivolta di Saya San in Birmania (22 dic). Iraq: Trattato Anglo-Iracheno (30 giu, resta Mandato UK fino al 3 ott 1932; scontri Mahmoud Barzanji). Penisola Arabica: Regno del Hejaz e del Nejd (amm. diretta dell'Asir nov 1930; pre-Arabia Saudita 1932). Persia (Reza Shah); Afghanistan (Re Mohammed Nadir Shah, bandiera 1929–1931).",
+      africa:
+        "Libia Italiana: il Gen. Rodolfo Graziani riconquista il Fezzan (gen–feb 1930) e avvia i campi di deportazione in Cirenaica (estate 1930); ATTENZIONE anti-anacronismo: l'oasi di Kufra (LYKF) resta ancora saldamente in mano all'Ordine Senussita fino al 19–20 gennaio 1931 e Omar al-Mukhtar è libero sul Gebel Akhdar! Etiopia: battaglia di Anchem (31 mar), morte dell'imperatrice Zewditu (2 apr) e incoronazione di Haile Selassie I (2 nov 1930 — ancora privo di Costituzione scritta fino al 16 lug 1931). Egitto: Ismail Sidqi e nuova Costituzione autoritaria di Re Fu'ad I (22 ott). Colonie spagnole (Rif, Ifni, Tarfaya, Sahara Spagnolo, Guinea) sotto bandiera reale SPR_1785.",
+      americas:
+        "USA: Pres. Herbert Hoover promulga la tariffa protezionistica Smoot–Hawley (17 giu 1930), aggravando la Grande Depressione globale. Canada: P.M. R.B. Bennett (ago; rinuncia norvegese alle Isole Sverdrup ~11 nov; pre-Statuto di Westminster 1931). Messico: ancora FUORI dalla Società delle Nazioni (entrerà il 12 set 1931). Colombia: Pres. Enrique Olaya Herrera (ago) e consegna fisica di Leticia dal Perù (ago 1930!). Clipperton ancora contesa tra Francia e Messico (lodo solo il 28 gen 1931). Ondata golpista 1930: Rep. Dominicana (Trujillo, 16 ago), Bolivia (Gen. Blanco Galindo, giu), Perù (Col. Sánchez Cerro, ago), Argentina (Gen. Uriburu, 6 set — Década Infame), Brasile (Rivoluzione del 1930 → Getúlio Vargas, 3 nov). Haiti (Sténio Vincent, nov; Marines USA presenti) e Nicaragua (Marines USA & Sandino). Chaco Boreal in tregua pre-1932.",
+    },
+  },
 ];
 
-/** Indice stabile dello scenario intercalato 31 Dicembre 1931 (nuova prima tappa cronologica assoluta, prima di DIC 1932). */
+/** Indice stabile dello scenario intercalato 31 Dicembre 1930 (nuova prima tappa cronologica assoluta, prima di DIC 1931). */
+export const STEP_DIC_1930 = 91;
+/** Indice stabile dello scenario intercalato 31 Dicembre 1931 (posizionato cronologicamente tra 91 e 89). */
 export const STEP_DIC_1931 = 90;
 /** Indice stabile dello scenario intercalato 31 Dicembre 1932 (posizionato cronologicamente tra 90 e 88). */
 export const STEP_DIC_1932 = 89;
@@ -1443,8 +1461,9 @@ export const STEP_DIC_1945 = 84;
 /** Indice stabile dello scenario intercalato 31 Dicembre 1946 (posizionato cronologicamente tra 84 e 19). */
 export const STEP_DIC_1946 = 85;
 
-/** Sequenza cronologica canonica dell'intera timeline: DIC 1931 (90) -> ... -> DIC 1999 (76). */
+/** Sequenza cronologica canonica dell'intera timeline: DIC 1930 (91) -> ... -> DIC 1999 (76). */
 export const TIMELINE_ORDER: readonly number[] = [
+  STEP_DIC_1930,
   STEP_DIC_1931,
   STEP_DIC_1932,
   STEP_DIC_1933,

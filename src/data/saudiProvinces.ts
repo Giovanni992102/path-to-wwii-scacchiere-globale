@@ -14,6 +14,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1930,
   STEP_DIC_1931,
   STEP_DIC_1932,
   STEP_DIC_1933,
@@ -164,6 +165,27 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   const fid = String(feature?.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
   const meta = SAUDI_PROVINCE_META[fid];
   if (!meta) return base;
+
+  if (step === STEP_DIC_1930) {
+    const isAsir = fid === 'SA09' || fid === 'SA14';
+    const isHail = fid === 'SA06';
+    const note = isAsir
+      ? "31 Dicembre 1930: dipendenza dell'Asir passata sotto amministrazione diretta del Regno del Hejaz e del Nejd nel novembre 1930 (pre-unificazione «Arabia Saudita» 23 set 1932)."
+      : isHail
+      ? "31 Dicembre 1930: regione di Ha'il (Nejd settentrionale) stabilizzata dopo la sconfitta definitiva della rivolta degli Ikhwan (gennaio 1930)."
+      : "31 Dicembre 1930: Regno del Hejaz e del Nejd e sue Dipendenze (Re Abdulaziz Ibn Saud; denominazione «Arabia Saudita» solo dal 23 settembre 1932).";
+    return {
+      ...base,
+      o: 'SAU',
+      fac: 'Neutrale',
+      name: meta.hist1931Name,
+      adminEntity: isAsir
+        ? "Regno del Hejaz e del Nejd — Dipendenza dell'Asir (Amm. Diretta Nov 1930)"
+        : "Regno del Hejaz e del Nejd e sue Dipendenze (Pre-1932)",
+      note,
+      historicalContext: note,
+    };
+  }
 
   if (step === STEP_DIC_1931) {
     return {

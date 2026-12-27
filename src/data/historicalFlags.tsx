@@ -503,8 +503,22 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   SAU_HEJAZ_NEJD: { dataUrl: SAU_HEJAZ_NEJD_DATA_URL, width: 1200, height: 720 },
   SYR_MANDATE_1925: { dataUrl: SYR_MANDATE_1925_DATA_URL, width: 900, height: 600 },
   BHR_1820: { dataUrl: BHR_1820_DATA_URL, width: 600, height: 200 },
+  SPR_1785: { dataUrl: SPR_1785_DATA_URL, width: 1200, height: 800 },
+  SENUSSI: { dataUrl: SENUSSI_DATA_URL, width: 450, height: 300 },
+  CCP_CHI_1927: { dataUrl: CCP_CHI_1927_DATA_URL, width: 900, height: 600 },
+  AFG_1929: { dataUrl: AFG_1929_DATA_URL, width: 900, height: 600 },
+  UZB_SSR_1929: { dataUrl: UZB_SSR_1929_DATA_URL, width: 2133, height: 1067 },
+  TJK_SSR_1929: { dataUrl: TJK_SSR_1929_DATA_URL, width: 1052, height: 526 },
 };
 
+import {
+  SPR_1785_DATA_URL,
+  SENUSSI_DATA_URL,
+  CCP_CHI_1927_DATA_URL,
+  AFG_1929_DATA_URL,
+  UZB_SSR_1929_DATA_URL,
+  TJK_SSR_1929_DATA_URL,
+} from './flags/flags1930Dec';
 import {
   CCP_CHI_1931_DATA_URL,
   SAU_HEJAZ_NEJD_DATA_URL,
@@ -719,7 +733,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   GER: (s: number = 0) => {
 
-    if (s === 89 || s === 90) {
+    if (s === 89 || s === 90 || s === 91) {
 
       return officialSvgFlag('GER_WEIMAR', 'Repubblica di Weimar — Tricolore Nero-Rosso-Oro (1919 – 11 Mar 1933)');
 
@@ -1009,6 +1023,10 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   CCP_CHI: (step?: number) => {
     const s = typeof step === 'number' ? step : 0;
+    if (s === 91) {
+      // 31 Dicembre 1930: Base rurale dello Jiangxi (Prima Campagna di Accerchiamento · NO Repubblica Sovietica Cinese di Ruijin fino al 7 Nov 1931!)
+      return officialSvgFlag('CCP_CHI_1927', 'Partito Comunista Cinese / Armata Rossa — Base Rurale dello Jiangxi (Pre-Ruijin 7 Nov 1931)');
+    }
     if (s === 90) {
       // 7 Novembre 1931: I Congresso Nazionale dei Soviet a Ruijin — Bandiera Rossa con Emblema Centrale (globo, falce e martello, spighe, stella)
       return officialSvgFlag('CCP_CHI_1931', 'Repubblica Sovietica Cinese — Bandiera del I Congresso (Ruijin, 7 Nov 1931)');
@@ -1143,9 +1161,10 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   // SECONDA REPUBBLICA SPAGNOLA (1931-1939) — Bandiera ufficiale tricolore con stemma murario
 
-  SPR: () =>
-
-    svgWrap(
+  SPR: (step?: number) =>
+    step === 91
+      ? officialSvgFlag('SPR_1785', 'Regno di Spagna — Bandiera Reale Rosso-Giallo-Rosso (Alfonso XIII, fino al 13 Apr 1931)')
+      : svgWrap(
 
       `<image href="${SPR_FLAG_DATA_URL}" xlink:href="${SPR_FLAG_DATA_URL}" width="1024" height="614" preserveAspectRatio="none" />`,
 
@@ -1360,7 +1379,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   // REGNO DI GRECIA (1935–1970) · SECONDA REPUBBLICA ELLENICA (step 87/88/89, senza corona) & GIUNTA (1970–1978)
   GRE: (step?: number) => {
-    if (step === 87 || step === 88 || step === 89 || step === 90) {
+    if (step === 87 || step === 88 || step === 89 || step === 90 || step === 91) {
       return officialSvgFlag('GRE_1924', 'Seconda Repubblica Ellenica — Bandiera Nazionale senza Corona (25 Mar 1924 – 3 Nov 1935)');
     }
     if (step !== undefined && step >= 55) {
@@ -2054,7 +2073,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   SAAR_1920: () =>
     officialSvgFlag('SAAR_1920', 'Territorio del Bacino della Saar — Mandato SdN (Blu-Bianco-Nero, 28 Lug 1920 – 1° Mar 1935)'),
   SAAR: (step?: number) =>
-    step === 87 || step === 88 || step === 89 || step === 90
+    step === 87 || step === 88 || step === 89 || step === 90 || step === 91
       ? officialSvgFlag('SAAR_1920', 'Territorio del Bacino della Saar — Mandato SdN (Blu-Bianco-Nero, 28 Lug 1920 – 1° Mar 1935)')
       : svgWrap(`
       <rect width="1024" height="682" fill="#FFFFFF"/>
@@ -2266,6 +2285,9 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   AFG_1992: () =>
     officialSvgFlag('AFG_1992', "Stato Islamico dell’Afghanistan — Bandiera Verde-Bianco-Nero con Stemma d'Oro (2 Dic 1992 – 2001)"),
   AFG: (step?: number) => {
+    if (step === 91) {
+      return officialSvgFlag('AFG_1929', 'Regno dell’Afghanistan — Bandiera Reale di Mohammed Nadir Shah (Nov 1929 – Ott 1931)');
+    }
     if (step !== undefined && step >= 69) {
       return officialSvgFlag('AFG_1992', "Stato Islamico dell’Afghanistan — Bandiera Verde-Bianco-Nero con Stemma d'Oro (2 Dic 1992 – 2001)");
     }
@@ -3040,7 +3062,7 @@ HISTORICAL_FLAGS['SAU_1973'] = () =>
   officialSvgFlag('SAU_1973', "Regno dell'Arabia Saudita — Bandiera Verde Standardizzata senza Banda Bianca (dal 15 Mar 1973)");
 
 HISTORICAL_FLAGS['SAU'] = (step?: number) =>
-  typeof step === 'number' && step === 90
+  typeof step === 'number' && (step === 91 || step === 90)
     ? officialSvgFlag('SAU_HEJAZ_NEJD', "Regno del Hejaz e del Nejd — Bandiera Verde Pre-Unificazione (1926 – 22 Set 1932)")
     : typeof step === 'number' && step === 89
     ? officialSvgFlag('SAU_1932', "Regno dell'Arabia Saudita — Prima Bandiera Unificata con Banda Bianca (23 Set 1932 – 1934)")
@@ -3061,6 +3083,27 @@ HISTORICAL_FLAGS['SAU_HEJAZ_NEJD'] = () =>
 
 HISTORICAL_FLAGS['CCP_CHI_1931'] = () =>
   officialSvgFlag('CCP_CHI_1931', 'Repubblica Sovietica Cinese — Bandiera del I Congresso (Ruijin, 7 Nov 1931)');
+
+HISTORICAL_FLAGS['SPR_1785'] = () =>
+  officialSvgFlag('SPR_1785', 'Regno di Spagna — Bandiera Reale Rosso-Giallo-Rosso (Alfonso XIII, fino al 13 Apr 1931)');
+
+HISTORICAL_FLAGS['SENUSSI'] = () =>
+  officialSvgFlag('SENUSSI', 'Ordine Senussita — Roccaforte di Kufra (Mezzaluna e Stella Bianca su Campo Nero, fino al 20 Gen 1931)');
+HISTORICAL_FLAGS['SENUSSIA'] = HISTORICAL_FLAGS['SENUSSI'];
+HISTORICAL_FLAGS['KUFRA'] = HISTORICAL_FLAGS['SENUSSI'];
+HISTORICAL_FLAGS['CYRENAICA_SENUSSI'] = HISTORICAL_FLAGS['SENUSSI'];
+
+HISTORICAL_FLAGS['CCP_CHI_1927'] = () =>
+  officialSvgFlag('CCP_CHI_1927', 'Partito Comunista Cinese / Armata Rossa — Base Rurale dello Jiangxi (Pre-Ruijin 7 Nov 1931)');
+
+HISTORICAL_FLAGS['AFG_1929'] = () =>
+  officialSvgFlag('AFG_1929', 'Regno dell’Afghanistan — Bandiera Reale di Mohammed Nadir Shah (Nov 1929 – Ott 1931)');
+
+HISTORICAL_FLAGS['UZB_SSR_1929'] = () =>
+  officialSvgFlag('UZB_SSR_1929', 'RSS Uzbeka (URSS — 9 Mag 1929 – 22 Feb 1931)');
+
+HISTORICAL_FLAGS['TJK_SSR_1929'] = () =>
+  officialSvgFlag('TJK_SSR_1929', 'RSS Tagika (URSS — 16 Ott 1929 – 24 Feb 1931)');
 
 HISTORICAL_FLAGS['SYR_MANDATE_1925'] = () =>
   officialSvgFlag('SYR_MANDATE_1925', 'Stato di Siria sotto Mandato Francese — Bandiera Verde-Bianco-Verde con Cantone Francese (1925–1931)');
@@ -4924,6 +4967,24 @@ HISTORICAL_FLAGS['US_MNP_1986'] = () =>
  */
 function resolveEffectiveFlagStep(step: number, cleanKey: string, canon: string): number {
   switch (step) {
+    case 91:
+      return [
+        'GER', 'GER_WEIMAR', 'SAU', 'SAU_HEJAZ_NEJD', 'CCP_CHI', 'CCP_CHI_1927',
+        'SPR', 'SPR_1785', 'AFG', 'AFG_1929', 'SENUSSI', 'SAAR', 'SAAR_1920',
+        'GRE', 'GRE_1924', 'NFLD', 'NFLD_1904', 'SYR_MANDATE_1925', 'BHR_1820',
+        'UZB_SSR_1929', 'TJK_SSR_1929',
+      ].includes(cleanKey) ||
+        canon === 'GER' ||
+        canon === 'SAU' ||
+        canon === 'CCP_CHI' ||
+        canon === 'SPR' ||
+        canon === 'AFG' ||
+        canon === 'SENUSSI' ||
+        canon === 'SAAR' ||
+        canon === 'GRE' ||
+        canon === 'NFLD'
+        ? step
+        : 0;
     case 90:
       return [
         'GER', 'GER_WEIMAR', 'SAU', 'SAU_HEJAZ_NEJD', 'CCP_CHI', 'CCP_CHI_1931',
@@ -5124,8 +5185,87 @@ export function getSecondaryCoFlag(
   const fidUpper = String(context?.fidUpper || '').trim().toUpperCase();
   const resNameLower = String(context?.resNameLower || '').trim().toLowerCase();
 
-  // Flat non-recursive dispatch for intercalated steps (90, 89, 88, 87, 86, 77..85) to prevent Rollup call-graph OOM.
+  // Flat non-recursive dispatch for intercalated steps (91, 90, 89, 88, 87, 86, 77..85) to prevent Rollup call-graph OOM.
   switch (step) {
+    case 91: {
+      // Scenario DIC 1930 (Step 91 — nuova prima tappa cronologica assoluta): Regno di Spagna (SPR_1785), Senussi Kufra, Weimar pura, Hejaz-Nejd, Jiangxi pre-Ruijin, Iraq Mandato UK, Groenlandia 100% DEN, Leticia COL, Marines USA NIC+HAI, Siria 1925, Bahrein 1820, UZB/TJK SSR 1929
+      if (code === 'GER' || code === 'SAAR' || code === 'SENUSSI' || code === 'CCP_CHI' || code === 'SAU') return null;
+      if (code === 'COL' && fidUpper === 'COL_LETICIA') return null;
+      if (code === 'NFLD') {
+        return {
+          code: 'UK',
+          title: 'Impero Britannico — Dominion Autonomo di Terranova (Pre-Statuto di Westminster 11 Dic 1931)',
+          openTarget: 'UK',
+        };
+      }
+      if (code === 'HAI') {
+        return {
+          code: 'USA',
+          title: 'Stati Uniti — Occupazione Militare di Haiti (1915 – 15 Ago 1934)',
+          openTarget: 'USA',
+        };
+      }
+      if (code === 'NIC') {
+        return {
+          code: 'USA',
+          title: 'Stati Uniti — Occupazione Militare del Nicaragua (1912 – 2 Gen 1933 · Guerriglia Sandino)',
+          openTarget: 'USA',
+        };
+      }
+      if (code === 'UK' && fidUpper.startsWith('IQ')) {
+        return {
+          code: 'IRQ',
+          title: "Regno d'Iraq — Mandato Britannico SdN (Trattato Anglo-Iracheno 30 Giu 1930 · Indipendenza 3 Ott 1932)",
+          openTarget: 'IRQ',
+        };
+      }
+      if (
+        (code === 'FRA' || code === 'F_SYR') &&
+        (fidUpper.startsWith('SYR_') ||
+          fidUpper.startsWith('TR63') ||
+          resNameLower.includes('syria') ||
+          resNameLower.includes('siria') ||
+          resNameLower.includes('hatay') ||
+          resNameLower.includes('alexandretta') ||
+          resNameLower.includes('alessandretta'))
+      ) {
+        return {
+          code: 'SYR_MANDATE_1925',
+          title: 'Stato di Siria sotto Mandato Francese (1925–1931 · Pre-Tricolore 3 Stelle 1932)',
+          openTarget: 'SYR_MANDATE_1925',
+        };
+      }
+      if (code === 'UK' && (fidUpper.includes('BAHRAIN') || resNameLower.includes('bahrain') || resNameLower.includes('bahrein'))) {
+        return {
+          code: 'BHR_1820',
+          title: 'Sceiccato del Bahrein — Protettorato Britannico (Bandiera Pre-1932)',
+          openTarget: 'BHR_1820',
+        };
+      }
+      if (code === 'USA' && fidUpper.startsWith('PH')) {
+        return {
+          code: 'PHL',
+          title: 'Governo Insulare delle Isole Filippine (Sovranità USA)',
+          openTarget: 'PHL',
+        };
+      }
+      if (code === 'SOV' && fidUpper.startsWith('SOV_ADM1_UZB_')) {
+        return {
+          code: 'UZB_SSR_1929',
+          title: 'RSS Uzbeka — Bandiera Costituzionale 1929–1931 (Pre-Feb 1931)',
+          openTarget: 'UZB_SSR_1929',
+        };
+      }
+      if (code === 'SOV' && fidUpper.startsWith('SOV_ADM1_TJK_')) {
+        return {
+          code: 'TJK_SSR_1929',
+          title: 'RSS Tagika — Prima Bandiera SSR 1929–1931 (Elevata a SSR 16 Ott 1929)',
+          openTarget: 'TJK_SSR_1929',
+        };
+      }
+      step = 0;
+      break;
+    }
     case 90: {
       // Scenario DIC 1931 (Step 90 — nuova prima tappa cronologica assoluta): Weimar pura, Iraq Mandato UK, Hejaz-Nejd, Ruijin, Eirik Raudes Land NOR (SE DEN), Leticia COL, Marines USA NIC+HAI, Siria 1925, Bahrein 1820
       if (code === 'GER' || code === 'SAAR' || code === 'CCP_CHI' || code === 'SAU') return null;
@@ -6017,6 +6157,7 @@ export function getSecondaryCoFlag(
     display === 'AZE_SSR_1937' ||
     display === 'AZE_SSR_1940' ||
     display === 'AZE_SSR_1952' ||
+    display === 'UZB_SSR_1929' ||
     display === 'UZB_SSR_1935' ||
     display === 'UZB_SSR_1937' ||
     display === 'UZB_SSR_1941' ||
@@ -6026,6 +6167,7 @@ export function getSecondaryCoFlag(
     display === 'TKM_SSR_1940' ||
     display === 'TKM_SSR_1953' ||
     display === 'TKM_SSR_1974' ||
+    display === 'TJK_SSR_1929' ||
     display === 'TJK_SSR_1935' ||
     display === 'TJK_SSR_1938' ||
     display === 'TJK_SSR_1940' ||

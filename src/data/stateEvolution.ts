@@ -14287,6 +14287,62 @@ interface InternalRule extends Omit<GovernanceRule, 'leader'> {
   leader?: DynamicLeader;
 }
 
+// --- GOVERNANCE RULES: SCENARIO INTERCALATO DIC 1930 (Step 91 — nuova prima tappa cronologica assoluta · zero leak 1931+) ---
+const DEC_1930_GOVERNANCE_RULES: readonly GovernanceRule[] = [
+  { ids: ['SAAR'], minStep: 91, maxStep: 91, f: 'Neutrale', shortName: 'Saar (SdN)', l: 'Territorio del Bacino della Saar (Mandato SdN · Tricolore Blu-Bianco-Nero)', leader: 'Sir Ernest Wilton (Presidente Commissione di Governo SdN)', capital: 'Saarbrücken', tier: 'mandate', overlordCode: null, isSubject: false },
+  { ids: ['GER'], minStep: 91, maxStep: 91, f: 'Neutrale', shortName: 'Germania (Weimar)', l: 'Repubblica di Weimar (Canc. Heinrich Brüning dal 30 Mar · Elezioni 14 Set NSDAP 107 Seggi · Renania Evacuata 30 Giu ma DMZ — Solo Nero-Rosso-Oro)', leader: 'Presidente Paul von Hindenburg · Cancelliere Heinrich Brüning', capital: 'Berlino' },
+  { ids: ['SPR'], minStep: 91, maxStep: 91, f: 'Neutrale', shortName: 'Regno di Spagna', l: 'Regno di Spagna (Re Alfonso XIII · Dictablanda Gen. Berenguer · Patto San Sebastián Ago · Moto di Jaca 12 Dic — Bandiera Reale SPR_1785)', leader: 'Re Alfonso XIII · Capo del Governo Gen. Dámaso Berenguer', capital: 'Madrid' },
+  { ids: ['SAU'], minStep: 91, maxStep: 91, f: 'Neutrale', shortName: 'Hejaz e Nejd', l: "Regno del Hejaz e del Nejd e sue Dipendenze (Amm. Diretta dell'Asir Nov 1930 · Pre-Unificazione «Arabia Saudita» 23 Set 1932)", leader: "Re Abd al-Aziz Al Sa'ud (Ibn Saud) · Viceré Hejaz Principe Faysal", capital: 'Riad / La Mecca' },
+  { ids: ['IRQ'], minStep: 91, maxStep: 91, f: 'Alleati', shortName: 'Iraq (Mandato UK)', l: "Regno d'Iraq — Mandato Britannico SdN (Trattato Anglo-Iracheno 30 Giu 1930 · Indipendenza 3 Ott 1932)", leader: 'Re Faysal I · Alto Commissario Sir Francis Humphrys', capital: 'Baghdad', tier: 'mandate', overlordCode: 'UK', isSubject: true },
+  { ids: ['ETH'], minStep: 91, maxStep: 91, f: 'Neutrale', l: "Impero d'Etiopia (Incoronazione di Haile Selassie I il 2 Nov 1930 — Pre-Costituzione Scritta 16 Lug 1931)", leader: 'Imperatore Haile Selassie I (incoronato 2 Nov 1930)', capital: 'Addis Abeba' },
+  { ids: ['TUR'], minStep: 91, maxStep: 91, f: 'Neutrale', l: 'Repubblica di Turchia (Ridenominazioni İstanbul/Ankara/İzmir 28 Mar · Ararat Repressa Set · Trattato Greco-Turco 30 Ott — Fuori SdN)', leader: 'Presidente Mustafa Kemal · P.M. İsmet İnönü', capital: 'Ankara' },
+  { ids: ['ROM'], minStep: 91, maxStep: 91, f: 'Neutrale', l: 'Regno di Romania (Ritorno di Re Carol II l’8 Giu 1930 al posto di Michele I)', leader: 'Re Carol II (dall’8 Giu 1930)', capital: 'Bucarest' },
+  { ids: ['POL'], minStep: 91, maxStep: 91, f: 'Neutrale', l: 'Seconda Repubblica di Polonia (Regime Sanacja · Arresti di Brest Set & Elezioni Nov 1930)', leader: 'Maresciallo Józef Piłsudski · Presidente Ignacy Mościcki', capital: 'Varsavia' },
+  { ids: ['FIN'], minStep: 91, maxStep: 91, f: 'Neutrale', l: 'Repubblica di Finlandia (P.M. Pehr Evind Svinhufvud Lug · Movimento di Lapua)', leader: 'Presidente Lauri Kristian Relander · P.M. Pehr Evind Svinhufvud', capital: 'Helsinki' },
+  { ids: ['POR'], minStep: 91, maxStep: 91, f: 'Neutrale', l: 'Repubblica Portoghese — Ditadura Nacional (Acto Colonial 8 Lug — Pre-Salazar P.M. Lug 1932)', leader: 'Presidente Óscar Carmona · P.M. Gen. Domingos Oliveira', capital: 'Lisbona' },
+  { ids: ['AUS'], minStep: 91, maxStep: 91, f: 'Neutrale', l: "Repubblica d'Austria (Giuramento di Korneuburg Mag · Canc. Otto Ender Dic — Pre-Dollfuss)", leader: 'Presidente Wilhelm Miklas · Cancelliere Otto Ender', capital: 'Vienna' },
+  { ids: ['EGY'], minStep: 91, maxStep: 91, f: 'Neutrale', l: "Regno d'Egitto (Costituzione Autoritaria 22 Ott · Governo Ismail Sidqi)", leader: "Re Fu'ad I · P.M. Ismail Sidqi", capital: 'Il Cairo' },
+  { ids: ['UK'], minStep: 91, maxStep: 91, f: 'Alleati', l: 'Regno Unito di Gran Bretagna e Irlanda del Nord (Trattato Navale Londra 22 Apr · Gold Standard Attivo · Pre-Westminster)', leader: 'Re Giorgio V · Primo Ministro Ramsay MacDonald', capital: 'Londra' },
+  { ids: ['CAN'], minStep: 91, maxStep: 91, f: 'Alleati', l: 'Dominion del Canada (P.M. R.B. Bennett Ago · Isole Sverdrup Nov — Pre-Statuto di Westminster 11 Dic 1931)', leader: 'Re Giorgio V · P.M. Richard Bedford Bennett (da Ago 1930)', capital: 'Ottawa' },
+  { ids: ['NFLD'], minStep: 91, maxStep: 91, f: 'Alleati', shortName: 'Terranova (Dominion)', l: 'Dominion di Terranova (Governo Responsabile · Pre-Commission 1934)', leader: 'Sir Richard Squires (Primo Ministro · Re Giorgio V)', capital: "St. John's", tier: 'dominion', overlordCode: 'UK', isSubject: true },
+  { ids: ['AST'], minStep: 91, maxStep: 91, f: 'Alleati', l: "Commonwealth d'Australia (Governo James Scullin — Pre-Statuto di Westminster)", leader: 'Re Giorgio V · P.M. James Scullin', capital: 'Canberra' },
+  { ids: ['NZL'], minStep: 91, maxStep: 91, f: 'Alleati', l: 'Dominion della Nuova Zelanda (Pre-Statuto di Westminster)', leader: 'Re Giorgio V · P.M. George Forbes', capital: 'Wellington' },
+  { ids: ['SAF'], minStep: 91, maxStep: 91, f: 'Alleati', l: 'Unione Sudafricana (Pre-Statuto di Westminster 11 Dic 1931)', leader: 'Re Giorgio V · P.M. Gen. J.B.M. Hertzog', capital: 'Pretoria / Città del Capo' },
+  { ids: ['IRE'], minStep: 91, maxStep: 91, f: 'Alleati', l: "Stato Libero d'Irlanda (W.T. Cosgrave — Pre-Statuto di Westminster 11 Dic 1931)", leader: 'W.T. Cosgrave (Presidente del Consiglio Esecutivo)', capital: 'Dublino' },
+  { ids: ['USA'], minStep: 91, maxStep: 91, f: 'Neutrale', l: "Stati Uniti d'America (Tariffa Smoot–Hawley 17 Giu · Grande Depressione · Occupazioni NIC & HAI)", leader: 'Presidente Herbert Hoover', capital: 'Washington D.C.' },
+  { ids: ['FRA'], minStep: 91, maxStep: 91, f: 'Alleati', l: 'Terza Repubblica Francese (Evacuazione Renania 30 Giu · Soviet Nghệ-Tĩnh in Indocina)', leader: 'Presidente Gaston Doumergue · P.M. Théodore Steeg', capital: 'Parigi' },
+  { ids: ['RAJ'], minStep: 91, maxStep: 91, f: 'Alleati', l: 'Impero Anglo-Indiano (Marcia del Sale Mar–Apr · Discorso di Allahabad 29–30 Dic · Rivolta Saya San Birmania 22 Dic)', leader: "Lord Irwin (Viceré dell'India)", capital: 'Nuova Delhi' },
+  { ids: ['JAP'], minStep: 91, maxStep: 91, f: 'Asse', l: 'Impero del Giappone (Trattato Navale Londra · P.M. Hamaguchi Ferito 14 Nov · Incidente Musha Taiwan — Pre-Mukden 18 Set 1931)', leader: 'Imperatore Hirohito · P.M. Hamaguchi Osachi (Shidehara ad interim)', capital: 'Tokyo' },
+  { ids: ['CHI'], minStep: 91, maxStep: 91, f: 'Neutrale', l: 'Repubblica di Cina (Vittoria Pianure Centrali · Manciuria 100% Cinese · Restituzione Weihaiwei & Amoy · 1ª Campagna Jiangxi)', leader: 'Chiang Kai-shek (Presidente Governo Nazionale)', capital: 'Nanchino' },
+  { ids: ['CCP_CHI'], minStep: 91, maxStep: 91, f: 'Comintern', l: 'Partito Comunista Cinese / Armata Rossa — Base Rurale dello Jiangxi (1ª Campagna Accerchiamento · Pre-Ruijin 7 Nov 1931)', leader: 'Mao Zedong · Zhu De (Armata Rossa — Jiangxi)', capital: 'Ningdu / Jiangxi Rurale' },
+  { ids: ['SENUSSI'], minStep: 91, maxStep: 91, f: 'Neutrale', shortName: 'Senussia (Kufra)', l: 'Ordine Senussita — Roccaforte di Kufra (Resiste fino al 19–20 Gen 1931)', leader: 'Omar al-Mukhtar · Ordine Senussita', capital: 'Kufra (Al-Jawf)' },
+  { ids: ['ITA'], minStep: 91, maxStep: 91, f: 'Asse', l: "Regno d'Italia (Riconquista Fezzan Gen–Feb · Campi in Cirenaica — Kufra Ancora Senussita fino Gen 1931)", leader: 'Re Vittorio Emanuele III · Capo del Governo Benito Mussolini', capital: 'Roma' },
+  { ids: ['SOV'], minStep: 91, maxStep: 91, f: 'Comintern', l: 'Unione delle Repubbliche Socialiste Sovietiche (7 SSR incl. RSS Tagika · Fuori SdN · OGPU · Charkov Cap. RSSU · Processo Prompartija)', leader: 'I.V. Stalin (Segr. Gen.) · V. Molotov (Sovnarkom dal Dic 1930)', capital: 'Mosca' },
+  { ids: ['MEX'], minStep: 91, maxStep: 91, f: 'Neutrale', l: 'Stati Uniti Messicani (Ancora FUORI dalla Società delle Nazioni fino al 12 Set 1931)', leader: 'Presidente Pascual Ortiz Rubio', capital: 'Città del Messico' },
+  { ids: ['ARG'], minStep: 91, maxStep: 91, f: 'Neutrale', l: 'Repubblica Argentina (Golpe Gen. Uriburu 6 Set 1930 · Inizio Década Infame)', leader: 'Presidente de facto Gen. José Félix Uriburu (dal 6 Set 1930)', capital: 'Buenos Aires' },
+  { ids: ['BRA'], minStep: 91, maxStep: 91, f: 'Neutrale', l: 'Repubblica degli Stati Uniti del Brasile (Rivoluzione del 1930 · Fine República Velha 3 Nov)', leader: 'Capo del Governo Provvisorio Getúlio Vargas (dal 3 Nov 1930)', capital: 'Rio de Janeiro' },
+  { ids: ['DOM'], minStep: 91, maxStep: 91, f: 'Neutrale', l: 'Repubblica Dominicana (Regime di Rafael Leónidas Trujillo dal 16 Ago 1930)', leader: 'Presidente Rafael Leónidas Trujillo (dal 16 Ago 1930)', capital: 'Santo Domingo' },
+  { ids: ['BOL'], minStep: 91, maxStep: 91, f: 'Neutrale', l: 'Repubblica di Bolivia (Giunta Militare Gen. Carlos Blanco Galindo — Giu 1930)', leader: 'Gen. Carlos Blanco Galindo (Presidente Giunta)', capital: 'La Paz' },
+  { ids: ['PRU'], minStep: 91, maxStep: 91, f: 'Neutrale', l: 'Repubblica del Perù (Golpe Col. Sánchez Cerro Ago 1930 · Leticia Consegnata a COL)', leader: 'Ten. Col. Luis Miguel Sánchez Cerro (Presidente Giunta)', capital: 'Lima' },
+  { ids: ['COL'], minStep: 91, maxStep: 91, f: 'Neutrale', l: 'Repubblica di Colombia (Insediamento Olaya Herrera Ago · Consegna Fisica di Leticia)', leader: 'Presidente Enrique Olaya Herrera (da Ago 1930)', capital: 'Bogotà' },
+  { ids: ['HAI'], minStep: 91, maxStep: 91, f: 'Neutrale', l: 'Repubblica di Haiti (Pres. Sténio Vincent Nov 1930 · Occupazione Militare USA Attiva)', leader: 'Presidente Sténio Vincent (sotto occupazione USA)', capital: 'Port-au-Prince' },
+  { ids: ['NIC'], minStep: 91, maxStep: 91, f: 'Neutrale', l: 'Repubblica del Nicaragua (Occupazione Militare USA Attiva · Guerriglia Sandino)', leader: 'Presidente José María Moncada (occupazione Marines USA)', capital: 'Managua' },
+  { ids: ['DEN'], minStep: 91, maxStep: 91, f: 'Neutrale', l: 'Regno di Danimarca (Groenlandia al 100% Danese — Pre-Occupazione Norvegese 1931)', leader: 'Re Cristiano X · P.M. Thorvald Stauning', capital: 'Copenaghen' },
+  { ids: ['NOR'], minStep: 91, maxStep: 91, f: 'Neutrale', l: 'Regno di Norvegia (Rinuncia Isole Sverdrup Nov 1930 · Nessuna Occupazione in Groenlandia)', leader: 'Re Haakon VII · P.M. Johan Ludwig Mowinckel', capital: 'Oslo' },
+  { ids: ['GRE'], minStep: 91, maxStep: 91, f: 'Neutrale', l: 'Seconda Repubblica Ellenica (Trattato di Amicizia Greco-Turco 30 Ott 1930)', leader: 'Presidente Alexandros Zaimis · P.M. Eleftherios Venizelos', capital: 'Atene' },
+  { ids: ['IRN'], minStep: 91, maxStep: 91, f: 'Neutrale', shortName: 'Persia', l: 'Stato Imperiale di Persia (Nome «Persia» · Bandiera Leone e Sole Pre-1935)', leader: 'Scià Reza Pahlavi', capital: 'Teheran' },
+  { ids: ['AFG'], minStep: 91, maxStep: 91, f: 'Neutrale', l: "Regno dell'Afghanistan (Re Mohammed Nadir Shah — Bandiera 1929–1931 AFG_1929)", leader: 'Re Mohammed Nadir Shah', capital: 'Kabul' },
+  { ids: ['SIA'], minStep: 91, maxStep: 91, f: 'Neutrale', shortName: 'Siam', l: 'Regno del Siam (Monarchia Assoluta — Pre-1932)', leader: 'Re Prajadhipok (Rama VII)', capital: 'Bangkok' },
+  { ids: ['XIN'], minStep: 91, maxStep: 91, f: 'Neutrale', l: 'Provincia dello Xinjiang (Gov. Jin Shuren — Pre-Rivolta Kumul/Hami 1931)', leader: 'Governatore Jin Shuren', capital: 'Urumqi (Tihwa)' },
+  { ids: ['TIB'], minStep: 91, maxStep: 91, f: 'Neutrale', l: 'Tibet (Ganden Phodrang · Scontri nello Kham — 13° Dalai Lama)', leader: '13° Dalai Lama Thubten Gyatso', capital: 'Lhasa' },
+  { ids: ['CZE'], minStep: 91, maxStep: 91, f: 'Neutrale', l: 'Prima Repubblica Cecoslovacca', leader: 'Presidente Tomáš Garrigue Masaryk', capital: 'Praga' },
+  { ids: ['YUG'], minStep: 91, maxStep: 91, f: 'Neutrale', l: 'Regno di Jugoslavia (Re Alessandro I)', leader: 'Re Alessandro I Karađorđević', capital: 'Belgrado' },
+  { ids: ['BEL'], minStep: 91, maxStep: 91, f: 'Alleati', l: 'Regno del Belgio (Re Alberto I)', leader: 'Re Alberto I', capital: 'Bruxelles' },
+  { ids: ['YEM'], minStep: 91, maxStep: 91, f: 'Neutrale', l: 'Regno Mutawakkilita dello Yemen', leader: 'Imam Yahya Muhammad Hamid ed-Din', capital: "Sana'a" },
+  { ids: ['PAR'], minStep: 91, maxStep: 91, f: 'Neutrale', l: 'Repubblica del Paraguay (Chaco Boreal in Tregua Pre-1932)', leader: 'Presidente José Patricio Guggiari', capital: 'Asunción' },
+  { ids: ['CUB'], minStep: 91, maxStep: 91, f: 'Neutrale', l: 'Repubblica di Cuba (Regime di Gerardo Machado)', leader: 'Presidente Gerardo Machado', capital: "L'Avana" },
+];
+
 // --- GOVERNANCE RULES: SCENARIO INTERCALATO DIC 1931 (Step 90 — nuova prima tappa cronologica assoluta · zero leak 1932+) ---
 const DEC_1931_GOVERNANCE_RULES: readonly GovernanceRule[] = [
   { ids: ['SAAR'], minStep: 90, maxStep: 90, f: 'Neutrale', shortName: 'Saar (SdN)', l: 'Territorio del Bacino della Saar (Mandato SdN · Tricolore Blu-Bianco-Nero)', leader: 'Sir Ernest Wilton (Presidente Commissione di Governo SdN)', capital: 'Saarbrücken', tier: 'mandate', overlordCode: null, isSubject: false },
@@ -14493,6 +14549,34 @@ const DEC_1934_GOVERNANCE_RULES: readonly GovernanceRule[] = [
 export function applyChronologicalStateOverrides(meta: OwnerConfig, step: number): OwnerConfig {
   const id = (meta.id || '').toUpperCase();
   if (!id) return meta;
+
+  // Scenario intercalato DIC 1930 (Step 91 — nuova prima tappa cronologica assoluta): parte da base 0 + override 1930 anti-1931
+  if (step === 91) {
+    let next = applyChronologicalStateOverrides(meta, 0);
+    for (const rule of DEC_1930_GOVERNANCE_RULES as readonly InternalRule[]) {
+      if (!rule.ids.includes(id)) continue;
+      const resolvedLeader = typeof rule.leader === 'function' ? rule.leader(91) : rule.leader;
+      const resolvedLabel =
+        rule.l !== undefined
+          ? typeof rule.l === 'function'
+            ? () => (rule.l as (s: number, prev: OwnerConfig) => string)(91, next)
+            : () => rule.l as string
+          : next.l;
+      next = {
+        ...next,
+        ...(rule.c !== undefined ? { c: rule.c } : {}),
+        ...(rule.f !== undefined ? { f: rule.f } : {}),
+        ...(rule.shortName !== undefined ? { shortName: rule.shortName } : {}),
+        ...(resolvedLeader !== undefined ? { leader: resolvedLeader } : {}),
+        ...(rule.capital !== undefined ? { capital: rule.capital } : {}),
+        ...(rule.tier !== undefined ? { tier: rule.tier } : {}),
+        ...(rule.overlordCode !== undefined ? { overlordCode: rule.overlordCode } : {}),
+        ...(rule.isSubject !== undefined ? { isSubject: rule.isSubject } : {}),
+        l: resolvedLabel,
+      };
+    }
+    return next;
+  }
 
   // Scenario intercalato DIC 1931 (Step 90 — nuova prima tappa cronologica assoluta): parte da base 0 + override 1931 anti-1932
   if (step === 90) {

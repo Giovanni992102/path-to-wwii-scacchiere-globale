@@ -10,6 +10,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1930,
   STEP_DIC_1931,
   STEP_DIC_1932,
   STEP_DIC_1933,
@@ -147,6 +148,22 @@ export function refineManMejSplitTimeline(
   step: number,
   parentRes: ResolvedTerritory
 ): ResolvedTerritory {
+  // 0. Scenario DIC 1930 (Step 91): TUTTA la Manciuria, l'Hebei Orientale e il Mengjiang sono 100% Repubblica di Cina (pre-Mukden 18 set 1931!)
+  if (step === STEP_DIC_1930) {
+    if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
+      const note =
+        '31 Dicembre 1930 (anti-anacronismo critico): territorio al 100% sotto sovranità della Repubblica di Cina! Nessun Manciukuò (1° mar 1932), nessuna occupazione giapponese sulla terraferma (Mukden 18 set 1931), nessun Hebei Orientale (1935) e nessun Mengjiang (1936).';
+      return {
+        ...parentRes,
+        o: 'CHI',
+        fac: 'Neutrale',
+        adminEntity: 'Repubblica di Cina — Province Settentrionali e Nord-Orientali (Pre-Mukden 1931)',
+        note,
+        historicalContext: note,
+      };
+    }
+  }
+
   // 1. 9 nuove province del Manciukuò (1936–1945 -> MAN; Set/Dic 1945 -> SOV; Dic 1946+ -> padre o delta 1946)
   const manMeta = MAN_NEW_PROVINCE_META[fidUpper];
   if (manMeta) {

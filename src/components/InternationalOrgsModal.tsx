@@ -728,13 +728,28 @@ export const InternationalOrgsModal: React.FC<InternationalOrgsModalProps> = ({
                   <div className="space-y-1">
                     {activeSelection.phases.map((ph, i) => {
                       const curPos = getTimelinePosition(currentStep);
-                      const fromStepNorm = ph.fromStep === 0.5 ? 77 : ph.fromStep === 0.75 ? 78 : ph.fromStep === 2.5 ? 79 : ph.fromStep === 5.5 ? 80 : ph.fromStep === 7.5 ? 81 : ph.fromStep;
-                      const toStepNorm = ph.toStep === 0.5 ? 77 : ph.toStep === 0.75 ? 78 : ph.toStep === 2.5 ? 79 : ph.toStep === 5.5 ? 80 : ph.toStep === 7.5 ? 81 : ph.toStep;
+                      const PHASE_STEP_MAP: Record<number, number> = {
+                        [-4]: 91,
+                        [-3]: 90,
+                        [-2]: 89,
+                        [-1]: 88,
+                        [0.5]: 77,
+                        [0.75]: 78,
+                        [2.5]: 79,
+                        [5.5]: 80,
+                        [7.5]: 81,
+                        [11.5]: 82,
+                        [13.5]: 83,
+                        [18.5]: 84,
+                        [18.75]: 85,
+                      };
+                      const fromStepNorm = PHASE_STEP_MAP[ph.fromStep] ?? ph.fromStep;
+                      const toStepNorm = PHASE_STEP_MAP[ph.toStep] ?? ph.toStep;
                       const fromPos = getTimelinePosition(fromStepNorm);
                       const toPos = getTimelinePosition(toStepNorm);
                       const isIn = curPos >= fromPos && curPos <= toPos;
-                      const fromLabel = ph.fromStep === 0.5 ? 'DIC 1936' : ph.fromStep === 0.75 ? 'DIC 1937' : ph.fromStep === 2.5 ? 'DIC 1938' : ph.fromStep === 5.5 ? 'DIC 1939' : ph.fromStep === 7.5 ? 'DIC 1940' : STEPS[ph.fromStep]?.d;
-                      const toLabel = ph.toStep === 0.5 ? 'DIC 1936' : ph.toStep === 0.75 ? 'DIC 1937' : ph.toStep === 2.5 ? 'DIC 1938' : ph.toStep === 5.5 ? 'DIC 1939' : ph.toStep === 7.5 ? 'DIC 1940' : STEPS[ph.toStep]?.d;
+                      const fromLabel = STEPS[fromStepNorm]?.d ?? '';
+                      const toLabel = STEPS[toStepNorm]?.d ?? '';
                       return (
                         <div
                           key={i}

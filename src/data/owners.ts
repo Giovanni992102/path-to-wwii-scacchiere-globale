@@ -4484,6 +4484,19 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     aliases: ['RCD_ML', 'RCD-ML', 'RCD_KISANGANI'],
     isSubject: false,
   },
+  SENUSSI: {
+    id: 'SENUSSI',
+    c: '#262b36',
+    f: 'Neutrale',
+    l: () => 'Ordine Senussita — Roccaforte di Kufra (Resistenza Cirenaica fino al 20 Gen 1931)',
+    shortName: 'Senussia (Kufra)',
+    leader: 'Omar al-Mukhtar · Ordine Senussita',
+    capital: 'Kufra (Al-Jawf)',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['SENUSSI', 'SENUSSIA', 'KUFRA', 'CYRENAICA_SENUSSI'],
+    isSubject: false,
+  },
 
   // ==========================================
   // FALLBACK NEUTRALE GENERALE
