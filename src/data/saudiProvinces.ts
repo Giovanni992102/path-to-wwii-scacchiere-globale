@@ -1,0 +1,261 @@
+/**
+ * Metadati geostorici e risoluzione temporale delle 13 province ADM1 saudite (SA01..SA14)
+ * integrate in modo watertight da sa.json al posto del singolo poligono HIST_XX_SAUDI_ARABIA.
+ *
+ * Timeline chiave:
+ * - DIC 1931 (step 90): Regno del Hejaz e del Nejd e sue Dipendenze (pre-unificazione 23 set 1932);
+ *   Asir/Jizan (SA09/SA14) sotto amministrazione diretta saudita dal nov 1930; Najran (SA10) oasi contesa.
+ * - DIC 1932 (step 89): Regno dell'Arabia Saudita (23 set 1932); rivolta al-Idrisi in Asir/Jizan domata;
+ *   Najran (SA10) riconquistata da Khalid ibn Lu'ayy (apr 1932).
+ * - DIC 1933 (step 88): Najran (SA10) occupata dalle forze yemenite dell'Imam Yahya (nov 1933) -> o: 'YEM' (co-flag SAU).
+ * - DIC 1934 (step 87): Trattato di Ta'if (20 mag 1934) assegna definitivamente Najran, Jizan e 'Asir all'Arabia Saudita.
+ * - 1935–1999 (steps 0..86): Tutte le 13 province appartengono al Regno dell'Arabia Saudita (o: 'SAU').
+ */
+
+import { ResolvedTerritory } from '../types';
+import {
+  STEP_DIC_1931,
+  STEP_DIC_1932,
+  STEP_DIC_1933,
+  STEP_DIC_1934,
+} from './historySteps';
+
+export const SAUDI_PROVINCE_IDS = new Set([
+  'SA01', 'SA02', 'SA03', 'SA04', 'SA05', 'SA06',
+  'SA07', 'SA08', 'SA09', 'SA10', 'SA11', 'SA12', 'SA14',
+]);
+
+export interface SaudiProvinceMeta {
+  name: string;
+  hist1931Name: string;
+  hist1931Admin: string;
+  hist1931Note: string;
+  region1932Name: string;
+  modernNote: string;
+  popWeightFactor: number;
+}
+
+export const SAUDI_PROVINCE_META: Record<string, SaudiProvinceMeta> = {
+  SA01: {
+    name: 'Ar Riyad (Nejd)',
+    hist1931Name: 'Sultanato / Regione del Nejd — Ar Riyad',
+    hist1931Admin: 'Regno del Hejaz e del Nejd — Capitale del Nejd (Re Abdulaziz Ibn Saud)',
+    hist1931Note: '31 Dicembre 1931: cuore politico del Regno del Hejaz e del Nejd (la denominazione «Arabia Saudita» entrerà in vigore solo il 23 settembre 1932).',
+    region1932Name: 'Ar Riyad (Provincia del Nejd)',
+    modernNote: 'Capitale politica del Regno dell’Arabia Saudita (Nejd centrale).',
+    popWeightFactor: 1.9,
+  },
+  SA02: {
+    name: 'Makkah / La Mecca (Hejaz)',
+    hist1931Name: 'Vicereame del Hejaz — La Mecca / Gedda',
+    hist1931Admin: 'Regno del Hejaz e del Nejd — Vicereame del Hejaz (Principe Faysal)',
+    hist1931Note: '31 Dicembre 1931: cuore religioso e diplomatico del Regno duale del Hejaz e del Nejd (Gedda ospita le legazioni straniere; Viceré Principe Faysal).',
+    region1932Name: 'Makkah / La Mecca (Hejaz)',
+    modernNote: 'Principale provincia dell’Hejaz occidentale (La Mecca, Gedda, Ta’if).',
+    popWeightFactor: 2.8,
+  },
+  SA03: {
+    name: 'Al Madinah / Medina (Hejaz)',
+    hist1931Name: 'Vicereame del Hejaz — Al Madinah / Yanbu',
+    hist1931Admin: 'Regno del Hejaz e del Nejd — Vicereame del Hejaz',
+    hist1931Note: '31 Dicembre 1931: parte del Vicereame del Hejaz sotto amministrazione congiunta saudita (seconda città santa dell’Islam).',
+    region1932Name: 'Al Madinah / Medina (Hejaz)',
+    modernNote: 'Provincia storica dell’Hejaz settentrionale (Medina, porto di Yanbu).',
+    popWeightFactor: 1.0,
+  },
+  SA04: {
+    name: 'Ash Sharqiyah (Al-Hasa)',
+    hist1931Name: 'Al-Hasa / Provincia Orientale (Hofuf · Qatif)',
+    hist1931Admin: 'Regno del Hejaz e del Nejd — Governatorato di Al-Hasa (Ibn Jiluwi)',
+    hist1931Note: '31 Dicembre 1931: fascia costiera del Golfo Persico sotto il governatore saudita Abdullah ibn Jiluwi (concessione petrolifera CASOC solo dal maggio 1933).',
+    region1932Name: 'Ash Sharqiyah (Al-Hasa)',
+    modernNote: 'Provincia Orientale (Al-Hasa / Dhahran / Dammam), polo petrolifero del Regno.',
+    popWeightFactor: 1.1,
+  },
+  SA05: {
+    name: 'Al Qassim (Nejd Centrale)',
+    hist1931Name: 'Al Qassim (Buraydah · Unaizah — Nejd)',
+    hist1931Admin: 'Regno del Hejaz e del Nejd — Regione del Nejd',
+    hist1931Note: '31 Dicembre 1931: roccaforte agricola e commerciale del Nejd centrale (Buraydah, Unaizah).',
+    region1932Name: 'Al Qassim (Nejd)',
+    modernNote: 'Provincia interna del Nejd centrale.',
+    popWeightFactor: 1.1,
+  },
+  SA06: {
+    name: "Ha'il (Jabal Shammar)",
+    hist1931Name: "Ha'il (ex-Emirato del Jabal Shammar)",
+    hist1931Admin: 'Regno del Hejaz e del Nejd — Governatorato di Ha’il (Nejd Settentrionale)',
+    hist1931Note: '31 Dicembre 1931: territorio dell’ex-Emirato dei Rashidi (annesso dal Nejd nel 1921), stabilizzato dopo la rivolta degli Ikhwan (1929–1930).',
+    region1932Name: "Ha'il (Jabal Shammar)",
+    modernNote: 'Provincia settentrionale interna (Jabal Shammar).',
+    popWeightFactor: 0.45,
+  },
+  SA07: {
+    name: 'Tabuk (Hejaz Settentrionale)',
+    hist1931Name: 'Tabuk / Alto Hejaz (ex-Ferrovia dell’Hejaz)',
+    hist1931Admin: 'Regno del Hejaz e del Nejd — Frontiera Nord-Occidentale (con Transgiordania)',
+    hist1931Note: '31 Dicembre 1931: frontiera settentrionale dell’Hejaz affacciata sul Golfo di Aqaba e sulla Transgiordania britannica.',
+    region1932Name: 'Tabuk (Hejaz Settentrionale)',
+    modernNote: 'Provincia nord-occidentale sul Mar Rosso e sul Golfo di Aqaba.',
+    popWeightFactor: 0.4,
+  },
+  SA08: {
+    name: 'Al Hudud ash Shamaliyah (Frontiere Nord)',
+    hist1931Name: 'Frontiere Settentrionali (Arar · Confine Iraq/Neutral Zone)',
+    hist1931Admin: 'Regno del Hejaz e del Nejd — Settore Settentrionale del Nejd',
+    hist1931Note: '31 Dicembre 1931: fascia desertica settentrionale adiacente al Mandato britannico dell’Iraq e alla Zona Neutrale Saudita–Irachena.',
+    region1932Name: 'Al Hudud ash Shamaliyah',
+    modernNote: 'Provincia delle Frontiere Settentrionali (confine Iraq–Giordania).',
+    popWeightFactor: 0.25,
+  },
+  SA09: {
+    name: "Jizan (Tihamat 'Asir)",
+    hist1931Name: "Jizan / Tihamat 'Asir (ex-Emirato Idriside)",
+    hist1931Admin: "Regno del Hejaz e del Nejd — Dipendenza dell'Asir (Amm. Diretta Nov 1930)",
+    hist1931Note: "31 Dicembre 1931: fascia costiera dell'ex-Emirato idriside dell'Asir, passata sotto amministrazione diretta saudita nel novembre 1930 e contesa dallo Yemen.",
+    region1932Name: "Jizan (Tihamat 'Asir)",
+    modernNote: "Provincia costiera meridionale sul Mar Rosso (ceduta definitivamente al Regno col Trattato di Ta'if, 1934).",
+    popWeightFactor: 2.2,
+  },
+  SA10: {
+    name: 'Najran',
+    hist1931Name: 'Oasi di Najran (Fascia di Frontiera Contesa)',
+    hist1931Admin: 'Regno del Hejaz e del Nejd — Zona di Frontiera Contesa con lo Yemen',
+    hist1931Note: "31 Dicembre 1931: oasi strategica al confine non demarcato tra Hejaz-Nejd e Yemen mutawakkilita (primi scontri invernali 1931–1932; occupazione yemenita nel nov 1933).",
+    region1932Name: 'Najran',
+    modernNote: "Oasi meridionale lungo il confine yemenita (definita dal Trattato di Ta'if, 20 mag 1934).",
+    popWeightFactor: 0.35,
+  },
+  SA11: {
+    name: 'Al Bahah (Sarawat)',
+    hist1931Name: 'Al Bahah (Hejaz Meridionale / Monti Sarawat)',
+    hist1931Admin: 'Regno del Hejaz e del Nejd — Vicereame del Hejaz',
+    hist1931Note: '31 Dicembre 1931: regione montuosa dei Sarawat tra La Mecca e l’Asir, sotto autorità saudita.',
+    region1932Name: 'Al Bahah',
+    modernNote: 'Provincia montuosa sud-occidentale sui monti Sarawat.',
+    popWeightFactor: 1.6,
+  },
+  SA12: {
+    name: 'Al Jawf (Wadi Sirhan)',
+    hist1931Name: 'Al Jawf / Wadi Sirhan (Confine Transgiordania)',
+    hist1931Admin: 'Regno del Hejaz e del Nejd — Governatorato di Al Jawf',
+    hist1931Note: '31 Dicembre 1931: corridoio strategico del Wadi Sirhan tra l’Hejaz-Nejd e la Transgiordania (confine fissato dagli Accordi di Hadda del 1925).',
+    region1932Name: 'Al Jawf',
+    modernNote: 'Provincia nord-occidentale del Wadi Sirhan e di Sakaka.',
+    popWeightFactor: 0.3,
+  },
+  SA14: {
+    name: "'Asir (Abha)",
+    hist1931Name: "'Asir / Abha (Altopiano ex-Idriside)",
+    hist1931Admin: "Regno del Hejaz e del Nejd — Dipendenza dell'Asir (Abha)",
+    hist1931Note: "31 Dicembre 1931: altopiano meridionale dell'Asir incorporato de facto tra le dipendenze del Regno del Hejaz e del Nejd (trattati 1926/1930).",
+    region1932Name: "'Asir (Abha)",
+    modernNote: "Provincia montuosa meridionale dell'Asir (Abha).",
+    popWeightFactor: 1.5,
+  },
+};
+
+export function isSaudiProvinceId(fid: string): boolean {
+  return SAUDI_PROVINCE_IDS.has(fid.toUpperCase().trim());
+}
+
+export function resolveSaudiProvince(feature: any, step: number, base: ResolvedTerritory): ResolvedTerritory {
+  const p = feature?.properties || {};
+  const fid = String(feature?.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
+  const meta = SAUDI_PROVINCE_META[fid];
+  if (!meta) return base;
+
+  if (step === STEP_DIC_1931) {
+    return {
+      ...base,
+      o: 'SAU',
+      fac: 'Neutrale',
+      name: meta.hist1931Name,
+      adminEntity: meta.hist1931Admin,
+      note: meta.hist1931Note,
+      historicalContext: meta.hist1931Note,
+    };
+  }
+
+  if (step === STEP_DIC_1932) {
+    let note = `23 Settembre 1932: Ibn Saud unifica Hejaz e Nejd nel Regno dell'Arabia Saudita (${meta.region1932Name}; bandiera SAU_1932 con banda bianca all'asta).`;
+    if (fid === 'SA09' || fid === 'SA14') {
+      note = "Novembre–Dicembre 1932: breve rivolta al-Idrisi nell'Asir/Jizan repressa dalle forze saudite; i capi ribelli riparano nello Yemen mutawakkilita dell'Imam Yahya.";
+    } else if (fid === 'SA10') {
+      note = "Aprile–Dicembre 1932: le forze saudite di Khalid ibn Lu'ayy respingono il distaccamento yemenita dall'oasi di Najran; frontiera ancora non demarcata (nuova occupazione yemenita nel nov 1933).";
+    }
+    return {
+      ...base,
+      o: 'SAU',
+      fac: 'Neutrale',
+      name: meta.region1932Name,
+      adminEntity: "Regno dell'Arabia Saudita (Unificazione 23 Set 1932 · Ibn Saud)",
+      note,
+      historicalContext: note,
+    };
+  }
+
+  if (step === STEP_DIC_1933) {
+    if (fid === 'SA10') {
+      const note =
+        "Novembre 1933: le truppe del Regno Mutawakkilita dello Yemen (Imam Yahya) occupano nuovamente l'oasi contesa di Najran, innescando la crisi che sfocerà nella Guerra Saudita–Yemenita (mar–mag 1934).";
+      return {
+        ...base,
+        o: 'YEM',
+        fac: 'Neutrale',
+        name: 'Najran (Occupazione Yemenita · Nov 1933 — Contesa con Arabia Saudita)',
+        adminEntity: 'Regno Mutawakkilita dello Yemen — Occupazione di Najran (Contesa Saudita)',
+        note,
+        historicalContext: note,
+      };
+    }
+    const note = `31 Dicembre 1933: Regno dell'Arabia Saudita (${meta.region1932Name}; concessione petrolifera CASOC firmata il 29 mag 1933). Tensioni di frontiera a sud su Najran/Asir con lo Yemen.`;
+    return {
+      ...base,
+      o: 'SAU',
+      fac: 'Neutrale',
+      name: meta.region1932Name,
+      adminEntity: "Regno dell'Arabia Saudita (Ibn Saud · Pre-Guerra con Yemen 1934)",
+      note,
+      historicalContext: note,
+    };
+  }
+
+  if (step === STEP_DIC_1934) {
+    const note =
+      fid === 'SA09' || fid === 'SA10' || fid === 'SA14'
+        ? "20 Maggio 1934 (Trattato di Ta'if): dopo la rapida campagna saudita nella Tihama, lo Yemen riconosce definitivamente la sovranità del Regno dell'Arabia Saudita su 'Asir, Jizan e Najran."
+        : `31 Dicembre 1934: Regno dell'Arabia Saudita (${meta.region1932Name}) consolidato dopo il Trattato di Ta'if del 20 maggio 1934.`;
+    return {
+      ...base,
+      o: 'SAU',
+      fac: 'Neutrale',
+      name: meta.region1932Name,
+      adminEntity: "Regno dell'Arabia Saudita (Ibn Saud · Trattato di Ta'if 20 Mag 1934)",
+      note,
+      historicalContext: note,
+    };
+  }
+
+  // Steps 1935–1999: sovranità saudita continua con note storiche contestuali
+  let name = meta.name;
+  let note = meta.modernNote;
+  if (fid === 'SA04' && (step === 2 || step === 79 || step === 3 || step === 4 || step === 5)) {
+    note = '3 Marzo 1938: scoperta del petrolio al pozzo Dammam n. 7 (Dhahran, Ash Sharqiyah) da parte di CASOC/ARAMCO.';
+  } else if (step === 41) {
+    name = `${meta.name} — Regno di Re Faysal (Nov 1964)`;
+    note = '2 Novembre 1964: ascesa al trono del Regno dell’Arabia Saudita di Re Faysal ibn Abd al-Aziz dopo la deposizione di Re Sa’ud.';
+  } else if ((fid === 'SA04' || fid === 'SA08') && step === 67) {
+    note = 'Agosto–Dicembre 1990 (Operazione Desert Shield): schieramento della Coalizione internazionale in difesa della frontiera orientale e settentrionale saudita dopo l’invasione irachena del Kuwait.';
+  } else if (fid === 'SA04' && step === 68) {
+    note = 'Gennaio–Febbraio 1991 (Guerra del Golfo): battaglia di Khafji (29 gen – 1° feb) e base avanzata della Coalizione nella Provincia Orientale.';
+  }
+
+  return {
+    ...base,
+    o: 'SAU',
+    name,
+    adminEntity: base.adminEntity || "Regno dell'Arabia Saudita",
+    note,
+  };
+}

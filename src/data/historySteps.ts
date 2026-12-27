@@ -1396,9 +1396,27 @@ export const STEPS: StepInfo[] = [
         "USA: Herbert Hoover ancora Presidente in carica (FDR eletto 8 nov -> insediamento 4 mar 1933). Conferenza Imperiale di Ottawa (lug–ago). Marines USA ANCORA presenti sia in Nicaragua (ritiro 2 gen 1933!) sia ad Haiti (15 ago 1934). Trapezio di Leticia occupato de facto dal Perù (1° set, pre-SdN giu 1933). Guerra del Chaco (non ancora dichiarata): Pitiantuta (15 giu), Boquerón (29 set), fronte fermo su Saavedra e Nanawa. Brasile: Rivoluzione Costituzionalista di São Paulo repressa (2 ott). Cuba: Machado ancora al potere. Cile: Arturo Alessandri (24 dic). Messico: Abelardo L. Rodríguez (set). El Salvador: La Matanza (gen). Terranova ancora Dominion autonomo.",
     },
   },
+  {
+    d: 'DIC 1931',
+    t: 'Statuto di Westminster, Seconda Repubblica Spagnola, Incidente di Mukden & Crisi Globale (≤ 31 Dic 1931)',
+    headline: 'Statuto di Westminster (11 Dic), Manciuria Occupata (No Manciukuò · Jinzhou & Harbin Cinesi), Ruijin & Hejaz-Nejd',
+    desc: "Al 31 dicembre 1931 (nuova prima tappa cronologica assoluta) il Parlamento britannico approva lo Statuto di Westminster (11 dic, operativo subito per Canada, Stato Libero d'Irlanda e Unione Sudafricana). In Spagna nasce la Seconda Repubblica (14 apr, Costituzione 9 dic, tricolore rosso–giallo–viola; Catalogna ancora priva di Statuto definitivo). In Asia l'Armata del Kwantung (Incidente di Mukden 18 set) occupa Mukden, Changchun, Jilin e Qiqihar ma NON nasce ancora il Manciukuò (1° mar 1932) e restano cinesi Jinzhou (cade 3 gen 1932), Harbin (5 feb 1932) e Rehe (1933); il PCC proclama la Repubblica Sovietica Cinese a Ruijin (7 nov) e nello Xinjiang esplode la rivolta di Kumul/Hami. Nella Penisola Arabica vige ancora il Regno del Hejaz e del Nejd (Arabia Saudita solo dal 23 set 1932), ora rappresentato in 13 province ADM1 watertight (sa.json); l'Iraq è ancora Mandato britannico (3 ott 1932). La Norvegia occupa solo Eirik Raudes Land (Groenlandia NE), la Francia riceve Clipperton (28 gen), l'Italia occupa Kufra e cattura Omar al-Mukhtar, e la crisi bancaria (Creditanstalt, Moratoria Hoover, fine del Gold Standard UK) scuote il mondo.",
+    theaterEvents: {
+      europe:
+        "Statuto di Westminster (11 dic: pieno effetto per CAN, IRE [Cosgrave] e SAF; AST [Scullin], NZL e NFLD successivi/mai). Seconda Repubblica Spagnola (14 apr / 9 dic: Alcalá-Zamora, Azaña, nuovo tricolore con corona murale; Catalogna solo Generalitat provvisoria). Germania (Weimar): Brüning Cancelliere sotto Hindenburg, Fronte di Harzburg (ott), Prussia ancora Otto Braun (no Preußenschlag!), solo nero–rosso–oro; Saar Mandato SdN; Renania smilitarizzata. Austria: crollo Creditanstalt (mag) e stop CPGI all'Unione Doganale (5 set). UK: abbandono Gold Standard (21 set) e National Government MacDonald (27 ott). Francia: Pres. Paul Doumer (13 giu) e P.M. Pierre Laval. Groenlandia: Norvegia occupa Eirik Raudes Land (NE 71°30'–75°40'N; costa SE resta Danimarca fino al lug 1932!). Cipro: Rivolta d'Ottobre e Palmerokratia. URSS: 7 SSR, Charkov capitale RSSU, OGPU, crisi alimentare kazaka. Portogallo pre-Salazar.",
+      asia:
+        "Manciuria (Incidente di Mukden 18 set): occupazione militare giapponese di Liaoning/Mukden, Changchun, Jilin e Qiqihar (19 nov), ma ZERO Manciukuò (1° mar 1932); Jinzhou (3 gen 1932), Harbin (5 feb 1932) e Rehe/Jehol (1933) ancora cinesi! Cina: Repubblica Sovietica Cinese proclamata a Ruijin (Jiangxi, 7 nov, Mao Zedong, bandiera 1931 con globo); scissione Nanchino/Canton e dimissioni temporanee di Chiang (Lin Sen f.f.). Xinjiang (Jin Shuren): rivolta di Kumul/Hami & Ma Zhongying. Tibet–Kham: scontri di confine pre-tregua 1932. Giappone: P.M. Inukai Tsuyoshi (13 dic). India Britannica unita: Patto Gandhi–Irwin (5 mar), Viceré Lord Willingdon, rivolta Saya San in Birmania. Indocina: repressi Soviet Nghệ-Tĩnh. Iraq ancora Mandato britannico (Barzan/Mahmud Barzanji). Penisola Arabica: Regno del Hejaz e del Nejd (13 province ADM1 SA01..SA14, pre-Arabia Saudita 23 set 1932). Persia (nome e Leone/Sole pre-1935). Siam monarchia assoluta. Turchia fuori SdN (18 lug 1932).",
+      africa:
+        "Libia Italiana: conquista di Kufra (19–20 gen 1931), reticolato confinario con l'Egitto, cattura di Omar al-Mukhtar (11 set, giustiziato il 16 set a Soluch). Tripolitania e Cirenaica restano due colonie separate (dichiarazione di pacificazione Badoglio solo gen 1932). Etiopia: prima Costituzione scritta di Haile Selassie I (16 lug 1931). Marocco Francese: Tafilalt NON ancora occupato (gen 1932); Tangeri Zona Internazionale. Colonie spagnole adottano il tricolore repubblicano del 27 apr 1931.",
+      americas:
+        "Isola di Clipperton assegnata alla Francia (28 gen 1931, lodo Vittorio Emanuele III). Messico ammesso alla Società delle Nazioni (12 set 1931). USA: Presidente Herbert Hoover (Moratoria Hoover 1° lug). Occupazioni militari USA attive sia in Nicaragua (guerriglia Sandino) sia ad Haiti. Trapezio di Leticia pienamente colombiano (pre-set 1932). Chaco Boreal: nessuna guerra aperta (pre-Pitiantuta giu 1932). Brasile: pre-rivolta São Paulo (lug 1932). Golpe a Panama (2 gen) ed El Salvador (2 dic, Hernández Martínez); insediamenti di Jorge Ubico (GUA, 14 feb), Montero (CHL, dic) e Sánchez Cerro (PRU, dic). Cuba sotto Machado. Terranova ancora Dominion autonomo.",
+    },
+  },
 ];
 
-/** Indice stabile dello scenario intercalato 31 Dicembre 1932 (nuova prima tappa cronologica assoluta, prima di DIC 1933). */
+/** Indice stabile dello scenario intercalato 31 Dicembre 1931 (nuova prima tappa cronologica assoluta, prima di DIC 1932). */
+export const STEP_DIC_1931 = 90;
+/** Indice stabile dello scenario intercalato 31 Dicembre 1932 (posizionato cronologicamente tra 90 e 88). */
 export const STEP_DIC_1932 = 89;
 /** Indice stabile dello scenario intercalato 31 Dicembre 1933 (posizionato cronologicamente tra 89 e 87). */
 export const STEP_DIC_1933 = 88;
@@ -1425,8 +1443,9 @@ export const STEP_DIC_1945 = 84;
 /** Indice stabile dello scenario intercalato 31 Dicembre 1946 (posizionato cronologicamente tra 84 e 19). */
 export const STEP_DIC_1946 = 85;
 
-/** Sequenza cronologica canonica dell'intera timeline: DIC 1932 (89) -> ... -> DIC 1999 (76). */
+/** Sequenza cronologica canonica dell'intera timeline: DIC 1931 (90) -> ... -> DIC 1999 (76). */
 export const TIMELINE_ORDER: readonly number[] = [
+  STEP_DIC_1931,
   STEP_DIC_1932,
   STEP_DIC_1933,
   STEP_DIC_1934,

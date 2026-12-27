@@ -8,6 +8,8 @@
  */
 
 import { ResolvedTerritory } from '../types';
+import { isSaudiProvinceId, resolveSaudiProvince } from './saudiProvinces';
+import { STEP_DIC_1934 } from './historySteps';
 
 function getFidUpper(feature: any): string {
   const p = feature?.properties || {};
@@ -212,6 +214,9 @@ export function applyDec1934Overrides(feature: any, res: ResolvedTerritory): Res
       adminEntity: 'Stato Imperiale di Persia (Scià Reza Pahlavi — Ridenominazione in Iran il 21 Mar 1935)',
       note: '31 Dicembre 1934 (anti-anacronismo): lo Stato conserva ancora il nome internazionale «Persia» fino al Nowruz del 21 marzo 1935 (bandiera verde–bianco–rosso con Leone e Sole dorati).',
     };
+  }
+  if (isSaudiProvinceId(fid)) {
+    return resolveSaudiProvince(feature, STEP_DIC_1934, res);
   }
   if (fid === 'HIST_XX_SAUDI_ARABIA' || fid === 'HIST_XX_SAUDI_ARABIA_NORTHERN_BORDERS_AL_JAWF') {
     return {

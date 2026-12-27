@@ -126,7 +126,8 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   86: '1935-12-31', // DIC 1935: Rientro Saarland nel Reich (1° mar, plebiscito 13 gen 90,7%), Riarmo tedesco (Luftwaffe 9 mar, coscrizione 16 mar, accordo navale UK 18 giu), Leggi di Norimberga & bandiera unica svastica 3:5 (15 set), Fronte di Stresa (11-14 apr), Patti FRA-URSS (2 mag) & CZE-URSS (16 mag), Renania ancora smilitarizzata, Guerra d'Etiopia (3 ott: Adwa/Adigrat/Aksum/Makallé & Gorrahai ITA vs ~85-90% ETH & controffensiva Natale; sanzioni SdN 18 nov, Hoare-Laval dic), Persia->Iran (21 mar), Restaurazione Regno di Grecia (25 nov, Re Giorgio II, corona reale), Commonwealth delle Filippine (15 nov, Quezon, sovranità USA), Consiglio Autonomo Hebei Orientale (Yin Rugeng, Tongzhou, 25 nov, 5 colori), Consiglio Politico Hebei-Chahar (Song Zheyuan, Beiping, 18 dic), Lunga Marcia PCC a Wuqi/Wayaobao (Shaanxi Nord), vendita URSS CER al Manciukuò (23 mar), cessate il fuoco Guerra del Chaco (14 giu, PAR/BOL), Government of India Act 1935 non ancora operativo (Sind/Orissa/Birmania/Aden nel RAJ), morte Piłsudski (12 mag), Baldwin PM UK (7 giu), Mackenzie King CAN (23 ott), Beneš Pres. CZE (18 dic), morte Gómez VEN (17 dic); Anti-1936 guardrails (NO caduta Addis Abeba/Impero AOI, NO rimilitarizzazione Renania/Montreux, NO Guerra Civile Spagnola, NO Asse/Anti-Comintern, NO morte Giorgio V/Fu'ad I, NO Metaxas, NO Sind/Orissa/Birmania/Aden separate, NO Costituzione URSS 11 RSS, NO Bao'an/Yan'an/Xi'an, NO cessione Aouzou/Doumeira)
   87: '1934-12-31', // DIC 1934: Intercalato tra DIC 1933 e DIC 1935 · Saar ancora Mandato SdN (SAAR_1920 blu-bianco-nero), Renania smilitarizzata, Germania doppia bandiera co-ufficiale (GER + GER_1933 nero-bianco-rosso · Notte Lunghi Coltelli / Führer 2 ago), Austria Ständestaat (1° mag, Putsch lug, assassinio Dollfuss 25 lug, Schuschnigg, Brennero), Patto GER-POL (26 gen), Patto Balcanico (9 feb), Protocolli di Roma (17 mar), attentato Marsiglia (9 ott, Alessandro I & Barthou), Asturie/Catalogna (ott), Päts EST / Ulmanis LAT / Zveno BUL, Leopoldo III BEL, Grecia 2ª Repubblica (GRE_1924 senza corona), URSS nella SdN (18 set, +AFG 27 set, +ECU 28 set, NKVD 10 lug, Kirov 1° dic, Birobidžan 7 mag, Kiev capitale RSSU 24 giu, 7 SSR); Manciukuò Impero Kangde (1° mar), crollo Fujian (gen) & Kashgar ETR (feb, Sheng Shicai), Ruijin KMT (10 nov) & Lunga Marcia nel Guizhou verso Zunyi (pre-gen/ott 1935), Persia pre-Iran, Ta'if SAU-YEM (20 mag, Al-Hudayda evac.), Tydings-McDuffie PHL (24 mar, ancora USA), Walwal Etiopia (5 dic, crisi pre-guerra, NO invasione), Libia R.D.L. 2012 (3 dic, in vigore 1° gen 1935), Terranova Commission of Government UK (16 feb), Cuba fine Emendamento Platt (29 mag), Leticia->COL (19 giu), fine occupazione USA Haiti (15 ago), Guerra del Chaco attiva (Ballivián/El Carmen/Corralito de Villamontes 27 nov), Brasile Costituzione 16 lug, Cárdenas MEX (1° dic); Anti-1935 guardrails (NO plebiscito/rientro Saar, NO Iran, NO coscrizione/svastica unica GER, NO guerra Etiopia, NO tregua Chaco, NO Zunyi/Shaanxi/CER/Hebei Or., NO Commonwealth Filippine, NO Re Grecia, NO abdicazione Siam, NO Laval-Mussolini/Stresa/India Act)
   88: '1933-12-31', // DIC 1933: Intercalato tra DIC 1932 e DIC 1934 · Germania Hitler Canc. (30 gen), monopartitismo NSDAP (14 lug), Hindenburg vivo, doppia bandiera co-ufficiale (GER + GER_1933 12 mar), uscita SdN (14 ott); Giappone Rapporto Lytton & uscita SdN (27 mar), Op. Nekka / Rehe-Jehol annesso allo Stato del Manciukuò (mar, pre-Impero 1934), Tregua di Tanggu (31 mag); Repubblica Popolare del Fujian (FPG_1933, 20 nov); 1ª Repubblica del Turkestan Orientale a Kashgar (ETR_1933, Kökbayraq, 12 nov) vs Sheng Shicai Ürümqi (12 apr); Soviet Jiangxi/Ruijin attivo (5ª Campagna, NO Lunga Marcia); Saar SdN (SAAR_1920), Renania smilitarizzata, Grecia 2ª Rep. (GRE_1924), Austria decreti Dollfuss (4 mar), Portogallo Estado Novo (11 apr), Spagna Bienio Negro (voto femminile 19 nov), Romania Duca assassinato (29 dic), Groenlandia Orientale->DEN (5 apr); URSS fuori dalla SdN (OGPU, 7 SSR, Charkov cap. RSSU, Holodomor, riconoscimento USA 16 nov); USA New Deal (4 mar), XXI Emendamento (5 dic); Nicaragua libero (2 gen, Sandino vivo), Haiti occupata USA, Trapezio di Leticia sotto Commissione SdN (SDN_LETICIA, 23 giu), Cuba caduta Machado/Batista, Perù Benavides, Uruguay Terra, Chaco Campo Vía & tregua natalizia, Terranova ancora Dominion autonomo (NFLD_1904); Tibet morte 13° Dalai Lama, Iraq Simele/Re Ghazi, Arabia Saudita SOCAL, Etiopia 100% sovrana pre-Walwal, Tripolitania & Cirenaica separate.
-  89: '1932-12-31', // DIC 1932: Nuova prima tappa cronologica assoluta (prima di DIC 1933) · Regno dell'Iraq indipendente & SdN (3 ott, Re Faysal I); Regno dell'Arabia Saudita unificato (23 set, SAU_1932 con banda bianca); Stato del Manciukuò (1° mar, Puyi Capo Esecutivo, Harbin 5 feb, Rapporto Lytton 2 ott — Rehe/Jehol ANCORA cinese!); Siam monarchia costituzionale (24 giu / 10 dic); Turchia nella SdN (18 lug); Repubblica di Weimar (GER_WEIMAR nero-rosso-oro, Hindenburg rieletto 10 apr, Preußenschlag 20 lug, Kurt von Schleicher 3 dic, NO Hitler/svastica, ancora nella SdN); USA Hoover presidente in carica (FDR eletto 8 nov -> 4 mar 1933); Portogallo PM Salazar (5 lug, pre-Estado Novo); Irlanda de Valera (9 mar); Spagna Catalogna autonoma (9 set); URSS 7 SSR fuori SdN (OGPU, Charkov cap. RSSU, Holodomor, passaporti interni 27 dic, patti non aggressione FIN/LAT/EST/POL/FRA); Groenlandia E/SE occupata NOR (contesa CPGI); Leticia occupata de facto PRU (1° set); Marines USA ancora in Nicaragua & Haiti; Guerra del Chaco non dichiarata (Pitiantuta/Boquerón/Saavedra); Brasile São Paulo repressa (2 ott); Shanghai DMZ (5 mag) & Kham/Jinsha tregua; Cirenaica pacificata (gen, separata Tripolitania) & Tafilalt occupato (gen).
+  89: '1932-12-31', // DIC 1932: Intercalato tra DIC 1931 e DIC 1933 · Regno dell'Iraq indipendente & SdN (3 ott, Re Faysal I); Regno dell'Arabia Saudita unificato (23 set, SAU_1932 con banda bianca); Stato del Manciukuò (1° mar, Puyi Capo Esecutivo, Harbin 5 feb, Rapporto Lytton 2 ott — Rehe/Jehol ANCORA cinese!); Siam monarchia costituzionale (24 giu / 10 dic); Turchia nella SdN (18 lug); Repubblica di Weimar (GER_WEIMAR nero-rosso-oro, Hindenburg rieletto 10 apr, Preußenschlag 20 lug, Kurt von Schleicher 3 dic, NO Hitler/svastica, ancora nella SdN); USA Hoover presidente in carica (FDR eletto 8 nov -> 4 mar 1933); Portogallo PM Salazar (5 lug, pre-Estado Novo); Irlanda de Valera (9 mar); Spagna Catalogna autonoma (9 set); URSS 7 SSR fuori SdN (OGPU, Charkov cap. RSSU, Holodomor, passaporti interni 27 dic, patti non aggressione FIN/LAT/EST/POL/FRA); Groenlandia E/SE occupata NOR (contesa CPGI); Leticia occupata de facto PRU (1° set); Marines USA ancora in Nicaragua & Haiti; Guerra del Chaco non dichiarata (Pitiantuta/Boquerón/Saavedra); Brasile São Paulo repressa (2 ott); Shanghai DMZ (5 mag) & Kham/Jinsha tregua; Cirenaica pacificata (gen, separata Tripolitania) & Tafilalt occupato (gen).
+  90: '1931-12-31', // DIC 1931: Nuova prima tappa cronologica assoluta (prima di DIC 1932) · Statuto di Westminster (11 dic: CAN/IRE/SAF); Seconda Repubblica Spagnola (14 apr / 9 dic, Alcalá-Zamora/Azaña, tricolore rosso-giallo-viola); Incidente di Mukden (18 set, JAP occupa Mukden/Changchun/Jilin/Qiqihar · NO Manciukuò · Jinzhou/Harbin/Rehe ANCORA CHI); Repubblica Sovietica Cinese a Ruijin (7 nov, CCP_CHI_1931); Xinjiang Kumul/Hami; Regno del Hejaz e del Nejd (SAU_HEJAZ_NEJD, 13 province ADM1 SA01..SA14, pre-Arabia Saudita 23 set 1932); Iraq ancora Mandato britannico (co-flag IRQ 1924); Siria 1925–1931 (SYR_MANDATE_1925) & Bahrein pre-1932 (BHR_1820); Groenlandia solo Eirik Raudes Land NOR (SE ancora DEN); Leticia COL; Messico nella SdN (12 set · TUR & IRQ fuori); Clipperton->FRA (28 gen); Libia Kufra (gen) & Omar al-Mukhtar (set); Cipro Rivolta d'Ottobre; Germania Weimar (Brüning, Fronte Harzburg, Prussia Braun, GER_WEIMAR); Austria Creditanstalt & stop Unione Doganale; UK fine Gold Standard; USA Hoover (Moratoria), NIC/HAI occupati USA; AST Scullin, IRE Cosgrave, POR pre-Salazar, SIA monarchia assoluta.
 };
 
 /**
@@ -10657,6 +10658,67 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     historical_rationale: "Bandiera storica del Sultanato di Terengganu in vigore al 31 dicembre 1932 prima dell'aggiornamento grafico del 1933.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/my-tr.html',
   },
+  // --- SCENARIO 31 DICEMBRE 1931 (STEP_DIC_1931 = 90) ---
+  {
+    entity_id: 'CCP_CHI_1931',
+    match_codes: ['CCP_CHI', 'CCP', 'CCP_CHI_1931', 'CHINESE_SOVIET_REPUBLIC'],
+    common_name: 'Repubblica Sovietica Cinese (1931–1934)',
+    historical_name: 'Zhonghua Suwei’ai Gongheguo — Bandiera del I Congresso (Ruijin, 7 Nov 1931)',
+    valid_from: '1931-11-07',
+    valid_to: '1934-01-31',
+    flag_status: 'official',
+    flag_category: 'state_war',
+    file_name: 'National_Flag_of_Chinese_Soviet_Republic.svg',
+    wikidata_item_id: 'Q736936',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera rossa adottata al I Congresso Nazionale dei Soviet a Ruijin (Jiangxi, 7 novembre 1931) con al centro l'emblema di Stato della Repubblica Sovietica Cinese (globo terrestre con falce e martello, spighe di grano, stella a cinque punte e caratteri cinesi).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cn-sov.html',
+  },
+  {
+    entity_id: 'SAU_HEJAZ_NEJD',
+    match_codes: ['SAU', 'SA', 'SAU_HEJAZ_NEJD', 'HEJAZ_NEJD', 'SAUDI_ARABIA'],
+    common_name: 'Regno del Hejaz e del Nejd (1926–1932)',
+    historical_name: 'Regno del Hejaz e del Nejd e sue Dipendenze — Pre-Unificazione Saudita',
+    valid_from: '1926-01-08',
+    valid_to: '1932-09-22',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Nejd_(1926).svg',
+    wikidata_item_id: 'Q1493024',
+    license: 'Public Domain',
+    historical_rationale: "Insegna verde con Shahada, spada bianca e fascia verticale bianca all'asta del Regno del Hejaz e del Nejd fino al decreto di unificazione e ridenominazione in Regno dell'Arabia Saudita del 23 settembre 1932.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/sa-1926.html',
+  },
+  {
+    entity_id: 'SYR_MANDATE_1925',
+    match_codes: ['SYR_MANDATE_1925', 'SYR_1925'],
+    common_name: 'Stato di Siria — Mandato Francese (1925–1931)',
+    historical_name: 'État de Syrie — Mandat Français du Levant (1925–1931)',
+    valid_from: '1925-01-01',
+    valid_to: '1931-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Syria_French_mandate.svg',
+    wikidata_item_id: 'Q858',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera verde–bianco–verde con tricolore francese nel cantone dello Stato di Siria sotto Mandato francese fino all'innalzamento del tricolore a tre stelle rosse nel 1932.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/sy-1925.html',
+  },
+  {
+    entity_id: 'BHR_1820',
+    match_codes: ['BHR_1820', 'BHR_1931'],
+    common_name: 'Sceiccato del Bahrein (1820–1931)',
+    historical_name: 'Sheikhdom of Bahrain — Plain White Hoist (1820–1931)',
+    valid_from: '1820-01-01',
+    valid_to: '1931-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Bahrain_(1820–1932).svg',
+    wikidata_item_id: 'Q398',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera rossa del Bahrein con banda verticale bianca liscia all'asta (in vigore dal Trattato marittimo del 1820 fino all'introduzione del bordo dentellato nel 1932).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bh-hist.html',
+  },
 ];
 
 /**
@@ -11331,6 +11393,30 @@ export function validateFlagAgainstAnachronism(
     return {
       isValid: false,
       reason: 'Crowned Liechtenstein flag is anachronistic before June 24, 1937 (1936 Berlin Olympics discovery)',
+    };
+  }
+  if (metadata.entity_id === 'SAU_1932_1934' && targetDate < '1932-09-23') {
+    return {
+      isValid: false,
+      reason: 'SAU_1932_1934 Kingdom of Saudi Arabia flag was adopted on Sep 23, 1932 (Hejaz and Nejd prior)',
+    };
+  }
+  if (metadata.entity_id === 'SAU_HEJAZ_NEJD' && targetDate >= '1932-09-23') {
+    return {
+      isValid: false,
+      reason: 'SAU_HEJAZ_NEJD flag was superseded on Sep 23, 1932 by unified Kingdom of Saudi Arabia',
+    };
+  }
+  if (metadata.entity_id === 'MAN_1932' && targetDate < '1932-03-01') {
+    return {
+      isValid: false,
+      reason: 'Manchukuo did not exist before March 1, 1932 (Japanese military occupation prior)',
+    };
+  }
+  if ((metadata.entity_id === 'SYR_MANDATE_1932' || metadata.entity_id === 'BHR_1932') && targetDate < '1932-01-01') {
+    return {
+      isValid: false,
+      reason: `${metadata.entity_id} took effect in 1932`,
     };
   }
   if (metadata.entity_id === 'SAU_1934' && targetDate >= '1938-03-15') {

@@ -5,8 +5,10 @@ import { resolveFeature, resolveHB, applyStep68Overrides, applyStep69Overrides, 
 import { isFrenchPacificProvince } from './frenchPacificProvinces';
 import { getOwnerMeta } from './owners';
 import { getExtendedToponym } from './historicalToponyms';
-import { STEPS, STEP_DIC_1932, STEP_DIC_1933, STEP_DIC_1934, STEP_DIC_1935, STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938, STEP_DIC_1939, STEP_DIC_1940, STEP_DIC_1942, STEP_DIC_1943, STEP_DIC_1945, STEP_DIC_1946 } from './historySteps';
+import { STEPS, STEP_DIC_1931, STEP_DIC_1932, STEP_DIC_1933, STEP_DIC_1934, STEP_DIC_1935, STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938, STEP_DIC_1939, STEP_DIC_1940, STEP_DIC_1942, STEP_DIC_1943, STEP_DIC_1945, STEP_DIC_1946 } from './historySteps';
+import { applyDec1931Overrides } from './dec1931Overrides';
 import { applyDec1932Overrides } from './dec1932Overrides';
+import { isSaudiProvinceId, resolveSaudiProvince } from './saudiProvinces';
 import { applyDec1933Overrides } from './dec1933Overrides';
 import { applyDec1934Overrides } from './dec1934Overrides';
 import { applyDec1935Overrides } from './dec1935Overrides';
@@ -298,8 +300,12 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
   if (!feature) {
     return { o: 'NEU', name: 'Territorio Sconosciuto', fac: 'Neutrale' };
   }
-  // Pre-resolution watertight delegation for Manchukuo 14-province & Mengjiang/Alxa splits across ALL 86 steps (0..85)
+  // Pre-resolution watertight delegation for Manchukuo 14-province & Mengjiang/Alxa splits across ALL 91 steps
   const earlyFidUpper = String(feature.id || feature.properties?.id || '').toUpperCase().trim();
+  // 13 province ADM1 saudite (SA01..SA14, watertight da sa.json) lungo l'intera timeline 1931–1999 (zero ricorsione)
+  if (isSaudiProvinceId(earlyFidUpper)) {
+    return resolveSaudiProvince(feature, step, { o: 'SAU', name: earlyFidUpper, fac: 'Neutrale' });
+  }
   // Stato Monastico Autonomo del Monte Athos (Agio Oros / Άγιον Όρος — Art. 105 Cost. Greca, 1936–1999)
   if (earlyFidUpper === 'EL_AGIO_OROS') {
     const isAxisOcc = (step >= 8 && step <= 15) || step === STEP_DIC_1942 || step === STEP_DIC_1943;
@@ -352,7 +358,16 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     };
     return refineManMejSplitTimeline(earlyFidUpper, step, resolveHistoricalTruth(parentView, step));
   }
-  // Scenario intercalato DIC 1932 (Step 89 — nuova prima tappa cronologica assoluta): parte da base 0 + override 1932 anti-1933
+  // Scenario intercalato DIC 1931 (Step 90 — nuova prima tappa cronologica assoluta): parte da base 0 + override 1931 anti-1932
+  if (step === STEP_DIC_1931) {
+    const base0 = resolveHistoricalTruth(feature, 0);
+    const over = applyDec1931Overrides(feature, base0);
+    if (over.note && over.note !== base0.note) {
+      return { ...over, historicalContext: over.note };
+    }
+    return over;
+  }
+  // Scenario intercalato DIC 1932 (Step 89): parte da base 0 + override 1932 anti-1933
   if (step === STEP_DIC_1932) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyDec1932Overrides(feature, base0);
@@ -1118,6 +1133,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
         cleanId === 'HIST_XX_MOZAMBIQUE_PORTUGAL' ||
         cleanId === 'HIST_XX_BRAZIL' ||
         cleanId === 'HIST_XX_BOLIVIA' ||
+        isSaudiProvinceId(cleanId) ||
         cleanId === 'HIST_XX_SAUDI_ARABIA' ||
         cleanId === 'HIST_XX_SAUDI_ARABIA_NORTHERN_BORDERS_AL_JAWF' ||
         cleanId === 'HIST_XX_GUYANA' ||

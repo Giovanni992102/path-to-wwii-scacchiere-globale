@@ -124,6 +124,15 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
+        fromStep: -3,
+        toStep: -3,
+        status: 'active',
+        statusLabel: 'Ingresso Messico · Crisi di Mukden',
+        phaseTitle: 'Ammissione Messico (12 Set) · Incidente di Mukden (18 Set) & Commissione Lytton (10 Dic 1931)',
+        summary:
+          'Nel 1931 la Società delle Nazioni ammette il Messico (12 set) ed istituisce la Commissione Lytton (10 dic) dopo l’Incidente di Mukden. Giappone e Germania siedono ancora nel Consiglio Permanente; Turchia (18 lug 1932) e Iraq (3 ott 1932) NON sono ancora membri; URSS, Afghanistan ed Ecuador entreranno solo nel settembre 1934.',
+      },
+      {
         fromStep: -2,
         toStep: -2,
         status: 'active',
@@ -224,6 +233,8 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
     ],
     milestones: [
+      { step: 90, dateLabel: '12 Set 1931', title: 'Ingresso del Messico nella SdN', detail: 'Gli Stati Uniti Messicani vengono ammessi a pieno titolo nella Società delle Nazioni.' },
+      { step: 90, dateLabel: '18 Set / 10 Dic 1931', title: 'Incidente di Mukden & Istituzione Commissione Lytton', detail: 'La SdN condanna l’occupazione giapponese della Manciuria e invia la Commissione Lytton guidata da Victor Bulwer-Lytton (rapporto ott 1932).' },
       { step: 89, dateLabel: '2 Feb 1932', title: 'Apertura Conferenza Mondiale sul Disarmo', detail: 'A Ginevra si apre la Conferenza sul Disarmo promossa dalla Società delle Nazioni con partecipazione di 60 Stati.' },
       { step: 89, dateLabel: '18 Lug 1932', title: 'Ingresso della Turchia nella SdN', detail: 'La Repubblica di Turchia è ammessa a pieno titolo nella Società delle Nazioni.' },
       { step: 89, dateLabel: '2 Ott 1932', title: 'Pubblicazione del Rapporto Lytton', detail: "La Commissione Lytton condanna l'occupazione della Manciuria rifiutando di riconoscere il Manciukuò (voto Assemblea solo feb 1933)." },
@@ -239,56 +250,56 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       { step: 85, dateLabel: '20 Apr 1946', title: 'Scioglimento Ufficiale', detail: 'La 21ª Assemblea chiude la Società delle Nazioni trasferendo beni e mandati all’ONU.' },
     ],
     members: [
-      { code: 'UK', role: 'Consiglio Permanente', joinStep: -2, leaveStep: 18.75, exitReason: 'Scioglimento SdN (1946)' },
-      { code: 'FRA', role: 'Consiglio Permanente', joinStep: -2, leaveStep: 18.75, exitReason: 'Scioglimento SdN (1946)' },
+      { code: 'UK', role: 'Consiglio Permanente', joinStep: -3, leaveStep: 18.75, exitReason: 'Scioglimento SdN (1946)' },
+      { code: 'FRA', role: 'Consiglio Permanente', joinStep: -3, leaveStep: 18.75, exitReason: 'Scioglimento SdN (1946)' },
       { code: 'SOV', role: 'Consiglio Permanente', joinStep: 0, leaveStep: 5.5, exitType: 'Espulso', exitReason: 'Espulsa il 14 dicembre 1939 per l’invasione della Finlandia' },
-      { code: 'ITA', role: 'Consiglio Permanente', joinStep: -2, leaveStep: 0.75, exitType: 'Uscito', exitReason: 'Ritiro notificato l’11 dicembre 1937' },
-      { code: 'JAP', label: 'Impero del Giappone', role: 'Consiglio Permanente', joinStep: -2, leaveStep: -1, exitType: 'Uscito', exitReason: 'Ritiro notificato il 27 marzo 1933 dopo il Rapporto Lytton' },
-      { code: 'GER', label: 'Germania', role: 'Consiglio Permanente', joinStep: -2, leaveStep: -1, exitType: 'Uscito', exitReason: 'Annuncio di ritiro dalla SdN e dal Disarmo il 14 ottobre 1933' },
-      { code: 'CHI', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
-      { code: 'POL', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
-      { code: 'RAJ', label: 'India Britannica', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
-      { code: 'CAN', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
-      { code: 'AST', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
-      { code: 'NZL', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
-      { code: 'SAF', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
-      { code: 'IRE', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
-      { code: 'AUS', role: 'Membro', joinStep: -2, leaveStep: 1, exitType: 'Sospeso / Occupato', exitReason: 'Anschluss al Reich (marzo 1938)' },
-      { code: 'CZE', role: 'Membro', joinStep: -2, leaveStep: 3, exitType: 'Sospeso / Occupato', exitReason: 'Smembramento cecoslovacco (marzo 1939)' },
-      { code: 'SPR', label: 'Spagna', role: 'Membro', joinStep: -2, leaveStep: 5, exitType: 'Uscito', exitReason: 'Ritiro della Spagna franchista (aprile/maggio 1939)' },
-      { code: 'HUN', role: 'Membro', joinStep: -2, leaveStep: 4, exitType: 'Uscito', exitReason: 'Notifica di ritiro (aprile 1939)' },
-      { code: 'ROM', role: 'Membro', joinStep: -2, leaveStep: 7, exitType: 'Uscito', exitReason: 'Ritiro romeno sotto regime Antonescu (luglio 1940)' },
-      { code: 'BUL', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
-      { code: 'YUG', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
-      { code: 'GRE', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
-      { code: 'ALB', role: 'Membro', joinStep: -2, leaveStep: 4, exitType: 'Sospeso / Occupato', exitReason: 'Annessione italiana (aprile 1939)' },
-      { code: 'BEL', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
-      { code: 'HOL', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
-      { code: 'LUX', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
-      { code: 'SWI', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
-      { code: 'SWE', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
-      { code: 'NOR', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
-      { code: 'DEN', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
-      { code: 'FIN', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
-      { code: 'POR', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
+      { code: 'ITA', role: 'Consiglio Permanente', joinStep: -3, leaveStep: 0.75, exitType: 'Uscito', exitReason: 'Ritiro notificato l’11 dicembre 1937' },
+      { code: 'JAP', label: 'Impero del Giappone', role: 'Consiglio Permanente', joinStep: -3, leaveStep: -1, exitType: 'Uscito', exitReason: 'Ritiro notificato il 27 marzo 1933 dopo il Rapporto Lytton' },
+      { code: 'GER', label: 'Germania', role: 'Consiglio Permanente', joinStep: -3, leaveStep: -1, exitType: 'Uscito', exitReason: 'Annuncio di ritiro dalla SdN e dal Disarmo il 14 ottobre 1933' },
+      { code: 'CHI', role: 'Membro', joinStep: -3, leaveStep: 18.75 },
+      { code: 'POL', role: 'Membro', joinStep: -3, leaveStep: 18.75 },
+      { code: 'RAJ', label: 'India Britannica', role: 'Membro', joinStep: -3, leaveStep: 18.75 },
+      { code: 'CAN', role: 'Membro', joinStep: -3, leaveStep: 18.75 },
+      { code: 'AST', role: 'Membro', joinStep: -3, leaveStep: 18.75 },
+      { code: 'NZL', role: 'Membro', joinStep: -3, leaveStep: 18.75 },
+      { code: 'SAF', role: 'Membro', joinStep: -3, leaveStep: 18.75 },
+      { code: 'IRE', role: 'Membro', joinStep: -3, leaveStep: 18.75 },
+      { code: 'AUS', role: 'Membro', joinStep: -3, leaveStep: 1, exitType: 'Sospeso / Occupato', exitReason: 'Anschluss al Reich (marzo 1938)' },
+      { code: 'CZE', role: 'Membro', joinStep: -3, leaveStep: 3, exitType: 'Sospeso / Occupato', exitReason: 'Smembramento cecoslovacco (marzo 1939)' },
+      { code: 'SPR', label: 'Spagna', role: 'Membro', joinStep: -3, leaveStep: 5, exitType: 'Uscito', exitReason: 'Ritiro della Spagna franchista (aprile/maggio 1939)' },
+      { code: 'HUN', role: 'Membro', joinStep: -3, leaveStep: 4, exitType: 'Uscito', exitReason: 'Notifica di ritiro (aprile 1939)' },
+      { code: 'ROM', role: 'Membro', joinStep: -3, leaveStep: 7, exitType: 'Uscito', exitReason: 'Ritiro romeno sotto regime Antonescu (luglio 1940)' },
+      { code: 'BUL', role: 'Membro', joinStep: -3, leaveStep: 18.75 },
+      { code: 'YUG', role: 'Membro', joinStep: -3, leaveStep: 18.75 },
+      { code: 'GRE', role: 'Membro', joinStep: -3, leaveStep: 18.75 },
+      { code: 'ALB', role: 'Membro', joinStep: -3, leaveStep: 4, exitType: 'Sospeso / Occupato', exitReason: 'Annessione italiana (aprile 1939)' },
+      { code: 'BEL', role: 'Membro', joinStep: -3, leaveStep: 18.75 },
+      { code: 'HOL', role: 'Membro', joinStep: -3, leaveStep: 18.75 },
+      { code: 'LUX', role: 'Membro', joinStep: -3, leaveStep: 18.75 },
+      { code: 'SWI', role: 'Membro', joinStep: -3, leaveStep: 18.75 },
+      { code: 'SWE', role: 'Membro', joinStep: -3, leaveStep: 18.75 },
+      { code: 'NOR', role: 'Membro', joinStep: -3, leaveStep: 18.75 },
+      { code: 'DEN', role: 'Membro', joinStep: -3, leaveStep: 18.75 },
+      { code: 'FIN', role: 'Membro', joinStep: -3, leaveStep: 18.75 },
+      { code: 'POR', role: 'Membro', joinStep: -3, leaveStep: 18.75 },
       { code: 'TUR', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
-      { code: 'EST', role: 'Membro', joinStep: -2, leaveStep: 6, exitType: 'Sospeso / Occupato', exitReason: 'Annessione sovietica (1940)' },
-      { code: 'LAT', role: 'Membro', joinStep: -2, leaveStep: 6, exitType: 'Sospeso / Occupato', exitReason: 'Annessione sovietica (1940)' },
-      { code: 'LIT', role: 'Membro', joinStep: -2, leaveStep: 6, exitType: 'Sospeso / Occupato', exitReason: 'Annessione sovietica (1940)' },
-      { code: 'MEX', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
-      { code: 'ARG', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
-      { code: 'CHL', role: 'Membro', joinStep: -2, leaveStep: 7, exitType: 'Uscito', exitReason: 'Ritiro del Cile (1938/40)' },
-      { code: 'COL', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
+      { code: 'EST', role: 'Membro', joinStep: -3, leaveStep: 6, exitType: 'Sospeso / Occupato', exitReason: 'Annessione sovietica (1940)' },
+      { code: 'LAT', role: 'Membro', joinStep: -3, leaveStep: 6, exitType: 'Sospeso / Occupato', exitReason: 'Annessione sovietica (1940)' },
+      { code: 'LIT', role: 'Membro', joinStep: -3, leaveStep: 6, exitType: 'Sospeso / Occupato', exitReason: 'Annessione sovietica (1940)' },
+      { code: 'MEX', role: 'Membro', joinStep: -3, leaveStep: 18.75 },
+      { code: 'ARG', role: 'Membro', joinStep: -3, leaveStep: 18.75 },
+      { code: 'CHL', role: 'Membro', joinStep: -3, leaveStep: 7, exitType: 'Uscito', exitReason: 'Ritiro del Cile (1938/40)' },
+      { code: 'COL', role: 'Membro', joinStep: -3, leaveStep: 18.75 },
       { code: 'ECU', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'PRU', role: 'Membro', joinStep: -2, leaveStep: 5, exitType: 'Uscito', exitReason: 'Ritiro del Perù (1939)' },
-      { code: 'VEN', role: 'Membro', joinStep: -2, leaveStep: 3, exitType: 'Uscito', exitReason: 'Ritiro del Venezuela (1938/40)' },
+      { code: 'PRU', role: 'Membro', joinStep: -3, leaveStep: 5, exitType: 'Uscito', exitReason: 'Ritiro del Perù (1939)' },
+      { code: 'VEN', role: 'Membro', joinStep: -3, leaveStep: 3, exitType: 'Uscito', exitReason: 'Ritiro del Venezuela (1938/40)' },
       { code: 'EGY', role: 'Membro', joinStep: 0.75, leaveStep: 18.75 },
       { code: 'IRQ', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
-      { code: 'IRN', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
+      { code: 'IRN', role: 'Membro', joinStep: -3, leaveStep: 18.75 },
       { code: 'AFG', role: 'Membro', joinStep: 0, leaveStep: 18.75 },
-      { code: 'SIA', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
-      { code: 'ETH', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
-      { code: 'LBR', role: 'Membro', joinStep: -2, leaveStep: 18.75 },
+      { code: 'SIA', role: 'Membro', joinStep: -3, leaveStep: 18.75 },
+      { code: 'ETH', role: 'Membro', joinStep: -3, leaveStep: 18.75 },
+      { code: 'LBR', role: 'Membro', joinStep: -3, leaveStep: 18.75 },
     ],
   },
 
@@ -320,25 +331,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -2,
-        toStep: -2,
-        status: 'active',
-        statusLabel: 'Ingresso Turchia & Iraq · Rapporto Lytton',
-        phaseTitle: 'Ammissione Turchia (18 Lug) & Iraq (3 Ott) · Rapporto Lytton (2 Ott 1932) — JAP & GER Ancora Membri',
-        summary:
-          'Nel 1932 la Società delle Nazioni apre la Conferenza Mondiale sul Disarmo (2 feb), ammette la Turchia (18 lug) e il Regno dell’Iraq (3 ott, primo mandato SdN indipendente) e pubblica il Rapporto Lytton (2 ott) senza riconoscere il Manciukuò. Giappone e Germania siedono ancora nel Consiglio Permanente; URSS, Afghanistan ed Ecuador entreranno solo nel 1934.',
-      },
-      {
-        fromStep: -1,
-        toStep: -1,
-        status: 'crisis',
-        statusLabel: 'Uscite Giappone & Germania (1933)',
-        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
-        summary:
-          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
-      },
-      {
-        fromStep: 0,
+        fromStep: -3,
         toStep: 9,
         status: 'inactive',
         statusLabel: 'Pre-Fondazione',
@@ -1108,25 +1101,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -2,
-        toStep: -2,
-        status: 'active',
-        statusLabel: 'Ingresso Turchia & Iraq · Rapporto Lytton',
-        phaseTitle: 'Ammissione Turchia (18 Lug) & Iraq (3 Ott) · Rapporto Lytton (2 Ott 1932) — JAP & GER Ancora Membri',
-        summary:
-          'Nel 1932 la Società delle Nazioni apre la Conferenza Mondiale sul Disarmo (2 feb), ammette la Turchia (18 lug) e il Regno dell’Iraq (3 ott, primo mandato SdN indipendente) e pubblica il Rapporto Lytton (2 ott) senza riconoscere il Manciukuò. Giappone e Germania siedono ancora nel Consiglio Permanente; URSS, Afghanistan ed Ecuador entreranno solo nel 1934.',
-      },
-      {
-        fromStep: -1,
-        toStep: -1,
-        status: 'crisis',
-        statusLabel: 'Uscite Giappone & Germania (1933)',
-        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
-        summary:
-          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
-      },
-      {
-        fromStep: 0,
+        fromStep: -3,
         toStep: 23,
         status: 'inactive',
         statusLabel: 'Non Istituita',
@@ -1512,25 +1487,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -2,
-        toStep: -2,
-        status: 'active',
-        statusLabel: 'Ingresso Turchia & Iraq · Rapporto Lytton',
-        phaseTitle: 'Ammissione Turchia (18 Lug) & Iraq (3 Ott) · Rapporto Lytton (2 Ott 1932) — JAP & GER Ancora Membri',
-        summary:
-          'Nel 1932 la Società delle Nazioni apre la Conferenza Mondiale sul Disarmo (2 feb), ammette la Turchia (18 lug) e il Regno dell’Iraq (3 ott, primo mandato SdN indipendente) e pubblica il Rapporto Lytton (2 ott) senza riconoscere il Manciukuò. Giappone e Germania siedono ancora nel Consiglio Permanente; URSS, Afghanistan ed Ecuador entreranno solo nel 1934.',
-      },
-      {
-        fromStep: -1,
-        toStep: -1,
-        status: 'crisis',
-        statusLabel: 'Uscite Giappone & Germania (1933)',
-        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
-        summary:
-          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
-      },
-      {
-        fromStep: 0,
+        fromStep: -3,
         toStep: 22,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -1602,25 +1559,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -2,
-        toStep: -2,
-        status: 'active',
-        statusLabel: 'Ingresso Turchia & Iraq · Rapporto Lytton',
-        phaseTitle: 'Ammissione Turchia (18 Lug) & Iraq (3 Ott) · Rapporto Lytton (2 Ott 1932) — JAP & GER Ancora Membri',
-        summary:
-          'Nel 1932 la Società delle Nazioni apre la Conferenza Mondiale sul Disarmo (2 feb), ammette la Turchia (18 lug) e il Regno dell’Iraq (3 ott, primo mandato SdN indipendente) e pubblica il Rapporto Lytton (2 ott) senza riconoscere il Manciukuò. Giappone e Germania siedono ancora nel Consiglio Permanente; URSS, Afghanistan ed Ecuador entreranno solo nel 1934.',
-      },
-      {
-        fromStep: -1,
-        toStep: -1,
-        status: 'crisis',
-        statusLabel: 'Uscite Giappone & Germania (1933)',
-        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
-        summary:
-          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
-      },
-      {
-        fromStep: 0,
+        fromStep: -3,
         toStep: 19,
         status: 'inactive',
         statusLabel: 'Non Istituita',
@@ -1720,25 +1659,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -2,
-        toStep: -2,
-        status: 'active',
-        statusLabel: 'Ingresso Turchia & Iraq · Rapporto Lytton',
-        phaseTitle: 'Ammissione Turchia (18 Lug) & Iraq (3 Ott) · Rapporto Lytton (2 Ott 1932) — JAP & GER Ancora Membri',
-        summary:
-          'Nel 1932 la Società delle Nazioni apre la Conferenza Mondiale sul Disarmo (2 feb), ammette la Turchia (18 lug) e il Regno dell’Iraq (3 ott, primo mandato SdN indipendente) e pubblica il Rapporto Lytton (2 ott) senza riconoscere il Manciukuò. Giappone e Germania siedono ancora nel Consiglio Permanente; URSS, Afghanistan ed Ecuador entreranno solo nel 1934.',
-      },
-      {
-        fromStep: -1,
-        toStep: -1,
-        status: 'crisis',
-        statusLabel: 'Uscite Giappone & Germania (1933)',
-        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
-        summary:
-          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
-      },
-      {
-        fromStep: 0,
+        fromStep: -3,
         toStep: 20,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -1817,25 +1738,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -2,
-        toStep: -2,
-        status: 'active',
-        statusLabel: 'Ingresso Turchia & Iraq · Rapporto Lytton',
-        phaseTitle: 'Ammissione Turchia (18 Lug) & Iraq (3 Ott) · Rapporto Lytton (2 Ott 1932) — JAP & GER Ancora Membri',
-        summary:
-          'Nel 1932 la Società delle Nazioni apre la Conferenza Mondiale sul Disarmo (2 feb), ammette la Turchia (18 lug) e il Regno dell’Iraq (3 ott, primo mandato SdN indipendente) e pubblica il Rapporto Lytton (2 ott) senza riconoscere il Manciukuò. Giappone e Germania siedono ancora nel Consiglio Permanente; URSS, Afghanistan ed Ecuador entreranno solo nel 1934.',
-      },
-      {
-        fromStep: -1,
-        toStep: -1,
-        status: 'crisis',
-        statusLabel: 'Uscite Giappone & Germania (1933)',
-        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
-        summary:
-          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
-      },
-      {
-        fromStep: 0,
+        fromStep: -3,
         toStep: 22,
         status: 'inactive',
         statusLabel: 'Non Istituita',
@@ -2255,25 +2158,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -2,
-        toStep: -2,
-        status: 'active',
-        statusLabel: 'Ingresso Turchia & Iraq · Rapporto Lytton',
-        phaseTitle: 'Ammissione Turchia (18 Lug) & Iraq (3 Ott) · Rapporto Lytton (2 Ott 1932) — JAP & GER Ancora Membri',
-        summary:
-          'Nel 1932 la Società delle Nazioni apre la Conferenza Mondiale sul Disarmo (2 feb), ammette la Turchia (18 lug) e il Regno dell’Iraq (3 ott, primo mandato SdN indipendente) e pubblica il Rapporto Lytton (2 ott) senza riconoscere il Manciukuò. Giappone e Germania siedono ancora nel Consiglio Permanente; URSS, Afghanistan ed Ecuador entreranno solo nel 1934.',
-      },
-      {
-        fromStep: -1,
-        toStep: -1,
-        status: 'crisis',
-        statusLabel: 'Uscite Giappone & Germania (1933)',
-        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
-        summary:
-          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
-      },
-      {
-        fromStep: 0,
+        fromStep: -3,
         toStep: 22,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -2371,25 +2256,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -2,
-        toStep: -2,
-        status: 'active',
-        statusLabel: 'Ingresso Turchia & Iraq · Rapporto Lytton',
-        phaseTitle: 'Ammissione Turchia (18 Lug) & Iraq (3 Ott) · Rapporto Lytton (2 Ott 1932) — JAP & GER Ancora Membri',
-        summary:
-          'Nel 1932 la Società delle Nazioni apre la Conferenza Mondiale sul Disarmo (2 feb), ammette la Turchia (18 lug) e il Regno dell’Iraq (3 ott, primo mandato SdN indipendente) e pubblica il Rapporto Lytton (2 ott) senza riconoscere il Manciukuò. Giappone e Germania siedono ancora nel Consiglio Permanente; URSS, Afghanistan ed Ecuador entreranno solo nel 1934.',
-      },
-      {
-        fromStep: -1,
-        toStep: -1,
-        status: 'crisis',
-        statusLabel: 'Uscite Giappone & Germania (1933)',
-        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
-        summary:
-          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
-      },
-      {
-        fromStep: 0,
+        fromStep: -3,
         toStep: 11,
         status: 'active',
         statusLabel: 'Comintern Attivo',
@@ -2509,25 +2376,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -2,
-        toStep: -2,
-        status: 'active',
-        statusLabel: 'Ingresso Turchia & Iraq · Rapporto Lytton',
-        phaseTitle: 'Ammissione Turchia (18 Lug) & Iraq (3 Ott) · Rapporto Lytton (2 Ott 1932) — JAP & GER Ancora Membri',
-        summary:
-          'Nel 1932 la Società delle Nazioni apre la Conferenza Mondiale sul Disarmo (2 feb), ammette la Turchia (18 lug) e il Regno dell’Iraq (3 ott, primo mandato SdN indipendente) e pubblica il Rapporto Lytton (2 ott) senza riconoscere il Manciukuò. Giappone e Germania siedono ancora nel Consiglio Permanente; URSS, Afghanistan ed Ecuador entreranno solo nel 1934.',
-      },
-      {
-        fromStep: -1,
-        toStep: -1,
-        status: 'crisis',
-        statusLabel: 'Uscite Giappone & Germania (1933)',
-        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
-        summary:
-          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
-      },
-      {
-        fromStep: 0,
+        fromStep: -3,
         toStep: 13,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -2626,25 +2475,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -2,
-        toStep: -2,
-        status: 'active',
-        statusLabel: 'Ingresso Turchia & Iraq · Rapporto Lytton',
-        phaseTitle: 'Ammissione Turchia (18 Lug) & Iraq (3 Ott) · Rapporto Lytton (2 Ott 1932) — JAP & GER Ancora Membri',
-        summary:
-          'Nel 1932 la Società delle Nazioni apre la Conferenza Mondiale sul Disarmo (2 feb), ammette la Turchia (18 lug) e il Regno dell’Iraq (3 ott, primo mandato SdN indipendente) e pubblica il Rapporto Lytton (2 ott) senza riconoscere il Manciukuò. Giappone e Germania siedono ancora nel Consiglio Permanente; URSS, Afghanistan ed Ecuador entreranno solo nel 1934.',
-      },
-      {
-        fromStep: -1,
-        toStep: -1,
-        status: 'crisis',
-        statusLabel: 'Uscite Giappone & Germania (1933)',
-        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
-        summary:
-          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
-      },
-      {
-        fromStep: 0,
+        fromStep: -3,
         toStep: 16,
         status: 'inactive',
         statusLabel: 'Pre-Fondazione',
@@ -2940,25 +2771,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -2,
-        toStep: -2,
-        status: 'active',
-        statusLabel: 'Ingresso Turchia & Iraq · Rapporto Lytton',
-        phaseTitle: 'Ammissione Turchia (18 Lug) & Iraq (3 Ott) · Rapporto Lytton (2 Ott 1932) — JAP & GER Ancora Membri',
-        summary:
-          'Nel 1932 la Società delle Nazioni apre la Conferenza Mondiale sul Disarmo (2 feb), ammette la Turchia (18 lug) e il Regno dell’Iraq (3 ott, primo mandato SdN indipendente) e pubblica il Rapporto Lytton (2 ott) senza riconoscere il Manciukuò. Giappone e Germania siedono ancora nel Consiglio Permanente; URSS, Afghanistan ed Ecuador entreranno solo nel 1934.',
-      },
-      {
-        fromStep: -1,
-        toStep: -1,
-        status: 'crisis',
-        statusLabel: 'Uscite Giappone & Germania (1933)',
-        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
-        summary:
-          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
-      },
-      {
-        fromStep: 0,
+        fromStep: -3,
         toStep: 16,
         status: 'active',
         statusLabel: 'Unione Panamericana',
@@ -3169,22 +2982,22 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -2,
+        fromStep: -3,
         toStep: -2,
         status: 'active',
-        statusLabel: 'Ingresso Turchia & Iraq · Rapporto Lytton',
-        phaseTitle: 'Ammissione Turchia (18 Lug) & Iraq (3 Ott) · Rapporto Lytton (2 Ott 1932) — JAP & GER Ancora Membri',
+        statusLabel: 'Statuto di Westminster (11 Dic 1931)',
+        phaseTitle: 'Statuto di Westminster (11 Dic 1931) — Piena Autonomia Legislativa dei Dominions',
         summary:
-          'Nel 1932 la Società delle Nazioni apre la Conferenza Mondiale sul Disarmo (2 feb), ammette la Turchia (18 lug) e il Regno dell’Iraq (3 ott, primo mandato SdN indipendente) e pubblica il Rapporto Lytton (2 ott) senza riconoscere il Manciukuò. Giappone e Germania siedono ancora nel Consiglio Permanente; URSS, Afghanistan ed Ecuador entreranno solo nel 1934.',
+          'Con lo Statuto di Westminster (11 dicembre 1931) il Parlamento britannico sancisce la piena parità legislativa di Canada, Stato Libero d’Irlanda e Unione Sudafricana (Australia 1942, Nuova Zelanda 1947, Terranova mai). Nel luglio–agosto 1932 si tiene la Conferenza Imperiale Economica di Ottawa.',
       },
       {
         fromStep: -1,
         toStep: -1,
-        status: 'crisis',
-        statusLabel: 'Uscite Giappone & Germania (1933)',
-        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
+        status: 'active',
+        statusLabel: 'British Commonwealth (Preferenza Imperiale)',
+        phaseTitle: 'British Commonwealth — Accordi di Ottawa & Terranova pre-Commission (1933)',
         summary:
-          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
+          'Nel 1933 i Dominions di Westminster (Canada, Irlanda, Sudafrica, Australia, Nuova Zelanda) applicano il sistema di preferenze imperiali di Ottawa; a dicembre il Newfoundland Act prepara la sospensione del governo parlamentare di Terranova (16 feb 1934).',
       },
       {
         fromStep: 0,
@@ -3716,25 +3529,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -2,
-        toStep: -2,
-        status: 'active',
-        statusLabel: 'Ingresso Turchia & Iraq · Rapporto Lytton',
-        phaseTitle: 'Ammissione Turchia (18 Lug) & Iraq (3 Ott) · Rapporto Lytton (2 Ott 1932) — JAP & GER Ancora Membri',
-        summary:
-          'Nel 1932 la Società delle Nazioni apre la Conferenza Mondiale sul Disarmo (2 feb), ammette la Turchia (18 lug) e il Regno dell’Iraq (3 ott, primo mandato SdN indipendente) e pubblica il Rapporto Lytton (2 ott) senza riconoscere il Manciukuò. Giappone e Germania siedono ancora nel Consiglio Permanente; URSS, Afghanistan ed Ecuador entreranno solo nel 1934.',
-      },
-      {
-        fromStep: -1,
-        toStep: -1,
-        status: 'crisis',
-        statusLabel: 'Uscite Giappone & Germania (1933)',
-        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
-        summary:
-          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
-      },
-      {
-        fromStep: 0,
+        fromStep: -3,
         toStep: 30,
         status: 'inactive',
         statusLabel: 'Non Istituita',
@@ -3839,25 +3634,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -2,
-        toStep: -2,
-        status: 'active',
-        statusLabel: 'Ingresso Turchia & Iraq · Rapporto Lytton',
-        phaseTitle: 'Ammissione Turchia (18 Lug) & Iraq (3 Ott) · Rapporto Lytton (2 Ott 1932) — JAP & GER Ancora Membri',
-        summary:
-          'Nel 1932 la Società delle Nazioni apre la Conferenza Mondiale sul Disarmo (2 feb), ammette la Turchia (18 lug) e il Regno dell’Iraq (3 ott, primo mandato SdN indipendente) e pubblica il Rapporto Lytton (2 ott) senza riconoscere il Manciukuò. Giappone e Germania siedono ancora nel Consiglio Permanente; URSS, Afghanistan ed Ecuador entreranno solo nel 1934.',
-      },
-      {
-        fromStep: -1,
-        toStep: -1,
-        status: 'crisis',
-        statusLabel: 'Uscite Giappone & Germania (1933)',
-        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
-        summary:
-          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
-      },
-      {
-        fromStep: 0,
+        fromStep: -3,
         toStep: 31,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -4068,25 +3845,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -2,
-        toStep: -2,
-        status: 'active',
-        statusLabel: 'Ingresso Turchia & Iraq · Rapporto Lytton',
-        phaseTitle: 'Ammissione Turchia (18 Lug) & Iraq (3 Ott) · Rapporto Lytton (2 Ott 1932) — JAP & GER Ancora Membri',
-        summary:
-          'Nel 1932 la Società delle Nazioni apre la Conferenza Mondiale sul Disarmo (2 feb), ammette la Turchia (18 lug) e il Regno dell’Iraq (3 ott, primo mandato SdN indipendente) e pubblica il Rapporto Lytton (2 ott) senza riconoscere il Manciukuò. Giappone e Germania siedono ancora nel Consiglio Permanente; URSS, Afghanistan ed Ecuador entreranno solo nel 1934.',
-      },
-      {
-        fromStep: -1,
-        toStep: -1,
-        status: 'crisis',
-        statusLabel: 'Uscite Giappone & Germania (1933)',
-        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
-        summary:
-          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
-      },
-      {
-        fromStep: 0,
+        fromStep: -3,
         toStep: 31,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -4172,25 +3931,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -2,
-        toStep: -2,
-        status: 'active',
-        statusLabel: 'Ingresso Turchia & Iraq · Rapporto Lytton',
-        phaseTitle: 'Ammissione Turchia (18 Lug) & Iraq (3 Ott) · Rapporto Lytton (2 Ott 1932) — JAP & GER Ancora Membri',
-        summary:
-          'Nel 1932 la Società delle Nazioni apre la Conferenza Mondiale sul Disarmo (2 feb), ammette la Turchia (18 lug) e il Regno dell’Iraq (3 ott, primo mandato SdN indipendente) e pubblica il Rapporto Lytton (2 ott) senza riconoscere il Manciukuò. Giappone e Germania siedono ancora nel Consiglio Permanente; URSS, Afghanistan ed Ecuador entreranno solo nel 1934.',
-      },
-      {
-        fromStep: -1,
-        toStep: -1,
-        status: 'crisis',
-        statusLabel: 'Uscite Giappone & Germania (1933)',
-        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
-        summary:
-          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
-      },
-      {
-        fromStep: 0,
+        fromStep: -3,
         toStep: 36,
         status: 'inactive',
         statusLabel: 'Non Istituita',
@@ -4300,25 +4041,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -2,
-        toStep: -2,
-        status: 'active',
-        statusLabel: 'Ingresso Turchia & Iraq · Rapporto Lytton',
-        phaseTitle: 'Ammissione Turchia (18 Lug) & Iraq (3 Ott) · Rapporto Lytton (2 Ott 1932) — JAP & GER Ancora Membri',
-        summary:
-          'Nel 1932 la Società delle Nazioni apre la Conferenza Mondiale sul Disarmo (2 feb), ammette la Turchia (18 lug) e il Regno dell’Iraq (3 ott, primo mandato SdN indipendente) e pubblica il Rapporto Lytton (2 ott) senza riconoscere il Manciukuò. Giappone e Germania siedono ancora nel Consiglio Permanente; URSS, Afghanistan ed Ecuador entreranno solo nel 1934.',
-      },
-      {
-        fromStep: -1,
-        toStep: -1,
-        status: 'crisis',
-        statusLabel: 'Uscite Giappone & Germania (1933)',
-        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
-        summary:
-          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
-      },
-      {
-        fromStep: 0,
+        fromStep: -3,
         toStep: 39,
         status: 'inactive',
         statusLabel: 'Non Ancora Istituita (Fondata il 25 Maggio 1963)',
@@ -4603,25 +4326,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -2,
-        toStep: -2,
-        status: 'active',
-        statusLabel: 'Ingresso Turchia & Iraq · Rapporto Lytton',
-        phaseTitle: 'Ammissione Turchia (18 Lug) & Iraq (3 Ott) · Rapporto Lytton (2 Ott 1932) — JAP & GER Ancora Membri',
-        summary:
-          'Nel 1932 la Società delle Nazioni apre la Conferenza Mondiale sul Disarmo (2 feb), ammette la Turchia (18 lug) e il Regno dell’Iraq (3 ott, primo mandato SdN indipendente) e pubblica il Rapporto Lytton (2 ott) senza riconoscere il Manciukuò. Giappone e Germania siedono ancora nel Consiglio Permanente; URSS, Afghanistan ed Ecuador entreranno solo nel 1934.',
-      },
-      {
-        fromStep: -1,
-        toStep: -1,
-        status: 'crisis',
-        statusLabel: 'Uscite Giappone & Germania (1933)',
-        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
-        summary:
-          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
-      },
-      {
-        fromStep: 0,
+        fromStep: -3,
         toStep: 43,
         status: 'inactive',
         statusLabel: 'Non Ancora Istituita (Fondata l’8 Agosto 1967)',
@@ -4738,25 +4443,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -2,
-        toStep: -2,
-        status: 'active',
-        statusLabel: 'Ingresso Turchia & Iraq · Rapporto Lytton',
-        phaseTitle: 'Ammissione Turchia (18 Lug) & Iraq (3 Ott) · Rapporto Lytton (2 Ott 1932) — JAP & GER Ancora Membri',
-        summary:
-          'Nel 1932 la Società delle Nazioni apre la Conferenza Mondiale sul Disarmo (2 feb), ammette la Turchia (18 lug) e il Regno dell’Iraq (3 ott, primo mandato SdN indipendente) e pubblica il Rapporto Lytton (2 ott) senza riconoscere il Manciukuò. Giappone e Germania siedono ancora nel Consiglio Permanente; URSS, Afghanistan ed Ecuador entreranno solo nel 1934.',
-      },
-      {
-        fromStep: -1,
-        toStep: -1,
-        status: 'crisis',
-        statusLabel: 'Uscite Giappone & Germania (1933)',
-        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
-        summary:
-          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
-      },
-      {
-        fromStep: 0,
+        fromStep: -3,
         toStep: 51,
         status: 'inactive',
         statusLabel: 'Non Ancora Sottoscritta (Consultazioni Dipoli 1972–73 · Ginevra 1973–75)',
@@ -4847,25 +4534,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -2,
-        toStep: -2,
-        status: 'active',
-        statusLabel: 'Ingresso Turchia & Iraq · Rapporto Lytton',
-        phaseTitle: 'Ammissione Turchia (18 Lug) & Iraq (3 Ott) · Rapporto Lytton (2 Ott 1932) — JAP & GER Ancora Membri',
-        summary:
-          'Nel 1932 la Società delle Nazioni apre la Conferenza Mondiale sul Disarmo (2 feb), ammette la Turchia (18 lug) e il Regno dell’Iraq (3 ott, primo mandato SdN indipendente) e pubblica il Rapporto Lytton (2 ott) senza riconoscere il Manciukuò. Giappone e Germania siedono ancora nel Consiglio Permanente; URSS, Afghanistan ed Ecuador entreranno solo nel 1934.',
-      },
-      {
-        fromStep: -1,
-        toStep: -1,
-        status: 'crisis',
-        statusLabel: 'Uscite Giappone & Germania (1933)',
-        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
-        summary:
-          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
-      },
-      {
-        fromStep: 0,
+        fromStep: -3,
         toStep: 57,
         status: 'inactive',
         statusLabel: 'Non Ancora Istituito',
@@ -4921,25 +4590,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -2,
-        toStep: -2,
-        status: 'active',
-        statusLabel: 'Ingresso Turchia & Iraq · Rapporto Lytton',
-        phaseTitle: 'Ammissione Turchia (18 Lug) & Iraq (3 Ott) · Rapporto Lytton (2 Ott 1932) — JAP & GER Ancora Membri',
-        summary:
-          'Nel 1932 la Società delle Nazioni apre la Conferenza Mondiale sul Disarmo (2 feb), ammette la Turchia (18 lug) e il Regno dell’Iraq (3 ott, primo mandato SdN indipendente) e pubblica il Rapporto Lytton (2 ott) senza riconoscere il Manciukuò. Giappone e Germania siedono ancora nel Consiglio Permanente; URSS, Afghanistan ed Ecuador entreranno solo nel 1934.',
-      },
-      {
-        fromStep: -1,
-        toStep: -1,
-        status: 'crisis',
-        statusLabel: 'Uscite Giappone & Germania (1933)',
-        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
-        summary:
-          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
-      },
-      {
-        fromStep: 0,
+        fromStep: -3,
         toStep: 67,
         status: 'inactive',
         statusLabel: 'Non Ancora Istituita',
@@ -5072,25 +4723,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -2,
-        toStep: -2,
-        status: 'active',
-        statusLabel: 'Ingresso Turchia & Iraq · Rapporto Lytton',
-        phaseTitle: 'Ammissione Turchia (18 Lug) & Iraq (3 Ott) · Rapporto Lytton (2 Ott 1932) — JAP & GER Ancora Membri',
-        summary:
-          'Nel 1932 la Società delle Nazioni apre la Conferenza Mondiale sul Disarmo (2 feb), ammette la Turchia (18 lug) e il Regno dell’Iraq (3 ott, primo mandato SdN indipendente) e pubblica il Rapporto Lytton (2 ott) senza riconoscere il Manciukuò. Giappone e Germania siedono ancora nel Consiglio Permanente; URSS, Afghanistan ed Ecuador entreranno solo nel 1934.',
-      },
-      {
-        fromStep: -1,
-        toStep: -1,
-        status: 'crisis',
-        statusLabel: 'Uscite Giappone & Germania (1933)',
-        phaseTitle: 'Crisi Manciuria (27 Mar) & Uscita della Germania (14 Ott 1933) — URSS Non Ancora Membro',
-        summary:
-          'Nel 1933 la Società delle Nazioni approva il Rapporto Lytton (24 feb), subisce il ritiro formale del Giappone (27 mar) e della Germania (14 ott) e assume dal 23 giugno l’amministrazione provvisoria del Trapezio di Leticia. L’URSS, l’Afghanistan e l’Ecuador entreranno solo nel settembre 1934.',
-      },
-      {
-        fromStep: 0,
+        fromStep: -3,
         toStep: 72,
         status: 'inactive',
         statusLabel: 'Non Ancora Istituito',
@@ -5122,6 +4755,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
 ];
 
 const INTERCALATED_ORG_STEP: Record<number, number> = {
+  90: -3,
   89: -2,
   88: -1,
   87: 0,

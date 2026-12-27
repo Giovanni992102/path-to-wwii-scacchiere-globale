@@ -8,6 +8,8 @@
  */
 
 import { ResolvedTerritory } from '../types';
+import { isSaudiProvinceId, resolveSaudiProvince } from './saudiProvinces';
+import { STEP_DIC_1933 } from './historySteps';
 
 function getFidUpper(feature: any): string {
   const p = feature?.properties || {};
@@ -328,6 +330,9 @@ export function applyDec1933Overrides(feature: any, res: ResolvedTerritory): Res
       adminEntity: 'Stato Imperiale di Persia (Scià Reza Pahlavi — Ridenominazione in Iran il 21 Mar 1935)',
       note: '31 Dicembre 1933 (anti-anacronismo): nome internazionale ancora «Persia» fino al marzo 1935 (bandiera Leone e Sole).',
     };
+  }
+  if (isSaudiProvinceId(fid)) {
+    return resolveSaudiProvince(feature, STEP_DIC_1933, res);
   }
   if (fid === 'HIST_XX_SAUDI_ARABIA' || fid === 'HIST_XX_SAUDI_ARABIA_NORTHERN_BORDERS_AL_JAWF') {
     return {

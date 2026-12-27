@@ -6274,7 +6274,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Colonia (Reno)", coords: [6.96, 50.94], desc: "Ingresso della Wehrmacht il 7 marzo 1936 (su DIC 1936 rimossa)." },
     ],
-    activeSteps: [89, 88, 87, 86, 0],
+    activeSteps: [90, 89, 88, 87, 86, 0],
   },
   {
     id: "aoi_arbegnoch_guerrilla_1936",
@@ -7092,7 +7092,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Port-au-Prince", coords: [-72.34, 18.54], desc: "Ultimo presidio militare USA nei Caraibi dopo l'evacuazione del Nicaragua (2 gen 1933)." },
     ],
-    activeSteps: [89, 88],
+    activeSteps: [90, 89, 88],
   },
   {
     id: "shanghai_dmz_truce_1932",
@@ -7160,7 +7160,93 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Managua", coords: [-86.25, 12.14], desc: "Juan Bautista Sacasa eletto presidente; ritiro USA il 2 gen 1933." },
     ],
-    activeSteps: [89],
+    activeSteps: [90, 89],
+  },
+  {
+    id: "manchuria_mukden_jinzhou_harbin_front_1931",
+    name: "Fronte dell'Armata del Kwantung in Manciuria (Incidente di Mukden · Dic 1931)",
+    nation: "JAP vs CHI",
+    builder: "Armata del Kwantung (Mukden / Changchun / Jilin / Qiqihar)",
+    description:
+      "Al 31 dicembre 1931 il Giappone occupa Mukden, Changchun, Jilin e Qiqihar (NO Manciukuò ancora!). Jinzhou (cade il 3 gen 1932), Harbin (5 feb 1932) e Rehe restano ancora in mano cinese.",
+    type: "field",
+    color: "#dc2626",
+    coordinates: [
+      [121.05, 40.95], [122.15, 41.80], [123.50, 42.90], [124.20, 44.50], [125.45, 45.25], [126.90, 44.60], [128.80, 43.90],
+    ],
+    keyForts: [
+      { name: "Jinzhou (Ancora CHI)", coords: [121.13, 41.11], desc: "Ultimo caposaldo cinese nel Liaoning sud-occidentale (cadrà il 3 gen 1932)." },
+      { name: "Harbin (Ancora CHI)", coords: [126.64, 45.75], desc: "Metropoli settentrionale ancora sotto controllo cinese (cadrà il 5 feb 1932)." },
+    ],
+    activeSteps: [90],
+  },
+  {
+    id: "ruijin_chinese_soviet_republic_1931",
+    name: "Perimetro della Repubblica Sovietica Cinese (Ruijin, 7 Nov 1931)",
+    nation: "CCP_CHI vs CHI",
+    builder: "Armata Rossa Cinese (I Congresso Nazionale dei Soviet)",
+    description:
+      "Base sovietica centrale proclamata a Ruijin (Jiangxi meridionale) il 7 novembre 1931 dopo la sconfitta delle prime tre campagne di accerchiamento del KMT.",
+    type: "field",
+    color: "#b91c1c",
+    coordinates: [
+      [115.05, 26.25], [115.70, 26.85], [116.55, 26.35], [116.35, 25.35], [115.45, 25.40], [115.05, 26.25],
+    ],
+    keyForts: [
+      { name: "Ruijin", coords: [116.02, 25.88], desc: "Capitale della Repubblica Sovietica Cinese (Presidente Mao Zedong)." },
+    ],
+    activeSteps: [90],
+  },
+  {
+    id: "kumul_hami_rebellion_1931",
+    name: "Rivolta di Kumul / Hami nello Xinjiang (1931)",
+    nation: "XIN (Ribelli Uiguri & Hui)",
+    builder: "Rivolta di Kumul & Cavalleria di Ma Zhongying",
+    description:
+      "Dalla primavera 1931 l'abolizione del Khanato di Kumul scatena la rivolta attorno a Hami contro il governatore Jin Shuren (Ürümqi). Nessuna 1ª ETR a Kashgar ancora (nov 1933).",
+    type: "field",
+    color: "#f97316",
+    coordinates: [
+      [91.80, 43.25], [93.52, 42.83], [94.80, 42.45],
+    ],
+    keyForts: [
+      { name: "Hami / Kumul", coords: [93.52, 42.83], desc: "Epicentro della ribellione contro Jin Shuren." },
+    ],
+    activeSteps: [90],
+  },
+  {
+    id: "libya_egypt_border_fence_kufra_1931",
+    name: "Reticolato Confine Libia–Egitto & Presa di Kufra (1931)",
+    nation: "ITA",
+    builder: "Gen. Rodolfo Graziani (Cirenaica Italiana)",
+    description:
+      "Tra primavera ed estate 1931 l'Italia erige il reticolato di filo spinato lungo il confine egiziano per isolare la resistenza senussita; a gennaio cade Kufra e l'11 settembre è catturato Omar al-Mukhtar.",
+    type: "medium",
+    color: "#6b7280",
+    coordinates: [
+      [25.15, 31.58], [25.00, 30.20], [25.00, 29.00], [23.30, 24.20],
+    ],
+    keyForts: [
+      { name: "Oasi di Kufra", coords: [23.30, 24.20], desc: "Occupata dalle colonne italiane il 19–20 gennaio 1931." },
+    ],
+    activeSteps: [90],
+  },
+  {
+    id: "kham_tibet_sichuan_clashes_1931",
+    name: "Linea di Scontri nello Kham (Tibet vs Qinghai/Sichuan, 1931)",
+    nation: "TIB vs CHI",
+    builder: "Frontiera Contesa Pre-Tregua del 1932",
+    description:
+      "Scontri di confine ancora attivi nel 1931 tra truppe tibetane e forze del Sichuan/Qinghai nell'altopiano dello Kham (nessuna tregua sul Jinsha fino al 1932).",
+    type: "field",
+    color: "#d97706",
+    coordinates: [
+      [96.80, 32.80], [97.90, 31.90], [98.40, 30.80], [98.70, 29.60],
+    ],
+    keyForts: [
+      { name: "Chamdo / Confine Kham", coords: [97.18, 31.14], desc: "Settore avanzato tibetano al confine orientale." },
+    ],
+    activeSteps: [90],
   },
 ];
 

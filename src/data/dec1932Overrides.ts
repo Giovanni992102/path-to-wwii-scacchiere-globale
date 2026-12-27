@@ -8,6 +8,8 @@
  */
 
 import { ResolvedTerritory } from '../types';
+import { isSaudiProvinceId, resolveSaudiProvince } from './saudiProvinces';
+import { STEP_DIC_1932 } from './historySteps';
 
 function getFidUpper(feature: any): string {
   const p = feature?.properties || {};
@@ -291,6 +293,9 @@ export function applyDec1932Overrides(feature: any, res: ResolvedTerritory): Res
       note,
       historicalContext: note,
     };
+  }
+  if (isSaudiProvinceId(fid)) {
+    return resolveSaudiProvince(feature, STEP_DIC_1932, res);
   }
   if (fid === 'HIST_XX_SAUDI_ARABIA' || fid === 'HIST_XX_SAUDI_ARABIA_NORTHERN_BORDERS_AL_JAWF') {
     const note =

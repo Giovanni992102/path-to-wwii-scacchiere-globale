@@ -10,6 +10,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1931,
   STEP_DIC_1932,
   STEP_DIC_1933,
   STEP_DIC_1934,
@@ -149,6 +150,48 @@ export function refineManMejSplitTimeline(
   // 1. 9 nuove province del Manciukuò (1936–1945 -> MAN; Set/Dic 1945 -> SOV; Dic 1946+ -> padre o delta 1946)
   const manMeta = MAN_NEW_PROVINCE_META[fidUpper];
   if (manMeta) {
+    if (step === STEP_DIC_1931) {
+      if (fidUpper === 'CHN_MAN_LUNGKIANG' || fidUpper === 'CHN_MAN_ANTUNG' || fidUpper === 'CHN_MAN_CHIENTAO') {
+        const note =
+          '18 Settembre – 31 Dicembre 1931 (Incidente di Mukden / Fiume Nonni): occupazione militare diretta dell’Armata del Kwantung giapponese (Qiqihar 19 nov). Anti-anacronismo critico: lo Stato fantoccio del Manciukuò NON esiste ancora (nascerà solo il 1° mar 1932)!';
+        return {
+          ...parentRes,
+          o: 'JAP',
+          fac: 'Asse',
+          name:
+            fidUpper === 'CHN_MAN_LUNGKIANG'
+              ? 'Lungkiang / Qiqihar (Occupazione Giapponese · 19 Nov 1931)'
+              : fidUpper === 'CHN_MAN_CHIENTAO'
+              ? 'Chientao / Jiandao (Occupazione Giapponese · 1931)'
+              : 'Antung / Andong (Occupazione Giapponese · 1931)',
+          adminEntity: 'Impero del Giappone — Occupazione Militare della Manciuria (Armata del Kwantung · NO Manciukuò)',
+          note,
+          historicalContext: note,
+        };
+      }
+      const isJinzhou = fidUpper === 'CHN_MAN_CHINCHOW';
+      const isRehe = fidUpper === 'CHN_MAN_JEHOL' || fidUpper === 'CHN_MAN_HSINGAN_WEST';
+      const note = isJinzhou
+        ? '31 Dicembre 1931 (anti-anacronismo critico): la piazzaforte strategica di Jinzhou è ANCORA presidiata dalla Repubblica di Cina sotto attacco giapponese (cadrà il 3 gennaio 1932, tre giorni dopo!).'
+        : isRehe
+        ? '31 Dicembre 1931 (anti-anacronismo critico): Rehe / Jehol resta interamente sotto controllo della Repubblica di Cina (invasa solo nel 1933!).'
+        : '31 Dicembre 1931: territorio nord-orientale ANCORA sotto sovranità cinese (Harbin cade il 5 feb 1932; nessun Manciukuò fino al 1° mar 1932).';
+      return {
+        ...parentRes,
+        o: 'CHI',
+        fac: 'Neutrale',
+        name: isJinzhou
+          ? 'Jinzhou / Chinchow (Repubblica di Cina — Cade il 3 Gen 1932!)'
+          : isRehe
+          ? fidUpper === 'CHN_MAN_JEHOL'
+            ? 'Rehe / Jehol (Repubblica di Cina — Pre-Op. Nekka 1933)'
+            : 'Chifeng Nord / Hsingan Occ. (Repubblica di Cina — Pre-1933)'
+          : `${manMeta.post1945Label} (Repubblica di Cina — Pre-1932)`,
+        adminEntity: 'Repubblica di Cina — Presidio Nord-Orientale (Pre-Caduta 1932/1933)',
+        note,
+        historicalContext: note,
+      };
+    }
     if (step === STEP_DIC_1932 && (fidUpper === 'CHN_MAN_JEHOL' || fidUpper === 'CHN_MAN_HSINGAN_WEST')) {
       const note =
         '31 Dicembre 1932 (anti-anacronismo critico): Rehe / Jehol resta ancora sotto la Repubblica di Cina prima dell’Operazione Nekka giapponese (gennaio–marzo 1933).';
@@ -398,9 +441,11 @@ export function refineManMejSplitTimeline(
 
   // 5. Hebei Orientale (ROC Zona Smilitarizzata di Tanggu nel 1934 -> Consiglio Autonomo Anticomunista 25 Nov 1935 – 1° Feb 1938 -> poi fuso in CHI_PROV / CHN_HEBEI)
   if (fidUpper === 'CHN_EAST_HEBEI') {
-    if (step === STEP_DIC_1932 || step === STEP_DIC_1933 || step === STEP_DIC_1934) {
+    if (step === STEP_DIC_1931 || step === STEP_DIC_1932 || step === STEP_DIC_1933 || step === STEP_DIC_1934) {
       const note =
-        step === STEP_DIC_1932
+        step === STEP_DIC_1931
+          ? '31 Dicembre 1931 (anti-anacronismo): parte integrante della Repubblica di Cina (pre-Tanggu mag 1933 e pre-Hebei Orientale nov 1935).'
+          : step === STEP_DIC_1932
           ? '31 Dicembre 1932 (anti-anacronismo): ancora parte della Repubblica di Cina (pre-Tregua di Tanggu mag 1933 e pre-Consiglio Hebei Orientale nov 1935).'
           : step === STEP_DIC_1933
           ? '31 Dicembre 1933 (anti-anacronismo): ancora sotto sovranità della Repubblica di Cina nella zona smilitarizzata della Tregua di Tanggu (31 mag 1933); il Consiglio Autonomo Anticomunista nasce il 25 novembre 1935.'

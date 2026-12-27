@@ -108,7 +108,8 @@ export const STEP_YEARS: readonly number[] = [
   1935.98, // 86: DIC 1935 (intercalato tra DIC 1934 e GEN 1936)
   1934.98, // 87: DIC 1934 (intercalato tra DIC 1933 e DIC 1935)
   1933.98, // 88: DIC 1933 (intercalato tra DIC 1932 e DIC 1934)
-  1932.98, // 89: DIC 1932 (nuova prima tappa cronologica assoluta, prima di DIC 1933)
+  1932.98, // 89: DIC 1932 (intercalato tra DIC 1931 e DIC 1933)
+  1931.98, // 90: DIC 1931 (nuova prima tappa cronologica assoluta, prima di DIC 1932)
 ];
 
 type AnchorSeries = readonly [number, number][];
@@ -913,8 +914,13 @@ export function classifyFeatureDemographics(
   if (cntr === 'JO' || id === 'HB_TRANSJORDAN') return { region: 'JOR', weight: a };
   if (cntr === 'IQ' || id.startsWith('IQ')) return { region: 'IRQ', weight: a };
   if (cntr === 'IR' || id.startsWith('IR')) return { region: 'IRN', weight: a };
-  if (id.includes('SAUDI_ARABIA') || id === 'HIST_XX_EMIRATE_OF_BIN_SHAL_AN' || id === 'HIST_XX_HEJAZ' || id === 'HIST_XX_HAIL') {
-    return { region: 'SAU', weight: a };
+  if (cntr === 'SA' || /^SA\d{2}$/.test(id) || id.includes('SAUDI_ARABIA') || id === 'HIST_XX_EMIRATE_OF_BIN_SHAL_AN' || id === 'HIST_XX_HEJAZ' || id === 'HIST_XX_HAIL') {
+    const SA_POP_WEIGHT_FACTORS: Record<string, number> = {
+      SA01: 1.9, SA02: 2.8, SA03: 1.0, SA04: 1.1, SA05: 1.1, SA06: 0.45,
+      SA07: 0.4, SA08: 0.25, SA09: 2.2, SA10: 0.35, SA11: 1.6, SA12: 0.3, SA14: 1.5,
+    };
+    const f = SA_POP_WEIGHT_FACTORS[id] ?? 1.0;
+    return { region: 'SAU', weight: a * f };
   }
   if (cntr === 'YE' || cntr === 'YEM') {
     if (id === 'YEM' || id === 'YE_NORTH' || id.startsWith('YEHD') === false && id.startsWith('YEAD') === false && ['YESA', 'YEAM', 'YEHJ', 'YEMA', 'YEHU', 'YEDH', 'YEIB', 'YETA', 'YESN', 'YERM', 'YEBA'].includes(id)) {

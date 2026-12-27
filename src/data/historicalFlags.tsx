@@ -499,8 +499,18 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   SDN_1933: { dataUrl: SDN_1933_DATA_URL, width: 900, height: 600 },
   GER_WEIMAR: { dataUrl: GER_WEIMAR_DATA_URL, width: 900, height: 600 },
   SAU_1932: { dataUrl: SAU_1932_DATA_URL, width: 1000, height: 700 },
+  CCP_CHI_1931: { dataUrl: CCP_CHI_1931_DATA_URL, width: 500, height: 360 },
+  SAU_HEJAZ_NEJD: { dataUrl: SAU_HEJAZ_NEJD_DATA_URL, width: 1200, height: 720 },
+  SYR_MANDATE_1925: { dataUrl: SYR_MANDATE_1925_DATA_URL, width: 900, height: 600 },
+  BHR_1820: { dataUrl: BHR_1820_DATA_URL, width: 600, height: 200 },
 };
 
+import {
+  CCP_CHI_1931_DATA_URL,
+  SAU_HEJAZ_NEJD_DATA_URL,
+  SYR_MANDATE_1925_DATA_URL,
+  BHR_1820_DATA_URL,
+} from './flags/flags1931Dec';
 import { GER_WEIMAR_DATA_URL, SAU_1932_DATA_URL } from './flags/flags1932Dec';
 import { FPG_1933_DATA_URL, ETR_1933_DATA_URL, SDN_1933_DATA_URL } from './flags/flags1933Dec';
 import { SAAR_1920_DATA_URL, GER_1933_DATA_URL, GRE_1924_DATA_URL } from './flags/flags1934Dec';
@@ -709,7 +719,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   GER: (s: number = 0) => {
 
-    if (s === 89) {
+    if (s === 89 || s === 90) {
 
       return officialSvgFlag('GER_WEIMAR', 'Repubblica di Weimar — Tricolore Nero-Rosso-Oro (1919 – 11 Mar 1933)');
 
@@ -999,6 +1009,10 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   CCP_CHI: (step?: number) => {
     const s = typeof step === 'number' ? step : 0;
+    if (s === 90) {
+      // 7 Novembre 1931: I Congresso Nazionale dei Soviet a Ruijin — Bandiera Rossa con Emblema Centrale (globo, falce e martello, spighe, stella)
+      return officialSvgFlag('CCP_CHI_1931', 'Repubblica Sovietica Cinese — Bandiera del I Congresso (Ruijin, 7 Nov 1931)');
+    }
     if (s >= 24) {
       // 1° Ottobre 1949: Repubblica Popolare Cinese (Bandiera Rossa a Cinque Stelle) — file ufficiale Wikimedia Commons Flag_of_the_People's_Republic_of_China.svg
       return officialSvgFlag('PRC_1949');
@@ -1346,7 +1360,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   // REGNO DI GRECIA (1935–1970) · SECONDA REPUBBLICA ELLENICA (step 87/88/89, senza corona) & GIUNTA (1970–1978)
   GRE: (step?: number) => {
-    if (step === 87 || step === 88 || step === 89) {
+    if (step === 87 || step === 88 || step === 89 || step === 90) {
       return officialSvgFlag('GRE_1924', 'Seconda Repubblica Ellenica — Bandiera Nazionale senza Corona (25 Mar 1924 – 3 Nov 1935)');
     }
     if (step !== undefined && step >= 55) {
@@ -2040,7 +2054,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   SAAR_1920: () =>
     officialSvgFlag('SAAR_1920', 'Territorio del Bacino della Saar — Mandato SdN (Blu-Bianco-Nero, 28 Lug 1920 – 1° Mar 1935)'),
   SAAR: (step?: number) =>
-    step === 87 || step === 88 || step === 89
+    step === 87 || step === 88 || step === 89 || step === 90
       ? officialSvgFlag('SAAR_1920', 'Territorio del Bacino della Saar — Mandato SdN (Blu-Bianco-Nero, 28 Lug 1920 – 1° Mar 1935)')
       : svgWrap(`
       <rect width="1024" height="682" fill="#FFFFFF"/>
@@ -3026,10 +3040,12 @@ HISTORICAL_FLAGS['SAU_1973'] = () =>
   officialSvgFlag('SAU_1973', "Regno dell'Arabia Saudita — Bandiera Verde Standardizzata senza Banda Bianca (dal 15 Mar 1973)");
 
 HISTORICAL_FLAGS['SAU'] = (step?: number) =>
-  typeof step === 'number' && step >= 50
-    ? HISTORICAL_FLAGS['SAU_1973']()
+  typeof step === 'number' && step === 90
+    ? officialSvgFlag('SAU_HEJAZ_NEJD', "Regno del Hejaz e del Nejd — Bandiera Verde Pre-Unificazione (1926 – 22 Set 1932)")
     : typeof step === 'number' && step === 89
     ? officialSvgFlag('SAU_1932', "Regno dell'Arabia Saudita — Prima Bandiera Unificata con Banda Bianca (23 Set 1932 – 1934)")
+    : typeof step === 'number' && step >= 50
+    ? HISTORICAL_FLAGS['SAU_1973']()
     : typeof step === 'number' && step === 0
     ? officialSvgFlag('SAU_1934', "Regno dell'Arabia Saudita (Versione 1934–1938 con bordo bianco)")
     : svgWrap(
@@ -3039,6 +3055,18 @@ HISTORICAL_FLAGS['SAU'] = (step?: number) =>
 
 HISTORICAL_FLAGS['SAU_1932'] = () =>
   officialSvgFlag('SAU_1932', "Regno dell'Arabia Saudita — Prima Bandiera Unificata con Banda Bianca (23 Set 1932 – 1934)");
+
+HISTORICAL_FLAGS['SAU_HEJAZ_NEJD'] = () =>
+  officialSvgFlag('SAU_HEJAZ_NEJD', "Regno del Hejaz e del Nejd — Bandiera Verde Pre-Unificazione (1926 – 22 Set 1932)");
+
+HISTORICAL_FLAGS['CCP_CHI_1931'] = () =>
+  officialSvgFlag('CCP_CHI_1931', 'Repubblica Sovietica Cinese — Bandiera del I Congresso (Ruijin, 7 Nov 1931)');
+
+HISTORICAL_FLAGS['SYR_MANDATE_1925'] = () =>
+  officialSvgFlag('SYR_MANDATE_1925', 'Stato di Siria sotto Mandato Francese — Bandiera Verde-Bianco-Verde con Cantone Francese (1925–1931)');
+
+HISTORICAL_FLAGS['BHR_1820'] = () =>
+  officialSvgFlag('BHR_1820', 'Sceiccato del Bahrein — Banda Bianca Liscia Pre-1932 (1820–1931)');
 
 HISTORICAL_FLAGS['SAU_1934'] = () =>
 
@@ -4896,10 +4924,22 @@ HISTORICAL_FLAGS['US_MNP_1986'] = () =>
  */
 function resolveEffectiveFlagStep(step: number, cleanKey: string, canon: string): number {
   switch (step) {
+    case 90:
+      return [
+        'GER', 'GER_WEIMAR', 'SAU', 'SAU_HEJAZ_NEJD', 'CCP_CHI', 'CCP_CHI_1931',
+        'SAAR', 'SAAR_1920', 'GRE', 'GRE_1924', 'NFLD', 'NFLD_1904', 'SYR_MANDATE_1925', 'BHR_1820',
+      ].includes(cleanKey) ||
+        canon === 'GER' ||
+        canon === 'SAU' ||
+        canon === 'CCP_CHI' ||
+        canon === 'SAAR' ||
+        canon === 'GRE' ||
+        canon === 'NFLD'
+        ? step
+        : 0;
     case 89:
       return [
-        'GER', 'GER_WEIMAR', 'SAU', 'SAU_1932', 'SAAR', 'SAAR_1920', 'GRE', 'GRE_1924',
-        'NFLD', 'NFLD_1904', 'PHL', 'HAI', 'NIC', 'NOR', 'PRU', 'IRQ', 'MAN', 'XIN', 'IRN',
+        'GER', 'GER_WEIMAR', 'SAU', 'SAU_1932', 'SAAR', 'SAAR_1920', 'GRE', 'GRE_1924', 'NFLD', 'NFLD_1904',
       ].includes(cleanKey) ||
         canon === 'GER' ||
         canon === 'SAU' ||
@@ -4910,8 +4950,8 @@ function resolveEffectiveFlagStep(step: number, cleanKey: string, canon: string)
         : 0;
     case 88:
       return [
-        'SAAR', 'SAAR_1920', 'GRE', 'GRE_1924', 'GER_1933', 'PHL',
-        'FPG', 'FPG_1933', 'ETR_1933', 'SDN_LETICIA', 'SDN_1933', 'NFLD', 'NFLD_1904', 'HAI', 'NIC',
+        'SAAR', 'SAAR_1920', 'GRE', 'GRE_1924', 'GER_1933',
+        'FPG', 'FPG_1933', 'ETR_1933', 'SDN_LETICIA', 'SDN_1933', 'NFLD', 'NFLD_1904',
       ].includes(cleanKey) ||
         canon === 'SAAR' ||
         canon === 'GRE' ||
@@ -4922,7 +4962,7 @@ function resolveEffectiveFlagStep(step: number, cleanKey: string, canon: string)
         ? step
         : 0;
     case 87:
-      return ['SAAR', 'SAAR_1920', 'GRE', 'GRE_1924', 'GER_1933', 'PHL'].includes(cleanKey) ||
+      return ['SAAR', 'SAAR_1920', 'GRE', 'GRE_1924', 'GER_1933'].includes(cleanKey) ||
         canon === 'SAAR' ||
         canon === 'GRE'
         ? step
@@ -5084,8 +5124,80 @@ export function getSecondaryCoFlag(
   const fidUpper = String(context?.fidUpper || '').trim().toUpperCase();
   const resNameLower = String(context?.resNameLower || '').trim().toLowerCase();
 
-  // Flat non-recursive dispatch for intercalated steps (89, 88, 87, 86, 77..85) to prevent Rollup call-graph OOM.
+  // Flat non-recursive dispatch for intercalated steps (90, 89, 88, 87, 86, 77..85) to prevent Rollup call-graph OOM.
   switch (step) {
+    case 90: {
+      // Scenario DIC 1931 (Step 90 — nuova prima tappa cronologica assoluta): Weimar pura, Iraq Mandato UK, Hejaz-Nejd, Ruijin, Eirik Raudes Land NOR (SE DEN), Leticia COL, Marines USA NIC+HAI, Siria 1925, Bahrein 1820
+      if (code === 'GER' || code === 'SAAR' || code === 'CCP_CHI' || code === 'SAU') return null;
+      if (code === 'COL' && fidUpper === 'COL_LETICIA') return null;
+      if (code === 'NFLD') {
+        return {
+          code: 'UK',
+          title: 'Impero Britannico — Dominion Autonomo di Terranova (Statuto di Westminster non ancora ratificato)',
+          openTarget: 'UK',
+        };
+      }
+      if (code === 'HAI') {
+        return {
+          code: 'USA',
+          title: 'Stati Uniti — Occupazione Militare di Haiti (1915 – 15 Ago 1934)',
+          openTarget: 'USA',
+        };
+      }
+      if (code === 'NIC') {
+        return {
+          code: 'USA',
+          title: 'Stati Uniti — Occupazione Militare del Nicaragua (1912 – 2 Gen 1933 · Guerriglia Sandino)',
+          openTarget: 'USA',
+        };
+      }
+      if (code === 'NOR' && fidUpper === 'GL_EIRIK_RAUDES_LAND') {
+        return {
+          code: 'DEN',
+          title: 'Regno di Danimarca — Sovranità Contesa su Eirik Raudes Land (CPGI fino al 5 Apr 1933)',
+          openTarget: 'DEN',
+        };
+      }
+      if (code === 'UK' && fidUpper.startsWith('IQ')) {
+        return {
+          code: 'IRQ',
+          title: "Regno d'Iraq — Mandato Britannico SdN (Bandiera 1924 · Indipendenza 3 Ott 1932)",
+          openTarget: 'IRQ',
+        };
+      }
+      if (
+        (code === 'FRA' || code === 'F_SYR') &&
+        (fidUpper.startsWith('SYR_') ||
+          fidUpper.startsWith('TR63') ||
+          resNameLower.includes('syria') ||
+          resNameLower.includes('siria') ||
+          resNameLower.includes('hatay') ||
+          resNameLower.includes('alexandretta') ||
+          resNameLower.includes('alessandretta'))
+      ) {
+        return {
+          code: 'SYR_MANDATE_1925',
+          title: 'Stato di Siria sotto Mandato Francese (1925–1931 · Pre-Tricolore 3 Stelle 1932)',
+          openTarget: 'SYR_MANDATE_1925',
+        };
+      }
+      if (code === 'UK' && (fidUpper.includes('BAHRAIN') || resNameLower.includes('bahrain') || resNameLower.includes('bahrein'))) {
+        return {
+          code: 'BHR_1820',
+          title: 'Sceiccato del Bahrein — Protettorato Britannico (Bandiera Pre-1932)',
+          openTarget: 'BHR_1820',
+        };
+      }
+      if (code === 'USA' && fidUpper.startsWith('PH')) {
+        return {
+          code: 'PHL',
+          title: 'Governo Insulare delle Isole Filippine (Sovranità USA)',
+          openTarget: 'PHL',
+        };
+      }
+      step = 0;
+      break;
+    }
     case 89: {
       // Scenario DIC 1932 (Step 89 — nuova prima tappa cronologica assoluta): Weimar pura, Leticia PRU, Groenlandia NOR, Marines USA NIC+HAI
       if (code === 'GER' || code === 'SAAR' || code === 'IRQ') return null;
@@ -5165,6 +5277,13 @@ export function getSecondaryCoFlag(
           code: 'GER_1933',
           title: 'Reich Tedesco — Tricolore Imperiale Nero-Bianco-Rosso (Bandiera Co-Ufficiale 12 Mar 1933 – 15 Set 1935)',
           openTarget: 'GER_1933',
+        };
+      }
+      if (code === 'YEM' && fidUpper === 'SA10') {
+        return {
+          code: 'SAU',
+          title: "Regno dell'Arabia Saudita — Oasi Contesa di Najran (Occupazione Yemenita Nov 1933)",
+          openTarget: 'SAU',
         };
       }
       if (code === 'USA' && fidUpper.startsWith('PH')) {
