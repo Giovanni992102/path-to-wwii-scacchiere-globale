@@ -131,7 +131,8 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   91: '1930-12-31', // DIC 1930: Nuova prima tappa cronologica assoluta (prima di DIC 1931) · Regno di Spagna Alfonso XIII (SPR_1785, Berenguer dictablanda, Jaca 12 dic); Germania Weimar (Brüning, elezioni 14 set NSDAP 107, Renania evacuata 30 giu ma DMZ, GER_WEIMAR); Piano Young & BRI Basilea; Trattato Navale Londra; Manciuria 100% CHI (pre-Mukden 18 set 1931, zero MAN/zero JAP mainland); Cina Pianure Centrali vinta, Weihaiwei/Amoy restituiti, Jiangxi base rurale CCP_CHI_1927 (pre-Ruijin 7 nov 1931); Taiwan Incidente Musha; Indocina Soviet Nghệ-Tĩnh; India Marcia del Sale, Allahabad & Saya San Birmania; Iraq Trattato Anglo-Iracheno (ancora Mandato UK); Regno del Hejaz e del Nejd (SAU_HEJAZ_NEJD, amm. diretta Asir nov); Libia Fezzan ITA vs Kufra SENUSSI (fino 20 gen 1931); Etiopia incoronazione Haile Selassie I (2 nov, pre-Costituzione 1931); Afghanistan Nadir Shah (AFG_1929); Turchia İstanbul/Ankara/İzmir, Ararat repressa & amicizia GRE; Groenlandia 100% DEN; Canada Isole Sverdrup (pre-Westminster); Messico fuori SdN; Leticia consegnata a COL (ago); USA Smoot-Hawley, NIC/HAI occupati; Ondata golpista LatAm 1930 (ARG Uriburu, BRA Vargas, PER Sánchez Cerro, BOL Blanco Galindo, DOM Trujillo); URSS 7 SSR (UZB_SSR_1929, TJK_SSR_1929), Charkov cap. RSSU, OGPU.
   92: '1929-12-31', // DIC 1929: Patti Lateranensi / Stato della Città del Vaticano (11 feb / 7 giu, Pio XI, VAT); Regno di Jugoslavia & 9 Banovine (6 gen / 3 ott, Alessandro I); URSS 7 SSR (+RSS Tagika 5 dic, Stalinabad, TJK_SSR_1929, Grande Svolta, collettivizzazione 27 dic, Trockij espulso, Charkov cap. RSSU, OGPU); Patto Briand-Kellogg (24 lug), Protocollo Litvinov (9 feb), 1ª Conf. Aia / Piano Young; Crollo Wall Street (24–29 ott, Hoover, NO Smoot-Hawley); Renania 2ª Zona evacuata (Coblenza 30 nov / Wiesbaden UK) ma 3ª Zona (Magonza/Palatinato DEB3*) ANCORA FRA; Weimar Hermann Müller (morte Stresemann 3 ott, NSDAP 12 seggi, GER_WEIMAR); Regno di Spagna Alfonso XIII & Primo de Rivera (SPR_1785); Romania Reggenza Michele I; Turchia Ararat attiva (TRA21 = ARARAT, ARARAT_1927) & pre-ridenominazioni mar 1930; Jan Mayen NOR (8 mag) & Isola Pietro I; Groenlandia 100% DEN; Sverdrup ancora contese; Conflitto CER sino-sovietico / Chabarovsk (22 dic, Manciuria 100% CHI); Zhenjiang restituita nov (Weihaiwei & Amoy ancora UK); Conferenza Gutian PCC (CCP_CHI_1927); Mongolia MON_1924 & Tuva TUV_1926; Afghanistan Nadir Shah (ott, AFG_1929); Palestina disordini ago & Commissione Shaw; Sabilla vs Ikhwan (Asir ancora protettorato); Iraq Mandato UK (pre-trattato giu 1930); Libia Badoglio (Fezzan + Kufra ancora SENUSSI = 6 prov.!); Etiopia Imperatrice Zewditu; India Lahore Purna Swaraj (31 dic); Indie Olandesi arresto Sukarno; Trattato di Lima Tacna->PRU (28 ago), Leticia ancora PRU (co-flag COL); Chaco conciliazione set; Messico fine Guerra Cristera (21 giu, fuori SdN); Haiti Les Cayes (6 dic, USA); Venezuela VEN_1905; Zero golpe 1930 (Yrigoyen, Washington Luís, Leguía, Siles, Vásquez).
   93: '1928-12-31', // DIC 1928: ZERO nuovi Stati SdN; NO Città del Vaticano (VAT_HIST = ITA, Questione Romana aperta pre-Patti Lateranensi 1929!); Regno SCS (YUG) ancora 33 oblast' (pre-dittatura 6 gen / 9 Banovine 3 ott 1929!); Regno d'Albania (Re Zog I, 1° set, ALB_1928 verbatim); Riunificazione nominale Cina KMT (Beiping 28 giu, Nanchino 10 ott, Manciuria Zhang Xueliang 29 dic — 100% CHI, Fengtian pre-Liaoning, ZERO MAN/JAP mainland eccetto Kwantung); Occupazione temp. JAP Jinan/Shandong (co-flag JAP); PCC Jinggangshan (CCP_CHI_1927); Concessioni UK Weihaiwei/Zhenjiang/Amoy ancora attive; Xinjiang Jin Shuren; Renania Zone 2+3 ENTRAMBE occupate (DEB1/2/3 FRA, DE714 UK); Saar SdN; Weimar Hermann Müller (Stresemann vivo, NSDAP 12 seggi, GER_WEIMAR); URSS ancora 6 SSR (RSSA Tagika nella RSS Uzbeka -> UZB_SSR_1927 PNG verbatim 1927-1929 su UZB+TJK; UKR_SSR_1919 su UKR, Charkov cap. RSSU; 1° Piano Quinquennale 1° ott; Trockij ad Alma-Ata; Šachty); Afghanistan Re Amanullah Khan ancora sul trono (AFG_1928 SVG verbatim, rivolta Shinwari/Kalakani); NO UK_IOM (pre-27 ago 1929); Turchia alfabeto latino (1° nov) & Ararat attiva (ARARAT_1927); Libia 29° parallelo (6 prov. SENUSSI libere); Tangeri Italia (25 lug); SAF Oranje-Blanje-Blou (31 mag); Norvegia Bouvet (NO Jan Mayen mag 1929, NO Pietro I feb 1929); Groenlandia 100% DEN; USA Calvin Coolidge ancora Presidente (NO Wall Street Crash!); Brasile ritirato SdN (giu 1928); Spagna attiva SdN (set, SPR_1785); Messico Portes Gil / Obregón assassinato / Guerra Cristera attiva; Leticia PRU (ratifica 19 mar, co-flag COL); Tacna+Arica entrambe CHL; Chaco Fortín Vanguardia (5 dic); NIC & HAI occupati USA; Venezuela VEN_1905, MON_1924, TUV_1926.
-  94: '1927-12-31', // DIC 1927: Nuova prima tappa cronologica assoluta (prima di DIC 1928) · Cina spaccata BEIYANG (Pechino, Zhili, Shandong, Rehe, Manciuria — 5 colori BEIYANG_1912, Zhang Zuolin) vs CHI Nanchino (Shanghai 22 mar, Nanchino 18 apr, Hankou/Jiujiang UK restituite, Yan Xishan/Feng Yuxiang) vs CCP_CHI Jinggangshan (Nanchang 1° ago, Canton 11–13 dic); XIN Yang Zengxin (5 colori); Trattato di Gedda (20 mag, Hejaz e Nejd indip.); Regno Unito di Gran Bretagna e Irlanda del Nord (12 apr, Caso Arcos 27 mag); Canberra nuova capitale AST (9 mag); Labrador assegnato a Terranova (1° mar, CA_NL = NFLD); II Trattato di Tirana (22 nov, Albania ancora Repubblica ALB_1926 senza elmo); Regno SCS (33 oblast', trattato FRA 11 nov); Weimar Wilhelm Marx (fine IMCC 31 gen, Renania Zone 2+3 occupate); Romania morte Ferdinando I -> Michele I; Austria Rivolta di Luglio (15 lug); Irlanda O'Higgins / Fianna Fáil; Italia Carta del Lavoro / Quota 90 (NO Vaticano, NO Tangeri); XV Congresso PCUS(b) (espulsione Trockij pre-Alma-Ata & pre-1° Piano, 6 SSR); Rep. Ararat proclamata (28 ott, ARARAT_MT_1927); fine Grande Rivolta Siriana & Rif (10 lug); Libia 7 prov. SENUSSI (incl. LYJU Giofra pre-29° parallelo!); SAF ancora Red Ensign SAF_1912; AFG Amanullah AFG_1926 nera pre-rivolta; POL_1919; JOR_1921 (pre-stella apr 1928); NO UK_IOM; USA Coolidge, MEX Calles/Cristera, NIC Espino Negro/Sandino, CHL Ibáñez (Tacna+Arica), ARG Alvear, BRA ancora in SdN, NOR sbarco Bouvet (1° dic).
+  94: '1927-12-31', // DIC 1927: Cina spaccata BEIYANG vs CHI Nanchino vs CCP_CHI Jinggangshan; Trattato di Gedda; UK con Irlanda del Nord; Canberra; Labrador NFLD; II Tirana; Ararat ARARAT_MT_1927; 7 SENUSSI; BRA ancora in SdN.
+  95: '1926-12-31', // DIC 1926: Nuova prima tappa cronologica assoluta (prima di DIC 1927) · Germania entra nella SdN (8 set) & Locarno; Preavvisi BRA (giu) e SPR (set) ancora attivi SdN; Dichiarazione Balfour (19 nov), UK ancora «Gran Bretagna e Irlanda» (pre-12 apr 1927); Evacuata 1ª Zona Renania (Colonia 31 gen, DEA2* libera ma DMZ), Zone 2+3 occupate; Spedizione del Nord KMT (16 prov.: Wuhan 10 ott, Nanchang nov, Fuzhou dic, Primo Fronte Unito KMT–PCC, ZERO CCP_CHI) vs BEIYANG/Sun Chuanfang (28 prov., 5 colori BEIYANG_1912: Pechino, Manciuria, Shandong, Henan, Shanxi Yan Xishan, Shanghai/Nanchino/Zhejiang/Anhui); Regno Hejaz & Sultanato Nejd (8 gen, prot. Asir 21 ott); Mosul confermata Iraq (Tr. Ankara 5 giu); Regno Afghanistan (9 giu, AFG_1926); Fine Rep. Rif (27 mag, ES_RIF=SPR); NO Ararat (TRA21=TUR); NO Vatican (VAT_HIST=ITA); Gomel'/Rečyca trasferite in RSS Bielorussa (6 dic, BLR_SSR_1919); RSS Uzbeka 1925–1927 (UZB_SSR_1925 su UZB+TJK); RSS Ucraina UKR_SSR_1919; Yemen YEM_1923; NO PAL_MANDATE_1927, NO US_ALASKA_1927, NO UK_IOM; Era Shōwa (Hirohito 25 dic, Wakatsuki); Colpi di Stato POL (Piłsudski mag), POR (Carmona 28 mag), LIT (Smetona 17 dic); Roma Leggi Fascistissime & 1° Tr. Tirana (27 nov, ALB_1926 Repubblica); ROM Re Ferdinando I & EGY Saad Zaghlul ancora vivi; AST capitale Melbourne; Labrador ancora conteso; MEX Cristera, NIC Marines dic 1926, BRA Washington Luís, Giava PKI nov.
 };
 
 /**
@@ -10661,6 +10662,52 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: "Bandiera storica del Sultanato di Terengganu in vigore al 31 dicembre 1932 prima dell'aggiornamento grafico del 1933.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/my-tr.html',
+  },
+  // --- SCENARIO 31 DICEMBRE 1926 (STEP_DIC_1926 = 95) ---
+  {
+    entity_id: 'BLR_SSR_1919',
+    match_codes: ['BLR_SSR_1919'],
+    common_name: 'RSS Bielorussa (1919–1927)',
+    historical_name: 'Repubblica Socialista Sovietica Bielorussa — Bandiera Costituzionale (1919 – 10 Apr 1927)',
+    valid_from: '1919-02-03',
+    valid_to: '1927-04-10',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Byelorussian_Soviet_Socialist_Republic_(1919–1927).svg',
+    wikidata_item_id: 'Q149159',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera rossa con sigla dorata ССРБ della RSS Bielorussa in vigore dal 1919 fino all'11 aprile 1927; sventola anche su Gomel' e Rečyca dopo il secondo allargamento del 6 dicembre 1926.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-by_19.html',
+  },
+  {
+    entity_id: 'UZB_SSR_1925',
+    match_codes: ['UZB_SSR_1925'],
+    common_name: 'RSS Uzbeka (1925–1927 · Incl. RSSA Tagika)',
+    historical_name: 'Repubblica Socialista Sovietica Uzbeka — Bandiera Costituzionale (22 Lug 1925 – 30 Mar 1927)',
+    valid_from: '1925-07-22',
+    valid_to: '1927-03-30',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Uzbek_Soviet_Socialist_Republic_(1925–1927).svg',
+    wikidata_item_id: 'Q149180',
+    license: 'Public Domain',
+    historical_rationale: "Prima bandiera costituzionale della RSS Uzbeka (in vigore dal 22 luglio 1925 al 30 marzo 1927), adottata sull'intera repubblica inclusa la RSSA Tagika prima della riforma grafica del 31 marzo 1927.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-uz_25.html',
+  },
+  {
+    entity_id: 'YEM_1923',
+    match_codes: ['YEM_1923', 'YEM', 'YE', 'YEMEN', 'KINGDOM_OF_YEMEN'],
+    common_name: 'Regno Mutawakkilita dello Yemen (1923–1927)',
+    historical_name: 'Regno Mutawakkilita dello Yemen — Drappo Rosso con Shahada (1918/1923–1927)',
+    valid_from: '1918-11-01',
+    valid_to: '1926-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Mutawakkilite_Kingdom_of_Yemen_(1918-1927).svg',
+    wikidata_item_id: 'Q215847',
+    license: 'Public Domain',
+    historical_rationale: "Drappo rosso del Regno Mutawakkilita dello Yemen con iscrizione calligrafica bianca della Shahada, in uso prima dell'introduzione della spada e delle cinque stelle nel 1927.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ye_hist.html',
   },
   // --- SCENARIO 31 DICEMBRE 1927 (STEP_DIC_1927 = 94) ---
   {

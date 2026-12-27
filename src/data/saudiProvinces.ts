@@ -14,6 +14,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1926,
   STEP_DIC_1927,
   STEP_DIC_1928,
   STEP_DIC_1929,
@@ -168,6 +169,24 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   const fid = String(feature?.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
   const meta = SAUDI_PROVINCE_META[fid];
   if (!meta) return base;
+
+  if (step === STEP_DIC_1926) {
+    const isAsir = fid === 'SA09' || fid === 'SA14';
+    const note = isAsir
+      ? "21 Ottobre 1926 (Trattato di La Mecca): l'Emirato idriside di 'Asir diviene un protettorato sotto tutela del Regno del Hejaz e Sultanato del Nejd."
+      : "8 Gennaio 1926: Ibn Saud è proclamato Re del Hejaz nella Grande Moschea di La Mecca, creando il Regno del Hejaz e Sultanato del Nejd (pre-Re del Nejd 29 gen 1927, pre-Gedda 20 mag 1927, pre-«Arabia Saudita» 1932).";
+    return {
+      ...base,
+      o: 'SAU',
+      fac: 'Neutrale',
+      name: meta.hist1931Name,
+      adminEntity: isAsir
+        ? "Regno del Hejaz e Sultanato del Nejd — Protettorato dell'Asir (21 Ott 1926)"
+        : "Regno del Hejaz e Sultanato del Nejd e sue Dipendenze (8 Gen 1926)",
+      note,
+      historicalContext: note,
+    };
+  }
 
   if (step === STEP_DIC_1927) {
     const isAsir = fid === 'SA09' || fid === 'SA14';

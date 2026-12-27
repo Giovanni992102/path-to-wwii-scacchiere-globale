@@ -10,6 +10,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1926,
   STEP_DIC_1927,
   STEP_DIC_1928,
   STEP_DIC_1929,
@@ -151,6 +152,40 @@ export function refineManMejSplitTimeline(
   step: number,
   parentRes: ResolvedTerritory
 ): ResolvedTerritory {
+  // 0a. Scenario DIC 1926 (Step 95): Manciuria/Rehe/Hebei Or./Chahar Sud/Shanxi Nord (Yan Xishan) = BEIYANG (5 colori),
+  //     solo CHN_INNER_MONGOLIA_WEST (Guominjun / Feng Yuxiang) = CHI!
+  if (step === STEP_DIC_1926) {
+    if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
+      if (fidUpper === 'CHN_INNER_MONGOLIA_WEST') {
+        const note =
+          'Settembre 1926: Alxa, Ejin e Suiyuan occidentale (Hetao) sotto la sfera del Guominjun di Feng Yuxiang, allineato nominalmente al Governo Nazionale KMT.';
+        return {
+          ...parentRes,
+          o: 'CHI',
+          fac: 'Neutrale',
+          adminEntity: 'Repubblica di Cina — Governo Nazionale KMT (Guominjun · Feng Yuxiang)',
+          note,
+          historicalContext: note,
+        };
+      }
+      const note =
+        fidUpper === 'CHN_MEJ_SHANXI_NORTH'
+          ? '31 Dicembre 1926: Shanxi settentrionale retto autonomamente da Yan Xishan sotto bandiera a cinque colori BEIYANG_1912 (si allineerà al KMT solo nel 1927).'
+          : '31 Dicembre 1926 (anti-anacronismo critico): territorio del Governo Beiyang di Zhang Zuolin (Pechino) sotto bandiera a cinque colori BEIYANG_1912 (ZERO Manciukuò!).';
+      return {
+        ...parentRes,
+        o: 'BEIYANG',
+        fac: 'Neutrale',
+        adminEntity:
+          fidUpper === 'CHN_MEJ_SHANXI_NORTH'
+            ? 'Shanxi — Governatore Yan Xishan (Autonomo · 5 Colori BEIYANG_1912)'
+            : 'Repubblica di Cina — Governo Beiyang (Zhang Zuolin · 5 Colori BEIYANG_1912)',
+        note,
+        historicalContext: note,
+      };
+    }
+  }
+
   // 0. Scenario DIC 1927 (Step 94): Manciuria/Rehe/Hebei Or./Chahar Sud = BEIYANG (5 colori), Shanxi Nord = CHI (Yan Xishan)!
   if (step === STEP_DIC_1927) {
     if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {

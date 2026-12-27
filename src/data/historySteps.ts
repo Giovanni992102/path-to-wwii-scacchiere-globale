@@ -1476,9 +1476,28 @@ export const STEPS: StepInfo[] = [
         "Labrador (1° mar 1927): sentenza Privy Council assegna l'entroterra al Dominion di Terranova (CA_NL = NFLD) vs Québec. USA: Pres. Calvin Coolidge (pre-elezione Hoover nov 1928!). Brasile: ancora membro formale della SdN (ritiro effettivo giu 1928!). Messico: Pres. Plutarco Elías Calles (Guerra Cristera attiva, pre-assassinio Obregón lug 1928!). Nicaragua: Patto Espino Negro (4 mag) & guerriglia Sandino/Ocotal (lug), Marines USA. Perù/Colombia: Congresso peruviano approva Salomón–Lozano (dic, ratifiche mar 1928, Leticia ancora PRU). Cile: Pres. Carlos Ibáñez del Campo (mag), Tacna e Arica entrambe cilene. Argentina: Pres. Marcelo T. de Alvear (pre-Yrigoyen ott 1928). Chaco Boreal senza scontri (pre-Fortín Vanguardia dic 1928). Isola Bouvet: sbarco spedizione Norvegia (1° dic, disputa UK fino al 1928).",
     },
   },
+  // ── 95: DIC 1926 (NUOVA PRIMA TAPPA CRONOLOGICA ASSOLUTA — PRIMA DI DIC 1927) ──
+  {
+    d: 'DIC 1926',
+    t: 'Germania nella SdN & Locarno, Spedizione del Nord (Wuhan), Fine Rep. del Rif, Hejaz–Nejd, Mosul & Era Shōwa (≤ 31 Dic 1926)',
+    headline: 'Locarno & Germania SdN, Dichiarazione Balfour, Colonia Evacuata, Gomel’ BSSR, Colpi di Stato (POL/POR/LIT), Cristera & Nicaragua',
+    desc: "Al 31 dicembre 1926 (nuova prima tappa cronologica assoluta) la Germania di Weimar entra nella Società delle Nazioni con seggio permanente (8 set) e scattano i Trattati di Locarno (~14 set); Brasile (giu) e Spagna (set) notificano il recesso ma restano entrambi membri attivi. La Conferenza Imperiale emette la Dichiarazione Balfour (19 nov, parità dei Dominions; il Regno Unito si chiama ancora «Gran Bretagna e Irlanda» fino ad apr 1927). In Germania è evacuata la 1ª Zona della Renania (Colonia, 31 gen; restano occupate 2ª e 3ª Zona). In Medio Oriente: Regno del Hejaz e Sultanato del Nejd (8 gen, protettorato sull'Asir 21 ott), Trattato di Ankara su Mosul all'Iraq (5 giu), Regno dell'Afghanistan (9 giu), incoronazione di Reza Shah Pahlavi in Persia (25 apr), Grande Rivolta Siriana ancora attiva e fine della Repubblica del Rif (27 mag). In Cina la Spedizione del Nord del KMT (Primo Fronte Unito con il PCC) prende Changsha, Wuhan (10 ott), Nanchang (nov) e Fuzhou (dic), mentre Sun Chuanfang tiene ancora Shanghai, Nanchino, Zhejiang e Anhui e Zhang Zuolin tiene Pechino e Manciuria (bandiera a 5 colori). In Europa e URSS: colpi di Stato in Polonia (Piłsudski, mag), Portogallo (28 mag) e Lituania (Smetona, 17 dic); I Trattato di Tirana (27 nov, Albania Repubblica); Leggi Fascistissime in Italia (NO Vaticano); Decreto Artico URSS (15 apr), allargamento RSS Bielorussa con Gomel' (6 dic) e 1° Censimento (17 dic). In Giappone inizia l'Era Shōwa (Hirohito, 25 dic); nelle Americhe scoppiano la Guerra Cristera in Messico e la guerra civile in Nicaragua (Marines USA dic 1926); moti PKI a Giava (nov); capitale australiana ancora Melbourne.",
+    theaterEvents: {
+      europe:
+        "NO Città del Vaticano (VAT_HIST = ITA) e NO Ararat (TRA21 = TUR). Regno Unito di Gran Bretagna e Irlanda (pre-12 apr 1927; Sciopero Generale mag; Dichiarazione Balfour 19 nov). Germania (Weimar): ingresso SdN (8 set) & Locarno, Trattato di Berlino con URSS (24 apr), Canc. Wilhelm Marx ad interim; evacuata 1ª Zona Renania (Colonia 31 gen, resta DMZ!), 2ª e 3ª Zona ancora occupate FRA/UK, Saar SdN. Francia: Poincaré (Union nationale, lug). Italia: Leggi Fascistissime (apr–nov), 1° Trattato di Tirana (27 nov). Albania: Repubblica (Ahmet Zogu, ALB_1926, NO 2° Tirana). Polonia: Colpo di Stato di Maggio (Piłsudski / Sanacja, Pres. Mościcki, POL_1919). Portogallo: Ditadura Nacional (28 mag, Carmona, NO Salazar stabile). Lituania: Colpo di Stato di Kaunas (17 dic, Smetona / Voldemaras). Grecia: caduta Pangalos (ago) -> coalizione Zaimis (dic). Romania: Re Ferdinando I ancora vivo! Regno SCS (YUG): 33 oblast'. URSS: 6 SSR, OGPU, Decreto Artico (15 apr), RSSA Kirghisa (1° feb), allargamento RSS Bielorussa Gomel'/Rečyca (6 dic, BLR_SSR_1919), morte Dzeržinskij (20 lug), Opposizione Unificata espulsa dal Politburo (non dal partito fino a nov 1927), 1° Censimento (17 dic).",
+      asia:
+        "Cina spaccata durante la Spedizione del Nord (lug–dic 1926, Primo Fronte Unito KMT–PCC intatto, ZERO CCP_CHI!): KMT (16 prov.: Guangdong, Guangxi, Hainan, Hunan, Hubei/Wuhan 10 ott, Jiangxi/Nanchang nov, Fujian/Fuzhou dic, Guizhou, Yunnan, Sichuan, Chongqing, Gansu, Shaanxi, Ningxia, Qinghai, Hetao/Feng Yuxiang) vs Beiyang / Signori del Nord-Est (28 prov., 5 colori BEIYANG_1912: Pechino, Tianjin, Hebei, Shandong, Henan, Rehe, tutte le 14 prov. Manciuria, Shanxi Yan Xishan e Lega Sun Chuanfang con Shanghai, Nanchino, Jiangsu, Zhejiang, Anhui!). Concessioni UK di Hankou/Jiujiang/Weihaiwei/Zhenjiang/Amoy ancora britanniche. Xinjiang: Yang Zengxin (5 colori). Tibet de facto indipendente. Giappone: morte Taishō / inizio Era Shōwa (Imperatore Hirohito 25 dic, P.M. Wakatsuki Reijirō). Medio Oriente: Regno del Hejaz e Sultanato del Nejd (8 gen, protettorato Asir 21 ott, pre-Gedda 1927), Mosul confermata all'Iraq (Trattato di Ankara 5 giu), Persia (incoronazione Reza Shah Pahlavi 25 apr), Regno dell'Afghanistan (9 giu, AFG_1926), Grande Rivolta Siriana ancora attiva, Yemen YEM_1923, Transgiordania JOR_1921, Palestina senza PAL_MANDATE_1927. India Britannica unita. Indie Olandesi: moti PKI a Giava (nov 1926). Australia: capitale ancora Melbourne (pre-Canberra mag 1927!).",
+      africa:
+        "Marocco: resa di Abd el-Krim (27 mag 1926) -> fine della Repubblica del Rif (ES_RIF = SPR; ultime sacche montane fino a lug 1927!). Tangeri: Zona Internazionale FRA/SPA/UK (NO Italia). Libia Italiana: Tripolitania e Cirenaica separate, 7 province libere SENUSSI (Fezzan + Kufra + Giofra LYJU). Somalia Italiana: campagne di sottomissione De Vecchi (Obbia e Migiurtinia). Egitto: Saad Zaghlul ancora vivo (morte ago 1927). Unione Sudafricana: Red Ensign SAF_1912. Etiopia: Imperatrice Zewditu.",
+      americas:
+        "USA: Pres. Calvin Coolidge (Alaska pre-US_ALASKA_1927). Canada: crisi King–Byng (giu), ritorno Mackenzie King (set). Labrador ancora conteso tra Québec (CAN) e Terranova (NFLD, pre-sentenza 1° mar 1927!). Brasile: Pres. Washington Luís (15 nov, Coluna Prestes, ancora membro SdN nonostante preavviso di giu 1926!). Messico: Legge Calles (31 lug) e scoppio della Guerra Cristera. Nicaragua: guerra civile costituzionalista e sbarco Marines USA (dic 1926, pre-Espino Negro/Sandino 1927). Haiti: occupazione USA. Tacna–Arica: plebiscito fallito (giu), entrambe cilene (CHL). Leticia: amministrata dal Perù (PRU). Chaco Boreal senza scontri. Isola Bouvet non ancora rivendicata dalla Norvegia (dic 1927).",
+    },
+  },
 ];
 
-/** Indice stabile dello scenario intercalato 31 Dicembre 1927 (nuova prima tappa cronologica assoluta, prima di DIC 1928). */
+/** Indice stabile dello scenario intercalato 31 Dicembre 1926 (nuova prima tappa cronologica assoluta, prima di DIC 1927). */
+export const STEP_DIC_1926 = 95;
+/** Indice stabile dello scenario intercalato 31 Dicembre 1927 (posizionato cronologicamente tra 95 e 93). */
 export const STEP_DIC_1927 = 94;
 /** Indice stabile dello scenario intercalato 31 Dicembre 1928 (posizionato cronologicamente tra 94 e 92). */
 export const STEP_DIC_1928 = 93;
@@ -1515,8 +1534,9 @@ export const STEP_DIC_1945 = 84;
 /** Indice stabile dello scenario intercalato 31 Dicembre 1946 (posizionato cronologicamente tra 84 e 19). */
 export const STEP_DIC_1946 = 85;
 
-/** Sequenza cronologica canonica dell'intera timeline: DIC 1927 (94) -> ... -> DIC 1999 (76). */
+/** Sequenza cronologica canonica dell'intera timeline: DIC 1926 (95) -> ... -> DIC 1999 (76). */
 export const TIMELINE_ORDER: readonly number[] = [
+  STEP_DIC_1926,
   STEP_DIC_1927,
   STEP_DIC_1928,
   STEP_DIC_1929,

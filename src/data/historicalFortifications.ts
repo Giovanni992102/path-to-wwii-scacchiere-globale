@@ -7601,6 +7601,110 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     ],
     activeSteps: [94],
   },
+  // ── 95: SCENARIO 31 DICEMBRE 1926 (6 LINEE TATTICHE — ZERO ARARAT!) ──
+  {
+    id: "china_northern_expedition_yangtze_front_1926",
+    name: "Fronte Spedizione del Nord (Wuhan–Nanchang–Fuzhou vs Sun Chuanfang · Dic 1926)",
+    nation: "CHI vs BEIYANG",
+    builder: "Governo Nazionale KMT (Primo Fronte Unito) vs Lega delle Cinque Province & Beiyang",
+    description:
+      "Linea del fronte al 31 dicembre 1926 dopo la presa KMT di Wuhan (10 ott), Nanchang (nov) e Fuzhou (dic); Sun Chuanfang tiene ancora Shanghai, Nanchino, Zhejiang e Anhui.",
+    type: "field",
+    color: "#f59e0b",
+    coordinates: [
+      [111.30, 32.10], [114.30, 31.60], [116.20, 30.10], [117.80, 28.40], [120.00, 27.10],
+    ],
+    keyForts: [
+      { name: "Wuhan (10 Ott 1926)", coords: [114.30, 30.59], desc: "Nuova sede designata del Governo Nazionale KMT." },
+      { name: "Shanghai / Nanchino (Sun Chuanfang)", coords: [121.47, 31.23], desc: "Cadono al KMT solo feb–mar 1927." },
+    ],
+    activeSteps: [95],
+  },
+  {
+    id: "rhineland_zone1_evacuated_zones2_3_1926",
+    name: "Renania 2ª & 3ª Zona Occupate (1ª Zona Colonia Evacuata 31 Gen 1926)",
+    nation: "FRA/UK/BEL vs GER",
+    builder: "Trattato di Versailles & Trattati di Locarno",
+    description:
+      "Dopo l'evacuazione britannico-belga della 1ª Zona (Colonia, 31 gen 1926), restano occupate soltanto la 2ª Zona (Coblenza/Wiesbaden) e la 3ª Zona (Magonza/Palatinato); l'intera Renania rimane DMZ.",
+    type: "field",
+    color: "#3b82f6",
+    coordinates: [
+      [6.45, 50.65], [7.60, 50.36], [8.24, 50.08], [8.48, 49.48], [8.22, 49.02], [7.15, 49.25], [6.45, 50.65],
+    ],
+    keyForts: [
+      { name: "Coblenza & Wiesbaden (2ª Zona)", coords: [7.60, 50.36], desc: "Ancora presidiate (evacuazione 1929)." },
+    ],
+    activeSteps: [95],
+  },
+  {
+    id: "great_syrian_revolt_active_1926",
+    name: "Grande Rivolta Siriana Attiva (Suwayda / Ghuta / Damasco · Dic 1926)",
+    nation: "FRA vs Insorti Siriani",
+    builder: "Mandato Francese della Siria vs Movimento Druso-Nazionalista",
+    description:
+      "Nonostante la ripresa francese di Suwayda ad aprile, focolai della Grande Rivolta Siriana restano attivi tra Ghuta, Damasco e Jabal al-Druze fino alla metà del 1927.",
+    type: "field",
+    color: "#ef4444",
+    coordinates: [
+      [35.80, 32.60], [36.56, 32.71], [36.45, 33.48], [36.05, 33.65],
+    ],
+    keyForts: [
+      { name: "Suwayda / Damasco", coords: [36.28, 33.51], desc: "Teatro principale della rivolta 1925–1927." },
+    ],
+    activeSteps: [95],
+  },
+  {
+    id: "soviet_arctic_sector_decree_1926",
+    name: "Settore Artico Sovietico (Decreto CEC 15 Apr 1926)",
+    nation: "SOV",
+    builder: "Presidium del Comitato Esecutivo Centrale dell'URSS",
+    description:
+      "Rivendicazione sovietica su tutte le terre e isole comprese tra la costa settentrionale dell'URSS e il Polo Nord nei meridiani 32°04'35\"E e 168°49'30\"W.",
+    type: "field",
+    color: "#b91c1c",
+    coordinates: [
+      [32.08, 69.50], [32.08, 78.50], [80.00, 81.50], [140.00, 80.50], [179.00, 72.00],
+    ],
+    keyForts: [
+      { name: "Meridiano 32°04'35\"E", coords: [32.08, 71.00], desc: "Limite occidentale del settore artico URSS." },
+    ],
+    activeSteps: [95],
+  },
+  {
+    id: "labrador_disputed_boundary_1926",
+    name: "Confine Interno del Labrador Conteso (Québec vs Terranova · Pre-1° Mar 1927)",
+    nation: "CAN vs NFLD",
+    builder: "Disputa Inter-Dominion davanti al Privy Council di Londra",
+    description:
+      "Al 31 dicembre 1926 l'entroterra del Labrador è ancora giuridicamente conteso tra Québec (Canada) e Dominion di Terranova; la sentenza arriverà il 1° marzo 1927.",
+    type: "field",
+    color: "#38bdf8",
+    coordinates: [
+      [-67.10, 54.80], [-65.50, 52.00], [-60.50, 52.00], [-57.10, 51.40],
+    ],
+    keyForts: [
+      { name: "Entroterra Conteso", coords: [-62.50, 53.30], desc: "Assegnato a Terranova dal Privy Council il 1° mar 1927." },
+    ],
+    activeSteps: [95],
+  },
+  {
+    id: "libya_coastal_hold_vs_interior_1926",
+    name: "Controllo Costiero Italiano in Libia (7 Province SENUSSI Libere · Dic 1926)",
+    nation: "ITA vs SENUSSI",
+    builder: "Tripolitania e Cirenaica Italiane vs Resistenza Senussita",
+    description:
+      "Controllo italiano limitato alla fascia costiera settentrionale: Giofra (LYJU), Fezzan e Kufra (7 province) restano liberi sotto la resistenza senussita.",
+    type: "field",
+    color: "#1f2937",
+    coordinates: [
+      [9.50, 30.80], [15.10, 31.15], [18.50, 30.30], [22.00, 29.80], [25.00, 29.50],
+    ],
+    keyForts: [
+      { name: "Giofra / LYJU (Libera nel 1926)", coords: [15.95, 29.12], desc: "Occupata dagli italiani solo nel 1928." },
+    ],
+    activeSteps: [95],
+  },
 ];
 
 export const HISTORICAL_NAVAL_BASES: NavalBase[] = [
