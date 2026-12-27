@@ -107,7 +107,8 @@ export const STEP_YEARS: readonly number[] = [
   1946.98, // 85: DIC 1946 (intercalato tra DIC 1945 e SET 1947)
   1935.98, // 86: DIC 1935 (intercalato tra DIC 1934 e GEN 1936)
   1934.98, // 87: DIC 1934 (intercalato tra DIC 1933 e DIC 1935)
-  1933.98, // 88: DIC 1933 (prima tappa cronologica assoluta, prima di DIC 1934)
+  1933.98, // 88: DIC 1933 (intercalato tra DIC 1932 e DIC 1934)
+  1932.98, // 89: DIC 1932 (nuova prima tappa cronologica assoluta, prima di DIC 1933)
 ];
 
 type AnchorSeries = readonly [number, number][];
@@ -816,7 +817,7 @@ export function classifyFeatureDemographics(
   if (cntr === 'EE' || id.startsWith('EE')) return { region: 'EST', weight: a };
   if (cntr === 'LV' || id.startsWith('LV')) return { region: 'LAT', weight: a };
   if (cntr === 'LT' || id.startsWith('LT')) return { region: 'LIT', weight: a };
-  if (id === 'GL_GREENLAND' || cntr === 'DEN') return { region: 'GREENLAND', weight: a };
+  if (id === 'GL_GREENLAND' || id === 'GL_EIRIK_RAUDES_LAND' || id === 'GL_SE_GREENLAND' || cntr === 'DEN') return { region: 'GREENLAND', weight: a };
   if (id === 'FO_FAROE_HIST' || cntr === 'FO') return { region: 'FAROE', weight: a };
   if (cntr === 'DK' || id.startsWith('DK')) return { region: 'DEN_METRO', weight: a };
   if (cntr === 'IS' || id.startsWith('IS')) return { region: 'ICE', weight: a };

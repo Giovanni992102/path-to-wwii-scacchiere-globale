@@ -6274,7 +6274,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Colonia (Reno)", coords: [6.96, 50.94], desc: "Ingresso della Wehrmacht il 7 marzo 1936 (su DIC 1936 rimossa)." },
     ],
-    activeSteps: [88, 87, 86, 0],
+    activeSteps: [89, 88, 87, 86, 0],
   },
   {
     id: "aoi_arbegnoch_guerrilla_1936",
@@ -7092,7 +7092,75 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Port-au-Prince", coords: [-72.34, 18.54], desc: "Ultimo presidio militare USA nei Caraibi dopo l'evacuazione del Nicaragua (2 gen 1933)." },
     ],
-    activeSteps: [88],
+    activeSteps: [89, 88],
+  },
+  {
+    id: "shanghai_dmz_truce_1932",
+    name: "Zona Smilitarizzata di Shanghai (Tregua 5 Mag 1932)",
+    nation: "CHI / JAP",
+    builder: "Accordo di Tregua di Shanghai (Zhabei / Wusong)",
+    description:
+      "Perimetro smilitarizzato attorno a Shanghai cinese concordato il 5 maggio 1932 dopo gli scontri di gennaio–marzo.",
+    type: "field",
+    color: "#eab308",
+    coordinates: [
+      [121.22, 31.38], [121.52, 31.36], [121.62, 31.15], [121.30, 31.12], [121.22, 31.38],
+    ],
+    keyForts: [
+      { name: "Zhabei / Wusong", coords: [121.48, 31.28], desc: "Quartieri cinesi epicentro della resistenza della 19ª Armata." },
+    ],
+    activeSteps: [89],
+  },
+  {
+    id: "kham_jinsha_truce_1932",
+    name: "Linea di Tregua Sino-Tibetana sul Fiume Jinsha (Kham, 1932)",
+    nation: "CHI vs TIB",
+    builder: "Tregua d'Agosto–Ottobre 1932 (Sichuan / Qinghai)",
+    description:
+      "Linea di controllo de facto congelata lungo l'alto corso dello Yangtze (fiume Jinsha) dopo le offensive del Sichuan e del Qinghai.",
+    type: "field",
+    color: "#f59e0b",
+    coordinates: [
+      [98.60, 33.05], [98.25, 31.85], [98.95, 30.65], [99.10, 29.25],
+    ],
+    keyForts: [
+      { name: "Yushu", coords: [97.00, 33.00], desc: "Consolidata dal Qinghai (Ma Bufang) nell'estate 1932." },
+    ],
+    activeSteps: [89],
+  },
+  {
+    id: "chaco_boqueron_saavedra_1932",
+    name: "Fronte di Boquerón / Saavedra / Nanawa (Chaco Non Dichiarato, Dic 1932)",
+    nation: "PAR vs BOL",
+    builder: "Offensiva Paraguayana (Gen. Estigarribia)",
+    description:
+      "Linea raggiunta dall'avanzata paraguayana dopo la riconquista di Boquerón (29 set 1932) davanti a Saavedra/Kilómetro Siete e Nanawa (nessuna dichiarazione formale di guerra ancora).",
+    type: "field",
+    color: "#16a34a",
+    coordinates: [
+      [-60.85, -20.90], [-60.53, -21.70], [-59.95, -22.65], [-59.25, -23.35],
+    ],
+    keyForts: [
+      { name: "Fortín Boquerón", coords: [-60.53, -21.70], desc: "Riconquistato dal Paraguay il 29 settembre 1932." },
+    ],
+    activeSteps: [89],
+  },
+  {
+    id: "nicaragua_us_occupation_dec_1932",
+    name: "Occupazione Militare USA del Nicaragua (Ultime Ore — Ritiro 2 Gen 1933)",
+    nation: "USA / NIC",
+    builder: "Marines USA (1927 – 2 Gennaio 1933)",
+    description:
+      "Al 31 dicembre 1932 gli ultimi contingenti di Marines statunitensi sono ancora presenti in Nicaragua (evacuazione definitiva due giorni dopo, il 2 gennaio 1933).",
+    type: "field",
+    color: "#3b82f6",
+    coordinates: [
+      [-87.10, 12.60], [-86.25, 12.14], [-85.55, 11.55],
+    ],
+    keyForts: [
+      { name: "Managua", coords: [-86.25, 12.14], desc: "Juan Bautista Sacasa eletto presidente; ritiro USA il 2 gen 1933." },
+    ],
+    activeSteps: [89],
   },
 ];
 
@@ -7945,7 +8013,7 @@ export const HISTORICAL_NAVAL_BASES: NavalBase[] = [
 ];
 
 export function getDynamicNavalBaseStatus(base: NavalBase, step: number): DynamicBaseStatus {
-  if (step === 88 || step === 87 || step === 86 || step === 77 || step === 78) {
+  if (step === 89 || step === 88 || step === 87 || step === 86 || step === 77 || step === 78) {
     return getDynamicNavalBaseStatus(base, 0);
   }
   if (step === 79) {

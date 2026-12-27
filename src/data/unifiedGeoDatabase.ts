@@ -138,6 +138,8 @@ Object.entries(METRO_FRAG).forEach(([nm, resolver]) => {
 
 // 4. Risolutore dedicato Groenlandia
 RESOLVER_REGISTRY['GL_GREENLAND'] = (s) => resolveGreenland(s);
+RESOLVER_REGISTRY['GL_EIRIK_RAUDES_LAND'] = (s) => resolveGreenland(s);
+RESOLVER_REGISTRY['GL_SE_GREENLAND'] = (s) => resolveGreenland(s);
 RESOLVER_REGISTRY['Greenland'] = (s) => resolveGreenland(s);
 RESOLVER_REGISTRY['Grønland'] = (s) => resolveGreenland(s);
 RESOLVER_REGISTRY['Groenlandia'] = (s) => resolveGreenland(s);

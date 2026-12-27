@@ -497,8 +497,11 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   FPG_1933: { dataUrl: FPG_1933_DATA_URL, width: 512, height: 341 },
   ETR_1933: { dataUrl: ETR_1933_DATA_URL, width: 900, height: 600 },
   SDN_1933: { dataUrl: SDN_1933_DATA_URL, width: 900, height: 600 },
+  GER_WEIMAR: { dataUrl: GER_WEIMAR_DATA_URL, width: 900, height: 600 },
+  SAU_1932: { dataUrl: SAU_1932_DATA_URL, width: 1000, height: 700 },
 };
 
+import { GER_WEIMAR_DATA_URL, SAU_1932_DATA_URL } from './flags/flags1932Dec';
 import { FPG_1933_DATA_URL, ETR_1933_DATA_URL, SDN_1933_DATA_URL } from './flags/flags1933Dec';
 import { SAAR_1920_DATA_URL, GER_1933_DATA_URL, GRE_1924_DATA_URL } from './flags/flags1934Dec';
 
@@ -705,6 +708,12 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   // REICH TEDESCO (1935-1945) & CONSIGLIO DI CONTROLLO ALLEATO (Step 18+ C-Pennant fornito dall'utente)
 
   GER: (s: number = 0) => {
+
+    if (s === 89) {
+
+      return officialSvgFlag('GER_WEIMAR', 'Repubblica di Weimar — Tricolore Nero-Rosso-Oro (1919 – 11 Mar 1933)');
+
+    }
 
     if (s >= 18) {
 
@@ -1335,9 +1344,9 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   // FINLANDIA — Bandiera di Stato ufficiale con stemma del leone (Wikimedia Commons)
   FIN: () => officialSvgFlag('FIN_STATE'),
 
-  // REGNO DI GRECIA (1935–1970) · SECONDA REPUBBLICA ELLENICA (step 87/88, senza corona) & GIUNTA (1970–1978)
+  // REGNO DI GRECIA (1935–1970) · SECONDA REPUBBLICA ELLENICA (step 87/88/89, senza corona) & GIUNTA (1970–1978)
   GRE: (step?: number) => {
-    if (step === 87 || step === 88) {
+    if (step === 87 || step === 88 || step === 89) {
       return officialSvgFlag('GRE_1924', 'Seconda Repubblica Ellenica — Bandiera Nazionale senza Corona (25 Mar 1924 – 3 Nov 1935)');
     }
     if (step !== undefined && step >= 55) {
@@ -1356,6 +1365,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   },
   GRE_1978: () => officialSvgFlag('GRE_1978', 'Repubblica Ellenica — Bandiera Nazionale Ripristinata (Legge 851 · 22 Dic 1978+)'),
   GRE_1970: () => officialSvgFlag('GRE_1970', 'Grecia — Giunta Militare (Decreto 48/1970 · 18 Ago 1970 – 7 Giu 1975)'),
+  GER_WEIMAR: () => officialSvgFlag('GER_WEIMAR', 'Repubblica di Weimar — Tricolore Nero-Rosso-Oro (1919 – 11 Mar 1933)'),
   GRE_1924: () => officialSvgFlag('GRE_1924', 'Seconda Repubblica Ellenica — Bandiera Nazionale senza Corona (25 Mar 1924 – 3 Nov 1935)'),
   GER_1933: () => officialSvgFlag('GER_1933', 'Reich Tedesco — Tricolore Imperiale Nero-Bianco-Rosso (Co-ufficiale 12 Mar 1933 – 15 Set 1935)'),
   // ESERCITO DEMOCRATICO DI GRECIA (DSE 1946–49) & EAM-ELAS (1942–45)
@@ -2026,11 +2036,11 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
 
 
-  // TERRITORIO DEL BACINO DELLA SAAR (Mandato SdN 1920–1935, step 87/88) vs PROTETTORATO DELLA SAAR (1947–1956)
+  // TERRITORIO DEL BACINO DELLA SAAR (Mandato SdN 1920–1935, step 87/88/89) vs PROTETTORATO DELLA SAAR (1947–1956)
   SAAR_1920: () =>
     officialSvgFlag('SAAR_1920', 'Territorio del Bacino della Saar — Mandato SdN (Blu-Bianco-Nero, 28 Lug 1920 – 1° Mar 1935)'),
   SAAR: (step?: number) =>
-    step === 87 || step === 88
+    step === 87 || step === 88 || step === 89
       ? officialSvgFlag('SAAR_1920', 'Territorio del Bacino della Saar — Mandato SdN (Blu-Bianco-Nero, 28 Lug 1920 – 1° Mar 1935)')
       : svgWrap(`
       <rect width="1024" height="682" fill="#FFFFFF"/>
@@ -3018,12 +3028,17 @@ HISTORICAL_FLAGS['SAU_1973'] = () =>
 HISTORICAL_FLAGS['SAU'] = (step?: number) =>
   typeof step === 'number' && step >= 50
     ? HISTORICAL_FLAGS['SAU_1973']()
+    : typeof step === 'number' && step === 89
+    ? officialSvgFlag('SAU_1932', "Regno dell'Arabia Saudita — Prima Bandiera Unificata con Banda Bianca (23 Set 1932 – 1934)")
     : typeof step === 'number' && step === 0
     ? officialSvgFlag('SAU_1934', "Regno dell'Arabia Saudita (Versione 1934–1938 con bordo bianco)")
     : svgWrap(
         `<image href="${SAU_FLAG_DATA_URL}" xlink:href="${SAU_FLAG_DATA_URL}" width="1024" height="792" preserveAspectRatio="none" />`,
         '0 0 1024 792'
       );
+
+HISTORICAL_FLAGS['SAU_1932'] = () =>
+  officialSvgFlag('SAU_1932', "Regno dell'Arabia Saudita — Prima Bandiera Unificata con Banda Bianca (23 Set 1932 – 1934)");
 
 HISTORICAL_FLAGS['SAU_1934'] = () =>
 
@@ -4881,6 +4896,18 @@ HISTORICAL_FLAGS['US_MNP_1986'] = () =>
  */
 function resolveEffectiveFlagStep(step: number, cleanKey: string, canon: string): number {
   switch (step) {
+    case 89:
+      return [
+        'GER', 'GER_WEIMAR', 'SAU', 'SAU_1932', 'SAAR', 'SAAR_1920', 'GRE', 'GRE_1924',
+        'NFLD', 'NFLD_1904', 'PHL', 'HAI', 'NIC', 'NOR', 'PRU', 'IRQ', 'MAN', 'XIN', 'IRN',
+      ].includes(cleanKey) ||
+        canon === 'GER' ||
+        canon === 'SAU' ||
+        canon === 'SAAR' ||
+        canon === 'GRE' ||
+        canon === 'NFLD'
+        ? step
+        : 0;
     case 88:
       return [
         'SAAR', 'SAAR_1920', 'GRE', 'GRE_1924', 'GER_1933', 'PHL',
@@ -5057,8 +5084,56 @@ export function getSecondaryCoFlag(
   const fidUpper = String(context?.fidUpper || '').trim().toUpperCase();
   const resNameLower = String(context?.resNameLower || '').trim().toLowerCase();
 
-  // Flat non-recursive dispatch for intercalated steps (88, 87, 86, 77..85) to prevent Rollup call-graph OOM.
+  // Flat non-recursive dispatch for intercalated steps (89, 88, 87, 86, 77..85) to prevent Rollup call-graph OOM.
   switch (step) {
+    case 89: {
+      // Scenario DIC 1932 (Step 89 — nuova prima tappa cronologica assoluta): Weimar pura, Leticia PRU, Groenlandia NOR, Marines USA NIC+HAI
+      if (code === 'GER' || code === 'SAAR' || code === 'IRQ') return null;
+      if (code === 'NFLD') {
+        return {
+          code: 'UK',
+          title: 'Impero Britannico — Dominion Autonomo di Terranova',
+          openTarget: 'UK',
+        };
+      }
+      if (code === 'HAI') {
+        return {
+          code: 'USA',
+          title: 'Stati Uniti — Occupazione Militare di Haiti (1915 – 15 Ago 1934)',
+          openTarget: 'USA',
+        };
+      }
+      if (code === 'NIC') {
+        return {
+          code: 'USA',
+          title: 'Stati Uniti — Ultimi Giorni dell’Occupazione Militare del Nicaragua (Ritiro 2 Gen 1933)',
+          openTarget: 'USA',
+        };
+      }
+      if (code === 'NOR' && (fidUpper === 'GL_EIRIK_RAUDES_LAND' || fidUpper === 'GL_SE_GREENLAND')) {
+        return {
+          code: 'DEN',
+          title: 'Regno di Danimarca — Sovranità Contesa sulla Groenlandia Orientale (CPGI fino al 5 Apr 1933)',
+          openTarget: 'DEN',
+        };
+      }
+      if (code === 'PRU' && fidUpper === 'COL_LETICIA') {
+        return {
+          code: 'COL',
+          title: 'Repubblica di Colombia — Territorio Conteso di Leticia (Occupazione Peruviana 1° Set 1932)',
+          openTarget: 'COL',
+        };
+      }
+      if (code === 'USA' && fidUpper.startsWith('PH')) {
+        return {
+          code: 'PHL',
+          title: 'Governo Insulare delle Isole Filippine (Sovranità USA)',
+          openTarget: 'PHL',
+        };
+      }
+      step = 0;
+      break;
+    }
     case 88: {
       // Scenario DIC 1933 (Step 88 — nuova prima tappa cronologica assoluta): co-bandiere storiche 1933 + fallback a step 0
       if (code === 'SAAR' || code === 'SDN_LETICIA' || code === 'FPG' || code === 'ETR_1933' || code === 'NIC') {
@@ -5999,7 +6074,7 @@ export function getSecondaryCoFlag(
   if (
     step >= 62 &&
     code === 'DEN' &&
-    (fidUpper === 'GL_GREENLAND' || resNameLower.includes('greenland') || resNameLower.includes('groenlandia') || resNameLower.includes('kalaallit'))
+    (fidUpper === 'GL_GREENLAND' || fidUpper === 'GL_EIRIK_RAUDES_LAND' || fidUpper === 'GL_SE_GREENLAND' || resNameLower.includes('greenland') || resNameLower.includes('groenlandia') || resNameLower.includes('kalaallit'))
   ) {
     return {
       code: 'GL_1985',

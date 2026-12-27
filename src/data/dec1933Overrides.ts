@@ -109,7 +109,7 @@ export function applyDec1933Overrides(feature: any, res: ResolvedTerritory): Res
       note: '19 Novembre 1933: prime elezioni generali spagnole con suffragio femminile; vittoria del centro-destra (CEDA) e governo Lerroux (Bienio Negro). Anti-anacronismo: nessuna Rivoluzione delle Asturie (ott 1934) né Guerra Civile (lug 1936).',
     };
   }
-  if (fid === 'GL_GREENLAND') {
+  if (fid === 'GL_GREENLAND' || fid === 'GL_EIRIK_RAUDES_LAND' || fid === 'GL_SE_GREENLAND') {
     const note =
       '5 Aprile 1933: la Corte Permanente di Giustizia Internazionale dell’Aia respinge le pretese norvegesi su Eirik Raudes Land e riconosce la piena sovranità danese sull’intera Groenlandia (rimosso qualsiasi layer di occupazione norvegese).';
     return {

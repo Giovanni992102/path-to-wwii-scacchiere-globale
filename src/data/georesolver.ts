@@ -5956,6 +5956,8 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
   // 0.d Intercettazione prioritaria Groenlandia (Greenland / Grønland)
   const isGreenland =
     cleanId === 'GL_GREENLAND' ||
+    cleanId === 'GL_EIRIK_RAUDES_LAND' ||
+    cleanId === 'GL_SE_GREENLAND' ||
     cleanId === 'HB_FRAG_DENMARK' ||
     cleanId === 'GL' ||
     cleanId === 'GRL' ||
@@ -24956,6 +24958,8 @@ function resolveFeatureCore(ft: any, s: number): ResolvedTerritory {
     case 'DK': {
       const isDkGreenland =
         cleanId === 'GL_GREENLAND' ||
+    cleanId === 'GL_EIRIK_RAUDES_LAND' ||
+    cleanId === 'GL_SE_GREENLAND' ||
         cleanId === 'HB_FRAG_DENMARK' ||
         cleanId === 'GL' ||
         cleanId === 'GRL' ||

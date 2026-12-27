@@ -10,6 +10,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1932,
   STEP_DIC_1933,
   STEP_DIC_1934,
   STEP_DIC_1935,
@@ -121,7 +122,7 @@ const MAN_NEW_PROVINCE_META: Record<
 };
 
 function is1936Step(step: number): boolean {
-  return step === STEP_DIC_1933 || step === STEP_DIC_1934 || step === STEP_DIC_1935 || step === 0 || step === STEP_DIC_1936;
+  return step === STEP_DIC_1932 || step === STEP_DIC_1933 || step === STEP_DIC_1934 || step === STEP_DIC_1935 || step === 0 || step === STEP_DIC_1936;
 }
 
 function isWar1937to1945Step(step: number): boolean {
@@ -148,6 +149,19 @@ export function refineManMejSplitTimeline(
   // 1. 9 nuove province del Manciukuò (1936–1945 -> MAN; Set/Dic 1945 -> SOV; Dic 1946+ -> padre o delta 1946)
   const manMeta = MAN_NEW_PROVINCE_META[fidUpper];
   if (manMeta) {
+    if (step === STEP_DIC_1932 && (fidUpper === 'CHN_MAN_JEHOL' || fidUpper === 'CHN_MAN_HSINGAN_WEST')) {
+      const note =
+        '31 Dicembre 1932 (anti-anacronismo critico): Rehe / Jehol resta ancora sotto la Repubblica di Cina prima dell’Operazione Nekka giapponese (gennaio–marzo 1933).';
+      return {
+        ...parentRes,
+        o: 'CHI',
+        fac: 'Neutrale',
+        name: fidUpper === 'CHN_MAN_JEHOL' ? 'Rehe / Jehol (Repubblica di Cina — Pre-Op. Nekka 1933)' : 'Chifeng Nord / Hsingan Occ. (Repubblica di Cina — Pre-1933)',
+        adminEntity: 'Repubblica di Cina — Provincia di Rehe / Jehol (KMT / Tang Yulin)',
+        note,
+        historicalContext: note,
+      };
+    }
     if (is1936Step(step) || isWar1937to1945Step(step)) {
       return {
         ...parentRes,
@@ -384,9 +398,11 @@ export function refineManMejSplitTimeline(
 
   // 5. Hebei Orientale (ROC Zona Smilitarizzata di Tanggu nel 1934 -> Consiglio Autonomo Anticomunista 25 Nov 1935 – 1° Feb 1938 -> poi fuso in CHI_PROV / CHN_HEBEI)
   if (fidUpper === 'CHN_EAST_HEBEI') {
-    if (step === STEP_DIC_1933 || step === STEP_DIC_1934) {
+    if (step === STEP_DIC_1932 || step === STEP_DIC_1933 || step === STEP_DIC_1934) {
       const note =
-        step === STEP_DIC_1933
+        step === STEP_DIC_1932
+          ? '31 Dicembre 1932 (anti-anacronismo): ancora parte della Repubblica di Cina (pre-Tregua di Tanggu mag 1933 e pre-Consiglio Hebei Orientale nov 1935).'
+          : step === STEP_DIC_1933
           ? '31 Dicembre 1933 (anti-anacronismo): ancora sotto sovranità della Repubblica di Cina nella zona smilitarizzata della Tregua di Tanggu (31 mag 1933); il Consiglio Autonomo Anticomunista nasce il 25 novembre 1935.'
           : '31 Dicembre 1934 (anti-anacronismo): ancora sotto sovranità della Repubblica di Cina nella zona smilitarizzata della Tregua di Tanggu (mag 1933); il Consiglio Autonomo Anticomunista nasce il 25 novembre 1935.';
       return {

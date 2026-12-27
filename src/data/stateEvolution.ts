@@ -14287,6 +14287,62 @@ interface InternalRule extends Omit<GovernanceRule, 'leader'> {
   leader?: DynamicLeader;
 }
 
+// --- GOVERNANCE RULES: SCENARIO INTERCALATO DIC 1932 (Step 89 — nuova prima tappa cronologica assoluta · zero leak 1933+) ---
+const DEC_1932_GOVERNANCE_RULES: readonly GovernanceRule[] = [
+  { ids: ['SAAR'], minStep: 89, maxStep: 89, f: 'Neutrale', shortName: 'Saar (SdN)', l: 'Territorio del Bacino della Saar (Mandato SdN · Tricolore Blu-Bianco-Nero)', leader: 'Geoffrey Knox (Presidente Commissione di Governo SdN)', capital: 'Saarbrücken', tier: 'mandate', overlordCode: null, isSubject: false },
+  { ids: ['GER'], minStep: 89, maxStep: 89, f: 'Neutrale', shortName: 'Germania (Weimar)', l: 'Repubblica di Weimar (Preußenschlag 20 Lug · Schleicher 3 Dic — NO Hitler / Solo Tricolore Nero-Rosso-Oro)', leader: 'Presidente Paul von Hindenburg · Cancelliere Gen. Kurt von Schleicher (dal 3 Dic 1932)', capital: 'Berlino' },
+  { ids: ['USA'], minStep: 89, maxStep: 89, f: 'Neutrale', l: "Stati Uniti d'America (Herbert Hoover in Carica · FDR Eletto l'8 Nov -> Insediamento 4 Mar 1933)", leader: 'Presidente Herbert Hoover (in carica fino al 4 Mar 1933)', capital: 'Washington D.C.' },
+  { ids: ['FRA'], minStep: 89, maxStep: 89, f: 'Alleati', l: 'Terza Repubblica Francese (Patto Non Aggressione URSS 29 Nov · Morte Doumer Mag 1932)', leader: 'Presidente Albert Lebrun · P.M. Joseph Paul-Boncour (dal 18 Dic 1932)', capital: 'Parigi' },
+  { ids: ['JAP'], minStep: 89, maxStep: 89, f: 'Asse', l: "Impero del Giappone (Incidente 15 Mag · Protocollo Manciukuò 15 Set · Ancora Membro SdN)", leader: 'Imperatore Hirohito · P.M. Amm. Saitō Makoto (dal 26 Mag 1932)', capital: 'Tokyo' },
+  { ids: ['MAN'], minStep: 89, maxStep: 89, f: 'Fantoccio', l: 'Stato del Manciukuò (1° Mar 1932 · Rapporto Lytton 2 Ott — Rehe/Jehol Ancora Cina!)', leader: 'Capo Esecutivo Aisin-Gioro Puyi (Pre-Incoronazione Imperiale Mar 1934)', capital: 'Hsinking (Xinjing)' },
+  { ids: ['IRQ'], minStep: 89, maxStep: 89, f: 'Neutrale', l: "Regno d'Iraq (Indipendenza Formale & Ingresso SdN 3 Ott 1932 · Basi RAF Habbaniya/Shaiba)", leader: 'Re Faysal I (vivo fino all’8 Set 1933)', capital: 'Baghdad', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['SAU'], minStep: 89, maxStep: 89, f: 'Neutrale', l: "Regno dell'Arabia Saudita (Unificazione 23 Set 1932 · Bandiera SAU_1932 con Banda Bianca)", leader: "Re Abd al-Aziz Al Sa'ud (Ibn Saud)", capital: 'Riad / La Mecca' },
+  { ids: ['SIA'], minStep: 89, maxStep: 89, f: 'Neutrale', shortName: 'Siam', l: 'Regno del Siam (Rivoluzione Costituzionale 24 Giu · Costituzione 10 Dic 1932)', leader: 'Re Prajadhipok (Rama VII) · P.M. Phraya Manopakorn Nititada', capital: 'Bangkok' },
+  { ids: ['POR'], minStep: 89, maxStep: 89, f: 'Neutrale', l: 'Repubblica Portoghese (Salazar P.M. dal 5 Lug 1932 — Pre-Estado Novo 11 Apr 1933)', leader: 'Presidente Óscar Carmona · P.M. António de Oliveira Salazar (dal 5 Lug 1932)', capital: 'Lisbona' },
+  { ids: ['AUS'], minStep: 89, maxStep: 89, f: 'Neutrale', l: "Repubblica d'Austria (Parlamento Ancora Aperto — Pre-Decreti Mar 1933)", leader: 'Cancelliere Engelbert Dollfuss · Pres. Wilhelm Miklas', capital: 'Vienna' },
+  { ids: ['IRE'], minStep: 89, maxStep: 89, f: 'Alleati', l: "Stato Libero d'Irlanda (Governo Éamon de Valera 9 Mar · Guerra Economica Anglo-Irlandese)", leader: 'Éamon de Valera (Presidente del Consiglio Esecutivo)', capital: 'Dublino' },
+  { ids: ['SPR'], minStep: 89, maxStep: 89, f: 'Neutrale', l: 'Seconda Repubblica Spagnola (Sanjurjada Repressa 10 Ago · Statuto Catalogna 9 Set 1932)', leader: 'Presidente Niceto Alcalá-Zamora · P.M. Manuel Azaña', capital: 'Madrid' },
+  { ids: ['SOV'], minStep: 89, maxStep: 89, f: 'Comintern', l: 'Unione delle Repubbliche Socialiste Sovietiche (7 SSR · Fuori SdN · OGPU · Charkov Cap. RSSU · Holodomor · Passaporti Interni 27 Dic)', leader: 'I.V. Stalin (Segr. Gen.) · V. Molotov (Sovnarkom)', capital: 'Mosca' },
+  { ids: ['TUR'], minStep: 89, maxStep: 89, f: 'Neutrale', l: 'Repubblica di Turchia (Ammessa nella Società delle Nazioni il 18 Lug 1932)', leader: 'Presidente Mustafa Kemal (Atatürk) · P.M. İsmet İnönü', capital: 'Ankara' },
+  { ids: ['IRN'], minStep: 89, maxStep: 89, f: 'Neutrale', shortName: 'Persia', l: "Stato Imperiale di Persia (Revoca Concessione D'Arcy 27 Nov 1932 · Nome «Persia»)", leader: 'Scià Reza Pahlavi', capital: 'Teheran' },
+  { ids: ['XIN'], minStep: 89, maxStep: 89, f: 'Neutrale', l: 'Provincia dello Xinjiang (Gov. Jin Shuren · Rivolte Kumul — Pre-Sheng Shicai Apr 1933)', leader: 'Governatore Jin Shuren (pre-golpe Apr 1933)', capital: 'Urumqi (Tihwa)' },
+  { ids: ['TIB'], minStep: 89, maxStep: 89, f: 'Neutrale', l: 'Tibet (Ganden Phodrang · Tregua Kham/Jinsha — 13° Dalai Lama in Vita)', leader: '13° Dalai Lama Thubten Gyatso (vivo fino al 17 Dic 1933)', capital: 'Lhasa' },
+  { ids: ['CHI'], minStep: 89, maxStep: 89, f: 'Neutrale', l: 'Repubblica di Cina (Rehe/Jehol Ancora Cinese · Tregua di Shanghai 5 Mag & Kham/Jinsha)', leader: 'Generalissimo Chiang Kai-shek · Lin Sen (Presidente)', capital: 'Nanchino' },
+  { ids: ['CCP_CHI'], minStep: 89, maxStep: 89, f: 'Comintern', l: 'Repubblica Sovietica Cinese (Ruijin — Preparazione 4ª Campagna KMT)', leader: 'Mao Zedong (Presidente RSC) · Zhu De', capital: 'Ruijin (Jiangxi)' },
+  { ids: ['FIN'], minStep: 89, maxStep: 89, f: 'Neutrale', l: 'Repubblica di Finlandia (Patto URSS 21 Gen · Rivolta Mäntsälä Repressa Feb–Mar 1932)', leader: 'Presidente Pehr Evind Svinhufvud', capital: 'Helsinki' },
+  { ids: ['NIC'], minStep: 89, maxStep: 89, f: 'Neutrale', l: 'Repubblica del Nicaragua (Occupazione Marines USA Attiva fino al 2 Gen 1933)', leader: 'Presidente José María Moncada (eletto Sacasa Nov 1932)', capital: 'Managua' },
+  { ids: ['HAI'], minStep: 89, maxStep: 89, f: 'Neutrale', l: 'Repubblica di Haiti (Occupazione Militare USA Attiva fino al 15 Ago 1934)', leader: 'Presidente Sténio Vincent (sotto occupazione USA)', capital: 'Port-au-Prince' },
+  { ids: ['CUB'], minStep: 89, maxStep: 89, f: 'Neutrale', l: 'Repubblica di Cuba (Regime di Gerardo Machado — Pre-Caduta Ago 1933)', leader: 'Presidente Gerardo Machado', capital: "L'Avana" },
+  { ids: ['PRU'], minStep: 89, maxStep: 89, f: 'Neutrale', l: 'Repubblica del Perù (Occupazione De Facto di Leticia 1° Set 1932 — Sánchez Cerro Vivo)', leader: 'Presidente Ten. Col. Luis Miguel Sánchez Cerro (vivo fino al 30 Apr 1933)', capital: 'Lima' },
+  { ids: ['COL'], minStep: 89, maxStep: 89, f: 'Neutrale', l: 'Repubblica di Colombia (Mobilitazione sul Putumayo dopo Occupazione Peruviana di Leticia)', leader: 'Presidente Enrique Olaya Herrera', capital: 'Bogotà' },
+  { ids: ['BOL'], minStep: 89, maxStep: 89, f: 'Neutrale', l: 'Repubblica di Bolivia (Guerra del Chaco Non Dichiarata — Boquerón/Saavedra)', leader: 'Presidente Daniel Salamanca', capital: 'La Paz' },
+  { ids: ['PAR'], minStep: 89, maxStep: 89, f: 'Neutrale', l: 'Repubblica del Paraguay (Offensiva nel Chaco Non Dichiarata — Riconquista Boquerón 29 Set)', leader: 'Presidente Eusebio Ayala · Gen. José Félix Estigarribia', capital: 'Asunción' },
+  { ids: ['BRA'], minStep: 89, maxStep: 89, f: 'Neutrale', l: 'Repubblica degli Stati Uniti del Brasile (Rivolta Costituzionalista São Paulo Domata 2 Ott 1932)', leader: 'Capo del Governo Provvisorio Getúlio Vargas', capital: 'Rio de Janeiro' },
+  { ids: ['CHL'], minStep: 89, maxStep: 89, f: 'Neutrale', l: 'Repubblica del Cile (Insediamento Arturo Alessandri 24 Dic 1932)', leader: 'Presidente Arturo Alessandri (dal 24 Dic 1932)', capital: 'Santiago' },
+  { ids: ['MEX'], minStep: 89, maxStep: 89, f: 'Neutrale', l: 'Stati Uniti Messicani (Presidenza Provvisoria Abelardo L. Rodríguez da Set 1932)', leader: 'Presidente Abelardo L. Rodríguez (da Set 1932)', capital: 'Città del Messico' },
+  { ids: ['SLV'], minStep: 89, maxStep: 89, f: 'Neutrale', l: 'Repubblica di El Salvador (Regime Martínez — La Matanza Gen 1932)', leader: 'Gen. Maximiliano Hernández Martínez', capital: 'San Salvador' },
+  { ids: ['NOR'], minStep: 89, maxStep: 89, f: 'Neutrale', l: 'Regno di Norvegia (Occupazione Groenlandia E/SE — Contesa CPGI Pendente fino al 5 Apr 1933)', leader: 'Re Haakon VII · P.M. Jens Hundseid', capital: 'Oslo' },
+  { ids: ['DEN'], minStep: 89, maxStep: 89, f: 'Neutrale', l: 'Regno di Danimarca (Contesa CPGI su Eirik Raudes Land & SE Groenlandia)', leader: 'Re Cristiano X · P.M. Thorvald Stauning', capital: 'Copenaghen' },
+  { ids: ['UK'], minStep: 89, maxStep: 89, f: 'Alleati', l: 'Regno Unito di Gran Bretagna e Irlanda del Nord (Conferenza Imperiale di Ottawa Lug–Ago 1932)', leader: 'Re Giorgio V · Primo Ministro Ramsay MacDonald (Governo Nazionale)', capital: 'Londra' },
+  { ids: ['RAJ'], minStep: 89, maxStep: 89, f: 'Alleati', l: 'Impero Anglo-Indiano (Patto di Poona 24 Set 1932 — Incl. Sind, Orissa, Birmania & Aden)', leader: "Lord Willingdon (Viceré dell'India)", capital: 'Nuova Delhi' },
+  { ids: ['NFLD'], minStep: 89, maxStep: 89, f: 'Alleati', shortName: 'Terranova (Dominion)', l: 'Dominion di Terranova (Governo Parlamentare Responsabile)', leader: 'Frederick C. Alderdice (Primo Ministro · Re Giorgio V)', capital: "St. John's", tier: 'dominion', overlordCode: 'UK', isSubject: true },
+  { ids: ['GRE'], minStep: 89, maxStep: 89, f: 'Neutrale', l: 'Seconda Repubblica Ellenica (Bandiera Senza Corona)', leader: 'Presidente Alexandros Zaimis · Primo Ministro Panagis Tsaldaris', capital: 'Atene' },
+  { ids: ['ITA'], minStep: 89, maxStep: 89, f: 'Asse', l: "Regno d'Italia (Cirenaica Dichiarata Pacificata Gen 1932 — Due Colonie Separate)", leader: 'Re Vittorio Emanuele III · Capo del Governo Benito Mussolini', capital: 'Roma' },
+  { ids: ['ETH'], minStep: 89, maxStep: 89, f: 'Neutrale', l: "Impero d'Etiopia (100% Sovrano)", leader: 'Imperatore Haile Selassie I (Negus Neghesti)', capital: 'Addis Abeba' },
+  { ids: ['YUG'], minStep: 89, maxStep: 89, f: 'Neutrale', l: 'Regno di Jugoslavia (Re Alessandro I)', leader: 'Re Alessandro I Karađorđević', capital: 'Belgrado' },
+  { ids: ['BEL'], minStep: 89, maxStep: 89, f: 'Alleati', l: 'Regno del Belgio (Re Alberto I)', leader: 'Re Alberto I', capital: 'Bruxelles' },
+  { ids: ['POL'], minStep: 89, maxStep: 89, f: 'Neutrale', l: 'Seconda Repubblica di Polonia (Patto Non Aggressione URSS 25 Lug 1932)', leader: 'Maresciallo Józef Piłsudski · Presidente Ignacy Mościcki', capital: 'Varsavia' },
+  { ids: ['CZE'], minStep: 89, maxStep: 89, f: 'Neutrale', l: 'Prima Repubblica Cecoslovacca (Presidenza T.G. Masaryk)', leader: 'Presidente Tomáš Garrigue Masaryk · P.M. Jan Malypetr', capital: 'Praga' },
+  { ids: ['CAN'], minStep: 89, maxStep: 89, f: 'Alleati', l: 'Dominion del Canada (Conferenza Imperiale di Ottawa Lug–Ago 1932)', leader: 'Re Giorgio V · Primo Ministro Richard Bedford Bennett', capital: 'Ottawa' },
+  { ids: ['VEN'], minStep: 89, maxStep: 89, f: 'Neutrale', l: 'Stati Uniti del Venezuela (Regime Juan Vicente Gómez)', leader: 'Presidente Juan Vicente Gómez', capital: 'Caracas' },
+  { ids: ['YEM'], minStep: 89, maxStep: 89, f: 'Neutrale', l: 'Regno Mutawakkilita dello Yemen (Imam Yahya)', leader: 'Imam Yahya Muhammad Hamid ed-Din', capital: "Sana'a" },
+  { ids: ['EST'], minStep: 89, maxStep: 89, f: 'Neutrale', l: "Repubblica d'Estonia (Patto Non Aggressione URSS 4 Mag 1932)", leader: 'Riigivanem Karl Einbund / Konstantin Päts (parlamentare)', capital: 'Tallinn' },
+  { ids: ['LAT'], minStep: 89, maxStep: 89, f: 'Neutrale', l: 'Repubblica di Lettonia (Patto Non Aggressione URSS 5 Feb 1932)', leader: 'Presidente Alberts Kviesis', capital: 'Riga' },
+  { ids: ['BUL'], minStep: 89, maxStep: 89, f: 'Neutrale', l: 'Regno di Bulgaria (Blocco Popolare Parlamentare)', leader: 'Zar Boris III · P.M. Nikola Mušanov', capital: 'Sofia' },
+  { ids: ['ROM'], minStep: 89, maxStep: 89, f: 'Neutrale', l: 'Regno di Romania (Re Carlo II)', leader: 'Re Carlo II · P.M. Iuliu Maniu', capital: 'Bucarest' },
+  { ids: ['URU'], minStep: 89, maxStep: 89, f: 'Neutrale', l: "Repubblica Orientale dell'Uruguay (Pre-Autogolpe Terra Mar 1933)", leader: 'Presidente Gabriel Terra (costituzionale)', capital: 'Montevideo' },
+];
+
 // --- GOVERNANCE RULES: SCENARIO INTERCALATO DIC 1933 (Step 88 — prima tappa cronologica assoluta · zero leak 1934+) ---
 const DEC_1933_GOVERNANCE_RULES: readonly GovernanceRule[] = [
   { ids: ['SAAR'], minStep: 88, maxStep: 88, f: 'Neutrale', shortName: 'Saar (SdN)', l: 'Territorio del Bacino della Saar (Mandato SdN · Tricolore Blu-Bianco-Nero — Pre-Plebiscito 1935)', leader: 'Geoffrey Knox (Presidente Commissione di Governo SdN)', capital: 'Saarbrücken', tier: 'mandate', overlordCode: null, isSubject: false },
@@ -14384,6 +14440,34 @@ const DEC_1934_GOVERNANCE_RULES: readonly GovernanceRule[] = [
 export function applyChronologicalStateOverrides(meta: OwnerConfig, step: number): OwnerConfig {
   const id = (meta.id || '').toUpperCase();
   if (!id) return meta;
+
+  // Scenario intercalato DIC 1932 (Step 89 — nuova prima tappa cronologica assoluta): parte da base 0 + override 1932 anti-1933
+  if (step === 89) {
+    let next = applyChronologicalStateOverrides(meta, 0);
+    for (const rule of DEC_1932_GOVERNANCE_RULES as readonly InternalRule[]) {
+      if (!rule.ids.includes(id)) continue;
+      const resolvedLeader = typeof rule.leader === 'function' ? rule.leader(89) : rule.leader;
+      const resolvedLabel =
+        rule.l !== undefined
+          ? typeof rule.l === 'function'
+            ? () => (rule.l as (s: number, prev: OwnerConfig) => string)(89, next)
+            : () => rule.l as string
+          : next.l;
+      next = {
+        ...next,
+        ...(rule.c !== undefined ? { c: rule.c } : {}),
+        ...(rule.f !== undefined ? { f: rule.f } : {}),
+        ...(rule.shortName !== undefined ? { shortName: rule.shortName } : {}),
+        ...(resolvedLeader !== undefined ? { leader: resolvedLeader } : {}),
+        ...(rule.capital !== undefined ? { capital: rule.capital } : {}),
+        ...(rule.tier !== undefined ? { tier: rule.tier } : {}),
+        ...(rule.overlordCode !== undefined ? { overlordCode: rule.overlordCode } : {}),
+        ...(rule.isSubject !== undefined ? { isSubject: rule.isSubject } : {}),
+        l: resolvedLabel,
+      };
+    }
+    return next;
+  }
 
   // Scenario intercalato DIC 1933 (Step 88 — nuova prima tappa cronologica assoluta): parte da base 0 + override 1933 anti-1934
   if (step === 88) {
