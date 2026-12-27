@@ -4497,6 +4497,19 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     aliases: ['SENUSSI', 'SENUSSIA', 'KUFRA', 'CYRENAICA_SENUSSI'],
     isSubject: false,
   },
+  ARARAT: {
+    id: 'ARARAT',
+    c: '#b45309',
+    f: 'Neutrale',
+    l: () => 'Repubblica Curda di Ararat (Xoybûn — Monte Ağrı, 1927 – Set 1930)',
+    shortName: 'Rep. di Ararat',
+    leader: 'Ibrahim Heski · Gen. Ihsan Nuri Pasha (Xoybûn)',
+    capital: 'Kurdava (Monte Ararat)',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['ARARAT', 'REPUBLIC_OF_ARARAT', 'KOMARA_AGIRIYE'],
+    isSubject: false,
+  },
 
   // ==========================================
   // FALLBACK NEUTRALE GENERALE

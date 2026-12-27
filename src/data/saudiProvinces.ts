@@ -14,6 +14,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1929,
   STEP_DIC_1930,
   STEP_DIC_1931,
   STEP_DIC_1932,
@@ -165,6 +166,27 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   const fid = String(feature?.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
   const meta = SAUDI_PROVINCE_META[fid];
   if (!meta) return base;
+
+  if (step === STEP_DIC_1929) {
+    const isAsir = fid === 'SA09' || fid === 'SA14';
+    const isSabilla = fid === 'SA01' || fid === 'SA05' || fid === 'SA06';
+    const note = isAsir
+      ? "31 Dicembre 1929 (anti-anacronismo): l'Asir resta ancora un PROTETTORATO del Regno del Hejaz e del Nejd (l'amministrazione diretta saudita scatterà solo nel novembre 1930!)."
+      : isSabilla
+      ? "29–30 Marzo 1929 (Battaglia di Sabilla): Ibn Saud sconfigge duramente le milizie ribelli wahhabite degli Ikhwan (ultime sacche verso il Kuwait fino al gen 1930)."
+      : "31 Dicembre 1929: Regno del Hejaz e del Nejd e sue Dipendenze (pre-unificazione «Arabia Saudita» 23 set 1932).";
+    return {
+      ...base,
+      o: 'SAU',
+      fac: 'Neutrale',
+      name: meta.hist1931Name,
+      adminEntity: isAsir
+        ? "Regno del Hejaz e del Nejd — Protettorato dell'Asir (Pre-Amm. Diretta Nov 1930)"
+        : "Regno del Hejaz e del Nejd e sue Dipendenze (Pre-1932)",
+      note,
+      historicalContext: note,
+    };
+  }
 
   if (step === STEP_DIC_1930) {
     const isAsir = fid === 'SA09' || fid === 'SA14';

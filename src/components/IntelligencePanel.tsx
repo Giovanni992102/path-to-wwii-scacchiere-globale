@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronDown, ChevronUp, BarChart2, Globe, Crown, Users, Landmark, X } from 'lucide-react';
 import { StatsStep, FactionType } from '../types';
-import { STEP_DIC_1930, STEP_DIC_1931, STEP_DIC_1932, STEP_DIC_1933, STEP_DIC_1934, STEP_DIC_1935, STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938, STEP_DIC_1939, STEP_DIC_1940, STEP_DIC_1942, STEP_DIC_1943, STEP_DIC_1945, STEP_DIC_1946 } from '../data/historySteps';
+import { STEP_DIC_1929, STEP_DIC_1930, STEP_DIC_1931, STEP_DIC_1932, STEP_DIC_1933, STEP_DIC_1934, STEP_DIC_1935, STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938, STEP_DIC_1939, STEP_DIC_1940, STEP_DIC_1942, STEP_DIC_1943, STEP_DIC_1945, STEP_DIC_1946 } from '../data/historySteps';
 import { getOwnerMeta, FACTION_COLORS, getOverlord, getRootSovereign } from '../data/owners';
 import { CountryFlag } from '../data/historicalFlags';
 import { tacticalAudio } from '../data/audioSynthesizer';
@@ -16,6 +16,7 @@ export type IntelligenceMetric = 'area' | 'pop' | 'cities';
 
 function mapEraStep(step: number): number {
   switch (step) {
+    case STEP_DIC_1929:
     case STEP_DIC_1930:
     case STEP_DIC_1931:
     case STEP_DIC_1932:
@@ -45,7 +46,7 @@ function mapEraStep(step: number): number {
 
 export function getFactionEraBadge(step: number): string {
   const s = mapEraStep(step);
-  if (s <= 3) return 'EQUILIBRIO INTERBELLICO (1930–39)';
+  if (s <= 3) return 'EQUILIBRIO INTERBELLICO (1929–39)';
   if (s <= 11) return 'BLOCCHI GUERRA MONDIALE';
   if (s <= 17) return 'GRANDE ALLEANZA (1943–45)';
   if (s <= 19) return 'ORDINE POSTBELLICO (1945–47)';

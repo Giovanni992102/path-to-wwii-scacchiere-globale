@@ -10,6 +10,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1929,
   STEP_DIC_1930,
   STEP_DIC_1931,
   STEP_DIC_1932,
@@ -148,7 +149,21 @@ export function refineManMejSplitTimeline(
   step: number,
   parentRes: ResolvedTerritory
 ): ResolvedTerritory {
-  // 0. Scenario DIC 1930 (Step 91): TUTTA la Manciuria, l'Hebei Orientale e il Mengjiang sono 100% Repubblica di Cina (pre-Mukden 18 set 1931!)
+  // 0. Scenario DIC 1929 (Step 92) & DIC 1930 (Step 91): TUTTA la Manciuria, l'Hebei Orientale e il Mengjiang sono 100% Repubblica di Cina!
+  if (step === STEP_DIC_1929) {
+    if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
+      const note =
+        '22 Dicembre 1929 (Protocollo di Chabarovsk): chiuso il conflitto sino-sovietico sulla Ferrovia Orientale Cinese (CER). Territorio al 100% sotto sovranità della Repubblica di Cina (pre-Mukden 18 set 1931 e pre-Manciukuò 1° mar 1932)!';
+      return {
+        ...parentRes,
+        o: 'CHI',
+        fac: 'Neutrale',
+        adminEntity: 'Repubblica di Cina — Province Nord-Orientali (Protocollo di Chabarovsk 22 Dic 1929)',
+        note,
+        historicalContext: note,
+      };
+    }
+  }
   if (step === STEP_DIC_1930) {
     if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
       const note =

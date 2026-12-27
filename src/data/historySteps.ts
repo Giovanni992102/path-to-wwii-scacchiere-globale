@@ -1428,9 +1428,27 @@ export const STEPS: StepInfo[] = [
         "USA: Pres. Herbert Hoover promulga la tariffa protezionistica Smoot–Hawley (17 giu 1930), aggravando la Grande Depressione globale. Canada: P.M. R.B. Bennett (ago; rinuncia norvegese alle Isole Sverdrup ~11 nov; pre-Statuto di Westminster 1931). Messico: ancora FUORI dalla Società delle Nazioni (entrerà il 12 set 1931). Colombia: Pres. Enrique Olaya Herrera (ago) e consegna fisica di Leticia dal Perù (ago 1930!). Clipperton ancora contesa tra Francia e Messico (lodo solo il 28 gen 1931). Ondata golpista 1930: Rep. Dominicana (Trujillo, 16 ago), Bolivia (Gen. Blanco Galindo, giu), Perù (Col. Sánchez Cerro, ago), Argentina (Gen. Uriburu, 6 set — Década Infame), Brasile (Rivoluzione del 1930 → Getúlio Vargas, 3 nov). Haiti (Sténio Vincent, nov; Marines USA presenti) e Nicaragua (Marines USA & Sandino). Chaco Boreal in tregua pre-1932.",
     },
   },
+  {
+    d: 'DIC 1929',
+    t: 'Patti Lateranensi (Vaticano), Regno di Jugoslavia, RSS Tagika, Crollo di Wall Street & Patto Briand–Kellogg (≤ 31 Dic 1929)',
+    headline: 'Nasce lo Stato della Città del Vaticano (7 Giu), 9 Banovine Jugoslave, 7 SSR URSS, 3ª Zona Renania FRA, Ararat Attiva & Fezzan Libero',
+    desc: "Al 31 dicembre 1929 (nuova prima tappa cronologica assoluta) i Patti Lateranensi (11 feb / 7 giu) istituiscono lo Stato della Città del Vaticano (Papa Pio XI); Re Alessandro I proclama il Regno di Jugoslavia con 9 Banovine (6 gen / 3 ott); la RSS Tagika (Stalinabad, 5 dic) porta l'URSS da 6 a 7 SSR nell'«Anno della Grande Svolta» (1° Piano Quinquennale, collettivizzazione 27 dic, espulsione Trockij). Entrano in vigore il Protocollo Litvinov (9 feb), il Trattato di Lima su Tacna–Arica (28 lug / 28 ago) e il Patto Briand–Kellogg (24 lug). Il crollo di Wall Street (24–29 ott) avvia la Grande Depressione (NO Smoot–Hawley fino al giu 1930). La Francia evacua la 2ª Zona renana (Coblenza, 30 nov; Wiesbaden UK ~12 dic) ma presidia ancora la 3ª Zona (Magonza e Palatinato fino al 30 giu 1930). In Germania governa Hermann Müller (NSDAP 12 seggi), in Spagna Primo de Rivera, in Romania reggenza per Michele I, in Etiopia l'Imperatrice Zewditu; la Repubblica curda di Ararat resiste su Ağrı, Fezzan e Kufra restano liberi (SENUSSI) e in Cina il Protocollo di Chabarovsk (22 dic) chiude la crisi della CER lasciando la Manciuria al 100% cinese.",
+    theaterEvents: {
+      europe:
+        "Patti Lateranensi (11 feb / 7 giu): nasce lo Stato della Città del Vaticano (VAT_HIST, Papa Pio XI). Regno di Jugoslavia (6 gen / 3 ott): dittatura reale di Alessandro I e 9 Banovine + Belgrado. Germania (Weimar): Canc. Hermann Müller (SPD), morte Stresemann (3 ott), NSDAP 12 seggi (pre-Brüning mar 1930), solo nero–rosso–oro; evacuata la 2ª Zona renana (Coblenza 30 nov, Wiesbaden ~12 dic), ma 3ª Zona (Magonza & Palatinato DEB3*) ANCORA occupata FRA (fino al 30 giu 1930); Saar Mandato SdN. Spagna: Re Alfonso XIII & Gen. Primo de Rivera ancora al potere (cade 28 gen 1930; SPR_1785). Romania: reggenza Michele I (pre-Carol II giu 1930). Italia: plebiscito 24 mar. UK: P.M. Ramsay MacDonald (5 giu). Francia: P.M. André Tardieu (nov) e proposta federale Briand (5 set). Grecia: Pres. Zaimis (dic) & Venizelos (pre-trattato Turchia ott 1930). Turchia: pre-ridenominazioni postali mar 1930; Repubblica curda di Ararat (TRA21) ANCORA ATTIVA! Norvegia: rivendicazioni su Jan Mayen (8 mag) e Isola Pietro I (2 feb); Groenlandia 100% DEN. URSS: 7 SSR (+RSS Tagika 5 dic, Stalinabad), Charkov cap. RSSU, OGPU, espulsione Trockij (feb), rimozione Bucharin (nov), collettivizzazione forzata (27 dic), Protocollo Litvinov (9 feb).",
+      asia:
+        "Conflitto sino-sovietico sulla Ferrovia Orientale Cinese (CER): incursioni URSS a Manzhouli/Hailar/Fuyuan chiuse dal Protocollo di Chabarovsk (22 dic); Manciuria 100% CHI (pre-Mukden 1931; solo Kwantung JAP). Cina: UK restituisce Zhenjiang/Chinkiang (nov; Weihaiwei & Amoy ancora UK fino autunno 1930); Conferenza di Gutian (PCC, fine dic · Jiangxi/Fujian occ. · CCP_CHI_1927). Mongolia (MON_1924) e Tannu Tuva (TUV_1926). Afghanistan: caduta Amanullah (14 gen), Emirato Kalakani, restaurazione di Re Mohammed Nadir Shah (ott, AFG_1929). Giappone: P.M. Hamaguchi Osachi (2 lug). Palestina Britannica: disordini d'agosto (Gerusalemme/Hebron/Safed) & Commissione Shaw. Iraq: Mandato UK (pre-trattato 30 giu 1930). Penisola Arabica: Regno del Hejaz e del Nejd, battaglia di Sabilla vs Ikhwan (29–30 mar), Asir ancora protettorato (pre-nov 1930). India Britannica unita: risoluzione Purna Swaraj a Lahore (31 dic, pre-Marcia del Sale & pre-Saya San 1930). Indie Orientali Olandesi: arresto di Sukarno (~29 dic).",
+      africa:
+        "Libia Italiana: Maresc. Pietro Badoglio governatore congiunto da gennaio (due colonie separate); Fezzan (LYSB, LYMQ, LYGT, LYWS, LYWD) e Kufra (LYKF) restano ancora fuori dal controllo italiano (SENUSSI — Fezzan riconquistato gen–feb 1930, Kufra gen 1931)! Etiopia: Imperatrice Zewditu ancora sul trono (pre-incoronazione Haile Selassie I 2 nov 1930). Colonie spagnole con bandiera reale SPR_1785.",
+      americas:
+        "Crollo di Wall Street (Giovedì Nero 24 ott & Martedì Nero 29 ott) e avvio della Grande Depressione (NO Smoot–Hawley fino al 17 giu 1930). USA: 31° Pres. Herbert Hoover (4 mar). Messico: accordi los Arreglos (21 giu) chiudono la Guerra Cristera (ancora FUORI SdN fino al 12 set 1931). Trattato di Lima (3 giu / 28 ago): Tacna restituita al Perù, Arica al Cile. Leticia (COL_LETICIA): ancora amministrata dal Perù (consegna fisica alla Colombia nell'ago 1930, co-flag COL). Chaco Boreal: conciliazione panamericana set 1929 (nessuna guerra aperta). Haiti: massacro di Les Cayes (6 dic) & occupazione USA attiva (come Nicaragua). Canada: P.M. Mackenzie King (Isole Sverdrup ancora rivendicate dalla Norvegia fino nov 1930). Australia: P.M. James Scullin (22 ott). Venezuela: bandiera a 7 stelle in cerchio VEN_1905. Zero colpi di Stato del 1930: in carica Yrigoyen (ARG), Washington Luís (BRA), Leguía (PRU), Siles Reyes (BOL), Vásquez (DOM), Abadía Méndez (COL).",
+    },
+  },
 ];
 
-/** Indice stabile dello scenario intercalato 31 Dicembre 1930 (nuova prima tappa cronologica assoluta, prima di DIC 1931). */
+/** Indice stabile dello scenario intercalato 31 Dicembre 1929 (nuova prima tappa cronologica assoluta, prima di DIC 1930). */
+export const STEP_DIC_1929 = 92;
+/** Indice stabile dello scenario intercalato 31 Dicembre 1930 (posizionato cronologicamente tra 92 e 90). */
 export const STEP_DIC_1930 = 91;
 /** Indice stabile dello scenario intercalato 31 Dicembre 1931 (posizionato cronologicamente tra 91 e 89). */
 export const STEP_DIC_1931 = 90;
@@ -1461,8 +1479,9 @@ export const STEP_DIC_1945 = 84;
 /** Indice stabile dello scenario intercalato 31 Dicembre 1946 (posizionato cronologicamente tra 84 e 19). */
 export const STEP_DIC_1946 = 85;
 
-/** Sequenza cronologica canonica dell'intera timeline: DIC 1930 (91) -> ... -> DIC 1999 (76). */
+/** Sequenza cronologica canonica dell'intera timeline: DIC 1929 (92) -> ... -> DIC 1999 (76). */
 export const TIMELINE_ORDER: readonly number[] = [
+  STEP_DIC_1929,
   STEP_DIC_1930,
   STEP_DIC_1931,
   STEP_DIC_1932,

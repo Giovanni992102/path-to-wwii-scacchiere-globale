@@ -129,6 +129,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   89: '1932-12-31', // DIC 1932: Intercalato tra DIC 1931 e DIC 1933 · Regno dell'Iraq indipendente & SdN (3 ott, Re Faysal I); Regno dell'Arabia Saudita unificato (23 set, SAU_1932 con banda bianca); Stato del Manciukuò (1° mar, Puyi Capo Esecutivo, Harbin 5 feb, Rapporto Lytton 2 ott — Rehe/Jehol ANCORA cinese!); Siam monarchia costituzionale (24 giu / 10 dic); Turchia nella SdN (18 lug); Repubblica di Weimar (GER_WEIMAR nero-rosso-oro, Hindenburg rieletto 10 apr, Preußenschlag 20 lug, Kurt von Schleicher 3 dic, NO Hitler/svastica, ancora nella SdN); USA Hoover presidente in carica (FDR eletto 8 nov -> 4 mar 1933); Portogallo PM Salazar (5 lug, pre-Estado Novo); Irlanda de Valera (9 mar); Spagna Catalogna autonoma (9 set); URSS 7 SSR fuori SdN (OGPU, Charkov cap. RSSU, Holodomor, passaporti interni 27 dic, patti non aggressione FIN/LAT/EST/POL/FRA); Groenlandia E/SE occupata NOR (contesa CPGI); Leticia occupata de facto PRU (1° set); Marines USA ancora in Nicaragua & Haiti; Guerra del Chaco non dichiarata (Pitiantuta/Boquerón/Saavedra); Brasile São Paulo repressa (2 ott); Shanghai DMZ (5 mag) & Kham/Jinsha tregua; Cirenaica pacificata (gen, separata Tripolitania) & Tafilalt occupato (gen).
   90: '1931-12-31', // DIC 1931: Nuova prima tappa cronologica assoluta (prima di DIC 1932) · Statuto di Westminster (11 dic: CAN/IRE/SAF); Seconda Repubblica Spagnola (14 apr / 9 dic, Alcalá-Zamora/Azaña, tricolore rosso-giallo-viola); Incidente di Mukden (18 set, JAP occupa Mukden/Changchun/Jilin/Qiqihar · NO Manciukuò · Jinzhou/Harbin/Rehe ANCORA CHI); Repubblica Sovietica Cinese a Ruijin (7 nov, CCP_CHI_1931); Xinjiang Kumul/Hami; Regno del Hejaz e del Nejd (SAU_HEJAZ_NEJD, 13 province ADM1 SA01..SA14, pre-Arabia Saudita 23 set 1932); Iraq ancora Mandato britannico (co-flag IRQ 1924); Siria 1925–1931 (SYR_MANDATE_1925) & Bahrein pre-1932 (BHR_1820); Groenlandia solo Eirik Raudes Land NOR (SE ancora DEN); Leticia COL; Messico nella SdN (12 set · TUR & IRQ fuori); Clipperton->FRA (28 gen); Libia Kufra (gen) & Omar al-Mukhtar (set); Cipro Rivolta d'Ottobre; Germania Weimar (Brüning, Fronte Harzburg, Prussia Braun, GER_WEIMAR); Austria Creditanstalt & stop Unione Doganale; UK fine Gold Standard; USA Hoover (Moratoria), NIC/HAI occupati USA; AST Scullin, IRE Cosgrave, POR pre-Salazar, SIA monarchia assoluta.
   91: '1930-12-31', // DIC 1930: Nuova prima tappa cronologica assoluta (prima di DIC 1931) · Regno di Spagna Alfonso XIII (SPR_1785, Berenguer dictablanda, Jaca 12 dic); Germania Weimar (Brüning, elezioni 14 set NSDAP 107, Renania evacuata 30 giu ma DMZ, GER_WEIMAR); Piano Young & BRI Basilea; Trattato Navale Londra; Manciuria 100% CHI (pre-Mukden 18 set 1931, zero MAN/zero JAP mainland); Cina Pianure Centrali vinta, Weihaiwei/Amoy restituiti, Jiangxi base rurale CCP_CHI_1927 (pre-Ruijin 7 nov 1931); Taiwan Incidente Musha; Indocina Soviet Nghệ-Tĩnh; India Marcia del Sale, Allahabad & Saya San Birmania; Iraq Trattato Anglo-Iracheno (ancora Mandato UK); Regno del Hejaz e del Nejd (SAU_HEJAZ_NEJD, amm. diretta Asir nov); Libia Fezzan ITA vs Kufra SENUSSI (fino 20 gen 1931); Etiopia incoronazione Haile Selassie I (2 nov, pre-Costituzione 1931); Afghanistan Nadir Shah (AFG_1929); Turchia İstanbul/Ankara/İzmir, Ararat repressa & amicizia GRE; Groenlandia 100% DEN; Canada Isole Sverdrup (pre-Westminster); Messico fuori SdN; Leticia consegnata a COL (ago); USA Smoot-Hawley, NIC/HAI occupati; Ondata golpista LatAm 1930 (ARG Uriburu, BRA Vargas, PER Sánchez Cerro, BOL Blanco Galindo, DOM Trujillo); URSS 7 SSR (UZB_SSR_1929, TJK_SSR_1929), Charkov cap. RSSU, OGPU.
+  92: '1929-12-31', // DIC 1929: Nuova prima tappa cronologica assoluta (prima di DIC 1930) · Patti Lateranensi / Stato della Città del Vaticano (11 feb / 7 giu, Pio XI, VAT); Regno di Jugoslavia & 9 Banovine (6 gen / 3 ott, Alessandro I); URSS 7 SSR (+RSS Tagika 5 dic, Stalinabad, TJK_SSR_1929, Grande Svolta, collettivizzazione 27 dic, Trockij espulso, Charkov cap. RSSU, OGPU); Patto Briand-Kellogg (24 lug), Protocollo Litvinov (9 feb), 1ª Conf. Aia / Piano Young; Crollo Wall Street (24–29 ott, Hoover, NO Smoot-Hawley); Renania 2ª Zona evacuata (Coblenza 30 nov / Wiesbaden UK) ma 3ª Zona (Magonza/Palatinato DEB3*) ANCORA FRA; Weimar Hermann Müller (morte Stresemann 3 ott, NSDAP 12 seggi, GER_WEIMAR); Regno di Spagna Alfonso XIII & Primo de Rivera (SPR_1785); Romania Reggenza Michele I; Turchia Ararat attiva (TRA21 = ARARAT, ARARAT_1927) & pre-ridenominazioni mar 1930; Jan Mayen NOR (8 mag) & Isola Pietro I; Groenlandia 100% DEN; Sverdrup ancora contese; Conflitto CER sino-sovietico / Chabarovsk (22 dic, Manciuria 100% CHI); Zhenjiang restituita nov (Weihaiwei & Amoy ancora UK); Conferenza Gutian PCC (CCP_CHI_1927); Mongolia MON_1924 & Tuva TUV_1926; Afghanistan Nadir Shah (ott, AFG_1929); Palestina disordini ago & Commissione Shaw; Sabilla vs Ikhwan (Asir ancora protettorato); Iraq Mandato UK (pre-trattato giu 1930); Libia Badoglio (Fezzan + Kufra ancora SENUSSI = 6 prov.!); Etiopia Imperatrice Zewditu; India Lahore Purna Swaraj (31 dic); Indie Olandesi arresto Sukarno; Trattato di Lima Tacna->PRU (28 ago), Leticia ancora PRU (co-flag COL); Chaco conciliazione set; Messico fine Guerra Cristera (21 giu, fuori SdN); Haiti Les Cayes (6 dic, USA); Venezuela VEN_1905; Zero golpe 1930 (Yrigoyen, Washington Luís, Leguía, Siles, Vásquez).
 };
 
 /**
@@ -4389,7 +4390,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     match_codes: ['ADEN_LAHEJ'],
     common_name: 'Sultanato di Lahej (Protettorato di Aden)',
     historical_name: 'Sultanate of Lahej (Abdali Dynasty — Western Aden Protectorate)',
-    valid_from: '1930-01-01',
+    valid_from: '1920-01-01',
     valid_to: '1967-08-18',
     flag_status: 'official',
     flag_category: 'state_and_national',
@@ -4403,7 +4404,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     match_codes: ['ADEN_FADHLI'],
     common_name: 'Sultanato di Fadhli (Protettorato di Aden)',
     historical_name: 'Fadhli Sultanate — Zinjibar / Shuqrah (Western Aden Protectorate)',
-    valid_from: '1930-01-01',
+    valid_from: '1920-01-01',
     valid_to: '1967-11-29',
     flag_status: 'official',
     flag_category: 'state_and_national',
@@ -4431,7 +4432,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     match_codes: ['ADEN_WAHIDI'],
     common_name: 'Sultanato Wahidi di Balhaf (Shabwah)',
     historical_name: 'Wahidi Sultanate of Balhaf (Eastern Aden Protectorate)',
-    valid_from: '1930-01-01',
+    valid_from: '1920-01-01',
     valid_to: '1967-11-29',
     flag_status: 'official',
     flag_category: 'state_and_national',
@@ -4445,7 +4446,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     match_codes: ['ADEN_DHALA'],
     common_name: 'Emirato di Dhala (Protettorato di Aden)',
     historical_name: 'Emirate of Dhala (Amiri Dynasty — Western Aden Protectorate)',
-    valid_from: '1930-01-01',
+    valid_from: '1920-01-01',
     valid_to: '1967-11-29',
     flag_status: 'official',
     flag_category: 'state_and_national',
@@ -10659,6 +10660,67 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     historical_rationale: "Bandiera storica del Sultanato di Terengganu in vigore al 31 dicembre 1932 prima dell'aggiornamento grafico del 1933.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/my-tr.html',
   },
+  // --- SCENARIO 31 DICEMBRE 1929 (STEP_DIC_1929 = 92) ---
+  {
+    entity_id: 'ARARAT_1927',
+    match_codes: ['ARARAT', 'ARARAT_1927', 'REPUBLIC_OF_ARARAT'],
+    common_name: 'Repubblica Curda di Ararat (1927–1930)',
+    historical_name: 'Komara Agiriyê / Xoybûn — Bandiera Ala Rengîn (Ott 1927 – Set 1930)',
+    valid_from: '1927-10-28',
+    valid_to: '1930-09-17',
+    flag_status: 'de_facto',
+    flag_category: 'state_war',
+    file_name: 'Flag_of_Kurdistan.svg',
+    wikidata_item_id: 'Q622854',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore curdo rosso–bianco–verde con sole dorato a 21 raggi (Ala Rengîn) adottato dal comitato Xoybûn nel 1927 e issato sul massiccio dell'Ararat (Ağrı) fino alla repressione turca del settembre 1930.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/tr-arara.html',
+  },
+  {
+    entity_id: 'VEN_1905',
+    match_codes: ['VEN', 'VE', 'VENEZUELA', 'VEN_1905'],
+    common_name: 'Stati Uniti del Venezuela (1905–1930)',
+    historical_name: 'Estados Unidos de Venezuela — 7 Stelle in Cerchio (6 attorno a 1, 1905 – 14 Lug 1930)',
+    valid_from: '1905-03-28',
+    valid_to: '1930-07-14',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Venezuela_(1905–1930).svg',
+    wikidata_item_id: 'Q165493',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore venezuelano con sette stelle bianche disposte in cerchio (sei intorno a una centrale) in vigore fino alla legge del 15 luglio 1930 che dispose le stelle ad arco.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ve-1905.html',
+  },
+  {
+    entity_id: 'MON_1924',
+    match_codes: ['MON', 'MN', 'MNG', 'MONGOLIA', 'MON_1924'],
+    common_name: 'Repubblica Popolare Mongola (1924–1930)',
+    historical_name: 'Bügd Nairamdakh Mongol Ard Uls — Primo Vessillo Soyombo (1924–1930)',
+    valid_from: '1924-11-26',
+    valid_to: '1929-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Mongolia_(1924–1940).svg',
+    wikidata_item_id: 'Q212422',
+    license: 'Public Domain',
+    historical_rationale: "Prima bandiera costituzionale della Repubblica Popolare Mongola (campo rosso con emblema Soyombo su fior di loto), adottata il 26 novembre 1924 e sostituita nel 1930.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/mn-1924.html',
+  },
+  {
+    entity_id: 'TUV_1926',
+    match_codes: ['TUV', 'TANNU_TUVA', 'TUVA', 'TUV_1926'],
+    common_name: 'Repubblica Popolare di Tannu Tuva (1926–1930)',
+    historical_name: 'Tyva Arat Respublika — Vessillo 1926–1930 (Pre-Riforma Ott 1930)',
+    valid_from: '1926-11-24',
+    valid_to: '1930-10-17',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: "Flag_of_the_Tuvan_People's_Republic_(1926-1930).svg",
+    wikidata_item_id: 'Q207299',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera di Stato della Repubblica Popolare di Tannu Tuva adottata dalla Costituzione del 24 novembre 1926 e sostituita il 18 ottobre 1930.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-tuva.html',
+  },
   // --- SCENARIO 31 DICEMBRE 1930 (STEP_DIC_1930 = 91) ---
   {
     entity_id: 'SPR_1785',
@@ -12504,6 +12566,12 @@ export function validateFlagAgainstAnachronism(
     return { isValid: false, reason: 'Anti-1973 Guardrail: Cameroon 2-star flag remained in force until May 20, 1975' };
   }
   // Guardrail 44: Anti-1974 rigoroso al 31 Dicembre 1973 (NO AFG 1974 aquila prima del 9 mag 1974, NO BHS_1964 dopo ind. 10 lug 1973, NO GNQ_1968 dopo stemma Nguema 12 lug 1973)
+  if (metadata.entity_id === 'VEN_1930' && targetDate < '1930-07-15') {
+    return { isValid: false, reason: 'Anti-1930 Guardrail: Venezuela 7-star arc flag adopted July 15, 1930 (use VEN_1905 prior)' };
+  }
+  if (metadata.entity_id === 'TUV_1930_1935' && targetDate < '1930-10-18') {
+    return { isValid: false, reason: 'Anti-1930 Guardrail: Tannu Tuva 1930 flag adopted October 18, 1930 (use TUV_1926 prior)' };
+  }
   if (metadata.entity_id === 'SPR' && targetDate < '1931-04-14') {
     return { isValid: false, reason: 'Anti-1931 Guardrail: Second Spanish Republic tricolor adopted on April 14/27, 1931 (Kingdom of Spain SPR_1785 on Dec 31, 1930)' };
   }

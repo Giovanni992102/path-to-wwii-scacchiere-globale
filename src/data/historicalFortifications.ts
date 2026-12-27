@@ -6274,7 +6274,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Colonia (Reno)", coords: [6.96, 50.94], desc: "Ingresso della Wehrmacht il 7 marzo 1936 (su DIC 1936 rimossa)." },
     ],
-    activeSteps: [91, 90, 89, 88, 87, 86, 0],
+    activeSteps: [92, 91, 90, 89, 88, 87, 86, 0],
   },
   {
     id: "aoi_arbegnoch_guerrilla_1936",
@@ -7092,7 +7092,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Port-au-Prince", coords: [-72.34, 18.54], desc: "Ultimo presidio militare USA nei Caraibi dopo l'evacuazione del Nicaragua (2 gen 1933)." },
     ],
-    activeSteps: [91, 90, 89, 88],
+    activeSteps: [92, 91, 90, 89, 88],
   },
   {
     id: "shanghai_dmz_truce_1932",
@@ -7160,7 +7160,7 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     keyForts: [
       { name: "Managua", coords: [-86.25, 12.14], desc: "Juan Bautista Sacasa eletto presidente; ritiro USA il 2 gen 1933." },
     ],
-    activeSteps: [91, 90, 89],
+    activeSteps: [92, 91, 90, 89],
   },
   {
     id: "manchuria_mukden_jinzhou_harbin_front_1931",
@@ -7333,6 +7333,95 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
       { name: "Chamdo", coords: [97.18, 31.14], desc: "Caposaldo orientale del Tibet nello Kham." },
     ],
     activeSteps: [91],
+  },
+  // --- LINEE STORICHE 31 DICEMBRE 1929 (STEP_DIC_1929 = 92) ---
+  {
+    id: "rhineland_zone3_french_occupation_1929",
+    name: "3ª Zona d'Occupazione Francese della Renania (Magonza & Palatinato · Dic 1929)",
+    nation: "FRA / GER",
+    builder: "Esercito Francese (Armée du Rhin · fino al 30 Giu 1930)",
+    description:
+      "Dopo lo sgombero della 2ª Zona renana (Coblenza 30 nov, Wiesbaden ~12 dic 1929), al 31 dicembre 1929 resta ancora attiva la 3ª Zona francese su Magonza e il Palatinato (DEB3*), evacuata solo il 30 giugno 1930.",
+    type: "medium",
+    color: "#3b82f6",
+    coordinates: [
+      [7.15, 49.45], [7.80, 49.75], [8.27, 50.00], [8.48, 49.48], [8.22, 49.02], [7.35, 49.15],
+    ],
+    keyForts: [
+      { name: "Mainz / Magonza (3ª Zona FRA)", coords: [8.27, 50.00], desc: "Ultimo presidio francese in Renania (fino al 30 giu 1930)." },
+      { name: "Koblenz / Coblenza (Evacuata 30 Nov)", coords: [7.60, 50.36], desc: "2ª Zona già sgomberata dalla Francia." },
+    ],
+    activeSteps: [92],
+  },
+  {
+    id: "sino_soviet_cer_conflict_manzhouli_1929",
+    name: "Conflitto Sino-Sovietico sulla CER & Protocollo di Chabarovsk (1929)",
+    nation: "SOV vs CHI",
+    builder: "Armata Speciale dell'Estremo Oriente (Bljucher) vs Zhang Xueliang",
+    description:
+      "Dopo le incursioni sovietiche su Manzhouli, Hailar/Jalainur e Fuyuan (ott–nov 1929), il Protocollo di Chabarovsk (22 dic 1929) ripristina la gestione congiunta della Ferrovia Orientale Cinese lasciando la Manciuria al 100% cinese.",
+    type: "field",
+    color: "#dc2626",
+    coordinates: [
+      [117.45, 49.60], [119.77, 49.22], [123.00, 48.00], [126.64, 45.75], [131.15, 44.40], [134.28, 48.37],
+    ],
+    keyForts: [
+      { name: "Manzhouli / Jalainur", coords: [117.45, 49.60], desc: "Nodi ferroviari occupati temporaneamente dall'URSS (nov 1929)." },
+      { name: "Chabarovsk", coords: [135.07, 48.48], desc: "Firma del Protocollo del 22 dicembre 1929." },
+    ],
+    activeSteps: [92],
+  },
+  {
+    id: "ararat_kurdish_republic_agri_1929",
+    name: "Repubblica Curda di Ararat — Zona Attiva (Monte Ağrı · Dic 1929)",
+    nation: "ARARAT vs TUR",
+    builder: "Movimento Xoybûn (Ibrahim Heski / Ihsan Nuri Pasha)",
+    description:
+      "Al 31 dicembre 1929 la Repubblica di Ararat controlla de facto il massiccio del Monte Ağrı (TRA21). Sarà definitivamente repressa dall'esercito turco solo nel settembre 1930.",
+    type: "field",
+    color: "#d97706",
+    coordinates: [
+      [43.45, 39.85], [44.30, 40.05], [44.80, 39.65], [44.20, 39.25], [43.40, 39.45], [43.45, 39.85],
+    ],
+    keyForts: [
+      { name: "Monte Ararat / Kurdava", coords: [44.30, 39.70], desc: "Roccaforte curda attiva fino al settembre 1930." },
+    ],
+    activeSteps: [92],
+  },
+  {
+    id: "libya_fezzan_kufra_senussi_front_1929",
+    name: "Fronte Libico al 29° Parallelo (Fezzan & Kufra Liberi · Dic 1929)",
+    nation: "SENUSSI vs ITA",
+    builder: "Resistenza Senussita vs Governatorato Badoglio",
+    description:
+      "Al 31 dicembre 1929 l'Italia controlla le coste e l'oasi di Giofra, ma l'intero Fezzan (Murzuq, Sabha, Ghat) e l'oasi di Kufra restano ancora liberi sotto l'Ordine Senussita (Fezzan riconquistato gen–feb 1930, Kufra gen 1931).",
+    type: "field",
+    color: "#1f2937",
+    coordinates: [
+      [9.50, 29.00], [15.95, 29.12], [19.50, 28.00], [22.00, 27.50], [25.00, 27.00],
+    ],
+    keyForts: [
+      { name: "Murzuq / Fezzan", coords: [13.91, 25.91], desc: "Riconquista italiana solo tra gennaio e febbraio 1930." },
+      { name: "Kufra (Al-Jawf)", coords: [23.30, 24.20], desc: "Libera fino al 19–20 gennaio 1931." },
+    ],
+    activeSteps: [92],
+  },
+  {
+    id: "gutian_jiangxi_fujian_ccp_base_1929",
+    name: "Base Rurale PCC — Conferenza di Gutian (Jiangxi Sud / Fujian Occ. · Dic 1929)",
+    nation: "CCP_CHI vs CHI",
+    builder: "IV Armata Rossa Cinese (Mao Zedong / Zhu De)",
+    description:
+      "Evacuate le montagne di Jinggangshan a inizio 1929, a fine dicembre Mao Zedong e Zhu De tengono la Conferenza di Gutian stabilendo la supremazia politica del Partito sull'Armata Rossa (pre-Ruijin nov 1931).",
+    type: "field",
+    color: "#b91c1c",
+    coordinates: [
+      [115.20, 26.20], [116.10, 26.15], [117.02, 25.22], [116.10, 24.85], [115.20, 25.40], [115.20, 26.20],
+    ],
+    keyForts: [
+      { name: "Gutian (Fujian Occ.)", coords: [116.82, 25.23], desc: "Sede della storica Conferenza di fine dicembre 1929." },
+    ],
+    activeSteps: [92],
   },
 ];
 
