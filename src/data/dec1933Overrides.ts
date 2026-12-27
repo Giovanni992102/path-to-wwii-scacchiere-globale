@@ -39,8 +39,8 @@ const MANCHUKUO_FIDS = new Set([
 ]);
 
 const NORTH_YEMEN_FIDS = new Set([
-  'YEIB', 'YEAB', 'YESA', 'YEBA', 'YETA', 'YEJA', 'YEHJ', 'YEHU',
-  'YEDH', 'YESD', 'YESN', 'YEMA', 'YEMW', 'YEAM', 'YEDA', 'YERA',
+  'YEIB', 'YESA', 'YEBA', 'YETA', 'YEJA', 'YEHJ', 'YEHU',
+  'YEDH', 'YESD', 'YESN', 'YEMA', 'YEMW', 'YEAM', 'YERA',
 ]);
 
 export function applyDec1933Overrides(feature: any, res: ResolvedTerritory): ResolvedTerritory {
@@ -93,7 +93,7 @@ export function applyDec1933Overrides(feature: any, res: ResolvedTerritory): Res
       note: '11 Aprile 1933: dopo il plebiscito del 19 marzo entra in vigore la nuova Costituzione autoritaria e corporativa dell’Estado Novo guidata da António de Oliveira Salazar.',
     };
   }
-  if (fid.startsWith('EL') && fid !== 'EL_AGIO_OROS') {
+  if (fid.startsWith('EL') && fid !== 'EL_AGIO_OROS' && res.o === 'GRE') {
     return {
       ...res,
       o: 'GRE',

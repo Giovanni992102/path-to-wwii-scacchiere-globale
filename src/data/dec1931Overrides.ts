@@ -54,8 +54,8 @@ const MANCHURIA_CHI_STILL_HELD_1931 = new Set([
 ]);
 
 const NORTH_YEMEN_FIDS = new Set([
-  'YEIB', 'YEAB', 'YESA', 'YEBA', 'YETA', 'YEJA', 'YEHJ', 'YEHU',
-  'YEDH', 'YESD', 'YESN', 'YEMA', 'YEMW', 'YEAM', 'YEDA', 'YERA',
+  'YEIB', 'YESA', 'YEBA', 'YETA', 'YEJA', 'YEHJ', 'YEHU',
+  'YEDH', 'YESD', 'YESN', 'YEMA', 'YEMW', 'YEAM', 'YERA',
 ]);
 
 export function applyDec1931Overrides(feature: any, res: ResolvedTerritory): ResolvedTerritory {
@@ -178,7 +178,7 @@ export function applyDec1931Overrides(feature: any, res: ResolvedTerritory): Res
       note: '14 Aprile / 9 Dicembre 1931: proclamazione della Seconda Repubblica e approvazione della Costituzione; nuovo tricolore rosso–giallo–viola con corona murale (27 apr 1931) esteso anche alle colonie.',
     };
   }
-  if (fid.startsWith('EL') && fid !== 'EL_AGIO_OROS') {
+  if (fid.startsWith('EL') && fid !== 'EL_AGIO_OROS' && res.o === 'GRE') {
     return {
       ...res,
       o: 'GRE',

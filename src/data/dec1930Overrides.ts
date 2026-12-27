@@ -52,8 +52,8 @@ const MANCHURIA_ALL_CHI_1930 = new Set([
 const FEZZAN_ITA_1930 = new Set(['LYSB', 'LYMQ', 'LYGT', 'LYWS', 'LYWD', 'LYJU']);
 
 const NORTH_YEMEN_FIDS = new Set([
-  'YEIB', 'YEAB', 'YESA', 'YEBA', 'YETA', 'YEJA', 'YEHJ', 'YEHU',
-  'YEDH', 'YESD', 'YESN', 'YEMA', 'YEMW', 'YEAM', 'YEDA', 'YERA',
+  'YEIB', 'YESA', 'YEBA', 'YETA', 'YEJA', 'YEHJ', 'YEHU',
+  'YEDH', 'YESD', 'YESN', 'YEMA', 'YEMW', 'YEAM', 'YERA',
 ]);
 
 export function applyDec1930Overrides(feature: any, res: ResolvedTerritory): ResolvedTerritory {
@@ -79,7 +79,7 @@ export function applyDec1930Overrides(feature: any, res: ResolvedTerritory): Res
       historicalContext: note,
     };
   }
-  if (fid.startsWith('DE') && !fid.startsWith('DEC0')) {
+  if (fid.startsWith('DE') && !fid.startsWith('DEC0') && res.o === 'GER') {
     const isRhineland = RHINELAND_PREFIXES.some((p) => fid.startsWith(p));
     const note = isRhineland
       ? '30 Giugno 1930: completata l’evacuazione alleata (francese) della 3ª zona renana (Magonza). La Renania resta tuttavia Zona Smilitarizzata (Versailles/Locarno fino al 7 mar 1936). Solo tricolore nero–rosso–oro.'
@@ -120,7 +120,7 @@ export function applyDec1930Overrides(feature: any, res: ResolvedTerritory): Res
       note: '31 Dicembre 1930: colonia britannica con Consiglio Legislativo ancora attivo (la Rivolta d’Ottobre per l’enosis esploderà solo nell’ottobre 1931).',
     };
   }
-  if (fid.startsWith('AT')) {
+  if (fid.startsWith('AT') && res.o === 'AUS') {
     return {
       ...res,
       o: 'AUS',
@@ -129,7 +129,7 @@ export function applyDec1930Overrides(feature: any, res: ResolvedTerritory): Res
       note: 'Maggio–Dicembre 1930: radicalizzazione dell’Heimwehr (Korneuburg, mag) e governo Otto Ender (dic); pre-crollo Creditanstalt (mag 1931).',
     };
   }
-  if (fid.startsWith('PT')) {
+  if (fid.startsWith('PT') && res.o === 'POR') {
     return {
       ...res,
       o: 'POR',
@@ -150,7 +150,7 @@ export function applyDec1930Overrides(feature: any, res: ResolvedTerritory): Res
       historicalContext: note,
     };
   }
-  if (fid.startsWith('EL') && fid !== 'EL_AGIO_OROS') {
+  if (fid.startsWith('EL') && fid !== 'EL_AGIO_OROS' && res.o === 'GRE') {
     return {
       ...res,
       o: 'GRE',
@@ -159,7 +159,7 @@ export function applyDec1930Overrides(feature: any, res: ResolvedTerritory): Res
       note: '30 Ottobre 1930: storico Trattato di amicizia e arbitrato greco-turco firmato ad Ankara da Venizelos e İnönü. Bandiera senza corona.',
     };
   }
-  if (fid.startsWith('RO')) {
+  if (fid.startsWith('RO') && res.o === 'ROM') {
     return {
       ...res,
       o: 'ROM',
@@ -168,7 +168,7 @@ export function applyDec1930Overrides(feature: any, res: ResolvedTerritory): Res
       note: '8 Giugno 1930: Carlo II rientra dall’esilio e viene proclamato Re di Romania al posto del figlio Michele I.',
     };
   }
-  if (fid.startsWith('PL')) {
+  if (fid.startsWith('PL') && res.o === 'POL') {
     return {
       ...res,
       o: 'POL',
@@ -177,7 +177,7 @@ export function applyDec1930Overrides(feature: any, res: ResolvedTerritory): Res
       note: 'Settembre–Novembre 1930: il regime Sanacja di Józef Piłsudski reprime l’opposizione (arresti nella fortezza di Brest) e vince le elezioni parlamentari.',
     };
   }
-  if (fid.startsWith('FI')) {
+  if (fid.startsWith('FI') && res.o === 'FIN') {
     return {
       ...res,
       o: 'FIN',
@@ -186,7 +186,7 @@ export function applyDec1930Overrides(feature: any, res: ResolvedTerritory): Res
       note: 'Luglio 1930: ascesa del movimento anticomunista di Lapua e governo di Pehr Evind Svinhufvud.',
     };
   }
-  if (fid.startsWith('IE')) {
+  if (fid.startsWith('IE') && res.o === 'IRE') {
     return {
       ...res,
       o: 'IRE',
@@ -207,7 +207,7 @@ export function applyDec1930Overrides(feature: any, res: ResolvedTerritory): Res
       historicalContext: note,
     };
   }
-  if (fid.startsWith('TR') && !fid.startsWith('TR63')) {
+  if (fid.startsWith('TR') && !fid.startsWith('TR63') && res.o === 'TUR') {
     return {
       ...res,
       o: 'TUR',
@@ -389,7 +389,7 @@ export function applyDec1930Overrides(feature: any, res: ResolvedTerritory): Res
       note: '31 Dicembre 1930: denominazione internazionale «Persia» e bandiera con Leone e Sole dorati.',
     };
   }
-  if (fid.startsWith('AF')) {
+  if (fid.startsWith('AF') && res.o === 'AFG') {
     return {
       ...res,
       o: 'AFG',
@@ -500,7 +500,7 @@ export function applyDec1930Overrides(feature: any, res: ResolvedTerritory): Res
       note: '31 Dicembre 1930: Dominion autonomo britannico.',
     };
   }
-  if (fid.startsWith('CA_')) {
+  if (fid.startsWith('CA_') && res.o === 'CAN') {
     return {
       ...res,
       o: 'CAN',

@@ -178,7 +178,7 @@ export function applyDec1935Overrides(feature: any, res: ResolvedTerritory): Res
       note: "31 Dicembre 1935: dopo proteste studentesche antibritanniche viene ripristinata la Costituzione del 1923 (12 dic). Anti-anacronismo: Re Fu'ad I è ancora vivo (muore il 28 apr 1936) e il Trattato Anglo-Egiziano è firmato solo il 26 ago 1936.",
     };
   }
-  if (fid.startsWith('EL') && fid !== 'EL_AGIO_OROS') {
+  if (fid.startsWith('EL') && fid !== 'EL_AGIO_OROS' && res.o === 'GRE') {
     return {
       ...res,
       o: 'GRE',

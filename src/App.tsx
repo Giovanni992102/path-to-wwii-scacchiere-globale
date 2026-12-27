@@ -33690,10 +33690,43 @@ export default function App() {
             ETTI_NORTH_IT: 'ETH',
             HIST_XX_NICARAGUA: 'NIC',
             HIST_XX_HAITI: 'HAI',
+            PL228: 'GER',
+            PL229: 'GER',
+            PL411: 'GER',
+            PL424: 'GER',
+            PL426: 'GER',
+            PL427: 'GER',
+            PL428: 'GER',
+            PL431: 'GER',
+            PL432: 'GER',
+            PL514: 'GER',
+            PL515: 'GER',
+            PL516: 'GER',
+            PL517: 'GER',
+            PL518: 'GER',
+            PL523: 'GER',
+            PL524: 'GER',
+            PL621: 'GER',
+            PL622: 'GER',
+            PL623: 'GER',
+            PL636: 'GER',
+            DE_SCHLOCHAU_GRENZMARK: 'GER',
+            DE_HIST_MARIENWERDER: 'GER',
+            DE_RATIBOR_OBERSCHLESIEN: 'GER',
+            DANZIG: 'DANZIG',
+            EL421: 'ITA',
+            YEAB: 'UK',
+            YEDA: 'UK',
           };
           for (const [fid, exp] of Object.entries(expected91)) {
             const got = ownAt(fid, 91);
             if (got !== exp) return fail(`${fid}=${got} expected ${exp}`);
+          }
+          // Anti-regression Dodecanese (EL421=ITA) & Aden Protectorate (YEAB/YEDA=UK) across ALL interwar steps 1930-1935
+          for (const st of [91, 90, 89, 88, 87, 86, 0]) {
+            if (ownAt('EL421', st) !== 'ITA') return fail(`el421_s${st}=${ownAt('EL421', st)}`);
+            if (ownAt('YEAB', st) !== 'UK') return fail(`yeab_s${st}=${ownAt('YEAB', st)}`);
+            if (ownAt('YEDA', st) !== 'UK') return fail(`yeda_s${st}=${ownAt('YEDA', st)}`);
           }
 
           // 3. Saudi 13 ADM1 provinces (Regno del Hejaz e del Nejd, amm. diretta Asir Nov 1930)

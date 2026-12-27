@@ -39,8 +39,8 @@ const MANCHUKUO_1932_FIDS = new Set([
 ]);
 
 const NORTH_YEMEN_FIDS = new Set([
-  'YEIB', 'YEAB', 'YESA', 'YEBA', 'YETA', 'YEJA', 'YEHJ', 'YEHU',
-  'YEDH', 'YESD', 'YESN', 'YEMA', 'YEMW', 'YEAM', 'YEDA', 'YERA',
+  'YEIB', 'YESA', 'YEBA', 'YETA', 'YEJA', 'YEHJ', 'YEHU',
+  'YEDH', 'YESD', 'YESN', 'YEMA', 'YEMW', 'YEAM', 'YERA',
 ]);
 
 export function applyDec1932Overrides(feature: any, res: ResolvedTerritory): ResolvedTerritory {
@@ -139,7 +139,7 @@ export function applyDec1932Overrides(feature: any, res: ResolvedTerritory): Res
       note: '31 Dicembre 1932: tricolore repubblicano rosso–giallo–viola; fallito golpe militare Sanjurjada (10 ago) e Statuto catalano (9 set).',
     };
   }
-  if (fid.startsWith('EL') && fid !== 'EL_AGIO_OROS') {
+  if (fid.startsWith('EL') && fid !== 'EL_AGIO_OROS' && res.o === 'GRE') {
     return {
       ...res,
       o: 'GRE',

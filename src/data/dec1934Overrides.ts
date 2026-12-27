@@ -39,8 +39,8 @@ const MANCHUKUO_FIDS = new Set([
 ]);
 
 const NORTH_YEMEN_FIDS = new Set([
-  'YEIB', 'YEAB', 'YESA', 'YEBA', 'YETA', 'YEJA', 'YEHJ', 'YEHU',
-  'YEDH', 'YESD', 'YESN', 'YEMA', 'YEMW', 'YEAM', 'YEDA', 'YERA',
+  'YEIB', 'YESA', 'YEBA', 'YETA', 'YEJA', 'YEHJ', 'YEHU',
+  'YEDH', 'YESD', 'YESN', 'YEMA', 'YEMW', 'YEAM', 'YERA',
 ]);
 
 export function applyDec1934Overrides(feature: any, res: ResolvedTerritory): ResolvedTerritory {
@@ -76,7 +76,7 @@ export function applyDec1934Overrides(feature: any, res: ResolvedTerritory): Res
       note: "1° Maggio 1934: dopo i Februarkämpfe (12–16 feb) viene promulgata la Costituzione corporativa austrofascista. Il 25 luglio fallisce il Putsch nazista ma Dollfuss viene assassinato; subentra Schuschnigg mentre l'Italia mobilita truppe al Brennero (Protocolli di Roma, 17 mar 1934).",
     };
   }
-  if (fid.startsWith('EL') && fid !== 'EL_AGIO_OROS') {
+  if (fid.startsWith('EL') && fid !== 'EL_AGIO_OROS' && res.o === 'GRE') {
     return {
       ...res,
       o: 'GRE',

@@ -491,7 +491,7 @@ export function applyDec1936Overrides(feature: any, base0: ResolvedTerritory): R
       note: "31 Dicembre 1936 (anti-anacronismo): ancora vigente lo Stato Libero d'Irlanda (Saorstát Éireann), prima della nuova Costituzione Bunreacht na hÉireann del 29 dicembre 1937.",
     };
   }
-  if (fid.startsWith('EL') || fid.startsWith('GR')) {
+  if ((fid.startsWith('EL') || fid.startsWith('GR')) && res.o === 'GRE') {
     return {
       ...res,
       note: '4 Agosto 1936: il generale Ioannis Metaxas sospende Parlamento e garanzie costituzionali con l’avallo di Re Giorgio II (Regime del 4 Agosto).',
