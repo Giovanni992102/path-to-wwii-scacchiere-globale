@@ -116,7 +116,8 @@ export const STEP_YEARS: readonly number[] = [
   1927.98, // 94: DIC 1927 (intercalato tra DIC 1926 e DIC 1928)
   1926.98, // 95: DIC 1926 (intercalato tra DIC 1925 e DIC 1927)
   1925.98, // 96: DIC 1925 (intercalato tra DIC 1924 e DIC 1926)
-  1924.98, // 97: DIC 1924 (nuova prima tappa cronologica assoluta, prima di DIC 1925)
+  1924.98, // 97: DIC 1924 (intercalato tra DIC 1923 e DIC 1925)
+  1923.98, // 98: DIC 1923 (nuova prima tappa cronologica assoluta, prima di DIC 1924)
 ];
 
 type AnchorSeries = readonly [number, number][];

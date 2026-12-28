@@ -14,6 +14,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1923,
   STEP_DIC_1924,
   STEP_DIC_1925,
   STEP_DIC_1926,
@@ -171,6 +172,46 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   const fid = String(feature?.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
   const meta = SAUDI_PROVINCE_META[fid];
   if (!meta) return base;
+
+  if (step === STEP_DIC_1923) {
+    if (fid === 'SA02' || fid === 'SA03' || fid === 'SA07') {
+      const note =
+        "31 Dicembre 1923: Regno Hascemita del Hejaz (Re Hussein bin Ali) pienamente intatto (La Mecca, Ta'if, Medina, Gedda, Ma'an e Aqaba — nessuna invasione saudita fino a set 1924!).";
+      return {
+        ...base,
+        o: 'HEJAZ',
+        fac: 'Neutrale',
+        name: `${meta.hist1931Name} — Regno del Hejaz (Intatto · Re Hussein bin Ali)`,
+        adminEntity: 'Regno Hascemita del Hejaz (HEJAZ_1917 · Intatto)',
+        note,
+        historicalContext: note,
+      };
+    }
+    if (fid === 'SA09' || fid === 'SA14') {
+      const note =
+        "31 Dicembre 1923: l'Emirato idrisita dell'Asir (Sabya / Jizan) è pienamente indipendente (protettorato saudita solo il 21 ott 1926).";
+      return {
+        ...base,
+        o: 'ASIR',
+        fac: 'Neutrale',
+        name: "Emirato Idrisita dell'Asir (Indipendente fino al 21 Ott 1926)",
+        adminEntity: "Emirato Idrisita dell'Asir — Sabya",
+        note,
+        historicalContext: note,
+      };
+    }
+    const note =
+      '31 Dicembre 1923: Sultanato del Nejd e sue Dipendenze (Ibn Saud — nessuna invasione del Hejaz ancora in corso!).';
+    return {
+      ...base,
+      o: 'SAU',
+      fac: 'Neutrale',
+      name: `${meta.hist1931Name} — Sultanato del Nejd`,
+      adminEntity: 'Sultanato del Nejd (NEJD_1921)',
+      note,
+      historicalContext: note,
+    };
+  }
 
   if (step === STEP_DIC_1924) {
     if (fid === 'SA03' || fid === 'SA07') {

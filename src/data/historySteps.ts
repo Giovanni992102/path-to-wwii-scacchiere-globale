@@ -1527,9 +1527,28 @@ export const STEPS: StepInfo[] = [
         "Repubblica Dominicana: fine occupazione USA (set 1924, Horacio Vásquez) e ammissione nella SdN (29 set — unico nuovo membro 1924!). Haiti ancora occupata USA; Nicaragua con guardia di legazione USA a Managua. USA: Immigration Act & Indian Citizenship Act; Coolidge rieletto (4 nov). Messico: Calles (1° dic). Brasile: Artur Bernardes (Revolta Paulista lug 1924). Cile: Giunta Militare (Ruido de Sables set 1924). Labrador conteso. Leticia PRU.",
     },
   },
+  // ── 98: DIC 1923 (NUOVA PRIMA TAPPA CRONOLOGICA ASSOLUTA — PRIMA DI DIC 1924) ──
+  {
+    d: 'DIC 1923',
+    t: 'Repubblica di Turchia, Trattato di Losanna, Occupazione della Ruhr, Memel, Fiume, Bukhara/Khorezm, Irlanda/Etiopia SdN & Rivolta de la Huerta (≤ 31 Dic 1923)',
+    headline: 'URSS pre-Costituzione (Lenin Vivo, Pietrogrado), Califfato Ancora Esistente, Regno di Grecia, Hejaz Intatto, DOM Occupata USA & Mongolia Bogd Khanato',
+    desc: "Al 31 dicembre 1923 (nuova prima tappa cronologica assoluta) il 29 ottobre è proclamata la Repubblica di Turchia (capitale Ankara dal 13 ott, Mustafa Kemal Presidente, Trattato di Losanna firmato il 24 lug ma non ancora in vigore fino al 6 ago 1924; Califfato ottomano di Abdülmecid II ancora esistente!). Nella Società delle Nazioni entrano lo Stato Libero d'Irlanda (10 set, fine guerra civile 24 mag) e l'Etiopia (28 set), mentre entrano in vigore i Mandati in Siria/Libano e Palestina/Transgiordania (29 set); Repubblica Dominicana (ancora occupata USA!) e Germania restano fuori. Francia e Belgio occupano la Ruhr (11 gen) oltre alle tre zone renane; in Germania si stabilizza il marco col Rentenmark (15 nov) dopo l'iperinflazione e il fallito Putsch di Monaco (8–9 nov; Canc. Marx 30 nov). La Lituania annette Memel/Klaipėda (gen–feb), i confini orientali polacchi sono riconosciuti (15 mar), l'Italia evacua Corfù (27 set), mentre lo Stato Libero di Fiume esiste ancora de iure (Gov. Mil. Giardino). L'URSS (bandiera del 12 nov 1923) non ha ancora ratificato la 1ª Costituzione: Lenin è vivo, Pietrogrado non è Leningrado, RSSB ridotta (Vitebsk/Mogilëv/Gomel' RSFSR), nessuna MASSR, e Bukhara/Khorezm restano repubbliche separate. Regno di Grecia (GRE_1863), Mongolia Bogd Khanato (Urga, MON_1921), Hejaz intatto (Re Hussein bin Ali), Oltre Giuba ancora Kenya UK, Sakhalin Nord JAP, Rhodesia Meridionale autogovernata (1° ott), Nepal riconosciuto da Londra (21 dic), Primo de Rivera (Spagna), Cankov (Bulgaria), Baldwin ancora PM UK, Coolidge (USA), Kantō/Toranomon (Giappone) e Rivolta de la Huerta in Messico.",
+    theaterEvents: {
+      europe:
+        "Germania (Weimar, FUORI SdN): occupazione franco-belga della Ruhr (11 gen) + Düsseldorf + 3 zone renane; resistenza passiva revocata da Stresemann (26 set), Rentenmark (15 nov), Canc. Wilhelm Marx (30 nov), rivolta di Amburgo (ott) e fallito Putsch di Monaco (8–9 nov). Memel/Klaipėda alla Lituania (gen–feb). Confini orientali polacchi riconosciuti (15 mar, Wilno). Stato Libero di Fiume ancora esistente de iure (Gov. Mil. Gen. Gaetano Giardino set 1923; Tr. Roma solo gen 1924!). Italia: MVSN, Legge Acerbo (nov), evacuazione Corfù (27 set — NO Matteotti!). Spagna: golpe Primo de Rivera (13 set). Bulgaria: golpe Cankov (9 giu). Irlanda: fine guerra civile (24 mag) & ingresso SdN (10 set). UK: Stanley Baldwin ancora PM (MacDonald solo gen 1924!). Grecia: Re Giorgio II partito (~19 dic), reggenza Kountouriotis — ancora Regno (GRE_1863!). Norvegia ancora Kristiania. URSS (bandiera 12 nov 1923): Lenin vivo, Pietrogrado, pre-Costituzione (31 gen 1924), Vitebsk/Mogilëv/Gomel' ancora RUS_SFSR_1918, nessuna MASSR.",
+      asia:
+        "Repubblica di Turchia (29 ott, capitale Ankara 13 ott, Mustafa Kemal, İsmet İnönü): Losanna firmato (24 lug, non in vigore fino al 6 ago 1924), Califfato di Abdülmecid II ancora esistente (abolito 3 mar 1924!); Dodecaneso occupato ITA; Mosul contesa (NO Linea di Bruxelles!). Mandati Siria/Libano e Palestina/Transgiordania in vigore (29 set). Hejaz intatto (Re Hussein bin Ali: La Mecca, Medina, Gedda, Ta'if, Ma'an, Aqaba), Nejd (Ibn Saud — nessuna invasione!), Asir indipendente. Persia Qajar: Reza Khan PM (ott), Sheikh Khaz'al autonomo in Khuzestan. Asia Centrale: Bukhara (BPSR, 8 prov.) e Khorezm (KhSSR, 2 prov.) ANCORA SEPARATE dall'URSS! Cina: Cao Kun / Beiyang (42 prov.) vs base KMT di Sun Yat-sen a Canton (2 prov., Manifesto Sun–Joffe, Borodin — NO I Congresso KMT fino a gen 1924!). Mongolia: Bogd Khanato / Governo Rivoluzionario (Urga, MON_1921 — NO RPM fino a nov 1924!). Sakhalin Nord ANCORA JAP. Nepal riconosciuto indipendente da Londra (21 dic). Giappone: terremoto del Kantō (1° set) e Incidente di Toranomon (27 dic, Yamamoto uscente). Australia capitale Melbourne.",
+      africa:
+        "Impero d'Etiopia ammesso nella SdN (28 set, Zewditu / Ras Tafari). Rhodesia Meridionale Colonia autogovernata (1° ott; bandiera SRHOD_1924 solo ago 1924!). Oltre Giuba (Jubaland) ancora parte del Kenya britannico (SO_OLTREGIUBA = UK/KEN_1921, pre-trattato lug 1924!). Libia: riconquiste Volpi in Tripolitania (Misurata/Tarhuna/Gharyan), guerriglia di Omar al-Mukhtar in Cirenaica, 7 province SENUSSI libere; Giarabub ancora Egitto! Rif consolidato sulle montagne (Spagna tiene Xauen fino a nov 1924!). Protocollo dello Statuto di Tangeri (18 dic). Sudafrica Red Ensign SAF_1912.",
+      americas:
+        "Messico: Pres. Álvaro Obregón (Accordi Bucareli ago, assassinio Pancho Villa 20 lug), scoppia la Rivolta militare di Adolfo de la Huerta (dic 1923: Veracruz, Jalisco, Oaxaca, Tabasco, Yucatán). Repubblica Dominicana e Haiti ancora sotto occupazione militare USA (DOM FUORI SdN fino al 29 set 1924!). Nicaragua con guardia di legazione USA. USA: morte Harding (2 ago) -> Calvin Coolidge 30° Presidente. Quinta Conferenza Panamericana & Trattato Gondra (Santiago del Cile, 3 mag). Labrador conteso. Leticia PRU. Tacna/Arica cilene.",
+    },
+  },
 ];
 
-/** Indice stabile dello scenario intercalato 31 Dicembre 1924 (nuova prima tappa cronologica assoluta, prima di DIC 1925). */
+/** Indice stabile dello scenario intercalato 31 Dicembre 1923 (nuova prima tappa cronologica assoluta, prima di DIC 1924). */
+export const STEP_DIC_1923 = 98;
+/** Indice stabile dello scenario intercalato 31 Dicembre 1924 (posizionato cronologicamente tra 98 e 96). */
 export const STEP_DIC_1924 = 97;
 /** Indice stabile dello scenario intercalato 31 Dicembre 1925 (posizionato cronologicamente tra 97 e 95). */
 export const STEP_DIC_1925 = 96;
@@ -1572,8 +1591,9 @@ export const STEP_DIC_1945 = 84;
 /** Indice stabile dello scenario intercalato 31 Dicembre 1946 (posizionato cronologicamente tra 84 e 19). */
 export const STEP_DIC_1946 = 85;
 
-/** Sequenza cronologica canonica dell'intera timeline: DIC 1924 (97) -> ... -> DIC 1999 (76). */
+/** Sequenza cronologica canonica dell'intera timeline: DIC 1923 (98) -> ... -> DIC 1999 (76). */
 export const TIMELINE_ORDER: readonly number[] = [
+  STEP_DIC_1923,
   STEP_DIC_1924,
   STEP_DIC_1925,
   STEP_DIC_1926,

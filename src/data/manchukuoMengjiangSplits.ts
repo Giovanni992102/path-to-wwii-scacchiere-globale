@@ -10,6 +10,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1923,
   STEP_DIC_1924,
   STEP_DIC_1925,
   STEP_DIC_1926,
@@ -154,6 +155,22 @@ export function refineManMejSplitTimeline(
   step: number,
   parentRes: ResolvedTerritory
 ): ResolvedTerritory {
+  // 0d. Scenario DIC 1923 (Step 98): TUTTE le split Manciuria/Rehe/Hebei/Shanxi/Alxa-Hetao = BEIYANG (5 colori)
+  if (step === STEP_DIC_1923) {
+    if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
+      const note =
+        '31 Dicembre 1923: Cina frammentata tra Governo Beiyang / Cricca Zhili (Pres. Cao Kun ott 1923) e Zhang Zuolin in Manciuria (Fengtian). Bandiera a cinque colori BEIYANG_1912.';
+      return {
+        ...parentRes,
+        o: 'BEIYANG',
+        fac: 'Neutrale',
+        adminEntity: 'Repubblica di Cina — Governo Beiyang / Warlords (5 Colori BEIYANG_1912)',
+        note,
+        historicalContext: note,
+      };
+    }
+  }
+
   // 0c. Scenario DIC 1924 (Step 97): TUTTE le split Manciuria/Rehe/Hebei/Shanxi/Alxa-Hetao = BEIYANG (5 colori)
   if (step === STEP_DIC_1924) {
     if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {

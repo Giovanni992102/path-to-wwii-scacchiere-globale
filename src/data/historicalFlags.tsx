@@ -537,8 +537,24 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   HEJAZ_1917: { dataUrl: HEJAZ_1917_DATA_URL, width: 1200, height: 800 },
   ALB_1920: { dataUrl: ALB_1920_DATA_URL, width: 750, height: 500 },
   RUS_SFSR_1918: { dataUrl: RUS_SFSR_1918_DATA_URL, width: 600, height: 300 },
+  SOV_1923: { dataUrl: SOV_1923_DATA_URL, width: 600, height: 300 },
+  FIUME_1920: { dataUrl: FIUME_1920_DATA_URL, width: 1023, height: 682 },
+  GRE_1863: { dataUrl: GRE_1863_DATA_URL, width: 1200, height: 800 },
+  MON_1921: { dataUrl: MON_1921_DATA_URL, width: 500, height: 300 },
+  BUKHARA_1921: { dataUrl: BUKHARA_1921_DATA_URL, width: 600, height: 300 },
+  KHOREZM_1923: { dataUrl: KHOREZM_1923_DATA_URL, width: 600, height: 300 },
+  IRQ_1921: { dataUrl: IRQ_1921_DATA_URL, width: 600, height: 300 },
 };
 
+import {
+  SOV_1923_DATA_URL,
+  FIUME_1920_DATA_URL,
+  GRE_1863_DATA_URL,
+  MON_1921_DATA_URL,
+  BUKHARA_1921_DATA_URL,
+  KHOREZM_1923_DATA_URL,
+  IRQ_1921_DATA_URL,
+} from './flags/flags1923Dec';
 import {
   HEJAZ_1917_DATA_URL,
   ALB_1920_DATA_URL,
@@ -801,7 +817,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   GER: (s: number = 0) => {
 
-    if (s === 89 || s === 90 || s === 91 || s === 92 || s === 93 || s === 94 || s === 95 || s === 96 || s === 97) {
+    if (s === 89 || s === 90 || s === 91 || s === 92 || s === 93 || s === 94 || s === 95 || s === 96 || s === 97 || s === 98) {
 
       return officialSvgFlag('GER_WEIMAR', 'Repubblica di Weimar — Tricolore Nero-Rosso-Oro (1919 – 11 Mar 1933)');
 
@@ -930,6 +946,10 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
     }
 
+    if (s === 98) {
+      return officialSvgFlag('SOV_1923', 'Unione Sovietica — Bandiera Ufficiale 12 Nov 1923 – 18 Apr 1924');
+    }
+
     if (s >= 1) {
 
       return officialSvgFlag('SOV_1936', 'Unione Sovietica (Costituzione 1936)');
@@ -940,6 +960,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   },
 
+  SOV_1923: () => officialSvgFlag('SOV_1923', 'Unione Sovietica — Bandiera Ufficiale 12 Nov 1923 – 18 Apr 1924'),
   SOV_1924: () => officialSvgFlag('SOV_1924', 'Unione Sovietica (Costituzione 1924 — fino al 5 Dic 1936)'),
 
   SOV_1936: () => officialSvgFlag('SOV_1936', 'Unione Sovietica (Costituzione 1936)'),
@@ -1055,7 +1076,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   // POLONIA — Seconda Repubblica (1928-1944 Aquila Incoronata) vs Dopoguerra / PRL (1945-1980 vermiglio vs 31 Gen 1980-30 Dic 1989 cremisi) vs Repubblica di Polonia (31 Dic 1989 Aquila Incoronata)
   POL: (step?: number) => {
     const s = typeof step === 'number' ? step : 0;
-    if (s === 94 || s === 95 || s === 96 || s === 97) {
+    if (s === 94 || s === 95 || s === 96 || s === 97 || s === 98) {
       return officialSvgFlag('POL_1919', 'Seconda Repubblica di Polonia — Bandiera Statale 1919–1928 (Pre-28 Mar 1928)');
     }
     if (s >= 66) {
@@ -1199,7 +1220,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   XIN: (step?: number) => {
     const s = typeof step === 'number' ? step : 0;
-    if (s === 94 || s === 95 || s === 96 || s === 97) {
+    if (s === 94 || s === 95 || s === 96 || s === 97 || s === 98) {
       return officialSvgFlag('BEIYANG_1912', 'Xinjiang — Governatore Yang Zengxin (Bandiera a Cinque Colori · Pre-Lug 1928)');
     }
     return svgWrap(
@@ -1237,7 +1258,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   // SECONDA REPUBBLICA SPAGNOLA (1931-1939) — Bandiera ufficiale tricolore con stemma murario
 
   SPR: (step?: number) =>
-    step === 91 || step === 92 || step === 93 || step === 94 || step === 95 || step === 96 || step === 97
+    step === 91 || step === 92 || step === 93 || step === 94 || step === 95 || step === 96 || step === 97 || step === 98
       ? officialSvgFlag('SPR_1785', 'Regno di Spagna — Bandiera Reale Rosso-Giallo-Rosso (Alfonso XIII, fino al 13 Apr 1931)')
       : svgWrap(
 
@@ -1454,6 +1475,9 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   // REGNO DI GRECIA (1935–1970) · SECONDA REPUBBLICA ELLENICA (step 87/88/89, senza corona) & GIUNTA (1970–1978)
   GRE: (step?: number) => {
+    if (step === 98) {
+      return officialSvgFlag('GRE_1863', 'Regno di Grecia — Bandiera Reale con Corona (1863 – 24 Mar 1924)');
+    }
     if (step === 87 || step === 88 || step === 89 || step === 90 || step === 91 || step === 92 || step === 93 || step === 94 || step === 95 || step === 96 || step === 97) {
       return officialSvgFlag('GRE_1924', 'Seconda Repubblica Ellenica — Bandiera Nazionale senza Corona (25 Mar 1924 – 3 Nov 1935)');
     }
@@ -2099,7 +2123,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   // SUD AFRICA (1928-1994: Prinsenvlag vs 27 Apr 1994+: Nuova Bandiera 2:3 — Wikimedia Commons verbatim)
 
   SAF: (step?: number) =>
-    step === 94 || step === 95 || step === 96 || step === 97
+    step === 94 || step === 95 || step === 96 || step === 97 || step === 98
       ? officialSvgFlag('SAF_1912', 'Unione Sudafricana — South African Red Ensign (1912 – 30 Mag 1928)')
       : step !== undefined && step >= 71
       ? officialSvgFlag('SAF_1994', 'Repubblica del Sudafrica — Bandiera Post-Apartheid 2:3 (27 Aprile 1994+)')
@@ -2150,7 +2174,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   SAAR_1920: () =>
     officialSvgFlag('SAAR_1920', 'Territorio del Bacino della Saar — Mandato SdN (Blu-Bianco-Nero, 28 Lug 1920 – 1° Mar 1935)'),
   SAAR: (step?: number) =>
-    step === 87 || step === 88 || step === 89 || step === 90 || step === 91 || step === 92 || step === 93 || step === 94 || step === 95 || step === 96 || step === 97
+    step === 87 || step === 88 || step === 89 || step === 90 || step === 91 || step === 92 || step === 93 || step === 94 || step === 95 || step === 96 || step === 97 || step === 98
       ? officialSvgFlag('SAAR_1920', 'Territorio del Bacino della Saar — Mandato SdN (Blu-Bianco-Nero, 28 Lug 1920 – 1° Mar 1935)')
       : svgWrap(`
       <rect width="1024" height="682" fill="#FFFFFF"/>
@@ -2331,7 +2355,9 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   // REGNO HASHEMITA DELL'IRAQ (1924–13 Lug 1959) vs REPUBBLICA D'IRAQ DI QASIM (dal 14 Lug 1959)
 
   IRQ: (step?: number) =>
-    (step ?? 0) >= 68
+    step === 98
+      ? officialSvgFlag('IRQ_1921', "Regno d'Iraq — Bandiera Hascemita Pre-22 Mar 1924 (1921–1924)")
+      : (step ?? 0) >= 68
       ? officialSvgFlag('IRQ_1991', "Repubblica d'Iraq — Tricolore con Takbir Allahu Akbar (14 Gennaio 1991 – 2004)")
       : (step ?? 0) >= 40
       ? officialSvgFlag('IRQ_1963', "Repubblica dell'Iraq — Tricolore a Tre Stelle Verdi (31 Luglio 1963 – 1991)")
@@ -2362,7 +2388,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   AFG_1992: () =>
     officialSvgFlag('AFG_1992', "Stato Islamico dell’Afghanistan — Bandiera Verde-Bianco-Nero con Stemma d'Oro (2 Dic 1992 – 2001)"),
   AFG: (step?: number) => {
-    if (step === 96 || step === 97) {
+    if (step === 96 || step === 97 || step === 98) {
       return officialSvgFlag('AFG_1921', "Emirato dell'Afghanistan — Bandiera Nera con Ottagramma (1921 – 8 Giu 1926)");
     }
     if (step === 94 || step === 95) {
@@ -2424,6 +2450,10 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
     const s = typeof step === 'number' ? step : 0;
 
+    if (s === 98) {
+      return officialSvgFlag('MON_1921', 'Mongolia — Governo Rivoluzionario / Bogd Khanato (1921 – 25 Nov 1924)');
+    }
+
     if (s === 92 || s === 93 || s === 94 || s === 95 || s === 96 || s === 97) {
       return officialSvgFlag('MON_1924', 'Repubblica Popolare Mongola — Bandiera 1924–1930');
     }
@@ -2457,7 +2487,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   // REPUBBLICA POPOLARE DI TANNU TUVA — 1935–1941 · 1941–1943 (Lettere Latine TAR) · 1943–1944 (Cirillico ТАР)
   TUV: (step?: number) => {
     const s = typeof step === 'number' ? step : 0;
-    if (s === 96 || s === 97) {
+    if (s === 96 || s === 97 || s === 98) {
       return officialSvgFlag('TUV_1921', 'Repubblica Popolare di Tannu Tuva — Bandiera 1921–1926 (Pre-24 Nov 1926)');
     }
     if (s === 92 || s === 93 || s === 94 || s === 95) {
@@ -2604,7 +2634,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
     const s = typeof step === 'number' ? step : 0;
 
-    if (s === 92 || s === 93 || s === 94 || s === 95 || s === 96 || s === 97) {
+    if (s === 92 || s === 93 || s === 94 || s === 95 || s === 96 || s === 97 || s === 98) {
       return officialSvgFlag('VEN_1905', 'Stati Uniti del Venezuela — Bandiera a 7 Stelle in Cerchio (1905 – 14 Lug 1930)');
     }
 
@@ -2874,7 +2904,21 @@ HISTORICAL_FLAGS['JUGOSLAVIA'] = HISTORICAL_FLAGS['DFJ'];
 
 HISTORICAL_FLAGS['ZARA'] = HISTORICAL_FLAGS['ITA'];
 
-HISTORICAL_FLAGS['FIUME'] = HISTORICAL_FLAGS['ITA'];
+HISTORICAL_FLAGS['FIUME_1920'] = () =>
+  officialSvgFlag('FIUME_1920', 'Stato Libero di Fiume — Tricolore Viola-Giallo-Blu (1920–1924)');
+HISTORICAL_FLAGS['FIUME'] = HISTORICAL_FLAGS['FIUME_1920'];
+HISTORICAL_FLAGS['GRE_1863'] = () =>
+  officialSvgFlag('GRE_1863', 'Regno di Grecia — Bandiera Reale con Corona (1863 – 24 Mar 1924)');
+HISTORICAL_FLAGS['MON_1921'] = () =>
+  officialSvgFlag('MON_1921', 'Mongolia — Governo Rivoluzionario / Bogd Khanato (1921 – 25 Nov 1924)');
+HISTORICAL_FLAGS['BUKHARA_1921'] = () =>
+  officialSvgFlag('BUKHARA_1921', 'Repubblica Sovietica Popolare di Bukhara — BPSR (1921–1924)');
+HISTORICAL_FLAGS['BUKHARA'] = HISTORICAL_FLAGS['BUKHARA_1921'];
+HISTORICAL_FLAGS['KHOREZM_1923'] = () =>
+  officialSvgFlag('KHOREZM_1923', 'Repubblica Socialista Sovietica di Khorezm — KhSSR (1920–1924)');
+HISTORICAL_FLAGS['KHOREZM'] = HISTORICAL_FLAGS['KHOREZM_1923'];
+HISTORICAL_FLAGS['IRQ_1921'] = () =>
+  officialSvgFlag('IRQ_1921', "Regno d'Iraq — Bandiera Hascemita Pre-22 Mar 1924 (1921–1924)");
 
 HISTORICAL_FLAGS['RUTHENIA'] = HISTORICAL_FLAGS['CZE'];
 
@@ -3106,7 +3150,7 @@ HISTORICAL_FLAGS['ALB'] = (step?: number) => {
 
   const s = typeof step === 'number' ? step : 0;
 
-  if (s === 97) {
+  if (s === 97 || s === 98) {
     return officialSvgFlag('ALB_1920', "Principato d'Albania — Bandiera 1920–1926 (Pre-Repubblica 21 Gen 1925)");
   }
   if (s === 96) {
@@ -3176,7 +3220,7 @@ HISTORICAL_FLAGS['SAU_1973'] = () =>
   officialSvgFlag('SAU_1973', "Regno dell'Arabia Saudita — Bandiera Verde Standardizzata senza Banda Bianca (dal 15 Mar 1973)");
 
 HISTORICAL_FLAGS['SAU'] = (step?: number) =>
-  typeof step === 'number' && (step === 96 || step === 97)
+  typeof step === 'number' && (step === 96 || step === 97 || step === 98)
     ? officialSvgFlag('NEJD_1921', 'Sultanato del Nejd — Bandiera Verde con Shahada e Spada (1921 – 7 Gen 1926)')
     : typeof step === 'number' && (step === 95 || step === 94 || step === 93 || step === 92 || step === 91 || step === 90)
     ? officialSvgFlag('SAU_HEJAZ_NEJD', "Regno del Hejaz e Sultanato del Nejd — Bandiera Verde Pre-Unificazione (1926 – 22 Set 1932)")
@@ -3339,7 +3383,7 @@ HISTORICAL_FLAGS['TKM_SSR_1925'] = () =>
   officialSvgFlag('TKM_SSR_1925', 'RSS Turkmena — Bandiera di Transizione 1925 (Pre-Ott 1926)');
 
 HISTORICAL_FLAGS['YEM'] = (step?: number) =>
-  step === 95 || step === 96 || step === 97
+  step === 95 || step === 96 || step === 97 || step === 98
     ? HISTORICAL_FLAGS['YEM_1923']()
     : step !== undefined && step >= 67
     ? HISTORICAL_FLAGS['YEM_1990']()
@@ -5177,6 +5221,45 @@ HISTORICAL_FLAGS['US_MNP_1986'] = () =>
  */
 function resolveEffectiveFlagStep(step: number, cleanKey: string, canon: string): number {
   switch (step) {
+    case 98:
+      return [
+        'SOV', 'SOV_1923', 'FIUME', 'FIUME_1920', 'GRE', 'GRE_1863',
+        'MON', 'MON_1921', 'BUKHARA', 'BUKHARA_1921', 'KHOREZM', 'KHOREZM_1923',
+        'IRQ', 'IRQ_1921', 'HEJAZ', 'HEJAZ_1917', 'ALB', 'ALB_1920', 'RUS_SFSR_1918',
+        'RIF', 'RIF_1921', 'ASIR', 'ASIR_1909', 'SAU', 'NEJD_1921',
+        'AFG', 'AFG_1921', 'TUV', 'TUV_1921', 'BEIYANG', 'BEIYANG_1912',
+        'SAF', 'SAF_1912', 'POL', 'POL_1919', 'XIN', 'YEM', 'YEM_1923',
+        'GER', 'GER_WEIMAR', 'SPR', 'SPR_1785', 'SENUSSI', 'VEN', 'VEN_1905',
+        'SAAR', 'SAAR_1920', 'NFLD', 'NFLD_1904', 'SYR_MANDATE_1925', 'BHR_1820',
+        'JOR_1921', 'BLR_SSR_1919', 'UKR_SSR_1919', 'TSFSR_1922', 'KEN_1921',
+      ].includes(cleanKey) ||
+        canon === 'SOV' ||
+        canon === 'FIUME' ||
+        canon === 'GRE' ||
+        canon === 'MON' ||
+        canon === 'BUKHARA' ||
+        canon === 'KHOREZM' ||
+        canon === 'IRQ' ||
+        canon === 'HEJAZ' ||
+        canon === 'ALB' ||
+        canon === 'RIF' ||
+        canon === 'ASIR' ||
+        canon === 'SAU' ||
+        canon === 'AFG' ||
+        canon === 'TUV' ||
+        canon === 'BEIYANG' ||
+        canon === 'SAF' ||
+        canon === 'POL' ||
+        canon === 'XIN' ||
+        canon === 'YEM' ||
+        canon === 'GER' ||
+        canon === 'SPR' ||
+        canon === 'SENUSSI' ||
+        canon === 'VEN' ||
+        canon === 'SAAR' ||
+        canon === 'NFLD'
+        ? 98
+        : 0;
     case 97:
       return [
         'HEJAZ', 'HEJAZ_1917', 'ALB', 'ALB_1920', 'RUS_SFSR_1918',
@@ -5567,6 +5650,152 @@ export function getSecondaryCoFlag(
 
   // Flat non-recursive dispatch for intercalated steps (92, 91, 90, 89, 88, 87, 86, 77..85) to prevent Rollup call-graph OOM.
   switch (step) {
+    case 98: {
+      // Scenario DIC 1923 (Step 98): Ruhr/Düsseldorf & 3 zone renane occupate, FIUME co-flag ITA (Giardino),
+      // DOM ANCORA occupata USA, NIC/HAI USA, Sakhalin Nord JAP (co-flag SOV), Oltre Giuba KEN_1921,
+      // IRQ_1921 pre-22 mar 1924, ZERO UK_NI_1924/SRHOD_1924/KEL_1924/PAL_MANDATE_1927/US_ALASKA_1927/UK_IOM,
+      // URSS pre-delimitazione (Vitebsk/Mogilëv/Gomel'/Turkestan/Kirghisa = RUS_SFSR_1918, NO MASSR, BUKHARA/KHOREZM separate)!
+      if (code === 'GER') {
+        if (fidUpper.startsWith('DEA1') || fidUpper.startsWith('DEA5')) {
+          return {
+            code: 'FRA',
+            title: 'Francia e Belgio — Occupazione Militare della Ruhr / Düsseldorf–Duisburg (11 Gen 1923 – Lug 1925)',
+            openTarget: 'FRA',
+          };
+        }
+        if (fidUpper.startsWith('DEA2')) {
+          return {
+            code: 'UK',
+            title: 'Regno Unito (con Belgio) — 1ª Zona d’Occupazione della Renania (Colonia · Evacuazione 31 Gen 1926)',
+            openTarget: 'UK',
+          };
+        }
+        if (fidUpper.startsWith('DEB1') || fidUpper.startsWith('DEB2')) {
+          return {
+            code: 'FRA',
+            title: 'Repubblica Francese (con Belgio) — 2ª Zona d’Occupazione della Renania (Coblenza/Treviri)',
+            openTarget: 'FRA',
+          };
+        }
+        if (fidUpper.startsWith('DEB3')) {
+          return {
+            code: 'FRA',
+            title: 'Repubblica Francese — 3ª Zona d’Occupazione della Renania (Magonza/Palatinato)',
+            openTarget: 'FRA',
+          };
+        }
+        if (fidUpper === 'DE714') {
+          return {
+            code: 'UK',
+            title: 'Regno Unito — 2ª Zona d’Occupazione della Renania (BAOR Wiesbaden)',
+            openTarget: 'UK',
+          };
+        }
+        return null;
+      }
+      if (code === 'FIUME') {
+        return {
+          code: 'ITA',
+          title: "Regno d'Italia — Governatorato Militare Gen. Gaetano Giardino (Set 1923 – Feb 1924)",
+          openTarget: 'ITA',
+        };
+      }
+      if (code === 'DOM') {
+        return {
+          code: 'USA',
+          title: 'Stati Uniti — Occupazione Militare della Repubblica Dominicana (1916 – Set 1924)',
+          openTarget: 'USA',
+        };
+      }
+      if (code === 'HAI') {
+        return {
+          code: 'USA',
+          title: 'Stati Uniti — Occupazione Militare di Haiti (1915–1934)',
+          openTarget: 'USA',
+        };
+      }
+      if (code === 'NIC') {
+        return {
+          code: 'USA',
+          title: 'Stati Uniti — Guardia di Legazione USA a Managua (Ritiro Ago 1925)',
+          openTarget: 'USA',
+        };
+      }
+      if (code === 'JAP' && fidUpper === 'SOV_ADM1_RUS_50_SAKHALIN_OBLAST') {
+        return {
+          code: 'SOV',
+          title: 'URSS / RSFS Russa — Sakhalin Settentrionale ancora Occupata dal Giappone (Ritiro 15 Mag 1925)',
+          openTarget: 'SOV',
+        };
+      }
+      if (
+        code === 'BUKHARA' || code === 'KHOREZM' || code === 'HEJAZ' || code === 'RIF' ||
+        code === 'ASIR' || code === 'SAAR' || code === 'SENUSSI' || code === 'SAU' ||
+        code === 'BEIYANG' || code === 'LIT' || code === 'NEP'
+      ) {
+        return null;
+      }
+      if (code === 'UK') {
+        if (fidUpper.startsWith('UKN')) return null; // NO UK_NI_1924 prima del 1° Lug 1924
+        if (fidUpper === 'HIST_XX_SOUTHERN_RHODESIA') return null; // NO SRHOD_1924 prima dell'11 Ago 1924
+        if (fidUpper === 'MY03') return null; // NO KEL_1924 prima del 1° Gen 1924
+        if (fidUpper === 'HIST_XX_ISLE_OF_MAN_UK' || resNameLower.includes('isle of man') || resNameLower.includes('isola di man')) return null;
+        if (fidUpper === 'HB_PALESTINE' || fidUpper.startsWith('IL') || fidUpper.startsWith('PS') || resNameLower.includes('palestin')) return null;
+        if (fidUpper === 'SO_OLTREGIUBA') {
+          return {
+            code: 'KEN_1921',
+            title: 'Colonia e Protettorato del Kenya — Oltre Giuba / Jubaland (Pre-Trattato 15 Lug 1924)',
+            openTarget: 'KEN_1921',
+          };
+        }
+        if (fidUpper.startsWith('IQ')) {
+          return {
+            code: 'IRQ_1921',
+            title: "Regno d'Iraq — Mandato UK (IRQ_1921 · Mosul Contesa dalla Turchia)",
+            openTarget: 'IRQ_1921',
+          };
+        }
+        if (fidUpper.startsWith('JO') || fidUpper === 'HIST_XX_TRANSJORDAN' || resNameLower.includes('transjordan') || resNameLower.includes('giordania') || resNameLower.includes('amman')) {
+          return { code: 'JOR_1921', title: 'Emirato di Transgiordania — Mandato UK (Autonomia Mag 1923)', openTarget: 'JOR_1921' };
+        }
+        if (fidUpper.includes('BAHRAIN') || resNameLower.includes('bahrain') || resNameLower.includes('bahrein')) {
+          return { code: 'BHR_1820', title: 'Sceiccato del Bahrein — Protettorato Britannico (Pre-1932)', openTarget: 'BHR_1820' };
+        }
+      }
+      if (code === 'USA' && (fidUpper === 'US_AK' || resNameLower.includes('alaska'))) return null;
+      if (code === 'USA' && fidUpper.startsWith('PH')) {
+        return { code: 'PHL', title: 'Governo Insulare delle Isole Filippine (Sovranità USA)', openTarget: 'PHL' };
+      }
+      if (code === 'PRU' && fidUpper === 'COL_LETICIA') {
+        return { code: 'COL', title: 'Repubblica di Colombia — Disputa su Leticia (Amm. Peruviana)', openTarget: 'COL' };
+      }
+      if (code === 'NFLD') {
+        return { code: 'UK', title: 'Impero Britannico — Dominion di Terranova (Labrador Conteso)', openTarget: 'UK' };
+      }
+      if (
+        (code === 'FRA' || code === 'F_SYR') &&
+        (fidUpper.startsWith('SYR_') || fidUpper.startsWith('TR63') || resNameLower.includes('syria') || resNameLower.includes('siria') || resNameLower.includes('hatay') || resNameLower.includes('alexandretta') || resNameLower.includes('alessandretta'))
+      ) {
+        return { code: 'SYR_MANDATE_1925', title: 'Mandato Francese del Levante — Federazione Siriana (In Vigore 29 Set 1923)', openTarget: 'SYR_MANDATE_1925' };
+      }
+      if (code === 'SOV') {
+        if (fidUpper === 'SOV_ADM1_BLR_100_GOMEL' || fidUpper === 'SOV_ADM1_BLR_101_VITEBSK' || fidUpper === 'SOV_ADM1_BLR_102_MOGILEV') {
+          return { code: 'RUS_SFSR_1918', title: "RSFS Russa — Pre-1° Allargamento RSS Bielorussa (Mar 1924)", openTarget: 'RUS_SFSR_1918' };
+        }
+        if (fidUpper === 'SOV_ADM1_BLR_103_MINSK' || fidUpper === 'SOV_BYAHOML_BSSR') {
+          return { code: 'BLR_SSR_1919', title: 'RSS Bielorussa — Perimetro Ridotto Pre-1924 (Minsk)', openTarget: 'BLR_SSR_1919' };
+        }
+        if (fidUpper.startsWith('SOV_ADM1_UKR_') || fidUpper.startsWith('SOV_MASSR_')) {
+          return { code: 'UKR_SSR_1919', title: 'RSS Ucraina (Charkov · Pre-RSSA Moldava Ott 1924)', openTarget: 'UKR_SSR_1919' };
+        }
+        if (fidUpper.startsWith('SOV_ADM1_ARM_') || fidUpper.startsWith('SOV_ADM1_AZE_') || fidUpper.startsWith('SOV_ADM1_GEO_')) {
+          return { code: 'TSFSR_1922', title: 'RSFS Transcaucasica (1922–1936)', openTarget: 'TSFSR_1922' };
+        }
+        return { code: 'RUS_SFSR_1918', title: 'RSFS Russa — Costituzione 1918–1925 (incl. RSSA Turkestan & Kirghisa)', openTarget: 'RUS_SFSR_1918' };
+      }
+      step = 0;
+      break;
+    }
     case 97: {
       // Scenario DIC 1924 (Step 97): Ruhr/Düsseldorf (DEA1*/DEA5*) & TUTTE le 3 zone renane ANCORA occupate,
       // Sakhalin Nord JAP (co-flag SOV), DOM libera da USA, NIC guardia USA, URSS 4 SSR + delimitazione Asia Centrale,
@@ -7289,6 +7518,13 @@ export function getSecondaryCoFlag(
     display === 'RUS_SFSR_1925' ||
     display === 'RUS_SFSR_1937' ||
     display === 'RUS_SFSR_1954' ||
+    display === 'SOV_1923' ||
+    display === 'FIUME_1920' ||
+    display === 'GRE_1863' ||
+    display === 'MON_1921' ||
+    display === 'BUKHARA_1921' ||
+    display === 'KHOREZM_1923' ||
+    display === 'IRQ_1921' ||
     display === 'KFSSR_1940' ||
     display === 'KFSSR_1953' ||
     display === 'GEO_SSR_1937' ||
@@ -8262,7 +8498,7 @@ export function getSecondaryCoFlag(
         openTarget: step >= 29 ? 'NGA_1952' : 'NGA_1914',
       };
     }
-    if (step < 40 && (fidUpper === 'HIST_XX_KENYA' || (step === 97 && fidUpper === 'SO_OLTREGIUBA') || resNameLower.includes('kenya') || resNameLower.includes('nairobi'))) {
+    if (step < 40 && (fidUpper === 'HIST_XX_KENYA' || ((step === 97 || step === 98) && fidUpper === 'SO_OLTREGIUBA') || resNameLower.includes('kenya') || resNameLower.includes('nairobi'))) {
       return {
         code: 'KEN_1921',
         title: 'Colonia e Protettorato del Kenya — Blue Ensign Coloniale (1921–1963)',

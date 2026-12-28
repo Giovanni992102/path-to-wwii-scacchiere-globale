@@ -7913,6 +7913,110 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     ],
     activeSteps: [97],
   },
+  // ── 98: SCENARIO 31 DICEMBRE 1923 (6 LINEE TATTICHE) ──
+  {
+    id: "ruhr_and_all_rhineland_zones_occupied_1923",
+    name: "Ruhr (11 Gen 1923), Düsseldorf & 3 Zone Renane Occupate",
+    nation: "FRA/BEL/UK vs GER",
+    builder: "Occupazione Franco-Belga della Ruhr & Trattato di Versailles",
+    description:
+      "L'11 gennaio 1923 Francia e Belgio occupano Essen, Bochum e Dortmund saldandosi con Düsseldorf/Duisburg e le tre zone renane già presidiate.",
+    type: "field",
+    color: "#ef4444",
+    coordinates: [
+      [6.10, 51.60], [7.60, 51.60], [7.80, 51.20], [7.60, 50.36], [8.24, 50.08], [8.48, 49.48], [8.22, 49.02], [7.15, 49.25], [6.10, 51.60],
+    ],
+    keyForts: [
+      { name: "Essen (Ruhr · 11 Gen 1923)", coords: [7.01, 51.45], desc: "Cuore industriale occupato fino a lug 1925." },
+    ],
+    activeSteps: [98],
+  },
+  {
+    id: "central_asia_bukhara_khorezm_pre_delimitation_1923",
+    name: "Asia Centrale Pre-Delimitazione: BPSR (Bukhara) & KhSSR (Khorezm)",
+    nation: "BUKHARA / KHOREZM / SOV",
+    builder: "Assetto Pre-Ottobre 1924",
+    description:
+      "Al 31 dicembre 1923 Bukhara (BPSR) e Khorezm (KhSSR) restano repubbliche sovietiche separate dalla RSFS Russa (RSSA del Turkestan e Kirghisa).",
+    type: "field",
+    color: "#dc2626",
+    coordinates: [
+      [58.50, 42.40], [60.60, 41.30], [64.40, 39.77], [68.78, 38.56], [70.50, 37.50], [65.00, 37.20],
+    ],
+    keyForts: [
+      { name: "Bukhara (BPSR)", coords: [64.42, 39.77], desc: "Delimitata nell'ott 1924." },
+      { name: "Khiva (KhSSR)", coords: [60.36, 41.38], desc: "Elevata a RSS nell'ott 1923." },
+    ],
+    activeSteps: [98],
+  },
+  {
+    id: "lausanne_anatolia_thrace_mosul_front_1923",
+    name: "Assetto di Losanna & Disputa di Mosul (Pre-Linea di Bruxelles)",
+    nation: "TUR vs UK/IRQ",
+    builder: "Trattato di Losanna (24 Lug 1923 · in vigore Ago 1924)",
+    description:
+      "Confini anatolici e traci confermati a Losanna; il vilayet di Mosul resta fortemente conteso tra Turchia e amministrazione britannico-irachena.",
+    type: "field",
+    color: "#38bdf8",
+    coordinates: [
+      [26.55, 41.67], [29.00, 41.00], [36.20, 36.80], [41.30, 37.10], [44.80, 36.90],
+    ],
+    keyForts: [
+      { name: "Mosul (Contesa)", coords: [43.13, 36.34], desc: "Nessuna Linea di Bruxelles fino all'ott 1924." },
+    ],
+    activeSteps: [98],
+  },
+  {
+    id: "rif_front_spain_holds_xauen_1923",
+    name: "Fronte del Rif (Spagna Tiene Ancora Xauen · Dic 1923)",
+    nation: "RIF vs SPR",
+    builder: "Guerra del Rif (Fase Pre-Ritiro Autunno 1924)",
+    description:
+      "La Repubblica del Rif controlla le montagne centrali mentre la Spagna (Directorio Militar Primo de Rivera) mantiene la costa e Xauen.",
+    type: "field",
+    color: "#dc2626",
+    coordinates: [
+      [-5.20, 35.15], [-4.10, 35.25], [-3.20, 35.05], [-3.00, 34.70], [-4.80, 34.75],
+    ],
+    keyForts: [
+      { name: "Ajdir (Rif)", coords: [-3.91, 35.20], desc: "Sede di Abd el-Krim." },
+    ],
+    activeSteps: [98],
+  },
+  {
+    id: "sakhalin_north_japanese_occupation_1923",
+    name: "Occupazione Giapponese di Sakhalin Settentrionale (Pre-Mag 1925)",
+    nation: "JAP vs SOV",
+    builder: "Intervento Giapponese in Siberia (1920–1925)",
+    description:
+      "Al 31 dicembre 1923 il Giappone occupa ancora tutta Sakhalin a nord del 50° parallelo (evacuata il 15 mag 1925).",
+    type: "field",
+    color: "#f97316",
+    coordinates: [
+      [142.00, 50.00], [144.20, 50.00], [143.20, 54.20], [141.90, 53.30],
+    ],
+    keyForts: [
+      { name: "Aleksandrovsk-Sachalinskij", coords: [142.16, 50.90], desc: "Restituita all'URSS nel mag 1925." },
+    ],
+    activeSteps: [98],
+  },
+  {
+    id: "mexico_delahuerta_rebellion_front_1923",
+    name: "Fronte della Rivolta di Adolfo de la Huerta (Dic 1923)",
+    nation: "MEX (Obregón vs. de la Huerta)",
+    builder: "Insurrezione Militare del Dicembre 1923",
+    description:
+      "Fascia meridionale e costiera del Messico (Jalisco, Oaxaca, Veracruz, Tabasco, Yucatán) sollevata da de la Huerta contro il governo di Álvaro Obregón.",
+    type: "field",
+    color: "#f59e0b",
+    coordinates: [
+      [-103.35, 20.66], [-96.72, 17.07], [-96.13, 19.17], [-92.93, 17.99], [-89.62, 20.97],
+    ],
+    keyForts: [
+      { name: "Veracruz (QG Ribelli)", coords: [-96.13, 19.17], desc: "Principale porto della rivolta dic 1923." },
+    ],
+    activeSteps: [98],
+  },
 ];
 
 export const HISTORICAL_NAVAL_BASES: NavalBase[] = [
