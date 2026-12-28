@@ -333,8 +333,8 @@ export function applyDec1925Overrides(feature: any, res: ResolvedTerritory): Res
   }
   if (fid === 'HIST_XX_ITALIAN_SOMALILAND' || fid === 'SO_PUNTLAND') {
     const note =
-      '29 Giugno / Ottobre 1925: il Regno Unito cede l’Oltre Giuba (Chisimaio) all’Italia come colonia separata (fusa nella Somalia Italiana solo il 30 giu 1926); ad ottobre De Vecchi attacca i sultanati di Obbia e Migiurtinia.';
-    return { ...res, o: 'ITA', adminEntity: 'Oltre Giuba (Colonia Separata 29 Giu 1925) & Somalia Italiana (Obbia/Migiurtinia Ott 1925)', note, historicalContext: note };
+      '31 Dicembre 1925 (Somalia Italiana ad est del Giuba): ad ottobre il governatore Cesare Maria De Vecchi avvia le campagne militari contro i sultanati di Obbia e Migiurtinia. Ad ovest del fiume Giuba l’Oltre Giuba (Chisimaio) costituisce fino al 30 giugno 1926 una colonia italiana separata.';
+    return { ...res, o: 'ITA', adminEntity: 'Somalia Italiana (est del Giuba · Campagne Obbia/Migiurtinia Ott 1925)', note, historicalContext: note };
   }
   if (LIBYA_FREE_SENUSSI_1925.has(fid)) {
     return {

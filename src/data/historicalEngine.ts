@@ -41,6 +41,7 @@ import { SPLIT_1999_PARENTS, refineSplit1999Timeline } from './splits1999Timelin
 import { resolveWesternSaharaRasdSplit, refineWesternSaharaParentLabels } from './westernSaharaTimeline';
 import { FR_DEMARC_SPLIT_PARENTS, refineFranceDemarcationSplit } from './franceDemarcationSplits';
 import { MAN_MEJ_SPLIT_PARENTS, refineManMejSplitTimeline } from './manchukuoMengjiangSplits';
+import { refineOltreGiubaTimeline } from './oltreGiubaTimeline';
 
 /**
  * HISTORICAL CARTOGRAPHY BACKEND ENGINE
@@ -351,6 +352,20 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
       note,
       historicalContext: note,
     };
+  }
+  if (earlyFidUpper === 'SO_OLTREGIUBA' && step !== STEP_DIC_1924) {
+    const parentView = {
+      ...feature,
+      id: 'HIST_XX_ITALIAN_SOMALILAND',
+      properties: {
+        ...(feature.properties || {}),
+        id: 'HIST_XX_ITALIAN_SOMALILAND',
+        NUTS_ID: 'HIST_XX_ITALIAN_SOMALILAND',
+        NAME: 'Italian Somaliland',
+        NAME_ENGL: 'Italian Somaliland',
+      },
+    };
+    return refineOltreGiubaTimeline(step, resolveHistoricalTruth(parentView, step));
   }
   if (MAN_MEJ_SPLIT_PARENTS[earlyFidUpper]) {
     const parentId = MAN_MEJ_SPLIT_PARENTS[earlyFidUpper];

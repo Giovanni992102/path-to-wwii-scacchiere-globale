@@ -5624,7 +5624,14 @@ export function getSecondaryCoFlag(
           openTarget: 'USA',
         };
       }
-      if (code === 'UK' && (fidUpper === 'HIST_XX_ISLE_OF_MAN_UK' || resNameLower.includes('isle of man') || resNameLower.includes('isola di man'))) return null;
+      if (code === 'UK' && fidUpper === 'SO_OLTREGIUBA') {
+        return {
+          code: 'KEN_1921',
+          title: 'Colonia e Protettorato del Kenya — Oltre Giuba / Jubaland (Cessione all’Italia 29 Giu 1925)',
+          openTarget: 'KEN_1921',
+        };
+      }
+      if (code === 'UK' && fidUpper === 'HIST_XX_ISLE_OF_MAN_UK' || (code === 'UK' && (resNameLower.includes('isle of man') || resNameLower.includes('isola di man')))) return null;
       if (code === 'UK' && (fidUpper === 'HB_PALESTINE' || fidUpper.startsWith('IL') || fidUpper.startsWith('PS') || resNameLower.includes('palestin'))) return null;
       if (code === 'USA' && (fidUpper === 'US_AK' || resNameLower.includes('alaska'))) return null;
       if (
@@ -8255,7 +8262,7 @@ export function getSecondaryCoFlag(
         openTarget: step >= 29 ? 'NGA_1952' : 'NGA_1914',
       };
     }
-    if (step < 40 && (fidUpper === 'HIST_XX_KENYA' || resNameLower.includes('kenya') || resNameLower.includes('nairobi'))) {
+    if (step < 40 && (fidUpper === 'HIST_XX_KENYA' || (step === 97 && fidUpper === 'SO_OLTREGIUBA') || resNameLower.includes('kenya') || resNameLower.includes('nairobi'))) {
       return {
         code: 'KEN_1921',
         title: 'Colonia e Protettorato del Kenya — Blue Ensign Coloniale (1921–1963)',

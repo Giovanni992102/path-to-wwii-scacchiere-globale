@@ -249,8 +249,25 @@ export function applyDec1924Overrides(feature: any, res: ResolvedTerritory): Res
     return { ...res, o: 'AFG', fac: 'Neutrale', adminEntity: "Emirato dell'Afghanistan (AFG_1921)" };
   }
   if (NORTH_YEMEN_FIDS.has(fid)) return { ...res, o: 'YEM', adminEntity: 'Regno Mutawakkilita dello Yemen (YEM_1923)' };
+  if (fid === 'SO_OLTREGIUBA') {
+    const note =
+      "31 Dicembre 1924 (Jubaland / Oltre Giuba): territorio ad ovest del fiume Giuba (Chisimaio, Ras Chiambone, Bardera occ.) ANCORA amministrato dal Regno Unito come parte della Colonia del Kenya. Il Trattato anglo-italiano di cessione è stato firmato a Londra il 15 luglio 1924, ma la consegna fisica all'Italia avverrà solo il 29 giugno 1925.";
+    return {
+      ...res,
+      o: 'UK',
+      fac: 'Alleati',
+      name: 'Oltre Giuba / Jubaland (Colonia del Kenya — UK)',
+      adminEntity: 'Regno Unito — Colonia e Protettorato del Kenya (Jubaland · Cessione Effettiva 29 Giu 1925)',
+      note,
+      historicalContext: note,
+    };
+  }
   if (fid === 'HIST_XX_ITALIAN_SOMALILAND' || fid === 'SO_PUNTLAND') {
-    return { ...res, o: 'ITA', adminEntity: 'Somalia Italiana (Trattato Oltre Giuba 15 Lug 1924 — Ancora Kenya UK fino al 29 Giu 1925!)' };
+    return {
+      ...res,
+      o: 'ITA',
+      adminEntity: 'Somalia Italiana (ad est del fiume Giuba · Oltre Giuba ancora Kenya UK fino al 29 Giu 1925)',
+    };
   }
   if (LIBYA_FREE_SENUSSI_1924.has(fid)) {
     return { ...res, o: 'SENUSSI', fac: 'Neutrale', name: fid === 'LYKF' ? 'Oasi di Kufra (Senussia)' : fid === 'LYJU' ? 'Giofra / Zella (Libera)' : 'Fezzan Libero (Resistenza Senussita)' };

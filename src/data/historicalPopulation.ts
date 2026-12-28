@@ -1034,7 +1034,7 @@ export function classifyFeatureDemographics(
   if (id === 'HIST_XX_ERITREA_ITALY') {
     return { region: 'ERI', weight: a };
   }
-  if (id === 'HIST_XX_ITALIAN_SOMALILAND' || id === 'SO_PUNTLAND') return { region: 'SOM_ITA', weight: a };
+  if (id === 'HIST_XX_ITALIAN_SOMALILAND' || id === 'SO_PUNTLAND' || id === 'SO_OLTREGIUBA') return { region: 'SOM_ITA', weight: a };
   if (id === 'HIST_XX_BRITISH_SOMALILAND') return { region: 'SOM_BRIT', weight: a };
   if (id === 'HIST_XX_FRENCH_SOMALILAND') return { region: 'DJI', weight: a };
   if (id === 'HIST_XX_KENYA') return { region: 'KEN', weight: a };

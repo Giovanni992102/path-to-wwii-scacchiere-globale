@@ -34629,9 +34629,15 @@ export default function App() {
             if (ownAt(bid, 97) !== 'BEIYANG') return fail(`${bid}_97=${ownAt(bid, 97)}`);
           }
 
-          // 5. Key territorial checks: Fiume/Sušak, Leticia PRU, 7 SENUSSI
+          // 5. Key territorial checks: Fiume/Sušak, Oltre Giuba (UK/Kenya 1924 -> ITA 1925+), Leticia PRU, 7 SENUSSI
           if (ownAt('IT_FIUME', 97) !== 'ITA') return fail(`it_fiume_97=${ownAt('IT_FIUME', 97)}`);
           if (ownAt('HR_HIST_PRIMORJE', 97) !== 'YUG') return fail(`hr_hist_primorje_97=${ownAt('HR_HIST_PRIMORJE', 97)}`);
+          if (ownAt('SO_OLTREGIUBA', 97) !== 'UK') return fail(`oltregiuba97=${ownAt('SO_OLTREGIUBA', 97)}`);
+          if (getSecondaryCoFlag('UK', 97, { fidUpper: 'SO_OLTREGIUBA' })?.code !== 'KEN_1921') return fail('oltregiuba97_no_ken1921_coflag');
+          if (ownAt('HIST_XX_ITALIAN_SOMALILAND', 97) !== 'ITA') return fail(`som_east_97=${ownAt('HIST_XX_ITALIAN_SOMALILAND', 97)}`);
+          if (ownAt('SO_OLTREGIUBA', 96) !== 'ITA') return fail(`oltregiuba96=${ownAt('SO_OLTREGIUBA', 96)}`);
+          if (ownAt('SO_OLTREGIUBA', 95) !== 'ITA') return fail(`oltregiuba95=${ownAt('SO_OLTREGIUBA', 95)}`);
+          if (ownAt('SO_OLTREGIUBA', 0) !== 'ITA') return fail(`oltregiuba0=${ownAt('SO_OLTREGIUBA', 0)}`);
           if (ownAt('DEC01', 97) !== 'SAAR') return fail(`dec01_97=${ownAt('DEC01', 97)}`);
           if (ownAt('EL421', 97) !== 'ITA') return fail(`el421_97=${ownAt('EL421', 97)}`);
           if (ownAt('COL_LETICIA', 97) !== 'PRU') return fail(`leticia97=${ownAt('COL_LETICIA', 97)}`);
