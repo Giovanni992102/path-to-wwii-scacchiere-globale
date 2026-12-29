@@ -52,7 +52,7 @@ const TRACK_PAD_PX = 28;
 
 function classifyEra(month: string, yearNum: number): { id: string; label: string; shortLabel: string } {
   if (yearNum < 1939 || (yearNum === 1939 && month !== 'SET')) {
-    return { id: 'prewar', label: 'Prebellico ’20–’39', shortLabel: '’20–’39' };
+    return { id: 'prewar', label: 'Prebellico ’19–’39', shortLabel: '’19–’39' };
   }
   if ((yearNum === 1939 && month === 'SET') || (yearNum >= 1940 && yearNum <= 1945)) {
     return { id: 'wwii', label: 'WWII ’39–’45', shortLabel: 'WWII' };

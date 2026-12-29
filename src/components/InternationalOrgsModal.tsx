@@ -729,6 +729,7 @@ export const InternationalOrgsModal: React.FC<InternationalOrgsModalProps> = ({
                     {activeSelection.phases.map((ph, i) => {
                       const curPos = getTimelinePosition(currentStep);
                       const PHASE_STEP_MAP: Record<number, number> = {
+                        [-15]: 102,
                         [-14]: 101,
                         [-13]: 100,
                         [-12]: 99,

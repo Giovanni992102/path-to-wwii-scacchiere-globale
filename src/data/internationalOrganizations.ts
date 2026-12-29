@@ -124,6 +124,15 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
+        fromStep: -15,
+        toStep: -15,
+        status: 'inactive',
+        statusLabel: 'Non Ancora Operativa (Pre-10 Gen 1920)',
+        phaseTitle: 'Patto Firmato a Versailles (28 Giu 1919) — Entrata in Vigore Solo il 10 Gen 1920',
+        summary:
+          'Al 31 dicembre 1919 il Patto della Società delle Nazioni (Parte I del Trattato di Versailles) è firmato ma NON ancora entrato in vigore: il Senato USA lo ha bocciato a novembre e le ratifiche europee verranno depositate solo il 10 gennaio 1920. Zero Stati membri attivi.',
+      },
+      {
         fromStep: -14,
         toStep: -14,
         status: 'active',
@@ -332,6 +341,8 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
     ],
     milestones: [
+      { step: 102, dateLabel: '28 Giu 1919', title: 'Firma del Patto della Società delle Nazioni (Versailles)', detail: 'La Parte I del Trattato di Versailles istituisce sulla carta la SdN, ma il trattato NON entrerà in vigore fino al 10 gennaio 1920 (0 membri operativi al 31 dic 1919).' },
+      { step: 102, dateLabel: '19 Nov 1919', title: 'Bocciatura al Senato USA del Trattato di Versailles', detail: 'Il Senato statunitense respinge la ratifica del Trattato di Versailles e dell’adesione alla Società delle Nazioni sotto la presidenza di Woodrow Wilson (colpito da ictus a ottobre).' },
       { step: 101, dateLabel: '10 Gen & 15 Nov–18 Dic 1920', title: 'Entrata in Vigore di Versailles & 1ª Assemblea SdN', detail: 'Nasce ufficialmente la Società delle Nazioni a Ginevra; il Senato USA boccia la ratifica il 19 marzo lasciando gli Stati Uniti fuori dall’organizzazione.' },
       { step: 101, dateLabel: '15–17 Dic 1920', title: 'Ammissioni AUT, BUL, CRC, FIN, LUX e ALB', detail: 'Prima grande tornata di ammissioni alla SdN (Estonia, Lettonia e Lituania non ancora ammesse fino al set 1921; Ungheria fino al set 1922).' },
       { step: 101, dateLabel: '17 Dic 1920', title: 'Approvazione dei Mandati SdN di Classe C', detail: 'Africa del Sud-Ovest (SAF), Nuova Guinea (AST), Samoa Occidentali (NZL), Nauru (UK/AST) e isole del Pacifico settentrionale ex tedesche (JAP).' },
@@ -468,7 +479,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -14,
+        fromStep: -15,
         toStep: 9,
         status: 'inactive',
         statusLabel: 'Pre-Fondazione',
@@ -1238,7 +1249,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -14,
+        fromStep: -15,
         toStep: 23,
         status: 'inactive',
         statusLabel: 'Non Istituita',
@@ -1624,7 +1635,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -14,
+        fromStep: -15,
         toStep: 22,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -1696,7 +1707,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -14,
+        fromStep: -15,
         toStep: 19,
         status: 'inactive',
         statusLabel: 'Non Istituita',
@@ -1796,7 +1807,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -14,
+        fromStep: -15,
         toStep: 20,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -1875,7 +1886,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -14,
+        fromStep: -15,
         toStep: 22,
         status: 'inactive',
         statusLabel: 'Non Istituita',
@@ -2295,7 +2306,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -14,
+        fromStep: -15,
         toStep: 22,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -2393,7 +2404,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -14,
+        fromStep: -15,
         toStep: 11.5,
         status: 'active',
         statusLabel: 'Comintern Attivo',
@@ -2513,7 +2524,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -14,
+        fromStep: -15,
         toStep: 13.5,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -2612,7 +2623,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -14,
+        fromStep: -15,
         toStep: 16,
         status: 'inactive',
         statusLabel: 'Pre-Fondazione',
@@ -2908,7 +2919,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -14,
+        fromStep: -15,
         toStep: 16,
         status: 'active',
         statusLabel: 'Unione Panamericana',
@@ -3119,7 +3130,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -14,
+        fromStep: -15,
         toStep: -4,
         status: 'forming',
         statusLabel: 'Conferenza Imperiale (Pre-Westminster)',
@@ -3537,7 +3548,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -14,
+        fromStep: -15,
         toStep: -1,
         status: 'inactive',
         statusLabel: 'Non Esistente',
@@ -3684,7 +3695,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -14,
+        fromStep: -15,
         toStep: 30,
         status: 'inactive',
         statusLabel: 'Non Istituita',
@@ -3789,7 +3800,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -14,
+        fromStep: -15,
         toStep: 31,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -4000,7 +4011,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -14,
+        fromStep: -15,
         toStep: 31,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -4086,7 +4097,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -14,
+        fromStep: -15,
         toStep: 36,
         status: 'inactive',
         statusLabel: 'Non Istituita',
@@ -4196,7 +4207,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -14,
+        fromStep: -15,
         toStep: 39,
         status: 'inactive',
         statusLabel: 'Non Ancora Istituita (Fondata il 25 Maggio 1963)',
@@ -4481,7 +4492,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -14,
+        fromStep: -15,
         toStep: 43,
         status: 'inactive',
         statusLabel: 'Non Ancora Istituita (Fondata l’8 Agosto 1967)',
@@ -4598,7 +4609,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -14,
+        fromStep: -15,
         toStep: 51,
         status: 'inactive',
         statusLabel: 'Non Ancora Sottoscritta (Consultazioni Dipoli 1972–73 · Ginevra 1973–75)',
@@ -4689,7 +4700,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -14,
+        fromStep: -15,
         toStep: 57,
         status: 'inactive',
         statusLabel: 'Non Ancora Istituito',
@@ -4745,7 +4756,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -14,
+        fromStep: -15,
         toStep: 67,
         status: 'inactive',
         statusLabel: 'Non Ancora Istituita',
@@ -4878,7 +4889,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -14,
+        fromStep: -15,
         toStep: 72,
         status: 'inactive',
         statusLabel: 'Non Ancora Istituito',
@@ -4910,6 +4921,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
 ];
 
 export const INTERCALATED_ORG_STEP: Record<number, number> = {
+  102: -15,
   101: -14,
   100: -13,
   99: -12,
