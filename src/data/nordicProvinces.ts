@@ -590,18 +590,18 @@ export const DENMARK_PROVINCES_META: Record<string, NordicProvinceMeta> = {
     s0_5_name: 'Sydjylland Nord (Ribe, Esbjerg, Kolding & Vejle — A Nord del Kongeå)',
     s0_5_note:
       'Regno di Danimarca — Jutland a nord del confine storico del Kongeå (Ribe, Esbjerg, Varde, Kolding, Fredericia, Vejle e isole di Fanø e Mandø), rimasto sempre danese anche nel periodo 1864–1920.',
-    s6_12_name: 'Sydjylland (9 Aprile 1940: La Resistenza Armata di Confine)',
+    s6_12_name: 'Sydjylland Nord (9 Aprile 1940: Avanzata su Kolding, Esbjerg & Vejle)',
     s6_12_note:
-      'All\'alba del 9 aprile 1940, la Wehrmacht oltrepassa la frontiera; reparti ciclisti e autoblindo Landsverk dell\'esercito danese si battono con eroismo a Tønder, Hokkerup, Bredebro e Haderslev, subendo morti e feriti prima che giunga da Copenaghen l\'ordine di cessare il fuoco per evitare il massacro.',
-    s13_15_name: 'Sydjylland (Linea di Confine e Sorveglianza Antiterrorismo della Gestapo)',
+      "All'alba del 9 aprile 1940 le colonne motorizzate tedesche risalgono rapidamente il Corridoio dello Jutland attraverso Vamdrup, Kolding, Fredericia, Vejle ed Esbjerg; il porto di Esbjerg e le isole di Fanø e Mandø entrano nel dispositivo dell'Atlantikwall sul Mare del Nord.",
+    s13_15_name: 'Sydjylland Nord (Sabotaggi Ferroviari & Atlantikwall di Esbjerg/Fanø)',
     s13_15_note:
-      'La Gestapo istituisce il campo di prigionia di Frøslev (Frøslevlejren) vicino al confine tedesco per internare i partigiani danesi, evitando la deportazione nei lager nazisti grazie all\'accordo dell\'amministrazione danese.',
-    s16_name: 'Sydjylland (Campo di Frøslev Sovraffollato & Misure di Sicurezza di Frontiera)',
+      "Dopo lo scioglimento del governo danese (agosto 1943), la resistenza intensifica i sabotaggi lungo la dorsale ferroviaria Kolding–Fredericia–Vejle mentre l'Organizzazione Todt rafforza le fortificazioni costiere di Esbjerg e Fanø.",
+    s16_name: 'Sydjylland Nord (Snodo di Kolding/Fredericia & Controllo Wehrmacht)',
     s16_note:
-      'Nel campo di Frøslev sono rinchiusi oltre 12.000 prigionieri politici danesi; le SS intensificano la repressione lungo la linea ferroviaria verso Flensburgo.',
-    s17_name: 'Sydjylland (Liberazione dei Detenuti di Frøslev & Mantenimento del Confine)',
+      'Nel dicembre 1944 la Wehrmacht presidia strettamente il ponte sul Piccolo Belt a Fredericia, il nodo di Kolding e le batterie costiere attorno a Esbjerg e Ribe contro il rischio di sbarchi alleati nel Mare del Nord.',
+    s17_name: 'Sydjylland Nord (Liberazione di Esbjerg, Kolding & Vejle — Maggio 1945)',
     s17_note:
-      '5 maggio 1945: liberazione trionfale dei prigionieri del campo di Frøslev; il confine storico danese-tedesco del 1920 viene ripristinato integralmente senza contestazioni territoriali.',
+      '4–5 maggio 1945: capitolazione delle guarnigioni tedesche di Esbjerg, Kolding, Fredericia e Vejle con il pieno ripristino dell’amministrazione civile danese.',
     adminTitleGerman: 'Besetztes Dänemark — Standort Kolding / Esbjerg',
     adminTitleNorwayExile: 'Kongeriket Danmark — Ribe og Vejle Amter',
   },

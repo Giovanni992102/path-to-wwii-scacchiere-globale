@@ -10833,11 +10833,15 @@ export default function App() {
 
 
 
-          // Sydjylland (DK032): Confine 1920 e difesa all'alba del 9 aprile 1940
+          // Sydjylland Nord (DK032) & Sønderjylland / Nordslesvig (DK_NORDSLESVIG): difesa di confine 9 aprile 1940
 
-          const sydj_s6 = resolveFeature({ id: 'DK032', properties: { NUTS_ID: 'DK032', CNTR_CODE: 'DK', NAME: 'Sydjylland' } }, 6);
+          const sydj_s6 = resolveFeature({ id: 'DK032', properties: { NUTS_ID: 'DK032', CNTR_CODE: 'DK', NAME: 'Sydjylland Nord' } }, 6);
 
-          if (sydj_s6.o !== 'GER' || !sydj_s6.note?.includes('Haderslev')) return false;
+          if (sydj_s6.o !== 'GER' || !sydj_s6.note?.includes('Esbjerg') || sydj_s6.note?.includes('Haderslev')) return false;
+
+          const ns_s6 = resolveFeature({ id: 'DK_NORDSLESVIG', properties: { NUTS_ID: 'DK_NORDSLESVIG', CNTR_CODE: 'DK', NAME: 'Sønderjylland / Nordslesvig' } }, 6);
+
+          if (ns_s6.o !== 'GER' || !ns_s6.note?.includes('Haderslev')) return false;
 
 
 

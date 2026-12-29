@@ -358,22 +358,6 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
       historicalContext: note,
     };
   }
-  if (earlyFidUpper === 'DK_NORDSLESVIG' && step !== STEP_DIC_1919) {
-    const parentView = {
-      ...feature,
-      id: 'DK032',
-      properties: {
-        ...(feature.properties || {}),
-        id: 'DK032',
-        NUTS_ID: 'DK032',
-      },
-    };
-    const pRes = resolveHistoricalTruth(parentView, step);
-    return {
-      ...pRes,
-      name: pRes.name.replace('Sydjylland Nord', 'Sønderjylland / Nordslesvig'),
-    };
-  }
   if (earlyFidUpper === 'SO_OLTREGIUBA' && step !== STEP_DIC_1924 && step !== STEP_DIC_1923 && step !== STEP_DIC_1922 && step !== STEP_DIC_1921 && step !== STEP_DIC_1920 && step !== STEP_DIC_1919) {
     const parentView = {
       ...feature,
