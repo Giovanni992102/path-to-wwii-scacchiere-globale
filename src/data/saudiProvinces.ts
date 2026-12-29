@@ -14,6 +14,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1921,
   STEP_DIC_1922,
   STEP_DIC_1923,
   STEP_DIC_1924,
@@ -173,6 +174,36 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   const fid = String(feature?.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
   const meta = SAUDI_PROVINCE_META[fid];
   if (!meta) return base;
+
+  if (step === STEP_DIC_1921) {
+    if (fid === 'SA02' || fid === 'SA03' || fid === 'SA07') {
+      const note = "31 Dicembre 1921: Regno Hascemita del Hejaz (Re Hussein bin Ali) pienamente intatto (La Mecca, Ta'if, Medina, Gedda, Ma'an e Aqaba).";
+      return { ...base, o: 'HEJAZ', fac: 'Neutrale', name: `${meta.hist1931Name} — Regno del Hejaz`, adminEntity: 'Regno Hascemita del Hejaz (HEJAZ_1917 · Intatto)', note, historicalContext: note };
+    }
+    if (fid === 'SA09' || fid === 'SA14') {
+      const note = "31 Dicembre 1921: Emirato idrisita dell'Asir pienamente indipendente (protettorato saudita solo nel 1926).";
+      return { ...base, o: 'ASIR', fac: 'Neutrale', name: fid === 'SA14' ? "'Asir / Abha (Alto 'Asir)" : "Emirato Idrisita dell'Asir", adminEntity: "Emirato Idrisita dell'Asir — Sabya", note, historicalContext: note };
+    }
+    const isHail = fid === 'SA06';
+    const isAlBahah = fid === 'SA11';
+    const isAlJawf = fid === 'SA12';
+    const note = isHail
+      ? "31 Dicembre 1921 (Estinzione Emirato del Jabal Shammar): Ibn Saud ha conquistato Ha'il il 2 novembre 1921 ponendo fine alla dinastia degli Al Rashid; territorio incorporato nel Sultanato del Nejd e sue Dipendenze."
+      : isAlBahah
+        ? "31 Dicembre 1921 (Al Bahah / Bilad Ghamid e Zahran): tribù Ghamid e Zahran alleate con Ibn Saud (bay'ah 1338 AH / 1919–20) dopo Turabah."
+        : isAlJawf
+          ? "31 Dicembre 1921: oasi settentrionale di Al-Jawf contesa dopo la caduta di Ha'il (pienamente annessa dal Nejd nel luglio 1922)."
+          : "31 Dicembre 1921: Sultanato del Nejd e sue Dipendenze (titolo assunto da Ibn Saud nell'ago 1921 — NESSUNA Zona Neutra / Trattato di Uqayr fino al 2 dic 1922!).";
+    return {
+      ...base,
+      o: 'SAU',
+      fac: 'Neutrale',
+      name: isHail ? "Ha'il — Ex Emirato del Jabal Shammar (Conquistata 2 Nov 1921)" : `${meta.hist1931Name} — Sultanato del Nejd`,
+      adminEntity: isHail ? "Sultanato del Nejd — Ex Jabal Shammar (2 Nov 1921 · NEJD_1921)" : "Sultanato del Nejd e sue Dipendenze (Pre-Uqayr 1922)",
+      note,
+      historicalContext: note,
+    };
+  }
 
   if (step === STEP_DIC_1922) {
     if (fid === 'SA02' || fid === 'SA03' || fid === 'SA07') {

@@ -10,6 +10,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1921,
   STEP_DIC_1922,
   STEP_DIC_1923,
   STEP_DIC_1924,
@@ -156,6 +157,14 @@ export function refineManMejSplitTimeline(
   step: number,
   parentRes: ResolvedTerritory
 ): ResolvedTerritory {
+  // 0f. Scenario DIC 1921 (Step 100): TUTTE le split Manciuria/Rehe/Hebei/Shanxi/Alxa-Hetao = BEIYANG (5 colori)
+  if (step === STEP_DIC_1921) {
+    if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
+      const note = '31 Dicembre 1921: Cina frammentata tra Governo Beiyang (Zhili) e Zhang Zuolin in Manciuria (Fengtian). Pre-1ª Guerra Zhili–Fengtian (1922).';
+      return { ...parentRes, o: 'BEIYANG', fac: 'Neutrale', adminEntity: 'Repubblica di Cina — Governo Beiyang / Fengtian (BEIYANG_1912)', note, historicalContext: note };
+    }
+  }
+
   // 0e. Scenario DIC 1922 (Step 99): TUTTE le split Manciuria/Rehe/Hebei/Shanxi/Alxa-Hetao = BEIYANG (5 colori)
   if (step === STEP_DIC_1922) {
     if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
