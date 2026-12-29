@@ -5,7 +5,8 @@ import { resolveFeature, resolveHB, applyStep68Overrides, applyStep69Overrides, 
 import { isFrenchPacificProvince } from './frenchPacificProvinces';
 import { getOwnerMeta } from './owners';
 import { getExtendedToponym } from './historicalToponyms';
-import { STEPS, STEP_DIC_1921, STEP_DIC_1922, STEP_DIC_1923, STEP_DIC_1924, STEP_DIC_1925, STEP_DIC_1926, STEP_DIC_1927, STEP_DIC_1928, STEP_DIC_1929, STEP_DIC_1930, STEP_DIC_1931, STEP_DIC_1932, STEP_DIC_1933, STEP_DIC_1934, STEP_DIC_1935, STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938, STEP_DIC_1939, STEP_DIC_1940, STEP_DIC_1942, STEP_DIC_1943, STEP_DIC_1945, STEP_DIC_1946 } from './historySteps';
+import { STEPS, STEP_DIC_1920, STEP_DIC_1921, STEP_DIC_1922, STEP_DIC_1923, STEP_DIC_1924, STEP_DIC_1925, STEP_DIC_1926, STEP_DIC_1927, STEP_DIC_1928, STEP_DIC_1929, STEP_DIC_1930, STEP_DIC_1931, STEP_DIC_1932, STEP_DIC_1933, STEP_DIC_1934, STEP_DIC_1935, STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938, STEP_DIC_1939, STEP_DIC_1940, STEP_DIC_1942, STEP_DIC_1943, STEP_DIC_1945, STEP_DIC_1946 } from './historySteps';
+import { applyDec1920Overrides } from './dec1920Overrides';
 import { applyDec1921Overrides } from './dec1921Overrides';
 import { applyDec1922Overrides } from './dec1922Overrides';
 import { applyDec1923Overrides } from './dec1923Overrides';
@@ -356,7 +357,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
       historicalContext: note,
     };
   }
-  if (earlyFidUpper === 'SO_OLTREGIUBA' && step !== STEP_DIC_1924 && step !== STEP_DIC_1923 && step !== STEP_DIC_1922 && step !== STEP_DIC_1921) {
+  if (earlyFidUpper === 'SO_OLTREGIUBA' && step !== STEP_DIC_1924 && step !== STEP_DIC_1923 && step !== STEP_DIC_1922 && step !== STEP_DIC_1921 && step !== STEP_DIC_1920) {
     const parentView = {
       ...feature,
       id: 'HIST_XX_ITALIAN_SOMALILAND',
@@ -383,6 +384,16 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     };
     return refineManMejSplitTimeline(earlyFidUpper, step, resolveHistoricalTruth(parentView, step));
   }
+  // Scenario intercalato DIC 1920 (Step 101 — nuova prima tappa cronologica assoluta, 102 fasi): parte da base 0 + override 1920 anti-1921
+  if (step === STEP_DIC_1920) {
+    const base0 = resolveHistoricalTruth(feature, 0);
+    const over = applyDec1920Overrides(feature, base0);
+    if (over.note && over.note !== base0.note) {
+      return { ...over, historicalContext: over.note };
+    }
+    return over;
+  }
+
   // Scenario intercalato DIC 1921 (Step 100 — nuova prima tappa cronologica assoluta, 101 fasi): parte da base 0 + override 1921 anti-1922
   if (step === STEP_DIC_1921) {
     const base0 = resolveHistoricalTruth(feature, 0);

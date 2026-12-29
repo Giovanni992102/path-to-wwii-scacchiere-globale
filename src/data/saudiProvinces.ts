@@ -14,6 +14,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1920,
   STEP_DIC_1921,
   STEP_DIC_1922,
   STEP_DIC_1923,
@@ -174,6 +175,44 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   const fid = String(feature?.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
   const meta = SAUDI_PROVINCE_META[fid];
   if (!meta) return base;
+
+  if (step === STEP_DIC_1920) {
+    if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {
+      const note =
+        "31 Dicembre 1920 (anti-anacronismo): Emirato del Jabal Shammar (dinastia Al Rashid, capitale Ha’il) ANCORA indipendente — sarà conquistato da Ibn Saud solo il 2 novembre 1921!";
+      return {
+        ...base,
+        o: 'HAIL',
+        fac: 'Neutrale',
+        name: fid === 'SA06' ? "Ha’il — Emirato del Jabal Shammar (Al Rashid)" : `${meta.hist1931Name} — Jabal Shammar`,
+        adminEntity: 'Emirato del Jabal Shammar (HAIL_1920 · Pre-Nov 1921)',
+        note,
+        historicalContext: note,
+      };
+    }
+    if (fid === 'SA02' || fid === 'SA03' || fid === 'SA07') {
+      const note = "31 Dicembre 1920: Regno Hascemita del Hejaz (Re Hussein bin Ali) pienamente intatto.";
+      return { ...base, o: 'HEJAZ', fac: 'Neutrale', name: `${meta.hist1931Name} — Regno del Hejaz`, adminEntity: 'Regno Hascemita del Hejaz (HEJAZ_1917 · Intatto)', note, historicalContext: note };
+    }
+    if (fid === 'SA09') {
+      const note = "31 Dicembre 1920: Emirato idrisita dell'Asir costiero (Jizan / Sabya) indipendente.";
+      return { ...base, o: 'ASIR', fac: 'Neutrale', name: "Jizan / Sabya — Emirato Idrisita dell'Asir", adminEntity: "Emirato Idrisita dell'Asir (Costiero)", note, historicalContext: note };
+    }
+    if (fid === 'SA14') {
+      const note = "31 Dicembre 1920: altopiano dell'Alto Asir (Abha) già occupato dalle forze saudite dell'Emirato del Nejd e Hasa nel 1920.";
+      return { ...base, o: 'SAU', fac: 'Neutrale', name: "'Asir / Abha (Alto 'Asir — Nejd e Hasa 1920)", adminEntity: 'Emirato del Nejd e Hasa — Alto Asir (Abha · NEJD_1913)', note, historicalContext: note };
+    }
+    const note = "31 Dicembre 1920: Emirato del Nejd e Hasa (Ibn Saud — pre-Sultanato ago 1921, bandiera NEJD_1913).";
+    return {
+      ...base,
+      o: 'SAU',
+      fac: 'Neutrale',
+      name: `${meta.hist1931Name} — Emirato del Nejd e Hasa`,
+      adminEntity: 'Emirato del Nejd e Hasa (NEJD_1913 · Pre-Sultanato Ago 1921)',
+      note,
+      historicalContext: note,
+    };
+  }
 
   if (step === STEP_DIC_1921) {
     if (fid === 'SA02' || fid === 'SA03' || fid === 'SA07') {
