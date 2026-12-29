@@ -37,7 +37,7 @@ const PRE_VERSAILLES_GER_FIDS = new Set([
   'PL637', 'PL638', 'PL616', 'PL618', 'PL613',
   'DANZIG', 'MEMEL_HIST_TERRITORY',
   'DEC01', 'DEC02', 'DEC03', 'DEC04', 'DEC05', 'DEC06',
-  'DK032', 'BE336', 'CZE_HLUCINSKO',
+  'DK_NORDSLESVIG', 'BE336', 'CZE_HLUCINSKO',
   'PL227', 'PL22A', 'PL22C', 'PL_TARNOWSKIE_GORY_LUBLINIEC',
 ]);
 
@@ -196,6 +196,32 @@ export function applyDec1919Overrides(feature: any, base0: ResolvedTerritory): R
   }
 
   // ── 2. GERMANIA PRE-VERSAILLES (Trattato firmato 28 giu ma NON vigente fino al 10 gen 1920!) ──
+  if (fid === 'DK_NORDSLESVIG') {
+    const note =
+      '31 Dicembre 1919: Schleswig Settentrionale (Nordslesvig / Zona I: Tønder, Aabenraa, Haderslev, Sønderborg, Christiansfeld, Als e Rømø) ancora parte del Reich Tedesco (Provincia dello Schleswig-Holstein) fino al plebiscito (10 feb) e alla riunificazione del 15 giugno 1920. Confine sul Kongeå (Råhede Sluse–Ribe sud–Kongeå–Jels–Frederikshøj–Hejlsminde).';
+    return {
+      ...res,
+      o: 'GER',
+      fac: 'Neutrale',
+      name: 'Sønderjylland / Nordslesvig (Schleswig-Holstein — GER)',
+      adminEntity: 'Repubblica di Weimar — Provincia dello Schleswig-Holstein (Nordschleswig · Pre-15 Giu 1920)',
+      note,
+      historicalContext: note,
+    };
+  }
+  if (fid === 'DK032') {
+    const note =
+      '31 Dicembre 1919: Sydjylland settentrionale a nord del Kongeå (Ribe, Esbjerg, Varde, Kolding, Fredericia, Vejle e isole di Fanø e Mandø) — sempre rimasto Regno di Danimarca anche nel periodo 1864–1920.';
+    return {
+      ...res,
+      o: 'DEN',
+      fac: 'Neutrale',
+      name: 'Sydjylland Nord (Ribe, Esbjerg, Kolding & Vejle — DEN)',
+      adminEntity: 'Regno di Danimarca (A nord del Kongeå · Sempre Danese 1864–1920)',
+      note,
+      historicalContext: note,
+    };
+  }
   if (PRE_VERSAILLES_GER_FIDS.has(fid)) {
     const note =
       '31 Dicembre 1919 (anti-anacronismo): il Trattato di Versailles è firmato (28 giu) ma NON è ancora entrato in vigore (solo 10 gen 1920) — territorio ancora giuridicamente parte della Repubblica di Weimar.';

@@ -26,7 +26,8 @@
  *   DK021: Østsjælland (Roskilde — antica cattedrale mausoleo reale, snodo ferroviario centrale per il canale di Storebælt)
  *   DK022: Vest- og Sydsjælland (Korsør, Slagelse, Næstved, Møn, Lolland e Falster — snodo traghetti Storebælt e Gedser)
  *   DK031: Fyn (Fionia — Odense, terra di H.C. Andersen, sciopero generale anti-nazista Folkestrejken nell'agosto 1943)
- *   DK032: Sydjylland (Jutland Meridionale / Nordslesvig — Aabenraa, Haderslev, Tønder — confine 1920, scontri all'alba del 9 aprile 1940)
+ *   DK032: Sydjylland Nord (a nord del Kongeå: Ribe, Esbjerg, Varde, Kolding, Fredericia, Vejle, Fanø, Mandø — sempre DEN anche 1864–1920)
+ *   DK_NORDSLESVIG: Sønderjylland / Nordslesvig (Aabenraa, Haderslev, Sønderborg, Tønder, Christiansfeld, Als, Rømø — GER fino al 15 giu 1920)
  *   DK041: Vestjylland (Esbjerg, Ringkøbing — batterie costiere e radar pesanti dell'Atlantikwall sul Mare del Nord)
  *   DK042: Østjylland (Aarhus, Horsens, Vejle, Silkeborg — comando militare tedesco dello Jutland, raid Mosquito su Aarhus)
  *   DK050: Nordjylland (Aalborg, Frederikshavn, Skagen — aeroporti trampolino di lancio Weserübung, fortezza Batterie Hanstholm)
@@ -580,15 +581,15 @@ export const DENMARK_PROVINCES_META: Record<string, NordicProvinceMeta> = {
 
   DK032: {
     nuts: 'DK032',
-    name: 'Sydjylland',
-    modernName: 'Sydjylland (Jutland Meridionale / Nordslesvig)',
-    historicalName: 'Sønderjylland (Haderslev, Aabenraa, Sønderborg og Tønder)',
-    capital: 'Aabenraa / Haderslev',
+    name: 'Sydjylland Nord',
+    modernName: 'Sydjylland Nord (Ribe, Esbjerg, Kolding, Fredericia & Vejle)',
+    historicalName: 'Ribe og Vejle Amter (Jutland a Nord del Kongeå — Sempre Danese)',
+    capital: 'Esbjerg / Kolding / Vejle',
     country: 'DEN',
-    keys: ['dk032', 'sydjylland', 'sonderjylland', 'sønderjylland', 'nordslesvig', 'aabenraa', 'haderslev', 'tonder', 'tønder', 'sonderborg', 'sønderborg', 'kolding'],
-    s0_5_name: 'Sønderjylland (Nordslesvig — Confine Storico Danese del 1920)',
+    keys: ['dk032', 'sydjylland', 'ribe', 'esbjerg', 'varde', 'billund', 'vejen', 'vamdrup', 'kolding', 'fredericia', 'vejle', 'fano', 'fanø', 'mando', 'mandø'],
+    s0_5_name: 'Sydjylland Nord (Ribe, Esbjerg, Kolding & Vejle — A Nord del Kongeå)',
     s0_5_note:
-      'Regno di Danimarca — Territorio dello Schleswig settentrionale riannesso alla Danimarca a seguito del plebiscito del 1920 (Trattato di Versailles). Presenza di una minoranza di lingua tedesca e forte presidio di frontiera.',
+      'Regno di Danimarca — Jutland a nord del confine storico del Kongeå (Ribe, Esbjerg, Varde, Kolding, Fredericia, Vejle e isole di Fanø e Mandø), rimasto sempre danese anche nel periodo 1864–1920.',
     s6_12_name: 'Sydjylland (9 Aprile 1940: La Resistenza Armata di Confine)',
     s6_12_note:
       'All\'alba del 9 aprile 1940, la Wehrmacht oltrepassa la frontiera; reparti ciclisti e autoblindo Landsverk dell\'esercito danese si battono con eroismo a Tønder, Hokkerup, Bredebro e Haderslev, subendo morti e feriti prima che giunga da Copenaghen l\'ordine di cessare il fuoco per evitare il massacro.',
@@ -601,6 +602,33 @@ export const DENMARK_PROVINCES_META: Record<string, NordicProvinceMeta> = {
     s17_name: 'Sydjylland (Liberazione dei Detenuti di Frøslev & Mantenimento del Confine)',
     s17_note:
       '5 maggio 1945: liberazione trionfale dei prigionieri del campo di Frøslev; il confine storico danese-tedesco del 1920 viene ripristinato integralmente senza contestazioni territoriali.',
+    adminTitleGerman: 'Besetztes Dänemark — Standort Kolding / Esbjerg',
+    adminTitleNorwayExile: 'Kongeriket Danmark — Ribe og Vejle Amter',
+  },
+
+  DK_NORDSLESVIG: {
+    nuts: 'DK_NORDSLESVIG',
+    name: 'Sønderjylland / Nordslesvig',
+    modernName: 'Sønderjylland (Nordslesvig — Aabenraa, Haderslev, Sønderborg, Tønder & Rømø)',
+    historicalName: 'Sønderjylland / Nordschleswig (Zona I Plebiscito 1920)',
+    capital: 'Aabenraa / Haderslev',
+    country: 'DEN',
+    keys: ['dk_nordslesvig', 'nordslesvig', 'nordschleswig', 'sonderjylland', 'sønderjylland', 'aabenraa', 'haderslev', 'tonder', 'tønder', 'sonderborg', 'sønderborg', 'christiansfeld', 'romo', 'rømø', 'als'],
+    s0_5_name: 'Sønderjylland / Nordslesvig (Zona I — Riunificazione del 15 Giu 1920)',
+    s0_5_note:
+      'Regno di Danimarca — Schleswig settentrionale (Aabenraa, Haderslev, Sønderborg, Tønder, Christiansfeld, Als e Rømø), appartenuto alla Germania fino al plebiscito (10 feb 1920) e alla riunificazione del 15 giugno 1920 (Genforeningen).',
+    s6_12_name: 'Sønderjylland / Nordslesvig (9 Aprile 1940: La Resistenza Armata di Confine)',
+    s6_12_note:
+      "All'alba del 9 aprile 1940 la Wehrmacht oltrepassa la frontiera; reparti ciclisti e autoblindo Landsverk danesi combattono a Tønder, Hokkerup, Bredebro e Haderslev prima dell'ordine di cessate il fuoco.",
+    s13_15_name: 'Sønderjylland / Nordslesvig (Campo di Frøslev)',
+    s13_15_note:
+      'La Gestapo istituisce il campo di prigionia di Frøslev (Frøslevlejren) vicino al confine tedesco per internare i resistenti danesi.',
+    s16_name: 'Sønderjylland / Nordslesvig (Campo di Frøslev Sovraffollato)',
+    s16_note:
+      'Oltre 12.000 prigionieri politici danesi detenuti a Frøslev; controllo serrato lungo la ferrovia verso Flensburgo.',
+    s17_name: 'Sønderjylland / Nordslesvig (Liberazione di Frøslev — 5 Maggio 1945)',
+    s17_note:
+      '5 maggio 1945: liberazione dei prigionieri del campo di Frøslev e pieno ripristino del confine danese-tedesco del 1920.',
     adminTitleGerman: 'Besetztes Dänemark — Grenzkolonne Nordschleswig (Aabenraa)',
     adminTitleNorwayExile: 'Kongeriket Danmark — Sønderjylland (Nordslesvig)',
   },

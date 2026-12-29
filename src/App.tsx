@@ -35340,9 +35340,9 @@ export default function App() {
             return f ? resolveHistoricalTruth(f, 102).o : '';
           };
           const expectOwners: [string, string][] = [
-            // Pre-Versailles GER
+            // Pre-Versailles GER (Nordslesvig/Zona I ONLY — DK032 nord del Kongeå resta sempre DEN!)
             ['DANZIG', 'GER'], ['MEMEL_HIST_TERRITORY', 'GER'], ['DEC01', 'GER'],
-            ['DK032', 'GER'], ['BE336', 'GER'], ['CZE_HLUCINSKO', 'GER'],
+            ['DK_NORDSLESVIG', 'GER'], ['DK032', 'DEN'], ['BE336', 'GER'], ['CZE_HLUCINSKO', 'GER'],
             ['PL_HIST_CORRIDOR', 'GER'], ['PL22A', 'GER'],
             // POL East & Wielkopolska
             ['LT011', 'POL'], ['SOV_ADM1_BLR_103_MINSK', 'POL'], ['PL415', 'POL'],
@@ -35376,6 +35376,16 @@ export default function App() {
           for (const [fid, exp] of expectOwners) {
             const got = ownerOf(fid);
             if (got !== exp) return fail(`adm1_${fid}_got_${got}_exp_${exp}`);
+          }
+          // Full-timeline coherence for DK_NORDSLESVIG split (step 102 = GER, every other step 1920..1999 matches DK032)
+          const fDk = byId.get('DK032');
+          const fNs = byId.get('DK_NORDSLESVIG');
+          if (!fDk || !fNs) return fail('dk_nordslesvig_missing');
+          for (const s of TIMELINE_ORDER) {
+            if (s === 102) continue;
+            if (resolveHistoricalTruth(fNs, s).o !== resolveHistoricalTruth(fDk, s).o) {
+              return fail(`dk_nordslesvig_drift_s${s}`);
+            }
           }
 
           // 3. Verbatim flags & secondary co-flags
