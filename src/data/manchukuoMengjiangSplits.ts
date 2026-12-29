@@ -10,6 +10,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1918,
   STEP_DIC_1919,
   STEP_DIC_1920,
   STEP_DIC_1921,
@@ -159,6 +160,14 @@ export function refineManMejSplitTimeline(
   step: number,
   parentRes: ResolvedTerritory
 ): ResolvedTerritory {
+  // 0i. Scenario DIC 1918 (Step 103): TUTTE le split Manciuria/Rehe/Hebei/Shanxi/Alxa-Hetao = BEIYANG (5 colori)
+  if (step === STEP_DIC_1918) {
+    if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
+      const note = '31 Dicembre 1918: Cina sotto Governo Beiyang / cricche militari regionali (Manciuria Fengtian di Zhang Zuolin).';
+      return { ...parentRes, o: 'BEIYANG', fac: 'Neutrale', adminEntity: 'Repubblica di Cina — Governo Beiyang / Fengtian (BEIYANG_1912)', note, historicalContext: note };
+    }
+  }
+
   // 0h. Scenario DIC 1919 (Step 102): TUTTE le split Manciuria/Rehe/Hebei/Shanxi/Alxa-Hetao = BEIYANG (5 colori)
   if (step === STEP_DIC_1919) {
     if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
