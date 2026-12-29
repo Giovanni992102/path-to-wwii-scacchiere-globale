@@ -26821,6 +26821,15 @@ export default function App() {
               const pPost0 = popCtx.getPopAtStep(fPost, 0);
               if (pTri0 < 0.22 || pTri0 > 0.36 || pPost0 < 0.03 || pPost0 > 0.075) return fail(`pop_cal_${pTri0}_${pPost0}`);
             }
+            // Verifica coerenza storica IT_CARNARO_LIBURNIA su s98 (Istria!), s68 (nota dedicata!), s69 (no UNPROFOR!)
+            const fLibCheck = findF('IT_CARNARO_LIBURNIA');
+            if (!fLibCheck) return fail('missing_IT_CARNARO_LIBURNIA');
+            const lib98 = resolveHistoricalTruth(fLibCheck, 98);
+            const lib68 = resolveHistoricalTruth(fLibCheck, 68);
+            const lib69 = resolveHistoricalTruth(fLibCheck, 69);
+            if (lib98.o !== 'ITA' || !/Istria/i.test(lib98.name)) return fail(`lib_s98_${lib98.o}_${lib98.name}`);
+            if (lib68.o !== 'HRV_REP' || !/Opatija.*Cres/i.test(lib68.note || '')) return fail(`lib_s68_note`);
+            if (lib69.o !== 'HRV_REP' || /UNPROFOR/i.test(lib69.name)) return fail(`lib_s69_unprofor`);
           }
 
           // 4. Trieste (ITH44) & Gorizia (ITH43): FVG 1963/64 & Osimo 1975/1977 (nessun stallo Commissariato Generale)

@@ -895,6 +895,10 @@ export function classifyFeatureDemographics(
     const itW =
       id === 'ITH44'
         ? a * 10.5 // Trieste: area metropolitana ad alta densità (~280k–300k ab.)
+        : id === 'IT_FIUME'
+        ? a * 11.5 // Fiume / Rijeka: città portuale compatta (~35 km², ~50k–53k ab. nel 1923–1936)
+        : id === 'IT_CARNARO_LIBURNIA'
+        ? a * 0.45 // Liburnia, Clana, Cherso e Lussino (~901 km², ~52k ab. nel 1923–1936; tot. Carnaro ~104k ≈ cens. 1931)
         : id === 'ITI43' || id === 'ITC4C' || id === 'ITF33'
         ? a * 3.5
         : a;

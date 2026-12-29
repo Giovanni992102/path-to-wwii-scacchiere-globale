@@ -14714,7 +14714,7 @@ export function applyStep68Overrides(ft: any, s: number, res: ResolvedTerritory)
     cntr === 'HRV'
   ) {
     const isDubrovnik = cleanId === 'HR037';
-    const isFiume = cleanId === 'IT_FIUME' || cntr === 'IT_FIUME';
+    const isFiume = cleanId === 'IT_FIUME';
     const isLiburnia = cleanId === 'IT_CARNARO_LIBURNIA';
     const isZara = cleanId === 'IT_ZARA' || cleanId === 'HIST_IT_ZARA_ZARA' || cntr === 'IT_ZARA';
     return makeResult(
@@ -14730,8 +14730,10 @@ export function applyStep68Overrides(ft: any, s: number, res: ResolvedTerritory)
         : `${rawName || cleanId} — Repubblica di Croazia (Indip. 8 Ott 1991 · CRO_1990)`,
       isDubrovnik
         ? "6 Dicembre 1991 (Assedio di Dubrovnik): la città vecchia sotto tutela UNESCO resta difesa dalla Croazia mentre forze JNA e montenegrine occupano Konavle e Cavtat intorno al perimetro urbano."
+        : isLiburnia
+        ? "25 Giugno / 8 Ottobre – 31 Dicembre 1991 (Opatija, Klana, Cres e Lošinj): parte integrante della Repubblica di Croazia indipendente; la riviera liburnica, l'entroterra di Clana e le isole di Cherso e Lussino restano saldamente sotto controllo croato, lontane dalla linea del fronte della RSK. Bandiera CRO_1990."
         : isFiume
-        ? "25 Giugno / 8 Ottobre – 31 Dicembre 1991 (Rijeka / ex Fiume e Quarnero): parte integrante della Repubblica di Croazia indipendente; la città e il porto di Rijeka restano saldamente sotto controllo croato (blocco delle caserme JNA concluso col ritiro della 13ª Divisione / Corpo di Rijeka tra novembre e inizio dicembre 1991). Bandiera CRO_1990."
+        ? "25 Giugno / 8 Ottobre – 31 Dicembre 1991 (Rijeka / ex Fiume): parte integrante della Repubblica di Croazia indipendente; la città e il porto di Rijeka restano saldamente sotto controllo croato (blocco delle caserme JNA concluso col ritiro della 13ª Divisione / Corpo di Rijeka tra novembre e inizio dicembre 1991). Bandiera CRO_1990."
         : isZara
         ? "25 Giugno / 8 Ottobre – 31 Dicembre 1991 (Zadar / Zara): città costiera difesa dall'esercito croato contro i bombardamenti della JNA e della RSK dal vicino entroterra di Benkovac e Obrovac. Bandiera CRO_1990."
         : "25 Giugno / 8 Ottobre – 31 Dicembre 1991 (Repubblica di Croazia): indipendenza effettiva l'8 ottobre; guerra d'indipendenza in corso contro JNA e RSK (controffensive Otkos 10 / Orkan 91). Bandiera CRO_1990.",
@@ -14847,12 +14849,24 @@ export function applyStep69Overrides(ft: any, s: number, res: ResolvedTerritory)
     cntr === 'HR' ||
     cntr === 'HRV'
   ) {
+    const isLiburnia69 = cleanId === 'IT_CARNARO_LIBURNIA';
+    const isFiume69 = cleanId === 'IT_FIUME';
     return makeResult(
       'HRV_REP',
-      `${rawName || cleanId} — Repubblica di Croazia (CEE 15 Gen · ONU 22 Mag 1992 · UNPROFOR)`,
-      '15 Gennaio / 22 Maggio – 31 Dicembre 1992 (Croazia): riconosciuta dalla CEE e ammessa all’ONU; fronte congelato con l’RSK dal Piano Vance (UNPROFOR). Bandiera CRO_1990.',
+      isLiburnia69
+        ? 'Opatija (Abbazia), Klana, Cres & Lošinj — Repubblica di Croazia (CEE 15 Gen · ONU 22 Mag 1992)'
+        : isFiume69
+        ? 'Rijeka (ex Fiume) — Repubblica di Croazia (CEE 15 Gen · ONU 22 Mag 1992)'
+        : `${rawName || cleanId} — Repubblica di Croazia (CEE 15 Gen · ONU 22 Mag 1992 · UNPROFOR)`,
+      isLiburnia69
+        ? '15 Gennaio / 22 Maggio 1992 (Opatija, Klana, Cres e Lošinj): riconosciuta dalla CEE e ammessa all’ONU entro la Repubblica di Croazia (Regione litoraneo-montana). Zona costiera e insulare pienamente sotto controllo croato, estranea alle 4 UNPA della RSK. Bandiera CRO_1990.'
+        : isFiume69
+        ? '15 Gennaio / 22 Maggio 1992 (Rijeka / ex Fiume): riconosciuta dalla CEE e ammessa all’ONU entro la Repubblica di Croazia (Regione litoraneo-montana). Città portuale pienamente sotto controllo croato, estranea alle 4 UNPA della RSK. Bandiera CRO_1990.'
+        : '15 Gennaio / 22 Maggio – 31 Dicembre 1992 (Croazia): riconosciuta dalla CEE e ammessa all’ONU; fronte congelato con l’RSK dal Piano Vance (UNPROFOR). Bandiera CRO_1990.',
       'Neutrale',
-      'Republika Hrvatska — Pres. Franjo Tuđman (Dic 1992 · ONU 22 Mag 1992)'
+      isLiburnia69 || isFiume69
+        ? 'Republika Hrvatska — Pres. Franjo Tuđman (CEE 15 Gen · ONU 22 Mag 1992 · Fuori dalle UNPA)'
+        : 'Republika Hrvatska — Pres. Franjo Tuđman (Dic 1992 · ONU 22 Mag 1992)'
     );
   }
   if (cleanId.startsWith('SI') || nid.startsWith('SI') || cntr === 'SI' || cntr === 'SVN') {

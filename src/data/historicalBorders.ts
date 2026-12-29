@@ -576,9 +576,9 @@ export const ZARA_ENCLAVE_FEATURE: any = {
 export const resolveCarnaroLiburnia = (s: number): ResolvedTerritory => {
   const pw = resolveCroatianAdriaticPostwar(s, {
     minPostwarStep: 17,
-    liberationTitle: 'Liburnia, Cherso e Lussino (Liberate dalla 4ª Armata Jugoslava — Maggio 1945)',
+    liberationTitle: 'Liburnia, Cherso e Lussino (Liberate dalla 4ª Armata Jugoslava — Aprile 1945)',
     liberationNote:
-      "Nell'aprile-maggio 1945 la 4ª Armata jugoslava (NOVJ) libera Abbazia/Opatija, Laurana, Clana e le isole di Cherso e Lussino dall'occupazione tedesca OZAK, integrandole nella Jugoslavia federale.",
+      "Nell'aprile 1945 la 4ª Armata jugoslava (NOVJ) libera le isole di Cherso e Lussino (20 apr 1945), Abbazia/Opatija (29 apr 1945) e Clana dall'occupazione tedesca OZAK (la vicina Fiume/Rijeka cadrà il 3 maggio 1945), integrandole nella nuova Jugoslavia federale.",
     liberationAdmin: 'Demokratska Federativna Jugoslavija — Opatija / Cres / Lošinj',
     titleParigi: 'Opatija (Abbazia), Klana, Cres & Lošinj — RS di Croazia (Trattato di Parigi 1947)',
     titleMid50s: 'Opatija, Cres (Cherso) & Lošinj (Lussino) — RS di Croazia (RFP di Jugoslavia, 1952–62)',
