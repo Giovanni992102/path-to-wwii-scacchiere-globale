@@ -189,25 +189,31 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
     }
     if (fid === 'SA09' || fid === 'SA14') {
       const note =
-        "31 Dicembre 1923: l'Emirato idrisita dell'Asir (Sabya / Jizan) è pienamente indipendente (protettorato saudita solo il 21 ott 1926).";
+        fid === 'SA14'
+          ? "31 Dicembre 1923: Alto 'Asir / Abha (territorio dell'ex sceiccato al-Ayed, spartito/conteso tra sfera saudita dopo la campagna del 1920–22 e rivendicazioni idrisite dell'Asir fino al Trattato di La Mecca del 21 ott 1926)."
+          : "31 Dicembre 1923: l'Emirato idrisita dell'Asir (Sabya / Jizan, Tihamat 'Asir) è pienamente indipendente (protettorato saudita solo il 21 ott 1926).";
       return {
         ...base,
         o: 'ASIR',
         fac: 'Neutrale',
-        name: "Emirato Idrisita dell'Asir (Indipendente fino al 21 Ott 1926)",
-        adminEntity: "Emirato Idrisita dell'Asir — Sabya",
+        name: fid === 'SA14' ? "'Asir / Abha (Alto 'Asir — Conteso Idrisiti/Nejd fino al 1926)" : "Emirato Idrisita dell'Asir (Indipendente fino al 21 Ott 1926)",
+        adminEntity: fid === 'SA14' ? "Alto 'Asir — Abha (Conteso tra Emirato Idrisita e Sultanato del Nejd)" : "Emirato Idrisita dell'Asir — Sabya",
         note,
         historicalContext: note,
       };
     }
-    const note =
-      '31 Dicembre 1923: Sultanato del Nejd e sue Dipendenze (Ibn Saud — nessuna invasione del Hejaz ancora in corso!).';
+    const isAlBahah = fid === 'SA11';
+    const note = isAlBahah
+      ? "31 Dicembre 1923 (Al Bahah / Bilad Ghamid e Zahran): geograficamente parte dei monti Sarawat / Hejaz meridionale, ma politicamente le tribù Ghamid e Zahran prestarono bay'ah (alleanza/sottomissione) a Ibn Saud già nel 1338 AH (1919–1920) dopo la sconfitta hascemita a Turabah (maggio 1919), operando nella sfera del Sultanato del Nejd prima dell'offensiva del 1924 su Ta'if e La Mecca."
+      : '31 Dicembre 1923: Sultanato del Nejd e sue Dipendenze (Ibn Saud — nessuna invasione del Hejaz ancora in corso!).';
     return {
       ...base,
       o: 'SAU',
       fac: 'Neutrale',
-      name: `${meta.hist1931Name} — Sultanato del Nejd`,
-      adminEntity: 'Sultanato del Nejd (NEJD_1921)',
+      name: isAlBahah ? 'Al Bahah / Bilad Ghamid e Zahran (Sfera Saudita dal 1919–20)' : `${meta.hist1931Name} — Sultanato del Nejd`,
+      adminEntity: isAlBahah
+        ? 'Sultanato del Nejd — Alleanza Tribale Ghamid & Zahran (Bay’ah 1919–20 · Monti Sarawat)'
+        : 'Sultanato del Nejd (NEJD_1921)',
       note,
       historicalContext: note,
     };
@@ -241,14 +247,21 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
       };
     }
     const isMecca = fid === 'SA02';
+    const isAlBahah24 = fid === 'SA11';
     const note = isMecca
       ? "5 Settembre / 13 Ottobre 1924: le milizie Ikhwan del Sultanato del Nejd conquistano Ta'if e La Mecca (abdicazione di Sharif Hussein a favore del figlio Ali). Gedda e Medina restano ancora hascemite!"
+      : isAlBahah24
+      ? "31 Dicembre 1924 (Al Bahah / Bilad Ghamid e Zahran): le tribù dei monti Sarawat (già legate da bay'ah a Ibn Saud dal 1919–20 dopo Turabah) sostengono la campagna del Sultanato del Nejd contro l'Hejaz hascemita."
       : "31 Dicembre 1924: Sultanato del Nejd e sue Dipendenze (Ibn Saud · invasione del Hejaz in corso).";
     return {
       ...base,
       o: 'SAU',
       fac: 'Neutrale',
-      name: isMecca ? "Makkah / La Mecca & Ta'if (Conquistate dal Nejd · Ott 1924)" : meta.hist1931Name,
+      name: isMecca
+        ? "Makkah / La Mecca & Ta'if (Conquistate dal Nejd · Ott 1924)"
+        : isAlBahah24
+        ? 'Al Bahah / Bilad Ghamid e Zahran (Sfera Saudita dal 1919–20)'
+        : meta.hist1931Name,
       adminEntity: isMecca
         ? 'Sultanato del Nejd — Occupazione de facto di La Mecca e Ta’if (NEJD_1921)'
         : 'Sultanato del Nejd e sue Dipendenze (NEJD_1921)',

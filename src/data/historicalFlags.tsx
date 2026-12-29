@@ -529,7 +529,7 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   YEM_1923: { dataUrl: YEM_1923_DATA_URL, width: 600, height: 300 },
   RIF_1921: { dataUrl: RIF_1921_DATA_URL, width: 900, height: 600 },
   ASIR_1909: { dataUrl: ASIR_1909_DATA_URL, width: 433, height: 289 },
-  NEJD_1921: { dataUrl: NEJD_1921_DATA_URL, width: 335, height: 227 },
+  NEJD_1921: { dataUrl: NEJD_1921_DATA_URL, width: 750, height: 500 },
   AFG_1921: { dataUrl: AFG_1921_DATA_URL, width: 600, height: 400 },
   ALB_1925: { dataUrl: ALB_1925_DATA_URL, width: 249, height: 249 },
   TUV_1921: { dataUrl: TUV_1921_DATA_URL, width: 780, height: 390 },
@@ -3350,7 +3350,7 @@ HISTORICAL_FLAGS['YEM_1923'] = () =>
   officialSvgFlag('YEM_1923', 'Regno Mutawakkilita dello Yemen — Drappo Rosso con Shahada (1923–1927 · Pre-Spada e 5 Stelle)');
 
 HISTORICAL_FLAGS['HEJAZ_1917'] = () =>
-  officialSvgFlag('HEJAZ_1917', 'Regno Hascemita del Hejaz — Bandiera Quadricolore (1917 – Dic 1925)');
+  officialSvgFlag('HEJAZ_1917', 'Regno Hascemita del Hejaz — Bandiera Panaraba 1920–1925 (Nero/Bianco/Verde)');
 HISTORICAL_FLAGS['HEJAZ'] = HISTORICAL_FLAGS['HEJAZ_1917'];
 
 HISTORICAL_FLAGS['ALB_1920'] = () =>

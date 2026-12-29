@@ -34817,6 +34817,9 @@ export default function App() {
           if (flagHref(getCountryFlagSvg('GRE', 98)) === flagHref(getCountryFlagSvg('GRE', 97))) return fail('gre98_same_as_1924');
           if (flagHref(getCountryFlagSvg('MON', 98)) === flagHref(getCountryFlagSvg('MON', 97))) return fail('mon98_same_as_1924');
           if (flagHref(getCountryFlagSvg('SOV', 98)) === flagHref(getCountryFlagSvg('SOV', 97))) return fail('sov98_same_as_1924');
+          // Anti-map regression guard: NEJD_1921 must be the real Flag_of_Nejd_(1921).svg (750x500, ~50k b64), NEVER the 926 KB map!
+          const nejdSvg = getCountryFlagSvg('NEJD_1921', 98);
+          if (nejdSvg.length > 150000 || !nejdSvg.includes('viewBox="0 0 750 500"')) return fail(`nejd_1921_not_flag_len_${nejdSvg.length}`);
 
           // 4. Co-flags & anti-1924 leak blocks
           if (getSecondaryCoFlag('FIUME', 98)?.code !== 'ITA') return fail('fiume98_no_ita_coflag');
