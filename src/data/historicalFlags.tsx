@@ -2905,7 +2905,7 @@ HISTORICAL_FLAGS['JUGOSLAVIA'] = HISTORICAL_FLAGS['DFJ'];
 HISTORICAL_FLAGS['ZARA'] = HISTORICAL_FLAGS['ITA'];
 
 HISTORICAL_FLAGS['FIUME_1920'] = () =>
-  officialSvgFlag('FIUME_1920', 'Stato Libero di Fiume — Tricolore Viola-Giallo-Blu (1920–1924)');
+  officialSvgFlag('FIUME_1920', 'Stato libero di Fiume — Tricolore Cremisi-Giallo-Blu (#AD0031 / #FFDE18 / #006BAD · 1920–1924)');
 HISTORICAL_FLAGS['FIUME'] = HISTORICAL_FLAGS['FIUME_1920'];
 HISTORICAL_FLAGS['GRE_1863'] = () =>
   officialSvgFlag('GRE_1863', 'Regno di Grecia — Bandiera Reale con Corona (1863 – 24 Mar 1924)');
@@ -5696,7 +5696,7 @@ export function getSecondaryCoFlag(
       if (code === 'FIUME') {
         return {
           code: 'ITA',
-          title: "Regno d'Italia — Governatorato Militare Gen. Gaetano Giardino (Set 1923 – Feb 1924)",
+          title: "Regno d'Italia — Governatorato Militare Gen. Gaetano Giardino (17 Set 1923 – 16 Mar 1924)",
           openTarget: 'ITA',
         };
       }
@@ -9657,6 +9657,7 @@ export function getSecondaryCoFlag(
     }
     if (
       fidUpper === 'IT_FIUME' ||
+      fidUpper === 'IT_CARNARO_LIBURNIA' ||
       fidUpper === 'IT_ZARA' ||
       fidUpper === 'HIST_IT_ZARA_ZARA' ||
       fidUpper.startsWith('HR') ||

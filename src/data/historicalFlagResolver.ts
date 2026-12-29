@@ -10685,8 +10685,8 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   {
     entity_id: 'FIUME_1920',
     match_codes: ['FIUME', 'FIUME_1920', 'FREE_STATE_OF_FIUME'],
-    common_name: 'Stato Libero di Fiume (1920–1924)',
-    historical_name: 'Stato Libero di Fiume — Tricolore Viola-Giallo-Blu (12 Nov 1920 – 22 Feb 1924)',
+    common_name: 'Stato libero di Fiume (1920–1924)',
+    historical_name: 'Stato libero di Fiume / Fiumei Szabadállam / Freistaat Fiume / Slobodna Država Rijeka (12 Nov 1920 – 22 Feb 1924)',
     valid_from: '1920-11-12',
     valid_to: '1924-02-22',
     flag_status: 'official',
@@ -10694,7 +10694,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     file_name: 'Flag_of_the_Free_State_of_Fiume.svg',
     wikidata_item_id: 'Q47488',
     license: 'Public Domain',
-    historical_rationale: 'Tricolore orizzontale viola-giallo-blu dello Stato Libero di Fiume, formalmente ancora vigente al 31 dicembre 1923 sotto il governatorato militare italiano di Gaetano Giardino fino al Trattato di Roma (27 gen / 22 feb 1924).',
+    historical_rationale: 'Tricolore orizzontale cremisi-giallo-blu (amaranto #AD0031, giallo oro #FFDE18, blu #006BAD; proporzioni 2:3) dello Stato libero di Fiume (~28 km²: Corpus Separatum + corridoio costiero Preluca–Cantrida; stemma ufficiale con aquila bicipite nera su scudo cremisi: Coat_of_arms_of_the_Free_State_of_Fiume.svg, CC0). Formalmente ancora vigente al 31 dicembre 1923 sotto il governatorato militare italiano di Gaetano Giardino (17 set 1923 – 16 mar 1924; pres. eletto Riccardo Zanella in esilio a Kraljevica dopo il golpe fascista del 3 mar 1922) fino al Trattato di Roma (27 gen / R.D.L. 22 feb 1924 n. 211).',
     fotw_url: 'https://www.crwflags.com/fotw/flags/hr-rijek.html',
   },
   {

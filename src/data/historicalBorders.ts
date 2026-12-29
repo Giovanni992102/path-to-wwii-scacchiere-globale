@@ -573,21 +573,66 @@ export const ZARA_ENCLAVE_FEATURE: any = {
 // Fiume, Abbazia, Laurana, Mattuglie, Clana, Elsane, Cherso (Cres), Lussino (Lošinj), Unie e Sansego
 // Il confine connette con Istria (HR036), Postumia/Villa del Nevoso (SI_HIST_POSTUMIA) e lascia Castua/Sušak alla Jugoslavia
 // ----------------------------------------------------------------------------
+export const resolveCarnaroLiburnia = (s: number): ResolvedTerritory => {
+  const pw = resolveCroatianAdriaticPostwar(s, {
+    minPostwarStep: 17,
+    liberationTitle: 'Liburnia, Cherso e Lussino (Liberate dalla 4ª Armata Jugoslava — Maggio 1945)',
+    liberationNote:
+      "Nell'aprile-maggio 1945 la 4ª Armata jugoslava (NOVJ) libera Abbazia/Opatija, Laurana, Clana e le isole di Cherso e Lussino dall'occupazione tedesca OZAK, integrandole nella Jugoslavia federale.",
+    liberationAdmin: 'Demokratska Federativna Jugoslavija — Opatija / Cres / Lošinj',
+    titleParigi: 'Opatija (Abbazia), Klana, Cres & Lošinj — RS di Croazia (Trattato di Parigi 1947)',
+    titleMid50s: 'Opatija, Cres (Cherso) & Lošinj (Lussino) — RS di Croazia (RFP di Jugoslavia, 1952–62)',
+    titleSfrj: 'Opatija, Cres & Lošinj — RS di Croazia, SFRJ (Costituzione 7 Aprile 1963)',
+    titleOsimo: 'Opatija, Cres & Lošinj — RS di Croazia, SFRJ (Trattato di Osimo 1975)',
+    titleOsimoInForce: 'Opatija, Cres & Lošinj — RS di Croazia, SFRJ (Post-Osimo 1977–78)',
+    noteParigi:
+      "Trattato di Pace di Parigi (10 febbraio / 15 settembre 1947): Liburnia (Abbazia/Opatija, Volosco, Laurana, Mattuglie, Clana) e le isole di Cherso (Cres), Lussino (Lošinj), Unie e Sansego passano de jure alla RFP di Jugoslavia (RS di Croazia).",
+    note1948:
+      "1948–1951: Abbazia (Opatija), Cherso e Lussino sono integrate nella RS di Croazia dopo la rottura Tito–Stalin (1948), mentre si compie l'esodo della popolazione italiana.",
+    noteMid50s:
+      '1952–1962: la riviera di Opatija e le isole di Cres e Lošinj diventano poli turistici e cantieristici della RS di Croazia nella Jugoslavia non allineata.',
+    noteSfrj:
+      'Costituzione del 7 aprile 1963: Liburnia, Clana e le isole di Cherso e Lussino fanno parte della RS di Croazia nella SFRJ.',
+    noteOsimo:
+      'Trattato di Osimo (10 novembre 1975): chiusura definitiva del contenzioso confinario italo-jugoslavo sull\'Adriatico settentrionale.',
+    noteOsimoInForce:
+      '1977–1978 (Trattato di Osimo in vigore dal 3 aprile 1977): piena integrazione di Opatija, Cres e Lošinj nella RS di Croazia (SFRJ).',
+    adminLocation: 'Opatija / Cres / Lošinj',
+  });
+  if (pw) return pw;
+  if (s >= 13) {
+    return makeResult(
+      'OZAK',
+      'Liburnia, Cherso e Lussino (Operationszone Adriatisches Küstenland)',
+      "Operazione Achse (settembre 1943): Abbazia/Opatija, Volosco, Laurana, Clana e le isole di Cherso e Lussino passano de facto sotto l'amministrazione tedesca dell'OZAK (Gauleiter Friedrich Rainer).",
+      'Asse',
+      'Operationszone Adriatisches Küstenland — Provinz Fiume / Quarnero'
+    );
+  }
+  return makeResult(
+    'ITA',
+    'Provincia del Carnaro — Liburnia, Cherso e Lussino',
+    "Regno d'Italia: Abbazia/Opatija, Volosco, Laurana, Mattuglie, Clana e le isole di Cherso/Cres, Lussino/Lošinj, Unie e Sansego furono assegnate all'Italia già col Trattato di Rapallo (12 nov 1920, Provincia dell'Istria) e aggregate alla nuova Provincia del Carnaro col R.D.L. 22 feb 1924 n. 213.",
+    'Asse',
+    "Regno d'Italia — Provincia del Carnaro (ex Istria 1920–1924)"
+  );
+};
+
 export const FIUME_CARNARO_FEATURE: any = {
   type: 'Feature',
   id: 'IT_FIUME',
   properties: {
     NAME: 'Fiume and Carnaro',
-    NUTS_NAME: 'Provincia del Carnaro (Fiume, Cherso e Lussino)',
-    NAME_ENGL: 'Province of Carnaro (Fiume)',
+    NUTS_NAME: 'Stato Libero di Fiume / Fiume (Rijeka)',
+    NAME_ENGL: 'Fiume (Free State / Rijeka)',
     CNTR_NAME: 'Provincia del Carnaro',
     CNTR_ID: 'IT_FIUME',
     CNTR_CODE: 'IT_FIUME',
-    ADMIN: 'Provincia del Carnaro',
+    ADMIN: 'Stato Libero di Fiume (1920–24) / Provincia del Carnaro (1924–43)',
     SOVEREIGNT: 'Kingdom of Italy',
     CAPITAL: 'Fiume (Rijeka)',
     HISTORICAL_NOTE:
-      "Trattato di Roma (27 gennaio 1924) — Assegnazione della città di Fiume all'Italia. La Provincia del Carnaro comprendeva il capoluogo Fiume (a ovest della Fiumara/Rječina), Abbazia, Laurana, Mattuglie, Clana, Elsane, Villa del Nevoso (dal mandamento carnico) e le isole quarnarine di Cherso (Cres), Lussino (Lošinj), Unie e Sansego; Castua (Kastav) rimase jugoslava.",
+      "Stato Libero di Fiume (1920–1924, Trattato di Rapallo 12 nov 1920): Corpus Separatum ungherese a ovest della Fiumara/Rječina + corridoio costiero occidentale (Cantrida, Zamet, Srdoči, Preluca). Annesso all'Italia col Trattato di Roma (27 gen / R.D.L. 22 feb 1924 n. 211) e unito a Volosco-Abbazia, Clana, Cherso e Lussino nella nuova Provincia del Carnaro (R.D.L. n. 213); Sušak, il Delta e Porto Baross passarono al Regno SCS.",
   },
   geometry: {"type":"MultiPolygon","coordinates":[[[[14.518945879440558,44.474718557496345],[14.456652700794514,44.5268797085334],[14.463387098485974,44.54461449988601],[14.512211481749098,44.52166359342969],[14.54251627136069,44.47576178051709],[14.574504660395142,44.45176765104003],[14.532414674823492,44.43298963666669],[14.518945879440558,44.474718557496345]]],[[[14.278,44.492],[14.285,44.512],[14.322,44.508],[14.318,44.485],[14.278,44.492]]],[[[14.40782831753139,44.61451044227566],[14.42971511002866,44.5696518523838],[14.36573833195974,44.56130606821786],[14.390992323302733,44.6155536652964],[14.40782831753139,44.61451044227566]]],[[[14.256304369473433,44.64372068685641],[14.269773164856367,44.631202010607524],[14.256304369473433,44.612423996234185],[14.2377847758219,44.63015878758678],[14.256304369473433,44.64372068685641]]],[[[14.276507562547827,44.687536053727555],[14.288292758507886,44.66667159331273],[14.256304369473433,44.646850355918644],[14.251253571204835,44.66667159331273],[14.276507562547827,44.687536053727555]]],[[[14.530731075400631,44.628072341545305],[14.495375487520441,44.610337550192696],[14.419613513491463,44.66667159331273],[14.397726720994193,44.66667159331273],[14.397726720994193,44.63015878758678],[14.387625124456996,44.619726557379366],[14.355636735422543,44.646850355918644],[14.345535138885346,44.66667159331273],[14.390992323302733,44.729264974557196],[14.318597548119477,44.88887809673061],[14.30176155389082,44.9139154492284],[14.305128752736557,44.935823132663955],[14.318597548119477,44.945212139850625],[14.364054732536879,44.90974255714542],[14.392675922725594,44.91808834131136],[14.350585937153944,45.04014543473808],[14.318597548119477,45.06309634119438],[14.279874761393565,45.104825262024036],[14.276507562547827,45.12047360733516],[14.296710755622222,45.1444677368122],[14.303445153313682,45.164288974206286],[14.318597548119477,45.173677981392956],[14.353953135999667,45.15489996701962],[14.40109391983993,45.0130216361988],[14.473488695023171,44.962946931203234],[14.451601902525915,44.86175429819133],[14.5071606834805,44.66667159331273],[14.530731075400631,44.628072341545305]]],[[[14.405,45.45],[14.395,45.415],[14.335,45.39],[14.333,45.373],[14.342,45.353],[14.385,45.358],[14.426,45.36],[14.442,45.34],[14.444,45.326],[14.4398,45.3139],[14.439797715530286,45.31388386593264],[14.43977220081268,45.313893120509036],[14.348902337731069,45.346853002836],[14.311863150428017,45.33120465752488],[14.225999579861842,45.15385674399887],[14.18896039255879,45.286346067633005],[14.204112787364586,45.35415556398118],[14.111514819106937,45.48247199553235],[14.11824921679841,45.481428772511606],[14.290097130651274,45.476954672362744],[14.318597548119477,45.4762126574079],[14.385191780990692,45.500172602891624],[14.405,45.45]]]]},
   __layer: 'prov',
@@ -595,45 +640,45 @@ export const FIUME_CARNARO_FEATURE: any = {
   __resolve: (s: number): ResolvedTerritory => {
     const pw = resolveCroatianAdriaticPostwar(s, {
       minPostwarStep: 17,
-      liberationTitle: 'Fiume e Carnaro (Liberata dalla 4ª Armata Jugoslava — Maggio 1945)',
+      liberationTitle: 'Fiume (Liberata dalla 4ª Armata Jugoslava — Maggio 1945)',
       liberationNote:
-        "Nell'aprile-maggio 1945 le truppe della 4ª Armata jugoslava della NOVJ (generale Petar Drapšin) sfondano le linee difensive tedesche dell'OZAK e liberano la città di Fiume e le isole di Cherso e Lussino, integrandole nella nuova Jugoslavia federale.",
+        "Nell'aprile-maggio 1945 le truppe della 4ª Armata jugoslava della NOVJ (generale Petar Drapšin) sfondano le linee difensive tedesche dell'OZAK e liberano la città di Fiume (3 maggio 1945), integrandola nella nuova Jugoslavia federale.",
       liberationAdmin: 'Demokratska Federativna Jugoslavija — Rijeka',
-      titleParigi: 'Rijeka (ex Fiume) & Isole Quarnarine — RS di Croazia (Trattato di Parigi 1947)',
-      titleMid50s: 'Rijeka (ex Fiume), Cherso & Lussino — RS di Croazia (RFP di Jugoslavia, 1952–62)',
-      titleSfrj: 'Rijeka (ex Fiume) & Quarnero — RS di Croazia, SFRJ (Costituzione 7 Aprile 1963)',
-      titleOsimo: 'Rijeka (ex Fiume) & Quarnero — RS di Croazia, SFRJ (Trattato di Osimo 1975)',
-      titleOsimoInForce: 'Rijeka (ex Fiume) & Quarnero — RS di Croazia, SFRJ (Post-Osimo 1977–78)',
+      titleParigi: 'Rijeka (ex Fiume) — RS di Croazia (Trattato di Parigi 1947)',
+      titleMid50s: 'Rijeka (ex Fiume) — RS di Croazia (RFP di Jugoslavia, 1952–62)',
+      titleSfrj: 'Rijeka (ex Fiume) — RS di Croazia, SFRJ (Costituzione 7 Aprile 1963)',
+      titleOsimo: 'Rijeka (ex Fiume) — RS di Croazia, SFRJ (Trattato di Osimo 1975)',
+      titleOsimoInForce: 'Rijeka (ex Fiume) — RS di Croazia, SFRJ (Post-Osimo 1977–78)',
       noteParigi:
-        "Trattato di Pace di Parigi (10 febbraio / 15 settembre 1947): l'intera Provincia italiana del Carnaro (Fiume, Abbazia, Laurana, Cherso e Lussino) è ceduta de jure alla Repubblica Federativa Popolare di Jugoslavia (RS di Croazia).",
+        "Trattato di Pace di Parigi (10 febbraio / 15 settembre 1947): la città di Fiume (ex Provincia del Carnaro; Corpus Separatum e corridoio occidentale) è ceduta de jure alla Repubblica Federativa Popolare di Jugoslavia (RS di Croazia).",
       note1948:
-        "1948–1951: unificata amministrativamente con Sušak nella città di Rijeka (RS di Croazia) dopo il Trattato di Parigi e la rottura Tito–Stalin (1948), mentre prosegue l'esodo degli italiani di Fiume e del Quarnero.",
+        "1948–1951: unificata amministrativamente con Sušak nella città di Rijeka (RS di Croazia) dopo il Trattato di Parigi e la rottura Tito–Stalin (1948), mentre prosegue l'esodo degli italiani di Fiume.",
       noteMid50s:
         '1952–1962: porto industriale e cantieristico ("3. Maj") di punta della Repubblica Popolare di Croazia nella Jugoslavia non allineata; dopo l\'esodo giuliano-dalmata, Rijeka si sviluppa come primo scalo marittimo federale.',
       noteSfrj:
-        'Costituzione del 7 aprile 1963: Rijeka (ex Fiume), Abbazia (Opatija), Cherso (Cres) e Lussino (Lošinj) costituiscono il polo portuale, petrolchimico e turistico settentrionale della RS di Croazia nella SFRJ.',
+        'Costituzione del 7 aprile 1963: Rijeka (ex Fiume) costituisce il polo portuale e petrolchimico settentrionale della RS di Croazia nella SFRJ.',
       noteOsimo:
         'Trattato di Osimo (10 novembre 1975): chiusura definitiva dei contenziosi confinari dell\'Adriatico settentrionale tra Italia e SFRJ; Rijeka è pienamente integrata nella RS di Croazia.',
       noteOsimoInForce:
-        '1977–1978 (Trattato di Osimo in Vigore dal 3 aprile 1977): consolidamento della cooperazione portuale e confinaria Alto Adriatico tra l\'Italia e la RS di Croazia (SFRJ) su Rijeka e il Quarnero.',
+        '1977–1978 (Trattato di Osimo in Vigore dal 3 aprile 1977): consolidamento della cooperazione portuale e confinaria Alto Adriatico tra l\'Italia e la RS di Croazia (SFRJ) su Rijeka.',
       adminLocation: 'Rijeka',
     });
     if (pw) return pw;
     if (s >= 13) {
       return makeResult(
         'OZAK',
-        'Fiume e Carnaro (Operationszone Adriatisches Küstenland)',
-        'Operazione Achse (settembre 1943): la Provincia del Carnaro (Fiume, Abbazia, Cherso e Lussino) viene annessa de facto al Terzo Reich nella Zona d\'operazione del Litorale Adriatico (OZAK) sotto il Gauleiter Friedrich Rainer.',
+        'Fiume (Operationszone Adriatisches Küstenland)',
+        "Operazione Achse (settembre 1943): Fiume (capoluogo della Provincia del Carnaro) viene annessa de facto al Terzo Reich nella Zona d'operazione del Litorale Adriatico (OZAK) sotto il Gauleiter Friedrich Rainer.",
         'Asse',
         'Operationszone Adriatisches Küstenland — Provinz Fiume'
       );
     }
     return makeResult(
       'ITA',
-      'Provincia del Carnaro (Fiume, Abbazia, Cherso e Lussino)',
-      'Regno d\'Italia — Trattato di Roma 1924 (Prefettura del Carnaro)',
+      'Provincia del Carnaro — Fiume (ex Stato Libero 1920–1924)',
+      "Regno d'Italia — Trattato di Roma (27 gen / R.D.L. 22 feb 1924 n. 211): capoluogo della Provincia del Carnaro (ex Corpus Separatum + corridoio occidentale Preluca–Cantrida; unità con Liburnia, Cherso e Lussino per R.D.L. n. 213).",
       'Asse',
-      'Regno d\'Italia — Provincia del Carnaro'
+      "Regno d'Italia — Provincia del Carnaro (Fiume)"
     );
   },
 };

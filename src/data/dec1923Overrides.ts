@@ -81,16 +81,30 @@ export function applyDec1923Overrides(feature: any, base0: ResolvedTerritory): R
   const fid = getFidUpper(feature);
   const res = { ...base0 };
 
-  // ── 1. STATO LIBERO DI FIUME (ancora esistente de iure fino al Tr. Roma 27 Gen / 22 Feb 1924!) ──
+  // ── 1. STATO LIBERO DI FIUME (solo Corpus Separatum + corridoio Preluca–Cantrida, ~28 km²!) ──
   if (fid === 'IT_FIUME') {
     const note =
-      "31 Dicembre 1923: lo Stato Libero di Fiume esiste ancora formalmente de iure (tricolore viola-giallo-blu FIUME_1920), retto dal governatore militare italiano Gen. Gaetano Giardino dal settembre 1923. L'annessione formale all'Italia avverrà solo con il Trattato di Roma (27 gen / 22 feb 1924).";
+      "31 Dicembre 1923: lo Stato libero di Fiume (Fiumei Szabadállam / Freistaat Fiume / Slobodna Država Rijeka, creato dall'art. 4 del Trattato di Rapallo del 12 nov 1920 su ~28 km²: Corpus Separatum a ovest del fiume Eneo/Rječina incl. Drenova e Cosala + corridoio costiero Cantrida–Zamet–Srdoči–Preluca verso l'Istria italiana) esiste ancora formalmente de iure con il tricolore cremisi-giallo-blu (FIUME_1920; stemma aquila bicipite nera su scudo cremisi) e valuta lira italiana. Dopo il colpo di Stato fascista del 3 marzo 1922 che depose il presidente eletto Riccardo Zanella (in esilio a Kraljevica), dal 17 settembre 1923 è retto dal governatore militare italiano Gen. Gaetano Giardino. Cessazione definitiva con il Trattato di Roma (27 gen / R.D.L. 22 feb 1924 n. 211): Fiume e il corridoio all'Italia, Sušak/Delta/Porto Baross al Regno SCS.";
     return {
       ...res,
       o: 'FIUME',
       fac: 'Neutrale',
       name: 'Stato Libero di Fiume (Gov. Mil. Gen. Gaetano Giardino)',
-      adminEntity: "Stato Libero di Fiume — Governatorato Militare Italiano (Gen. Giardino · Pre-Trattato di Roma 1924)",
+      adminEntity: "Stato libero di Fiume / Slobodna Država Rijeka — Gov. Mil. Gen. Gaetano Giardino (17 Set 1923 – 16 Mar 1924 · Rapallo 1920)",
+      note,
+      historicalContext: note,
+    };
+  }
+  // ── 1b. LIBURNIA, CLANA, CHERSO E LUSSINO (GIÀ ITALIA / PROV. DELL'ISTRIA NEL 1923 — MAI FIUME!) ──
+  if (fid === 'IT_CARNARO_LIBURNIA') {
+    const note =
+      "31 Dicembre 1923 (anti-anacronismo critico): Abbazia (Opatija), Volosco, Laurana, Mattuglie, Clana, Rupa e le isole di Cherso (Cres), Lussino (Lošinj), Unie e Sansego NON fecero mai parte dello Stato libero di Fiume! Furono assegnate direttamente al Regno d'Italia col Trattato di Rapallo (12 nov 1920) nella Provincia dell'Istria (Pola) e passeranno alla nuova Provincia del Carnaro solo col R.D.L. 22 febbraio 1924 n. 213.";
+    return {
+      ...res,
+      o: 'ITA',
+      fac: 'Asse',
+      name: "Liburnia, Clana, Cherso e Lussino (Provincia dell'Istria — ITA)",
+      adminEntity: "Regno d'Italia — Provincia dell'Istria / Pola (Trattato di Rapallo 1920 · Pre-Carnaro Feb 1924)",
       note,
       historicalContext: note,
     };

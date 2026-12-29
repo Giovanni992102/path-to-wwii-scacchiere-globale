@@ -14703,6 +14703,7 @@ export function applyStep68Overrides(ft: any, s: number, res: ResolvedTerritory)
   }
   if (
     cleanId === 'IT_FIUME' ||
+    cleanId === 'IT_CARNARO_LIBURNIA' ||
     cleanId === 'IT_ZARA' ||
     cleanId === 'HIST_IT_ZARA_ZARA' ||
     cntr === 'IT_FIUME' ||
@@ -14714,13 +14715,16 @@ export function applyStep68Overrides(ft: any, s: number, res: ResolvedTerritory)
   ) {
     const isDubrovnik = cleanId === 'HR037';
     const isFiume = cleanId === 'IT_FIUME' || cntr === 'IT_FIUME';
+    const isLiburnia = cleanId === 'IT_CARNARO_LIBURNIA';
     const isZara = cleanId === 'IT_ZARA' || cleanId === 'HIST_IT_ZARA_ZARA' || cntr === 'IT_ZARA';
     return makeResult(
       'HRV_REP',
       isDubrovnik
         ? 'Dubrovnik / Ragusa (Assediata · Konavle Occupata da JNA — Rep. di Croazia · Dic 1991)'
+        : isLiburnia
+        ? 'Opatija (Abbazia), Klana, Cres & Lošinj — Repubblica di Croazia (Indip. 8 Ott 1991 · CRO_1990)'
         : isFiume
-        ? 'Rijeka (ex Fiume), Cherso & Lussino — Repubblica di Croazia (Indip. 8 Ott 1991 · CRO_1990)'
+        ? 'Rijeka (ex Fiume) — Repubblica di Croazia (Indip. 8 Ott 1991 · CRO_1990)'
         : isZara
         ? 'Zadar / Zara — Repubblica di Croazia (Indip. 8 Ott 1991 · CRO_1990)'
         : `${rawName || cleanId} — Repubblica di Croazia (Indip. 8 Ott 1991 · CRO_1990)`,
@@ -14833,6 +14837,7 @@ export function applyStep69Overrides(ft: any, s: number, res: ResolvedTerritory)
   }
   if (
     cleanId === 'IT_FIUME' ||
+    cleanId === 'IT_CARNARO_LIBURNIA' ||
     cleanId === 'IT_ZARA' ||
     cleanId === 'HIST_IT_ZARA_ZARA' ||
     cntr === 'IT_FIUME' ||

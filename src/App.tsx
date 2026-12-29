@@ -1290,7 +1290,9 @@ export default function App() {
 
           const zadarDal = findF('HR_HIST_ZADAR');
 
-          const carnaro = findF('Fiume and Carnaro');
+          const carnaro = findF('IT_FIUME');
+
+          const liburnia = findF('IT_CARNARO_LIBURNIA');
 
           const croatLit = findF('HR_HIST_PRIMORJE');
 
@@ -1300,7 +1302,7 @@ export default function App() {
 
           return (
 
-            !!danzig && !!memel && !!zara && !!zadarDal && !!carnaro && !!croatLit && !!panama && !!ararat &&
+            !!danzig && !!memel && !!zara && !!zadarDal && !!carnaro && !!liburnia && !!croatLit && !!panama && !!ararat &&
 
             danzig.__resolve(0).o === 'DANZIG' &&
 
@@ -1319,6 +1321,8 @@ export default function App() {
             zadarDal.__resolve(0).o === 'YUG' &&
 
             carnaro.__resolve(0).o === 'ITA' &&
+
+            liburnia.__resolve(0).o === 'ITA' &&
 
             croatLit.__resolve(0).o === 'YUG' &&
 
@@ -26676,15 +26680,16 @@ export default function App() {
           const ftPostumia = findF('SI_HIST_POSTUMIA');
           const ftSi038 = findF('SI038');
           const ftFiume = findF('IT_FIUME');
+          const ftLiburnia = findF('IT_CARNARO_LIBURNIA');
           const ftPrimorje = findF('HR_HIST_PRIMORJE');
           const ftZara = findF('HIST_IT_ZARA_ZARA');
           const ftHr037 = findF('HR037');
           const ftHr035 = findF('HR035');
-          if (!ftPostumia || !ftSi038 || !ftFiume || !ftPrimorje || !ftZara || !ftHr037 || !ftHr035) {
+          if (!ftPostumia || !ftSi038 || !ftFiume || !ftLiburnia || !ftPrimorje || !ftZara || !ftHr037 || !ftHr035) {
             return fail('missing_1936_border_features');
           }
 
-          // 1. Point-in-polygon precision along Rapallo 1920 & Rome 1924 border
+          // 1. Point-in-polygon precision along Rapallo 1920 & Rome 1924 border (incl. Free State of Fiume vs Italian Istria/Liburnia!)
           const checks: Array<[string, number, number, any, any[]]> = [
             ['Postojna (Postumia)', 14.213, 45.776, ftPostumia, [ftSi038]],
             ['Pivka (S. Pietro Carso)', 14.196, 45.683, ftPostumia, [ftSi038]],
@@ -26692,13 +26697,16 @@ export default function App() {
             ['Podgrad (Castelnuovo)', 14.145, 45.521, ftPostumia, [ftSi038]],
             ['Planina pri Rakeku', 14.253, 45.834, ftSi038, [ftPostumia]],
             ['Cerknica', 14.362, 45.796, ftSi038, [ftPostumia]],
-            ['Klana (Clana)', 14.376, 45.447, ftFiume, [ftPrimorje]],
-            ['Opatija (Abbazia)', 14.307, 45.335, ftFiume, [ftPrimorje]],
-            ['Rijeka (Fiume)', 14.438, 45.329, ftFiume, [ftPrimorje]],
-            ['Kastav (Castua)', 14.349, 45.373, ftPrimorje, [ftFiume]],
-            ['Sušak', 14.455, 45.324, ftPrimorje, [ftFiume]],
-            ['Krk (Veglia)', 14.575, 45.026, ftPrimorje, [ftFiume]],
-            ['Cres (Cherso)', 14.408, 44.960, ftFiume, [ftPrimorje]],
+            ['Klana (Clana)', 14.376, 45.447, ftLiburnia, [ftFiume, ftPrimorje]],
+            ['Opatija (Abbazia)', 14.307, 45.335, ftLiburnia, [ftFiume, ftPrimorje]],
+            ['Volosko', 14.320, 45.348, ftLiburnia, [ftFiume, ftPrimorje]],
+            ['Rijeka (Fiume)', 14.438, 45.329, ftFiume, [ftLiburnia, ftPrimorje]],
+            ['Kantrida (Cantrida)', 14.381, 45.340, ftFiume, [ftLiburnia, ftPrimorje]],
+            ['Gornja Drenova', 14.427, 45.363, ftFiume, [ftLiburnia, ftPrimorje]],
+            ['Kastav (Castua)', 14.349, 45.373, ftPrimorje, [ftFiume, ftLiburnia]],
+            ['Sušak', 14.455, 45.324, ftPrimorje, [ftFiume, ftLiburnia]],
+            ['Krk (Veglia)', 14.575, 45.026, ftPrimorje, [ftFiume, ftLiburnia]],
+            ['Cres (Cherso)', 14.408, 44.960, ftLiburnia, [ftFiume, ftPrimorje]],
             ['Lastovo (Lagosta)', 16.899, 42.768, ftZara, [ftHr037]],
           ];
           for (const [label, lon, lat, expIn, negList] of checks) {
@@ -26781,7 +26789,7 @@ export default function App() {
           const findF = (id: string) =>
             loadedProvs.find((f: any) => f.id === id || f.properties?.id === id || f.properties?.NUTS_ID === id);
           if (loadedProvs && loadedProvs.length > 0) {
-            for (const eid of ['HR_HIST_PRIMORJE', 'HR_HIST_ZADAR', 'IT_FIUME', 'HIST_IT_ZARA_ZARA']) {
+            for (const eid of ['HR_HIST_PRIMORJE', 'HR_HIST_ZADAR', 'IT_FIUME', 'IT_CARNARO_LIBURNIA', 'HIST_IT_ZARA_ZARA']) {
               const feat = findF(eid);
               if (!feat || !feat.__resolve) return fail(`missing_${eid}`);
               const r18 = feat.__resolve(18);
@@ -30138,7 +30146,7 @@ export default function App() {
               if (fidUpper === 'ROM_BES_JUD_HOTIN' && tr68.o !== 'MDA') return fail(`hotin_68_not_mda_${tr68.o}`);
               if (fidUpper === 'SOV_ADM1_UKR_89_CHERNIVTSI_OBLAST' && tr68.o !== 'UKR') return fail(`chernivtsi_68_not_ukr_${tr68.o}`);
               if (/^(HR034|HR_HIST_ZADAR|HR032|HR027|HR028|HR024|HR025|HR026)_RSK$/.test(fidUpper) && (tr68.o !== 'RSK' || tr68.fac !== 'Neutrale')) return fail(`rsk_68_${fidUpper}_got_${tr68.o}_${tr68.fac}`);
-              if ((fidUpper === 'HR034' || fidUpper === 'HR_HIST_ZADAR' || fidUpper === 'HR032' || fidUpper === 'HR027' || fidUpper === 'HR028' || fidUpper === 'HR024' || fidUpper === 'HR025' || fidUpper === 'HR026' || fidUpper === 'HR036' || fidUpper === 'HR_HIST_PRIMORJE' || fidUpper === 'HR037' || fidUpper === 'IT_FIUME' || fidUpper === 'IT_ZARA' || fidUpper === 'HIST_IT_ZARA_ZARA') && (tr68.o !== 'HRV_REP' || tr68.fac !== 'Neutrale')) return fail(`hrv_68_${fidUpper}_got_${tr68.o}_${tr68.fac}`);
+              if ((fidUpper === 'HR034' || fidUpper === 'HR_HIST_ZADAR' || fidUpper === 'HR032' || fidUpper === 'HR027' || fidUpper === 'HR028' || fidUpper === 'HR024' || fidUpper === 'HR025' || fidUpper === 'HR026' || fidUpper === 'HR036' || fidUpper === 'HR_HIST_PRIMORJE' || fidUpper === 'HR037' || fidUpper === 'IT_FIUME' || fidUpper === 'IT_CARNARO_LIBURNIA' || fidUpper === 'IT_ZARA' || fidUpper === 'HIST_IT_ZARA_ZARA') && (tr68.o !== 'HRV_REP' || tr68.fac !== 'Neutrale')) return fail(`hrv_68_${fidUpper}_got_${tr68.o}_${tr68.fac}`);
               if ((fidUpper === 'SI043' || fidUpper === 'SI044') && (tr68.o !== 'SVN_REP' || tr68.fac !== 'Neutrale')) return fail(`svn_68_${fidUpper}_got_${tr68.o}_${tr68.fac}`);
               if (/^MK00[1-8]$/.test(fidUpper) && (tr68.o !== 'MKD' || tr68.fac !== 'Neutrale')) return fail(`mkd_68_${fidUpper}_got_${tr68.o}_${tr68.fac}`);
               if (tr68.o === 'DFJ' && tr68.fac !== 'Neutrale') return fail(`dfj_68_fac_${fidUpper}_${tr68.fac}`);
@@ -34638,6 +34646,7 @@ export default function App() {
 
           // 5. Key territorial checks: Fiume/Sušak, Oltre Giuba (UK/Kenya 1924 -> ITA 1925+), Leticia PRU, 7 SENUSSI
           if (ownAt('IT_FIUME', 97) !== 'ITA') return fail(`it_fiume_97=${ownAt('IT_FIUME', 97)}`);
+          if (ownAt('IT_CARNARO_LIBURNIA', 97) !== 'ITA') return fail(`it_carnaro_liburnia_97=${ownAt('IT_CARNARO_LIBURNIA', 97)}`);
           if (ownAt('HR_HIST_PRIMORJE', 97) !== 'YUG') return fail(`hr_hist_primorje_97=${ownAt('HR_HIST_PRIMORJE', 97)}`);
           if (ownAt('SO_OLTREGIUBA', 97) !== 'UK') return fail(`oltregiuba97=${ownAt('SO_OLTREGIUBA', 97)}`);
           if (getSecondaryCoFlag('UK', 97, { fidUpper: 'SO_OLTREGIUBA' })?.code !== 'KEN_1921') return fail('oltregiuba97_no_ken1921_coflag');
@@ -34777,6 +34786,8 @@ export default function App() {
 
           // 2. Core 1923 territorial assertions
           if (ownAt('IT_FIUME', 98) !== 'FIUME') return fail(`it_fiume_98=${ownAt('IT_FIUME', 98)}`);
+          if (ownAt('IT_CARNARO_LIBURNIA', 98) !== 'ITA') return fail(`it_carnaro_liburnia_98=${ownAt('IT_CARNARO_LIBURNIA', 98)}`);
+          if (ownAt('HR_HIST_PRIMORJE', 98) !== 'YUG') return fail(`hr_hist_primorje_98=${ownAt('HR_HIST_PRIMORJE', 98)}`);
           if (ownAt('MEMEL_HIST_TERRITORY', 98) !== 'LIT') return fail(`memel_98=${ownAt('MEMEL_HIST_TERRITORY', 98)}`);
           if (ownAt('SA02', 98) !== 'HEJAZ' || ownAt('SA03', 98) !== 'HEJAZ' || ownAt('SA07', 98) !== 'HEJAZ') return fail('hejaz98_not_intact');
           if (ownAt('SA09', 98) !== 'ASIR' || ownAt('SA14', 98) !== 'ASIR') return fail('asir98_wrong');

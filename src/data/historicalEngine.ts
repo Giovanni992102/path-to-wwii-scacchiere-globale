@@ -927,6 +927,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     cleanId === 'HR_HIST_PRIMORJE' ||
     cleanId === 'HR_HIST_ZADAR' ||
     cleanId === 'IT_FIUME' ||
+    cleanId === 'IT_CARNARO_LIBURNIA' ||
     cleanId === 'HIST_IT_ZARA_ZARA' ||
     cleanId === 'HIST_IT_ZARA' ||
     cleanId === 'ITH43' ||
@@ -2818,6 +2819,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     cleanId === 'HR_HIST_PRIMORJE' ||
     cleanId === 'HR_HIST_ZADAR' ||
     cleanId === 'IT_FIUME' ||
+    cleanId === 'IT_CARNARO_LIBURNIA' ||
     cleanId === 'HIST_IT_ZARA_ZARA' ||
     cleanId === 'HIST_IT_ZARA' ||
     cleanId === 'ITH43' ||

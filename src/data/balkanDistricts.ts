@@ -3857,7 +3857,7 @@ export const BALKAN_DISTRICTS_CATALOG: BalkanDistrictDef[] = [
       "vinodol"
     ],
     "preAdminTitle": "Kraljevina Jugoslavija — Savska Banovina (Sušak)",
-    "preNote": "Città di Sušak (porto gemello di Fiume sul fiume Eneo/Rječina), isole di Veglia (Krk) e Arbe (Rab); le confinanti Fiume, Cherso e Lussino costituivano la Provincia italiana del Carnaro.",
+    "preNote": "Città di Sušak (porto gemello sul fiume Eneo/Rječina; nel 1920–24 frontaliera con lo Stato libero di Fiume, poi col Trattato di Roma 1924 comprensiva di Delta e Porto Baross), Castua (Kastav), isole di Veglia (Krk) e Arbe (Rab); le confinanti Fiume, Abbazia, Cherso e Lussino costituivano la Provincia italiana del Carnaro.",
     "postName": "Hrvatsko Primorje (Banovina Hrvatska)",
     "postAdminTitle": "Kraljevina Jugoslavija — Banovina Hrvatska",
     "postNote": "Incluso nella Banovina Hrvatska autonoma dal 1939.",

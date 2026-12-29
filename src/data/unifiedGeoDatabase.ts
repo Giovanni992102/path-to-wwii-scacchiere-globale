@@ -22,6 +22,7 @@ import {
   MEMEL_TERRITORY_FEATURE,
   ZARA_ENCLAVE_FEATURE,
   FIUME_CARNARO_FEATURE,
+  resolveCarnaroLiburnia,
   PANAMA_CANAL_ZONE_FEATURE,
   TURKEY_MOUNT_ARARAT_FEATURE,
   FRENCH_GUIANA_FEATURE,
@@ -68,6 +69,7 @@ const precisionFeatures = [
   MEMEL_TERRITORY_FEATURE,
   ZARA_ENCLAVE_FEATURE,
   FIUME_CARNARO_FEATURE,
+  resolveCarnaroLiburnia,
   PANAMA_CANAL_ZONE_FEATURE,
   TURKEY_MOUNT_ARARAT_FEATURE,
   FRENCH_GUIANA_FEATURE,
@@ -111,6 +113,9 @@ precisionFeatures.forEach((f) => {
     }
   }
 });
+
+// 1b. Sub-entità scisse watertight con resolver dedicato
+RESOLVER_REGISTRY['IT_CARNARO_LIBURNIA'] = resolveCarnaroLiburnia;
 
 // 2. Distretti cecoslovacchi
 CZECHOSLOVAKIA_REGIONAL_FEATURES.forEach((f) => {

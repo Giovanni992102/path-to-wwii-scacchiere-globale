@@ -176,6 +176,32 @@ export function applyDec1924Overrides(feature: any, res: ResolvedTerritory): Res
     return { ...res, o: 'YUG', fac: 'Neutrale', adminEntity: "Regno SCS — Sušak, Delta & Porto Baross (Trattato di Roma 27 Gen 1924)" };
   }
   if (res.o === 'YUG') return { ...res, o: 'YUG', fac: 'Neutrale', adminEntity: "Regno dei Serbi, Croati e Sloveni (33 Oblast')" };
+  if (fid === 'IT_FIUME' && res.o === 'ITA') {
+    const note =
+      "31 Dicembre 1924: con il Trattato di Roma (27 gen 1924) e il R.D.L. 22 feb 1924 n. 211 cessa lo Stato libero di Fiume (1920–1924). Fiume (Corpus Separatum a ovest della Rječina/Eneo) e il corridoio costiero occidentale (Cantrida–Preluca) entrano nella nuova Provincia del Carnaro (R.D.L. n. 213), mentre Sušak, il Delta dell'Eneo e Porto Baross passano al Regno SCS.";
+    return {
+      ...res,
+      o: 'ITA',
+      fac: 'Asse',
+      name: 'Fiume — Provincia del Carnaro (Annessione 22 Feb 1924)',
+      adminEntity: "Regno d'Italia — Provincia del Carnaro (Trattato di Roma 27 Gen / R.D.L. 22 Feb 1924 n. 211–213)",
+      note,
+      historicalContext: note,
+    };
+  }
+  if (fid === 'IT_CARNARO_LIBURNIA' && res.o === 'ITA') {
+    const note =
+      "31 Dicembre 1924: Abbazia (Opatija), Volosco, Laurana, Mattuglie, Clana e le isole di Cherso e Lussino (italiane già dal 1920 in Provincia dell'Istria) sono aggregate alla nuova Provincia del Carnaro col R.D.L. 22 feb 1924 n. 213.";
+    return {
+      ...res,
+      o: 'ITA',
+      fac: 'Asse',
+      name: 'Liburnia, Cherso e Lussino — Provincia del Carnaro (R.D.L. 22 Feb 1924)',
+      adminEntity: "Regno d'Italia — Provincia del Carnaro (trasferiti dall'Istria col R.D.L. 22 Feb 1924 n. 213)",
+      note,
+      historicalContext: note,
+    };
+  }
   if (fid.startsWith('IT') && res.o === 'ITA') {
     return {
       ...res,
