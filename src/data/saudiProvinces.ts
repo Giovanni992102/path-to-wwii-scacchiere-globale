@@ -14,6 +14,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1922,
   STEP_DIC_1923,
   STEP_DIC_1924,
   STEP_DIC_1925,
@@ -172,6 +173,68 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   const fid = String(feature?.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
   const meta = SAUDI_PROVINCE_META[fid];
   if (!meta) return base;
+
+  if (step === STEP_DIC_1922) {
+    if (fid === 'SA02' || fid === 'SA03' || fid === 'SA07') {
+      const note =
+        "31 Dicembre 1922: Regno Hascemita del Hejaz (Re Hussein bin Ali) pienamente intatto (La Mecca, Ta'if, Medina, Gedda, Ma'an e Aqaba — nessuna invasione saudita fino a set 1924!).";
+      return {
+        ...base,
+        o: 'HEJAZ',
+        fac: 'Neutrale',
+        name: `${meta.hist1931Name} — Regno del Hejaz (Intatto · Re Hussein bin Ali)`,
+        adminEntity: 'Regno Hascemita del Hejaz (HEJAZ_1917 · Intatto)',
+        note,
+        historicalContext: note,
+      };
+    }
+    if (fid === 'SA09' || fid === 'SA14') {
+      const note =
+        fid === 'SA14'
+          ? "31 Dicembre 1922: Alto 'Asir / Abha (territorio dell'ex sceiccato al-Ayed, spartito/conteso tra sfera saudita dopo la campagna del 1920–22 e rivendicazioni idrisite dell'Asir fino al Trattato di La Mecca del 21 ott 1926)."
+          : "31 Dicembre 1922: l'Emirato idrisita dell'Asir (Sabya / Jizan, Tihamat 'Asir) è pienamente indipendente (protettorato saudita solo il 21 ott 1926).";
+      return {
+        ...base,
+        o: 'ASIR',
+        fac: 'Neutrale',
+        name: fid === 'SA14' ? "'Asir / Abha (Alto 'Asir — Conteso Idrisiti/Nejd fino al 1926)" : "Emirato Idrisita dell'Asir (Indipendente fino al 21 Ott 1926)",
+        adminEntity: fid === 'SA14' ? "Alto 'Asir — Abha (Conteso tra Emirato Idrisita e Sultanato del Nejd)" : "Emirato Idrisita dell'Asir — Sabya",
+        note,
+        historicalContext: note,
+      };
+    }
+    const isAlBahah = fid === 'SA11';
+    const isAlJawf = fid === 'SA12';
+    const isUqayr = fid === 'SA04' || fid === 'SA08';
+    const note = isAlBahah
+      ? "31 Dicembre 1922 (Al Bahah / Bilad Ghamid e Zahran): le tribù Ghamid e Zahran prestarono bay'ah a Ibn Saud già nel 1338 AH (1919–1920) dopo la sconfitta hascemita a Turabah (mag 1919), operando nella sfera del Sultanato del Nejd."
+      : isAlJawf
+        ? "31 Dicembre 1922 (Al-Jawf / Jauf): conquistata da Ibn Saud nel luglio 1922 (dopo la caduta dell'Emirato di Ha'il nel nov 1921) e incorporata nel Sultanato del Nejd."
+        : isUqayr
+          ? "31 Dicembre 1922 (Trattato di Uqayr, 2 dic 1922): delimitazione dei confini tra Sultanato del Nejd, Iraq e Kuwait con l'istituzione delle due Zone Neutrali (saudita-irachena e saudita-kuwaitiana)."
+          : '31 Dicembre 1922: Sultanato del Nejd e sue Dipendenze (Ibn Saud — nessuna invasione del Hejaz ancora in corso!).';
+    return {
+      ...base,
+      o: 'SAU',
+      fac: 'Neutrale',
+      name: isAlBahah
+        ? 'Al Bahah / Bilad Ghamid e Zahran (Sfera Saudita dal 1919–20)'
+        : isAlJawf
+          ? 'Al-Jawf (Conquistata dal Nejd · Lug 1922)'
+          : isUqayr
+            ? `${meta.hist1931Name} — Nejd (Trattato di Uqayr 2 Dic 1922)`
+            : `${meta.hist1931Name} — Sultanato del Nejd`,
+      adminEntity: isAlBahah
+        ? 'Sultanato del Nejd — Alleanza Tribale Ghamid & Zahran (Bay’ah 1919–20)'
+        : isAlJawf
+          ? 'Sultanato del Nejd — Oasi di Al-Jawf (Annessa Lug 1922)'
+          : isUqayr
+            ? 'Sultanato del Nejd — Frontiera & Zone Neutrali (Trattato di Uqayr 2 Dic 1922)'
+            : 'Sultanato del Nejd e sue Dipendenze (NEJD_1921)',
+      note,
+      historicalContext: note,
+    };
+  }
 
   if (step === STEP_DIC_1923) {
     if (fid === 'SA02' || fid === 'SA03' || fid === 'SA07') {

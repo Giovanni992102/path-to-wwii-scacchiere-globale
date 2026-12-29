@@ -175,6 +175,24 @@ export interface HistoricalCity {
 }
 
 export function getCityIsCapital(city: HistoricalCity, step: number): boolean {
+  if (step === 99) {
+    const nm = String(city.name || '').toLowerCase();
+    if (
+      nm.includes("yan'an") || nm.includes('yanan') || nm.includes("bao'an") || nm.includes('baoan') || nm.includes('ruijin') ||
+      nm.includes('kiev') || nm.includes('kyiv') || nm.includes('fuzhou') || nm.includes('kashgar') || nm.includes('leticia') ||
+      nm.includes('vatican') || nm.includes('dushanbe') || nm.includes('stalinabad') ||
+      nm.includes('canberra') || nm.includes('nanjing') || nm.includes('nanchino') || nm.includes('wuhan') ||
+      nm.includes('petrograd') || nm.includes('leningrad') || nm.includes('canton') || nm.includes('guangzhou')
+    ) return false;
+    if (
+      nm.includes('kharkov') || nm.includes('kharkiv') || nm.includes('charkov') ||
+      nm.includes('saar') || nm.includes("st. john") || nm.includes('madrid') || nm.includes('kufra') ||
+      nm.includes('beijing') || nm.includes('pechino') || nm.includes('melbourne') ||
+      nm.includes('ankara') || nm.includes('fiume') || nm.includes('rijeka') ||
+      nm.includes('memel') || nm.includes('klaip')
+    ) return true;
+    return getCityIsCapital(city, 0);
+  }
   if (step === 98) {
     const nm = String(city.name || '').toLowerCase();
     if (
@@ -398,6 +416,40 @@ export function getCityIsCapital(city: HistoricalCity, step: number): boolean {
 }
 
 export function getCityOwner(city: HistoricalCity, step: number): string {
+  if (step === 99) {
+    const nm = String(city.name || '').toLowerCase();
+    if (nm.includes('vatican')) return 'ITA';
+    if (nm.includes('fiume') || nm.includes('rijeka')) return 'FIUME';
+    if (nm.includes('memel') || nm.includes('klaip')) return 'MEMEL';
+    if (nm.includes('saar')) return 'SAAR';
+    if (nm.includes('ankara') || nm.includes('istanbul') || nm.includes('constantinople') || nm.includes('costantinopoli') || nm.includes('izmir') || nm.includes('smyrna')) return 'TUR';
+    if (nm.includes('petrograd') || nm.includes('leningrad') || nm.includes('vladivostok') || nm.includes('chita')) return 'SOV';
+    if (nm.includes('bukhara')) return 'BUKHARA';
+    if (nm.includes('khiva') || nm.includes('khorezm')) return 'KHOREZM';
+    if (
+      nm.includes('mukden') || nm.includes('shenyang') || nm.includes('changchun') ||
+      nm.includes('hsinking') || nm.includes('xinjing') || nm.includes('jilin') ||
+      nm.includes('kirin') || nm.includes('qiqihar') || nm.includes('tsitsihar') ||
+      nm.includes('harbin') || nm.includes('jinzhou') || nm.includes('chinchow') ||
+      nm.includes('chengde') || nm.includes('jehol') || nm.includes('rehe') ||
+      nm.includes('beijing') || nm.includes('beiping') || nm.includes('pechino') ||
+      nm.includes('tianjin') || nm.includes('jinan') || nm.includes('qingdao') || nm.includes('tsingtao') ||
+      nm.includes('shanghai') || nm.includes('nanjing') || nm.includes('nanchino') ||
+      nm.includes('hangzhou') || nm.includes('taiyuan') ||
+      nm.includes('wuhan') || nm.includes('nanchang') || nm.includes('fuzhou') ||
+      nm.includes('canton') || nm.includes('guangzhou')
+    ) return 'BEIYANG';
+    if (nm.includes('kashgar')) return 'XIN';
+    if (nm.includes('kufra') || nm.includes('murzuq') || nm.includes('sabha') || nm.includes('sebha') || nm.includes('giofra')) return 'SENUSSI';
+    if (nm.includes('leticia')) return 'PRU';
+    if (nm.includes("st. john")) return 'NFLD';
+    if (nm.includes('baghdad') || nm.includes('mosul')) return 'UK';
+    if (nm.includes('addis') || nm.includes('gondar') || nm.includes('harar') || nm.includes('adwa') || nm.includes('makall')) return 'ETH';
+    if (nm.includes('kathmandu')) return 'NEP';
+    if (nm.includes('manila')) return 'USA';
+    if (nm.includes('rangoon') || nm.includes('yangon') || nm.includes('aden')) return 'RAJ';
+    return getCityOwner(city, 0);
+  }
   if (step === 98) {
     const nm = String(city.name || '').toLowerCase();
     if (nm.includes('vatican')) return 'ITA';

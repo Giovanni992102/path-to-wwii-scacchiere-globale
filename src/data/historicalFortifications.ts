@@ -8017,6 +8017,108 @@ export const HISTORICAL_FORTIFICATION_LINES: FortificationLine[] = [
     ],
     activeSteps: [98],
   },
+  {
+    id: "rhineland_occupied_pre_ruhr_1922",
+    name: "Renania Occupata & Teste di Ponte Düsseldorf–Duisburg (Ruhr Libera · Dic 1922)",
+    nation: "FRA / UK / BEL vs. GER",
+    builder: "Trattato di Versailles & Sanzioni di Londra (Mar 1921)",
+    description:
+      "Al 31 dicembre 1922 solo le tre zone renane e Düsseldorf/Duisburg sono presidiate dagli Alleati; il bacino della Ruhr (Essen, Bochum, Dortmund) resta sotto pieno controllo tedesco fino all'11 gennaio 1923.",
+    type: "field",
+    color: "#60a5fa",
+    coordinates: [
+      [6.76, 51.43], [6.78, 51.23], [6.96, 50.94], [7.60, 50.36], [8.27, 49.99], [8.46, 49.49],
+    ],
+    keyForts: [
+      { name: "Düsseldorf / Duisburg", coords: [6.78, 51.23], desc: "Occupate mar 1921; Ruhr ancora libera!" },
+    ],
+    activeSteps: [99],
+  },
+  {
+    id: "mudanya_armistice_thrace_straits_1922",
+    name: "Linea d'Armistizio di Mudanya & Zona degli Stretti Occupata (Dic 1922)",
+    nation: "TUR (GNA) vs. Alleati (UK / FRA / ITA)",
+    builder: "Armistizio di Mudanya (11 Ott 1922)",
+    description:
+      "La Tracia Orientale è tornata alla GNA di Ankara, ma Costantinopoli e gli Stretti/Dardanelli (Çanakkale) restano ancora presidiati dalle forze alleate fino all'ottobre 1923.",
+    type: "medium",
+    color: "#f97316",
+    coordinates: [
+      [26.35, 41.67], [27.50, 41.30], [28.98, 41.01], [29.10, 40.38], [26.41, 40.15],
+    ],
+    keyForts: [
+      { name: "Costantinopoli (Occupata)", coords: [28.98, 41.01], desc: "Califfato di Abdülmecid II · Occupazione alleata." },
+    ],
+    activeSteps: [99],
+  },
+  {
+    id: "irish_partition_civil_war_front_1922",
+    name: "Confine Irlanda del Nord (Opt-out 7 Dic) & Guerra Civile Irlandese (Dic 1922)",
+    nation: "IRE (Stato Libero) vs. UK / IRA Anti-Trattato",
+    builder: "Trattato Anglo-Irlandese (6 Dic 1922)",
+    description:
+      "Separazione tra lo Stato Libero d'Irlanda (26 contee, guerra civile in corso, fuori SdN) e l'Irlanda del Nord (6 contee rimaste nel Regno Unito).",
+    type: "field",
+    color: "#22c55e",
+    coordinates: [
+      [-8.16, 54.65], [-7.55, 54.15], [-6.85, 54.25], [-6.25, 54.05],
+    ],
+    keyForts: [
+      { name: "Dublino (Governo Cosgrave)", coords: [-6.26, 53.35], desc: "Guerra civile attiva fino a mag 1923." },
+    ],
+    activeSteps: [99],
+  },
+  {
+    id: "central_asia_bukhara_khorezm_1922",
+    name: "Frontiera Esterna Bukhara (BPSR) & Khorezm (KhPSR) (Dic 1922)",
+    nation: "BUKHARA / KHOREZM vs. URSS (RSFS Russa)",
+    builder: "Assetto Pre-Delimitazione Asia Centrale (1922–1924)",
+    description:
+      "Confine tra le repubbliche sovietiche popolari formalmente esterne all'URSS (Bukhara e Khorezm pre-KhSSR) e la RSFS Russa (RSSA del Turkestan).",
+    type: "field",
+    color: "#ef4444",
+    coordinates: [
+      [58.50, 42.30], [60.63, 41.55], [63.50, 40.50], [66.50, 39.20], [69.00, 38.20], [71.50, 37.50],
+    ],
+    keyForts: [
+      { name: "Bukhara (BPSR)", coords: [64.42, 39.77], desc: "Separata dall'URSS fino a ott 1924." },
+    ],
+    activeSteps: [99],
+  },
+  {
+    id: "uqayr_neutral_zones_arabia_1922",
+    name: "Protocollo di Uqayr — Zone Neutrali Arabia / Iraq / Kuwait (2 Dic 1922)",
+    nation: "SAU (Nejd) vs. IRQ / KWT (UK)",
+    builder: "Trattato di Uqayr (2 Dic 1922)",
+    description:
+      "Delimitazione della frontiera nord-orientale del Sultanato del Nejd con la creazione delle due Zone Neutrali saudita-irachena e saudita-kuwaitiana.",
+    type: "field",
+    color: "#eab308",
+    coordinates: [
+      [44.50, 29.85], [46.50, 29.10], [47.75, 28.90], [48.45, 28.55],
+    ],
+    keyForts: [
+      { name: "Al-Uqayr", coords: [50.21, 25.66], desc: "Sede della conferenza del 2 dic 1922." },
+    ],
+    activeSteps: [99],
+  },
+  {
+    id: "sakhalin_north_ayan_white_remnant_1922",
+    name: "Frontiera di Sakhalin Settentrionale (50° Parallelo · Dic 1922)",
+    nation: "JAP vs. SOV (RSFS Russa)",
+    builder: "Occupazione Militare Giapponese (1920–1925)",
+    description:
+      "Dopo il ritiro giapponese da Vladivostok (ott 1922) e l'assorbimento della FER (15 nov), il Giappone continua ad occupare Sakhalin Settentrionale a nord del 50° parallelo.",
+    type: "medium",
+    color: "#f43f5e",
+    coordinates: [
+      [142.00, 50.00], [144.20, 50.00], [143.20, 54.20], [141.90, 53.30],
+    ],
+    keyForts: [
+      { name: "Aleksandrovsk-Sachalinskij", coords: [142.16, 50.90], desc: "Restituita all'URSS nel mag 1925." },
+    ],
+    activeSteps: [99],
+  },
 ];
 
 export const HISTORICAL_NAVAL_BASES: NavalBase[] = [

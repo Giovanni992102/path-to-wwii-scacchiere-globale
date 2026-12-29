@@ -135,6 +135,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   95: '1926-12-31', // DIC 1926: Germania nella SdN & Locarno; Preavvisi BRA/SPR; Dichiarazione Balfour; Colonia evacuata; Spedizione del Nord KMT (16 vs 28 BEIYANG); Hejaz & Sultanato Nejd; Mosul Iraq; Fine Rif; Gomel' BSSR; Era Shōwa.
   96: '1925-12-31', // DIC 1925: Germania FUORI SdN; Firma Locarno; Ruhr evacuata ma Colonia occupata; Rep. d'Albania; Reza Shah Pahlavi; URSS 6 SSR (Gomel' RSFSR); Svalbard NOR; Sakhalin Nord URSS; Caduta Hejaz -> Nejd; ASIR indip.; Mosul contestata; RIF attiva; Oltre Giuba ITA; Canton KMT (3 vs 41).
   97: '1924-12-31', // DIC 1924: Intercalato tra DIC 1923 e DIC 1925 · Estinzione Stato Libero di Fiume (Tr. Roma 27 gen / 22 feb); 1ª Costituzione URSS (31 gen, 4 SSR; morte Lenin 21 gen / Leningrado 26 gen; delimitazione Asia Centrale 27 ott; RSSA Moldava 12 ott; 1° allargamento RSSB mar; RUS_SFSR_1918); Abolizione Califfato (3 mar) & Losanna in vigore (6 ago); 2ª Rep. Ellenica (25 mar, GRE_1924); Rep. Popolare di Mongolia (26 nov, Ulan Bator, MON_1924); Fine occupazione USA & ingresso SdN Rep. Dominicana (29 set — unico nuovo membro 1924; GER ancora fuori!); Piano Dawes / Reichsmark (Ruhr & tutte e 3 le zone renane ANCORA occupate!); Crisi Matteotti (NO 3 gen 1925!); 2° Baldwin / Cartel des Gauches; Ebert/Marx; Principato Albania (Zogu 24 dic, ALB_1920); Kristiania (non Oslo!); Sakhalin Nord ANCORA JAP; Sun Yat-sen vivo a Canton (2 vs 42 BEIYANG); Hejaz spaccato (SA02 La Mecca/Ta'if Nejd vs SA03/SA07 Medina/Gedda HEJAZ_1917); ASIR indip.; RIF massima espansione (Xauen); Oltre Giuba ancora Kenya; Giarabub ancora Egitto; Khuzestan sottomesso (Qajar titolare).
+  99: '1922-12-31', // DIC 1922: Nuova prima tappa cronologica assoluta (100 fasi) · Fondazione URSS (30 dic, 4 SSR, NO bandiera federale ancora!), Fine Impero Ottomano (1° nov, Califfato/GNA Ankara, Costantinopoli/Stretti occupati!), Stato Libero d'Irlanda (6 dic, guerra civile, fuori SdN), Regno d'Egitto (28 feb, EGY_1914 rossa!), Fine FER (15 nov), Ruhr LIBERA (solo Düsseldorf/Duisburg), Memel SdN/Petisné (MEMEL_1920), Ungheria SdN (18 set), Marcia su Roma, Trattato di Uqayr, Qingdao restituito, Sakhalin Nord JAP, Harding USA, DOM occupata USA (Piano Hughes–Peynado).
   98: '1923-12-31', // DIC 1923: Nuova prima tappa cronologica assoluta · Repubblica di Turchia (29 ott, Ankara 13 ott, Califfato ancora esistente!); Losanna firmato (24 lug, non in vigore fino al 6 ago 1924); Occupazione franco-belga della Ruhr (11 gen, Rentenmark 15 nov, Putsch Monaco 8–9 nov); Memel/Klaipėda alla Lituania; Confini orientali polacchi riconosciuti (15 mar); Stato Libero di Fiume (FIUME_1920, Gov. Giardino); URSS pre-Costituzione (SOV_1923, Lenin vivo, Pietrogrado, RSSB ridotta, no MASSR); Bukhara (BPSR) & Khorezm (KhSSR) separate; Regno di Grecia (GRE_1863); Mongolia Bogd Khanato (Urga, MON_1921); Irlanda (10 set) & Etiopia (28 set) ammesse nella SdN (DOM ancora fuori e occupata USA!); Mandati Medio Oriente in vigore (29 set); Iraq IRQ_1921 (Mosul contesa); Hejaz intatto (Re Hussein bin Ali); Oltre Giuba ancora Kenya UK (KEN_1921); Rhodesia Meridionale autogovernata (1° ott, no SRHOD_1924); Nepal trattato 21 dic; Baldwin ancora PM UK; Primo de Rivera; Cankov; Coolidge; Kantō/Toranomon; Sakhalin Nord JAP; Rivolta de la Huerta (Messico).
 };
 
@@ -1224,6 +1225,21 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: "Prinsenvlag arancio-bianco-blu dell'Unione Sudafricana recante al centro le tre bandiere miniaturizzate dell'Union Jack, dello Stato Libero d'Orange e del Transvaal (ufficiale dal 1928 al 1994).",
     fotw_url: 'https://www.crwflags.com/fotw/flags/za1928.html',
+  },
+  {
+    entity_id: 'TANGER_PRE_1923_DIPLO',
+    match_codes: ['TANGER', 'TANGIER', 'TANGERI', 'INT_TANGER'],
+    common_name: 'Tangeri — Regime Diplomatico Internazionale (1912–1923)',
+    historical_name: 'Tanger — Regime Diplomatico pre-Statuto Internazionale (30 Mar 1912 – 17 Dic 1923)',
+    valid_from: '1912-03-30',
+    valid_to: '1923-12-17',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Tangier_International_Zone.svg',
+    wikidata_item_id: 'Q1138534',
+    license: 'Public Domain',
+    historical_rationale: "Prima dello Statuto di Tangeri del 18 dicembre 1923, la città godeva già di uno statuto diplomatico internazionalizzato (Trattato di Fez del 1912 / Conferenza di Algeciras del 1906) sottratto sia al protettorato francese sia a quello spagnolo.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ma-tng.html',
   },
   {
     entity_id: 'TANGER_INT_PREWAR',
@@ -10665,6 +10681,67 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: "Bandiera storica del Sultanato di Terengganu in vigore al 31 dicembre 1932 prima dell'aggiornamento grafico del 1933.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/my-tr.html',
+  },
+  // --- SCENARIO 31 DICEMBRE 1922 (STEP_DIC_1922 = 99) ---
+  {
+    entity_id: 'SOV_1922_PREFLAG',
+    match_codes: ['SOV', 'USSR', 'SSSR', 'URSS'],
+    common_name: 'URSS — Pre-Bandiera Federale (Dic 1922 – Nov 1923)',
+    historical_name: 'Unione delle Repubbliche Socialiste Sovietiche (30 Dic 1922 – 11 Nov 1923 · Insegna transitoria RSFSR 1918–1925)',
+    valid_from: '1922-12-30',
+    valid_to: '1923-11-11',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Russian_Soviet_Federative_Socialist_Republic_(1918–1925).svg',
+    wikidata_item_id: 'Q15180',
+    license: 'Public Domain',
+    historical_rationale: "Al 31 dicembre 1922 (un giorno dopo la fondazione dell'URSS), l'Unione non aveva ancora adottato una bandiera federale propria (la prima insegna unionale verrà adottata solo il 12 novembre 1923): viene quindi impiegata la bandiera costituzionale della RSFS Russa (1918–1925) come insegna transitoria.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-1923.html',
+  },
+  {
+    entity_id: 'TUR_1922_GNA',
+    match_codes: ['TUR', 'TR', 'TURKEY', 'TURCHIA'],
+    common_name: 'Turchia — GNA di Ankara / Califfato (Pre-Repubblica 1923)',
+    historical_name: 'Grande Assemblea Nazionale di Turchia / Califfato (post-abolizione Sultanato 1° Nov 1922 – 28 Ott 1923)',
+    valid_from: '1844-01-01',
+    valid_to: '1923-10-28',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Ottoman_Empire_(1844–1922).svg',
+    wikidata_item_id: 'Q12560',
+    license: 'Public Domain',
+    historical_rationale: "Dopo l'abolizione del Sultanato ottomano (1° novembre 1922), la Grande Assemblea Nazionale di Ankara e il Califfato di Abdülmecid II conservarono la tradizionale bandiera rossa con mezzaluna e stella del 1844 fino alla proclamazione della Repubblica di Turchia (29 ottobre 1923).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/tr.html',
+  },
+  {
+    entity_id: 'EGY_1914',
+    match_codes: ['EGY_1914', 'EGY', 'EG', 'EGYPT', 'EGITTO'],
+    common_name: "Regno d'Egitto — Bandiera Rossa (1882–1923)",
+    historical_name: "Regno d'Egitto — Insegna Rossa a Tre Mezzelune Bianche (usata fino al 9 Dic 1923)",
+    valid_from: '1882-01-01',
+    valid_to: '1923-12-09',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Egypt_flag_1882.svg',
+    wikidata_item_id: 'Q189729',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera rossa con tre mezzelune e stelle bianche a cinque punte in uso nel Regno d'Egitto dopo la dichiarazione unilaterale britannica del 28 febbraio 1922; la celebre bandiera verde con mezzaluna e tre stelle sarà adottata solo con Decreto Reale del 10 dicembre 1923.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/eg_1882.html',
+  },
+  {
+    entity_id: 'MEMEL_1920',
+    match_codes: ['MEMEL', 'MEMEL_1920', 'KLAIPEDA', 'MEMELLAND'],
+    common_name: 'Territorio di Memel / Klaipėda (1920–1923)',
+    historical_name: 'Territorio di Memel (Mandato della Società delle Nazioni · Alto Commissario Francese)',
+    valid_from: '1920-02-15',
+    valid_to: '1923-01-19',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Klaipėda_Region.svg',
+    wikidata_item_id: 'Q626067',
+    license: 'Public Domain',
+    historical_rationale: "Bicolore orizzontale giallo-rosso con stemma cittadino del Territorio di Memel/Klaipėda, amministrato da un Alto Commissario francese (Gabriel Jean Petisné) per conto della Società delle Nazioni fino alla rivolta e annessione lituana del gennaio 1923.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/lt-memel.html',
   },
   // --- SCENARIO 31 DICEMBRE 1923 (STEP_DIC_1923 = 98) ---
   {

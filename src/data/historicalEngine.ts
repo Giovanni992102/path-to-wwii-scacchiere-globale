@@ -5,7 +5,8 @@ import { resolveFeature, resolveHB, applyStep68Overrides, applyStep69Overrides, 
 import { isFrenchPacificProvince } from './frenchPacificProvinces';
 import { getOwnerMeta } from './owners';
 import { getExtendedToponym } from './historicalToponyms';
-import { STEPS, STEP_DIC_1923, STEP_DIC_1924, STEP_DIC_1925, STEP_DIC_1926, STEP_DIC_1927, STEP_DIC_1928, STEP_DIC_1929, STEP_DIC_1930, STEP_DIC_1931, STEP_DIC_1932, STEP_DIC_1933, STEP_DIC_1934, STEP_DIC_1935, STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938, STEP_DIC_1939, STEP_DIC_1940, STEP_DIC_1942, STEP_DIC_1943, STEP_DIC_1945, STEP_DIC_1946 } from './historySteps';
+import { STEPS, STEP_DIC_1922, STEP_DIC_1923, STEP_DIC_1924, STEP_DIC_1925, STEP_DIC_1926, STEP_DIC_1927, STEP_DIC_1928, STEP_DIC_1929, STEP_DIC_1930, STEP_DIC_1931, STEP_DIC_1932, STEP_DIC_1933, STEP_DIC_1934, STEP_DIC_1935, STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938, STEP_DIC_1939, STEP_DIC_1940, STEP_DIC_1942, STEP_DIC_1943, STEP_DIC_1945, STEP_DIC_1946 } from './historySteps';
+import { applyDec1922Overrides } from './dec1922Overrides';
 import { applyDec1923Overrides } from './dec1923Overrides';
 import { applyDec1924Overrides } from './dec1924Overrides';
 import { applyDec1925Overrides } from './dec1925Overrides';
@@ -354,7 +355,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
       historicalContext: note,
     };
   }
-  if (earlyFidUpper === 'SO_OLTREGIUBA' && step !== STEP_DIC_1924 && step !== STEP_DIC_1923) {
+  if (earlyFidUpper === 'SO_OLTREGIUBA' && step !== STEP_DIC_1924 && step !== STEP_DIC_1923 && step !== STEP_DIC_1922) {
     const parentView = {
       ...feature,
       id: 'HIST_XX_ITALIAN_SOMALILAND',
@@ -381,7 +382,17 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     };
     return refineManMejSplitTimeline(earlyFidUpper, step, resolveHistoricalTruth(parentView, step));
   }
-  // Scenario intercalato DIC 1923 (Step 98 — nuova prima tappa cronologica assoluta): parte da base 0 + override 1923 anti-1924
+  // Scenario intercalato DIC 1922 (Step 99 — nuova prima tappa cronologica assoluta, 100 fasi): parte da base 0 + override 1922 anti-1923
+  if (step === STEP_DIC_1922) {
+    const base0 = resolveHistoricalTruth(feature, 0);
+    const over = applyDec1922Overrides(feature, base0);
+    if (over.note && over.note !== base0.note) {
+      return { ...over, historicalContext: over.note };
+    }
+    return over;
+  }
+
+  // Scenario intercalato DIC 1923 (Step 98): parte da base 0 + override 1923 anti-1924
   if (step === STEP_DIC_1923) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyDec1923Overrides(feature, base0);

@@ -14287,6 +14287,69 @@ interface InternalRule extends Omit<GovernanceRule, 'leader'> {
   leader?: DynamicLeader;
 }
 
+// --- GOVERNANCE RULES: SCENARIO INTERCALATO DIC 1922 (Step 99 — nuova prima tappa cronologica assoluta · 100 fasi · zero leak 1923+) ---
+const DEC_1922_GOVERNANCE_RULES: readonly GovernanceRule[] = [
+  { ids: ['MEMEL'], minStep: 99, maxStep: 99, f: 'Alleati', shortName: 'Memel (SdN)', l: 'Territorio di Memel / Klaipėda (Mandato SdN · Alto Commissario Francese · MEMEL_1920 — Pre-Rivolta Lituana Gen 1923!)', leader: 'Gabriel Jean Petisné (Alto Commissario Francese)', capital: 'Memel (Klaipėda)', tier: 'mandate', overlordCode: 'FRA', isSubject: true },
+  { ids: ['FIUME'], minStep: 99, maxStep: 99, f: 'Neutrale', shortName: 'Fiume (Stato Libero)', l: 'Stato libero di Fiume / Slobodna Država Rijeka (~28 km²: Corpus Separatum + corridoio Preluca–Cantrida · FIUME_1920 — Pre-Giardino Set 1923)', leader: 'Attilio Depoli (Presidente Provv. dopo Golpe Fascista Mar 1922) · R. Zanella (esilio)', capital: 'Fiume (Rijeka)', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['BUKHARA'], minStep: 99, maxStep: 99, f: 'Comintern', shortName: 'Bukhara (BPSR)', l: "Repubblica Sovietica Popolare di Bukhara (BPSR — Esterna all'URSS · Pre-Delimitazione Ott 1924)", leader: 'Fayzulla Khodzhayev (Presidente Sovnarkom)', capital: 'Bukhara', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['KHOREZM'], minStep: 99, maxStep: 99, f: 'Comintern', shortName: 'Khorezm (KhPSR)', l: "Repubblica Sovietica Popolare di Khorezm (KhPSR — Esterna all'URSS · Non ancora KhSSR Ott 1923!)", leader: 'Consiglio dei Commissari del Popolo di Khorezm (Khiva)', capital: 'Khiva', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['HEJAZ'], minStep: 99, maxStep: 99, f: 'Neutrale', shortName: 'Regno del Hejaz', l: "Regno Hascemita del Hejaz Intatto (La Mecca, Medina, Gedda, Ta'if, Ma'an & Aqaba · HEJAZ_1917)", leader: 'Re Hussein bin Ali (Dinastia Hascemita)', capital: 'La Mecca', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['SAU'], minStep: 99, maxStep: 99, f: 'Neutrale', shortName: 'Sultanato del Nejd', l: 'Sultanato del Nejd e sue Dipendenze (Trattato di Uqayr 2 Dic 1922: Zone Neutrali · Al-Jawf Lug 1922 · Ghamid/Zahran SA11 · NEJD_1921)', leader: "Sultano del Nejd Abd al-Aziz Al Sa'ud (Ibn Saud)", capital: 'Riad' },
+  { ids: ['ASIR'], minStep: 99, maxStep: 99, f: 'Neutrale', shortName: "Emirato dell'Asir", l: "Emirato Idrisita dell'Asir (Indipendente · Pre-Protettorato Saudita Ott 1926)", leader: 'Muhammad ibn Ali al-Idrisi (Emirato Idrisita)', capital: 'Sabya', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['RIF'], minStep: 99, maxStep: 99, f: 'Neutrale', shortName: 'Rep. del Rif', l: 'Repubblica del Rif (Montagne Centrali · Post-Annual 1921 · RIF_1921)', leader: 'Muhammad ibn Abd al-Karim (Abd el-Krim)', capital: 'Ajdir / Rif', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['BEIYANG'], minStep: 99, maxStep: 99, f: 'Neutrale', shortName: 'Cina (Beiyang)', l: 'Repubblica di Cina — Governo Beiyang / Cricca Zhili (Post-1ª Guerra Zhili–Fengtian · Qingdao Restituita 10 Dic · Chen Jiongming a Canton)', leader: 'Presidente Li Yuanhong (Pechino) · Wu Peifu · Zhang Zuolin (Manciuria)', capital: 'Pechino', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['XIN'], minStep: 99, maxStep: 99, f: 'Neutrale', l: 'Xinjiang / Turkestan Cinese (Gov. Yang Zengxin — Bandiera a Cinque Colori)', leader: 'Governatore Yang Zengxin', capital: 'Ürümqi' },
+  { ids: ['SOV'], minStep: 99, maxStep: 99, f: 'Comintern', l: 'Unione delle Repubbliche Socialiste Sovietiche (Nata il 30 Dic 1922: 4 SSR · NO Bandiera Federale · NO Costituzione 1924 · Lenin Vivo · Pietrogrado · FER Assorbita 15 Nov!)', leader: 'V.I. Lenin (Vivo, Presidente Sovnarkom) · I.V. Stalin (Segretario Gen. PCR(b))', capital: 'Mosca' },
+  { ids: ['TUR'], minStep: 99, maxStep: 99, f: 'Neutrale', shortName: 'Turchia (GNA Ankara)', l: 'Turchia — Grande Assemblea Nazionale di Ankara (Fine Impero Ottomano: Sultanato Abolito 1° Nov · Califfato Abdülmecid II · Mudanya 11 Ott · Costantinopoli/Stretti Occupati · NO Repubblica / NO Losanna 1923!)', leader: 'Mustafa Kemal (Pres. GNA Ankara) · Califfo Abdülmecid II (Costantinopoli)', capital: 'Ankara' },
+  { ids: ['GRE'], minStep: 99, maxStep: 99, f: 'Neutrale', shortName: 'Regno di Grecia', l: 'Regno di Grecia (Sconfitta in Anatolia · Rivoluzione 11 Set & Processo dei Sei 28 Nov · Re Giorgio II · GRE_1863)', leader: 'Re Giorgio II · Col. Nikolaos Plastiras (Governo Rivoluzionario)', capital: 'Atene' },
+  { ids: ['GER'], minStep: 99, maxStep: 99, f: 'Neutrale', shortName: 'Germania (Weimar)', l: 'Repubblica di Weimar (FUORI SdN · Rapallo 16 Apr · Alta Slesia Spartita 15 Giu · Düsseldorf/Duisburg Occupate · RUHR ANCORA LIBERA fino a Gen 1923! NO Rentenmark/Putsch!)', leader: 'Presidente Friedrich Ebert · Canc. Wilhelm Cuno (dal 22 Nov)', capital: 'Berlino' },
+  { ids: ['UK'], minStep: 99, maxStep: 99, f: 'Alleati', l: 'Regno Unito di Gran Bretagna e Irlanda del Nord (Opt-out NI 7 Dic · Crisi di Çanakkale · Bonar Law PM — NO Baldwin 1923!)', leader: 'Re Giorgio V · Primo Ministro Andrew Bonar Law (dal 23 Ott)', capital: 'Londra' },
+  { ids: ['FRA'], minStep: 99, maxStep: 99, f: 'Alleati', l: 'Terza Repubblica Francese (Düsseldorf/Duisburg & Renania · RUHR ANCORA LIBERA · Memel Petisné · Mandati Siria/Libano Pre-Set 1923)', leader: 'Presidente Alexandre Millerand · P.M. Raymond Poincaré', capital: 'Parigi' },
+  { ids: ['ITA'], minStep: 99, maxStep: 99, f: 'Asse', l: "Regno d'Italia (Marcia su Roma 28–31 Ott 1922 · Governo Mussolini — NO MVSN / NO Legge Acerbo / NO Corfù 1923!)", leader: 'Re Vittorio Emanuele III · P.M. Benito Mussolini (dal 31 Ott)', capital: 'Roma' },
+  { ids: ['SPR'], minStep: 99, maxStep: 99, f: 'Neutrale', shortName: 'Regno di Spagna', l: 'Regno di Spagna (Governo Liberale José Sánchez-Guerra / García Prieto — NO Golpe Primo de Rivera 1923! · SPR_1785)', leader: 'Re Alfonso XIII · P.M. Manuel García Prieto (dal 7 Dic)', capital: 'Madrid' },
+  { ids: ['BUL'], minStep: 99, maxStep: 99, f: 'Neutrale', l: 'Regno di Bulgaria (Governo Agrario Stambolijski — NO Golpe Cankov Giu 1923!)', leader: 'Zar Boris III · P.M. Aleksandar Stambolijski', capital: 'Sofia' },
+  { ids: ['HUN'], minStep: 99, maxStep: 99, f: 'Neutrale', l: "Regno d'Ungheria (Ammesso nella Società delle Nazioni il 18 Set 1922 · Reggenza Horthy)", leader: 'Reggente Adm. Miklós Horthy · P.M. István Bethlen', capital: 'Budapest' },
+  { ids: ['AUS'], minStep: 99, maxStep: 99, f: 'Neutrale', l: "Prima Repubblica d'Austria (Protocolli di Ginevra 4 Ott 1922 · Prestito SdN)", leader: 'Presidente Michael Hainisch · Cancelliere Ignaz Seipel', capital: 'Vienna' },
+  { ids: ['IRE'], minStep: 99, maxStep: 99, f: 'Alleati', l: "Stato Libero d'Irlanda (Entrato in Vigore 6 Dic 1922 · Opt-out Irlanda del Nord 7 Dic · Guerra Civile in Corso · FUORI SdN fino a Set 1923!)", leader: 'W.T. Cosgrave (Presidente del Consiglio Esecutivo)', capital: 'Dublino' },
+  { ids: ['ETH'], minStep: 99, maxStep: 99, f: 'Neutrale', l: "Impero d'Etiopia (Reggenza Zewditu / Ras Tafari · FUORI SdN fino al 28 Set 1923!)", leader: 'Imperatrice Zewditu · Ras Tafari Makonnen', capital: 'Addis Abeba' },
+  { ids: ['NEP'], minStep: 99, maxStep: 99, f: 'Neutrale', shortName: 'Regno del Nepal', l: 'Regno del Nepal (Pre-Trattato Anglo-Nepalese 21 Dic 1923)', leader: 'Re Tribhuvan · P.M. Chandra Shumsher Rana', capital: 'Kathmandu', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['USA'], minStep: 99, maxStep: 99, f: 'Neutrale', l: "Stati Uniti d'America (Pres. Harding Vivo — NO Coolidge 1923! · Trattato Navale di Washington 6 Feb 1922)", leader: 'Presidente Warren G. Harding', capital: 'Washington D.C.' },
+  { ids: ['JAP'], minStep: 99, maxStep: 99, f: 'Asse', l: 'Impero del Giappone (Trattato Navale Washington 6 Feb · Restituzione Qingdao 10 Dic · Ritiro da Vladivostok · Sakhalin Nord Occupata! NO Terremoto Kantō!)', leader: 'Imperatore Taishō · P.M. Amm. Katō Tomosaburō', capital: 'Tokyo' },
+  { ids: ['MON'], minStep: 99, maxStep: 99, f: 'Comintern', shortName: 'Mongolia (Bogd Khanato)', l: 'Mongolia — Governo Rivoluzionario / Bogd Khanato (Urga · MON_1921 — Pre-RPM Nov 1924!)', leader: 'Bogd Khan (nominale) · Dogsomyn Bodoo / Sodnomyn Damdinbazar', capital: 'Urga (Niislel Khüree)' },
+  { ids: ['TUV'], minStep: 99, maxStep: 99, f: 'Comintern', l: 'Repubblica Popolare di Tannu Tuva (TUV_1921)', leader: 'Buyan-Badyrgy / Lopsan-Osur', capital: 'Kyzyl' },
+  { ids: ['IRN'], minStep: 99, maxStep: 99, f: 'Neutrale', shortName: 'Persia (Qajar)', l: "Stato Imperiale di Persia (Qajar · Reza Khan Ministro della Guerra — NO PM fino a Ott 1923)", leader: 'Scià Ahmad Shah Qajar · Min. Guerra Reza Khan', capital: 'Teheran' },
+  { ids: ['DOM'], minStep: 99, maxStep: 99, f: 'Neutrale', shortName: 'Rep. Dominicana', l: 'Repubblica Dominicana (Piano Hughes–Peynado 1922 · Marines USA ancora Presenti · FUORI SdN!)', leader: 'Juan Bautista Vicini Burgos (dal 21 Ott · sotto occupazione USA)', capital: 'Santo Domingo' },
+  { ids: ['HAI'], minStep: 99, maxStep: 99, f: 'Neutrale', l: 'Repubblica di Haiti (Occupazione Militare USA Attiva)', leader: 'Presidente Louis Borno (dal 15 Mag · sotto occupazione USA)', capital: 'Port-au-Prince' },
+  { ids: ['NIC'], minStep: 99, maxStep: 99, f: 'Neutrale', l: 'Repubblica del Nicaragua (Guardia di Legazione USA a Managua)', leader: 'Presidente Diego Manuel Chamorro', capital: 'Managua' },
+  { ids: ['MEX'], minStep: 99, maxStep: 99, f: 'Neutrale', l: 'Stati Uniti Messicani (Álvaro Obregón — NO Rivolta de la Huerta Dic 1923!)', leader: 'Presidente Álvaro Obregón', capital: 'Città del Messico' },
+  { ids: ['NOR'], minStep: 99, maxStep: 99, f: 'Neutrale', l: 'Regno di Norvegia (Capitale ANCORA Kristiania — Oslo il 1° Gen 1925!)', leader: 'Re Haakon VII · P.M. Otto Blehr', capital: 'Kristiania' },
+  { ids: ['POL'], minStep: 99, maxStep: 99, f: 'Neutrale', l: 'Seconda Repubblica di Polonia (Wilno Incorporata Apr 1922 · Alta Slesia Spartita · Pre-Riconoscimento Confini Est Mar 1923 · POL_1919)', leader: 'Presidente Stanisław Wojciechowski (dal 20 Dic · post-Narutowicz)', capital: 'Varsavia' },
+  { ids: ['LIT'], minStep: 99, maxStep: 99, f: 'Neutrale', l: 'Repubblica di Lituania (Costituzione 1° Ago 1922 · Senza Memel fino a Gen 1923!)', leader: 'Presidente Aleksandras Stulginskis', capital: 'Kaunas' },
+  { ids: ['ALB'], minStep: 99, maxStep: 99, f: 'Neutrale', shortName: "Principato d'Albania", l: "Principato d'Albania (ALB_1920 · Ahmet Zogu PM Dic 1922)", leader: 'Ahmet Zogu (Primo Ministro dal 2 Dic 1922)', capital: 'Tirana' },
+  { ids: ['SAAR'], minStep: 99, maxStep: 99, f: 'Neutrale', shortName: 'Saar (SdN)', l: 'Territorio del Bacino della Saar (Mandato SdN · SAAR_1920)', leader: 'Victor Rault (Presidente Commissione di Governo SdN)', capital: 'Saarbrücken', tier: 'mandate', overlordCode: null, isSubject: false },
+  { ids: ['IRQ'], minStep: 99, maxStep: 99, f: 'Alleati', shortName: 'Iraq (Mandato UK)', l: "Regno d'Iraq — Trattato Anglo-Iracheno Ott 1922 (IRQ_1921 · Mosul Contesa)", leader: 'Re Faysal I · Alto Commissario Sir Percy Cox', capital: 'Baghdad', tier: 'mandate', overlordCode: 'UK', isSubject: true },
+  { ids: ['SENUSSI'], minStep: 99, maxStep: 99, f: 'Neutrale', shortName: 'Senussia (7 Province)', l: 'Resistenza Senussita (Cirenaica Interna & Fezzan — Riconquista Costiera Volpi in Tripolitania 1922)', leader: 'Idris as-Senussi (in esilio Egitto) · Omar al-Mukhtar', capital: 'Kufra / Murzuq' },
+  { ids: ['YUG'], minStep: 99, maxStep: 99, f: 'Neutrale', shortName: 'Regno SCS', l: "Regno dei Serbi, Croati e Sloveni (33 Oblast' — Pre-Trattato di Roma 1924)", leader: 'Re Alessandro I Karađorđević · P.M. Nikola Pašić', capital: 'Belgrado' },
+  { ids: ['ROM'], minStep: 99, maxStep: 99, f: 'Neutrale', l: 'Regno di Romania (Incoronazione Alba Iulia 15 Ott 1922 · Pre-Costituzione 1923)', leader: 'Re Ferdinando I di Romania · P.M. Ion I.C. Brătianu', capital: 'Bucarest' },
+  { ids: ['CZE'], minStep: 99, maxStep: 99, f: 'Neutrale', l: 'Prima Repubblica Cecoslovacca', leader: 'Presidente Tomáš Garrigue Masaryk', capital: 'Praga' },
+  { ids: ['POR'], minStep: 99, maxStep: 99, f: 'Neutrale', l: 'Prima Repubblica Portoghese', leader: 'Presidente António José de Almeida', capital: 'Lisbona' },
+  { ids: ['DEN'], minStep: 99, maxStep: 99, f: 'Neutrale', l: 'Regno di Danimarca (Groenlandia al 100% Danese)', leader: 'Re Cristiano X · P.M. Niels Neergaard', capital: 'Copenaghen' },
+  { ids: ['AST'], minStep: 99, maxStep: 99, f: 'Alleati', l: "Commonwealth d'Australia (Capitale ANCORA Melbourne)", leader: 'Re Giorgio V · P.M. Billy Hughes', capital: 'Melbourne' },
+  { ids: ['CAN'], minStep: 99, maxStep: 99, f: 'Alleati', l: 'Dominion del Canada (Crisi di Çanakkale · Labrador Conteso)', leader: 'Re Giorgio V · P.M. W.L. Mackenzie King', capital: 'Ottawa' },
+  { ids: ['NFLD'], minStep: 99, maxStep: 99, f: 'Alleati', shortName: 'Terranova (Dominion)', l: 'Dominion di Terranova (Labrador Interno ancora Conteso)', leader: 'Richard Squires (Re Giorgio V)', capital: "St. John's", tier: 'dominion', overlordCode: 'UK', isSubject: true },
+  { ids: ['NZL'], minStep: 99, maxStep: 99, f: 'Alleati', l: 'Dominion della Nuova Zelanda', leader: 'Re Giorgio V · P.M. William Massey', capital: 'Wellington' },
+  { ids: ['SAF'], minStep: 99, maxStep: 99, f: 'Alleati', l: 'Unione Sudafricana (Rivolta del Rand Mar 1922 · Red Ensign SAF_1912)', leader: 'Re Giorgio V · P.M. Gen. Jan Smuts', capital: 'Pretoria / Città del Capo' },
+  { ids: ['RAJ'], minStep: 99, maxStep: 99, f: 'Alleati', l: 'Impero Anglo-Indiano (India Britannica Unita · Viceré Lord Reading)', leader: "Lord Reading (Viceré dell'India)", capital: 'Nuova Delhi' },
+  { ids: ['AFG'], minStep: 99, maxStep: 99, f: 'Neutrale', l: "Emirato dell'Afghanistan (Emiro Amanullah Khan · AFG_1921)", leader: 'Emiro Amanullah Khan', capital: 'Kabul' },
+  { ids: ['YEM'], minStep: 99, maxStep: 99, f: 'Neutrale', shortName: 'Yemen', l: 'Regno Mutawakkilita dello Yemen (YEM_1923)', leader: 'Imam Yahya Muhammad Hamid ed-Din', capital: "Sana'a" },
+  { ids: ['EGY'], minStep: 99, maxStep: 99, f: 'Neutrale', shortName: "Regno d'Egitto", l: "Regno d'Egitto (Indipendenza Nominale 28 Feb 1922 · 4 Punti Riservati UK · Bandiera Rossa EGY_1914 — Bandiera Verde solo Dic 1923!)", leader: "Re Fu'ad I (dal 15 Mar 1922 · ex Sultano)", capital: 'Il Cairo' },
+  { ids: ['VEN'], minStep: 99, maxStep: 99, f: 'Neutrale', l: 'Stati Uniti del Venezuela (VEN_1905)', leader: 'Juan Vicente Gómez', capital: 'Caracas' },
+  { ids: ['ARG'], minStep: 99, maxStep: 99, f: 'Neutrale', l: 'Repubblica Argentina (Pres. Marcelo T. de Alvear dal 12 Ott 1922)', leader: 'Presidente Marcelo T. de Alvear', capital: 'Buenos Aires' },
+  { ids: ['BRA'], minStep: 99, maxStep: 99, f: 'Neutrale', l: 'Repubblica degli Stati Uniti del Brasile (Rivolta Copacabana 5 Lug · Pres. Artur Bernardes dal 15 Nov)', leader: 'Presidente Artur Bernardes', capital: 'Rio de Janeiro' },
+  { ids: ['PRU'], minStep: 99, maxStep: 99, f: 'Neutrale', l: 'Repubblica del Perù', leader: 'Presidente Augusto B. Leguía', capital: 'Lima' },
+  { ids: ['CHL'], minStep: 99, maxStep: 99, f: 'Neutrale', l: 'Repubblica del Cile', leader: 'Presidente Arturo Alessandri', capital: 'Santiago' },
+];
+
 // --- GOVERNANCE RULES: SCENARIO INTERCALATO DIC 1923 (Step 98 — nuova prima tappa cronologica assoluta · zero leak 1924+) ---
 const DEC_1923_GOVERNANCE_RULES: readonly GovernanceRule[] = [
   { ids: ['FIUME'], minStep: 98, maxStep: 98, f: 'Neutrale', shortName: 'Fiume (Stato Libero)', l: 'Stato libero di Fiume / Slobodna Država Rijeka (~28 km²: Corpus Separatum + corridoio Preluca–Cantrida · Lira italiana · FIUME_1920 cremisi-giallo-blu)', leader: 'Gen. Gaetano Giardino (Gov. Mil. 17 Set 1923) · Pres. Riccardo Zanella in esilio (Kraljevica)', capital: 'Fiume (Rijeka)', tier: 'sovereign', overlordCode: null, isSubject: false },
@@ -14961,6 +15024,34 @@ const DEC_1934_GOVERNANCE_RULES: readonly GovernanceRule[] = [
 export function applyChronologicalStateOverrides(meta: OwnerConfig, step: number): OwnerConfig {
   const id = (meta.id || '').toUpperCase();
   if (!id) return meta;
+
+  // Scenario intercalato DIC 1922 (Step 99 — nuova prima tappa cronologica assoluta): parte da base 0 + override 1922 anti-1923
+  if (step === 99) {
+    let next = applyChronologicalStateOverrides(meta, 0);
+    for (const rule of DEC_1922_GOVERNANCE_RULES as readonly InternalRule[]) {
+      if (!rule.ids.includes(id)) continue;
+      const resolvedLeader = typeof rule.leader === 'function' ? rule.leader(99) : rule.leader;
+      const resolvedLabel =
+        rule.l !== undefined
+          ? typeof rule.l === 'function'
+            ? () => (rule.l as (s: number, prev: OwnerConfig) => string)(99, next)
+            : () => rule.l as string
+          : next.l;
+      next = {
+        ...next,
+        ...(rule.c !== undefined ? { c: rule.c } : {}),
+        ...(rule.f !== undefined ? { f: rule.f } : {}),
+        ...(rule.shortName !== undefined ? { shortName: rule.shortName } : {}),
+        ...(resolvedLeader !== undefined ? { leader: resolvedLeader } : {}),
+        ...(rule.capital !== undefined ? { capital: rule.capital } : {}),
+        ...(rule.tier !== undefined ? { tier: rule.tier } : {}),
+        ...(rule.overlordCode !== undefined ? { overlordCode: rule.overlordCode } : {}),
+        ...(rule.isSubject !== undefined ? { isSubject: rule.isSubject } : {}),
+        l: resolvedLabel,
+      };
+    }
+    return next;
+  }
 
   // Scenario intercalato DIC 1923 (Step 98 — nuova prima tappa cronologica assoluta): parte da base 0 + override 1923 anti-1924
   if (step === 98) {
