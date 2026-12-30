@@ -62,8 +62,19 @@ function mapEraStep(step: number): number {
 }
 
 export function getFactionEraBadge(step: number): string {
+  if (
+    step === STEP_DIC_1916 ||
+    step === STEP_APR_1917 ||
+    step === STEP_DIC_1917 ||
+    step === STEP_MAR_1918 ||
+    step === STEP_LUG_1918 ||
+    step === STEP_OTT_1918 ||
+    step === STEP_DIC_1918
+  ) {
+    return 'GRANDE GUERRA (1916–18)';
+  }
   const s = mapEraStep(step);
-  if (s <= 3) return 'EQUILIBRIO INTERBELLICO (1924–39)';
+  if (s <= 3) return 'EQUILIBRIO INTERBELLICO (1919–39)';
   if (s <= 11) return 'BLOCCHI GUERRA MONDIALE';
   if (s <= 17) return 'GRANDE ALLEANZA (1943–45)';
   if (s <= 19) return 'ORDINE POSTBELLICO (1945–47)';

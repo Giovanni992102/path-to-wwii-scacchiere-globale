@@ -36358,7 +36358,10 @@ export default function App() {
           for (const c of ['USA', 'CUB', 'PAN', 'RUS_PROV', 'GRE_ND']) {
             if (getOwnerMeta(c, 108).f !== 'Alleati') return fail(`allies108_${c}_not_alleati`);
           }
-          for (const c of ['GRE', 'SIA', 'LBR', 'BEIYANG', 'BRA', 'BOL', 'GTM', 'MEX']) {
+          for (const id of ['PL_KRESY_BLR_30_LYAKHAVICHY', 'PL_KRESY_BLR_31_MALARYTA', 'PL_KRESY_BLR_32_PRUZHANY', 'PL_KRESY_BLR_33_ZHABINKA']) {
+            if (own(id) !== 'GER') return fail(`blr108_${id}_not_ger`);
+          }
+          for (const c of ['GRE', 'SIA', 'LBR', 'BEIYANG', 'XIN', 'BRA', 'BOL', 'GTM', 'MEX']) {
             if (getOwnerMeta(c, 108).f !== 'Neutrale') return fail(`neut108_${c}_not_neutrale`);
           }
           if (!String(getOwnerMeta('GER', 108).leader || '').includes('Bethmann Hollweg')) return fail('ger108_not_bethmann');
@@ -36420,6 +36423,8 @@ export default function App() {
             RO221: 'ROM', RO213: 'ROM', RO223: 'BUL', RO225: 'BUL', RO321: 'GER', RO222: 'GER',
             LV006: 'RUS_EMP', EE004_WWI_ISLANDS: 'RUS_EMP', PL_KRESY_UKR_80_TERNOPIL: 'RUS_EMP',
             RO215: 'RUS_EMP', SOV_ADM1_UKR_89_CHERNIVTSI_OBLAST: 'RUS_EMP', TRA11: 'RUS_EMP',
+            PL_KRESY_BLR_30_LYAKHAVICHY: 'GER', PL_KRESY_BLR_31_MALARYTA: 'GER',
+            PL_KRESY_BLR_32_PRUZHANY: 'GER', PL_KRESY_BLR_33_ZHABINKA: 'GER',
             MK005: 'SER', AL034: 'FRA', EL522: 'GRE_ND', EL301: 'GRE', EL526: 'BUL',
             IQBA: 'UK', IQMA: 'UK', IQDQ: 'UK', IQMU: 'UK',
             IQWA: 'TUR', IQBG: 'TUR', IQSD: 'TUR', IQSD_WWI_SOUTH: 'TUR', IQAN: 'TUR', IQNI: 'TUR',
@@ -36458,7 +36463,7 @@ export default function App() {
           if (getSecondaryCoFlag('HEJAZ', 109, { fidUpper: 'SA03' })?.code !== 'TUR') return fail('medina_109_no_tur');
 
           // 3. Factions & leaders
-          for (const c of ['USA', 'CUB', 'PAN', 'BRA', 'BOL', 'GTM', 'BEIYANG', 'SIA', 'LBR', 'GRE', 'DOM', 'DEN', 'MEX']) {
+          for (const c of ['USA', 'CUB', 'PAN', 'BRA', 'BOL', 'GTM', 'BEIYANG', 'XIN', 'SIA', 'LBR', 'GRE', 'DOM', 'DEN', 'MEX']) {
             if (getOwnerMeta(c, 109).f !== 'Neutrale') return fail(`neut109_${c}_not_neutrale`);
           }
           for (const c of ['RUS_EMP', 'UK', 'FRA', 'ITA', 'ROM', 'SER', 'GRE_ND', 'HEJAZ', 'JAP', 'EGY']) {

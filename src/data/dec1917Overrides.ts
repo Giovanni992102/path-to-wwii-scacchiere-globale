@@ -36,7 +36,7 @@ function getFidUpper(feature: any): string {
 
 const ETH_SOVEREIGN_FIDS = new Set([
   'ETTI', 'ETTI_NORTH_IT', 'ETSO', 'ETSO_SOUTH_IT', 'ETHA', 'ETAA', 'ETAM',
-  'ETOR', 'ETOR_EAST_OGADEN', 'ETBG', 'ETSN', 'ETGA', 'ETAF', 'ETBE', 'ETDD', 'ETSI',
+  'ETOR', 'ETOR_EAST_OGADEN', 'ETSN', 'ETGA', 'ETAF', 'ETBE', 'ETDD', 'ETSI',
 ]);
 
 const SPANISH_COLONIES = new Set([
