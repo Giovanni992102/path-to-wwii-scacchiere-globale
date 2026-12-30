@@ -273,14 +273,38 @@ export function applyOct1918Overrides(feature: any, base0: ResolvedTerritory): R
     const note = fid === 'FRF32_WWI_NE'
       ? '31 Ottobre 1918: il saliente di Saint-Mihiel è stato liberato dalle forze franco-americane (12–16 settembre 1918).'
       : '31 Ottobre 1918: settore francese libero/liberato durante l’Offensiva dei Cento Giorni.';
-    return { ...res, o: 'FRA', fac: 'Alleati', adminEntity: 'Terza Repubblica Francese — Fronte Occidentale (Ott 1918)', note, historicalContext: note };
+    return {
+      ...res,
+      o: 'FRA',
+      fac: 'Alleati',
+      name:
+        fid === 'FR_HIST_POCHE_DUNKERQUE' ? 'Dunkerque / Littoral des Flandres (Alleati)' :
+        fid === 'FRE11_WWI_WEST' ? 'Nord — Flandre Française (Hazebrouck / Bailleul)' :
+        fid === 'FRE12_WWI_EAST' ? 'Pas-de-Calais Est (Lens / Bapaume — Liberata)' :
+        fid === 'FRE23_WWI_EAST' ? 'Somme Est (Péronne / Albert / Montdidier — Liberata)' :
+        fid === 'FRE22_WWI_NE' ? 'Oise Nord-Est (Noyon / Lassigny — Liberata)' :
+        fid === 'FRE21_WWI_SOUTH' ? 'Aisne Sud (Soissons / Château-Thierry — Liberata)' :
+        fid === 'FRF23_WWI_NORTH' ? 'Marne Nord (Brimont / Tahure / Massiges — Liberata)' :
+        fid === 'FRF32_WWI_NE' ? 'Meuse NE — Saint-Mihiel (Liberato Set 1918)' :
+        fid === 'FRF12_WWI_WEST' ? 'Alta Alsazia Ovest (Thann / Dannemarie — FRA)' :
+        res.name,
+      adminEntity: 'Terza Repubblica Francese — Fronte Occidentale (Ott 1918)',
+      note,
+      historicalContext: note,
+    };
   }
   if (fid === 'BE252_WWI_EAST' || fid === 'BE253_WWI_EAST') {
-    return { ...res, o: 'BEL', fac: 'Alleati', adminEntity: 'Regno del Belgio — Fiandre Liberate (Offensiva delle Fiandre, Ott 1918)' };
+    return {
+      ...res,
+      o: 'BEL',
+      fac: 'Alleati',
+      name: fid === 'BE252_WWI_EAST' ? 'Arr. Diksmuide Est (Liberato Ott 1918)' : 'Arr. Ieper Est — Passchendaele (Liberato Ott 1918)',
+      adminEntity: 'Regno del Belgio — Fiandre Liberate (Offensiva delle Fiandre, Ott 1918)',
+    };
   }
   if (fid === 'FRF31_WWI_NORTH') {
     const note = '31 Ottobre 1918: bacino di Briey–Longwy ancora dietro la linea tedesca fino all’armistizio dell’11 novembre 1918.';
-    return { ...res, o: 'GER', fac: 'Asse', adminEntity: 'Impero Tedesco — Bacino di Briey–Longwy Occupato (Ott 1918)', note, historicalContext: note };
+    return { ...res, o: 'GER', fac: 'Asse', name: 'Meurthe-et-Moselle Nord (Briey / Longwy — Occupazione GER)', adminEntity: 'Impero Tedesco — Bacino di Briey–Longwy Occupato (Ott 1918)', note, historicalContext: note };
   }
   if (BEL_LIBERATED_COAST_OCT1918.has(fid)) {
     return { ...res, o: 'BEL', fac: 'Alleati', adminEntity: 'Regno del Belgio — Costa Liberata (Ostenda/Bruges · Ott 1918)' };

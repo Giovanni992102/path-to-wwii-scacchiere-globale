@@ -240,11 +240,19 @@ export function applyJul1918Overrides(feature: any, base0: ResolvedTerritory): R
   // ── 1. FRONTE OCCIDENTALE (Kaiserschlacht / Marna + Split watertight Dunkerque/Saint-Mihiel/Briey/Thann!) ──
   if (fid === 'FR_HIST_POCHE_DUNKERQUE' || fid === 'FRE11_WWI_WEST') {
     const note = '31 Luglio 1918: Dunkerque e la Fiandra francese occidentale (Hazebrouck/Bailleul) restano difese dagli Alleati (mai conquistate dai tedeschi nella WWI).';
-    return { ...res, o: 'FRA', fac: 'Alleati', adminEntity: 'Terza Repubblica Francese — Settore Alleato delle Fiandre', note, historicalContext: note };
+    return {
+      ...res,
+      o: 'FRA',
+      fac: 'Alleati',
+      name: fid === 'FR_HIST_POCHE_DUNKERQUE' ? 'Dunkerque / Littoral des Flandres (Alleati)' : 'Nord — Flandre Française (Hazebrouck / Bailleul)',
+      adminEntity: 'Terza Repubblica Francese — Settore Alleato delle Fiandre',
+      note,
+      historicalContext: note,
+    };
   }
   if (fid === 'FRF12_WWI_WEST') {
     const note = '31 Luglio 1918: Thann e Dannemarie (Alta Alsazia occidentale) tenute dalla Francia dal 1914 al 1918.';
-    return { ...res, o: 'FRA', fac: 'Alleati', adminEntity: 'Terza Repubblica Francese — Alsazia Liberata (1914–1918)', note, historicalContext: note };
+    return { ...res, o: 'FRA', fac: 'Alleati', name: 'Alta Alsazia Ovest (Thann / Dannemarie — FRA)', adminEntity: 'Terza Repubblica Francese — Alsazia Liberata (1914–1918)', note, historicalContext: note };
   }
   if (
     fid === 'FRE21_WWI_SOUTH' ||
@@ -260,7 +268,25 @@ export function applyJul1918Overrides(feature: any, base0: ResolvedTerritory): R
     const note = fid === 'FRE21_WWI_SOUTH'
       ? '31 Luglio 1918: la controffensiva Aisne–Marne ha liberato Château-Thierry (21 lug), ma Soissons resta ancora tedesca fino al 2 agosto!'
       : '31 Luglio 1918: settore occupato dall’Impero Tedesco prima dell’offensiva di Amiens (8 ago) e Saint-Mihiel (set 1918).';
-    return { ...res, o: 'GER', fac: 'Asse', adminEntity: 'Impero Tedesco — Fronte Occidentale (31 Lug 1918)', note, historicalContext: note };
+    return {
+      ...res,
+      o: 'GER',
+      fac: 'Asse',
+      name:
+        fid === 'FRE21_WWI_SOUTH' ? 'Aisne Sud (Soissons / Château-Thierry — Controff. Marna)' :
+        fid === 'FRE12_WWI_EAST' ? 'Pas-de-Calais Est (Lens / Bapaume)' :
+        fid === 'FRE23_WWI_EAST' ? 'Somme Est (Péronne / Albert / Montdidier)' :
+        fid === 'FRE22_WWI_NE' ? 'Oise Nord-Est (Noyon / Lassigny)' :
+        fid === 'FRF23_WWI_NORTH' ? 'Marne Nord (Brimont / Tahure / Massiges)' :
+        fid === 'FRF32_WWI_NE' ? 'Meuse NE — Saliente di Saint-Mihiel' :
+        fid === 'FRF31_WWI_NORTH' ? 'Meurthe-et-Moselle Nord (Briey / Longwy)' :
+        fid === 'BE252_WWI_EAST' ? 'Arr. Diksmuide Est (Yser Tedesco)' :
+        fid === 'BE253_WWI_EAST' ? 'Arr. Ieper Est (Passchendaele / Wervik)' :
+        res.name,
+      adminEntity: 'Impero Tedesco — Fronte Occidentale (31 Lug 1918)',
+      note,
+      historicalContext: note,
+    };
   }
   if (BEL_YSER_ONLY_JUL1918.has(fid)) {
     return {
@@ -285,6 +311,8 @@ export function applyJul1918Overrides(feature: any, base0: ResolvedTerritory): R
       fid === 'FRF11' ? 'Bassa Alsazia / Unterelsaß (Straßburg — Impero Tedesco)' :
       fid === 'FRF12' ? 'Alta Alsazia / Oberelsaß (Colmar / Mülhausen — Impero Tedesco)' :
       fid === 'FRF33' ? 'Lorena Tedesca / Bezirk Lothringen (Metz — Impero Tedesco)' :
+      fid === 'FRE11' ? 'Nord Est (Lille / Douai / Cambrai — Occupazione GER)' :
+      fid === 'FRE21' ? 'Aisne Nord (Saint-Quentin / Laon — Occupazione GER)' :
       res.name;
     return {
       ...res,

@@ -258,6 +258,16 @@ export function applyMar1918Overrides(feature: any, base0: ResolvedTerritory): R
       ...res,
       o: 'GER',
       fac: 'Asse',
+      name:
+        fid === 'FRE12_WWI_EAST' ? 'Pas-de-Calais Est (Lens / Bapaume)' :
+        fid === 'FRE23_WWI_EAST' ? 'Somme Est (Péronne / Albert / Montdidier)' :
+        fid === 'FRE22_WWI_NE' ? 'Oise Nord-Est (Noyon / Lassigny)' :
+        fid === 'FRF23_WWI_NORTH' ? 'Marne Nord (Brimont / Tahure / Massiges)' :
+        fid === 'FRF32_WWI_NE' ? 'Meuse NE — Saliente di Saint-Mihiel' :
+        fid === 'FRF31_WWI_NORTH' ? 'Meurthe-et-Moselle Nord (Briey / Longwy)' :
+        fid === 'BE252_WWI_EAST' ? 'Arr. Diksmuide Est (Yser Tedesco)' :
+        fid === 'BE253_WWI_EAST' ? 'Arr. Ieper Est (Passchendaele / Wervik)' :
+        res.name,
       adminEntity: isBel
         ? 'Impero Tedesco — Fiandre Occidentali Occupate (31 Mar 1918)'
         : 'Impero Tedesco — Territorio Francese Occupato (31 Mar 1918)',
@@ -286,6 +296,8 @@ export function applyMar1918Overrides(feature: any, base0: ResolvedTerritory): R
       fid === 'FRF11' ? 'Bassa Alsazia / Unterelsaß (Straßburg — Impero Tedesco)' :
       fid === 'FRF12' ? 'Alta Alsazia / Oberelsaß (Colmar / Mülhausen — Impero Tedesco)' :
       fid === 'FRF33' ? 'Lorena Tedesca / Bezirk Lothringen (Metz — Impero Tedesco)' :
+      fid === 'FRE11' ? 'Nord Est (Lille / Douai / Cambrai — Occupazione GER)' :
+      fid === 'FRE21' ? 'Aisne Nord (Saint-Quentin / Laon — Occupazione GER)' :
       res.name;
     return {
       ...res,
