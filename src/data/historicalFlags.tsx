@@ -6146,6 +6146,9 @@ export function getSecondaryCoFlag(
         if (fidUpper === 'RS110') {
           return { code: 'SER', title: 'Belgrado — Vigilia della Liberazione Serba (1° Novembre 1918!)', openTarget: 'SER' };
         }
+        if (fidUpper.startsWith('CZE_SUD_')) {
+          return { code: 'CZE', title: 'Repubblica Cecoslovacca — Sudeti Rivendicati da Praga (Deutschböhmen / Sudetenland, 29–30 Ott 1918)', openTarget: 'CZE' };
+        }
         return null;
       }
       if (code === 'UKR_HETMAN') {
@@ -6317,7 +6320,16 @@ export function getSecondaryCoFlag(
         if (fidUpper === 'DE714') {
           return { code: 'FRA', title: 'Francia — Testa di Ponte Renana di Wiesbaden / Magonza (Dic 1918)', openTarget: 'FRA' };
         }
+        if (fidUpper === 'DEC01') {
+          return { code: 'FRA', title: 'Francia — Occupazione Militare del Bacino della Saar (Fine Nov 1918)', openTarget: 'FRA' };
+        }
+        if (fidUpper === 'PL841') {
+          return { code: 'POL', title: 'Polonia — Białystok Ancora sotto Presidio Tedesco Ober Ost (Evacuata 19 Feb 1919)', openTarget: 'POL' };
+        }
         return null;
+      }
+      if (code === 'AUS' && fidUpper.startsWith('AT33')) {
+        return { code: 'ITA', title: 'Regno d’Italia — Occupazione Militare di Innsbruck e del Tirolo del Nord (Villa Giusti, 23 Nov 1918 – 1920)', openTarget: 'ITA' };
       }
       if (code === 'HEJAZ' && fidUpper === 'SA03') {
         return { code: 'TUR', title: 'Impero Ottomano — Guarnigione di Fakhri Pasha Assediata a Medina (Resa 10 Gen 1919)', openTarget: 'TUR' };

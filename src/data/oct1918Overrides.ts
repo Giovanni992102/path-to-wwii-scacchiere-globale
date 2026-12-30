@@ -387,10 +387,27 @@ export function applyOct1918Overrides(feature: any, base0: ResolvedTerritory): R
     !fid.startsWith('CZE_RUTHENIA_') &&
     fid !== 'CZE_HLUCINSKO'
   ) {
-    const isSud = fid.startsWith('CZE_SUD_');
-    const note = isSud
-      ? '31 Ottobre 1918: rivendicata dalla Cecoslovacchia (28 ott), ma nei Sudeti i deputati tedeschi hanno appena proclamato Deutschböhmen (29 ott) e Sudetenland (30 ott) fedeli all’Austria Tedesca (controllo cecoslovacco consolidato solo tra nov e dic 1918).'
-      : '28 Ottobre 1918: il Comitato Nazionale Ceco proclama la Repubblica Cecoslovacca a Praga (bicolore boemo CZE_1918 · Masaryk ancora all’estero!).';
+    if (fid.startsWith('CZE_SUD_')) {
+      const isBoehmerwald = fid === 'CZE_SUD_BAYERISCHE_OSTMARK' || fid === 'CZE_SUD_KRUMMAU';
+      const isSudeten = fid === 'CZE_SUD_TROPPAU' || fid === 'CZE_SUD_ALTVATER' || fid === 'CZE_SUD_SCHONHENGST';
+      const isSuedmaehren = fid === 'CZE_SUD_SUEDMAEHREN';
+      const label = isSuedmaehren
+        ? 'Deutschsüdmähren — Moravia Meridionale (Vienna · Pre-3 Nov 1918)'
+        : isBoehmerwald
+          ? 'Böhmerwaldgau — Unito all’Alta Austria (30 Ott 1918)'
+          : isSudeten
+            ? 'Provincia del Sudetenland — Austria Tedesca (30 Ott 1918)'
+            : 'Provincia di Deutschböhmen — Austria Tedesca (29 Ott 1918)';
+      const note = isSuedmaehren
+        ? '31 Ottobre 1918: Znojmo/Mikulov/Břeclav ancora sotto amministrazione austro-ungarica (adesione formale Deutschsüdmähren il 3 nov; occupata dalla Cecoslovacchia a metà dic 1918).'
+        : isBoehmerwald
+          ? '30 Ottobre 1918: i distretti tedeschi della Selva Boema meridionale (Böhmerwaldgau) dichiarano l’unione all’Alta Austria / Austria Tedesca (co-flag CZE: occupati da Praga a nov–dic 1918).'
+          : isSudeten
+            ? '30 Ottobre 1918: i deputati tedeschi proclamano la provincia del Sudetenland fedele all’Austria Tedesca (co-flag CZE: occupata da Praga a dic 1918, Opava 18 dic).'
+            : '29 Ottobre 1918: i deputati tedeschi proclamano la provincia di Deutschböhmen fedele all’Austria Tedesca (co-flag CZE: occupata da Praga a nov–dic 1918, Liberec 16 dic).';
+      return { ...res, o: 'AHE', fac: 'Asse', adminEntity: `Impero Austro-Ungarico — ${label}`, note, historicalContext: note };
+    }
+    const note = '28 Ottobre 1918: il Comitato Nazionale Ceco proclama la Repubblica Cecoslovacca a Praga (bicolore boemo CZE_1918 · Masaryk ancora all’estero; i Sudeti tedeschi proclamano Deutschböhmen/Sudetenland il 29–30 ott!).';
     return { ...res, o: 'CZE', fac: 'Alleati', adminEntity: 'Repubblica Cecoslovacca — Comitato Nazionale (CZE_1918)', note, historicalContext: note };
   }
   if (

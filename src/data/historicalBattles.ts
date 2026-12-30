@@ -27277,7 +27277,7 @@ export const HISTORICAL_BATTLES: HistoricalBattle[] = [
     coords: [11.88, 45.41],
     theater: 'Europe',
     belligerents: 'Regno d’Italia (ITA) vs Austria-Ungheria',
-    result: 'Resa austro-ungarica sul fronte italiano; liberazione di Trento, Trieste e occupazione dell’Istria.',
+    result: 'Resa austro-ungarica sul fronte italiano; liberazione di Trento, Trieste, occupazione dell’Istria e avanzata oltre il Brennero fino a Innsbruck / Tirolo del Nord (23 nov 1918).',
     significance: 'Chiusura del fronte alpino e isontino.',
     commanderA: 'Gen. Armando Diaz',
     commanderB: 'Gen. Viktor Weber von Webenau',

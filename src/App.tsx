@@ -35502,6 +35502,20 @@ export default function App() {
             ['DK032', 'DEN'],
             ['PL415', 'GER'],
             ['CZE_SLO_BRATISLAVA', 'HUN'],
+            ['CZE_FEL_CSALLOKOZ', 'HUN'],
+            ['CZE_FEL_NOVE_ZAMKY', 'HUN'],
+            ['CZE_FEL_LUCENEC', 'HUN'],
+            ['CZE_FEL_KOSICE', 'CZE'],
+            ['RO111', 'HUN'],
+            ['RO113', 'ROM'],
+            ['RO114', 'HUN'],
+            ['RO115', 'HUN'],
+            ['RO116', 'HUN'],
+            ['RO421', 'HUN'],
+            ['RO422', 'YUG'],
+            ['RO424', 'YUG'],
+            ['PL841', 'GER'],
+            ['AT332', 'AUS'],
             ['CARPATHIAN_RUTHENIA_FEATURE', 'HUN'],
             ['AT111', 'HUN'],
             ['IT_FIUME', 'ITA'],
@@ -35549,6 +35563,9 @@ export default function App() {
             if (!h1 || !h2 || h1 !== h2) return fail(`flag_${code}_ne_${ref}`);
           }
           if (getSecondaryCoFlag('GER', 103, { fidUpper: 'PL415' })?.code !== 'POL') return fail('posnania_103_no_pol');
+          if (getSecondaryCoFlag('GER', 103, { fidUpper: 'DEC01' })?.code !== 'FRA') return fail('saar_103_no_fra');
+          if (getSecondaryCoFlag('GER', 103, { fidUpper: 'PL841' })?.code !== 'POL') return fail('bialystok_103_no_pol');
+          if (getSecondaryCoFlag('AUS', 103, { fidUpper: 'AT332' })?.code !== 'ITA') return fail('north_tyrol_103_no_ita');
           if (getSecondaryCoFlag('ITA', 103, { fidUpper: 'IT_FIUME' })?.code !== 'UK') return fail('fiume_103_no_uk');
           if (getSecondaryCoFlag('HEJAZ', 103, { fidUpper: 'SA03' })?.code !== 'TUR') return fail('medina_103_no_tur');
           if (getSecondaryCoFlag('UK', 103, { fidUpper: 'IE061' }) !== null) return fail('ire_103_leak');
@@ -35634,6 +35651,10 @@ export default function App() {
             ['RS110', 'AHE'],
             ['RS225', 'SER'],
             ['CZE_PRAHA', 'CZE'],
+            ['CZE_SUD_REICHENBERG', 'AHE'],
+            ['CZE_SUD_EGER', 'AHE'],
+            ['CZE_SUD_TROPPAU', 'AHE'],
+            ['CZE_SUD_SUEDMAEHREN', 'AHE'],
             ['CZE_SLO_BRATISLAVA', 'HUN'],
             ['RO113', 'HUN'],
             ['RO321', 'GER'],
@@ -35721,6 +35742,7 @@ export default function App() {
           if (getSecondaryCoFlag('UKR_HETMAN', 104, { fidUpper: 'SOV_ADM1_UKR_98_KYIV' })?.code !== 'GER') return fail('kyiv_104_no_ger');
           if (getSecondaryCoFlag('GER', 104, { fidUpper: 'BE100' })?.code !== 'BEL') return fail('brussels_104_no_bel');
           if (getSecondaryCoFlag('AHE', 104, { fidUpper: 'RS110' })?.code !== 'SER') return fail('belgrade_104_no_ser');
+          if (getSecondaryCoFlag('AHE', 104, { fidUpper: 'CZE_SUD_REICHENBERG' })?.code !== 'CZE') return fail('sudeten_104_no_cze');
           if (getSecondaryCoFlag('HEJAZ', 104, { fidUpper: 'SA03' })?.code !== 'TUR') return fail('medina_104_no_tur');
 
           // 4. Governance checks (anti-Nov/Dec anachronisms)

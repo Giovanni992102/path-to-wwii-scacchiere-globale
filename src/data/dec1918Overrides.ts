@@ -47,14 +47,21 @@ const POSNANIA_UPRISING_1918_FIDS = new Set([
   'PL415', 'PL417', 'PL418', 'PL617', 'PL_CHODZIEZ_CZARNKOW',
 ]);
 
-// Ungheria (Károlyi) conserva Bratislava, Burgenland e Rutenia Subcarpatica al 31 dic 1918!
+// Ungheria (Károlyi) conserva Bratislava, Burgenland, Rutenia, Felvidék meridionale e Crișana/Maramureș al 31 dic 1918!
 const HUNGARY_PRE_1919_FIDS = new Set([
   'CZE_SLO_BRATISLAVA',
   'CARPATHIAN_RUTHENIA_FEATURE',
   'CZE_RUTHENIA_NORTH',
   'CZE_RUTHENIA_SOUTH',
+  'CZE_FEL_CSALLOKOZ',
+  'CZE_FEL_NOVE_ZAMKY',
+  'CZE_FEL_LUCENEC',
   'AT111', 'AT112', 'AT113',
+  'RO111', 'RO114', 'RO115', 'RO116', 'RO421', // Crișana, Maramureș & Arad (a ovest degli Apuseni — fino ad apr 1919!)
 ]);
+
+// Banato orientale occupato dall'esercito serbo / Regno SCS (nov 1918 – ago 1919)
+const YUG_EASTERN_BANAT_1918_FIDS = new Set(['RO424', 'RO422']);
 
 // Galizia orientale rurale controllata dalla ZUNR (44 powiats — esclusi i 4 powiats polacchi del corridoio di Lwów: 125..128)
 const ZUNR_GALICIA_1918_FIDS = new Set([
@@ -296,27 +303,78 @@ export function applyDec1918Overrides(feature: any, base0: ResolvedTerritory): R
     };
   }
   if (PRE_VERSAILLES_GER_FIDS.has(fid)) {
-    const note =
-      '31 Dicembre 1918 (anti-anacronismo): nessuna Conferenza di Pace né Trattato di Versailles — territorio ancora parte della Germania (bandiera nero-bianco-rossa GER_1871).';
+    const isSaar = fid === 'DEC01';
+    const note = isSaar
+      ? '31 Dicembre 1918: bacino della Saar ancora formalmente tedesco (GER_1871), ma occupato dalle truppe francesi da fine novembre 1918 (co-flag FRA; regime SdN solo nel 1920).'
+      : '31 Dicembre 1918 (anti-anacronismo): nessuna Conferenza di Pace né Trattato di Versailles — territorio ancora parte della Germania (bandiera nero-bianco-rossa GER_1871).';
     return {
       ...res,
       o: 'GER',
       fac: 'Neutrale',
-      adminEntity: 'Germania — Pre-Conferenza di Parigi (GER_1871)',
+      adminEntity: isSaar
+        ? 'Germania — Bacino della Saar Occupato dalla Francia (Co-flag FRA · Pre-SdN 1920)'
+        : 'Germania — Pre-Conferenza di Parigi (GER_1871)',
+      note,
+      historicalContext: note,
+    };
+  }
+  if (fid === 'PL841') {
+    const note =
+      '31 Dicembre 1918: Białystok resta ancora presidiata dalla guarnigione tedesca Ober Ost (corridoio di rientro dall’Ucraina — evacuazione solo il 19 febbraio 1919; co-flag POL).';
+    return {
+      ...res,
+      o: 'GER',
+      fac: 'Neutrale',
+      adminEntity: 'Germania — Presidio Ober Ost di Białystok (Co-flag POL · Evacuazione 19 Feb 1919)',
       note,
       historicalContext: note,
     };
   }
 
-  // ── 3. UNGHERIA (KÁROLYI): BRATISLAVA, BURGENLAND & RUTENIA ──
-  if (HUNGARY_PRE_1919_FIDS.has(fid)) {
+  // ── 2b. OCCUPAZIONE ITALIANA DEL TIROLO DEL NORD (Innsbruck / Brennero · Villa Giusti Clausola 4, 23 nov 1918 – 1920) ──
+  if (fid.startsWith('AT33')) {
     const note =
-      '31 Dicembre 1918: Repubblica Popolare d’Ungheria (Mihály Károlyi · HUN_1918) — conserva ancora Bratislava, il Burgenland e la Rutenia Subcarpatica prima delle avanzate del 1919 e del Trattato del Trianon.';
+      '31 Dicembre 1918: sovranità de jure dell’Austria Tedesca (AUS_1918), ma occupazione militare italiana in forza della Clausola 4 dell’Armistizio di Villa Giusti — III Corpo d’Armata a Innsbruck (23 nov 1918), Landeck, Kufstein e Osttirol (co-flag ITA; ritiro graduale nel 1919–1920).';
+    return {
+      ...res,
+      o: 'AUS',
+      fac: 'Neutrale',
+      adminEntity: 'Austria Tedesca — Tirolo del Nord / Innsbruck Occupato dall’Italia (Villa Giusti · Co-flag ITA)',
+      note,
+      historicalContext: note,
+    };
+  }
+
+  // ── 3. UNGHERIA (KÁROLYI): BRATISLAVA, BURGENLAND, RUTENIA, FELVIDÉK SUD & CRIȘANA/MARAMUREȘ + BANATO ORIENTALE (YUG) ──
+  if (YUG_EASTERN_BANAT_1918_FIDS.has(fid)) {
+    const note =
+      '31 Dicembre 1918: Banato orientale (Timișoara / Caraș-Severin) occupato dall’esercito serbo / Regno SCS dal novembre 1918 (con interposizione francese; assegnato alla Romania solo nell’agosto 1919).';
+    return {
+      ...res,
+      o: 'YUG',
+      fac: 'Alleati',
+      adminEntity: 'Regno dei Serbi, Croati e Sloveni — Occupazione del Banato (Nov 1918 – Ago 1919)',
+      note,
+      historicalContext: note,
+    };
+  }
+  if (HUNGARY_PRE_1919_FIDS.has(fid)) {
+    const isCrisana = ['RO111', 'RO114', 'RO115', 'RO116', 'RO421'].includes(fid);
+    const isFelvidek = ['CZE_FEL_CSALLOKOZ', 'CZE_FEL_NOVE_ZAMKY', 'CZE_FEL_LUCENEC'].includes(fid);
+    const note = isCrisana
+      ? '31 Dicembre 1918: dopo Alba Iulia (1° dic) e l’ingresso a Cluj (24 dic), l’avanzata romena si arresta sui Monti Apuseni — Crișana, Maramureș e Arad restano sotto controllo ungherese fino all’aprile 1919!'
+      : isFelvidek
+        ? '31 Dicembre 1918: Felvidék meridionale sul Danubio/Ipeľ (Žitný ostrov, Komárno/Nové Zámky, Lučenec) ancora contestato e in mano ungherese (consolidamento militare cecoslovacco a inizio gennaio 1919!).'
+        : '31 Dicembre 1918: Repubblica Popolare d’Ungheria (Mihály Károlyi · HUN_1918) — conserva ancora Bratislava, il Burgenland e la Rutenia Subcarpatica prima delle avanzate del 1919 e del Trattato del Trianon.';
     return {
       ...res,
       o: 'HUN',
       fac: 'Neutrale',
-      adminEntity: 'Repubblica Popolare d’Ungheria (HUN_1918 · Pre-1919)',
+      adminEntity: isCrisana
+        ? 'Repubblica Popolare d’Ungheria — Crișana / Maramureș (A Ovest degli Apuseni · Pre-Apr 1919)'
+        : isFelvidek
+          ? 'Repubblica Popolare d’Ungheria — Felvidék Meridionale (Pre-Gen 1919)'
+          : 'Repubblica Popolare d’Ungheria (HUN_1918 · Pre-1919)',
       note,
       historicalContext: note,
     };
