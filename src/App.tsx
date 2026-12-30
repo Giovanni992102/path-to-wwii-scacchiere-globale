@@ -36040,6 +36040,10 @@ export default function App() {
             FRF32: 'FRA', FRF32_WWI_NE: 'GER',
             FRF31: 'FRA', FRF31_WWI_NORTH: 'GER',
             FRF12: 'GER', FRF12_WWI_WEST: 'FRA', FRF11: 'GER',
+            ITH20: 'AHE', ITH20_WWI_SW: 'ITA',
+            ITH32: 'ITA', ITH32_WWI_NORTH: 'AHE',
+            ITH34: 'ITA', ITH34_WWI_EAST: 'AHE',
+            ITH35: 'ITA', ITH35_WWI_EAST: 'AHE',
             ITH41: 'AHE', ITH44: 'AHE', MK005: 'SER',
           };
           for (const [id, exp] of Object.entries(mustOwn)) {
@@ -36072,6 +36076,15 @@ export default function App() {
           if (getSecondaryCoFlag('GER', 106, { fidUpper: 'FI200' })?.code !== 'FIN') return fail('aland_106_no_fin');
           if (getSecondaryCoFlag('GER', 106, { fidUpper: 'SOV_ADM1_BLR_103_MINSK' })?.code !== 'BLR_BNR') return fail('minsk_106_no_bnr');
           if (getSecondaryCoFlag('GER', 106, { fidUpper: 'LT011' })?.code !== 'LIT_VYTIS') return fail('lt_106_no_vytis');
+          if (getSecondaryCoFlag('AHE', 106, { fidUpper: 'ITH32_WWI_NORTH' })?.code !== 'ITA') return fail('asiago_106_no_ita');
+          if (getSecondaryCoFlag('AHE', 106, { fidUpper: 'ITH34_WWI_EAST' })?.code !== 'ITA') return fail('treviso_east_106_no_ita');
+          if (getSecondaryCoFlag('AHE', 106, { fidUpper: 'ITH35_WWI_EAST' })?.code !== 'ITA') return fail('venezia_east_106_no_ita');
+          if (getSecondaryCoFlag('AHE', 105, { fidUpper: 'ITH34_WWI_EAST' })?.code !== 'ITA') return fail('treviso_east_105_no_ita');
+          if (getSecondaryCoFlag('AHE', 105, { fidUpper: 'ITH35_WWI_EAST' })?.code !== 'ITA') return fail('venezia_east_105_no_ita');
+          if (getSecondaryCoFlag('AHE', 104, { fidUpper: 'ITH32_WWI_NORTH' })?.code !== 'ITA') return fail('asiago_104_no_ita');
+          if (resolveHistoricalTruth(byId.get('ITH34_WWI_EAST'), 104).o !== 'ITA') return fail('treviso_east_104_not_ita');
+          if (resolveHistoricalTruth(byId.get('ITH35_WWI_EAST'), 104).o !== 'ITA') return fail('venezia_east_104_not_ita');
+          if (resolveHistoricalTruth(byId.get('ITH32_WWI_NORTH'), 104).o !== 'AHE') return fail('asiago_104_not_ahe');
 
           // 4. Governance & Central America Neutrality
           if (!String(getOwnerMeta('TUR', 106).leader || '').includes('Mehmed V')) return fail('tur106_not_mehmed_v');

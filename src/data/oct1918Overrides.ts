@@ -96,7 +96,7 @@ const AHE_GALICIA_OCT1918_FIDS = new Set([
 
 // Impero Austro-Ungarico (Austria, Fronte Italiano, Bucovina, Belgrado, Montenegro)
 const AHE_CORE_OCT1918_FIDS = new Set([
-  'ITH10', 'ITH20', 'ITH33', 'ITH42', 'ITH43', 'ITH44',
+  'ITH10', 'ITH20', 'ITH32_WWI_NORTH', 'ITH33', 'ITH42', 'ITH43', 'ITH44',
   'IT_CARNARO_LIBURNIA', 'HR036', 'HR_HIST_BUIE',
   'SI043', 'SI044', 'SI_HIST_KOPER', 'SI_HIST_POSTUMIA',
   'SOV_ADM1_UKR_89_CHERNIVTSI_OBLAST', 'RO215', // Bucovina ancora AHE!
@@ -398,9 +398,11 @@ export function applyOct1918Overrides(feature: any, base0: ResolvedTerritory): R
     return { ...res, o: 'AHE', fac: 'Asse', adminEntity: 'Impero Austro-Ungarico — Galizia Orientale (Pre-Notte 31 Ott/1° Nov ZUNR)', note, historicalContext: note };
   }
   if (AHE_CORE_OCT1918_FIDS.has(fid) || (fid.startsWith('AT') && !HUN_OCT1918_EXTRA_FIDS.has(fid))) {
-    const isItFront = ['ITH10', 'ITH20', 'ITH33', 'ITH42', 'ITH43', 'ITH44', 'IT_CARNARO_LIBURNIA', 'HR036', 'HR_HIST_BUIE', 'SI043', 'SI044', 'SI_HIST_KOPER', 'SI_HIST_POSTUMIA'].includes(fid);
+    const isItFront = ['ITH10', 'ITH20', 'ITH32_WWI_NORTH', 'ITH33', 'ITH42', 'ITH43', 'ITH44', 'IT_CARNARO_LIBURNIA', 'HR036', 'HR_HIST_BUIE', 'SI043', 'SI044', 'SI_HIST_KOPER', 'SI_HIST_POSTUMIA'].includes(fid);
     const note = fid === 'ITH33'
       ? '31 Ottobre 1918 (anti-anacronismo): Feltre è raggiunta la sera del 31 ott, ma Belluno e il Cadore saranno liberati tra il 1° e il 3 novembre 1918!'
+      : fid === 'ITH32_WWI_NORTH'
+        ? '31 Ottobre 1918 (anti-anacronismo): l’Altopiano di Asiago Nord (Asiago, Gallio, Enego) resta ancora sotto controllo austro-ungarico fino al 1°–2 novembre 1918!'
       : isItFront
         ? '31 Ottobre 1918 (anti-anacronismo): Battaglia di Vittorio Veneto in corso (Pordenone liberata il 30 ott), ma Trento, Bolzano, Udine, Trieste, Gorizia e Istria restano ANCORA austro-ungariche (Udine 2 nov, Villa Giusti 3 nov!).'
         : fid === 'RS110'
@@ -409,6 +411,7 @@ export function applyOct1918Overrides(feature: any, base0: ResolvedTerritory): R
     const overrideName =
       fid === 'ITH10' ? 'Tirolo Meridionale / Bozen (Impero Austro-Ungarico)' :
       fid === 'ITH20' ? 'Trento / Welschtirol (Impero Austro-Ungarico)' :
+      fid === 'ITH32_WWI_NORTH' ? 'Altopiano di Asiago Nord — AHE (Liberato 1–2 Nov)' :
       fid === 'ITH33' ? 'Belluno / Cadore (Occupazione Austro-Ungarica)' :
       fid === 'ITH42' ? 'Udine / Friuli (Occupazione Austro-Ungarica)' :
       fid === 'ITH43' ? 'Gorizia e Gradisca (Litorale Austriaco — AHE)' :
@@ -697,7 +700,17 @@ export function applyOct1918Overrides(feature: any, base0: ResolvedTerritory): R
   if (fid.startsWith('AF') && res.o === 'AFG') {
     return { ...res, o: 'AFG', fac: 'Neutrale', adminEntity: "Emirato dell'Afghanistan (Emiro Habibullah Khan · AFG_1901)" };
   }
-  if (res.o === 'ITA') return { ...res, o: 'ITA', fac: 'Alleati', adminEntity: "Regno d'Italia (Vittorio Veneto in Corso · Gov. Orlando)" };
+  if (res.o === 'ITA') {
+    const itaName =
+      fid === 'ITH20_WWI_SW' ? 'Trentino Meridionale (Val di Ledro / Ala / Avio — ITA)' :
+      fid === 'ITH32' ? 'Vicenza / Bassano / Asiago Sud (ITA)' :
+      fid === 'ITH34' ? 'Treviso — Destra Piave (Montello / Nervesa — ITA)' :
+      fid === 'ITH34_WWI_EAST' ? 'Sinistra Piave — Vittorio Veneto / Conegliano (Liberata 29–30 Ott)' :
+      fid === 'ITH35' ? 'Venezia — Destra Piave / Laguna / Chioggia (ITA)' :
+      fid === 'ITH35_WWI_EAST' ? 'Sinistra Piave — San Donà / Portogruaro (Liberata 30–31 Ott)' :
+      res.name;
+    return { ...res, o: 'ITA', fac: 'Alleati', name: itaName, adminEntity: "Regno d'Italia (Vittorio Veneto in Corso · Gov. Orlando)" };
+  }
   if (res.o === 'FRA') return { ...res, o: 'FRA', fac: 'Alleati', adminEntity: 'Terza Repubblica Francese (Cento Giorni · Lille Liberata)' };
   if (res.o === 'SPR') return { ...res, o: 'SPR', fac: 'Neutrale', adminEntity: 'Regno di Spagna (Alfonso XIII · Neutrale nella WWI)' };
   if (SPANISH_COLONIES.has(fid)) return { ...res, o: 'SPR', fac: 'Neutrale', adminEntity: 'Regno di Spagna — Possedimenti Coloniali' };

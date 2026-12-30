@@ -324,7 +324,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     return resolveSaudiProvince(feature, step, { o: 'SAU', name: earlyFidUpper, fac: 'Neutrale' });
   }
   // Stato Monastico Autonomo del Monte Athos (Agio Oros / Άγιον Όρος — Art. 105 Cost. Greca, 1936–1999)
-  // Split watertight del Fronte Occidentale WWI (31 Mar / 31 Lug / 31 Ott 1918): su tutti gli altri 104 step delega 1:1 al dipartimento padre!
+  // Split watertight dei Fronti Occidentale e del Piave WWI (31 Mar / 31 Lug / 31 Ott 1918): su tutti gli altri 104 step delega 1:1 al dipartimento/provincia padre!
   const WWI_WEST_SPLIT_PARENTS: Record<string, string> = {
     BE252_WWI_EAST: 'BE252',
     BE253_WWI_EAST: 'BE253',
@@ -337,6 +337,10 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     FRF23_WWI_NORTH: 'FRF23',
     FRF31_WWI_NORTH: 'FRF31',
     FRF32_WWI_NE: 'FRF32',
+    ITH20_WWI_SW: 'ITH20',
+    ITH32_WWI_NORTH: 'ITH32',
+    ITH34_WWI_EAST: 'ITH34',
+    ITH35_WWI_EAST: 'ITH35',
   };
   if (
     WWI_WEST_SPLIT_PARENTS[earlyFidUpper] &&

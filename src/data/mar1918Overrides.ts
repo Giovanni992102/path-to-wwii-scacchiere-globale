@@ -100,7 +100,7 @@ const AHE_GALICIA_MAR1918_FIDS = new Set([
 
 // Fronte italiano post-Caporetto (Piave — pre-Solstizio 15 giu!)
 const AHE_ITALY_FRONT_MAR1918_FIDS = new Set([
-  'ITH10', 'ITH20', 'ITH33', 'ITH41', 'ITH42', 'ITH43', 'ITH44',
+  'ITH10', 'ITH20', 'ITH32_WWI_NORTH', 'ITH33', 'ITH34_WWI_EAST', 'ITH35_WWI_EAST', 'ITH41', 'ITH42', 'ITH43', 'ITH44',
   'IT_CARNARO_LIBURNIA', 'HR036', 'HR_HIST_BUIE', 'HIST_IT_ZARA_ZARA', 'IT_FIUME',
   'SI043', 'SI044', 'SI_HIST_KOPER', 'SI_HIST_POSTUMIA',
 ]);
@@ -435,7 +435,10 @@ export function applyMar1918Overrides(feature: any, base0: ResolvedTerritory): R
     const overrideName =
       fid === 'ITH10' ? 'Tirolo Meridionale / Bozen (Impero Austro-Ungarico)' :
       fid === 'ITH20' ? 'Trento / Welschtirol (Impero Austro-Ungarico)' :
+      fid === 'ITH32_WWI_NORTH' ? 'Altopiano di Asiago Nord (Asiago / Gallio / Enego — Occupazione AHE)' :
       fid === 'ITH33' ? 'Belluno / Cadore (Occupazione Austro-Ungarica)' :
+      fid === 'ITH34_WWI_EAST' ? 'Sinistra Piave — Conegliano / Vittorio Veneto / Oderzo (Occupazione AHE)' :
+      fid === 'ITH35_WWI_EAST' ? 'Sinistra Piave — San Donà / Jesolo / Caorle / Portogruaro (Occupazione AHE)' :
       fid === 'ITH41' ? 'Pordenone / Oltre Piave (Occupazione Austro-Ungarica)' :
       fid === 'ITH42' ? 'Udine / Friuli (Occupazione Austro-Ungarica)' :
       fid === 'ITH43' ? 'Gorizia e Gradisca (Litorale Austriaco — AHE)' :
@@ -695,7 +698,15 @@ export function applyMar1918Overrides(feature: any, base0: ResolvedTerritory): R
   if (fid.startsWith('AF') && res.o === 'AFG') {
     return { ...res, o: 'AFG', fac: 'Neutrale', adminEntity: "Emirato dell'Afghanistan (Emiro Habibullah Khan · AFG_1901)" };
   }
-  if (res.o === 'ITA') return { ...res, o: 'ITA', fac: 'Alleati', adminEntity: "Regno d'Italia (Linea del Piave Post-Caporetto · Gov. Orlando)" };
+  if (res.o === 'ITA') {
+    const itaName =
+      fid === 'ITH20_WWI_SW' ? 'Trentino Meridionale (Val di Ledro / Ala / Avio — ITA)' :
+      fid === 'ITH32' ? 'Vicenza / Bassano / Asiago Sud (ITA)' :
+      fid === 'ITH34' ? 'Treviso — Destra Piave (Montello / Nervesa — ITA)' :
+      fid === 'ITH35' ? 'Venezia — Destra Piave / Laguna / Chioggia (ITA)' :
+      res.name;
+    return { ...res, o: 'ITA', fac: 'Alleati', name: itaName, adminEntity: "Regno d'Italia (Linea del Piave Post-Caporetto · Gov. Orlando)" };
+  }
   if (res.o === 'FRA') return { ...res, o: 'FRA', fac: 'Alleati', adminEntity: 'Terza Repubblica Francese (Operazione Michael · 31 Mar 1918)' };
   if (res.o === 'SPR') return { ...res, o: 'SPR', fac: 'Neutrale', adminEntity: 'Regno di Spagna (Alfonso XIII · Neutrale nella WWI)' };
   if (SPANISH_COLONIES.has(fid)) return { ...res, o: 'SPR', fac: 'Neutrale', adminEntity: 'Regno di Spagna — Possedimenti Coloniali' };

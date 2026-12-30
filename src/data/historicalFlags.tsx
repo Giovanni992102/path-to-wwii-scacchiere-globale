@@ -6262,8 +6262,8 @@ export function getSecondaryCoFlag(
         if (fidUpper.startsWith('AL01') || fidUpper.startsWith('AL02') || fidUpper === 'AL031') {
           return { code: 'ALB', title: 'Principato d’Albania — Settore Centro-Settentrionale Occupato AHE', openTarget: 'ALB' };
         }
-        if (fidUpper === 'ITH33' || fidUpper === 'ITH41' || fidUpper === 'ITH42') {
-          return { code: 'ITA', title: 'Regno d’Italia — Friuli e Belluno Occupati dopo Caporetto (Linea del Piave)', openTarget: 'ITA' };
+        if (['ITH32_WWI_NORTH', 'ITH33', 'ITH34_WWI_EAST', 'ITH35_WWI_EAST', 'ITH41', 'ITH42'].includes(fidUpper)) {
+          return { code: 'ITA', title: 'Regno d’Italia — Altopiano di Asiago Nord, Sinistra Piave, Belluno e Friuli Occupati (Linea del Piave)', openTarget: 'ITA' };
         }
         return null;
       }
@@ -6435,6 +6435,9 @@ export function getSecondaryCoFlag(
         }
         if (fidUpper.startsWith('AL01') || fidUpper.startsWith('AL02') || fidUpper === 'AL031') {
           return { code: 'ALB', title: 'Principato d’Albania — Settore Centro-Settentrionale Occupato AHE', openTarget: 'ALB' };
+        }
+        if (['ITH32_WWI_NORTH', 'ITH33', 'ITH34_WWI_EAST', 'ITH35_WWI_EAST', 'ITH41', 'ITH42'].includes(fidUpper)) {
+          return { code: 'ITA', title: 'Regno d’Italia — Altopiano di Asiago Nord, Sinistra Piave, Belluno e Friuli Occupati (Post-Solstizio)', openTarget: 'ITA' };
         }
         return null;
       }
@@ -6609,6 +6612,9 @@ export function getSecondaryCoFlag(
         }
         if (fidUpper.startsWith('CZE_SUD_')) {
           return { code: 'CZE', title: 'Repubblica Cecoslovacca — Sudeti Rivendicati da Praga (Deutschböhmen / Sudetenland, 29–30 Ott 1918)', openTarget: 'CZE' };
+        }
+        if (['ITH32_WWI_NORTH', 'ITH33', 'ITH42'].includes(fidUpper)) {
+          return { code: 'ITA', title: 'Regno d’Italia — Altopiano di Asiago Nord, Belluno e Friuli Ancora Occupati (Vittorio Veneto in Corso)', openTarget: 'ITA' };
         }
         return null;
       }
