@@ -35620,8 +35620,13 @@ export default function App() {
             ['BE255', 'BEL'],
             ['BE100', 'GER'],
             ['FRF11', 'GER'],
+            ['FRF21', 'GER'],
+            ['FRF31', 'FRA'],
+            ['FRF33', 'GER'],
             ['LU000', 'GER'],
             ['ITH20', 'AHE'],
+            ['ITH33', 'AHE'],
+            ['ITH41', 'ITA'],
             ['ITH44', 'AHE'],
             ['ITH34', 'ITA'],
             ['IT_FIUME', 'SHS'],
@@ -35740,6 +35745,8 @@ export default function App() {
 
           // 6. Tactical layer
           if (HISTORICAL_BATTLES.filter((b: any) => b.step === 104).length < 45) return fail('ev104_too_few');
+          const triesteEv104 = HISTORICAL_BATTLES.find((b: any) => b.id === 'trieste_trento_ahe_ott1918');
+          if (!triesteEv104 || triesteEv104.coords[0] >= 14.0) return fail('trieste104_still_on_fiume');
           if (HISTORICAL_FORTIFICATION_LINES.filter((fl) => fl.activeSteps.includes(104)).length !== 6) return fail('fort104_count');
           if (HISTORICAL_SEA_LANES.filter((sl) => sl.activeSteps.includes(104)).length !== 5) return fail('sealanes104_count');
 

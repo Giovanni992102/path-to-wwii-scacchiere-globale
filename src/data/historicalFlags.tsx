@@ -6101,8 +6101,8 @@ export function getSecondaryCoFlag(
       // Ober Ost GER su Belgio (tranne costa liberata BE251..258), Lussemburgo, Polonia Congresso, Baltici, Valacchia.
       // Baku AZE_1918_JUN rossa + co-flag TUR (NO UK!), Georgia + GER (NO UK!), Costantinopoli/Mosul/Batum senza co-flag Alleati!
       if (code === 'GER') {
-        if (fidUpper === 'FRF21' || fidUpper === 'FRF31') {
-          return { code: 'FRA', title: 'Francia — Territori Nord-Orientali Ancora Occupati dalla Germania (31 Ott 1918)', openTarget: 'FRA' };
+        if (fidUpper === 'FRF21') {
+          return { code: 'FRA', title: 'Francia — Ardennes Ancora Occupate dalla Germania (31 Ott 1918)', openTarget: 'FRA' };
         }
         if (
           fidUpper.startsWith('BE') &&

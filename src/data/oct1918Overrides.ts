@@ -49,10 +49,10 @@ const GER_FRONTIER_OCT1918_FIDS = new Set([
   'PL415', 'PL417', 'PL418', 'PL617', 'PL_CHODZIEZ_CZARNKOW',
 ]);
 
-// Alsazia-Lorena + Francia NE occupata + Lussemburgo
+// Alsazia-Lorena + Ardennes occupate + Lussemburgo (Meurthe-et-Moselle / Nancy FRF31 resta FRA!)
 const GER_WEST_OCC_OCT1918_FIDS = new Set([
   'FRF11', 'FRF12', 'FRF33', // Alsazia-Lorena (Impero Tedesco!)
-  'FRF21', 'FRF31',          // Ardennes & Meurthe-et-Moselle (ancora parzialmente occupate GER)
+  'FRF21',                   // Ardennes (Sedan/Mézières ancora occupate GER fino al 6–10 nov)
   'LU000',                   // Granducato del Lussemburgo (occupato GER)
 ]);
 
@@ -96,7 +96,7 @@ const AHE_GALICIA_OCT1918_FIDS = new Set([
 
 // Impero Austro-Ungarico (Austria, Fronte Italiano, Bucovina, Belgrado, Montenegro)
 const AHE_CORE_OCT1918_FIDS = new Set([
-  'ITH10', 'ITH20', 'ITH42', 'ITH43', 'ITH44',
+  'ITH10', 'ITH20', 'ITH33', 'ITH42', 'ITH43', 'ITH44',
   'IT_CARNARO_LIBURNIA', 'HR036', 'HR_HIST_BUIE',
   'SI043', 'SI044', 'SI_HIST_KOPER', 'SI_HIST_POSTUMIA',
   'SOV_ADM1_UKR_89_CHERNIVTSI_OBLAST', 'RO215', // Bucovina ancora AHE!
@@ -277,16 +277,26 @@ export function applyOct1918Overrides(feature: any, base0: ResolvedTerritory): R
     const note = isAlsace
       ? '31 Ottobre 1918: Alsazia-Lorena ancora parte dell’Impero Tedesco (Kaiser Guglielmo II — nessun armistizio di Compiègne!).'
       : '31 Ottobre 1918: territorio ancora occupato dall’Impero Tedesco durante l’Offensiva dei Cento Giorni.';
+    const overrideName =
+      fid === 'FRF11' ? 'Bassa Alsazia / Unterelsaß (Straßburg — Impero Tedesco)' :
+      fid === 'FRF12' ? 'Alta Alsazia / Oberelsaß (Colmar / Mülhausen — Impero Tedesco)' :
+      fid === 'FRF33' ? 'Lorena Tedesca / Bezirk Lothringen (Metz — Impero Tedesco)' :
+      res.name;
     return {
       ...res,
       o: 'GER',
       fac: 'Asse',
+      name: overrideName,
       adminEntity: isAlsace
         ? 'Impero Tedesco — Reichsland Elsaß-Lothringen (GER_1871)'
         : 'Impero Tedesco — Occupazione Militare sul Fronte Occidentale',
       note,
       historicalContext: note,
     };
+  }
+  if (fid === 'FRF31') {
+    const note = '31 Ottobre 1918: Nancy, Toul e Lunéville sono rimaste francesi per l’intera WWI (il saliente di Saint-Mihiel era già stato liberato a metà set 1918; solo il margine settentrionale minerario di Briey–Longwy restava dietro la linea tedesca).';
+    return { ...res, o: 'FRA', fac: 'Alleati', adminEntity: 'Terza Repubblica Francese — Meurthe-et-Moselle (Nancy)', note, historicalContext: note };
   }
   if (fid === 'DK_NORDSLESVIG' || GER_FRONTIER_OCT1918_FIDS.has(fid)) {
     return { ...res, o: 'GER', fac: 'Asse', adminEntity: 'Impero Tedesco (Kaiser Guglielmo II · GER_1871 · WWI Ancora in Corso)' };
@@ -351,13 +361,24 @@ export function applyOct1918Overrides(feature: any, base0: ResolvedTerritory): R
     return { ...res, o: 'AHE', fac: 'Asse', adminEntity: 'Impero Austro-Ungarico — Galizia Orientale (Pre-Notte 31 Ott/1° Nov ZUNR)', note, historicalContext: note };
   }
   if (AHE_CORE_OCT1918_FIDS.has(fid) || (fid.startsWith('AT') && !HUN_OCT1918_EXTRA_FIDS.has(fid))) {
-    const isItFront = ['ITH10', 'ITH20', 'ITH42', 'ITH43', 'ITH44', 'IT_CARNARO_LIBURNIA', 'HR036', 'HR_HIST_BUIE', 'SI043', 'SI044', 'SI_HIST_KOPER', 'SI_HIST_POSTUMIA'].includes(fid);
-    const note = isItFront
-      ? '31 Ottobre 1918 (anti-anacronismo): Battaglia di Vittorio Veneto in corso, ma Trento/Bolzano/Trieste/Gorizia/Istria restano ANCORA austro-ungariche (Villa Giusti solo 3 nov!).'
-      : fid === 'RS110'
-        ? '31 Ottobre 1918: Belgrado è ancora sotto guarnigione austro-ungarica — sarà liberata dai serbi domani, 1° novembre 1918!'
-        : '31 Ottobre 1918: Impero Austro-Ungarico (Carlo I ancora sul trono · Assemblea Austria Tedesca 30 ott · NO Repubblica fino al 12 nov!).';
-    return { ...res, o: 'AHE', fac: 'Asse', adminEntity: 'Impero Austro-Ungarico — Carlo I (AHE_1869)', note, historicalContext: note };
+    const isItFront = ['ITH10', 'ITH20', 'ITH33', 'ITH42', 'ITH43', 'ITH44', 'IT_CARNARO_LIBURNIA', 'HR036', 'HR_HIST_BUIE', 'SI043', 'SI044', 'SI_HIST_KOPER', 'SI_HIST_POSTUMIA'].includes(fid);
+    const note = fid === 'ITH33'
+      ? '31 Ottobre 1918 (anti-anacronismo): Feltre è raggiunta la sera del 31 ott, ma Belluno e il Cadore saranno liberati tra il 1° e il 3 novembre 1918!'
+      : isItFront
+        ? '31 Ottobre 1918 (anti-anacronismo): Battaglia di Vittorio Veneto in corso (Pordenone liberata il 30 ott), ma Trento, Bolzano, Udine, Trieste, Gorizia e Istria restano ANCORA austro-ungariche (Udine 2 nov, Villa Giusti 3 nov!).'
+        : fid === 'RS110'
+          ? '31 Ottobre 1918: Belgrado è ancora sotto guarnigione austro-ungarica — sarà liberata dai serbi domani, 1° novembre 1918!'
+          : '31 Ottobre 1918: Impero Austro-Ungarico (Carlo I ancora sul trono · Assemblea Austria Tedesca 30 ott · NO Repubblica fino al 12 nov!).';
+    const overrideName =
+      fid === 'ITH10' ? 'Tirolo Meridionale / Bozen (Impero Austro-Ungarico)' :
+      fid === 'ITH20' ? 'Trento / Welschtirol (Impero Austro-Ungarico)' :
+      fid === 'ITH33' ? 'Belluno / Cadore (Occupazione Austro-Ungarica)' :
+      fid === 'ITH42' ? 'Udine / Friuli (Occupazione Austro-Ungarica)' :
+      fid === 'ITH43' ? 'Gorizia e Gradisca (Litorale Austriaco — AHE)' :
+      fid === 'ITH44' ? 'Trieste / Triest (Litorale Austriaco — AHE)' :
+      fid === 'HR036' ? 'Istria / Pola (Litorale Austriaco — AHE)' :
+      res.name;
+    return { ...res, o: 'AHE', fac: 'Asse', name: overrideName, adminEntity: 'Impero Austro-Ungarico — Carlo I (AHE_1869)', note, historicalContext: note };
   }
   if (
     fid.startsWith('CZE_') &&
@@ -366,7 +387,10 @@ export function applyOct1918Overrides(feature: any, base0: ResolvedTerritory): R
     !fid.startsWith('CZE_RUTHENIA_') &&
     fid !== 'CZE_HLUCINSKO'
   ) {
-    const note = '28 Ottobre 1918: il Comitato Nazionale Ceco proclama la Repubblica Cecoslovacca a Praga (bicolore boemo CZE_1918 · Masaryk ancora all’estero!).';
+    const isSud = fid.startsWith('CZE_SUD_');
+    const note = isSud
+      ? '31 Ottobre 1918: rivendicata dalla Cecoslovacchia (28 ott), ma nei Sudeti i deputati tedeschi hanno appena proclamato Deutschböhmen (29 ott) e Sudetenland (30 ott) fedeli all’Austria Tedesca (controllo cecoslovacco consolidato solo tra nov e dic 1918).'
+      : '28 Ottobre 1918: il Comitato Nazionale Ceco proclama la Repubblica Cecoslovacca a Praga (bicolore boemo CZE_1918 · Masaryk ancora all’estero!).';
     return { ...res, o: 'CZE', fac: 'Alleati', adminEntity: 'Repubblica Cecoslovacca — Comitato Nazionale (CZE_1918)', note, historicalContext: note };
   }
   if (
@@ -388,7 +412,8 @@ export function applyOct1918Overrides(feature: any, base0: ResolvedTerritory): R
     (fid.startsWith('HR') && fid !== 'HR036' && fid !== 'HR_HIST_BUIE')
   ) {
     const note = '29 Ottobre 1918: il Sabor croato a Zagabria proclama lo Stato degli Sloveni, Croati e Serbi (SHS_1918 · inclusa Fiume — NO Regno SCS fino al 1° dic!).';
-    return { ...res, o: 'SHS', fac: 'Neutrale', adminEntity: 'Stato degli Sloveni, Croati e Serbi (Zagabria · SHS_1918)', note, historicalContext: note };
+    const overrideName = fid === 'IT_FIUME' ? 'Fiume / Rijeka (Stato SHS — Distacco da AHE 29 Ott 1918)' : res.name;
+    return { ...res, o: 'SHS', fac: 'Neutrale', name: overrideName, adminEntity: 'Stato degli Sloveni, Croati e Serbi (Zagabria · SHS_1918)', note, historicalContext: note };
   }
   if (fid.startsWith('RS21') || fid.startsWith('RS22') || fid === 'YUG_HIST_KOSOVO' || fid.startsWith('MK')) {
     return { ...res, o: 'SER', fac: 'Alleati', adminEntity: 'Regno di Serbia — Niš Liberata (12 Ott · Belgrado Vigilia 1° Nov · SER_1882)' };

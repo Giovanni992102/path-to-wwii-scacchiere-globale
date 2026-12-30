@@ -27834,7 +27834,7 @@ export const HISTORICAL_BATTLES: HistoricalBattle[] = [
     name: 'Trieste, Istria & Fiume alla Vigilia del 3 Nov',
     step: 104,
     historicalDate: '31 Ottobre 1918',
-    coords: [14.44, 45.33],
+    coords: [13.78, 45.65],
     theater: 'Europe',
     belligerents: 'Impero Austro-Ungarico (AHE) / Stato SHS vs Italia',
     result: 'Trento e Trieste restano ancora asburgiche (liberate il 3 nov!); Fiume è passata allo Stato SHS (29 ott)!',
