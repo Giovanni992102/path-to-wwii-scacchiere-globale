@@ -14287,6 +14287,55 @@ interface InternalRule extends Omit<GovernanceRule, 'leader'> {
   leader?: DynamicLeader;
 }
 
+// --- GOVERNANCE RULES: SCENARIO INTERCALATO MAR 1918 (Step 106 — nuova prima tappa cronologica assoluta · 107 fasi · zero leak Apr–Dic 1918+) ---
+const MAR_1918_GOVERNANCE_RULES: readonly GovernanceRule[] = [
+  { ids: ['GER'], minStep: 106, maxStep: 106, f: 'Asse', shortName: 'Impero Tedesco', l: 'Impero Tedesco (Kaiser Guglielmo II · Canc. Georg von Hertling · Operazione Michael & Faustschlag · Brest-Litovsk)', leader: 'Kaiser Guglielmo II · Canc. Georg von Hertling', capital: 'Berlino' },
+  { ids: ['AHE'], minStep: 106, maxStep: 106, f: 'Asse', shortName: 'Austria-Ungheria', l: 'Impero Austro-Ungarico — Monarchia Duale Intatta (Carlo I / Min. Est. Ottokar Czernin · Piave Pre-Solstizio)', leader: 'Imperatore Carlo I / Re Carlo IV (Min. Est. Ottokar Czernin)', capital: 'Vienna / Budapest', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['TUR'], minStep: 106, maxStep: 106, f: 'Asse', shortName: 'Impero Ottomano', l: 'Impero Ottomano (Sultano Mehmed V Ancora Vivo fino al 3 Lug! · Triumvirato Enver–Talat–Djemal · Erzurum/Trebisonda · NO Batum/Kars!)', leader: 'Sultano Mehmed V · Gran Visir Talat Pascià (Enver / Djemal)', capital: 'Costantinopoli' },
+  { ids: ['BUL'], minStep: 106, maxStep: 106, f: 'Asse', shortName: 'Regno di Bulgaria', l: 'Regno di Bulgaria (Zar Ferdinando I · PM Vasil Radoslavov · Pre-Malinov Giu 1918 · Cadrilater & Macedonia)', leader: 'Zar Ferdinando I · PM Vasil Radoslavov', capital: 'Sofia' },
+  { ids: ['ROM'], minStep: 106, maxStep: 106, f: 'Neutrale', shortName: 'Regno di Romania', l: 'Regno di Romania (Trattato Preliminare di Buftea 5 Mar · NO Bucarest 7 Mag! · Moldavia — Governo a Iași)', leader: 'Re Ferdinando I · PM Alexandru Marghiloman (da metà marzo)', capital: 'Iași' },
+  { ids: ['FIN'], minStep: 106, maxStep: 106, f: 'Neutrale', shortName: 'Finlandia (Bianchi)', l: 'Finlandia — Senato di Vaasa / Bianchi (Mannerheim · FIN_1917 Leone d’Oro · Assedio di Tampere · NO Croce Blu!)', leader: 'P.E. Svinhufvud / Gen. C.G.E. Mannerheim (Senato di Vaasa)', capital: 'Vaasa' },
+  { ids: ['FIN_RED'], minStep: 106, maxStep: 106, f: 'Comintern', shortName: 'Finlandia Rossa', l: 'Repubblica Socialista dei Lavoratori di Finlandia (Helsinki, Turku, Vyborg & Tampere Assediata · FIN_RED_1918)', leader: 'Kullervo Manner (Delegazione del Popolo)', capital: 'Helsinki', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['SOV'], minStep: 106, maxStep: 106, f: 'Comintern', shortName: 'RSFS Russa', l: 'RSFS Russa (Capitale Mosca 10–12 Mar · PCR(b) · RKKA · Trockij Comm. Guerra 14 Mar · Drappo Rosso SOV_1917 NO РСФСР!)', leader: 'V.I. Lenin (Sovnarkom) · L. Trockij (Comm. Guerra)', capital: 'Mosca' },
+  { ids: ['RUS_WHITE'], minStep: 106, maxStep: 106, f: 'Neutrale', shortName: 'Armata dei Volontari', l: 'Armata dei Volontari — Prima Campagna del Kuban ("Marcia di Ghiaccio" · Gen. Lavr Kornilov Vivo fino al 13 Apr!)', leader: 'Gen. Lavr Kornilov & Gen. Michail Alekseev', capital: 'In marcia nel Kuban', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['UKR_UNR'], minStep: 106, maxStep: 106, f: 'Neutrale', shortName: 'Ucraina (UNR)', l: 'Repubblica Popolare Ucraina — Rada Centrale (Brest-Litovsk 9 Feb · Kiev 1–2 Mar · Odessa 12–13 Mar · NO Etmanato 29 Apr!)', leader: 'Mychajlo Hruševs’kyj (Rada Centrale)', capital: 'Kiev', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['MDA_DR'], minStep: 106, maxStep: 106, f: 'Neutrale', shortName: 'Moldavia (RDM)', l: 'Repubblica Democratica Moldava — Bessarabia (Indip. 6 Feb N.S. · Truppe Romene · Unione Solo il 9 Apr N.S.!)', leader: 'Ion Inculeț (Presidente Sfatul Țării)', capital: 'Chișinău', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['TCDF'], minStep: 106, maxStep: 106, f: 'Neutrale', shortName: 'Transcaucasia (Sejm)', l: 'Commissariato / Sejm Transcaucasico (Batum/Kars/Ardahan Presidiate · Giornate di Marzo a Baku · Pre-3 Rep. Mag!)', leader: 'Evgeni Gegechkori / Nikolay Chkheidze', capital: 'Tbilisi (Tiflis)', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['BUKHARA_EMIR'], minStep: 106, maxStep: 106, f: 'Neutrale', shortName: 'Emirato di Bukhara', l: 'Emirato di Bukhara (Spedizione Kolesov Respinta ~25 Mar · Alim Khan)', leader: 'Mohammed Alim Khan (Emiro)', capital: 'Bukhara', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['KHIVA'], minStep: 106, maxStep: 106, f: 'Neutrale', shortName: 'Khanato di Khiva', l: 'Khanato di Khiva (Corasmia · Junaid Khan)', leader: 'Sayid Abdullah Khan (reale: Junaid Khan)', capital: 'Khiva', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['SER'], minStep: 106, maxStep: 106, f: 'Alleati', shortName: 'Regno di Serbia', l: 'Regno di Serbia in Esilio (Fronte di Salonicco · Solo Bitola/Monastir Liberata · Pre-Vardar Set 1918!)', leader: 'Re Pietro I / Principe Reggente Alessandro (Corfù / Salonicco)', capital: 'Corfù / Bitola', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['DEN'], minStep: 106, maxStep: 106, f: 'Neutrale', shortName: 'Regno di Danimarca', l: 'Regno di Danimarca (Include Ancora l’Islanda fino al 1° Dic 1918!)', leader: 'Re Cristiano X', capital: 'Copenaghen' },
+  { ids: ['HEJAZ'], minStep: 106, maxStep: 106, f: 'Alleati', shortName: 'Regno del Hejaz', l: 'Regno Hascemita del Hejaz (Rivolta Araba · ARAB_REVOLT_1917 · Medina Assediata!)', leader: 'Re Hussein bin Ali', capital: 'La Mecca' },
+  { ids: ['SAU'], minStep: 106, maxStep: 106, f: 'Neutrale', shortName: 'Nejd e Hasa', l: 'Emirato del Nejd e Hasa (NEJD_1913)', leader: 'Ibn Saud (Emiro del Nejd e Hasa)', capital: 'Riad' },
+  { ids: ['HAIL'], minStep: 106, maxStep: 106, f: 'Neutrale', shortName: "Jabal Shammar (Ha'il)", l: 'Emirato del Jabal Shammar (Dinastia Al Rashid)', leader: 'Saud bin Abdulaziz Al Rashid', capital: "Ha’il", tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['MON'], minStep: 106, maxStep: 106, f: 'Neutrale', shortName: 'Mongolia (Bogd Khan)', l: 'Bogd Khanato di Mongolia — Autonomia Preservata (MON_1911)', leader: 'Bogd Khan (VIII Jebtsundamba Khutuktu)', capital: 'Urga (Niislel Khüree)', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['AFG'], minStep: 106, maxStep: 106, f: 'Neutrale', shortName: 'Afghanistan (Prot.)', l: 'Emirato dell’Afghanistan (Emiro Habibullah Khan · AFG_1901 · Pre-Rawalpindi 1919)', leader: 'Habibullah Khan (Emiro)', capital: 'Kabul' },
+  { ids: ['BEIYANG'], minStep: 106, maxStep: 106, f: 'Neutrale', shortName: 'Cina (Beiyang)', l: 'Repubblica di Cina — Governo Beiyang (Feng Guozhang Pres. · Duan Qirui PM dal 23 Mar!)', leader: 'Feng Guozhang (Pres.) · Duan Qirui (PM dal 23 Mar)', capital: 'Pechino' },
+  { ids: ['CHI'], minStep: 106, maxStep: 106, f: 'Neutrale', shortName: 'Cina (Canton)', l: 'Governo di Protezione Costituzionale — Canton (5 Colori)', leader: 'Sun Yat-sen / Governo di Canton', capital: 'Canton (Guangzhou)' },
+  { ids: ['EGY'], minStep: 106, maxStep: 106, f: 'Alleati', shortName: 'Egitto (Prot. UK)', l: 'Sultanato d’Egitto — Protettorato Britannico (EGY_1914 · Tre Mezzelune)', leader: "Sultano Fu'ad I (Protettorato UK)", capital: 'Il Cairo' },
+  { ids: ['ITA'], minStep: 106, maxStep: 106, f: 'Alleati', shortName: 'Regno d’Italia', l: 'Regno d’Italia (Linea del Piave Post-Caporetto · NO Solstizio fino al 15 Giu!)', leader: 'Re Vittorio Emanuele III · PM Vittorio Emanuele Orlando', capital: 'Roma' },
+  { ids: ['FRA'], minStep: 106, maxStep: 106, f: 'Alleati', shortName: 'Francia (III Rep.)', l: 'Terza Repubblica Francese (Operazione Michael · Conferenza di Doullens: Foch 26 Mar · Paris-Geschütz)', leader: 'Raymond Poincaré (Pres.) · Georges Clemenceau (PM) · Mar. F. Foch', capital: 'Parigi' },
+  { ids: ['BEL'], minStep: 106, maxStep: 106, f: 'Alleati', shortName: 'Regno del Belgio', l: 'Regno del Belgio (Solo Saliente dell’Yser / Ypres Libero · Bruxelles/Bruges/Ostenda GER)', leader: 'Re Alberto I (Fronte dell’Yser)', capital: 'La Panne / Le Havre (Bruxelles occupata)' },
+  { ids: ['UK'], minStep: 106, maxStep: 106, f: 'Alleati', shortName: 'Impero Britannico', l: 'Impero Britannico (Difesa di Amiens · Royal Marines a Murmansk 6 Mar · Gerusalemme/Gerico · Incursione Transgiordania)', leader: 'Re Giorgio V · PM David Lloyd George', capital: 'Londra' },
+  { ids: ['USA'], minStep: 106, maxStep: 106, f: 'Alleati', shortName: 'Stati Uniti', l: 'Stati Uniti d’America (Quattordici Punti 8 Gen · Primi Focolai Influenza Spagnola Camp Funston Mar · 48 Stelle)', leader: 'Woodrow Wilson (Presidente)', capital: 'Washington D.C.' },
+  { ids: ['JAP'], minStep: 106, maxStep: 106, f: 'Alleati', shortName: 'Impero del Giappone', l: 'Impero del Giappone (PM Terauchi Masatake · Pre-Sbarco a Vladivostok 4–5 Apr 1918!)', leader: 'Imperatore Taishō · PM Terauchi Masatake', capital: 'Tokyo' },
+  { ids: ['POR'], minStep: 106, maxStep: 106, f: 'Alleati', shortName: 'Portogallo (I Rep.)', l: 'Prima Repubblica Portoghese (Mozambico Sotto Guerriglia Lettow-Vorbeck)', leader: 'Sidónio Pais (Presidente)', capital: 'Lisbona' },
+  { ids: ['GRE'], minStep: 106, maxStep: 106, f: 'Alleati', shortName: 'Regno di Grecia', l: 'Regno di Grecia (Re Alessandro · PM Venizelos · Macedonia Or. Occupata BUL · GRE_1863)', leader: 'Re Alessandro · PM Eleftherios Venizelos', capital: 'Atene' },
+  { ids: ['ALB'], minStep: 106, maxStep: 106, f: 'Neutrale', shortName: 'Albania', l: 'Principato d’Albania (ALB_1914 · Nord/Centro AHE · Valona ITA · Korçë FRA)', leader: 'Territorio Occupato (AHE / ITA / FRA)', capital: 'Scutari / Valona' },
+  { ids: ['IRN'], minStep: 106, maxStep: 106, f: 'Neutrale', shortName: 'Persia (Qajar)', l: 'Impero di Persia (Dinastia Qajar)', leader: 'Ahmad Shah Qajar', capital: 'Teheran' },
+  { ids: ['MEX'], minStep: 106, maxStep: 106, f: 'Neutrale', shortName: 'Messico', l: 'Stati Uniti Messicani (Pres. Venustiano Carranza)', leader: 'Venustiano Carranza (Presidente)', capital: 'Città del Messico' },
+  { ids: ['CAN'], minStep: 106, maxStep: 106, f: 'Alleati', shortName: 'Canada (Dominion)', l: 'Dominion del Canada (PM Robert Borden · Red Ensign CAN_1868)', leader: 'Sir Robert Borden (Primo Ministro)', capital: 'Ottawa' },
+  { ids: ['SAF'], minStep: 106, maxStep: 106, f: 'Alleati', shortName: 'Unione Sudafricana', l: 'Unione Sudafricana (PM Louis Botha · SAF_1912)', leader: 'Louis Botha (Primo Ministro)', capital: 'Pretoria / Città del Capo' },
+  { ids: ['LIE'], minStep: 106, maxStep: 106, f: 'Neutrale', shortName: 'Liechtenstein', l: 'Principato del Liechtenstein (Bicolore Verticale LIE_1852)', leader: 'Principe Giovanni II', capital: 'Vaduz' },
+  { ids: ['SPR'], minStep: 106, maxStep: 106, f: 'Neutrale', shortName: 'Regno di Spagna', l: 'Regno di Spagna (Alfonso XIII · Neutrale nella WWI)', leader: 'Re Alfonso XIII · PM Antonio Maura', capital: 'Madrid' },
+  // ANTI-ANACRONISMO: ZERO dichiarazioni di guerra contro la Germania prima di aprile–luglio 1918!
+  { ids: ['GTM'], minStep: 106, maxStep: 106, f: 'Neutrale', shortName: 'Guatemala', l: 'Repubblica del Guatemala (Ancora Neutrale al 31 Mar · Guerra a GER il 23 Apr 1918!)', leader: 'Manuel Estrada Cabrera (Presidente)', capital: 'Ciudad de Guatemala' },
+  { ids: ['NIC'], minStep: 106, maxStep: 106, f: 'Neutrale', shortName: 'Nicaragua', l: 'Repubblica del Nicaragua (Ancora Neutrale al 31 Mar · Guerra a GER l’8 Mag 1918!)', leader: 'Emiliano Chamorro Vargas (Presidente)', capital: 'Managua' },
+  { ids: ['CRI'], minStep: 106, maxStep: 106, f: 'Neutrale', shortName: 'Costa Rica', l: 'Repubblica di Costa Rica (Ancora Neutrale al 31 Mar · Guerra a GER il 23 Mag 1918!)', leader: 'Federico Tinoco Granados (Presidente)', capital: 'San José' },
+  { ids: ['HAI'], minStep: 106, maxStep: 106, f: 'Neutrale', shortName: 'Haiti', l: 'Repubblica di Haiti (Occupazione USA · Ancora Neutrale al 31 Mar · Guerra a GER il 12 Lug 1918!)', leader: 'Philippe Sudré Dartiguenave (Presidente)', capital: 'Port-au-Prince' },
+  { ids: ['HND'], minStep: 106, maxStep: 106, f: 'Neutrale', shortName: 'Honduras', l: 'Repubblica dell’Honduras (Ancora Neutrale al 31 Mar · Guerra a GER il 19 Lug 1918!)', leader: 'Francisco Bertrand (Presidente)', capital: 'Tegucigalpa' },
+];
+
 // --- GOVERNANCE RULES: SCENARIO INTERCALATO LUG 1918 (Step 105 — nuova prima tappa cronologica assoluta · 106 fasi · zero leak Ago–Dic 1918+) ---
 const JUL_1918_GOVERNANCE_RULES: readonly GovernanceRule[] = [
   { ids: ['GER'], minStep: 105, maxStep: 105, f: 'Asse', shortName: 'Impero Tedesco', l: 'Impero Tedesco (Kaiser Guglielmo II · Canc. Georg von Hertling · Picco Orientale · NO Max von Baden fino al 3 Ott!)', leader: 'Kaiser Guglielmo II · Canc. Georg von Hertling', capital: 'Berlino' },
@@ -15324,6 +15373,34 @@ const DEC_1934_GOVERNANCE_RULES: readonly GovernanceRule[] = [
 export function applyChronologicalStateOverrides(meta: OwnerConfig, step: number): OwnerConfig {
   const id = (meta.id || '').toUpperCase();
   if (!id) return meta;
+
+  // Scenario intercalato MAR 1918 (Step 106 — nuova prima tappa cronologica assoluta): parte da base 0 + override mar 1918 anti-apr/dic
+  if (step === 106) {
+    let next = applyChronologicalStateOverrides(meta, 0);
+    for (const rule of MAR_1918_GOVERNANCE_RULES as readonly InternalRule[]) {
+      if (!rule.ids.includes(id)) continue;
+      const resolvedLeader = typeof rule.leader === 'function' ? rule.leader(106) : rule.leader;
+      const resolvedLabel =
+        rule.l !== undefined
+          ? typeof rule.l === 'function'
+            ? () => (rule.l as (s: number, prev: OwnerConfig) => string)(106, next)
+            : () => rule.l as string
+          : next.l;
+      next = {
+        ...next,
+        ...(rule.c !== undefined ? { c: rule.c } : {}),
+        ...(rule.f !== undefined ? { f: rule.f } : {}),
+        ...(rule.shortName !== undefined ? { shortName: rule.shortName } : {}),
+        ...(resolvedLeader !== undefined ? { leader: resolvedLeader } : {}),
+        ...(rule.capital !== undefined ? { capital: rule.capital } : {}),
+        ...(rule.tier !== undefined ? { tier: rule.tier } : {}),
+        ...(rule.overlordCode !== undefined ? { overlordCode: rule.overlordCode } : {}),
+        ...(rule.isSubject !== undefined ? { isSubject: rule.isSubject } : {}),
+        l: resolvedLabel,
+      };
+    }
+    return next;
+  }
 
   // Scenario intercalato LUG 1918 (Step 105 — nuova prima tappa cronologica assoluta): parte da base 0 + override estate 1918
   if (step === 105) {

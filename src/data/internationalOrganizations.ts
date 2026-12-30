@@ -124,13 +124,13 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -18,
+        fromStep: -19,
         toStep: -18,
         status: 'inactive',
-        statusLabel: 'Non Ancora Istituita (Picco Estate 1918 · WWI in Corso)',
-        phaseTitle: 'Nessun Patto Né Conferenza di Pace (31 Luglio 1918)',
+        statusLabel: 'Non Ancora Istituita (Prima Guerra Mondiale in Corso)',
+        phaseTitle: 'Nessun Patto Né Conferenza di Pace (Marzo – Luglio 1918)',
         summary:
-          'Al 31 luglio 1918 la Prima Guerra Mondiale è nella sua fase estiva decisiva (controffensiva Aisne–Marne, linea del Piave, Guerra Civile Russa). Nessuna Conferenza di Pace né Società delle Nazioni esiste ancora. Zero Stati membri attivi.',
+          'Tra marzo e luglio 1918 la Prima Guerra Mondiale è ancora nel suo anno decisivo (Brest-Litovsk, Operazione Michael, Aisne–Marne, Piave). Nessuna Conferenza di Pace né Società delle Nazioni esiste ancora. Zero Stati membri attivi.',
       },
       {
         fromStep: -17,
@@ -368,6 +368,8 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
       },
     ],
     milestones: [
+      { step: 106, dateLabel: '8 Gen 1918', title: 'Quattordici Punti di Woodrow Wilson (Pre-SdN)', detail: 'Il Presidente USA espone al Congresso i principi del futuro ordine post-bellico e dell’autodeterminazione (punto XIV: proposta di associazione delle nazioni, ancora priva di statuto).' },
+      { step: 106, dateLabel: '9 Feb / 3 Mar / 5 Mar 1918', title: 'Trattati di Brest-Litovsk (UNR & RSFSR) e Preliminare di Buftea', detail: 'Uscita della Russia sovietica dalla WWI dopo l’Operazione Faustschlag; riconoscimento dell’UNR ucraina e cessione preliminare della Dobrugia romena (NO Trattato di Bucarest fino al 7 mag).' },
       { step: 105, dateLabel: '7 Mag 1918', title: 'Trattato di Bucarest (Impero Tedesco/AHE/BUL vs. Romania)', detail: 'Imposto al governo Marghiloman (non ratificato da Re Ferdinando I): cede il Cadrilater alla Bulgaria e la Dobrugia Settentrionale al condominio degli Imperi Centrali.' },
       { step: 105, dateLabel: '28 Mag & 4 Giu 1918', title: 'Trattati di Poti & Batum (Caucaso)', detail: 'Dissolta la Repubblica Transcaucasica, la Germania tutela la Georgia (Poti) mentre l’Impero Ottomano conserva Batum, Kars e Ardahan (Batum).' },
       { step: 104, dateLabel: '29 Set 1918', title: 'Armistizio di Salonicco (Capitolazione Bulgara)', detail: 'Il Regno di Bulgaria esce per primo dalla Prima Guerra Mondiale; il 3 ottobre Re Ferdinando I abdica a favore di Boris III.' },
@@ -512,7 +514,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -18,
+        fromStep: -19,
         toStep: 9,
         status: 'inactive',
         statusLabel: 'Pre-Fondazione',
@@ -1282,7 +1284,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -18,
+        fromStep: -19,
         toStep: 23,
         status: 'inactive',
         statusLabel: 'Non Istituita',
@@ -1668,7 +1670,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -18,
+        fromStep: -19,
         toStep: 22,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -1740,7 +1742,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -18,
+        fromStep: -19,
         toStep: 19,
         status: 'inactive',
         statusLabel: 'Non Istituita',
@@ -1840,7 +1842,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -18,
+        fromStep: -19,
         toStep: 20,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -1919,7 +1921,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -18,
+        fromStep: -19,
         toStep: 22,
         status: 'inactive',
         statusLabel: 'Non Istituita',
@@ -2339,7 +2341,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -18,
+        fromStep: -19,
         toStep: 22,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -2437,7 +2439,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -18,
+        fromStep: -19,
         toStep: 11.5,
         status: 'active',
         statusLabel: 'Comintern Attivo',
@@ -2557,7 +2559,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -18,
+        fromStep: -19,
         toStep: 13.5,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -2656,7 +2658,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -18,
+        fromStep: -19,
         toStep: 16,
         status: 'inactive',
         statusLabel: 'Pre-Fondazione',
@@ -2952,7 +2954,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -18,
+        fromStep: -19,
         toStep: 16,
         status: 'active',
         statusLabel: 'Unione Panamericana',
@@ -3163,7 +3165,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -18,
+        fromStep: -19,
         toStep: -4,
         status: 'forming',
         statusLabel: 'Conferenza Imperiale (Pre-Westminster)',
@@ -3581,7 +3583,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -18,
+        fromStep: -19,
         toStep: -1,
         status: 'inactive',
         statusLabel: 'Non Esistente',
@@ -3728,7 +3730,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -18,
+        fromStep: -19,
         toStep: 30,
         status: 'inactive',
         statusLabel: 'Non Istituita',
@@ -3833,7 +3835,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -18,
+        fromStep: -19,
         toStep: 31,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -4044,7 +4046,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -18,
+        fromStep: -19,
         toStep: 31,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -4130,7 +4132,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -18,
+        fromStep: -19,
         toStep: 36,
         status: 'inactive',
         statusLabel: 'Non Istituita',
@@ -4240,7 +4242,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -18,
+        fromStep: -19,
         toStep: 39,
         status: 'inactive',
         statusLabel: 'Non Ancora Istituita (Fondata il 25 Maggio 1963)',
@@ -4525,7 +4527,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -18,
+        fromStep: -19,
         toStep: 43,
         status: 'inactive',
         statusLabel: 'Non Ancora Istituita (Fondata l’8 Agosto 1967)',
@@ -4642,7 +4644,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -18,
+        fromStep: -19,
         toStep: 51,
         status: 'inactive',
         statusLabel: 'Non Ancora Sottoscritta (Consultazioni Dipoli 1972–73 · Ginevra 1973–75)',
@@ -4733,7 +4735,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -18,
+        fromStep: -19,
         toStep: 57,
         status: 'inactive',
         statusLabel: 'Non Ancora Istituito',
@@ -4789,7 +4791,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -18,
+        fromStep: -19,
         toStep: 67,
         status: 'inactive',
         statusLabel: 'Non Ancora Istituita',
@@ -4922,7 +4924,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -18,
+        fromStep: -19,
         toStep: 72,
         status: 'inactive',
         statusLabel: 'Non Ancora Istituito',
@@ -4954,6 +4956,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
 ];
 
 export const INTERCALATED_ORG_STEP: Record<number, number> = {
+  106: -19,
   105: -18,
   104: -17,
   103: -16,

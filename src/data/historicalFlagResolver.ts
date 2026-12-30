@@ -135,7 +135,8 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   95: '1926-12-31', // DIC 1926: Germania nella SdN & Locarno; Preavvisi BRA/SPR; Dichiarazione Balfour; Colonia evacuata; Spedizione del Nord KMT (16 vs 28 BEIYANG); Hejaz & Sultanato Nejd; Mosul Iraq; Fine Rif; Gomel' BSSR; Era Shōwa.
   96: '1925-12-31', // DIC 1925: Germania FUORI SdN; Firma Locarno; Ruhr evacuata ma Colonia occupata; Rep. d'Albania; Reza Shah Pahlavi; URSS 6 SSR (Gomel' RSFSR); Svalbard NOR; Sakhalin Nord URSS; Caduta Hejaz -> Nejd; ASIR indip.; Mosul contestata; RIF attiva; Oltre Giuba ITA; Canton KMT (3 vs 41).
   97: '1924-12-31', // DIC 1924: Intercalato tra DIC 1923 e DIC 1925 · Estinzione Stato Libero di Fiume (Tr. Roma 27 gen / 22 feb); 1ª Costituzione URSS (31 gen, 4 SSR; morte Lenin 21 gen / Leningrado 26 gen; delimitazione Asia Centrale 27 ott; RSSA Moldava 12 ott; 1° allargamento RSSB mar; RUS_SFSR_1918); Abolizione Califfato (3 mar) & Losanna in vigore (6 ago); 2ª Rep. Ellenica (25 mar, GRE_1924); Rep. Popolare di Mongolia (26 nov, Ulan Bator, MON_1924); Fine occupazione USA & ingresso SdN Rep. Dominicana (29 set — unico nuovo membro 1924; GER ancora fuori!); Piano Dawes / Reichsmark (Ruhr & tutte e 3 le zone renane ANCORA occupate!); Crisi Matteotti (NO 3 gen 1925!); 2° Baldwin / Cartel des Gauches; Ebert/Marx; Principato Albania (Zogu 24 dic, ALB_1920); Kristiania (non Oslo!); Sakhalin Nord ANCORA JAP; Sun Yat-sen vivo a Canton (2 vs 42 BEIYANG); Hejaz spaccato (SA02 La Mecca/Ta'if Nejd vs SA03/SA07 Medina/Gedda HEJAZ_1917); ASIR indip.; RIF massima espansione (Xauen); Oltre Giuba ancora Kenya; Giarabub ancora Egitto; Khuzestan sottomesso (Qajar titolare).
-  105: '1918-07-31', // LUG 1918: Nuova prima tappa cronologica assoluta (106 fasi) · Picco Imperi Centrali (Bucarest 7 mag, Poti 28 mag, Batum 4 giu), Marna/Château-Thierry (NO Amiens/Soissons), Piave/Solstizio (NO Vittorio Veneto), Guerra Civile Russa (1ª Cost. RSFSR 10 lug, rivolta SR, esecuzione Romanov, Komuch Samara/Simbirsk/Ufa/Orenburg, Ekaterinburg, Omsk, Vladivostok 29 giu, Murmansk, Stavropol’, Transcaspia; Arkhangelsk/Kazan’/Perm’/Caricyn/Ekaterinodar ancora SOV!), collasso Comune di Baku (31 lug, Ganja AZE_1918_JUN), Finlandia Croce Blu (Svinhufvud), Etmanato ucraino (Skoropadskyi), Don (Krasnov), Palestina ferma a Giaffa–Gerusalemme–Gerico (Siria/Libano/Transgiordania/Mosul/Kirkuk/Yemen ancora TUR), Lettow-Vorbeck in Mozambico!
+  106: '1918-03-31', // MAR 1918: Nuova prima tappa cronologica assoluta (107 fasi) · Brest-Litovsk (UNR 9 feb, RSFSR 3 mar), Buftea (5 mar), Operazione Michael (Péronne/Bapaume/Noyon/Albert/Montdidier · NO Georgette/Blücher!), Mosca capitale sovietica (10–12 mar, PCR(b), RKKA, SOV_1917 drappo rosso semplice NO РСФСР!), Guerra Civile Finlandese (FIN_RED Helsinki/Turku/Vyborg/Tampere assediata vs FIN_1917 Vaasa leone d’oro · Åland GER 5 mar · NO Hanko 3 apr / NO croce blu 29 mag!), Faustschlag GER (Estonia 24 feb, Lettonia, Lituania 16 feb Vytis, Bielorussia BNR 25 mar, Polonia Congresso, Valacchia), UNR (Kiev/Odessa, NO Etmanato 29 apr · Charkov/Donbas/Crimea/Rostov SOV!), Moldavia RDM (6 feb N.S., unione solo 9 apr N.S.!), Marcia di Ghiaccio Kuban (Kornilov vivo!), Sejm Transcaucasico (Batum/Kars/Ardahan presidiate · Trebisonda/Erzurum TUR · Giornate di Marzo a Baku!), Prima Incursione in Transgiordania (Amman), Mehmed V vivo, Centroamerica ancora neutrale!
+  105: '1918-07-31', // LUG 1918: Picco Imperi Centrali (Bucarest 7 mag, Poti 28 mag, Batum 4 giu), Marna/Château-Thierry (NO Amiens/Soissons), Piave/Solstizio (NO Vittorio Veneto), Guerra Civile Russa (1ª Cost. RSFSR 10 lug, rivolta SR, esecuzione Romanov, Komuch Samara/Simbirsk/Ufa/Orenburg, Ekaterinburg, Omsk, Vladivostok 29 giu, Murmansk, Stavropol’, Transcaspia; Arkhangelsk/Kazan’/Perm’/Caricyn/Ekaterinodar ancora SOV!), collasso Comune di Baku (31 lug, Ganja AZE_1918_JUN), Finlandia Croce Blu (Svinhufvud), Etmanato ucraino (Skoropadskyi), Don (Krasnov), Palestina ferma a Giaffa–Gerusalemme–Gerico (Siria/Libano/Transgiordania/Mosul/Kirkuk/Yemen ancora TUR), Lettow-Vorbeck in Mozambico!
   104: '1918-10-31', // OTT 1918: Salonicco (29 set) & Mudros (30 ott), dissoluzione AHE (Praga 28 ott CZE_1918, Stato SHS 29 ott SHS_1918, Austria Tedesca 30 ott, Rivoluzione delle Astrie Budapest 31 ott con corona, Cracovia 31 ott); WWI ancora in corso! Cento Giorni (Lille/Ostenda/Bruges liberate; Bruxelles/Anversa/Lussemburgo/Alsazia ancora GER_1871); Vittorio Veneto (Trento/Trieste ancora AHE, Fiume SHS!); Belgrado ancora AHE (1° nov!); Ober Ost GER (Estonia/Lettonia non ancora indipendente/Lituania/Bielorussia/Polonia/Crimea/Valacchia); Etmanato ucraino UKR_HETMAN; Direttorio Ufa/Omsk (NO Kolčak fino al 18 nov!); Baku AZE_1918_JUN rossa con truppe ottomane (NO britannici!); Mosul/Batum/Kars/Costantinopoli/Yemen ancora TUR; Medina assediata (SA03+TUR); Islanda ancora DEN (1° dic!); Lettow-Vorbeck ancora attivo in Africa!
   103: '1918-12-31', // DIC 1918: Nuova prima tappa cronologica assoluta (104 fasi) · Armistizi WWI (Salonicco/Mudros/Villa Giusti/Compiègne), NO Conferenza di Parigi, NO Versailles/Saint-Germain/Neuilly/Trianon, NO SdN (0 membri!); GER_1871 nero-bianco-rosso (NO Weimar!), CZE_1918 bianco-rosso (NO triangolo blu!), AUS_1918, HUN_1918 (Károlyi), POL_1918 (Posnania in insurrezione 27 dic -> GER+POL), ISL_1918 (Regno d'Islanda 1° dic), AFG_1901 (NO Rawalpindi!), MON_1911 (Bogd Khanato autonomo, NO Cina!), UKR_UNR_1918 (Kiev), ZUNR_1918 (Galizia Or.), DON_1918 (Krasnov sul Don), Kolčak/Denikin/Arkhangelsk/Murmansk/Odessa/Crimea RUS_WHITE, 3 Rep. Baltiche (Narva/Tartu/Latgale SOV; Riga LAT; Wilno LIT), 3 Rep. Caucaso indipendenti (Batumi/Baku UK), Bukhara/Khiva intatti, Medina ancora ottomana assediata (SA03+TUR), OETA Est Siria (ARAB_REVOLT_1917), Fiume ITA (NO D'Annunzio!), Dervish State attivo, Wilson senza ictus (NO XVIII Em. USA).
   102: '1919-12-31', // DIC 1919: Nuova prima tappa cronologica assoluta (103 fasi) · Trattati di Parigi firmati ma NON vigenti (Versailles/Saint-Germain/Neuilly); SdN NON ancora operativa (0 membri!); GER pre-Versailles (Corridoio/Danzica/Memel/Saar/Schleswig/Eupen/Hlučín/Alta Slesia); Burgenland HUN; Tracia occ. occupazione FRA; CZE_1918 bianco-rosso (NO triangolo blu!); FIN_1918; HUN_1919 (NO Reggente Horthy); ALB_1914 (Valona/Gjirokastër ITA, Korçë FRA); Guerra Civile Russa (RUS_WHITE: Rostov/Tsaritsyn/Odessa/Crimea/Arkhangelsk/Murmansk/Siberia; Latgale SOV; Bukhara Emirato & Khiva Khanato; GEO_DR/ARM_DR/AZE_DR tutte indipendenti; NO FER/NO Gilan/NO Sakhalin Nord JAP); Fiume D'Annunzio; GRE 3 prov. Smirne, Cilicia/Antep/Maraş/Urfa FRA, Antalya/Muğla/Konya ITA, Mustafa Kemal ad Ankara (NO TBMM); SYR_OETA (ARAB_REVOLT_1917, NO Regno Arabo/NO Grande Libano); Dervish State attivo; Africa Orientale Britannica (pre-Kenya); Wilson colpito da ictus (NO Proibizionismo USA).
@@ -3888,7 +3889,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     match_codes: ['EST', 'EE', 'ESTONIA'],
     common_name: 'Repubblica di Estonia',
     historical_name: 'Eesti Vabariik (Sinimustvalge)',
-    valid_from: '1918-11-21',
+    valid_from: '1918-02-24',
     valid_to: '1940-06-17',
     flag_status: 'official',
     flag_category: 'state_and_national',
@@ -11526,9 +11527,9 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   {
     entity_id: 'RUS_WHITE_1919',
     match_codes: ['RUS_WHITE', 'WHITE_RUSSIA', 'AFSR', 'KOLCHAK', 'DENIKIN'],
-    common_name: 'Russia Bianca (Komuch / Gov. Siberiano / Denikin / AFSR · 1918–1920)',
-    historical_name: 'Stato Russo — Tricolore Bianco-Blu-Rosso (Movimento Bianco 1918–1920)',
-    valid_from: '1918-05-01',
+    common_name: 'Russia Bianca (Armata dei Volontari / Komuch / Gov. Siberiano / AFSR · 1917–1920)',
+    historical_name: 'Stato Russo — Tricolore Bianco-Blu-Rosso (Movimento Bianco 1917–1920)',
+    valid_from: '1917-12-01',
     valid_to: '1920-11-16',
     flag_status: 'de_facto',
     flag_category: 'state_and_national',
@@ -11536,6 +11537,119 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: 'Storico tricolore nazionale bianco-blu-rosso adottato dai governi bianchi di Kolčak (Siberia), Denikin (AFSR nel Sud) e Miller (Nord Arkhangelsk/Murmansk) durante la Guerra Civile Russa del 1919.',
     fotw_url: 'https://www.crwflags.com/fotw/flags/ru-1918.html',
+  },
+  // --- SCENARIO 31 MARZO 1918 (STEP_MAR_1918 = 106) ---
+  {
+    entity_id: 'SOV_1917',
+    match_codes: ['SOV', 'RSFSR', 'SOV_1917'],
+    common_name: 'RSFS Russa — Drappo Rosso Rivoluzionario (1917 – 13 Apr 1918)',
+    historical_name: 'Repubblica Socialista Federativa Sovietica Russa — Bandiera Rossa Semplice (Pre-Decreto 14 Apr 1918)',
+    valid_from: '1917-11-07',
+    valid_to: '1918-04-13',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Socialist_red_flag.svg',
+    license: 'Public Domain',
+    historical_rationale: 'Fino al decreto del VTsIK del 14 aprile 1918 (e alla Costituzione del 10 luglio 1918) la Russia sovietica impiega il drappo rosso rivoluzionario semplice privo della sigla dorata РСФСР.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/su-1918.html',
+  },
+  {
+    entity_id: 'FIN_RED_1918',
+    match_codes: ['FIN_RED', 'FIN_RED_1918', 'RED_FINLAND'],
+    common_name: 'Repubblica Socialista dei Lavoratori di Finlandia (1918)',
+    historical_name: 'Suomen sosialistinen työväentasavalta — Bandiera Rossa (28 Gen – 5 Mag 1918)',
+    valid_from: '1918-01-28',
+    valid_to: '1918-05-05',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Socialist_red_flag.svg',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera rossa semplice della Repubblica Socialista dei Lavoratori di Finlandia (Helsinki, Turku, Vyborg e Tampere assediata) durante la Guerra Civile Finlandese prima della sconfitta definitiva a maggio 1918.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/fi-red.html',
+  },
+  {
+    entity_id: 'FIN_1917',
+    match_codes: ['FIN', 'FI', 'FINLAND', 'FIN_1917'],
+    common_name: 'Finlandia — Bandiera del Leone d’Oro (Dic 1917 – Mag 1918)',
+    historical_name: 'Repubblica / Senato di Vaasa — Bandiera Rossa con Leone di Finlandia (6 Dic 1917 – 28 Mag 1918)',
+    valid_from: '1917-12-06',
+    valid_to: '1918-05-28',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Finland_(1917–1918).svg',
+    license: 'Public Domain',
+    historical_rationale: 'Drappo rosso con il leone coronato d’oro adottato dalla Finlandia indipendente nel dicembre 1917 e mantenuto dal Senato di Vaasa (Mannerheim) fino all’adozione della croce nordica blu il 29 maggio 1918.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/fi_1917.html',
+  },
+  {
+    entity_id: 'UKR_UNR_1918_MAR',
+    match_codes: ['UKR_UNR', 'UNR', 'UPR', 'UKR_UNR_1918_MAR'],
+    common_name: 'Repubblica Popolare Ucraina — UNR (Gen – Apr 1918)',
+    historical_name: 'Ukrajins’ka Narodna Respublika — Bicolore Nazionale Azzurro-Giallo (22 Gen – 28 Apr 1918)',
+    valid_from: '1918-01-22',
+    valid_to: '1918-04-28',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Ukraine_(1917–1921).svg',
+    license: 'Public Domain',
+    historical_rationale: 'Bicolore nazionale azzurro e giallo della Repubblica Popolare Ucraina (Rada Centrale) vigente dopo il Quarto Universale (22 gen 1918) e Brest-Litovsk (9 feb) fino al colpo di Stato dell’Etmanato (29 apr 1918); la legge del 22 mar codificò anche l’uso civile giallo-azzurro.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ua_1918.html',
+  },
+  {
+    entity_id: 'MDR_1918',
+    match_codes: ['MDA_DR', 'MDR_1918', 'MOLDAVIAN_DEMOCRATIC_REPUBLIC'],
+    common_name: 'Repubblica Democratica Moldava (Bessarabia · 1918)',
+    historical_name: 'Republica Democratică Moldovenească — Tricolore con Stemma (6 Feb – 9 Apr 1918 N.S.)',
+    valid_from: '1918-02-06',
+    valid_to: '1918-04-09',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Moldavian_Democratic_Republic.svg',
+    license: 'Public Domain',
+    historical_rationale: 'Tricolore blu-giallo-rosso con emblema moldavo (testa di uro) della Repubblica Democratica Moldava proclamata indipendente il 6 febbraio 1918 N.S.; il voto di unione con la Romania cadrà il 9 aprile 1918 N.S. (27 mar O.S.).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/md_1917.html',
+  },
+  {
+    entity_id: 'BLR_BNR_1918',
+    match_codes: ['BLR_BNR', 'BLR_BNR_1918', 'BNR'],
+    common_name: 'Repubblica Popolare Bielorussa — BNR (25 Mar 1918)',
+    historical_name: 'Belaruskaja Narodnaja Respublika — Tricolore Bianco-Rosso-Bianco (Sotto Occupazione GER)',
+    valid_from: '1918-03-25',
+    valid_to: '1919-01-05',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Belarus_(1918,_1991–1995).svg',
+    license: 'Public Domain',
+    historical_rationale: 'Storico tricolore orizzontale bianco-rosso-bianco adottato dalla Repubblica Popolare Bielorussa (BNR) proclamata a Minsk il 25 marzo 1918 con la Terza Carta Costituente sotto occupazione tedesca.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/by_1918.html',
+  },
+  {
+    entity_id: 'LIT_VYTIS_1918',
+    match_codes: ['LIT_VYTIS', 'LIT_VYTIS_1918'],
+    common_name: 'Lituania — Insegna Transitoria Vytis (Feb – Apr 1918)',
+    historical_name: 'Lietuvos Taryba — Drappo Rosso con Cavaliere Vytis (Pre-25 Apr 1918)',
+    valid_from: '1918-02-16',
+    valid_to: '1918-04-24',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Lithuania_(state).svg',
+    license: 'Public Domain',
+    historical_rationale: 'Insegna storica rossa con il cavaliere bianco Vytis utilizzata come riferimento transitorio dalla proclamazione del 16 febbraio 1918 fino alla conferma ufficiale del tricolore giallo-verde-rosso da parte della Taryba il 25 aprile 1918.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/lt-1918.html',
+  },
+  {
+    entity_id: 'TCDF_1918',
+    match_codes: ['TCDF', 'TCDF_1918', 'TRANSCAUCASIAN_COMMISSARIAT'],
+    common_name: 'Commissariato / Sejm Transcaucasico (1917–1918)',
+    historical_name: 'Repubblica / Sejm Transcaucasico — Tricolore Giallo-Nero-Rosso (Pre-26 Mag 1918)',
+    valid_from: '1917-11-28',
+    valid_to: '1918-05-26',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Transcaucasian_Federation.svg',
+    license: 'Public Domain',
+    historical_rationale: 'Tricolore attribuito al Commissariato e alla Repubblica Federativa Transcaucasica (Tbilisi, Sejm riunito dal 23 febbraio 1918) prima della scissione nelle tre repubbliche indipendenti di Georgia, Armenia e Azerbaigian (26–28 maggio 1918).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/xa-tcdf.html',
   },
   // --- SCENARIO 31 DICEMBRE 1924 (STEP_DIC_1924 = 97) ---
   {
@@ -14637,6 +14751,31 @@ export function validateFlagAgainstAnachronism(
   }
   if (metadata.entity_id === 'AFG_1987' && targetDate >= '1992-12-02') {
     return { isValid: false, reason: 'AFG_1987 was superseded by AFG_1992 on Dec 2, 1992' };
+  }
+  // Guardrail anti-anacronismo MAR 1918 (Step 106: 1918-03-31)
+  if (metadata.entity_id === 'RUS_SFSR_1918' && targetDate < '1918-04-14') {
+    return { isValid: false, reason: 'RUS_SFSR_1918 flag with gold RSFSR letters was adopted on Apr 14, 1918 (plain red SOV_1917 applies prior)' };
+  }
+  if (metadata.entity_id === 'FIN_1918' && targetDate < '1918-05-29') {
+    return { isValid: false, reason: 'FIN_1918 blue Nordic cross flag was adopted on May 29, 1918 (FIN_1917 red lion flag applies prior)' };
+  }
+  if (metadata.entity_id === 'LIT_1918' && targetDate < '1918-04-25') {
+    return { isValid: false, reason: 'LIT_1918 yellow-green-red tricolor was confirmed on Apr 25, 1918 (LIT_VYTIS_1918 applies prior)' };
+  }
+  if (metadata.entity_id === 'UKR_HETMAN_1918' && targetDate < '1918-04-29') {
+    return { isValid: false, reason: 'UKR_HETMAN_1918 Hetmanate flag began on Apr 29, 1918 (UKR_UNR_1918_MAR applies prior)' };
+  }
+  if (metadata.entity_id === 'DON_1918' && targetDate < '1918-05-04') {
+    return { isValid: false, reason: 'DON_1918 Don Cossacks tricolor began on May 4, 1918' };
+  }
+  if (metadata.entity_id === 'GEO_1918' && targetDate < '1918-05-26') {
+    return { isValid: false, reason: 'GEO_1918 Democratic Republic of Georgia flag began on May 26, 1918 (TCDF_1918 applies prior)' };
+  }
+  if (metadata.entity_id === 'ARM_DR_1918' && targetDate < '1918-05-28') {
+    return { isValid: false, reason: 'ARM_DR_1918 First Republic of Armenia flag began on May 28, 1918 (TCDF_1918 applies prior)' };
+  }
+  if (metadata.entity_id === 'AZE_1918_JUN' && targetDate < '1918-06-21') {
+    return { isValid: false, reason: 'AZE_1918_JUN red crescent-star flag began on Jun 21, 1918 (TCDF_1918 applies prior)' };
   }
 
   return { isValid: true };
