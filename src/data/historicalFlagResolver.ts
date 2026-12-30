@@ -135,7 +135,8 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   95: '1926-12-31', // DIC 1926: Germania nella SdN & Locarno; Preavvisi BRA/SPR; Dichiarazione Balfour; Colonia evacuata; Spedizione del Nord KMT (16 vs 28 BEIYANG); Hejaz & Sultanato Nejd; Mosul Iraq; Fine Rif; Gomel' BSSR; Era Shōwa.
   96: '1925-12-31', // DIC 1925: Germania FUORI SdN; Firma Locarno; Ruhr evacuata ma Colonia occupata; Rep. d'Albania; Reza Shah Pahlavi; URSS 6 SSR (Gomel' RSFSR); Svalbard NOR; Sakhalin Nord URSS; Caduta Hejaz -> Nejd; ASIR indip.; Mosul contestata; RIF attiva; Oltre Giuba ITA; Canton KMT (3 vs 41).
   97: '1924-12-31', // DIC 1924: Intercalato tra DIC 1923 e DIC 1925 · Estinzione Stato Libero di Fiume (Tr. Roma 27 gen / 22 feb); 1ª Costituzione URSS (31 gen, 4 SSR; morte Lenin 21 gen / Leningrado 26 gen; delimitazione Asia Centrale 27 ott; RSSA Moldava 12 ott; 1° allargamento RSSB mar; RUS_SFSR_1918); Abolizione Califfato (3 mar) & Losanna in vigore (6 ago); 2ª Rep. Ellenica (25 mar, GRE_1924); Rep. Popolare di Mongolia (26 nov, Ulan Bator, MON_1924); Fine occupazione USA & ingresso SdN Rep. Dominicana (29 set — unico nuovo membro 1924; GER ancora fuori!); Piano Dawes / Reichsmark (Ruhr & tutte e 3 le zone renane ANCORA occupate!); Crisi Matteotti (NO 3 gen 1925!); 2° Baldwin / Cartel des Gauches; Ebert/Marx; Principato Albania (Zogu 24 dic, ALB_1920); Kristiania (non Oslo!); Sakhalin Nord ANCORA JAP; Sun Yat-sen vivo a Canton (2 vs 42 BEIYANG); Hejaz spaccato (SA02 La Mecca/Ta'if Nejd vs SA03/SA07 Medina/Gedda HEJAZ_1917); ASIR indip.; RIF massima espansione (Xauen); Oltre Giuba ancora Kenya; Giarabub ancora Egitto; Khuzestan sottomesso (Qajar titolare).
-  108: '1917-04-30', // APR 1917: Nuova prima tappa cronologica assoluta (109 fasi) · Rivoluzione di Febbraio (RUS_PROV, abdicazione Nicola II, doppio potere L'vov/Soviet, Tesi d'Aprile di Lenin), USA/Cuba/Panama in guerra vs GER (6–7 apr), USVI 31 mar, Alberich/Linea Hindenburg, Arras/Vimy & Nivelle, Isonzo (Gorizia ITA!), Riga/Tarnopol/Bucovina russe, Siret, Scisma Greco (GRE_ND vs GRE), Baghdad/Samarra UK vs Tikrit/Ramadi/Gaza/Aqaba TUR, Lettow-Vorbeck SE AOT GER, Siam SIA_1916 (elefante bianco)!
+  109: '1916-12-31', // DIC 1916: Nuova prima tappa cronologica assoluta (110 fasi) · Impero Russo zarista (RUS_EMP_1914, Nicola II, Rasputin 29–30 dic N.S.), pre-Alberich (Bapaume/Péronne/Noyon GER), Gorizia/Isonzo ITA, Romania (Bucarest GER, Dobrugia BUL, Brăila ancora ROM!), Carlo I / Czernin, Atto del 5 Novembre, Lloyd George PM UK, Nivelle FRA, Scisma Greco (GRE_ND vs GRE bloccata), Repubblica Autonoma di Korçë (10 dic, KORCE_1916), Bassora UK vs Kut/Baghdad/Samarra/Gaza/Aqaba/Al-Wajh TUR, Kermanshah/Hamadan TUR, Hejaz rosso provvisorio (HEJAZ_1916), Lettow-Vorbeck SE AOT GER, USVI ancora DEN, DOM Gov. Mil. USA, USA/CUB/PAN/BRA/BEIYANG/SIA (elefante bianco SIA_1916) neutrali!
+  108: '1917-04-30', // APR 1917: Intercalato tra DIC 1916 e DIC 1917 (110 fasi) · Rivoluzione di Febbraio (RUS_PROV, abdicazione Nicola II, doppio potere L'vov/Soviet, Tesi d'Aprile di Lenin), USA/Cuba/Panama in guerra vs GER (6–7 apr), USVI 31 mar, Alberich/Linea Hindenburg, Arras/Vimy & Nivelle, Isonzo (Gorizia ITA!), Riga/Tarnopol/Bucovina russe, Siret, Scisma Greco (GRE_ND vs GRE), Baghdad/Samarra UK vs Tikrit/Ramadi/Gaza/Aqaba TUR, Lettow-Vorbeck SE AOT GER, Siam SIA_1916 (elefante bianco)!
   107: '1917-12-31', // DIC 1917: Nuova prima tappa cronologica assoluta (108 fasi) · Rivoluzione d'Ottobre (Pietrogrado, calendario giuliano, Ceka 20 dic, SOV_1917 NO РСФСР!), Armistizi di Brest-Litovsk (15 dic — NO trattato!), Focșani (9 dic) & Erzincan (18 dic), Caporetto/Piave (Orlando/Diaz), Passchendaele/Cambrai (pre-Michael!), Finlandia unita (6/31 dic FIN_1917), UNR autonoma (III Univ. 20 nov) vs Charkov SOV, Moldavia autonoma (15 dic), Crimea PR (26 dic), Alash (13 dic), Kokand (~10 dic), Don bianco (Kaledin/Alekseev/Kornilov), TCDF con Trebisonda/Erzurum/Erzincan/Van ancora russe, Gerusalemme (9–11 dic) & Aqaba, Ramadi/Tikrit, Lettow-Vorbeck in Mozambico (25 nov), Grecia/Siam (Trairanga)/Liberia/Cina Beiyang/Brasile in guerra!
   106: '1918-03-31', // MAR 1918: Nuova prima tappa cronologica assoluta (107 fasi) · Brest-Litovsk (UNR 9 feb, RSFSR 3 mar), Buftea (5 mar), Operazione Michael (Péronne/Bapaume/Noyon/Albert/Montdidier · NO Georgette/Blücher!), Mosca capitale sovietica (10–12 mar, PCR(b), RKKA, SOV_1917 drappo rosso semplice NO РСФСР!), Guerra Civile Finlandese (FIN_RED Helsinki/Turku/Vyborg/Tampere assediata vs FIN_1917 Vaasa leone d’oro · Åland GER 5 mar · NO Hanko 3 apr / NO croce blu 29 mag!), Faustschlag GER (Estonia 24 feb, Lettonia, Lituania 16 feb Vytis, Bielorussia BNR 25 mar, Polonia Congresso, Valacchia), UNR (Kiev/Odessa, NO Etmanato 29 apr · Charkov/Donbas/Crimea/Rostov SOV!), Moldavia RDM (6 feb N.S., unione solo 9 apr N.S.!), Marcia di Ghiaccio Kuban (Kornilov vivo!), Sejm Transcaucasico (Batum/Kars/Ardahan presidiate · Trebisonda/Erzurum TUR · Giornate di Marzo a Baku!), Prima Incursione in Transgiordania (Amman), Mehmed V vivo, Centroamerica ancora neutrale!
   105: '1918-07-31', // LUG 1918: Picco Imperi Centrali (Bucarest 7 mag, Poti 28 mag, Batum 4 giu), Marna/Château-Thierry (NO Amiens/Soissons), Piave/Solstizio (NO Vittorio Veneto), Guerra Civile Russa (1ª Cost. RSFSR 10 lug, rivolta SR, esecuzione Romanov, Komuch Samara/Simbirsk/Ufa/Orenburg, Ekaterinburg, Omsk, Vladivostok 29 giu, Murmansk, Stavropol’, Transcaspia; Arkhangelsk/Kazan’/Perm’/Caricyn/Ekaterinodar ancora SOV!), collasso Comune di Baku (31 lug, Ganja AZE_1918_JUN), Finlandia Croce Blu (Svinhufvud), Etmanato ucraino (Skoropadskyi), Don (Krasnov), Palestina ferma a Giaffa–Gerusalemme–Gerico (Siria/Libano/Transgiordania/Mosul/Kirkuk/Yemen ancora TUR), Lettow-Vorbeck in Mozambico!
@@ -11473,9 +11474,9 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   {
     entity_id: 'KHIVA_1917',
     match_codes: ['KHIVA', 'KHIVA_1917', 'KHANATE_OF_KHIVA'],
-    common_name: 'Khanato di Khiva (1917–1920)',
+    common_name: 'Khanato di Khiva (1916–1920)',
     historical_name: 'Khanato di Khiva — Corasmia (pre-Feb 1920)',
-    valid_from: '1917-01-01',
+    valid_from: '1916-01-01',
     valid_to: '1920-02-02',
     flag_status: 'official',
     flag_category: 'state_and_national',
@@ -11498,6 +11499,51 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: 'Bandiera di Stato siamese rossa con elefante bianco in paramenti reali su piedistallo (Rama VI), rimasta in vigore fino al 27 settembre 1917 prima dell’introduzione della bandiera Trairanga a cinque strisce il 28 settembre 1917.',
     fotw_url: 'https://www.crwflags.com/fotw/flags/th_hist.html',
+  },
+  {
+    entity_id: 'RUS_EMP_1914',
+    match_codes: ['RUS_EMP', 'RUS_EMP_1914', 'RUSSIAN_EMPIRE'],
+    common_name: 'Impero Russo — Tricolore Patriottico (1914–Mar 1917)',
+    historical_name: 'Impero Russo — Bandiera Patriottica Privata/Civile con Aquila Romanov (Zar Nicola II)',
+    valid_from: '1914-09-08',
+    valid_to: '1917-03-14',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Russian_Empire_for_private_use_(1914–1917)_2.svg',
+    wikidata_item_id: 'Q34266',
+    license: 'Public Domain',
+    historical_rationale: 'Tricolore bianco-blu-rosso con cantone giallo recante l’aquila bicipite imperiale Romanov, autorizzato dallo Zar Nicola II nel settembre 1914 per uso patriottico e civile e rimasto in uso fino alla Rivoluzione di Febbraio (abdicazione 15 marzo 1917 N.S.).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ru_hist.html',
+  },
+  {
+    entity_id: 'HEJAZ_1916',
+    match_codes: ['HEJAZ_1916', 'HEJAZ'],
+    common_name: 'Regno del Hejaz — Bandiera Rossa Provvisoria (1916–1917)',
+    historical_name: 'Regno Hascemita del Hejaz — Drappo Rosso Cremisi Pre-Quadricolore (Giu 1916–Feb 1917)',
+    valid_from: '1916-06-10',
+    valid_to: '1917-02-28',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Red_flag.svg',
+    wikidata_item_id: 'Q215880',
+    license: 'Public Domain',
+    historical_rationale: 'Insegna rossa semplice issata dallo Sceriffo Hussein bin Ali allo scoppio della Rivolta Araba (10 giugno 1916) e come bandiera provvisoria del Regno del Hejaz fino all’adozione della bandiera quadricolore panaraba nel 1917 (fonte: Wikipedia List of Saudi Arabian flags).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/sa-hejaz.html',
+  },
+  {
+    entity_id: 'KORCE_1916',
+    match_codes: ['KORCE_1916', 'KORCE', 'KORITSA'],
+    common_name: 'Repubblica Autonoma Albanese di Korçë (1916–1918)',
+    historical_name: 'Provincia / Repubblica Autonoma di Korçë (Coriza) — Protettorato Francese',
+    valid_from: '1916-12-10',
+    valid_to: '1918-02-16',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Koritsa.svg',
+    wikidata_item_id: 'Q2298055',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera dell’amministrazione autonoma albanese di Korçë (Coriza), proclamata il 10 dicembre 1916 sotto protettorato militare francese: aquila bicipite nera su campo rosso con fiocco tricolore francese all’asta (infobox ufficiale Wikipedia / FOTW).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/al_w1914.html#kor',
   },
   {
     entity_id: 'RUS_PROV_1917',
@@ -12201,9 +12247,9 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   {
     entity_id: 'SENUSSI',
     match_codes: ['SENUSSI', 'SENUSSIA', 'KUFRA', 'CYRENAICA_SENUSSI'],
-    common_name: 'Ordine Senussita — Resistenza di Kufra (1917–1931)',
+    common_name: 'Ordine Senussita — Resistenza di Kufra (1916–1931)',
     historical_name: 'Senussia / Emirato e Resistenza Cirenaica di Kufra (fino al 20 Gen 1931)',
-    valid_from: '1917-01-01',
+    valid_from: '1916-01-01',
     valid_to: '1931-01-20',
     flag_status: 'de_facto',
     flag_category: 'state_war',

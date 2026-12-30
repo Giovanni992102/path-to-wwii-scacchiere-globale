@@ -10,6 +10,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1916,
   STEP_APR_1917,
   STEP_DIC_1917,
   STEP_MAR_1918,
@@ -165,6 +166,13 @@ export function refineManMejSplitTimeline(
   step: number,
   parentRes: ResolvedTerritory
 ): ResolvedTerritory {
+  // 0o. Scenario DIC 1916 (Step 109): TUTTE le split Manciuria/Rehe/Hebei/Shanxi/Alxa-Hetao = BEIYANG (Neutrale, NO rottura dipl.!)
+  if (step === STEP_DIC_1916) {
+    if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
+      const note = '31 Dicembre 1916: Cina sotto Governo Beiyang (Li Yuanhong Pres. / Duan Qirui PM) — ancora pienamente neutrale (NO rottura dipl. fino al 14 mar 1917!).';
+      return { ...parentRes, o: 'BEIYANG', fac: 'Neutrale', adminEntity: 'Repubblica di Cina — Governo Beiyang (Neutrale · BEIYANG_1912)', note, historicalContext: note };
+    }
+  }
   // 0n. Scenario APR 1917 (Step 108): TUTTE le split Manciuria/Rehe/Hebei/Shanxi/Alxa-Hetao = BEIYANG (Neutrale, rottura dipl. 14 mar!)
   if (step === STEP_APR_1917) {
     if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
