@@ -10,6 +10,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_LUG_1918,
   STEP_OTT_1918,
   STEP_DIC_1918,
   STEP_DIC_1919,
@@ -161,6 +162,14 @@ export function refineManMejSplitTimeline(
   step: number,
   parentRes: ResolvedTerritory
 ): ResolvedTerritory {
+  // 0k. Scenario LUG 1918 (Step 105): TUTTE le split Manciuria/Rehe/Hebei/Shanxi/Alxa-Hetao = BEIYANG (5 colori)
+  if (step === STEP_LUG_1918) {
+    if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
+      const note = '31 Luglio 1918: Cina sotto Governo Beiyang (Feng Guozhang / Duan Qirui) e cricche militari regionali.';
+      return { ...parentRes, o: 'BEIYANG', fac: 'Neutrale', adminEntity: 'Repubblica di Cina — Governo Beiyang / Fengtian (BEIYANG_1912)', note, historicalContext: note };
+    }
+  }
+
   // 0j. Scenario OTT 1918 (Step 104): TUTTE le split Manciuria/Rehe/Hebei/Shanxi/Alxa-Hetao = BEIYANG (5 colori)
   if (step === STEP_OTT_1918) {
     if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
