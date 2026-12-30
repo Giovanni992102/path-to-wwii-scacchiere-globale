@@ -135,6 +135,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   95: '1926-12-31', // DIC 1926: Germania nella SdN & Locarno; Preavvisi BRA/SPR; Dichiarazione Balfour; Colonia evacuata; Spedizione del Nord KMT (16 vs 28 BEIYANG); Hejaz & Sultanato Nejd; Mosul Iraq; Fine Rif; Gomel' BSSR; Era Shōwa.
   96: '1925-12-31', // DIC 1925: Germania FUORI SdN; Firma Locarno; Ruhr evacuata ma Colonia occupata; Rep. d'Albania; Reza Shah Pahlavi; URSS 6 SSR (Gomel' RSFSR); Svalbard NOR; Sakhalin Nord URSS; Caduta Hejaz -> Nejd; ASIR indip.; Mosul contestata; RIF attiva; Oltre Giuba ITA; Canton KMT (3 vs 41).
   97: '1924-12-31', // DIC 1924: Intercalato tra DIC 1923 e DIC 1925 · Estinzione Stato Libero di Fiume (Tr. Roma 27 gen / 22 feb); 1ª Costituzione URSS (31 gen, 4 SSR; morte Lenin 21 gen / Leningrado 26 gen; delimitazione Asia Centrale 27 ott; RSSA Moldava 12 ott; 1° allargamento RSSB mar; RUS_SFSR_1918); Abolizione Califfato (3 mar) & Losanna in vigore (6 ago); 2ª Rep. Ellenica (25 mar, GRE_1924); Rep. Popolare di Mongolia (26 nov, Ulan Bator, MON_1924); Fine occupazione USA & ingresso SdN Rep. Dominicana (29 set — unico nuovo membro 1924; GER ancora fuori!); Piano Dawes / Reichsmark (Ruhr & tutte e 3 le zone renane ANCORA occupate!); Crisi Matteotti (NO 3 gen 1925!); 2° Baldwin / Cartel des Gauches; Ebert/Marx; Principato Albania (Zogu 24 dic, ALB_1920); Kristiania (non Oslo!); Sakhalin Nord ANCORA JAP; Sun Yat-sen vivo a Canton (2 vs 42 BEIYANG); Hejaz spaccato (SA02 La Mecca/Ta'if Nejd vs SA03/SA07 Medina/Gedda HEJAZ_1917); ASIR indip.; RIF massima espansione (Xauen); Oltre Giuba ancora Kenya; Giarabub ancora Egitto; Khuzestan sottomesso (Qajar titolare).
+  107: '1917-12-31', // DIC 1917: Nuova prima tappa cronologica assoluta (108 fasi) · Rivoluzione d'Ottobre (Pietrogrado, calendario giuliano, Ceka 20 dic, SOV_1917 NO РСФСР!), Armistizi di Brest-Litovsk (15 dic — NO trattato!), Focșani (9 dic) & Erzincan (18 dic), Caporetto/Piave (Orlando/Diaz), Passchendaele/Cambrai (pre-Michael!), Finlandia unita (6/31 dic FIN_1917), UNR autonoma (III Univ. 20 nov) vs Charkov SOV, Moldavia autonoma (15 dic), Crimea PR (26 dic), Alash (13 dic), Kokand (~10 dic), Don bianco (Kaledin/Alekseev/Kornilov), TCDF con Trebisonda/Erzurum/Erzincan/Van ancora russe, Gerusalemme (9–11 dic) & Aqaba, Ramadi/Tikrit, Lettow-Vorbeck in Mozambico (25 nov), Grecia/Siam (Trairanga)/Liberia/Cina Beiyang/Brasile in guerra!
   106: '1918-03-31', // MAR 1918: Nuova prima tappa cronologica assoluta (107 fasi) · Brest-Litovsk (UNR 9 feb, RSFSR 3 mar), Buftea (5 mar), Operazione Michael (Péronne/Bapaume/Noyon/Albert/Montdidier · NO Georgette/Blücher!), Mosca capitale sovietica (10–12 mar, PCR(b), RKKA, SOV_1917 drappo rosso semplice NO РСФСР!), Guerra Civile Finlandese (FIN_RED Helsinki/Turku/Vyborg/Tampere assediata vs FIN_1917 Vaasa leone d’oro · Åland GER 5 mar · NO Hanko 3 apr / NO croce blu 29 mag!), Faustschlag GER (Estonia 24 feb, Lettonia, Lituania 16 feb Vytis, Bielorussia BNR 25 mar, Polonia Congresso, Valacchia), UNR (Kiev/Odessa, NO Etmanato 29 apr · Charkov/Donbas/Crimea/Rostov SOV!), Moldavia RDM (6 feb N.S., unione solo 9 apr N.S.!), Marcia di Ghiaccio Kuban (Kornilov vivo!), Sejm Transcaucasico (Batum/Kars/Ardahan presidiate · Trebisonda/Erzurum TUR · Giornate di Marzo a Baku!), Prima Incursione in Transgiordania (Amman), Mehmed V vivo, Centroamerica ancora neutrale!
   105: '1918-07-31', // LUG 1918: Picco Imperi Centrali (Bucarest 7 mag, Poti 28 mag, Batum 4 giu), Marna/Château-Thierry (NO Amiens/Soissons), Piave/Solstizio (NO Vittorio Veneto), Guerra Civile Russa (1ª Cost. RSFSR 10 lug, rivolta SR, esecuzione Romanov, Komuch Samara/Simbirsk/Ufa/Orenburg, Ekaterinburg, Omsk, Vladivostok 29 giu, Murmansk, Stavropol’, Transcaspia; Arkhangelsk/Kazan’/Perm’/Caricyn/Ekaterinodar ancora SOV!), collasso Comune di Baku (31 lug, Ganja AZE_1918_JUN), Finlandia Croce Blu (Svinhufvud), Etmanato ucraino (Skoropadskyi), Don (Krasnov), Palestina ferma a Giaffa–Gerusalemme–Gerico (Siria/Libano/Transgiordania/Mosul/Kirkuk/Yemen ancora TUR), Lettow-Vorbeck in Mozambico!
   104: '1918-10-31', // OTT 1918: Salonicco (29 set) & Mudros (30 ott), dissoluzione AHE (Praga 28 ott CZE_1918, Stato SHS 29 ott SHS_1918, Austria Tedesca 30 ott, Rivoluzione delle Astrie Budapest 31 ott con corona, Cracovia 31 ott); WWI ancora in corso! Cento Giorni (Lille/Ostenda/Bruges liberate; Bruxelles/Anversa/Lussemburgo/Alsazia ancora GER_1871); Vittorio Veneto (Trento/Trieste ancora AHE, Fiume SHS!); Belgrado ancora AHE (1° nov!); Ober Ost GER (Estonia/Lettonia non ancora indipendente/Lituania/Bielorussia/Polonia/Crimea/Valacchia); Etmanato ucraino UKR_HETMAN; Direttorio Ufa/Omsk (NO Kolčak fino al 18 nov!); Baku AZE_1918_JUN rossa con truppe ottomane (NO britannici!); Mosul/Batum/Kars/Costantinopoli/Yemen ancora TUR; Medina assediata (SA03+TUR); Islanda ancora DEN (1° dic!); Lettow-Vorbeck ancora attivo in Africa!
@@ -11584,9 +11585,9 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   {
     entity_id: 'UKR_UNR_1918_MAR',
     match_codes: ['UKR_UNR', 'UNR', 'UPR', 'UKR_UNR_1918_MAR'],
-    common_name: 'Repubblica Popolare Ucraina — UNR (Gen – Apr 1918)',
-    historical_name: 'Ukrajins’ka Narodna Respublika — Bicolore Nazionale Azzurro-Giallo (22 Gen – 28 Apr 1918)',
-    valid_from: '1918-01-22',
+    common_name: 'Repubblica Popolare Ucraina — UNR (Nov 1917 – Apr 1918)',
+    historical_name: 'Ukrajins’ka Narodna Respublika — Bicolore Nazionale Azzurro-Giallo (20 Nov 1917 – 28 Apr 1918)',
+    valid_from: '1917-11-20',
     valid_to: '1918-04-28',
     flag_status: 'official',
     flag_category: 'state_and_national',
@@ -11598,9 +11599,9 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   {
     entity_id: 'MDR_1918',
     match_codes: ['MDA_DR', 'MDR_1918', 'MOLDAVIAN_DEMOCRATIC_REPUBLIC'],
-    common_name: 'Repubblica Democratica Moldava (Bessarabia · 1918)',
-    historical_name: 'Republica Democratică Moldovenească — Tricolore con Stemma (6 Feb – 9 Apr 1918 N.S.)',
-    valid_from: '1918-02-06',
+    common_name: 'Repubblica Democratica Moldava (Bessarabia · 1917–1918)',
+    historical_name: 'Republica Democratică Moldovenească — Tricolore con Stemma (15 Dic 1917 – 9 Apr 1918 N.S.)',
+    valid_from: '1917-12-15',
     valid_to: '1918-04-09',
     flag_status: 'official',
     flag_category: 'state_and_national',
@@ -11650,6 +11651,49 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: 'Tricolore attribuito al Commissariato e alla Repubblica Federativa Transcaucasica (Tbilisi, Sejm riunito dal 23 febbraio 1918) prima della scissione nelle tre repubbliche indipendenti di Georgia, Armenia e Azerbaigian (26–28 maggio 1918).',
     fotw_url: 'https://www.crwflags.com/fotw/flags/xa-tcdf.html',
+  },
+  // --- SCENARIO 31 DICEMBRE 1917 (STEP_DIC_1917 = 107) ---
+  {
+    entity_id: 'CRIMEA_PR_1917',
+    match_codes: ['CRIMEA_PR', 'CRIMEA_PR_1917', 'CRIMEAN_PEOPLES_REPUBLIC'],
+    common_name: 'Repubblica Popolare di Crimea — Kök Bayraq (1917–1918)',
+    historical_name: 'Qırım Halq Cumhuriyeti — Bandiera Azzurra Tataro-Crimeana (26 Dic 1917 – Gen 1918)',
+    valid_from: '1917-12-26',
+    valid_to: '1918-01-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: "Flag_of_Crimean_People's_Republic_1917.svg",
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera azzurra celeste (Kök Bayraq) adottata dal Kurultay dei Tatari di Crimea alla proclamazione della Repubblica Popolare di Crimea il 26 dicembre 1917 (presidente Noman Çelebicihan).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ua-kr17.html',
+  },
+  {
+    entity_id: 'ALASH_1917',
+    match_codes: ['ALASH', 'ALASH_1917', 'ALASH_AUTONOMY', 'ALASH_ORDA'],
+    common_name: 'Autonomia di Alash / Alash Orda (1917–1920)',
+    historical_name: 'Autonomia di Alash — Bandiera Ufficiale (Orenburg, 13 Dic 1917)',
+    valid_from: '1917-12-13',
+    valid_to: '1920-08-26',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Alash_Autonomy.svg',
+    license: 'Public Domain',
+    historical_rationale: 'Insegna storica dell’Autonomia di Alash (Alash Orda, guidata da Alikhan Bukeikhanov) proclamata al Secondo Congresso Pan-Kazako di Orenburg il 13 dicembre 1917 (N.S.).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/kz-alash.html',
+  },
+  {
+    entity_id: 'KOKAND_1917',
+    match_codes: ['KOKAND', 'KOKAND_1917', 'TURKESTAN_AUTONOMY'],
+    common_name: 'Autonomia di Kokand / Turkestan (1917–1918)',
+    historical_name: 'Turkestan Autonomo di Kokand — Bicolore Rosso-Blu con Mezzaluna e Stella',
+    valid_from: '1917-12-10',
+    valid_to: '1918-02-22',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Turkestan_(Kokand)_Autonomy.svg',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera rossa e blu con mezzaluna e stella bianca dell’Autonomia del Turkestan (Kokand, guidata da Mustafa Shokay) proclamata nella Valle di Fergana intorno al 10 dicembre 1917 contro il Soviet di Tashkent.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/uz-kokan.html',
   },
   // --- SCENARIO 31 DICEMBRE 1924 (STEP_DIC_1924 = 97) ---
   {
@@ -12111,16 +12155,16 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   {
     entity_id: 'SENUSSI',
     match_codes: ['SENUSSI', 'SENUSSIA', 'KUFRA', 'CYRENAICA_SENUSSI'],
-    common_name: 'Ordine Senussita — Resistenza di Kufra (1918–1931)',
+    common_name: 'Ordine Senussita — Resistenza di Kufra (1917–1931)',
     historical_name: 'Senussia / Emirato e Resistenza Cirenaica di Kufra (fino al 20 Gen 1931)',
-    valid_from: '1918-01-01',
+    valid_from: '1917-01-01',
     valid_to: '1931-01-20',
     flag_status: 'de_facto',
     flag_category: 'state_war',
     file_name: 'Flag_of_Cyrenaica.svg',
     wikidata_item_id: 'Q180758',
     license: 'Public Domain',
-    historical_rationale: "Drappo nero con mezzaluna e stella bianca dell'Ordine Senussita e della resistenza cirenaica guidata da Omar al-Mukhtar; l'oasi di Kufra cadde sotto controllo italiano soltanto il 19–20 gennaio 1931.",
+    historical_rationale: "Drappo nero con mezzaluna e stella bianca dell'Ordine Senussita e della resistenza cirenaica (tregua di Acroma dell'aprile 1917 con Idris al-Senussi e poi resistenza guidata da Omar al-Mukhtar); l'oasi di Kufra cadde sotto controllo italiano soltanto il 19–20 gennaio 1931.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/ly-cyren.html',
   },
   {

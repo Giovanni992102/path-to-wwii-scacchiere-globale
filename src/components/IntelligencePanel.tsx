@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronDown, ChevronUp, BarChart2, Globe, Crown, Users, Landmark, X } from 'lucide-react';
 import { StatsStep, FactionType } from '../types';
-import { STEP_MAR_1918, STEP_LUG_1918, STEP_OTT_1918, STEP_DIC_1918, STEP_DIC_1919, STEP_DIC_1920, STEP_DIC_1921, STEP_DIC_1922, STEP_DIC_1923, STEP_DIC_1924, STEP_DIC_1925, STEP_DIC_1926, STEP_DIC_1927, STEP_DIC_1928, STEP_DIC_1929, STEP_DIC_1930, STEP_DIC_1931, STEP_DIC_1932, STEP_DIC_1933, STEP_DIC_1934, STEP_DIC_1935, STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938, STEP_DIC_1939, STEP_DIC_1940, STEP_DIC_1942, STEP_DIC_1943, STEP_DIC_1945, STEP_DIC_1946 } from '../data/historySteps';
+import { STEP_DIC_1917, STEP_MAR_1918, STEP_LUG_1918, STEP_OTT_1918, STEP_DIC_1918, STEP_DIC_1919, STEP_DIC_1920, STEP_DIC_1921, STEP_DIC_1922, STEP_DIC_1923, STEP_DIC_1924, STEP_DIC_1925, STEP_DIC_1926, STEP_DIC_1927, STEP_DIC_1928, STEP_DIC_1929, STEP_DIC_1930, STEP_DIC_1931, STEP_DIC_1932, STEP_DIC_1933, STEP_DIC_1934, STEP_DIC_1935, STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938, STEP_DIC_1939, STEP_DIC_1940, STEP_DIC_1942, STEP_DIC_1943, STEP_DIC_1945, STEP_DIC_1946 } from '../data/historySteps';
 import { getOwnerMeta, FACTION_COLORS, getOverlord, getRootSovereign } from '../data/owners';
 import { CountryFlag } from '../data/historicalFlags';
 import { tacticalAudio } from '../data/audioSynthesizer';
@@ -16,6 +16,7 @@ export type IntelligenceMetric = 'area' | 'pop' | 'cities';
 
 function mapEraStep(step: number): number {
   switch (step) {
+    case STEP_DIC_1917:
     case STEP_MAR_1918:
     case STEP_LUG_1918:
     case STEP_OTT_1918:

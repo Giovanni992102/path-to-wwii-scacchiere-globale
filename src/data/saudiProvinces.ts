@@ -14,6 +14,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1917,
   STEP_MAR_1918,
   STEP_LUG_1918,
   STEP_OTT_1918,
@@ -180,6 +181,45 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   const fid = String(feature?.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
   const meta = SAUDI_PROVINCE_META[fid];
   if (!meta) return base;
+
+  if (step === STEP_DIC_1917) {
+    if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {
+      const note =
+        "31 Dicembre 1917: Emirato del Jabal Shammar (dinastia Al Rashid, capitale Ha’il) pienamente indipendente.";
+      return {
+        ...base,
+        o: 'HAIL',
+        fac: 'Neutrale',
+        name: fid === 'SA06' ? "Ha’il — Emirato del Jabal Shammar (Al Rashid)" : `${meta.hist1931Name} — Jabal Shammar`,
+        adminEntity: 'Emirato del Jabal Shammar (HAIL_1920)',
+        note,
+        historicalContext: note,
+      };
+    }
+    if (fid === 'SA02' || fid === 'SA03' || fid === 'SA07') {
+      const isMedina = fid === 'SA03';
+      const note = isMedina
+        ? '31 Dicembre 1917: la guarnigione ottomana di Fakhri Pasha resiste ancora assediata a Medina (resa solo il 10 gen 1919 — co-flag TUR!).'
+        : '31 Dicembre 1917: Regno Hascemita del Hejaz (Re Hussein bin Ali, presa di Aqaba il 6 lug 1917, bandiera della Rivolta Araba ARAB_REVOLT_1917 nero–verde–bianco).';
+      return {
+        ...base,
+        o: 'HEJAZ',
+        fac: 'Alleati',
+        name: isMedina ? 'Al Madinah / Medina (Guarnigione Ottomana Assediata!)' : `${meta.hist1931Name} — Regno del Hejaz`,
+        adminEntity: isMedina
+          ? 'Regno del Hejaz — Assedio di Medina (Guarnigione Ottomana Fakhri Pasha · Co-flag TUR)'
+          : 'Regno Hascemita del Hejaz (ARAB_REVOLT_1917 · Dic 1917)',
+        note,
+        historicalContext: note,
+      };
+    }
+    if (fid === 'SA09' || fid === 'SA14') {
+      const note = "31 Dicembre 1917: Asir costiero e Alto Asir (Abha) sotto l'Emirato Idrisita dell'Asir.";
+      return { ...base, o: 'ASIR', fac: 'Neutrale', name: fid === 'SA14' ? "'Asir / Abha (Emirato Idrisita)" : "Jizan / Sabya — Emirato Idrisita dell'Asir", adminEntity: "Emirato Idrisita dell'Asir (Dic 1917)", note, historicalContext: note };
+    }
+    const note = '31 Dicembre 1917: Emirato del Nejd e Hasa (Ibn Saud — bandiera NEJD_1913).';
+    return { ...base, o: 'SAU', fac: 'Neutrale', name: `${meta.hist1931Name} — Emirato del Nejd e Hasa`, adminEntity: 'Emirato del Nejd e Hasa (NEJD_1913)', note, historicalContext: note };
+  }
 
   if (step === STEP_MAR_1918) {
     if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {

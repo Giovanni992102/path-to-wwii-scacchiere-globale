@@ -10,6 +10,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1917,
   STEP_MAR_1918,
   STEP_LUG_1918,
   STEP_OTT_1918,
@@ -163,6 +164,13 @@ export function refineManMejSplitTimeline(
   step: number,
   parentRes: ResolvedTerritory
 ): ResolvedTerritory {
+  // 0m. Scenario DIC 1917 (Step 107): TUTTE le split Manciuria/Rehe/Hebei/Shanxi/Alxa-Hetao = BEIYANG (Alleati dal 14 ago 1917!)
+  if (step === STEP_DIC_1917) {
+    if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
+      const note = '31 Dicembre 1917: Cina sotto Governo Beiyang (Feng Guozhang Pres. f.f. / Duan Qirui PM) in guerra contro Germania e Austria-Ungheria dal 14 agosto 1917.';
+      return { ...parentRes, o: 'BEIYANG', fac: 'Alleati', adminEntity: 'Repubblica di Cina — Governo Beiyang (Alleati · BEIYANG_1912)', note, historicalContext: note };
+    }
+  }
   // 0l. Scenario MAR 1918 (Step 106): TUTTE le split Manciuria/Rehe/Hebei/Shanxi/Alxa-Hetao = BEIYANG (5 colori)
   if (step === STEP_MAR_1918) {
     if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {

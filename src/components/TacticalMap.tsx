@@ -175,6 +175,37 @@ export interface HistoricalCity {
 }
 
 export function getCityIsCapital(city: HistoricalCity, step: number): boolean {
+  if (step === 107) {
+    const nm = String(city.name || '').toLowerCase();
+    if (
+      nm.includes("yan'an") || nm.includes('yanan') || nm.includes("bao'an") || nm.includes('baoan') || nm.includes('ruijin') ||
+      nm.includes('fuzhou') || nm.includes('kashgar') || nm.includes('leticia') ||
+      nm.includes('vatican') || nm.includes('dushanbe') || nm.includes('stalinabad') ||
+      nm.includes('canberra') || nm.includes('nanjing') || nm.includes('nanchino') || nm.includes('wuhan') ||
+      nm.includes('moscow') || nm.includes('mosca') || nm.includes('vladivostok') || nm.includes('vaasa') ||
+      nm.includes('danzig') || nm.includes('memel') || nm.includes('klaip') || nm.includes('saar') ||
+      nm.includes('ankara') || nm.includes('fiume') || nm.includes('rijeka') ||
+      nm.includes('reykjavik') || nm.includes('riga') || nm.includes('tallinn') || nm.includes('vilnius') || nm.includes('wilno') ||
+      nm.includes('bucharest') || nm.includes('bucarest') || nm.includes('belgrad') || nm.includes('beograd') ||
+      nm.includes('prague') || nm.includes('praga') || nm.includes('zagreb') || nm.includes('zagabria') || nm.includes('warsaw') || nm.includes('varsavia') ||
+      nm.includes('yerevan') || nm.includes('baku') || nm.includes('minsk') || nm.includes('thessaloniki') || nm.includes('salonicco')
+    ) return false;
+    if (
+      nm.includes('petrograd') || nm.includes('leningrad') ||
+      nm.includes('kiev') || nm.includes('kyiv') || nm.includes('kharkov') || nm.includes('kharkiv') ||
+      nm.includes('chisinau') || nm.includes('chișinău') || nm.includes('kishinev') ||
+      nm.includes('helsinki') || nm.includes('athens') || nm.includes('atene') ||
+      nm.includes('simferopol') || nm.includes('orenburg') || nm.includes('kokand') || nm.includes('rostov') ||
+      nm.includes('urga') || nm.includes('ulaanbaatar') ||
+      nm.includes("st. john") || nm.includes('madrid') || nm.includes('kufra') ||
+      nm.includes('beijing') || nm.includes('pechino') || nm.includes('melbourne') ||
+      nm.includes('istanbul') || nm.includes('constantinople') || nm.includes('costantinopoli') ||
+      nm.includes('canton') || nm.includes('guangzhou') ||
+      nm.includes('tbilisi') || nm.includes('tiflis') ||
+      nm.includes('bukhara') || nm.includes('khiva') || nm.includes('iasi') || nm.includes('iași') || nm.includes('bitola')
+    ) return true;
+    return getCityIsCapital(city, 0);
+  }
   if (step === 106) {
     const nm = String(city.name || '').toLowerCase();
     if (
@@ -581,6 +612,59 @@ export function getCityIsCapital(city: HistoricalCity, step: number): boolean {
 }
 
 export function getCityOwner(city: HistoricalCity, step: number): string {
+  if (step === 107) {
+    const nm = String(city.name || '').toLowerCase();
+    if (nm.includes('vatican')) return 'ITA';
+    if (
+      nm.includes('vienna') || nm.includes('wien') || nm.includes('budapest') || nm.includes('prague') || nm.includes('praga') ||
+      nm.includes('zagreb') || nm.includes('zagabria') || nm.includes('fiume') || nm.includes('rijeka') || nm.includes('sarajevo') ||
+      nm.includes('trieste') || nm.includes('trento') || nm.includes('belgrad') || nm.includes('beograd') ||
+      nm.includes('krakow') || nm.includes('cracovia') || nm.includes('lwow') || nm.includes('lviv') || nm.includes('lemberg') ||
+      nm.includes('udine') || nm.includes('pordenone') || nm.includes('belluno')
+    ) return 'AHE';
+    if (
+      nm.includes('brussels') || nm.includes('bruxelles') || nm.includes('antwerp') || nm.includes('anversa') ||
+      nm.includes('ostend') || nm.includes('bruges') || nm.includes('lille') ||
+      nm.includes('luxembourg') || nm.includes('strasbourg') || nm.includes('metz') ||
+      nm.includes('memel') || nm.includes('klaip') || nm.includes('saar') || nm.includes('danzig') || nm.includes('katowice') ||
+      nm.includes('warsaw') || nm.includes('varsavia') || nm.includes('riga') ||
+      nm.includes('wilno') || nm.includes('vilnius') ||
+      nm.includes('bucharest') || nm.includes('bucarest')
+    ) return 'GER';
+    if (nm.includes('kiev') || nm.includes('kyiv') || nm.includes('odessa')) return 'UKR_UNR';
+    if (nm.includes('chisinau') || nm.includes('chișinău') || nm.includes('kishinev')) return 'MDA_DR';
+    if (nm.includes('helsinki') || nm.includes('turku') || nm.includes('tampere') || nm.includes('vyborg') || nm.includes('vaasa') || nm.includes('oulu') || nm.includes('kuopio')) return 'FIN';
+    if (nm.includes('sevastopol') || nm.includes('simferopol')) return 'CRIMEA_PR';
+    if (nm.includes('rostov')) return 'RUS_WHITE';
+    if (nm.includes('orenburg')) return 'ALASH';
+    if (nm.includes('kokand')) return 'KOKAND';
+    if (
+      nm.includes('tbilisi') || nm.includes('tiflis') || nm.includes('yerevan') || nm.includes('baku') ||
+      nm.includes('batumi') || nm.includes('kars') || nm.includes('trabzon') || nm.includes('trebisonda') ||
+      nm.includes('erzurum') || nm.includes('erzincan')
+    ) return 'TCDF';
+    if (
+      nm.includes('moscow') || nm.includes('mosca') || nm.includes('petrograd') || nm.includes('leningrad') ||
+      nm.includes('tallinn') || nm.includes('minsk') || nm.includes('kharkov') || nm.includes('kharkiv') ||
+      nm.includes('tsaritsyn') || nm.includes('volgograd') || nm.includes('kazan') ||
+      nm.includes('arkhangelsk') || nm.includes('murmansk') || nm.includes('samara') || nm.includes('omsk') ||
+      nm.includes('yekaterinburg') || nm.includes('ekaterinburg') || nm.includes('ekaterinodar') || nm.includes('krasnodar') ||
+      nm.includes('vladivostok') || nm.includes('tashkent') || nm.includes('ashgabat') || nm.includes('perm')
+    ) return 'SOV';
+    if (
+      nm.includes('izmir') || nm.includes('smyrna') || nm.includes('edirne') || nm.includes('ankara') ||
+      nm.includes('istanbul') || nm.includes('constantinople') || nm.includes('costantinopoli') ||
+      nm.includes('adana') || nm.includes('mosul') || nm.includes('kirkuk') ||
+      nm.includes('damascus') || nm.includes('damasco') || nm.includes('aleppo') || nm.includes('beirut') || nm.includes('haifa') || nm.includes('amman')
+    ) return 'TUR';
+    if (nm.includes('jerusalem') || nm.includes('gerusalemme') || nm.includes('baghdad') || nm.includes('dublin')) return 'UK';
+    if (nm.includes('soissons')) return 'FRA';
+    if (nm.includes('bitola') || nm.includes('monastir')) return 'SER';
+    if (nm.includes('nis') && !nm.includes('tun')) return 'BUL';
+    if (nm.includes('beijing') || nm.includes('pechino') || nm.includes('shanghai') || nm.includes('nanchino') || nm.includes('nanjing')) return 'BEIYANG';
+    if (nm.includes('canton') || nm.includes('guangzhou')) return 'CHI';
+    return getCityOwner(city, 106);
+  }
   if (step === 106) {
     const nm = String(city.name || '').toLowerCase();
     if (nm.includes('vatican')) return 'ITA';
@@ -621,6 +705,7 @@ export function getCityOwner(city: HistoricalCity, step: number): string {
       nm.includes('damascus') || nm.includes('damasco') || nm.includes('aleppo') || nm.includes('beirut') || nm.includes('haifa') || nm.includes('amman')
     ) return 'TUR';
     if (nm.includes('jerusalem') || nm.includes('gerusalemme') || nm.includes('baghdad') || nm.includes('dublin')) return 'UK';
+    if (nm.includes('soissons')) return 'FRA';
     if (nm.includes('bitola') || nm.includes('monastir')) return 'SER';
     if (nm.includes('nis') && !nm.includes('tun')) return 'BUL';
     if (nm.includes('bukhara')) return 'BUKHARA_EMIR';
