@@ -6126,13 +6126,16 @@ export function getSecondaryCoFlag(
         if (fidUpper.startsWith('LT')) {
           return { code: 'LIT', title: 'Lituania — Ober Ost Tedesco (Duca Mindaugas II fino al 2 Nov 1918)', openTarget: 'LIT' };
         }
+        if (fidUpper === 'RO223' || fidUpper === 'RO225') {
+          return { code: 'ROM', title: 'Regno di Romania / Condominio Imperi Centrali — Dobrugia Settentrionale (Trattato di Bucarest, 7 Mag 1918)', openTarget: 'ROM' };
+        }
         if (
-          ['RO221', 'RO222', 'RO223', 'RO225'].includes(fidUpper) ||
+          ['RO221', 'RO222'].includes(fidUpper) ||
           fidUpper.startsWith('RO31') ||
           fidUpper.startsWith('RO32') ||
           fidUpper.startsWith('RO41')
         ) {
-          return { code: 'ROM', title: 'Regno di Romania — Valacchia e Dobrugia Occupate (Governo a Iași)', openTarget: 'ROM' };
+          return { code: 'ROM', title: 'Regno di Romania — Valacchia Occupata (Governo a Iași)', openTarget: 'ROM' };
         }
         return null; // NO POL in Posnania, NO LAT/EST, NO FRA in Alsace-Lorraine, NO Rhineland Allies!
       }

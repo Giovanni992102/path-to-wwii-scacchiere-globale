@@ -4746,7 +4746,7 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
   },
   DON_REP: {
     id: 'DON_REP',
-    c: '#b91c1c',
+    c: '#c28e2b',
     f: 'Neutrale',
     l: () => 'Grande Armata del Don (Repubblica del Don — Atamano Pëtr Krasnov · Novočerkassk 1918)',
     shortName: 'Repubblica del Don',

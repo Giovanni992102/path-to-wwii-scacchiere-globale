@@ -121,19 +121,17 @@ const GER_ROMANIA_OCC_OCT1918_FIDS = new Set([
   'RO221', 'RO222', 'RO223', 'RO225',
 ]);
 
-// Direttorio di Ufa/Omsk (pre-Kolčak 18 nov!) — Perm', Samara, Kazan', Tsaritsyn RESTANO SOV!
+// Cadrilater / Dobrugia Meridionale: restituito alla Bulgaria dal Trattato di Bucarest (7 mag 1918)!
+const CADRILATER_BUL_OCT1918_FIDS = new Set(['BG325', 'BG332']);
+
+// Direttorio di Ufa/Omsk (pre-Kolčak 18 nov!) — Perm', Samara, Kazan', Tsaritsyn e Terek RESTANO SOV; Daghestan TUR!
 const RUS_WHITE_OCT1918_FIDS = new Set([
-  // Kuban' & Caucaso settentrionale (Denikin — Ekaterinodar presa ago 1918)
+  // Kuban' & Stavropol' (Denikin — Ekaterinodar presa ago 1918; Terek ancora SOV e Daghestan ancora Esercito Islamico Ottomano!)
   'SOV_ADM1_RUS_39_KRASNODAR_KRAI',
   'SOV_ADM1_RUS_54_STAVROPOL_KRAI',
   'SOV_ADM1_RUS_19_ADYGEA',
   'SOV_ADM1_RUS_72_KARACHAY_CHERKESSIA',
   'SOV_ADM1_RUS_38_KABARDINO_BALKARIA',
-  'SOV_ADM1_RUS_35_NORTH_OSSETIA_ALANIA',
-  'SOV_ADM1_RUS_5_INGUSHETIA',
-  'SOV_ADM1_RUS_31_CHECHNYA',
-  'SOV_ADM1_RUS_31_CHECHNYA_SOUTH',
-  'SOV_ADM1_RUS_76_DAGESTAN',
   'SOV_ADM1_RUS_70_KALMYKIA',
   // Nord Russia (sbarco alleato ad Arkhangelsk 2 ago 1918 + Murmansk/Kola/Petsamo)
   'SOV_ADM1_RUS_26_ARKHANGELSK_OBLAST',
@@ -203,16 +201,30 @@ const KHIVA_OCT1918_FIDS = new Set([
   'SOV_ADM1_TKM_162_DASOGUZ',
 ]);
 
-// Siria OETA Est (Damasco 1 ott, Homs 15 ott, Aleppo 25 ott — Emiro Faysal)
+// Siria OETA Est (Damasco 1 ott, Homs 15 ott, Aleppo 25–26 ott — Emiro Faysal; Alta Mesopotamia/Raqqa/Deir ez-Zor ancora TUR!)
 const SYR_OETA_OCT1918_FIDS = new Set([
-  'SYR_DAM', 'SYR_ALP', 'SYR_HMA', 'SYR_HMS', 'SYR_DEZ', 'SYR_DRU',
-  'SYR_GHT', 'SYR_GOL', 'SYR_HAU', 'SYR_IDL', 'SYR_JAZ', 'SYR_RAQ',
+  'SYR_DAM', 'SYR_ALP', 'SYR_HMA', 'SYR_HMS', 'SYR_DRU',
+  'SYR_GHT', 'SYR_GOL', 'SYR_HAU', 'SYR_IDL',
 ]);
 
-// Costa siro-libanese OETA Ovest (Francia — Beirut 8 ott 1918)
+// Costa siro-libanese OETA Ovest (Francia — Beirut 8 ott, Tripoli 13 ott, Latakia 24–25 ott; Alessandretta TR631 ancora TUR fino al 9–10 nov!)
 const OETA_WEST_FRA_OCT1918_FIDS = new Set([
   'LBAK', 'LBAS', 'LBBA', 'LBBH', 'LBBI', 'LBJA', 'LBJL', 'LBNA',
-  'SYR_LTK', 'SYR_TAR', 'TR631',
+  'SYR_LTK', 'SYR_TAR',
+]);
+
+// Alta Mesopotamia siriana, Alessandretta (Hatay) & Vilayet di Mosul ancora ottomani al 31 ott 1918 (Kirkuk presa il 25 ott -> UK!)
+const OTTOMAN_FRONTIER_OCT1918_TUR_FIDS = new Set([
+  'TR631',
+  'SYR_JAZ', 'SYR_RAQ', 'SYR_DEZ',
+  'IQNI', 'IQDA', 'IQAR', 'IQSU',
+]);
+
+const TEREK_SOVIET_OCT1918_FIDS = new Set([
+  'SOV_ADM1_RUS_31_CHECHNYA',
+  'SOV_ADM1_RUS_31_CHECHNYA_SOUTH',
+  'SOV_ADM1_RUS_5_INGUSHETIA',
+  'SOV_ADM1_RUS_35_NORTH_OSSETIA_ALANIA',
 ]);
 
 // Tracia occidentale (ancora BUL dopo Salonicco)
@@ -306,16 +318,21 @@ export function applyOct1918Overrides(feature: any, base0: ResolvedTerritory): R
     fid.startsWith('RO32') ||
     fid.startsWith('RO41')
   ) {
+    const isNorthernDobruja = fid === 'RO223' || fid === 'RO225';
     const note = fid.startsWith('LV')
       ? '31 Ottobre 1918 (anti-anacronismo): Lettonia ancora occupata dall’Impero Tedesco (Ober Ost — NESSUNA Repubblica di Lettonia indipendente fino al 18 novembre 1918!).'
-      : '31 Ottobre 1918: territorio ancora sotto occupazione militare tedesca (Brest-Litovsk / Bucarest — non ancora annullato fino al 13 nov 1918!).';
+      : isNorthernDobruja
+        ? '31 Ottobre 1918: Dobrugia Settentrionale sotto condominio degli Imperi Centrali (Trattato di Bucarest, 7 mag 1918 — GER potenza guida fino a nov 1918).'
+        : '31 Ottobre 1918: territorio ancora sotto occupazione militare tedesca (Brest-Litovsk / Bucarest — non ancora annullato fino al 13 nov 1918!).';
     return {
       ...res,
       o: 'GER',
       fac: 'Asse',
       adminEntity: GER_CONGRESS_POLAND_OCT1918_FIDS.has(fid)
         ? 'Impero Tedesco — Polonia del Congresso (Consiglio di Reggenza · Co-flag POL)'
-        : 'Impero Tedesco — Ober Ost / Occupazione Orientale (GER_1871)',
+        : isNorthernDobruja
+          ? 'Condominio degli Imperi Centrali — Dobrugia Settentrionale (Guida GER)'
+          : 'Impero Tedesco — Ober Ost / Occupazione Orientale (GER_1871)',
       note,
       historicalContext: note,
     };
@@ -389,7 +406,11 @@ export function applyOct1918Overrides(feature: any, base0: ResolvedTerritory): R
     return { ...res, o: 'ROM', fac: 'Neutrale', adminEntity: 'Regno di Romania — Moldavia & Bessarabia (Governo a Iași · NO Rientro fino al 10 Nov!)' };
   }
 
-  // ── 5. BULGARIA (Armistizio di Salonicco 29 Set — Zar Boris III, Tracia Occ. BUL) ──
+  // ── 5. BULGARIA (Armistizio di Salonicco 29 Set — Zar Boris III, Tracia Occ. + Cadrilater BUL!) ──
+  if (CADRILATER_BUL_OCT1918_FIDS.has(fid)) {
+    const note = '31 Ottobre 1918: il Cadrilater (Dobrugia Meridionale) è sotto controllo bulgaro in forza del Trattato di Bucarest (7 maggio 1918); la Romania rientrerà in guerra solo il 10 novembre.';
+    return { ...res, o: 'BUL', fac: 'Neutrale', adminEntity: 'Regno di Bulgaria — Cadrilater / Dobrugia Meridionale (Trattato di Bucarest)', note, historicalContext: note };
+  }
   if (WESTERN_THRACE_BUL_OCT1918_FIDS.has(fid) || (fid.startsWith('BG') && res.o === 'BUL')) {
     return { ...res, o: 'BUL', fac: 'Neutrale', adminEntity: 'Regno di Bulgaria — Armistizio di Salonicco (Zar Boris III)' };
   }
@@ -414,12 +435,24 @@ export function applyOct1918Overrides(feature: any, base0: ResolvedTerritory): R
     fid === 'SOV_ADM1_RUS_20_SAMARA_OBLAST' ||
     fid === 'SOV_ADM1_RUS_23_TATARSTAN' ||
     fid === 'SOV_ADM1_BLR_101_VITEBSK' ||
-    fid === 'SOV_ADM1_RUS_55_TUVA'
+    fid === 'SOV_ADM1_RUS_55_TUVA' ||
+    TEREK_SOVIET_OCT1918_FIDS.has(fid)
   ) {
     const note = fid === 'SOV_ADM1_RUS_15_PERM_KRAI'
       ? '31 Ottobre 1918: Perm’ è ANCORA in mano all’Armata Rossa (cadrà a Kolčak solo il 24 dic 1918!).'
-      : '31 Ottobre 1918: RSFS Russa (Kazan’ ripresa il 10 set, Samara il 7–8 ott · Terrore Rosso).';
-    return { ...res, o: 'SOV', fac: 'Comintern', adminEntity: 'RSFS Russa — Armata Rossa (RUS_SFSR_1918)', note, historicalContext: note };
+      : TEREK_SOVIET_OCT1918_FIDS.has(fid)
+        ? '31 Ottobre 1918: Repubblica Sovietica del Terek (Groznyj / Vladikavkaz, affiliata alla RSFSR — Denikin conquisterà il Terek solo a gen–feb 1919!).'
+        : '31 Ottobre 1918: RSFS Russa (Kazan’ ripresa il 10 set, Samara il 7–8 ott · Terrore Rosso).';
+    return {
+      ...res,
+      o: 'SOV',
+      fac: 'Comintern',
+      adminEntity: TEREK_SOVIET_OCT1918_FIDS.has(fid)
+        ? 'Repubblica Sovietica del Terek — RSFSR (Pre-Denikin 1919)'
+        : 'RSFS Russa — Armata Rossa (RUS_SFSR_1918)',
+      note,
+      historicalContext: note,
+    };
   }
   if (RUS_WHITE_OCT1918_FIDS.has(fid)) {
     const isEast =
@@ -448,9 +481,25 @@ export function applyOct1918Overrides(feature: any, base0: ResolvedTerritory): R
   if (KHIVA_OCT1918_FIDS.has(fid)) {
     return { ...res, o: 'KHIVA', fac: 'Neutrale', adminEntity: 'Khanato di Khiva (Corasmia · Junaid Khan)' };
   }
-  if (fid === 'SOV_ADM1_GEO_111_ADJARA' || fid === 'TRA22' || fid === 'TRA23' || fid === 'TRA24' || fid === 'TR905') {
-    const note = '31 Ottobre 1918: Batum, Kars e Ardahan restano ancora sotto controllo militare ottomano (Trattato di Batum, giu 1918).';
-    return { ...res, o: 'TUR', fac: 'Neutrale', adminEntity: 'Impero Ottomano — Batum / Kars / Ardahan (Trattato di Batum)', note, historicalContext: note };
+  if (
+    fid === 'SOV_ADM1_GEO_111_ADJARA' ||
+    fid === 'SOV_ADM1_AZE_128_NAKHCHIVAN_AUTONOMOUS_REPUBLIC' ||
+    fid === 'SOV_ADM1_RUS_76_DAGESTAN' ||
+    fid === 'TRA22' || fid === 'TRA23' || fid === 'TRA24' || fid === 'TR905'
+  ) {
+    const note = fid === 'SOV_ADM1_AZE_128_NAKHCHIVAN_AUTONOMOUS_REPUBLIC'
+      ? '31 Ottobre 1918: Nakhchivan ancora sotto occupazione militare ottomana (a novembre sorgerà la Repubblica dell’Aras, non ancora controllata da Baku).'
+      : fid === 'SOV_ADM1_RUS_76_DAGESTAN'
+        ? '31 Ottobre 1918: l’Esercito Islamico Ottomano ha preso Derbent (6 ott) a sostegno della Repubblica delle Montagne del Caucaso Settentrionale (Petrovsk-Port cadrà l’8 nov; Denikin arriverà solo nel 1919).'
+        : '31 Ottobre 1918: Batum, Kars e Ardahan restano ancora sotto controllo militare ottomano (Trattato di Batum, giu 1918).';
+    const overrideName = fid === 'SOV_ADM1_AZE_128_NAKHCHIVAN_AUTONOMOUS_REPUBLIC'
+      ? 'Nakhchivan (Occupazione Ottomana — Pre-Rep. Aras)'
+      : fid === 'SOV_ADM1_RUS_76_DAGESTAN'
+        ? 'Daghestan (Esercito Islamico Ottomano / Rep. delle Montagne)'
+        : fid === 'SOV_ADM1_GEO_111_ADJARA'
+          ? 'Batum / Agiaria (Occupazione Ottomana — Trattato di Batum)'
+          : res.name;
+    return { ...res, o: 'TUR', fac: 'Neutrale', name: overrideName, adminEntity: 'Impero Ottomano — Caucaso / Trattato di Batum (Ott 1918)', note, historicalContext: note };
   }
   if (fid.startsWith('SOV_ADM1_GEO_')) {
     return { ...res, o: 'GEO_DR', fac: 'Neutrale', adminEntity: 'Repubblica Democratica di Georgia (Presenza Tedesca · Co-flag GER)' };
@@ -466,18 +515,32 @@ export function applyOct1918Overrides(feature: any, base0: ResolvedTerritory): R
     return { ...res, o: 'SOV', fac: 'Comintern', adminEntity: 'RSFS Russa (Terrore Rosso · Brest-Litovsk NON Annullato · RUS_SFSR_1918)' };
   }
 
-  // ── 9. IMPERO OTTOMANO, MEDIO ORIENTE & ARABIA (MOSUL & YEMEN ANCORA TUR! MEDINA ASSEDIATA!) ──
-  if (fid === 'IQNI' || NORTH_YEMEN_OCT1918_TUR_FIDS.has(fid)) {
-    const note = fid === 'IQNI'
-      ? '31 Ottobre 1918 (anti-anacronismo): il vilayet di Mosul è ANCORA in mano ottomana — i britannici lo occuperanno solo ai primi di novembre dopo Mudros!'
-      : '31 Ottobre 1918: Yemen settentrionale ancora formalmente ottomano (indipendenza piena post-Mudros dal nov 1918).';
-    return { ...res, o: 'TUR', fac: 'Neutrale', adminEntity: 'Impero Ottomano (Armistizio di Mudros 30 Ott · Pre-Occupazione Alleata)', note, historicalContext: note };
+  // ── 9. IMPERO OTTOMANO, MEDIO ORIENTE & ARABIA (ALESSANDRETTA, ALTA MESOPOTAMIA, MOSUL & YEMEN ANCORA TUR! TRANSGIORDANIA -> SYR_OETA!) ──
+  if (OTTOMAN_FRONTIER_OCT1918_TUR_FIDS.has(fid) || NORTH_YEMEN_OCT1918_TUR_FIDS.has(fid)) {
+    const note = fid === 'TR631'
+      ? '31 Ottobre 1918 (anti-anacronismo): il Sangiaccato di Alessandretta è ANCORA ottomano — lo sbarco alleato avverrà solo il 9–10 novembre 1918!'
+      : fid === 'SYR_JAZ' || fid === 'SYR_RAQ' || fid === 'SYR_DEZ'
+        ? '31 Ottobre 1918 (anti-anacronismo): l’Alta Mesopotamia siriana (Giazira, Raqqa, Deir ez-Zor) resta ancora dietro la linea ottomana — gli arabi raggiungeranno Deir ez-Zor solo a dicembre 1918!'
+        : fid === 'IQNI' || fid === 'IQDA' || fid === 'IQAR' || fid === 'IQSU'
+          ? '31 Ottobre 1918 (anti-anacronismo): il vilayet di Mosul (Mosul, Duhok, Erbil, Sulaymaniyah) è ANCORA in mano ottomana — occupazione britannica solo da novembre–dicembre 1918 (Kirkuk presa il 25 ott -> UK)!'
+          : '31 Ottobre 1918: Yemen settentrionale ancora formalmente ottomano (indipendenza piena post-Mudros dal nov 1918).';
+    const overrideName =
+      fid === 'TR631' ? 'Sangiaccato di Alessandretta (Vilayet di Aleppo — Impero Ottomano)' :
+      fid === 'SYR_JAZ' ? 'Giazira / Al-Hasakah (Alta Mesopotamia — Impero Ottomano)' :
+      fid === 'SYR_RAQ' ? 'Raqqa / Alto Eufrate (Impero Ottomano)' :
+      fid === 'SYR_DEZ' ? 'Deir ez-Zor / Medio Eufrate (Impero Ottomano)' :
+      fid === 'IQNI' ? 'Mosul (Vilayet di Mosul — Impero Ottomano)' :
+      fid === 'IQDA' ? 'Duhok (Vilayet di Mosul — Impero Ottomano)' :
+      fid === 'IQAR' ? 'Erbil (Vilayet di Mosul — Impero Ottomano)' :
+      fid === 'IQSU' ? 'Sulaymaniyah (Vilayet di Mosul — Impero Ottomano)' :
+      res.name;
+    return { ...res, o: 'TUR', fac: 'Neutrale', name: overrideName, adminEntity: 'Impero Ottomano (Armistizio di Mudros 30 Ott · Pre-Occupazione Alleata)', note, historicalContext: note };
   }
   if (SYR_OETA_OCT1918_FIDS.has(fid)) {
-    return { ...res, o: 'SYR_OETA', fac: 'Alleati', adminEntity: 'OETA Est — Damasco (1° Ott), Homs & Aleppo (25 Ott · Emiro Faysal)' };
+    return { ...res, o: 'SYR_OETA', fac: 'Alleati', adminEntity: 'OETA Est — Damasco (1° Ott), Homs & Aleppo (25–26 Ott · Emiro Faysal)' };
   }
   if (OETA_WEST_FRA_OCT1918_FIDS.has(fid)) {
-    return { ...res, o: 'FRA', fac: 'Alleati', adminEntity: 'OETA Ovest — Litorale Libanese-Siriano (Beirut 8 Ott · FRA)' };
+    return { ...res, o: 'FRA', fac: 'Alleati', adminEntity: 'OETA Ovest — Litorale Libanese-Siriano (Beirut 8 Ott, Latakia 24–25 Ott · FRA)' };
   }
   if (isSaudiProvinceId(fid)) {
     return resolveSaudiProvince(feature, STEP_OTT_1918, res);
@@ -540,7 +603,10 @@ export function applyOct1918Overrides(feature: any, base0: ResolvedTerritory): R
   if (fid === 'CA_NL') return { ...res, o: 'NFLD', fac: 'Alleati', adminEntity: 'Dominion di Terranova (Labrador Conteso)' };
   if (fid === 'EL421') return { ...res, o: 'ITA', fac: 'Alleati', adminEntity: "Isole Italiane dell'Egeo (Occupazione Militare)" };
   if (fid.startsWith('IQ')) return { ...res, o: 'UK', fac: 'Alleati', adminEntity: 'Mesopotamia — Occupazione Militare Britannica (Senza Mosul fino a Nov 1918!)' };
-  if (fid === 'HB_TRANSJORDAN' || fid.startsWith('JO')) return { ...res, o: 'UK', fac: 'Alleati', adminEntity: 'Transgiordania — Amministrazione Britannica (OETA)' };
+  if (fid === 'HB_TRANSJORDAN' || fid.startsWith('JO')) {
+    const note = '31 Ottobre 1918: Transgiordania (Amman presa il 25 set 1918, Salt, Karak, Ma’an) amministrata nell’OETA Est sotto l’Emiro Faysal — passerà sotto mandato britannico diretto solo nel 1920–1921 dopo Maysalun!';
+    return { ...res, o: 'SYR_OETA', fac: 'Alleati', name: fid === 'HB_TRANSJORDAN' ? 'Transgiordania — Amman (OETA Est · Emiro Faysal)' : res.name, adminEntity: 'OETA Est — Transgiordania (Amministrazione Araba Faysal · Ott 1918)', note, historicalContext: note };
+  }
   if (fid === 'HIST_XX_SOUTHERN_RHODESIA') return { ...res, o: 'UK', fac: 'Alleati', adminEntity: 'Rhodesia Meridionale (BSAC · Pre-1923)' };
   if (fid === 'HIST_XX_NEPAL') return { ...res, o: 'NEP', fac: 'Neutrale', adminEntity: 'Regno del Nepal (Pre-Trattato 1923)' };
   if (fid === 'HIST_XX_ITALIAN_SOMALILAND' || fid === 'SO_PUNTLAND') return { ...res, o: 'ITA', fac: 'Alleati', adminEntity: 'Somalia Italiana (ad est del fiume Giuba)' };

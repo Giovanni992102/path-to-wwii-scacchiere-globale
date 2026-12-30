@@ -35642,7 +35642,22 @@ export default function App() {
             ['SOV_ADM1_RUS_15_PERM_KRAI', 'SOV'],
             ['SOV_ADM1_RUS_47_OMSK_OBLAST', 'RUS_WHITE'],
             ['SOV_ADM1_GEO_111_ADJARA', 'TUR'],
+            ['SOV_ADM1_AZE_128_NAKHCHIVAN_AUTONOMOUS_REPUBLIC', 'TUR'],
+            ['SOV_ADM1_RUS_76_DAGESTAN', 'TUR'],
+            ['SOV_ADM1_RUS_31_CHECHNYA', 'SOV'],
+            ['SOV_ADM1_RUS_35_NORTH_OSSETIA_ALANIA', 'SOV'],
+            ['BG325', 'BUL'],
+            ['BG332', 'BUL'],
+            ['TR631', 'TUR'],
+            ['SYR_JAZ', 'TUR'],
+            ['SYR_RAQ', 'TUR'],
+            ['SYR_DEZ', 'TUR'],
             ['IQNI', 'TUR'],
+            ['IQDA', 'TUR'],
+            ['IQAR', 'TUR'],
+            ['IQSU', 'TUR'],
+            ['IQKI', 'UK'],
+            ['HB_TRANSJORDAN', 'SYR_OETA'],
             ['HB_YEMEN', 'TUR'],
             ['IS001', 'DEN'],
             ['SA03', 'HEJAZ'],
@@ -35689,6 +35704,12 @@ export default function App() {
           }
           if (getSecondaryCoFlag('TUR', 104, { fidUpper: 'TR100' }) !== null) return fail('istanbul_104_leak');
           if (getSecondaryCoFlag('TUR', 104, { fidUpper: 'IQNI' }) !== null) return fail('mosul_104_leak');
+          if (getSecondaryCoFlag('TUR', 104, { fidUpper: 'IQDA' }) !== null) return fail('duhok_104_leak');
+          if (getSecondaryCoFlag('TUR', 104, { fidUpper: 'TR631' }) !== null) return fail('alexandretta_104_leak');
+          if (getSecondaryCoFlag('SYR_OETA', 104, { fidUpper: 'HB_TRANSJORDAN' }) !== null) return fail('transjordan_104_leak');
+          if (String(getOwnerMeta('DON_REP', 104).c || '').toLowerCase() === String(getOwnerMeta('SOV', 104).c || '').toLowerCase()) {
+            return fail('don_rep_color_matches_sov');
+          }
           if (getSecondaryCoFlag('GER', 104, { fidUpper: 'PL415' }) !== null) return fail('posnania_104_leak');
           if (getSecondaryCoFlag('AZE_DR', 104, { fidUpper: 'SOV_ADM1_AZE_129_CONTIGUOUS_AZERBAIJAN' })?.code !== 'TUR') return fail('baku_104_no_tur');
           if (getSecondaryCoFlag('GEO_DR', 104, { fidUpper: 'SOV_ADM1_GEO_108_TBILISI' })?.code !== 'GER') return fail('georgia_104_no_ger');
