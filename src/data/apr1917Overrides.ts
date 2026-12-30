@@ -572,13 +572,19 @@ export function applyApr1917Overrides(feature: any, base0: ResolvedTerritory): R
     return { ...res, o: 'TUR', fac: 'Asse', name: overrideName, adminEntity: 'Impero Ottomano — Sultano Mehmed V / Talat Pascià', note, historicalContext: note };
   }
   if (IRAQ_UK_APR1917_FIDS.has(fid)) {
+    const overrideName =
+      fid === 'IQBG'
+        ? 'Baghdad (Mesopotamia Britannica — 11 Mar 1917)'
+        : fid === 'IQSD_WWI_SOUTH'
+          ? 'Samarra / Salah ad-Din Sud (Mesopotamia Britannica — 23 Apr 1917)'
+          : String(res.name || '').replace(/Regno dell['’]Iraq/gi, 'Mesopotamia');
     const note =
       fid === 'IQBG'
         ? '30 Aprile 1917: il gen. Stanley Maude ha conquistato Kut (24–25 feb) e Baghdad l’11 marzo 1917!'
         : fid === 'IQSD_WWI_SOUTH'
           ? '30 Aprile 1917: Samarra sul Tigri appena conquistata dalle forze britanniche e anglo-indiane il 23 aprile 1917 (Tikrit resta ottomana!).'
           : '30 Aprile 1917: Mesopotamia centro-meridionale sotto controllo britannico (gen. Stanley Maude).';
-    return { ...res, o: 'UK', fac: 'Alleati', adminEntity: 'Impero Britannico — Mesopotamia (Baghdad 11 Mar / Samarra 23 Apr)', note, historicalContext: note };
+    return { ...res, o: 'UK', fac: 'Alleati', name: overrideName, adminEntity: 'Impero Britannico — Mesopotamia (Baghdad 11 Mar / Samarra 23 Apr)', note, historicalContext: note };
   }
   if (isSaudiProvinceId(fid)) {
     return resolveSaudiProvince(feature, STEP_APR_1917, res);
@@ -590,11 +596,11 @@ export function applyApr1917Overrides(feature: any, base0: ResolvedTerritory): R
   // ── 9. AFRICA ORIENTALE (LETTOW-VORBECK ANCORA DENTRO L'AOT — PRE-ROVUMA 25 NOV 1917!) ──
   if (fid === 'TZ_WWI_SE_LETTOW') {
     const note = '30 Aprile 1917 (anti-anacronismo): la colonna tedesca di Paul von Lettow-Vorbeck resiste ancora nel sud-est dell’Africa Orientale Tedesca (Rufiji, Kilwa, Lindi, Mahenge, Songea — entrerà in Mozambico solo il 25 nov 1917!).';
-    return { ...res, o: 'GER', fac: 'Asse', adminEntity: 'Africa Orientale Tedesca Sud-Est — Lettow-Vorbeck (GER_1871)', note, historicalContext: note };
+    return { ...res, o: 'GER', fac: 'Asse', name: 'Africa Orientale Tedesca Sud-Est (Rufiji / Kilwa / Lindi / Mahenge — Lettow-Vorbeck)', adminEntity: 'Africa Orientale Tedesca Sud-Est — Lettow-Vorbeck (GER_1871)', note, historicalContext: note };
   }
   if (fid === 'HIST_XX_TANZANIA_UNITED_REPUBLIC_OF') {
     const note = '30 Aprile 1917: centro-nord dell’Africa Orientale Tedesca e ferrovia centrale (Dar es Salaam–Tabora–Kigoma) sotto occupazione britannica (co-flag GER).';
-    return { ...res, o: 'UK', fac: 'Alleati', adminEntity: 'Africa Orientale Tedesca — Occupazione Britannica Centro-Nord (Co-flag GER)', note, historicalContext: note };
+    return { ...res, o: 'UK', fac: 'Alleati', name: 'Africa Orientale Tedesca — Centro-Nord / Ferrovia Centrale (Occupazione UK)', adminEntity: 'Africa Orientale Tedesca — Occupazione Britannica Centro-Nord (Co-flag GER)', note, historicalContext: note };
   }
   if (fid === 'HIST_XX_RWANDA_BELGIUM' || fid === 'HIST_XX_BURUNDI') {
     return { ...res, o: 'BEL', fac: 'Alleati', adminEntity: 'Belgio — Occupazione di Ruanda / Burundi (Ex AOT)' };

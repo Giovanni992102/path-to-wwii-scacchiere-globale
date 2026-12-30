@@ -11642,6 +11642,7 @@ export function resolveEstonianProvince(
   // 2. Lääne-Eesti e Arcipelago (Saaremaa, Hiiumaa, Pärnu, Haapsalu)
   if (
     nid === 'EE004' ||
+    nid === 'EE004_WWI_ISLANDS' ||
     nrm.includes('laane') ||
     nrm.includes('saare') ||
     nrm.includes('hiiu') ||

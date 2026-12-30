@@ -2022,6 +2022,7 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
       'HIST_XX_KENYA',
       'HIST_XX_UGANDA',
       'HIST_XX_TANZANIA_UNITED_REPUBLIC_OF',
+      'TZ_WWI_SE_LETTOW',
       'HIST_XX_NORTHERN_RHODESIA',
       'HIST_XX_SOUTHERN_RHODESIA',
       'HIST_XX_MALAWI',

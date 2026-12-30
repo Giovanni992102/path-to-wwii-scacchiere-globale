@@ -386,6 +386,9 @@ export function applyDec1917Overrides(feature: any, base0: ResolvedTerritory): R
       ...res,
       o: 'GER',
       fac: 'Asse',
+      ...(fid === 'EE004_WWI_ISLANDS'
+        ? { name: 'Isole Estoni — Saaremaa (Ösel) / Hiiumaa (Dagö) / Muhu (Operazione Albion)' }
+        : {}),
       adminEntity: GER_ROMANIA_OCC_DIC1917_FIDS.has(fid)
         ? 'Impero Tedesco — Valacchia / Dobrugia Occupata (Co-flag ROM)'
         : GER_CONGRESS_POLAND_DIC1917_FIDS.has(fid)
@@ -612,8 +615,14 @@ export function applyDec1917Overrides(feature: any, base0: ResolvedTerritory): R
     return resolveSaudiProvince(feature, STEP_DIC_1917, res);
   }
   if (fid.startsWith('IQ')) {
+    const overrideName =
+      fid === 'IQSD' ? 'Tikrit / Baiji (Mesopotamia Britannica — Nov 1917)' :
+      fid === 'IQSD_WWI_SOUTH' ? 'Samarra / Salah ad-Din Sud (Mesopotamia Britannica)' :
+      fid === 'IQAN' ? 'Ramadi / Al-Anbar (Mesopotamia Britannica — Set 1917)' :
+      fid === 'IQBG' ? 'Baghdad (Mesopotamia Britannica)' :
+      String(res.name || '').replace(/Regno dell['’]Iraq/gi, 'Mesopotamia');
     const note = '31 Dicembre 1917: Mesopotamia sotto occupazione britannica — oltre a Basra e Baghdad, presi Samarra, Ramadi (set) e Tikrit (nov 1917). Hīt, Mosul e Kirkuk restano ottomane.';
-    return { ...res, o: 'UK', fac: 'Alleati', adminEntity: 'Impero Britannico — Mesopotamia (Ramadi / Tikrit 1917)', note, historicalContext: note };
+    return { ...res, o: 'UK', fac: 'Alleati', name: overrideName, adminEntity: 'Impero Britannico — Mesopotamia (Ramadi / Tikrit 1917)', note, historicalContext: note };
   }
   if (fid.startsWith('TR') && res.o === 'TUR') {
     return { ...res, o: 'TUR', fac: 'Asse', adminEntity: 'Impero Ottomano — Sultano Mehmed V (Armistizio Erzincan 18 Dic)' };
@@ -622,7 +631,7 @@ export function applyDec1917Overrides(feature: any, base0: ResolvedTerritory): R
   // ── 10. AFRICA ORIENTALE (LETTOW-VORBECK IN MOZAMBICO 25 NOV 1917!) ──
   if (fid === 'HIST_XX_TANZANIA_UNITED_REPUBLIC_OF') {
     const note = '31 Dicembre 1917: dopo l’attraversamento del fiume Rovuma da parte di Paul von Lettow-Vorbeck (25 nov 1917), l’Africa Orientale Tedesca passa sotto occupazione alleata britannica.';
-    return { ...res, o: 'UK', fac: 'Alleati', adminEntity: 'Africa Orientale Tedesca — Occupazione Britannica (Post-25 Nov 1917)', note, historicalContext: note };
+    return { ...res, o: 'UK', fac: 'Alleati', name: 'Africa Orientale Tedesca — Occupazione Britannica (Post-25 Nov 1917)', adminEntity: 'Africa Orientale Tedesca — Occupazione Britannica (Post-25 Nov 1917)', note, historicalContext: note };
   }
   if (fid === 'HIST_XX_RWANDA_BELGIUM' || fid === 'HIST_XX_BURUNDI') {
     const note = '31 Dicembre 1917: Ruanda–Urundi occupati dalle truppe belghe del Congo.';

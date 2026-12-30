@@ -6557,6 +6557,7 @@ export function getSecondaryCoFlag(
           fidUpper === 'SO_OLTREGIUBA' || fidUpper === 'HIST_XX_BAHAMAS' ||
           fidUpper === 'HIST_XX_ISLE_OF_MAN_UK' || fidUpper === 'HB_PALESTINE' ||
           fidUpper === 'HIST_XX_TANZANIA_UNITED_REPUBLIC_OF' ||
+          fidUpper === 'TZ_WWI_SE_LETTOW' ||
           fidUpper === 'UK_NORTHERN_CAMEROONS' || fidUpper === 'UK_SOUTHERN_CAMEROONS' ||
           fidUpper === 'MY03' || fidUpper.startsWith('IQ') || fidUpper.startsWith('MT') ||
           fidUpper.startsWith('CY') || fidUpper.startsWith('PAL_') ||
@@ -10140,6 +10141,7 @@ export function getSecondaryCoFlag(
       (code === 'UK' &&
         step < 38 &&
         (fidUpper === 'HIST_XX_TANZANIA_UNITED_REPUBLIC_OF' ||
+          fidUpper === 'TZ_WWI_SE_LETTOW' ||
           resNameLower.includes('tanganyika') ||
           fidUpper === 'UK_NORTHERN_CAMEROONS' ||
           fidUpper === 'UK_SOUTHERN_CAMEROONS' ||

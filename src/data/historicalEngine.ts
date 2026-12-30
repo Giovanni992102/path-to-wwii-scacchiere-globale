@@ -360,19 +360,35 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     return resolveHistoricalTruth(parentView, step);
   }
   if (earlyFidUpper === 'IQSD_WWI_SOUTH' && step !== STEP_APR_1917) {
+    const parentProps = { ...(feature.properties || {}) };
+    delete parentProps.name;
+    parentProps.id = 'IQSD';
+    parentProps.NUTS_ID = 'IQSD';
+    parentProps.NAME_LATN = 'Sala ad-Din';
+    parentProps.NUTS_NAME = 'Sala ad-Din';
+    parentProps.NAME = 'Sala ad-Din';
     const parentView = {
       ...feature,
       id: 'IQSD',
-      properties: { ...(feature.properties || {}), id: 'IQSD', NUTS_ID: 'IQSD' },
+      properties: parentProps,
     };
     return resolveHistoricalTruth(parentView, step);
   }
   // Isole estoni (Operazione Albion, ott 1917): su tutti i 108 step !== DIC 1917 delega 1:1 a EE004!
   if (earlyFidUpper === 'EE004_WWI_ISLANDS' && step !== STEP_DIC_1917) {
+    const parentProps = { ...(feature.properties || {}) };
+    delete parentProps.name;
+    delete parentProps.NAME;
+    delete parentProps.HISTORICAL_PARENT;
+    delete parentProps.REGION_KIND;
+    parentProps.id = 'EE004';
+    parentProps.NUTS_ID = 'EE004';
+    parentProps.NAME_LATN = 'Lääne-Eesti';
+    parentProps.NUTS_NAME = 'Lääne-Eesti';
     const parentView = {
       ...feature,
       id: 'EE004',
-      properties: { ...(feature.properties || {}), id: 'EE004', NUTS_ID: 'EE004' },
+      properties: parentProps,
     };
     return resolveHistoricalTruth(parentView, step);
   }
