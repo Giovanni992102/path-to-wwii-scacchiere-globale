@@ -126,7 +126,8 @@ export const STEP_YEARS: readonly number[] = [
   1918.83, // 104: OTT 1918 (intercalato tra LUG 1918 e DIC 1918)
   1918.58, // 105: LUG 1918 (intercalato tra MAR 1918 e OTT 1918)
   1918.25, // 106: MAR 1918 (intercalato tra DIC 1917 e LUG 1918)
-  1917.99, // 107: DIC 1917 (nuova prima tappa cronologica assoluta, prima di MAR 1918)
+  1917.99, // 107: DIC 1917 (intercalato tra APR 1917 e MAR 1918)
+  1917.33, // 108: APR 1917 (nuova prima tappa cronologica assoluta, prima di DIC 1917)
 ];
 
 type AnchorSeries = readonly [number, number][];
@@ -1053,7 +1054,7 @@ export function classifyFeatureDemographics(
   if (id === 'HIST_XX_FRENCH_SOMALILAND') return { region: 'DJI', weight: a };
   if (id === 'HIST_XX_KENYA') return { region: 'KEN', weight: a };
   if (id === 'HIST_XX_UGANDA') return { region: 'UGA', weight: a };
-  if (id === 'HIST_XX_TANZANIA_UNITED_REPUBLIC_OF') return { region: 'TZA', weight: a };
+  if (id === 'HIST_XX_TANZANIA_UNITED_REPUBLIC_OF' || id === 'TZ_WWI_SE_LETTOW') return { region: 'TZA', weight: a };
   if (id === 'HIST_XX_ZANZIBAR') return { region: 'ZAN', weight: a };
   if (id === 'HIST_XX_RWANDA_BELGIUM') return { region: 'RWA', weight: a };
   if (id === 'HIST_XX_BURUNDI') return { region: 'BDI', weight: a };

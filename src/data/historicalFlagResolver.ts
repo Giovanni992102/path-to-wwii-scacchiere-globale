@@ -135,6 +135,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   95: '1926-12-31', // DIC 1926: Germania nella SdN & Locarno; Preavvisi BRA/SPR; Dichiarazione Balfour; Colonia evacuata; Spedizione del Nord KMT (16 vs 28 BEIYANG); Hejaz & Sultanato Nejd; Mosul Iraq; Fine Rif; Gomel' BSSR; Era Shōwa.
   96: '1925-12-31', // DIC 1925: Germania FUORI SdN; Firma Locarno; Ruhr evacuata ma Colonia occupata; Rep. d'Albania; Reza Shah Pahlavi; URSS 6 SSR (Gomel' RSFSR); Svalbard NOR; Sakhalin Nord URSS; Caduta Hejaz -> Nejd; ASIR indip.; Mosul contestata; RIF attiva; Oltre Giuba ITA; Canton KMT (3 vs 41).
   97: '1924-12-31', // DIC 1924: Intercalato tra DIC 1923 e DIC 1925 · Estinzione Stato Libero di Fiume (Tr. Roma 27 gen / 22 feb); 1ª Costituzione URSS (31 gen, 4 SSR; morte Lenin 21 gen / Leningrado 26 gen; delimitazione Asia Centrale 27 ott; RSSA Moldava 12 ott; 1° allargamento RSSB mar; RUS_SFSR_1918); Abolizione Califfato (3 mar) & Losanna in vigore (6 ago); 2ª Rep. Ellenica (25 mar, GRE_1924); Rep. Popolare di Mongolia (26 nov, Ulan Bator, MON_1924); Fine occupazione USA & ingresso SdN Rep. Dominicana (29 set — unico nuovo membro 1924; GER ancora fuori!); Piano Dawes / Reichsmark (Ruhr & tutte e 3 le zone renane ANCORA occupate!); Crisi Matteotti (NO 3 gen 1925!); 2° Baldwin / Cartel des Gauches; Ebert/Marx; Principato Albania (Zogu 24 dic, ALB_1920); Kristiania (non Oslo!); Sakhalin Nord ANCORA JAP; Sun Yat-sen vivo a Canton (2 vs 42 BEIYANG); Hejaz spaccato (SA02 La Mecca/Ta'if Nejd vs SA03/SA07 Medina/Gedda HEJAZ_1917); ASIR indip.; RIF massima espansione (Xauen); Oltre Giuba ancora Kenya; Giarabub ancora Egitto; Khuzestan sottomesso (Qajar titolare).
+  108: '1917-04-30', // APR 1917: Nuova prima tappa cronologica assoluta (109 fasi) · Rivoluzione di Febbraio (RUS_PROV, abdicazione Nicola II, doppio potere L'vov/Soviet, Tesi d'Aprile di Lenin), USA/Cuba/Panama in guerra vs GER (6–7 apr), USVI 31 mar, Alberich/Linea Hindenburg, Arras/Vimy & Nivelle, Isonzo (Gorizia ITA!), Riga/Tarnopol/Bucovina russe, Siret, Scisma Greco (GRE_ND vs GRE), Baghdad/Samarra UK vs Tikrit/Ramadi/Gaza/Aqaba TUR, Lettow-Vorbeck SE AOT GER, Siam SIA_1916 (elefante bianco)!
   107: '1917-12-31', // DIC 1917: Nuova prima tappa cronologica assoluta (108 fasi) · Rivoluzione d'Ottobre (Pietrogrado, calendario giuliano, Ceka 20 dic, SOV_1917 NO РСФСР!), Armistizi di Brest-Litovsk (15 dic — NO trattato!), Focșani (9 dic) & Erzincan (18 dic), Caporetto/Piave (Orlando/Diaz), Passchendaele/Cambrai (pre-Michael!), Finlandia unita (6/31 dic FIN_1917), UNR autonoma (III Univ. 20 nov) vs Charkov SOV, Moldavia autonoma (15 dic), Crimea PR (26 dic), Alash (13 dic), Kokand (~10 dic), Don bianco (Kaledin/Alekseev/Kornilov), TCDF con Trebisonda/Erzurum/Erzincan/Van ancora russe, Gerusalemme (9–11 dic) & Aqaba, Ramadi/Tikrit, Lettow-Vorbeck in Mozambico (25 nov), Grecia/Siam (Trairanga)/Liberia/Cina Beiyang/Brasile in guerra!
   106: '1918-03-31', // MAR 1918: Nuova prima tappa cronologica assoluta (107 fasi) · Brest-Litovsk (UNR 9 feb, RSFSR 3 mar), Buftea (5 mar), Operazione Michael (Péronne/Bapaume/Noyon/Albert/Montdidier · NO Georgette/Blücher!), Mosca capitale sovietica (10–12 mar, PCR(b), RKKA, SOV_1917 drappo rosso semplice NO РСФСР!), Guerra Civile Finlandese (FIN_RED Helsinki/Turku/Vyborg/Tampere assediata vs FIN_1917 Vaasa leone d’oro · Åland GER 5 mar · NO Hanko 3 apr / NO croce blu 29 mag!), Faustschlag GER (Estonia 24 feb, Lettonia, Lituania 16 feb Vytis, Bielorussia BNR 25 mar, Polonia Congresso, Valacchia), UNR (Kiev/Odessa, NO Etmanato 29 apr · Charkov/Donbas/Crimea/Rostov SOV!), Moldavia RDM (6 feb N.S., unione solo 9 apr N.S.!), Marcia di Ghiaccio Kuban (Kornilov vivo!), Sejm Transcaucasico (Batum/Kars/Ardahan presidiate · Trebisonda/Erzurum TUR · Giornate di Marzo a Baku!), Prima Incursione in Transgiordania (Amman), Mehmed V vivo, Centroamerica ancora neutrale!
   105: '1918-07-31', // LUG 1918: Picco Imperi Centrali (Bucarest 7 mag, Poti 28 mag, Batum 4 giu), Marna/Château-Thierry (NO Amiens/Soissons), Piave/Solstizio (NO Vittorio Veneto), Guerra Civile Russa (1ª Cost. RSFSR 10 lug, rivolta SR, esecuzione Romanov, Komuch Samara/Simbirsk/Ufa/Orenburg, Ekaterinburg, Omsk, Vladivostok 29 giu, Murmansk, Stavropol’, Transcaspia; Arkhangelsk/Kazan’/Perm’/Caricyn/Ekaterinodar ancora SOV!), collasso Comune di Baku (31 lug, Ganja AZE_1918_JUN), Finlandia Croce Blu (Svinhufvud), Etmanato ucraino (Skoropadskyi), Don (Krasnov), Palestina ferma a Giaffa–Gerusalemme–Gerico (Siria/Libano/Transgiordania/Mosul/Kirkuk/Yemen ancora TUR), Lettow-Vorbeck in Mozambico!
@@ -11246,9 +11247,9 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   {
     entity_id: 'POL_REGENCY_1918',
     match_codes: ['POL', 'PL', 'POLAND', 'POL_REGENCY_1918'],
-    common_name: 'Regno di Polonia — Consiglio di Reggenza / Cracovia (1917–Nov 1918)',
-    historical_name: 'Królestwo Polskie — Bicolore Bianco-Rosso (12 Set 1917 – 10 Nov 1918)',
-    valid_from: '1917-09-12',
+    common_name: 'Regno di Polonia — Consiglio Provvisorio / Reggenza (Nov 1916–Nov 1918)',
+    historical_name: 'Królestwo Polskie — Bicolore Bianco-Rosso (5 Nov 1916 – 10 Nov 1918)',
+    valid_from: '1916-11-05',
     valid_to: '1918-11-10',
     flag_status: 'official',
     flag_category: 'state_and_national',
@@ -11484,11 +11485,56 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     fotw_url: 'https://www.crwflags.com/fotw/flags/uz-khiv.html',
   },
   {
+    entity_id: 'SIA_1916',
+    match_codes: ['SIA', 'TH', 'THA', 'SIAM', 'THAILAND', 'SIA_1916'],
+    common_name: 'Regno del Siam — Elefante Bianco (1912–27 Set 1917)',
+    historical_name: 'Bandiera di Stato del Regno del Siam — Elefante Bianco in Paramenti Reali (Pre-Trairanga 28 Set 1917)',
+    valid_from: '1912-01-01',
+    valid_to: '1917-09-27',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'State_Flag_of_Thailand_(1916).svg',
+    wikidata_item_id: 'Q165827',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera di Stato siamese rossa con elefante bianco in paramenti reali su piedistallo (Rama VI), rimasta in vigore fino al 27 settembre 1917 prima dell’introduzione della bandiera Trairanga a cinque strisce il 28 settembre 1917.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/th_hist.html',
+  },
+  {
+    entity_id: 'RUS_PROV_1917',
+    match_codes: ['RUS_PROV', 'RUS_PROV_1917', 'RUSSIAN_PROVISIONAL_GOVERNMENT'],
+    common_name: 'Russia — Governo Provvisorio (Mar–Nov 1917)',
+    historical_name: 'Governo Provvisorio Russo — Tricolore Bianco-Blu-Rosso (Privo di Emblemi Romanov)',
+    valid_from: '1917-03-15',
+    valid_to: '1917-11-06',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Russia_(1896–1918).svg',
+    wikidata_item_id: 'Q239543',
+    license: 'Public Domain',
+    historical_rationale: 'Tricolore nazionale bianco-blu-rosso confermato dal Governo Provvisorio del Principe L’vov dopo la Rivoluzione di Febbraio e l’abdicazione di Nicola II (15–16 marzo 1917 N.S.), rimossi gli emblemi dinastici dei Romanov (nessuna bandiera rossa sovietica fino a novembre).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ru_hist.html',
+  },
+  {
+    entity_id: 'GRE_ND_1917',
+    match_codes: ['GRE_ND', 'GRE_ND_1917', 'VENIZELOS', 'NATIONAL_DEFENCE'],
+    common_name: 'Grecia — Difesa Nazionale di Salonicco (1916–Giu 1917)',
+    historical_name: 'Governo Provvisorio di Difesa Nazionale (Salonicco — E. Venizelos)',
+    valid_from: '1916-09-29',
+    valid_to: '1917-06-26',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Greece_(1828-1978).svg',
+    wikidata_item_id: 'Q1414957',
+    license: 'Public Domain',
+    historical_rationale: 'Croce bianca in campo azzurro priva della corona reale adottata dal Governo Provvisorio di Difesa Nazionale di Eleftherios Venizelos a Salonicco durante lo Scisma Nazionale greco, in contrapposizione al vessillo monarchico coronato di Re Costantino I ad Atene.',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gr_hist.html',
+  },
+  {
     entity_id: 'ARAB_REVOLT_1917',
     match_codes: ['SYR_OETA', 'ARAB_REVOLT_1917', 'HEJAZ'],
     common_name: 'Bandiera della Rivolta Araba (Hejaz & OETA Est 1917–1919)',
     historical_name: 'Regno del Hejaz & OETA Est / Amministrazione Araba di Siria (1917–1919)',
-    valid_from: '1917-06-10',
+    valid_from: '1917-03-01',
     valid_to: '1919-12-31',
     flag_status: 'official',
     flag_category: 'state_and_national',

@@ -10,6 +10,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_APR_1917,
   STEP_DIC_1917,
   STEP_MAR_1918,
   STEP_LUG_1918,
@@ -164,6 +165,13 @@ export function refineManMejSplitTimeline(
   step: number,
   parentRes: ResolvedTerritory
 ): ResolvedTerritory {
+  // 0n. Scenario APR 1917 (Step 108): TUTTE le split Manciuria/Rehe/Hebei/Shanxi/Alxa-Hetao = BEIYANG (Neutrale, rottura dipl. 14 mar!)
+  if (step === STEP_APR_1917) {
+    if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
+      const note = '30 Aprile 1917: Cina sotto Governo Beiyang (Li Yuanhong Pres. / Duan Qirui PM) — rottura dipl. con GER 14 mar, neutrale fino al 14 ago 1917.';
+      return { ...parentRes, o: 'BEIYANG', fac: 'Neutrale', adminEntity: 'Repubblica di Cina — Governo Beiyang (Rottura Dipl. 14 Mar · BEIYANG_1912)', note, historicalContext: note };
+    }
+  }
   // 0m. Scenario DIC 1917 (Step 107): TUTTE le split Manciuria/Rehe/Hebei/Shanxi/Alxa-Hetao = BEIYANG (Alleati dal 14 ago 1917!)
   if (step === STEP_DIC_1917) {
     if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
