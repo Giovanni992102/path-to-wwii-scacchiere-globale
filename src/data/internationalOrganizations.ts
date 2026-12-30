@@ -124,7 +124,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -22,
+        fromStep: -23,
         toStep: -18,
         status: 'inactive',
         statusLabel: 'Non Ancora Istituita (Prima Guerra Mondiale in Corso)',
@@ -514,7 +514,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -22,
+        fromStep: -23,
         toStep: 9,
         status: 'inactive',
         statusLabel: 'Pre-Fondazione',
@@ -1284,7 +1284,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -22,
+        fromStep: -23,
         toStep: 23,
         status: 'inactive',
         statusLabel: 'Non Istituita',
@@ -1670,7 +1670,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -22,
+        fromStep: -23,
         toStep: 22,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -1742,7 +1742,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -22,
+        fromStep: -23,
         toStep: 19,
         status: 'inactive',
         statusLabel: 'Non Istituita',
@@ -1842,7 +1842,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -22,
+        fromStep: -23,
         toStep: 20,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -1921,7 +1921,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -22,
+        fromStep: -23,
         toStep: 22,
         status: 'inactive',
         statusLabel: 'Non Istituita',
@@ -2341,7 +2341,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -22,
+        fromStep: -23,
         toStep: 22,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -2439,7 +2439,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -22,
+        fromStep: -23,
         toStep: 11.5,
         status: 'active',
         statusLabel: 'Comintern Attivo',
@@ -2559,7 +2559,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -22,
+        fromStep: -23,
         toStep: 13.5,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -2658,7 +2658,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -22,
+        fromStep: -23,
         toStep: 16,
         status: 'inactive',
         statusLabel: 'Pre-Fondazione',
@@ -2954,7 +2954,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -22,
+        fromStep: -23,
         toStep: 16,
         status: 'active',
         statusLabel: 'Unione Panamericana',
@@ -3165,7 +3165,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -22,
+        fromStep: -23,
         toStep: -4,
         status: 'forming',
         statusLabel: 'Conferenza Imperiale (Pre-Westminster)',
@@ -3583,7 +3583,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -22,
+        fromStep: -23,
         toStep: -1,
         status: 'inactive',
         statusLabel: 'Non Esistente',
@@ -3730,7 +3730,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -22,
+        fromStep: -23,
         toStep: 30,
         status: 'inactive',
         statusLabel: 'Non Istituita',
@@ -3835,7 +3835,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -22,
+        fromStep: -23,
         toStep: 31,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -4046,7 +4046,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -22,
+        fromStep: -23,
         toStep: 31,
         status: 'inactive',
         statusLabel: 'Non Istituito',
@@ -4132,7 +4132,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -22,
+        fromStep: -23,
         toStep: 36,
         status: 'inactive',
         statusLabel: 'Non Istituita',
@@ -4242,7 +4242,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -22,
+        fromStep: -23,
         toStep: 39,
         status: 'inactive',
         statusLabel: 'Non Ancora Istituita (Fondata il 25 Maggio 1963)',
@@ -4527,7 +4527,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -22,
+        fromStep: -23,
         toStep: 43,
         status: 'inactive',
         statusLabel: 'Non Ancora Istituita (Fondata l’8 Agosto 1967)',
@@ -4644,7 +4644,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -22,
+        fromStep: -23,
         toStep: 51,
         status: 'inactive',
         statusLabel: 'Non Ancora Sottoscritta (Consultazioni Dipoli 1972–73 · Ginevra 1973–75)',
@@ -4735,7 +4735,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -22,
+        fromStep: -23,
         toStep: 57,
         status: 'inactive',
         statusLabel: 'Non Ancora Istituito',
@@ -4791,7 +4791,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -22,
+        fromStep: -23,
         toStep: 67,
         status: 'inactive',
         statusLabel: 'Non Ancora Istituita',
@@ -4924,7 +4924,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
     ],
     phases: [
       {
-        fromStep: -22,
+        fromStep: -23,
         toStep: 72,
         status: 'inactive',
         statusLabel: 'Non Ancora Istituito',
@@ -4956,6 +4956,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
 ];
 
 export const INTERCALATED_ORG_STEP: Record<number, number> = {
+  110: -23,
   109: -22,
   108: -21,
   107: -20,

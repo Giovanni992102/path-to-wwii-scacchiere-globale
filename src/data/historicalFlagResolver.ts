@@ -135,6 +135,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   95: '1926-12-31', // DIC 1926: Germania nella SdN & Locarno; Preavvisi BRA/SPR; Dichiarazione Balfour; Colonia evacuata; Spedizione del Nord KMT (16 vs 28 BEIYANG); Hejaz & Sultanato Nejd; Mosul Iraq; Fine Rif; Gomel' BSSR; Era Shōwa.
   96: '1925-12-31', // DIC 1925: Germania FUORI SdN; Firma Locarno; Ruhr evacuata ma Colonia occupata; Rep. d'Albania; Reza Shah Pahlavi; URSS 6 SSR (Gomel' RSFSR); Svalbard NOR; Sakhalin Nord URSS; Caduta Hejaz -> Nejd; ASIR indip.; Mosul contestata; RIF attiva; Oltre Giuba ITA; Canton KMT (3 vs 41).
   97: '1924-12-31', // DIC 1924: Intercalato tra DIC 1923 e DIC 1925 · Estinzione Stato Libero di Fiume (Tr. Roma 27 gen / 22 feb); 1ª Costituzione URSS (31 gen, 4 SSR; morte Lenin 21 gen / Leningrado 26 gen; delimitazione Asia Centrale 27 ott; RSSA Moldava 12 ott; 1° allargamento RSSB mar; RUS_SFSR_1918); Abolizione Califfato (3 mar) & Losanna in vigore (6 ago); 2ª Rep. Ellenica (25 mar, GRE_1924); Rep. Popolare di Mongolia (26 nov, Ulan Bator, MON_1924); Fine occupazione USA & ingresso SdN Rep. Dominicana (29 set — unico nuovo membro 1924; GER ancora fuori!); Piano Dawes / Reichsmark (Ruhr & tutte e 3 le zone renane ANCORA occupate!); Crisi Matteotti (NO 3 gen 1925!); 2° Baldwin / Cartel des Gauches; Ebert/Marx; Principato Albania (Zogu 24 dic, ALB_1920); Kristiania (non Oslo!); Sakhalin Nord ANCORA JAP; Sun Yat-sen vivo a Canton (2 vs 42 BEIYANG); Hejaz spaccato (SA02 La Mecca/Ta'if Nejd vs SA03/SA07 Medina/Gedda HEJAZ_1917); ASIR indip.; RIF massima espansione (Xauen); Oltre Giuba ancora Kenya; Giarabub ancora Egitto; Khuzestan sottomesso (Qajar titolare).
+  110: '1916-08-31', // AGO 1916: Nuova prima tappa cronologica assoluta (111 fasi) · Offensiva Brusilov, Romania in guerra (27 ago), Gorizia, Verdun/Somme, Hindenburg-Ludendorff, Rivolta Araba (HEJAZ_1916), Dar es Salaam ancora GER, MEX_1893 pre-20 set
   109: '1916-12-31', // DIC 1916: Nuova prima tappa cronologica assoluta (110 fasi) · Impero Russo zarista (RUS_EMP_1914, Nicola II, Rasputin 29–30 dic N.S.), pre-Alberich (Bapaume/Péronne/Noyon GER), Gorizia/Isonzo ITA, Romania (Bucarest GER, Dobrugia BUL, Brăila ancora ROM!), Carlo I / Czernin, Atto del 5 Novembre, Lloyd George PM UK, Nivelle FRA, Scisma Greco (GRE_ND vs GRE bloccata), Repubblica Autonoma di Korçë (10 dic, KORCE_1916), Bassora UK vs Kut/Baghdad/Samarra/Gaza/Aqaba/Al-Wajh TUR, Kermanshah/Hamadan TUR, Hejaz rosso provvisorio (HEJAZ_1916), Lettow-Vorbeck SE AOT GER, USVI ancora DEN, DOM Gov. Mil. USA, USA/CUB/PAN/BRA/BEIYANG/SIA (elefante bianco SIA_1916) neutrali!
   108: '1917-04-30', // APR 1917: Intercalato tra DIC 1916 e DIC 1917 (110 fasi) · Rivoluzione di Febbraio (RUS_PROV, abdicazione Nicola II, doppio potere L'vov/Soviet, Tesi d'Aprile di Lenin), USA/Cuba/Panama in guerra vs GER (6–7 apr), USVI 31 mar, Alberich/Linea Hindenburg, Arras/Vimy & Nivelle, Isonzo (Gorizia ITA!), Riga/Tarnopol/Bucovina russe, Siret, Scisma Greco (GRE_ND vs GRE), Baghdad/Samarra UK vs Tikrit/Ramadi/Gaza/Aqaba TUR, Lettow-Vorbeck SE AOT GER, Siam SIA_1916 (elefante bianco)!
   107: '1917-12-31', // DIC 1917: Nuova prima tappa cronologica assoluta (108 fasi) · Rivoluzione d'Ottobre (Pietrogrado, calendario giuliano, Ceka 20 dic, SOV_1917 NO РСФСР!), Armistizi di Brest-Litovsk (15 dic — NO trattato!), Focșani (9 dic) & Erzincan (18 dic), Caporetto/Piave (Orlando/Diaz), Passchendaele/Cambrai (pre-Michael!), Finlandia unita (6/31 dic FIN_1917), UNR autonoma (III Univ. 20 nov) vs Charkov SOV, Moldavia autonoma (15 dic), Crimea PR (26 dic), Alash (13 dic), Kokand (~10 dic), Don bianco (Kaledin/Alekseev/Kornilov), TCDF con Trebisonda/Erzurum/Erzincan/Van ancora russe, Gerusalemme (9–11 dic) & Aqaba, Ramadi/Tikrit, Lettow-Vorbeck in Mozambico (25 nov), Grecia/Siam (Trairanga)/Liberia/Cina Beiyang/Brasile in guerra!
@@ -5931,6 +5932,21 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     fotw_url: 'https://www.crwflags.com/fotw/flags/rs_1941.html',
   },
   {
+    entity_id: 'MNE_1910',
+    match_codes: ['MNE_1910'],
+    common_name: 'Regno del Montenegro (1910–1918)',
+    historical_name: 'Kraljevina Crna Gora — Tricolore Nazionale (28 Ago 1910 – 26 Nov 1918)',
+    valid_from: '1910-08-28',
+    valid_to: '1918-11-26',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Montenegro_(1905–1918,_1941–1944).svg',
+    wikidata_item_id: 'Q215530',
+    license: 'Public Domain',
+    historical_rationale: 'Tricolore storico rosso-blu-bianco del Regno del Montenegro (adottato con la Costituzione del 1905 / Regno 1910) utilizzato come insegna territoriale durante l’occupazione austro-ungarica (1916–1918).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/me_1910.html',
+  },
+  {
     entity_id: 'MNE_1941',
     match_codes: ['MNE_1941'],
     common_name: 'Montenegro — Governatorato Italiano & Occupazione Tedesca (1941–1944)',
@@ -10615,6 +10631,21 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: "Bandiera di Stato della Prima Repubblica d'Austria (tricolore rosso-bianco-rosso con aquila repubblicana ad una testa), vigente al 31 dicembre 1933 prima della Costituzione corporativa dello Ständestaat del 1° maggio 1934.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/at_1934.html',
+  },
+  {
+    entity_id: 'MEX_1893',
+    match_codes: ['MEX', 'MX', 'MEXICO', 'MESSICO', 'MEX_1893'],
+    common_name: 'Stati Uniti Messicani (1893–1916)',
+    historical_name: 'Estados Unidos Mexicanos — Stemma del Porfiriato / Pre-Carranza (1893 – 19 Set 1916)',
+    valid_from: '1893-01-01',
+    valid_to: '1916-09-19',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Mexico_(1893–1916).svg',
+    wikidata_item_id: 'Q96',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore messicano con lo stemma in uso fino al 19 settembre 1916, prima del decreto araldico di Venustiano Carranza del 20 settembre 1916.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/mx_1893.html',
   },
   {
     entity_id: 'MEX_1916_1934',

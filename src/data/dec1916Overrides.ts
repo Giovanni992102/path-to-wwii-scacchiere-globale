@@ -695,6 +695,7 @@ export function applyDic1916Overrides(feature: any, base0: ResolvedTerritory): R
   if (res.o === 'BRA') return { ...res, o: 'BRA', fac: 'Neutrale', adminEntity: 'Stati Uniti del Brasile (Neutrale)' };
   if (res.o === 'BOL') return { ...res, o: 'BOL', fac: 'Neutrale', adminEntity: 'Repubblica di Bolivia (Neutrale)' };
   if (res.o === 'GTM') return { ...res, o: 'GTM', fac: 'Neutrale', adminEntity: 'Repubblica del Guatemala (Neutrale)' };
+  if (res.o === 'SPR') return { ...res, o: 'SPR', fac: 'Neutrale', adminEntity: 'Regno di Spagna (Re Alfonso XIII · Neutrale nella WWI)' };
   if (res.o === 'MEX') {
     const note = '31 Dicembre 1916: Congresso Costituente di Querétaro in corso (NO Costituzione fino al 5 feb 1917!); spedizione punitiva Pershing ancora nel Messico settentrionale.';
     return { ...res, o: 'MEX', fac: 'Neutrale', adminEntity: 'Stati Uniti Messicani (Congresso Querétaro · Pre-Feb 1917)', note, historicalContext: note };

@@ -14,6 +14,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_AGO_1916,
   STEP_DIC_1916,
   STEP_APR_1917,
   STEP_DIC_1917,
@@ -183,6 +184,58 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   const fid = String(feature?.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
   const meta = SAUDI_PROVINCE_META[fid];
   if (!meta) return base;
+
+  if (step === STEP_AGO_1916) {
+    if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {
+      const note =
+        "31 Agosto 1916: Emirato del Jabal Shammar (dinastia Al Rashid, capitale Ha’il) pienamente indipendente.";
+      return {
+        ...base,
+        o: 'HAIL',
+        fac: 'Neutrale',
+        name: fid === 'SA06' ? "Ha’il — Emirato del Jabal Shammar (Al Rashid)" : `${meta.hist1931Name} — Jabal Shammar`,
+        adminEntity: 'Emirato del Jabal Shammar (HAIL_1920)',
+        note,
+        historicalContext: note,
+      };
+    }
+    if (fid === 'SA07') {
+      const note =
+        '31 Agosto 1916 (anti-anacronismo): Tabuk e Al-Wajh (Wejh) sono ANCORA ottomane (Al-Wajh cadrà solo a fine gennaio 1917!).';
+      return {
+        ...base,
+        o: 'TUR',
+        fac: 'Asse',
+        name: 'Tabuk / Al-Wajh (Impero Ottomano — Pre-Gen 1917!)',
+        adminEntity: 'Impero Ottomano — Vilayet del Hejaz Nord (Al-Wajh)',
+        note,
+        historicalContext: note,
+      };
+    }
+    if (fid === 'SA02' || fid === 'SA03') {
+      const isMedina = fid === 'SA03';
+      const note = isMedina
+        ? '31 Agosto 1916: Yanbu è in mano alla Rivolta Araba (HEJAZ_1916), mentre la guarnigione ottomana di Fakhri Pasha resiste assediata a Medina (co-flag TUR!).'
+        : '31 Agosto 1916: Rivolta Araba (dal 10 giu 1916) — Sceriffo Hussein bin Ali controlla La Mecca e Gedda (NON ancora proclamato Re del Hejaz!), Ta’if ancora assediata fino al 21–22 set 1916! Bandiera rossa HEJAZ_1916.';
+      return {
+        ...base,
+        o: 'HEJAZ',
+        fac: 'Alleati',
+        name: isMedina ? 'Al Madinah / Medina (Guarnigione Ottomana Assediata!)' : `${meta.hist1931Name} — Rivolta Araba (Ta’if Assediata)`,
+        adminEntity: isMedina
+          ? 'Sceriffato del Hejaz — Assedio di Medina (HEJAZ_1916 · Co-flag TUR)'
+          : 'Sceriffato del Hejaz — Sceriffo Hussein bin Ali (HEJAZ_1916)',
+        note,
+        historicalContext: note,
+      };
+    }
+    if (fid === 'SA09' || fid === 'SA14') {
+      const note = "31 Agosto 1916: Asir costiero e Alto Asir (Abha) sotto l'Emirato Idrisita dell'Asir.";
+      return { ...base, o: 'ASIR', fac: 'Neutrale', name: fid === 'SA14' ? "'Asir / Abha (Emirato Idrisita)" : "Jizan / Sabya — Emirato Idrisita dell'Asir", adminEntity: "Emirato Idrisita dell'Asir (Ago 1916)", note, historicalContext: note };
+    }
+    const note = '31 Agosto 1916: Emirato del Nejd e Hasa (Ibn Saud — bandiera NEJD_1913).';
+    return { ...base, o: 'SAU', fac: 'Neutrale', name: `${meta.hist1931Name} — Emirato del Nejd e Hasa`, adminEntity: 'Emirato del Nejd e Hasa (NEJD_1913)', note, historicalContext: note };
+  }
 
   if (step === STEP_DIC_1916) {
     if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {

@@ -5,7 +5,8 @@ import { resolveFeature, resolveHB, applyStep68Overrides, applyStep69Overrides, 
 import { isFrenchPacificProvince } from './frenchPacificProvinces';
 import { getOwnerMeta } from './owners';
 import { getExtendedToponym } from './historicalToponyms';
-import { STEPS, STEP_DIC_1916, STEP_APR_1917, STEP_DIC_1917, STEP_MAR_1918, STEP_LUG_1918, STEP_OTT_1918, STEP_DIC_1918, STEP_DIC_1919, STEP_DIC_1920, STEP_DIC_1921, STEP_DIC_1922, STEP_DIC_1923, STEP_DIC_1924, STEP_DIC_1925, STEP_DIC_1926, STEP_DIC_1927, STEP_DIC_1928, STEP_DIC_1929, STEP_DIC_1930, STEP_DIC_1931, STEP_DIC_1932, STEP_DIC_1933, STEP_DIC_1934, STEP_DIC_1935, STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938, STEP_DIC_1939, STEP_DIC_1940, STEP_DIC_1942, STEP_DIC_1943, STEP_DIC_1945, STEP_DIC_1946 } from './historySteps';
+import { STEPS, STEP_AGO_1916, STEP_DIC_1916, STEP_APR_1917, STEP_DIC_1917, STEP_MAR_1918, STEP_LUG_1918, STEP_OTT_1918, STEP_DIC_1918, STEP_DIC_1919, STEP_DIC_1920, STEP_DIC_1921, STEP_DIC_1922, STEP_DIC_1923, STEP_DIC_1924, STEP_DIC_1925, STEP_DIC_1926, STEP_DIC_1927, STEP_DIC_1928, STEP_DIC_1929, STEP_DIC_1930, STEP_DIC_1931, STEP_DIC_1932, STEP_DIC_1933, STEP_DIC_1934, STEP_DIC_1935, STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938, STEP_DIC_1939, STEP_DIC_1940, STEP_DIC_1942, STEP_DIC_1943, STEP_DIC_1945, STEP_DIC_1946 } from './historySteps';
+import { applyAgo1916Overrides } from './ago1916Overrides';
 import { applyDic1916Overrides } from './dec1916Overrides';
 import { applyApr1917Overrides } from './apr1917Overrides';
 import { applyDec1917Overrides } from './dec1917Overrides';
@@ -395,6 +396,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
   }
   if (
     WWI_WEST_SPLIT_PARENTS[earlyFidUpper] &&
+    step !== STEP_AGO_1916 &&
     step !== STEP_DIC_1916 &&
     step !== STEP_APR_1917 &&
     step !== STEP_DIC_1917 &&
@@ -448,7 +450,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
       historicalContext: note,
     };
   }
-  if (earlyFidUpper === 'SO_OLTREGIUBA' && step !== STEP_DIC_1924 && step !== STEP_DIC_1923 && step !== STEP_DIC_1922 && step !== STEP_DIC_1921 && step !== STEP_DIC_1920 && step !== STEP_DIC_1919 && step !== STEP_DIC_1918 && step !== STEP_OTT_1918 && step !== STEP_LUG_1918 && step !== STEP_MAR_1918 && step !== STEP_DIC_1917 && step !== STEP_APR_1917 && step !== STEP_DIC_1916) {
+  if (earlyFidUpper === 'SO_OLTREGIUBA' && step !== STEP_DIC_1924 && step !== STEP_DIC_1923 && step !== STEP_DIC_1922 && step !== STEP_DIC_1921 && step !== STEP_DIC_1920 && step !== STEP_DIC_1919 && step !== STEP_DIC_1918 && step !== STEP_OTT_1918 && step !== STEP_LUG_1918 && step !== STEP_MAR_1918 && step !== STEP_DIC_1917 && step !== STEP_APR_1917 && step !== STEP_DIC_1916 && step !== STEP_AGO_1916) {
     const parentView = {
       ...feature,
       id: 'HIST_XX_ITALIAN_SOMALILAND',
@@ -475,7 +477,16 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     };
     return refineManMejSplitTimeline(earlyFidUpper, step, resolveHistoricalTruth(parentView, step));
   }
-  // Scenario intercalato DIC 1916 (Step 109 — nuova prima tappa cronologica assoluta, 110 fasi): parte da base 0 + override dic 1916
+  // Scenario intercalato AGO 1916 (Step 110 — nuova prima tappa cronologica assoluta, 111 fasi): parte da base 0 + override ago 1916
+  if (step === STEP_AGO_1916) {
+    const base0 = resolveHistoricalTruth(feature, 0);
+    const over = applyAgo1916Overrides(feature, base0);
+    if (over.note && over.note !== base0.note) {
+      return { ...over, historicalContext: over.note };
+    }
+    return over;
+  }
+  // Scenario intercalato DIC 1916 (Step 109 — posizionato cronologicamente tra 110 e 108): parte da base 0 + override dic 1916
   if (step === STEP_DIC_1916) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyDic1916Overrides(feature, base0);

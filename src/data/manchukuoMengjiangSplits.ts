@@ -10,6 +10,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_AGO_1916,
   STEP_DIC_1916,
   STEP_APR_1917,
   STEP_DIC_1917,
@@ -166,6 +167,13 @@ export function refineManMejSplitTimeline(
   step: number,
   parentRes: ResolvedTerritory
 ): ResolvedTerritory {
+  // 0p. Scenario AGO 1916 (Step 110): TUTTE le split Manciuria/Rehe/Hebei/Shanxi/Alxa-Hetao = BEIYANG (Neutrale, 5 colori ripristinati!)
+  if (step === STEP_AGO_1916) {
+    if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
+      const note = '31 Agosto 1916: Cina sotto Governo Beiyang (Li Yuanhong Pres. / Duan Qirui PM dopo la morte di Yuan Shikai 6 giu) — bandiera a 5 colori ripristinata, neutrale.';
+      return { ...parentRes, o: 'BEIYANG', fac: 'Neutrale', adminEntity: 'Repubblica di Cina — Governo Beiyang (Neutrale · BEIYANG_1912)', note, historicalContext: note };
+    }
+  }
   // 0o. Scenario DIC 1916 (Step 109): TUTTE le split Manciuria/Rehe/Hebei/Shanxi/Alxa-Hetao = BEIYANG (Neutrale, NO rottura dipl.!)
   if (step === STEP_DIC_1916) {
     if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
