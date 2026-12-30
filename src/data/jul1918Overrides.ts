@@ -411,7 +411,13 @@ export function applyJul1918Overrides(feature: any, base0: ResolvedTerritory): R
   ) {
     const isItFront = AHE_ITALY_FRONT_JUL1918_FIDS.has(fid);
     const note = isItFront
-      ? '31 Luglio 1918 (post-Battaglia del Solstizio): linea ferma sul Piave — Pordenone, Belluno, Udine, Trento, Bolzano, Trieste, Gorizia, Istria e Fiume restano austro-ungariche (NO Vittorio Veneto!).'
+      ? fid === 'ITH32_WWI_NORTH'
+        ? '31 Luglio 1918 (post-Battaglia del Solstizio): Altopiano di Asiago Nord (Asiago, Gallio, Enego) ancora sotto occupazione austro-ungarica (co-flag ITA; liberato solo il 1°–2 nov 1918).'
+        : fid === 'ITH34_WWI_EAST'
+          ? '31 Luglio 1918 (post-Battaglia del Solstizio): fallita l’offensiva imperiale sul Montello, la riva sinistra del Piave (Conegliano, Vittorio Veneto, Oderzo) resta austro-ungarica (co-flag ITA).'
+          : fid === 'ITH35_WWI_EAST'
+            ? '31 Luglio 1918 (post-Solstizio): San Donà, Caorle e Portogruaro restano austro-ungariche (co-flag ITA); dopo il 2–6 lug 1918 l’Italia ha riconquistato la testa di ponte tra Piave Vecchia e Piave Nuovo fino a Cortellazzo.'
+            : '31 Luglio 1918 (post-Battaglia del Solstizio): linea ferma sul Piave — Pordenone, Belluno, Udine, Trento, Bolzano, Trieste, Gorizia, Istria e Fiume restano austro-ungariche (NO Vittorio Veneto!).'
       : ALB_AHE_JUL1918_FIDS.has(fid)
         ? '31 Luglio 1918: Albania centro-settentrionale sotto occupazione militare austro-ungarica (co-flag ALB).'
         : fid === 'RS110' || fid.startsWith('RS21')
@@ -682,7 +688,25 @@ export function applyJul1918Overrides(feature: any, base0: ResolvedTerritory): R
       fid === 'ITH34' ? 'Treviso — Destra Piave (Montello / Nervesa — Post-Solstizio)' :
       fid === 'ITH35' ? 'Venezia — Destra Piave / Laguna / Chioggia (ITA)' :
       res.name;
-    return { ...res, o: 'ITA', fac: 'Alleati', name: itaName, adminEntity: "Regno d'Italia (Linea del Piave · Post-Solstizio · Gov. Orlando)" };
+    const itaNote =
+      fid === 'ITH20_WWI_SW'
+        ? '31 Luglio 1918: lembo sud-occidentale del Trentino (Val di Ledro / Bezzecca, Ala, Avio) saldamente in mano italiana; Trento, Riva del Garda e Rovereto restano austro-ungariche (NO Saint-Germain 1919!).'
+        : fid === 'ITH32'
+          ? '31 Luglio 1918: Vicenza, Schio, Bassano e versante sud dell’Altopiano sotto controllo italiano dopo la difesa del giugno 1918; Asiago Nord resta austro-ungarico.'
+          : fid === 'ITH34'
+            ? '31 Luglio 1918: Destra Piave trevigiana (Grappa, Montello, Nervesa, Treviso) consolidata dopo la vittoria difensiva del Solstizio (15–23 giu 1918).'
+            : fid === 'ITH35'
+              ? '31 Luglio 1918: Venezia, Mestre, Lido, Cavallino e Chioggia italiane; riconquistato il saliente del Basso Piave tra Piave Vecchia e Piave Nuovo (2–6 lug 1918), mentre la sinistra Piave resta austro-ungarica.'
+              : res.note;
+    return {
+      ...res,
+      o: 'ITA',
+      fac: 'Alleati',
+      name: itaName,
+      adminEntity: "Regno d'Italia (Linea del Piave · Post-Solstizio · Gov. Orlando)",
+      note: itaNote,
+      historicalContext: itaNote,
+    };
   }
   if (res.o === 'FRA') return { ...res, o: 'FRA', fac: 'Alleati', adminEntity: 'Terza Repubblica Francese (Controffensiva Aisne–Marne · 31 Lug 1918)' };
   if (res.o === 'SPR') return { ...res, o: 'SPR', fac: 'Neutrale', adminEntity: 'Regno di Spagna (Alfonso XIII · Neutrale nella WWI)' };

@@ -428,7 +428,13 @@ export function applyMar1918Overrides(feature: any, base0: ResolvedTerritory): R
   ) {
     const isItFront = AHE_ITALY_FRONT_MAR1918_FIDS.has(fid);
     const note = isItFront
-      ? '31 Marzo 1918 (post-Caporetto, pre-Solstizio 15 giu): linea ferma sul Piave — Pordenone, Belluno, Udine, Trento, Bolzano, Trieste, Gorizia, Istria e Fiume restano austro-ungariche.'
+      ? fid === 'ITH32_WWI_NORTH'
+        ? '31 Marzo 1918 (post-Caporetto, pre-Solstizio): settore settentrionale dell’Altopiano di Asiago (Asiago, Gallio, Enego) sotto occupazione austro-ungarica (co-flag ITA).'
+        : fid === 'ITH34_WWI_EAST'
+          ? '31 Marzo 1918 (post-Caporetto, pre-Solstizio): riva sinistra del Piave in provincia di Treviso (Valdobbiadene, Conegliano, Vittorio Veneto, Oderzo) occupata dall’Impero Austro-Ungarico (co-flag ITA).'
+          : fid === 'ITH35_WWI_EAST'
+            ? '31 Marzo 1918 (post-Caporetto): Basso Piave in riva sinistra (San Donà, Caorle, Portogruaro) occupato dall’Impero Austro-Ungarico (co-flag ITA); striscia allagata di Cavazuccherina/Jesolo tra Piave Vecchia e Piave Nuovo contesa fino alla controffensiva del 2–6 lug 1918.'
+            : '31 Marzo 1918 (post-Caporetto, pre-Solstizio 15 giu): linea ferma sul Piave — Pordenone, Belluno, Udine, Trento, Bolzano, Trieste, Gorizia, Istria e Fiume restano austro-ungariche.'
       : ALB_AHE_MAR1918_FIDS.has(fid)
         ? '31 Marzo 1918: Albania centro-settentrionale sotto occupazione militare austro-ungarica (co-flag ALB).'
         : '31 Marzo 1918: Impero Austro-Ungarico integro (Carlo I / Min. Est. Ottokar Czernin · AHE_1869).';
@@ -705,7 +711,25 @@ export function applyMar1918Overrides(feature: any, base0: ResolvedTerritory): R
       fid === 'ITH34' ? 'Treviso — Destra Piave (Montello / Nervesa — ITA)' :
       fid === 'ITH35' ? 'Venezia — Destra Piave / Laguna / Chioggia (ITA)' :
       res.name;
-    return { ...res, o: 'ITA', fac: 'Alleati', name: itaName, adminEntity: "Regno d'Italia (Linea del Piave Post-Caporetto · Gov. Orlando)" };
+    const itaNote =
+      fid === 'ITH20_WWI_SW'
+        ? '31 Marzo 1918: lembo sud-occidentale del Trentino (Val di Ledro / Bezzecca, Ala, Avio) saldamente presidiato dal Regio Esercito dal 1915–1916; Trento, Riva del Garda e Rovereto restano austro-ungariche (NO Saint-Germain 1919!).'
+        : fid === 'ITH32'
+          ? '31 Marzo 1918: settore meridionale del Vicentino (Vicenza, Schio, Bassano, pendici sud dell’Altopiano e Monte Pasubio) sotto difesa italiana; Asiago, Gallio ed Enego restano in mano austro-ungarica.'
+          : fid === 'ITH34'
+            ? '31 Marzo 1918: Destra Piave trevigiana (Monte Grappa, Montello, Nervesa, Treviso) tenuta dalla 4ª e 8ª Armata italiana (post-Caporetto, pre-Solstizio 15 giu).'
+            : fid === 'ITH35'
+              ? '31 Marzo 1918: Venezia, Mestre, Lido, Cavallino–Treporti, Caposile e Chioggia saldamente in mano italiana sulla Destra Piave; la riva sinistra (San Donà, Caorle, Portogruaro) è occupata dall’Impero Austro-Ungarico.'
+              : res.note;
+    return {
+      ...res,
+      o: 'ITA',
+      fac: 'Alleati',
+      name: itaName,
+      adminEntity: "Regno d'Italia (Linea del Piave Post-Caporetto · Gov. Orlando)",
+      note: itaNote,
+      historicalContext: itaNote,
+    };
   }
   if (res.o === 'FRA') return { ...res, o: 'FRA', fac: 'Alleati', adminEntity: 'Terza Repubblica Francese (Operazione Michael · 31 Mar 1918)' };
   if (res.o === 'SPR') return { ...res, o: 'SPR', fac: 'Neutrale', adminEntity: 'Regno di Spagna (Alfonso XIII · Neutrale nella WWI)' };

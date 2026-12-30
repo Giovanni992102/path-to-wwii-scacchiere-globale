@@ -709,7 +709,29 @@ export function applyOct1918Overrides(feature: any, base0: ResolvedTerritory): R
       fid === 'ITH35' ? 'Venezia — Destra Piave / Laguna / Chioggia (ITA)' :
       fid === 'ITH35_WWI_EAST' ? 'Sinistra Piave — San Donà / Portogruaro (Liberata 30–31 Ott)' :
       res.name;
-    return { ...res, o: 'ITA', fac: 'Alleati', name: itaName, adminEntity: "Regno d'Italia (Vittorio Veneto in Corso · Gov. Orlando)" };
+    const itaNote =
+      fid === 'ITH20_WWI_SW'
+        ? '31 Ottobre 1918: Val di Ledro / Bezzecca, Ala e Avio già italiane dal 1915–1916; Trento, Riva e Rovereto saranno raggiunte il 3 novembre 1918 (NO Saint-Germain!).'
+        : fid === 'ITH32'
+          ? '31 Ottobre 1918: Vicenza, Schio e Bassano base dell’offensiva italiana; l’Altopiano di Asiago Nord resta ancora austro-ungarico fino al 1°–2 novembre.'
+          : fid === 'ITH34'
+            ? '31 Ottobre 1918: Destra Piave trevigiana (Montello, Treviso) saldamente italiana, ormai retrovia dello sfondamento verso Vittorio Veneto.'
+            : fid === 'ITH34_WWI_EAST'
+              ? '31 Ottobre 1918: Sinistra Piave trevigiana liberata durante la Battaglia di Vittorio Veneto (Conegliano 29 ott, Vittorio Veneto e Oderzo 30 ott).'
+              : fid === 'ITH35'
+                ? '31 Ottobre 1918: Venezia, Mestre, Lido, Cavallino e Chioggia retrovia della 3ª Armata italiana durante l’inseguimento verso il Tagliamento.'
+                : fid === 'ITH35_WWI_EAST'
+                  ? '31 Ottobre 1918: Basso Piave in riva sinistra (San Donà di Piave, Caorle, Portogruaro) liberato tra il 30 e il 31 ottobre 1918.'
+                  : res.note;
+    return {
+      ...res,
+      o: 'ITA',
+      fac: 'Alleati',
+      name: itaName,
+      adminEntity: "Regno d'Italia (Vittorio Veneto in Corso · Gov. Orlando)",
+      note: itaNote,
+      historicalContext: itaNote,
+    };
   }
   if (res.o === 'FRA') return { ...res, o: 'FRA', fac: 'Alleati', adminEntity: 'Terza Repubblica Francese (Cento Giorni · Lille Liberata)' };
   if (res.o === 'SPR') return { ...res, o: 'SPR', fac: 'Neutrale', adminEntity: 'Regno di Spagna (Alfonso XIII · Neutrale nella WWI)' };
