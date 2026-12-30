@@ -237,7 +237,31 @@ export function applyJul1918Overrides(feature: any, base0: ResolvedTerritory): R
   const fid = getFidUpper(feature);
   const res = { ...base0 };
 
-  // ── 1. FRONTE OCCIDENTALE (Kaiserschlacht / Marna: SOLO Yser libero in BEL; Lille/Soissons/Ostenda/Bruges ancora GER!) ──
+  // ── 1. FRONTE OCCIDENTALE (Kaiserschlacht / Marna + Split watertight Dunkerque/Saint-Mihiel/Briey/Thann!) ──
+  if (fid === 'FR_HIST_POCHE_DUNKERQUE' || fid === 'FRE11_WWI_WEST') {
+    const note = '31 Luglio 1918: Dunkerque e la Fiandra francese occidentale (Hazebrouck/Bailleul) restano difese dagli Alleati (mai conquistate dai tedeschi nella WWI).';
+    return { ...res, o: 'FRA', fac: 'Alleati', adminEntity: 'Terza Repubblica Francese — Settore Alleato delle Fiandre', note, historicalContext: note };
+  }
+  if (fid === 'FRF12_WWI_WEST') {
+    const note = '31 Luglio 1918: Thann e Dannemarie (Alta Alsazia occidentale) tenute dalla Francia dal 1914 al 1918.';
+    return { ...res, o: 'FRA', fac: 'Alleati', adminEntity: 'Terza Repubblica Francese — Alsazia Liberata (1914–1918)', note, historicalContext: note };
+  }
+  if (
+    fid === 'FRE21_WWI_SOUTH' ||
+    fid === 'FRE12_WWI_EAST' ||
+    fid === 'FRE23_WWI_EAST' ||
+    fid === 'FRE22_WWI_NE' ||
+    fid === 'FRF23_WWI_NORTH' ||
+    fid === 'FRF32_WWI_NE' ||
+    fid === 'FRF31_WWI_NORTH' ||
+    fid === 'BE252_WWI_EAST' ||
+    fid === 'BE253_WWI_EAST'
+  ) {
+    const note = fid === 'FRE21_WWI_SOUTH'
+      ? '31 Luglio 1918: la controffensiva Aisne–Marne ha liberato Château-Thierry (21 lug), ma Soissons resta ancora tedesca fino al 2 agosto!'
+      : '31 Luglio 1918: settore occupato dall’Impero Tedesco prima dell’offensiva di Amiens (8 ago) e Saint-Mihiel (set 1918).';
+    return { ...res, o: 'GER', fac: 'Asse', adminEntity: 'Impero Tedesco — Fronte Occidentale (31 Lug 1918)', note, historicalContext: note };
+  }
   if (BEL_YSER_ONLY_JUL1918.has(fid)) {
     return {
       ...res,

@@ -268,7 +268,20 @@ export function applyOct1918Overrides(feature: any, base0: ResolvedTerritory): R
   const fid = getFidUpper(feature);
   const res = { ...base0 };
 
-  // ── 1. FRONTE OCCIDENTALE (Cento Giorni: Lille/Ostenda/Bruges liberate; Bruxelles/Anversa/Lussemburgo/Alsazia GER!) ──
+  // ── 1. FRONTE OCCIDENTALE (Cento Giorni: Lille/Ostenda/Bruges/Saint-Mihiel liberate; Briey-Longwy/Bruxelles/Anversa/Alsazia GER!) ──
+  if (fid === 'FR_HIST_POCHE_DUNKERQUE' || fid === 'FRE11_WWI_WEST' || fid === 'FRE12_WWI_EAST' || fid === 'FRE23_WWI_EAST' || fid === 'FRE22_WWI_NE' || fid === 'FRE21_WWI_SOUTH' || fid === 'FRF23_WWI_NORTH' || fid === 'FRF32_WWI_NE' || fid === 'FRF12_WWI_WEST') {
+    const note = fid === 'FRF32_WWI_NE'
+      ? '31 Ottobre 1918: il saliente di Saint-Mihiel è stato liberato dalle forze franco-americane (12–16 settembre 1918).'
+      : '31 Ottobre 1918: settore francese libero/liberato durante l’Offensiva dei Cento Giorni.';
+    return { ...res, o: 'FRA', fac: 'Alleati', adminEntity: 'Terza Repubblica Francese — Fronte Occidentale (Ott 1918)', note, historicalContext: note };
+  }
+  if (fid === 'BE252_WWI_EAST' || fid === 'BE253_WWI_EAST') {
+    return { ...res, o: 'BEL', fac: 'Alleati', adminEntity: 'Regno del Belgio — Fiandre Liberate (Offensiva delle Fiandre, Ott 1918)' };
+  }
+  if (fid === 'FRF31_WWI_NORTH') {
+    const note = '31 Ottobre 1918: bacino di Briey–Longwy ancora dietro la linea tedesca fino all’armistizio dell’11 novembre 1918.';
+    return { ...res, o: 'GER', fac: 'Asse', adminEntity: 'Impero Tedesco — Bacino di Briey–Longwy Occupato (Ott 1918)', note, historicalContext: note };
+  }
   if (BEL_LIBERATED_COAST_OCT1918.has(fid)) {
     return { ...res, o: 'BEL', fac: 'Alleati', adminEntity: 'Regno del Belgio — Costa Liberata (Ostenda/Bruges · Ott 1918)' };
   }

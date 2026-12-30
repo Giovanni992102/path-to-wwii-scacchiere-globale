@@ -13250,7 +13250,7 @@ export default function App() {
 
             const fid = String(f.id || f.properties?.NUTS_ID || '');
 
-            return f.properties?.CNTR_CODE === 'FR' && fid.startsWith('FR') && !fid.startsWith('FR_HIST_') && !fid.startsWith('FRY') && !/_(VIC|OCC)$/.test(fid);
+            return f.properties?.CNTR_CODE === 'FR' && fid.startsWith('FR') && !fid.startsWith('FR_HIST_') && !fid.startsWith('FRY') && !/_(VIC|OCC)$/.test(fid) && !fid.includes('_WWI_');
 
           });
 
@@ -36029,7 +36029,17 @@ export default function App() {
             SOV_ADM1_GEO_108_TBILISI: 'TCDF', SOV_ADM1_GEO_111_ADJARA: 'TCDF',
             TRA22: 'TCDF', TRA24: 'TCDF', SOV_ADM1_AZE_129_CONTIGUOUS_AZERBAIJAN: 'TCDF',
             TR901: 'TUR', TRA11: 'TUR', IQNI: 'TUR', HB_TRANSJORDAN: 'TUR', SYR_DAM: 'TUR', TR631: 'TUR',
-            PAL_JRS: 'UK', BE252: 'BEL', FRE23: 'FRA', FRE21: 'GER', FRF11: 'GER',
+            PAL_JRS: 'UK', BE252: 'BEL', BE253: 'BEL', BE258: 'BEL',
+            BE252_WWI_EAST: 'GER', BE253_WWI_EAST: 'GER',
+            FR_HIST_POCHE_DUNKERQUE: 'FRA', FRE11_WWI_WEST: 'FRA', FRE11: 'GER',
+            FRE12: 'FRA', FRE12_WWI_EAST: 'GER',
+            FRE23: 'FRA', FRE23_WWI_EAST: 'GER',
+            FRE22: 'FRA', FRE22_WWI_NE: 'GER',
+            FRE21: 'GER', FRE21_WWI_SOUTH: 'FRA',
+            FRF23: 'FRA', FRF23_WWI_NORTH: 'GER',
+            FRF32: 'FRA', FRF32_WWI_NE: 'GER',
+            FRF31: 'FRA', FRF31_WWI_NORTH: 'GER',
+            FRF12: 'GER', FRF12_WWI_WEST: 'FRA', FRF11: 'GER',
             ITH41: 'AHE', ITH44: 'AHE', MK005: 'SER',
           };
           for (const [id, exp] of Object.entries(mustOwn)) {

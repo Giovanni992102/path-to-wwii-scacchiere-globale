@@ -214,14 +214,64 @@ export function applyMar1918Overrides(feature: any, base0: ResolvedTerritory): R
   const fid = getFidUpper(feature);
   const res = { ...base0 };
 
-  // ── 1. FRONTE OCCIDENTALE (Operazione Michael 21–31 Mar: Péronne/Bapaume/Noyon/Albert/Montdidier · Amiens difesa FRA!) ──
+  // ── 1. FRONTE OCCIDENTALE (Split watertight 31 Mar 1918: Nieuwpoort -> Pfetterhouse / Confine Svizzero!) ──
+  if (fid === 'FR_HIST_POCHE_DUNKERQUE' || fid === 'FRE11_WWI_WEST') {
+    const note = '31 Marzo 1918: Dunkerque, Hazebrouck e Bailleul restano saldamente alleate per tutta la WWI (l’estremo occidentale del dipartimento del Nord non fu mai occupato dai tedeschi).';
+    return {
+      ...res,
+      o: 'FRA',
+      fac: 'Alleati',
+      name: fid === 'FR_HIST_POCHE_DUNKERQUE' ? 'Dunkerque / Littoral des Flandres (Alleati)' : 'Nord — Flandre Française (Hazebrouck / Bailleul)',
+      adminEntity: 'Terza Repubblica Francese — Settore Alleato delle Fiandre',
+      note,
+      historicalContext: note,
+    };
+  }
+  if (fid === 'FRE21_WWI_SOUTH') {
+    const note = '31 Marzo 1918 (anti-anacronismo): Soissons e Château-Thierry sono ancora saldamente francesi (Blücher–Yorck scatterà solo il 27 maggio 1918!).';
+    return { ...res, o: 'FRA', fac: 'Alleati', name: 'Aisne Sud (Soissons / Château-Thierry — FRA)', adminEntity: 'Terza Repubblica Francese — Aisne Meridionale', note, historicalContext: note };
+  }
+  if (fid === 'FRF12_WWI_WEST') {
+    const note = '31 Marzo 1918: Thann, Saint-Amarin e Dannemarie (Alta Alsazia occidentale) sono tenute dalla Francia dall’agosto 1914 fino al confine svizzero di Pfetterhouse.';
+    return { ...res, o: 'FRA', fac: 'Alleati', name: 'Alta Alsazia Ovest (Thann / Dannemarie — FRA)', adminEntity: 'Terza Repubblica Francese — Alsazia Liberata (1914–1918)', note, historicalContext: note };
+  }
+  if (
+    fid === 'FRE12_WWI_EAST' ||
+    fid === 'FRE23_WWI_EAST' ||
+    fid === 'FRE22_WWI_NE' ||
+    fid === 'FRF23_WWI_NORTH' ||
+    fid === 'FRF32_WWI_NE' ||
+    fid === 'FRF31_WWI_NORTH' ||
+    fid === 'BE252_WWI_EAST' ||
+    fid === 'BE253_WWI_EAST'
+  ) {
+    const isBel = fid.startsWith('BE');
+    const note =
+      fid === 'FRE23_WWI_EAST' ? '31 Marzo 1918 (Operazione Michael): Péronne, Albert, Ham e Montdidier (27 mar) occupate dall’Impero Tedesco (sfondamento di 50–65 km verso Amiens!).' :
+      fid === 'FRE22_WWI_NE' ? '31 Marzo 1918 (Operazione Michael): Noyon (25 mar) e Lassigny occupate dall’Impero Tedesco.' :
+      fid === 'FRE12_WWI_EAST' ? '31 Marzo 1918: settore Lens–Liévin–Bapaume occupato dall’Impero Tedesco (NO Operazione Georgette fino al 9 apr!).' :
+      fid === 'FRF23_WWI_NORTH' ? '31 Marzo 1918: trincee a nord di Reims (Brimont, Moronvilliers, Tahure, Massiges) tenute dai tedeschi.' :
+      fid === 'FRF32_WWI_NE' ? '31 Marzo 1918: Saliente di Saint-Mihiel e pianura della Woëvre occupati dall’Impero Tedesco dal settembre 1914 (liberato dagli USA nel set 1918).' :
+      fid === 'FRF31_WWI_NORTH' ? '31 Marzo 1918: bacino minerario di Briey–Longwy occupato dall’Impero Tedesco dall’agosto 1914.' :
+      '31 Marzo 1918: settore orientale dell’Yser/Passchendaele occupato dall’Impero Tedesco.';
+    return {
+      ...res,
+      o: 'GER',
+      fac: 'Asse',
+      adminEntity: isBel
+        ? 'Impero Tedesco — Fiandre Occidentali Occupate (31 Mar 1918)'
+        : 'Impero Tedesco — Territorio Francese Occupato (31 Mar 1918)',
+      note,
+      historicalContext: note,
+    };
+  }
   if (BEL_YSER_ONLY_MAR1918.has(fid)) {
     return {
       ...res,
       o: 'BEL',
       fac: 'Alleati',
       adminEntity: 'Regno del Belgio — Saliente dell’Yser (Re Alberto I · 31 Mar 1918)',
-      note: '31 Marzo 1918: unico lembo belga non occupato (Veurne/De Panne, Diksmuide, Ypres). Operazione Georgette nelle Fiandre scatterà solo il 9 aprile!',
+      note: '31 Marzo 1918: unico lembo belga non occupato (Nieuwpoort, Veurne/De Panne, Diksmuide Ovest, Ypres Ovest). Operazione Georgette nelle Fiandre scatterà solo il 9 aprile!',
       historicalContext: '31 Marzo 1918: saliente belga dell’Yser prima di Operazione Georgette.',
     };
   }

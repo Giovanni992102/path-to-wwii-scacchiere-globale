@@ -6203,7 +6203,7 @@ export function getSecondaryCoFlag(
       // Scenario MAR 1918 (Step 106): Brest-Litovsk, Buftea, Operazione Michael, Guerra Civile Finlandese,
       // UNR (Rada Centrale), RDM (Moldavia pre-unione 9 apr), Faustschlag GER, Sejm Transcaucasico & Giornate di Marzo a Baku.
       if (code === 'GER') {
-        if (fidUpper === 'FRE11' || fidUpper === 'FRE21' || fidUpper === 'FRF21') {
+        if (['FRE11', 'FRE12_WWI_EAST', 'FRE21', 'FRE22_WWI_NE', 'FRE23_WWI_EAST', 'FRF21', 'FRF23_WWI_NORTH', 'FRF31_WWI_NORTH', 'FRF32_WWI_NE'].includes(fidUpper)) {
           return { code: 'FRA', title: 'Francia — Territori Nord-Orientali Occupati dalla Germania (Operazione Michael · 31 Mar 1918)', openTarget: 'FRA' };
         }
         if (
@@ -6389,7 +6389,7 @@ export function getSecondaryCoFlag(
       // NO JAP in Siberia fino ad ago!), Baku Comune al collasso (Ganja AZE_1918_JUN + TUR, NO UK!),
       // Medio Oriente pre-Megiddo (Siria/Libano/Transgiordania/Palestina N./Mosul+Kirkuk/Yemen N. TUR).
       if (code === 'GER') {
-        if (fidUpper === 'FRE11' || fidUpper === 'FRE21' || fidUpper === 'FRF21') {
+        if (['FRE11', 'FRE12_WWI_EAST', 'FRE21', 'FRE21_WWI_SOUTH', 'FRE22_WWI_NE', 'FRE23_WWI_EAST', 'FRF21', 'FRF23_WWI_NORTH', 'FRF31_WWI_NORTH', 'FRF32_WWI_NE'].includes(fidUpper)) {
           return { code: 'FRA', title: 'Francia — Territori Nord-Orientali Occupati dalla Germania (Pre-Amiens/Soissons · 31 Lug 1918)', openTarget: 'FRA' };
         }
         if (
@@ -6562,7 +6562,7 @@ export function getSecondaryCoFlag(
       // Ober Ost GER su Belgio (tranne costa liberata BE251..258), Lussemburgo, Polonia Congresso, Baltici, Valacchia.
       // Baku AZE_1918_JUN rossa + co-flag TUR (NO UK!), Georgia + GER (NO UK!), Costantinopoli/Mosul/Batum senza co-flag Alleati!
       if (code === 'GER') {
-        if (fidUpper === 'FRF21') {
+        if (fidUpper === 'FRF21' || fidUpper === 'FRF31_WWI_NORTH') {
           return { code: 'FRA', title: 'Francia — Ardennes Ancora Occupate dalla Germania (31 Ott 1918)', openTarget: 'FRA' };
         }
         if (

@@ -324,6 +324,34 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     return resolveSaudiProvince(feature, step, { o: 'SAU', name: earlyFidUpper, fac: 'Neutrale' });
   }
   // Stato Monastico Autonomo del Monte Athos (Agio Oros / Άγιον Όρος — Art. 105 Cost. Greca, 1936–1999)
+  // Split watertight del Fronte Occidentale WWI (31 Mar / 31 Lug / 31 Ott 1918): su tutti gli altri 104 step delega 1:1 al dipartimento padre!
+  const WWI_WEST_SPLIT_PARENTS: Record<string, string> = {
+    BE252_WWI_EAST: 'BE252',
+    BE253_WWI_EAST: 'BE253',
+    FRE11_WWI_WEST: 'FRE11',
+    FRE12_WWI_EAST: 'FRE12',
+    FRE21_WWI_SOUTH: 'FRE21',
+    FRE22_WWI_NE: 'FRE22',
+    FRE23_WWI_EAST: 'FRE23',
+    FRF12_WWI_WEST: 'FRF12',
+    FRF23_WWI_NORTH: 'FRF23',
+    FRF31_WWI_NORTH: 'FRF31',
+    FRF32_WWI_NE: 'FRF32',
+  };
+  if (
+    WWI_WEST_SPLIT_PARENTS[earlyFidUpper] &&
+    step !== STEP_MAR_1918 &&
+    step !== STEP_LUG_1918 &&
+    step !== STEP_OTT_1918
+  ) {
+    const parentId = WWI_WEST_SPLIT_PARENTS[earlyFidUpper];
+    const parentView = {
+      ...feature,
+      id: parentId,
+      properties: { ...(feature.properties || {}), id: parentId, NUTS_ID: parentId },
+    };
+    return resolveHistoricalTruth(parentView, step);
+  }
   if (earlyFidUpper === 'EL_AGIO_OROS') {
     const isAxisOcc = (step >= 8 && step <= 15) || step === STEP_DIC_1942 || step === STEP_DIC_1943;
     const isPost1993Eu = step >= 70 && step <= 76;
