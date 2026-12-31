@@ -1,6 +1,7 @@
 import type { ResolvedTerritory } from '../types';
 import { getOwnerMeta } from './owners';
 import {
+  STEP_DIC_1911,
   STEP_DIC_1912,
   STEP_DIC_1913,
   STEP_GIU_1914,
@@ -131,6 +132,18 @@ export function refineQingdaoTimeline(
   step: number,
   parentRes: ResolvedTerritory
 ): ResolvedTerritory {
+  // 31 Dicembre 1911: Concessione tedesca integra di Kiautschou (sovranità nominale Impero Qing!)
+  if (step === STEP_DIC_1911) {
+    const gerFac = getOwnerMeta('GER', step).f;
+    return withText(
+      parentRes,
+      'GER',
+      gerFac,
+      'Qingdao / Kiautschou (Concessione Tedesca — Sovranità Nominale Qing)',
+      'Impero Tedesco — Protettorato di Kiautschou (Co-flag QING)',
+      '31 Dicembre 1911: concessione navale tedesca di Kiautschou (Tsingtau) sotto sovranità nominale dell’Impero Qing (NON Repubblica di Cina!).'
+    );
+  }
   // 31 Dic 1912 – 28 Giu 1914: Concessione tedesca integra di Kiautschou (Tsingtau, affitto 99 anni 1898–1914)
   if (step === STEP_GIU_1914 || step === STEP_DIC_1913 || step === STEP_DIC_1912) {
     const gerFac = getOwnerMeta('GER', step).f;

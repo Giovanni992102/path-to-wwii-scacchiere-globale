@@ -1193,6 +1193,32 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     aliases: ['LT', 'LTU', 'LIT', 'LITUANIA', 'LITHUANIA'],
     isSubject: false,
   },
+  QING: {
+    id: 'QING',
+    c: '#d9a426',
+    f: 'Neutrale',
+    l: () => 'Impero Qing — Dinastia Manciù (Imp. Puyi / PM Yuan Shikai · Pre-Abdicazione 12 Feb 1912)',
+    shortName: 'Impero Qing',
+    leader: 'Imperatore Puyi (Xuantong) · PM Yuan Shikai',
+    capital: 'Pechino',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['QING', 'QING_1889', 'QING_EMPIRE', 'IMPERO_QING'],
+    isSubject: false,
+  },
+  XINHAI: {
+    id: 'XINHAI',
+    c: '#c85a32',
+    f: 'Neutrale',
+    l: () => 'Province Rivoluzionarie Xinhai — Repubblica di Cina in Formazione (Sun Yat-sen Eletto 29 Dic · Giuramento 1° Gen 1912!)',
+    shortName: 'Cina Rivoluzionaria (Xinhai)',
+    leader: 'Sun Yat-sen (Eletto 29 Dic — Non Ancora Insediato!)',
+    capital: 'Nanchino / Wuchang',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['XINHAI', 'XINHAI_1911', 'WUCHANG_1911'],
+    isSubject: false,
+  },
   CRETE: {
     id: 'CRETE',
     c: '#3d85a8',
@@ -5810,7 +5836,7 @@ export const OWN_FALLBACK: OwnerConfig = {
  */
 function mapIntercalatedStep(step?: number): number | undefined {
   if (step === undefined) return undefined;
-  if ((step >= 86 && step <= 116) || step === 77 || step === 78) return 0;
+  if ((step >= 86 && step <= 117) || step === 77 || step === 78) return 0;
   if (step === 79) return 2;
   if (step === 80) return 5;
   if (step === 81) return 7;

@@ -5,7 +5,8 @@ import { resolveFeature, resolveHB, applyStep68Overrides, applyStep69Overrides, 
 import { isFrenchPacificProvince } from './frenchPacificProvinces';
 import { getOwnerMeta } from './owners';
 import { getExtendedToponym } from './historicalToponyms';
-import { STEPS, STEP_DIC_1912, STEP_DIC_1913, STEP_GIU_1914, STEP_DIC_1914, STEP_MAG_1915, STEP_DIC_1915, STEP_AGO_1916, STEP_DIC_1916, STEP_APR_1917, STEP_DIC_1917, STEP_MAR_1918, STEP_LUG_1918, STEP_OTT_1918, STEP_DIC_1918, STEP_DIC_1919, STEP_DIC_1920, STEP_DIC_1921, STEP_DIC_1922, STEP_DIC_1923, STEP_DIC_1924, STEP_DIC_1925, STEP_DIC_1926, STEP_DIC_1927, STEP_DIC_1928, STEP_DIC_1929, STEP_DIC_1930, STEP_DIC_1931, STEP_DIC_1932, STEP_DIC_1933, STEP_DIC_1934, STEP_DIC_1935, STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938, STEP_DIC_1939, STEP_DIC_1940, STEP_DIC_1942, STEP_DIC_1943, STEP_DIC_1945, STEP_DIC_1946 } from './historySteps';
+import { STEPS, STEP_DIC_1911, STEP_DIC_1912, STEP_DIC_1913, STEP_GIU_1914, STEP_DIC_1914, STEP_MAG_1915, STEP_DIC_1915, STEP_AGO_1916, STEP_DIC_1916, STEP_APR_1917, STEP_DIC_1917, STEP_MAR_1918, STEP_LUG_1918, STEP_OTT_1918, STEP_DIC_1918, STEP_DIC_1919, STEP_DIC_1920, STEP_DIC_1921, STEP_DIC_1922, STEP_DIC_1923, STEP_DIC_1924, STEP_DIC_1925, STEP_DIC_1926, STEP_DIC_1927, STEP_DIC_1928, STEP_DIC_1929, STEP_DIC_1930, STEP_DIC_1931, STEP_DIC_1932, STEP_DIC_1933, STEP_DIC_1934, STEP_DIC_1935, STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938, STEP_DIC_1939, STEP_DIC_1940, STEP_DIC_1942, STEP_DIC_1943, STEP_DIC_1945, STEP_DIC_1946 } from './historySteps';
+import { applyDec1911Overrides } from './dec1911Overrides';
 import { applyDec1912Overrides } from './dec1912Overrides';
 import { applyDec1913Overrides } from './dec1913Overrides';
 import { applyJun1914Overrides } from './jun1914Overrides';
@@ -441,6 +442,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
   }
   if (
     WWI_WEST_SPLIT_PARENTS[earlyFidUpper] &&
+    step !== STEP_DIC_1911 &&
     step !== STEP_DIC_1912 &&
     step !== STEP_DIC_1913 &&
     step !== STEP_GIU_1914 &&
@@ -464,6 +466,17 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     return resolveHistoricalTruth(parentView, step);
   }
   if (earlyFidUpper === 'EL_AGIO_OROS') {
+    if (step === STEP_DIC_1911) {
+      const note = '31 Dicembre 1911: Agio Oros — Monte Athos ancora formalmente sotto alta sovranità dell’Impero Ottomano (liberazione greca il 2 novembre 1912).';
+      return {
+        o: 'TUR',
+        fac: 'Neutrale',
+        name: 'Agio Oros — Monte Athos (Impero Ottomano · Pre-2 Nov 1912)',
+        adminEntity: 'Impero Ottomano — Agio Oros / Monte Athos',
+        note,
+        historicalContext: note,
+      };
+    }
     const isAxisOcc = (step >= 8 && step <= 15) || step === STEP_DIC_1942 || step === STEP_DIC_1943;
     const isPost1993Eu = step >= 70 && step <= 76;
     const isEec1981to1992 = step >= 58 && step <= 69;
@@ -501,7 +514,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
       historicalContext: note,
     };
   }
-  if (earlyFidUpper === 'SO_OLTREGIUBA' && step !== STEP_DIC_1924 && step !== STEP_DIC_1923 && step !== STEP_DIC_1922 && step !== STEP_DIC_1921 && step !== STEP_DIC_1920 && step !== STEP_DIC_1919 && step !== STEP_DIC_1918 && step !== STEP_OTT_1918 && step !== STEP_LUG_1918 && step !== STEP_MAR_1918 && step !== STEP_DIC_1917 && step !== STEP_APR_1917 && step !== STEP_DIC_1916 && step !== STEP_AGO_1916 && step !== STEP_DIC_1915 && step !== STEP_MAG_1915 && step !== STEP_DIC_1914 && step !== STEP_GIU_1914 && step !== STEP_DIC_1913 && step !== STEP_DIC_1912) {
+  if (earlyFidUpper === 'SO_OLTREGIUBA' && step !== STEP_DIC_1924 && step !== STEP_DIC_1923 && step !== STEP_DIC_1922 && step !== STEP_DIC_1921 && step !== STEP_DIC_1920 && step !== STEP_DIC_1919 && step !== STEP_DIC_1918 && step !== STEP_OTT_1918 && step !== STEP_LUG_1918 && step !== STEP_MAR_1918 && step !== STEP_DIC_1917 && step !== STEP_APR_1917 && step !== STEP_DIC_1916 && step !== STEP_AGO_1916 && step !== STEP_DIC_1915 && step !== STEP_MAG_1915 && step !== STEP_DIC_1914 && step !== STEP_GIU_1914 && step !== STEP_DIC_1913 && step !== STEP_DIC_1912 && step !== STEP_DIC_1911) {
     const parentView = {
       ...feature,
       id: 'HIST_XX_ITALIAN_SOMALILAND',
@@ -542,7 +555,14 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     };
     return refineManMejSplitTimeline(earlyFidUpper, step, resolveHistoricalTruth(parentView, step));
   }
-  // Scenario 31 Dicembre 1912 (Step 116 — Prima Guerra Balcanica & Fine Qing · 117 fasi): parte da base 0 + override dic 1912
+  // Scenario 31 Dicembre 1911 (Step 117 — Rivoluzione Xinhai & Guerra Italo-Turca · 118 fasi): parte da base 0 + override dic 1911
+  if (step === STEP_DIC_1911) {
+    const base0 = resolveHistoricalTruth(feature, 0);
+    const over = applyDec1911Overrides(feature, base0);
+    const out = over.note && over.note !== base0.note ? { ...over, historicalContext: over.note } : over;
+    return applyEarlyEraSanitation(earlyFidUpper, step, out);
+  }
+  // Scenario 31 Dicembre 1912 (Step 116 — Prima Guerra Balcanica & Fine Qing · 118 fasi): parte da base 0 + override dic 1912
   if (step === STEP_DIC_1912) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyDec1912Overrides(feature, base0);

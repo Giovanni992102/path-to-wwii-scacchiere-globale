@@ -135,7 +135,8 @@ export const STEP_YEARS: readonly number[] = [
   1914.99, // 113: DIC 1914
   1914.49, // 114: GIU 1914
   1913.99, // 115: DIC 1913 (31 Dicembre 1913, Chiusura Guerre Balcaniche)
-  1912.99, // 116: DIC 1912 (nuova prima tappa cronologica assoluta — 31 Dicembre 1912, Prima Guerra Balcanica & Fine Qing)
+  1912.99, // 116: DIC 1912 (31 Dicembre 1912, Prima Guerra Balcanica & Fine Qing)
+  1911.99, // 117: DIC 1911 (nuova prima tappa cronologica assoluta — 31 Dicembre 1911, Rivoluzione Xinhai & Guerra Italo-Turca)
 ];
 
 type AnchorSeries = readonly [number, number][];

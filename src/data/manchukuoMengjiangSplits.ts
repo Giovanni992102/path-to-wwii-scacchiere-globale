@@ -10,6 +10,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1911,
   STEP_DIC_1912,
   STEP_DIC_1913,
   STEP_GIU_1914,
@@ -173,6 +174,14 @@ export function refineManMejSplitTimeline(
   step: number,
   parentRes: ResolvedTerritory
 ): ResolvedTerritory {
+  // 0w. Scenario DIC 1911 (Step 117): TUTTE le split Manciuria/Mongolia Int. = QING (Impero Qing, drago giallo QING_1889)
+  if (step === STEP_DIC_1911) {
+    if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
+      const note = '31 Dicembre 1911: Impero Qing (Manciuria & Mongolia Interna fedeli a Pechino · Imp. Puyi / PM Yuan Shikai · QING_1889).';
+      return { ...parentRes, o: 'QING', fac: 'Neutrale', adminEntity: 'Impero Qing — Puyi / Yuan Shikai (QING_1889)', note, historicalContext: note };
+    }
+    return parentRes;
+  }
   // 0v. Scenario DIC 1912 (Step 116): TUTTE le split = BEIYANG (Repubblica di Cina, 5 colori BEIYANG_1912)
   if (step === STEP_DIC_1912) {
     if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {

@@ -14287,6 +14287,67 @@ interface InternalRule extends Omit<GovernanceRule, 'leader'> {
   leader?: DynamicLeader;
 }
 
+// --- GOVERNANCE RULES: SCENARIO 31 DICEMBRE 1911 — RIVOLUZIONE XINHAI, GUERRA ITALO-TURCA, AGADIR & DURBAR (Step 117 · 118 fasi · zero leak 1912+) ---
+const DIC_1911_GOVERNANCE_RULES: readonly GovernanceRule[] = [
+  // Triplice Alleanza (Asse)
+  { ids: ['GER'], minStep: 117, maxStep: 117, f: 'Asse', shortName: 'Impero Tedesco', l: 'Impero Tedesco — Triplice Alleanza (Guglielmo II · Bethmann Hollweg · Cost. Alsazia-Lorena 31 Mag · Crisi Agadir / Conv. 4 Nov!)', leader: 'Kaiser Guglielmo II · Canc. Th. von Bethmann Hollweg', capital: 'Berlino' },
+  { ids: ['AHE'], minStep: 117, maxStep: 117, f: 'Asse', shortName: 'Austria-Ungheria', l: 'Impero Austro-Ungarico — Francesco Giuseppe I · Est. Alois Lexa von Aehrenthal (Vivo fino a Feb 1912!) · PM Stürgkh / K. Khuen-Héderváry', leader: 'Imperatore Francesco Giuseppe I · Est. Alois Lexa von Aehrenthal · PM Stürgkh / Khuen-Héderváry', capital: 'Vienna / Budapest', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['ITA'], minStep: 117, maxStep: 117, f: 'Asse', shortName: 'Regno d’Italia', l: "Regno d'Italia — Vittorio Emanuele III · PM Giovanni Giolitti IV (30 Mar 1911) · Guerra Italo-Turca (29 Set · Decreto Annessione 5 Nov)", leader: 'Re Vittorio Emanuele III · PM Giovanni Giolitti · Est. A. di San Giuliano', capital: 'Roma' },
+  // Triplice Intesa + Anglo-Giapponese (Alleati — rinnovo 13 Lug 1911!)
+  { ids: ['UK'], minStep: 117, maxStep: 117, f: 'Alleati', shortName: 'Impero Britannico', l: 'Regno Unito — Giorgio V · Parliament Act (18 Ago) · Rinnovo Alleanza Anglo-Giapponese (13 Lug) · Nigeria Divisa Nord/Sud!', leader: 'Re Giorgio V · PM H. H. Asquith (Liberale) · Est. Sir E. Grey', capital: 'Londra' },
+  { ids: ['CAN'], minStep: 117, maxStep: 117, f: 'Alleati', shortName: 'Canada (Dominion)', l: 'Dominion del Canada (PM Sir Robert Borden da Ott 1911 dopo vittoria 21 Set! · CAN_1868)', leader: 'Sir Robert Borden (Primo Ministro)', capital: 'Ottawa' },
+  { ids: ['AST'], minStep: 117, maxStep: 117, f: 'Alleati', shortName: 'Australia (Dominion)', l: "Commonwealth dell'Australia (PM Andrew Fisher · FCT 1° Gen 1911 · Capitale Provvisoria Melbourne — NO Canberra!)", leader: 'Andrew Fisher (Primo Ministro)', capital: 'Melbourne' },
+  { ids: ['NZL'], minStep: 117, maxStep: 117, f: 'Alleati', shortName: 'Nuova Zelanda', l: 'Dominion della Nuova Zelanda (PM Sir Joseph Ward)', leader: 'Sir Joseph Ward (Primo Ministro)', capital: 'Wellington' },
+  { ids: ['SAF'], minStep: 117, maxStep: 117, f: 'Alleati', shortName: 'Unione Sudafricana', l: 'Unione Sudafricana (PM Louis Botha · SAF_1910 · SWA Ancora GER!)', leader: 'Louis Botha (Primo Ministro)', capital: 'Pretoria / Città del Capo' },
+  { ids: ['NFLD'], minStep: 117, maxStep: 117, f: 'Alleati', shortName: 'Terranova (Dominion)', l: 'Dominion di Terranova (PM Sir Edward Morris · NFLD_1904)', leader: 'Sir Edward Morris (Primo Ministro)', capital: "St. John's" },
+  { ids: ['RAJ'], minStep: 117, maxStep: 117, f: 'Alleati', shortName: 'India Britannica', l: 'Impero Indiano — Durbar di Delhi (12 Dic 1911) · Bengala Ancora Diviso & Capitale Calcutta fino ad Apr 1912!', leader: 'Viceré Lord Hardinge', capital: 'Calcutta' },
+  { ids: ['FRA'], minStep: 117, maxStep: 117, f: 'Alleati', shortName: 'Francia (III Rep.)', l: 'Terza Repubblica Francese — Pres. Armand Fallières · PM Joseph Caillaux (Giu 1911 · Pre-Poincaré Gen 1912!) · Crisi di Agadir', leader: 'Armand Fallières (Presidente) · Joseph Caillaux (PM)', capital: 'Parigi' },
+  { ids: ['RUS_EMP'], minStep: 117, maxStep: 117, f: 'Alleati', shortName: 'Impero Russo', l: 'Impero Russo — Nicola II · Assassinio Stolypin (18 Set) -> PM Vladimir Kokovtsov · Est. Sazonov · San Pietroburgo · RUS_EMP_1896!', leader: 'Zar Nicola II · PM Vladimir Kokovtsov · Est. Sergej Sazonov', capital: 'San Pietroburgo', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['JAP'], minStep: 117, maxStep: 117, f: 'Alleati', shortName: 'Impero del Giappone', l: 'Impero del Giappone — Imperatore Meiji Ancora sul Trono (Fino al 30 Lug 1912!) · PM Saionji Kinmochi (30 Ago 1911!)', leader: 'Imperatore Meiji · PM Saionji Kinmochi', capital: 'Tokyo' },
+  { ids: ['EGY'], minStep: 117, maxStep: 117, f: 'Alleati', shortName: 'Egitto (Chedivato)', l: "Chedivato d'Egitto — Sovranità Ottomana de iure / Occupazione UK de facto (Abbas II Hilmi · Lord Kitchener · EGY_1882!)", leader: 'Chedivè Abbas II Hilmi · Lord Kitchener (Console Gen. UK)', capital: 'Il Cairo' },
+  // Cina Xinhai, Europa Ottomana Intatta & Neutrali (Anti-Anacronismo 1912!)
+  { ids: ['QING'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Impero Qing', l: 'Impero Qing — Dinastia Manciù (Imp. Puyi Ancora sul Trono fino al 12 Feb 1912! · PM Yuan Shikai · Drago Giallo QING_1889)', leader: 'Imperatore Puyi (Xuantong) · PM Yuan Shikai', capital: 'Pechino', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['XINHAI'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Cina Rivoluzionaria', l: 'Province Rivoluzionarie Xinhai (Wuchang 10 Ott · Sun Yat-sen Eletto 29 Dic — Giurerà il 1° Gen 1912! · XINHAI_1911)', leader: 'Sun Yat-sen (Eletto 29 Dic — Non Ancora Insediato!)', capital: 'Nanchino / Wuchang', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['TUR'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Impero Ottomano', l: 'Impero Ottomano — Mehmed V · Gran Visir Mehmed Said Pascià · Europa Ottomana 100% Intatta, Dodecaneso & Al-Hasa TUR · Trattato di Daan (Yemen)', leader: 'Sultano Mehmed V · Gran Visir Mehmed Said Pascià', capital: 'Costantinopoli' },
+  { ids: ['CRETE'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Stato Cretese', l: 'Stato Cretese — Autonomia Formale sotto Alta Sovranità Nominale Ottomana (CRETE_1898 · Pre-Enosis 1913!)', leader: 'Alto Commissario / Governo Autonomo Cretese', capital: 'La Canea (Chania)', tier: 'protectorate', overlordCode: null, isSubject: false },
+  { ids: ['MAR'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Sultanato del Marocco', l: 'Sultanato del Marocco — Abd al-Hafid Ancora Sovrano de iure (MAR_1666 · NO Trattato di Fès fino al 30 Mar 1912!)', leader: 'Sultano Abd al-Hafid', capital: 'Fès', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['ROM'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Regno di Romania', l: 'Regno di Romania — Re Carlo I (Confini Pre-1913 · SENZA Dobrugia Meridionale!)', leader: 'Re Carlo I · PM Petre Carp', capital: 'Bucarest' },
+  { ids: ['SER'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Regno di Serbia', l: 'Regno di Serbia — Confini Pre-1912 (Re Pietro I · PM Nikola Pašić)', leader: 'Re Pietro I · PM Nikola Pašić', capital: 'Belgrado', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['MNE'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Regno del Montenegro', l: 'Regno del Montenegro — Re Nicola I (Confini Pre-1912)', leader: 'Re Nicola I', capital: 'Cettigne', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['BUL'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Regno di Bulgaria', l: 'Regno di Bulgaria — Confini Pre-1912 (Dobrugia Merid. BUL · Pirin TUR)', leader: 'Zar Ferdinando I · PM Ivan Evstratiev Geshov', capital: 'Sofia' },
+  { ids: ['GRE'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Regno di Grecia', l: 'Regno di Grecia — Confini Pre-1912 (Re Giorgio I · PM Eleftherios Venizelos)', leader: 'Re Giorgio I · PM Eleftherios Venizelos', capital: 'Atene' },
+  { ids: ['BEL'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Regno del Belgio', l: 'Regno del Belgio — Neutralità Permanente 1839 (Re Alberto I)', leader: 'Re Alberto I · PM Charles de Broqueville', capital: 'Bruxelles' },
+  { ids: ['LUX'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Lussemburgo', l: 'Granducato di Lussemburgo — Neutrale e Intatto', leader: 'Granduca Guglielmo IV', capital: 'Lussemburgo' },
+  { ids: ['POR'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Portogallo (I Rep.)', l: 'Prima Repubblica Portoghese — Bandiera Verde-Rossa (30 Giu) & Costituzione (21 Ago 1911!)', leader: 'Manuel de Arriaga (Presidente dal 24 Ago 1911)', capital: 'Lisbona' },
+  { ids: ['SPR'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Regno di Spagna', l: 'Regno di Spagna — Re Alfonso XIII · PM José Canalejas (Vivo fino a Nov 1912!) · Larache/Alcazarquivir', leader: 'Re Alfonso XIII · PM José Canalejas', capital: 'Madrid' },
+  { ids: ['USA'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Stati Uniti (46★)', l: "Stati Uniti d'America — 46 Stati / 46★ (USA_46 · NM & AZ Ancora Territori!) · Pres. William Howard Taft", leader: 'William Howard Taft (Presidente)', capital: 'Washington D.C.' },
+  { ids: ['MEX'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Messico', l: 'Stati Uniti Messicani — Caduta Porfirio Díaz (25 Mag) · Francisco I. Madero (6 Nov) · Piano di Ayala (Zapata)', leader: 'Francisco I. Madero (Presidente dal 6 Nov 1911)', capital: 'Città del Messico' },
+  { ids: ['NIC'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Nicaragua', l: 'Repubblica del Nicaragua — Libera da Occupazione USA (Marines solo Ago 1912!)', leader: 'Adolfo Díaz (Presidente)', capital: 'Managua' },
+  { ids: ['BRA'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Brasile', l: 'Stati Uniti del Brasile — Pres. Hermes da Fonseca', leader: 'Hermes da Fonseca (Presidente)', capital: 'Rio de Janeiro' },
+  { ids: ['CUB'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Cuba', l: 'Repubblica di Cuba — Neutrale', leader: 'José Miguel Gómez (Presidente)', capital: "L'Avana" },
+  { ids: ['PAN'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Panama', l: 'Repubblica di Panama — Canale in Costruzione', leader: 'Pablo Arosemena (Presidente)', capital: 'Città di Panama' },
+  { ids: ['HAI'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Haiti', l: 'Repubblica di Haiti — Pienamente Sovrana', leader: 'Cincinnatus Leconte (Presidente)', capital: 'Port-au-Prince' },
+  { ids: ['DOM'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Rep. Dominicana', l: 'Repubblica Dominicana — Pienamente Sovrana', leader: 'Eladio Victoria (Presidente)', capital: 'Santo Domingo' },
+  { ids: ['BOL'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Bolivia', l: 'Repubblica di Bolivia — Neutrale', leader: 'Eliodoro Villazón (Presidente)', capital: 'La Paz / Sucre' },
+  { ids: ['GTM'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Guatemala', l: 'Repubblica del Guatemala — Neutrale', leader: 'Manuel Estrada Cabrera (Presidente)', capital: 'Città del Guatemala' },
+  { ids: ['LBR'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Liberia', l: 'Repubblica di Liberia — Neutrale', leader: 'Arthur Barclay (Presidente)', capital: 'Monrovia' },
+  { ids: ['SIA'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Siam', l: 'Regno del Siam — Neutrale (Elefante Bianco SIA_1855)', leader: 'Re Rama VI (Vajiravudh)', capital: 'Bangkok' },
+  { ids: ['IRN'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Persia (Qajar)', l: 'Impero di Persia — Crisi di Shuster & Scioglimento II Majlis (Truppe Russe nel Nord!)', leader: 'Ahmad Shah Qajar (Regg. Naser al-Molk)', capital: 'Teheran' },
+  { ids: ['AFG'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Afghanistan (Prot.)', l: "Emirato dell'Afghanistan (Habibullah Khan · AFG_1901)", leader: 'Habibullah Khan (Emiro)', capital: 'Kabul' },
+  { ids: ['MON'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Mongolia (Bogd Khan)', l: 'Khanato di Mongolia — Indipendenza Proclamata a Urga il 29 Dic 1911 (NO Accordo Urga 1912!)', leader: 'Bogd Khan (VIII Jebtsundamba Khutuktu)', capital: 'Urga (Niislel Khüree)', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['ETH'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Etiopia', l: "Impero d'Etiopia — Menelik II Malato (Erede Lij Iyasu)", leader: 'Imperatore Menelik II (Erede Lij Iyasu)', capital: 'Addis Abeba' },
+  { ids: ['SAU'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Emirato del Nejd', l: 'Emirato del Nejd (Ibn Saud — SENZA Al-Hasa fino al Maggio 1913! · NEJD_1913)', leader: 'Ibn Saud (Emiro del Nejd)', capital: 'Riad' },
+  { ids: ['HAIL'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: "Jabal Shammar (Ha'il)", l: 'Emirato del Jabal Shammar (Al Rashid)', leader: 'Saud bin Abdulaziz Al Rashid', capital: "Ha’il", tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['ASIR'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: "Emirato dell'Asir", l: "Emirato Idriside dell'Asir (ASIR_1909)", leader: 'Muhammad ibn Ali al-Idrisi', capital: 'Sabya', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['BUKHARA_EMIR'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Emirato di Bukhara', l: "Emirato di Bukhara (Protettorato dell'Impero Russo)", leader: 'Mohammed Alim Khan (Emiro)', capital: 'Bukhara', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['KHIVA'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Khanato di Khiva', l: "Khanato di Khiva (Protettorato dell'Impero Russo)", leader: 'Isfandiyar Jurji Bahadur Khan', capital: 'Khiva', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['DEN'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Regno di Danimarca', l: 'Regno di Danimarca (Re Federico VIII · Islanda e Indie Occidentali Danesi)', leader: 'Re Federico VIII', capital: 'Copenaghen' },
+  { ids: ['LIE'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Liechtenstein', l: 'Principato del Liechtenstein (LIE_1852)', leader: 'Principe Giovanni II', capital: 'Vaduz' },
+  { ids: ['AUSSA'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: "Sultanato d'Aussa", l: "Sultanato d'Aussa", leader: 'Sultano Mohamed Yayyo', capital: 'Asaita' },
+  { ids: ['NEP'], minStep: 117, maxStep: 117, f: 'Neutrale', shortName: 'Regno del Nepal', l: 'Regno del Nepal', leader: 'Re Tribhuvan · PM Chandra Shumsher', capital: 'Katmandu' },
+  { ids: ['SLV', 'CRI', 'HND', 'PRU', 'URU', 'ECU', 'SPA', 'SWI', 'NED', 'SWE', 'NOR'], minStep: 117, maxStep: 117, f: 'Neutrale' },
+];
+
 // --- GOVERNANCE RULES: SCENARIO 31 DICEMBRE 1912 — PRIMA GUERRA BALCANICA, FINE QING, OUCHY & FÈS (Step 116 · 117 fasi · zero leak 1913+) ---
 const DIC_1912_GOVERNANCE_RULES: readonly GovernanceRule[] = [
   // Triplice Alleanza (Asse — rinnovata 5 Dic 1912!)
@@ -15934,6 +15995,34 @@ const DEC_1934_GOVERNANCE_RULES: readonly GovernanceRule[] = [
 export function applyChronologicalStateOverrides(meta: OwnerConfig, step: number): OwnerConfig {
   const id = (meta.id || '').toUpperCase();
   if (!id) return meta;
+
+  // Scenario 31 Dicembre 1911 — Rivoluzione Xinhai, Guerra Italo-Turca, Agadir & Durbar (Step 117 · 118 fasi): parte da base 0 + override 1911
+  if (step === 117) {
+    let next = applyChronologicalStateOverrides(meta, 0);
+    for (const rule of DIC_1911_GOVERNANCE_RULES as readonly InternalRule[]) {
+      if (!rule.ids.includes(id)) continue;
+      const resolvedLeader = typeof rule.leader === 'function' ? rule.leader(117) : rule.leader;
+      const resolvedLabel =
+        rule.l !== undefined
+          ? typeof rule.l === 'function'
+            ? () => (rule.l as (s: number, prev: OwnerConfig) => string)(117, next)
+            : () => rule.l as string
+          : next.l;
+      next = {
+        ...next,
+        ...(rule.c !== undefined ? { c: rule.c } : {}),
+        ...(rule.f !== undefined ? { f: rule.f } : {}),
+        ...(rule.shortName !== undefined ? { shortName: rule.shortName } : {}),
+        ...(resolvedLeader !== undefined ? { leader: resolvedLeader } : {}),
+        ...(rule.capital !== undefined ? { capital: rule.capital } : {}),
+        ...(rule.tier !== undefined ? { tier: rule.tier } : {}),
+        ...(rule.overlordCode !== undefined ? { overlordCode: rule.overlordCode } : {}),
+        ...(rule.isSubject !== undefined ? { isSubject: rule.isSubject } : {}),
+        l: resolvedLabel,
+      };
+    }
+    return next;
+  }
 
   // Scenario 31 Dicembre 1912 — Prima Guerra Balcanica, Fine Qing, Ouchy & Fès (Step 116 · 117 fasi): parte da base 0 + override 1912
   if (step === 116) {
