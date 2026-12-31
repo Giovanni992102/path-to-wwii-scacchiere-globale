@@ -6,6 +6,7 @@ import { StatsStep } from './types';
 
 import {
   STEPS,
+  STEP_MAG_1915,
   STEP_DIC_1915,
   STEP_AGO_1916,
   STEP_DIC_1916,
@@ -16719,7 +16720,7 @@ export default function App() {
 
           const pipe = processHistoricalCartographyPipeline(loadedProvs || [], loadedHbs || [], [], true);
           for (let s = 18; s < STEPS.length; s++) {
-            if (s === STEP_DIC_1915 || s === STEP_AGO_1916 || s === STEP_DIC_1916 || s === STEP_APR_1917 || s === STEP_DIC_1917 || s === STEP_MAR_1918 || s === STEP_LUG_1918 || s === STEP_OTT_1918 || s === STEP_DIC_1918 || s === STEP_DIC_1919 || s === STEP_DIC_1920 || s === STEP_DIC_1921 || s === STEP_DIC_1922 || s === STEP_DIC_1923 || s === STEP_DIC_1924 || s === STEP_DIC_1925 || s === STEP_DIC_1926 || s === STEP_DIC_1927 || s === STEP_DIC_1928 || s === STEP_DIC_1929 || s === STEP_DIC_1930 || s === STEP_DIC_1931 || s === STEP_DIC_1932 || s === STEP_DIC_1933 || s === STEP_DIC_1934 || s === STEP_DIC_1935 || s === STEP_DIC_1936 || s === STEP_DIC_1937 || s === STEP_DIC_1938 || s === STEP_DIC_1939 || s === STEP_DIC_1940 || s === STEP_DIC_1942 || s === STEP_DIC_1943) continue; // DIC 1922-1943 intercalati sono bellici/pre-1945 (non postbellici)
+            if (s === STEP_MAG_1915 || s === STEP_DIC_1915 || s === STEP_AGO_1916 || s === STEP_DIC_1916 || s === STEP_APR_1917 || s === STEP_DIC_1917 || s === STEP_MAR_1918 || s === STEP_LUG_1918 || s === STEP_OTT_1918 || s === STEP_DIC_1918 || s === STEP_DIC_1919 || s === STEP_DIC_1920 || s === STEP_DIC_1921 || s === STEP_DIC_1922 || s === STEP_DIC_1923 || s === STEP_DIC_1924 || s === STEP_DIC_1925 || s === STEP_DIC_1926 || s === STEP_DIC_1927 || s === STEP_DIC_1928 || s === STEP_DIC_1929 || s === STEP_DIC_1930 || s === STEP_DIC_1931 || s === STEP_DIC_1932 || s === STEP_DIC_1933 || s === STEP_DIC_1934 || s === STEP_DIC_1935 || s === STEP_DIC_1936 || s === STEP_DIC_1937 || s === STEP_DIC_1938 || s === STEP_DIC_1939 || s === STEP_DIC_1940 || s === STEP_DIC_1942 || s === STEP_DIC_1943) continue; // DIC 1922-1943 intercalati sono bellici/pre-1945 (non postbellici)
             const st = pipe.stats[s];
             if ((st.facArea['Asse'] || 0) > 0 || (st.facArea['Fantoccio'] || 0) > 0) {
               return fail(`postwar_axis_or_puppet_area_s${s}`);
@@ -32712,7 +32713,7 @@ export default function App() {
           const pos85 = TIMELINE_ORDER.indexOf(85);
           const pos19 = TIMELINE_ORDER.indexOf(19);
           if (pos84 < 0 || pos85 !== pos84 + 1 || pos19 !== pos85 + 1) return fail('timeline_order_85');
-          if (TIMELINE_ORDER.length !== 112) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
+          if (TIMELINE_ORDER.length !== 113) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
           if (STEP_CHRONOLOGICAL_DATES[85] !== '1946-12-31') return fail('date_85');
           if (STEP_YEARS[85] !== 1946.98) return fail('year_85');
 
@@ -32929,7 +32930,7 @@ export default function App() {
             STEP_DIC_1935 !== 86 ||
             TIMELINE_ORDER.indexOf(86) !== TIMELINE_ORDER.indexOf(87) + 1 ||
             TIMELINE_ORDER.indexOf(0) !== TIMELINE_ORDER.indexOf(86) + 1 ||
-            TIMELINE_ORDER.length !== 112 ||
+            TIMELINE_ORDER.length !== 113 ||
             STEPS[86]?.d !== 'DIC 1935' ||
             STEP_YEARS[86] !== 1935.98 ||
             STEP_CHRONOLOGICAL_DATES[86] !== '1935-12-31'
@@ -33103,35 +33104,36 @@ export default function App() {
           };
           if (
             STEP_DIC_1934 !== 87 ||
-            FIRST_CHRONOLOGICAL_STEP !== 111 ||
-            TIMELINE_ORDER[0] !== 111 ||
-            TIMELINE_ORDER[1] !== 110 ||
-            TIMELINE_ORDER[2] !== 109 ||
-            TIMELINE_ORDER[3] !== 108 ||
-            TIMELINE_ORDER[4] !== 107 ||
-            TIMELINE_ORDER[5] !== 106 ||
-            TIMELINE_ORDER[6] !== 105 ||
-            TIMELINE_ORDER[7] !== 104 ||
-            TIMELINE_ORDER[8] !== 103 ||
-            TIMELINE_ORDER[9] !== 102 ||
-            TIMELINE_ORDER[10] !== 101 ||
-            TIMELINE_ORDER[11] !== 100 ||
-            TIMELINE_ORDER[12] !== 99 ||
-            TIMELINE_ORDER[13] !== 98 ||
-            TIMELINE_ORDER[14] !== 97 ||
-            TIMELINE_ORDER[15] !== 96 ||
-            TIMELINE_ORDER[16] !== 95 ||
-            TIMELINE_ORDER[17] !== 94 ||
-            TIMELINE_ORDER[18] !== 93 ||
-            TIMELINE_ORDER[19] !== 92 ||
-            TIMELINE_ORDER[20] !== 91 ||
-            TIMELINE_ORDER[21] !== 90 ||
-            TIMELINE_ORDER[22] !== 89 ||
-            TIMELINE_ORDER[23] !== 88 ||
-            TIMELINE_ORDER[24] !== 87 ||
-            TIMELINE_ORDER[25] !== 86 ||
-            TIMELINE_ORDER[26] !== 0 ||
-            TIMELINE_ORDER.length !== 112 ||
+            FIRST_CHRONOLOGICAL_STEP !== 112 ||
+            TIMELINE_ORDER[0] !== 112 ||
+            TIMELINE_ORDER[1] !== 111 ||
+            TIMELINE_ORDER[2] !== 110 ||
+            TIMELINE_ORDER[3] !== 109 ||
+            TIMELINE_ORDER[4] !== 108 ||
+            TIMELINE_ORDER[5] !== 107 ||
+            TIMELINE_ORDER[6] !== 106 ||
+            TIMELINE_ORDER[7] !== 105 ||
+            TIMELINE_ORDER[8] !== 104 ||
+            TIMELINE_ORDER[9] !== 103 ||
+            TIMELINE_ORDER[10] !== 102 ||
+            TIMELINE_ORDER[11] !== 101 ||
+            TIMELINE_ORDER[12] !== 100 ||
+            TIMELINE_ORDER[13] !== 99 ||
+            TIMELINE_ORDER[14] !== 98 ||
+            TIMELINE_ORDER[15] !== 97 ||
+            TIMELINE_ORDER[16] !== 96 ||
+            TIMELINE_ORDER[17] !== 95 ||
+            TIMELINE_ORDER[18] !== 94 ||
+            TIMELINE_ORDER[19] !== 93 ||
+            TIMELINE_ORDER[20] !== 92 ||
+            TIMELINE_ORDER[21] !== 91 ||
+            TIMELINE_ORDER[22] !== 90 ||
+            TIMELINE_ORDER[23] !== 89 ||
+            TIMELINE_ORDER[24] !== 88 ||
+            TIMELINE_ORDER[25] !== 87 ||
+            TIMELINE_ORDER[26] !== 86 ||
+            TIMELINE_ORDER[27] !== 0 ||
+            TIMELINE_ORDER.length !== 113 ||
             STEPS[87]?.d !== 'DIC 1934' ||
             STEP_YEARS[87] !== 1934.98 ||
             STEP_CHRONOLOGICAL_DATES[87] !== '1934-12-31'
@@ -33255,35 +33257,36 @@ export default function App() {
           };
           if (
             STEP_DIC_1933 !== 88 ||
-            FIRST_CHRONOLOGICAL_STEP !== 111 ||
-            TIMELINE_ORDER[0] !== 111 ||
-            TIMELINE_ORDER[1] !== 110 ||
-            TIMELINE_ORDER[2] !== 109 ||
-            TIMELINE_ORDER[3] !== 108 ||
-            TIMELINE_ORDER[4] !== 107 ||
-            TIMELINE_ORDER[5] !== 106 ||
-            TIMELINE_ORDER[6] !== 105 ||
-            TIMELINE_ORDER[7] !== 104 ||
-            TIMELINE_ORDER[8] !== 103 ||
-            TIMELINE_ORDER[9] !== 102 ||
-            TIMELINE_ORDER[10] !== 101 ||
-            TIMELINE_ORDER[11] !== 100 ||
-            TIMELINE_ORDER[12] !== 99 ||
-            TIMELINE_ORDER[13] !== 98 ||
-            TIMELINE_ORDER[14] !== 97 ||
-            TIMELINE_ORDER[15] !== 96 ||
-            TIMELINE_ORDER[16] !== 95 ||
-            TIMELINE_ORDER[17] !== 94 ||
-            TIMELINE_ORDER[18] !== 93 ||
-            TIMELINE_ORDER[19] !== 92 ||
-            TIMELINE_ORDER[20] !== 91 ||
-            TIMELINE_ORDER[21] !== 90 ||
-            TIMELINE_ORDER[22] !== 89 ||
-            TIMELINE_ORDER[23] !== 88 ||
-            TIMELINE_ORDER[24] !== 87 ||
-            TIMELINE_ORDER[25] !== 86 ||
-            TIMELINE_ORDER[26] !== 0 ||
-            TIMELINE_ORDER.length !== 112 ||
+            FIRST_CHRONOLOGICAL_STEP !== 112 ||
+            TIMELINE_ORDER[0] !== 112 ||
+            TIMELINE_ORDER[1] !== 111 ||
+            TIMELINE_ORDER[2] !== 110 ||
+            TIMELINE_ORDER[3] !== 109 ||
+            TIMELINE_ORDER[4] !== 108 ||
+            TIMELINE_ORDER[5] !== 107 ||
+            TIMELINE_ORDER[6] !== 106 ||
+            TIMELINE_ORDER[7] !== 105 ||
+            TIMELINE_ORDER[8] !== 104 ||
+            TIMELINE_ORDER[9] !== 103 ||
+            TIMELINE_ORDER[10] !== 102 ||
+            TIMELINE_ORDER[11] !== 101 ||
+            TIMELINE_ORDER[12] !== 100 ||
+            TIMELINE_ORDER[13] !== 99 ||
+            TIMELINE_ORDER[14] !== 98 ||
+            TIMELINE_ORDER[15] !== 97 ||
+            TIMELINE_ORDER[16] !== 96 ||
+            TIMELINE_ORDER[17] !== 95 ||
+            TIMELINE_ORDER[18] !== 94 ||
+            TIMELINE_ORDER[19] !== 93 ||
+            TIMELINE_ORDER[20] !== 92 ||
+            TIMELINE_ORDER[21] !== 91 ||
+            TIMELINE_ORDER[22] !== 90 ||
+            TIMELINE_ORDER[23] !== 89 ||
+            TIMELINE_ORDER[24] !== 88 ||
+            TIMELINE_ORDER[25] !== 87 ||
+            TIMELINE_ORDER[26] !== 86 ||
+            TIMELINE_ORDER[27] !== 0 ||
+            TIMELINE_ORDER.length !== 113 ||
             STEPS[88]?.d !== 'DIC 1933' ||
             STEP_YEARS[88] !== 1933.98 ||
             STEP_CHRONOLOGICAL_DATES[88] !== '1933-12-31'
@@ -33341,7 +33344,7 @@ export default function App() {
             if (resolveHistoricalTruth(ftKashgar, s).o !== resolveHistoricalTruth(ftXin, s).o) {
               return fail(`kashgar_drift_s${s}`);
             }
-            if (s === 111 || s === 110 || s === 109 || s === 108 || s === 107 || s === 106 || s === 105 || s === 104 || s === 103 || s === 102 || s === 101 || s === 100 || s === 99 || s === 98 || s === 97 || s === 96 || s === 95 || s === 94 || s === 93 || s === 92 || s === 89) continue; // Leticia è amministrata dal Perù (PRU) al 31 dic 1916–1929 (pre-consegna ago 1930) e occupata de facto dal Perù al 31 dic 1932
+            if (s === 112 || s === 111 || s === 110 || s === 109 || s === 108 || s === 107 || s === 106 || s === 105 || s === 104 || s === 103 || s === 102 || s === 101 || s === 100 || s === 99 || s === 98 || s === 97 || s === 96 || s === 95 || s === 94 || s === 93 || s === 92 || s === 89) continue; // Leticia è amministrata dal Perù (PRU) al 31 dic 1916–1929 (pre-consegna ago 1930) e occupata de facto dal Perù al 31 dic 1932
             if (resolveHistoricalTruth(ftLet, s).o !== resolveHistoricalTruth(ftCol, s).o) {
               return fail(`leticia_drift_s${s}`);
             }
@@ -33408,35 +33411,36 @@ export default function App() {
           };
           if (
             STEP_DIC_1932 !== 89 ||
-            FIRST_CHRONOLOGICAL_STEP !== 111 ||
-            TIMELINE_ORDER[0] !== 111 ||
-            TIMELINE_ORDER[1] !== 110 ||
-            TIMELINE_ORDER[2] !== 109 ||
-            TIMELINE_ORDER[3] !== 108 ||
-            TIMELINE_ORDER[4] !== 107 ||
-            TIMELINE_ORDER[5] !== 106 ||
-            TIMELINE_ORDER[6] !== 105 ||
-            TIMELINE_ORDER[7] !== 104 ||
-            TIMELINE_ORDER[8] !== 103 ||
-            TIMELINE_ORDER[9] !== 102 ||
-            TIMELINE_ORDER[10] !== 101 ||
-            TIMELINE_ORDER[11] !== 100 ||
-            TIMELINE_ORDER[12] !== 99 ||
-            TIMELINE_ORDER[13] !== 98 ||
-            TIMELINE_ORDER[14] !== 97 ||
-            TIMELINE_ORDER[15] !== 96 ||
-            TIMELINE_ORDER[16] !== 95 ||
-            TIMELINE_ORDER[17] !== 94 ||
-            TIMELINE_ORDER[18] !== 93 ||
-            TIMELINE_ORDER[19] !== 92 ||
-            TIMELINE_ORDER[20] !== 91 ||
-            TIMELINE_ORDER[21] !== 90 ||
-            TIMELINE_ORDER[22] !== 89 ||
-            TIMELINE_ORDER[23] !== 88 ||
-            TIMELINE_ORDER[24] !== 87 ||
-            TIMELINE_ORDER[25] !== 86 ||
-            TIMELINE_ORDER[26] !== 0 ||
-            TIMELINE_ORDER.length !== 112 ||
+            FIRST_CHRONOLOGICAL_STEP !== 112 ||
+            TIMELINE_ORDER[0] !== 112 ||
+            TIMELINE_ORDER[1] !== 111 ||
+            TIMELINE_ORDER[2] !== 110 ||
+            TIMELINE_ORDER[3] !== 109 ||
+            TIMELINE_ORDER[4] !== 108 ||
+            TIMELINE_ORDER[5] !== 107 ||
+            TIMELINE_ORDER[6] !== 106 ||
+            TIMELINE_ORDER[7] !== 105 ||
+            TIMELINE_ORDER[8] !== 104 ||
+            TIMELINE_ORDER[9] !== 103 ||
+            TIMELINE_ORDER[10] !== 102 ||
+            TIMELINE_ORDER[11] !== 101 ||
+            TIMELINE_ORDER[12] !== 100 ||
+            TIMELINE_ORDER[13] !== 99 ||
+            TIMELINE_ORDER[14] !== 98 ||
+            TIMELINE_ORDER[15] !== 97 ||
+            TIMELINE_ORDER[16] !== 96 ||
+            TIMELINE_ORDER[17] !== 95 ||
+            TIMELINE_ORDER[18] !== 94 ||
+            TIMELINE_ORDER[19] !== 93 ||
+            TIMELINE_ORDER[20] !== 92 ||
+            TIMELINE_ORDER[21] !== 91 ||
+            TIMELINE_ORDER[22] !== 90 ||
+            TIMELINE_ORDER[23] !== 89 ||
+            TIMELINE_ORDER[24] !== 88 ||
+            TIMELINE_ORDER[25] !== 87 ||
+            TIMELINE_ORDER[26] !== 86 ||
+            TIMELINE_ORDER[27] !== 0 ||
+            TIMELINE_ORDER.length !== 113 ||
             STEPS[89]?.d !== 'DIC 1932' ||
             STEP_YEARS[89] !== 1932.98 ||
             STEP_CHRONOLOGICAL_DATES[89] !== '1932-12-31'
@@ -33565,35 +33569,36 @@ export default function App() {
           };
           if (
             STEP_DIC_1931 !== 90 ||
-            FIRST_CHRONOLOGICAL_STEP !== 111 ||
-            TIMELINE_ORDER[0] !== 111 ||
-            TIMELINE_ORDER[1] !== 110 ||
-            TIMELINE_ORDER[2] !== 109 ||
-            TIMELINE_ORDER[3] !== 108 ||
-            TIMELINE_ORDER[4] !== 107 ||
-            TIMELINE_ORDER[5] !== 106 ||
-            TIMELINE_ORDER[6] !== 105 ||
-            TIMELINE_ORDER[7] !== 104 ||
-            TIMELINE_ORDER[8] !== 103 ||
-            TIMELINE_ORDER[9] !== 102 ||
-            TIMELINE_ORDER[10] !== 101 ||
-            TIMELINE_ORDER[11] !== 100 ||
-            TIMELINE_ORDER[12] !== 99 ||
-            TIMELINE_ORDER[13] !== 98 ||
-            TIMELINE_ORDER[14] !== 97 ||
-            TIMELINE_ORDER[15] !== 96 ||
-            TIMELINE_ORDER[16] !== 95 ||
-            TIMELINE_ORDER[17] !== 94 ||
-            TIMELINE_ORDER[18] !== 93 ||
-            TIMELINE_ORDER[19] !== 92 ||
-            TIMELINE_ORDER[20] !== 91 ||
-            TIMELINE_ORDER[21] !== 90 ||
-            TIMELINE_ORDER[22] !== 89 ||
-            TIMELINE_ORDER[23] !== 88 ||
-            TIMELINE_ORDER[24] !== 87 ||
-            TIMELINE_ORDER[25] !== 86 ||
-            TIMELINE_ORDER[26] !== 0 ||
-            TIMELINE_ORDER.length !== 112 ||
+            FIRST_CHRONOLOGICAL_STEP !== 112 ||
+            TIMELINE_ORDER[0] !== 112 ||
+            TIMELINE_ORDER[1] !== 111 ||
+            TIMELINE_ORDER[2] !== 110 ||
+            TIMELINE_ORDER[3] !== 109 ||
+            TIMELINE_ORDER[4] !== 108 ||
+            TIMELINE_ORDER[5] !== 107 ||
+            TIMELINE_ORDER[6] !== 106 ||
+            TIMELINE_ORDER[7] !== 105 ||
+            TIMELINE_ORDER[8] !== 104 ||
+            TIMELINE_ORDER[9] !== 103 ||
+            TIMELINE_ORDER[10] !== 102 ||
+            TIMELINE_ORDER[11] !== 101 ||
+            TIMELINE_ORDER[12] !== 100 ||
+            TIMELINE_ORDER[13] !== 99 ||
+            TIMELINE_ORDER[14] !== 98 ||
+            TIMELINE_ORDER[15] !== 97 ||
+            TIMELINE_ORDER[16] !== 96 ||
+            TIMELINE_ORDER[17] !== 95 ||
+            TIMELINE_ORDER[18] !== 94 ||
+            TIMELINE_ORDER[19] !== 93 ||
+            TIMELINE_ORDER[20] !== 92 ||
+            TIMELINE_ORDER[21] !== 91 ||
+            TIMELINE_ORDER[22] !== 90 ||
+            TIMELINE_ORDER[23] !== 89 ||
+            TIMELINE_ORDER[24] !== 88 ||
+            TIMELINE_ORDER[25] !== 87 ||
+            TIMELINE_ORDER[26] !== 86 ||
+            TIMELINE_ORDER[27] !== 0 ||
+            TIMELINE_ORDER.length !== 113 ||
             STEPS[90]?.d !== 'DIC 1931' ||
             STEP_YEARS[90] !== 1931.98 ||
             STEP_CHRONOLOGICAL_DATES[90] !== '1931-12-31'
@@ -33744,35 +33749,36 @@ export default function App() {
           };
           if (
             STEP_DIC_1930 !== 91 ||
-            FIRST_CHRONOLOGICAL_STEP !== 111 ||
-            TIMELINE_ORDER[0] !== 111 ||
-            TIMELINE_ORDER[1] !== 110 ||
-            TIMELINE_ORDER[2] !== 109 ||
-            TIMELINE_ORDER[3] !== 108 ||
-            TIMELINE_ORDER[4] !== 107 ||
-            TIMELINE_ORDER[5] !== 106 ||
-            TIMELINE_ORDER[6] !== 105 ||
-            TIMELINE_ORDER[7] !== 104 ||
-            TIMELINE_ORDER[8] !== 103 ||
-            TIMELINE_ORDER[9] !== 102 ||
-            TIMELINE_ORDER[10] !== 101 ||
-            TIMELINE_ORDER[11] !== 100 ||
-            TIMELINE_ORDER[12] !== 99 ||
-            TIMELINE_ORDER[13] !== 98 ||
-            TIMELINE_ORDER[14] !== 97 ||
-            TIMELINE_ORDER[15] !== 96 ||
-            TIMELINE_ORDER[16] !== 95 ||
-            TIMELINE_ORDER[17] !== 94 ||
-            TIMELINE_ORDER[18] !== 93 ||
-            TIMELINE_ORDER[19] !== 92 ||
-            TIMELINE_ORDER[20] !== 91 ||
-            TIMELINE_ORDER[21] !== 90 ||
-            TIMELINE_ORDER[22] !== 89 ||
-            TIMELINE_ORDER[23] !== 88 ||
-            TIMELINE_ORDER[24] !== 87 ||
-            TIMELINE_ORDER[25] !== 86 ||
-            TIMELINE_ORDER[26] !== 0 ||
-            TIMELINE_ORDER.length !== 112 ||
+            FIRST_CHRONOLOGICAL_STEP !== 112 ||
+            TIMELINE_ORDER[0] !== 112 ||
+            TIMELINE_ORDER[1] !== 111 ||
+            TIMELINE_ORDER[2] !== 110 ||
+            TIMELINE_ORDER[3] !== 109 ||
+            TIMELINE_ORDER[4] !== 108 ||
+            TIMELINE_ORDER[5] !== 107 ||
+            TIMELINE_ORDER[6] !== 106 ||
+            TIMELINE_ORDER[7] !== 105 ||
+            TIMELINE_ORDER[8] !== 104 ||
+            TIMELINE_ORDER[9] !== 103 ||
+            TIMELINE_ORDER[10] !== 102 ||
+            TIMELINE_ORDER[11] !== 101 ||
+            TIMELINE_ORDER[12] !== 100 ||
+            TIMELINE_ORDER[13] !== 99 ||
+            TIMELINE_ORDER[14] !== 98 ||
+            TIMELINE_ORDER[15] !== 97 ||
+            TIMELINE_ORDER[16] !== 96 ||
+            TIMELINE_ORDER[17] !== 95 ||
+            TIMELINE_ORDER[18] !== 94 ||
+            TIMELINE_ORDER[19] !== 93 ||
+            TIMELINE_ORDER[20] !== 92 ||
+            TIMELINE_ORDER[21] !== 91 ||
+            TIMELINE_ORDER[22] !== 90 ||
+            TIMELINE_ORDER[23] !== 89 ||
+            TIMELINE_ORDER[24] !== 88 ||
+            TIMELINE_ORDER[25] !== 87 ||
+            TIMELINE_ORDER[26] !== 86 ||
+            TIMELINE_ORDER[27] !== 0 ||
+            TIMELINE_ORDER.length !== 113 ||
             STEPS[91]?.d !== 'DIC 1930' ||
             STEP_YEARS[91] !== 1930.98 ||
             STEP_CHRONOLOGICAL_DATES[91] !== '1930-12-31'
@@ -33941,35 +33947,36 @@ export default function App() {
           };
           if (
             STEP_DIC_1929 !== 92 ||
-            FIRST_CHRONOLOGICAL_STEP !== 111 ||
-            TIMELINE_ORDER[0] !== 111 ||
-            TIMELINE_ORDER[1] !== 110 ||
-            TIMELINE_ORDER[2] !== 109 ||
-            TIMELINE_ORDER[3] !== 108 ||
-            TIMELINE_ORDER[4] !== 107 ||
-            TIMELINE_ORDER[5] !== 106 ||
-            TIMELINE_ORDER[6] !== 105 ||
-            TIMELINE_ORDER[7] !== 104 ||
-            TIMELINE_ORDER[8] !== 103 ||
-            TIMELINE_ORDER[9] !== 102 ||
-            TIMELINE_ORDER[10] !== 101 ||
-            TIMELINE_ORDER[11] !== 100 ||
-            TIMELINE_ORDER[12] !== 99 ||
-            TIMELINE_ORDER[13] !== 98 ||
-            TIMELINE_ORDER[14] !== 97 ||
-            TIMELINE_ORDER[15] !== 96 ||
-            TIMELINE_ORDER[16] !== 95 ||
-            TIMELINE_ORDER[17] !== 94 ||
-            TIMELINE_ORDER[18] !== 93 ||
-            TIMELINE_ORDER[19] !== 92 ||
-            TIMELINE_ORDER[20] !== 91 ||
-            TIMELINE_ORDER[21] !== 90 ||
-            TIMELINE_ORDER[22] !== 89 ||
-            TIMELINE_ORDER[23] !== 88 ||
-            TIMELINE_ORDER[24] !== 87 ||
-            TIMELINE_ORDER[25] !== 86 ||
-            TIMELINE_ORDER[26] !== 0 ||
-            TIMELINE_ORDER.length !== 112 ||
+            FIRST_CHRONOLOGICAL_STEP !== 112 ||
+            TIMELINE_ORDER[0] !== 112 ||
+            TIMELINE_ORDER[1] !== 111 ||
+            TIMELINE_ORDER[2] !== 110 ||
+            TIMELINE_ORDER[3] !== 109 ||
+            TIMELINE_ORDER[4] !== 108 ||
+            TIMELINE_ORDER[5] !== 107 ||
+            TIMELINE_ORDER[6] !== 106 ||
+            TIMELINE_ORDER[7] !== 105 ||
+            TIMELINE_ORDER[8] !== 104 ||
+            TIMELINE_ORDER[9] !== 103 ||
+            TIMELINE_ORDER[10] !== 102 ||
+            TIMELINE_ORDER[11] !== 101 ||
+            TIMELINE_ORDER[12] !== 100 ||
+            TIMELINE_ORDER[13] !== 99 ||
+            TIMELINE_ORDER[14] !== 98 ||
+            TIMELINE_ORDER[15] !== 97 ||
+            TIMELINE_ORDER[16] !== 96 ||
+            TIMELINE_ORDER[17] !== 95 ||
+            TIMELINE_ORDER[18] !== 94 ||
+            TIMELINE_ORDER[19] !== 93 ||
+            TIMELINE_ORDER[20] !== 92 ||
+            TIMELINE_ORDER[21] !== 91 ||
+            TIMELINE_ORDER[22] !== 90 ||
+            TIMELINE_ORDER[23] !== 89 ||
+            TIMELINE_ORDER[24] !== 88 ||
+            TIMELINE_ORDER[25] !== 87 ||
+            TIMELINE_ORDER[26] !== 86 ||
+            TIMELINE_ORDER[27] !== 0 ||
+            TIMELINE_ORDER.length !== 113 ||
             STEPS[92]?.d !== 'DIC 1929' ||
             STEP_YEARS[92] !== 1929.98 ||
             STEP_CHRONOLOGICAL_DATES[92] !== '1929-12-31'
@@ -34125,23 +34132,24 @@ export default function App() {
           };
           if (
             STEP_DIC_1928 !== 93 ||
-            FIRST_CHRONOLOGICAL_STEP !== 111 ||
-            TIMELINE_ORDER[0] !== 111 ||
-            TIMELINE_ORDER[1] !== 110 ||
-            TIMELINE_ORDER[2] !== 109 ||
-            TIMELINE_ORDER[3] !== 108 ||
-            TIMELINE_ORDER[4] !== 107 ||
-            TIMELINE_ORDER[5] !== 106 ||
-            TIMELINE_ORDER[6] !== 105 ||
-            TIMELINE_ORDER[7] !== 104 ||
-            TIMELINE_ORDER[8] !== 103 ||
-            TIMELINE_ORDER[9] !== 102 ||
-            TIMELINE_ORDER[10] !== 101 ||
-            TIMELINE_ORDER[11] !== 100 ||
-            TIMELINE_ORDER[12] !== 99 ||
-            TIMELINE_ORDER[13] !== 98 ||
-            TIMELINE_ORDER[25] !== 86 ||
-            TIMELINE_ORDER.length !== 112 ||
+            FIRST_CHRONOLOGICAL_STEP !== 112 ||
+            TIMELINE_ORDER[0] !== 112 ||
+            TIMELINE_ORDER[1] !== 111 ||
+            TIMELINE_ORDER[2] !== 110 ||
+            TIMELINE_ORDER[3] !== 109 ||
+            TIMELINE_ORDER[4] !== 108 ||
+            TIMELINE_ORDER[5] !== 107 ||
+            TIMELINE_ORDER[6] !== 106 ||
+            TIMELINE_ORDER[7] !== 105 ||
+            TIMELINE_ORDER[8] !== 104 ||
+            TIMELINE_ORDER[9] !== 103 ||
+            TIMELINE_ORDER[10] !== 102 ||
+            TIMELINE_ORDER[11] !== 101 ||
+            TIMELINE_ORDER[12] !== 100 ||
+            TIMELINE_ORDER[13] !== 99 ||
+            TIMELINE_ORDER[14] !== 98 ||
+            TIMELINE_ORDER[26] !== 86 ||
+            TIMELINE_ORDER.length !== 113 ||
             STEPS[93]?.d !== 'DIC 1928'
           ) {
             return fail(`timeline93_invalid len=${TIMELINE_ORDER.length} first=${FIRST_CHRONOLOGICAL_STEP}`);
@@ -34256,23 +34264,24 @@ export default function App() {
           };
           if (
             STEP_DIC_1927 !== 94 ||
-            FIRST_CHRONOLOGICAL_STEP !== 111 ||
-            TIMELINE_ORDER[0] !== 111 ||
-            TIMELINE_ORDER[1] !== 110 ||
-            TIMELINE_ORDER[2] !== 109 ||
-            TIMELINE_ORDER[3] !== 108 ||
-            TIMELINE_ORDER[4] !== 107 ||
-            TIMELINE_ORDER[5] !== 106 ||
-            TIMELINE_ORDER[6] !== 105 ||
-            TIMELINE_ORDER[7] !== 104 ||
-            TIMELINE_ORDER[8] !== 103 ||
-            TIMELINE_ORDER[9] !== 102 ||
-            TIMELINE_ORDER[10] !== 101 ||
-            TIMELINE_ORDER[11] !== 100 ||
-            TIMELINE_ORDER[12] !== 99 ||
-            TIMELINE_ORDER[13] !== 98 ||
-            TIMELINE_ORDER[25] !== 86 ||
-            TIMELINE_ORDER.length !== 112 ||
+            FIRST_CHRONOLOGICAL_STEP !== 112 ||
+            TIMELINE_ORDER[0] !== 112 ||
+            TIMELINE_ORDER[1] !== 111 ||
+            TIMELINE_ORDER[2] !== 110 ||
+            TIMELINE_ORDER[3] !== 109 ||
+            TIMELINE_ORDER[4] !== 108 ||
+            TIMELINE_ORDER[5] !== 107 ||
+            TIMELINE_ORDER[6] !== 106 ||
+            TIMELINE_ORDER[7] !== 105 ||
+            TIMELINE_ORDER[8] !== 104 ||
+            TIMELINE_ORDER[9] !== 103 ||
+            TIMELINE_ORDER[10] !== 102 ||
+            TIMELINE_ORDER[11] !== 101 ||
+            TIMELINE_ORDER[12] !== 100 ||
+            TIMELINE_ORDER[13] !== 99 ||
+            TIMELINE_ORDER[14] !== 98 ||
+            TIMELINE_ORDER[26] !== 86 ||
+            TIMELINE_ORDER.length !== 113 ||
             STEPS[94]?.d !== 'DIC 1927'
           ) {
             return fail(`timeline94_invalid len=${TIMELINE_ORDER.length} first=${FIRST_CHRONOLOGICAL_STEP}`);
@@ -34422,23 +34431,24 @@ export default function App() {
           };
           if (
             STEP_DIC_1926 !== 95 ||
-            FIRST_CHRONOLOGICAL_STEP !== 111 ||
-            TIMELINE_ORDER[0] !== 111 ||
-            TIMELINE_ORDER[1] !== 110 ||
-            TIMELINE_ORDER[2] !== 109 ||
-            TIMELINE_ORDER[3] !== 108 ||
-            TIMELINE_ORDER[4] !== 107 ||
-            TIMELINE_ORDER[5] !== 106 ||
-            TIMELINE_ORDER[6] !== 105 ||
-            TIMELINE_ORDER[7] !== 104 ||
-            TIMELINE_ORDER[8] !== 103 ||
-            TIMELINE_ORDER[9] !== 102 ||
-            TIMELINE_ORDER[10] !== 101 ||
-            TIMELINE_ORDER[11] !== 100 ||
-            TIMELINE_ORDER[12] !== 99 ||
-            TIMELINE_ORDER[13] !== 98 ||
-            TIMELINE_ORDER[25] !== 86 ||
-            TIMELINE_ORDER.length !== 112 ||
+            FIRST_CHRONOLOGICAL_STEP !== 112 ||
+            TIMELINE_ORDER[0] !== 112 ||
+            TIMELINE_ORDER[1] !== 111 ||
+            TIMELINE_ORDER[2] !== 110 ||
+            TIMELINE_ORDER[3] !== 109 ||
+            TIMELINE_ORDER[4] !== 108 ||
+            TIMELINE_ORDER[5] !== 107 ||
+            TIMELINE_ORDER[6] !== 106 ||
+            TIMELINE_ORDER[7] !== 105 ||
+            TIMELINE_ORDER[8] !== 104 ||
+            TIMELINE_ORDER[9] !== 103 ||
+            TIMELINE_ORDER[10] !== 102 ||
+            TIMELINE_ORDER[11] !== 101 ||
+            TIMELINE_ORDER[12] !== 100 ||
+            TIMELINE_ORDER[13] !== 99 ||
+            TIMELINE_ORDER[14] !== 98 ||
+            TIMELINE_ORDER[26] !== 86 ||
+            TIMELINE_ORDER.length !== 113 ||
             STEPS[95]?.d !== 'DIC 1926'
           ) {
             return fail(`timeline95_invalid len=${TIMELINE_ORDER.length} first=${FIRST_CHRONOLOGICAL_STEP}`);
@@ -34592,23 +34602,24 @@ export default function App() {
           };
           if (
             STEP_DIC_1925 !== 96 ||
-            FIRST_CHRONOLOGICAL_STEP !== 111 ||
-            TIMELINE_ORDER[0] !== 111 ||
-            TIMELINE_ORDER[1] !== 110 ||
-            TIMELINE_ORDER[2] !== 109 ||
-            TIMELINE_ORDER[3] !== 108 ||
-            TIMELINE_ORDER[4] !== 107 ||
-            TIMELINE_ORDER[5] !== 106 ||
-            TIMELINE_ORDER[6] !== 105 ||
-            TIMELINE_ORDER[7] !== 104 ||
-            TIMELINE_ORDER[8] !== 103 ||
-            TIMELINE_ORDER[9] !== 102 ||
-            TIMELINE_ORDER[10] !== 101 ||
-            TIMELINE_ORDER[11] !== 100 ||
-            TIMELINE_ORDER[12] !== 99 ||
-            TIMELINE_ORDER[13] !== 98 ||
-            TIMELINE_ORDER[25] !== 86 ||
-            TIMELINE_ORDER.length !== 112 ||
+            FIRST_CHRONOLOGICAL_STEP !== 112 ||
+            TIMELINE_ORDER[0] !== 112 ||
+            TIMELINE_ORDER[1] !== 111 ||
+            TIMELINE_ORDER[2] !== 110 ||
+            TIMELINE_ORDER[3] !== 109 ||
+            TIMELINE_ORDER[4] !== 108 ||
+            TIMELINE_ORDER[5] !== 107 ||
+            TIMELINE_ORDER[6] !== 106 ||
+            TIMELINE_ORDER[7] !== 105 ||
+            TIMELINE_ORDER[8] !== 104 ||
+            TIMELINE_ORDER[9] !== 103 ||
+            TIMELINE_ORDER[10] !== 102 ||
+            TIMELINE_ORDER[11] !== 101 ||
+            TIMELINE_ORDER[12] !== 100 ||
+            TIMELINE_ORDER[13] !== 99 ||
+            TIMELINE_ORDER[14] !== 98 ||
+            TIMELINE_ORDER[26] !== 86 ||
+            TIMELINE_ORDER.length !== 113 ||
             STEPS[96]?.d !== 'DIC 1925'
           ) {
             return fail(`timeline96_invalid len=${TIMELINE_ORDER.length} first=${FIRST_CHRONOLOGICAL_STEP}`);
@@ -34750,23 +34761,24 @@ export default function App() {
           };
           if (
             STEP_DIC_1924 !== 97 ||
-            FIRST_CHRONOLOGICAL_STEP !== 111 ||
-            TIMELINE_ORDER[0] !== 111 ||
-            TIMELINE_ORDER[1] !== 110 ||
-            TIMELINE_ORDER[2] !== 109 ||
-            TIMELINE_ORDER[3] !== 108 ||
-            TIMELINE_ORDER[4] !== 107 ||
-            TIMELINE_ORDER[5] !== 106 ||
-            TIMELINE_ORDER[6] !== 105 ||
-            TIMELINE_ORDER[7] !== 104 ||
-            TIMELINE_ORDER[8] !== 103 ||
-            TIMELINE_ORDER[9] !== 102 ||
-            TIMELINE_ORDER[10] !== 101 ||
-            TIMELINE_ORDER[11] !== 100 ||
-            TIMELINE_ORDER[12] !== 99 ||
-            TIMELINE_ORDER[13] !== 98 ||
-            TIMELINE_ORDER[25] !== 86 ||
-            TIMELINE_ORDER.length !== 112 ||
+            FIRST_CHRONOLOGICAL_STEP !== 112 ||
+            TIMELINE_ORDER[0] !== 112 ||
+            TIMELINE_ORDER[1] !== 111 ||
+            TIMELINE_ORDER[2] !== 110 ||
+            TIMELINE_ORDER[3] !== 109 ||
+            TIMELINE_ORDER[4] !== 108 ||
+            TIMELINE_ORDER[5] !== 107 ||
+            TIMELINE_ORDER[6] !== 106 ||
+            TIMELINE_ORDER[7] !== 105 ||
+            TIMELINE_ORDER[8] !== 104 ||
+            TIMELINE_ORDER[9] !== 103 ||
+            TIMELINE_ORDER[10] !== 102 ||
+            TIMELINE_ORDER[11] !== 101 ||
+            TIMELINE_ORDER[12] !== 100 ||
+            TIMELINE_ORDER[13] !== 99 ||
+            TIMELINE_ORDER[14] !== 98 ||
+            TIMELINE_ORDER[26] !== 86 ||
+            TIMELINE_ORDER.length !== 113 ||
             STEPS[97]?.d !== 'DIC 1924'
           ) {
             return fail(`timeline97_invalid len=${TIMELINE_ORDER.length} first=${FIRST_CHRONOLOGICAL_STEP}`);
@@ -34906,23 +34918,24 @@ export default function App() {
           };
           if (
             STEP_DIC_1923 !== 98 ||
-            FIRST_CHRONOLOGICAL_STEP !== 111 ||
-            TIMELINE_ORDER[0] !== 111 ||
-            TIMELINE_ORDER[1] !== 110 ||
-            TIMELINE_ORDER[2] !== 109 ||
-            TIMELINE_ORDER[3] !== 108 ||
-            TIMELINE_ORDER[4] !== 107 ||
-            TIMELINE_ORDER[5] !== 106 ||
-            TIMELINE_ORDER[6] !== 105 ||
-            TIMELINE_ORDER[7] !== 104 ||
-            TIMELINE_ORDER[8] !== 103 ||
-            TIMELINE_ORDER[9] !== 102 ||
-            TIMELINE_ORDER[10] !== 101 ||
-            TIMELINE_ORDER[11] !== 100 ||
-            TIMELINE_ORDER[12] !== 99 ||
-            TIMELINE_ORDER[13] !== 98 ||
-            TIMELINE_ORDER[25] !== 86 ||
-            TIMELINE_ORDER.length !== 112 ||
+            FIRST_CHRONOLOGICAL_STEP !== 112 ||
+            TIMELINE_ORDER[0] !== 112 ||
+            TIMELINE_ORDER[1] !== 111 ||
+            TIMELINE_ORDER[2] !== 110 ||
+            TIMELINE_ORDER[3] !== 109 ||
+            TIMELINE_ORDER[4] !== 108 ||
+            TIMELINE_ORDER[5] !== 107 ||
+            TIMELINE_ORDER[6] !== 106 ||
+            TIMELINE_ORDER[7] !== 105 ||
+            TIMELINE_ORDER[8] !== 104 ||
+            TIMELINE_ORDER[9] !== 103 ||
+            TIMELINE_ORDER[10] !== 102 ||
+            TIMELINE_ORDER[11] !== 101 ||
+            TIMELINE_ORDER[12] !== 100 ||
+            TIMELINE_ORDER[13] !== 99 ||
+            TIMELINE_ORDER[14] !== 98 ||
+            TIMELINE_ORDER[26] !== 86 ||
+            TIMELINE_ORDER.length !== 113 ||
             STEPS[98]?.d !== 'DIC 1923'
           ) {
             return fail(`timeline98_invalid len=${TIMELINE_ORDER.length} first=${FIRST_CHRONOLOGICAL_STEP}`);
@@ -35075,8 +35088,8 @@ export default function App() {
           };
 
           // 1. Timeline order (100 steps total, STEP_DIC_1922 = 99 first)
-          if (TIMELINE_ORDER.length !== 112) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
-          if (FIRST_CHRONOLOGICAL_STEP !== STEP_DIC_1915 || TIMELINE_ORDER[1] !== STEP_AGO_1916 || TIMELINE_ORDER[2] !== STEP_DIC_1916 || TIMELINE_ORDER[3] !== STEP_APR_1917 || TIMELINE_ORDER[4] !== STEP_DIC_1917 || TIMELINE_ORDER[5] !== STEP_MAR_1918 || TIMELINE_ORDER[6] !== STEP_LUG_1918 || TIMELINE_ORDER[7] !== STEP_OTT_1918 || TIMELINE_ORDER[8] !== STEP_DIC_1918 || TIMELINE_ORDER[9] !== STEP_DIC_1919 || TIMELINE_ORDER[10] !== STEP_DIC_1920 || TIMELINE_ORDER[11] !== STEP_DIC_1921) return fail(`first_step_${FIRST_CHRONOLOGICAL_STEP}`);
+          if (TIMELINE_ORDER.length !== 113) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
+          if (FIRST_CHRONOLOGICAL_STEP !== STEP_MAG_1915 || TIMELINE_ORDER[1] !== STEP_DIC_1915 || TIMELINE_ORDER[2] !== STEP_AGO_1916 || TIMELINE_ORDER[3] !== STEP_DIC_1916 || TIMELINE_ORDER[4] !== STEP_APR_1917 || TIMELINE_ORDER[5] !== STEP_DIC_1917 || TIMELINE_ORDER[6] !== STEP_MAR_1918 || TIMELINE_ORDER[7] !== STEP_LUG_1918 || TIMELINE_ORDER[8] !== STEP_OTT_1918 || TIMELINE_ORDER[9] !== STEP_DIC_1918 || TIMELINE_ORDER[10] !== STEP_DIC_1919 || TIMELINE_ORDER[11] !== STEP_DIC_1920 || TIMELINE_ORDER[12] !== STEP_DIC_1921) return fail(`first_step_${FIRST_CHRONOLOGICAL_STEP}`);
           if (getNextChronologicalStep(99) !== 98) return fail('next_of_99_not_98');
           if (getPrevChronologicalStep(98) !== 99) return fail('prev_of_98_not_99');
 
@@ -35191,8 +35204,8 @@ export default function App() {
             console.error('[Test #280 FAIL]', msg);
             return false;
           };
-          if (TIMELINE_ORDER.length !== 112) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
-          if (FIRST_CHRONOLOGICAL_STEP !== STEP_DIC_1915 || TIMELINE_ORDER[1] !== STEP_AGO_1916 || TIMELINE_ORDER[2] !== STEP_DIC_1916 || TIMELINE_ORDER[3] !== STEP_APR_1917 || TIMELINE_ORDER[4] !== STEP_DIC_1917 || TIMELINE_ORDER[5] !== STEP_MAR_1918 || TIMELINE_ORDER[6] !== STEP_LUG_1918 || TIMELINE_ORDER[7] !== STEP_OTT_1918 || TIMELINE_ORDER[8] !== STEP_DIC_1918 || TIMELINE_ORDER[9] !== STEP_DIC_1919 || TIMELINE_ORDER[10] !== STEP_DIC_1920) return fail(`first_step_${FIRST_CHRONOLOGICAL_STEP}`);
+          if (TIMELINE_ORDER.length !== 113) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
+          if (FIRST_CHRONOLOGICAL_STEP !== STEP_MAG_1915 || TIMELINE_ORDER[1] !== STEP_DIC_1915 || TIMELINE_ORDER[2] !== STEP_AGO_1916 || TIMELINE_ORDER[3] !== STEP_DIC_1916 || TIMELINE_ORDER[4] !== STEP_APR_1917 || TIMELINE_ORDER[5] !== STEP_DIC_1917 || TIMELINE_ORDER[6] !== STEP_MAR_1918 || TIMELINE_ORDER[7] !== STEP_LUG_1918 || TIMELINE_ORDER[8] !== STEP_OTT_1918 || TIMELINE_ORDER[9] !== STEP_DIC_1918 || TIMELINE_ORDER[10] !== STEP_DIC_1919 || TIMELINE_ORDER[11] !== STEP_DIC_1920) return fail(`first_step_${FIRST_CHRONOLOGICAL_STEP}`);
           if (getNextChronologicalStep(100) !== 99) return fail('next_of_100_not_99');
           if (getPrevChronologicalStep(99) !== 100) return fail('prev_of_99_not_100');
 
@@ -35301,8 +35314,8 @@ export default function App() {
             console.error('[Test #281 FAIL]', msg);
             return false;
           };
-          if (TIMELINE_ORDER.length !== 112) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
-          if (FIRST_CHRONOLOGICAL_STEP !== STEP_DIC_1915 || TIMELINE_ORDER[1] !== STEP_AGO_1916 || TIMELINE_ORDER[2] !== STEP_DIC_1916 || TIMELINE_ORDER[3] !== STEP_APR_1917 || TIMELINE_ORDER[4] !== STEP_DIC_1917 || TIMELINE_ORDER[5] !== STEP_MAR_1918 || TIMELINE_ORDER[6] !== STEP_LUG_1918 || TIMELINE_ORDER[7] !== STEP_OTT_1918 || TIMELINE_ORDER[8] !== STEP_DIC_1918 || TIMELINE_ORDER[9] !== STEP_DIC_1919) return fail(`first_step_${FIRST_CHRONOLOGICAL_STEP}`);
+          if (TIMELINE_ORDER.length !== 113) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
+          if (FIRST_CHRONOLOGICAL_STEP !== STEP_MAG_1915 || TIMELINE_ORDER[1] !== STEP_DIC_1915 || TIMELINE_ORDER[2] !== STEP_AGO_1916 || TIMELINE_ORDER[3] !== STEP_DIC_1916 || TIMELINE_ORDER[4] !== STEP_APR_1917 || TIMELINE_ORDER[5] !== STEP_DIC_1917 || TIMELINE_ORDER[6] !== STEP_MAR_1918 || TIMELINE_ORDER[7] !== STEP_LUG_1918 || TIMELINE_ORDER[8] !== STEP_OTT_1918 || TIMELINE_ORDER[9] !== STEP_DIC_1918 || TIMELINE_ORDER[10] !== STEP_DIC_1919) return fail(`first_step_${FIRST_CHRONOLOGICAL_STEP}`);
           if (getNextChronologicalStep(101) !== 100) return fail('next_of_101_not_100');
           if (getPrevChronologicalStep(100) !== 101) return fail('prev_of_100_not_101');
 
@@ -35443,8 +35456,8 @@ export default function App() {
           };
           // 1. Timeline invariants
           if (STEP_DIC_1919 !== 102) return fail(`step_id_${STEP_DIC_1919}`);
-          if (TIMELINE_ORDER.length !== 112) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
-          if (FIRST_CHRONOLOGICAL_STEP !== 111 || TIMELINE_ORDER[0] !== 111 || TIMELINE_ORDER[1] !== 110 || TIMELINE_ORDER[2] !== 109 || TIMELINE_ORDER[3] !== 108 || TIMELINE_ORDER[4] !== 107 || TIMELINE_ORDER[5] !== 106 || TIMELINE_ORDER[6] !== 105 || TIMELINE_ORDER[7] !== 104 || TIMELINE_ORDER[8] !== 103 || TIMELINE_ORDER[9] !== 102) return fail(`first_step_${FIRST_CHRONOLOGICAL_STEP}`);
+          if (TIMELINE_ORDER.length !== 113) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
+          if (FIRST_CHRONOLOGICAL_STEP !== 112 || TIMELINE_ORDER[0] !== 112 || TIMELINE_ORDER[1] !== 111 || TIMELINE_ORDER[2] !== 110 || TIMELINE_ORDER[3] !== 109 || TIMELINE_ORDER[4] !== 108 || TIMELINE_ORDER[5] !== 107 || TIMELINE_ORDER[6] !== 106 || TIMELINE_ORDER[7] !== 105 || TIMELINE_ORDER[8] !== 104 || TIMELINE_ORDER[9] !== 103 || TIMELINE_ORDER[10] !== 102) return fail(`first_step_${FIRST_CHRONOLOGICAL_STEP}`);
           if (getNextChronologicalStep(102) !== 101) return fail('next_of_102_not_101');
           if (getPrevChronologicalStep(101) !== 102) return fail('prev_of_101_not_102');
           if (STEP_YEARS[102] !== 1919.98) return fail(`year_102_${STEP_YEARS[102]}`);
@@ -35503,7 +35516,7 @@ export default function App() {
           const fNs = byId.get('DK_NORDSLESVIG');
           if (!fDk || !fNs) return fail('dk_nordslesvig_missing');
           for (const s of TIMELINE_ORDER) {
-            if (s === 102 || s === 103 || s === 104 || s === 105 || s === 106 || s === 107 || s === 108 || s === 109 || s === 110 || s === 111) continue;
+            if (s === 102 || s === 103 || s === 104 || s === 105 || s === 106 || s === 107 || s === 108 || s === 109 || s === 110 || s === 111 || s === 112) continue;
             if (resolveHistoricalTruth(fNs, s).o !== resolveHistoricalTruth(fDk, s).o) {
               return fail(`dk_nordslesvig_drift_s${s}`);
             }
@@ -35571,8 +35584,8 @@ export default function App() {
           };
           // 1. Timeline invariants
           if (STEP_DIC_1918 !== 103) return fail(`step_id_${STEP_DIC_1918}`);
-          if (TIMELINE_ORDER.length !== 112) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
-          if (FIRST_CHRONOLOGICAL_STEP !== 111 || TIMELINE_ORDER[0] !== 111 || TIMELINE_ORDER[1] !== 110 || TIMELINE_ORDER[2] !== 109 || TIMELINE_ORDER[3] !== 108 || TIMELINE_ORDER[4] !== 107 || TIMELINE_ORDER[5] !== 106 || TIMELINE_ORDER[6] !== 105 || TIMELINE_ORDER[7] !== 104) return fail(`first_step_${FIRST_CHRONOLOGICAL_STEP}`);
+          if (TIMELINE_ORDER.length !== 113) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
+          if (FIRST_CHRONOLOGICAL_STEP !== 112 || TIMELINE_ORDER[0] !== 112 || TIMELINE_ORDER[1] !== 111 || TIMELINE_ORDER[2] !== 110 || TIMELINE_ORDER[3] !== 109 || TIMELINE_ORDER[4] !== 108 || TIMELINE_ORDER[5] !== 107 || TIMELINE_ORDER[6] !== 106 || TIMELINE_ORDER[7] !== 105 || TIMELINE_ORDER[8] !== 104) return fail(`first_step_${FIRST_CHRONOLOGICAL_STEP}`);
           if (getNextChronologicalStep(103) !== 102) return fail('next_of_103_not_102');
           if (getPrevChronologicalStep(102) !== 103) return fail('prev_of_102_not_103');
           if (STEP_YEARS[103] !== 1918.98) return fail(`year_103_${STEP_YEARS[103]}`);
@@ -35703,8 +35716,8 @@ export default function App() {
           };
           // 1. Timeline invariants
           if (STEP_OTT_1918 !== 104) return fail(`step_id_${STEP_OTT_1918}`);
-          if (TIMELINE_ORDER.length !== 112) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
-          if (FIRST_CHRONOLOGICAL_STEP !== 111 || TIMELINE_ORDER[0] !== 111 || TIMELINE_ORDER[1] !== 110 || TIMELINE_ORDER[2] !== 109 || TIMELINE_ORDER[3] !== 108 || TIMELINE_ORDER[4] !== 107 || TIMELINE_ORDER[5] !== 106 || TIMELINE_ORDER[6] !== 105 || TIMELINE_ORDER[7] !== 104) {
+          if (TIMELINE_ORDER.length !== 113) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
+          if (FIRST_CHRONOLOGICAL_STEP !== 112 || TIMELINE_ORDER[0] !== 112 || TIMELINE_ORDER[1] !== 111 || TIMELINE_ORDER[2] !== 110 || TIMELINE_ORDER[3] !== 109 || TIMELINE_ORDER[4] !== 108 || TIMELINE_ORDER[5] !== 107 || TIMELINE_ORDER[6] !== 106 || TIMELINE_ORDER[7] !== 105 || TIMELINE_ORDER[8] !== 104) {
             return fail(`first_step_${FIRST_CHRONOLOGICAL_STEP}`);
           }
           if (getNextChronologicalStep(104) !== 103) return fail('next_of_104_not_103');
@@ -35876,8 +35889,8 @@ export default function App() {
           };
           // 1. Timeline invariants
           if (STEP_LUG_1918 !== 105) return fail(`step_id_${STEP_LUG_1918}`);
-          if (TIMELINE_ORDER.length !== 112) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
-          if (FIRST_CHRONOLOGICAL_STEP !== 111 || TIMELINE_ORDER[0] !== 111 || TIMELINE_ORDER[1] !== 110 || TIMELINE_ORDER[2] !== 109 || TIMELINE_ORDER[3] !== 108 || TIMELINE_ORDER[4] !== 107 || TIMELINE_ORDER[5] !== 106 || TIMELINE_ORDER[6] !== 105 || TIMELINE_ORDER[7] !== 104) {
+          if (TIMELINE_ORDER.length !== 113) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
+          if (FIRST_CHRONOLOGICAL_STEP !== 112 || TIMELINE_ORDER[0] !== 112 || TIMELINE_ORDER[1] !== 111 || TIMELINE_ORDER[2] !== 110 || TIMELINE_ORDER[3] !== 109 || TIMELINE_ORDER[4] !== 108 || TIMELINE_ORDER[5] !== 107 || TIMELINE_ORDER[6] !== 106 || TIMELINE_ORDER[7] !== 105 || TIMELINE_ORDER[8] !== 104) {
             return fail(`first_step_${FIRST_CHRONOLOGICAL_STEP}`);
           }
           if (getNextChronologicalStep(105) !== 104) return fail('next_of_105_not_104');
@@ -36040,8 +36053,8 @@ export default function App() {
             return false;
           };
           if (STEP_MAR_1918 !== 106) return fail(`step_id_${STEP_MAR_1918}`);
-          if (TIMELINE_ORDER.length !== 112) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
-          if (FIRST_CHRONOLOGICAL_STEP !== 111 || TIMELINE_ORDER[0] !== 111 || TIMELINE_ORDER[1] !== 110 || TIMELINE_ORDER[2] !== 109 || TIMELINE_ORDER[3] !== 108 || TIMELINE_ORDER[4] !== 107 || TIMELINE_ORDER[5] !== 106 || TIMELINE_ORDER[6] !== 105) {
+          if (TIMELINE_ORDER.length !== 113) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
+          if (FIRST_CHRONOLOGICAL_STEP !== 112 || TIMELINE_ORDER[0] !== 112 || TIMELINE_ORDER[1] !== 111 || TIMELINE_ORDER[2] !== 110 || TIMELINE_ORDER[3] !== 109 || TIMELINE_ORDER[4] !== 108 || TIMELINE_ORDER[5] !== 107 || TIMELINE_ORDER[6] !== 106 || TIMELINE_ORDER[7] !== 105) {
             return fail(`first_step_${FIRST_CHRONOLOGICAL_STEP}`);
           }
           if (getNextChronologicalStep(106) !== 105) return fail('next_of_106_not_105');
@@ -36175,8 +36188,8 @@ export default function App() {
             return false;
           };
           if (STEP_DIC_1917 !== 107) return fail(`step_id_${STEP_DIC_1917}`);
-          if (TIMELINE_ORDER.length !== 112) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
-          if (FIRST_CHRONOLOGICAL_STEP !== 111 || TIMELINE_ORDER[0] !== 111 || TIMELINE_ORDER[1] !== 110 || TIMELINE_ORDER[2] !== 109 || TIMELINE_ORDER[3] !== 108 || TIMELINE_ORDER[4] !== 107 || TIMELINE_ORDER[5] !== 106) {
+          if (TIMELINE_ORDER.length !== 113) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
+          if (FIRST_CHRONOLOGICAL_STEP !== 112 || TIMELINE_ORDER[0] !== 112 || TIMELINE_ORDER[1] !== 111 || TIMELINE_ORDER[2] !== 110 || TIMELINE_ORDER[3] !== 109 || TIMELINE_ORDER[4] !== 108 || TIMELINE_ORDER[5] !== 107 || TIMELINE_ORDER[6] !== 106) {
             return fail(`first_step_${FIRST_CHRONOLOGICAL_STEP}`);
           }
           if (getNextChronologicalStep(107) !== 106) return fail('next_of_107_not_106');
@@ -36285,8 +36298,8 @@ export default function App() {
             return false;
           };
           if (STEP_APR_1917 !== 108) return fail(`step_id_${STEP_APR_1917}`);
-          if (TIMELINE_ORDER.length !== 112) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
-          if (FIRST_CHRONOLOGICAL_STEP !== 111 || TIMELINE_ORDER[0] !== 111 || TIMELINE_ORDER[1] !== 110 || TIMELINE_ORDER[2] !== 109 || TIMELINE_ORDER[3] !== 108 || TIMELINE_ORDER[4] !== 107) {
+          if (TIMELINE_ORDER.length !== 113) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
+          if (FIRST_CHRONOLOGICAL_STEP !== 112 || TIMELINE_ORDER[0] !== 112 || TIMELINE_ORDER[1] !== 111 || TIMELINE_ORDER[2] !== 110 || TIMELINE_ORDER[3] !== 109 || TIMELINE_ORDER[4] !== 108 || TIMELINE_ORDER[5] !== 107) {
             return fail(`first_step_${FIRST_CHRONOLOGICAL_STEP}`);
           }
           if (getNextChronologicalStep(108) !== 107) return fail('next_of_108_not_107');
@@ -36402,7 +36415,7 @@ export default function App() {
           const fIqS = byId.get('IQSD_WWI_SOUTH');
           if (!fTz || !fTzS || !fIq || !fIqS) return fail('new_split_missing');
           for (const s of TIMELINE_ORDER) {
-            if (s !== 108 && s !== 109 && s !== 110 && s !== 111 && resolveHistoricalTruth(fTzS, s).o !== resolveHistoricalTruth(fTz, s).o) return fail(`tz_parity_s${s}`);
+            if (s !== 108 && s !== 109 && s !== 110 && s !== 111 && s !== 112 && resolveHistoricalTruth(fTzS, s).o !== resolveHistoricalTruth(fTz, s).o) return fail(`tz_parity_s${s}`);
             if (s !== 108 && resolveHistoricalTruth(fIqS, s).o !== resolveHistoricalTruth(fIq, s).o) return fail(`iqsd_parity_s${s}`);
           }
 
@@ -36425,8 +36438,8 @@ export default function App() {
             return false;
           };
           if (STEP_DIC_1916 !== 109) return fail(`step_id_${STEP_DIC_1916}`);
-          if (TIMELINE_ORDER.length !== 112) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
-          if (FIRST_CHRONOLOGICAL_STEP !== 111 || TIMELINE_ORDER[0] !== 111 || TIMELINE_ORDER[1] !== 110 || TIMELINE_ORDER[2] !== 109 || TIMELINE_ORDER[3] !== 108 || TIMELINE_ORDER[4] !== 107) {
+          if (TIMELINE_ORDER.length !== 113) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
+          if (FIRST_CHRONOLOGICAL_STEP !== 112 || TIMELINE_ORDER[0] !== 112 || TIMELINE_ORDER[1] !== 111 || TIMELINE_ORDER[2] !== 110 || TIMELINE_ORDER[3] !== 109 || TIMELINE_ORDER[4] !== 108 || TIMELINE_ORDER[5] !== 107) {
             return fail(`first_step_${FIRST_CHRONOLOGICAL_STEP}`);
           }
           if (getNextChronologicalStep(109) !== 108) return fail('next_of_109_not_108');
@@ -36522,8 +36535,8 @@ export default function App() {
         run: () => {
           const fail = (reason: string) => { console.error('[TEST290_FAIL]', reason); return false; };
           if (STEP_AGO_1916 !== 110) return fail(`step_id_${STEP_AGO_1916}`);
-          if (TIMELINE_ORDER.length !== 112) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
-          if (FIRST_CHRONOLOGICAL_STEP !== 111 || TIMELINE_ORDER[0] !== 111 || TIMELINE_ORDER[1] !== 110 || TIMELINE_ORDER[2] !== 109 || TIMELINE_ORDER[3] !== 108) {
+          if (TIMELINE_ORDER.length !== 113) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
+          if (FIRST_CHRONOLOGICAL_STEP !== 112 || TIMELINE_ORDER[0] !== 112 || TIMELINE_ORDER[1] !== 111 || TIMELINE_ORDER[2] !== 110 || TIMELINE_ORDER[3] !== 109 || TIMELINE_ORDER[4] !== 108) {
             return fail(`first_step_${FIRST_CHRONOLOGICAL_STEP}`);
           }
           if (getNextChronologicalStep(110) !== 109) return fail('next_of_110_not_109');
@@ -36617,8 +36630,8 @@ export default function App() {
         run: () => {
           const fail = (reason: string) => { console.error('[TEST291_FAIL]', reason); return false; };
           if (STEP_DIC_1915 !== 111) return fail(`step_id_${STEP_DIC_1915}`);
-          if (TIMELINE_ORDER.length !== 112) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
-          if (FIRST_CHRONOLOGICAL_STEP !== 111 || TIMELINE_ORDER[0] !== 111 || TIMELINE_ORDER[1] !== 110 || TIMELINE_ORDER[2] !== 109) {
+          if (TIMELINE_ORDER.length !== 113) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
+          if (FIRST_CHRONOLOGICAL_STEP !== 112 || TIMELINE_ORDER[0] !== 112 || TIMELINE_ORDER[1] !== 111 || TIMELINE_ORDER[2] !== 110 || TIMELINE_ORDER[3] !== 109) {
             return fail(`first_step_${FIRST_CHRONOLOGICAL_STEP}`);
           }
           if (getNextChronologicalStep(111) !== 110) return fail('next_of_111_not_110');
@@ -36681,6 +36694,74 @@ export default function App() {
           if (HISTORICAL_BATTLES.filter((b: any) => b.step === 111).length !== 50) return fail('ev111_count');
           if (HISTORICAL_FORTIFICATION_LINES.filter((fl) => fl.activeSteps.includes(111)).length !== 8) return fail('fort111_count');
           if (HISTORICAL_SEA_LANES.filter((sl) => sl.activeSteps.includes(111)).length !== 5) return fail('sealanes111_count');
+          return true;
+        },
+      },
+
+
+
+      {
+        name: "Scenario 31 Maggio 1915 (Step 112 · 113 Fasi · Italia vs Solo AHE/Gorizia AHE, Gorlice–Tarnów, Przemyśl/Lwów/Varsavia/Mitau RUS, Liepāja GER, SER/MNE Liberi, BUL/ROM/GRE/POR Neutrali, Gallipoli Helles/Anzac, Solo Basra UK, Van RUS, Asir 30 Apr, Windhoek SAF, Yaoundé/Garoua/AOT GER, Sollum EGY, Misurata ITA, HAI Sovrana, BEIYANG 5 Colori)",
+        run: () => {
+          const fail = (reason: string) => { console.error('[TEST292_FAIL]', reason); return false; };
+          if (STEP_MAG_1915 !== 112) return fail(`step_id_${STEP_MAG_1915}`);
+          if (TIMELINE_ORDER.length !== 113) return fail(`timeline_len_${TIMELINE_ORDER.length}`);
+          if (FIRST_CHRONOLOGICAL_STEP !== 112 || TIMELINE_ORDER[0] !== 112 || TIMELINE_ORDER[1] !== 111 || TIMELINE_ORDER[2] !== 110) {
+            return fail(`first_step_${FIRST_CHRONOLOGICAL_STEP}`);
+          }
+          if (getNextChronologicalStep(112) !== 111) return fail('next_of_112_not_111');
+          if (getPrevChronologicalStep(111) !== 112) return fail('prev_of_111_not_112');
+          if (STEP_YEARS[112] !== 1915.41) return fail(`year_112_${STEP_YEARS[112]}`);
+          if (STEP_CHRONOLOGICAL_DATES[112] !== '1915-05-31') return fail(`date_112_${STEP_CHRONOLOGICAL_DATES[112]}`);
+
+          const ownAt = (id: string, cntr = '') => resolveHistoricalTruth({ id, properties: { NUTS_ID: id, id, CNTR_CODE: cntr } }, 112).o;
+
+          // Fronte Orientale & Italiano (Gorlice-Tarnów, Przemyśl/Lwów/Varsavia RUS, Liepāja GER, Gorizia AHE)
+          if (ownAt('PL911', 'PL') !== 'RUS_EMP') return fail('warsaw_not_rus');
+          if (ownAt('PL822', 'PL') !== 'RUS_EMP') return fail('przemysl_not_rus');
+          if (getSecondaryCoFlag('RUS_EMP', 112, { fidUpper: 'PL822' })?.code !== 'AHE') return fail('przemysl_no_ahe_coflag');
+          if (ownAt('PL_KRESY_UKR_126_HORODOK') !== 'RUS_EMP') return fail('lwow_not_rus');
+          if (ownAt('LV009', 'LV') !== 'RUS_EMP') return fail('mitau_not_rus');
+          if (ownAt('PL711', 'PL') !== 'GER') return fail('lodz_not_ger');
+          if (ownAt('LV003', 'LV') !== 'GER') return fail('liepaja_not_ger');
+          if (ownAt('PL217', 'PL') !== 'AHE' || ownAt('PL823', 'PL') !== 'AHE') return fail('galizia_west_not_ahe');
+          if (ownAt('RO215', 'RO') !== 'AHE') return fail('bukovina_not_ahe');
+          if (ownAt('ITH43', 'IT') !== 'AHE') return fail('gorizia_not_ahe');
+
+          // Balcani & Neutrali
+          if (ownAt('RS110', 'RS') !== 'SER' || ownAt('MK005', 'MK') !== 'SER') return fail('serbia_not_free');
+          if (ownAt('ME000', 'ME') !== 'MNE') return fail('mne_not_free');
+          if (resolveHistoricalTruth({ id: 'BG411', properties: { NUTS_ID: 'BG411', CNTR_CODE: 'BG' } }, 112).fac !== 'Neutrale') return fail('bul_not_neutral');
+          if (resolveHistoricalTruth({ id: 'RO321', properties: { NUTS_ID: 'RO321', CNTR_CODE: 'RO' } }, 112).fac !== 'Neutrale') return fail('rom_not_neutral');
+          if (resolveHistoricalTruth({ id: 'EL301', properties: { NUTS_ID: 'EL301', CNTR_CODE: 'EL' } }, 112).fac !== 'Neutrale') return fail('gre_not_neutral');
+          if (resolveHistoricalTruth({ id: 'PT170', properties: { NUTS_ID: 'PT170', CNTR_CODE: 'PT' } }, 112).fac !== 'Neutrale') return fail('por_not_neutral');
+          if (resolveHistoricalTruth({ id: 'ES111', properties: { NUTS_ID: 'ES111', CNTR_CODE: 'ES' } }, 112).fac !== 'Neutrale') return fail('spr_not_neutral');
+
+          // Medio Oriente & Africa
+          if (ownAt('IQBA', 'IQ') !== 'UK') return fail('basra_not_uk');
+          if (ownAt('IQMA', 'IQ') !== 'TUR' || ownAt('IQWA', 'IQ') !== 'TUR') return fail('amara_kut_not_tur');
+          if (ownAt('TRB21', 'TR') !== 'RUS_EMP') return fail('van_not_rus');
+          if (getSecondaryCoFlag('TUR', 112, { fidUpper: 'TR222' })?.code !== 'UK') return fail('gallipoli_no_uk');
+          if (ownAt('SA02', 'SA') !== 'TUR' || ownAt('SA03', 'SA') !== 'TUR') return fail('hejaz_not_tur');
+          if (ownAt('SAF_SWA') !== 'SAF') return fail('swa_not_saf');
+          if (getSecondaryCoFlag('SAF', 112, { fidUpper: 'SAF_SWA' })?.code !== 'GER') return fail('swa_no_ger');
+          if (ownAt('UK_NORTHERN_CAMEROONS') !== 'GER' || ownAt('AEF_CM') !== 'GER') return fail('cameroon_not_ger');
+          if (ownAt('HIST_XX_TANZANIA_UNITED_REPUBLIC_OF') !== 'GER') return fail('aot_not_ger');
+          if (ownAt('EGMT', 'EG') !== 'EGY') return fail('sollum_not_egy');
+          if (ownAt('LYMI', 'LY') !== 'ITA') return fail('misurata_not_ita');
+
+          // Cina, Haiti, Leadership, SdN & conteggi
+          if (getSecondaryCoFlag('HAI', 112, { fidUpper: 'HIST_XX_HAITI' }) !== null) return fail('hai_has_usa');
+          if (String(getCountryFlagSvg('BEIYANG', 112) || '').includes('Hongxian')) return fail('china112_has_hongxian');
+          if (!String(getOwnerMeta('FRA', 112).leader || '').includes('Viviani')) return fail('fra112_not_viviani');
+          if (!String(getOwnerMeta('UK', 112).leader || '').includes('French')) return fail('uk112_not_french');
+          if (!String(getOwnerMeta('RUS_EMP', 112).leader || '').includes('Nikolaj')) return fail('rus112_not_nikolaj');
+
+          const sdn = INTERNATIONAL_ORGANIZATIONS.find((o) => o.id === 'sdn');
+          if (!sdn || getOrgStateAtStep(sdn, 112).status !== 'inactive') return fail('sdn112_active');
+          if (HISTORICAL_BATTLES.filter((b: any) => b.step === 112).length !== 50) return fail('ev112_count');
+          if (HISTORICAL_FORTIFICATION_LINES.filter((fl) => fl.activeSteps.includes(112)).length !== 8) return fail('fort112_count');
+          if (HISTORICAL_SEA_LANES.filter((sl) => sl.activeSteps.includes(112)).length !== 5) return fail('sealanes112_count');
           return true;
         },
       },

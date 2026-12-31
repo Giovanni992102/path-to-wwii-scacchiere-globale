@@ -10,6 +10,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_MAG_1915,
   STEP_DIC_1915,
   STEP_AGO_1916,
   STEP_DIC_1916,
@@ -168,6 +169,13 @@ export function refineManMejSplitTimeline(
   step: number,
   parentRes: ResolvedTerritory
 ): ResolvedTerritory {
+  // 0r. Scenario MAG 1915 (Step 112): TUTTE le split = BEIYANG (Repubblica di Cina, 5 colori BEIYANG_1912, Ventuno Richieste 25 mag!)
+  if (step === STEP_MAG_1915) {
+    if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
+      const note = '31 Maggio 1915: Repubblica di Cina (Pres. Yuan Shikai · 5 colori BEIYANG_1912 · trattati Ventuno Richieste 25 mag 1915).';
+      return { ...parentRes, o: 'BEIYANG', fac: 'Neutrale', adminEntity: 'Repubblica di Cina — Yuan Shikai Pres. (BEIYANG_1912)', note, historicalContext: note };
+    }
+  }
   // 0q. Scenario DIC 1915 (Step 111): TUTTE le split Manciuria/Rehe/Hebei/Shanxi/Alxa-Hetao = BEIYANG (Impero di Cina — Transizione Hongxian!)
   if (step === STEP_DIC_1915) {
     if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
