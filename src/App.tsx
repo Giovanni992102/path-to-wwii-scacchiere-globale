@@ -36996,6 +36996,12 @@ export default function App() {
           }
           // Badge UI era
           if (!getFactionEraBadge(114).includes('BELLE ÉPOQUE')) return fail(`badge_${getFactionEraBadge(114)}`);
+          // Toponimi pre-bellici anti-anacronismo (San Pietroburgo, Kristiania, Simla pre-3 lug, Belotsarsk/Tuva)
+          const spbName = String(resId('SOV_ADM1_RUS_49_SAINT_PETERSBURG').name || '');
+          if (!spbName.includes('San Pietroburgo') || spbName.includes('Leningrado')) return fail(`spb_name_${spbName}`);
+          if (!String(resId('NO081').name || '').includes('Kristiania')) return fail(`oslo_name_${resId('NO081').name}`);
+          if (!String(getOwnerMeta('TIB', 114).l(114) || '').includes('Conferenza di Simla')) return fail('tib_simla_label');
+          if (getCityOwner({ id: 'kyzyl', name: 'Кызыл - Kyzyl', coords: [94.44, 51.72], isCapital: true, ownerKey: 'TUV', historicalNames: {} }, 114) !== 'RUS_EMP') return fail('kyzyl_owner_114');
           return true;
         },
       },

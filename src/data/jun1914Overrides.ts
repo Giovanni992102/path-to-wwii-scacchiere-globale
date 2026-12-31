@@ -198,6 +198,14 @@ export function applyJun1914Overrides(feature: any, base0: ResolvedTerritory): R
   if (fid === 'IS001' || fid === 'IS002') {
     return { ...res, o: 'DEN', fac: 'Neutrale', adminEntity: 'Regno di Danimarca — Islanda (Pre-1918)' };
   }
+  if (fid === 'NO081') {
+    const note = "28 Giugno 1914: Kristiania, capitale del Regno di Norvegia (non ancora ribattezzata Oslo fino al 1° gennaio 1925!).";
+    return { ...res, o: 'NOR', fac: 'Neutrale', name: 'Kristiania (Capitale Regno di Norvegia — Pre-Oslo 1° Gen 1925)', adminEntity: 'Regno di Norvegia — Kristiania (Neutrale)', note, historicalContext: note };
+  }
+  if (fid === 'NO0B2') {
+    const note = "28 Giugno 1914: Svalbard / Spitsbergen — terra nullius priva di sovranità internazionale formalizzata (Trattato delle Svalbard solo nel 1920, in vigore 1925).";
+    return { ...res, o: 'NOR', fac: 'Neutrale', name: 'Svalbard / Spitsbergen (Terra Nullius — Pre-Trattato 1920)', adminEntity: 'Svalbard / Spitsbergen (Terra Nullius)', note, historicalContext: note };
+  }
 
   // ── 2. IMPERO AUSTRO-UNGARICO (100% INTEGRO — VALUTATO PRIMA DI RUS_EMP PER GALIZIA & BUCOVINA!) ──
   if (
@@ -282,6 +290,7 @@ export function applyJun1914Overrides(feature: any, base0: ResolvedTerritory): R
     res.o === 'SOV'
   ) {
     const isTuva = fid === 'SOV_ADM1_RUS_55_TUVA';
+    const isSpb = fid === 'SOV_ADM1_RUS_49_SAINT_PETERSBURG';
     const note = isTuva
       ? "28 Giugno 1914: Territorio dell'Urjanchaj (Tuva) — Protettorato dell'Impero Russo dal 17 aprile 1914."
       : '28 Giugno 1914: Impero Russo — Triplice Intesa (Zar Nicola II · PM Goremykin · Est. Sazonov · capitale SAN PIETROBURGO · tricolore RUS_EMP_1896 senza cantone giallo!).';
@@ -289,7 +298,11 @@ export function applyJun1914Overrides(feature: any, base0: ResolvedTerritory): R
       ...res,
       o: 'RUS_EMP',
       fac: 'Alleati',
-      name: isTuva ? "Tuva / Urjanchaj (Protettorato Impero Russo — Apr 1914)" : res.name,
+      name: isTuva
+        ? "Tuva / Urjanchaj (Protettorato Impero Russo — Apr 1914)"
+        : isSpb
+          ? 'San Pietroburgo (Capitale Impero Russo — Pre-Pietrogrado 31 Ago 1914)'
+          : res.name,
       adminEntity: 'Impero Russo — San Pietroburgo (RUS_EMP_1896)',
       note,
       historicalContext: note,
