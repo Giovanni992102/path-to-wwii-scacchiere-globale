@@ -6440,6 +6440,32 @@ export function getSecondaryCoFlag(
   const fidUpper = String(context?.fidUpper || '').trim().toUpperCase();
   const resNameLower = String(context?.resNameLower || '').trim().toLowerCase();
 
+  // Enclave geostorica di Qingdao / Kiautschou (CHN_QINGDAO, 1914–1999) — dispatch piatto senza ricorsione
+  if (fidUpper === 'CHN_QINGDAO') {
+    if (step >= 100 && step <= 113 && code === 'JAP') {
+      return {
+        code: 'BEIYANG',
+        title: 'Repubblica di Cina — Sovranità Nominale su Kiautschou / Qingdao (Occupazione Giapponese 7 Nov 1914 – 10 Dic 1922)',
+        openTarget: 'BEIYANG',
+      };
+    }
+    if (step === 1 && code === 'JAP') {
+      return {
+        code: 'JAP_NAVY',
+        title: 'Marina Imperiale Giapponese — Occupazione Navale di Qingdao (10 Gen 1938)',
+        openTarget: 'JAP_NAVY',
+      };
+    }
+    if (step === 23 && code === 'CCP_CHI') {
+      return {
+        code: 'PLA_1949',
+        title: 'Esercito Popolare di Liberazione (PLA) — Presa di Qingdao (2 Giu 1949)',
+        openTarget: 'PLA_1949',
+      };
+    }
+    return null;
+  }
+
   // Flat non-recursive dispatch for intercalated steps (92, 91, 90, 89, 88, 87, 86, 77..85) to prevent Rollup call-graph OOM.
   switch (step) {
     case 113: {

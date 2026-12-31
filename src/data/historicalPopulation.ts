@@ -600,7 +600,8 @@ const REGION_SERIES: Record<string, AnchorSeries> = {
 const CHINA_PROVINCE_WEIGHTS: Record<string, number> = {
   CHN_SICHUAN: 46.5,
   CHN_CHONGQING: 15.0,
-  CHN_SHANDONG: 40.5,
+  CHN_SHANDONG: 39.8,
+  CHN_QINGDAO: 0.7,
   CHN_HENAN: 36.5,
   CHN_JIANGSU: 35.0,
   CHN_SHANGHAI: 4.5,

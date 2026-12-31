@@ -58,6 +58,7 @@ import { resolveWesternSaharaRasdSplit, refineWesternSaharaParentLabels } from '
 import { FR_DEMARC_SPLIT_PARENTS, refineFranceDemarcationSplit } from './franceDemarcationSplits';
 import { MAN_MEJ_SPLIT_PARENTS, refineManMejSplitTimeline } from './manchukuoMengjiangSplits';
 import { refineOltreGiubaTimeline } from './oltreGiubaTimeline';
+import { refineQingdaoTimeline } from './qingdaoTimeline';
 
 /**
  * HISTORICAL CARTOGRAPHY BACKEND ENGINE
@@ -469,6 +470,20 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
       },
     };
     return refineOltreGiubaTimeline(step, resolveHistoricalTruth(parentView, step));
+  }
+  if (earlyFidUpper === 'CHN_QINGDAO') {
+    const parentView = {
+      ...feature,
+      id: 'CHN_SHANDONG',
+      properties: {
+        ...(feature.properties || {}),
+        id: 'CHN_SHANDONG',
+        NUTS_ID: 'CHN_SHANDONG',
+        NAME: 'Shandong',
+        NAME_ENGL: 'Shandong',
+      },
+    };
+    return refineQingdaoTimeline(step, resolveHistoricalTruth(parentView, step));
   }
   if (MAN_MEJ_SPLIT_PARENTS[earlyFidUpper]) {
     const parentId = MAN_MEJ_SPLIT_PARENTS[earlyFidUpper];

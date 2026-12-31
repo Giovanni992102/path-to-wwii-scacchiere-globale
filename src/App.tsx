@@ -34985,7 +34985,7 @@ export default function App() {
           if (bukhCount !== 8) return fail(`bukhara_count=${bukhCount}`);
           if (khorCount !== 2) return fail(`khorezm_count=${khorCount}`);
           if (senCount !== 7) return fail(`senussi_count=${senCount}`);
-          if (beiCount !== 42 || chiCount !== 2) return fail(`china_98 bei=${beiCount} chi=${chiCount}`);
+          if (beiCount !== 43 || chiCount !== 2) return fail(`china_98 bei=${beiCount} chi=${chiCount}`);
 
           // 2. Core 1923 territorial assertions
           if (ownAt('IT_FIUME', 98) !== 'FIUME') return fail(`it_fiume_98=${ownAt('IT_FIUME', 98)}`);
@@ -35140,7 +35140,7 @@ export default function App() {
             else if (o === 'BUKHARA') bukharaCount++;
             else if (o === 'KHOREZM') khorezmCount++;
           }
-          if (beiyangCount !== 44) return fail(`beiyang99_count_${beiyangCount}`);
+          if (beiyangCount !== 45) return fail(`beiyang99_count_${beiyangCount}`);
           if (chiCount !== 0) return fail(`chi99_count_${chiCount}`);
           if (bukharaCount !== 8) return fail(`bukhara99_count_${bukharaCount}`);
           if (khorezmCount !== 2) return fail(`khorezm99_count_${khorezmCount}`);
@@ -36843,6 +36843,52 @@ export default function App() {
           if (HISTORICAL_BATTLES.filter((b: any) => b.step === 113).length !== 50) return fail('ev113_count');
           if (HISTORICAL_FORTIFICATION_LINES.filter((fl) => fl.activeSteps.includes(113)).length !== 8) return fail('fort113_count');
           if (HISTORICAL_SEA_LANES.filter((sl) => sl.activeSteps.includes(113)).length !== 5) return fail('sealanes113_count');
+          return true;
+        },
+      },
+
+
+
+      {
+        name: "Enclave Geostorica di Qingdao / Kiautschou (CHN_QINGDAO · 1914–1999 · JAP 1914–21, BEIYANG 1922–27, CHI 1928–37 Anti-Anacronismo, JAP/WJ_CHI 1938–45, Enclave ROC 1946–48, PLA 2 Giu 1949)",
+        run: () => {
+          const fail = (reason: string) => { console.error('[TEST294_FAIL]', reason); return false; };
+          const qdFeat = (s: number) => resolveHistoricalTruth({ id: 'CHN_QINGDAO', properties: { id: 'CHN_QINGDAO', NUTS_ID: 'CHN_QINGDAO', CNTR_CODE: 'CN_PROV' } }, s);
+          const sdFeat = (s: number) => resolveHistoricalTruth({ id: 'CHN_SHANDONG', properties: { id: 'CHN_SHANDONG', NUTS_ID: 'CHN_SHANDONG', CNTR_CODE: 'CN_PROV' } }, s);
+
+          // 1914–1921: JAP direttamente su Kiautschou/Qingdao (+ co-flag BEIYANG), Shandong resta BEIYANG (+ co-flag JAP)
+          for (const s of [113, 112, 111, 110, 109, 108, 107, 106, 105, 104, 103, 102, 101, 100]) {
+            if (qdFeat(s).o !== 'JAP') return fail(`qd_s${s}_${qdFeat(s).o}`);
+            if (getSecondaryCoFlag('JAP', s, { fidUpper: 'CHN_QINGDAO' })?.code !== 'BEIYANG') return fail(`qd_cf_s${s}`);
+            if (sdFeat(s).o !== 'BEIYANG') return fail(`sd_s${s}_${sdFeat(s).o}`);
+          }
+          // 1922–1927: restituita alla Repubblica di Cina (10 Dic 1922)
+          for (const s of [99, 98, 97, 96, 95, 94]) {
+            if (qdFeat(s).o !== 'BEIYANG') return fail(`qd_ret_s${s}_${qdFeat(s).o}`);
+            if (getSecondaryCoFlag('BEIYANG', s, { fidUpper: 'CHN_QINGDAO' }) !== null) return fail(`qd_ret_cf_s${s}`);
+          }
+          // 1928–1936: CHI
+          for (const s of [93, 92, 91, 90, 89, 88, 87, 86, 0, 77]) {
+            if (qdFeat(s).o !== 'CHI') return fail(`qd_chi_s${s}_${qdFeat(s).o}`);
+          }
+          // DIC 1937 (78): Shandong (Jinan) = JAP, Qingdao ANCORA CHI (cade 10 Gen 1938!)
+          if (sdFeat(78).o !== 'JAP') return fail(`sd78_${sdFeat(78).o}`);
+          if (qdFeat(78).o !== 'CHI') return fail(`qd78_${qdFeat(78).o}`);
+          if (getSecondaryCoFlag('CHI', 78, { fidUpper: 'CHN_QINGDAO' }) !== null) return fail('qd78_has_cf');
+          // MAR 1938 (1) – APR 1945 (17): JAP / WJ_CHI
+          if (qdFeat(1).o !== 'JAP') return fail(`qd1_${qdFeat(1).o}`);
+          if (qdFeat(2).o !== 'WJ_CHI' || qdFeat(9).o !== 'WJ_CHI' || qdFeat(17).o !== 'WJ_CHI') return fail('qd_wwii_fail');
+          // SET 1945 (18) – DIC 1945 (84): CHI
+          if (qdFeat(18).o !== 'CHI' || qdFeat(84).o !== 'CHI') return fail('qd_1945_fail');
+          // DIC 1946 (85) – DIC 1948 (22): Qingdao enclave CHI mentre Shandong è CCP_CHI!
+          for (const s of [85, 19, 20, 21, 22]) {
+            if (sdFeat(s).o !== 'CCP_CHI') return fail(`sd_cw_s${s}_${sdFeat(s).o}`);
+            if (qdFeat(s).o !== 'CHI') return fail(`qd_cw_s${s}_${qdFeat(s).o}`);
+            if (getSecondaryCoFlag('CHI', s, { fidUpper: 'CHN_QINGDAO' }) !== null) return fail(`qd_cw_cf_s${s}`);
+          }
+          // GIU 1949 (23) – DIC 1999 (76): PLA / PRC
+          if (qdFeat(23).o !== 'CCP_CHI' || qdFeat(24).o !== 'CCP_CHI' || qdFeat(76).o !== 'CCP_CHI') return fail('qd_prc_fail');
+          if (getSecondaryCoFlag('CCP_CHI', 23, { fidUpper: 'CHN_QINGDAO' })?.code !== 'PLA_1949') return fail('qd23_no_pla');
           return true;
         },
       },
