@@ -135,6 +135,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   95: '1926-12-31', // DIC 1926: Germania nella SdN & Locarno; Preavvisi BRA/SPR; Dichiarazione Balfour; Colonia evacuata; Spedizione del Nord KMT (16 vs 28 BEIYANG); Hejaz & Sultanato Nejd; Mosul Iraq; Fine Rif; Gomel' BSSR; Era Shōwa.
   96: '1925-12-31', // DIC 1925: Germania FUORI SdN; Firma Locarno; Ruhr evacuata ma Colonia occupata; Rep. d'Albania; Reza Shah Pahlavi; URSS 6 SSR (Gomel' RSFSR); Svalbard NOR; Sakhalin Nord URSS; Caduta Hejaz -> Nejd; ASIR indip.; Mosul contestata; RIF attiva; Oltre Giuba ITA; Canton KMT (3 vs 41).
   97: '1924-12-31', // DIC 1924: Intercalato tra DIC 1923 e DIC 1925 · Estinzione Stato Libero di Fiume (Tr. Roma 27 gen / 22 feb); 1ª Costituzione URSS (31 gen, 4 SSR; morte Lenin 21 gen / Leningrado 26 gen; delimitazione Asia Centrale 27 ott; RSSA Moldava 12 ott; 1° allargamento RSSB mar; RUS_SFSR_1918); Abolizione Califfato (3 mar) & Losanna in vigore (6 ago); 2ª Rep. Ellenica (25 mar, GRE_1924); Rep. Popolare di Mongolia (26 nov, Ulan Bator, MON_1924); Fine occupazione USA & ingresso SdN Rep. Dominicana (29 set — unico nuovo membro 1924; GER ancora fuori!); Piano Dawes / Reichsmark (Ruhr & tutte e 3 le zone renane ANCORA occupate!); Crisi Matteotti (NO 3 gen 1925!); 2° Baldwin / Cartel des Gauches; Ebert/Marx; Principato Albania (Zogu 24 dic, ALB_1920); Kristiania (non Oslo!); Sakhalin Nord ANCORA JAP; Sun Yat-sen vivo a Canton (2 vs 42 BEIYANG); Hejaz spaccato (SA02 La Mecca/Ta'if Nejd vs SA03/SA07 Medina/Gedda HEJAZ_1917); ASIR indip.; RIF massima espansione (Xauen); Oltre Giuba ancora Kenya; Giarabub ancora Egitto; Khuzestan sottomesso (Qajar titolare).
+  111: '1915-12-31', // DIC 1915: Nuova prima tappa cronologica assoluta (112 fasi) · Bulgaria in guerra, Grande Ritirata, Crollo Serbia, MNE indip., Capo Helles, Kut assediata, SWA SAF, Impero di Cina Yuan Shikai (EMP_CHINA_1915), Darīn, Kjachta, Haiti USA
   110: '1916-08-31', // AGO 1916: Nuova prima tappa cronologica assoluta (111 fasi) · Offensiva Brusilov, Romania in guerra (27 ago), Gorizia, Verdun/Somme, Hindenburg-Ludendorff, Rivolta Araba (HEJAZ_1916), Dar es Salaam ancora GER, MEX_1893 pre-20 set
   109: '1916-12-31', // DIC 1916: Nuova prima tappa cronologica assoluta (110 fasi) · Impero Russo zarista (RUS_EMP_1914, Nicola II, Rasputin 29–30 dic N.S.), pre-Alberich (Bapaume/Péronne/Noyon GER), Gorizia/Isonzo ITA, Romania (Bucarest GER, Dobrugia BUL, Brăila ancora ROM!), Carlo I / Czernin, Atto del 5 Novembre, Lloyd George PM UK, Nivelle FRA, Scisma Greco (GRE_ND vs GRE bloccata), Repubblica Autonoma di Korçë (10 dic, KORCE_1916), Bassora UK vs Kut/Baghdad/Samarra/Gaza/Aqaba/Al-Wajh TUR, Kermanshah/Hamadan TUR, Hejaz rosso provvisorio (HEJAZ_1916), Lettow-Vorbeck SE AOT GER, USVI ancora DEN, DOM Gov. Mil. USA, USA/CUB/PAN/BRA/BEIYANG/SIA (elefante bianco SIA_1916) neutrali!
   108: '1917-04-30', // APR 1917: Intercalato tra DIC 1916 e DIC 1917 (110 fasi) · Rivoluzione di Febbraio (RUS_PROV, abdicazione Nicola II, doppio potere L'vov/Soviet, Tesi d'Aprile di Lenin), USA/Cuba/Panama in guerra vs GER (6–7 apr), USVI 31 mar, Alberich/Linea Hindenburg, Arras/Vimy & Nivelle, Isonzo (Gorizia ITA!), Riga/Tarnopol/Bucovina russe, Siret, Scisma Greco (GRE_ND vs GRE), Baghdad/Samarra UK vs Tikrit/Ramadi/Gaza/Aqaba TUR, Lettow-Vorbeck SE AOT GER, Siam SIA_1916 (elefante bianco)!
@@ -2866,7 +2867,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     match_codes: ['TIB', 'TIBET'],
     common_name: 'Tibet (Ganden Phodrang)',
     historical_name: 'Tibet (Governo di Lhasa — Leoni delle Nevi)',
-    valid_from: '1916-01-01',
+    valid_from: '1912-01-01',
     valid_to: '1951-05-22',
     flag_status: 'official',
     flag_category: 'state_and_national',
@@ -5933,7 +5934,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   },
   {
     entity_id: 'MNE_1910',
-    match_codes: ['MNE_1910'],
+    match_codes: ['MNE', 'MNE_1910'],
     common_name: 'Regno del Montenegro (1910–1918)',
     historical_name: 'Kraljevina Crna Gora — Tricolore Nazionale (28 Ago 1910 – 26 Nov 1918)',
     valid_from: '1910-08-28',
@@ -11505,9 +11506,9 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   {
     entity_id: 'KHIVA_1917',
     match_codes: ['KHIVA', 'KHIVA_1917', 'KHANATE_OF_KHIVA'],
-    common_name: 'Khanato di Khiva (1916–1920)',
+    common_name: 'Khanato di Khiva (1914–1920)',
     historical_name: 'Khanato di Khiva — Corasmia (pre-Feb 1920)',
-    valid_from: '1916-01-01',
+    valid_from: '1914-01-01',
     valid_to: '1920-02-02',
     flag_status: 'official',
     flag_category: 'state_and_national',
@@ -12018,6 +12019,21 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   },
   // --- SCENARIO 31 DICEMBRE 1927 (STEP_DIC_1927 = 94) ---
   {
+    entity_id: 'EMP_CHINA_1915',
+    match_codes: ['BEIYANG', 'EMP_CHINA_1915'],
+    common_name: 'Impero di Cina — Era Hongxian (1915–1916)',
+    historical_name: 'Zhonghua Diguo — Stendardo Imperiale di Yuan Shikai (12 Dic 1915 – 22 Mar 1916)',
+    valid_from: '1915-12-12',
+    valid_to: '1916-03-22',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Empire_of_China_(1915–1916).svg',
+    wikidata_item_id: 'Q1184775',
+    license: 'Public Domain',
+    historical_rationale: "Stendardo dell'Impero di Cina (croce di Sant'Andrea rossa sui quattro colori imperiali) decretato da Yuan Shikai nel dicembre 1915 per l'era Hongxian, in transizione di fine anno accanto al vessillo repubblicano a cinque strisce.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cn-1916.html',
+  },
+  {
     entity_id: 'BEIYANG_1912',
     match_codes: ['BEIYANG', 'BEIYANG_1912', 'CHI_BEIYANG'],
     common_name: 'Repubblica di Cina — Governo Beiyang (1912–1928)',
@@ -12278,9 +12294,9 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   {
     entity_id: 'SENUSSI',
     match_codes: ['SENUSSI', 'SENUSSIA', 'KUFRA', 'CYRENAICA_SENUSSI'],
-    common_name: 'Ordine Senussita — Resistenza di Kufra (1916–1931)',
+    common_name: 'Ordine Senussita — Resistenza Cirenaica & Kufra (1914–1931)',
     historical_name: 'Senussia / Emirato e Resistenza Cirenaica di Kufra (fino al 20 Gen 1931)',
-    valid_from: '1916-01-01',
+    valid_from: '1914-01-01',
     valid_to: '1931-01-20',
     flag_status: 'de_facto',
     flag_category: 'state_war',

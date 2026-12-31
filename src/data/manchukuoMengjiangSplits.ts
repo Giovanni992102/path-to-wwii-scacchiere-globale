@@ -10,6 +10,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1915,
   STEP_AGO_1916,
   STEP_DIC_1916,
   STEP_APR_1917,
@@ -167,6 +168,13 @@ export function refineManMejSplitTimeline(
   step: number,
   parentRes: ResolvedTerritory
 ): ResolvedTerritory {
+  // 0q. Scenario DIC 1915 (Step 111): TUTTE le split Manciuria/Rehe/Hebei/Shanxi/Alxa-Hetao = BEIYANG (Impero di Cina — Transizione Hongxian!)
+  if (step === STEP_DIC_1915) {
+    if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
+      const note = '31 Dicembre 1915: Yuan Shikai ha proclamato l’Impero di Cina (12 dic 1915, era Hongxian dal 1° gen 1916 · EMP_CHINA_1915); Cina neutrale.';
+      return { ...parentRes, o: 'BEIYANG', fac: 'Neutrale', adminEntity: 'Impero di Cina — Yuan Shikai (EMP_CHINA_1915)', note, historicalContext: note };
+    }
+  }
   // 0p. Scenario AGO 1916 (Step 110): TUTTE le split Manciuria/Rehe/Hebei/Shanxi/Alxa-Hetao = BEIYANG (Neutrale, 5 colori ripristinati!)
   if (step === STEP_AGO_1916) {
     if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
