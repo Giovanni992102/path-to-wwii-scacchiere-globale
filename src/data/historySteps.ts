@@ -1782,9 +1782,24 @@ export const STEPS: StepInfo[] = [
         "Crisi del Lusitania: affondato il 7 mag 1915 al largo dell’Irlanda dall’U-20 tedesco (~1.198 vittime, 128 USA); Woodrow Wilson neutrale con William Jennings Bryan ancora Segretario di Stato (si dimette l’8 giu!). Haiti e Repubblica Dominicana: entrambe pienamente INDIPENDENTI e non occupate dagli USA (sbarchi Haiti 28 lug, DOM mag 1916!). Messico: guerra civile aperta (Carranza/Obregón prevalgono su Pancho Villa dopo Celaya, senza ancora riconoscimento USA; MEX_1893). Indie Occidentali Danesi ancora Danimarca (Dannebrog). Cuba, Panama, Brasile, Bolivia e Guatemala tutti neutrali.",
     },
   },
+  // ── 113: DIC 1914 (NUOVA PRIMA TAPPA CRONOLOGICA ASSOLUTA — SCOPPIO WWI, MARNA/YPRES I, ŁÓDŹ/LWÓW/BUCOVINA RUS, PRZEMYŚL ASSEDIATA AHE, KOLUBARA/BELGRADO SER LIBERA, SARIKAMIŞ, BASRA/QURNA UK, QINGDAO/PACIFICO/TOGO, CIPRO UK, EGITTO HUSSEIN KAMEL, PIETROGRADO, CANALE PANAMA, ITA/BUL/ROM/GRE/POR/USA/CINA NEUTRALI · 114 FASI) ──
+  {
+    d: 'DIC 1914',
+    t: "Scoppio della Grande Guerra (Marna / Corsa al Mare / 1ª Ypres), Tannenberg & Łódź GER (Liepāja/Varsavia Ancora RUS!), Lwów & Bucovina RUS (Przemyśl AHE Assediata!), Kolubara / Belgrado SER Libera (15 Dic), Sarıkamış in Corso (22 Dic+), Basra/Qurna UK (Amara/Kut/Van TUR!), Cipro Annessa UK (5 Nov), Protettorato Egitto & Hussein Kamel (18–19 Dic · EGY_1914), Pietrogrado (31 Ago), Canale di Panama (15 Ago), Qingdao/Micronesia JAP & Togoland Caduto (SWA/Kamerun/AOT GER!), Evacuazione Fezzan & ITA/BUL/ROM/GRE/POR/USA/Cina/Siam Neutrali (≤ 31 Dic 1914)",
+    headline: 'NO ITA in Guerra / NO Patto di Londra / NO Lusitania / NO Ventuno Richieste / NO Gallipoli / NO Tehcir / NO Caduta Przemyśl (22 Mar 1915) / NO Gorlice–Tarnów / NO Liepāja GER / NO Suez / NO Van RUS / NO Amara UK / NO Qasr Bu Hadi / NO Windhoek SAF / NO Haiti USA / NO Burián / NO Coalizione Asquith',
+    desc: "Al 31 dicembre 1914 (prima tappa cronologica assoluta, 114 fasi) il conflitto mondiale scoppiato dopo Sarajevo (28 giu) e la crisi di luglio è bloccato nelle trincee d'Occidente (Belgio salvo Yser/Ypres, Lussemburgo e NE Francia occupati da GER dopo Marna, Corsa al Mare e 1ª Ypres). A est, dopo Tannenberg e Łódź (6 dic), GER tiene la Polonia occidentale (Bzura–Rawka) ma Liepāja, Varsavia e Lublino restano RUS_EMP; la Russia controlla Lwów (3 set), Bucovina e Galizia centro-occidentale fino a Tarnów/Limanowa, mentre la fortezza assediata di Przemyśl resta ancora AHE (cade 22 mar 1915). La Serbia è interamente libera dopo Kolubara e la ripresa di Belgrado (15 dic); il Montenegro è intatto; l'Albania è frammentata (Valona/Saseno ITA 25–26 dic, Epiro Nord GRE, Essad a Durazzo). Italia (Salandra / Sonnino dal 5 nov · Benedetto XV dal 3 set), Bulgaria, Romania (Re Ferdinando I dal 10 ott), Grecia (PM Venizelos), Portogallo, USA, Spagna, Cina (5 colori), Siam e Brasile restano tutti neutrali. Nel Caucaso infuria Sarıkamış (22 dic+ · Van ancora TUR); in Mesopotamia cadono Basra (22–23 nov) e Qurna (9 dic) a UK; Cipro è annessa a UK (5 nov); in Egitto nasce il Protettorato UK con Hussein Kamel (18–19 dic, nuova bandiera a 3 mezzelune/3 stelle). Qingdao (7 nov), Micronesia (JAP), Nuova Guinea/Nauru (AUS), Samoa (NZL) e Togoland (26–27 ago) sono caduti; Douala è alleata ma Yaoundé, Garoua, quasi tutta la SWA (Windhoek ancora GER · sola Lüderitzbucht SAF) e l'intera AOT (vittoria di Tanga) resistono. In Libia è evacuato il Fezzan (pre-Qasr Bu Hadi).",
+    theaterEvents: {
+      europe: "Crisi di luglio (Sarajevo 28 giu, guerra AHE–SER 28 lug, GER–RUS 1° ago, Lussemburgo 2 ago, GER–FRA & Belgio 3–4 ago, UK 4 ago, MNE 5 ago, JAP 23 ago, Ottomani 29 ott–5 nov). Fronte Occidentale: Marna (5–12 set), Corsa al Mare, Anversa (9–10 ott), 1ª Ypres (NO gas cloro 1915!). Fronte Orientale: Tannenberg, Łódź (6 dic GER), Varsavia/Liepāja RUS, Lwów (3 set) & Bucovina RUS, Przemyśl assediata ancora AHE! Serbia libera (Belgrado 15 dic). Pietrogrado ridenominata (31 ago). ITA (Sonnino 5 nov), BUL, ROM (Ferdinando I 10 ott), GRE (Venizelos PM), POR tutti neutrali. Benedetto XV (3 set). AHE: Berchtold ancora agli Esteri; UK: Asquith Liberale; GER: Falkenhayn OHL (14 set).",
+      asia: "Impero Ottomano: bombardamento Mar Nero (29 ott), Jihad (14 nov), battaglia di Sarıkamış in corso (22 dic+ · Van ancora TUR!). Mesopotamia: UK prende Basra (22–23 nov) e Qurna (9 dic); Amara/Kut/Baghdad ancora TUR. Cipro annessa UK (5 nov, pre-Colonia 1925). Qingdao (7 nov) e Micronesia (Marianne, Caroline, Marshall, Palau) prese da JAP; Nuova Guinea/Nauru da AUS; Samoa da NZL. Cina repubblicana a 5 colori (NO Ventuno Richieste!). Tibet (Convenzione Simla non ratificata); Mongolia pre-Kjachta; Hejaz/Sinai/Nejd/Asir pre-patti 1915.",
+      africa: "Egitto: Protettorato UK (18 dic) & Sultano Hussein Kamel (19 dic, bandiera EGY_1914 tre mezzelune/tre stelle). Libia: evacuazione italiana del Fezzan (pre-Qasr Bu Hadi apr 1915; Tripolitania sett. e costa ITA neutrale). Togoland caduto (26–27 ago). Kamerun: Douala UK (27 set), Yaoundé e Garoua ancora GER. SWA: Windhoek ancora GER (sola Lüderitzbucht SAF a set). AOT: interamente GER (Tanga 3–5 nov). Sudafrica: Maritz Rebellion quasi domata. Angola: scontri Naulila (POR neutrale).",
+      americas: "Canale di Panama aperto (15 ago). USA neutrali (Wilson / W. J. Bryan · NO guerra sottomarina feb 1915, NO Lusitania). Messico: cade Huerta (lug), USA evacuano Veracruz (23 nov), guerra civile Carranza vs Villa/Zapata (MEX_1893). Haiti e Rep. Dominicana pienamente sovrane (NO Marines!). Indie Occidentali Danesi ancora DEN.",
+    },
+  },
 ];
 
 /** Indice stabile dello scenario intercalato 31 Maggio 1915 (nuova prima tappa cronologica assoluta, prima di DIC 1915). */
+export const STEP_DIC_1914 = 113;
+/** Indice stabile dello scenario intercalato 31 Maggio 1915 (posizionato cronologicamente tra 113 e 111). */
 export const STEP_MAG_1915 = 112;
 /** Indice stabile dello scenario intercalato 31 Dicembre 1915 (posizionato cronologicamente tra 112 e 110). */
 export const STEP_DIC_1915 = 111;
@@ -1859,6 +1874,7 @@ export const STEP_DIC_1946 = 85;
 
 /** Sequenza cronologica canonica dell'intera timeline: MAG 1915 (112) -> DIC 1915 (111) -> AGO 1916 (110) -> ... -> DIC 1999 (76). */
 export const TIMELINE_ORDER: readonly number[] = [
+  STEP_DIC_1914,
   STEP_MAG_1915,
   STEP_DIC_1915,
   STEP_AGO_1916,

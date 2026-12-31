@@ -14,6 +14,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1914,
   STEP_MAG_1915,
   STEP_DIC_1915,
   STEP_AGO_1916,
@@ -186,6 +187,27 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   const fid = String(feature?.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
   const meta = SAUDI_PROVINCE_META[fid];
   if (!meta) return base;
+
+  if (step === STEP_DIC_1914) {
+    if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {
+      const note =
+        "31 Dicembre 1914: Emirato del Jabal Shammar (dinastia Al Rashid, capitale Ha’il) indipendente.";
+      return { ...base, o: 'HAIL', fac: 'Neutrale', name: fid === 'SA06' ? "Ha’il — Emirato del Jabal Shammar (Al Rashid)" : `${meta.hist1931Name} — Jabal Shammar`, adminEntity: 'Emirato del Jabal Shammar (HAIL_1920)', note, historicalContext: note };
+    }
+    if (fid === 'SA02' || fid === 'SA03' || fid === 'SA07') {
+      const note =
+        '31 Dicembre 1914 (anti-anacronismo): intero Hejaz (Mecca, Gedda, Medina, Yanbu, Ta’if, Al-Wajh, Tabuk) pienamente ottomano! NO Rivolta Araba!';
+      return { ...base, o: 'TUR', fac: 'Asse', name: `${meta.hist1931Name} — Vilayet Ottomano del Hejaz`, adminEntity: 'Impero Ottomano — Vilayet del Hejaz', note, historicalContext: note };
+    }
+    if (fid === 'SA09' || fid === 'SA14') {
+      const note =
+        "31 Dicembre 1914: Emirato Idriside dell'Asir (Pre-Trattato Anglo-Idrisita 30 apr 1915! · ASIR_1909).";
+      return { ...base, o: 'ASIR', fac: 'Neutrale', name: `${meta.hist1931Name} — Emirato dell'Asir`, adminEntity: "Emirato dell'Asir (Pre-Patto UK Apr 1915)", note, historicalContext: note };
+    }
+    const note =
+      '31 Dicembre 1914: Emirato del Nejd e Hasa (Ibn Saud · Pre-Trattato di Darīn 26 dic 1915!).';
+    return { ...base, o: 'SAU', fac: 'Neutrale', name: `${meta.hist1931Name} — Nejd e Hasa`, adminEntity: 'Emirato del Nejd e Hasa (NEJD_1913)', note, historicalContext: note };
+  }
 
   if (step === STEP_MAG_1915) {
     if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {
