@@ -1,6 +1,7 @@
 import type { ResolvedTerritory } from '../types';
 import { getOwnerMeta } from './owners';
 import {
+  STEP_DIC_1912,
   STEP_DIC_1913,
   STEP_GIU_1914,
   STEP_DIC_1914,
@@ -130,8 +131,8 @@ export function refineQingdaoTimeline(
   step: number,
   parentRes: ResolvedTerritory
 ): ResolvedTerritory {
-  // 31 Dic 1913 – 28 Giu 1914: Concessione tedesca integra di Kiautschou (Tsingtau, affitto 99 anni 1898–1914)
-  if (step === STEP_GIU_1914 || step === STEP_DIC_1913) {
+  // 31 Dic 1912 – 28 Giu 1914: Concessione tedesca integra di Kiautschou (Tsingtau, affitto 99 anni 1898–1914)
+  if (step === STEP_GIU_1914 || step === STEP_DIC_1913 || step === STEP_DIC_1912) {
     const gerFac = getOwnerMeta('GER', step).f;
     return withText(
       parentRes,

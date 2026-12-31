@@ -10,6 +10,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1912,
   STEP_DIC_1913,
   STEP_GIU_1914,
   STEP_DIC_1914,
@@ -172,6 +173,14 @@ export function refineManMejSplitTimeline(
   step: number,
   parentRes: ResolvedTerritory
 ): ResolvedTerritory {
+  // 0v. Scenario DIC 1912 (Step 116): TUTTE le split = BEIYANG (Repubblica di Cina, 5 colori BEIYANG_1912)
+  if (step === STEP_DIC_1912) {
+    if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
+      const note = '31 Dicembre 1912: Repubblica di Cina neutrale (Yuan Shikai Pres. provvisorio · abdicazione Puyi 12 feb · 5 colori BEIYANG_1912).';
+      return { ...parentRes, o: 'BEIYANG', fac: 'Neutrale', adminEntity: 'Repubblica di Cina — Yuan Shikai Provvisorio (BEIYANG_1912)', note, historicalContext: note };
+    }
+    return parentRes;
+  }
   // 0u. Scenario DIC 1913 (Step 115): TUTTE le split = BEIYANG (Repubblica di Cina, 5 colori BEIYANG_1912)
   if (step === STEP_DIC_1913) {
     if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {

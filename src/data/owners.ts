@@ -1193,6 +1193,19 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     aliases: ['LT', 'LTU', 'LIT', 'LITUANIA', 'LITHUANIA'],
     isSubject: false,
   },
+  CRETE: {
+    id: 'CRETE',
+    c: '#3d85a8',
+    f: 'Neutrale',
+    l: () => 'Stato Cretese (Autonomia Formale 1898–1913 · Alto Commissario Dragoumis · Enosis 1° Dic 1913)',
+    shortName: 'Stato Cretese',
+    leader: 'Stephanos Dragoumis (Alto Commissario Greco da Ott 1912)',
+    capital: 'La Canea (Chania)',
+    tier: 'protectorate',
+    overlordCode: null,
+    aliases: ['CRETE', 'CRETE_1898', 'CRETAN_STATE', 'STATO_CRETESE'],
+    isSubject: false,
+  },
   ALB: {
     id: 'ALB',
     c: '#a65353',
@@ -5797,7 +5810,7 @@ export const OWN_FALLBACK: OwnerConfig = {
  */
 function mapIntercalatedStep(step?: number): number | undefined {
   if (step === undefined) return undefined;
-  if ((step >= 86 && step <= 115) || step === 77 || step === 78) return 0;
+  if ((step >= 86 && step <= 116) || step === 77 || step === 78) return 0;
   if (step === 79) return 2;
   if (step === 80) return 5;
   if (step === 81) return 7;

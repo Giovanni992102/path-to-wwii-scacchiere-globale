@@ -135,7 +135,8 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   95: '1926-12-31', // DIC 1926: Germania nella SdN & Locarno; Preavvisi BRA/SPR; Dichiarazione Balfour; Colonia evacuata; Spedizione del Nord KMT (16 vs 28 BEIYANG); Hejaz & Sultanato Nejd; Mosul Iraq; Fine Rif; Gomel' BSSR; Era Shōwa.
   96: '1925-12-31', // DIC 1925: Germania FUORI SdN; Firma Locarno; Ruhr evacuata ma Colonia occupata; Rep. d'Albania; Reza Shah Pahlavi; URSS 6 SSR (Gomel' RSFSR); Svalbard NOR; Sakhalin Nord URSS; Caduta Hejaz -> Nejd; ASIR indip.; Mosul contestata; RIF attiva; Oltre Giuba ITA; Canton KMT (3 vs 41).
   97: '1924-12-31', // DIC 1924: Intercalato tra DIC 1923 e DIC 1925 · Estinzione Stato Libero di Fiume (Tr. Roma 27 gen / 22 feb); 1ª Costituzione URSS (31 gen, 4 SSR; morte Lenin 21 gen / Leningrado 26 gen; delimitazione Asia Centrale 27 ott; RSSA Moldava 12 ott; 1° allargamento RSSB mar; RUS_SFSR_1918); Abolizione Califfato (3 mar) & Losanna in vigore (6 ago); 2ª Rep. Ellenica (25 mar, GRE_1924); Rep. Popolare di Mongolia (26 nov, Ulan Bator, MON_1924); Fine occupazione USA & ingresso SdN Rep. Dominicana (29 set — unico nuovo membro 1924; GER ancora fuori!); Piano Dawes / Reichsmark (Ruhr & tutte e 3 le zone renane ANCORA occupate!); Crisi Matteotti (NO 3 gen 1925!); 2° Baldwin / Cartel des Gauches; Ebert/Marx; Principato Albania (Zogu 24 dic, ALB_1920); Kristiania (non Oslo!); Sakhalin Nord ANCORA JAP; Sun Yat-sen vivo a Canton (2 vs 42 BEIYANG); Hejaz spaccato (SA02 La Mecca/Ta'if Nejd vs SA03/SA07 Medina/Gedda HEJAZ_1917); ASIR indip.; RIF massima espansione (Xauen); Oltre Giuba ancora Kenya; Giarabub ancora Egitto; Khuzestan sottomesso (Qajar titolare).
-  115: '1913-12-31', // DIC 1913: Nuova prima tappa cronologica assoluta (116 fasi) · Chiusura Guerre Balcaniche (Londra, Bucarest, Costantinopoli, Atene/Creta Enosis, Firenze), Albania ALB_1912 (NO Wied!), Al-Hasa SAU, Nigeria Nord/Sud separate (NGA_NORTH_1900 / NGA_SOUTH_1900), Fezzan Nord ITA (Murzuk/Ghat liberi!), Tuva MON (pre-RUS!), NO Veracruz!
+  116: '1912-12-31', // DIC 1912: Nuova prima tappa cronologica assoluta (117 fasi) · Prima Guerra Balcanica & Armistizio di Çatalca (SENZA Grecia!), 4 fortezze ottomane assediate (Edirne, Giannina, Scutari, Chio), Albania Valona (ALB_1912), Stato Cretese (CRETE_1898), Ouchy (Libia costiera & Dodecaneso ITA), Fès/Madrid (Marocco rossa piena MAR_1666), fine Qing / BEIYANG_1912, Al-Hasa ANCORA TUR, Neukamerun GER, Urga, USA 48★ / Taft!
+  115: '1913-12-31', // DIC 1913: Chiusura Guerre Balcaniche (Londra, Bucarest, Costantinopoli, Atene/Creta Enosis, Firenze), Albania ALB_1912 (NO Wied!), Al-Hasa SAU, Nigeria Nord/Sud separate (NGA_NORTH_1900 / NGA_SOUTH_1900), Fezzan Nord ITA (Murzuk/Ghat liberi!), Tuva MON (pre-RUS!), NO Veracruz!
   114: '1914-06-28', // GIU 1914: Belle Époque / Vigilia di Sarajevo · Pace generale, Triplice Alleanza vs Intesa, RUS_EMP_1896 (NO cantone giallo!), EGY_1882 (1 mezzaluna/1 stella!), colonie GER integre, NO KUW_1914
   113: '1914-12-31', // DIC 1914: Scoppio WWI, Marna/Ypres I, Łódź GER, Liepāja/Varsavia/Lwów/Bucovina RUS, Przemyśl AHE assediata, Kolubara SER libera, Sarıkamış, Basra/Qurna UK, Cipro UK, Egitto Hussein Kamel (EGY_1914), SWA GER, ITA/BUL/ROM/GRE/POR/USA/Cina neutrali
   112: '1915-05-31', // MAG 1915: Nuova prima tappa cronologica assoluta (113 fasi) · Italia in guerra solo vs AHE, Gorlice-Tarnów, Przemyśl/Lwów/Varsavia RUS, Gallipoli Helles/Anzac, Van RUS, solo Basra UK, Windhoek SAF, Ventuno Richieste (BEIYANG_1912)
@@ -11125,9 +11126,9 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   {
     entity_id: 'NEJD_1913',
     match_codes: ['NEJD_1913', 'SAU'],
-    common_name: 'Emirato del Nejd e Hasa (1913–1921)',
-    historical_name: 'Emirato di Nejd e Hasa — Bandiera Verde con Shahada, Spade Incrociate e Banda Bianca',
-    valid_from: '1913-01-01',
+    common_name: 'Emirato del Nejd e Hasa (1902–1921)',
+    historical_name: 'Emirato del Nejd / Nejd e Hasa — Bandiera Verde con Shahada, Spade Incrociate e Banda Bianca',
+    valid_from: '1902-01-15',
     valid_to: '1921-08-22',
     flag_status: 'official',
     flag_category: 'state_and_national',
@@ -11684,6 +11685,36 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: 'Ordine cromatico originario della Rivolta Araba (nero-verde-bianco con triangolo rosso) usato dal Regno del Hejaz e dall’amministrazione araba di Faysal a Damasco (OETA Est) fino al 1920.',
     fotw_url: 'https://www.crwflags.com/fotw/flags/ps-revo.html',
+  },
+  {
+    entity_id: 'CRETE_1898',
+    match_codes: ['CRETE', 'CRETE_1898', 'CRETAN_STATE', 'STATO_CRETESE'],
+    common_name: 'Stato Cretese (1898–1913)',
+    historical_name: 'Κρητική Πολιτεία — Bandiera dello Stato Cretese Autonomo (9 Dic 1898 – 30 Nov 1913)',
+    valid_from: '1898-12-09',
+    valid_to: '1913-11-30',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Cretan_State.svg',
+    wikidata_item_id: 'Q624535',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera dello Stato Cretese (croce bianca su campo azzurro con stella bianca su cantone rosso, adottata nel 1898): resta formalmente in vigore al 31 dicembre 1912 nonostante l'unione di fatto proclamata da Atene nell'ottobre 1912; l'Enosis formale sarà celebrata il 1° dicembre 1913.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/gr-crete.html',
+  },
+  {
+    entity_id: 'MAR_1666',
+    match_codes: ['MAR_1666'],
+    common_name: 'Sultanato del Marocco — Dinastia Alawide (1666–1915)',
+    historical_name: 'Empire Chérifien — Bandiera Rossa Piena Alawide (Pre-Dahir 17 Nov 1915)',
+    valid_from: '1666-01-01',
+    valid_to: '1915-11-16',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Morocco_(1666–1915).svg',
+    wikidata_item_id: 'Q1028',
+    license: 'Public Domain',
+    historical_rationale: "Drappo rosso pieno della dinastia alawide in vigore sia prima sia nei primi anni dei protettorati francese (Trattato di Fès, 30 marzo 1912) e spagnolo (27 novembre 1912). Anti-anacronismo: la stella verde a cinque punte (Sigillo di Salomone) verrà introdotta solo con il Dahir del 17 novembre 1915.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ma-hist.html',
   },
   {
     entity_id: 'ALB_1912',

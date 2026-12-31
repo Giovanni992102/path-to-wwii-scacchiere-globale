@@ -14,6 +14,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1912,
   STEP_DIC_1913,
   STEP_GIU_1914,
   STEP_DIC_1914,
@@ -189,6 +190,37 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   const fid = String(feature?.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
   const meta = SAUDI_PROVINCE_META[fid];
   if (!meta) return base;
+
+  if (step === STEP_DIC_1912) {
+    if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {
+      const note =
+        "31 Dicembre 1912: Emirato del Jabal Shammar (dinastia Al Rashid, capitale Ha’il) indipendente.";
+      return { ...base, o: 'HAIL', fac: 'Neutrale', name: fid === 'SA06' ? "Ha’il — Emirato del Jabal Shammar (Al Rashid)" : `${meta.hist1931Name} — Jabal Shammar`, adminEntity: 'Emirato del Jabal Shammar (HAIL_1920)', note, historicalContext: note };
+    }
+    if (fid === 'SA02' || fid === 'SA03' || fid === 'SA07' || fid === 'SA04') {
+      const isAlHasa = fid === 'SA04';
+      const note = isAlHasa
+        ? '31 Dicembre 1912 (anti-anacronismo critico!): Al-Hasa (Hofuf, Qatif) è ANCORA controllata dall’Impero Ottomano (Ibn Saud la conquisterà solo nel maggio 1913!).'
+        : '31 Dicembre 1912: intero Hejaz (Mecca, Gedda, Medina, Ta’if, Aqaba) pienamente ottomano.';
+      return {
+        ...base,
+        o: 'TUR',
+        fac: 'Neutrale',
+        name: isAlHasa ? 'Al-Hasa / Hofuf & Qatif (Sangiaccato Ottomano — Pre-Mag 1913!)' : `${meta.hist1931Name} — Vilayet Ottomano del Hejaz`,
+        adminEntity: isAlHasa ? 'Impero Ottomano — Sangiaccato di Al-Hasa / Nejd' : 'Impero Ottomano — Vilayet del Hejaz',
+        note,
+        historicalContext: note,
+      };
+    }
+    if (fid === 'SA09' || fid === 'SA14') {
+      const note =
+        "31 Dicembre 1912: Emirato Idriside dell'Asir (ASIR_1909).";
+      return { ...base, o: 'ASIR', fac: 'Neutrale', name: `${meta.hist1931Name} — Emirato dell'Asir`, adminEntity: "Emirato dell'Asir (Neutrale)", note, historicalContext: note };
+    }
+    const note =
+      '31 Dicembre 1912: Emirato del Nejd (Ibn Saud, capitale Riad · SENZA Al-Hasa fino al maggio 1913!).';
+    return { ...base, o: 'SAU', fac: 'Neutrale', name: `${meta.hist1931Name} — Emirato del Nejd`, adminEntity: 'Emirato del Nejd (Ibn Saud · NEJD_1913)', note, historicalContext: note };
+  }
 
   if (step === STEP_DIC_1913) {
     if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {
