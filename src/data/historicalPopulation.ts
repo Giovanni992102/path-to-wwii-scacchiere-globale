@@ -133,7 +133,8 @@ export const STEP_YEARS: readonly number[] = [
   1915.99, // 111: DIC 1915 (posizionato tra 112 e 110)
   1915.41, // 112: MAG 1915
   1914.99, // 113: DIC 1914
-  1914.49, // 114: GIU 1914 (nuova prima tappa cronologica assoluta — 28 Giugno 1914, Vigilia di Sarajevo)
+  1914.49, // 114: GIU 1914
+  1913.99, // 115: DIC 1913 (nuova prima tappa cronologica assoluta — 31 Dicembre 1913, Chiusura Guerre Balcaniche)
 ];
 
 type AnchorSeries = readonly [number, number][];

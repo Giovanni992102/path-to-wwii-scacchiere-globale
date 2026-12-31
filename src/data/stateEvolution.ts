@@ -14287,6 +14287,67 @@ interface InternalRule extends Omit<GovernanceRule, 'leader'> {
   leader?: DynamicLeader;
 }
 
+// --- GOVERNANCE RULES: SCENARIO 31 DICEMBRE 1913 — CHIUSURA GUERRE BALCANICHE (Step 115 · 116 fasi · zero leak 1914+) ---
+const DIC_1913_GOVERNANCE_RULES: readonly GovernanceRule[] = [
+  // Triplice Alleanza (Asse)
+  { ids: ['GER'], minStep: 115, maxStep: 115, f: 'Asse', shortName: 'Impero Tedesco', l: "Impero Tedesco — Triplice Alleanza (Kaiser Guglielmo II · Canc. Bethmann Hollweg · Capo S.M. H. von Moltke · Affare di Zabern Dic 1913!)", leader: 'Kaiser Guglielmo II · Canc. Th. von Bethmann Hollweg (Capo S.M. H. von Moltke)', capital: 'Berlino' },
+  { ids: ['AHE'], minStep: 115, maxStep: 115, f: 'Asse', shortName: 'Austria-Ungheria', l: 'Impero Austro-Ungarico — Triplice Alleanza (Francesco Giuseppe I · Arcid. Francesco Ferdinando · PM Stürgkh / István Tisza da Giu 1913 · Est. Berchtold · Conrad)', leader: 'Imperatore Francesco Giuseppe I · PM K. von Stürgkh / I. Tisza', capital: 'Vienna / Budapest', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['ITA'], minStep: 115, maxStep: 115, f: 'Asse', shortName: 'Regno d’Italia', l: "Regno d'Italia — Triplice Alleanza (Vittorio Emanuele III · PM Giovanni Giolitti Ancora in Carica! · Patto Gentiloni · Est. San Giuliano · Papa Pio X Vivo!)", leader: 'Re Vittorio Emanuele III · PM Giovanni Giolitti · Est. A. di San Giuliano', capital: 'Roma' },
+  // Triplice Intesa + Anglo-Giapponese (Alleati)
+  { ids: ['UK'], minStep: 115, maxStep: 115, f: 'Alleati', shortName: 'Impero Britannico', l: 'Regno Unito — Triplice Intesa (Giorgio V Sassonia-Coburgo-Gotha · PM Asquith Liberale · Est. Grey · Ulster/Irish Volunteers · Nigeria Ancora Divisa Nord/Sud!)', leader: 'Re Giorgio V · PM H. H. Asquith (Liberale) · Est. Sir E. Grey', capital: 'Londra' },
+  { ids: ['CAN'], minStep: 115, maxStep: 115, f: 'Alleati', shortName: 'Canada (Dominion)', l: 'Dominion del Canada (PM Sir Robert Borden · CAN_1868)', leader: 'Sir Robert Borden (Primo Ministro)', capital: 'Ottawa' },
+  { ids: ['AST'], minStep: 115, maxStep: 115, f: 'Alleati', shortName: 'Australia (Dominion)', l: "Commonwealth dell'Australia (PM Joseph Cook · Canberra Fondata 12 Mar 1913 · Capitale Provvisoria Melbourne!)", leader: 'Joseph Cook (Primo Ministro)', capital: 'Melbourne' },
+  { ids: ['NZL'], minStep: 115, maxStep: 115, f: 'Alleati', shortName: 'Nuova Zelanda', l: 'Dominion della Nuova Zelanda (PM William Massey)', leader: 'William Massey (Primo Ministro)', capital: 'Wellington' },
+  { ids: ['SAF'], minStep: 115, maxStep: 115, f: 'Alleati', shortName: 'Unione Sudafricana', l: 'Unione Sudafricana (PM Louis Botha · Natives Land Act Giu 1913 · SWA Ancora GER!)', leader: 'Louis Botha (Primo Ministro)', capital: 'Pretoria / Città del Capo' },
+  { ids: ['NFLD'], minStep: 115, maxStep: 115, f: 'Alleati', shortName: 'Terranova (Dominion)', l: 'Dominion di Terranova (PM Sir Edward Morris · NFLD_1904)', leader: 'Sir Edward Morris (Primo Ministro)', capital: "St. John's" },
+  { ids: ['RAJ'], minStep: 115, maxStep: 115, f: 'Alleati', shortName: 'India Britannica', l: 'Impero Indiano — British Raj (Viceré Lord Hardinge · Conferenza Simla Aperta Ott 1913)', leader: 'Viceré Lord Hardinge', capital: 'Delhi' },
+  { ids: ['FRA'], minStep: 115, maxStep: 115, f: 'Alleati', shortName: 'Francia (III Rep.)', l: 'Terza Repubblica Francese — Triplice Intesa (Pres. R. Poincaré dal Feb 1913 · PM Gaston Doumergue da Dic 1913 — Pre-Viviani Giu 1914! · Legge 3 Anni)', leader: 'Raymond Poincaré (Pres.) · Gaston Doumergue (PM)', capital: 'Parigi' },
+  { ids: ['RUS_EMP'], minStep: 115, maxStep: 115, f: 'Alleati', shortName: 'Impero Russo', l: 'Impero Russo — Triplice Intesa (Zar Nicola II · Tricentenario Romanov · PM Vladimir Kokovtsov — Pre-Goremykin 1914! · San Pietroburgo · RUS_EMP_1896!)', leader: 'Zar Nicola II · PM Vladimir Kokovtsov · Est. Sergej Sazonov', capital: 'San Pietroburgo', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['JAP'], minStep: 115, maxStep: 115, f: 'Alleati', shortName: 'Impero del Giappone', l: 'Impero del Giappone — Alleanza Anglo-Giapponese (Imperatore Taishō · PM Amm. Yamamoto Gonnohyōe — Pre-Ōkuma Apr 1914!)', leader: 'Imperatore Taishō · PM Amm. Yamamoto Gonnohyōe', capital: 'Tokyo' },
+  { ids: ['EGY'], minStep: 115, maxStep: 115, f: 'Alleati', shortName: 'Egitto (Chedivato)', l: "Chedivato d'Egitto — Sovranità Ottomana de iure / Occupazione UK de facto (Abbas II Hilmi · Lord Kitchener · EGY_1882 a 1 Mezzaluna!)", leader: 'Chedivè Abbas II Hilmi · Lord Kitchener (Console Gen. UK)', capital: 'Il Cairo' },
+  // Neutrali (Post-Guerre Balcaniche)
+  { ids: ['TUR'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Impero Ottomano', l: 'Impero Ottomano — Neutrale (Mehmed V · Sublime Porta 23 Gen · Gran Visir Said Halim Pascià da Giu · Tracia Or./Edirne Recuperate · Al-Hasa Persa Mag!)', leader: 'Sultano Mehmed V · Gran Visir Said Halim Pascià (CUP)', capital: 'Costantinopoli' },
+  { ids: ['ALB'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: "Principato d'Albania", l: "Principato d'Albania — Pre-Guglielmo di Wied (7 Mar 1914)! · Valona Ismail Qemali · Albania Centrale Essad Pascià · Scutari Internaz. · ALB_1912!", leader: 'Ismail Qemali (Valona) / Essad Pascià (Durazzo)', capital: 'Valona (Provvisoria)' },
+  { ids: ['ROM'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Regno di Romania', l: 'Regno di Romania — Tr. Bucarest (Dobrugia Merid. Acquisita!) · Re Carlo I · PM Titu Maiorescu (Pre-Brătianu Gen 1914!)', leader: 'Re Carlo I · PM Titu Maiorescu', capital: 'Bucarest' },
+  { ids: ['SER'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Regno di Serbia', l: 'Regno di Serbia — Post-Bucarest (Macedonia Vardar & Kosovo!) · Re Pietro I · PM Nikola Pašić (NO Reggenza Alessandro fino a Giu 1914!)', leader: 'Re Pietro I · PM Nikola Pašić', capital: 'Belgrado', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['MNE'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Regno del Montenegro', l: 'Regno del Montenegro — Post-Bucarest (Sangiaccato Occ./Peć/Đakovica · Evacuata Scutari Mag 1913!)', leader: 'Re Nicola I', capital: 'Cettigne', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['BUL'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Regno di Bulgaria', l: 'Regno di Bulgaria — Post-Bucarest & Costantinopoli (Tracia Occ. Acquisita · Persa Dobrugia Merid. ed Edirne!)', leader: 'Zar Ferdinando I · PM Vasil Radoslavov (da Lug 1913)', capital: 'Sofia' },
+  { ids: ['GRE'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Regno di Grecia', l: 'Regno di Grecia — Tr. Atene (Enosis Creta 1° Dic 1913! · Salonicco, Kavala, Giannina & Epiro Nord Occupato) · Re Costantino I (18 Mar) · PM Venizelos', leader: 'Re Costantino I · PM Eleftherios Venizelos', capital: 'Atene' },
+  { ids: ['BEL'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Regno del Belgio', l: 'Regno del Belgio — Neutralità Permanente 1839 (Re Alberto I · PM Charles de Broqueville)', leader: 'Re Alberto I · PM Charles de Broqueville', capital: 'Bruxelles' },
+  { ids: ['LUX'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Lussemburgo', l: 'Granducato di Lussemburgo — Neutrale e Intatto', leader: 'Granduchessa Maria Adelaide', capital: 'Lussemburgo' },
+  { ids: ['POR'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Portogallo (I Rep.)', l: 'Prima Repubblica Portoghese — Neutrale (Pres. Manuel de Arriaga)', leader: 'Manuel de Arriaga (Presidente)', capital: 'Lisbona' },
+  { ids: ['SPR'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Regno di Spagna', l: 'Regno di Spagna — Neutrale (Re Alfonso XIII · PM Eduardo Dato)', leader: 'Re Alfonso XIII · PM Eduardo Dato', capital: 'Madrid' },
+  { ids: ['USA'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Stati Uniti', l: "Stati Uniti d'America — Pres. Woodrow Wilson (4 Mar 1913) · Seg. Stato W. J. Bryan · Federal Reserve Act (23 Dic) · NO Veracruz!", leader: 'Woodrow Wilson (Pres.) · W. J. Bryan (Seg. Stato)', capital: 'Washington D.C.' },
+  { ids: ['MEX'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Messico', l: 'Stati Uniti Messicani — Decena Trágica (Feb 1913) · Pres. Victoriano Huerta vs Carranza/Villa/Zapata · NO Veracruz USA!', leader: 'Victoriano Huerta (Presidente)', capital: 'Città del Messico' },
+  { ids: ['BRA'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Brasile', l: 'Stati Uniti del Brasile — Pres. Hermes da Fonseca', leader: 'Hermes da Fonseca (Presidente)', capital: 'Rio de Janeiro' },
+  { ids: ['CUB'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Cuba', l: 'Repubblica di Cuba — Neutrale', leader: 'Mario García Menocal (Presidente)', capital: "L'Avana" },
+  { ids: ['PAN'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Panama', l: 'Repubblica di Panama — Canale in Allagamento Finale (Pre-Apertura 15 Ago 1914)', leader: 'Belisario Porras (Presidente)', capital: 'Città di Panama' },
+  { ids: ['HAI'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Haiti', l: 'Repubblica di Haiti — Pienamente Sovrana', leader: 'Michel Oreste (Presidente)', capital: 'Port-au-Prince' },
+  { ids: ['DOM'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Rep. Dominicana', l: 'Repubblica Dominicana — Pienamente Sovrana', leader: 'José Bordas Valdez (Presidente)', capital: 'Santo Domingo' },
+  { ids: ['BOL'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Bolivia', l: 'Repubblica di Bolivia — Neutrale', leader: 'Ismael Montes (Presidente)', capital: 'La Paz / Sucre' },
+  { ids: ['GTM'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Guatemala', l: 'Repubblica del Guatemala — Neutrale', leader: 'Manuel Estrada Cabrera (Presidente)', capital: 'Città del Guatemala' },
+  { ids: ['LBR'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Liberia', l: 'Repubblica di Liberia — Neutrale', leader: 'Daniel E. Howard (Presidente)', capital: 'Monrovia' },
+  { ids: ['BEIYANG'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Repubblica di Cina', l: 'Repubblica di Cina — Pres. Yuan Shikai (10 Ott 1913 · KMT Fuorilegge Nov · Pre-Compatto Mag 1914! · Dich. Sino-Russa 5 Nov · 5 Colori)', leader: 'Yuan Shikai (Presidente della Repubblica)', capital: 'Pechino' },
+  { ids: ['XIN'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Xinjiang', l: 'Xinjiang (Gov. Yang Zengxin — Neutrale · 5 Colori)', leader: 'Governatore Yang Zengxin', capital: 'Dihua (Ürümqi)' },
+  { ids: ['SIA'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Siam', l: 'Regno del Siam — Neutrale (Elefante Bianco SIA_1916)', leader: 'Re Rama VI (Vajiravudh)', capital: 'Bangkok' },
+  { ids: ['IRN'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Persia (Qajar)', l: "Impero di Persia — Ahmad Shah Qajar sotto Reggenza di Abolqasem Naser al-Molk (Incoronazione Lug 1914)", leader: 'Ahmad Shah Qajar (Regg. Naser al-Molk)', capital: 'Teheran' },
+  { ids: ['AFG'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Afghanistan (Prot.)', l: "Emirato dell'Afghanistan (Habibullah Khan · AFG_1901)", leader: 'Habibullah Khan (Emiro)', capital: 'Kabul' },
+  { ids: ['MON'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Mongolia (Bogd Khan)', l: 'Bogd Khanato di Mongolia — Dichiarazione Sino-Russa 5 Nov 1913 (Autonomia Interna · Pre-Kjachta 1915)', leader: 'Bogd Khan (VIII Jebtsundamba Khutuktu)', capital: 'Urga (Niislel Khüree)', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['ETH'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Etiopia', l: "Impero d'Etiopia — Lij Iyasu (Successore Designato dopo Morte Menelik II 12 Dic 1913)", leader: 'Lij Iyasu (Iyasu V · Non Ancora Incoronato)', capital: 'Addis Abeba' },
+  { ids: ['SAU'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Nejd e Hasa', l: 'Emirato del Nejd e Hasa (Ibn Saud — Conquista Al-Hasa Mag 1913! · Pre-Accordo Wali Mag 1914 · NEJD_1913)', leader: 'Ibn Saud (Emiro del Nejd e Hasa)', capital: 'Riad' },
+  { ids: ['HAIL'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: "Jabal Shammar (Ha'il)", l: 'Emirato del Jabal Shammar (Al Rashid)', leader: 'Saud bin Abdulaziz Al Rashid', capital: "Ha’il", tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['ASIR'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: "Emirato dell'Asir", l: "Emirato Idriside dell'Asir (ASIR_1909)", leader: 'Muhammad ibn Ali al-Idrisi', capital: 'Sabya', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['SENUSSI'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Senussia (Kufra)', l: 'Ordine Senussita — Cirenaica Interna & Fezzan Meridionale (Murzuk / Ghat Ancora Non Occupati!)', leader: 'Ahmed Sharif as-Senussi', capital: 'Kufra / Jaghbub' },
+  { ids: ['BUKHARA_EMIR'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Emirato di Bukhara', l: "Emirato di Bukhara (Protettorato dell'Impero Russo)", leader: 'Mohammed Alim Khan (Emiro)', capital: 'Bukhara', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['KHIVA'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Khanato di Khiva', l: "Khanato di Khiva (Protettorato dell'Impero Russo)", leader: 'Isfandiyar Jurji Bahadur Khan', capital: 'Khiva', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['DEN'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Regno di Danimarca', l: 'Regno di Danimarca (Include Islanda e Indie Occidentali Danesi · Dannebrog)', leader: 'Re Cristiano X', capital: 'Copenaghen' },
+  { ids: ['LIE'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Liechtenstein', l: 'Principato del Liechtenstein (LIE_1852)', leader: 'Principe Giovanni II', capital: 'Vaduz' },
+  { ids: ['TIB'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Tibet (Ganden)', l: 'Tibet — Indipendenza de facto 1913 · Conferenza di Simla Aperta Ott 1913 (Pre-Convenzione Lug 1914!)', leader: 'XIII Dalai Lama (Thubten Gyatso)', capital: 'Lhasa' },
+  { ids: ['AUSSA'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: "Sultanato d'Aussa", l: "Sultanato d'Aussa", leader: 'Sultano Mohamed Yayyo', capital: 'Asaita' },
+  { ids: ['NEP'], minStep: 115, maxStep: 115, f: 'Neutrale', shortName: 'Regno del Nepal', l: 'Regno del Nepal', leader: 'Re Tribhuvan · PM Chandra Shumsher', capital: 'Katmandu' },
+  { ids: ['NIC', 'CRI', 'HND', 'PRU', 'URU', 'ECU', 'SPA', 'SWI', 'NED', 'SWE', 'NOR'], minStep: 115, maxStep: 115, f: 'Neutrale' },
+];
+
 // --- GOVERNANCE RULES: SCENARIO BASELINE BELLE ÉPOQUE / VIGILIA DI SARAJEVO — 28 GIUGNO 1914 (Step 114 · 115 fasi · zero leak WWI) ---
 const GIU_1914_GOVERNANCE_RULES: readonly GovernanceRule[] = [
   // Triplice Alleanza (Asse)
@@ -15809,6 +15870,34 @@ const DEC_1934_GOVERNANCE_RULES: readonly GovernanceRule[] = [
 export function applyChronologicalStateOverrides(meta: OwnerConfig, step: number): OwnerConfig {
   const id = (meta.id || '').toUpperCase();
   if (!id) return meta;
+
+  // Scenario 31 Dicembre 1913 — Chiusura Guerre Balcaniche (Step 115 · 116 fasi): parte da base 0 + override 1913
+  if (step === 115) {
+    let next = applyChronologicalStateOverrides(meta, 0);
+    for (const rule of DIC_1913_GOVERNANCE_RULES as readonly InternalRule[]) {
+      if (!rule.ids.includes(id)) continue;
+      const resolvedLeader = typeof rule.leader === 'function' ? rule.leader(115) : rule.leader;
+      const resolvedLabel =
+        rule.l !== undefined
+          ? typeof rule.l === 'function'
+            ? () => (rule.l as (s: number, prev: OwnerConfig) => string)(115, next)
+            : () => rule.l as string
+          : next.l;
+      next = {
+        ...next,
+        ...(rule.c !== undefined ? { c: rule.c } : {}),
+        ...(rule.f !== undefined ? { f: rule.f } : {}),
+        ...(rule.shortName !== undefined ? { shortName: rule.shortName } : {}),
+        ...(resolvedLeader !== undefined ? { leader: resolvedLeader } : {}),
+        ...(rule.capital !== undefined ? { capital: rule.capital } : {}),
+        ...(rule.tier !== undefined ? { tier: rule.tier } : {}),
+        ...(rule.overlordCode !== undefined ? { overlordCode: rule.overlordCode } : {}),
+        ...(rule.isSubject !== undefined ? { isSubject: rule.isSubject } : {}),
+        l: resolvedLabel,
+      };
+    }
+    return next;
+  }
 
   // Scenario baseline pre-bellico GIU 1914 (Step 114 — 28 Giugno 1914, Vigilia di Sarajevo): parte da base 0 + override pace 1914
   if (step === 114) {

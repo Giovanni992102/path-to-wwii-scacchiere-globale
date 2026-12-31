@@ -1808,9 +1808,24 @@ export const STEPS: StepInfo[] = [
       americas: "Stati Uniti neutrali (Pres. Woodrow Wilson, Segr. Stato William Jennings Bryan, 48 stelle). Canale di Panama non ancora aperto ufficialmente (aprirà il 15 agosto 1914). Messico: Pres. Victoriano Huerta ancora al potere (cade il 15 lug), guerra civile rivoluzionaria dopo Zacatecas (23 giu) e porto di Veracruz occupato dagli Stati Uniti (21 apr – 23 nov 1914). Brasile sotto Hermes da Fonseca; Cuba, Panama, Haiti, Repubblica Dominicana, Bolivia e Guatemala pienamente sovrani e neutrali. Indie Occidentali Danesi ancora Danimarca.",
     },
   },
+  // ── 115: DIC 1913 (NUOVA PRIMA TAPPA CRONOLOGICA ASSOLUTA — CHIUSURA GUERRE BALCANICHE · 31 DIC 1913 · 116 FASI) ──
+  {
+    d: 'DIC 1913',
+    t: "Chiusura Guerre Balcaniche (Londra 30 Mag · Bucarest 10 Ago · Costantinopoli 29 Set · Atene 14 Nov / Enosis Creta 1° Dic · Protocollo Firenze 17 Dic), Albania Frammentata (NO Wied!), Al-Hasa Ibn Saud, Nigeria Ancora Divisa (Nord/Sud · Pre-1° Gen 1914!), Fezzan Nord ITA (Murzuk/Ghat Liberi!), Tuva Pre-RUS, Simla Aperta, Canberra Fondata & Giolitti/Doumergue/Kokovtsov/Yamamoto/Maiorescu/Wilson/Huerta (≤ 31 Dic 1913)",
+    headline: 'NO Nigeria Unificata (1° Gen 1914!) / NO Guglielmo di Wied (Mar 1914) / NO Brătianu, Goremykin, Salandra, Ōkuma, Viviani / NO Tuva Russa / NO Murzuk ITA / NO Veracruz USA / NO Convenzione Simla (Lug 1914) / NO Sarajevo',
+    desc: "Al 31 dicembre 1913 (nuova prima tappa cronologica assoluta, 116 fasi totali) si chiude il ciclo delle Guerre Balcaniche: i trattati di Londra (30 mag), Bucarest (10 ago), Costantinopoli (29 set), Atene (14 nov · Enosis formale di Creta il 1° dic) e il Protocollo di Firenze (17 dic) hanno ridisegnato la penisola balcanica (Macedonia spartita tra Serbia e Grecia, Dobrugia Meridionale alla Romania, Tracia Occidentale alla Bulgaria, Tracia Orientale ed Edirne recuperate dall'Impero Ottomano). Il Principato d'Albania è riconosciuto ma ancora privo di Guglielmo di Wied (arriverà il 7 mar 1914) e frammentato tra Valona (Ismail Qemali), Albania Centrale (Essad Pascià), Scutari (presidio internazionale) ed Epiro Settentrionale (ancora occupato dalla Grecia). Nel 1913 si segnalano la Sublime Porta (23 gen, Said Halim Pascià da giu), la conquista saudita di Al-Hasa (mag), la Convenzione Anglo-Ottomana (29 lug), la Dichiarazione Sino-Russa sulla Mongolia Esterna (5 nov), l'apertura della Conferenza di Simla (ott), la fondazione di Canberra (12 mar · Melbourne capitale) e la Nigeria ANCORA divisa in Settentrionale e Meridionale (unificazione domani, 1° gen 1914!). In Libia la colonna Miani raggiunge il Fezzan settentrionale (Socna/Brak/Sebha), ma Murzuk e Ghat restano libere. Alla guida: Giolitti (ITA), Doumergue (FRA), Kokovtsov (RUS), Yamamoto (JAP), Maiorescu (ROM), Wilson (USA · Fed Reserve Act 23 dic), Huerta (MEX · NO Veracruz!), Lij Iyasu (ETH dopo morte Menelik II 12 dic) e Costantino I (GRE).",
+    theaterEvents: {
+      europe: "Trattati di Londra (30 mag), Bucarest (10 ago), Costantinopoli (29 set), Atene (14 nov · Enosis Creta 1° dic) e Protocollo di Firenze (17 dic). Serbia (Macedonia del Vardar, Kosovo · NO reggenza Alessandro!), Montenegro (evacuata Scutari mag), Grecia (Salonicco, Kavala, Giannina, Creta, isole egee de facto · Re Costantino I dal 18 mar), Bulgaria (Tracia Occ., persa Dobrugia Merid.), Romania (Dobrugia Merid. · PM Maiorescu!), Impero Ottomano (Tracia Orientale ed Edirne recuperate!). Albania frammentata senza Guglielmo di Wied (Valona Qemali, Essad Durazzo, Scutari internaz., Epiro Nord GRE · bandiera ALB_1912!). Europa occ./centrale in pace: Giolitti (ITA), Doumergue (FRA · Poincaré), Kokovtsov (RUS · San Pietroburgo), Tisza (HUN), affare di Zabern (GER), Ulster/Irish Volunteers (UK).",
+      asia: "Impero Ottomano: colpo di Stato Sublime Porta (23 gen), Said Halim Pascià (giu), triumvirato CUP. Al-Hasa (Hofuf, Qatif) conquistata da Ibn Saud (mag 1913 -> Emirato del Nejd e Hasa). Convenzione Anglo-Ottomana (29 lug) su Kuwait/Bahrein/Qatar. Dichiarazione Sino-Russa sulla Mongolia Esterna (5 nov · pre-Kjachta 1915). Urjanchaj/Tuva NON ancora protettorato russo (apr 1914!). Conferenza di Simla sul Tibet aperta ott 1913 (pre-firma lug 1914!). Cina: Yuan Shikai eletto Pres. (10 ott) e KMT fuorilegge (nov · pre-Compatto mag 1914!). Giappone: PM Amm. Yamamoto Gonnohyōe (pre-Ōkuma apr 1914!). Australia: Canberra fondata (12 mar · capitale Melbourne). Colonie tedesche in Asia/Pacifico 100% integre (Qingdao, Nuova Guinea, Micronesia, Samoa, Nauru).",
+      africa: "DETTAGLIO CRITICO: Nigeria ANCORA divisa tra Protettorato della Nigeria Settentrionale (NGA_NORTH_1900) e Colonia/Protettorato della Nigeria Meridionale (NGA_SOUTH_1900) — unificazione domani, 1° gen 1914! Libia Italiana: Tripolitania consolidata e colonna Miani nel Fezzan settentrionale (Socna/Brak/Sebha); Murzuk e Ghat ANCORA non occupate (mar–ago 1914!) + interno cirenaico senussita. Egitto: Chedivato (EGY_1882 a 1 mezzaluna/1 stella · sovranità ottomana de iure). Etiopia: muore Menelik II (12 dic), subentra Lij Iyasu. Sudafrica: Natives Land Act (giu). Colonie tedesche 100% integre (Togo, Kamerun/Neukamerun, SWA, AOT).",
+      americas: "Stati Uniti: Woodrow Wilson giura 28° Presidente (4 mar 1913, W. J. Bryan Seg. Stato); XVI/XVII Emendamento; Federal Reserve Act (23 dic 1913). Messico: Decena Trágica (feb), dittatura Victoriano Huerta vs Carranza/Villa/Zapata — NESSUNA occupazione USA di Veracruz (solo 21 apr 1914!). Canale di Panama in allagamento finale ma NON ancora aperto (15 ago 1914). Haiti e Repubblica Dominicana pienamente indipendenti.",
+    },
+  },
 ];
 
-/** Indice stabile dello scenario baseline pre-bellico 28 Giugno 1914 (nuova prima tappa cronologica assoluta, 115 fasi). */
+/** Indice stabile dello scenario 31 Dicembre 1913 — Chiusura Guerre Balcaniche (nuova prima tappa cronologica assoluta, 116 fasi). */
+export const STEP_DIC_1913 = 115;
+/** Indice stabile dello scenario baseline pre-bellico 28 Giugno 1914 (posizionato cronologicamente tra 115 e 113). */
 export const STEP_GIU_1914 = 114;
 /** Indice stabile dello scenario intercalato 31 Dicembre 1914 (posizionato cronologicamente tra 114 e 112). */
 export const STEP_DIC_1914 = 113;
@@ -1887,8 +1902,9 @@ export const STEP_DIC_1945 = 84;
 /** Indice stabile dello scenario intercalato 31 Dicembre 1946 (posizionato cronologicamente tra 84 e 19). */
 export const STEP_DIC_1946 = 85;
 
-/** Sequenza cronologica canonica dell'intera timeline: GIU 1914 (114) -> DIC 1914 (113) -> MAG 1915 (112) -> ... -> DIC 1999 (76). */
+/** Sequenza cronologica canonica dell'intera timeline: DIC 1913 (115) -> GIU 1914 (114) -> DIC 1914 (113) -> ... -> DIC 1999 (76). */
 export const TIMELINE_ORDER: readonly number[] = [
+  STEP_DIC_1913,
   STEP_GIU_1914,
   STEP_DIC_1914,
   STEP_MAG_1915,

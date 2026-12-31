@@ -5,7 +5,8 @@ import { resolveFeature, resolveHB, applyStep68Overrides, applyStep69Overrides, 
 import { isFrenchPacificProvince } from './frenchPacificProvinces';
 import { getOwnerMeta } from './owners';
 import { getExtendedToponym } from './historicalToponyms';
-import { STEPS, STEP_GIU_1914, STEP_DIC_1914, STEP_MAG_1915, STEP_DIC_1915, STEP_AGO_1916, STEP_DIC_1916, STEP_APR_1917, STEP_DIC_1917, STEP_MAR_1918, STEP_LUG_1918, STEP_OTT_1918, STEP_DIC_1918, STEP_DIC_1919, STEP_DIC_1920, STEP_DIC_1921, STEP_DIC_1922, STEP_DIC_1923, STEP_DIC_1924, STEP_DIC_1925, STEP_DIC_1926, STEP_DIC_1927, STEP_DIC_1928, STEP_DIC_1929, STEP_DIC_1930, STEP_DIC_1931, STEP_DIC_1932, STEP_DIC_1933, STEP_DIC_1934, STEP_DIC_1935, STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938, STEP_DIC_1939, STEP_DIC_1940, STEP_DIC_1942, STEP_DIC_1943, STEP_DIC_1945, STEP_DIC_1946 } from './historySteps';
+import { STEPS, STEP_DIC_1913, STEP_GIU_1914, STEP_DIC_1914, STEP_MAG_1915, STEP_DIC_1915, STEP_AGO_1916, STEP_DIC_1916, STEP_APR_1917, STEP_DIC_1917, STEP_MAR_1918, STEP_LUG_1918, STEP_OTT_1918, STEP_DIC_1918, STEP_DIC_1919, STEP_DIC_1920, STEP_DIC_1921, STEP_DIC_1922, STEP_DIC_1923, STEP_DIC_1924, STEP_DIC_1925, STEP_DIC_1926, STEP_DIC_1927, STEP_DIC_1928, STEP_DIC_1929, STEP_DIC_1930, STEP_DIC_1931, STEP_DIC_1932, STEP_DIC_1933, STEP_DIC_1934, STEP_DIC_1935, STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938, STEP_DIC_1939, STEP_DIC_1940, STEP_DIC_1942, STEP_DIC_1943, STEP_DIC_1945, STEP_DIC_1946 } from './historySteps';
+import { applyDec1913Overrides } from './dec1913Overrides';
 import { applyJun1914Overrides } from './jun1914Overrides';
 import { applyDec1914Overrides } from './dec1914Overrides';
 import { applyMay1915Overrides } from './may1915Overrides';
@@ -328,12 +329,12 @@ function applyEarlyEraSanitation(
   res: ResolvedTerritory
 ): ResolvedTerritory {
   let out = res;
-  // 1914–1921 (steps 100..114): il Giappone è potenza Alleata / membro fondatore SdN
-  if (step >= 100 && step <= 114 && out.o === 'JAP' && out.fac !== 'Alleati') {
+  // 1913–1921 (steps 100..115): il Giappone è potenza Alleata / membro fondatore SdN
+  if (step >= 100 && step <= 115 && out.o === 'JAP' && out.fac !== 'Alleati') {
     out = { ...out, fac: 'Alleati' };
   }
-  // CHN_SHANDONG pre-settembre 1930 (steps 92..114): rimuove anacronismo "Han Fuju" (governatore solo 1930–1937!)
-  if (fidUpper === 'CHN_SHANDONG' && step >= 92 && step <= 114) {
+  // CHN_SHANDONG pre-settembre 1930 (steps 92..115): rimuove anacronismo "Han Fuju" (governatore solo 1930–1937!)
+  if (fidUpper === 'CHN_SHANDONG' && step >= 92 && step <= 115) {
     const cleanName =
       step >= 100 ? 'Shandong Sheng (Jinan · Ferrovia Jiaoji Contesa)' :
       step >= 97  ? 'Shandong Sheng (Jinan — Rep. di Cina Beiyang)' :
@@ -439,6 +440,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
   }
   if (
     WWI_WEST_SPLIT_PARENTS[earlyFidUpper] &&
+    step !== STEP_DIC_1913 &&
     step !== STEP_GIU_1914 &&
     step !== STEP_DIC_1914 &&
     step !== STEP_MAG_1915 &&
@@ -497,7 +499,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
       historicalContext: note,
     };
   }
-  if (earlyFidUpper === 'SO_OLTREGIUBA' && step !== STEP_DIC_1924 && step !== STEP_DIC_1923 && step !== STEP_DIC_1922 && step !== STEP_DIC_1921 && step !== STEP_DIC_1920 && step !== STEP_DIC_1919 && step !== STEP_DIC_1918 && step !== STEP_OTT_1918 && step !== STEP_LUG_1918 && step !== STEP_MAR_1918 && step !== STEP_DIC_1917 && step !== STEP_APR_1917 && step !== STEP_DIC_1916 && step !== STEP_AGO_1916 && step !== STEP_DIC_1915 && step !== STEP_MAG_1915 && step !== STEP_DIC_1914 && step !== STEP_GIU_1914) {
+  if (earlyFidUpper === 'SO_OLTREGIUBA' && step !== STEP_DIC_1924 && step !== STEP_DIC_1923 && step !== STEP_DIC_1922 && step !== STEP_DIC_1921 && step !== STEP_DIC_1920 && step !== STEP_DIC_1919 && step !== STEP_DIC_1918 && step !== STEP_OTT_1918 && step !== STEP_LUG_1918 && step !== STEP_MAR_1918 && step !== STEP_DIC_1917 && step !== STEP_APR_1917 && step !== STEP_DIC_1916 && step !== STEP_AGO_1916 && step !== STEP_DIC_1915 && step !== STEP_MAG_1915 && step !== STEP_DIC_1914 && step !== STEP_GIU_1914 && step !== STEP_DIC_1913) {
     const parentView = {
       ...feature,
       id: 'HIST_XX_ITALIAN_SOMALILAND',
@@ -537,6 +539,13 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
       },
     };
     return refineManMejSplitTimeline(earlyFidUpper, step, resolveHistoricalTruth(parentView, step));
+  }
+  // Scenario 31 Dicembre 1913 (Step 115 — Chiusura Guerre Balcaniche · 116 fasi): parte da base 0 + override dic 1913
+  if (step === STEP_DIC_1913) {
+    const base0 = resolveHistoricalTruth(feature, 0);
+    const over = applyDec1913Overrides(feature, base0);
+    const out = over.note && over.note !== base0.note ? { ...over, historicalContext: over.note } : over;
+    return applyEarlyEraSanitation(earlyFidUpper, step, out);
   }
   // Scenario baseline pre-bellico GIU 1914 (Step 114 — 28 Giugno 1914, Vigilia di Sarajevo · 115 fasi): parte da base 0 + override giu 1914
   if (step === STEP_GIU_1914) {

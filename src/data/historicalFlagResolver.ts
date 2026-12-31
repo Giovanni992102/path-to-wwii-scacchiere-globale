@@ -135,7 +135,8 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   95: '1926-12-31', // DIC 1926: Germania nella SdN & Locarno; Preavvisi BRA/SPR; Dichiarazione Balfour; Colonia evacuata; Spedizione del Nord KMT (16 vs 28 BEIYANG); Hejaz & Sultanato Nejd; Mosul Iraq; Fine Rif; Gomel' BSSR; Era Shōwa.
   96: '1925-12-31', // DIC 1925: Germania FUORI SdN; Firma Locarno; Ruhr evacuata ma Colonia occupata; Rep. d'Albania; Reza Shah Pahlavi; URSS 6 SSR (Gomel' RSFSR); Svalbard NOR; Sakhalin Nord URSS; Caduta Hejaz -> Nejd; ASIR indip.; Mosul contestata; RIF attiva; Oltre Giuba ITA; Canton KMT (3 vs 41).
   97: '1924-12-31', // DIC 1924: Intercalato tra DIC 1923 e DIC 1925 · Estinzione Stato Libero di Fiume (Tr. Roma 27 gen / 22 feb); 1ª Costituzione URSS (31 gen, 4 SSR; morte Lenin 21 gen / Leningrado 26 gen; delimitazione Asia Centrale 27 ott; RSSA Moldava 12 ott; 1° allargamento RSSB mar; RUS_SFSR_1918); Abolizione Califfato (3 mar) & Losanna in vigore (6 ago); 2ª Rep. Ellenica (25 mar, GRE_1924); Rep. Popolare di Mongolia (26 nov, Ulan Bator, MON_1924); Fine occupazione USA & ingresso SdN Rep. Dominicana (29 set — unico nuovo membro 1924; GER ancora fuori!); Piano Dawes / Reichsmark (Ruhr & tutte e 3 le zone renane ANCORA occupate!); Crisi Matteotti (NO 3 gen 1925!); 2° Baldwin / Cartel des Gauches; Ebert/Marx; Principato Albania (Zogu 24 dic, ALB_1920); Kristiania (non Oslo!); Sakhalin Nord ANCORA JAP; Sun Yat-sen vivo a Canton (2 vs 42 BEIYANG); Hejaz spaccato (SA02 La Mecca/Ta'if Nejd vs SA03/SA07 Medina/Gedda HEJAZ_1917); ASIR indip.; RIF massima espansione (Xauen); Oltre Giuba ancora Kenya; Giarabub ancora Egitto; Khuzestan sottomesso (Qajar titolare).
-  114: '1914-06-28', // GIU 1914: Nuova prima tappa cronologica assoluta (115 fasi) · Belle Époque / Vigilia di Sarajevo · Pace generale, Triplice Alleanza vs Intesa, RUS_EMP_1896 (NO cantone giallo!), EGY_1882 (1 mezzaluna/1 stella!), colonie GER integre, NO KUW_1914
+  115: '1913-12-31', // DIC 1913: Nuova prima tappa cronologica assoluta (116 fasi) · Chiusura Guerre Balcaniche (Londra, Bucarest, Costantinopoli, Atene/Creta Enosis, Firenze), Albania ALB_1912 (NO Wied!), Al-Hasa SAU, Nigeria Nord/Sud separate (NGA_NORTH_1900 / NGA_SOUTH_1900), Fezzan Nord ITA (Murzuk/Ghat liberi!), Tuva MON (pre-RUS!), NO Veracruz!
+  114: '1914-06-28', // GIU 1914: Belle Époque / Vigilia di Sarajevo · Pace generale, Triplice Alleanza vs Intesa, RUS_EMP_1896 (NO cantone giallo!), EGY_1882 (1 mezzaluna/1 stella!), colonie GER integre, NO KUW_1914
   113: '1914-12-31', // DIC 1914: Scoppio WWI, Marna/Ypres I, Łódź GER, Liepāja/Varsavia/Lwów/Bucovina RUS, Przemyśl AHE assediata, Kolubara SER libera, Sarıkamış, Basra/Qurna UK, Cipro UK, Egitto Hussein Kamel (EGY_1914), SWA GER, ITA/BUL/ROM/GRE/POR/USA/Cina neutrali
   112: '1915-05-31', // MAG 1915: Nuova prima tappa cronologica assoluta (113 fasi) · Italia in guerra solo vs AHE, Gorlice-Tarnów, Przemyśl/Lwów/Varsavia RUS, Gallipoli Helles/Anzac, Van RUS, solo Basra UK, Windhoek SAF, Ventuno Richieste (BEIYANG_1912)
   111: '1915-12-31', // DIC 1915: Nuova prima tappa cronologica assoluta (112 fasi) · Bulgaria in guerra, Grande Ritirata, Crollo Serbia, MNE indip., Capo Helles, Kut assediata, SWA SAF, Impero di Cina Yuan Shikai (EMP_CHINA_1915), Darīn, Kjachta, Haiti USA
@@ -4837,6 +4838,36 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: "Blue Ensign britannica con l'elefante e la palma d'Africa occidentale e la sigla 'G.C.' coronata fino all'indipendenza del Ghana il 6 marzo 1957.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/gh-colon.html',
+  },
+  {
+    entity_id: 'NGA_NORTH_1900',
+    match_codes: ['NGA_NORTH_1900'],
+    common_name: 'Protettorato della Nigeria Settentrionale (1900–1913)',
+    historical_name: 'Northern Nigeria Protectorate — Blue Ensign (pre-Unificazione 1° Gen 1914)',
+    valid_from: '1900-01-01',
+    valid_to: '1913-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Northern_Nigeria_Protectorate_(1900–1914).svg',
+    wikidata_item_id: 'Q1850865',
+    license: 'Public Domain',
+    historical_rationale: "Blue Ensign britannica con stemma del Protettorato della Nigeria Settentrionale, ancora distinto dalla Nigeria Meridionale al 31 dicembre 1913 (l'unificazione nella Colonia e Protettorato della Nigeria entrerà in vigore il giorno seguente, 1° gennaio 1914).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ng-hist.html',
+  },
+  {
+    entity_id: 'NGA_SOUTH_1900',
+    match_codes: ['NGA_SOUTH_1900'],
+    common_name: 'Colonia e Protettorato della Nigeria Meridionale (1900–1913)',
+    historical_name: 'Southern Nigeria Protectorate — Blue Ensign (pre-Unificazione 1° Gen 1914)',
+    valid_from: '1900-01-01',
+    valid_to: '1913-12-31',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Southern_Nigeria_Protectorate_(1900–1914).svg',
+    wikidata_item_id: 'Q2158478',
+    license: 'Public Domain',
+    historical_rationale: "Blue Ensign britannica con stemma della Colonia e Protettorato della Nigeria Meridionale, ancora separata dalla Nigeria Settentrionale al 31 dicembre 1913 (unificata il 1° gennaio 1914).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ng-hist.html',
   },
   {
     entity_id: 'NGA_1914',
@@ -11526,7 +11557,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     match_codes: ['KHIVA', 'KHIVA_1917', 'KHANATE_OF_KHIVA'],
     common_name: 'Khanato di Khiva (1914–1920)',
     historical_name: 'Khanato di Khiva — Corasmia (pre-Feb 1920)',
-    valid_from: '1914-01-01',
+    valid_from: '1910-01-01',
     valid_to: '1920-02-02',
     flag_status: 'official',
     flag_category: 'state_and_national',
@@ -11653,6 +11684,21 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: 'Ordine cromatico originario della Rivolta Araba (nero-verde-bianco con triangolo rosso) usato dal Regno del Hejaz e dall’amministrazione araba di Faysal a Damasco (OETA Est) fino al 1920.',
     fotw_url: 'https://www.crwflags.com/fotw/flags/ps-revo.html',
+  },
+  {
+    entity_id: 'ALB_1912',
+    match_codes: ['ALB_1912', 'ALB', 'ALBANIA'],
+    common_name: "Governo Provvisorio d'Albania (1912–Mar 1914)",
+    historical_name: "Albania Indipendente — Aquila Bicipite Nera su Rosso (Pre-Wied 7 Mar 1914)",
+    valid_from: '1912-11-28',
+    valid_to: '1914-03-06',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Provisional_Government_of_Albania_(1912–1914).svg',
+    wikidata_item_id: 'Q1850819',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera rossa con aquila bicipite nera del Governo Provvisorio di Valona (Ismail Qemali, 28 novembre 1912 – 6 marzo 1914), priva dello scudo e del pavone del Principe Guglielmo di Wied (giunto a Durazzo solo il 7 marzo 1914).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/al_1912.html',
   },
   {
     entity_id: 'ALB_1914',
@@ -12329,7 +12375,7 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     match_codes: ['SENUSSI', 'SENUSSIA', 'KUFRA', 'CYRENAICA_SENUSSI'],
     common_name: 'Ordine Senussita — Resistenza Cirenaica & Kufra (1914–1931)',
     historical_name: 'Senussia / Emirato e Resistenza Cirenaica di Kufra (fino al 20 Gen 1931)',
-    valid_from: '1914-01-01',
+    valid_from: '1911-01-01',
     valid_to: '1931-01-20',
     flag_status: 'de_facto',
     flag_category: 'state_war',
