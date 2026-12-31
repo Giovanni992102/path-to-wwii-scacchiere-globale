@@ -10,6 +10,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_GIU_1914,
   STEP_DIC_1914,
   STEP_MAG_1915,
   STEP_DIC_1915,
@@ -170,6 +171,14 @@ export function refineManMejSplitTimeline(
   step: number,
   parentRes: ResolvedTerritory
 ): ResolvedTerritory {
+  // 0t. Scenario GIU 1914 (Step 114): TUTTE le split = BEIYANG (Repubblica di Cina, 5 colori BEIYANG_1912)
+  if (step === STEP_GIU_1914) {
+    if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
+      const note = '28 Giugno 1914: Repubblica di Cina neutrale (Pres. Yuan Shikai · 5 colori BEIYANG_1912).';
+      return { ...parentRes, o: 'BEIYANG', fac: 'Neutrale', adminEntity: 'Repubblica di Cina — Yuan Shikai Pres. (BEIYANG_1912)', note, historicalContext: note };
+    }
+    return parentRes;
+  }
   // 0s. Scenario DIC 1914 (Step 113): TUTTE le split = BEIYANG (Repubblica di Cina, 5 colori BEIYANG_1912, NO Ventuno Richieste!)
   if (step === STEP_DIC_1914) {
     if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {

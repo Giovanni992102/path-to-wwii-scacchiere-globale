@@ -1795,9 +1795,24 @@ export const STEPS: StepInfo[] = [
       americas: "Canale di Panama aperto (15 ago). USA neutrali (Wilson / W. J. Bryan · NO guerra sottomarina feb 1915, NO Lusitania). Messico: cade Huerta (lug), USA evacuano Veracruz (23 nov), guerra civile Carranza vs Villa/Zapata (MEX_1893). Haiti e Rep. Dominicana pienamente sovrane (NO Marines!). Indie Occidentali Danesi ancora DEN.",
     },
   },
+  // ── 114: GIU 1914 (NUOVA PRIMA TAPPA CRONOLOGICA ASSOLUTA — BASELINE BELLE ÉPOQUE / VIGILIA DI SARAJEVO · 28 GIU 1914 · 115 FASI) ──
+  {
+    d: 'GIU 1914',
+    t: "Belle Époque & Vigilia di Sarajevo (28 Giugno 1914 · Pace Generale tra le Grandi Potenze · Triplice Alleanza vs Triplice Intesa · 4 Imperi Integri · San Pietroburgo · Colonie Tedesche Integre · Egitto Chedivato & Cipro de iure Ottomani · Fezzan Italiano · Canale di Panama Pre-Apertura · Veracruz USA)",
+    headline: 'NO Prima Guerra Mondiale / NO Crisi di Luglio / NO Pietrogrado / NO Cantone Giallo Russo / NO Sultanato Egitto / NO Canale di Panama Aperto / NO Occupazioni in Belgio, Francia, Polonia, Galizia o Serbia',
+    desc: "Mattina del 28 giugno 1914 (nuova prima tappa cronologica assoluta, 115 fasi totali): ultima fotografia globale del mondo della Belle Époque in tempo di pace generale immediatamente prima dell'attentato di Sarajevo. La Triplice Alleanza (Impero Tedesco con Guglielmo II e Moltke il Giovane, Austria-Ungheria con Francesco Giuseppe I e l'Arciduca Francesco Ferdinando vivo, e Regno d'Italia con Vittorio Emanuele III, Salandra e San Giuliano · Papa Pio X vivo!) fronteggia diplomaticamente la Triplice Intesa (Regno Unito di Giorgio V e Asquith, Terza Repubblica Francese di Poincaré/Viviani con Jean Jaurès vivo, Impero Russo di Nicola II da San Pietroburgo senza cantone giallo) legata all'Alleanza Anglo-Giapponese. L'Impero Ottomano (neutrale), il Belgio, il Lussemburgo, la Serbia, il Montenegro, la Romania (Re Carlo I vivo!), la Bulgaria, la Grecia (Venizelos), il Principato d'Albania (Guglielmo di Wied), il Portogallo, la Spagna, gli USA (Wilson/Bryan, Canale di Panama non ancora aperto), il Messico (Victoriano Huerta ancora presidente, Veracruz occupata dagli USA), la Cina (5 colori), il Siam e il Brasile sono tutti in pace o fuori da alleanze belliche. I confini europei pre-bellici e l'intero impero coloniale tedesco (Qingdao/Kiautschou, Nuova Guinea Tedesca, Micronesia, Samoa, Togo, Kamerun, Africa del Sud-Ovest e Africa Orientale Tedesca) sono integri al 100%; Cipro ed Egitto (bandiera a 1 mezzaluna e 1 stella) restano formalmente sotto sovranità ottomana ma controllati dal Regno Unito; il Fezzan è ancora presidiato dall'Italia.",
+    theaterEvents: {
+      europe: "Tempo di pace generale alla vigilia di Sarajevo (mattina del 28 giugno 1914). Imperi Tedesco (Alsazia-Lorena, Posnania, Danzica, Memel, Eupen-Malmedy, Schleswig Nord · Moltke il Giovane capo S.M., Canale di Kiel allargato il 24 giu), Austro-Ungarico (Trentino, Trieste, Fiume, Dalmazia, Bosnia, Galizia incl. Przemyśl/Lwów, Bucovina · Arciduca Francesco Ferdinando ancora vivo!) e Russo (San Pietroburgo, tricolore senza cantone giallo · intera Polonia del Congresso, Baltici, Finlandia, Bessarabia, Kars/Ardahan) intatti nei confini 1914. Belgio, Lussemburgo, Francia NE, Serbia, Montenegro, Romania (Re Carlo I vivo!), Bulgaria, Grecia (Venizelos), Principato d'Albania unificato (Principe Guglielmo di Wied a Durazzo), Portogallo e Spagna tutti neutrali. Italia nella Triplice Alleanza (San Giuliano agli Esteri · Papa Pio X vivo in Vaticano). UK: crisi dell'Home Rule in Irlanda.",
+      asia: "Impero Ottomano neutrale e integro al 100% (Costantinopoli, Anatolia, Van, Gallipoli, Siria, Libano, Palestina, Transgiordania, intera Mesopotamia incl. Basra/Qurna, Hejaz e Yemen). Impero del Giappone (Taishō, PM Ōkuma) legato al Regno Unito dall'Alleanza Anglo-Giapponese. Concessione tedesca di Kiautschou/Qingdao (Tsingtau) e colonie tedesche del Pacifico (Nuova Guinea Tedesca, Nauru, Samoa, Marianne, Caroline, Marshall e Palau) tutte integre sotto bandiera GER_1871. Protettorato russo sull'Urjanchaj/Tuva (17 apr 1914). Repubblica di Cina neutrale a 5 colori (Yuan Shikai). Mongolia Esterna pre-Kjachta; Siam neutrale (elefante bianco); Tibet e Afghanistan pre-trattati WWI; Kuwait senza bandiera KWT del dic 1914.",
+      africa: "Impero coloniale tedesco in Africa integro al 100%: Togoland, Kamerun (Douala, Yaoundé, Garoua), Africa del Sud-Ovest (Windhoek) e Africa Orientale Tedesca (Dar es Salaam, Tabora, Ruanda, Burundi). Egitto: Chedivato sotto sovranità ottomana de iure ma occupato de facto dal Regno Unito (Chedivè Abbas II Hilmi, Lord Kitchener · bandiera khediviale EGY_1882 a 1 mezzaluna e 1 stella · intero Sinai EGY). Cipro: amministrazione britannica con sovranità ottomana de iure. Libia Italiana: Tripolitania, Cirenaica costiera e Fezzan (Murzuk, Sebha, Ghat) ancora presidiati dall'Italia (solo l'entroterra profondo cirenaico è senussita).",
+      americas: "Stati Uniti neutrali (Pres. Woodrow Wilson, Segr. Stato William Jennings Bryan, 48 stelle). Canale di Panama non ancora aperto ufficialmente (aprirà il 15 agosto 1914). Messico: Pres. Victoriano Huerta ancora al potere (cade il 15 lug), guerra civile rivoluzionaria dopo Zacatecas (23 giu) e porto di Veracruz occupato dagli Stati Uniti (21 apr – 23 nov 1914). Brasile sotto Hermes da Fonseca; Cuba, Panama, Haiti, Repubblica Dominicana, Bolivia e Guatemala pienamente sovrani e neutrali. Indie Occidentali Danesi ancora Danimarca.",
+    },
+  },
 ];
 
-/** Indice stabile dello scenario intercalato 31 Maggio 1915 (nuova prima tappa cronologica assoluta, prima di DIC 1915). */
+/** Indice stabile dello scenario baseline pre-bellico 28 Giugno 1914 (nuova prima tappa cronologica assoluta, 115 fasi). */
+export const STEP_GIU_1914 = 114;
+/** Indice stabile dello scenario intercalato 31 Dicembre 1914 (posizionato cronologicamente tra 114 e 112). */
 export const STEP_DIC_1914 = 113;
 /** Indice stabile dello scenario intercalato 31 Maggio 1915 (posizionato cronologicamente tra 113 e 111). */
 export const STEP_MAG_1915 = 112;
@@ -1872,8 +1887,9 @@ export const STEP_DIC_1945 = 84;
 /** Indice stabile dello scenario intercalato 31 Dicembre 1946 (posizionato cronologicamente tra 84 e 19). */
 export const STEP_DIC_1946 = 85;
 
-/** Sequenza cronologica canonica dell'intera timeline: MAG 1915 (112) -> DIC 1915 (111) -> AGO 1916 (110) -> ... -> DIC 1999 (76). */
+/** Sequenza cronologica canonica dell'intera timeline: GIU 1914 (114) -> DIC 1914 (113) -> MAG 1915 (112) -> ... -> DIC 1999 (76). */
 export const TIMELINE_ORDER: readonly number[] = [
+  STEP_GIU_1914,
   STEP_DIC_1914,
   STEP_MAG_1915,
   STEP_DIC_1915,

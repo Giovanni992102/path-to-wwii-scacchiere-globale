@@ -135,7 +135,8 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   95: '1926-12-31', // DIC 1926: Germania nella SdN & Locarno; Preavvisi BRA/SPR; Dichiarazione Balfour; Colonia evacuata; Spedizione del Nord KMT (16 vs 28 BEIYANG); Hejaz & Sultanato Nejd; Mosul Iraq; Fine Rif; Gomel' BSSR; Era Shōwa.
   96: '1925-12-31', // DIC 1925: Germania FUORI SdN; Firma Locarno; Ruhr evacuata ma Colonia occupata; Rep. d'Albania; Reza Shah Pahlavi; URSS 6 SSR (Gomel' RSFSR); Svalbard NOR; Sakhalin Nord URSS; Caduta Hejaz -> Nejd; ASIR indip.; Mosul contestata; RIF attiva; Oltre Giuba ITA; Canton KMT (3 vs 41).
   97: '1924-12-31', // DIC 1924: Intercalato tra DIC 1923 e DIC 1925 · Estinzione Stato Libero di Fiume (Tr. Roma 27 gen / 22 feb); 1ª Costituzione URSS (31 gen, 4 SSR; morte Lenin 21 gen / Leningrado 26 gen; delimitazione Asia Centrale 27 ott; RSSA Moldava 12 ott; 1° allargamento RSSB mar; RUS_SFSR_1918); Abolizione Califfato (3 mar) & Losanna in vigore (6 ago); 2ª Rep. Ellenica (25 mar, GRE_1924); Rep. Popolare di Mongolia (26 nov, Ulan Bator, MON_1924); Fine occupazione USA & ingresso SdN Rep. Dominicana (29 set — unico nuovo membro 1924; GER ancora fuori!); Piano Dawes / Reichsmark (Ruhr & tutte e 3 le zone renane ANCORA occupate!); Crisi Matteotti (NO 3 gen 1925!); 2° Baldwin / Cartel des Gauches; Ebert/Marx; Principato Albania (Zogu 24 dic, ALB_1920); Kristiania (non Oslo!); Sakhalin Nord ANCORA JAP; Sun Yat-sen vivo a Canton (2 vs 42 BEIYANG); Hejaz spaccato (SA02 La Mecca/Ta'if Nejd vs SA03/SA07 Medina/Gedda HEJAZ_1917); ASIR indip.; RIF massima espansione (Xauen); Oltre Giuba ancora Kenya; Giarabub ancora Egitto; Khuzestan sottomesso (Qajar titolare).
-  113: '1914-12-31', // DIC 1914: Nuova prima tappa cronologica assoluta (114 fasi) · Scoppio WWI, Marna/Ypres I, Łódź GER, Liepāja/Varsavia/Lwów/Bucovina RUS, Przemyśl AHE assediata, Kolubara SER libera, Sarıkamış, Basra/Qurna UK, Cipro UK, Egitto Hussein Kamel (EGY_1914), SWA GER, ITA/BUL/ROM/GRE/POR/USA/Cina neutrali
+  114: '1914-06-28', // GIU 1914: Nuova prima tappa cronologica assoluta (115 fasi) · Belle Époque / Vigilia di Sarajevo · Pace generale, Triplice Alleanza vs Intesa, RUS_EMP_1896 (NO cantone giallo!), EGY_1882 (1 mezzaluna/1 stella!), colonie GER integre, NO KUW_1914
+  113: '1914-12-31', // DIC 1914: Scoppio WWI, Marna/Ypres I, Łódź GER, Liepāja/Varsavia/Lwów/Bucovina RUS, Przemyśl AHE assediata, Kolubara SER libera, Sarıkamış, Basra/Qurna UK, Cipro UK, Egitto Hussein Kamel (EGY_1914), SWA GER, ITA/BUL/ROM/GRE/POR/USA/Cina neutrali
   112: '1915-05-31', // MAG 1915: Nuova prima tappa cronologica assoluta (113 fasi) · Italia in guerra solo vs AHE, Gorlice-Tarnów, Przemyśl/Lwów/Varsavia RUS, Gallipoli Helles/Anzac, Van RUS, solo Basra UK, Windhoek SAF, Ventuno Richieste (BEIYANG_1912)
   111: '1915-12-31', // DIC 1915: Nuova prima tappa cronologica assoluta (112 fasi) · Bulgaria in guerra, Grande Ritirata, Crollo Serbia, MNE indip., Capo Helles, Kut assediata, SWA SAF, Impero di Cina Yuan Shikai (EMP_CHINA_1915), Darīn, Kjachta, Haiti USA
   110: '1916-08-31', // AGO 1916: Nuova prima tappa cronologica assoluta (111 fasi) · Offensiva Brusilov, Romania in guerra (27 ago), Gorizia, Verdun/Somme, Hindenburg-Ludendorff, Rivolta Araba (HEJAZ_1916), Dar es Salaam ancora GER, MEX_1893 pre-20 set
@@ -10894,11 +10895,26 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     fotw_url: 'https://www.crwflags.com/fotw/flags/tr.html',
   },
   {
+    entity_id: 'EGY_1882',
+    match_codes: ['EGY_1882', 'EGY', 'EG', 'EGYPT', 'EGITTO'],
+    common_name: "Chedivato d'Egitto — Bandiera Rossa (1882–18 Dic 1914)",
+    historical_name: "Chedivato d'Egitto — Bandiera Khediviale a Una Mezzaluna e Una Stella (Pre-Sultanato)",
+    valid_from: '1882-01-01',
+    valid_to: '1914-12-18',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Egypt_(1844-1867).svg',
+    wikidata_item_id: 'Q189729',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera rossa con una sola mezzaluna bianca e una sola stella bianca a cinque punte in uso nel Chedivato d'Egitto (formalmente sotto sovranità ottomana de iure ma occupato de facto dal Regno Unito) fino al 18 dicembre 1914; la bandiera a tre mezzelune e tre stelle (EGY_1914) entrò in vigore con la proclamazione del Sultanato d'Egitto il 19 dicembre 1914.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/eg_1882.html',
+  },
+  {
     entity_id: 'EGY_1914',
     match_codes: ['EGY_1914', 'EGY', 'EG', 'EGYPT', 'EGITTO'],
     common_name: "Regno d'Egitto — Bandiera Rossa (1882–1923)",
     historical_name: "Regno d'Egitto — Insegna Rossa a Tre Mezzelune Bianche (usata fino al 9 Dic 1923)",
-    valid_from: '1882-01-01',
+    valid_from: '1914-12-19',
     valid_to: '1923-12-09',
     flag_status: 'official',
     flag_category: 'state_and_national',
@@ -11533,6 +11549,21 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: 'Bandiera di Stato siamese rossa con elefante bianco in paramenti reali su piedistallo (Rama VI), rimasta in vigore fino al 27 settembre 1917 prima dell’introduzione della bandiera Trairanga a cinque strisce il 28 settembre 1917.',
     fotw_url: 'https://www.crwflags.com/fotw/flags/th_hist.html',
+  },
+  {
+    entity_id: 'RUS_EMP_1896',
+    match_codes: ['RUS_EMP_1896', 'RUS_EMP', 'RUSSIAN_EMPIRE'],
+    common_name: 'Impero Russo — Tricolore Nazionale (1896–1917)',
+    historical_name: 'Impero Russo — Tricolore Bianco-Blu-Rosso Senza Cantone Giallo (Pre-Settembre 1914)',
+    valid_from: '1896-05-11',
+    valid_to: '1914-09-07',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Russia.svg',
+    wikidata_item_id: 'Q34266',
+    license: 'Public Domain',
+    historical_rationale: "Tricolore nazionale ufficiale bianco-blu-rosso (proporzioni 2:3) dell'Impero Russo, adottato stabilmente nel 1896 prima dell'autorizzazione del cantone giallo con l'aquila bicipite Romanov per uso patriottico privato (8 settembre 1914, RUS_EMP_1914).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ru_hist.html',
   },
   {
     entity_id: 'RUS_EMP_1914',

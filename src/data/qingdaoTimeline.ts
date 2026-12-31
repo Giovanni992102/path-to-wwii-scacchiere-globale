@@ -1,6 +1,7 @@
 import type { ResolvedTerritory } from '../types';
 import { getOwnerMeta } from './owners';
 import {
+  STEP_GIU_1914,
   STEP_DIC_1914,
   STEP_MAG_1915,
   STEP_DIC_1915,
@@ -128,6 +129,18 @@ export function refineQingdaoTimeline(
   step: number,
   parentRes: ResolvedTerritory
 ): ResolvedTerritory {
+  // 28 Giugno 1914: Concessione tedesca integra di Kiautschou (Tsingtau, affitto 99 anni 1898–1914)
+  if (step === STEP_GIU_1914) {
+    const gerFac = getOwnerMeta('GER', step).f;
+    return withText(
+      parentRes,
+      'GER',
+      gerFac,
+      'Qingdao / Kiautschou (Tsingtau — Protettorato Impero Tedesco)',
+      "28 Giugno 1914: territorio in affitto tedesco di Kiautschou (1898–1997, base navale dello Squadrone dell'Asia Orientale, Gov. Alfred Meyer-Waldeck · co-flag BEIYANG per sovranità nominale cinese). Integra fino all'assedio nippo-britannico (set–nov 1914).",
+      'Impero Tedesco — Kiautschou / Tsingtau (Gov. A. Meyer-Waldeck · Co-flag BEIYANG)'
+    );
+  }
   // 1914–1921: Ex-concessione tedesca di Kiautschou (1898–1914) occupata dal Giappone (7 Nov 1914 – 10 Dic 1922)
   if (JAP_OCC_1914_1921_STEPS.has(step)) {
     const japFac = getOwnerMeta('JAP', step).f;

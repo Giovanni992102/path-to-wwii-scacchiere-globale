@@ -14,6 +14,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_GIU_1914,
   STEP_DIC_1914,
   STEP_MAG_1915,
   STEP_DIC_1915,
@@ -187,6 +188,27 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   const fid = String(feature?.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
   const meta = SAUDI_PROVINCE_META[fid];
   if (!meta) return base;
+
+  if (step === STEP_GIU_1914) {
+    if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {
+      const note =
+        "28 Giugno 1914: Emirato del Jabal Shammar (dinastia Al Rashid, capitale Ha’il) indipendente e neutrale.";
+      return { ...base, o: 'HAIL', fac: 'Neutrale', name: fid === 'SA06' ? "Ha’il — Emirato del Jabal Shammar (Al Rashid)" : `${meta.hist1931Name} — Jabal Shammar`, adminEntity: 'Emirato del Jabal Shammar (HAIL_1920)', note, historicalContext: note };
+    }
+    if (fid === 'SA02' || fid === 'SA03' || fid === 'SA07') {
+      const note =
+        '28 Giugno 1914: intero Hejaz (Mecca, Gedda, Medina, Yanbu, Ta’if, Al-Wajh, Tabuk) pienamente ottomano e NEUTRALE (Impero Ottomano ancora in pace!).';
+      return { ...base, o: 'TUR', fac: 'Neutrale', name: `${meta.hist1931Name} — Vilayet Ottomano del Hejaz`, adminEntity: 'Impero Ottomano — Vilayet del Hejaz (Neutrale)', note, historicalContext: note };
+    }
+    if (fid === 'SA09' || fid === 'SA14') {
+      const note =
+        "28 Giugno 1914: Emirato Idriside dell'Asir (ASIR_1909 · pre-Trattato Anglo-Idrisita 30 apr 1915).";
+      return { ...base, o: 'ASIR', fac: 'Neutrale', name: `${meta.hist1931Name} — Emirato dell'Asir`, adminEntity: "Emirato dell'Asir (Neutrale)", note, historicalContext: note };
+    }
+    const note =
+      '28 Giugno 1914: Emirato del Nejd e Hasa (Ibn Saud · NEJD_1913 · pre-Trattato di Darīn 26 dic 1915).';
+    return { ...base, o: 'SAU', fac: 'Neutrale', name: `${meta.hist1931Name} — Nejd e Hasa`, adminEntity: 'Emirato del Nejd e Hasa (NEJD_1913)', note, historicalContext: note };
+  }
 
   if (step === STEP_DIC_1914) {
     if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {
