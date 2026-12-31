@@ -321,6 +321,44 @@ export function healOrphanTerritory(feature: any, step: number): ResolvedTerrito
  * 3. RISOLUZIONE INTEGRATA DELLA VERITÀ STORICA
  * Combina georesolver, precisione geometrica e toponomastica dinamica con zero tolleranza per i buchi neri.
  */
+function applyEarlyEraSanitation(
+  fidUpper: string,
+  step: number,
+  res: ResolvedTerritory
+): ResolvedTerritory {
+  let out = res;
+  // 1914–1921 (steps 100..113): il Giappone è potenza Alleata / membro fondatore SdN
+  if (step >= 100 && step <= 113 && out.o === 'JAP' && out.fac !== 'Alleati') {
+    out = { ...out, fac: 'Alleati' };
+  }
+  // CHN_SHANDONG pre-settembre 1930 (steps 92..113): rimuove anacronismo "Han Fuju" (governatore solo 1930–1937!)
+  if (fidUpper === 'CHN_SHANDONG' && step >= 92 && step <= 113) {
+    const cleanName =
+      step >= 100 ? 'Shandong Sheng (Jinan · Ferrovia Jiaoji Contesa)' :
+      step >= 97  ? 'Shandong Sheng (Jinan — Rep. di Cina Beiyang)' :
+      step >= 94  ? 'Shandong Sheng (Jinan — Zhang Zongchang / Beiyang)' :
+      step === 93 ? 'Shandong Sheng (Jinan — Spedizione del Nord / Crisi 1928)' :
+                    'Shandong Sheng (Jinan — Repubblica di Cina KMT)';
+    const curName = String(out.name || '');
+    const curAdmin = String(out.adminEntity || '');
+    const curNote = String(out.note || '');
+    if (curName.includes('Han Fuju') || curAdmin.includes('Han Fuju') || curNote.includes('Han Fuju')) {
+      out = {
+        ...out,
+        name: curName.includes('Han Fuju') ? cleanName : out.name,
+        adminEntity: curAdmin.includes('Han Fuju') ? cleanName : out.adminEntity,
+        note: curNote.includes('Han Fuju')
+          ? 'Provincia dello Shandong (Repubblica di Cina · amministrazione provinciale pre-1930).'
+          : out.note,
+        historicalContext: curNote.includes('Han Fuju')
+          ? 'Provincia dello Shandong (Repubblica di Cina · amministrazione provinciale pre-1930).'
+          : out.historicalContext,
+      };
+    }
+  }
+  return out;
+}
+
 export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerritory {
   if (!feature) {
     return { o: 'NEU', name: 'Territorio Sconosciuto', fac: 'Neutrale' };
@@ -502,212 +540,168 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
   if (step === STEP_DIC_1914) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyDec1914Overrides(feature, base0);
-    if (over.note && over.note !== base0.note) {
-      return { ...over, historicalContext: over.note };
-    }
-    return over;
+    const out = over.note && over.note !== base0.note ? { ...over, historicalContext: over.note } : over;
+    return applyEarlyEraSanitation(earlyFidUpper, step, out);
   }
 
   // Scenario intercalato MAG 1915 (Step 112 — nuova prima tappa cronologica assoluta, 113 fasi): parte da base 0 + override mag 1915
   if (step === STEP_MAG_1915) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyMay1915Overrides(feature, base0);
-    if (over.note && over.note !== base0.note) {
-      return { ...over, historicalContext: over.note };
-    }
-    return over;
+    const out = over.note && over.note !== base0.note ? { ...over, historicalContext: over.note } : over;
+    return applyEarlyEraSanitation(earlyFidUpper, step, out);
   }
   // Scenario intercalato DIC 1915 (Step 111 — posizionato cronologicamente tra 112 e 110): parte da base 0 + override dic 1915
   if (step === STEP_DIC_1915) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyDec1915Overrides(feature, base0);
-    if (over.note && over.note !== base0.note) {
-      return { ...over, historicalContext: over.note };
-    }
-    return over;
+    const out = over.note && over.note !== base0.note ? { ...over, historicalContext: over.note } : over;
+    return applyEarlyEraSanitation(earlyFidUpper, step, out);
   }
   // Scenario intercalato AGO 1916 (Step 110 — posizionato cronologicamente tra 111 e 109): parte da base 0 + override ago 1916
   if (step === STEP_AGO_1916) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyAgo1916Overrides(feature, base0);
-    if (over.note && over.note !== base0.note) {
-      return { ...over, historicalContext: over.note };
-    }
-    return over;
+    const out = over.note && over.note !== base0.note ? { ...over, historicalContext: over.note } : over;
+    return applyEarlyEraSanitation(earlyFidUpper, step, out);
   }
   // Scenario intercalato DIC 1916 (Step 109 — posizionato cronologicamente tra 110 e 108): parte da base 0 + override dic 1916
   if (step === STEP_DIC_1916) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyDic1916Overrides(feature, base0);
-    if (over.note && over.note !== base0.note) {
-      return { ...over, historicalContext: over.note };
-    }
-    return over;
+    const out = over.note && over.note !== base0.note ? { ...over, historicalContext: over.note } : over;
+    return applyEarlyEraSanitation(earlyFidUpper, step, out);
   }
   // Scenario intercalato APR 1917 (Step 108 — nuova prima tappa cronologica assoluta, 109 fasi): parte da base 0 + override apr 1917
   if (step === STEP_APR_1917) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyApr1917Overrides(feature, base0);
-    if (over.note && over.note !== base0.note) {
-      return { ...over, historicalContext: over.note };
-    }
-    return over;
+    const out = over.note && over.note !== base0.note ? { ...over, historicalContext: over.note } : over;
+    return applyEarlyEraSanitation(earlyFidUpper, step, out);
   }
   // Scenario intercalato DIC 1917 (Step 107 — nuova prima tappa cronologica assoluta, 108 fasi): parte da base 0 + override dic 1917
   if (step === STEP_DIC_1917) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyDec1917Overrides(feature, base0);
-    if (over.note && over.note !== base0.note) {
-      return { ...over, historicalContext: over.note };
-    }
-    return over;
+    const out = over.note && over.note !== base0.note ? { ...over, historicalContext: over.note } : over;
+    return applyEarlyEraSanitation(earlyFidUpper, step, out);
   }
   // Scenario intercalato MAR 1918 (Step 106 — nuova prima tappa cronologica assoluta, 107 fasi): parte da base 0 + override fine inverno 1918
   if (step === STEP_MAR_1918) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyMar1918Overrides(feature, base0);
-    if (over.note && over.note !== base0.note) {
-      return { ...over, historicalContext: over.note };
-    }
-    return over;
+    const out = over.note && over.note !== base0.note ? { ...over, historicalContext: over.note } : over;
+    return applyEarlyEraSanitation(earlyFidUpper, step, out);
   }
 
   // Scenario intercalato LUG 1918 (Step 105 — estate 1918, Marna/Piave/Guerra Civile Russa): parte da base 0 + override estate 1918
   if (step === STEP_LUG_1918) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyJul1918Overrides(feature, base0);
-    if (over.note && over.note !== base0.note) {
-      return { ...over, historicalContext: over.note };
-    }
-    return over;
+    const out = over.note && over.note !== base0.note ? { ...over, historicalContext: over.note } : over;
+    return applyEarlyEraSanitation(earlyFidUpper, step, out);
   }
 
   // Scenario intercalato OTT 1918 (Step 104 — Salonicco & Mudros, dissoluzione AHE): parte da base 0 + override ott 1918 anti-nov/dic
   if (step === STEP_OTT_1918) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyOct1918Overrides(feature, base0);
-    if (over.note && over.note !== base0.note) {
-      return { ...over, historicalContext: over.note };
-    }
-    return over;
+    const out = over.note && over.note !== base0.note ? { ...over, historicalContext: over.note } : over;
+    return applyEarlyEraSanitation(earlyFidUpper, step, out);
   }
 
   // Scenario intercalato DIC 1918 (Step 103 — nuova prima tappa cronologica assoluta, 104 fasi): parte da base 0 + override 1918 anti-1919
   if (step === STEP_DIC_1918) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyDec1918Overrides(feature, base0);
-    if (over.note && over.note !== base0.note) {
-      return { ...over, historicalContext: over.note };
-    }
-    return over;
+    const out = over.note && over.note !== base0.note ? { ...over, historicalContext: over.note } : over;
+    return applyEarlyEraSanitation(earlyFidUpper, step, out);
   }
 
   // Scenario intercalato DIC 1919 (Step 102 — nuova prima tappa cronologica assoluta, 103 fasi): parte da base 0 + override 1919 anti-1920
   if (step === STEP_DIC_1919) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyDec1919Overrides(feature, base0);
-    if (over.note && over.note !== base0.note) {
-      return { ...over, historicalContext: over.note };
-    }
-    return over;
+    const out = over.note && over.note !== base0.note ? { ...over, historicalContext: over.note } : over;
+    return applyEarlyEraSanitation(earlyFidUpper, step, out);
   }
 
   // Scenario intercalato DIC 1920 (Step 101 — nuova prima tappa cronologica assoluta, 102 fasi): parte da base 0 + override 1920 anti-1921
   if (step === STEP_DIC_1920) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyDec1920Overrides(feature, base0);
-    if (over.note && over.note !== base0.note) {
-      return { ...over, historicalContext: over.note };
-    }
-    return over;
+    const out = over.note && over.note !== base0.note ? { ...over, historicalContext: over.note } : over;
+    return applyEarlyEraSanitation(earlyFidUpper, step, out);
   }
 
   // Scenario intercalato DIC 1921 (Step 100 — nuova prima tappa cronologica assoluta, 101 fasi): parte da base 0 + override 1921 anti-1922
   if (step === STEP_DIC_1921) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyDec1921Overrides(feature, base0);
-    if (over.note && over.note !== base0.note) {
-      return { ...over, historicalContext: over.note };
-    }
-    return over;
+    const out = over.note && over.note !== base0.note ? { ...over, historicalContext: over.note } : over;
+    return applyEarlyEraSanitation(earlyFidUpper, step, out);
   }
 
   // Scenario intercalato DIC 1922 (Step 99): parte da base 0 + override 1922 anti-1923
   if (step === STEP_DIC_1922) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyDec1922Overrides(feature, base0);
-    if (over.note && over.note !== base0.note) {
-      return { ...over, historicalContext: over.note };
-    }
-    return over;
+    const out = over.note && over.note !== base0.note ? { ...over, historicalContext: over.note } : over;
+    return applyEarlyEraSanitation(earlyFidUpper, step, out);
   }
 
   // Scenario intercalato DIC 1923 (Step 98): parte da base 0 + override 1923 anti-1924
   if (step === STEP_DIC_1923) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyDec1923Overrides(feature, base0);
-    if (over.note && over.note !== base0.note) {
-      return { ...over, historicalContext: over.note };
-    }
-    return over;
+    const out = over.note && over.note !== base0.note ? { ...over, historicalContext: over.note } : over;
+    return applyEarlyEraSanitation(earlyFidUpper, step, out);
   }
 
   // Scenario intercalato DIC 1924 (Step 97): parte da base 0 + override 1924 anti-1925
   if (step === STEP_DIC_1924) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyDec1924Overrides(feature, base0);
-    if (over.note && over.note !== base0.note) {
-      return { ...over, historicalContext: over.note };
-    }
-    return over;
+    const out = over.note && over.note !== base0.note ? { ...over, historicalContext: over.note } : over;
+    return applyEarlyEraSanitation(earlyFidUpper, step, out);
   }
 
   // Scenario intercalato DIC 1925 (Step 96 — nuova prima tappa cronologica assoluta): parte da base 0 + override 1925 anti-1926
   if (step === STEP_DIC_1925) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyDec1925Overrides(feature, base0);
-    if (over.note && over.note !== base0.note) {
-      return { ...over, historicalContext: over.note };
-    }
-    return over;
+    const out = over.note && over.note !== base0.note ? { ...over, historicalContext: over.note } : over;
+    return applyEarlyEraSanitation(earlyFidUpper, step, out);
   }
 
   // Scenario intercalato DIC 1926 (Step 95 — nuova prima tappa cronologica assoluta): parte da base 0 + override 1926 anti-1927
   if (step === STEP_DIC_1926) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyDec1926Overrides(feature, base0);
-    if (over.note && over.note !== base0.note) {
-      return { ...over, historicalContext: over.note };
-    }
-    return over;
+    const out = over.note && over.note !== base0.note ? { ...over, historicalContext: over.note } : over;
+    return applyEarlyEraSanitation(earlyFidUpper, step, out);
   }
 
   // Scenario intercalato DIC 1927 (Step 94 — nuova prima tappa cronologica assoluta): parte da base 0 + override 1927 anti-1928
   if (step === STEP_DIC_1927) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyDec1927Overrides(feature, base0);
-    if (over.note && over.note !== base0.note) {
-      return { ...over, historicalContext: over.note };
-    }
-    return over;
+    const out = over.note && over.note !== base0.note ? { ...over, historicalContext: over.note } : over;
+    return applyEarlyEraSanitation(earlyFidUpper, step, out);
   }
   // Scenario intercalato DIC 1928 (Step 93): parte da base 0 + override 1928 anti-1929
   if (step === STEP_DIC_1928) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyDec1928Overrides(feature, base0);
-    if (over.note && over.note !== base0.note) {
-      return { ...over, historicalContext: over.note };
-    }
-    return over;
+    const out = over.note && over.note !== base0.note ? { ...over, historicalContext: over.note } : over;
+    return applyEarlyEraSanitation(earlyFidUpper, step, out);
   }
   // Scenario intercalato DIC 1929 (Step 92): parte da base 0 + override 1929 anti-1930
   if (step === STEP_DIC_1929) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyDec1929Overrides(feature, base0);
-    if (over.note && over.note !== base0.note) {
-      return { ...over, historicalContext: over.note };
-    }
-    return over;
+    const out = over.note && over.note !== base0.note ? { ...over, historicalContext: over.note } : over;
+    return applyEarlyEraSanitation(earlyFidUpper, step, out);
   }
   // Scenario intercalato DIC 1930 (Step 91): parte da base 0 + override 1930 anti-1931
   if (step === STEP_DIC_1930) {
