@@ -32,7 +32,7 @@ const ETH_SOVEREIGN_FIDS = new Set([
 
 // Frontiera tedesca pre-bellica (Alsazia-Lorena + Corridoio/Danzica/Memel/Saar/Nordslesvig/Eupen/Hlučín/Alta Slesia/Posnania)
 const GER_FRONTIER_JUN1914_FIDS = new Set([
-  'FRF11', 'FRF12', 'FRF33', // Alsazia-Lorena
+  'FRF11', 'FRF12', 'FRF12_WWI_WEST', 'FRF33', // Alsazia-Lorena (incl. Thann / Dannemarie pre-ago 1914!)
   'PL_HIST_CORRIDOR', 'PL_SOLDAU_LUBAWA',
   'PL637', 'PL638', 'PL616', 'PL618', 'PL613',
   'DANZIG', 'MEMEL_HIST_TERRITORY',
@@ -47,7 +47,7 @@ const FRA_PEACETIME_JUN1914_FIDS = new Set([
   'FRE11', 'FRE21', 'FRF21',
   'FRE12_WWI_EAST', 'FRE23_WWI_EAST', 'FRE22_WWI_NE',
   'FRF23_WWI_NORTH', 'FRF32_WWI_NE', 'FRF31_WWI_NORTH',
-  'FR_HIST_POCHE_DUNKERQUE', 'FRE11_WWI_WEST', 'FRE21_WWI_SOUTH', 'FRF12_WWI_WEST',
+  'FR_HIST_POCHE_DUNKERQUE', 'FRE11_WWI_WEST', 'FRE21_WWI_SOUTH',
 ]);
 
 // Tutta la Polonia del Congresso = 100% Impero Russo al 28 giu 1914!
@@ -77,7 +77,7 @@ function isAheGaliciaKresy(fid: string): boolean {
 
 // Confine austro-italiano pre-bellico (AHE 100% intatto!)
 const AHE_ITALY_BORDER_JUN1914_FIDS = new Set([
-  'ITH10', 'ITH20', 'ITH43', 'ITH44',
+  'ITH10', 'ITH20', 'ITH20_WWI_SW', 'ITH43', 'ITH44',
   'IT_CARNARO_LIBURNIA', 'HR036', 'HR_HIST_BUIE', 'HIST_IT_ZARA_ZARA', 'IT_FIUME',
   'SI043', 'SI044', 'SI_HIST_KOPER', 'SI_HIST_POSTUMIA',
 ]);
@@ -190,7 +190,7 @@ export function applyJun1914Overrides(feature: any, base0: ResolvedTerritory): R
     return { ...res, o: 'FRA', fac: 'Alleati', adminEntity: 'Terza Repubblica Francese — Confine Pre-Bellico (1914)', note, historicalContext: note };
   }
   if (GER_FRONTIER_JUN1914_FIDS.has(fid)) {
-    const note = fid === 'FRF11' || fid === 'FRF12' || fid === 'FRF33'
+    const note = fid === 'FRF11' || fid === 'FRF12' || fid === 'FRF12_WWI_WEST' || fid === 'FRF33'
       ? "28 Giugno 1914: Reichsland Elsaß-Lothringen (Impero Tedesco, Strasburgo/Metz · pre-1918)."
       : '28 Giugno 1914: Impero Tedesco — Triplice Alleanza (Kaiser Guglielmo II · Bethmann Hollweg · Capo S.M. Helmuth von Moltke il Giovane!).';
     return { ...res, o: 'GER', fac: 'Asse', adminEntity: 'Impero Tedesco — Guglielmo II / Moltke il Giovane (GER_1871)', note, historicalContext: note };
@@ -223,6 +223,7 @@ export function applyJun1914Overrides(feature: any, base0: ResolvedTerritory): R
       fid === 'PL822' ? 'Przemyśl (Galizia Austro-Ungarica — Pace)' :
       fid === 'ITH10' ? 'Tirolo Meridionale / Bozen (AHE)' :
       fid === 'ITH20' ? 'Trento / Welschtirol (AHE)' :
+      fid === 'ITH20_WWI_SW' ? 'Trentino Meridionale / Val di Ledro / Ala / Avio (AHE)' :
       fid === 'ITH43' ? 'Gorizia & Gradisca / Monfalcone (AHE)' :
       fid === 'ITH44' ? 'Trieste / Triest (AHE)' :
       fid === 'HR036' ? 'Istria / Pola (AHE)' :

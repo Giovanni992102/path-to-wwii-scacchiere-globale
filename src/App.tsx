@@ -36836,6 +36836,8 @@ export default function App() {
           if (facAt('ITC4C', 'IT') !== 'Neutrale' || facAt('EL421', 'EL') !== 'Neutrale' || facAt('LYTB', 'LY') !== 'Neutrale' || facAt('LYZA', 'LY') !== 'Neutrale' || facAt('AL035', 'AL') !== 'Neutrale') {
             return fail('ita_not_neutral');
           }
+          if (ownAt('ITH20_WWI_SW', 'IT') !== 'AHE') return fail('ith20_wwi_sw_not_ahe_1914');
+          if (ownAt('FRF12_WWI_WEST', 'FR') !== 'FRA') return fail('frf12_wwi_west_not_fra_dic1914');
           if (ownAt('LYSB', 'LY') !== 'SENUSSI' || ownAt('LYMQ', 'LY') !== 'SENUSSI' || ownAt('LYGT', 'LY') !== 'SENUSSI') return fail('fezzan_not_senussi');
           if (ownAt('RS110', 'RS') !== 'SER' || ownAt('MK005', 'MK') !== 'SER') return fail('serbia_not_free');
           if (ownAt('ME000', 'ME') !== 'MNE') return fail('mne_not_free');
@@ -36961,7 +36963,10 @@ export default function App() {
           // Europa occidentale & centrale (ZERO occupazioni WWI!)
           if (resId('BE211').o !== 'BEL' || resId('BE241').o !== 'BEL' || resId('BE336').o !== 'GER') return fail('bel_err');
           if (resId('LU000').o !== 'LUX') return fail('lux_err');
-          if (resId('FRE11').o !== 'FRA' || resId('FRE12_WWI_EAST').o !== 'FRA' || resId('FRF11').o !== 'GER') return fail('fra_ger_err');
+          if (resId('FRE11').o !== 'FRA' || resId('FRE12_WWI_EAST').o !== 'FRA' || resId('FRF11').o !== 'GER' || resId('FRF12_WWI_WEST').o !== 'GER') return fail('fra_ger_err');
+          if (resId('ITH20_WWI_SW').o !== 'AHE') return fail('ith20_wwi_sw_not_ahe_114');
+          if (getSecondaryCoFlag('GER', 114, { fidUpper: 'FRF12_WWI_WEST' }) !== null) return fail('cf_frf12_west_114');
+          if (getSecondaryCoFlag('AHE', 114, { fidUpper: 'ITH20_WWI_SW' }) !== null) return fail('cf_ith20_sw_114');
           if (resId('PL711').o !== 'RUS_EMP' || resId('PL911').o !== 'RUS_EMP' || resId('LV003').o !== 'RUS_EMP') return fail('rus_pol_err');
           if (resId('SOV_ADM1_RUS_55_TUVA').o !== 'RUS_EMP') return fail('tuva_err');
           if (resId('PL822').o !== 'AHE' || resId('PL217').o !== 'AHE' || resId('RO215').o !== 'AHE' || resId('SOV_ADM1_UKR_89_CHERNIVTSI_OBLAST').o !== 'AHE') return fail('ahe_gal_err');
@@ -37053,6 +37058,9 @@ export default function App() {
           const resId = (id: string) => resolveHistoricalTruth({ id, properties: { id, NUTS_ID: id } }, 115);
 
           // Balcani & Albania frammentata
+          if (resId('FRF12_WWI_WEST').o !== 'GER' || resId('ITH20_WWI_SW').o !== 'AHE') return fail('pre_wwi_alsace_trentino_115');
+          if (getSecondaryCoFlag('GER', 115, { fidUpper: 'FRF12_WWI_WEST' }) !== null) return fail('cf_frf12_west_115');
+          if (getSecondaryCoFlag('AHE', 115, { fidUpper: 'ITH20_WWI_SW' }) !== null) return fail('cf_ith20_sw_115');
           if (resId('AL033').o !== 'GRE' || resId('AL034').o !== 'GRE') return fail('epirus_not_gre');
           if (resId('AL035').o !== 'ALB' || resId('AL015').o !== 'ALB' || resId('AL012').o !== 'ALB') return fail('alb_core');
           for (const c of ['EL431', 'EL432', 'EL433', 'EL434']) {

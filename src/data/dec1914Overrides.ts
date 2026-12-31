@@ -91,7 +91,7 @@ function isRusGaliciaOccupied(fid: string): boolean {
 
 // Confine prebellico austro-ungarico (Italia neutrale al 31 dic 1914!)
 const AHE_ITALY_BORDER_DIC1914_FIDS = new Set([
-  'ITH10', 'ITH20', 'ITH43', 'ITH44',
+  'ITH10', 'ITH20', 'ITH20_WWI_SW', 'ITH43', 'ITH44',
   'IT_CARNARO_LIBURNIA', 'HR036', 'HR_HIST_BUIE', 'HIST_IT_ZARA_ZARA', 'IT_FIUME',
   'SI043', 'SI044', 'SI_HIST_KOPER', 'SI_HIST_POSTUMIA',
 ]);
@@ -255,6 +255,7 @@ export function applyDec1914Overrides(feature: any, base0: ResolvedTerritory): R
       fid === 'PL822' ? 'Przemyśl (Assediata — Ancora AHE fino al 22 Mar 1915!)' :
       fid === 'ITH10' ? 'Tirolo Meridionale / Bozen (AHE)' :
       fid === 'ITH20' ? 'Trento / Welschtirol (AHE)' :
+      fid === 'ITH20_WWI_SW' ? 'Trentino Meridionale / Val di Ledro / Ala / Avio (AHE · Italia Neutrale)' :
       fid === 'ITH43' ? 'Gorizia & Monfalcone (AHE · Italia Neutrale)' :
       fid === 'ITH44' ? 'Trieste / Triest (AHE)' :
       fid === 'HR036' ? 'Istria / Pola (AHE)' :

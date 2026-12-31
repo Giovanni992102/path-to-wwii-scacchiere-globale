@@ -31,7 +31,7 @@ const ETH_SOVEREIGN_FIDS = new Set([
 ]);
 
 const GER_FRONTIER_DIC1913_FIDS = new Set([
-  'FRF11', 'FRF12', 'FRF33',
+  'FRF11', 'FRF12', 'FRF12_WWI_WEST', 'FRF33',
   'PL_HIST_CORRIDOR', 'PL_SOLDAU_LUBAWA',
   'PL637', 'PL638', 'PL616', 'PL618', 'PL613',
   'DANZIG', 'MEMEL_HIST_TERRITORY',
@@ -45,7 +45,7 @@ const FRA_PEACETIME_DIC1913_FIDS = new Set([
   'FRE11', 'FRE21', 'FRF21',
   'FRE12_WWI_EAST', 'FRE23_WWI_EAST', 'FRE22_WWI_NE',
   'FRF23_WWI_NORTH', 'FRF32_WWI_NE', 'FRF31_WWI_NORTH',
-  'FR_HIST_POCHE_DUNKERQUE', 'FRE11_WWI_WEST', 'FRE21_WWI_SOUTH', 'FRF12_WWI_WEST',
+  'FR_HIST_POCHE_DUNKERQUE', 'FRE11_WWI_WEST', 'FRE21_WWI_SOUTH',
 ]);
 
 const RUS_EMP_POLAND_DIC1913_FIDS = new Set([
@@ -72,7 +72,7 @@ function isAheGaliciaKresy(fid: string): boolean {
 }
 
 const AHE_ITALY_BORDER_DIC1913_FIDS = new Set([
-  'ITH10', 'ITH20', 'ITH43', 'ITH44',
+  'ITH10', 'ITH20', 'ITH20_WWI_SW', 'ITH43', 'ITH44',
   'IT_CARNARO_LIBURNIA', 'HR036', 'HR_HIST_BUIE', 'HIST_IT_ZARA_ZARA', 'IT_FIUME',
   'SI043', 'SI044', 'SI_HIST_KOPER', 'SI_HIST_POSTUMIA',
 ]);
@@ -188,7 +188,7 @@ export function applyDec1913Overrides(feature: any, base0: ResolvedTerritory): R
     return { ...res, o: 'FRA', fac: 'Alleati', adminEntity: 'Terza Repubblica Francese — Poincaré / Doumergue', note, historicalContext: note };
   }
   if (GER_FRONTIER_DIC1913_FIDS.has(fid)) {
-    const note = fid === 'FRF11' || fid === 'FRF12' || fid === 'FRF33'
+    const note = fid === 'FRF11' || fid === 'FRF12' || fid === 'FRF12_WWI_WEST' || fid === 'FRF33'
       ? "31 Dicembre 1913: Reichsland Elsaß-Lothringen — crisi politica dell'affare di Zabern al Reichstag!"
       : '31 Dicembre 1913: Impero Tedesco — Triplice Alleanza (Guglielmo II · Bethmann Hollweg · Moltke il Giovane · GER_1871).';
     return { ...res, o: 'GER', fac: 'Asse', adminEntity: 'Impero Tedesco — Guglielmo II / Moltke il Giovane (GER_1871)', note, historicalContext: note };
