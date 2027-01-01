@@ -1,0 +1,14 @@
+import { registerRemoteFlag } from './flags/remoteFlagHydrator';
+/**
+ * Bandiere storiche ufficiali verbatim scaricate da Wikimedia Commons per lo scenario 31 Dicembre 1917 (Step 107).
+ * Generato via scratch/download_dec1917_flags.cjs — ZERO bandiere disegnate a mano.
+ */
+
+// Flag_of_Crimean_People's_Republic_1917.svg (115 bytes, source: https://upload.wikimedia.org/wikipedia/commons/9/9f/Flag_of_Crimean_People%27s_Republic_1917.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original)
+export const CRIMEA_PR_1917_RAW_DATA_URI = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iNjAwIj48cGF0aCBmaWxsPSIjMDBBM0REIiBkPSJNMCAwaDkwMHY2MDBIMHoiLz48L3N2Zz4NCg==';
+
+// Flag_of_Alash_Autonomy.svg (80206 bytes, source: https://upload.wikimedia.org/wikipedia/commons/8/83/Flag_of_Alash_Autonomy.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original)
+export const ALASH_1917_RAW_DATA_URI = registerRemoteFlag("src/data/dec1917Flags.ts", "ALASH_1917_RAW_DATA_URI");
+
+// Flag_of_the_Turkestan_(Kokand)_Autonomy.svg (649 bytes, source: https://upload.wikimedia.org/wikipedia/commons/d/d1/Flag_of_the_Turkestan_%28Kokand%29_Autonomy.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original)
+export const KOKAND_1917_RAW_DATA_URI = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NTAiIGhlaWdodD0iMzAwIj48cGF0aCBzdHlsZT0iZmlsbDojMDA3MmNlIiBkPSJNMCAwaDQ1MHYzMDBIMHoiLz48cGF0aCBzdHlsZT0iZmlsbDojZGExMjFhIiBkPSJNMCAwaDQ1MHYxNTBIMHoiLz48cGF0aCBkPSJNMjI1IDUwYy01NS4yMjggMC0xMDAgNDQuNzcyLTEwMCAxMDBzNDQuNzcyIDEwMCAxMDAgMTAwYzE3Ljc0IDAgMzQuMzk5LTQuNjE3IDQ4Ljg0NC0xMi43MTktMi4xLjE1LTQuMjA3LjIxOS02LjM0NC4yMTktNDguMzI1IDAtODcuNS0zOS4xNzUtODcuNS04Ny41czM5LjE3NS04Ny41IDg3LjUtODcuNWMyLjEzNyAwIDQuMjQ1LjA2OCA2LjM0NC4yMTlDMjU5LjM5OSA1NC42MTcgMjQyLjc0IDUwIDIyNSA1MHoiIHN0eWxlPSJmaWxsOiNmZmYiLz48cGF0aCBkPSJtNTI0Ljg0OCAxNzkuNTc2LTM0Ljc1NS0yNS40ODItMzQuODY0IDI1LjMzMyAxMy40OTQtNDAuOTI5LTM0Ljg2Ny0yNS4zMyA0My4wOTYuMTg3IDEzLjMxNS00MC45ODggMTMuMTQgNDEuMDQ0IDQzLjA5Ny0uMDAyLTM0Ljk3NSAyNS4xOHoiIHRyYW5zZm9ybT0ibWF0cml4KDAgLjg4NzczIC0uODg2MTMgMCA0MTkuMTI3IC0yODUuMTQ2KSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjwvc3ZnPg==';
