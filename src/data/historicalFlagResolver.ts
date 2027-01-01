@@ -135,7 +135,8 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   95: '1926-12-31', // DIC 1926: Germania nella SdN & Locarno; Preavvisi BRA/SPR; Dichiarazione Balfour; Colonia evacuata; Spedizione del Nord KMT (16 vs 28 BEIYANG); Hejaz & Sultanato Nejd; Mosul Iraq; Fine Rif; Gomel' BSSR; Era Shōwa.
   96: '1925-12-31', // DIC 1925: Germania FUORI SdN; Firma Locarno; Ruhr evacuata ma Colonia occupata; Rep. d'Albania; Reza Shah Pahlavi; URSS 6 SSR (Gomel' RSFSR); Svalbard NOR; Sakhalin Nord URSS; Caduta Hejaz -> Nejd; ASIR indip.; Mosul contestata; RIF attiva; Oltre Giuba ITA; Canton KMT (3 vs 41).
   97: '1924-12-31', // DIC 1924: Intercalato tra DIC 1923 e DIC 1925 · Estinzione Stato Libero di Fiume (Tr. Roma 27 gen / 22 feb); 1ª Costituzione URSS (31 gen, 4 SSR; morte Lenin 21 gen / Leningrado 26 gen; delimitazione Asia Centrale 27 ott; RSSA Moldava 12 ott; 1° allargamento RSSB mar; RUS_SFSR_1918); Abolizione Califfato (3 mar) & Losanna in vigore (6 ago); 2ª Rep. Ellenica (25 mar, GRE_1924); Rep. Popolare di Mongolia (26 nov, Ulan Bator, MON_1924); Fine occupazione USA & ingresso SdN Rep. Dominicana (29 set — unico nuovo membro 1924; GER ancora fuori!); Piano Dawes / Reichsmark (Ruhr & tutte e 3 le zone renane ANCORA occupate!); Crisi Matteotti (NO 3 gen 1925!); 2° Baldwin / Cartel des Gauches; Ebert/Marx; Principato Albania (Zogu 24 dic, ALB_1920); Kristiania (non Oslo!); Sakhalin Nord ANCORA JAP; Sun Yat-sen vivo a Canton (2 vs 42 BEIYANG); Hejaz spaccato (SA02 La Mecca/Ta'if Nejd vs SA03/SA07 Medina/Gedda HEJAZ_1917); ASIR indip.; RIF massima espansione (Xauen); Oltre Giuba ancora Kenya; Giarabub ancora Egitto; Khuzestan sottomesso (Qajar titolare).
-  119: '1909-12-31', // DIC 1909: Nuova prima tappa cronologica assoluta (120 fasi) · Impero di Corea ancora esistente (Daehan Jeguk · KOR_1897 Taegeukgi + co-flag JAP · pre-annessione 29 ago 1910!), Sudafrica Britannico Pre-Unione (4 colonie UK · pre-Unione 31 mag 1910!), Regno del Portogallo Monarchico (Re Manuel II · bandiera reale blu-bianca POR_1830 · pre-Repubblica 5 ott 1910!), Congo Francese Pre-AEF (decreto AEF 15 gen 1910!), Principato del Montenegro (pre-Regno 28 ago 1910!), Impero Qing 100% intatto (QING_1889), Impero Ottomano intatto (Mehmed V · Hüseyin Hilmi Pascià), Marocco MAR_1666, USA 46★ (USA_46), SIA_1855 (Rama V vivo!), SLV_1875, CRETE_1898, EGY_1882, RUS_EMP_1896!
+  120: '1908-12-31', // DIC 1908: Nuova prima tappa cronologica assoluta (121 fasi) · Rivoluzione Giovani Turchi (Abdülhamid II ancora Sultano!), Crisi Bosniaca (BIH_1908 · non ancora riconosciuta!) & Indipendenza Bulgara (non ancora riconosciuta!), Congo Belga (15 nov · CONGO_BEL · Re Leopoldo II vivo!), Siam su Kedah/Perlis/Kelantan/Terengganu (pre-Bangkok 10 mar 1909 · SIA_1855!), Cuba sotto Governo Provvisorio USA (co-flag USA · fino al 28 gen 1909!), USA 46★ (4 lug 1908 · USA_46 · Theodore Roosevelt!), Impero Qing 100% intatto (Puyi 2 dic · Yuan Shikai ancora in carica · QING_1889), Impero di Corea protettorato JAP (Itō Hirobumi vivo · KOR_1897), Regno Portogallo Monarchico (Manuel II · POR_1830), Principato Montenegro (MNE_1905), Persia guerra civile costituzionale (NO RUS_EMP a Tabriz!), Marocco (Abd al-Hafid · MAR_1666 · NO Melilla!), Creta (CRETE_1898 · truppe internazionali!), Egitto (EGY_1882), RUS_EMP_1896!
+  119: '1909-12-31', // DIC 1909: Impero di Corea ancora esistente (Daehan Jeguk · KOR_1897 Taegeukgi + co-flag JAP · pre-annessione 29 ago 1910!), Sudafrica Britannico Pre-Unione (4 colonie UK · pre-Unione 31 mag 1910!), Regno del Portogallo Monarchico (Re Manuel II · bandiera reale blu-bianca POR_1830 · pre-Repubblica 5 ott 1910!), Congo Francese Pre-AEF (decreto AEF 15 gen 1910!), Principato del Montenegro (pre-Regno 28 ago 1910!), Impero Qing 100% intatto (QING_1889), Impero Ottomano intatto (Mehmed V · Hüseyin Hilmi Pascià), Marocco MAR_1666, USA 46★ (USA_46), SIA_1855 (Rama V vivo!), SLV_1875, CRETE_1898, EGY_1882, RUS_EMP_1896!
   118: '1910-12-31', // DIC 1910: Annessione Corea al Giappone (Chōsen, 29 ago — bandiera coreana soppressa!), Unione Sudafricana (31 mag, SAF_1910), Rivoluzione Portogallo (5 ott, vessillo verde-rosso provvisorio 1° dic · NO Costituzione 1911!), AEF (15 gen · NO Neukamerun!), Regno del Montenegro (28 ago, MNE_1910), Impero Qing 100% intatto (QING_1889 su Cina, Tibet/Lhasa, Mongolia Esterna & Urjanchaj — ZERO Xinhai!), Impero Ottomano intatto (Libia, Dodecaneso, Balcani, Al-Hasa & Yemen TUR — ZERO Guerra Italo-Turca!), Marocco MAR_1666 pre-Fès/pre-Agadir, USA 46★ (USA_46), SIA_1855, SLV_1875, CRETE_1898, EGY_1882, RUS_EMP_1896!
   117: '1911-12-31', // DIC 1911: Rivoluzione Xinhai (QING_1889 vs XINHAI_1911 · Puyi sul trono, Sun Yat-sen non insediato!), Mongolia indipendente 29 dic, Guerra Italo-Turca (5 teste di ponte libiche ITA · Dodecaneso & Misurata TUR!), Agadir / Marocco MAR_1666 pre-Fès, Europa Ottomana 100% intatta, Durbar Delhi (Calcutta / Bengala diviso!), USA 46★ (USA_46), SAF_1910, SIA_1855, SLV_1875!
   116: '1912-12-31', // DIC 1912: Prima Guerra Balcanica & Armistizio di Çatalca (SENZA Grecia!), 4 fortezze ottomane assediate (Edirne, Giannina, Scutari, Chio), Albania Valona (ALB_1912), Stato Cretese (CRETE_1898), Ouchy (Libia costiera & Dodecaneso ITA), Fès/Madrid (Marocco rossa piena MAR_1666), fine Qing / BEIYANG_1912, Al-Hasa ANCORA TUR, Neukamerun GER, Urga, USA 48★ / Taft!
@@ -6050,6 +6051,21 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: 'Bandiera usata dall\'amministrazione collaborazionista del generale Milan Nedić sotto comando militare tedesco in Serbia fino alla liberazione di Belgrado (20 ottobre 1944).',
     fotw_url: 'https://www.crwflags.com/fotw/flags/rs_1941.html',
+  },
+  {
+    entity_id: 'BIH_1908',
+    match_codes: ['BIH', 'BIH_1908', 'BOSNIA_1908'],
+    common_name: 'Condominio di Bosnia ed Erzegovina (1908–1918)',
+    historical_name: 'Kondominium Bosnien und Herzegowina — Bandiera Provinciale Rosso-Gialla (5 Ott 1908 – 29 Ott 1918)',
+    valid_from: '1908-10-05',
+    valid_to: '1918-10-29',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Bosnia_(1908–1918).svg',
+    wikidata_item_id: 'Q781495',
+    license: 'Public Domain',
+    historical_rationale: 'Bandiera provinciale bicolore orizzontale rosso-gialla del Condominio Austro-Ungarico di Bosnia ed Erzegovina adottata a seguito dell’annessione unilaterale proclamata dall’Imperatore Francesco Giuseppe I il 5–6 ottobre 1908 (non ancora riconosciuta internazionalmente al 31 dicembre 1908).',
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ba-ah.html',
   },
   {
     entity_id: 'MNE_1905',
@@ -13642,6 +13658,12 @@ export function validateFlagAgainstAnachronism(
     return {
       isValid: false,
       reason: "Milan Nedić's Government of National Salvation flag applies only between August 29, 1941 and October 20, 1944",
+    };
+  }
+  if (metadata.entity_id === 'BIH_1908' && (targetDate < '1908-10-05' || targetDate > '1918-10-29')) {
+    return {
+      isValid: false,
+      reason: 'Austro-Hungarian Condominium of Bosnia and Herzegovina provincial flag (BIH_1908) applies only between October 5, 1908 and October 29, 1918',
     };
   }
   if (metadata.entity_id === 'MNE_1905' && (targetDate < '1905-12-19' || targetDate >= '1910-08-28')) {

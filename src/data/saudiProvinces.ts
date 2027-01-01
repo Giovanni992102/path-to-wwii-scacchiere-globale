@@ -14,6 +14,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1908,
   STEP_DIC_1909,
   STEP_DIC_1910,
   STEP_DIC_1911,
@@ -194,8 +195,8 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   const meta = SAUDI_PROVINCE_META[fid];
   if (!meta) return base;
 
-  if (step === STEP_DIC_1909 || step === STEP_DIC_1910 || step === STEP_DIC_1911 || step === STEP_DIC_1912) {
-    const dtLabel = step === STEP_DIC_1909 ? '31 Dicembre 1909' : step === STEP_DIC_1910 ? '31 Dicembre 1910' : step === STEP_DIC_1911 ? '31 Dicembre 1911' : '31 Dicembre 1912';
+  if (step === STEP_DIC_1908 || step === STEP_DIC_1909 || step === STEP_DIC_1910 || step === STEP_DIC_1911 || step === STEP_DIC_1912) {
+    const dtLabel = step === STEP_DIC_1908 ? '31 Dicembre 1908' : step === STEP_DIC_1909 ? '31 Dicembre 1909' : step === STEP_DIC_1910 ? '31 Dicembre 1910' : step === STEP_DIC_1911 ? '31 Dicembre 1911' : '31 Dicembre 1912';
     if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {
       const note =
         `${dtLabel}: Emirato del Jabal Shammar (dinastia Al Rashid, capitale Ha’il) indipendente.`;
@@ -205,6 +206,8 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
       const isAlHasa = fid === 'SA04';
       const note = isAlHasa
         ? `${dtLabel} (anti-anacronismo critico!): Al-Hasa (Hofuf, Qatif) è ANCORA controllata dall’Impero Ottomano (Ibn Saud la conquisterà solo nel maggio 1913!).`
+        : step === STEP_DIC_1908
+        ? `${dtLabel}: intero Hejaz (Mecca, Gedda, Medina, Ta’if, Aqaba) pienamente ottomano; il 1° settembre 1908 è stata inaugurata la Ferrovia del Hejaz da Damasco a Medina.`
         : `${dtLabel}: intero Hejaz (Mecca, Gedda, Medina, Ta’if, Aqaba) pienamente ottomano.`;
       return {
         ...base,

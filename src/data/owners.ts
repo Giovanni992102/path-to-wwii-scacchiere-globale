@@ -4549,6 +4549,19 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     aliases: ['SENUSSI', 'SENUSSIA', 'KUFRA', 'CYRENAICA_SENUSSI'],
     isSubject: false,
   },
+  WADAI: {
+    id: 'WADAI',
+    c: '#c27832',
+    f: 'Neutrale',
+    l: () => 'Sultanato del Wadai (Mamlakat Waddaï — Indipendente fino alla presa francese di Abéché del 2 Giu 1909)',
+    shortName: 'Sultanato del Wadai',
+    leader: 'Kolak (Sultano) Dud Murra',
+    capital: 'Abéché',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['WADAI', 'OUADDAI', 'OUADDAÏ', 'WADDAI', 'WADAI_EMPIRE'],
+    isSubject: false,
+  },
   ARARAT: {
     id: 'ARARAT',
     c: '#b45309',
@@ -5849,7 +5862,7 @@ export const OWN_FALLBACK: OwnerConfig = {
  */
 function mapIntercalatedStep(step?: number): number | undefined {
   if (step === undefined) return undefined;
-  if ((step >= 86 && step <= 119) || step === 77 || step === 78) return 0;
+  if ((step >= 86 && step <= 120) || step === 77 || step === 78) return 0;
   if (step === 79) return 2;
   if (step === 80) return 5;
   if (step === 81) return 7;

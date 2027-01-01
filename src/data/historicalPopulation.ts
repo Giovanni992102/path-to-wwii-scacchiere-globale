@@ -138,7 +138,8 @@ export const STEP_YEARS: readonly number[] = [
   1912.99, // 116: DIC 1912 (31 Dicembre 1912, Prima Guerra Balcanica & Fine Qing)
   1911.99, // 117: DIC 1911 (31 Dicembre 1911, Rivoluzione Xinhai & Guerra Italo-Turca)
   1910.99, // 118: DIC 1910 (31 Dicembre 1910, Annessione Corea, Unione Sudafricana, Rep. Portogallo & Qing Intatto)
-  1909.99, // 119: DIC 1909 (nuova prima tappa cronologica assoluta — 31 Dicembre 1909, Impero di Corea Protettorato, Sudafrica Pre-Unione & Portogallo Monarchico)
+  1909.99, // 119: DIC 1909 (31 Dicembre 1909, Impero di Corea Protettorato, Sudafrica Pre-Unione & Portogallo Monarchico)
+  1908.99, // 120: DIC 1908 (nuova prima tappa cronologica assoluta — 31 Dicembre 1908, Giovani Turchi, Crisi Bosniaca/Bulgara, Congo Belga, Siam su Kedah/Perlis/Kelantan/Terengganu & Puyi)
 ];
 
 type AnchorSeries = readonly [number, number][];
@@ -611,7 +612,8 @@ const CHINA_PROVINCE_WEIGHTS: Record<string, number> = {
   CHN_HENAN: 36.5,
   CHN_JIANGSU: 35.0,
   CHN_SHANGHAI: 4.5,
-  CHN_GUANGDONG: 31.5,
+  CHN_GUANGDONG: 31.25,
+  CHN_GUANGZHOUWAN: 0.25,
   CHN_HAINAN: 2.3,
   CHN_HEBEI: 29.5,
   CHN_BEIJING: 2.2,

@@ -10,6 +10,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1908,
   STEP_DIC_1909,
   STEP_DIC_1910,
   STEP_DIC_1911,
@@ -176,6 +177,14 @@ export function refineManMejSplitTimeline(
   step: number,
   parentRes: ResolvedTerritory
 ): ResolvedTerritory {
+  // 0z. Scenario DIC 1908 (Step 120): TUTTE le split Manciuria/Mongolia Int. = QING (Impero Qing intatto · Puyi 2 Dic 1908 / Reggente Principe Chun · Yuan Shikai ANCORA in carica fino al 2 Gen 1909! · QING_1889)
+  if (step === STEP_DIC_1908) {
+    if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
+      const note = '31 Dicembre 1908: Impero Qing 100% intatto (Manciuria & Mongolia Interna · Imp. Puyi asceso 2 dic / Reggente Principe Chun · Yuan Shikai ANCORA in carica fino al 2 gen 1909! · QING_1889).';
+      return { ...parentRes, o: 'QING', fac: 'Neutrale', adminEntity: 'Impero Qing — Puyi / Reggente Principe Chun · Yuan Shikai in carica (QING_1889)', note, historicalContext: note };
+    }
+    return parentRes;
+  }
   // 0y. Scenario DIC 1909 (Step 119): TUTTE le split Manciuria/Mongolia Int. = QING (Impero Qing intatto · Puyi / Reggente Principe Chun · QING_1889)
   if (step === STEP_DIC_1909) {
     if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {

@@ -4956,6 +4956,7 @@ export const INTERNATIONAL_ORGANIZATIONS: InternationalOrganization[] = [
 ];
 
 export const INTERCALATED_ORG_STEP: Record<number, number> = {
+  120: -33,
   119: -32,
   118: -31,
   117: -30,

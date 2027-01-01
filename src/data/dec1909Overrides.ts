@@ -425,10 +425,10 @@ export function applyDec1909Overrides(feature: any, base0: ResolvedTerritory): R
   }
 
   // ── 9. CONGO FRANCESE (PRE-AEF 15 GEN 1910!), SUDAFRICA BRITANNICO PRE-UNIONE (UK!), NAMIBIA TEDESCA (GER!) & COLONIE ──
-  if (CONGO_FRA_DIC1909_FIDS.has(fid)) {
-    const isChad = fid === 'AEF_TD';
+  if (CONGO_FRA_DIC1909_FIDS.has(fid) || fid.startsWith('TD_')) {
+    const isChad = fid === 'AEF_TD' || fid.startsWith('TD_');
     const note = isChad
-      ? '31 Dicembre 1909 (anti-anacronismo!): Congo Francese — Territorio Militare del Ciad (Abéché / Sultanato di Wadai occupati nel giu 1909 · la riorganizzazione in Africa Equatoriale Francese AEF avverrà solo il 15 gennaio 1910!).'
+      ? '31 Dicembre 1909 (anti-anacronismo!): Congo Francese — Territorio Militare del Ciad (Abéché / Sultanato di Wadai occupati il 2 giu 1909 · la riorganizzazione in Africa Equatoriale Francese AEF avverrà solo il 15 gennaio 1910!).'
       : '31 Dicembre 1909 (anti-anacronismo!): Congo Francese (Gabon, Medio Congo, Ubangi-Sciari, Ciad · Brazzaville) — NON ancora trasformato in Africa Equatoriale Francese (decreto 15 gennaio 1910 · NESSUN Neukamerun!).';
     return { ...res, o: 'FRA', fac: 'Alleati', adminEntity: 'Congo Francese — Pre-AEF (Decreto AEF solo 15 Gen 1910 · Brazzaville)', note, historicalContext: note };
   }

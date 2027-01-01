@@ -42,6 +42,7 @@ import {
 } from './historicalBorders';
 import { CZECHOSLOVAKIA_REGIONAL_FEATURES } from './czechoslovakiaRegions';
 import { BOSNIA_REGIONAL_FEATURES } from './bosniaRegions';
+import { carveGuangzhouwanFromGuangdong } from './guangzhouwanTimeline';
 
 export interface UnifiedGeoDatabaseMetadata {
   title: string;
@@ -325,18 +326,26 @@ export async function loadUnifiedGeoDatabase(
     }
 
     if (layer === 'prov') {
+      if (f.id === 'CHN_GUANGDONG' && !features.some((x: any) => x?.id === 'CHN_GUANGZHOUWAN')) {
+        const carved = carveGuangzhouwanFromGuangdong(f);
+        if (carved) {
+          provFeatures.push(carved.guangdong, carved.guangzhouwan);
+          continue;
+        }
+      }
       provFeatures.push(f);
     } else {
       hbFeatures.push(f);
     }
   }
 
+  const allFeatures = [...provFeatures, ...hbFeatures];
   if (onProgress) onProgress(100);
 
   return {
     provFeatures,
     hbFeatures,
-    allFeatures: features,
+    allFeatures,
     metadata: raw.metadata || {
       title: 'Database Geocartografico Unificato',
       version: '2.0.0',

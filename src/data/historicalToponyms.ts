@@ -11392,6 +11392,7 @@ const POSTWAR_CHINA_PROVINCE_LABELS: Record<string, { label: string; rocAdmin?: 
   CHN_HENAN: { label: 'Henan Sheng (Kaifeng & Zhengzhou)' },
   CHN_HUBEI: { label: 'Hubei Sheng (Wuhan)' },
   CHN_GUANGDONG: { label: 'Guangdong Sheng (Guangzhou / Canton)' },
+  CHN_GUANGZHOUWAN: { label: 'Kouang-Tchéou-Wan / Guangzhouwan (Fort-Bayard · Zhanjiang)' },
   CHN_HAINAN: {
     label: 'Hainan Dao (Isola di Hainan)',
     rocAdmin: 'Zhōnghuá Mínguó — Comando Difensivo di Hainan (Qiongya)',

@@ -5,7 +5,8 @@ import { resolveFeature, resolveHB, applyStep68Overrides, applyStep69Overrides, 
 import { isFrenchPacificProvince } from './frenchPacificProvinces';
 import { getOwnerMeta } from './owners';
 import { getExtendedToponym } from './historicalToponyms';
-import { STEPS, STEP_DIC_1909, STEP_DIC_1910, STEP_DIC_1911, STEP_DIC_1912, STEP_DIC_1913, STEP_GIU_1914, STEP_DIC_1914, STEP_MAG_1915, STEP_DIC_1915, STEP_AGO_1916, STEP_DIC_1916, STEP_APR_1917, STEP_DIC_1917, STEP_MAR_1918, STEP_LUG_1918, STEP_OTT_1918, STEP_DIC_1918, STEP_DIC_1919, STEP_DIC_1920, STEP_DIC_1921, STEP_DIC_1922, STEP_DIC_1923, STEP_DIC_1924, STEP_DIC_1925, STEP_DIC_1926, STEP_DIC_1927, STEP_DIC_1928, STEP_DIC_1929, STEP_DIC_1930, STEP_DIC_1931, STEP_DIC_1932, STEP_DIC_1933, STEP_DIC_1934, STEP_DIC_1935, STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938, STEP_DIC_1939, STEP_DIC_1940, STEP_DIC_1942, STEP_DIC_1943, STEP_DIC_1945, STEP_DIC_1946 } from './historySteps';
+import { STEPS, STEP_DIC_1908, STEP_DIC_1909, STEP_DIC_1910, STEP_DIC_1911, STEP_DIC_1912, STEP_DIC_1913, STEP_GIU_1914, STEP_DIC_1914, STEP_MAG_1915, STEP_DIC_1915, STEP_AGO_1916, STEP_DIC_1916, STEP_APR_1917, STEP_DIC_1917, STEP_MAR_1918, STEP_LUG_1918, STEP_OTT_1918, STEP_DIC_1918, STEP_DIC_1919, STEP_DIC_1920, STEP_DIC_1921, STEP_DIC_1922, STEP_DIC_1923, STEP_DIC_1924, STEP_DIC_1925, STEP_DIC_1926, STEP_DIC_1927, STEP_DIC_1928, STEP_DIC_1929, STEP_DIC_1930, STEP_DIC_1931, STEP_DIC_1932, STEP_DIC_1933, STEP_DIC_1934, STEP_DIC_1935, STEP_DIC_1936, STEP_DIC_1937, STEP_DIC_1938, STEP_DIC_1939, STEP_DIC_1940, STEP_DIC_1942, STEP_DIC_1943, STEP_DIC_1945, STEP_DIC_1946 } from './historySteps';
+import { applyDec1908Overrides } from './dec1908Overrides';
 import { applyDec1909Overrides } from './dec1909Overrides';
 import { applyDec1910Overrides } from './dec1910Overrides';
 import { applyDec1911Overrides } from './dec1911Overrides';
@@ -65,6 +66,7 @@ import { FR_DEMARC_SPLIT_PARENTS, refineFranceDemarcationSplit } from './franceD
 import { MAN_MEJ_SPLIT_PARENTS, refineManMejSplitTimeline } from './manchukuoMengjiangSplits';
 import { refineOltreGiubaTimeline } from './oltreGiubaTimeline';
 import { refineQingdaoTimeline } from './qingdaoTimeline';
+import { refineGuangzhouwanTimeline } from './guangzhouwanTimeline';
 
 /**
  * HISTORICAL CARTOGRAPHY BACKEND ENGINE
@@ -444,6 +446,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
   }
   if (
     WWI_WEST_SPLIT_PARENTS[earlyFidUpper] &&
+    step !== STEP_DIC_1908 &&
     step !== STEP_DIC_1909 &&
     step !== STEP_DIC_1910 &&
     step !== STEP_DIC_1911 &&
@@ -470,8 +473,8 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     return resolveHistoricalTruth(parentView, step);
   }
   if (earlyFidUpper === 'EL_AGIO_OROS') {
-    if (step === STEP_DIC_1909 || step === STEP_DIC_1910 || step === STEP_DIC_1911) {
-      const dtLbl = step === STEP_DIC_1909 ? '31 Dicembre 1909' : step === STEP_DIC_1910 ? '31 Dicembre 1910' : '31 Dicembre 1911';
+    if (step === STEP_DIC_1908 || step === STEP_DIC_1909 || step === STEP_DIC_1910 || step === STEP_DIC_1911) {
+      const dtLbl = step === STEP_DIC_1908 ? '31 Dicembre 1908' : step === STEP_DIC_1909 ? '31 Dicembre 1909' : step === STEP_DIC_1910 ? '31 Dicembre 1910' : '31 Dicembre 1911';
       const note = `${dtLbl}: Agio Oros — Monte Athos ancora formalmente sotto alta sovranità dell’Impero Ottomano (liberazione greca il 2 novembre 1912).`;
       return {
         o: 'TUR',
@@ -519,7 +522,7 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
       historicalContext: note,
     };
   }
-  if (earlyFidUpper === 'SO_OLTREGIUBA' && step !== STEP_DIC_1924 && step !== STEP_DIC_1923 && step !== STEP_DIC_1922 && step !== STEP_DIC_1921 && step !== STEP_DIC_1920 && step !== STEP_DIC_1919 && step !== STEP_DIC_1918 && step !== STEP_OTT_1918 && step !== STEP_LUG_1918 && step !== STEP_MAR_1918 && step !== STEP_DIC_1917 && step !== STEP_APR_1917 && step !== STEP_DIC_1916 && step !== STEP_AGO_1916 && step !== STEP_DIC_1915 && step !== STEP_MAG_1915 && step !== STEP_DIC_1914 && step !== STEP_GIU_1914 && step !== STEP_DIC_1913 && step !== STEP_DIC_1912 && step !== STEP_DIC_1911 && step !== STEP_DIC_1910 && step !== STEP_DIC_1909) {
+  if (earlyFidUpper === 'SO_OLTREGIUBA' && step !== STEP_DIC_1924 && step !== STEP_DIC_1923 && step !== STEP_DIC_1922 && step !== STEP_DIC_1921 && step !== STEP_DIC_1920 && step !== STEP_DIC_1919 && step !== STEP_DIC_1918 && step !== STEP_OTT_1918 && step !== STEP_LUG_1918 && step !== STEP_MAR_1918 && step !== STEP_DIC_1917 && step !== STEP_APR_1917 && step !== STEP_DIC_1916 && step !== STEP_AGO_1916 && step !== STEP_DIC_1915 && step !== STEP_MAG_1915 && step !== STEP_DIC_1914 && step !== STEP_GIU_1914 && step !== STEP_DIC_1913 && step !== STEP_DIC_1912 && step !== STEP_DIC_1911 && step !== STEP_DIC_1910 && step !== STEP_DIC_1909 && step !== STEP_DIC_1908) {
     const parentView = {
       ...feature,
       id: 'HIST_XX_ITALIAN_SOMALILAND',
@@ -547,6 +550,20 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     };
     return refineQingdaoTimeline(step, resolveHistoricalTruth(parentView, step));
   }
+  if (earlyFidUpper === 'CHN_GUANGZHOUWAN') {
+    const parentView = {
+      ...feature,
+      id: 'CHN_GUANGDONG',
+      properties: {
+        ...(feature.properties || {}),
+        id: 'CHN_GUANGDONG',
+        NUTS_ID: 'CHN_GUANGDONG',
+        NAME: 'Guangdong',
+        NAME_ENGL: 'Guangdong',
+      },
+    };
+    return refineGuangzhouwanTimeline(step, resolveHistoricalTruth(parentView, step));
+  }
   if (MAN_MEJ_SPLIT_PARENTS[earlyFidUpper]) {
     const parentId = MAN_MEJ_SPLIT_PARENTS[earlyFidUpper];
     const parentView = {
@@ -560,7 +577,14 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
     };
     return refineManMejSplitTimeline(earlyFidUpper, step, resolveHistoricalTruth(parentView, step));
   }
-  // Scenario 31 Dicembre 1909 (Step 119 — Impero di Corea Protettorato, Sudafrica Pre-Unione, Portogallo Monarchico & Congo Francese Pre-AEF · 120 fasi): parte da base 0 + override dic 1909
+  // Scenario 31 Dicembre 1908 (Step 120 — Giovani Turchi, Crisi Bosniaca/Bulgara Non Riconosciuta, Congo Belga, Siam su Kedah/Perlis/Kelantan/Terengganu, Cuba USA & Puyi · 121 fasi): parte da base 0 + override dic 1908
+  if (step === STEP_DIC_1908) {
+    const base0 = resolveHistoricalTruth(feature, 0);
+    const over = applyDec1908Overrides(feature, base0);
+    const out = over.note && over.note !== base0.note ? { ...over, historicalContext: over.note } : over;
+    return applyEarlyEraSanitation(earlyFidUpper, step, out);
+  }
+  // Scenario 31 Dicembre 1909 (Step 119 — Impero di Corea Protettorato, Sudafrica Pre-Unione, Portogallo Monarchico & Congo Francese Pre-AEF · 121 fasi): parte da base 0 + override dic 1909
   if (step === STEP_DIC_1909) {
     const base0 = resolveHistoricalTruth(feature, 0);
     const over = applyDec1909Overrides(feature, base0);

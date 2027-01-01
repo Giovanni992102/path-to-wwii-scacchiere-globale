@@ -14,6 +14,15 @@ import { tacticalAudio } from '../data/audioSynthesizer';
 import { getCountryFlagSvg, getSecondaryCoFlag } from '../data/historicalFlags';
 import { formatHistoricalHtml, stripHistoricalMarkdown } from '../utils/formatHistoricalText';
 import { fetchGeoDataAsset } from '../data/unifiedGeoDatabase';
+import {
+  GZW_QING_LEASE_STEPS,
+  GZW_BEIYANG_LEASE_STEPS,
+  GZW_THIRD_REP_CHI_LEASE_STEPS,
+  GZW_VICHY_FREE_PORT_STEPS,
+  GZW_JAP_OCC_VICHY_ADMIN_STEPS,
+  GZW_ROC_RESTORED_STEPS,
+  extractSharedBorderArcs,
+} from '../data/guangzhouwanTimeline';
 
 declare const __APP_BUILD_ID__: string | undefined;
 
@@ -176,6 +185,10 @@ export interface HistoricalCity {
 }
 
 export function getCityIsCapital(city: HistoricalCity, step: number): boolean {
+  if (step === 120) {
+    if (city.id === 'abeche') return true;
+    return getCityIsCapital(city, 119);
+  }
   if (step === 119) {
     const nm = String(city.name || '').toLowerCase();
     if (nm.includes('seoul') || nm.includes('seul') || nm.includes('hanseong')) return true;
@@ -1031,7 +1044,22 @@ export function getCityIsCapital(city: HistoricalCity, step: number): boolean {
 }
 
 export function getCityOwner(city: HistoricalCity, step: number): string {
+  if (city.id === 'fort_bayard') {
+    if (GZW_QING_LEASE_STEPS.has(step) || GZW_BEIYANG_LEASE_STEPS.has(step) || GZW_THIRD_REP_CHI_LEASE_STEPS.has(step)) return 'F_IND';
+    if (GZW_VICHY_FREE_PORT_STEPS.has(step)) return 'VIC_IND';
+    if (GZW_JAP_OCC_VICHY_ADMIN_STEPS.has(step) || step === 17) return 'JAP';
+    if (GZW_ROC_RESTORED_STEPS.has(step)) return 'CHI';
+    return 'CCP_CHI';
+  }
+  if (step === 120) {
+    if (city.id === 'abeche') return 'WADAI';
+    if (city.id === 'ndjamena') return 'FRA';
+    const nm = String(city.name || '').toLowerCase();
+    if (nm.includes('alor setar') || nm.includes('kota bharu') || nm.includes('kuala terengganu') || nm.includes('kangar')) return 'SIA';
+    return getCityOwner(city, 119);
+  }
   if (step === 119) {
+    if (city.id === 'abeche' || city.id === 'ndjamena') return 'FRA';
     const nm = String(city.name || '').toLowerCase();
     if (nm.includes('seoul') || nm.includes('seul') || nm.includes('hanseong') || nm.includes('pyongyang') || nm.includes('busan') || nm.includes('pusan') || nm.includes('incheon') || nm.includes('keijo')) return 'KOR_EMP';
     if (nm.includes('pretoria') || nm.includes('cape town') || nm.includes('città del capo') || nm.includes('johannesburg') || nm.includes('durban') || nm.includes('bloemfontein')) return 'UK';
@@ -2317,6 +2345,7 @@ export const HISTORICAL_CITIES: HistoricalCity[] = [
   { id: 'singapore', name: 'Singapore', coords: [103.82, 1.29], isCapital: (s: number) => s >= 42, ownerKey: 'UK', owners: { default: 'UK', step10: 'JAP', step18: 'UK', step40: 'MAL', step42: 'SGP' }, historicalNames: { default: 'Singapore (Straits Settlements — Impero Britannico)', step9: 'Singapore (Fortezza Navale Britannica sotto Assedio)', step10: '昭南島 - Shōnan-tō (Occupazione Militare Impero Giapponese)', step18: 'Singapore (Resa Giapponese al SEAC — Amministrazione Militare Britannica BMA, 12 Settembre 1945)', step19: 'Singapore (Colonia della Corona Britannica — British Far East Command)', step21: 'Singapore (Colonia della Corona Britannica — Stato d\'Emergenza Malese, Giugno 1948)', step40: 'Singapore (Stato Federato della Malaysia — 16 Settembre 1963 · PM Lee Kuan Yew)', step42: 'Singapore (Capitale della Repubblica di Singapore Indipendente — 9 Agosto 1965 · Pres. Yusof bin Ishak · PM Lee Kuan Yew)' } },
   { id: 'manila', name: 'Manila', coords: [120.98, 14.6], isCapital: true, ownerKey: 'USA', owners: { default: 'USA', step10: 'JAP', step17: 'USA', step19: 'PHL' }, historicalNames: { default: 'Manila (Commonwealth of the Philippines / USAFFE HQ)', step9: 'Manila (Open City, 26 Dicembre 1941)', step10: 'Manila (Occupazione 14ª Armata Giapponese / Repubblica Filippina di Laurel)', step17: 'Manila (Liberata dalle Forze Statunitensi e Filippine — Battaglia Urbana di Manila, Febbraio-Marzo 1945)', step19: 'Manila (Capitale della Repubblica delle Filippine — Indipendenza del 4 Luglio 1946)', step49: 'Manila (Capitale Filippine — Legge Marziale di Ferdinand Marcos · Proclama 1081 del 21–23 Set 1972)', step62: 'Manila (Capitale Filippine — Bandiera Azzurro Chiaro EO 1010 PHL_1985 25 Feb · Elezioni Anticipate Marcos Pre-EDSA 1986)', step63: 'Manila (Capitale Filippine — Rivoluzione People Power / EDSA 25 Feb · Pres. Corazon Aquino · Blu Navy PHL_1986)' } },
   { id: 'hong_kong', name: 'Hong Kong', coords: [114.16, 22.28], isCapital: true, ownerKey: 'UK', owners: { default: 'UK', step9: 'JAP', step18: 'UK' }, historicalNames: { default: 'Hong Kong (Colonia della Corona Britannica)', step9: '香港 - Shōkō (Occupazione Militare Giapponese)', step18: 'Hong Kong (Ripristino Sovranità Britannica — Amm. Harcourt, 30 Agosto 1945)', step19: 'Hong Kong (Crown Colony of Hong Kong — Gov. Sir Alexander Grantham)', step61: 'Hong Kong (Colonia Britannica · Dichiarazione Congiunta Sino-Britannica 19 Dic 1984 · Ritorno RPC fissato al 1° Lug 1997)' } },
+  { id: 'fort_bayard', name: 'Fort-Bayard / Zhanjiang', coords: [110.36, 21.20], isCapital: false, ownerKey: 'F_IND', owners: { default: 'F_IND', step7: 'VIC_IND', step12: 'JAP', step18: 'CHI', step24: 'CCP_CHI' }, historicalNames: { default: 'Fort-Bayard (Capoluogo di Kouang-Tchéou-Wan — Indocina Francese · Affitto 1898–1945)', step7: 'Fort-Bayard (Kouang-Tchéou-Wan — Indocina di Vichy · Porto Franco Neutrale fino a Feb 1943)', step12: 'Fort-Bayard / 湛江 (Occupazione Militare Giapponese 16–21 Feb 1943 · Amm. Civile Vichy)', step17: 'Fort-Bayard / 湛江 (Controllo Militare Diretto Giapponese — Post-Colpo di Mano 9–10 Mar 1945)', step18: '湛江 - Zhanjiang (Restituita dalla Francia alla Repubblica di Cina — Convenzione di Chongqing 18 Ago 1945)', step24: '湛江 - Zhanjiang (Presa dal PLA 19 Dic 1949 · Base Flotta del Mare del Sud PLAN)' } },
   { id: 'batavia', name: 'Batavia', coords: [106.85, -6.21], isCapital: true, ownerKey: 'HOL', owners: { default: 'HOL', step10: 'JAP', step18: 'IDN', step19: 'HOL', step24: 'IDN' }, historicalNames: { default: 'Batavia (Capitale Nederlands-Indië)', step9: 'Batavia (Quartier Generale KNIL / Mobilitazione)', step10: 'Jakarta (Gunseikanbu — 16ª Armata Giapponese)', step18: 'Jakarta (Proclamazione d\'Indipendenza dell\'Indonesia — Sukarno & Hatta, 17 Agosto 1945)', step19: 'Batavia (Enclave Olandese dopo Operatie Product / Negoziati ONU)', step21: 'Batavia (Capitale Federale Nederlands-Indië / Accordo di Renville & Stato di Pasundan, 1948)', step22: 'Batavia (Sede Comando Olandese di Operatie Kraai — Offensiva del 19 Dicembre 1948)', step23: 'Batavia (Governo Federale Provvisorio Olandese & Preparativi Tavola Rotonda — Giu 1949)', step24: 'Jakarta (Capitale Sovrana degli Stati Uniti d\'Indonesia / RIS — Trasferimento Sovranità 27 Dicembre 1949)', step25: 'Jakarta (Capitale Federale RIS — Centralizzazione di Giava e Borneo negli Stati Uniti d\'Indonesia, Giu 1950)', step26: 'Jakarta (Capitale dello Stato Unitario della Repubblica d\'Indonesia — 17 Agosto 1950 · PM Mohammad Natsir)', step27: 'Jakarta (Repubblica d\'Indonesia — Stato Unitario · PM Sukiman · Ambon e Buru Consolidate, RMS su Seram, Giu 1951)', step34: 'Jakarta (Capitale Repubblica d\'Indonesia — Legge Marziale 14 Mar 1957, Democrazia Guidata & Sequestro Imprese Olandesi Dic 1957)', step35: 'Jakarta (Repubblica d\'Indonesia — Controffensiva TNI Vittoriosa contro PRRI/Permesta a Sumatra e Manado, Mag–Giu 1958)' } },
   { id: 'rangoon', name: 'Rangoon', coords: [96.16, 16.84], isCapital: true, ownerKey: 'UK', owners: { default: 'UK', step10: 'JAP', step17: 'UK', step21: 'BUR' }, historicalNames: { default: 'Rangoon (Capitale della Birmania Britannica)', step9: 'Rangoon (Capolinea Burma Road — Attacchi Aerei Giapponesi)', step10: 'ရန်ကုန် - Yangon (Occupazione 15ª Armata Giapponese / Stato di Birmania)', step17: 'Rangoon (14ª Armata Britannica alle Porte della Città — Operazione Dracula, Maggio 1945)', step18: 'Rangoon (British Crown Colony of Burma — Amministrazione SEAC / Dorman-Smith)', step19: 'Rangoon (Birmania Britannica in Transizione — Governo Provvisorio di U Nu)', step21: 'Yangon / Rangoon (Capitale dell\'Unione della Birmania Indipendente — 4 Gennaio 1948)', step35: 'Yangon / Rangoon (Unione della Birmania — Governo Militare "Caretaker" del Gen. Ne Win dal 28 Ottobre 1958)', step39: 'Yangon / Rangoon (Capitale dell\'Unione della Birmania — Colpo di Stato Militare Gen. Ne Win 2 Mar 1962 & Consiglio Rivoluzionario)', step51: 'Yangon / Rangoon (Capitale Repubblica Socialista dell\'Unione della Birmania — Costituzione 3 Gen / 2 Mar 1974 · BUR_1974)', step65: 'Rangoon (Capitale Unione della Birmania — Rivolta 8888 & Golpe SLORC Gen. Saw Maung 18 Set 1988 · BUR_1974 · Pre-Myanmar 1989)', step66: 'Yangon (Capitale Unione di Myanmar — Rinominata il 18 Giu 1989 da Rangoon · SLORC Gen. Saw Maung · BUR_1974)' } },
   { id: 'bangkok', name: 'กรุงเทพฯ - Bangkok', coords: [100.5, 13.75], isCapital: true, ownerKey: 'SIA', historicalNames: { default: 'กรุงเทพฯ - Bangkok (Regno del Siam)', step0: 'กรุงเทพฯ - Bangkok (Regno del Siam — Reggenza per Re Ananda Mahidol)', step5: 'กรุงเทพฯ - Bangkok (Regno di Thailandia — Ratcha-anachak Thai)', step8: 'กรุงเทพฯ - Bangkok (Regno di Thailandia — Guerra Franco-Thailandese)', step9: 'กรุงเทพฯ - Bangkok (Alleanza con il Giappone / Maresciallo Phibunsongkhram)', step18: 'กรุงเทพฯ - Bangkok (Governo di Pace Seri Thai — Pridi Banomyong / Seni Pramoj)', step19: 'กรุงเทพฯ - Bangkok (Regno di Thailandia — Re Bhumibol Adulyadej Rama IX & ONU)', step20: 'กรุงเทพฯ - Bangkok (Post-Golpe Militare 8 Nov 1947 — Khana Ratthaprahan)', step21: 'กรุงเทพฯ - Bangkok (Ritorno di Plaek Phibunsongkhram — Apr 1948)', step22: 'กรุงเทพฯ - Bangkok (Regno di Thailandia — Regime Phibunsongkhram · Dic 1948)', step35: 'กรุงเทพฯ - Bangkok (Regno di Thailandia — Colpo di Stato Militare del Maresciallo Sarit Thanarat, 20 Ottobre 1958)', step48: 'กรุงเทพฯ - Bangkok (Regno di Thailandia — Autogolpe Militare del Maresciallo Thanom Kittikachorn · 17 Nov 1971 · Sciolto il Parlamento)', step50: 'กรุงเทพฯ - Bangkok (Regno di Thailandia — Rivolta Studentesca 14–16 Ott 1973 · Governo Civile PM Sanya Dharmasakti)', step53: 'กรุงเทพฯ - Bangkok (Regno di Thailandia — Golpe Militare 6 Ott 1976 · Amm. Sangad Chaloryu / PM Tanin Kraivixien)' } },
@@ -3647,6 +3676,35 @@ export const TacticalMap: React.FC<TacticalMapProps> = ({
         const sector = firstPt ? getSector(firstPt[0], firstPt[1]) : 0;
         const d = projectMultiLineFast(arc.l);
         if (d) projected.push({ featA, featB, idA: arc.a, idB: arc.b, d, sector });
+      }
+      // Inject shared inland border arc for runtime-carved enclaves (e.g. CHN_GUANGZHOUWAN <-> CHN_GUANGDONG)
+      // when not yet present in the precomputed static state_border_arcs.json asset
+      const hasGzwArc = projected.some(
+        (p) =>
+          (p.idA === 'CHN_GUANGDONG' && p.idB === 'CHN_GUANGZHOUWAN') ||
+          (p.idA === 'CHN_GUANGZHOUWAN' && p.idB === 'CHN_GUANGDONG')
+      );
+      if (!hasGzwArc) {
+        const gdFeat = featById.get('CHN_GUANGDONG');
+        const gzwFeat = featById.get('CHN_GUANGZHOUWAN');
+        if (gdFeat && gzwFeat) {
+          const gzwLines = extractSharedBorderArcs(gdFeat, gzwFeat);
+          if (gzwLines.length > 0) {
+            const firstPt = gzwLines[0][0];
+            const sector = firstPt ? getSector(firstPt[0], firstPt[1]) : 0;
+            const d = projectMultiLineFast(gzwLines);
+            if (d) {
+              projected.push({
+                featA: gdFeat,
+                featB: gzwFeat,
+                idA: 'CHN_GUANGDONG',
+                idB: 'CHN_GUANGZHOUWAN',
+                d,
+                sector,
+              });
+            }
+          }
+        }
       }
       projectedBorderArcsRef.current = projected;
       updateStateBordersPath(currentStepRef.current);
