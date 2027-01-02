@@ -37278,7 +37278,7 @@ export function executeSelfTests(
 
           // Marocco pre-Fès, AEF (nessun Neukamerun!), Africa del Sud-Ovest Tedesca (GER) vs Enclave Walvis Bay (SAF), USA NM/AZ
           if (resId('MA03').o !== 'MAR' || resId('MA06').o !== 'MAR' || resId('ES_RIF').o !== 'MAR' || resId('TANGER').o !== 'MAR') return fail('mar_err');
-          if (resId('AEF_CG').o !== 'FRA' || resId('AEF_TD').o !== 'FRA' || resId('AEF_CM').o !== 'GER') return fail('aef_cm_err');
+          if (resId('AEF_CG').o !== 'F_AEF' || resId('AEF_TD').o !== 'F_AEF' || resId('AEF_CM').o !== 'GER') return fail('aef_cm_err');
           const swa1910 = resId('SAF_SWA');
           const wb1910 = resId('WALVIS_BAY');
           if (swa1910.o !== 'GER' || /1936|Mandato/i.test(String(swa1910.note || ''))) return fail(`swa_1910_err_${swa1910.o}`);

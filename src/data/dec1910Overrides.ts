@@ -412,7 +412,7 @@ export function applyDec1910Overrides(feature: any, base0: ResolvedTerritory): R
     const note = isChad
       ? '31 Dicembre 1910: Africa Equatoriale Francese (AEF, istituita il 15 gennaio 1910 · capitale Brazzaville) — Territorio del Ciad (combattimenti coloniali nel Wadai / Battaglia di Doroté, nov 1910 · NESSUN Neukamerun ceduto alla Germania!).'
       : '31 Dicembre 1910: Africa Equatoriale Francese (AEF, riorganizzata con decreto del 15 gennaio 1910 dall’ex Congo Francese · capitale Brazzaville · NESSUN Neukamerun ceduto alla Germania!).';
-    return { ...res, o: 'FRA', fac: 'Alleati', adminEntity: 'Africa Equatoriale Francese (AEF · 15 Gen 1910 · Brazzaville)', note, historicalContext: note };
+    return { ...res, o: 'F_AEF', fac: 'Alleati', adminEntity: 'Africa Equatoriale Francese (AEF · 15 Gen 1910 · Brazzaville)', note, historicalContext: note };
   }
   if (fid === 'WALVIS_BAY') {
     const note = "31 Dicembre 1910: Walvis Bay — exclave portuale della Provincia del Capo, confluita il 31 maggio 1910 nella neonata Unione Sudafricana (PM Louis Botha · SAF_1910), incuneata sulla costa dell'Africa del Sud-Ovest Tedesca.";

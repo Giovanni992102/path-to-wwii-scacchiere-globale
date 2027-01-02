@@ -2311,7 +2311,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   PHL: (step?: number) =>
     step === 117 || step === 118 || step === 119 || step === 120
       ? officialSvgFlag('USA_46', 'Isole Filippine (Sovranità USA — Bandiera a 46 Stelle · 1908–1912)')
-      : step === 102 || step === 103 || step === 104 || step === 105 || step === 106 || step === 107 || step === 108 || step === 109 || step === 110 || step === 111 || step === 112 || step === 113 || step === 114 || step === 115 || step === 116 || step === 117 || step === 118 || step === 119 || step === 120
+      : step === 103 || step === 104 || step === 105 || step === 106 || step === 107 || step === 108 || step === 109 || step === 110 || step === 111 || step === 112 || step === 113 || step === 114 || step === 115 || step === 116 || step === 117 || step === 118 || step === 119 || step === 120
       ? HISTORICAL_FLAGS['USA'](0)
       : typeof step === 'number' && step >= 63 && step < 77
       ? officialSvgFlag('PHL_1986', 'Repubblica delle Filippine — Ripristino Banda Blu Navy (Corazon Aquino · 16 Settembre 1986+)')
@@ -2996,7 +2996,7 @@ HISTORICAL_FLAGS['VIC_AOF'] = (s) => (s && s >= 11 ? HISTORICAL_FLAGS['FRA'](s) 
 
 HISTORICAL_FLAGS['AOF_VICHY'] = (s) => (s && s >= 11 ? HISTORICAL_FLAGS['FRA'](s) : HISTORICAL_FLAGS['VIC'](s));
 
-HISTORICAL_FLAGS['F_AEF'] = (s) => (s && s >= 6 ? HISTORICAL_FLAGS['FFL_AEF'](s) : HISTORICAL_FLAGS['FRA'](s));
+HISTORICAL_FLAGS['F_AEF'] = (s) => (s && s >= 6 && s <= 76 ? HISTORICAL_FLAGS['FFL_AEF'](s) : HISTORICAL_FLAGS['FRA'](s));
 
 HISTORICAL_FLAGS['VIC_AEF'] = (s) => (s && s >= 7 ? HISTORICAL_FLAGS['FFL_AEF'](s) : HISTORICAL_FLAGS['VIC'](s));
 
