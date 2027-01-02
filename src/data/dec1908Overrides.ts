@@ -52,6 +52,7 @@
 import { ResolvedTerritory } from '../types';
 import { isSaudiProvinceId, resolveSaudiProvince } from './saudiProvinces';
 import { STEP_DIC_1908 } from './historySteps';
+import { isSafPreUnionColonyFeature, resolveSafPreUnion } from './southAfricaPreUnion';
 import { NGA_NORTH_1913_FIDS, NGA_SOUTH_1913_FIDS } from './dec1913Overrides';
 
 function getFidUpper(feature: any): string {
@@ -551,29 +552,9 @@ export function applyDec1908Overrides(feature: any, base0: ResolvedTerritory): R
       historicalContext: note,
     };
   }
-  if (fid === 'WALVIS_BAY') {
-    const note = "31 Dicembre 1908: Walvis Bay — exclave portuale della Colonia del Capo (Impero Britannico UK · Convenzione Nazionale sudafricana riunita da ott 1908 · NESSUN South Africa Act fino al set 1909!).";
-    return {
-      ...res,
-      o: 'UK',
-      fac: 'Alleati',
-      name: 'Walvis Bay (Exclave Portuale — Colonia del Capo / Impero Britannico)',
-      adminEntity: 'Impero Britannico — Colonia del Capo / Walvis Bay (Pre-South Africa Act 1909!)',
-      note,
-      historicalContext: note,
-    };
-  }
-  if (fid === 'SAF' || fid === 'HIST_XX_SOUTH_AFRICA' || (res.o === 'SAF' && fid !== 'SAF_SWA')) {
-    const note = '31 Dicembre 1908 (anti-anacronismo critico!): Sudafrica Britannico — 4 colonie britanniche autogovernate separate (Colonia del Capo, Natal, Transvaal e Orange River Colony · Re Edoardo VII); la Convenzione Nazionale si è riunita dall’ottobre 1908 ma NESSUN South Africa Act è stato ancora approvato (set 1909) né esiste l’Unione Sudafricana (mag 1910)!';
-    return {
-      ...res,
-      o: 'UK',
-      fac: 'Alleati',
-      name: 'Sudafrica Britannico (4 Colonie Separate: Capo, Natal, Transvaal & Orange — Pre-1909!)',
-      adminEntity: 'Impero Britannico — 4 Colonie Sudafricane Separate (Convenzione Nazionale Ott 1908)',
-      note,
-      historicalContext: note,
-    };
+  if (isSafPreUnionColonyFeature(fid) || fid === 'HIST_XX_SOUTH_AFRICA' || (res.o === 'SAF' && fid !== 'SAF_SWA')) {
+    const safRes = resolveSafPreUnion(fid === 'HIST_XX_SOUTH_AFRICA' ? 'SAF' : fid, STEP_DIC_1908, res);
+    if (safRes) return safRes;
   }
   if (NGA_NORTH_1913_FIDS.has(fid)) {
     return { ...res, o: 'UK', fac: 'Alleati', adminEntity: 'Protettorato della Nigeria Settentrionale (UK · NGA_NORTH_1900)' };

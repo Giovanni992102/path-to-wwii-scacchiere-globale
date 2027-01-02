@@ -360,6 +360,86 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     aliases: ['ZA', 'ZAF', 'SUDAFRICA', 'SOUTH AFRICA', 'UNIONE SUDAFRICANA'],
     isSubject: true,
   },
+  CAPE_COL: {
+    id: 'CAPE_COL',
+    c: '#c46e66',
+    f: 'Alleati',
+    l: (s) =>
+      s === 122
+        ? 'Colonia del Capo (Gov. W. Hely-Hutchinson · PM L. S. Jameson)'
+        : s === 121
+        ? 'Colonia del Capo (Gov. W. Hely-Hutchinson · PM L. S. Jameson)'
+        : s === 120
+        ? 'Colonia del Capo (Gov. W. Hely-Hutchinson · PM J. X. Merriman)'
+        : 'Colonia del Capo (Pre-Unione 31 Mag 1910 · PM J. X. Merriman)',
+    shortName: 'Colonia del Capo',
+    leader: 'Sir Walter Hely-Hutchinson / John X. Merriman',
+    capital: 'Città del Capo',
+    tier: 'colony',
+    overlordCode: 'UK',
+    aliases: ['CAPE_COL', 'CAPE_COLONY', 'CAPE_COL_1876', 'COLONIA DEL CAPO'],
+    isSubject: true,
+  },
+  NATAL_COL: {
+    id: 'NATAL_COL',
+    c: '#a85c6c',
+    f: 'Alleati',
+    l: (s) =>
+      s === 122
+        ? 'Colonia di Natal (Gov. H. E. McCallum · PM F. R. Moor)'
+        : s === 121
+        ? 'Colonia di Natal (Gov. Sir Matthew Nathan · PM F. R. Moor)'
+        : s === 120
+        ? 'Colonia di Natal (Gov. Sir Matthew Nathan · PM F. R. Moor)'
+        : 'Colonia di Natal (Pre-Unione 31 Mag 1910 · PM F. R. Moor)',
+    shortName: 'Colonia di Natal',
+    leader: 'Sir Matthew Nathan / Frederick R. Moor',
+    capital: 'Pietermaritzburg',
+    tier: 'colony',
+    overlordCode: 'UK',
+    aliases: ['NATAL_COL', 'NATAL_COLONY', 'NATAL_COL_1875', 'COLONIA DI NATAL'],
+    isSubject: true,
+  },
+  TRANSVAAL: {
+    id: 'TRANSVAAL',
+    c: '#b85a4a',
+    f: 'Alleati',
+    l: (s) =>
+      s === 122
+        ? 'Colonia del Transvaal (Letters Patent 6 Dic 1906 · Pre-Botha)'
+        : s === 121
+        ? 'Colonia del Transvaal (Gov. Selborne · PM Louis Botha)'
+        : s === 120
+        ? 'Colonia del Transvaal (Gov. Selborne · PM Louis Botha)'
+        : 'Colonia del Transvaal (Pre-Unione 31 Mag 1910 · PM Louis Botha)',
+    shortName: 'Transvaal',
+    leader: 'Earl of Selborne / Louis Botha',
+    capital: 'Pretoria',
+    tier: 'colony',
+    overlordCode: 'UK',
+    aliases: ['TRANSVAAL', 'TRANSVAAL_COLONY', 'TVL_COL_1904', 'COLONIA DEL TRANSVAAL'],
+    isSubject: true,
+  },
+  ORANGE_COL: {
+    id: 'ORANGE_COL',
+    c: '#d17a5e',
+    f: 'Alleati',
+    l: (s) =>
+      s === 122
+        ? 'Colonia del Fiume Orange (Colonia della Corona · Pre-Autogoverno 1907)'
+        : s === 121
+        ? 'Colonia del Fiume Orange (Gov. H. Goold-Adams · PM A. Fischer)'
+        : s === 120
+        ? 'Colonia del Fiume Orange (Gov. H. Goold-Adams · PM A. Fischer)'
+        : 'Colonia del Fiume Orange (Pre-Unione 31 Mag 1910 · PM A. Fischer)',
+    shortName: 'Orange River Colony',
+    leader: 'Sir Hamilton Goold-Adams / Abraham Fischer',
+    capital: 'Bloemfontein',
+    tier: 'colony',
+    overlordCode: 'UK',
+    aliases: ['ORANGE_COL', 'ORANGE_RIVER_COLONY', 'ORC_1904', 'COLONIA DEL FIUME ORANGE'],
+    isSubject: true,
+  },
   RAJ: {
     id: 'RAJ',
     c: '#c46e66',

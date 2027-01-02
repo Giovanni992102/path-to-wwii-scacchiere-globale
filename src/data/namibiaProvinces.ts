@@ -126,6 +126,7 @@ export const NAMIBIA_PROVINCES_META: Record<string, NamibiaProvinceInfo> = {
       if (s >= 68) return 'Walvis Bay & Penguin Islands (Exclave Portuale Sovrana del Sudafrica · Dic 1991 · Esclusa da Namibia fino al 1994)';
       if (s >= 67) return 'Walvis Bay & Penguin Islands (Exclave Portuale Sovrana del Sudafrica · Esclusa da Namibia fino al 1994)';
       if (s >= 54) return 'Walvis Bay (Exclave della Provincia del Capo — Sudafrica · Proclamazione R.202 del 1977)';
+      if (s >= 38) return 'Walvis Bay (Exclave della Provincia del Capo — Repubblica del Sudafrica)';
       if (s >= 19) return 'Walvis Bay (Exclave Portuale dell\'Unione Sudafricana)';
       if (s <= 3) return 'Walvis Bay (Exclave of the Union of South Africa)';
       if (s <= 5) return 'Walvis Bay Naval Station (Cape Province, South Africa)';
@@ -133,6 +134,7 @@ export const NAMIBIA_PROVINCES_META: Record<string, NamibiaProvinceInfo> = {
     },
     getAdminTitle(s: number): string {
       if (s >= 67) return 'Republic of South Africa — Port and Settlement of Walvis Bay (Cape Province · Sovereign Exclave until 1 Mar 1994)';
+      if (s >= 38) return 'Port of Walvis Bay (Cape Province — Republic of South Africa)';
       if (s >= 19) return 'Port of Walvis Bay (Cape Province Administration — Union of South Africa)';
       if (s <= 3) return 'Port and Settlement of Walvis Bay (Cape Province Administration)';
       if (s <= 6) return 'South African Seaward Defence Force & Port Command (Walvis Bay)';
@@ -142,7 +144,7 @@ export const NAMIBIA_PROVINCES_META: Record<string, NamibiaProvinceInfo> = {
       return 'SAF';
     },
     getFaction(s: number): FactionType {
-      return s >= 67 ? 'Neutrale' : s >= 4 ? 'Alleati' : 'Neutrale';
+      return s >= 38 ? 'Neutrale' : s >= 4 ? 'Alleati' : 'Neutrale';
     },
   },
 };

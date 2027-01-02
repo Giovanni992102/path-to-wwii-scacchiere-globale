@@ -37404,9 +37404,12 @@ export function executeSelfTests(
           if (resId('KR11', { REGION_KIND: 'KOREA_PROVINCE' }).o !== 'KOR_EMP') return fail('korea_south_not_kor_emp');
           if (resId('KP01', { REGION_KIND: 'KOREA_PROVINCE' }).o !== 'KOR_EMP') return fail('korea_north_not_kor_emp');
 
-          // Sudafrica pre-Unione (4 colonie UK) + Walvis Bay UK vs Africa Sud-Ovest Tedesca GER
-          if (resId('HIST_XX_SOUTH_AFRICA').o !== 'UK') return fail('saf_not_uk_1909');
-          if (resId('WALVIS_BAY').o !== 'UK') return fail('walvis_bay_not_uk_1909');
+          // Sudafrica pre-Unione (4 colonie distinte: CAPE_COL, NATAL_COL, TRANSVAAL, ORANGE_COL) + Walvis Bay CAPE_COL vs Africa Sud-Ovest Tedesca GER
+          if (resId('SAF').o !== 'CAPE_COL' || resId('HIST_XX_SOUTH_AFRICA').o !== 'CAPE_COL') return fail('saf_not_cape_col_1909');
+          if (resId('SAF_NATAL').o !== 'NATAL_COL') return fail('natal_not_natal_col_1909');
+          if (resId('SAF_TRANSVAAL').o !== 'TRANSVAAL') return fail('tvl_not_transvaal_1909');
+          if (resId('SAF_ORANGE').o !== 'ORANGE_COL') return fail('orc_not_orange_col_1909');
+          if (resId('WALVIS_BAY').o !== 'CAPE_COL') return fail('walvis_bay_not_cape_col_1909');
           if (resId('SAF_SWA').o !== 'GER') return fail('swa_not_ger_1909');
 
           // Congo Francese pre-AEF (15 Gen 1910) + Camerun Tedesco
@@ -37547,7 +37550,8 @@ export function executeSelfTests(
           const abecheCity = HISTORICAL_CITIES.find((c: any) => c.id === 'abeche');
           if (!abecheCity || getCityOwner(abecheCity, 120) !== 'WADAI' || !getCityIsCapital(abecheCity, 120)) return fail('city_abeche_wadai_1908');
           if (resId('KR11', { REGION_KIND: 'KOREA_PROVINCE' }).o !== 'KOR_EMP') return fail('kor_1908_err');
-          if (resId('HIST_XX_SOUTH_AFRICA').o !== 'UK') return fail('saf_not_uk_1908');
+          if (resId('SAF').o !== 'CAPE_COL' || resId('HIST_XX_SOUTH_AFRICA').o !== 'CAPE_COL') return fail('saf_not_cape_col_1908');
+          if (resId('SAF_NATAL').o !== 'NATAL_COL' || resId('SAF_TRANSVAAL').o !== 'TRANSVAAL' || resId('SAF_ORANGE').o !== 'ORANGE_COL') return fail('saf_colonies_1908_err');
           if (resId('AEF_CG').o !== 'FRA' || resId('AEF_TD').o !== 'FRA' || resId('AEF_CM').o !== 'GER') return fail('congo_fra_1908_err');
 
           // Qing & Ottomani intatti + Qingdao GER
@@ -37726,9 +37730,10 @@ export function executeSelfTests(
           if (getSecondaryCoFlag('IRN', 121, { fidUpper: 'IRN_EAZ' }) !== null) return fail('irn_eaz_no_rus');
           if (resolveId('TD_OD').o !== 'WADAI') return fail('wadai_td_od');
           if (resolveId('AEF_CG').o !== 'FRA') return fail('aef_cg_fra');
-          if (resolveId('HIST_XX_SOUTH_AFRICA').o !== 'UK') return fail('saf_uk_1907');
+          if (resolveId('SAF').o !== 'CAPE_COL' || resolveId('HIST_XX_SOUTH_AFRICA').o !== 'CAPE_COL') return fail('saf_cape_col_1907');
+          if (resolveId('SAF_NATAL').o !== 'NATAL_COL' || resolveId('SAF_TRANSVAAL').o !== 'TRANSVAAL' || resolveId('SAF_ORANGE').o !== 'ORANGE_COL') return fail('saf_colonies_1907_err');
           if (resolveId('SAF_SWA').o !== 'GER') return fail('swa_ger_1907');
-          if (resolveId('WALVIS_BAY').o !== 'UK') return fail('walvis_uk_1907');
+          if (resolveId('WALVIS_BAY').o !== 'CAPE_COL') return fail('walvis_cape_col_1907');
           if (resolveId('HIST_XX_BHUTAN').o !== 'BHU') return fail('bhutan_1907');
           for (const q of ['CHN_BEIJING', 'CHN_TIBET', 'HIST_XX_MONGOLIA', 'SOV_ADM1_RUS_55_TUVA']) {
             if (resolveId(q).o !== 'QING') return fail(`qing_intact_${q}`);
@@ -37817,6 +37822,65 @@ export function executeSelfTests(
           const f1906 = HISTORICAL_FORTIFICATION_LINES.filter((ft: any) => Array.isArray(ft.activeSteps) && ft.activeSteps.includes(122));
           if (f1906.length < 6) return fail(`forts_122_${f1906.length}`);
           if (resolveId('KH2', 121).o !== 'F_IND' || resolveId('TH23', 121).o !== 'SIA') return fail('reg_121_siam_cambodia');
+          return true;
+        },
+      },
+      {
+        name: "Sudafrica Pre-Unione (4 Colonie Watertight: Colonia del Capo, Natal, Transvaal & Orange River Colony · 1906–1909 + Continuità Post-1910 · Bandiere Verbatim Wikimedia Commons)",
+        run: () => {
+          const fail = (reason: string) => {
+            console.error('[SAF_PRE_UNION_FAIL]', reason);
+            return false;
+          };
+          const res = (id: string, step: number) =>
+            resolveHistoricalTruth({ id, properties: { id, NUTS_ID: id } }, step);
+
+          // 1. 4 colonie distinte su tutti e 4 gli step pre-Unione (1906..1909) + Walvis Bay exclave del Capo
+          for (const st of [122, 121, 120, 119]) {
+            if (res('SAF', st).o !== 'CAPE_COL') return fail(`saf_${st}`);
+            if (res('WALVIS_BAY', st).o !== 'CAPE_COL') return fail(`walvis_${st}`);
+            if (res('SAF_NATAL', st).o !== 'NATAL_COL') return fail(`natal_${st}`);
+            if (res('SAF_TRANSVAAL', st).o !== 'TRANSVAAL') return fail(`tvl_${st}`);
+            if (res('SAF_ORANGE', st).o !== 'ORANGE_COL') return fail(`orc_${st}`);
+          }
+
+          // 2. Evoluzione costituzionale anti-anacronismo (1906 -> 1907 -> 1908 -> 1909)
+          if (!/Letters Patent/i.test(String(res('SAF_TRANSVAAL', 122).note || '')) || !/NON si sono ancora insediati/i.test(String(res('SAF_TRANSVAAL', 122).note || ''))) return fail('tvl_1906_no_botha');
+          if (!/Botha/i.test(String(res('SAF_TRANSVAAL', 121).note || ''))) return fail('tvl_1907_botha');
+          if (!/NESSUN governo responsabile/i.test(String(res('SAF_ORANGE', 122).note || ''))) return fail('orc_1906_crown');
+          if (!/Fischer/i.test(String(res('SAF_ORANGE', 121).note || ''))) return fail('orc_1907_fischer');
+          if (!/Jameson/i.test(String(res('SAF', 122).note || '')) || !/Merriman/i.test(String(res('SAF', 120).note || ''))) return fail('cape_pm_shift');
+          if (!/McCallum/i.test(String(res('SAF_NATAL', 122).note || '')) || !/Nathan/i.test(String(res('SAF_NATAL', 121).note || ''))) return fail('natal_gov_shift');
+
+          // 3. Gerarchia imperiale UK
+          for (const code of ['CAPE_COL', 'NATAL_COL', 'TRANSVAAL', 'ORANGE_COL']) {
+            if (!isSubjectOf(code, 'UK')) return fail(`subject_uk_${code}`);
+          }
+
+          // 4. Bandiere ufficiali verbatim Wikimedia Commons (1906-1909)
+          const flagChecks: Array<[string, string, string]> = [
+            ['CAPE_COL', '1906-12-31', 'CAPE_COL_1876'],
+            ['NATAL_COL', '1906-12-31', 'NATAL_COL_1875'],
+            ['TRANSVAAL', '1907-12-31', 'TVL_COL_1904'],
+            ['ORANGE_COL', '1909-12-31', 'ORC_1904'],
+          ];
+          for (const [code, date, expectedId] of flagChecks) {
+            if (resolveHistoricalFlag(code, date)?.entity_id !== expectedId) return fail(`meta_${code}`);
+            for (const st of [122, 121, 120, 119]) {
+              const svg = getCountryFlagSvg(code, st);
+              if (!svg.includes('data:image/svg+xml;base64')) return fail(`svg_${code}_${st}`);
+            }
+          }
+
+          // 5. Unificazione senza cuciture dal 31 maggio 1910 (STEP_DIC_1910 = 118) e continuità 1936/1966/1994
+          for (const st of [118, 0, 43, 71]) {
+            const parent = res('SAF', st);
+            for (const cid of ['SAF_NATAL', 'SAF_ORANGE', 'SAF_TRANSVAAL']) {
+              const child = res(cid, st);
+              if (child.o !== parent.o || child.fac !== parent.fac) return fail(`post1910_${cid}_${st}`);
+            }
+          }
+          if (res('WALVIS_BAY', 118).o !== 'SAF') return fail('walvis_1910_saf');
           return true;
         },
       },

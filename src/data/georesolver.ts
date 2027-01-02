@@ -10248,6 +10248,24 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
     }
     if (ov.o === 'SAF') {
       const isSwAfrica = nrm_hb.includes('south west') || nrm_hb.includes('namibia');
+      if (s >= 67 && !isSwAfrica) {
+        return makeResult(
+          'SAF',
+          'Repubblica del Sudafrica (ANC Legalizzato 2 Feb & Mandela Liberato 11 Feb 1990 · Apartheid Ancora Vigente)',
+          "2 / 11 Febbraio – 31 Dicembre 1990 (Sudafrica): il Presidente F. W. de Klerk revoca il bando all'ANC (2 feb) e libera Nelson Mandela (11 feb), avviando il negoziato costituzionale. Tuttavia leggi dell'apartheid e bantustan restano vigenti fino al 1991, mentre Walvis Bay resta sotto sovranità diretta SAF dopo l'indipendenza namibiana (21 mar).",
+          'Neutrale',
+          'Republic of South Africa — State Pres. F. W. de Klerk (Mandela Liberato 11 Feb 1990 · Apartheid Pre-1991)'
+        );
+      }
+      if (s >= 66 && !isSwAfrica) {
+        return makeResult(
+          'SAF',
+          'Repubblica del Sudafrica (Pres. F. W. de Klerk Ago–Set 1989 · Mandela Ancora Incarcerato)',
+          "Agosto–Dicembre 1989 (Sudafrica): F. W. de Klerk succede a P. W. Botha (ago–set 1989) e libera Walter Sisulu e altri dirigenti dell'ANC (ott), ma Nelson Mandela rimane ancora detenuto e l'ANC bandito fino al febbraio 1990. Namibia ancora sotto sovranità SAF (transizione UNTAG).",
+          'Alleati',
+          'Republic of South Africa — State Pres. F. W. de Klerk (Mandela Detenuto Pre-Feb 1990)'
+        );
+      }
       if (s >= 63 && !isSwAfrica) {
         return makeResult(
           'SAF',
@@ -10257,6 +10275,33 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
           'Republic of South Africa — State Pres. P.W. Botha (Emergenza Nazionale 12 Giu 1986)'
         );
       }
+      if (s >= 62 && !isSwAfrica) {
+        return makeResult(
+          'SAF',
+          'Repubblica del Sudafrica (Stato d’Emergenza Parziale 20–21 Lug · Discorso Rubicone & COSATU · 1985)',
+          "20–21 Luglio – 31 Dicembre 1985 (Repubblica del Sudafrica — Apartheid): il Presidente P.W. Botha dichiara lo stato d'emergenza parziale in 36 distretti, pronuncia il discorso del «Rubicone» (15 ago) respingendo le riforme richieste dall'estero e in dicembre nasce la confederazione sindacale COSATU.",
+          'Alleati',
+          'Republic of South Africa — State Pres. P.W. Botha (Emergenza Parziale Lug 1985 · COSATU)'
+        );
+      }
+      if (s >= 61 && !isSwAfrica) {
+        return makeResult(
+          'SAF',
+          'Repubblica del Sudafrica (Costituzione Tricamerale Set · Pres. P.W. Botha 14 Set · Rivolte Vaal Triangle)',
+          '3 / 14 Settembre – 31 Dicembre 1984 (Repubblica del Sudafrica — Apartheid): entra in vigore la Costituzione Tricamerale (esclude la maggioranza nera), P.W. Botha assume la carica di Presidente di Stato (14 set) e scoppiano gravi rivolte nelle township del Vaal Triangle.',
+          'Alleati',
+          'Republic of South Africa — State Pres. P.W. Botha (Costituzione Tricamerale Set 1984)'
+        );
+      }
+      if (s >= 60 && !isSwAfrica) {
+        return makeResult(
+          'SAF',
+          'Repubblica del Sudafrica (PM P.W. Botha · Referendum Costituzione Tricamerale 2 Nov 1983)',
+          '2 Novembre – 31 Dicembre 1983 (Repubblica del Sudafrica — Apartheid): il referendum riservato all’elettorato bianco approva la riforma costituzionale tricamerale (66,3%) mantenendo esclusa la maggioranza africana; nasce il movimento anti-apartheid United Democratic Front (UDF, ago 1983).',
+          'Alleati',
+          'Republic of South Africa — PM P.W. Botha (Referendum Cost. Tricamerale Nov 1983 · UDF)'
+        );
+      }
       if (s >= 58 && !isSwAfrica) {
         return makeResult(
           'SAF',
@@ -10264,6 +10309,15 @@ export function resolveHB(f: any, s: number): ResolvedTerritory {
           "4 Dicembre – 31 Dicembre 1981 (Repubblica del Sudafrica): il governo sudafricano concede l'«indipendenza» nominale al quarto bantustan, il Ciskei (Eastern Cape), privo di riconoscimento internazionale e mantenuto cartograficamente entro la Repubblica del Sudafrica con Transkei, Bophuthatswana e Venda.",
           'Alleati',
           'Republic of South Africa — PM P.W. Botha (Ciskei Non Riconosciuto 4 Dic 1981 · Embargo ONU Ris. 418)'
+        );
+      }
+      if (s >= 56 && !isSwAfrica) {
+        return makeResult(
+          'SAF',
+          'Repubblica del Sudafrica (PM P.W. Botha · Bantustan Non Riconosciuti Venda 13 Set, Bophuthatswana & Transkei)',
+          "13 Settembre – 31 Dicembre 1979 (Repubblica del Sudafrica — Apartheid · Limpopo/Transvaal & Capo): sotto il Primo Ministro P.W. Botha, il 13 settembre 1979 Pretoria proclama l'«indipendenza» nominale del bantustan del Venda (Limpopo), privo di qualsiasi riconoscimento ONU e mantenuto cartograficamente entro il Sudafrica insieme a Transkei (1976) e Bophuthatswana (1977).",
+          'Neutrale',
+          'Republic of South Africa — PM P.W. Botha (Venda Non Riconosciuto ONU 13 Set 1979 · Apartheid)'
         );
       }
       if (s >= 54 && !isSwAfrica) {

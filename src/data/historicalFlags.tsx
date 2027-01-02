@@ -350,6 +350,12 @@ import {
   CAM_1863_DATA_URL,
 } from './flags/flags1907Dec';
 import { IRN_1896_DATA_URL } from './flags/flags1906Dec';
+import {
+  CAPE_COL_1876_DATA_URL,
+  NATAL_COL_1875_DATA_URL,
+  TVL_COL_1904_DATA_URL,
+  ORC_1904_DATA_URL,
+} from './flags/flagsSouthAfricaPreUnion';
 
 const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: number }> = {
   MOZ_1975: { dataUrl: MOZ_1975_DATA_URL, width: 1023, height: 614 },
@@ -384,6 +390,10 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   VCT_1979: { dataUrl: VCT_1979_DATA_URL, width: 1050, height: 600 },
   CAM_1979: { dataUrl: CAM_1979_DATA_URL, width: 900, height: 600 },
   IRN_1896: { dataUrl: IRN_1896_DATA_URL, width: 600, height: 450 },
+  CAPE_COL_1876: { dataUrl: CAPE_COL_1876_DATA_URL, width: 1200, height: 600 },
+  NATAL_COL_1875: { dataUrl: NATAL_COL_1875_DATA_URL, width: 1000, height: 500 },
+  TVL_COL_1904: { dataUrl: TVL_COL_1904_DATA_URL, width: 1200, height: 600 },
+  ORC_1904: { dataUrl: ORC_1904_DATA_URL, width: 950, height: 475 },
   IRN_1907: { dataUrl: IRN_1907_DATA_URL, width: 1800, height: 600 },
   KOR_1897: { dataUrl: KOR_1899_DATA_URL, width: 850.39, height: 566.93 },
   JAP_RES_KOR: { dataUrl: JAP_RES_KOR_1905_DATA_URL, width: 798, height: 532 },
@@ -3206,6 +3216,18 @@ HISTORICAL_FLAGS['USA_46'] = () =>
   officialSvgFlag('USA_46', "Stati Uniti d'America — Bandiera a 46 Stelle (4 Lug 1908 – 3 Lug 1912)");
 HISTORICAL_FLAGS['SAF_1910'] = () =>
   officialSvgFlag('SAF_1910', 'Unione Sudafricana — Red Ensign (31 Mag 1910 – 1912)');
+HISTORICAL_FLAGS['CAPE_COL_1876'] = () =>
+  officialSvgFlag('CAPE_COL_1876', 'Colonia del Capo — Blue Ensign (1876 – 30 Mag 1910)');
+HISTORICAL_FLAGS['CAPE_COL'] = HISTORICAL_FLAGS['CAPE_COL_1876'];
+HISTORICAL_FLAGS['NATAL_COL_1875'] = () =>
+  officialSvgFlag('NATAL_COL_1875', 'Colonia di Natal — Blue Ensign (1875 – 30 Mag 1910)');
+HISTORICAL_FLAGS['NATAL_COL'] = HISTORICAL_FLAGS['NATAL_COL_1875'];
+HISTORICAL_FLAGS['TVL_COL_1904'] = () =>
+  officialSvgFlag('TVL_COL_1904', 'Colonia del Transvaal — Blue Ensign (1904 – 30 Mag 1910)');
+HISTORICAL_FLAGS['TRANSVAAL'] = HISTORICAL_FLAGS['TVL_COL_1904'];
+HISTORICAL_FLAGS['ORC_1904'] = () =>
+  officialSvgFlag('ORC_1904', 'Colonia del Fiume Orange — Blue Ensign (1904 – 30 Mag 1910)');
+HISTORICAL_FLAGS['ORANGE_COL'] = HISTORICAL_FLAGS['ORC_1904'];
 HISTORICAL_FLAGS['SIA_1855'] = () =>
   officialSvgFlag('SIA_1855', 'Regno del Siam — Elefante Bianco (1855–1916)');
 HISTORICAL_FLAGS['SLV_1875'] = () =>
@@ -5825,7 +5847,7 @@ function resolveEffectiveFlagStep(step: number, cleanKey: string, canon: string)
         'QING', 'QING_1889',
         'KOR_EMP', 'KOR_1897', 'KOREAN_EMPIRE', 'DAEHAN_JEGUK', 'KOR', 'KR', 'JAP_RES_KOR',
         'POR', 'POR_1830',
-        'USA', 'USA_45', 'PHL', 'AST', 'AST_1903', 'SAF', 'SLV', 'SLV_1875',
+        'USA', 'USA_45', 'PHL', 'AST', 'AST_1903', 'SAF', 'CAPE_COL', 'CAPE_COL_1876', 'NATAL_COL', 'NATAL_COL_1875', 'TRANSVAAL', 'TVL_COL_1904', 'ORANGE_COL', 'ORC_1904', 'SLV', 'SLV_1875',
         'MAR', 'MAR_1666', 'CRETE', 'CRETE_1898',
         'NGA_NORTH_1900', 'NGA_SOUTH_1900', 'CONGO_FREE', 'CFS',
         'BUKHARA_EMIR', 'KHIVA', 'KHIVA_1917',
@@ -5837,7 +5859,7 @@ function resolveEffectiveFlagStep(step: number, cleanKey: string, canon: string)
         'NFLD', 'NFLD_1904', 'BHR_1820', 'LBR', 'BRA', 'CUB', 'PAN', 'BOL', 'GTM', 'HAI', 'DOM', 'ROM', 'IRN', 'IRN_1896', 'BUL', 'NIC', 'NIC_1896', 'BEL', 'BHU', 'CAM_1863', 'F_IND', 'F_COL', 'WADAI',
       ].includes(cleanKey) || [
         'AHE', 'BIH_1878', 'SER', 'RUS_EMP', 'SIA',
-        'EGY', 'TUR', 'QING', 'KOR_EMP', 'KOR', 'POR', 'USA', 'USA_45', 'PHL', 'AST', 'AST_1903', 'SAF', 'SLV', 'MAR', 'CRETE', 'CONGO_FREE', 'CFS',
+        'EGY', 'TUR', 'QING', 'KOR_EMP', 'KOR', 'POR', 'USA', 'USA_45', 'PHL', 'AST', 'AST_1903', 'SAF', 'CAPE_COL', 'NATAL_COL', 'TRANSVAAL', 'ORANGE_COL', 'SLV', 'MAR', 'CRETE', 'CONGO_FREE', 'CFS',
         'BUKHARA_EMIR', 'KHIVA', 'GRE', 'HAIL', 'SAU',
         'AFG', 'CAN', 'LIE', 'MEX', 'MNE', 'MNE_1905', 'MNE_1910',
         'GER', 'SPR', 'SENUSSI', 'VEN', 'NFLD', 'LBR', 'BRA', 'CUB', 'PAN', 'BOL', 'GTM', 'HAI', 'DOM', 'ROM', 'IRN', 'IRN_1896', 'BUL', 'NIC', 'NIC_1896', 'BEL', 'BHU', 'CAM_1863', 'F_IND', 'F_COL', 'WADAI',
@@ -5853,7 +5875,7 @@ function resolveEffectiveFlagStep(step: number, cleanKey: string, canon: string)
         'QING', 'QING_1889',
         'KOR_EMP', 'KOR_1897', 'KOREAN_EMPIRE', 'DAEHAN_JEGUK', 'KOR', 'KR', 'JAP_RES_KOR',
         'POR', 'POR_1830',
-        'USA', 'USA_45', 'PHL', 'AST', 'AST_1903', 'SAF', 'SLV', 'SLV_1875',
+        'USA', 'USA_45', 'PHL', 'AST', 'AST_1903', 'SAF', 'CAPE_COL', 'CAPE_COL_1876', 'NATAL_COL', 'NATAL_COL_1875', 'TRANSVAAL', 'TVL_COL_1904', 'ORANGE_COL', 'ORC_1904', 'SLV', 'SLV_1875',
         'MAR', 'MAR_1666', 'CRETE', 'CRETE_1898',
         'NGA_NORTH_1900', 'NGA_SOUTH_1900', 'CONGO_FREE', 'CFS',
         'BUKHARA_EMIR', 'KHIVA', 'KHIVA_1917',
@@ -5865,7 +5887,7 @@ function resolveEffectiveFlagStep(step: number, cleanKey: string, canon: string)
         'NFLD', 'NFLD_1904', 'BHR_1820', 'LBR', 'BRA', 'CUB', 'PAN', 'BOL', 'GTM', 'HAI', 'DOM', 'ROM', 'IRN', 'BUL', 'NIC', 'NIC_1896', 'BEL', 'BHU', 'CAM_1863', 'F_IND', 'WADAI',
       ].includes(cleanKey) || [
         'AHE', 'BIH_1878', 'SER', 'RUS_EMP', 'SIA',
-        'EGY', 'TUR', 'QING', 'KOR_EMP', 'KOR', 'POR', 'USA', 'USA_45', 'PHL', 'AST', 'AST_1903', 'SAF', 'SLV', 'MAR', 'CRETE', 'CONGO_FREE', 'CFS',
+        'EGY', 'TUR', 'QING', 'KOR_EMP', 'KOR', 'POR', 'USA', 'USA_45', 'PHL', 'AST', 'AST_1903', 'SAF', 'CAPE_COL', 'NATAL_COL', 'TRANSVAAL', 'ORANGE_COL', 'SLV', 'MAR', 'CRETE', 'CONGO_FREE', 'CFS',
         'BUKHARA_EMIR', 'KHIVA', 'GRE', 'HAIL', 'SAU',
         'AFG', 'CAN', 'LIE', 'MEX', 'MNE', 'MNE_1905', 'MNE_1910',
         'GER', 'SPR', 'SENUSSI', 'VEN', 'NFLD', 'LBR', 'BRA', 'CUB', 'PAN', 'BOL', 'GTM', 'HAI', 'DOM', 'ROM', 'IRN', 'BUL', 'NIC', 'NIC_1896', 'BEL', 'BHU', 'CAM_1863', 'F_IND', 'WADAI',
@@ -5881,7 +5903,7 @@ function resolveEffectiveFlagStep(step: number, cleanKey: string, canon: string)
         'QING', 'QING_1889',
         'KOR_EMP', 'KOR_1897', 'KOREAN_EMPIRE', 'DAEHAN_JEGUK', 'KOR', 'KR', 'JAP_RES_KOR',
         'POR', 'POR_1830',
-        'USA', 'USA_46', 'PHL', 'SAF', 'SLV', 'SLV_1875',
+        'USA', 'USA_46', 'PHL', 'SAF', 'CAPE_COL', 'CAPE_COL_1876', 'NATAL_COL', 'NATAL_COL_1875', 'TRANSVAAL', 'TVL_COL_1904', 'ORANGE_COL', 'ORC_1904', 'SLV', 'SLV_1875',
         'MAR', 'MAR_1666', 'CRETE', 'CRETE_1898',
         'NGA_NORTH_1900', 'NGA_SOUTH_1900', 'CONGO_BEL',
         'BUKHARA_EMIR', 'KHIVA', 'KHIVA_1917',
@@ -5893,7 +5915,7 @@ function resolveEffectiveFlagStep(step: number, cleanKey: string, canon: string)
         'NFLD', 'NFLD_1904', 'BHR_1820', 'LBR', 'BRA', 'CUB', 'PAN', 'BOL', 'GTM', 'HAI', 'DOM', 'ROM', 'IRN', 'BUL', 'NIC', 'BEL',
       ].includes(cleanKey) || [
         'AHE', 'BIH_1908', 'SER', 'RUS_EMP', 'SIA',
-        'EGY', 'TUR', 'QING', 'KOR_EMP', 'KOR', 'POR', 'USA', 'PHL', 'SAF', 'SLV', 'MAR', 'CRETE', 'CONGO_BEL',
+        'EGY', 'TUR', 'QING', 'KOR_EMP', 'KOR', 'POR', 'USA', 'PHL', 'SAF', 'CAPE_COL', 'NATAL_COL', 'TRANSVAAL', 'ORANGE_COL', 'SLV', 'MAR', 'CRETE', 'CONGO_BEL',
         'BUKHARA_EMIR', 'KHIVA', 'GRE', 'HAIL', 'ASIR', 'SAU',
         'AFG', 'CAN', 'LIE', 'MEX', 'MNE', 'MNE_1905', 'MNE_1910',
         'GER', 'SPR', 'SENUSSI', 'VEN', 'NFLD', 'LBR', 'BRA', 'CUB', 'PAN', 'BOL', 'GTM', 'HAI', 'DOM', 'ROM', 'IRN', 'BUL', 'NIC', 'BEL',
@@ -5909,7 +5931,7 @@ function resolveEffectiveFlagStep(step: number, cleanKey: string, canon: string)
         'QING', 'QING_1889',
         'KOR_EMP', 'KOR_1897', 'KOREAN_EMPIRE', 'DAEHAN_JEGUK', 'KOR', 'KR', 'JAP_RES_KOR',
         'POR', 'POR_1830',
-        'USA', 'USA_46', 'PHL', 'SAF', 'SLV', 'SLV_1875',
+        'USA', 'USA_46', 'PHL', 'SAF', 'CAPE_COL', 'CAPE_COL_1876', 'NATAL_COL', 'NATAL_COL_1875', 'TRANSVAAL', 'TVL_COL_1904', 'ORANGE_COL', 'ORC_1904', 'SLV', 'SLV_1875',
         'MAR', 'MAR_1666', 'CRETE', 'CRETE_1898',
         'NGA_NORTH_1900', 'NGA_SOUTH_1900',
         'BUKHARA_EMIR', 'KHIVA', 'KHIVA_1917',
@@ -5921,7 +5943,7 @@ function resolveEffectiveFlagStep(step: number, cleanKey: string, canon: string)
         'NFLD', 'NFLD_1904', 'BHR_1820', 'LBR', 'BRA', 'CUB', 'PAN', 'BOL', 'GTM', 'HAI', 'DOM', 'ROM', 'IRN', 'BUL', 'NIC',
       ].includes(cleanKey) || [
         'AHE', 'SER', 'RUS_EMP', 'SIA',
-        'EGY', 'TUR', 'QING', 'KOR_EMP', 'KOR', 'POR', 'USA', 'PHL', 'SAF', 'SLV', 'MAR', 'CRETE',
+        'EGY', 'TUR', 'QING', 'KOR_EMP', 'KOR', 'POR', 'USA', 'PHL', 'SAF', 'CAPE_COL', 'NATAL_COL', 'TRANSVAAL', 'ORANGE_COL', 'SLV', 'MAR', 'CRETE',
         'BUKHARA_EMIR', 'KHIVA', 'GRE', 'HAIL', 'ASIR', 'SAU',
         'AFG', 'CAN', 'LIE', 'MEX', 'MNE', 'MNE_1905', 'MNE_1910',
         'GER', 'SPR', 'SENUSSI', 'VEN', 'NFLD', 'LBR', 'BRA', 'CUB', 'PAN', 'BOL', 'GTM', 'HAI', 'DOM', 'ROM', 'IRN', 'BUL', 'NIC',

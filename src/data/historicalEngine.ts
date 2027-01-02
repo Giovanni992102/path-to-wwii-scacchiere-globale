@@ -69,6 +69,11 @@ import { MAN_MEJ_SPLIT_PARENTS, refineManMejSplitTimeline } from './manchukuoMen
 import { refineOltreGiubaTimeline } from './oltreGiubaTimeline';
 import { refineQingdaoTimeline } from './qingdaoTimeline';
 import { refineGuangzhouwanTimeline } from './guangzhouwanTimeline';
+import {
+  SAF_PRE_UNION_SPLIT_PARENTS,
+  SAF_PRE_UNION_STEPS,
+  refineSafPostUnionProvince,
+} from './southAfricaPreUnion';
 
 /**
  * HISTORICAL CARTOGRAPHY BACKEND ENGINE
@@ -584,6 +589,42 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
       },
     };
     return refineManMejSplitTimeline(earlyFidUpper, step, resolveHistoricalTruth(parentView, step));
+  }
+  if (earlyFidUpper === 'SAF' && !SAF_PRE_UNION_STEPS.has(step) && !feature?.properties?.__safBase) {
+    const cleanProps = {
+      ...(feature.properties || {}),
+      id: 'SAF',
+      NAME: 'Union of South Africa',
+      CNTR_CODE: 'ZA',
+      __safBase: true,
+    };
+    delete cleanProps.NUTS_ID;
+    const baseSaf = resolveHistoricalTruth({ ...feature, __layer: 'hb', properties: cleanProps }, step);
+    return refineSafPostUnionProvince('SAF', step, baseSaf);
+  }
+  if (SAF_PRE_UNION_SPLIT_PARENTS[earlyFidUpper] && !SAF_PRE_UNION_STEPS.has(step)) {
+    const parentId = SAF_PRE_UNION_SPLIT_PARENTS[earlyFidUpper];
+    const parentView = {
+      ...feature,
+      id: parentId,
+      __layer: 'hb',
+      properties: {
+        id: parentId,
+        NAME: 'Union of South Africa',
+        ABBREVN: 'S Africa',
+        SUBJECTO: 'Union of South Africa',
+        PARTOF: 'Union of South Africa',
+        shapeISO: 'ZA',
+        CNTR_CODE: 'ZA',
+        CNTR_ID: 'ZA',
+        ISO: 'ZA',
+        modernName: 'South Africa',
+        __layer: 'hb',
+        __sanitized: true,
+        __safBase: true,
+      },
+    };
+    return refineSafPostUnionProvince(earlyFidUpper, step, resolveHistoricalTruth(parentView, step));
   }
   // Scenario 31 Dicembre 1906 (Step 122 — Atto di Algeciras, Primo Majlis Persia, Prima Duma Russia, Battambang/Siem Reap/Sisophon ancora SIA, Sinai Rafah-Taba, Nuove Ebridi & Cuba USA · 123 fasi): parte da base 0 + override dic 1906
   if (step === STEP_DIC_1906) {

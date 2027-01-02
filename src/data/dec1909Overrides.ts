@@ -48,6 +48,7 @@
 import { ResolvedTerritory } from '../types';
 import { isSaudiProvinceId, resolveSaudiProvince } from './saudiProvinces';
 import { STEP_DIC_1909 } from './historySteps';
+import { isSafPreUnionColonyFeature, resolveSafPreUnion } from './southAfricaPreUnion';
 import { NGA_NORTH_1913_FIDS, NGA_SOUTH_1913_FIDS } from './dec1913Overrides';
 
 function getFidUpper(feature: any): string {
@@ -432,29 +433,9 @@ export function applyDec1909Overrides(feature: any, base0: ResolvedTerritory): R
       : '31 Dicembre 1909 (anti-anacronismo!): Congo Francese (Gabon, Medio Congo, Ubangi-Sciari, Ciad · Brazzaville) — NON ancora trasformato in Africa Equatoriale Francese (decreto 15 gennaio 1910 · NESSUN Neukamerun!).';
     return { ...res, o: 'FRA', fac: 'Alleati', adminEntity: 'Congo Francese — Pre-AEF (Decreto AEF solo 15 Gen 1910 · Brazzaville)', note, historicalContext: note };
   }
-  if (fid === 'WALVIS_BAY') {
-    const note = "31 Dicembre 1909 (anti-anacronismo critico!): Walvis Bay — exclave portuale della Colonia del Capo (Impero Britannico UK · l'Unione Sudafricana nascerà solo il 31 maggio 1910!), incuneata sulla costa dell'Africa del Sud-Ovest Tedesca.";
-    return {
-      ...res,
-      o: 'UK',
-      fac: 'Alleati',
-      name: 'Walvis Bay (Exclave Portuale — Colonia del Capo / Impero Britannico)',
-      adminEntity: 'Impero Britannico — Colonia del Capo / Walvis Bay (Pre-Unione 31 Mag 1910!)',
-      note,
-      historicalContext: note,
-    };
-  }
-  if (fid === 'SAF' || fid === 'HIST_XX_SOUTH_AFRICA' || (res.o === 'SAF' && fid !== 'SAF_SWA')) {
-    const note = '31 Dicembre 1909 (anti-anacronismo critico!): Sudafrica Britannico PRE-UNIONE — 4 colonie britanniche autogovernate separate (Colonia del Capo, Natal, Transvaal e Orange River Colony · Re Edoardo VII); il South Africa Act è stato approvato il 20 settembre 1909 ma l’Unione Sudafricana (SAF) entrerà in vigore solo il 31 maggio 1910!';
-    return {
-      ...res,
-      o: 'UK',
-      fac: 'Alleati',
-      name: 'Sudafrica Britannico (Capo, Natal, Transvaal & Orange — Pre-Unione 31 Mag 1910!)',
-      adminEntity: 'Impero Britannico — 4 Colonie Sudafricane Pre-Unione (South Africa Act 1909)',
-      note,
-      historicalContext: note,
-    };
+  if (isSafPreUnionColonyFeature(fid) || fid === 'HIST_XX_SOUTH_AFRICA' || (res.o === 'SAF' && fid !== 'SAF_SWA')) {
+    const safRes = resolveSafPreUnion(fid === 'HIST_XX_SOUTH_AFRICA' ? 'SAF' : fid, STEP_DIC_1909, res);
+    if (safRes) return safRes;
   }
   if (NGA_NORTH_1913_FIDS.has(fid)) {
     return { ...res, o: 'UK', fac: 'Alleati', adminEntity: 'Protettorato della Nigeria Settentrionale (UK · NGA_NORTH_1900)' };
