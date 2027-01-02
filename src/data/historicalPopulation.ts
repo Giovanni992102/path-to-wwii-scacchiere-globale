@@ -140,7 +140,8 @@ export const STEP_YEARS: readonly number[] = [
   1910.99, // 118: DIC 1910 (31 Dicembre 1910, Annessione Corea, Unione Sudafricana, Rep. Portogallo & Qing Intatto)
   1909.99, // 119: DIC 1909 (31 Dicembre 1909, Impero di Corea Protettorato, Sudafrica Pre-Unione & Portogallo Monarchico)
   1908.99, // 120: DIC 1908 (31 Dicembre 1908, Giovani Turchi, Crisi Bosniaca/Bulgara, Congo Belga, Siam su Kedah/Perlis/Kelantan/Terengganu & Puyi)
-  1907.99, // 121: DIC 1907 (nuova prima tappa cronologica assoluta — 31 Dicembre 1907, Convenzione Anglo-Russa, Trattato Franco-Siamese, Stato Libero del Congo, Ottomani Pre-Giovani Turchi & USA 45★)
+  1907.99, // 121: DIC 1907 (31 Dicembre 1907, Convenzione Anglo-Russa, Trattato Franco-Siamese, Stato Libero del Congo, Ottomani Pre-Giovani Turchi & USA 45★)
+  1906.99, // 122: DIC 1906 (nuova prima tappa cronologica assoluta — 31 Dicembre 1906, Atto di Algeciras, Primo Majlis Persia, Prima Duma Russia, Battambang/Siem Reap/Sisophon ancora SIAM, Sinai Rafah-Taba, Nuove Ebridi & Cuba USA)
 ];
 
 type AnchorSeries = readonly [number, number][];

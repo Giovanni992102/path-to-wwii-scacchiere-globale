@@ -185,6 +185,10 @@ export interface HistoricalCity {
 }
 
 export function getCityIsCapital(city: HistoricalCity, step: number): boolean {
+  if (step === 122) {
+    if (city.id === 'abeche' || city.id === 'leopoldville') return true;
+    return getCityIsCapital(city, 121);
+  }
   if (step === 121) {
     if (city.id === 'abeche' || city.id === 'leopoldville') return true;
     return getCityIsCapital(city, 120);
@@ -1054,6 +1058,26 @@ export function getCityOwner(city: HistoricalCity, step: number): string {
     if (GZW_JAP_OCC_VICHY_ADMIN_STEPS.has(step) || step === 17) return 'JAP';
     if (GZW_ROC_RESTORED_STEPS.has(step)) return 'CHI';
     return 'CCP_CHI';
+  }
+  if (step === 122) {
+    if (city.id === 'abeche') return 'WADAI';
+    if (city.id === 'leopoldville') return 'CONGO_FREE';
+    if (city.id === 'sarajevo') return 'AHE';
+    if (city.id === 'sofia') return 'BUL';
+    if (city.id === 'phnom_penh') return 'F_IND';
+    if (city.id === 'havana') return 'CUB';
+    if (city.id === 'ndjamena') return 'FRA';
+    const nm = String(city.name || '').toLowerCase();
+    if (nm.includes('alor setar') || nm.includes('kota bharu') || nm.includes('kuala terengganu') || nm.includes('kangar') || nm.includes('bangkok') || nm.includes('battambang') || nm.includes('siem reap')) return 'SIA';
+    if (nm.includes('punakha') || nm.includes('thimphu')) return 'BHU';
+    if (nm.includes('oujda') || nm.includes('casablanca') || nm.includes('rabat') || nm.includes('fez')) return 'MAR';
+    if (nm.includes('seoul') || nm.includes('seul') || nm.includes('hanseong')) return 'KOR_EMP';
+    if (nm.includes('tehran') || nm.includes('teheran')) return 'IRN';
+    if (nm.includes('st. petersburg') || nm.includes('san pietroburgo') || nm.includes('petersburg')) return 'RUS_EMP';
+    if (nm.includes('calcutta') || nm.includes('kolkata')) return 'RAJ';
+    if (nm.includes('melbourne')) return 'AST';
+    if (nm.includes('oslo') || nm.includes('kristiania')) return 'NOR';
+    return getCityOwner(city, 121);
   }
   if (step === 121) {
     if (city.id === 'abeche') return 'WADAI';

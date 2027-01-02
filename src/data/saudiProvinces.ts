@@ -18,6 +18,7 @@
 import { ResolvedTerritory } from '../types';
 import { getOwnerMeta } from './owners';
 import {
+  STEP_DIC_1906,
   STEP_DIC_1907,
   STEP_DIC_1908,
   STEP_DIC_1909,
@@ -62,7 +63,7 @@ export const SAUDI_PROVINCE_IDS = new Set([
 
 /** Step pre-1921 (1907–1920): la Zona Neutrale Iraq–Nejd NON esiste; la fascia desertica ricade in HAIL (Jabal Shammar / Bassora ottomana). */
 export const IRAQ_NAJD_NZ_HAIL_STEPS = new Set([
-  STEP_DIC_1907, STEP_DIC_1908, STEP_DIC_1909, STEP_DIC_1910, STEP_DIC_1911,
+  STEP_DIC_1906, STEP_DIC_1907, STEP_DIC_1908, STEP_DIC_1909, STEP_DIC_1910, STEP_DIC_1911,
   STEP_DIC_1912, STEP_DIC_1913, STEP_GIU_1914, STEP_DIC_1914, STEP_MAG_1915,
   STEP_DIC_1915, STEP_AGO_1916, STEP_DIC_1916, STEP_APR_1917, STEP_DIC_1917,
   STEP_MAR_1918, STEP_LUG_1918, STEP_OTT_1918, STEP_DIC_1918, STEP_DIC_1919,
@@ -319,6 +320,47 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   const fid = String(feature?.id || p.id || p.NUTS_ID || '').toUpperCase().trim();
   const meta = SAUDI_PROVINCE_META[fid];
   if (!meta) return base;
+
+  if (step === STEP_DIC_1906) {
+    if (fid === 'SA10') return resolveNajranAutonomous(base, '31 Dicembre 1906');
+    if (fid === 'SA11') return resolveAlBahahOttoman(base, '31 Dicembre 1906');
+    if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {
+      const note =
+        "31 Dicembre 1906: Emirato del Jabal Shammar (dinastia Al Rashid, capitale Ha’il) indipendente dopo la morte in battaglia di Abd al-Aziz ibn Rashid a Rawdat Muhanna (~12 apr 1906).";
+      return { ...base, o: 'HAIL', fac: 'Neutrale', name: fid === 'SA06' ? "Ha’il — Emirato del Jabal Shammar (Al Rashid)" : `${meta.hist1931Name} — Jabal Shammar`, adminEntity: 'Emirato del Jabal Shammar (HAIL_1920)', note, historicalContext: note };
+    }
+    if (fid === 'SA02' || fid === 'SA03' || fid === 'SA07' || fid === 'SA04' || fid === 'SA09' || fid === 'SA14') {
+      const isAlHasa = fid === 'SA04';
+      const isAsir = fid === 'SA09' || fid === 'SA14';
+      const note = isAlHasa
+        ? "31 Dicembre 1906 (anti-anacronismo critico!): Al-Hasa (Hofuf, Qatif) è ANCORA controllata dall’Impero Ottomano (Ibn Saud la conquisterà solo nel maggio 1913!)."
+        : isAsir
+        ? "31 Dicembre 1906 (anti-anacronismo critico!): 'Asir / Jizan (SA09/SA14) è ANCORA sotto controllo dell’Impero Ottomano (pre-rivolta idrisita del 1908!)."
+        : "31 Dicembre 1906 (anti-anacronismo!): intero Hejaz (Mecca, Gedda, Medina, Ta’if, Aqaba) pienamente ottomano — Ferrovia del Hejaz ancora in costruzione (giungerà a Medina solo il 1° set 1908!).";
+      return {
+        ...base,
+        o: 'TUR',
+        fac: 'Neutrale',
+        name: isAlHasa
+          ? 'Al-Hasa / Hofuf & Qatif (Sangiaccato Ottomano — Pre-Mag 1913!)'
+          : isAsir
+          ? `${meta.hist1931Name} — Sangiaccato Ottomano dell’Asir (Pre-Idrisiti 1908!)`
+          : `${meta.hist1931Name} — Vilayet Ottomano del Hejaz`,
+        adminEntity: isAlHasa
+          ? 'Impero Ottomano — Sangiaccato di Al-Hasa / Nejd'
+          : isAsir
+          ? "Impero Ottomano — Sangiaccato dell'Asir (Abdul Hamid II)"
+          : 'Impero Ottomano — Vilayet del Hejaz (Pre-Ferrovia Medina Set 1908!)',
+        note,
+        historicalContext: note,
+      };
+    }
+    const note =
+      fid === 'SA05'
+        ? "31 Dicembre 1906 (Rawdat Muhanna, ~12 Apr 1906): Ibn Saud sconfigge e uccide Abd al-Aziz ibn Rashid consolidando il controllo saudita su Al-Qassim (Buraydah · Unaizah)!"
+        : "31 Dicembre 1906: Emirato del Nejd (Ibn Saud, capitale Riad · Al-Qassim consolidato dopo Rawdat Muhanna Apr 1906 · SENZA Al-Hasa fino al maggio 1913!).";
+    return { ...base, o: 'SAU', fac: 'Neutrale', name: `${meta.hist1931Name} — Emirato del Nejd`, adminEntity: 'Emirato del Nejd (Ibn Saud · Bandiera 1902–1921)', note, historicalContext: note };
+  }
 
   if (step === STEP_DIC_1907) {
     if (fid === 'SA10') return resolveNajranAutonomous(base, '31 Dicembre 1907');

@@ -5875,7 +5875,7 @@ export const OWN_FALLBACK: OwnerConfig = {
  */
 function mapIntercalatedStep(step?: number): number | undefined {
   if (step === undefined) return undefined;
-  if ((step >= 86 && step <= 121) || step === 77 || step === 78) return 0;
+  if ((step >= 86 && step <= 122) || step === 77 || step === 78) return 0;
   if (step === 79) return 2;
   if (step === 80) return 5;
   if (step === 81) return 7;

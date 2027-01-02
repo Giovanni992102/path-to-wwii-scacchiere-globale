@@ -10,6 +10,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1906,
   STEP_DIC_1907,
   STEP_DIC_1908,
   STEP_DIC_1909,
@@ -178,6 +179,14 @@ export function refineManMejSplitTimeline(
   step: number,
   parentRes: ResolvedTerritory
 ): ResolvedTerritory {
+  // 0zzz. Scenario DIC 1906 (Step 122): TUTTE le split Manciuria/Mongolia Int. = QING (Guangxu & Cixi vivi · Editto costituzionale 1° Set 1906 · Yuan Shikai Viceré Zhili · QING_1889)
+  if (step === STEP_DIC_1906) {
+    if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
+      const note = '31 Dicembre 1906: Impero Qing 100% intatto (Manciuria & Mongolia Interna · Guangxu & Cixi entrambi ancora vivi! · Editto preparatorio costituzionale 1° set 1906 · QING_1889).';
+      return { ...parentRes, o: 'QING', fac: 'Neutrale', adminEntity: 'Impero Qing — Guangxu & Cixi Vivi / Yuan Shikai Viceré Zhili (QING_1889)', note, historicalContext: note };
+    }
+    return parentRes;
+  }
   // 0zz. Scenario DIC 1907 (Step 121): TUTTE le split Manciuria/Mongolia Int. = QING (Guangxu & Cixi entrambi ancora vivi! · Yuan Shikai richiamato Set 1907 · QING_1889)
   if (step === STEP_DIC_1907) {
     if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {

@@ -135,7 +135,8 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   95: '1926-12-31', // DIC 1926: Germania nella SdN & Locarno; Preavvisi BRA/SPR; Dichiarazione Balfour; Colonia evacuata; Spedizione del Nord KMT (16 vs 28 BEIYANG); Hejaz & Sultanato Nejd; Mosul Iraq; Fine Rif; Gomel' BSSR; Era Shōwa.
   96: '1925-12-31', // DIC 1925: Germania FUORI SdN; Firma Locarno; Ruhr evacuata ma Colonia occupata; Rep. d'Albania; Reza Shah Pahlavi; URSS 6 SSR (Gomel' RSFSR); Svalbard NOR; Sakhalin Nord URSS; Caduta Hejaz -> Nejd; ASIR indip.; Mosul contestata; RIF attiva; Oltre Giuba ITA; Canton KMT (3 vs 41).
   97: '1924-12-31', // DIC 1924: Intercalato tra DIC 1923 e DIC 1925 · Estinzione Stato Libero di Fiume (Tr. Roma 27 gen / 22 feb); 1ª Costituzione URSS (31 gen, 4 SSR; morte Lenin 21 gen / Leningrado 26 gen; delimitazione Asia Centrale 27 ott; RSSA Moldava 12 ott; 1° allargamento RSSB mar; RUS_SFSR_1918); Abolizione Califfato (3 mar) & Losanna in vigore (6 ago); 2ª Rep. Ellenica (25 mar, GRE_1924); Rep. Popolare di Mongolia (26 nov, Ulan Bator, MON_1924); Fine occupazione USA & ingresso SdN Rep. Dominicana (29 set — unico nuovo membro 1924; GER ancora fuori!); Piano Dawes / Reichsmark (Ruhr & tutte e 3 le zone renane ANCORA occupate!); Crisi Matteotti (NO 3 gen 1925!); 2° Baldwin / Cartel des Gauches; Ebert/Marx; Principato Albania (Zogu 24 dic, ALB_1920); Kristiania (non Oslo!); Sakhalin Nord ANCORA JAP; Sun Yat-sen vivo a Canton (2 vs 42 BEIYANG); Hejaz spaccato (SA02 La Mecca/Ta'if Nejd vs SA03/SA07 Medina/Gedda HEJAZ_1917); ASIR indip.; RIF massima espansione (Xauen); Oltre Giuba ancora Kenya; Giarabub ancora Egitto; Khuzestan sottomesso (Qajar titolare).
-  121: '1907-12-31', // DIC 1907: Nuova prima tappa cronologica assoluta (122 fasi) · Convenzione Anglo-Russa (31 ago · Triplice Intesa completata), Trattato Franco-Siamese (23 mar · Battambang/Siem Reap/Sisophon a F_IND + CAM_1863 · 4 stati malesi SIA!), Stato Libero del Congo (CONGO_FREE · dominio personale di Re Leopoldo II · NO BEL!), Impero Ottomano assolutista (Abdul Hamid II · Mehmed Ferid Pascià · pre-Giovani Turchi!), Bosnia de iure ottomana occupata AHE (BIH_1878 · pre-annessione ott 1908!), Sangiaccato Novi Pazar con guarnigioni AHE, Principato tributario di Bulgaria (pre-Regno ott 1908!), Impero Qing (Guangxu & Cixi vivi · Yuan Shikai · QING_1889), Impero di Corea (Sunjong · Itō Hirobumi · KOR_1897), Bhutan monarchia ereditaria (17 dic · BHU), Dominion NZL & NFLD (26 set), Portogallo (Carlo I vivo · João Franco · POR_1830), Principato Montenegro (MNE_1905), Persia (Mohammad Ali Shah · Costituzione 7 ott · IRN_1907 · NO russi a Tabriz!), Marocco (Abd al-Aziz vs Abd al-Hafid · Oujda/Casablanca FRA · NO Melilla!), USA 45★ (USA_45 · Oklahoma 46° Stato 16 nov ma 46ª stella solo 4 lug 1908!), Filippine (PHL_1907_USA45), Cuba (Gov. Provv. USA · co-flag USA_45), Australia 6 punte (AST_1903), Nicaragua (NIC_1896), Egitto (EGY_1882), RUS_EMP_1896!
+  122: '1906-12-31', // DIC 1906: Nuova prima tappa cronologica assoluta (123 fasi) · Atto di Algeciras (Marocco pre-occ. FRA Oujda/Casablanca!), Primo Majlis & Costituzione Persia (Mozaffar ad-Din vivo · IRN_1896 Leone e Sole bianco Qajar pre-ott 1907!), Prima Duma & Stolypin in Russia, Battambang/Siem Reap/Sisophon & 4 stati malesi ANCORA SIA (Trat TH23 occupata F_IND!), Confine Sinai Rafah-Taba (1° ott), Condominio Nuove Ebridi (20 ott), Territorio di Papua ad AST (1° set · AST_1903), Nigeria Meridionale unificata con Lagos (1° mag), Stato Libero del Congo (CONGO_FREE · Leopoldo II), Rawdat Muhanna (Nejd · SA01/SA05 SAU), Seconda Occupazione USA di Cuba (co-flag USA_45), Oklahoma/Indian Territory pre-46° Stato (USA_45 · PHL_1898_USA45), NZL & NFLD ancora Colonie, Gojong vivo in Corea (KOR_1897 + JAP_RES_KOR), Bhutan pre-Wangchuck (BHU_PRE1907), Svezia Re Oscar II vivo!
+  121: '1907-12-31', // DIC 1907: 122 fasi · Convenzione Anglo-Russa (31 ago · Triplice Intesa completata), Trattato Franco-Siamese (23 mar · Battambang/Siem Reap/Sisophon a F_IND + CAM_1863 · 4 stati malesi SIA!), Stato Libero del Congo (CONGO_FREE · dominio personale di Re Leopoldo II · NO BEL!), Impero Ottomano assolutista (Abdul Hamid II · Mehmed Ferid Pascià · pre-Giovani Turchi!), Bosnia de iure ottomana occupata AHE (BIH_1878 · pre-annessione ott 1908!), Sangiaccato Novi Pazar con guarnigioni AHE, Principato tributario di Bulgaria (pre-Regno ott 1908!), Impero Qing (Guangxu & Cixi vivi · Yuan Shikai · QING_1889), Impero di Corea (Sunjong · Itō Hirobumi · KOR_1897), Bhutan monarchia ereditaria (17 dic · BHU), Dominion NZL & NFLD (26 set), Portogallo (Carlo I vivo · João Franco · POR_1830), Principato Montenegro (MNE_1905), Persia (Mohammad Ali Shah · Costituzione 7 ott · IRN_1907 · NO russi a Tabriz!), Marocco (Abd al-Aziz vs Abd al-Hafid · Oujda/Casablanca FRA · NO Melilla!), USA 45★ (USA_45 · Oklahoma 46° Stato 16 nov ma 46ª stella solo 4 lug 1908!), Filippine (PHL_1907_USA45), Cuba (Gov. Provv. USA · co-flag USA_45), Australia 6 punte (AST_1903), Nicaragua (NIC_1896), Egitto (EGY_1882), RUS_EMP_1896!
   120: '1908-12-31', // DIC 1908: Nuova prima tappa cronologica assoluta (121 fasi) · Rivoluzione Giovani Turchi (Abdülhamid II ancora Sultano!), Crisi Bosniaca (BIH_1908 · non ancora riconosciuta!) & Indipendenza Bulgara (non ancora riconosciuta!), Congo Belga (15 nov · CONGO_BEL · Re Leopoldo II vivo!), Siam su Kedah/Perlis/Kelantan/Terengganu (pre-Bangkok 10 mar 1909 · SIA_1855!), Cuba sotto Governo Provvisorio USA (co-flag USA · fino al 28 gen 1909!), USA 46★ (4 lug 1908 · USA_46 · Theodore Roosevelt!), Impero Qing 100% intatto (Puyi 2 dic · Yuan Shikai ancora in carica · QING_1889), Impero di Corea protettorato JAP (Itō Hirobumi vivo · KOR_1897), Regno Portogallo Monarchico (Manuel II · POR_1830), Principato Montenegro (MNE_1905), Persia guerra civile costituzionale (NO RUS_EMP a Tabriz!), Marocco (Abd al-Hafid · MAR_1666 · NO Melilla!), Creta (CRETE_1898 · truppe internazionali!), Egitto (EGY_1882), RUS_EMP_1896!
   119: '1909-12-31', // DIC 1909: Impero di Corea ancora esistente (Daehan Jeguk · KOR_1897 Taegeukgi + co-flag JAP · pre-annessione 29 ago 1910!), Sudafrica Britannico Pre-Unione (4 colonie UK · pre-Unione 31 mag 1910!), Regno del Portogallo Monarchico (Re Manuel II · bandiera reale blu-bianca POR_1830 · pre-Repubblica 5 ott 1910!), Congo Francese Pre-AEF (decreto AEF 15 gen 1910!), Principato del Montenegro (pre-Regno 28 ago 1910!), Impero Qing 100% intatto (QING_1889), Impero Ottomano intatto (Mehmed V · Hüseyin Hilmi Pascià), Marocco MAR_1666, USA 46★ (USA_46), SIA_1855 (Rama V vivo!), SLV_1875, CRETE_1898, EGY_1882, RUS_EMP_1896!
   118: '1910-12-31', // DIC 1910: Annessione Corea al Giappone (Chōsen, 29 ago — bandiera coreana soppressa!), Unione Sudafricana (31 mag, SAF_1910), Rivoluzione Portogallo (5 ott, vessillo verde-rosso provvisorio 1° dic · NO Costituzione 1911!), AEF (15 gen · NO Neukamerun!), Regno del Montenegro (28 ago, MNE_1910), Impero Qing 100% intatto (QING_1889 su Cina, Tibet/Lhasa, Mongolia Esterna & Urjanchaj — ZERO Xinhai!), Impero Ottomano intatto (Libia, Dodecaneso, Balcani, Al-Hasa & Yemen TUR — ZERO Guerra Italo-Turca!), Marocco MAR_1666 pre-Fès/pre-Agadir, USA 46★ (USA_46), SIA_1855, SLV_1875, CRETE_1898, EGY_1882, RUS_EMP_1896!
@@ -329,6 +330,21 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: "Bandiera statunitense a 45 stelle (in vigore dal 4 luglio 1896 al 3 luglio 1908): sebbene l'Oklahoma sia stato ammesso come 46° Stato il 16 novembre 1907, la 46ª stella entra ufficialmente nella bandiera solo il 4 luglio 1908.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/us-1896.html',
+  },
+  {
+    entity_id: 'PHL_1898_USA45',
+    match_codes: ['PHL', 'PH', 'PHI', 'PHILIPPINES', 'FILIPPINE', 'PHL_1898_USA45'],
+    common_name: 'Isole Filippine (Governo Insulare USA — Pre-Flag Act 1907)',
+    historical_name: 'Insular Government of the Philippine Islands (45-Star US Flag · Pre-23 Ago 1907)',
+    valid_from: '1898-12-10',
+    valid_to: '1907-08-22',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_United_States_(1896–1908).svg',
+    wikidata_item_id: 'Q1850819',
+    license: 'Public Domain',
+    historical_rationale: "Governo Insulare statunitense delle Filippine sotto la bandiera ufficiale USA a 45 stelle prima del Flag Act n. 1696 del 23 agosto 1907.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ph-hist.html',
   },
   {
     entity_id: 'PHL_1907_USA45',
@@ -2967,6 +2983,21 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: "Con la Costituzione del 16 dicembre 1962 (Art. 5 e Allegato 1, sistema Panchayat di Re Mahendra), il Nepal codifica matematicamente il celebre doppio gagliardetto cremisi bordato di blu rimuovendo i volti umani da Sole e Luna e fissando la costruzione geometrica moderna in vigore tuttora.",
     fotw_url: 'https://www.crwflags.com/fotw/flags/np.html',
+  },
+  {
+    entity_id: 'BHU_PRE1907',
+    match_codes: ['BHU', 'BT', 'BTN', 'BHUTAN', 'BHU_PRE1907'],
+    common_name: 'Bhutan (Sistema Duale Tradizionale Chhoe-sid-nyi)',
+    historical_name: 'Bhutan (Druk Desi / Je Khenpo — Pre-Monarchia Ereditaria Wangchuck 17 Dic 1907)',
+    valid_from: '1850-01-01',
+    valid_to: '1907-12-16',
+    flag_status: 'de_facto',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Bhutan_(1949–1956).svg',
+    wikidata_item_id: 'Q917',
+    license: 'Public Domain',
+    historical_rationale: "Bhutan sotto il tradizionale sistema duale Chhoe-sid-nyi (Druk Desi / Je Khenpo) prima della proclamazione della monarchia ereditaria Wangchuck del 17 dicembre 1907.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/bt-hist.html',
   },
   {
     entity_id: 'BHU_WANGCHUCK',
@@ -10964,6 +10995,21 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: "Tricolore orizzontale nero–rosso–oro della Repubblica di Weimar (Costituzione dell'11 agosto 1919). Al 31 dicembre 1932 è ancora l'unica bandiera nazionale ufficiale del Reich tedesco (nessuna svastica fino al decreto del 12 marzo 1933).",
     fotw_url: 'https://www.crwflags.com/fotw/flags/de1919.html',
+  },
+  {
+    entity_id: 'IRN_1896',
+    match_codes: ['IRN', 'IR', 'IRAN', 'PERSIA', 'PER_IR', 'IRN_1896'],
+    common_name: 'Persia Qajar (Pre-Tricolore Costituzionale 1907)',
+    historical_name: 'Stato Sublime di Persia — Dinastia Qajar (Mozaffar ad-Din Shah · 1896–6 Ott 1907)',
+    valid_from: '1896-05-01',
+    valid_to: '1907-10-06',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Early_20th_Century_Qajar_Flag.svg',
+    wikidata_item_id: 'Q794',
+    license: 'Public Domain',
+    historical_rationale: "Drappo bianco della dinastia Qajar con Leone e Sole (Shir-o-Khorshid) senza bordi rossi, vigente sotto Mozaffar ad-Din Shah fino alle Leggi Fondamentali Supplementari del 7 ottobre 1907 che codificarono il tricolore costituzionale.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ir_qajar.html',
   },
   {
     entity_id: 'IRN_1925_1932',

@@ -349,6 +349,7 @@ import {
   BIH_1878_DATA_URL,
   CAM_1863_DATA_URL,
 } from './flags/flags1907Dec';
+import { IRN_1896_DATA_URL } from './flags/flags1906Dec';
 
 const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: number }> = {
   MOZ_1975: { dataUrl: MOZ_1975_DATA_URL, width: 1023, height: 614 },
@@ -382,6 +383,7 @@ const FLAGS_1975_SVG: Record<string, { dataUrl: string; width: number; height: n
   KIR_1979: { dataUrl: KIR_1979_DATA_URL, width: 600, height: 300 },
   VCT_1979: { dataUrl: VCT_1979_DATA_URL, width: 1050, height: 600 },
   CAM_1979: { dataUrl: CAM_1979_DATA_URL, width: 900, height: 600 },
+  IRN_1896: { dataUrl: IRN_1896_DATA_URL, width: 600, height: 450 },
   IRN_1907: { dataUrl: IRN_1907_DATA_URL, width: 1800, height: 600 },
   KOR_1897: { dataUrl: KOR_1899_DATA_URL, width: 850.39, height: 566.93 },
   JAP_RES_KOR: { dataUrl: JAP_RES_KOR_1905_DATA_URL, width: 798, height: 532 },
@@ -978,7 +980,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   LIE: (step?: number) =>
 
-    step === 101 || step === 102 || step === 103 || step === 104 || step === 105 || step === 106 || step === 107 || step === 108 || step === 109 || step === 110 || step === 111 || step === 112 || step === 113 || step === 114 || step === 115 || step === 116 || step === 117 || step === 118 || step === 119 || step === 120 || step === 121
+    step === 101 || step === 102 || step === 103 || step === 104 || step === 105 || step === 106 || step === 107 || step === 108 || step === 109 || step === 110 || step === 111 || step === 112 || step === 113 || step === 114 || step === 115 || step === 116 || step === 117 || step === 118 || step === 119 || step === 120 || step === 121 || step === 122
 
       ? officialSvgFlag('LIE_1852', 'Principato del Liechtenstein — Bande Verticali Rosso-Blu (1852 – 4 Ott 1921)')
 
@@ -1032,7 +1034,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   GER: (s: number = 0) => {
 
-    if (s === 103 || s === 104 || s === 105 || s === 106 || s === 107 || s === 108 || s === 109 || s === 110 || s === 111 || s === 112 || s === 113 || s === 114 || s === 115 || s === 116 || s === 117 || s === 118 || s === 119 || s === 120 || s === 121) {
+    if (s === 103 || s === 104 || s === 105 || s === 106 || s === 107 || s === 108 || s === 109 || s === 110 || s === 111 || s === 112 || s === 113 || s === 114 || s === 115 || s === 116 || s === 117 || s === 118 || s === 119 || s === 120 || s === 121 || s === 122) {
       return officialSvgFlag('GER_1871', 'Impero Tedesco — Tricolore Imperiale Nero-Bianco-Rosso (1871 – 10 Ago 1919 · NO Repubblica / NO Weimar!)');
     }
 
@@ -1238,7 +1240,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   USA: (step?: number) => {
     const s = step ?? 0;
-    if (s === 121) {
+    if (s === 121 || s === 122) {
       return officialSvgFlag('USA_45', "Stati Uniti d'America — Bandiera a 45 Stelle (4 Lug 1896 – 3 Lug 1908 · Oklahoma 46° Stato 16 Nov 1907, 46ª stella solo 4 Lug 1908!)");
     }
     if (s === 117 || s === 118 || s === 119 || s === 120) {
@@ -1461,7 +1463,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   XIN: (step?: number) => {
     const s = typeof step === 'number' ? step : 0;
-    if (s === 94 || s === 95 || s === 96 || s === 97 || s === 98 || s === 99 || s === 100 || s === 101 || s === 102 || s === 103 || s === 104 || s === 105 || s === 106 || s === 107 || s === 108 || s === 109 || s === 110 || s === 111 || s === 112 || s === 113 || s === 114 || s === 115 || s === 116 || s === 117 || s === 118 || s === 119 || s === 120 || s === 121) {
+    if (s === 94 || s === 95 || s === 96 || s === 97 || s === 98 || s === 99 || s === 100 || s === 101 || s === 102 || s === 103 || s === 104 || s === 105 || s === 106 || s === 107 || s === 108 || s === 109 || s === 110 || s === 111 || s === 112 || s === 113 || s === 114 || s === 115 || s === 116 || s === 117 || s === 118 || s === 119 || s === 120 || s === 121 || s === 122) {
       return officialSvgFlag('BEIYANG_1912', 'Xinjiang — Governatore Yang Zengxin (Bandiera a Cinque Colori · Pre-Lug 1928)');
     }
     return svgWrap(
@@ -1499,7 +1501,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   // SECONDA REPUBBLICA SPAGNOLA (1931-1939) — Bandiera ufficiale tricolore con stemma murario
 
   SPR: (step?: number) =>
-    step === 91 || step === 92 || step === 93 || step === 94 || step === 95 || step === 96 || step === 97 || step === 98 || step === 99 || step === 100 || step === 101 || step === 102 || step === 103 || step === 104 || step === 105 || step === 106 || step === 107 || step === 108 || step === 109 || step === 110 || step === 111 || step === 112 || step === 113 || step === 114 || step === 115 || step === 116 || step === 117 || step === 118 || step === 119 || step === 120 || step === 121
+    step === 91 || step === 92 || step === 93 || step === 94 || step === 95 || step === 96 || step === 97 || step === 98 || step === 99 || step === 100 || step === 101 || step === 102 || step === 103 || step === 104 || step === 105 || step === 106 || step === 107 || step === 108 || step === 109 || step === 110 || step === 111 || step === 112 || step === 113 || step === 114 || step === 115 || step === 116 || step === 117 || step === 118 || step === 119 || step === 120 || step === 121 || step === 122
       ? officialSvgFlag('SPR_1785', 'Regno di Spagna — Bandiera Reale Rosso-Giallo-Rosso (Alfonso XIII, fino al 13 Apr 1931)')
       : svgWrap(
 
@@ -1730,7 +1732,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   // REGNO DI GRECIA (1935–1970) · SECONDA REPUBBLICA ELLENICA (step 87/88/89, senza corona) & GIUNTA (1970–1978)
   GRE: (step?: number) => {
-    if (step === 98 || step === 99 || step === 100 || step === 101 || step === 102 || step === 103 || step === 104 || step === 105 || step === 106 || step === 107 || step === 108 || step === 109 || step === 110 || step === 111 || step === 112 || step === 113 || step === 114 || step === 115 || step === 116 || step === 117 || step === 118 || step === 119 || step === 120 || step === 121) {
+    if (step === 98 || step === 99 || step === 100 || step === 101 || step === 102 || step === 103 || step === 104 || step === 105 || step === 106 || step === 107 || step === 108 || step === 109 || step === 110 || step === 111 || step === 112 || step === 113 || step === 114 || step === 115 || step === 116 || step === 117 || step === 118 || step === 119 || step === 120 || step === 121 || step === 122) {
       return officialSvgFlag('GRE_1863', 'Regno di Grecia — Bandiera Reale con Corona (1863 – 24 Mar 1924)');
     }
     if (step === 87 || step === 88 || step === 89 || step === 90 || step === 91 || step === 92 || step === 93 || step === 94 || step === 95 || step === 96 || step === 97) {
@@ -1929,8 +1931,8 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   KOR_EMP: () => HISTORICAL_FLAGS['KOR_1897'](),
   KOREAN_EMPIRE: () => HISTORICAL_FLAGS['KOR_1897'](),
   DAEHAN_JEGUK: () => HISTORICAL_FLAGS['KOR_1897'](),
-  KR: (s) => (s === 119 || s === 120 || s === 121 ? HISTORICAL_FLAGS['KOR_1897']() : s !== undefined && s >= 22 ? HISTORICAL_FLAGS['ROK'](s) : s !== undefined && s >= 18 ? HISTORICAL_FLAGS['USA'](s) : HISTORICAL_FLAGS['JAP'](s)),
-  KOR: (s) => (s === 119 || s === 120 || s === 121 ? HISTORICAL_FLAGS['KOR_1897']() : s !== undefined && s >= 22 ? HISTORICAL_FLAGS['ROK'](s) : s !== undefined && s >= 18 ? HISTORICAL_FLAGS['USA'](s) : HISTORICAL_FLAGS['JAP'](s)),
+  KR: (s) => (s === 119 || s === 120 || s === 121 || s === 122 ? HISTORICAL_FLAGS['KOR_1897']() : s !== undefined && s >= 22 ? HISTORICAL_FLAGS['ROK'](s) : s !== undefined && s >= 18 ? HISTORICAL_FLAGS['USA'](s) : HISTORICAL_FLAGS['JAP'](s)),
+  KOR: (s) => (s === 119 || s === 120 || s === 121 || s === 122 ? HISTORICAL_FLAGS['KOR_1897']() : s !== undefined && s >= 22 ? HISTORICAL_FLAGS['ROK'](s) : s !== undefined && s >= 18 ? HISTORICAL_FLAGS['USA'](s) : HISTORICAL_FLAGS['JAP'](s)),
 
   // REPUBBLICA POPOLARE DEMOCRATICA DI COREA — COREA DEL NORD (1948–1992 vs legge 22 ott 1992, proporzioni 1:2)
   PRK_1992: () =>
@@ -2112,9 +2114,9 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   TUR: (step?: number) =>
 
-    typeof step === 'number' && (step === 0 || step === 99 || step === 100 || step === 101 || step === 102 || step === 103 || step === 104 || step === 105 || step === 106 || step === 107 || step === 108 || step === 109 || step === 110 || step === 111 || step === 112 || step === 113 || step === 114 || step === 115 || step === 116 || step === 117 || step === 118 || step === 119 || step === 120 || step === 121)
+    typeof step === 'number' && (step === 0 || step === 99 || step === 100 || step === 101 || step === 102 || step === 103 || step === 104 || step === 105 || step === 106 || step === 107 || step === 108 || step === 109 || step === 110 || step === 111 || step === 112 || step === 113 || step === 114 || step === 115 || step === 116 || step === 117 || step === 118 || step === 119 || step === 120 || step === 121 || step === 122)
 
-      ? officialSvgFlag('TUR_1923', step === 100 || step === 101 || step === 102 || step === 103 || step === 104 || step === 105 || step === 106 || step === 107 || step === 108 || step === 109 || step === 110 || step === 111 || step === 112 || step === 113 || step === 114 || step === 115 || step === 116 || step === 117 || step === 118 || step === 119 || step === 120 || step === 121 ? 'Impero Ottomano / Movimento Nazionale Turco (Bandiera 1844 — Sultanato Ancora Esistente!)' : step === 99 ? 'Turchia (GNA di Ankara / Post-Abolizione Sultanato · Pre-Repubblica Ott 1923)' : 'Repubblica di Turchia (1923–29 Maggio 1936)')
+      ? officialSvgFlag('TUR_1923', step === 100 || step === 101 || step === 102 || step === 103 || step === 104 || step === 105 || step === 106 || step === 107 || step === 108 || step === 109 || step === 110 || step === 111 || step === 112 || step === 113 || step === 114 || step === 115 || step === 116 || step === 117 || step === 118 || step === 119 || step === 120 || step === 121 || step === 122 ? 'Impero Ottomano / Movimento Nazionale Turco (Bandiera 1844 — Sultanato Ancora Esistente!)' : step === 99 ? 'Turchia (GNA di Ankara / Post-Abolizione Sultanato · Pre-Repubblica Ott 1923)' : 'Repubblica di Turchia (1923–29 Maggio 1936)')
 
       : officialSvgFlag('TUR_1936', 'Repubblica di Turchia (Türk Bayrağı Kanunu, 29 Maggio 1936)'),
 
@@ -2269,7 +2271,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   // REPUBBLICA PORTOGHESE (ESTADO NOVO) — Bandiera ufficiale con Sfera Armillare e Scudo (dal 5 Ott 1910; pre-5 Ott 1910 -> POR_1830)
 
   POR: (step?: number) =>
-    step === 119 || step === 120 || step === 121
+    step === 119 || step === 120 || step === 121 || step === 122
       ? HISTORICAL_FLAGS['POR_1830']()
       : svgWrap(
           `<image href="${POR_FLAG_DATA_URL}" xlink:href="${POR_FLAG_DATA_URL}" width="600" height="400" preserveAspectRatio="none" />`,
@@ -2309,7 +2311,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   // CANADA — Red Ensign Canadese (1921–1957 foglie d'acero verdi; ott 1957 – 14 feb 1965 foglie d'acero rosse; dal 15 feb 1965 Foglia d'Acero / Maple Leaf)
 
   CAN: (s = 0) =>
-    s === 101 || s === 102 || s === 103 || s === 104 || s === 105 || s === 106 || s === 107 || s === 108 || s === 109 || s === 110 || s === 111 || s === 112 || s === 113 || s === 114 || s === 115 || s === 116 || s === 117 || s === 118 || s === 119 || s === 120 || s === 121
+    s === 101 || s === 102 || s === 103 || s === 104 || s === 105 || s === 106 || s === 107 || s === 108 || s === 109 || s === 110 || s === 111 || s === 112 || s === 113 || s === 114 || s === 115 || s === 116 || s === 117 || s === 118 || s === 119 || s === 120 || s === 121 || s === 122
       ? officialSvgFlag('CAN_1868', 'Dominion del Canada — Canadian Red Ensign (1868 – 20 Nov 1921)')
       : s >= 42
       ? officialSvgFlag('CAN_1965', "National Flag of Canada — Foglia d'Acero (Maple Leaf, dal 15 Febbraio 1965)")
@@ -2325,7 +2327,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   // FILIPPINE (1936-1984 bandiera Commonwealth/Repubblica blu scuro; 1985-1986 EO 1010 Marcos azzurro chiaro; Set 1986+ ripristino blu navy Corazon Aquino)
 
   PHL: (step?: number) =>
-    step === 121
+    step === 121 || step === 122
       ? officialSvgFlag('USA_45', 'Isole Filippine (Sovranità USA — Bandiera a 45 Stelle · Flag Act 23 Ago 1907 – 3 Lug 1908)')
       : step === 117 || step === 118 || step === 119 || step === 120
       ? officialSvgFlag('USA_46', 'Isole Filippine (Sovranità USA — Bandiera a 46 Stelle · 1908–1912)')
@@ -2344,7 +2346,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
   // AUSTRALIA — Australian Blue Ensign (1903–1908 6-point star / Flags Act 1953)
   AST: (step?: number) =>
-    step === 121
+    step === 121 || step === 122
       ? officialSvgFlag('AST_1903', "Commonwealth d'Australia — Blue Ensign con Stella a 6 Punte (1903 – 7 Dic 1908)")
       : officialSvgFlag('AST_1954'),
 
@@ -2405,7 +2407,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   // SUD AFRICA (1928-1994: Prinsenvlag vs 27 Apr 1994+: Nuova Bandiera 2:3 — Wikimedia Commons verbatim)
 
   SAF: (step?: number) =>
-    step === 119 || step === 120 || step === 121
+    step === 119 || step === 120 || step === 121 || step === 122
       ? HISTORICAL_FLAGS['UK'](step)
       : step === 117 || step === 118
       ? officialSvgFlag('SAF_1910', 'Unione Sudafricana — Red Ensign (31 Mag 1910 – 1912)')
@@ -2509,6 +2511,9 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   // PERSIA QAJAR / PRIMA ERA PAHLAVI (1907–1933) -> IRAN PAHLAVI (1933–1964 / 1964–1979) -> REPUBBLICA ISLAMICA DELL'IRAN (1979–1980+)
   IRN: (step?: number) => {
     const s = typeof step === 'number' ? step : 0;
+    if (s === 122) {
+      return officialSvgFlag('IRN_1896', 'Persia Qajar — Drappo Bianco con Leone e Sole (1896–6 Ott 1907 · Mozaffar ad-Din Shah · Pre-Tricolore Costituzionale)');
+    }
     if (s >= 89 && s <= 121) {
       return officialSvgFlag('IRN_1907', 'Impero di Persia — Bandiera di Stato (Costituzione 7 Ott 1907 – 1933 · Verde Pallido, Bianco, Rosa-Rosso con Leone e Sole d’Oro)');
     }
@@ -2526,6 +2531,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
       '0 0 1024 585'
     );
   },
+  IRN_1896: () => officialSvgFlag('IRN_1896', 'Persia Qajar — Drappo Bianco con Leone e Sole (1896–6 Ott 1907 · Mozaffar ad-Din Shah · Pre-Tricolore Costituzionale)'),
   IRN_1907: () => officialSvgFlag('IRN_1907', 'Impero di Persia — Bandiera di Stato (Costituzione 7 Ott 1907 – 1933 · Verde Pallido, Bianco, Rosa-Rosso con Leone e Sole d’Oro)'),
   IRN_1964: () => officialSvgFlag('IRN_1964', "Stato Imperiale dell'Iran — Standardizzazione Pahlavi 4:7 (1964–1979)"),
   IRN_1979: () => officialSvgFlag('IRN_1979', 'Repubblica Islamica dell’Iran — Tricolore Transitorio Senza Emblema Lug 1980 (1979–1980)'),
@@ -2558,7 +2564,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   // REGNO / REPUBBLICA D'EGITTO (1922-1958) -> REPUBBLICA ARABA UNITA / RAU (22 Febbraio 1958+) — file ufficiale Wikimedia Commons
 
   EGY: (step?: number) =>
-    step === 114 || step === 115 || step === 116 || step === 117 || step === 118 || step === 119 || step === 120 || step === 121
+    step === 114 || step === 115 || step === 116 || step === 117 || step === 118 || step === 119 || step === 120 || step === 121 || step === 122
       ? officialSvgFlag('EGY_1882', "Chedivato d'Egitto — Bandiera Rossa a Una Mezzaluna e Una Stella (1882 – 18 Dic 1914 · Pre-Sultanato)")
       : step === 99 || step === 100 || step === 101 || step === 102 || step === 103 || step === 104 || step === 105 || step === 106 || step === 107 || step === 108 || step === 109 || step === 110 || step === 111 || step === 112 || step === 113
       ? officialSvgFlag('EGY_1914', "Regno / Protettorato d'Egitto — Bandiera Rossa a Tre Mezzelune Bianche (1882 – 9 Dic 1923 · Pre-Bandiera Verde)")
@@ -2682,7 +2688,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   AFG_1992: () =>
     officialSvgFlag('AFG_1992', "Stato Islamico dell’Afghanistan — Bandiera Verde-Bianco-Nero con Stemma d'Oro (2 Dic 1992 – 2001)"),
   AFG: (step?: number) => {
-    if (step === 103 || step === 104 || step === 105 || step === 106 || step === 107 || step === 108 || step === 109 || step === 110 || step === 111 || step === 112 || step === 113 || step === 114 || step === 115 || step === 116 || step === 117 || step === 118 || step === 119 || step === 120 || step === 121) {
+    if (step === 103 || step === 104 || step === 105 || step === 106 || step === 107 || step === 108 || step === 109 || step === 110 || step === 111 || step === 112 || step === 113 || step === 114 || step === 115 || step === 116 || step === 117 || step === 118 || step === 119 || step === 120 || step === 121 || step === 122) {
       return officialSvgFlag('AFG_1901', 'Emirato dell’Afghanistan — Emiro Habibullah Khan (1901 – 18 Ago 1919 · Pre-Rawalpindi!)');
     }
     if (step === 101 || step === 102) {
@@ -2830,7 +2836,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   // SIAM / THAILANDIA (1912–27 Set 1917 Elefante Bianco SIA_1916 · 28 Set 1917+ TRAIRANGA)
 
   SIA: (step?: number) =>
-    step === 117 || step === 118 || step === 119 || step === 120 || step === 121
+    step === 117 || step === 118 || step === 119 || step === 120 || step === 121 || step === 122
       ? officialSvgFlag('SIA_1855', 'Regno del Siam — Bandiera Rossa con Elefante Bianco (1855–1916)')
       : step === 108 || step === 109 || step === 110 || step === 111 || step === 112 || step === 113 || step === 114 || step === 115 || step === 116 || step === 117 || step === 118 || step === 119 || step === 120
       ? officialSvgFlag('SIA_1916', 'Regno del Siam — Bandiera di Stato con Elefante Bianco in Paramenti Reali (Pre-Trairanga 28 Set 1917!)')
@@ -2889,7 +2895,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
   MEX_1968: () => officialSvgFlag('MEX_1968', 'Stati Uniti Messicani — Riforma del 16 Settembre 1968 (Francisco Eppens Helguera)'),
   MEX: (step?: number) => {
     const s = typeof step === 'number' ? step : 0;
-    if (s === 110 || s === 111 || s === 112 || s === 113 || s === 114 || s === 115 || s === 116 || s === 117 || s === 118 || s === 119 || s === 120 || s === 121) {
+    if (s === 110 || s === 111 || s === 112 || s === 113 || s === 114 || s === 115 || s === 116 || s === 117 || s === 118 || s === 119 || s === 120 || s === 121 || s === 122) {
       return officialSvgFlag('MEX_1893', 'Stati Uniti Messicani — Stemma 1893–1916 (Pre-Decreto Carranza 20 Set 1916)');
     }
     if (s >= 45) {
@@ -2945,7 +2951,7 @@ export const HISTORICAL_FLAGS: Record<string, (step?: number) => string> = {
 
     const s = typeof step === 'number' ? step : 0;
 
-    if (s === 92 || s === 93 || s === 94 || s === 95 || s === 96 || s === 97 || s === 98 || s === 99 || s === 100 || s === 101 || s === 102 || s === 103 || s === 104 || s === 105 || s === 106 || s === 107 || s === 108 || s === 109 || s === 110 || s === 111 || s === 112 || s === 113 || s === 114 || s === 115 || s === 116 || s === 117 || s === 118 || s === 119 || s === 120 || s === 121) {
+    if (s === 92 || s === 93 || s === 94 || s === 95 || s === 96 || s === 97 || s === 98 || s === 99 || s === 100 || s === 101 || s === 102 || s === 103 || s === 104 || s === 105 || s === 106 || s === 107 || s === 108 || s === 109 || s === 110 || s === 111 || s === 112 || s === 113 || s === 114 || s === 115 || s === 116 || s === 117 || s === 118 || s === 119 || s === 120 || s === 121 || s === 122) {
       return officialSvgFlag('VEN_1905', 'Stati Uniti del Venezuela — Bandiera a 7 Stelle in Cerchio (1905 – 14 Lug 1930)');
     }
 
@@ -3414,7 +3420,7 @@ HISTORICAL_FLAGS['GTM'] = () =>
   );
 
 HISTORICAL_FLAGS['SLV'] = (step?: number) =>
-  step === 117 || step === 118 || step === 119 || step === 120 || step === 121
+  step === 117 || step === 118 || step === 119 || step === 120 || step === 121 || step === 122
     ? officialSvgFlag('SLV_1875', 'Repubblica di El Salvador — Bandiera a Strisce e 14 Stelle (1875 – 16 Mag 1912)')
     : svgWrap(
 
@@ -3438,7 +3444,7 @@ HISTORICAL_FLAGS['HON'] = HISTORICAL_FLAGS['HND'];
 
 HISTORICAL_FLAGS['NIC'] = (step?: number) => {
   const s = typeof step === 'number' ? step : 0;
-  if (s === 121) {
+  if (s === 121 || s === 122) {
     return officialSvgFlag('NIC_1896', 'Repubblica del Nicaragua — Bandiera Storica (1896 – 3 Set 1908 · Pres. José Santos Zelaya)');
   }
   if (s >= 48 && s < 77) {
@@ -3561,7 +3567,7 @@ HISTORICAL_FLAGS['ALB'] = (step?: number) => {
 
   const s = typeof step === 'number' ? step : 0;
 
-  if (s === 115 || s === 116 || s === 117 || s === 118 || s === 119 || s === 120 || s === 121) {
+  if (s === 115 || s === 116 || s === 117 || s === 118 || s === 119 || s === 120 || s === 121 || s === 122) {
     return officialSvgFlag('ALB_1912', "Governo Provvisorio d'Albania — Aquila Bicipite Nera su Rosso (1912 – 6 Mar 1914 · NO Stemma Wied!)");
   }
   if (s === 102 || s === 103 || s === 104 || s === 105 || s === 106 || s === 107 || s === 108 || s === 109 || s === 110 || s === 111 || s === 112 || s === 113 || s === 114) {
@@ -3637,8 +3643,8 @@ HISTORICAL_FLAGS['SAU_1973'] = () =>
   officialSvgFlag('SAU_1973', "Regno dell'Arabia Saudita — Bandiera Verde Standardizzata senza Banda Bianca (dal 15 Mar 1973)");
 
 HISTORICAL_FLAGS['SAU'] = (step?: number) =>
-  step === 101 || step === 102 || step === 103 || step === 104 || step === 105 || step === 106 || step === 107 || step === 108 || step === 109 || step === 110 || step === 111 || step === 112 || step === 113 || step === 114 || step === 115 || step === 116 || step === 117 || step === 118 || step === 119 || step === 120 || step === 121
-    ? officialSvgFlag('NEJD_1913', step === 116 || step === 117 || step === 118 || step === 119 || step === 120 || step === 121 ? 'Emirato del Nejd — Bandiera Verde con Shahada, Spade e Banda Bianca (Ibn Saud · NO Al-Hasa fino a Mag 1913!)' : 'Emirato del Nejd e Hasa — Bandiera Verde con Shahada, Spade e Banda Bianca (Pre-Ago 1921)')
+  step === 101 || step === 102 || step === 103 || step === 104 || step === 105 || step === 106 || step === 107 || step === 108 || step === 109 || step === 110 || step === 111 || step === 112 || step === 113 || step === 114 || step === 115 || step === 116 || step === 117 || step === 118 || step === 119 || step === 120 || step === 121 || step === 122
+    ? officialSvgFlag('NEJD_1913', step === 116 || step === 117 || step === 118 || step === 119 || step === 120 || step === 121 || step === 122 ? 'Emirato del Nejd — Bandiera Verde con Shahada, Spade e Banda Bianca (Ibn Saud · NO Al-Hasa fino a Mag 1913!)' : 'Emirato del Nejd e Hasa — Bandiera Verde con Shahada, Spade e Banda Bianca (Pre-Ago 1921)')
     : typeof step === 'number' && (step === 96 || step === 97 || step === 98 || step === 99 || step === 100)
     ? officialSvgFlag('NEJD_1921', 'Sultanato del Nejd — Bandiera Verde con Shahada e Spada (1921 – 7 Gen 1926)')
     : typeof step === 'number' && (step === 95 || step === 94 || step === 93 || step === 92 || step === 91 || step === 90)
@@ -3868,7 +3874,7 @@ HISTORICAL_FLAGS['RUS_EMP_1896'] = () =>
 HISTORICAL_FLAGS['RUS_EMP_1914'] = () =>
   officialSvgFlag('RUS_EMP_1914', 'Impero Russo (1914–Marzo 1917 · Tricolore Patriottico con Aquila Bicipite Romanov)');
 HISTORICAL_FLAGS['RUS_EMP'] = (step?: number) =>
-  step === 114 || step === 115 || step === 116 || step === 117 || step === 118 || step === 119 || step === 120 || step === 121
+  step === 114 || step === 115 || step === 116 || step === 117 || step === 118 || step === 119 || step === 120 || step === 121 || step === 122
     ? officialSvgFlag('RUS_EMP_1896', 'Impero Russo (1896–1917 · Tricolore Nazionale Bianco-Blu-Rosso Senza Cantone Giallo · Pre-Set 1914)')
     : officialSvgFlag('RUS_EMP_1914', 'Impero Russo (1914–Marzo 1917 · Tricolore Patriottico con Aquila Bicipite Romanov)');
 HISTORICAL_FLAGS['KORCE_1916'] = () =>
@@ -4360,7 +4366,7 @@ HISTORICAL_FLAGS['SDN'] = HISTORICAL_FLAGS['SUD'];
 HISTORICAL_FLAGS['MAR_1956'] = () =>
   officialSvgFlag('MAR_1956', 'Impero Sceriffiano del Marocco (Sovranità Ripristinata 1956)');
 HISTORICAL_FLAGS['MAR'] = (step?: number) =>
-  step === 117 || step === 118 || step === 119 || step === 120 || step === 121
+  step === 117 || step === 118 || step === 119 || step === 120 || step === 121 || step === 122
     ? officialSvgFlag('MAR_1666', 'Sultanato del Marocco — Bandiera Rossa Piena Alawide (Abd al-Hafid · Pre-Trattato di Fès 1912!)')
     : typeof step === 'number' && step >= 33
     ? officialSvgFlag('MAR_1956', 'Impero Sceriffiano del Marocco (Sovranità Ripristinata 1956)')
@@ -4710,7 +4716,7 @@ HISTORICAL_FLAGS['CRO_CIVIL_1941'] = () =>
 HISTORICAL_FLAGS['SER_1941'] = () =>
   officialSvgFlag('SER_1941', 'Governo di Salvezza Nazionale della Serbia (Milan Nedić sotto Occupazione Tedesca, Ago 1941–Ott 1944)');
 HISTORICAL_FLAGS['MNE'] = (step?: number) =>
-  step === 119 || step === 120 || step === 121 ? HISTORICAL_FLAGS['MNE_1905']() : HISTORICAL_FLAGS['MNE_1910'](step);
+  step === 119 || step === 120 || step === 121 || step === 122 ? HISTORICAL_FLAGS['MNE_1905']() : HISTORICAL_FLAGS['MNE_1910'](step);
 HISTORICAL_FLAGS['MNE_1905'] = () =>
   officialSvgFlag(
     'MNE_1905',
@@ -5557,7 +5563,7 @@ HISTORICAL_FLAGS['BIH_1992'] = () =>
 HISTORICAL_FLAGS['BIH_1998'] = () =>
   officialSvgFlag('BIH_1998', 'Bosnia ed Erzegovina — Bandiera Westendorp Blu/Triangolo Giallo/Stelle Bianche 1:2 (4 Febbraio 1998+)');
 HISTORICAL_FLAGS['BIH'] = (step?: number) =>
-  step === 121 ? HISTORICAL_FLAGS['BIH_1878']() : step === 120 ? HISTORICAL_FLAGS['BIH_1908']() : step !== undefined && step >= 75 ? HISTORICAL_FLAGS['BIH_1998']() : HISTORICAL_FLAGS['BIH_1992']();
+  (step === 121 || step === 122) ? HISTORICAL_FLAGS['BIH_1878']() : step === 120 ? HISTORICAL_FLAGS['BIH_1908']() : step !== undefined && step >= 75 ? HISTORICAL_FLAGS['BIH_1998']() : HISTORICAL_FLAGS['BIH_1992']();
 
 HISTORICAL_FLAGS['SRPSKA_1992'] = () =>
   officialSvgFlag('SRPSKA_1992', 'Republika Srpska — Tricolore Serbo Rosso-Blu-Bianco 1:2 (12 Maggio 1992+)');
@@ -5803,10 +5809,41 @@ HISTORICAL_FLAGS['US_MNP_1986'] = () =>
  * without deep nested ternaries (avoids Rollup O(2^N) tree-shaker memory blowup).
  */
 function resolveEffectiveFlagStep(step: number, cleanKey: string, canon: string): number {
+  if (step === 122 && (cleanKey === 'IRN' || cleanKey === 'IRN_1896' || canon === 'IRN')) {
+    return 122;
+  }
   if (step >= 89 && step <= 121 && (cleanKey === 'IRN' || cleanKey === 'IRN_1907' || canon === 'IRN')) {
     return step;
   }
   switch (step) {
+    case 122:
+      return [
+        'AHE', 'AHE_1869', 'HABSBURG_1804', 'BIH_1878', 'SER', 'SER_1882',
+        'RUS_EMP', 'RUS_EMP_1896',
+        'SIA', 'SIA_1855',
+        'EGY', 'EGY_1882', 'TUR', 'TUR_1923',
+        'QING', 'QING_1889',
+        'KOR_EMP', 'KOR_1897', 'KOREAN_EMPIRE', 'DAEHAN_JEGUK', 'KOR', 'KR', 'JAP_RES_KOR',
+        'POR', 'POR_1830',
+        'USA', 'USA_45', 'PHL', 'AST', 'AST_1903', 'SAF', 'SLV', 'SLV_1875',
+        'MAR', 'MAR_1666', 'CRETE', 'CRETE_1898',
+        'NGA_NORTH_1900', 'NGA_SOUTH_1900', 'CONGO_FREE', 'CFS',
+        'BUKHARA_EMIR', 'KHIVA', 'KHIVA_1917',
+        'GRE', 'GRE_1863',
+        'HAIL', 'HAIL_1920', 'SAU', 'NEJD_1913',
+        'AFG', 'AFG_1901', 'CAN', 'CAN_1868', 'LIE', 'LIE_1852',
+        'MEX', 'MEX_1893', 'MNE', 'MNE_1905', 'MNE_1910',
+        'GER', 'GER_1871', 'SPR', 'SPR_1785', 'SENUSSI', 'VEN', 'VEN_1905',
+        'NFLD', 'NFLD_1904', 'BHR_1820', 'LBR', 'BRA', 'CUB', 'PAN', 'BOL', 'GTM', 'HAI', 'DOM', 'ROM', 'IRN', 'IRN_1896', 'BUL', 'NIC', 'NIC_1896', 'BEL', 'BHU', 'CAM_1863', 'F_IND', 'F_COL', 'WADAI',
+      ].includes(cleanKey) || [
+        'AHE', 'BIH_1878', 'SER', 'RUS_EMP', 'SIA',
+        'EGY', 'TUR', 'QING', 'KOR_EMP', 'KOR', 'POR', 'USA', 'USA_45', 'PHL', 'AST', 'AST_1903', 'SAF', 'SLV', 'MAR', 'CRETE', 'CONGO_FREE', 'CFS',
+        'BUKHARA_EMIR', 'KHIVA', 'GRE', 'HAIL', 'SAU',
+        'AFG', 'CAN', 'LIE', 'MEX', 'MNE', 'MNE_1905', 'MNE_1910',
+        'GER', 'SPR', 'SENUSSI', 'VEN', 'NFLD', 'LBR', 'BRA', 'CUB', 'PAN', 'BOL', 'GTM', 'HAI', 'DOM', 'ROM', 'IRN', 'IRN_1896', 'BUL', 'NIC', 'NIC_1896', 'BEL', 'BHU', 'CAM_1863', 'F_IND', 'F_COL', 'WADAI',
+      ].includes(canon)
+        ? 122
+        : 0;
     case 121:
       return [
         'AHE', 'AHE_1869', 'HABSBURG_1804', 'BIH_1878', 'SER', 'SER_1882',
@@ -6837,7 +6874,7 @@ export function getSecondaryCoFlag(
 
   // Enclave geostorica di Qingdao / Kiautschou (CHN_QINGDAO, 1913–1999) — dispatch piatto senza ricorsione
   if (fidUpper === 'CHN_QINGDAO') {
-    if ((step === 117 || step === 118 || step === 119 || step === 120 || step === 121) && code === 'GER') {
+    if ((step === 117 || step === 118 || step === 119 || step === 120 || step === 121 || step === 122) && code === 'GER') {
       return {
         code: 'QING',
         title: 'Impero Qing — Sovranità Nominale su Kiautschou / Qingdao (Affitto Tedesco 1898–1914 · Pre-1912!)',
@@ -6877,7 +6914,7 @@ export function getSecondaryCoFlag(
 
   // Enclave geostorica di Kouang-Tchéou-Wan / Guangzhouwan (CHN_GUANGZHOUWAN, 1908–1999) — dispatch piatto senza ricorsione
   if (fidUpper === 'CHN_GUANGZHOUWAN') {
-    if ((step === 117 || step === 118 || step === 119 || step === 120 || step === 121) && code === 'F_IND') {
+    if ((step === 117 || step === 118 || step === 119 || step === 120 || step === 121 || step === 122) && code === 'F_IND') {
       return {
         code: 'QING',
         title: 'Impero Qing — Sovranità Nominale su Kouang-Tchéou-Wan / Guangzhouwan (Affitto Francese 99 Anni 1898–1945 · Pre-1912!)',
@@ -6934,6 +6971,108 @@ export function getSecondaryCoFlag(
 
   // Flat non-recursive dispatch for intercalated steps (92, 91, 90, 89, 88, 87, 86, 77..85) to prevent Rollup call-graph OOM.
   switch (step) {
+    case 122: {
+      // Scenario 31 Dicembre 1906 (Atto di Algeciras MAR pulito NO FRA su MA02/MA06, NO SPR su ES_RIF; Battambang/Siem Reap/Sisophon/Oddar Meanchey/Pailin ancora SIA, Trat TH23 F_IND+SIA; Nuove Ebridi NH_HEBRIDES F_COL/FRA+UK; CONGO_FREE sovrano; IRN pre-1907 NO RUS/UK; CUB USA_45; Bosnia BIH_1878; Sangiaccato TUR+AHE; BUL TUR; EGY UK; KOR_EMP JAP_RES_KOR; NGA South/North; CY000 TUR):
+      if (code === 'CONGO_FREE') {
+        return null;
+      }
+      if (code === 'IRN' || code === 'MAR') {
+        // ANTI-ANACRONISMO 1906: NO FRA su MA02/MA06 (29 mar / ago 1907), NO SPR su ES_RIF (1909), NO RUS/UK su IRN (ago 1907)!
+        return null;
+      }
+      if (code === 'CUB') {
+        return {
+          code: 'USA_45',
+          title: "Stati Uniti d'America — Seconda Occupazione Militare di Cuba (Gov. Provvisorio Charles Edward Magoon · Bandiera USA 45★!)",
+          openTarget: 'USA',
+        };
+      }
+      if (code === 'AHE' && (fidUpper.startsWith('BA') || fidUpper === 'YUG_HIST_BOSNIA')) {
+        return {
+          code: 'BIH_1878',
+          title: 'Bosnia ed Erzegovina — Occupazione AHE (Trattato di Berlino 1878 · Sovranità Nominale Ottomana de iure · Pre-Annessione Ott 1908!)',
+          openTarget: 'BIH_1878',
+        };
+      }
+      if (code === 'TUR' && fidUpper === 'YUG_HIST_KOSOVO') {
+        return {
+          code: 'AHE',
+          title: 'Impero Austro-Ungarico — Guarnigioni Militari nel Sangiaccato di Novi Pazar (Trattato di Berlino 1878 · Evacuate solo Ott 1908!)',
+          openTarget: 'AHE',
+        };
+      }
+      if (code === 'BUL') {
+        return {
+          code: 'TUR',
+          title: 'Impero Ottomano — Alta Sovranità Nominale sul Principato Tributario di Bulgaria (Pre-Indipendenza Ott 1908!)',
+          openTarget: 'TUR',
+        };
+      }
+      if ((code === 'F_COL' || code === 'FRA') && fidUpper === 'NH_HEBRIDES') {
+        return {
+          code: 'UK',
+          title: 'Condominio Anglo-Francese delle Nuove Ebridi (Convenzione di Londra 20 Ott 1906)',
+          openTarget: 'UK',
+        };
+      }
+      if (code === 'F_IND' && fidUpper === 'TH23') {
+        return {
+          code: 'SIA',
+          title: 'Regno del Siam — Provincia di Trat Occupata dalla Francia (1904 – 23 Mar 1907 · Restituita al Siam in cambio di Battambang/Siem Reap/Sisophon)',
+          openTarget: 'SIA',
+        };
+      }
+      if (
+        code === 'F_IND' &&
+        fidUpper.startsWith('KH') &&
+        fidUpper !== 'KH1' &&
+        fidUpper !== 'KH2' &&
+        fidUpper !== 'KH17' &&
+        fidUpper !== 'KH22' &&
+        fidUpper !== 'KH24'
+      ) {
+        return {
+          code: 'CAM_1863',
+          title: 'Protettorato Francese di Cambogia (Pre-Trattato 23 Mar 1907: Battambang, Siem Reap e Sisophon ancora al Siam!)',
+          openTarget: 'CAM_1863',
+        };
+      }
+      if (code === 'KOR_EMP') {
+        return {
+          code: 'JAP_RES_KOR',
+          title: 'Residenza Generale Giapponese di Corea (Tōkanfu · Itō Hirobumi · Imperatore Gojong ancora sul trono!)',
+          openTarget: 'JAP',
+        };
+      }
+      if (code === 'UK') {
+        if (NGA_NORTH_1913_FIDS.has(fidUpper)) {
+          return { code: 'NGA_NORTH_1900', title: 'Protettorato della Nigeria Settentrionale (UK · Separato fino al 1° Gen 1914!)', openTarget: 'NGA_NORTH_1900' };
+        }
+        if (NGA_SOUTH_1913_FIDS.has(fidUpper)) {
+          return { code: 'NGA_SOUTH_1900', title: 'Colonia e Protettorato della Nigeria Meridionale (UK · Unificata con Lagos dal 1° Mag 1906!)', openTarget: 'NGA_SOUTH_1900' };
+        }
+        if (fidUpper === 'CY000' || fidUpper.startsWith('CY_')) {
+          return { code: 'TUR', title: 'Impero Ottomano — Sovranità Nominale su Cipro de iure (Convenzione 1878)', openTarget: 'TUR' };
+        }
+        return null;
+      }
+      if (code === 'CRETE' && (fidUpper === 'EL431' || fidUpper === 'EL432' || fidUpper === 'EL433' || fidUpper === 'EL434')) {
+        return { code: 'TUR', title: 'Impero Ottomano — Alta Sovranità Nominale sullo Stato Cretese (Alto Commissario Alexandros Zaimis · Set 1906!)', openTarget: 'TUR' };
+      }
+      if (code === 'TUR' && (fidUpper === 'LYKF' || fidUpper === 'LYWA' || fidUpper === 'LYJA' || fidUpper === 'LYMJ')) {
+        return { code: 'SENUSSI', title: 'Ordine Senussita — Influenza Religiosa e Tribale in Cirenaica Interna', openTarget: 'SENUSSI' };
+      }
+      if (code === 'TUR' && (fidUpper === 'HIST_XX_QATAR' || fidUpper === 'HIST_XX_QATAR_2')) {
+        return { code: 'UK', title: 'Regno Unito — Influenza Britannica nel Golfo (Pre-Convenzione 1913)', openTarget: 'UK' };
+      }
+      if (code === 'EGY') {
+        return { code: 'UK', title: "Impero Britannico — Occupazione Militare de facto del Chedivato d'Egitto (Accordo Sinai Rafah–Taba 1° Ott 1906)", openTarget: 'UK' };
+      }
+      if (code === 'BUKHARA_EMIR' || code === 'KHIVA') {
+        return { code: 'RUS_EMP', title: 'Impero Russo — Protettorato Imperiale in Asia Centrale', openTarget: 'RUS_EMP' };
+      }
+      return null;
+    }
     case 121: {
       // Scenario 31 Dicembre 1907 (Convenzione Anglo-Russa, Trattato Franco-Siamese, Stato Libero del Congo CONGO_FREE sovrano, Ottomani assolutisti, Bosnia BIH_1878, Sangiaccato guarnigioni AHE, Bulgaria tributaria TUR, Cuba USA_45, Corea Itō Hirobumi, Siam pre-Bangkok, NO RUS_EMP su Tabriz, NO SPR su ES_RIF):
       if (code === 'CONGO_FREE') {
