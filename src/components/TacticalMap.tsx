@@ -185,6 +185,10 @@ export interface HistoricalCity {
 }
 
 export function getCityIsCapital(city: HistoricalCity, step: number): boolean {
+  if (step === 121) {
+    if (city.id === 'abeche' || city.id === 'leopoldville') return true;
+    return getCityIsCapital(city, 120);
+  }
   if (step === 120) {
     if (city.id === 'abeche') return true;
     return getCityIsCapital(city, 119);
@@ -1050,6 +1054,19 @@ export function getCityOwner(city: HistoricalCity, step: number): string {
     if (GZW_JAP_OCC_VICHY_ADMIN_STEPS.has(step) || step === 17) return 'JAP';
     if (GZW_ROC_RESTORED_STEPS.has(step)) return 'CHI';
     return 'CCP_CHI';
+  }
+  if (step === 121) {
+    if (city.id === 'abeche') return 'WADAI';
+    if (city.id === 'leopoldville') return 'CONGO_FREE';
+    if (city.id === 'sarajevo') return 'AHE';
+    if (city.id === 'sofia') return 'BUL';
+    if (city.id === 'phnom_penh') return 'F_IND';
+    if (city.id === 'havana') return 'CUB';
+    if (city.id === 'ndjamena') return 'FRA';
+    const nm = String(city.name || '').toLowerCase();
+    if (nm.includes('alor setar') || nm.includes('kota bharu') || nm.includes('kuala terengganu') || nm.includes('kangar') || nm.includes('bangkok')) return 'SIA';
+    if (nm.includes('punakha') || nm.includes('thimphu')) return 'BHU';
+    return getCityOwner(city, 120);
   }
   if (step === 120) {
     if (city.id === 'abeche') return 'WADAI';

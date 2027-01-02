@@ -2,6 +2,7 @@ import polygonClipping from 'polygon-clipping';
 import type { ResolvedTerritory } from '../types';
 import { getOwnerMeta } from './owners';
 import {
+  STEP_DIC_1907,
   STEP_DIC_1908,
   STEP_DIC_1909,
   STEP_DIC_1910,
@@ -269,6 +270,7 @@ export function extractSharedBorderArcs(featA: any, featB: any): number[][][] {
 }
 
 export const GZW_QING_LEASE_STEPS = new Set([
+  STEP_DIC_1907,
   STEP_DIC_1908,
   STEP_DIC_1909,
   STEP_DIC_1910,
@@ -391,7 +393,7 @@ export function refineGuangzhouwanTimeline(
   // 1908–1911: Concessione francese di Kouang-Tchéou-Wan annessa all'Indocina Francese (sovranità nominale Impero Qing!)
   if (GZW_QING_LEASE_STEPS.has(step)) {
     const fIndFac = getOwnerMeta('F_IND', step).f;
-    const yr = step === STEP_DIC_1908 ? '1908' : step === STEP_DIC_1909 ? '1909' : step === STEP_DIC_1910 ? '1910' : '1911';
+    const yr = step === STEP_DIC_1907 ? '1907' : step === STEP_DIC_1908 ? '1908' : step === STEP_DIC_1909 ? '1909' : step === STEP_DIC_1910 ? '1910' : '1911';
     return withText(
       parentRes,
       'F_IND',

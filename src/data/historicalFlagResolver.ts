@@ -135,6 +135,7 @@ export const STEP_CHRONOLOGICAL_DATES: Record<number, string> = {
   95: '1926-12-31', // DIC 1926: Germania nella SdN & Locarno; Preavvisi BRA/SPR; Dichiarazione Balfour; Colonia evacuata; Spedizione del Nord KMT (16 vs 28 BEIYANG); Hejaz & Sultanato Nejd; Mosul Iraq; Fine Rif; Gomel' BSSR; Era Shōwa.
   96: '1925-12-31', // DIC 1925: Germania FUORI SdN; Firma Locarno; Ruhr evacuata ma Colonia occupata; Rep. d'Albania; Reza Shah Pahlavi; URSS 6 SSR (Gomel' RSFSR); Svalbard NOR; Sakhalin Nord URSS; Caduta Hejaz -> Nejd; ASIR indip.; Mosul contestata; RIF attiva; Oltre Giuba ITA; Canton KMT (3 vs 41).
   97: '1924-12-31', // DIC 1924: Intercalato tra DIC 1923 e DIC 1925 · Estinzione Stato Libero di Fiume (Tr. Roma 27 gen / 22 feb); 1ª Costituzione URSS (31 gen, 4 SSR; morte Lenin 21 gen / Leningrado 26 gen; delimitazione Asia Centrale 27 ott; RSSA Moldava 12 ott; 1° allargamento RSSB mar; RUS_SFSR_1918); Abolizione Califfato (3 mar) & Losanna in vigore (6 ago); 2ª Rep. Ellenica (25 mar, GRE_1924); Rep. Popolare di Mongolia (26 nov, Ulan Bator, MON_1924); Fine occupazione USA & ingresso SdN Rep. Dominicana (29 set — unico nuovo membro 1924; GER ancora fuori!); Piano Dawes / Reichsmark (Ruhr & tutte e 3 le zone renane ANCORA occupate!); Crisi Matteotti (NO 3 gen 1925!); 2° Baldwin / Cartel des Gauches; Ebert/Marx; Principato Albania (Zogu 24 dic, ALB_1920); Kristiania (non Oslo!); Sakhalin Nord ANCORA JAP; Sun Yat-sen vivo a Canton (2 vs 42 BEIYANG); Hejaz spaccato (SA02 La Mecca/Ta'if Nejd vs SA03/SA07 Medina/Gedda HEJAZ_1917); ASIR indip.; RIF massima espansione (Xauen); Oltre Giuba ancora Kenya; Giarabub ancora Egitto; Khuzestan sottomesso (Qajar titolare).
+  121: '1907-12-31', // DIC 1907: Nuova prima tappa cronologica assoluta (122 fasi) · Convenzione Anglo-Russa (31 ago · Triplice Intesa completata), Trattato Franco-Siamese (23 mar · Battambang/Siem Reap/Sisophon a F_IND + CAM_1863 · 4 stati malesi SIA!), Stato Libero del Congo (CONGO_FREE · dominio personale di Re Leopoldo II · NO BEL!), Impero Ottomano assolutista (Abdul Hamid II · Mehmed Ferid Pascià · pre-Giovani Turchi!), Bosnia de iure ottomana occupata AHE (BIH_1878 · pre-annessione ott 1908!), Sangiaccato Novi Pazar con guarnigioni AHE, Principato tributario di Bulgaria (pre-Regno ott 1908!), Impero Qing (Guangxu & Cixi vivi · Yuan Shikai · QING_1889), Impero di Corea (Sunjong · Itō Hirobumi · KOR_1897), Bhutan monarchia ereditaria (17 dic · BHU), Dominion NZL & NFLD (26 set), Portogallo (Carlo I vivo · João Franco · POR_1830), Principato Montenegro (MNE_1905), Persia (Mohammad Ali Shah · Costituzione 7 ott · IRN_1907 · NO russi a Tabriz!), Marocco (Abd al-Aziz vs Abd al-Hafid · Oujda/Casablanca FRA · NO Melilla!), USA 45★ (USA_45 · Oklahoma 46° Stato 16 nov ma 46ª stella solo 4 lug 1908!), Filippine (PHL_1907_USA45), Cuba (Gov. Provv. USA · co-flag USA_45), Australia 6 punte (AST_1903), Nicaragua (NIC_1896), Egitto (EGY_1882), RUS_EMP_1896!
   120: '1908-12-31', // DIC 1908: Nuova prima tappa cronologica assoluta (121 fasi) · Rivoluzione Giovani Turchi (Abdülhamid II ancora Sultano!), Crisi Bosniaca (BIH_1908 · non ancora riconosciuta!) & Indipendenza Bulgara (non ancora riconosciuta!), Congo Belga (15 nov · CONGO_BEL · Re Leopoldo II vivo!), Siam su Kedah/Perlis/Kelantan/Terengganu (pre-Bangkok 10 mar 1909 · SIA_1855!), Cuba sotto Governo Provvisorio USA (co-flag USA · fino al 28 gen 1909!), USA 46★ (4 lug 1908 · USA_46 · Theodore Roosevelt!), Impero Qing 100% intatto (Puyi 2 dic · Yuan Shikai ancora in carica · QING_1889), Impero di Corea protettorato JAP (Itō Hirobumi vivo · KOR_1897), Regno Portogallo Monarchico (Manuel II · POR_1830), Principato Montenegro (MNE_1905), Persia guerra civile costituzionale (NO RUS_EMP a Tabriz!), Marocco (Abd al-Hafid · MAR_1666 · NO Melilla!), Creta (CRETE_1898 · truppe internazionali!), Egitto (EGY_1882), RUS_EMP_1896!
   119: '1909-12-31', // DIC 1909: Impero di Corea ancora esistente (Daehan Jeguk · KOR_1897 Taegeukgi + co-flag JAP · pre-annessione 29 ago 1910!), Sudafrica Britannico Pre-Unione (4 colonie UK · pre-Unione 31 mag 1910!), Regno del Portogallo Monarchico (Re Manuel II · bandiera reale blu-bianca POR_1830 · pre-Repubblica 5 ott 1910!), Congo Francese Pre-AEF (decreto AEF 15 gen 1910!), Principato del Montenegro (pre-Regno 28 ago 1910!), Impero Qing 100% intatto (QING_1889), Impero Ottomano intatto (Mehmed V · Hüseyin Hilmi Pascià), Marocco MAR_1666, USA 46★ (USA_46), SIA_1855 (Rama V vivo!), SLV_1875, CRETE_1898, EGY_1882, RUS_EMP_1896!
   118: '1910-12-31', // DIC 1910: Annessione Corea al Giappone (Chōsen, 29 ago — bandiera coreana soppressa!), Unione Sudafricana (31 mag, SAF_1910), Rivoluzione Portogallo (5 ott, vessillo verde-rosso provvisorio 1° dic · NO Costituzione 1911!), AEF (15 gen · NO Neukamerun!), Regno del Montenegro (28 ago, MNE_1910), Impero Qing 100% intatto (QING_1889 su Cina, Tibet/Lhasa, Mongolia Esterna & Urjanchaj — ZERO Xinhai!), Impero Ottomano intatto (Libia, Dodecaneso, Balcani, Al-Hasa & Yemen TUR — ZERO Guerra Italo-Turca!), Marocco MAR_1666 pre-Fès/pre-Agadir, USA 46★ (USA_46), SIA_1855, SLV_1875, CRETE_1898, EGY_1882, RUS_EMP_1896!
@@ -314,6 +315,36 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
   },
 
   // STATI UNITI D'AMERICA
+  {
+    entity_id: 'USA_45',
+    match_codes: ['USA_45', 'USA', 'US', 'UNITED_STATES', 'AMERICA'],
+    common_name: "Stati Uniti d'America (45 Stelle · 1896–1908)",
+    historical_name: 'United States of America (45-Star Flag · Pre-4 Jul 1908)',
+    valid_from: '1896-07-04',
+    valid_to: '1908-07-03',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_United_States_(1896–1908).svg',
+    wikidata_item_id: 'Q30',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera statunitense a 45 stelle (in vigore dal 4 luglio 1896 al 3 luglio 1908): sebbene l'Oklahoma sia stato ammesso come 46° Stato il 16 novembre 1907, la 46ª stella entra ufficialmente nella bandiera solo il 4 luglio 1908.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/us-1896.html',
+  },
+  {
+    entity_id: 'PHL_1907_USA45',
+    match_codes: ['PHL', 'PH', 'PHI', 'PHILIPPINES', 'FILIPPINE', 'PHL_1907_USA45'],
+    common_name: 'Isole Filippine (Sovranità USA — Bandiera a 45 Stelle)',
+    historical_name: 'Insular Government of the Philippine Islands (Flag Act 1907 · 45-Star US Flag)',
+    valid_from: '1907-08-23',
+    valid_to: '1908-07-03',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_United_States_(1896–1908).svg',
+    wikidata_item_id: 'Q1850819',
+    license: 'Public Domain',
+    historical_rationale: "Durante il governo insulare statunitense e il Flag Act del 23 agosto 1907, al 31 dicembre 1907 nelle Filippine era esposta la bandiera ufficiale USA a 45 stelle (prima del 4 luglio 1908).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ph-1907.html',
+  },
   {
     entity_id: 'USA_46',
     match_codes: ['USA_46', 'USA', 'US', 'UNITED_STATES', 'AMERICA'],
@@ -1438,7 +1469,22 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     fotw_url: 'https://www.crwflags.com/fotw/flags/pt.html',
   },
 
-  // AUSTRALIA (Commonwealth of Australia & Flags Act 1953 in vigore dal 14 Aprile 1954)
+  // AUSTRALIA (Blue Ensign 1903–1908 a 6 punte & 1908–1954 a 7 punte)
+  {
+    entity_id: 'AST_1903',
+    match_codes: ['AST_1903', 'AST', 'AU', 'AUSTRALIA'],
+    common_name: 'Australia (1903–1908 · Stella a 6 Punte)',
+    historical_name: 'Commonwealth of Australia (1903–1908 Blue Ensign · 6-Point Commonwealth Star)',
+    valid_from: '1903-02-20',
+    valid_to: '1908-12-07',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Australia_(1903–1908).svg',
+    wikidata_item_id: 'Q81676',
+    license: 'Public Domain',
+    historical_rationale: "Blue Ensign australiana approvata nel 1903 con la Stella del Commonwealth a sei punte (rappresentante i sei stati federati); la settima punta venne aggiunta solo l'8 dicembre 1908.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/au_hist.html',
+  },
   {
     entity_id: 'AST_COMMONWEALTH',
     match_codes: ['AST', 'AU', 'AUSTRALIA'],
@@ -3378,6 +3424,21 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     fotw_url: 'https://www.crwflags.com/fotw/flags/hn.html',
   },
   {
+    entity_id: 'NIC_1896',
+    match_codes: ['NIC_1896', 'NIC', 'NI', 'NICARAGUA'],
+    common_name: 'Repubblica del Nicaragua (1896–1908)',
+    historical_name: 'República de Nicaragua (1896–1908 · Pre-Decreto 4 Set 1908)',
+    valid_from: '1896-11-01',
+    valid_to: '1908-09-03',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Nicaragua_(1896–1908).svg',
+    wikidata_item_id: 'Q811',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera del Nicaragua in vigore sotto il presidente José Santos Zelaya fino al decreto del 4 settembre 1908.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ni-1896.html',
+  },
+  {
     entity_id: 'NIC',
     match_codes: ['NIC', 'NI', 'NICARAGUA'],
     common_name: 'Repubblica del Nicaragua',
@@ -5181,6 +5242,21 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     fotw_url: 'https://www.crwflags.com/fotw/flags/mt-1943.html',
   },
   {
+    entity_id: 'CONGO_FREE',
+    match_codes: ['CONGO_FREE', 'CFS', 'CONGO_FREE_STATE', 'ETAT_INDEPENDANT_DU_CONGO'],
+    common_name: 'Stato Libero del Congo (1885–1908)',
+    historical_name: 'État Indépendant du Congo (Dominio Personale di Re Leopoldo II · Pre-15 Nov 1908)',
+    valid_from: '1877-01-01',
+    valid_to: '1908-11-14',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_the_Congo_Free_State.svg',
+    wikidata_item_id: 'Q1001816',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera ufficiale dello Stato Libero del Congo (campo blu con stella d'oro a cinque punte), dominio personale sovrano di Re Leopoldo II fino all'annessione al Regno del Belgio il 15 novembre 1908.",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/cd-free.html',
+  },
+  {
     entity_id: 'CONGO_BEL',
     match_codes: ['CONGO_BEL', 'BELGIAN_CONGO'],
     common_name: 'Congo Belga',
@@ -6066,6 +6142,36 @@ const HISTORICAL_FLAG_REGISTRY: FlagDefinition[] = [
     license: 'Public Domain',
     historical_rationale: 'Bandiera usata dall\'amministrazione collaborazionista del generale Milan Nedić sotto comando militare tedesco in Serbia fino alla liberazione di Belgrado (20 ottobre 1944).',
     fotw_url: 'https://www.crwflags.com/fotw/flags/rs_1941.html',
+  },
+  {
+    entity_id: 'BIH_1878',
+    match_codes: ['BIH_1878', 'BIH', 'BOSNIA_1878'],
+    common_name: 'Bosnia ed Erzegovina (Occupazione AHE 1878–1908)',
+    historical_name: 'Bosnia und Herzegowina — Bandiera Provinciale pre-Annessione (29 Lug 1878 – 4 Ott 1908)',
+    valid_from: '1878-07-29',
+    valid_to: '1908-10-04',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Bosnia_(1878–1908).svg',
+    wikidata_item_id: 'Q781495',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera provinciale della Bosnia ed Erzegovina durante l'occupazione/amministrazione austro-ungarica sotto sovranità nominale ottomana de iure (Trattato di Berlino 1878 – annessione del 5–6 ottobre 1908).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/ba_ah.html',
+  },
+  {
+    entity_id: 'CAM_1863',
+    match_codes: ['CAM_1863', 'CAM_PROTECTORATE'],
+    common_name: 'Protettorato Francese di Cambogia (1863–1948)',
+    historical_name: 'Protectorat français du Cambodge (11 Ago 1863 – 29 Ott 1948)',
+    valid_from: '1863-08-11',
+    valid_to: '1948-10-29',
+    flag_status: 'official',
+    flag_category: 'state_and_national',
+    file_name: 'Flag_of_Cambodia_(1863–1948).svg',
+    wikidata_item_id: 'Q424',
+    license: 'Public Domain',
+    historical_rationale: "Bandiera del Protettorato Francese di Cambogia nell'Indocina Francese (include Battambang, Siem Reap e Sisophon cedute dal Siam col Trattato del 23 marzo 1907).",
+    fotw_url: 'https://www.crwflags.com/fotw/flags/kh-1863.html',
   },
   {
     entity_id: 'BIH_1908',

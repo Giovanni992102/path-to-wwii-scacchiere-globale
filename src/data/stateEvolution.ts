@@ -14287,6 +14287,73 @@ interface InternalRule extends Omit<GovernanceRule, 'leader'> {
   leader?: DynamicLeader;
 }
 
+// --- GOVERNANCE RULES: SCENARIO 31 DICEMBRE 1907 — CONVENZIONE ANGLO-RUSSA, TRATTATO FRANCO-SIAMESE, STATO LIBERO DEL CONGO, OTTOMANI ASSOLUTISTI, QING GUANGXU/CIXI & USA 45★ (Step 121 · 122 fasi · zero leak 1908+) ---
+const DIC_1907_GOVERNANCE_RULES: readonly GovernanceRule[] = [
+  // Triplice Alleanza (Asse)
+  { ids: ['GER'], minStep: 121, maxStep: 121, f: 'Asse', shortName: 'Impero Tedesco', l: 'Impero Tedesco — Triplice Alleanza (Kaiser Guglielmo II · Canc. Bernhard von Bülow · GER_1871)', leader: 'Kaiser Guglielmo II · Canc. Bernhard von Bülow', capital: 'Berlino' },
+  { ids: ['AHE'], minStep: 121, maxStep: 121, f: 'Asse', shortName: 'Austria-Ungheria', l: 'Impero Austro-Ungarico — Francesco Giuseppe I · Suffragio Universale Maschile Cisleitania (Mag 1907) · PM Austria Max Wladimir von Beck / PM Ungheria Sándor Wekerle / Est. A. von Aehrenthal · Bosnia de iure Ottomana Occupata (BIH_1878) & Guarnigioni nel Sangiaccato!', leader: 'Imperatore Francesco Giuseppe I · PM Beck / Wekerle · Est. A. von Aehrenthal', capital: 'Vienna / Budapest', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['ITA'], minStep: 121, maxStep: 121, f: 'Asse', shortName: 'Regno d’Italia', l: "Regno d'Italia — Vittorio Emanuele III · PM Giovanni Giolitti · Est. Tommaso Tittoni (Pre-Terremoto Messina Dic 1908!)", leader: 'Re Vittorio Emanuele III · PM Giovanni Giolitti · Est. Tommaso Tittoni', capital: 'Roma' },
+  // Triplice Intesa + Alleanza Anglo-Giapponese (Alleati)
+  { ids: ['UK'], minStep: 121, maxStep: 121, f: 'Alleati', shortName: 'Impero Britannico', l: 'Regno Unito — Re Edoardo VII · PM Sir Henry Campbell-Bannerman (Pre-Asquith Apr 1908!) · Est. Sir Edward Grey · Convenzione Anglo-Russa (31 Ago) · 4 Colonie Sudafricane Separate', leader: 'Re Edoardo VII · PM Sir H. Campbell-Bannerman · Est. Sir E. Grey', capital: 'Londra' },
+  { ids: ['CAN'], minStep: 121, maxStep: 121, f: 'Alleati', shortName: 'Canada (Dominion)', l: 'Dominion del Canada (PM Sir Wilfrid Laurier · CAN_1868)', leader: 'Sir Wilfrid Laurier (Primo Ministro)', capital: 'Ottawa' },
+  { ids: ['AST'], minStep: 121, maxStep: 121, f: 'Alleati', shortName: 'Australia (Dominion)', l: "Commonwealth dell'Australia (PM Alfred Deakin · Bandiera 6 Punte AST_1903 · Capitale Provvisoria Melbourne · Pre-Seat of Government Act 1908!)", leader: 'Alfred Deakin (Primo Ministro)', capital: 'Melbourne' },
+  { ids: ['NZL'], minStep: 121, maxStep: 121, f: 'Alleati', shortName: 'Nuova Zelanda (Dominion)', l: 'Dominion della Nuova Zelanda (Elevato a Dominion il 26 Set 1907 · PM Sir Joseph Ward)', leader: 'Sir Joseph Ward (Primo Ministro)', capital: 'Wellington' },
+  { ids: ['NFLD'], minStep: 121, maxStep: 121, f: 'Alleati', shortName: 'Terranova (Dominion)', l: 'Dominion di Terranova (Elevato a Dominion il 26 Set 1907 · PM Sir Robert Bond · NFLD_1904)', leader: 'Sir Robert Bond (Primo Ministro)', capital: "St. John's" },
+  { ids: ['RAJ'], minStep: 121, maxStep: 121, f: 'Alleati', shortName: 'India Britannica', l: 'Impero Indiano — Viceré Lord Minto · Bengala Diviso · Scissione di Surat del Congresso (Dic 1907) · Capitale Calcutta', leader: 'Viceré Lord Minto', capital: 'Calcutta' },
+  { ids: ['FRA'], minStep: 121, maxStep: 121, f: 'Alleati', shortName: 'Francia (III Rep.)', l: 'Terza Repubblica Francese — Pres. Armand Fallières · PM Georges Clemenceau · Trattato Franco-Siamese (23 Mar) · Accordo Franco-Giapponese (10 Giu) · Oujda & Casablanca (Marocco) · Congo Francese Pre-AEF', leader: 'Armand Fallières (Presidente) · Georges Clemenceau (PM)', capital: 'Parigi' },
+  { ids: ['F_IND'], minStep: 121, maxStep: 121, f: 'Alleati', shortName: 'Indocina Francese', l: 'Indocina Francese — Trattato Franco-Siamese (23 Mar 1907): Annessione di Battambang, Siem Reap & Sisophon al Protettorato di Cambogia (CAM_1863)', leader: 'Gov. Gen. Paul Beau', capital: 'Hanoi' },
+  { ids: ['RUS_EMP'], minStep: 121, maxStep: 121, f: 'Alleati', shortName: 'Impero Russo', l: 'Impero Russo — Zar Nicola II · PM Pëtr Stolypin (Golpe Elettorale 16 Giu N.S. / 3ª Duma) · Est. Aleksandr Izvolskij · Convenzione Anglo-Russa (31 Ago) & Accordo Russo-Giapponese (30 Lug) · RUS_EMP_1896', leader: 'Zar Nicola II · PM Pëtr Stolypin · Est. Aleksandr Izvolskij', capital: 'San Pietroburgo', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['JAP'], minStep: 121, maxStep: 121, f: 'Alleati', shortName: 'Impero del Giappone', l: 'Impero del Giappone — Imperatore Meiji · PM Saionji Kinmochi (Pre-Katsura Lug 1908!) · Accordi Franco-Giapponese (10 Giu) & Russo-Giapponese (30 Lug) · NO Root–Takahira (Nov 1908!)', leader: 'Imperatore Meiji · PM Saionji Kinmochi', capital: 'Tokyo' },
+  { ids: ['KOR_EMP'], minStep: 121, maxStep: 121, f: 'Alleati', shortName: 'Impero di Corea', l: 'Impero di Corea (Daehan Jeguk) — Abdicazione Gojong & Ascesa Sunjong (Lug 1907) · Trattato 24 Lug · Esercito Sciolto (1° Ago) · Residente Gen. Itō Hirobumi (KOR_1897)', leader: 'Imperatore Sunjong · Residente Gen. Itō Hirobumi (JAP)', capital: 'Hanseong (Seul)', tier: 'protectorate', overlordCode: 'JAP', isSubject: true },
+  { ids: ['EGY'], minStep: 121, maxStep: 121, f: 'Alleati', shortName: 'Egitto (Chedivato)', l: "Chedivato d'Egitto — Sovranità Ottomana de iure / Occupazione UK de facto (Abbas II Hilmi · Sir Eldon Gorst da Mag 1907 dopo Lord Cromer · EGY_1882)", leader: 'Chedivè Abbas II Hilmi · Sir Eldon Gorst (Console Gen. UK)', capital: 'Il Cairo' },
+  // Stato Libero del Congo Sovrano, Impero Ottomano Assolutista, Impero Qing (Guangxu & Cixi Vivi!) & Neutrali
+  { ids: ['CONGO_FREE'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Stato Libero del Congo', l: 'Stato Libero del Congo (État Indépendant du Congo) — Dominio Personale SOVRANO di Re Leopoldo II (NO Congo Belga fino al 15 Nov 1908!)', leader: 'Re Leopoldo II (Sovrano Personale · Unione Personale col Belgio)', capital: 'Boma', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['TUR'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Impero Ottomano', l: 'Impero Ottomano — Regime Assolutista di Sultano Abdul Hamid II · Gran Visir Mehmed Ferid Pascià (Pre-Giovani Turchi Lug 1908 · Pre-Ferrovia Medina Set 1908!) · Bosnia de iure TUR · Sangiaccato, Bulgaria Tributaria, Al-Hasa, Asir, Yemen & Libia 100% Ottomani', leader: 'Sultano Abdul Hamid II · Gran Visir Mehmed Ferid Pascià', capital: 'Costantinopoli' },
+  { ids: ['QING'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Impero Qing', l: 'Impero Qing 100% Intatto — Imperatore Guangxu & Imperatrice Vedova Cixi ENTRAMBI ANCORA VIVI (NO Puyi fino al Dic 1908!) · Yuan Shikai al Gran Consiglio (Set 1907) · Tibet, Mongolia & Tuva QING · QING_1889', leader: 'Imperatore Guangxu · Imperatrice Vedova Cixi · Yuan Shikai', capital: 'Pechino', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['BHU'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Regno del Bhutan', l: 'Regno del Bhutan — Monarchia Ereditaria Wangchuck Fondata il 17 Dicembre 1907 (Ugyen Wangchuck · Pre-Trattato di Punakha 8 Gen 1910!)', leader: 'Druk Gyalpo Ugyen Wangchuck (dal 17 Dic 1907)', capital: 'Punakha', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['CRETE'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Stato Cretese', l: 'Stato Cretese — Autonomia sotto Alta Sovranità Nominale Ottomana (Alto Commissario Alexandros Zaimis · NO Voto Enosis fino a Ott 1908! · CRETE_1898)', leader: 'Alto Commissario Alexandros Zaimis', capital: 'La Canea (Chania)', tier: 'protectorate', overlordCode: null, isSubject: false },
+  { ids: ['MAR'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Sultanato del Marocco', l: 'Sultanato del Marocco — Guerra Civile Dinastica tra Abd al-Aziz (Fès/Rabat) e Abd al-Hafid (Marrakech Ago 1907) · Occupazione FRA Oujda & Chaouia · NO Guerra di Melilla 1909! · MAR_1666', leader: 'Sultano Abd al-Aziz / Contendente Abd al-Hafid', capital: 'Fès / Marrakech', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['ROM'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Regno di Romania', l: 'Regno di Romania — Re Carlo I · PM Dimitrie Sturdza (Rivolta Contadina Răscoala 1907 · Confini Pre-1913)', leader: 'Re Carlo I · PM Dimitrie Sturdza', capital: 'Bucarest' },
+  { ids: ['SER'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Regno di Serbia', l: 'Regno di Serbia — Re Pietro I · PM Nikola Pašić (Guerra dei Maiali con AHE · Confini Pre-1912)', leader: 'Re Pietro I · PM Nikola Pašić', capital: 'Belgrado', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['MNE'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Principato del Montenegro', l: 'Principato del Montenegro (Knjaževina Crna Gora · Principe Nicola I · MNE_1905)', leader: 'Principe Nicola I Petrović-Njegoš', capital: 'Cettigne', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['BUL'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Principato di Bulgaria', l: 'Principato Tributario di Bulgaria — Formalmente Sotto Alta Sovranità Ottomana (Principe Ferdinando I · PM Petar Gudev · Pre-Indipendenza/Regno 5 Ott 1908! · Co-flag TUR)', leader: 'Principe Ferdinando I · PM Petar Gudev', capital: 'Sofia' },
+  { ids: ['GRE'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Regno di Grecia', l: 'Regno di Grecia — Re Giorgio I · PM Georgios Theotokis (GRE_1863)', leader: 'Re Giorgio I · PM Georgios Theotokis', capital: 'Atene' },
+  { ids: ['BEL'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Regno del Belgio', l: 'Regno del Belgio — Re Leopoldo II (Unione Personale con Stato Libero del Congo · Pre-Annessione 15 Nov 1908!) · PM Jules de Trooz', leader: 'Re Leopoldo II · PM Jules de Trooz', capital: 'Bruxelles' },
+  { ids: ['LUX'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Lussemburgo', l: 'Granducato di Lussemburgo — Neutrale e Intatto', leader: 'Granduca Guglielmo IV', capital: 'Lussemburgo' },
+  { ids: ['POR'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Regno del Portogallo', l: 'Regno del Portogallo — Re CARLO I ANCORA VIVO (Regicidio 1° Feb 1908!) · Dittatura di João Franco · Bandiera Monarchica POR_1830', leader: 'Re Carlo I · PM João Franco', capital: 'Lisbona' },
+  { ids: ['SPR'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Regno di Spagna', l: 'Regno di Spagna — Re Alfonso XIII · PM Antonio Maura (Dichiarazioni di Cartagena 16 Mag 1907 · SPR_1785)', leader: 'Re Alfonso XIII · PM Antonio Maura', capital: 'Madrid' },
+  { ids: ['USA'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Stati Uniti (45★)', l: "Stati Uniti d'America — Theodore Roosevelt · Oklahoma 46° Stato (16 Nov 1907), MA Bandiera ANCORA a 45 Stelle (USA_45 fino al 4 Lug 1908!) · Panico del 1907", leader: 'Theodore Roosevelt (Presidente)', capital: 'Washington D.C.' },
+  { ids: ['PHL'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Filippine (USA 45★)', l: 'Isole Filippine — Governo Insulare USA (Flag Act 23 Ago 1907 & 1ª Assemblea Filippina Ott 1907 · Bandiera USA_45)', leader: 'Gov. Gen. James Francis Smith (USA)', capital: 'Manila' },
+  { ids: ['MEX'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Messico (Porfiriato)', l: 'Stati Uniti Messicani — Porfirio Díaz in Piena Pace (MEX_1893)', leader: 'Porfirio Díaz (Presidente)', capital: 'Città del Messico' },
+  { ids: ['NIC'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Nicaragua', l: 'Repubblica del Nicaragua — Pres. José Santos Zelaya (NIC_1896 · Conferenza di Pace Centroamericana 20 Dic 1907)', leader: 'José Santos Zelaya (Presidente)', capital: 'Managua' },
+  { ids: ['VEN'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Venezuela', l: 'Stati Uniti del Venezuela — Pres. Cipriano Castro ANCORA AL POTERE (Pre-Golpe Juan Vicente Gómez 19 Dic 1908! · VEN_1905)', leader: 'Cipriano Castro (Presidente)', capital: 'Caracas' },
+  { ids: ['BRA'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Brasile', l: 'Stati Uniti del Brasile — Presidente Afonso Pena', leader: 'Afonso Pena (Presidente)', capital: 'Rio de Janeiro' },
+  { ids: ['ARG'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Argentina', l: 'Repubblica Argentina — Pres. José Figueroa Alcorta', leader: 'José Figueroa Alcorta (Presidente)', capital: 'Buenos Aires' },
+  { ids: ['CUB'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Cuba (Occ. USA)', l: 'Repubblica di Cuba — Governo Provvisorio Militare USA (Gov. Charles Edward Magoon · Co-flag USA_45)', leader: 'Gov. Provvisorio USA Charles Edward Magoon', capital: "L'Avana" },
+  { ids: ['PAN'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Panama', l: 'Repubblica di Panama — Pres. Manuel Amador Guerrero (Canale in Costruzione)', leader: 'Manuel Amador Guerrero (Presidente)', capital: 'Città di Panama' },
+  { ids: ['HAI'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Haiti', l: 'Repubblica di Haiti — Pres. Pierre Nord Alexis', leader: 'Pierre Nord Alexis (Presidente)', capital: 'Port-au-Prince' },
+  { ids: ['DOM'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Rep. Dominicana', l: 'Repubblica Dominicana — Pres. Ramón Cáceres', leader: 'Ramón Cáceres (Presidente)', capital: 'Santo Domingo' },
+  { ids: ['BOL'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Bolivia', l: 'Repubblica di Bolivia — Pres. Ismael Montes', leader: 'Ismael Montes (Presidente)', capital: 'La Paz / Sucre' },
+  { ids: ['GTM'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Guatemala', l: 'Repubblica del Guatemala — Pres. Manuel Estrada Cabrera', leader: 'Manuel Estrada Cabrera (Presidente)', capital: 'Città del Guatemala' },
+  { ids: ['LBR'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Liberia', l: 'Repubblica di Liberia — Pres. Arthur Barclay', leader: 'Arthur Barclay (Presidente)', capital: 'Monrovia' },
+  { ids: ['SIA'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Siam', l: 'Regno del Siam — Re Chulalongkorn (Rama V) · Trattato Franco-Siamese (23 Mar 1907) · Conserva Kedah, Perlis, Kelantan & Terengganu (SIA_1855)', leader: 'Re Chulalongkorn / Rama V', capital: 'Bangkok' },
+  { ids: ['IRN'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Persia (Qajar)', l: 'Impero di Persia — Mohammad Ali Shah Qajar (3 Gen 1907) · Costituzione 7 Ott (IRN_1907) · Convenzione Anglo-Russa 31 Ago · NO Bombardamento Majlis (Giu 1908) · NO Russi a Tabriz · NO Petrolio Masjed Soleyman', leader: 'Mohammad Ali Shah Qajar', capital: 'Teheran' },
+  { ids: ['AFG'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Afghanistan (Prot.)', l: "Emirato dell'Afghanistan (Habibullah Khan · Convenzione Anglo-Russa 1907 · AFG_1901)", leader: 'Habibullah Khan (Emiro)', capital: 'Kabul' },
+  { ids: ['ETH'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Etiopia', l: "Impero d'Etiopia — Imperatore Menelik II", leader: 'Imperatore Menelik II', capital: 'Addis Abeba' },
+  { ids: ['SAU'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Emirato del Nejd', l: 'Emirato del Nejd (Ibn Saud — SENZA Al-Hasa fino al Maggio 1913! · NEJD_1913)', leader: 'Ibn Saud (Emiro del Nejd)', capital: 'Riad' },
+  { ids: ['HAIL'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: "Jabal Shammar (Ha'il)", l: 'Emirato del Jabal Shammar (Al Rashid)', leader: 'Sultan bin Hamoud Al Rashid', capital: "Ha’il", tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['BUKHARA_EMIR'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Emirato di Bukhara', l: "Emirato di Bukhara (Protettorato dell'Impero Russo)", leader: 'Abdul-Ahad Khan (Emiro)', capital: 'Bukhara', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['KHIVA'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Khanato di Khiva', l: "Khanato di Khiva (Protettorato dell'Impero Russo)", leader: 'Muhammad Rahim Khan II', capital: 'Khiva', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['DEN'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Regno di Danimarca', l: 'Regno di Danimarca (Re Federico VIII · Islanda e Indie Occidentali Danesi)', leader: 'Re Federico VIII', capital: 'Copenaghen' },
+  { ids: ['SWE'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Regno di Svezia', l: 'Regno di Svezia — Re Gustavo V (dall’8 Dic 1907) · PM Arvid Lindman', leader: 'Re Gustavo V · PM Arvid Lindman', capital: 'Stoccolma' },
+  { ids: ['LIE'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Liechtenstein', l: 'Principato del Liechtenstein (LIE_1852)', leader: 'Principe Giovanni II', capital: 'Vaduz' },
+  { ids: ['AUSSA'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: "Sultanato d'Aussa", l: "Sultanato d'Aussa", leader: 'Sultano Mohamed Yayyo', capital: 'Asaita' },
+  { ids: ['WADAI'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Sultanato del Wadai', l: 'Sultanato del Wadai (Mamlakat Waddaï) — Sovrano indipendente nel Ciad orientale (Abéché cadrà solo il 2 Giu 1909!)', leader: 'Kolak (Sultano) Dud Murra', capital: 'Abéché', tier: 'sovereign', overlordCode: null, isSubject: false },
+  { ids: ['NEP'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Regno del Nepal', l: 'Regno del Nepal (Re Prithvi Bir Bikram Shah · PM Chandra Shumsher)', leader: 'Re Prithvi Bir Bikram Shah · PM Chandra Shumsher', capital: 'Katmandu' },
+  { ids: ['NOR'], minStep: 121, maxStep: 121, f: 'Neutrale', shortName: 'Regno di Norvegia', l: 'Regno di Norvegia — Re Haakon VII · PM Jørgen Løvland · Capitale Kristiania (Pre-Oslo)', leader: 'Re Haakon VII · PM Jørgen Løvland', capital: 'Kristiania' },
+  { ids: ['SLV', 'CRI', 'HND', 'PRU', 'URU', 'ECU', 'SPA', 'SWI', 'NED'], minStep: 121, maxStep: 121, f: 'Neutrale' },
+];
+
 // --- GOVERNANCE RULES: SCENARIO 31 DICEMBRE 1908 — RIVOLUZIONE GIOVANI TURCHI, CRISI BOSNIACA & BULGARA NON RICONOSCIUTE, CONGO BELGA, SIAM PRE-BANGKOK, CUBA USA & PUYI (Step 120 · 121 fasi · zero leak 1909+) ---
 const DIC_1908_GOVERNANCE_RULES: readonly GovernanceRule[] = [
   // Triplice Alleanza (Asse)
@@ -16181,6 +16248,34 @@ const DEC_1934_GOVERNANCE_RULES: readonly GovernanceRule[] = [
 export function applyChronologicalStateOverrides(meta: OwnerConfig, step: number): OwnerConfig {
   const id = (meta.id || '').toUpperCase();
   if (!id) return meta;
+
+  // Scenario 31 Dicembre 1907 — Convenzione Anglo-Russa, Trattato Franco-Siamese, Stato Libero del Congo, Ottomani Assolutisti, Qing Guangxu/Cixi & USA 45★ (Step 121 · 122 fasi): parte da base 0 + override 1907
+  if (step === 121) {
+    let next = applyChronologicalStateOverrides(meta, 0);
+    for (const rule of DIC_1907_GOVERNANCE_RULES as readonly InternalRule[]) {
+      if (!rule.ids.includes(id)) continue;
+      const resolvedLeader = typeof rule.leader === 'function' ? rule.leader(121) : rule.leader;
+      const resolvedLabel =
+        rule.l !== undefined
+          ? typeof rule.l === 'function'
+            ? () => (rule.l as (s: number, prev: OwnerConfig) => string)(121, next)
+            : () => rule.l as string
+          : next.l;
+      next = {
+        ...next,
+        ...(rule.c !== undefined ? { c: rule.c } : {}),
+        ...(rule.f !== undefined ? { f: rule.f } : {}),
+        ...(rule.shortName !== undefined ? { shortName: rule.shortName } : {}),
+        ...(resolvedLeader !== undefined ? { leader: resolvedLeader } : {}),
+        ...(rule.capital !== undefined ? { capital: rule.capital } : {}),
+        ...(rule.tier !== undefined ? { tier: rule.tier } : {}),
+        ...(rule.overlordCode !== undefined ? { overlordCode: rule.overlordCode } : {}),
+        ...(rule.isSubject !== undefined ? { isSubject: rule.isSubject } : {}),
+        l: resolvedLabel,
+      };
+    }
+    return next;
+  }
 
   // Scenario 31 Dicembre 1908 — Giovani Turchi, Crisi Bosniaca/Bulgara Non Riconosciuta, Congo Belga, Siam Pre-Bangkok, Cuba USA & Puyi (Step 120 · 121 fasi): parte da base 0 + override 1908
   if (step === 120) {

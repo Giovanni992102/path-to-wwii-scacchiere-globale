@@ -10,6 +10,7 @@
 
 import { ResolvedTerritory } from '../types';
 import {
+  STEP_DIC_1907,
   STEP_DIC_1908,
   STEP_DIC_1909,
   STEP_DIC_1910,
@@ -177,6 +178,14 @@ export function refineManMejSplitTimeline(
   step: number,
   parentRes: ResolvedTerritory
 ): ResolvedTerritory {
+  // 0zz. Scenario DIC 1907 (Step 121): TUTTE le split Manciuria/Mongolia Int. = QING (Guangxu & Cixi entrambi ancora vivi! · Yuan Shikai richiamato Set 1907 · QING_1889)
+  if (step === STEP_DIC_1907) {
+    if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {
+      const note = '31 Dicembre 1907: Impero Qing 100% intatto (Manciuria & Mongolia Interna · Guangxu & Cixi entrambi ancora vivi! · Yuan Shikai richiamato al Gran Consiglio · QING_1889).';
+      return { ...parentRes, o: 'QING', fac: 'Neutrale', adminEntity: 'Impero Qing — Guangxu & Cixi Vivi / Yuan Shikai (QING_1889)', note, historicalContext: note };
+    }
+    return parentRes;
+  }
   // 0z. Scenario DIC 1908 (Step 120): TUTTE le split Manciuria/Mongolia Int. = QING (Impero Qing intatto · Puyi 2 Dic 1908 / Reggente Principe Chun · Yuan Shikai ANCORA in carica fino al 2 Gen 1909! · QING_1889)
   if (step === STEP_DIC_1908) {
     if (MAN_MEJ_SPLIT_PARENTS[fidUpper]) {

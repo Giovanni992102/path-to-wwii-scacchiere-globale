@@ -1530,6 +1530,19 @@ export const CANONICAL_OWNERS: Record<string, OwnerConfig> = {
     aliases: ['BELGIAN_CONGO', 'CONGO_BELGA', 'CONGO_BELGE'],
     isSubject: true,
   },
+  CONGO_FREE: {
+    id: 'CONGO_FREE',
+    c: '#2d5a9e',
+    f: 'Neutrale',
+    l: () => 'Stato Libero del Congo (État Indépendant du Congo — Dominio Personale di Re Leopoldo II)',
+    shortName: 'Stato Libero del Congo',
+    leader: 'Re Leopoldo II (Sovrano Personale · Unione Personale col Belgio)',
+    capital: 'Boma',
+    tier: 'sovereign',
+    overlordCode: null,
+    aliases: ['CFS', 'CONGO_FREE_STATE', 'ETAT_INDEPENDANT_DU_CONGO', 'STATO_LIBERO_DEL_CONGO'],
+    isSubject: false,
+  },
   DANZIG: {
     id: 'DANZIG',
     c: '#c9b784',
@@ -5862,7 +5875,7 @@ export const OWN_FALLBACK: OwnerConfig = {
  */
 function mapIntercalatedStep(step?: number): number | undefined {
   if (step === undefined) return undefined;
-  if ((step >= 86 && step <= 120) || step === 77 || step === 78) return 0;
+  if ((step >= 86 && step <= 121) || step === 77 || step === 78) return 0;
   if (step === 79) return 2;
   if (step === 80) return 5;
   if (step === 81) return 7;

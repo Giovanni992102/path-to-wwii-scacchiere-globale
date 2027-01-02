@@ -1,6 +1,7 @@
 import type { ResolvedTerritory } from '../types';
 import { getOwnerMeta } from './owners';
 import {
+  STEP_DIC_1907,
   STEP_DIC_1908,
   STEP_DIC_1909,
   STEP_DIC_1910,
@@ -135,10 +136,10 @@ export function refineQingdaoTimeline(
   step: number,
   parentRes: ResolvedTerritory
 ): ResolvedTerritory {
-  // 31 Dicembre 1908, 31 Dicembre 1909, 31 Dicembre 1910 & 31 Dicembre 1911: Concessione tedesca integra di Kiautschou (sovranità nominale Impero Qing!)
-  if (step === STEP_DIC_1908 || step === STEP_DIC_1909 || step === STEP_DIC_1910 || step === STEP_DIC_1911) {
+  // 31 Dicembre 1907–1911: Concessione tedesca integra di Kiautschou (sovranità nominale Impero Qing!)
+  if (step === STEP_DIC_1907 || step === STEP_DIC_1908 || step === STEP_DIC_1909 || step === STEP_DIC_1910 || step === STEP_DIC_1911) {
     const gerFac = getOwnerMeta('GER', step).f;
-    const dtLbl = step === STEP_DIC_1908 ? '31 Dicembre 1908' : step === STEP_DIC_1909 ? '31 Dicembre 1909' : step === STEP_DIC_1910 ? '31 Dicembre 1910' : '31 Dicembre 1911';
+    const dtLbl = step === STEP_DIC_1907 ? '31 Dicembre 1907' : step === STEP_DIC_1908 ? '31 Dicembre 1908' : step === STEP_DIC_1909 ? '31 Dicembre 1909' : step === STEP_DIC_1910 ? '31 Dicembre 1910' : '31 Dicembre 1911';
     return withText(
       parentRes,
       'GER',
