@@ -7932,7 +7932,7 @@ export function isSubjectOf(subjectCode: string, masterCode: string, step: numbe
  * Risale la gerarchia fino al sovrano supremo metropolitano.
  */
 export function getRootSovereign(code: string, step: number = 0): OwnerConfig {
-  let current = getOwnerMeta(code);
+  let current = getOwnerMeta(code, step);
   const visited = new Set<string>();
 
   while (current) {

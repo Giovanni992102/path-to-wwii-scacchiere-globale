@@ -39,7 +39,7 @@ import { applyDec1929Overrides } from './dec1929Overrides';
 import { applyDec1930Overrides } from './dec1930Overrides';
 import { applyDec1931Overrides } from './dec1931Overrides';
 import { applyDec1932Overrides } from './dec1932Overrides';
-import { isSaudiProvinceId, resolveSaudiProvince } from './saudiProvinces';
+import { isSaudiProvinceId, resolveSaudiProvince, refineIraqNajdNeutralZoneTimeline } from './saudiProvinces';
 import { applyDec1933Overrides } from './dec1933Overrides';
 import { applyDec1934Overrides } from './dec1934Overrides';
 import { applyDec1935Overrides } from './dec1935Overrides';
@@ -473,6 +473,10 @@ export function resolveHistoricalTruth(feature: any, step: number): ResolvedTerr
       properties: { ...(feature.properties || {}), id: parentId, NUTS_ID: parentId },
     };
     return resolveHistoricalTruth(parentView, step);
+  }
+  if (earlyFidUpper === 'HB_IRAQ_NAJD_NEUTRAL_ZONE') {
+    const baseSau: ResolvedTerritory = { o: 'SAU', name: 'Neutral Zone', note: '', fac: 'Neutrale' };
+    return refineIraqNajdNeutralZoneTimeline(step, baseSau);
   }
   if (earlyFidUpper === 'EL_AGIO_OROS') {
     if (step === STEP_DIC_1907 || step === STEP_DIC_1908 || step === STEP_DIC_1909 || step === STEP_DIC_1910 || step === STEP_DIC_1911) {

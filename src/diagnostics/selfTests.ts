@@ -33744,10 +33744,11 @@ export function executeSelfTests(
             if (ownAt('YEDA', st) !== 'UK') return fail(`yeda_s${st}=${ownAt('YEDA', st)}`);
           }
 
-          // 3. Saudi 13 ADM1 provinces (Regno del Hejaz e del Nejd, amm. diretta Asir Nov 1930)
-          for (const sid of ['SA01','SA02','SA03','SA04','SA05','SA06','SA07','SA08','SA09','SA10','SA11','SA12','SA14']) {
+          // 3. Saudi 13 ADM1 provinces (Regno del Hejaz e del Nejd, amm. diretta Asir Nov 1930; Najran SA10 ancora autonoma pre-Apr 1932!)
+          for (const sid of ['SA01','SA02','SA03','SA04','SA05','SA06','SA07','SA08','SA09','SA11','SA12','SA14']) {
             if (ownAt(sid, 91) !== 'SAU') return fail(`sa91_${sid}`);
           }
+          if (ownAt('SA10', 91) !== 'NEU') return fail(`sa91_SA10_${ownAt('SA10', 91)}`);
           const sa09Ft = findF('SA09');
           if (!sa09Ft || !String(resolveHistoricalTruth(sa09Ft, 91).note || '').includes('novembre 1930')) {
             return fail('sa09_91_missing_asir_note');
@@ -33945,9 +33946,10 @@ export function executeSelfTests(
             const got = ownAt(fid, 92);
             if (got !== exp) return fail(`${fid}=${got} expected ${exp}`);
           }
-          for (const sid of ['SA01','SA02','SA03','SA04','SA05','SA06','SA07','SA08','SA09','SA10','SA11','SA12','SA14']) {
+          for (const sid of ['SA01','SA02','SA03','SA04','SA05','SA06','SA07','SA08','SA09','SA11','SA12','SA14']) {
             if (ownAt(sid, 92) !== 'SAU') return fail(`sa92_${sid}`);
           }
+          if (ownAt('SA10', 92) !== 'NEU') return fail(`sa92_SA10_${ownAt('SA10', 92)}`);
 
           // 3. Verbatim 1929 flags & co-flags (anti-1930 & anti-postwar leaks)
           for (const code of ['VAT','ARARAT','ARARAT_1927','VEN','VEN_1905','MON','MON_1924','TUV','TUV_1926','SPR','SPR_1785','AFG','AFG_1929','CCP_CHI','CCP_CHI_1927','SENUSSI','SAU','SAU_HEJAZ_NEJD','GER','GER_WEIMAR','SAAR','GRE','NFLD','SYR_MANDATE_1925','BHR_1820','UZB_SSR_1929','TJK_SSR_1929']) {

@@ -4,7 +4,10 @@
  *
  * Timeline chiave:
  * - DIC 1931 (step 90): Regno del Hejaz e del Nejd e sue Dipendenze (pre-unificazione 23 set 1932);
- *   Asir/Jizan (SA09/SA14) sotto amministrazione diretta saudita dal nov 1930; Najran (SA10) oasi contesa.
+ *   Asir/Jizan (SA09/SA14) sotto amministrazione diretta saudita dal nov 1930; Najran (SA10) oasi autonoma (Yam / Da'i Makrami, pre-apr 1932).
+ * - DIC 1907–1915 (steps 121..111): Al-Bahah (SA11) ottomana (TUR · Monti Sarawat / Vilayet del Hejaz).
+ * - AGO 1916–DIC 1918 (steps 110..103): Al-Bahah (SA11) sotto Sceriffato / Regno del Hejaz (HEJAZ · pre-Turabah mag 1919).
+ * - DIC 1907–1931 (steps 121..90): Najran (SA10) autonoma (NEU · Tribù Yam / Da'i ismailita Makrami · conquista saudita apr 1932).
  * - DIC 1932 (step 89): Regno dell'Arabia Saudita (23 set 1932); rivolta al-Idrisi in Asir/Jizan domata;
  *   Najran (SA10) riconquistata da Khalid ibn Lu'ayy (apr 1932).
  * - DIC 1933 (step 88): Najran (SA10) occupata dalle forze yemenite dell'Imam Yahya (nov 1933) -> o: 'YEM' (co-flag SAU).
@@ -13,6 +16,7 @@
  */
 
 import { ResolvedTerritory } from '../types';
+import { getOwnerMeta } from './owners';
 import {
   STEP_DIC_1907,
   STEP_DIC_1908,
@@ -55,6 +59,126 @@ export const SAUDI_PROVINCE_IDS = new Set([
   'SA01', 'SA02', 'SA03', 'SA04', 'SA05', 'SA06',
   'SA07', 'SA08', 'SA09', 'SA10', 'SA11', 'SA12', 'SA14',
 ]);
+
+/** Step pre-1921 (1907–1920): la Zona Neutrale Iraq–Nejd NON esiste; la fascia desertica ricade in HAIL (Jabal Shammar / Bassora ottomana). */
+export const IRAQ_NAJD_NZ_HAIL_STEPS = new Set([
+  STEP_DIC_1907, STEP_DIC_1908, STEP_DIC_1909, STEP_DIC_1910, STEP_DIC_1911,
+  STEP_DIC_1912, STEP_DIC_1913, STEP_GIU_1914, STEP_DIC_1914, STEP_MAG_1915,
+  STEP_DIC_1915, STEP_AGO_1916, STEP_DIC_1916, STEP_APR_1917, STEP_DIC_1917,
+  STEP_MAR_1918, STEP_LUG_1918, STEP_OTT_1918, STEP_DIC_1918, STEP_DIC_1919,
+  STEP_DIC_1920,
+]);
+
+/** Step post-spartizione (1981–1999: trattato Iraq–Arabia Saudita 26 dic 1981, ratificato 1983). */
+export function isIraqNajdNeutralZoneActive(step: number): boolean {
+  if (IRAQ_NAJD_NZ_HAIL_STEPS.has(step) || step === STEP_DIC_1921) return false;
+  if (step >= 58 && step <= 76) return false;
+  return true;
+}
+
+/**
+ * Risolve geostoricamente il poligono HB_IRAQ_NAJD_NEUTRAL_ZONE su TUTTE le 122 fasi (1907–1999):
+ * - 1907–1920: Emirato del Jabal Shammar (HAIL · confine con Bassora ottomana · NO Uqayr 1922!)
+ * - 1921:      Sultanato del Nejd (SAU · dopo caduta Ha'il 2 nov 1921 · NO Uqayr 1922!)
+ * - 1922–1980: Condominio Zona Neutrale Iraq–Nejd/Arabia Saudita (Protocollo di Uqayr 2 dic 1922 · co-flag IRQ)
+ * - 1981–1999: Ex Zona Neutrale spartita (Trattato 26 dic 1981 · sovranità saudita/irachena definita)
+ */
+export function refineIraqNajdNeutralZoneTimeline(
+  step: number,
+  base: ResolvedTerritory
+): ResolvedTerritory {
+  if (IRAQ_NAJD_NZ_HAIL_STEPS.has(step)) {
+    const note =
+      'Pre-1922 (anti-anacronismo critico!): la Zona Neutrale Iraq–Nejd e il Protocollo di Uqayr (2 dic 1922) NON esistono ancora. Questa fascia desertica tra il Vilayet ottomano di Bassora / Iraq e Ha’il ricade nella sfera dell’Emirato del Jabal Shammar (dinastia Al Rashid).';
+    return {
+      ...base,
+      o: 'HAIL',
+      fac: 'Neutrale',
+      name: 'Frontiera Desertica Bassora–Jabal Shammar (Pre-Uqayr 1922)',
+      adminEntity: 'Emirato del Jabal Shammar — Frontiera Settentrionale (Pre-Uqayr 1922)',
+      note,
+      historicalContext: note,
+    };
+  }
+  if (step === STEP_DIC_1921) {
+    const note =
+      '31 Dicembre 1921 (anti-anacronismo): dopo la caduta di Ha’il (2 nov 1921), il Sultanato del Nejd confina con il Regno dell’Iraq britannico, MA il Protocollo di Uqayr e la Zona Neutrale verranno istituiti solo il 2 dicembre 1922.';
+    return {
+      ...base,
+      o: 'SAU',
+      fac: 'Neutrale',
+      name: 'Confine Conteso Nejd–Iraq (Pre-Protocollo di Uqayr 2 Dic 1922)',
+      adminEntity: 'Sultanato del Nejd — Fascia Confinaria con l’Iraq (Pre-Uqayr 1922)',
+      note,
+      historicalContext: note,
+    };
+  }
+  if (step >= 58 && step <= 76) {
+    const sauFac = getOwnerMeta('SAU', step).f;
+    const note =
+      '26 Dicembre 1981 (ratifica 1983): la storica Zona Neutrale saudita-irachena (istituita dal Protocollo di Uqayr del 1922) viene formalmente spartita tra il Regno dell’Arabia Saudita e la Repubblica dell’Iraq.';
+    return {
+      ...base,
+      o: 'SAU',
+      fac: sauFac,
+      name: 'Ex Zona Neutrale Iraq–Arabia Saudita (Spartita Dic 1981)',
+      adminEntity: "Regno dell'Arabia Saudita — Ex Zona Neutrale (Trattato 26 Dic 1981)",
+      note,
+      historicalContext: note,
+    };
+  }
+  const sauFac = getOwnerMeta('SAU', step).f;
+  const note =
+    'Protocollo di Uqayr (2 dicembre 1922): al-Mintaqah al-Muhayadah — Zona Neutrale gestita in condominio tra Nejd/Arabia Saudita e Iraq (co-flag IRQ) fino alla spartizione del 26 dicembre 1981.';
+  return {
+    ...base,
+    o: 'SAU',
+    fac: sauFac,
+    name: 'Zona Neutrale Iraq–Nejd / Arabia Saudita (Protocollo di Uqayr, 1922)',
+    adminEntity: 'Condominio Tribale Iraq–Arabia Saudita (Protocollo di Uqayr 1922 · Co-flag IRQ)',
+    note,
+    historicalContext: note,
+  };
+}
+
+function resolveNajranAutonomous(base: ResolvedTerritory, dtLabel: string): ResolvedTerritory {
+  const note = `${dtLabel} (anti-anacronismo!): l'oasi di Najran (SA10) NON appartiene al Nejd di Ibn Saud — è un'oasi autonoma governata dalla confederazione tribale Yam e dal Da'i ismailita Makrami tra Hejaz, Asir e Yemen (conquista saudita solo nell'aprile 1932; Trattato di Ta'if 20 mag 1934!).`;
+  return {
+    ...base,
+    o: 'NEU',
+    fac: 'Neutrale',
+    name: 'Oasi di Najran (Tribù Yam / Autonoma — Pre-1932!)',
+    adminEntity: "Oasi Autonoma di Najran — Confederazione Yam / Da'i Makrami (Pre-1932)",
+    note,
+    historicalContext: note,
+  };
+}
+
+function resolveAlBahahOttoman(base: ResolvedTerritory, dtLabel: string): ResolvedTerritory {
+  const note = `${dtLabel} (anti-anacronismo!): Al-Bahah / Bilad Ghamid e Zahran (monti Sarawat, tra La Mecca/Ta'if e l'Asir) ricade nella sfera ottomana del Vilayet dell'Hejaz — NON appartiene al Nejd di Ibn Saud (bay'ah a Ibn Saud solo nel 1919–1920 dopo Turabah!).`;
+  return {
+    ...base,
+    o: 'TUR',
+    fac: 'Neutrale',
+    name: 'Al Bahah / Bilad Ghamid e Zahran (Vilayet Ottomano dell’Hejaz — Pre-1916!)',
+    adminEntity: 'Impero Ottomano — Monti Sarawat / Vilayet del Hejaz',
+    note,
+    historicalContext: note,
+  };
+}
+
+function resolveAlBahahHejaz(base: ResolvedTerritory, dtLabel: string): ResolvedTerritory {
+  const note = `${dtLabel}: Al-Bahah / Bilad Ghamid e Zahran (monti Sarawat) sotto influenza dello Sceriffato / Regno Hascemita del Hejaz fino alla battaglia di Turabah (mag 1919; bay'ah a Ibn Saud nel 1919–1920).`;
+  return {
+    ...base,
+    o: 'HEJAZ',
+    fac: 'Neutrale',
+    name: 'Al Bahah / Bilad Ghamid e Zahran (Regno del Hejaz — Pre-Turabah 1919)',
+    adminEntity: 'Regno Hascemita del Hejaz — Monti Sarawat (Pre-Bay’ah 1919–20)',
+    note,
+    historicalContext: note,
+  };
+}
 
 export interface SaudiProvinceMeta {
   name: string;
@@ -197,6 +321,8 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   if (!meta) return base;
 
   if (step === STEP_DIC_1907) {
+    if (fid === 'SA10') return resolveNajranAutonomous(base, '31 Dicembre 1907');
+    if (fid === 'SA11') return resolveAlBahahOttoman(base, '31 Dicembre 1907');
     if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {
       const note = "31 Dicembre 1907: Emirato del Jabal Shammar (dinastia Al Rashid, capitale Ha’il) indipendente.";
       return { ...base, o: 'HAIL', fac: 'Neutrale', name: fid === 'SA06' ? "Ha’il — Emirato del Jabal Shammar (Al Rashid)" : `${meta.hist1931Name} — Jabal Shammar`, adminEntity: 'Emirato del Jabal Shammar (HAIL_1920)', note, historicalContext: note };
@@ -227,12 +353,14 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
         historicalContext: note,
       };
     }
-    const note = "31 Dicembre 1907: Emirato del Nejd (Ibn Saud, capitale Riad · SENZA Al-Hasa fino al maggio 1913!).";
-    return { ...base, o: 'SAU', fac: 'Neutrale', name: `${meta.hist1931Name} — Emirato del Nejd`, adminEntity: 'Emirato del Nejd (Ibn Saud · NEJD_1913)', note, historicalContext: note };
+    const note = "31 Dicembre 1907: Emirato del Nejd (Ibn Saud, capitale Riad · Ar Riyad e Al-Qassim conquistato nel 1906 · SENZA Al-Hasa fino al maggio 1913!).";
+    return { ...base, o: 'SAU', fac: 'Neutrale', name: `${meta.hist1931Name} — Emirato del Nejd`, adminEntity: 'Emirato del Nejd (Ibn Saud · Bandiera 1902–1921)', note, historicalContext: note };
   }
 
   if (step === STEP_DIC_1908 || step === STEP_DIC_1909 || step === STEP_DIC_1910 || step === STEP_DIC_1911 || step === STEP_DIC_1912) {
     const dtLabel = step === STEP_DIC_1908 ? '31 Dicembre 1908' : step === STEP_DIC_1909 ? '31 Dicembre 1909' : step === STEP_DIC_1910 ? '31 Dicembre 1910' : step === STEP_DIC_1911 ? '31 Dicembre 1911' : '31 Dicembre 1912';
+    if (fid === 'SA10') return resolveNajranAutonomous(base, dtLabel);
+    if (fid === 'SA11') return resolveAlBahahOttoman(base, dtLabel);
     if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {
       const note =
         `${dtLabel}: Emirato del Jabal Shammar (dinastia Al Rashid, capitale Ha’il) indipendente.`;
@@ -266,6 +394,8 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   }
 
   if (step === STEP_DIC_1913) {
+    if (fid === 'SA10') return resolveNajranAutonomous(base, '31 Dicembre 1913');
+    if (fid === 'SA11') return resolveAlBahahOttoman(base, '31 Dicembre 1913');
     if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {
       const note =
         "31 Dicembre 1913: Emirato del Jabal Shammar (dinastia Al Rashid, capitale Ha’il) indipendente.";
@@ -289,6 +419,8 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   }
 
   if (step === STEP_GIU_1914) {
+    if (fid === 'SA10') return resolveNajranAutonomous(base, '28 Giugno 1914');
+    if (fid === 'SA11') return resolveAlBahahOttoman(base, '28 Giugno 1914');
     if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {
       const note =
         "28 Giugno 1914: Emirato del Jabal Shammar (dinastia Al Rashid, capitale Ha’il) indipendente e neutrale.";
@@ -310,6 +442,8 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   }
 
   if (step === STEP_DIC_1914) {
+    if (fid === 'SA10') return resolveNajranAutonomous(base, '31 Dicembre 1914');
+    if (fid === 'SA11') return { ...resolveAlBahahOttoman(base, '31 Dicembre 1914'), fac: 'Asse' };
     if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {
       const note =
         "31 Dicembre 1914: Emirato del Jabal Shammar (dinastia Al Rashid, capitale Ha’il) indipendente.";
@@ -331,6 +465,8 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   }
 
   if (step === STEP_MAG_1915) {
+    if (fid === 'SA10') return resolveNajranAutonomous(base, '31 Maggio 1915');
+    if (fid === 'SA11') return { ...resolveAlBahahOttoman(base, '31 Maggio 1915'), fac: 'Asse' };
     if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {
       const note =
         "31 Maggio 1915: Emirato del Jabal Shammar (dinastia Al Rashid, capitale Ha’il) indipendente.";
@@ -350,6 +486,8 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   }
 
   if (step === STEP_DIC_1915) {
+    if (fid === 'SA10') return resolveNajranAutonomous(base, '31 Dicembre 1915');
+    if (fid === 'SA11') return { ...resolveAlBahahOttoman(base, '31 Dicembre 1915'), fac: 'Asse' };
     if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {
       const note =
         "31 Dicembre 1915: Emirato del Jabal Shammar (dinastia Al Rashid, capitale Ha’il) indipendente e filo-ottomano.";
@@ -385,6 +523,8 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   }
 
   if (step === STEP_AGO_1916) {
+    if (fid === 'SA10') return resolveNajranAutonomous(base, '31 Agosto 1916');
+    if (fid === 'SA11') return { ...resolveAlBahahHejaz(base, '31 Agosto 1916'), fac: 'Alleati' };
     if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {
       const note =
         "31 Agosto 1916: Emirato del Jabal Shammar (dinastia Al Rashid, capitale Ha’il) pienamente indipendente.";
@@ -437,6 +577,8 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   }
 
   if (step === STEP_DIC_1916) {
+    if (fid === 'SA10') return resolveNajranAutonomous(base, '31 Dicembre 1916');
+    if (fid === 'SA11') return { ...resolveAlBahahHejaz(base, '31 Dicembre 1916'), fac: 'Alleati' };
     if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {
       const note =
         "31 Dicembre 1916: Emirato del Jabal Shammar (dinastia Al Rashid, capitale Ha’il) pienamente indipendente.";
@@ -489,6 +631,8 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   }
 
   if (step === STEP_APR_1917) {
+    if (fid === 'SA10') return resolveNajranAutonomous(base, '30 Aprile 1917');
+    if (fid === 'SA11') return { ...resolveAlBahahHejaz(base, '30 Aprile 1917'), fac: 'Alleati' };
     if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {
       const note =
         "30 Aprile 1917: Emirato del Jabal Shammar (dinastia Al Rashid, capitale Ha’il) pienamente indipendente.";
@@ -528,6 +672,8 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   }
 
   if (step === STEP_DIC_1917) {
+    if (fid === 'SA10') return resolveNajranAutonomous(base, '31 Dicembre 1917');
+    if (fid === 'SA11') return { ...resolveAlBahahHejaz(base, '31 Dicembre 1917'), fac: 'Alleati' };
     if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {
       const note =
         "31 Dicembre 1917: Emirato del Jabal Shammar (dinastia Al Rashid, capitale Ha’il) pienamente indipendente.";
@@ -567,6 +713,8 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   }
 
   if (step === STEP_MAR_1918) {
+    if (fid === 'SA10') return resolveNajranAutonomous(base, '31 Marzo 1918');
+    if (fid === 'SA11') return { ...resolveAlBahahHejaz(base, '31 Marzo 1918'), fac: 'Alleati' };
     if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {
       const note =
         "31 Marzo 1918: Emirato del Jabal Shammar (dinastia Al Rashid, capitale Ha’il) pienamente indipendente.";
@@ -606,6 +754,8 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   }
 
   if (step === STEP_LUG_1918) {
+    if (fid === 'SA10') return resolveNajranAutonomous(base, '31 Luglio 1918');
+    if (fid === 'SA11') return { ...resolveAlBahahHejaz(base, '31 Luglio 1918'), fac: 'Alleati' };
     if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {
       const note =
         "31 Luglio 1918: Emirato del Jabal Shammar (dinastia Al Rashid, capitale Ha’il) pienamente indipendente.";
@@ -645,6 +795,8 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   }
 
   if (step === STEP_OTT_1918) {
+    if (fid === 'SA10') return resolveNajranAutonomous(base, '31 Ottobre 1918');
+    if (fid === 'SA11') return resolveAlBahahHejaz(base, '31 Ottobre 1918');
     if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {
       const note =
         "31 Ottobre 1918: Emirato del Jabal Shammar (dinastia Al Rashid, capitale Ha’il) pienamente indipendente.";
@@ -684,6 +836,8 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   }
 
   if (step === STEP_DIC_1918) {
+    if (fid === 'SA10') return resolveNajranAutonomous(base, '31 Dicembre 1918');
+    if (fid === 'SA11') return resolveAlBahahHejaz(base, '31 Dicembre 1918');
     if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {
       const note =
         "31 Dicembre 1918: Emirato del Jabal Shammar (dinastia Al Rashid, capitale Ha’il) pienamente indipendente fino al 2 novembre 1921.";
@@ -731,6 +885,7 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   }
 
   if (step === STEP_DIC_1919) {
+    if (fid === 'SA10') return resolveNajranAutonomous(base, '31 Dicembre 1919');
     if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {
       const note =
         "31 Dicembre 1919: Emirato del Jabal Shammar (dinastia Al Rashid, capitale Ha’il) pienamente indipendente fino al 2 novembre 1921.";
@@ -765,6 +920,7 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   }
 
   if (step === STEP_DIC_1920) {
+    if (fid === 'SA10') return resolveNajranAutonomous(base, '31 Dicembre 1920');
     if (fid === 'SA06' || fid === 'SA08' || fid === 'SA12') {
       const note =
         "31 Dicembre 1920 (anti-anacronismo): Emirato del Jabal Shammar (dinastia Al Rashid, capitale Ha’il) ANCORA indipendente — sarà conquistato da Ibn Saud solo il 2 novembre 1921!";
@@ -803,6 +959,7 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   }
 
   if (step === STEP_DIC_1921) {
+    if (fid === 'SA10') return resolveNajranAutonomous(base, '31 Dicembre 1921');
     if (fid === 'SA02' || fid === 'SA03' || fid === 'SA07') {
       const note = "31 Dicembre 1921: Regno Hascemita del Hejaz (Re Hussein bin Ali) pienamente intatto (La Mecca, Ta'if, Medina, Gedda, Ma'an e Aqaba).";
       return { ...base, o: 'HEJAZ', fac: 'Neutrale', name: `${meta.hist1931Name} — Regno del Hejaz`, adminEntity: 'Regno Hascemita del Hejaz (HEJAZ_1917 · Intatto)', note, historicalContext: note };
@@ -833,6 +990,7 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   }
 
   if (step === STEP_DIC_1922) {
+    if (fid === 'SA10') return resolveNajranAutonomous(base, '31 Dicembre 1922');
     if (fid === 'SA02' || fid === 'SA03' || fid === 'SA07') {
       const note =
         "31 Dicembre 1922: Regno Hascemita del Hejaz (Re Hussein bin Ali) pienamente intatto (La Mecca, Ta'if, Medina, Gedda, Ma'an e Aqaba — nessuna invasione saudita fino a set 1924!).";
@@ -895,6 +1053,7 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   }
 
   if (step === STEP_DIC_1923) {
+    if (fid === 'SA10') return resolveNajranAutonomous(base, '31 Dicembre 1923');
     if (fid === 'SA02' || fid === 'SA03' || fid === 'SA07') {
       const note =
         "31 Dicembre 1923: Regno Hascemita del Hejaz (Re Hussein bin Ali) pienamente intatto (La Mecca, Ta'if, Medina, Gedda, Ma'an e Aqaba — nessuna invasione saudita fino a set 1924!).";
@@ -941,6 +1100,7 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   }
 
   if (step === STEP_DIC_1924) {
+    if (fid === 'SA10') return resolveNajranAutonomous(base, '31 Dicembre 1924');
     if (fid === 'SA03' || fid === 'SA07') {
       const note =
         "31 Dicembre 1924: dopo la caduta di Ta'if (5 set) e La Mecca (13 ott), il Regno hascemita del Hejaz (Re Ali bin Hussein) conserva ancora Medina, Yanbu, Tabuk, Gedda, Ma'an e Aqaba (cadranno solo nel 1925!).";
@@ -992,6 +1152,7 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   }
 
   if (step === STEP_DIC_1925) {
+    if (fid === 'SA10') return resolveNajranAutonomous(base, '31 Dicembre 1925');
     if (fid === 'SA09' || fid === 'SA14') {
       const note =
         "31 Dicembre 1925 (anti-anacronismo critico): l'Emirato idrisita dell'Asir (Sabya / Jizan) è ANCORA INDIPENDENTE! Diventerà protettorato saudita solo con il Trattato di La Mecca del 21 ottobre 1926.";
@@ -1023,6 +1184,7 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   }
 
   if (step === STEP_DIC_1926) {
+    if (fid === 'SA10') return resolveNajranAutonomous(base, '31 Dicembre 1926');
     const isAsir = fid === 'SA09' || fid === 'SA14';
     const note = isAsir
       ? "21 Ottobre 1926 (Trattato di La Mecca): l'Emirato idriside di 'Asir diviene un protettorato sotto tutela del Regno del Hejaz e Sultanato del Nejd."
@@ -1041,6 +1203,7 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   }
 
   if (step === STEP_DIC_1927) {
+    if (fid === 'SA10') return resolveNajranAutonomous(base, '31 Dicembre 1927');
     const isAsir = fid === 'SA09' || fid === 'SA14';
     const note = isAsir
       ? "31 Dicembre 1927: l'Asir resta un PROTETTORATO del Regno del Hejaz e del Nejd (dal 1926; amministrazione diretta solo nel nov 1930)."
@@ -1059,6 +1222,7 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   }
 
   if (step === STEP_DIC_1928) {
+    if (fid === 'SA10') return resolveNajranAutonomous(base, '31 Dicembre 1928');
     const isAsir = fid === 'SA09' || fid === 'SA14';
     const note = isAsir
       ? "31 Dicembre 1928 (anti-anacronismo): l'Asir resta un PROTETTORATO del Regno del Hejaz e del Nejd (amministrazione diretta saudita solo dal novembre 1930)."
@@ -1077,6 +1241,7 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   }
 
   if (step === STEP_DIC_1929) {
+    if (fid === 'SA10') return resolveNajranAutonomous(base, '31 Dicembre 1929');
     const isAsir = fid === 'SA09' || fid === 'SA14';
     const isSabilla = fid === 'SA01' || fid === 'SA05' || fid === 'SA06';
     const note = isAsir
@@ -1098,6 +1263,7 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   }
 
   if (step === STEP_DIC_1930) {
+    if (fid === 'SA10') return resolveNajranAutonomous(base, '31 Dicembre 1930');
     const isAsir = fid === 'SA09' || fid === 'SA14';
     const isHail = fid === 'SA06';
     const note = isAsir
@@ -1119,6 +1285,7 @@ export function resolveSaudiProvince(feature: any, step: number, base: ResolvedT
   }
 
   if (step === STEP_DIC_1931) {
+    if (fid === 'SA10') return resolveNajranAutonomous(base, '31 Dicembre 1931');
     return {
       ...base,
       o: 'SAU',

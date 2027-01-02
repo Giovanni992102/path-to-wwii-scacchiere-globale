@@ -832,6 +832,7 @@ import {
 import { NGA_NORTH_1913_FIDS, NGA_SOUTH_1913_FIDS } from './dec1913Overrides';
 
 import { canonicalizeOwnerCode } from './owners';
+import { isIraqNajdNeutralZoneActive } from './saudiProvinces';
 import { PNG_PROVINCES_META } from './papuaNewGuineaProvinces';
 import { FRENCH_INDOCHINA_PROVINCES_META } from './frenchIndochinaProvinces';
 import { UK_PROVINCES_META } from './ukProvinces';
@@ -6824,6 +6825,15 @@ export function getSecondaryCoFlag(
   const display = String(context?.displayFlagCode || '').trim().toUpperCase();
   const fidUpper = String(context?.fidUpper || '').trim().toUpperCase();
   const resNameLower = String(context?.resNameLower || '').trim().toLowerCase();
+
+  // Condominio Zona Neutrale Iraq–Nejd/Arabia Saudita (1922–1980 · Protocollo di Uqayr 2 Dic 1922)
+  if (fidUpper === 'HB_IRAQ_NAJD_NEUTRAL_ZONE' && code === 'SAU' && isIraqNajdNeutralZoneActive(step)) {
+    return {
+      code: 'IRQ',
+      title: 'Regno / Repubblica dell’Iraq — Condominio della Zona Neutrale Iraq–Arabia Saudita (Protocollo di Uqayr, 1922–1981)',
+      openTarget: 'IRQ',
+    };
+  }
 
   // Enclave geostorica di Qingdao / Kiautschou (CHN_QINGDAO, 1913–1999) — dispatch piatto senza ricorsione
   if (fidUpper === 'CHN_QINGDAO') {
